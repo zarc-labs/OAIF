@@ -27,3 +27,11 @@ The historical [transition inventory](governance/interface-inventory.json) is pr
 ## Standalone verification
 
 Python 3.12: install the version-pinned verification dependencies with `python -m pip install --no-deps -r tests/requirements.txt`, then run `python -m unittest discover -s tests -p 'test_*.py' -v`. For disconnected verification, provision those dependency wheels beforehand and install from the local wheelhouse with `--no-index --find-links`. Neither product checkout is required; the package bytes are local. Dependency versions are pinned; wheel hashes and formal release signatures are not yet established.
+
+To reproduce the inventory and census provenance check, use local Git clones containing the recorded commits and their trees:
+
+```sh
+python -m governance.validate_census --zarc ../ZARC --studio ../ZARC-Studio
+```
+
+The command checks the recorded tree IDs, blob counts, historical consumer copies and per-path blob identities. It reads committed Git objects, so the checked-out branches and uncommitted changes do not affect the results.
