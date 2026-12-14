@@ -46,6 +46,14 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "CONTRIBUTING.md",
+      "disposition": "RETAIN",
+      "purpose": "Prospective licensing, DCO sign-off and contribution review process",
+      "consumers": "contributors and reviewers",
+      "relevance": "governance",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "governance/admission-readiness.json",
       "disposition": "CONTROLLED EVIDENCE",
       "purpose": "unresolved admission decisions",
