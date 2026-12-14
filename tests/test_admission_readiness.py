@@ -88,6 +88,45 @@ class AdmissionReadinessTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "surface identity or admission mismatch"):
             admission_matrix(inventory, census, surface)
 
+    def test_surface_review_rejects_unknown_or_incompatible_classification(self):
+        inventory, census, surface = (
+            json.loads((ROOT / path).read_bytes()) for path in RECORDS[:3]
+        )
+        for replacement in ("APPROVED", "PRODUCT_SDK_INSTALL_SURFACE_REVIEW"):
+            with self.subTest(disposition=replacement):
+                candidate = json.loads(json.dumps(surface))
+                row = candidate["rows"][0]
+                previous = row["disposition"]
+                row["disposition"] = replacement
+                candidate["counts"][previous] -= 1
+                candidate["counts"][replacement] = candidate["counts"].get(replacement, 0) + 1
+                with self.assertRaisesRegex(ValueError, "surface disposition incompatible"):
+                    admission_matrix(inventory, census, candidate)
+
+    def test_surface_review_refuses_malformed_metadata(self):
+        inventory, census, surface = (
+            json.loads((ROOT / path).read_bytes()) for path in RECORDS[:3]
+        )
+        for field, value, message in (
+            ("caller_review", "COMPLETE", "unknown surface caller review"),
+            ("declared_studio_consumers", "contracts/contract-package.mjs", "invalid declared consumer paths"),
+            ("declared_studio_consumers", ["contracts/a.mjs", "contracts/a.mjs"], "invalid declared consumer paths"),
+            ("path", [], "invalid surface path identity"),
+        ):
+            with self.subTest(field=field, value=value):
+                candidate = json.loads(json.dumps(surface))
+                candidate["rows"][0][field] = value
+                with self.assertRaisesRegex(ValueError, message):
+                    admission_matrix(inventory, census, candidate)
+        candidate = json.loads(json.dumps(surface))
+        candidate["format"] = "unknown"
+        with self.assertRaisesRegex(ValueError, "surface review status or revision mismatch"):
+            admission_matrix(inventory, census, candidate)
+        candidate = json.loads(json.dumps(surface))
+        candidate["counts"]["CURRENT_SHARED_SCHEMA_REVIEW"] = True
+        with self.assertRaisesRegex(ValueError, "surface review inventory or counts mismatch"):
+            admission_matrix(inventory, census, candidate)
+
     def test_release_preflight_reports_blocked_exit_status(self):
         revision = git(ROOT, "rev-parse", "HEAD").decode().strip()
         run = subprocess.run(
