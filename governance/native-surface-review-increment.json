@@ -1,0 +1,117 @@
+{
+  "schema": "oaif.native-surface-review/1",
+  "status": "REVIEW_INPUT",
+  "source": {
+    "repository": "zarc-labs/ZARC",
+    "revision": "1f7b945004a67b0452b1a760e10cf0ca1b9ecd97",
+    "inventory_revision": "334a7aefc7789141c6b04bb67e82f13080fa8d68"
+  },
+  "install_basis": {
+    "path": "src/runtime/core/CMakeLists.txt",
+    "git_blob": "31e9049bfd59c466fca415119ce7c5e44bf596d1"
+  },
+  "package_scope": {
+    "path": "src/runtime/core/package-scope.md",
+    "git_blob": "248a855481936c4fedf92d4e410dc5d604aea609"
+  },
+  "shared_dependency": {
+    "path": "src/runtime/core/include/zarc/core.h",
+    "git_blob": "b248e50dd4d07c3bb3611d62ef2af9543e98682e"
+  },
+  "rights_basis": {
+    "license": "MIT",
+    "evidence": "Header SPDX tags and existing ZARC LICENSE and REUSE.toml; no third-party or trademark clearance asserted.",
+    "normative_approval": "NOT_RECORDED"
+  },
+  "records": [
+    {
+      "path": "src/runtime/core/include/zarc/numeric.h",
+      "git_blob": "4b7f02a72ae8ceb1dba344d1ab15bb6d15f2b05a",
+      "classification": "PORTABLE_SEMANTIC_CANDIDATE",
+      "semantic_scope": "Signed 32-bit rational scaling, Q16.16 multiplication, explicit binary32 numerical-bit-pattern conversion; nearest rounding with ties away from zero; positive divisor, overflow and invalid input refusal.",
+      "product_boundary": "Static inline implementation and native float representation checks remain ZARC code. Do not prescribe C enum representation, calling convention or serialized bytes.",
+      "required_review": "Define language-neutral status outcomes; separate native float adapter portability from binary32 bit-pattern semantics; independent boundary vectors and target representation tests.",
+      "trace": [
+        "RT-025"
+      ],
+      "test": {
+        "path": "src/runtime/core/tests/test_numeric.h",
+        "git_blob": "d9ee10e7504e68c532871843a0a732582573787c"
+      },
+      "install_list": "native_headers",
+      "consumer_review": "HEADER_AND_TEST_SOURCE_REVIEW_ONLY",
+      "abi_admission": false,
+      "normative_admission": false,
+      "test_execution": "NOT_RUN_IN_THIS_REVIEW"
+    },
+    {
+      "path": "src/runtime/core/include/zarc/time_sync.h",
+      "git_blob": "6dc6b5a084634eb04c9adc53fdf4b4f08d0d7073",
+      "classification": "SEMANTIC_CANDIDATE_WITH_PRODUCT_STATE",
+      "semantic_scope": "Explicit epoch, time in milliseconds, uncertainty in microseconds, quality and usability; synchronization/holdover/lost behavior using a caller-supplied local reference.",
+      "product_boundary": "Clock and source table storage, capacity of four sources, internal counters and enum/boolean layout are product implementation state, not a normative ABI.",
+      "required_review": "Specify wrap and reset, monotonic reference, drift and uncertainty bounds, holdover transitions and wire encoding; independently test cross-language timing vectors.",
+      "trace": [
+        "ZARC-ADOPT-014"
+      ],
+      "test": {
+        "path": "src/runtime/core/tests/test_time_sync.c",
+        "git_blob": "33264a357528ce7bb3cfa58a773c8396eb16ec84"
+      },
+      "install_list": "native_headers",
+      "consumer_review": "HEADER_AND_TEST_SOURCE_REVIEW_ONLY",
+      "abi_admission": false,
+      "normative_admission": false,
+      "test_execution": "NOT_RUN_IN_THIS_REVIEW"
+    },
+    {
+      "path": "src/runtime/core/include/zarc/record_identity.h",
+      "git_blob": "4626bac0c7788ceaaf3ce7afb4a83fd54686a62d",
+      "classification": "SEMANTIC_CANDIDATE_WITH_PRODUCT_STATE",
+      "semantic_scope": "Producer identity, schema/build identity, epoch, monotonic timestamp, explicit quality, synchronization and allocated correlation.",
+      "product_boundary": "Registry storage, fixed correlation capacity, counters and C object layout remain implementation-specific. Correlation is not cryptographic proof or acceptance.",
+      "required_review": "Define identifier lifetime and scope, timestamp zero/wrap, synchronization quality mapping, protected-data refusal, independent serialization and cross-provider vectors.",
+      "trace": [
+        "ZARC-SVC-008"
+      ],
+      "test": {
+        "path": "src/runtime/core/tests/test_record_identity.c",
+        "git_blob": "dfc782195493c8d85256d7b985fee46331b84e8f"
+      },
+      "install_list": "native_headers",
+      "consumer_review": "HEADER_AND_TEST_SOURCE_REVIEW_ONLY",
+      "abi_admission": false,
+      "normative_admission": false,
+      "test_execution": "NOT_RUN_IN_THIS_REVIEW"
+    },
+    {
+      "path": "src/runtime/core/include/zarc/service_descriptor.h",
+      "git_blob": "994e77ab5bfdfe9ee713c2c16175c673cc9c95b0",
+      "classification": "SEMANTIC_CANDIDATE_WITH_PRODUCT_STATE",
+      "semantic_scope": "Service identity/version, mandatory dependencies, readiness, lifecycle transition preconditions and deadline, resource budgets with explicit units and limited engineering visibility.",
+      "product_boundary": "Fixed array lengths, registry object layout, name buffer, internal counters and C enums are not portable interface requirements without separate approval.",
+      "required_review": "Define version negotiation, dependency and transition state semantics, budget units/ranges, authorization boundary and independent acceptance vectors.",
+      "trace": [
+        "ZARC-SVC-001",
+        "ZARC-SVC-011",
+        "ZARC-SVC-028",
+        "ZARC-SYS-006"
+      ],
+      "test": {
+        "path": "src/runtime/core/tests/test_service_descriptor.c",
+        "git_blob": "672e173f3c942bd80dc6575149f03c849687177e"
+      },
+      "install_list": "native_headers",
+      "consumer_review": "HEADER_AND_TEST_SOURCE_REVIEW_ONLY",
+      "abi_admission": false,
+      "normative_admission": false,
+      "test_execution": "NOT_RUN_IN_THIS_REVIEW"
+    }
+  ],
+  "limitations": [
+    "Only these four headers reviewed at declaration level; core.h is recorded as shared dependency, not fully classified.",
+    "Installed SDK exposure does not establish language-neutral interface semantics or portable binary layout.",
+    "No copied implementation, external rights clearance, normative admission, producer/consumer cutover, or independent conformance claim.",
+    "The original 158-entry inventory and its pinned revisions remain unchanged."
+  ]
+}
