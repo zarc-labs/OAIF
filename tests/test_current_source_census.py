@@ -4,14 +4,32 @@ import re
 import unittest
 from pathlib import Path
 
+from governance.validate_inventory import validate_inventory, valid_digest, valid_path
+
 ROOT = Path(__file__).resolve().parents[1]
 HEX40 = re.compile(r"[0-9a-f]{40}")
+
+
+def same_counts(actual, expected):
+    if isinstance(expected, dict):
+        return (isinstance(actual, dict) and actual.keys() == expected.keys()
+                and all(same_counts(actual[k], value) for k, value in expected.items()))
+    return type(actual) is int and actual == expected
 
 
 def validate_census(data, inventory):
     errors = []
     if not isinstance(data, dict):
         return ["census must be an object"]
+    if validate_inventory(inventory):
+        return ["invalid historical inventory"]
+    expected_baseline = {"path": "governance/interface-inventory.json",
+                         "source_revisions": inventory["source_revisions"],
+                         "entry_count": len(inventory["entries"])}
+    baseline_metadata = data.get("baseline_inventory")
+    if (baseline_metadata != expected_baseline or not isinstance(baseline_metadata, dict)
+            or type(baseline_metadata.get("entry_count")) is not int):
+        errors.append("baseline metadata does not match historical inventory")
     if data.get("format") != "oaif.current-source-census.review-input/1":
         errors.append("unexpected census format")
     if data.get("status") != "NON_NORMATIVE_REVIEW_INPUT":
@@ -21,7 +39,7 @@ def validate_census(data, inventory):
         errors.append("census must identify exactly both source repositories")
         sources = {}
     for repository, source in sources.items():
-        if not isinstance(source, dict) or not HEX40.fullmatch(str(source.get("commit", ""))) or not HEX40.fullmatch(str(source.get("tree", ""))):
+        if not isinstance(source, dict) or not valid_digest(source.get("commit"), HEX40) or not valid_digest(source.get("tree"), HEX40):
             errors.append(f"{repository}: source commit and tree must be full Git IDs")
         elif source.get("recursive_tree_complete") is not True:
             errors.append(f"{repository}: source tree must be explicitly complete")
@@ -38,7 +56,11 @@ def validate_census(data, inventory):
         if not isinstance(row, dict):
             errors.append(f"{prefix}: entry must be an object")
             continue
-        key = (row.get("repository"), row.get("path"))
+        repository, path = row.get("repository"), row.get("path")
+        if not isinstance(repository, str) or not valid_path(path):
+            errors.append(f"{prefix}: invalid repository or path identity")
+            continue
+        key = (repository, path)
         if key in seen:
             errors.append(f"{prefix}: duplicate repository path")
         seen.add(key)
@@ -65,26 +87,26 @@ def validate_census(data, inventory):
             expected = "UNCHANGED" if current_blob == prior.get("git_blob") else "CHANGED"
         if status != expected:
             errors.append(f"{prefix}: status contradicts recorded blob identities")
-        if status not in {"UNCHANGED", "CHANGED", "ABSENT"}:
+        if status not in ("UNCHANGED", "CHANGED", "ABSENT"):
             errors.append(f"{prefix}: unknown status")
         if row.get("rights_clearance") != "NOT_RECORDED":
             errors.append(f"{prefix}: rights status must not be inferred")
         if row.get("normative_admission") is not False:
             errors.append(f"{prefix}: census must not admit normative material")
-        if row.get("repository") in actual_by_repo and status in {"UNCHANGED", "CHANGED", "ABSENT"}:
+        if row.get("repository") in actual_by_repo and status in ("UNCHANGED", "CHANGED", "ABSENT"):
             actual_by_repo[row["repository"]]["total"] += 1
             actual_by_repo[row["repository"]][status.lower()] += 1
     if seen != set(baseline):
         errors.append("census path set does not exactly match the historical inventory")
     summary = data.get("summary")
-    if not isinstance(summary, dict) or summary.get("total") != len(rows):
+    if not isinstance(summary, dict) or not same_counts(summary.get("total"), len(rows)):
         errors.append("summary total does not match entries")
-    elif summary.get("by_repository") != actual_by_repo or summary.get("overall") != {
+    elif not same_counts(summary.get("by_repository"), actual_by_repo) or not same_counts(summary.get("overall"), {
         "total": len(rows),
         "unchanged": sum(v["unchanged"] for v in actual_by_repo.values()),
         "changed": sum(v["changed"] for v in actual_by_repo.values()),
         "absent": sum(v["absent"] for v in actual_by_repo.values()),
-    }:
+    }):
         errors.append("summary counts do not match entries")
     return errors
 
@@ -111,6 +133,30 @@ class CurrentSourceCensusTests(unittest.TestCase):
         errors = validate_census(data, self.inventory)
         self.assertTrue(any("rights status" in error for error in errors))
         self.assertTrue(any("must not admit" in error for error in errors))
+
+    def test_malformed_census_fields_are_reported(self):
+        for key, value in (("repository", []), ("path", {}), ("status", [])):
+            with self.subTest(key=key):
+                data = json.loads(json.dumps(self.census))
+                data["entries"][0][key] = value
+                self.assertTrue(validate_census(data, self.inventory))
+        for inventory in (None, {}, {"entries": [None]}):
+            with self.subTest(inventory=inventory):
+                self.assertIn("invalid historical inventory", validate_census(self.census, inventory))
+
+    def test_baseline_metadata_and_exact_integer_counts(self):
+        for mutation in (
+            lambda d: d["baseline_inventory"].update(entry_count=158.0),
+            lambda d: d["baseline_inventory"].update(path="other.json"),
+            lambda d: d["summary"].update(total=158.0),
+            lambda d: d["summary"]["overall"].update(unchanged=155.0),
+            lambda d: d["summary"]["overall"].update(absent=False),
+            lambda d: d["summary"]["by_repository"]["zarc-labs/ZARC"].update(absent=False),
+            lambda d: d["sources"]["zarc-labs/ZARC"].update(commit=int("1" * 40)),
+        ):
+            data = json.loads(json.dumps(self.census))
+            mutation(data)
+            self.assertTrue(validate_census(data, self.inventory))
 
     def test_census_must_cover_exactly_the_historical_path_set(self):
         data = json.loads(json.dumps(self.census))
