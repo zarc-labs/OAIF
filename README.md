@@ -20,6 +20,10 @@ No specification, API rename, license selection, trademark clearance, certificat
 
 The [synthetic exchange review candidate 0.1.0-candidate.1](candidates/0.1.0-candidate.1/README.md) provides one byte-pinned, MIT-licensed experimental profile for comparison with existing consumers. It is not a normative release or a recognized international standard.
 
+## Source review evidence
+
+The historical [transition inventory](governance/interface-inventory.json) is preserved at its original source revisions. The [current source census](governance/current-source-census.json) records exact Git blob identity changes for those same paths at the reviewed current `main` commits. It is a non-normative review input: changed paths still require semantic and caller review, and all rights-clearance and normative-admission decisions remain open.
+
 ## Standalone verification
 
 Python 3.12: install the version-pinned verification dependencies with `python -m pip install --no-deps -r tests/requirements.txt`, then run `python -m unittest discover -s tests -p 'test_*.py' -v`. For disconnected verification, provision those dependency wheels beforehand and install from the local wheelhouse with `--no-index --find-links`. Neither product checkout is required; the package bytes are local. Dependency versions are pinned; wheel hashes and formal release signatures are not yet established.
