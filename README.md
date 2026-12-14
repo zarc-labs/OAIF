@@ -42,4 +42,4 @@ To reproduce the inventory and census provenance check, use local Git clones con
 python -m governance.validate_census --zarc ../ZARC --studio ../ZARC-Studio
 ```
 
-The command checks the recorded tree IDs, blob counts, historical consumer copies and per-path blob identities. It reads committed Git objects, so the checked-out branches and uncommitted changes do not affect the results.
+The command checks the recorded tree IDs, blob counts, historical consumer copies and per-path blob identities. It verifies the declared SHA-256 of each historical public-contract candidate against its pinned Git blob. It reads committed Git objects, so the checked-out branches and uncommitted changes do not affect the results.
