@@ -1,11 +1,13 @@
 """Structural checks for the non-normative current-source census."""
 import json
 from hashlib import sha256
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from governance.validate_census import validate_census, verify_git_sources
+from governance.build_review_bundle import FILES, PREFIX, git_blob
+from governance.validate_census import git, validate_census, verify_git_sources, verify_candidate_parity
 
 ROOT = Path(__file__).resolve().parents[1]
 class CurrentSourceCensusTests(unittest.TestCase):
@@ -112,6 +114,100 @@ class CurrentSourceCensusTests(unittest.TestCase):
         data = json.loads(json.dumps(self.census))
         data["entries"].pop()
         self.assertTrue(any("path set" in error for error in validate_census(data, self.inventory)))
+
+
+class CandidateParityTests(unittest.TestCase):
+    source_path = "interfaces/schemas/engineering-exchange/delivery.json"
+    consumer_path = "contracts/zarc-interfaces/engineering-exchange/delivery.json"
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        base = Path(temporary.name)
+        self.oaif, self.zarc, self.studio = (base / name for name in
+                                             ("oaif", "zarc", "studio"))
+        for repo in (self.oaif, self.zarc, self.studio):
+            repo.mkdir()
+            git(repo, "init", "-q")
+        for name in FILES:
+            self.write(self.oaif, f"{PREFIX}/{name}",
+                       (ROOT / PREFIX / name).read_bytes())
+        self.raw = (ROOT / PREFIX / "delivery.json").read_bytes()
+        self.oaif_commit = self.commit(self.oaif)
+        self.write(self.zarc, self.source_path, self.raw)
+        self.zarc_commit = self.commit(self.zarc)
+        self.write(self.studio, self.consumer_path, self.raw)
+        self.integrity = {
+            "schema": "zarc.studio-contract-integrity/1.0.0",
+            "source_repository": "zarc-labs/ZARC",
+            "source_commit": self.zarc_commit,
+            "files": {self.source_path: {
+                "vendored_path": self.consumer_path,
+                "bytes": len(self.raw),
+                "git_blob": git_blob(self.raw),
+                "sha256": sha256(self.raw).hexdigest(),
+            }},
+        }
+        self.studio_commit = self.commit_integrity()
+
+    @staticmethod
+    def write(repo, name, raw):
+        path = repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+
+    @staticmethod
+    def commit(repo):
+        git(repo, "add", ".")
+        git(repo, "-c", "user.name=Parity Test", "-c",
+            "user.email=parity@example.invalid", "commit", "-qm", "fixture")
+        return git(repo, "rev-parse", "HEAD").decode().strip()
+
+    def commit_integrity(self):
+        self.write(self.studio, "contracts/integrity.json",
+                   json.dumps(self.integrity).encode())
+        return self.commit(self.studio)
+
+    def verify(self, oaif_commit=None, zarc_commit=None, studio_commit=None):
+        return verify_candidate_parity(
+            self.oaif, self.oaif_commit if oaif_commit is None else oaif_commit,
+            self.zarc, self.zarc_commit if zarc_commit is None else zarc_commit,
+            self.studio, self.studio_commit if studio_commit is None else studio_commit)
+
+    def test_exact_parity_is_not_migration_or_conformance(self):
+        result = self.verify()
+        self.assertEqual(result["status"], "REVIEW_BYTE_PARITY_PASS")
+        self.assertEqual(result["sha256"], sha256(self.raw).hexdigest())
+        self.assertEqual(result["studio_source_pin"], self.zarc_commit)
+        self.assertEqual(result["revisions"]["zarc-labs/OAIF"], self.oaif_commit)
+        self.assertIs(result["normative_admission"], False)
+        for key in ("consumer_migration", "runtime_conformance", "production_qualification"):
+            self.assertEqual(result[key], "NOT RUN")
+
+    def test_worktree_changes_do_not_change_pinned_evidence(self):
+        before = self.verify()
+        self.write(self.studio, self.consumer_path, b"uncommitted change")
+        self.assertEqual(self.verify(), before)
+
+    def test_committed_consumer_drift_is_refused(self):
+        self.write(self.studio, self.consumer_path, self.raw + b" ")
+        with self.assertRaisesRegex(ValueError, "bytes differ"):
+            self.verify(studio_commit=self.commit(self.studio))
+
+    def test_incorrect_studio_pin_is_refused(self):
+        self.integrity["files"][self.source_path]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "integrity pin mismatch"):
+            self.verify(studio_commit=self.commit_integrity())
+
+    def test_studio_historical_source_pin_must_match(self):
+        self.write(self.zarc, self.source_path, self.raw + b" ")
+        self.integrity["source_commit"] = self.commit(self.zarc)
+        with self.assertRaisesRegex(ValueError, "pinned source revision differs"):
+            self.verify(studio_commit=self.commit_integrity())
+
+    def test_symbolic_revisions_are_refused(self):
+        with self.assertRaisesRegex(ValueError, "exact commit ID"):
+            self.verify(zarc_commit="HEAD")
 
 
 if __name__ == "__main__":
