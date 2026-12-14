@@ -17,3 +17,21 @@ A candidate release must be independently consumable without a product checkout,
 ## Unresolved decisions
 
 Name/trademark clearance, final public namespace, licensing and contributor terms, release approval, and individual rights and public/private classifications remain open under ZARC #1217, #1227 and #1231. This proposal assigns no new license and grants no approval on behalf of reviewers.
+
+## Admission readiness and integration policy proposal
+
+The [admission readiness record](admission-readiness.json) binds the current
+experimental contract digest and existing authority to the eight unresolved
+decisions. Do not populate decision evidence with test results alone. An
+authorized decision must identify the accountable party, scope, exact
+artifact identities, applicable rights and review evidence. Changing this
+review-only record requires a separately reviewed admission transition.
+
+For repository administrators: protect both `main` and `pre-main` by requiring
+pull requests and the actual standalone review job (`verify` in
+`Standalone review verification`), with current-base verification, resolved
+review conversations, no force pushes and no branch deletion. Confirm the
+reported check context in the repository settings before enforcing it. Use
+`pre-main` for focused changes and reviewed promotion PRs for `main`. Do not
+claim enforcement until the administrator has applied and independently
+checked the settings. CI tests validate the record, not live permissions.
