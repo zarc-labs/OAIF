@@ -13,7 +13,8 @@ from governance.build_review_bundle import (
     ROOT, candidate_files, git, require, sha256, unique_manifest_fields,
     validate_candidate,
 )
-from governance.validate_census import committed_bytes, validate_census
+from governance.validate_census import committed_bytes, same_counts, validate_census
+from governance.validate_inventory import valid_path
 
 DECISIONS = {
     "contract-rights", "public-namespace", "trademark-clearance",
@@ -36,6 +37,23 @@ ACTIONS = {
 }
 
 
+# The recorded draft classifications are review inputs, not admission decisions.
+SURFACE_DISPOSITIONS = {
+    "PACKAGE_METADATA_CANDIDATE": {
+        "CURRENT_SHARED_PACKAGE_METADATA_REVIEW", "AD_HOC_PROTOCOL_METADATA_REVIEW",
+    },
+    "PUBLIC_CONTRACT_CANDIDATE": {
+        "CURRENT_SHARED_SCHEMA_REVIEW", "LOCAL_ENGINEERING_NOT_SHARED",
+    },
+    "API_ABI_REVIEW_CANDIDATE": {
+        "PRODUCT_SDK_INSTALL_SURFACE_REVIEW", "NOT_FOUND_IN_INSPECTED_INSTALL_LISTS",
+    },
+    "GENERATED_CANDIDATE": {"GENERATED_CANONICAL_SOURCE_REVIEW"},
+    "REVIEW_ANCHOR": {"REVIEW_REFERENCE_ONLY"},
+}
+CALLER_REVIEW_STATES = {"MANIFEST_AND_LOADER_SCOPE_ONLY", "NOT_RUN"}
+
+
 def load_object(raw):
     record = json.loads(raw, object_pairs_hook=unique_manifest_fields)
     require(isinstance(record, dict), "expected JSON record object")
@@ -45,7 +63,9 @@ def load_object(raw):
 def admission_matrix(inventory, census, surface):
     errors = validate_census(census, inventory)
     require(not errors, "inventory/census inconsistency: " + "; ".join(errors))
-    require(surface.get("status") == "REVIEW_INPUT_ONLY"
+    require(isinstance(surface, dict)
+            and surface.get("format") == "oaif.initial-surface-review.draft/1"
+            and surface.get("status") == "REVIEW_INPUT_ONLY"
             and surface.get("source_revisions") == inventory["source_revisions"],
             "surface review status or revision mismatch")
     rows = surface.get("rows")
@@ -56,6 +76,8 @@ def admission_matrix(inventory, census, surface):
     reviewed = {}
     counts = Counter()
     for row in rows:
+        require(isinstance(row.get("repository"), str) and valid_path(row.get("path")),
+                "invalid surface path identity")
         key = (row["repository"], row["path"])
         require(key in prior and key not in reviewed, "unexpected or duplicate surface path")
         original = prior[key]
@@ -64,10 +86,20 @@ def admission_matrix(inventory, census, surface):
                 and row.get("rights_clearance") == "NOT_RECORDED"
                 and row.get("normative_admission") is False,
                 "surface identity or admission mismatch")
-        require(isinstance(row.get("disposition"), str), "surface disposition missing")
-        counts[row["disposition"]] += 1
+        disposition = row.get("disposition")
+        require(isinstance(disposition, str)
+                and disposition in SURFACE_DISPOSITIONS[original["category"]],
+                "surface disposition incompatible with historical category")
+        caller_review = row.get("caller_review")
+        require(isinstance(caller_review, str) and caller_review in CALLER_REVIEW_STATES,
+                "unknown surface caller review state")
+        consumers = row.get("declared_studio_consumers", [])
+        require(isinstance(consumers, list) and all(valid_path(path) for path in consumers)
+                and len(set(consumers)) == len(consumers),
+                "invalid declared consumer paths")
+        counts[disposition] += 1
         reviewed[key] = row
-    require(set(reviewed) == set(prior) and dict(counts) == surface.get("counts"),
+    require(set(reviewed) == set(prior) and same_counts(surface.get("counts"), dict(counts)),
             "surface review inventory or counts mismatch")
     result = []
     for key in sorted(prior):
