@@ -1,0 +1,265 @@
+{
+  "schema": "oaif.local-tree-disposition/1",
+  "baseline_commit": "95b7604f235c10a25fb16bbd111d4be4e2e87de1",
+  "baseline_tracked_file_count": 29,
+  "status": "PROVISIONAL_DISPOSITION_NOT_FULL_AUDIT",
+  "normative_admission": false,
+  "entries": [
+    {
+      "path": ".github/workflows/standalone-review.yml",
+      "disposition": "RETAIN",
+      "purpose": "CI orchestration",
+      "consumers": "GitHub Actions",
+      "relevance": "build/test",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "candidates/0.1.0-candidate.1/delivery.json",
+      "disposition": "RETAIN",
+      "purpose": "byte-pinned synthetic schema",
+      "consumers": "schema validator; bundle tools; comparison consumers",
+      "relevance": "experimental contract",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "candidates/0.1.0-candidate.1/LICENSE",
+      "disposition": "RETAIN",
+      "purpose": "candidate-specific MIT notice",
+      "consumers": "candidate recipients; bundle builder",
+      "relevance": "licensing",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "candidates/0.1.0-candidate.1/manifest.json",
+      "disposition": "RETAIN",
+      "purpose": "candidate source and contract pins",
+      "consumers": "bundle tools; admission tests",
+      "relevance": "provenance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "candidates/0.1.0-candidate.1/README.md",
+      "disposition": "RETAIN",
+      "purpose": "experimental contract scope and limits",
+      "consumers": "candidate recipients; bundle builder",
+      "relevance": "documentation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/admission-readiness.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "unresolved admission decisions",
+      "consumers": "admission tests; decision authorities",
+      "relevance": "governance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/build_review_bundle.py",
+      "disposition": "RETAIN",
+      "purpose": "deterministic Git-sourced review ZIP generator",
+      "consumers": "CI; bundle consumer; bundle tests",
+      "relevance": "build",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/consumer-review-increment.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "pinned consumer review",
+      "consumers": "review inventory tests; transition reviewers",
+      "relevance": "provenance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/current-source-census.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "historical-to-current source path census",
+      "consumers": "census validator and tests",
+      "relevance": "provenance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/initial-surface-review.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "initial source and build surface review",
+      "consumers": "review inventory tests; transition reviewers",
+      "relevance": "provenance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/interface-inventory.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "historical transition inventory",
+      "consumers": "inventory and census validators; tests",
+      "relevance": "provenance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/local-tree-disposition.json",
+      "disposition": "RETAIN",
+      "purpose": "OAIF-local provisional file disposition ledger",
+      "consumers": "tree disposition tests; auditors",
+      "relevance": "governance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/native-surface-review-increment.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "native SDK install surface review",
+      "consumers": "native surface tests; transition reviewers",
+      "relevance": "provenance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/production-qualification.md",
+      "disposition": "RETAIN",
+      "purpose": "baseline qualification evidence and open gates",
+      "consumers": "release reviewers and administrators",
+      "relevance": "governance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/shared-record-review-index.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "shared record review index",
+      "consumers": "review inventory tests; transition reviewers",
+      "relevance": "provenance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/specification-governance.md",
+      "disposition": "RETAIN",
+      "purpose": "draft governance and branch policy",
+      "consumers": "reviewers and repository administrators",
+      "relevance": "governance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/validate_census.py",
+      "disposition": "RETAIN",
+      "purpose": "census and pinned source tree validation",
+      "consumers": "census tests; standalone CLI with source clones",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/validate_inventory.py",
+      "disposition": "RETAIN",
+      "purpose": "historical inventory consistency validation",
+      "consumers": "inventory tests; census validator",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/verify_review_bundle.py",
+      "disposition": "RETAIN",
+      "purpose": "offline review archive verification",
+      "consumers": "CI; offline consumer; bundle tests",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "README.md",
+      "disposition": "RETAIN",
+      "purpose": "project scope and standalone instructions",
+      "consumers": "reviewers and package consumers",
+      "relevance": "documentation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-semantic-profile.md",
+      "disposition": "RETAIN",
+      "purpose": "non-normative semantics and synthetic vectors",
+      "consumers": "reviewers; illustrative tests",
+      "relevance": "draft specification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/requirements.txt",
+      "disposition": "RETAIN",
+      "purpose": "hash-pinned verification dependencies",
+      "consumers": "pip; standalone CI",
+      "relevance": "dependency",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_admission_readiness.py",
+      "disposition": "RETAIN",
+      "purpose": "admission decision consistency tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_current_source_census.py",
+      "disposition": "RETAIN",
+      "purpose": "census consistency and Git evidence tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_draft_semantic_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "illustrative semantic vector tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_inventory_gate.py",
+      "disposition": "RETAIN",
+      "purpose": "inventory consistency tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_local_tree_disposition.py",
+      "disposition": "RETAIN",
+      "purpose": "exact tracked-path coverage check",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_native_surface_review.py",
+      "disposition": "RETAIN",
+      "purpose": "native review consistency tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_review_bundle_consumer.py",
+      "disposition": "RETAIN",
+      "purpose": "offline archive inspection tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_review_bundle.py",
+      "disposition": "RETAIN",
+      "purpose": "candidate build and reproducibility tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_review_inventory.py",
+      "disposition": "RETAIN",
+      "purpose": "historical review consistency tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_synthetic_exchange_candidate.py",
+      "disposition": "RETAIN",
+      "purpose": "synthetic schema conformance examples",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    }
+  ]
+}
