@@ -1,6 +1,7 @@
 """Exercise offline consumer verification and archive rejection boundaries."""
 
 import io
+import json
 import unittest
 import zipfile
 
@@ -66,6 +67,17 @@ class ReviewBundleConsumerTests(unittest.TestCase):
             self.verify(changed)
         with self.assertRaisesRegex(ValueError, "manifest must be an object"):
             builder.validate_candidate(dict(files, **{"manifest.json": b"[]"}))
+
+    def test_contract_inventory_requires_one_object(self):
+        with zipfile.ZipFile(io.BytesIO(self.raw)) as source:
+            files = {name: source.read(name) for name in builder.FILES}
+        manifest = json.loads(files["manifest.json"])
+        for contracts in (None, {}, "x", [], [None], [manifest["contracts"][0]] * 2):
+            with self.subTest(contracts=contracts):
+                invalid = json.dumps(dict(manifest, contracts=contracts)).encode()
+                with self.assertRaises(ValueError):
+                    builder.validate_candidate(dict(files, **{"manifest.json": invalid}))
+        builder.validate_candidate(files)
 
     def test_missing_and_unexpected_members_refused(self):
         for mutate in (lambda entries: entries[:-1],
