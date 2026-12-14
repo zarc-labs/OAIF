@@ -26,7 +26,15 @@ The historical [transition inventory](governance/interface-inventory.json) is pr
 
 ## Standalone verification
 
-Python 3.12: install the version-pinned verification dependencies with `python -m pip install --no-deps -r tests/requirements.txt`, then run `python -m unittest discover -s tests -p 'test_*.py' -v`. For disconnected verification, provision those dependency wheels beforehand and install from the local wheelhouse with `--no-index --find-links`. Neither product checkout is required; the package bytes are local. Dependency versions are pinned; wheel hashes and formal release signatures are not yet established.
+Use CPython 3.12 on a platform for which the lock includes compatible wheels. The standalone workflow runs on Ubuntu 24.04.
+
+```sh
+python -m pip install --require-hashes --only-binary=:all: --no-deps -r tests/requirements.txt
+python -m pip check
+python -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+For disconnected verification, first run `python -m pip download --require-hashes --only-binary=:all: --no-deps -r tests/requirements.txt --dest wheelhouse` on a compatible connected machine. Copy the wheelhouse and run the same installation command with `--no-index --find-links wheelhouse`. The wheel hashes apply to verification dependencies. Formal release signatures are still pending.
 
 To reproduce the inventory and census provenance check, use local Git clones containing the recorded commits and their trees:
 
