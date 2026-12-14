@@ -57,6 +57,16 @@ python -m governance.validate_census --candidate-parity \
 
 This checks exact synthetic schema bytes and the existing Studio integrity pin. A pass establishes review byte parity only; no consumer authority changes and no production or runtime conformance claim follows.
 
+## Release admission preflight
+
+Generate a deterministic report from an exact OAIF commit:
+
+```sh
+python -m governance.release_readiness --commit "$(git rev-parse HEAD)"
+```
+
+The report reconciles the historical inventory, source census, surface review, project policy and candidate admission record. It lists each path's recorded review disposition, source identity and required follow-up. It does not discover new downstream interfaces or grant rights. Add `--require-production` to return exit 2 while production is blocked (exit 1 for invalid inputs). The standalone workflow retains the current review-only report and checks that the production preflight does not authorize publication.
+
 ## Reproducible review bundle
 
 From an OAIF Git checkout, build the existing experimental candidate without either product checkout or network access:

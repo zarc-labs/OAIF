@@ -1,8 +1,13 @@
 """Keep review-only OAIF admission records consistent with the candidate."""
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 import unittest
+
+from governance.build_review_bundle import git, sha256
+from governance.release_readiness import RECORDS, admission_matrix, build_report
 
 ROOT = Path(__file__).resolve().parents[1]
 DECISIONS = {
@@ -54,6 +59,46 @@ class AdmissionReadinessTests(unittest.TestCase):
         self.assertIs(execution["normative_admission"], False)
         self.assertEqual(execution["current_contract_authority"], "zarc-labs/ZARC")
         self.assertIn("individual rights and normative contract admission", record["outstanding"])
+
+
+    def test_exact_revision_preflight_covers_all_review_inputs(self):
+        revision = git(ROOT, "rev-parse", "HEAD").decode().strip()
+        report = build_report(ROOT, revision)
+        self.assertEqual(report, build_report(ROOT, revision))
+        self.assertEqual(report["source_commit"], revision)
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertFalse(report["production_publication_authorized"])
+        self.assertEqual(report["summary"]["normative_admitted"], 0)
+        self.assertEqual(report["summary"]["rights_cleared"], 0)
+        inventory = json.loads(git(ROOT, "show", f"{revision}:{RECORDS[0]}"))
+        self.assertEqual(report["summary"]["by_category"], inventory["counts"])
+        self.assertEqual(len(report["admission_matrix"]), len(inventory["entries"]))
+        for row in report["admission_matrix"]:
+            self.assertFalse(row["normative_admission"])
+            self.assertTrue(row["required_actions"])
+        for path in RECORDS:
+            self.assertEqual(report["record_sha256"][path],
+                             sha256(git(ROOT, "show", f"{revision}:{path}")))
+
+    def test_release_preflight_refuses_inconsistent_surface_records(self):
+        inventory, census, surface = (
+            json.loads((ROOT / path).read_bytes()) for path in RECORDS[:3]
+        )
+        surface["rows"][0]["normative_admission"] = True
+        with self.assertRaisesRegex(ValueError, "surface identity or admission mismatch"):
+            admission_matrix(inventory, census, surface)
+
+    def test_release_preflight_reports_blocked_exit_status(self):
+        revision = git(ROOT, "rev-parse", "HEAD").decode().strip()
+        run = subprocess.run(
+            [sys.executable, "-m", "governance.release_readiness",
+             "--commit", revision, "--require-production"],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(run.returncode, 2, run.stderr)
+        self.assertEqual(json.loads(run.stdout)["status"], "BLOCKED")
+        with self.assertRaisesRegex(ValueError, "exact commit ID"):
+            build_report(ROOT, "HEAD")
 
 
 if __name__ == "__main__":
