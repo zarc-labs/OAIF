@@ -12,15 +12,29 @@ ALLOWED = {
 }
 
 
+def valid_digest(value, pattern):
+    return isinstance(value, str) and pattern.fullmatch(value) is not None
+
+
+def valid_path(value):
+    return (isinstance(value, str) and bool(value)
+            and "\\" not in value and "\x00" not in value
+            and all(part not in ("", ".", "..") for part in value.split("/")))
+
+
 def validate_inventory(data):
+    if not isinstance(data, dict):
+        return ["inventory must be an object"]
     errors = []
     if data.get("format") != "oaif.transition-inventory.draft/1":
         errors.append("unexpected inventory format")
     if data.get("status") != "NON_NORMATIVE_REVIEW_INPUT":
         errors.append("inventory must remain non-normative")
     revisions = data.get("source_revisions", {})
-    if not revisions or any(not HEX40.fullmatch(value or "") for value in revisions.values()):
-        errors.append("source revisions must be full Git commit IDs")
+    if (not isinstance(revisions, dict) or set(revisions) != {"ZARC", "ZARC-Studio"}
+            or any(not valid_digest(value, HEX40) for value in revisions.values())):
+        errors.append("source revisions must identify both authorized repositories with full Git commit IDs")
+        revisions = {}
     entries = data.get("entries")
     if not isinstance(entries, list) or not entries:
         return errors + ["entries must be a non-empty list"]
@@ -28,24 +42,28 @@ def validate_inventory(data):
     seen = set()
     for i, row in enumerate(entries):
         prefix = f"entry {i}"
+        if not isinstance(row, dict):
+            errors.append(f"{prefix}: entry must be an object")
+            continue
         category = row.get("category")
-        actual[category] += 1
-        if category not in ALLOWED:
+        if not isinstance(category, str) or category not in ALLOWED:
             errors.append(f"{prefix}: unknown category")
+        else:
+            actual[category] += 1
         repository = row.get("repository")
-        owner = repository.rsplit("/", 1)[-1] if isinstance(repository, str) else None
+        owner = {"zarc-labs/ZARC": "ZARC", "zarc-labs/ZARC-Studio": "ZARC-Studio"}.get(repository) if isinstance(repository, str) else None
         expected_revision = revisions.get(owner)
         if expected_revision is None or row.get("revision") != expected_revision:
             errors.append(f"{prefix}: revision does not match declared source repository")
         path = row.get("path")
-        if not isinstance(path, str) or not path or path.startswith("/") or ".." in path.split("/"):
+        if not valid_path(path) or owner is None:
             errors.append(f"{prefix}: invalid repository-relative path")
         else:
             key = (repository, path)
             if key in seen:
                 errors.append(f"{prefix}: duplicate repository path")
             seen.add(key)
-        if not HEX40.fullmatch(row.get("git_blob") or ""):
+        if not valid_digest(row.get("git_blob"), HEX40):
             errors.append(f"{prefix}: invalid Git blob identity")
         if row.get("disposition") != "REVIEW_REQUIRED":
             errors.append(f"{prefix}: review disposition was changed without an approved decision")
@@ -59,10 +77,15 @@ def validate_inventory(data):
                 errors.append(f"{prefix}: public-contract candidate requires a SHA-256 pin")
         copy = row.get("studio_copy")
         if copy is not None:
-            if not isinstance(copy, dict) or not HEX40.fullmatch(copy.get("git_blob") or ""):
+            if (not isinstance(copy, dict) or not valid_digest(copy.get("git_blob"), HEX40)
+                    or not valid_path(copy.get("path")) or owner != "ZARC"):
                 errors.append(f"{prefix}: malformed consumer-copy identity")
             elif type(copy.get("identical")) is not bool:
                 errors.append(f"{prefix}: consumer-copy identity comparison must be explicit")
-    if data.get("counts") != dict(actual):
+            elif copy["identical"] != (copy["git_blob"] == row.get("git_blob")):
+                errors.append(f"{prefix}: consumer-copy comparison contradicts blob identities")
+    counts = data.get("counts")
+    if (not isinstance(counts, dict) or any(type(value) is not int for value in counts.values())
+            or counts != dict(actual)):
         errors.append("declared category counts do not match entries")
     return errors
