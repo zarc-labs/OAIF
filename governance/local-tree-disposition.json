@@ -118,6 +118,14 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "governance/project-policy-decision.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Project direction and conditional publication policy",
+      "consumers": "admission tests; maintainers and release reviewers",
+      "relevance": "governance",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "governance/shared-record-review-index.json",
       "disposition": "CONTROLLED EVIDENCE",
       "purpose": "shared record review index",
