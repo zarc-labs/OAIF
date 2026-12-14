@@ -1,0 +1,19 @@
+# Proposed specification governance (review input)
+
+Status: draft, non-normative. This is not a license grant, approval, release or change to a product contract.
+
+## Admission
+
+Classify every candidate as portable public contract, product-specific/private, experimental, generated, third-party/restricted or unresolved. Record exact source revision and blob, actual consumers and build references, owner, maturity, applicable rights and license, semantic dependencies, and requirement traceability. Keep unresolved material out of normative releases. Generated and vendored copies are not independent authoring authorities.
+
+## Changes and compatibility
+
+Distinguish normative requirements from examples and implementation guidance. Specify types, units, validity, lifecycle, errors, timing assumptions and version negotiation independently of encoding. Propose a version increment and compatibility disposition with test vectors for every normative change. Breaking changes require an explicit migration path and approval. Preserve existing published identifiers unless a reviewed compatibility plan authorizes change.
+
+## Releases and conformance
+
+A candidate release must be independently consumable without a product checkout, include a complete manifest with artifact digests and provenance, and have executed positive, negative and boundary conformance tests. Neither a Git merge nor a test pass substitutes for the applicable approval. Consumer acceptance binds the exact OAIF release, product revision, build and test environment. Product or physical acceptance remains separate.
+
+## Unresolved decisions
+
+Name/trademark clearance, final public namespace, licensing and contributor terms, release approval, and individual rights and public/private classifications remain open under ZARC #1217, #1227 and #1231. This proposal assigns no new license and grants no approval on behalf of reviewers.
