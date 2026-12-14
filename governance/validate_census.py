@@ -1,6 +1,7 @@
 """Validate and independently check the OAIF source census against Git snapshots."""
 
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -74,6 +75,8 @@ def validate_census(data, inventory):
             errors.append(f"{prefix}: historical identity differs from baseline inventory")
         if row.get("current_revision") != source.get("commit"):
             errors.append(f"{prefix}: current revision differs from source metadata")
+        if "current_git_blob" not in row:
+            errors.append(f"{prefix}: current Git blob identity must be explicit")
         current_blob = row.get("current_git_blob")
         status = row.get("status")
         if current_blob is None:
@@ -152,8 +155,17 @@ def verify_git_sources(census, inventory, repositories):
 
     for row in inventory["entries"]:
         name, path = row["repository"], row["path"]
-        if name in historical and historical[name].get(path) != row["git_blob"]:
-            errors.append(f"{name}:{path}: historical blob differs from the pinned Git tree")
+        if name in historical:
+            if historical[name].get(path) != row["git_blob"]:
+                errors.append(f"{name}:{path}: historical blob differs from the pinned Git tree")
+            elif row["category"] == "PUBLIC_CONTRACT_CANDIDATE":
+                try:
+                    content = git(repositories[name], "cat-file", "blob", row["git_blob"])
+                except subprocess.CalledProcessError:
+                    errors.append(f"{name}:{path}: unable to read the pinned contract blob")
+                else:
+                    if sha256(content).hexdigest() != row["declared_sha256"]:
+                        errors.append(f"{name}:{path}: SHA-256 differs from the pinned contract bytes")
         copy = row.get("studio_copy")
         studio = historical.get("zarc-labs/ZARC-Studio")
         if copy and studio is not None and studio.get(copy["path"]) != copy["git_blob"]:
