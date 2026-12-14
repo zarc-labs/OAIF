@@ -1,6 +1,7 @@
 """Build the standalone, non-normative synthetic review bundle from Git objects."""
 
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import io
 import json
@@ -25,7 +26,7 @@ def git_blob(raw):
 
 
 def git(repo, *args):
-    return subprocess.check_output(["git", "-C", str(repo), *args])
+    return subprocess.check_output(["git", "--no-replace-objects", "-C", str(repo), *args])
 
 
 def require(condition, message):
@@ -117,20 +118,147 @@ def build_bundle(repo, revision):
     return output.getvalue()
 
 
-def write_bundle(repo, revision, output):
+
+def json_bytes(value):
+    return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
+
+
+def parse_verification_lock(raw):
+    """Report exact declared verification-only wheel pins, not installed packages."""
+    entries = {}
+    pending = ""
+    for line in raw.decode("utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.endswith("\\"):
+            pending += line[:-1].strip() + " "
+            continue
+        parts = (pending + line).split()
+        pending = ""
+        match = re.fullmatch(r"([A-Za-z0-9][A-Za-z0-9._-]*)==([A-Za-z0-9.!+_-]+)", parts[0])
+        require(match is not None and len(parts) > 1, "invalid verification dependency pin")
+        name, version = match.groups()
+        key = re.sub(r"[-_.]+", "-", name).lower()
+        require(key not in entries, "duplicate verification dependency")
+        hashes = []
+        for part in parts[1:]:
+            digest = re.fullmatch(r"--hash=sha256:([a-f0-9]{64})", part)
+            require(digest is not None, "invalid verification dependency hash")
+            hashes.append(digest.group(1))
+        require(len(hashes) == len(set(hashes)), "duplicate verification wheel hash")
+        entries[key] = {"name": name, "version": version,
+                        "allowed_wheel_sha256": sorted(hashes),
+                        "license": "NOASSERTION"}
+    require(not pending and entries, "incomplete verification dependency lock")
+    return [entries[key] for key in sorted(entries)]
+
+
+def review_metadata(repo, revision, raw):
+    """Generate reproducible review-only SBOM and unsigned source provenance."""
+    require(raw == build_bundle(repo, revision), "archive does not match exact revision")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        members = {name: archive.read(name) for name in archive.namelist()}
+    archive_hash = sha256(raw)
+    files = []
+    relationships = [{"spdxElementId": "SPDXRef-DOCUMENT",
+                      "relationshipType": "DESCRIBES",
+                      "relatedSpdxElement": "SPDXRef-ReviewBundle"}]
+    sha1s = []
+    for number, (name, data) in enumerate(sorted(members.items()), 1):
+        digest = hashlib.sha1(data).hexdigest()
+        sha1s.append(digest)
+        file_id = f"SPDXRef-File-{number}"
+        entry = {
+            "SPDXID": file_id, "fileName": f"./{name}",
+            "checksums": [{"algorithm": "SHA1", "checksumValue": digest},
+                          {"algorithm": "SHA256", "checksumValue": sha256(data)}],
+            "licenseConcluded": "NOASSERTION",
+            "licenseInfoInFiles": ["NOASSERTION"],
+            "copyrightText": "NOASSERTION",
+        }
+        if name == "delivery.json":
+            entry["comment"] = "Source candidate manifest declares MIT; individual normative rights review remains open."
+        files.append(entry)
+        relationships.append({"spdxElementId": "SPDXRef-ReviewBundle",
+                              "relationshipType": "CONTAINS",
+                              "relatedSpdxElement": file_id})
+    epoch = int(git(repo, "show", "-s", "--format=%ct", revision).strip())
+    timestamp = datetime.fromtimestamp(epoch, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    sbom = {
+        "spdxVersion": "SPDX-2.3", "dataLicense": "CC0-1.0",
+        "SPDXID": "SPDXRef-DOCUMENT",
+        "name": f"OAIF {VERSION} experimental review inventory",
+        "documentNamespace": f"https://github.com/zarc-labs/OAIF/spdx/review/{revision}/{archive_hash}",
+        "creationInfo": {"creators": ["Tool: OAIF review bundle builder"],
+                         "created": timestamp,
+                         "comment": "Timestamp is derived from source commit for reproducible generation."},
+        "comment": "Review-only inventory; no production qualification or package-wide license conclusion.",
+        "packages": [{
+            "SPDXID": "SPDXRef-ReviewBundle", "name": f"oaif-{VERSION}-review",
+            "versionInfo": VERSION, "packageFileName": ARCHIVE,
+            "downloadLocation": "NOASSERTION", "filesAnalyzed": True,
+            "packageVerificationCode": {"packageVerificationCodeValue":
+                hashlib.sha1("".join(sorted(sha1s)).encode("ascii")).hexdigest()},
+            "checksums": [{"algorithm": "SHA256", "checksumValue": archive_hash}],
+            "licenseConcluded": "NOASSERTION", "licenseDeclared": "NOASSERTION",
+            "licenseInfoFromFiles": ["NOASSERTION"], "copyrightText": "NOASSERTION",
+        }],
+        "files": files, "relationships": relationships,
+    }
+    lock = git(repo, "show", f"{revision}:tests/requirements.txt")
+    dependencies = {
+        "schema": "oaif.review-verification-dependencies/1",
+        "scope": "VERIFICATION_ONLY_DECLARED_LOCK_NOT_RUNTIME_OR_INSTALLED_SBOM",
+        "source_commit": revision, "lock_sha256": sha256(lock),
+        "lock_git_blob": git_blob(lock),
+        "dependencies": parse_verification_lock(lock),
+    }
+    result = {"review-sbom.spdx.json": json_bytes(sbom),
+              "review-verification-dependencies.json": json_bytes(dependencies)}
+    committed_builder = git(repo, "show", f"{revision}:governance/build_review_bundle.py")
+    executed_builder = Path(__file__).read_bytes()
+    provenance = {
+        "schema": "oaif.unsigned-review-provenance/1",
+        "status": "REVIEW_CANDIDATE",
+        "normative_admission": False, "production_qualification": "NOT RUN",
+        "source_authentication": "NOT VERIFIED", "signature": "NONE",
+        "source_repository": "zarc-labs/OAIF", "source_commit": revision,
+        "source_tree": git(repo, "rev-parse", f"{revision}^{{tree}}").strip().decode("ascii"),
+        "source_commit_time": timestamp,
+        "builder": {"committed_sha256": sha256(committed_builder),
+                    "executed_sha256": sha256(executed_builder),
+                    "matches_committed_bytes": executed_builder == committed_builder},
+        "subject": {"name": ARCHIVE, "sha256": archive_hash},
+        "metadata": {name: sha256(data) for name, data in sorted(result.items())},
+    }
+    result["review-provenance.json"] = json_bytes(provenance)
+    return result
+
+
+def write_bundle(repo, revision, output, include_metadata=False):
     raw = build_bundle(repo, revision)
+    metadata = review_metadata(repo, revision, raw) if include_metadata else {}
     output = Path(output)
     output.mkdir(parents=False, exist_ok=False)
     (output / ARCHIVE).write_bytes(raw)
     (output / "SHA256SUMS").write_bytes(f"{sha256(raw)}  {ARCHIVE}\n".encode("ascii"))
+    if metadata:
+        for name, data in sorted(metadata.items()):
+            (output / name).write_bytes(data)
+        (output / "METADATA-SHA256SUMS").write_bytes("".join(
+            f"{sha256(data)}  {name}\n" for name, data in sorted(metadata.items())
+        ).encode("ascii"))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--commit", required=True, help="exact source commit SHA")
     parser.add_argument("--output", required=True, type=Path, help="new output directory")
+    parser.add_argument("--review-metadata", action="store_true",
+                        help="Include review-only SPDX inventory and unsigned provenance")
     args = parser.parse_args()
-    write_bundle(ROOT, args.commit, args.output)
+    write_bundle(ROOT, args.commit, args.output, args.review_metadata)
 
 
 if __name__ == "__main__":
