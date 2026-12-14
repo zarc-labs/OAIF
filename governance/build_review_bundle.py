@@ -38,6 +38,13 @@ def candidate_files(repo, revision):
             "exact Git commit required")
     require(git(repo, "cat-file", "-t", revision).strip() == b"commit",
             "source revision must be a commit")
+    # Enumerate the committed candidate tree before selecting files. An added
+    # or renamed contract must not disappear silently from a review bundle.
+    paths = git(repo, "ls-tree", "-r", "--name-only", "-z", revision,
+                "--", PREFIX).split(b"\0")
+    expected = sorted(f"{PREFIX}/{name}".encode("utf-8") for name in FILES)
+    require(paths[-1] == b"" and sorted(paths[:-1]) == expected,
+            "committed candidate file set mismatch")
     result = {}
     for name in FILES:
         path = f"{PREFIX}/{name}"
