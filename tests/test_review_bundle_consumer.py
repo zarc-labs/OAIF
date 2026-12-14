@@ -54,9 +54,16 @@ class ReviewBundleConsumerTests(unittest.TestCase):
     def test_manifest_fields_must_be_unambiguous(self):
         with zipfile.ZipFile(io.BytesIO(self.raw)) as source:
             files = {name: source.read(name) for name in builder.FILES}
+        original = files["manifest.json"].lstrip()
+        self.assertTrue(original.startswith(b"{"))
+        duplicate = b'{"status":"REVIEW_CANDIDATE",' + original[1:]
         with self.assertRaisesRegex(ValueError, "duplicate candidate manifest field"):
-            builder.unique_manifest_fields([("status", "REVIEW_CANDIDATE"),
-                                            ("status", "REVIEW_CANDIDATE")])
+            builder.validate_candidate(dict(files, **{"manifest.json": duplicate}))
+        changed = self.rewrite(lambda entries: [
+            (info, duplicate) if info.filename == "manifest.json" else (info, raw)
+            for info, raw in entries])
+        with self.assertRaisesRegex(ValueError, "duplicate candidate manifest field"):
+            self.verify(changed)
         with self.assertRaisesRegex(ValueError, "manifest must be an object"):
             builder.validate_candidate(dict(files, **{"manifest.json": b"[]"}))
 
