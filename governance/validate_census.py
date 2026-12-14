@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 
+from governance.build_review_bundle import PREFIX, FILES, validate_candidate, git_blob
 from governance.validate_inventory import HEX40, validate_inventory, valid_digest, valid_path
 
 
@@ -177,12 +178,102 @@ def verify_git_sources(census, inventory, repositories):
     return errors
 
 
+def committed_bytes(repository, revision, path):
+    """Read a regular committed file, never an uncommitted worktree copy."""
+    if not valid_digest(revision, HEX40):
+        raise ValueError("exact commit ID required")
+    if git(repository, "cat-file", "-t", revision).strip() != b"commit":
+        raise ValueError("revision must identify a commit")
+    entry = git(repository, "ls-tree", revision, "--", path).rstrip(b"\n")
+    metadata, separator, name = entry.partition(b"\t")
+    fields = metadata.split()
+    if (not separator or name != path.encode("utf-8") or len(fields) != 3
+            or fields[:2] != [b"100644", b"blob"]):
+        raise ValueError(f"expected regular committed file: {path}")
+    raw = git(repository, "cat-file", "blob", fields[2].decode("ascii"))
+    if git_blob(raw).encode("ascii") != fields[2]:
+        raise ValueError(f"blob identity mismatch: {path}")
+    return raw
+
+
+def verify_candidate_parity(oaif, oaif_commit, zarc, zarc_commit,
+                            studio, studio_commit):
+    """Compare exact review candidate bytes and existing consumer pin.
+
+    This is pre-cutover evidence only, not runtime conformance, migration,
+    rights clearance, or production qualification.
+    """
+    files = {name: committed_bytes(oaif, oaif_commit, f"{PREFIX}/{name}")
+             for name in FILES}
+    validate_candidate(files)
+    contract = json.loads(files["manifest.json"])["contracts"][0]
+    source_path = "interfaces/schemas/engineering-exchange/delivery.json"
+    consumer_path = "contracts/zarc-interfaces/engineering-exchange/delivery.json"
+    expected = files["delivery.json"]
+    source_raw = committed_bytes(zarc, zarc_commit, source_path)
+    studio_raw = committed_bytes(studio, studio_commit, consumer_path)
+    if source_raw != expected or studio_raw != expected:
+        raise ValueError("candidate contract bytes differ across repositories")
+    integrity = json.loads(committed_bytes(studio, studio_commit,
+                                          "contracts/integrity.json"))
+    if (not isinstance(integrity, dict)
+            or integrity.get("schema") != "zarc.studio-contract-integrity/1.0.0"
+            or integrity.get("source_repository") != "zarc-labs/ZARC"
+            or not isinstance(integrity.get("files"), dict)):
+        raise ValueError("unsupported Studio integrity manifest")
+    pin = integrity["files"].get(source_path)
+    if (not isinstance(pin, dict) or pin.get("vendored_path") != consumer_path
+            or type(pin.get("bytes")) is not int or pin["bytes"] != len(expected)
+            or pin.get("git_blob") != git_blob(expected)
+            or pin.get("sha256") != sha256(expected).hexdigest()):
+        raise ValueError("Studio contract integrity pin mismatch")
+    pinned_commit = integrity.get("source_commit")
+    if committed_bytes(zarc, pinned_commit, source_path) != expected:
+        raise ValueError("Studio pinned source revision differs from candidate")
+    return {
+        "schema": "oaif.candidate-parity/1",
+        "status": "REVIEW_BYTE_PARITY_PASS",
+        "contract_id": contract["id"],
+        "sha256": sha256(expected).hexdigest(),
+        "git_blob": git_blob(expected),
+        "bytes": len(expected),
+        "revisions": {"zarc-labs/OAIF": oaif_commit,
+                      "zarc-labs/ZARC": zarc_commit,
+                      "zarc-labs/ZARC-Studio": studio_commit},
+        "studio_source_pin": pinned_commit,
+        "current_authority": "zarc-labs/ZARC",
+        "normative_admission": False,
+        "consumer_migration": "NOT RUN",
+        "runtime_conformance": "NOT RUN",
+        "production_qualification": "NOT RUN",
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--zarc", required=True, type=Path, help="Local ZARC Git checkout")
     parser.add_argument("--studio", required=True, type=Path, help="Local ZARC-Studio Git checkout")
+    parser.add_argument("--candidate-parity", action="store_true",
+                        help="Check review candidate parity at three exact commits")
+    parser.add_argument("--oaif-commit", help="Exact OAIF commit")
+    parser.add_argument("--zarc-commit", help="Exact ZARC commit")
+    parser.add_argument("--studio-commit", help="Exact Studio commit")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
+    revisions = (args.oaif_commit, args.zarc_commit, args.studio_commit)
+    if args.candidate_parity:
+        if not all(valid_digest(revision, HEX40) for revision in revisions):
+            parser.error("candidate parity requires three exact commit IDs")
+        try:
+            report = verify_candidate_parity(root.parent, revisions[0],
+                                             args.zarc, revisions[1],
+                                             args.studio, revisions[2])
+        except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
+            parser.exit(1, f"Candidate parity refused: {error}\n")
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return
+    if any(revision is not None for revision in revisions):
+        parser.error("commit arguments require --candidate-parity")
     census = json.loads((root / "current-source-census.json").read_text(encoding="utf-8"))
     inventory = json.loads((root / "interface-inventory.json").read_text(encoding="utf-8"))
     try:
