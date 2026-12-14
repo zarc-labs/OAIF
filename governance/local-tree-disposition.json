@@ -174,6 +174,14 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "governance/verify_environment.py",
+      "disposition": "RETAIN",
+      "purpose": "Record actual isolated verification dependency and wheel identities",
+      "consumers": "standalone CI and release reviewers",
+      "relevance": "verification and evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "governance/verify_review_bundle.py",
       "disposition": "RETAIN",
       "purpose": "offline review archive verification",
@@ -283,6 +291,14 @@
       "purpose": "synthetic schema conformance examples",
       "consumers": "unittest; CI",
       "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_verify_environment.py",
+      "disposition": "RETAIN",
+      "purpose": "Regression checks for isolated verification environment inventory",
+      "consumers": "standalone CI",
+      "relevance": "verification tests",
       "steward": "OAIF maintainers"
     }
   ]
