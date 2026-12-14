@@ -43,3 +43,16 @@ python -m governance.validate_census --zarc ../ZARC --studio ../ZARC-Studio
 ```
 
 The command checks the recorded tree IDs, blob counts, historical consumer copies and per-path blob identities. It verifies the declared SHA-256 of each historical public-contract candidate against its pinned Git blob. It reads committed Git objects, so the checked-out branches and uncommitted changes do not affect the results.
+
+## Reproducible review bundle
+
+From an OAIF Git checkout, build the existing experimental candidate without either product checkout or network access:
+
+```sh
+python -m governance.build_review_bundle --commit "$(git rev-parse HEAD)" --output review-bundle
+(cd review-bundle && sha256sum -c SHA256SUMS)
+```
+
+The new output directory contains a ZIP with the original candidate README, license, manifest and schema bytes, a revision-bound per-file digest index, and a separate SHA-256 checksum file. The builder reads committed Git objects, verifies the existing schema pin and candidate status, and fixes the archive entry order, timestamps and permissions. It does not modify the source candidate or grant new rights. The checksum detects byte changes, not signer identity. Build the same commit twice for a reproducibility comparison; different commits intentionally produce different provenance.
+
+The archive is a review artifact only, not a normative specification or an approved production release. The standalone workflow retains it after the review tests and byte-comparison checks succeed. Production qualification and release authorization remain separate.

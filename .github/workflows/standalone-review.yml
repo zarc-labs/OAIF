@@ -19,7 +19,22 @@ jobs:
       - name: Install version-pinned independent schema verification dependencies
         run: |
           python -m venv "$RUNNER_TEMP/oaif-verify"
-          "$RUNNER_TEMP/oaif-verify/bin/python" -m pip install --require-hashes --only-binary=:all: --no-deps -r tests/requirements.txt
+          "$RUNNER_TEMP/oaif-verify/bin/python" -m pip download --require-hashes --only-binary=:all: --no-deps -r tests/requirements.txt --dest "$RUNNER_TEMP/oaif-wheelhouse"
+          "$RUNNER_TEMP/oaif-verify/bin/python" -m pip install --no-index --find-links "$RUNNER_TEMP/oaif-wheelhouse" --require-hashes --only-binary=:all: --no-deps -r tests/requirements.txt
           "$RUNNER_TEMP/oaif-verify/bin/python" -m pip check
       - name: Run standalone non-normative review checks
         run: '"$RUNNER_TEMP/oaif-verify/bin/python" -m unittest discover -s tests -p "test_*.py" -v'
+      - name: Build and compare two independent review bundles
+        run: |
+          set -eu
+          revision=$(git rev-parse HEAD)
+          python -m governance.build_review_bundle --commit "$revision" --output "$RUNNER_TEMP/oaif-review-first"
+          python -m governance.build_review_bundle --commit "$revision" --output "$RUNNER_TEMP/oaif-review-second"
+          cmp "$RUNNER_TEMP/oaif-review-first/oaif-0.1.0-candidate.1-review.zip" "$RUNNER_TEMP/oaif-review-second/oaif-0.1.0-candidate.1-review.zip"
+          cmp "$RUNNER_TEMP/oaif-review-first/SHA256SUMS" "$RUNNER_TEMP/oaif-review-second/SHA256SUMS"
+          (cd "$RUNNER_TEMP/oaif-review-first" && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: oaif-non-normative-review-bundle
+          path: ${{ runner.temp }}/oaif-review-first/
+          if-no-files-found: error
