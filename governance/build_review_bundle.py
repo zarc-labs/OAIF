@@ -69,10 +69,9 @@ def validate_candidate(files):
     require(files["LICENSE"].startswith(b"MIT License"), "candidate license missing")
 
 
-def build_bundle(repo, revision):
-    files = candidate_files(repo, revision)
-    validate_candidate(files)
-    index = {
+def bundle_index(files, revision):
+    """Single definition of the review bundle's revision-bound index."""
+    return {
         "schema": "oaif.review-bundle/1",
         "source_repository": "zarc-labs/OAIF",
         "source_commit": revision,
@@ -84,6 +83,12 @@ def build_bundle(repo, revision):
                          "git_blob": git_blob(raw)}
                   for name, raw in sorted(files.items())},
     }
+
+
+def build_bundle(repo, revision):
+    files = candidate_files(repo, revision)
+    validate_candidate(files)
+    index = bundle_index(files, revision)
     files["bundle-index.json"] = (json.dumps(index, indent=2, sort_keys=True) + "\n").encode()
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w") as archive:
