@@ -55,9 +55,18 @@ def candidate_files(repo, revision):
     return result
 
 
+def unique_manifest_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, "duplicate candidate manifest field")
+        result[key] = value
+    return result
+
+
 def validate_candidate(files):
     require(set(files) == set(FILES), "candidate file set mismatch")
-    manifest = json.loads(files["manifest.json"])
+    manifest = json.loads(files["manifest.json"], object_pairs_hook=unique_manifest_fields)
+    require(isinstance(manifest, dict), "candidate manifest must be an object")
     require(manifest["schema"] == "oaif.review-candidate/1"
             and manifest["version"] == VERSION
             and manifest["status"] == "REVIEW_CANDIDATE"
