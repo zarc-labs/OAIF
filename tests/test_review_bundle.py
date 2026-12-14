@@ -54,6 +54,32 @@ class ReviewBundleTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     bundle.build_bundle(bundle.ROOT, self.revision)
 
+    def test_refuse_unlisted_files_in_committed_candidate_tree(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            bundle.git(repo, "init", "-q")
+            candidate = repo / bundle.PREFIX
+            candidate.mkdir(parents=True)
+            for name, raw in self.files.items():
+                (candidate / name).write_bytes(raw)
+
+            def commit():
+                bundle.git(repo, "add", ".")
+                bundle.git(repo, "-c", "user.name=Review Test", "-c",
+                           "user.email=review@example.invalid", "commit", "-qm", "fixture")
+                return bundle.git(repo, "rev-parse", "HEAD").decode().strip()
+
+            baseline = commit()
+            self.assertEqual(bundle.candidate_files(repo, baseline), self.files)
+            extra = candidate / "extra"
+            extra.mkdir()
+            (extra / "unlisted.json").write_text("{}\n", encoding="utf-8")
+            changed = commit()
+            with self.assertRaisesRegex(ValueError, "committed candidate file set mismatch"):
+                bundle.build_bundle(repo, changed)
+            # A different worktree must not change the historical committed inventory.
+            self.assertEqual(bundle.candidate_files(repo, baseline), self.files)
+
     def test_refuse_symbolic_revision_and_existing_output(self):
         with self.assertRaises(ValueError):
             bundle.build_bundle(bundle.ROOT, "HEAD")
