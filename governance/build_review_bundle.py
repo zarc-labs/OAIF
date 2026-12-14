@@ -74,9 +74,11 @@ def validate_candidate(files):
             and manifest["normative_admission"] is False
             and manifest["authority"] == "zarc-labs/ZARC",
             "only the existing non-normative candidate is supported")
-    contracts = manifest["contracts"]
-    require(len(contracts) == 1, "unexpected contract inventory")
+    contracts = manifest.get("contracts")
+    require(isinstance(contracts, list) and len(contracts) == 1,
+            "unexpected contract inventory")
     entry = contracts[0]
+    require(isinstance(entry, dict), "contract inventory entry must be an object")
     raw = files["delivery.json"]
     require(entry["id"] == "synthetic.one-to-many-delivery/1"
             and entry["path"] == "delivery.json" and entry["license"] == "MIT"
