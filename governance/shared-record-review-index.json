@@ -1,0 +1,649 @@
+{
+  "format": "oaif.shared-record-review-index.draft/1",
+  "status": "REVIEW_INPUT_ONLY",
+  "decision_reference": "OAIF-01",
+  "source_revisions": {
+    "ZARC": "9c3bc5a695b3ad6db41dedd53d107b15d5568acb",
+    "ZARC-Studio": "d20e576becab0603bf3a61eb2baa7537360428b8"
+  },
+  "source_manifest": {
+    "path": "interfaces/schemas/coverage-manifest.json",
+    "git_blob": "13d5f75a6fd7daec3443023cd246da0f9c859083"
+  },
+  "counts": {
+    "identified": 23,
+    "ad_hoc_pending": 22,
+    "upstream_authoritative_schema_consumed": 1,
+    "normative_admitted": 0,
+    "absent_anchor_references": 4
+  },
+  "records": [
+    {
+      "record_type": "synthetic.one-to-many-delivery",
+      "upstream_status": "authoritative-schema-consumed",
+      "producer_anchors": [
+        {
+          "path": "interfaces/schemas/engineering-exchange/delivery.json",
+          "git_blob": "d7fc54c0f0013a63def86912b30d84865991aadb",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "contracts/contract-package.mjs",
+          "git_blob": "fbd443c3324812d33730275aa0f9d96631031a2e",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "tests/zarc-contract-package.test.mjs",
+          "git_blob": "5f21da3aad87eaff51ec3fd3102a53fe0939eff5",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "tests/zarc-contract-consumption.test.mjs",
+          "git_blob": null,
+          "state": "ABSENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": {
+        "path": "interfaces/schemas/engineering-exchange/delivery.json",
+        "git_blob": "d7fc54c0f0013a63def86912b30d84865991aadb",
+        "state": "PRESENT_AT_PINNED_TREE"
+      },
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.diagnostic-collection-evidence/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/diagnostic_collection.py",
+          "git_blob": "0dccd9eef0449a2dfc3f2b512ef9ab84a0b1dd04",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "studio/runtime-observation.mjs",
+          "git_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.diagnostic-identity/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/diagnostic_identity.py",
+          "git_blob": "2ac6f683dabaa1850097e5cf2162167490ce0b2f",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "studio/runtime-observation.mjs",
+          "git_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.distributed-build-progress/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/distributed_topology_build.py",
+          "git_blob": "9f7b72e0dfa2b83af2554d650857382332d5fe40",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "core/contracts.mjs",
+          "git_blob": "a27118678c6659afea73dc9d146e81217a5e6094",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.distributed-topology-build/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/distributed_topology_build.py",
+          "git_blob": "9f7b72e0dfa2b83af2554d650857382332d5fe40",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "desktop/development.mjs",
+          "git_blob": "108abd563493cd9ffbdcecc21de03589193eaef3",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.host-domain-observations/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/host_domain_observations.py",
+          "git_blob": "821b5b59ac0f75d0a09e992c7bdf5251d0d8cdd2",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "studio/runtime-observation.mjs",
+          "git_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.host-resource-evidence/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/host_resources.py",
+          "git_blob": "2074711f195bdf106d32be35955e72954a7c81a7",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "studio/runtime-observation.mjs",
+          "git_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.host-resource-measurement/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/host_resources.py",
+          "git_blob": "2074711f195bdf106d32be35955e72954a7c81a7",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "studio/runtime-observation.mjs",
+          "git_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.p01-demand/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/p01_retained.py",
+          "git_blob": "e37663ce9bef88740debae3b96b1f2db2b2ade15",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "virtual-lab/models/vehicle-plant/p01_thermal.py",
+          "git_blob": null,
+          "state": "ABSENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "lab/project.mjs",
+          "git_blob": "1612f2c1a648666ae8d0c664f1952f6744037e4e",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "runtime/bridge.mjs",
+          "git_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.p01-grant-host-timing/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/p01_demo.py",
+          "git_blob": "1317eb151ea02f375bcb06e59951100b169b8541",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "renode/p01_plant.py",
+          "git_blob": null,
+          "state": "ABSENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "runtime/bridge.mjs",
+          "git_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.p01-live-observation/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/p01_live.py",
+          "git_blob": "edc18c3d383b74aba03349114ef4dfc5ddde398c",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "desktop/ipc.mjs",
+          "git_blob": "8ea0197ce8a8fcdb736ec6552fd9e2fe63e033dc",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.p01-native-endpoint-observations/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/p01_vehicle_view.py",
+          "git_blob": "3e1caa695c2084452c5bb33924b58bb267926d6c",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "lab/measurement.mjs",
+          "git_blob": "ff544f4f197d90b394be486c4daf82fad00225df",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.p01-retained-campaign-review/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/p01_retained.py",
+          "git_blob": "e37663ce9bef88740debae3b96b1f2db2b2ade15",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "runtime/bridge.mjs",
+          "git_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.p01-sustained-demand/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/p01_demo.py",
+          "git_blob": "1317eb151ea02f375bcb06e59951100b169b8541",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "src/engineering/simulation/p01_project.py",
+          "git_blob": "701a4b7e2fc8de54af4b191e8d34d86bad91721c",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "src/engineering/simulation/studio_native_soak.py",
+          "git_blob": "7ef3ec464804233dc09cf9f8543e19f0aa9d2cc4",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "virtual-lab/models/vehicle-plant/p01_thermal.py",
+          "git_blob": null,
+          "state": "ABSENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "lab/project.mjs",
+          "git_blob": "1612f2c1a648666ae8d0c664f1952f6744037e4e",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "runtime/bridge.mjs",
+          "git_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.reference-host-campaign/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/reference_host_campaign.py",
+          "git_blob": "bba0448211270581b4f302a04dbe4dd9b1cb5b11",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "src/engineering/simulation/reference_twin.py",
+          "git_blob": "aeee8ee7e03af1e2f87f3c24ca6d8bcbc9c0b82e",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "src/engineering/simulation/studio_transport_recording.py",
+          "git_blob": "1e111976c1d0495c71c18d0d46c2ddda97977ae4",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "runtime/bridge.mjs",
+          "git_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.reference-socket-campaign/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/reference_socket_campaign.py",
+          "git_blob": "d6b51da23adc48cfb37d2b6cec59ddb95b4c0f4e",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "src/engineering/simulation/reference_studio.py",
+          "git_blob": "08f94eea82574e1ec40fad7e78be24d30ee0d47a",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "src/engineering/simulation/studio_transport_recording.py",
+          "git_blob": "1e111976c1d0495c71c18d0d46c2ddda97977ae4",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "runtime/bridge.mjs",
+          "git_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.reference-studio/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/p01_vehicle_view.py",
+          "git_blob": "3e1caa695c2084452c5bb33924b58bb267926d6c",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "src/engineering/simulation/reference_native_view.py",
+          "git_blob": "306830645b7dd329295f35803c289d96459d92cc",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "src/engineering/simulation/reference_studio.py",
+          "git_blob": "08f94eea82574e1ec40fad7e78be24d30ee0d47a",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "src/engineering/simulation/reference_vehicle_view.py",
+          "git_blob": "9092bf1e8ed905f81c15ec73ae0992adfeba53e7",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "lab/measurement.mjs",
+          "git_blob": "ff544f4f197d90b394be486c4daf82fad00225df",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.runtime-memory-summary/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/runtime_memory.py",
+          "git_blob": "af3cb34747472c1128412976f6607f0c01a79916",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "studio/runtime-observation.mjs",
+          "git_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.studio-native-soak/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/studio_native_soak.py",
+          "git_blob": "7ef3ec464804233dc09cf9f8543e19f0aa9d2cc4",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "runtime/bridge.mjs",
+          "git_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.studio-native-vehicle-project/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/p01_project.py",
+          "git_blob": "701a4b7e2fc8de54af4b191e8d34d86bad91721c",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "lab/project.mjs",
+          "git_blob": "1612f2c1a648666ae8d0c664f1952f6744037e4e",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "runtime/bridge.mjs",
+          "git_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.studio-p01-demo/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/p01_demo.py",
+          "git_blob": "1317eb151ea02f375bcb06e59951100b169b8541",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "lab/measurement.mjs",
+          "git_blob": "ff544f4f197d90b394be486c4daf82fad00225df",
+          "state": "PRESENT_AT_PINNED_TREE"
+        },
+        {
+          "path": "runtime/bridge.mjs",
+          "git_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.studio-portable-topology/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/simulation/portable_topology_build.py",
+          "git_blob": "12da8cb49d6a3c86589d8f3babf0d6934c7124c3",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "lab/architecture-model.mjs",
+          "git_blob": "cc6da56c18fb5450b7e2b1859e710db24fc0877a",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "record_type": "zarc.virtual-deployment-observation/1",
+      "upstream_status": "ad-hoc-pending",
+      "producer_anchors": [
+        {
+          "path": "src/engineering/services/virtual_artifact_deployment.py",
+          "git_blob": "09de13134c1028611efb077e854be5700caefd86",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "consumer_anchors": [
+        {
+          "path": "studio/runtime-observation.mjs",
+          "git_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "PRESENT_AT_PINNED_TREE"
+        }
+      ],
+      "published_definition": null,
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    }
+  ],
+  "absent_anchor_references": [
+    {
+      "record_type": "zarc.p01-demand/1",
+      "repo": "zarc-labs/ZARC",
+      "path": "virtual-lab/models/vehicle-plant/p01_thermal.py"
+    },
+    {
+      "record_type": "zarc.p01-grant-host-timing/1",
+      "repo": "zarc-labs/ZARC",
+      "path": "renode/p01_plant.py"
+    },
+    {
+      "record_type": "zarc.p01-sustained-demand/1",
+      "repo": "zarc-labs/ZARC",
+      "path": "virtual-lab/models/vehicle-plant/p01_thermal.py"
+    },
+    {
+      "record_type": "synthetic.one-to-many-delivery",
+      "repo": "zarc-labs/ZARC-Studio",
+      "path": "tests/zarc-contract-consumption.test.mjs"
+    }
+  ],
+  "limitations": [
+    "Only exact path/blob existence is verified, not individual caller behavior or complete producer/consumer census.",
+    "The upstream authoritative consumed record appears in published_files rather than the 22 shared_record_types.entries; its source definition is not a producer-code census.",
+    "All semantic definitions, mapping/ABI, ownership, rights, compatibility and independent conformance review remain pending. Existing product authority is unchanged. No source body or wire definition copied."
+  ]
+}
