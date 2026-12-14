@@ -1,0 +1,32 @@
+# Production qualification — baseline evidence and open gates
+
+Status: **NOT QUALIFIED / NOT AUTHORIZED FOR PRODUCTION RELEASE**.
+
+Baseline: `95b7604f235c10a25fb16bbd111d4be4e2e87de1` (main, 2026-12-14).
+This record supports #25, #24, #23 and #16 without changing normative authority.
+
+## Observed baseline
+
+- Recursive repository tree: 29 tracked files, not truncated. The OAIF-local disposition ledger records provisional roles and retention recommendations; coverage is not equivalent to exhaustive semantic or legal review.
+- Existing tag `pre-1.0.0` points to `088d70c2e30953c09c46e988a8ce422d35174402`; GitHub lists it as a prerelease with no attached release assets. Preserve it. Product 1.0.0 is a possible future version, not authorized.
+- [Standalone main run 49399874245](https://github.com/zarc-labs/OAIF/actions/runs/49399874245) succeeded at the baseline commit. Job 152046451854 reports 49 tests, two byte-identical review ZIP builds, checksum verification, isolated archive inspection, and artifact upload. Artifact 16813505505 is a non-normative review bundle, not a production deliverable.
+- Tested environment: CPython 3.12 on Ubuntu 24.04 with the workflow's hash-pinned verification dependencies. No other supported production platform is established.
+- Main and pre-main branch metadata reported protected=false and no required status contexts; ruleset listing was empty. Detailed branch protection read returned HTTP 403 for the integration. No enforcement is asserted.
+- A local clone attempt failed because the execution environment could not resolve github.com. Independent fresh-checkout testing and full semantic audit remain outstanding.
+
+## Production gate disposition
+
+| Gate | State | Evidence or required next action |
+| --- | --- | --- |
+| Version/history preservation | BASELINE OBSERVED | Retain prerelease and independently versioned contract IDs; obtain explicit version approval. |
+| Product scope/platforms | BLOCKED | Approve admitted normative contract inventory and actual supported environments. |
+| Candidate source package reproducibility | REVIEW ONLY PASS | Baseline workflow; existing experimental schema only. |
+| Production package, generated bindings, documentation, release notes, SBOM, provenance and checksums | BLOCKED | Establish approved normative scope and redistribution rights before building production artifacts. Do not invent bindings or dependencies. |
+| Offline verification and positive/negative/boundary checks | REVIEW ONLY PASS | Baseline synthetic review workflow; independent production contract verification still required. |
+| Full-tree structural closure | OPEN | Provisional local file dispositions; complete full source review, dependency/caller analysis and fresh-checkout testing. |
+| Branch policy enforcement | BLOCKED | Administrator must apply PR and actual verify context requirements on both branches, then verify settings. |
+| Rights, namespace, trademark, contributor/license terms and independent normative review | BLOCKED | Record authorized decisions with exact artifact scope and evidence in a reviewed admission transition. Existing candidate MIT notice is not a blanket grant. |
+| Downstream immutable pins and compatibility | BLOCKED | Coordinate ZARC #1231, #1229 and ZARC-Studio #477; preserve current ZARC authority. |
+| Publication authorization | BLOCKED | Obtain explicit authorized release decision after applicable mandatory gates pass. |
+
+No production, safety-critical, certification or normative claim follows from a review test pass. Do not close the four issues solely on the basis of this record.
