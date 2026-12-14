@@ -50,6 +50,17 @@ jobs:
           env -u PYTHONPATH python -B -m governance.verify_review_bundle \
             oaif-0.1.0-candidate.1-review.zip --expected-sha256 "$digest" \
             --expected-commit "$revision" > "$bundle/inspection.json"
+      - name: Record revision-bound admission matrix and blocked production preflight
+        run: |
+          set -eu
+          revision=$(git rev-parse HEAD)
+          report="$RUNNER_TEMP/oaif-review-first/release-readiness.json"
+          if python -m governance.release_readiness --commit "$revision" --require-production > "$report"; then
+            echo "Unexpected production authorization for review-only scope"
+            exit 1
+          else
+            test "$?" -eq 2
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: oaif-non-normative-review-bundle
