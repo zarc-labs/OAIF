@@ -56,3 +56,14 @@ python -m governance.build_review_bundle --commit "$(git rev-parse HEAD)" --outp
 The new output directory contains a ZIP with the original candidate README, license, manifest and schema bytes, a revision-bound per-file digest index, and a separate SHA-256 checksum file. The builder reads committed Git objects, verifies the existing schema pin and candidate status, and fixes the archive entry order, timestamps and permissions. It does not modify the source candidate or grant new rights. The checksum detects byte changes, not signer identity. Build the same commit twice for a reproducibility comparison; different commits intentionally produce different provenance.
 
 The archive is a review artifact only, not a normative specification or an approved production release. The standalone workflow retains it after the review tests and byte-comparison checks succeed. Production qualification and release authorization remain separate.
+
+### Offline review bundle consumption
+
+Copy the archive and the two standard-library modules `governance/build_review_bundle.py` and `governance/verify_review_bundle.py` to an isolated local directory, preserving the `governance/` paths. Obtain the expected archive SHA-256 and exact source commit through a trusted separate process. Run from that directory:
+
+```sh
+python -B -m governance.verify_review_bundle oaif-0.1.0-candidate.1-review.zip \
+  --expected-sha256 "$ARCHIVE_SHA256" --expected-commit "$SOURCE_COMMIT"
+```
+
+The consumer checks the bounded archive without extraction, requires the exact file set and deterministic member representation, verifies the candidate contract pin, and reconstructs the complete per-file index. It does not need Git or either product checkout. It emits an integrity inspection, not proof of source authenticity, production qualification or normative admission. The checksum shipped alongside the archive is useful for accidental corruption checks but does not independently establish trust.
