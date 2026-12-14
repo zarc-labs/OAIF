@@ -1,7 +1,9 @@
 name: Standalone review verification
 on:
   push:
-    branches: [main]
+    branches: [main, pre-main]
+  pull_request:
+    branches: [main, pre-main]
   workflow_dispatch:
 permissions:
   contents: read
