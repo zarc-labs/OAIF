@@ -1,6 +1,6 @@
 # OAIF — Open Automotive Interface Framework
 
-**Status: project bootstrap; no normative specification or release is approved.**
+**Status: project direction approved; no normative specification or production release is approved.**
 
 OAIF is a proposed vendor-neutral framework of automotive interface specifications and independently executable conformance contracts. It is intended to support multiple implementations without requiring any particular runtime, operating system, hardware vendor, engineering tool or cloud service.
 
@@ -16,7 +16,7 @@ OAIF must be independently consumable and testable without either product checko
 
 The controlling transition is [ZARC #1231](https://github.com/zarc-labs/ZARC/issues/1231), coordinated through [#1219](https://github.com/zarc-labs/ZARC/issues/1219). Classification and provenance precede extraction. Approved immutable releases precede consumer migration; both consumers must pass compatibility checks before duplicate authoring authority is retired.
 
-No specification, API rename, license selection, trademark clearance, certification or release approval is asserted by this bootstrap. Existing product contracts and published versions remain unchanged. Licensing and rights clearance for subsequent contributions and extracted material remain explicit review gates.
+The [project policy decision](governance/project-policy-decision.json) records approved governance direction, prospective licensing for eligible new material, DCO contribution policy and target version 1.0.0. It is not a blanket license grant, trademark clearance, normative contract admission, API rename, certification or release approval. Existing product contracts, licenses and published versions remain unchanged. Rights clearance and exact-revision qualification remain explicit gates.
 
 The [synthetic exchange review candidate 0.1.0-candidate.1](candidates/0.1.0-candidate.1/README.md) provides one byte-pinned, MIT-licensed experimental profile for comparison with existing consumers. It is not a normative release or a recognized international standard.
 

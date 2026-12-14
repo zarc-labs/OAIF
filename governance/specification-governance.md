@@ -1,6 +1,6 @@
-# Proposed specification governance (review input)
+# Specification governance and admission process
 
-Status: draft, non-normative. This is not a license grant, approval, release or change to a product contract.
+Status: project governance direction approved in [project-policy-decision.json](project-policy-decision.json). Contract admission remains non-normative review work. This document does not itself grant a license, admit a contract or authorize a release.
 
 ## Admission
 
@@ -16,9 +16,9 @@ A candidate release must be independently consumable without a product checkout,
 
 ## Unresolved decisions
 
-Name/trademark clearance, final public namespace, licensing and contributor terms, release approval, and individual rights and public/private classifications remain open under ZARC #1217, #1227 and #1231. This proposal assigns no new license and grants no approval on behalf of reviewers.
+The approved project direction selects prospective namespaces, Apache-2.0 for eligible new code, CC BY 4.0 for eligible new specifications, DCO and a 1.0.0 target. Name/trademark clearance, application of licensing to individual artifacts, rights and public/private classifications, compatibility review and exact-revision release approval remain open under ZARC #1217, #1227 and #1231. Preserve existing identifiers and licenses until a reviewed transition; the policy grants no rights on behalf of other rights holders.
 
-## Admission readiness and integration policy proposal
+## Admission readiness and integration policy
 
 The [admission readiness record](admission-readiness.json) binds the current
 experimental contract digest and existing authority to the eight unresolved
@@ -28,9 +28,9 @@ artifact identities, applicable rights and review evidence. Changing this
 review-only record requires a separately reviewed admission transition.
 
 For repository administrators: protect both `main` and `pre-main` by requiring
-pull requests and the actual standalone review job (`verify` in
+pull requests with one independent approval and the actual standalone review job (`verify` in
 `Standalone review verification`), with current-base verification, resolved
-review conversations, no force pushes and no branch deletion. Confirm the
+review conversations, no force pushes, no branch deletion and no administrator bypass. Confirm the
 reported check context in the repository settings before enforcing it. Use
 `pre-main` for focused changes and reviewed promotion PRs for `main`. Do not
 claim enforcement until the administrator has applied and independently

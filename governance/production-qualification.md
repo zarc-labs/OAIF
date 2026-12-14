@@ -30,3 +30,7 @@ This record supports #25, #24, #23 and #16 without changing normative authority.
 | Publication authorization | BLOCKED | Obtain explicit authorized release decision after applicable mandatory gates pass. |
 
 No production, safety-critical, certification or normative claim follows from a review test pass. Do not close the four issues solely on the basis of this record.
+
+## Subsequent project direction (2026-12-14)
+
+The [project policy decision](project-policy-decision.json) records user approval of the 1.0.0 target, prospective governance, licensing and contribution policy, and preparation of production artifacts and consumer migration. Publication is conditional on applicable gates, not an authorization for a specific revision. The baseline observations above remain historical evidence. Promotion PR #37 merged at `d11a49b60495e3e5b11370abdfa7abcff0c778ed` following a successful 52-test standalone run 49407356562. No production qualification is inferred.

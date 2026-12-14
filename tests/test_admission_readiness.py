@@ -34,6 +34,27 @@ class AdmissionReadinessTests(unittest.TestCase):
             "required_job": "verify",
         })
 
+    def test_project_policy_is_distinct_from_contract_admission(self):
+        record = json.loads((ROOT / "governance/project-policy-decision.json").read_text())
+        self.assertEqual(record["schema"], "oaif.project-policy-decision/1")
+        self.assertEqual(record["status"], "APPROVED_PROJECT_DIRECTION")
+        policy = record["policy"]
+        self.assertEqual(policy["target_product_version"], "1.0.0")
+        self.assertEqual(policy["licensing"]["eligible_new_code"], "Apache-2.0")
+        self.assertEqual(policy["licensing"]["eligible_new_specifications"], "CC-BY-4.0")
+        self.assertEqual(policy["contribution"], "DCO")
+        self.assertEqual(policy["branch_policy"]["required_job"], "verify")
+        self.assertEqual(policy["branch_policy"]["required_independent_approvals"], 1)
+        self.assertFalse(policy["branch_policy"]["allow_admin_bypass"])
+        execution = record["execution"]
+        self.assertIs(execution["prepare_artifacts"], True)
+        self.assertIs(execution["prepare_consumer_migration"], True)
+        self.assertIs(execution["production_qualified"], False)
+        self.assertIs(execution["publication_authorized_for_specific_revision"], False)
+        self.assertIs(execution["normative_admission"], False)
+        self.assertEqual(execution["current_contract_authority"], "zarc-labs/ZARC")
+        self.assertIn("individual rights and normative contract admission", record["outstanding"])
+
 
 if __name__ == "__main__":
     unittest.main()
