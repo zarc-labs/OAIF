@@ -4,7 +4,11 @@ import unittest
 
 def admit(record, purpose="observation"):
     """Illustrative major-1 receiver, not an OAIF normative implementation."""
-    if purpose != "observation":
+    if purpose != "observation" or not isinstance(record, dict):
+        return False
+    if not record.keys() <= {"major", "unit", "status", "value", "mandatory", "optional"}:
+        return False
+    if "optional" in record and not isinstance(record["optional"], dict):
         return False
     if record.get("major") != 1 or type(record.get("major")) is not int:
         return False
@@ -56,6 +60,27 @@ class DraftSemanticProfileTests(unittest.TestCase):
     def test_s09_ignorable_optional_metadata(self):
         self.assertTrue(admit(self.record))
         self.assertTrue(admit(dict(self.record, optional={"note": "illustrative"})))
+
+    def test_s08_malformed_mandatory_container(self):
+        for malformed in (None, {}, "", 0, False):
+            with self.subTest(malformed=malformed):
+                self.assertFalse(admit(dict(self.record, mandatory=malformed)))
+
+    def test_s09_only_explicit_optional_metadata_is_ignorable(self):
+        self.assertTrue(admit(dict(self.record, optional={"unknown": 42})))
+        self.assertFalse(admit(dict(self.record, unknown=42)))
+        for malformed in (None, [], "", 0, False):
+            with self.subTest(malformed=malformed):
+                self.assertFalse(admit(dict(self.record, optional=malformed)))
+
+    def test_malformed_record_is_refused(self):
+        for malformed in (None, [], "", 0, True):
+            with self.subTest(malformed=malformed):
+                self.assertFalse(admit(malformed))
+        for missing in ("major", "unit", "status", "value"):
+            record = dict(self.record)
+            del record[missing]
+            self.assertFalse(admit(record))
 
     def test_s10_no_reverse_authority(self):
         self.assertFalse(admit(self.record, purpose="unrelated-effect"))

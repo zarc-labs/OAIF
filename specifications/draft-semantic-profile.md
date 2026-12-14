@@ -40,7 +40,9 @@ These are proposed conceptual cases, not tests of any existing ZARC or Studio im
 | S09 | Explicitly ignorable optional metadata | Admit without changing mandatory meaning |
 | S10 | Read-only observation interpreted as an actuation request | Refuse the unrelated authority |
 
-An independent executable harness and independently reviewed expected outcomes remain required. These cases are intentionally illustrative; they do not establish conformance or safety qualification.
+In this illustrative fixture only, the record must be a mapping with the declared fields; an unknown top-level field is not presumed ignorable. The optional metadata container is explicitly designated ignorable and must be a mapping. The mandatory-feature container, when present, must be a list and must be empty for this receiver. Malformed record or extension-container types are refused without changing observation meaning. These rules do not select a normative wire encoding.
+
+The executable examples in tests/test_draft_semantic_profile.py are self-checks of the proposal; an independently implemented harness and independently reviewed expected outcomes remain required. These cases are intentionally illustrative; they do not establish conformance or safety qualification.
 
 ## Exit gates
 
