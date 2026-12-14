@@ -44,6 +44,19 @@ python -m governance.validate_census --zarc ../ZARC --studio ../ZARC-Studio
 
 The command checks the recorded tree IDs, blob counts, historical consumer copies and per-path blob identities. It verifies the declared SHA-256 of each historical public-contract candidate against its pinned Git blob. It reads committed Git objects, so the checked-out branches and uncommitted changes do not affect the results.
 
+### Pre-cutover contract parity
+
+With local clones containing the three exact commits (and the historical ZARC source pinned by Studio), run:
+
+```sh
+python -m governance.validate_census --candidate-parity \
+  --zarc ../ZARC --studio ../ZARC-Studio \
+  --oaif-commit "$OAIF_COMMIT" --zarc-commit "$ZARC_COMMIT" \
+  --studio-commit "$STUDIO_COMMIT"
+```
+
+This checks exact synthetic schema bytes and the existing Studio integrity pin. A pass establishes review byte parity only; no consumer authority changes and no production or runtime conformance claim follows.
+
 ## Reproducible review bundle
 
 From an OAIF Git checkout, build the existing experimental candidate without either product checkout or network access:
@@ -54,6 +67,8 @@ python -m governance.build_review_bundle --commit "$(git rev-parse HEAD)" --outp
 ```
 
 The new output directory contains a ZIP with the original candidate README, license, manifest and schema bytes, a revision-bound per-file digest index, and a separate SHA-256 checksum file. The builder reads committed Git objects, verifies the existing schema pin and candidate status, and fixes the archive entry order, timestamps and permissions. It does not modify the source candidate or grant new rights. The checksum detects byte changes, not signer identity. Build the same commit twice for a reproducibility comparison; different commits intentionally produce different provenance.
+
+For release preparation, add `--review-metadata` to the build command. This writes an SPDX 2.3 JSON review archive inventory, a separate declared verification-dependency inventory, unsigned source provenance, and `METADATA-SHA256SUMS`. Verify these sidecars with `sha256sum -c METADATA-SHA256SUMS` from the output directory. Their hashes bind the review files and exact source revision; they do not prove signer identity, legal clearance, an installed dependency inventory or production readiness. Unresolved license conclusions remain NOASSERTION. The SPDX data-license field applies to inventory metadata, not to the underlying candidate or product code. The workflow compares independently generated metadata and archive bytes. External SPDX validation and production SBOM qualification remain separate gates.
 
 The archive is a review artifact only, not a normative specification or an approved production release. The standalone workflow retains it after the review tests and byte-comparison checks succeed. Production qualification and release authorization remain separate.
 

@@ -93,5 +93,63 @@ class ReviewBundleTests(unittest.TestCase):
                 bundle.write_bundle(bundle.ROOT, self.revision, output)
 
 
+    def test_review_metadata_reproducibility_and_exact_archive_inventory(self):
+        raw = bundle.build_bundle(bundle.ROOT, self.revision)
+        metadata = bundle.review_metadata(bundle.ROOT, self.revision, raw)
+        self.assertEqual(metadata, bundle.review_metadata(bundle.ROOT, self.revision, raw))
+        sbom = json.loads(metadata["review-sbom.spdx.json"])
+        self.assertEqual(sbom["spdxVersion"], "SPDX-2.3")
+        self.assertEqual(sbom["packages"][0]["licenseDeclared"], "NOASSERTION")
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            members = {f["fileName"][2:]: f for f in sbom["files"]}
+            self.assertEqual(set(members), set(archive.namelist()))
+            sha1s = []
+            for name, row in members.items():
+                member = archive.read(name)
+                checks = {x["algorithm"]: x["checksumValue"] for x in row["checksums"]}
+                self.assertEqual(checks["SHA256"], hashlib.sha256(member).hexdigest())
+                self.assertEqual(checks["SHA1"], hashlib.sha1(member).hexdigest())
+                sha1s.append(checks["SHA1"])
+            self.assertEqual(sbom["packages"][0]["packageVerificationCode"]["packageVerificationCodeValue"],
+                             hashlib.sha1("".join(sorted(sha1s)).encode()).hexdigest())
+        provenance = json.loads(metadata["review-provenance.json"])
+        self.assertEqual(provenance["source_commit"], self.revision)
+        self.assertEqual(provenance["subject"]["sha256"], bundle.sha256(raw))
+        self.assertEqual(provenance["source_authentication"], "NOT VERIFIED")
+        self.assertIs(provenance["normative_admission"], False)
+        self.assertEqual(provenance["production_qualification"], "NOT RUN")
+        for name, digest in provenance["metadata"].items():
+            self.assertEqual(digest, bundle.sha256(metadata[name]))
+        deps = json.loads(metadata["review-verification-dependencies.json"])
+        self.assertEqual(deps["lock_sha256"], bundle.sha256(bundle.git(
+            bundle.ROOT, "show", f"{self.revision}:tests/requirements.txt")))
+        self.assertTrue(deps["dependencies"])
+        self.assertIn("VERIFICATION_ONLY", deps["scope"])
+
+    def test_metadata_sidecars_and_archive_mismatch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "bundle"
+            bundle.write_bundle(bundle.ROOT, self.revision, output, include_metadata=True)
+            sidecars = (output / "METADATA-SHA256SUMS").read_text().splitlines()
+            self.assertEqual(len(sidecars), 3)
+            for entry in sidecars:
+                digest, name = entry.split("  ", 1)
+                self.assertEqual(digest, bundle.sha256((output / name).read_bytes()))
+            with self.assertRaisesRegex(ValueError, "archive does not match"):
+                bundle.review_metadata(bundle.ROOT, self.revision, b"wrong archive")
+
+    def test_verification_lock_requires_pinned_hashes(self):
+        digest = "a" * 64
+        valid = f"example==1.0 --hash=sha256:{digest}\n".encode()
+        entries = bundle.parse_verification_lock(valid)
+        self.assertEqual(entries[0]["version"], "1.0")
+        self.assertEqual(entries[0]["allowed_wheel_sha256"], [digest])
+        for raw in (b"example>=1\n", b"example==1\n", valid + valid,
+                    b"example==1 --hash=sha256:wrong\n", b"example==1 \\\n"):
+            with self.subTest(raw=raw):
+                with self.assertRaises(ValueError):
+                    bundle.parse_verification_lock(raw)
+
+
 if __name__ == "__main__":
     unittest.main()
