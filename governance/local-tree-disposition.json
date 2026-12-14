@@ -134,6 +134,14 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "governance/release_readiness.py",
+      "disposition": "RETAIN",
+      "purpose": "Revision-bound review admission matrix and production preflight",
+      "consumers": "maintainers; release reviewers; standalone CI",
+      "relevance": "verification and governance",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "governance/shared-record-review-index.json",
       "disposition": "CONTROLLED EVIDENCE",
       "purpose": "shared record review index",
