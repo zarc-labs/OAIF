@@ -70,6 +70,15 @@
       "vectors": "test-vectors/draft-stateful-v1.json",
       "vector_section": "compatibility",
       "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "id": "draft.oaif.observation-envelope/1",
+      "revision": "1.0.0",
+      "kind": "typed-observation-envelope",
+      "status": "DRAFT",
+      "specification": "specifications/draft-observation-envelope-profile.md",
+      "vectors": "test-vectors/draft-observation-envelope-v1.json",
+      "rights_clearance": "NOT_RECORDED"
     }
   ]
 }
