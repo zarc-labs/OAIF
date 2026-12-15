@@ -1372,6 +1372,54 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate outcome and clock compatibility review",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/behavior-review-01/models.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Source-scoped behavioral tables and explicit proposed continuity policy",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate behavior and continuity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/behavior-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Behavior and sequence review fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate behavior and continuity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/behavior-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review findings and limitations",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate behavior and continuity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/behavior_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Informative executable behavior model",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate behavior and continuity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_behavior_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review fixture runner",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate behavior and continuity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_behavior_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Existing source and review model comparison tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate behavior and continuity review",
+      "steward": "OAIF maintainers"
     }
   ]
 }
