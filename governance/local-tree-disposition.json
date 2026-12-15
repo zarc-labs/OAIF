@@ -6,6 +6,30 @@
   "normative_admission": false,
   "entries": [
     {
+      "path": "governance/interface-discovery-2026-12-15.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Pinned interface path discovery increment",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "source provenance and discovery",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/discover_interfaces.py",
+      "disposition": "RETAIN",
+      "purpose": "Pinned interface path discovery increment",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "source provenance and discovery",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_interface_discovery.py",
+      "disposition": "RETAIN",
+      "purpose": "Pinned interface path discovery increment",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "source provenance and discovery",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": ".github/workflows/standalone-review.yml",
       "disposition": "RETAIN",
       "purpose": "CI orchestration",
