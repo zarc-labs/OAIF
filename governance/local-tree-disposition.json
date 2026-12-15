@@ -1772,6 +1772,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate requirements traceability and reviewed integration",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/srs-quality-review-017.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Preliminary SRS quality review and case trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS completeness and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/srs-quality-review-017.md",
+      "disposition": "RETAIN",
+      "purpose": "Preliminary SRS quality review and case trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS completeness and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_srs_quality_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Preliminary SRS quality review and case trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS completeness and traceability",
+      "steward": "OAIF maintainers"
     }
   ]
 }
