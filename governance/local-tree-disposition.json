@@ -2148,6 +2148,62 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "partial candidate request and storage lifetime evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/typed-observation-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/typed-observation-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/typed-observation-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/typed_observation_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/typed_observation_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_typed_observation_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_typed_observation_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
     }
   ]
 }
