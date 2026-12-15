@@ -32,12 +32,29 @@ def main():
              "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF","-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"],root)
         run(["cmake","--build",str(root/"consumer-build"),"--config","Release"],root)
         run(["ctest","--test-dir",str(root/"consumer-build"),"-C","Release","--output-on-failure"],root)
+        # Optional unknown components must be explicitly unavailable, even
+        # when the caller's prior discovery variables contain a stale value.
+        optional = root/"optional-component"
+        optional.mkdir()
+        (optional/"CMakeLists.txt").write_text(
+            "cmake_minimum_required(VERSION 3.20)\n"
+            "project(OptionalComponent LANGUAGES C)\n"
+            "set(OAIFReview_not_a_component_FOUND TRUE)\n"
+            "find_package(OAIFReview CONFIG REQUIRED COMPONENTS numeric OPTIONAL_COMPONENTS not_a_component)\n"
+            "if(NOT OAIFReview_numeric_FOUND OR OAIFReview_not_a_component_FOUND)\n"
+            "  message(FATAL_ERROR \"component result incorrect\")\n"
+            "endif()\n",
+            encoding="utf-8")
+        run(["cmake","-S",str(optional),"-B",str(root/"optional-build"),
+             f"-DOAIFReview_DIR={config}", "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+             "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"],root)
         # A required unknown component must not be reported as available.
         missing = root/"missing-component"
         missing.mkdir()
         (missing/"CMakeLists.txt").write_text(
             "cmake_minimum_required(VERSION 3.20)\n"
             "project(MissingComponent LANGUAGES C)\n"
+            "set(OAIFReview_not_a_component_FOUND TRUE)\n"
             "find_package(OAIFReview CONFIG REQUIRED COMPONENTS not_a_component)\n",
             encoding="utf-8")
         refused = subprocess.run(["cmake","-S",str(missing),"-B",str(root/"missing-build"),
