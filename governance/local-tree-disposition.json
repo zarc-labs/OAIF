@@ -780,6 +780,62 @@
       "consumers": "OAIF package and test runners",
       "relevance": "conformance traceability",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "idl/draft-observation-envelope-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "schemas/draft-observation-envelope-v1.json",
+      "disposition": "GENERATED",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "bindings/generated/envelope_metadata.py",
+      "disposition": "GENERATED",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "bindings/generated/envelope_metadata.mjs",
+      "disposition": "GENERATED",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "api/oaif/generated_envelope_metadata.h",
+      "disposition": "GENERATED",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "generators/envelope.py",
+      "disposition": "RETAIN",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_generated_envelope_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
+      "steward": "OAIF maintainers"
     }
   ]
 }

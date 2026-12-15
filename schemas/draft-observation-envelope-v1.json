@@ -1,0 +1,197 @@
+{
+  "$id": "urn:oaif:review:observation-envelope:1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "not": {
+          "required": [
+            "value_ppm"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "available"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "clock": {
+            "properties": {
+              "quality": {
+                "not": {
+                  "const": "lost"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "value_ppm"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "build": {
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "clock": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "quality": {
+              "const": "synchronized"
+            },
+            "timestamp_ms": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "uncertainty_us": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "quality",
+            "timestamp_ms",
+            "uncertainty_us"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "quality": {
+              "const": "holdover"
+            },
+            "timestamp_ms": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "uncertainty_us": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "quality",
+            "timestamp_ms",
+            "uncertainty_us"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "quality": {
+              "const": "local"
+            },
+            "timestamp_ms": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "quality",
+            "timestamp_ms"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "quality": {
+              "const": "lost"
+            }
+          },
+          "required": [
+            "quality"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "clock_domain": {
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "configuration": {
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "contract": {
+      "const": "draft.oaif.observation-envelope/1"
+    },
+    "correlation": {
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "epoch": {
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "producer": {
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "quantity": {
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "revision": {
+      "const": "1.0.0"
+    },
+    "sequence": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "status": {
+      "enum": [
+        "available",
+        "unavailable"
+      ]
+    },
+    "stream": {
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "unit": {
+      "const": "1"
+    },
+    "value_ppm": {
+      "maximum": 1000000,
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "contract",
+    "revision",
+    "producer",
+    "stream",
+    "quantity",
+    "build",
+    "configuration",
+    "epoch",
+    "clock_domain",
+    "sequence",
+    "clock",
+    "status",
+    "unit"
+  ],
+  "title": "Draft observation envelope review profile",
+  "type": "object"
+}

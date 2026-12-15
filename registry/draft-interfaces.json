@@ -106,8 +106,11 @@
       "rights_clearance": "NOT_RECORDED",
       "review_checks": [
         "py-envelope",
-        "js-envelope"
-      ]
+        "js-envelope",
+        "py-generated-envelope"
+      ],
+      "schema": "schemas/draft-observation-envelope-v1.json",
+      "idl": "idl/draft-observation-envelope-v1.json"
     },
     {
       "id": "draft.oaif.governed-service/1",

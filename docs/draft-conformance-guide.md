@@ -46,3 +46,7 @@ The digest must come from a trusted separate process; integrity is not authentic
 ## Registry-driven execution
 
 Every registry entry declares review-check identifiers and exact fixture identities. The consolidated runner selects the approved check adapters from that registry, runs them against an isolated archive of the exact Git commit, rejects missing execution evidence and records coverage, tool versions and fixture digests. Python results are still module-level review checks, not independently verified per-obligation coverage. The offline draft archive verifier requires the standard-library-only governance/draft_registry.py helper beside it.
+
+## Generated representation foundation
+
+`python -m generators.envelope --check` checks the JSON Schema and Python, JavaScript and C/C++ metadata generated from the machine-readable review IDL. Both envelope validators consume the generated metadata while retaining separately coded validation logic. This is not yet a general-purpose IDL compiler or a complete native envelope API.
