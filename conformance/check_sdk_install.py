@@ -15,15 +15,37 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         build, prefix, consumer = root/"build", root/"prefix", root/"consumer"
-        run(["cmake","-S",str(ROOT),"-B",str(build),"-DCMAKE_BUILD_TYPE=Release"],root)
+        run(["cmake","-S",str(ROOT),"-B",str(build),"-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_INSTALL_LIBDIR=lib",
+             "-DCMAKE_INSTALL_INCLUDEDIR=include"],root)
         run(["cmake","--build",str(build),"--config","Release"],root)
         run(["cmake","--install",str(build),"--config","Release","--prefix",str(prefix)],root)
+        # Move the installation before discovery to test relocatability.
+        relocated = root/"relocated"
+        prefix.rename(relocated)
+        prefix = relocated
+        config = prefix/"lib"/"cmake"/"OAIFReview"
+        if not (config/"OAIFReviewConfig.cmake").is_file():
+            raise RuntimeError("installed package configuration missing")
         shutil.copytree(ROOT/"examples/native/sdk_consumer",consumer)
         run(["cmake","-S",str(consumer),"-B",str(root/"consumer-build"),
-             "-DCMAKE_BUILD_TYPE=Release",f"-DCMAKE_PREFIX_PATH={prefix}",
+             "-DCMAKE_BUILD_TYPE=Release",f"-DOAIFReview_DIR={config}",
              "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF","-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"],root)
         run(["cmake","--build",str(root/"consumer-build"),"--config","Release"],root)
         run(["ctest","--test-dir",str(root/"consumer-build"),"-C","Release","--output-on-failure"],root)
+        # A required unknown component must not be reported as available.
+        missing = root/"missing-component"
+        missing.mkdir()
+        (missing/"CMakeLists.txt").write_text(
+            "cmake_minimum_required(VERSION 3.20)\n"
+            "project(MissingComponent LANGUAGES C)\n"
+            "find_package(OAIFReview CONFIG REQUIRED COMPONENTS not_a_component)\n",
+            encoding="utf-8")
+        refused = subprocess.run(["cmake","-S",str(missing),"-B",str(root/"missing-build"),
+            f"-DOAIFReview_DIR={config}", "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+            "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"], cwd=root,
+            capture_output=True,text=True,timeout=90)
+        if refused.returncode == 0 or "OAIFReview_FOUND" not in refused.stdout + refused.stderr:
+            raise RuntimeError("unknown required component did not produce expected refusal")
     print("Installed review C and C++ consumer checks passed")
     return 0
 
