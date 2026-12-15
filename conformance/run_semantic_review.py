@@ -18,6 +18,7 @@ SUITES = {
     "compatibility": "test_compatibility_review.py",
     "compatibility-python": "test_compatibility_python_review.py",
     "counter-sdk": "test_counter_sdk_review.py",
+    "installed-sdk-inventory": "test_installed_sdk_inventory.py",
     "dependency": "test_dependency_model.py",
     "floating-point": "test_floating_point_model.py",
     "observation-projection": "test_observation_projection.py",
