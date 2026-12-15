@@ -1940,6 +1940,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate SRS quality and source traceability",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-024/alternatives.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Dated external standards alternatives screening and candidate trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate reuse and scope assessment",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-024/findings.md",
+      "disposition": "RETAIN",
+      "purpose": "Dated external standards alternatives screening and candidate trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate reuse and scope assessment",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_external_alternatives_024.py",
+      "disposition": "RETAIN",
+      "purpose": "Dated external standards alternatives screening and candidate trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate reuse and scope assessment",
+      "steward": "OAIF maintainers"
     }
   ]
 }
