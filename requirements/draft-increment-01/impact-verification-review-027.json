@@ -1,0 +1,1356 @@
+{
+  "schema": "oaif.srs-impact-verification-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "source_commit": "3897647ccb138830569089a8a029af6d779b49d3",
+  "source_tree": "2678b065f64e54d816fb3a02dcbd64d70f99120c",
+  "source": {
+    "path": "requirements/draft-increment-01/srs-candidate-preview-026.json",
+    "git_blob": "f9a05a7ef421f8b2999821b0acbdf02859fc124b"
+  },
+  "prior_ci": {
+    "run_id": 49536201946,
+    "job_id": 152513016695,
+    "head": "3897647ccb138830569089a8a029af6d779b49d3",
+    "conclusion": "success",
+    "unittest_count": 180
+  },
+  "scope": "Author review of every directly changed or transitively impacted candidate in preview 026; dependency impacts remain proposed, not independently confirmed. Existing and additional fixture references are partial topical links, not acceptance closure. New planned cases are not executed. No baseline edit, conflict closure or qualification.",
+  "records": [
+    {
+      "requirement": "OAIF-REQ-C003",
+      "target": "1.0.0",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C003",
+      "impact": "WORDING_CHANGED",
+      "concern": "Quantity identity, basis and conversion domain must remain separate from storage representation.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [
+        {
+          "path": "metamodel/quantity-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "speed_36",
+          "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/quantity-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "temp_32_f",
+          "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/quantity-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "difference_not_absolute",
+          "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/quantity-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "cross_dimension",
+          "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/quantity-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "same_dimension_distinct_quantity",
+          "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        }
+      ],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C003",
+        "scenario": "Compare equal-dimension distinct quantities, relative versus absolute temperature and an unsupported basis mapping.",
+        "expected": "Only declared within-quantity mappings succeed; incompatible or unsupported cases have explicit refusal/loss.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C005",
+      "target": "1.0.0",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C005",
+      "impact": "WORDING_CHANGED",
+      "concern": "Refusal may preserve operational state while updating explicitly declared evidence; avoid universal no-mutation policy.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [
+        {
+          "requirement": "OAIF-REQ-C005",
+          "path": "metamodel/outcome-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "numeric_invalid",
+          "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+          "scope": "Scoped classification examples; not a state-effect execution matrix.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C005",
+          "path": "metamodel/outcome-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "service_deadline",
+          "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+          "scope": "Scoped classification examples; not a state-effect execution matrix.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C005",
+          "path": "metamodel/outcome-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "sequence_refusal",
+          "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+          "scope": "Scoped classification examples; not a state-effect execution matrix.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        }
+      ],
+      "planned_case": {
+        "id": "OAIF-VP-027-C005",
+        "scenario": "Compare a pure validation refusal and a declared deadline-triggered failure transition.",
+        "expected": "Record each declared state/output/evidence effect separately; no unreported effects.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C006",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C006",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Generated artifacts may need new definitions after revised field semantics; no generator change inferred.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C006",
+        "scenario": "Generate an artifact twice from one pinned model and generator; compare source references and digest.",
+        "expected": "Identical declared inputs produce identical scoped output and provenance.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C007",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C007",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Additional outcome and provenance fields must not imply authorization.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C007",
+        "scenario": "Compare valid synthetic metadata with absent authorization and explicitly authorized metadata.",
+        "expected": "Semantic validity alone never establishes permission.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C009",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C009",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "New profile obligations could introduce exclusions; existing registry is synthetic.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [
+        {
+          "path": "metamodel/compatibility-review-01/vectors.json",
+          "group": "compositions",
+          "case_id": "explicit_exclusion",
+          "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/compatibility-review-01/vectors.json",
+          "group": "compositions",
+          "case_id": "new_revision_no_exclusion",
+          "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        }
+      ],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C009",
+        "scenario": "Compare a permitted version pair and a declared excluded pair.",
+        "expected": "Declared exclusion refused; permitted combination not automatically qualified.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C011",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C011",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Numeric binding rules must preserve exact domains and scoped errors.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [
+        {
+          "requirement": "OAIF-REQ-C011",
+          "path": "test-vectors/draft-numeric-v1.json",
+          "group": "vectors",
+          "case_id": "positive-half",
+          "git_blob": "1493653859346bf128245f5c1f962d4698a4195f",
+          "scope": "Numeric fixtures only; not all bindings.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C011",
+          "path": "test-vectors/draft-numeric-v1.json",
+          "group": "vectors",
+          "case_id": "negative-half",
+          "git_blob": "1493653859346bf128245f5c1f962d4698a4195f",
+          "scope": "Numeric fixtures only; not all bindings.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C011",
+          "path": "test-vectors/draft-numeric-v1.json",
+          "group": "vectors",
+          "case_id": "positive-overflow",
+          "git_blob": "1493653859346bf128245f5c1f962d4698a4195f",
+          "scope": "Numeric fixtures only; not all bindings.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C011",
+          "path": "test-vectors/draft-numeric-v1.json",
+          "group": "vectors",
+          "case_id": "zero-denominator",
+          "git_blob": "1493653859346bf128245f5c1f962d4698a4195f",
+          "scope": "Numeric fixtures only; not all bindings.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C011",
+          "path": "test-vectors/draft-numeric-v1.json",
+          "group": "vectors",
+          "case_id": "round-to-overflow",
+          "git_blob": "1493653859346bf128245f5c1f962d4698a4195f",
+          "scope": "Numeric fixtures only; not all bindings.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C011",
+          "path": "test-vectors/draft-binary32-v1.json",
+          "group": "vectors",
+          "case_id": "negative-half",
+          "git_blob": "f3d4b030bf4c2211f7322f6cad7f9c7fb2d4dbcf",
+          "scope": "Binary32 bit-pattern subset.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C011",
+          "path": "test-vectors/draft-binary32-v1.json",
+          "group": "vectors",
+          "case_id": "max-finite-i32",
+          "git_blob": "f3d4b030bf4c2211f7322f6cad7f9c7fb2d4dbcf",
+          "scope": "Binary32 bit-pattern subset.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C011",
+          "path": "test-vectors/draft-binary32-v1.json",
+          "group": "vectors",
+          "case_id": "positive-overflow",
+          "git_blob": "f3d4b030bf4c2211f7322f6cad7f9c7fb2d4dbcf",
+          "scope": "Binary32 bit-pattern subset.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C011",
+          "path": "test-vectors/draft-binary32-v1.json",
+          "group": "vectors",
+          "case_id": "nan",
+          "git_blob": "f3d4b030bf4c2211f7322f6cad7f9c7fb2d4dbcf",
+          "scope": "Binary32 bit-pattern subset.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        }
+      ],
+      "planned_case": {
+        "id": "OAIF-VP-027-C011",
+        "scenario": "Run signed half ties, extrema, overflow and invalid denominator in applicable native and host bindings.",
+        "expected": "Exact stated result or scoped refusal; declared output effects preserved.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C012",
+      "target": "1.0.0",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C012",
+      "impact": "WORDING_CHANGED",
+      "concern": "Quantity/type revision and unit applicability need explicit field admission; current envelope lacks general typed domain.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [
+        {
+          "requirement": "OAIF-REQ-C012",
+          "path": "test-vectors/draft-observation-envelope-v1.json",
+          "group": "vectors",
+          "case_id": "valid",
+          "git_blob": "d50e7e0aebbe77d4f72e225a7bc6bdcbcc4316ed",
+          "scope": "Dimensionless envelope only; no general type revision.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C012",
+          "path": "test-vectors/draft-observation-envelope-v1.json",
+          "group": "vectors",
+          "case_id": "bad-quantity",
+          "git_blob": "d50e7e0aebbe77d4f72e225a7bc6bdcbcc4316ed",
+          "scope": "Dimensionless envelope only; no general type revision.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C012",
+          "path": "test-vectors/draft-observation-envelope-v1.json",
+          "group": "vectors",
+          "case_id": "wrong-unit",
+          "git_blob": "d50e7e0aebbe77d4f72e225a7bc6bdcbcc4316ed",
+          "scope": "Dimensionless envelope only; no general type revision.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C012",
+          "path": "test-vectors/draft-observation-envelope-v1.json",
+          "group": "vectors",
+          "case_id": "lost-unavailable",
+          "git_blob": "d50e7e0aebbe77d4f72e225a7bc6bdcbcc4316ed",
+          "scope": "Dimensionless envelope only; no general type revision.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        }
+      ],
+      "planned_case": {
+        "id": "OAIF-VP-027-C012",
+        "scenario": "Compare exact registered quantity/type/unit tuple with mismatched revision, absent identity and unavailable value.",
+        "expected": "Accept only supported tuple and presence rules; no silent substitution.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C013",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C013",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Availability remains distinct from zero after typed observation changes.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [
+        {
+          "path": "metamodel/outcome-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "available_zero",
+          "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/outcome-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "unavailable_absence",
+          "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/outcome-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "unavailable_zero_refused",
+          "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/outcome-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "available_missing_refused",
+          "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        }
+      ],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C013",
+        "scenario": "Compare available zero, unavailable without value, unavailable with value and absent required value.",
+        "expected": "First two distinct and valid where declared; invalid presence cases refused.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C018",
+      "target": "1.0.0",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C018",
+      "impact": "WORDING_CHANGED",
+      "concern": "Live context and durable restart are different scopes; current synthetic model covers only live context.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [
+        {
+          "path": "metamodel/behavior-review-01/vectors.json",
+          "group": "sequences",
+          "case_id": "continuity",
+          "git_blob": "15a5d0a345b2693fc728c8d61c1c4515a1e157a7",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        }
+      ],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C018",
+        "scenario": "Consume maximum counter, reject reuse, replace epoch and simulate restart without durable evidence.",
+        "expected": "No implicit wrap/reuse; unsupported durable continuity not inferred.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C019",
+      "target": "1.0.0",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C019",
+      "impact": "WORDING_CHANGED",
+      "concern": "Deadline failure effects must match each profile; readiness is not a state label.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [
+        {
+          "path": "metamodel/behavior-review-01/vectors.json",
+          "group": "services",
+          "case_id": "governed_chain",
+          "git_blob": "15a5d0a345b2693fc728c8d61c1c4515a1e157a7",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/behavior-review-01/vectors.json",
+          "group": "services",
+          "case_id": "legacy_cancellation",
+          "git_blob": "15a5d0a345b2693fc728c8d61c1c4515a1e157a7",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        }
+      ],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C019",
+        "scenario": "Compare valid transition, forbidden edge, exact deadline and late request under declared policy.",
+        "expected": "Exact initial state and edge result; late effect follows selected contract.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C020",
+      "target": "1.0.0",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C020",
+      "impact": "WORDING_CHANGED",
+      "concern": "Branching graph needs distinct computed readiness and stored state evidence.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [
+        {
+          "path": "metamodel/behavior-review-01/vectors.json",
+          "group": "services",
+          "case_id": "governed_chain",
+          "git_blob": "15a5d0a345b2693fc728c8d61c1c4515a1e157a7",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        }
+      ],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C020",
+        "scenario": "Use root with two children and one grandchild; remove and restore root readiness.",
+        "expected": "Dependent readiness/state follow declared policy; no undeclared automatic recovery.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C023",
+      "target": "1.0.0",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C023",
+      "impact": "WORDING_CHANGED",
+      "concern": "Local accepted enqueue differs from transport delivery and guarantee declarations.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [
+        {
+          "requirement": "OAIF-REQ-C023",
+          "path": "metamodel/communication-review-01/vectors.json",
+          "group": "subscriptions",
+          "case_id": "bounded_fifo",
+          "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+          "scope": "Local queue only.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        }
+      ],
+      "planned_case": {
+        "id": "OAIF-VP-027-C023",
+        "scenario": "Fill bounded synthetic queue, refuse one item, consume accepted items and compare delivery scope.",
+        "expected": "Capacity and ordering match local contract; no remote delivery claim from enqueue.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C024",
+      "target": "1.0.0",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C024",
+      "impact": "WORDING_CHANGED",
+      "concern": "Local cancellation model does not cover completion after cancellation intent or storage acknowledgement.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [
+        {
+          "path": "metamodel/communication-review-01/vectors.json",
+          "group": "requests",
+          "case_id": "completion",
+          "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/communication-review-01/vectors.json",
+          "group": "requests",
+          "case_id": "cancellation",
+          "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/communication-review-01/vectors.json",
+          "group": "requests",
+          "case_id": "expiry",
+          "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/communication-review-01/vectors.json",
+          "group": "requests",
+          "case_id": "refusal",
+          "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        }
+      ],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C024",
+        "scenario": "Separate cancellation intent, accepted completion, final acknowledgement and storage cessation.",
+        "expected": "Terminal disposition follows declared ordering; no inferred physical effect or release.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C037",
+      "target": "future",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C037",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Refined request effects must not introduce physical-control authority.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C037",
+        "scenario": "Use isolated metadata-only fixture with missing precondition and authority evidence.",
+        "expected": "Refusal under declared policy; no device operation or authorization inferred.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C038",
+      "target": "future",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C038",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Separate diagnostic fault lifecycle from record and clock quality.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C038",
+        "scenario": "Compare a valid historical record with unresolved fault and unavailable observation.",
+        "expected": "Independent dimensions retained; no inferred current fault state from record presence.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C039",
+      "target": "future",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C039",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "An execution acknowledgement does not establish durable persistence.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C039",
+        "scenario": "Compare accepted-only, committed and declared durable synthetic outcomes across a simulated restart.",
+        "expected": "Only evidence within declared failure model supports durable claim.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C040",
+      "target": "future",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C040",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Typed units and revisions affect parameter validation; activation remains product-owned.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C040",
+        "scenario": "Compare declared valid value, incompatible unit/revision and out-of-range value.",
+        "expected": "Only compatible values accepted for validation; no activation implied.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C041",
+      "target": "future",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C041",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Revised provenance does not equate artifact verification and activation.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C041",
+        "scenario": "Compare identified, verified-but-inactive and failed-activation metadata records.",
+        "expected": "Maintain distinct identity, verification, activation and recovery states.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C042",
+      "target": "future",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C042",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Cancellation, ordering and resource lifetime must remain explicit provider obligations.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C042",
+        "scenario": "Compare ordered and unordered provider declarations with completion records.",
+        "expected": "Observed order only supports declared scoped guarantee; no universal real-time claim.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C043",
+      "target": "future",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C043",
+      "impact": "WORDING_CHANGED",
+      "concern": "Virtual progression must distinguish requested from reached time and wall time.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C043",
+        "scenario": "Compare pause, partial step, reset and event disposition with explicit virtual epoch.",
+        "expected": "Observation timestamps use actual declared virtual context; no fabricated reached time.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C044",
+      "target": "future",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C044",
+      "impact": "WORDING_CHANGED",
+      "concern": "Existing measurement fields lack general aggregation basis and population identity.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [
+        {
+          "requirement": "OAIF-REQ-C044",
+          "path": "test-vectors/draft-resource-measurement-v1.json",
+          "group": "vectors",
+          "case_id": "valid-host",
+          "git_blob": "421676db52140357014a2a773de3e77c9e5b8456",
+          "scope": "Scope and availability; no aggregation identity.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C044",
+          "path": "test-vectors/draft-resource-measurement-v1.json",
+          "group": "vectors",
+          "case_id": "supplied-scope",
+          "git_blob": "421676db52140357014a2a773de3e77c9e5b8456",
+          "scope": "Scope and availability; no aggregation identity.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C044",
+          "path": "test-vectors/draft-resource-measurement-v1.json",
+          "group": "vectors",
+          "case_id": "unavailable",
+          "git_blob": "421676db52140357014a2a773de3e77c9e5b8456",
+          "scope": "Scope and availability; no aggregation identity.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C044",
+          "path": "test-vectors/draft-resource-measurement-v1.json",
+          "group": "vectors",
+          "case_id": "unavailable-with-value",
+          "git_blob": "421676db52140357014a2a773de3e77c9e5b8456",
+          "scope": "Scope and availability; no aggregation identity.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        }
+      ],
+      "planned_case": {
+        "id": "OAIF-VP-027-C044",
+        "scenario": "Compare lifetime memory peak, supplied sampled maximum and observed workload measurement.",
+        "expected": "Incompatible scope/aggregation not silently equated; unavailable not zero.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C046",
+      "target": "future",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C046",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Communication refusal and cancellation changes affect offline completion interpretation.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C046",
+        "scenario": "Disconnect before acknowledgement and reconnect without confirmation.",
+        "expected": "Previous completion remains unknown unless declared evidence establishes it.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C047",
+      "target": "future",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C047",
+      "impact": "WORDING_CHANGED",
+      "concern": "Artifact identity, transformation and trust need separate evidence.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C047",
+        "scenario": "Compare unchanged bytes, transformed artifact and missing source provenance.",
+        "expected": "Original and transformed identities retained distinctly; integrity does not imply trust.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C051",
+      "target": "future",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C051",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Transport guarantees must not be inferred from provider declarations alone.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C051",
+        "scenario": "Inspect a synthetic supported operation mapping and one unsupported delivery guarantee.",
+        "expected": "Only declared supported scope proceeds to verification; unsupported behavior explicitly recorded.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C069",
+      "target": "future",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C069",
+      "impact": "WORDING_CHANGED",
+      "concern": "Fault metadata scope, record quality and clock quality differ across profiles.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [
+        {
+          "requirement": "OAIF-REQ-C069",
+          "path": "test-vectors/draft-diagnostic-correlation-v1.json",
+          "group": "vectors",
+          "case_id": "complete",
+          "git_blob": "aa42208ec1b670c9b153bd84248eb7af6657a007",
+          "scope": "Membership-only correlation, no clock mapping.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C069",
+          "path": "test-vectors/draft-diagnostic-correlation-v1.json",
+          "group": "vectors",
+          "case_id": "missing",
+          "git_blob": "aa42208ec1b670c9b153bd84248eb7af6657a007",
+          "scope": "Membership-only correlation, no clock mapping.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C069",
+          "path": "test-vectors/draft-diagnostic-correlation-v1.json",
+          "group": "vectors",
+          "case_id": "duplicate",
+          "git_blob": "aa42208ec1b670c9b153bd84248eb7af6657a007",
+          "scope": "Membership-only correlation, no clock mapping.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C069",
+          "path": "test-vectors/draft-diagnostic-correlation-v1.json",
+          "group": "vectors",
+          "case_id": "unexpected",
+          "git_blob": "aa42208ec1b670c9b153bd84248eb7af6657a007",
+          "scope": "Membership-only correlation, no clock mapping.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        }
+      ],
+      "planned_case": {
+        "id": "OAIF-VP-027-C069",
+        "scenario": "Compare complete group with unknown record quality, distinct clock quality and unsupported metadata.",
+        "expected": "Completeness independent of validity and clock state; unmapped fields reported.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C070",
+      "target": "future",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C070",
+      "impact": "WORDING_CHANGED",
+      "concern": "Existing Studio local exchange subset is not a general ReqIF mapping.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C070",
+        "scenario": "Round-trip synthetic hierarchy and links, include unsupported controlled metadata.",
+        "expected": "Supported identities and links retained; excluded information reported without altering source.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C071",
+      "target": "future",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C071",
+      "impact": "WORDING_CHANGED",
+      "concern": "Virtual provider capability and exact interface revision are distinct from scheduler or persistence.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C071",
+        "scenario": "Compare provider with optional state restoration and one without it.",
+        "expected": "Only declared optional capability exercised; no inferred durable or timing guarantee.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C072",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C072",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "New observation identity may change presence and field semantics.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [
+        {
+          "path": "metamodel/representation-review-01/vectors.json",
+          "group": "encodeRefusals",
+          "case_id": "missing_available_value",
+          "git_blob": "ed7c2f366bd01ff8ac30769251daf51824fbf843",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/representation-review-01/vectors.json",
+          "group": "encodeRefusals",
+          "case_id": "unavailable_with_value",
+          "git_blob": "ed7c2f366bd01ff8ac30769251daf51824fbf843",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/representation-review-01/vectors.json",
+          "group": "encodeRefusals",
+          "case_id": "extra_field",
+          "git_blob": "ed7c2f366bd01ff8ac30769251daf51824fbf843",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        }
+      ],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C072",
+        "scenario": "Compare required/optional fields, unavailable payload and invalid typed value.",
+        "expected": "Exact profile presence and value rules enforced; no generic coercion.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C073",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C073",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "All changed acceptance scopes require fresh negative/boundary coverage inventory.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C073",
+        "scenario": "Compare planned cases against selected contract's declared refusal and boundary matrix.",
+        "expected": "Uncovered applicable case remains explicitly open; no admission claim.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C074",
+      "target": "future",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C074",
+      "impact": "WORDING_CHANGED",
+      "concern": "Resource projections must preserve measured population, origin and qualification scope.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [
+        {
+          "requirement": "OAIF-REQ-C074",
+          "path": "test-vectors/draft-resource-measurement-v1.json",
+          "group": "vectors",
+          "case_id": "valid-host",
+          "git_blob": "421676db52140357014a2a773de3e77c9e5b8456",
+          "scope": "Existing scope and origin subset.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C074",
+          "path": "test-vectors/draft-resource-measurement-v1.json",
+          "group": "vectors",
+          "case_id": "supplied-scope",
+          "git_blob": "421676db52140357014a2a773de3e77c9e5b8456",
+          "scope": "Existing scope and origin subset.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C074",
+          "path": "test-vectors/draft-resource-measurement-v1.json",
+          "group": "vectors",
+          "case_id": "supplied-origin-mismatch",
+          "git_blob": "421676db52140357014a2a773de3e77c9e5b8456",
+          "scope": "Existing scope and origin subset.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C074",
+          "path": "test-vectors/draft-resource-measurement-v1.json",
+          "group": "delta",
+          "case_id": "scope",
+          "git_blob": "421676db52140357014a2a773de3e77c9e5b8456",
+          "scope": "Delta rejects different scopes; no generic projection.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        }
+      ],
+      "planned_case": {
+        "id": "OAIF-VP-027-C074",
+        "scenario": "Compare host-process, host-domain, target and supplied records with same numeric value.",
+        "expected": "No silent promotion or attribution change; explicit unsupported disposition.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C076",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C076",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Revised operation effects and measurement metadata may require model attribute refinements.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C076",
+        "scenario": "Remove mandatory synthetic contract attribute and provide justified not-applicable example.",
+        "expected": "Missing mandatory field refused; only permitted justified exclusion accepted.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C077",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C077",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Changed definitions may require regenerated bindings and distinct exact provenance.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C077",
+        "scenario": "Regenerate selected representation with pinned input and generator revision; compare metadata.",
+        "expected": "Recorded identities match actual inputs; no claim about unrelated generated artifacts.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C078",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C078",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Expanded quantity semantics require explicit domain/loss behavior.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [
+        {
+          "path": "metamodel/quantity-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "exact_only_fraction",
+          "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/quantity-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "round_tie_positive",
+          "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/quantity-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "round_tie_negative",
+          "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/quantity-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "round_overflow",
+          "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        }
+      ],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C078",
+        "scenario": "Compare exact conversion, fractional conversion under exact-only rule and rounded overflow.",
+        "expected": "Exact result or declared rounding/refusal; no silent loss.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C079",
+      "target": "1.0.0",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C079",
+      "impact": "WORDING_CHANGED",
+      "concern": "Shared labels must not equate arithmetic and capacity outcomes.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [
+        {
+          "requirement": "OAIF-REQ-C079",
+          "path": "metamodel/outcome-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "numeric_ok",
+          "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+          "scope": "Classification only, no downstream binding adapter.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C079",
+          "path": "metamodel/outcome-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "binary32_overflow",
+          "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+          "scope": "Classification only, no downstream binding adapter.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C079",
+          "path": "metamodel/outcome-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "ok_wrong_facet",
+          "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+          "scope": "Classification only, no downstream binding adapter.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C079",
+          "path": "metamodel/outcome-review-01/vectors.json",
+          "group": "vectors",
+          "case_id": "unknown_revision",
+          "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+          "scope": "Classification only, no downstream binding adapter.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        }
+      ],
+      "planned_case": {
+        "id": "OAIF-VP-027-C079",
+        "scenario": "Compare operation-scoped numeric overflow, unrelated queue full and unsupported binding result.",
+        "expected": "Distinct mappings and effects; no global enum equivalence.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C081",
+      "target": "1.0.0",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C081",
+      "impact": "WORDING_CHANGED",
+      "concern": "Storage release is separate from cancellation and completion; no-heap claims require actual target evidence.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C081",
+        "scenario": "Exercise synthetic acquisition, pending operation, cancel request and acknowledged cessation; inspect storage ownership.",
+        "expected": "Reuse only after declared cessation; resource claims bounded to exercised platform.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C082",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C082",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Revised observation identity and provenance require applicable configuration evidence.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C082",
+        "scenario": "Compare complete, missing and inconsistent producer/configuration identifiers.",
+        "expected": "Follow profile rules; identifiers do not establish authenticity.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C083",
+      "target": "1.0.0",
+      "revision": "0.2.0-draft.1",
+      "verification_id": "OAIF-VER-C083",
+      "impact": "WORDING_CHANGED",
+      "concern": "No current exact linked fixture proves cross-domain interval comparison.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C083",
+        "scenario": "Compare same-domain order, absent mapping, incompatible reference epoch and overlapping declared intervals.",
+        "expected": "No strict order for incomparable or overlapping cases; only applicable declared bounds support order.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C084",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C084",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Sequence refusals must preserve declared continuity state despite revised restart policy.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [
+        {
+          "path": "metamodel/behavior-review-01/vectors.json",
+          "group": "sequences",
+          "case_id": "continuity",
+          "git_blob": "15a5d0a345b2693fc728c8d61c1c4515a1e157a7",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        }
+      ],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C084",
+        "scenario": "Reject duplicate and retired-epoch records, then submit valid current-epoch record.",
+        "expected": "Only declared state effects occur; valid subsequent record follows retained context.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C085",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C085",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Discovery availability distinct from dependency readiness and transport reachability.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [
+        {
+          "path": "metamodel/communication-review-01/vectors.json",
+          "group": "discovery",
+          "case_id": "available",
+          "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/communication-review-01/vectors.json",
+          "group": "discovery",
+          "case_id": "unavailable",
+          "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/communication-review-01/vectors.json",
+          "group": "discovery",
+          "case_id": "unsupported",
+          "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        },
+        {
+          "path": "metamodel/communication-review-01/vectors.json",
+          "group": "discovery",
+          "case_id": "unknown_service",
+          "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        }
+      ],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C085",
+        "scenario": "Compare exact available revision, unavailable provider and unsupported revision.",
+        "expected": "Exact identity and scoped outcome; no authentication or reachability inference.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C086",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C086",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Local publication lifecycle does not establish distributed delivery.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [
+        {
+          "path": "metamodel/communication-review-01/vectors.json",
+          "group": "subscriptions",
+          "case_id": "bounded_fifo",
+          "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+          "disposition": "RETAIN_AS_PARTIAL_REASSESS_SCOPE"
+        }
+      ],
+      "new_case_links": [],
+      "planned_case": {
+        "id": "OAIF-VP-027-C086",
+        "scenario": "Open local subscription, accept item, close with pending item, attempt post-close delivery.",
+        "expected": "Declared termination and discard effects; no delivery beyond local scope.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C087",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C087",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Conditional stream inclusion and overload policy still unresolved.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [
+        {
+          "requirement": "OAIF-REQ-C087",
+          "path": "metamodel/communication-review-01/vectors.json",
+          "group": "subscriptions",
+          "case_id": "bounded_fifo",
+          "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+          "scope": "Local bounded queue example, not general stream.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        }
+      ],
+      "planned_case": {
+        "id": "OAIF-VP-027-C087",
+        "scenario": "For synthetic supported stream, reach exact capacity then exceed it.",
+        "expected": "Explicit declared overload outcome; no silent drop or general stream qualification.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C088",
+      "target": "1.0.0",
+      "revision": "0.1.0-draft.1",
+      "verification_id": "OAIF-VER-C088",
+      "impact": "DEPENDENCY_REVIEW_REQUIRED",
+      "concern": "Dependency graph validation is not behavioral composition verification.",
+      "disposition": "OPEN_REVIEW_REQUIRED",
+      "original_case_links": [],
+      "new_case_links": [
+        {
+          "requirement": "OAIF-REQ-C088",
+          "path": "metamodel/compatibility-review-01/vectors.json",
+          "group": "compositions",
+          "case_id": "minimal_core",
+          "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+          "scope": "Registry composition, not behavioral composition.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C088",
+          "path": "metamodel/compatibility-review-01/vectors.json",
+          "group": "compositions",
+          "case_id": "simulation_requires_time",
+          "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+          "scope": "Registry composition, not behavioral composition.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        },
+        {
+          "requirement": "OAIF-REQ-C088",
+          "path": "metamodel/compatibility-review-01/vectors.json",
+          "group": "compositions",
+          "case_id": "explicit_exclusion",
+          "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+          "scope": "Registry composition, not behavioral composition.",
+          "disposition": "PARTIAL_REVIEW_LINK_NOT_ACCEPTANCE"
+        }
+      ],
+      "planned_case": {
+        "id": "OAIF-VP-027-C088",
+        "scenario": "Compare valid declared combination and one with conflicting cross-profile outcome semantics.",
+        "expected": "Unresolved behavioral conflict blocks qualification even if dependencies resolve.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "evidence_state": "NOT_VERIFIED"
+    }
+  ]
+}

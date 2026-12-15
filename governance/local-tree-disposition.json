@@ -2012,6 +2012,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate SRS refinement and independent review preparation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/impact-verification-review-027.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only change impact and requirement-specific verification planning",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS verification readiness",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/impact-verification-review-027.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only change impact and requirement-specific verification planning",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS verification readiness",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_impact_verification_027.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only change impact and requirement-specific verification planning",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS verification readiness",
+      "steward": "OAIF maintainers"
     }
   ]
 }
