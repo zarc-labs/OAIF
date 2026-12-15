@@ -836,6 +836,38 @@
       "consumers": "OAIF profile generators and review validators",
       "relevance": "representation and verification",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/shared-record-anchor-increment.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Static downstream interface anchor review increment",
+      "consumers": "OAIF maintainers and downstream integration reviewers",
+      "relevance": "source provenance and classification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/verify_shared_record_anchors.py",
+      "disposition": "RETAIN",
+      "purpose": "Static downstream interface anchor review increment",
+      "consumers": "OAIF maintainers and downstream integration reviewers",
+      "relevance": "source provenance and classification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_shared_record_anchors.py",
+      "disposition": "RETAIN",
+      "purpose": "Static downstream interface anchor review increment",
+      "consumers": "OAIF maintainers and downstream integration reviewers",
+      "relevance": "source provenance and classification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/shared-interface-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Static downstream interface anchor review increment",
+      "consumers": "OAIF maintainers and downstream integration reviewers",
+      "relevance": "source provenance and classification",
+      "steward": "OAIF maintainers"
     }
   ]
 }
