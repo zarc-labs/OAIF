@@ -988,6 +988,46 @@
       "consumers": "OAIF review conformance runner",
       "relevance": "cross-language state semantics",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-measurement-diagnostic-profiles.md",
+      "disposition": "RETAIN",
+      "purpose": "Portable resource measurement and diagnostic metadata review",
+      "consumers": "OAIF domain profile reviewers and tests",
+      "relevance": "measurement and diagnostic semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/measurement.py",
+      "disposition": "RETAIN",
+      "purpose": "Portable resource measurement and diagnostic metadata review",
+      "consumers": "OAIF domain profile reviewers and tests",
+      "relevance": "measurement and diagnostic semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-resource-measurement-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Portable resource measurement and diagnostic metadata review",
+      "consumers": "OAIF domain profile reviewers and tests",
+      "relevance": "measurement and diagnostic semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-diagnostic-correlation-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Portable resource measurement and diagnostic metadata review",
+      "consumers": "OAIF domain profile reviewers and tests",
+      "relevance": "measurement and diagnostic semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_measurement_diagnostic_profiles.py",
+      "disposition": "RETAIN",
+      "purpose": "Portable resource measurement and diagnostic metadata review",
+      "consumers": "OAIF domain profile reviewers and tests",
+      "relevance": "measurement and diagnostic semantics",
+      "steward": "OAIF maintainers"
     }
   ]
 }

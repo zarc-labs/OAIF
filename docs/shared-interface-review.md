@@ -15,3 +15,5 @@ This requires the pinned commits. No runtime execution, exhaustive caller
 analysis or rights clearance is inferred. The 22 ad-hoc record families
 remain review inputs; product-specific material stays product-owned until
 semantics, callers, portability and rights are individually resolved.
+
+The draft resource measurement and diagnostic correlation proposals use the distinctions observed in selected host, runtime-memory and diagnostic source files. They are original portable proposals, not byte-compatible product contracts. Exact adapter semantics and actual runtime caller qualification remain pending.
