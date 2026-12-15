@@ -1,0 +1,284 @@
+{
+  "schema": "oaif.candidate-profile-families/1",
+  "status": "DRAFT_NOT_APPROVED",
+  "note": "Families are planning constructs, not registered contract IDs or normative conformance profiles. Core is semantic, not executable. Dependencies are preliminary minimum semantic references, not final runtime or binding dependencies. No implicit composition, no exact compatible revision range or feature guarantee yet. Resource evidence and selected binding/tooling obligations remain applicable release/process obligations even where operational resource profiles are future.",
+  "profiles": [
+    {
+      "id": "candidate.core",
+      "target": "1.0.0",
+      "kind": "COMMON_SEMANTIC_RULES",
+      "proposed_semantic_dependencies": [],
+      "domains": [
+        "foundation",
+        "composition"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.numeric",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "numeric"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.time",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "time"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.sequence",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "sequence"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.observation",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "observation"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.service",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "service"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.compatibility",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "compatibility"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.communication",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "communication"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.representation",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "representation"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.resources",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "resources"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.hardware",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "hardware"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.control",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "control"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.diagnostics",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "diagnostics"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.persistence",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "persistence"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.configuration",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "configuration"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.deployment",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "deployment"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.execution",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "execution"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.simulation",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core",
+        "candidate.time"
+      ],
+      "domains": [
+        "simulation"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.measurement",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "measurement"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.accelerator",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "accelerator"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.offboard",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "offboard"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.engineering",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core"
+      ],
+      "domains": [
+        "engineering"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    {
+      "id": "candidate.network",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "proposed_semantic_dependencies": [
+        "candidate.core",
+        "candidate.communication"
+      ],
+      "domains": [
+        "network"
+      ],
+      "status": "PROPOSED_NOT_REGISTERED"
+    }
+  ]
+}

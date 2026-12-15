@@ -1,0 +1,162 @@
+{
+  "schema": "oaif.maintenance-review-vectors/1",
+  "status": "REVIEW_ONLY",
+  "issues": [
+    {
+      "id": "triage",
+      "from": "REPORTED",
+      "to": "TRIAGED",
+      "fields": {},
+      "expected": true
+    },
+    {
+      "id": "proposal",
+      "from": "TRIAGED",
+      "to": "PROPOSED",
+      "fields": {},
+      "expected": true
+    },
+    {
+      "id": "skip_review",
+      "from": "PROPOSED",
+      "to": "CORRECTED",
+      "fields": {},
+      "expected": false
+    },
+    {
+      "id": "independent_review",
+      "from": "PROPOSED",
+      "to": "REVIEWED",
+      "fields": {
+        "independent": true
+      },
+      "expected": true
+    },
+    {
+      "id": "self_review",
+      "from": "PROPOSED",
+      "to": "REVIEWED",
+      "fields": {
+        "independent": false
+      },
+      "expected": false
+    },
+    {
+      "id": "correction",
+      "from": "REVIEWED",
+      "to": "CORRECTED",
+      "fields": {
+        "correction": "synthetic-fix-01"
+      },
+      "expected": true
+    },
+    {
+      "id": "missing_correction",
+      "from": "REVIEWED",
+      "to": "CORRECTED",
+      "fields": {},
+      "expected": false
+    },
+    {
+      "id": "close_with_disposition",
+      "from": "CORRECTED",
+      "to": "CLOSED",
+      "fields": {
+        "correction": "synthetic-fix-01",
+        "support_disposition": "review-only"
+      },
+      "expected": true
+    },
+    {
+      "id": "close_without_disposition",
+      "from": "CORRECTED",
+      "to": "CLOSED",
+      "fields": {
+        "correction": "synthetic-fix-01"
+      },
+      "expected": false
+    },
+    {
+      "id": "defer_with_reason",
+      "from": "TRIAGED",
+      "to": "DEFERRED",
+      "fields": {
+        "rationale": "await evidence"
+      },
+      "expected": true
+    },
+    {
+      "id": "reject_without_reason",
+      "from": "TRIAGED",
+      "to": "REJECTED",
+      "fields": {},
+      "expected": false
+    },
+    {
+      "id": "retriage",
+      "from": "DEFERRED",
+      "to": "TRIAGED",
+      "fields": {},
+      "expected": true
+    },
+    {
+      "id": "closed_immutable",
+      "from": "CLOSED",
+      "to": "TRIAGED",
+      "fields": {},
+      "expected": false
+    }
+  ],
+  "decisions": [
+    {
+      "id": "unconflicted_review",
+      "conflicted": false,
+      "independent": true,
+      "override": false,
+      "expected": "REVIEW_ELIGIBLE"
+    },
+    {
+      "id": "sponsor_as_reviewer",
+      "conflicted": true,
+      "independent": true,
+      "override": false,
+      "expected": "DEFER"
+    },
+    {
+      "id": "no_independent_reviewer",
+      "conflicted": false,
+      "independent": false,
+      "override": false,
+      "expected": "DEFER"
+    },
+    {
+      "id": "sponsor_override",
+      "conflicted": false,
+      "independent": true,
+      "override": true,
+      "expected": "REJECT_CONDITION"
+    }
+  ],
+  "recognition": [
+    {
+      "id": "aspiration",
+      "kind": "aspiration",
+      "expected": "LABEL_AS_ASPIRATION"
+    },
+    {
+      "id": "unsupported_claim",
+      "kind": "recognition",
+      "organization": "Example",
+      "expected": "BLOCK"
+    },
+    {
+      "id": "synthetic_complete_claim",
+      "kind": "recognition",
+      "organization": "Example",
+      "scope": "fixture only",
+      "decision": "synthetic-decision",
+      "independent": true,
+      "expected": "REVIEW_ELIGIBLE"
+    }
+  ]
+}

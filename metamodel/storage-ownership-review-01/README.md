@@ -1,0 +1,9 @@
+# Logical storage ownership review — increment 029
+
+2026-12-15. REVIEW ONLY. Prior exact commit 4d79cb8864a5a3ec813b5acf9536e2132e4eb88f passed workflow 49537151356, job 152516346889: 185 unittest tests, including Python and Node clock comparison suites.
+
+This experiment partially addresses OAIF-VP-027-C024 and OAIF-VP-027-C081 and scoped refusal behavior in C005. It is not a storage allocator, executor, cancellation API or actual memory guarantee. It defines a single serialized synthetic slot, generation-scoped owner and request, cancellation intent, immutable terminal outcome and separately asserted access cessation. A submitted reservation can release only after terminal disposition and cessation. An unsubmitted reservation may release immediately. Completion may win after cancellation intent. Duplicate, wrong-context and invalid events preserve state. Generation exhaustion refuses reuse. The fixture seed is not durable restart support.
+
+24 shared traces (87 event outcomes) passed the actual JavaScript function body before commit. Python implementation and Node runner are added to CI, not executed at creation. Expected snapshots are explicitly authored; no actual storage access, concurrent execution, memory alignment, no-heap configuration, real scheduling or physical completion is tested. Python and JavaScript are separate implementations from the same author, not independent qualification. Owner tokens are equality labels, not authenticated identities. Numeric inputs use JSON integral tokens in fixtures; Python native arguments require int while JavaScript uses safe integer numbers. No source code copied from ZARC or Studio.
+
+No existing registry, published contract, candidate wording, authority, conflict disposition or formal verification state is changed. All requirements remain NOT_VERIFIED.

@@ -1,0 +1,9 @@
+# Communication review increment 01 — 2026-12-15
+
+Review only. The 90 candidate requirements and 13 registered draft contracts remain unchanged. No freeze, normative admission or release authorization.
+
+The existing registry has no general publish/subscribe, RPC or streaming contract. External scope screening establishes substantial overlap: Eclipse uProtocol provides transport abstraction, messaging patterns and discovery/subscription services; OMG DDS provides data-centric publish/subscribe and quality-of-service policies. AUTOSAR's working group page could only be screened via search results because direct access failed. See model.json for source URLs and limitations. No detailed version-pinned mapping, rights disposition, or equivalence claim.
+
+Three original synthetic local experiments clarify observable behavior for later comparison: bounded FIFO subscription with explicit close/discard, a single local request with inclusive completion deadline and explicit terminal expiry, and static exact-revision discovery. No networking, remote cancellation guarantee, retry, payload, general streaming, negotiated binding or physical control. Queue capacity is a logical sample count, not measured memory usage. No delivery assurance beyond local enqueue. A new subscription or request instance requires explicit creation.
+
+Executed 15 subscription steps, 14 request steps, 7 discovery cases and 4 invalid initializations in the JavaScript module body. Node driver and Python CI wrapper added. Repository CI and independent evidence remain outstanding. G11 remains OPEN_REVIEW_REQUIRED; requirements C023/C024/C085/C086/C087/C090 are candidate links only. Review exact external specifications, compare delivery/ordering, stream flow control and lifecycle guarantees, and decide reuse versus mapping before new normative definitions. Run node metamodel/check_communication_review.mjs.

@@ -1,0 +1,70 @@
+"""Validate pinned candidate evidence index without claiming verification closure."""
+import json
+from pathlib import Path
+import subprocess
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / "requirements/draft-increment-01"
+
+
+class ConsolidatedEvidenceTests(unittest.TestCase):
+    def test_pinned_index(self):
+        def read(name):
+            return json.loads((BASE / name).read_text(encoding="utf-8"))
+        q = read("candidates.json")
+        a = read("alignment.json")
+        e = read("review-evidence-index.json")
+        self.assertEqual(e["status"], "REVIEW_ONLY")
+        self.assertIs(e["normative_admission"], False)
+        rows = {r["requirement"]: r for r in e["rows"]}
+        self.assertEqual(len(rows), len(e["rows"]))
+        self.assertEqual(set(rows), {r["id"] for r in q["records"]})
+        aligned = {r["requirement"]: r for r in a["rows"]}
+        allowed = {"PARTIAL_REVIEW_ARTIFACT", "RESEARCH_LEAD_ONLY",
+                   "EXTERNAL_OR_APPROVAL_GATE", "NO_SPECIFIC_DESIGN_LINK_YET"}
+        for r in q["records"]:
+            row = rows[r["id"]]
+            self.assertEqual(row["target"], r["target"])
+            self.assertEqual(row["acceptance"], r["acceptance"])
+            self.assertEqual(row["method"], r["method"])
+            self.assertEqual(row["needs"], aligned[r["id"]]["needs"])
+            self.assertEqual(row["clause"], aligned[r["id"]]["clause"])
+            self.assertEqual(row["evidence_state"], "NOT_VERIFIED")
+            self.assertIn(row["disposition"], allowed)
+            self.assertTrue(row["remaining"].strip())
+            self.assertEqual(bool(row["related_design"]),
+                             row["disposition"] != "NO_SPECIFIC_DESIGN_LINK_YET")
+
+    def test_source_pins(self):
+        e = json.loads((BASE / "review-evidence-index.json").read_text(encoding="utf-8"))
+        # Shallow CI checkout can lack the historical commit. Compare against
+        # exact tracked current blob IDs instead; changed inputs require review.
+        raw = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-s", "-z"])
+        tracked = {}
+        for record in raw.split(b"\0"):
+            if record:
+                metadata, path = record.split(b"\t", 1)
+                mode, blob, stage = metadata.split()
+                self.assertEqual(stage, b"0")
+                tracked[path.decode("utf-8")] = blob.decode("ascii")
+        for row in e["rows"]:
+            for link in row["related_design"] + row["related_tests"]:
+                path = link["path"]
+                historical = link["git_blob"]
+                current = tracked.get(path)
+                # The owner-approved licensing transition changed one policy test,
+                # not the historical review evidence. Reproduce the original pin
+                # and require the exact reviewed successor; all other drift fails.
+                if (path, historical) == (
+                    "tests/test_admission_readiness.py",
+                    "314245f3ed1ff612898e0dd508f15dc8f69f2ef7",
+                ):
+                    original = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        "850356c156905d2126c035e68649ca52864d4c2b:" + path,
+                    ]).decode().strip()
+                    self.assertEqual(original, historical)
+                    self.assertEqual(current, "06a2fab6d318cf03794157706de0dc221effda62", path)
+                else:
+                    self.assertEqual(current, historical, path)

@@ -6,7 +6,9 @@
     "path": "governance/project-policy-decision.json",
     "fields": [
       "policy.licensing.eligible_new_specifications"
-    ]
+    ],
+    "revision": "850356c156905d2126c035e68649ca52864d4c2b",
+    "blob": "d45b55dd4ebaacda23e9d80978368f9eef213882"
   },
   "licensing": {
     "eligible_new_code": "Apache-2.0",

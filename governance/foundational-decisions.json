@@ -1,0 +1,907 @@
+{
+  "schema": "oaif.foundational-decisions/1",
+  "date": "2026-12-15",
+  "status": "APPROVED_PROJECT_DIRECTION",
+  "source": {
+    "kind": "project-user-direction",
+    "method": "Nine sequential decision questionnaires; explicit user approval summaries for all 120 options in the project conversation.",
+    "representation": "Faithful concise transcription of the selected options; not a cryptographically signed decision or verbatim transcript."
+  },
+  "prior_policy": "governance/project-policy-decision.json",
+  "scope": {
+    "implementation_preparation_authorized": true,
+    "normative_admission": false,
+    "production_qualified": false,
+    "release_authorized": false,
+    "current_contract_authority": "zarc-labs/ZARC"
+  },
+  "phases": [
+    {
+      "number": 1,
+      "name": "Fundamental vision",
+      "count": 8
+    },
+    {
+      "number": 2,
+      "name": "Specification foundation",
+      "count": 8
+    },
+    {
+      "number": 3,
+      "name": "Technical architecture",
+      "count": 12
+    },
+    {
+      "number": 4,
+      "name": "Automotive functional domains",
+      "count": 16
+    },
+    {
+      "number": 5,
+      "name": "Conformance and interoperability",
+      "count": 14
+    },
+    {
+      "number": 6,
+      "name": "Global standards and adoption",
+      "count": 14
+    },
+    {
+      "number": 7,
+      "name": "Governance and licensing",
+      "count": 16
+    },
+    {
+      "number": 8,
+      "name": "Repository and implementation",
+      "count": 16
+    },
+    {
+      "number": 9,
+      "name": "Release scope and acceptance",
+      "count": 16
+    }
+  ],
+  "decisions": [
+    {
+      "id": "OAIF-001",
+      "phase": 1,
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Comprehensive global automotive interoperability framework; small mandatory core and independently selectable domain profiles."
+    },
+    {
+      "id": "OAIF-002",
+      "phase": 1,
+      "choice": "C",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Minimal common semantic core with modular capability profiles; avoid unnecessary runtime, hardware, language or middleware dependencies."
+    },
+    {
+      "id": "OAIF-003",
+      "phase": 1,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Completely implementation-independent specifications; ZARC is an optional reference implementation."
+    },
+    {
+      "id": "OAIF-004",
+      "phase": 1,
+      "choice": "C",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Language-neutral semantics first: meaning, behavior, units, errors and lifecycle precede language and transport mappings."
+    },
+    {
+      "id": "OAIF-005",
+      "phase": 1,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Accommodate MCUs, ECUs, zonal controllers, HPCs, virtual systems and engineering hosts through appropriate profiles."
+    },
+    {
+      "id": "OAIF-006",
+      "phase": 1,
+      "choice": "C",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Operating-system independence, including bare metal, RTOS, Linux, AUTOSAR environments and hypervisors."
+    },
+    {
+      "id": "OAIF-007",
+      "phase": 1,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Complement and map existing standards using rights-cleared concepts and mappings; do not duplicate restricted material."
+    },
+    {
+      "id": "OAIF-008",
+      "phase": 1,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Minimize overhead and pay only for selected capabilities; allow static allocation and bounded resource use."
+    },
+    {
+      "id": "OAIF-009",
+      "phase": 2,
+      "choice": "C",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Common semantic foundation covering terminology, types, units, identity, validity, errors, time vocabulary, compatibility and authority; implementation obligations depend on declared profiles."
+    },
+    {
+      "id": "OAIF-010",
+      "phase": 2,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Canonical machine-readable semantic metamodel, reviewed normative rules and deterministic generation of applicable schemas, bindings and documentation."
+    },
+    {
+      "id": "OAIF-011",
+      "phase": 2,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Independent controlled OAIF needs, requirements, clauses, verification criteria and traceability; map relevant product requirements without inheriting product internals."
+    },
+    {
+      "id": "OAIF-012",
+      "phase": 2,
+      "choice": "C",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Portable type and quantity system separating ranges, precision, units, dimensions, scaling, validity and conversion semantics from representation; allow fixed-point and floating-point profiles."
+    },
+    {
+      "id": "OAIF-013",
+      "phase": 2,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Governed OAIF namespace plus separately governed vendor and experimental namespaces with explicit identity and version rules."
+    },
+    {
+      "id": "OAIF-014",
+      "phase": 2,
+      "choice": "C",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Common semantic outcomes, refusal semantics and state effects with profile-specific detail and language or protocol mappings."
+    },
+    {
+      "id": "OAIF-015",
+      "phase": 2,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Classify, generalize, verify and migrate downstream contracts after actual caller, semantics, provenance, portability and rights review; retain product-specific interfaces locally."
+    },
+    {
+      "id": "OAIF-016",
+      "phase": 2,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Independently version semantic contracts, mappings and bindings; immutable framework releases with exact compatibility manifests, migration and deprecation policies."
+    },
+    {
+      "id": "OAIF-017",
+      "phase": 3,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Portable hardware capability and behavior contracts specifying capabilities, limits, operations and outcomes; leave drivers and realization to implementations."
+    },
+    {
+      "id": "OAIF-018",
+      "phase": 3,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Language-neutral contracts with multiple justified language bindings, including C, C++, Rust and Python; semantic model remains authoritative."
+    },
+    {
+      "id": "OAIF-019",
+      "phase": 3,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Transport-independent publish/subscribe, request/response, events, streaming, ordering, delivery quality and cancellation semantics."
+    },
+    {
+      "id": "OAIF-020",
+      "phase": 3,
+      "choice": "C",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Multiple reviewed representation and transport profiles, including efficient binary, JSON, CBOR and existing automotive mappings, with semantic preservation."
+    },
+    {
+      "id": "OAIF-021",
+      "phase": 3,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "General typed observations with signal identity, physical quantities, structured data, validity, quality, timestamps and governed vocabulary mappings."
+    },
+    {
+      "id": "OAIF-022",
+      "phase": 3,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Unified multi-clock model for domains, epochs, monotonic time, uncertainty, holdover, freshness and sequencing with explicit cross-domain mappings."
+    },
+    {
+      "id": "OAIF-023",
+      "phase": 3,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Explicit timing and resource profiles: deadlines, latency, jitter, scheduling assumptions, overload and bounded resource declarations where applicable."
+    },
+    {
+      "id": "OAIF-024",
+      "phase": 3,
+      "choice": "C",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Common lifecycle with static and dynamic profiles for identity, discovery, dependencies, readiness, degradation, failure, recovery and version negotiation."
+    },
+    {
+      "id": "OAIF-025",
+      "phase": 3,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Portable resource contracts supporting static and dynamic allocation, ownership, memory limits, budgets and deterministic refusal."
+    },
+    {
+      "id": "OAIF-026",
+      "phase": 3,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Implementation-independent execution semantics for ordering, reentrancy, synchronization assumptions, asynchronous completion and applicable guarantees."
+    },
+    {
+      "id": "OAIF-027",
+      "phase": 3,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Semantic and source portability first; independently qualify ABI profiles for specific architectures and toolchains when needed."
+    },
+    {
+      "id": "OAIF-028",
+      "phase": 3,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Extensible reviewed capability profiles for emerging processors, accelerators, middleware and execution environments without breaking the stable foundation."
+    },
+    {
+      "id": "OAIF-029",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Portable control requests and responses with explicit authority, preconditions, validity and refusal; vehicle-specific control algorithms and safety decisions remain outside OAIF."
+    },
+    {
+      "id": "OAIF-030",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Capability-based sensor and actuator profiles for quantities, calibration identity, quality, operating constraints and lifecycle, independent of drivers."
+    },
+    {
+      "id": "OAIF-031",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Transport-neutral vehicle network contracts with reviewed mappings for CAN, LIN, Ethernet and other networks, including limitations."
+    },
+    {
+      "id": "OAIF-032",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Portable diagnostic semantics for fault identity, lifecycle, status, severity, snapshots and access boundaries; evaluate existing standard mappings."
+    },
+    {
+      "id": "OAIF-033",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Common health and recovery contracts covering degradation, dependencies, recovery, freshness and escalation reporting without prescribing vehicle recovery policy."
+    },
+    {
+      "id": "OAIF-034",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Portable persistence profiles covering identity, durability, consistency, applicable transactions, retention and failure semantics."
+    },
+    {
+      "id": "OAIF-035",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Typed versioned configuration and calibration: parameters, units, ranges, defaults, provenance, compatibility, validation and controlled change application."
+    },
+    {
+      "id": "OAIF-036",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Portable artifact and software lifecycle contracts for identity, compatibility, dependencies, verification state, installation, activation, rollback and recovery; execution is implementation-specific."
+    },
+    {
+      "id": "OAIF-037",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Security semantics with explicit identity, authorization, integrity expectations, confidentiality classification, auditability and trust assumptions; reviewed mappings."
+    },
+    {
+      "id": "OAIF-038",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Safety-aware authority, assumptions, integrity expectations, failure semantics and evidence interfaces; separate product safety cases and certification."
+    },
+    {
+      "id": "OAIF-039",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Portable simulation provider profiles for virtual ECU identity, execution capabilities, time progression, synchronization, scenario and observation exchange."
+    },
+    {
+      "id": "OAIF-040",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Portable digital twin model identity, topology, state, observation provenance, validity and model-to-runtime correspondence; evaluate existing exchange standards."
+    },
+    {
+      "id": "OAIF-041",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Portable measurement, recording and replay semantics for channels, units, clocks, quality, gaps, recording identity, replay controls and provenance."
+    },
+    {
+      "id": "OAIF-042",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Optional AI and accelerator capability, operation, model identity, resource, outcome and assurance profiles independent of vendor implementation."
+    },
+    {
+      "id": "OAIF-043",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Optional edge and offboard profiles for exchange, connectivity, data ownership, synchronization and disconnected operation; core usable offline."
+    },
+    {
+      "id": "OAIF-044",
+      "phase": 4,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Portable engineering artifact identity, traceability, evidence provenance, verification results and compatibility; map existing standards and keep private artifacts local."
+    },
+    {
+      "id": "OAIF-045",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Evidence-based profile conformance with declared contract versions, supported profiles, applicable requirements and executed evidence."
+    },
+    {
+      "id": "OAIF-046",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Registry-driven conformance mapping each normative requirement and revision to methods, fixtures and execution adapters; detect missing coverage."
+    },
+    {
+      "id": "OAIF-047",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "At least two separately developed implementations with independently reviewed evidence for applicable contract admission; drafts may precede this gate."
+    },
+    {
+      "id": "OAIF-048",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Demonstrate independent producer-consumer interoperability where applicable, including capability negotiation and semantic preservation."
+    },
+    {
+      "id": "OAIF-049",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Comprehensive positive, negative, boundary, stateful, compatibility, property-based and applicable resource-limit verification."
+    },
+    {
+      "id": "OAIF-050",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Mandatory cross-profile composition and consistency verification of shared types, units, clock quality, lifecycle, authority and mappings."
+    },
+    {
+      "id": "OAIF-051",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Profile-specific platform and toolchain matrices; qualify relevant OS, bare metal, architecture, language and compiler combinations and declare limitations."
+    },
+    {
+      "id": "OAIF-052",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Measure applicable timing, memory, latency, throughput and resource bounds under documented representative conditions."
+    },
+    {
+      "id": "OAIF-053",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Independently executable offline conformance kits with immutable specifications, fixtures, tools, dependencies and instructions; no product checkout."
+    },
+    {
+      "id": "OAIF-054",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Revision-bound evidence identifying contracts, requirements, implementation, fixtures, builds, environment, outcomes and limitations."
+    },
+    {
+      "id": "OAIF-055",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Transparent profile-specific declarations distinguishing self-tested, independently verified and formally recognized claims; define recognition before certification marks."
+    },
+    {
+      "id": "OAIF-056",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Continuous revision-aware regression, historical fixtures, compatibility matrices and migration tests."
+    },
+    {
+      "id": "OAIF-057",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Separate interface conformance from product safety, security and regulatory assessments; document assumptions and evidence boundaries."
+    },
+    {
+      "id": "OAIF-058",
+      "phase": 5,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "First normative baseline requires reviewed contracts, traceable requirements, executable offline tests, applicable independent implementations, interoperability, rights and explicit release approval."
+    },
+    {
+      "id": "OAIF-059",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Globally inclusive interoperability across Europe, Asia, Americas, Africa, Middle East and Oceania without vendor or regional preference."
+    },
+    {
+      "id": "OAIF-060",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Complement AUTOSAR Classic and Adaptive through reviewed, rights-cleared compatibility mappings and explicit limitations."
+    },
+    {
+      "id": "OAIF-061",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Apply POSIX-inspired portability discipline with optional mappings; do not require POSIX or an OS."
+    },
+    {
+      "id": "OAIF-062",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Evaluate rights-cleared mappings to COVESA VSS and other vocabularies preserving identity, units, meaning and versioning."
+    },
+    {
+      "id": "OAIF-063",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Evaluate and independently qualify communication mappings such as SOME/IP, DDS, uProtocol and MQTT according to applicable semantics."
+    },
+    {
+      "id": "OAIF-064",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Evaluate applicable rights-cleared engineering mappings to FMI, ASAM XIL, MDF, ReqIF and other relevant standards."
+    },
+    {
+      "id": "OAIF-065",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Evaluate applicable ISO, UNECE and regional assurance requirements; document responsibilities and assumptions without certification claims."
+    },
+    {
+      "id": "OAIF-066",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Balanced participation by OEMs, tiers, semiconductor and software vendors, researchers and independent developers under transparent rules."
+    },
+    {
+      "id": "OAIF-067",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Permit open-source and proprietary implementations with open eligible specifications and implementation-friendly terms subject to rights and patent review."
+    },
+    {
+      "id": "OAIF-068",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Free core specifications and basic conformance tools, offline use and optional commercial support or separately governed recognition."
+    },
+    {
+      "id": "OAIF-069",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Explicit intellectual property and patent governance; resolve applicable copyright, contribution, redistribution and implementation restrictions before admission."
+    },
+    {
+      "id": "OAIF-070",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Canonical English with controlled version-linked translations and consistent terminology."
+    },
+    {
+      "id": "OAIF-071",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Evidence-led progression toward external recognition through mature specifications, independent implementations, participation and appropriate standards collaboration."
+    },
+    {
+      "id": "OAIF-072",
+      "phase": 6,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Open reproducible demonstrations, onboarding kits, measured trade-offs and documented independent pilot outcomes."
+    },
+    {
+      "id": "OAIF-073",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Founder-led initiation with transparent governance evolution, independent review and eventual multi-stakeholder governance when justified."
+    },
+    {
+      "id": "OAIF-074",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "CC BY 4.0 for eligible rights-cleared original specifications, attribution and clear identification of official normative editions."
+    },
+    {
+      "id": "OAIF-075",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Apache-2.0 for eligible new source code; preserve existing MIT and third-party licenses and notices."
+    },
+    {
+      "id": "OAIF-076",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "DCO with contribution provenance, rights review and independent review; further terms only when legally justified."
+    },
+    {
+      "id": "OAIF-077",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Explicit patent disclosure and implementation-friendly policy; aim for royalty-free essential implementation rights and resolve material restrictions before admission."
+    },
+    {
+      "id": "OAIF-078",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Rights-cleared name, governed namespaces and truthful conformance marks; no assumed trademark ownership."
+    },
+    {
+      "id": "OAIF-079",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Documented technical governance using decision records, public proposals, domain reviewers, explicit authority and recorded objections."
+    },
+    {
+      "id": "OAIF-080",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Per-contract admission gates covering scope, semantics, provenance, rights, traceability, independent conformance, applicable interoperability and authorization."
+    },
+    {
+      "id": "OAIF-081",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Formal versioned change proposals with impact, compatibility, fixtures, review and migration guidance; published versions immutable."
+    },
+    {
+      "id": "OAIF-082",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Protected focused PRs into pre-main, independent review, required applicable verification, resolved conversations and protected promotion to main; verify administrator enforcement."
+    },
+    {
+      "id": "OAIF-083",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Controlled maturity states: proposed, experimental, draft, release candidate, normative, deprecated and withdrawn with transition criteria."
+    },
+    {
+      "id": "OAIF-084",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Authenticated immutable releases with exact manifests, signed provenance, checksums, applicable SBOMs, reproducibility and authorization."
+    },
+    {
+      "id": "OAIF-085",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Coordinated reporting, triage, disclosure, supported-version maintenance and corrections."
+    },
+    {
+      "id": "OAIF-086",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Transparent diversified sponsorship, grants, research partnerships and optional commercial services with independence and conflict-of-interest safeguards."
+    },
+    {
+      "id": "OAIF-087",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Preserve published versions, authentic evidence and historical decisions; remove obsolete working-tree material only after dependency and retention review."
+    },
+    {
+      "id": "OAIF-088",
+      "phase": 7,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Explicit authorized release approval after applicable gates, exact artifact identification and accountable decision; unresolved gates remain visible."
+    },
+    {
+      "id": "OAIF-089",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Modular independently consumable OAIF monorepo initially; split only when justified."
+    },
+    {
+      "id": "OAIF-090",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Preserve, refactor and complete existing functionality after inspecting actual files, callers, dependencies and tests; preserve history."
+    },
+    {
+      "id": "OAIF-091",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Complete pinned-revision audit of every tracked source, test, schema, workflow, generated artifact and governance record with exact findings and dispositions."
+    },
+    {
+      "id": "OAIF-092",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Controlled architectural decisions and measurable requirements linked to clauses, implementation evidence and verification criteria."
+    },
+    {
+      "id": "OAIF-093",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Organize by responsibility: requirements, architecture, metamodel, specifications, registry, mappings, bindings, conformance, vectors, examples, documentation, governance and release tooling; preserve controlled historical paths."
+    },
+    {
+      "id": "OAIF-094",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Explicit maturity separation and admission manifests; prevent draft material from appearing normative; preserve published identities."
+    },
+    {
+      "id": "OAIF-095",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Single canonical semantic authority with deterministic generation, generator versions, input digests and output checks."
+    },
+    {
+      "id": "OAIF-096",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Dependency-aware parallel work packages with defined responsibilities, boundaries, prerequisites and acceptance; focused reviewed PRs."
+    },
+    {
+      "id": "OAIF-097",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Standalone modular dependency-light build and install, reproducible generators and offline conformance for declared platforms."
+    },
+    {
+      "id": "OAIF-098",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Prioritize C/C++, existing Python/JavaScript implementations and justified Rust or other bindings against common semantics and vectors."
+    },
+    {
+      "id": "OAIF-099",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Incremental source-led downstream review, classification, generalization, compatibility and migration only after immutable approved releases."
+    },
+    {
+      "id": "OAIF-100",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Small independent examples focused on contract behavior and interoperability; ZARC and Studio optional, not an OAIF runtime product."
+    },
+    {
+      "id": "OAIF-101",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Modular registry-driven quality gates for consistency, generation, traceability, platform matrices, conformance, integrity and eligibility; independent normative review."
+    },
+    {
+      "id": "OAIF-102",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Professional versioned specification portal with architecture, maturity-labelled indexes, searchable definitions, guides, matrices, examples and contribution information."
+    },
+    {
+      "id": "OAIF-103",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Evidence-based closure requiring integrated behavior, actual tests, traceability, limitations and exact revision evidence; external blockers stay open."
+    },
+    {
+      "id": "OAIF-104",
+      "phase": 8,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Authorize focused implementation and reviewed integration within approved boundaries; preserve history and authority; separate approval for material scope changes, legal decisions, admission and exact releases."
+    },
+    {
+      "id": "OAIF-105",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Complete qualified foundational 1.0.0: common semantics, metamodel, essential profiles, selected bindings, conformance and independent qualification; additional domains remain versioned drafts or future profiles."
+    },
+    {
+      "id": "OAIF-106",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Complete foundation: terminology, types, quantities, units, numeric behavior, identity, validity, errors, time vocabulary, authority, versioning and compatibility."
+    },
+    {
+      "id": "OAIF-107",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Target numeric semantics, typed observations, clock quality, record sequencing, service lifecycle, compatibility negotiation and essential communication semantics, each subject to admission."
+    },
+    {
+      "id": "OAIF-108",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Preserve and reconcile existing experimental profiles and synthetic exchange candidate; correct inconsistencies, admit new revisions only through gates, retain unsuitable candidates as experimental."
+    },
+    {
+      "id": "OAIF-109",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Qualified C/C++ source interfaces, Python/JavaScript tooling and Rust where mature and independently verified; declare binding and ABI scope separately."
+    },
+    {
+      "id": "OAIF-110",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Representative constrained embedded and host platforms including applicable Linux and Windows tooling; record compilers, architectures and limitations."
+    },
+    {
+      "id": "OAIF-111",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Independent lightweight producer, consumer and applicable engineering tooling exchange with semantic preservation; ZARC and Studio optional where qualified."
+    },
+    {
+      "id": "OAIF-112",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Measure relevant code size, memory, processing, communication and timing overhead on declared representative environments; avoid unnecessary dependencies."
+    },
+    {
+      "id": "OAIF-113",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Complete versioned release package: requirements, architecture, admitted contracts, registry, metamodel, selected schemas and bindings, conformance kits, documentation, matrices, licenses, manifests, signed provenance and applicable SBOMs."
+    },
+    {
+      "id": "OAIF-114",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Verify every applicable release requirement with traceable evidence; explicitly classify future, excluded and blocked requirements."
+    },
+    {
+      "id": "OAIF-115",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Clearly identified 0.x development and candidate releases where authorized; preserve existing tags; no premature normative claims."
+    },
+    {
+      "id": "OAIF-116",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Incremental consumer adoption of exact admitted OAIF artifacts, compatibility and rollback evidence from both consumers before retiring duplicate authority."
+    },
+    {
+      "id": "OAIF-117",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Continue unblocked preparation and internal verification; retain honest external blocker status and prevent admission until applicable gates pass."
+    },
+    {
+      "id": "OAIF-118",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Post-1.0.0 incremental optional domain-profile expansion in dependency order; maintain stable core and independent profile versions."
+    },
+    {
+      "id": "OAIF-119",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Exact-revision end-to-end qualification audit of full release tree, traceability, semantic consistency, implementation, independent results, package, rights and consumer compatibility; record residual blockers."
+    },
+    {
+      "id": "OAIF-120",
+      "phase": 9,
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Establish controlled baseline of 120 decisions, reconcile previous policies, derive requirements, audit current source, organize work packages and execute reviewed implementation; separate admission and release approval."
+    }
+  ]
+}

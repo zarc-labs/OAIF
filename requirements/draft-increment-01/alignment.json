@@ -1,0 +1,1463 @@
+{
+  "schema": "oaif.candidate-alignment/1",
+  "status": "DRAFT_NOT_APPROVED",
+  "source_revision": "b3ca002abdfa34a2f2dcd63e58e10161c9c9e556",
+  "meaning": "Need links are candidate rationale, not direct stakeholder validation. Design prerequisites are proposed authoring/evidence ordering, not normative profile dependencies, implementation obligations or proof of coverage. This supersedes earlier partial prerequisite proposals for planning only; historical records are retained.",
+  "needs": [
+    {
+      "id": "OAIF-NEED-C001",
+      "title": "Portable foundation",
+      "stakeholder_categories": "OEMs, suppliers, embedded developers",
+      "need": "Use common meanings without mandatory product or platform dependencies.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [
+        "R04-S01",
+        "R04-S05"
+      ],
+      "domains": [
+        "foundation"
+      ],
+      "clause": "foundation"
+    },
+    {
+      "id": "OAIF-NEED-C002",
+      "title": "Selectable capabilities",
+      "stakeholder_categories": "Low-cost vehicle makers, integrators",
+      "need": "Select only necessary capabilities and validate combinations.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [
+        "R04-S05"
+      ],
+      "domains": [
+        "composition"
+      ],
+      "clause": "composition"
+    },
+    {
+      "id": "OAIF-NEED-C003",
+      "title": "Predictable numeric operations",
+      "stakeholder_categories": "Embedded and application developers",
+      "need": "Preserve numerical meaning across implementations.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [],
+      "domains": [
+        "numeric"
+      ],
+      "clause": "numeric"
+    },
+    {
+      "id": "OAIF-NEED-C004",
+      "title": "Consistent observations",
+      "stakeholder_categories": "Sensor suppliers, applications, engineering tools",
+      "need": "Interpret identity, quantity, availability and provenance consistently.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [
+        "R04-S02",
+        "R04-S04"
+      ],
+      "domains": [
+        "observation",
+        "representation"
+      ],
+      "clause": "observation"
+    },
+    {
+      "id": "OAIF-NEED-C005",
+      "title": "Time and continuity",
+      "stakeholder_categories": "Distributed ECU and simulation developers",
+      "need": "Compare timestamps and sequence records only in justified contexts.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [],
+      "domains": [
+        "time",
+        "sequence"
+      ],
+      "clause": "time"
+    },
+    {
+      "id": "OAIF-NEED-C006",
+      "title": "Service interoperability",
+      "stakeholder_categories": "Application developers, runtime vendors",
+      "need": "Discover services and interpret lifecycle and availability consistently.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [
+        "R04-S01",
+        "R04-S03"
+      ],
+      "domains": [
+        "service",
+        "compatibility"
+      ],
+      "clause": "service"
+    },
+    {
+      "id": "OAIF-NEED-C007",
+      "title": "Communication interoperability",
+      "stakeholder_categories": "Middleware and network providers",
+      "need": "Preserve semantics across supported communication mappings.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [
+        "R04-S03"
+      ],
+      "domains": [
+        "communication",
+        "network",
+        "mapping"
+      ],
+      "clause": "communication"
+    },
+    {
+      "id": "OAIF-NEED-C008",
+      "title": "Affordable implementation",
+      "stakeholder_categories": "MCU vendors, suppliers, budget vehicle makers",
+      "need": "Make resource obligations explicit and measure applicable costs.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [
+        "R04-S05"
+      ],
+      "domains": [
+        "resources",
+        "bindings",
+        "hardware",
+        "execution"
+      ],
+      "clause": "resources"
+    },
+    {
+      "id": "OAIF-NEED-C009",
+      "title": "Independent evidence",
+      "stakeholder_categories": "Test providers, adopters, researchers",
+      "need": "Reproduce scoped conformance and understand qualification limitations.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [],
+      "domains": [
+        "conformance"
+      ],
+      "clause": "conformance"
+    },
+    {
+      "id": "OAIF-NEED-C010",
+      "title": "Trustworthy publication",
+      "stakeholder_categories": "Adopters, maintainers, external reviewers",
+      "need": "Use controlled rights, decision and release governance.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [],
+      "domains": [
+        "governance"
+      ],
+      "clause": "governance"
+    },
+    {
+      "id": "OAIF-NEED-C011",
+      "title": "Controlled migration",
+      "stakeholder_categories": "ZARC, Studio and future independent consumers",
+      "need": "Keep existing authority until compatibility and cutover are evidenced.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [
+        "R04-S01",
+        "R04-S02"
+      ],
+      "domains": [
+        "migration",
+        "roadmap"
+      ],
+      "clause": "migration"
+    },
+    {
+      "id": "OAIF-NEED-C012",
+      "title": "Vehicle application boundaries",
+      "stakeholder_categories": "Vehicle function and diagnostic developers",
+      "need": "Specify portable interface assumptions without prescribing product control policy.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [
+        "R04-S01",
+        "R04-S02"
+      ],
+      "domains": [
+        "control",
+        "diagnostics"
+      ],
+      "clause": "vehicle"
+    },
+    {
+      "id": "OAIF-NEED-C013",
+      "title": "Product lifecycle integration",
+      "stakeholder_categories": "Vehicle software and calibration providers",
+      "need": "Describe persistent data, configuration and deployment guarantees.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [
+        "R04-S01"
+      ],
+      "domains": [
+        "persistence",
+        "configuration",
+        "deployment"
+      ],
+      "clause": "lifecycle"
+    },
+    {
+      "id": "OAIF-NEED-C014",
+      "title": "Engineering and simulation exchange",
+      "stakeholder_categories": "Test bench, measurement and model tool providers",
+      "need": "Preserve model, measurement and artifact semantics.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [
+        "R04-S02"
+      ],
+      "domains": [
+        "simulation",
+        "measurement",
+        "engineering"
+      ],
+      "clause": "engineering"
+    },
+    {
+      "id": "OAIF-NEED-C015",
+      "title": "Emerging computation and connectivity",
+      "stakeholder_categories": "Accelerator and offboard providers",
+      "need": "Support optional evolving execution and disconnected use.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [
+        "R04-S03",
+        "R04-S05"
+      ],
+      "domains": [
+        "accelerator",
+        "offboard"
+      ],
+      "clause": "extensions"
+    },
+    {
+      "id": "OAIF-NEED-C016",
+      "title": "Evidence-based requirements",
+      "stakeholder_categories": "Specification authors, reviewers, stakeholders",
+      "need": "Justify requirements, identify gaps and avoid unjustified duplication.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [
+        "R04-S01",
+        "R04-S02",
+        "R04-S03",
+        "R04-S04",
+        "R04-S05"
+      ],
+      "domains": [
+        "requirements",
+        "research"
+      ],
+      "clause": "requirements"
+    },
+    {
+      "id": "OAIF-NEED-C017",
+      "title": "Accessible adoption",
+      "stakeholder_categories": "Independent developers, suppliers, researchers",
+      "need": "Obtain clear versioned documentation and reproducible demonstrations.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [],
+      "domains": [
+        "adoption",
+        "documentation"
+      ],
+      "clause": "adoption"
+    },
+    {
+      "id": "OAIF-NEED-C018",
+      "title": "Maintainable engineering process",
+      "stakeholder_categories": "Maintainers and reviewers",
+      "need": "Coordinate work and preserve explicit artifact authority.",
+      "classification": "INFERRED_FROM_APPROVED_DIRECTION_AND_PUBLIC_SCOPE",
+      "validation": "PENDING_DIRECT_STAKEHOLDER_VALIDATION",
+      "research_sources": [],
+      "domains": [
+        "repository"
+      ],
+      "clause": "repository"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "OAIF-CL-C001",
+      "key": "foundation",
+      "title": "Common semantic foundation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C002",
+      "key": "composition",
+      "title": "Capability composition",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C003",
+      "key": "numeric",
+      "title": "Numerical semantics",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C004",
+      "key": "observation",
+      "title": "Observations and representations",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C005",
+      "key": "time",
+      "title": "Time, identity and sequencing",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C006",
+      "key": "service",
+      "title": "Services and compatibility",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C007",
+      "key": "communication",
+      "title": "Communication and external mappings",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C008",
+      "key": "resources",
+      "title": "Hardware, bindings, execution and resources",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C009",
+      "key": "conformance",
+      "title": "Conformance and verification",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C010",
+      "key": "governance",
+      "title": "Governance, rights and release",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C011",
+      "key": "migration",
+      "title": "Migration and evolution",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C012",
+      "key": "vehicle",
+      "title": "Vehicle control and diagnostics",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C013",
+      "key": "lifecycle",
+      "title": "Persistence, configuration and deployment",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C014",
+      "key": "engineering",
+      "title": "Engineering and simulation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C015",
+      "key": "extensions",
+      "title": "Optional computation and connectivity",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C016",
+      "key": "requirements",
+      "title": "Requirements engineering",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C017",
+      "key": "adoption",
+      "title": "Adoption and documentation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "OAIF-CL-C018",
+      "key": "repository",
+      "title": "Repository and work-package process",
+      "status": "PROPOSED"
+    }
+  ],
+  "rows": [
+    {
+      "requirement": "OAIF-REQ-C001",
+      "needs": [
+        "OAIF-NEED-C001"
+      ],
+      "clause": "OAIF-CL-C001",
+      "proposed_design_prerequisites": [],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C002",
+      "needs": [
+        "OAIF-NEED-C001"
+      ],
+      "clause": "OAIF-CL-C001",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C001"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C003",
+      "needs": [
+        "OAIF-NEED-C001"
+      ],
+      "clause": "OAIF-CL-C001",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C002"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C004",
+      "needs": [
+        "OAIF-NEED-C001"
+      ],
+      "clause": "OAIF-CL-C001",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C001"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C005",
+      "needs": [
+        "OAIF-NEED-C001"
+      ],
+      "clause": "OAIF-CL-C001",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C002"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C006",
+      "needs": [
+        "OAIF-NEED-C001"
+      ],
+      "clause": "OAIF-CL-C001",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C005"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C007",
+      "needs": [
+        "OAIF-NEED-C001"
+      ],
+      "clause": "OAIF-CL-C001",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C005"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C008",
+      "needs": [
+        "OAIF-NEED-C002"
+      ],
+      "clause": "OAIF-CL-C002",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C009",
+      "needs": [
+        "OAIF-NEED-C002"
+      ],
+      "clause": "OAIF-CL-C002",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C005"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C010",
+      "needs": [
+        "OAIF-NEED-C002"
+      ],
+      "clause": "OAIF-CL-C002",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C008"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C011",
+      "needs": [
+        "OAIF-NEED-C003"
+      ],
+      "clause": "OAIF-CL-C003",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C005"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C012",
+      "needs": [
+        "OAIF-NEED-C004"
+      ],
+      "clause": "OAIF-CL-C004",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C004"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C013",
+      "needs": [
+        "OAIF-NEED-C004"
+      ],
+      "clause": "OAIF-CL-C004",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C005"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C014",
+      "needs": [
+        "OAIF-NEED-C005"
+      ],
+      "clause": "OAIF-CL-C005",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C004"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C015",
+      "needs": [
+        "OAIF-NEED-C005"
+      ],
+      "clause": "OAIF-CL-C005",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C014"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C016",
+      "needs": [
+        "OAIF-NEED-C005"
+      ],
+      "clause": "OAIF-CL-C005",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C025"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C017",
+      "needs": [
+        "OAIF-NEED-C005"
+      ],
+      "clause": "OAIF-CL-C005",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C014"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C018",
+      "needs": [
+        "OAIF-NEED-C005"
+      ],
+      "clause": "OAIF-CL-C005",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C017"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C019",
+      "needs": [
+        "OAIF-NEED-C006"
+      ],
+      "clause": "OAIF-CL-C006",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C005"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C020",
+      "needs": [
+        "OAIF-NEED-C006"
+      ],
+      "clause": "OAIF-CL-C006",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C019",
+        "OAIF-REQ-C008"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C021",
+      "needs": [
+        "OAIF-NEED-C006"
+      ],
+      "clause": "OAIF-CL-C006",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C025"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C022",
+      "needs": [
+        "OAIF-NEED-C006"
+      ],
+      "clause": "OAIF-CL-C006",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C023",
+      "needs": [
+        "OAIF-NEED-C007"
+      ],
+      "clause": "OAIF-CL-C007",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C005"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C024",
+      "needs": [
+        "OAIF-NEED-C007"
+      ],
+      "clause": "OAIF-CL-C007",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C005"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C025",
+      "needs": [
+        "OAIF-NEED-C004"
+      ],
+      "clause": "OAIF-CL-C004",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C004"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C026",
+      "needs": [
+        "OAIF-NEED-C008"
+      ],
+      "clause": "OAIF-CL-C008",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C008"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C027",
+      "needs": [
+        "OAIF-NEED-C008"
+      ],
+      "clause": "OAIF-CL-C008",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C025"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C028",
+      "needs": [
+        "OAIF-NEED-C009"
+      ],
+      "clause": "OAIF-CL-C009",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C048"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C029",
+      "needs": [
+        "OAIF-NEED-C009"
+      ],
+      "clause": "OAIF-CL-C009",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C028"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C030",
+      "needs": [
+        "OAIF-NEED-C009"
+      ],
+      "clause": "OAIF-CL-C009",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C028"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C031",
+      "needs": [
+        "OAIF-NEED-C009"
+      ],
+      "clause": "OAIF-CL-C009",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C028"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C032",
+      "needs": [
+        "OAIF-NEED-C010"
+      ],
+      "clause": "OAIF-CL-C010",
+      "proposed_design_prerequisites": [],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C033",
+      "needs": [
+        "OAIF-NEED-C010"
+      ],
+      "clause": "OAIF-CL-C010",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C032"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C034",
+      "needs": [
+        "OAIF-NEED-C010"
+      ],
+      "clause": "OAIF-CL-C010",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C030",
+        "OAIF-REQ-C031",
+        "OAIF-REQ-C032",
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C089"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C035",
+      "needs": [
+        "OAIF-NEED-C011"
+      ],
+      "clause": "OAIF-CL-C011",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C034"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C036",
+      "needs": [
+        "OAIF-NEED-C008"
+      ],
+      "clause": "OAIF-CL-C008",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C008"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C037",
+      "needs": [
+        "OAIF-NEED-C012"
+      ],
+      "clause": "OAIF-CL-C012",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C036"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C038",
+      "needs": [
+        "OAIF-NEED-C012"
+      ],
+      "clause": "OAIF-CL-C012",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C007"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C039",
+      "needs": [
+        "OAIF-NEED-C013"
+      ],
+      "clause": "OAIF-CL-C013",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C005"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C040",
+      "needs": [
+        "OAIF-NEED-C013"
+      ],
+      "clause": "OAIF-CL-C013",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C004"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C041",
+      "needs": [
+        "OAIF-NEED-C013"
+      ],
+      "clause": "OAIF-CL-C013",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C007"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C042",
+      "needs": [
+        "OAIF-NEED-C008"
+      ],
+      "clause": "OAIF-CL-C008",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C008"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C043",
+      "needs": [
+        "OAIF-NEED-C014"
+      ],
+      "clause": "OAIF-CL-C014",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C019"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C044",
+      "needs": [
+        "OAIF-NEED-C014"
+      ],
+      "clause": "OAIF-CL-C014",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C014"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C045",
+      "needs": [
+        "OAIF-NEED-C015"
+      ],
+      "clause": "OAIF-CL-C015",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C036"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C046",
+      "needs": [
+        "OAIF-NEED-C015"
+      ],
+      "clause": "OAIF-CL-C015",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C023"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C047",
+      "needs": [
+        "OAIF-NEED-C014"
+      ],
+      "clause": "OAIF-CL-C014",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C007"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C048",
+      "needs": [
+        "OAIF-NEED-C016"
+      ],
+      "clause": "OAIF-CL-C016",
+      "proposed_design_prerequisites": [],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C049",
+      "needs": [
+        "OAIF-NEED-C016"
+      ],
+      "clause": "OAIF-CL-C016",
+      "proposed_design_prerequisites": [],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C050",
+      "needs": [
+        "OAIF-NEED-C016"
+      ],
+      "clause": "OAIF-CL-C016",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C048",
+        "OAIF-REQ-C049",
+        "OAIF-REQ-C060",
+        "OAIF-REQ-C067",
+        "OAIF-REQ-C068",
+        "OAIF-REQ-C075"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C051",
+      "needs": [
+        "OAIF-NEED-C007"
+      ],
+      "clause": "OAIF-CL-C007",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C025"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C052",
+      "needs": [
+        "OAIF-NEED-C016"
+      ],
+      "clause": "OAIF-CL-C016",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C049"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C053",
+      "needs": [
+        "OAIF-NEED-C007"
+      ],
+      "clause": "OAIF-CL-C007",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C025"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C054",
+      "needs": [
+        "OAIF-NEED-C007"
+      ],
+      "clause": "OAIF-CL-C007",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C001",
+        "OAIF-REQ-C010"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C055",
+      "needs": [
+        "OAIF-NEED-C010"
+      ],
+      "clause": "OAIF-CL-C010",
+      "proposed_design_prerequisites": [],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C056",
+      "needs": [
+        "OAIF-NEED-C010"
+      ],
+      "clause": "OAIF-CL-C010",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C032"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C057",
+      "needs": [
+        "OAIF-NEED-C017"
+      ],
+      "clause": "OAIF-CL-C017",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C058",
+      "needs": [
+        "OAIF-NEED-C017"
+      ],
+      "clause": "OAIF-CL-C017",
+      "proposed_design_prerequisites": [],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C059",
+      "needs": [
+        "OAIF-NEED-C017"
+      ],
+      "clause": "OAIF-CL-C017",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C030"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C060",
+      "needs": [
+        "OAIF-NEED-C010"
+      ],
+      "clause": "OAIF-CL-C010",
+      "proposed_design_prerequisites": [],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C061",
+      "needs": [
+        "OAIF-NEED-C010"
+      ],
+      "clause": "OAIF-CL-C010",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C022"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C062",
+      "needs": [
+        "OAIF-NEED-C010"
+      ],
+      "clause": "OAIF-CL-C010",
+      "proposed_design_prerequisites": [],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C063",
+      "needs": [
+        "OAIF-NEED-C018"
+      ],
+      "clause": "OAIF-CL-C018",
+      "proposed_design_prerequisites": [],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C064",
+      "needs": [
+        "OAIF-NEED-C018"
+      ],
+      "clause": "OAIF-CL-C018",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C048"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C065",
+      "needs": [
+        "OAIF-NEED-C017"
+      ],
+      "clause": "OAIF-CL-C017",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C066",
+      "needs": [
+        "OAIF-NEED-C011"
+      ],
+      "clause": "OAIF-CL-C011",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C022"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C067",
+      "needs": [
+        "OAIF-NEED-C016"
+      ],
+      "clause": "OAIF-CL-C016",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C048"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C068",
+      "needs": [
+        "OAIF-NEED-C016"
+      ],
+      "clause": "OAIF-CL-C016",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C049"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C069",
+      "needs": [
+        "OAIF-NEED-C012"
+      ],
+      "clause": "OAIF-CL-C012",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C038"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C070",
+      "needs": [
+        "OAIF-NEED-C014"
+      ],
+      "clause": "OAIF-CL-C014",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C047",
+        "OAIF-REQ-C048"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C071",
+      "needs": [
+        "OAIF-NEED-C008"
+      ],
+      "clause": "OAIF-CL-C008",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C043"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C072",
+      "needs": [
+        "OAIF-NEED-C004"
+      ],
+      "clause": "OAIF-CL-C004",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C025"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C073",
+      "needs": [
+        "OAIF-NEED-C009"
+      ],
+      "clause": "OAIF-CL-C009",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C028"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C074",
+      "needs": [
+        "OAIF-NEED-C014"
+      ],
+      "clause": "OAIF-CL-C014",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C044"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C075",
+      "needs": [
+        "OAIF-NEED-C016"
+      ],
+      "clause": "OAIF-CL-C016",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C048"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C076",
+      "needs": [
+        "OAIF-NEED-C001"
+      ],
+      "clause": "OAIF-CL-C001",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C007"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C077",
+      "needs": [
+        "OAIF-NEED-C001"
+      ],
+      "clause": "OAIF-CL-C001",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C006",
+        "OAIF-REQ-C004"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C078",
+      "needs": [
+        "OAIF-NEED-C001"
+      ],
+      "clause": "OAIF-CL-C001",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C005"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C079",
+      "needs": [
+        "OAIF-NEED-C001"
+      ],
+      "clause": "OAIF-CL-C001",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C027"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C080",
+      "needs": [
+        "OAIF-NEED-C002"
+      ],
+      "clause": "OAIF-CL-C002",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C008"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C081",
+      "needs": [
+        "OAIF-NEED-C002"
+      ],
+      "clause": "OAIF-CL-C002",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C010",
+        "OAIF-REQ-C026"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C082",
+      "needs": [
+        "OAIF-NEED-C004"
+      ],
+      "clause": "OAIF-CL-C004",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C012"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C083",
+      "needs": [
+        "OAIF-NEED-C005"
+      ],
+      "clause": "OAIF-CL-C005",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C016"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C084",
+      "needs": [
+        "OAIF-NEED-C005"
+      ],
+      "clause": "OAIF-CL-C005",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C005"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C085",
+      "needs": [
+        "OAIF-NEED-C006"
+      ],
+      "clause": "OAIF-CL-C006",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C019",
+        "OAIF-REQ-C021"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C086",
+      "needs": [
+        "OAIF-NEED-C007"
+      ],
+      "clause": "OAIF-CL-C007",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C005"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C087",
+      "needs": [
+        "OAIF-NEED-C007"
+      ],
+      "clause": "OAIF-CL-C007",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C005"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C088",
+      "needs": [
+        "OAIF-NEED-C009"
+      ],
+      "clause": "OAIF-CL-C009",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C073"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C089",
+      "needs": [
+        "OAIF-NEED-C010"
+      ],
+      "clause": "OAIF-CL-C010",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C032"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C090",
+      "needs": [
+        "OAIF-NEED-C016"
+      ],
+      "clause": "OAIF-CL-C016",
+      "proposed_design_prerequisites": [
+        "OAIF-REQ-C049"
+      ],
+      "state": "PROVISIONAL_REVIEW_REQUIRED"
+    }
+  ],
+  "release_crossings": [
+    {
+      "requirement": "OAIF-REQ-C028",
+      "prerequisite": "OAIF-REQ-C048",
+      "target": "pre-freeze",
+      "disposition": "PREPARATION_PREREQUISITE_NOT_RUNTIME_DEPENDENCY"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema": "oaif.compatibility-matrix-review/1",
+  "status": "REVIEW_ONLY",
+  "note": "No independent compatibility evidence; every row is open. Proposed mappings are scoped investigations only.",
+  "dimensions": [
+    "semantic",
+    "source",
+    "abi",
+    "wire",
+    "behavioral",
+    "timing"
+  ],
+  "rows": [
+    {
+      "source": {
+        "id": "draft.oaif.observation/1",
+        "revision": "1.0.0"
+      },
+      "target": {
+        "id": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0"
+      },
+      "reason": "Clock fragment review is not complete record compatibility",
+      "dispositions": {
+        "semantic": "NOT_QUALIFIED",
+        "source": "NOT_QUALIFIED",
+        "abi": "NOT_QUALIFIED",
+        "wire": "NOT_QUALIFIED",
+        "behavioral": "NOT_QUALIFIED",
+        "timing": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "source": {
+        "id": "draft.oaif.service-lifecycle/1",
+        "revision": "1.0.0"
+      },
+      "target": {
+        "id": "draft.oaif.governed-service/1",
+        "revision": "1.0.0"
+      },
+      "reason": "Different cancellation and timing/event semantics",
+      "dispositions": {
+        "semantic": "NOT_QUALIFIED",
+        "source": "NOT_QUALIFIED",
+        "abi": "NOT_QUALIFIED",
+        "wire": "NOT_QUALIFIED",
+        "behavioral": "NOT_QUALIFIED",
+        "timing": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "source": {
+        "id": "draft.oaif.compatibility/1",
+        "revision": "1.0.0"
+      },
+      "target": {
+        "id": "draft.oaif.negotiated-admission/1",
+        "revision": "1.0.0"
+      },
+      "reason": "Different revision identity and digest requirements",
+      "dispositions": {
+        "semantic": "NOT_QUALIFIED",
+        "source": "NOT_QUALIFIED",
+        "abi": "NOT_QUALIFIED",
+        "wire": "NOT_QUALIFIED",
+        "behavioral": "NOT_QUALIFIED",
+        "timing": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "source": {
+        "id": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0"
+      },
+      "target": {
+        "id": "draft.oaif.envelope-json/1",
+        "revision": "1.0.0"
+      },
+      "reason": "Separate semantic and representation layers, not interchangeable contracts",
+      "dispositions": {
+        "semantic": "NOT_QUALIFIED",
+        "source": "NOT_QUALIFIED",
+        "abi": "NOT_QUALIFIED",
+        "wire": "NOT_QUALIFIED",
+        "behavioral": "NOT_QUALIFIED",
+        "timing": "NOT_QUALIFIED"
+      }
+    }
+  ]
+}
