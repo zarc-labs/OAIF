@@ -1,3 +1,8 @@
 @PACKAGE_INIT@
 include("${CMAKE_CURRENT_LIST_DIR}/OAIFReviewTargets.cmake")
+foreach(component IN ITEMS numeric counter)
+    if(TARGET OAIFReview::${component})
+        set(OAIFReview_${component}_FOUND TRUE)
+    endif()
+endforeach()
 check_required_components(OAIFReview)
