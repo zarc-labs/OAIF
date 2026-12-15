@@ -14,8 +14,18 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         binary = Path(directory) / "numeric"
         subprocess.run(["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
-                        str(ROOT / "examples/native/numeric_review.c"), "-o", str(binary)],
+                        "-I", str(ROOT / "api"), str(ROOT / "examples/native/numeric_review.c"),
+                        str(ROOT / "bindings/c/review_numeric.c"), "-o", str(binary)],
                        check=True)
+        obj = Path(directory) / "binding.o"
+        cpp = Path(directory) / "cpp"
+        subprocess.run(["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
+                        "-I", str(ROOT / "api"), "-c", str(ROOT / "bindings/c/review_numeric.c"),
+                        "-o", str(obj)], check=True)
+        subprocess.run(["c++", "-std=c++11", "-Wall", "-Wextra", "-Werror", "-pedantic",
+                        "-I", str(ROOT / "api"), str(ROOT / "tests/native/review_numeric_api.cpp"),
+                        str(obj), "-o", str(cpp)], check=True)
+        subprocess.run([str(cpp)], check=True, timeout=5)
         for vector in fixture["vectors"]:
             result = subprocess.run([str(binary), vector["operation"],
                                      *map(str, vector["args"])],
