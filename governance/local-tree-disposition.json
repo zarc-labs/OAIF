@@ -2940,6 +2940,38 @@
       "consumers": "OAIF maintainers and SDK reviewers",
       "relevance": "Review-only install regression evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/outcome_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only cross-language scoped outcome classification",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "Partial G08/G09 evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_outcome_python_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only cross-language scoped outcome classification",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "Partial G08/G09 evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/outcome-python-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only cross-language scoped outcome classification",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "Partial G08/G09 evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_installed_sdk_execution.py",
+      "disposition": "RETAIN",
+      "purpose": "Verify installed SDK consumers actually execute and pass rather than skip",
+      "consumers": "OAIF maintainers and SDK reviewers",
+      "relevance": "Review-only SDK execution evidence",
+      "steward": "OAIF maintainers"
     }
   ]
 }
