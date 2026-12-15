@@ -79,7 +79,10 @@ standalone Python unittest discovery (Node required). The fixture includes
 59 expected-outcome cases, 14 invalid model cases, 280 exact round-trip
 checks and one catalogue-mutation isolation check. Round trips verify
 internal arithmetic consistency, not independently established physical
-truth. Existing registry-driven reports deliberately exclude this
+truth. The additional pair matrix checks absence and quantity identity for
+all ordered unit pairs (2,116 absence cases and 1,976 incompatible available
+cases). The composition matrix checks 1,533 direct-versus-intermediate
+conversions, including zero and signed values where admitted. Existing registry-driven reports deliberately exclude this
 unregistered increment; normal standalone discovery executes the test.
 No existing draft revision, production qualification or authority is
 changed.
