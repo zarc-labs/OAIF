@@ -1,0 +1,5 @@
+# Integration reconciliation plan — increment 016
+
+Review-only, no merge authorization. Compare candidate branch at 3490f01f349cd5d9c973fe3878a59a3b62235400 with research PR #83 at 8c1f65e1b69cf17123d05dea93acbcdb18f1c482. Ledger-only comparison finds 2 research-only path entries: research/increment-01/sources.csv, research/increment-01/findings.md; 0 shared path rows differ: none. This is a reconciliation preview, not a Git merge simulation or complete conflict analysis. Preserve exact content and classifications from both branches; inspect shared-row differences and resolve explicitly.
+
+PR #82 contains the decision records and is the base of #84; #83 is independently based on pre-main. Before promotion, obtain independent reviews, verify branch protections, integrate #82 and #83 with the required checks, then rebase or merge the updated base into #84 in a controlled reviewed operation. Verify the complete path ledger and all evidence pins after reconciliation, and rerun full CI. Do not treat successful CI or owner direction as independent review or final SRS freeze. No PR was merged or retargeted in this increment.

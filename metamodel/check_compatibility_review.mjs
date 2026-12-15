@@ -1,0 +1,6 @@
+import {readFileSync} from "node:fs";
+import {verify} from "./compatibility_review.mjs";
+const load=name=>JSON.parse(readFileSync(new URL("./compatibility-review-01/"+name,import.meta.url),"utf8"));
+const m=load("model.json"),f=load("vectors.json");
+if(m.status!=="REVIEW_ONLY"||m.normative_admission!==false||f.status!=="REVIEW_ONLY")throw Error("scope");
+console.log(JSON.stringify(verify(m,f)));

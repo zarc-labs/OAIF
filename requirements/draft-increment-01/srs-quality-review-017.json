@@ -1,0 +1,1198 @@
+{
+  "schema": "oaif.srs-quality-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "source_commit": "c838a778f07bc0224aded1ac02fda87f8582d2c4",
+  "source_tree": "59b66c608d1f2c7575c315b1e54e51535f1d5aef",
+  "candidate_blob": "d15f4618958670e57e9e8555065249ac8ded682c",
+  "scope": "Author preliminary text review: one principal concern per candidate, not independent review or complete quality verdict. No requirement changed or approved.",
+  "prior_ci": {
+    "run_id": 49527808840,
+    "job_id": 152483848324,
+    "head": "c838a778f07bc0224aded1ac02fda87f8582d2c4",
+    "conclusion": "success",
+    "unittest_count": 158
+  },
+  "structural_observations": {
+    "requirements": 90,
+    "unique_normalized_statements": 90,
+    "design_prerequisite_edges": 159,
+    "acyclic": true,
+    "inferred_needs": 18
+  },
+  "rows": [
+    {
+      "requirement": "OAIF-REQ-C001",
+      "target": "1.0.0",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Specify authoritative core artifact scope; separate semantic, build and tool dependencies.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C002",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Enumerate admitted type revisions, validity predicates and representation domains.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C003",
+      "target": "1.0.0",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Specify quantity identity, dimensions and absolute/difference distinctions.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C004",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Define published manifest inventory and revision-digest authority; uniqueness alone cannot prove immutability.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C005",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Inventory operation-specific refusal outcomes and state effects.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C006",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Define artifact scope, generator identity and reproducibility conditions; distinguish C077.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C007",
+      "target": "1.0.0",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Specify authority boundaries per applicable operation; validity and provenance are not permission.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C008",
+      "target": "1.0.0",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Define compatible revisions and distinguish semantic from runtime dependencies.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C009",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Enumerate incompatibilities and version-specific combinations.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C010",
+      "target": "1.0.0",
+      "category": "FEASIBILITY_EVIDENCE",
+      "finding": "Inspect actual selected dependency closure and representative minimal targets.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C011",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Enumerate operation domains, exceptions and claimed binding matrix.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C012",
+      "target": "1.0.0",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "General explicit quantity/type revision identity is absent in narrow envelope examples.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C013",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Name record revisions and test zero versus absent data in applicable bindings.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C014",
+      "target": "1.0.0",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Define comparable time contexts; identity equality alone is not clock mapping.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C015",
+      "target": "1.0.0",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Define permitted use for each profile-specific clock quality.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C016",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Specify uncertainty unit, domain and boundary policy; prohibit unreported narrowing.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C017",
+      "target": "1.0.0",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Enumerate scope fields and distinguish legacy and extended envelope contexts.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C018",
+      "target": "1.0.0",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Separate live replacement from durable restart/exhaustion policy.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C019",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Define full transition and event outcomes, beyond table membership.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C020",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Test mandatory dependency graph, branching cascades and explicit recovery.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C021",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Distinguish negotiated identity from validator admission; reconcile C004/G05.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C022",
+      "target": "1.0.0",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Define evidence/applicability for six compatibility dimensions; unknown is not compatible.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C023",
+      "target": "1.0.0",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Essential communication scope and actual mappings not established.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C024",
+      "target": "1.0.0",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Define completion/cancellation races and timeout ordering; local cancellation is not remote interruption.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C025",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Define semantic equality and representable domains for each mapping.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C026",
+      "target": "1.0.0",
+      "category": "FEASIBILITY_EVIDENCE",
+      "finding": "Identify measurable platform conditions and units; avoid invented universal bounds.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C027",
+      "target": "1.0.0",
+      "category": "FEASIBILITY_EVIDENCE",
+      "finding": "Define target/compiler/version and API/ABI scope; host build is not MCU qualification.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C028",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Specify case IDs and applicable acceptance outcomes; file links insufficient.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C029",
+      "target": "1.0.0",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Independent implementation criteria and accountable review required.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C030",
+      "target": "1.0.0",
+      "category": "FEASIBILITY_EVIDENCE",
+      "finding": "Demonstrate disconnected execution after pinned dependency provisioning; archive inspection insufficient.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C031",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Require exact profile, version, environment, evidence grade and limitations.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C032",
+      "target": "1.0.0",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Artifact-specific rights and accountable provenance clearance unavailable.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C033",
+      "target": "1.0.0",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Verify live branch enforcement and independent approval at exact revision.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C034",
+      "target": "1.0.0",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Require exact manifest approval after applicable gates, distinct from freeze and merge.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C035",
+      "target": "after admission",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Separate downstream authority transfer, rollback and compatibility review.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C036",
+      "target": "future",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Define provider descriptor and representative constraints; no device support inferred.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C037",
+      "target": "future",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Independent product authority and safety/security review needed; metadata only.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C038",
+      "target": "future",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Metadata correlation is not diagnostic fault identity/lifecycle qualification.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C039",
+      "target": "future",
+      "category": "FEASIBILITY_EVIDENCE",
+      "finding": "Specify failure model and acknowledgment guarantees; representative storage recovery tests needed.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C040",
+      "target": "future",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Define parameter identity, units, range and update/activation boundaries.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C041",
+      "target": "future",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Separate identity, verification, activation and recovery; product assurance separate.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C042",
+      "target": "future",
+      "category": "FEASIBILITY_EVIDENCE",
+      "finding": "Define ordering/concurrency and completion; timing needs representative evidence.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C043",
+      "target": "future",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Define virtual clock epoch and pause/reset; no inferred wall-clock mapping.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C044",
+      "target": "future",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Define origin, interval, availability and quantity; scope is not validity.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C045",
+      "target": "future",
+      "category": "FEASIBILITY_EVIDENCE",
+      "finding": "Define operation identity and resource limits per accelerator provider.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C046",
+      "target": "future",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Declare disconnected availability, freshness and completion; reconnect is not acknowledgment.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C047",
+      "target": "future",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Define provenance preservation vs transformation; digest is not authenticity.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C048",
+      "target": "pre-freeze",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Add controlled rationale, priority basis, revision, review/approval and verification ID references.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C049",
+      "target": "pre-freeze",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Path census is not content/caller audit; record exact coverage and exclusions.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C050",
+      "target": "pre-freeze",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Require exact approved baseline and independent quality decision.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C051",
+      "target": "future",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Identify network mapping, external release, rights and preserved/restricted semantics.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C052",
+      "target": "pre-freeze",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Region-by-category coverage and primary source verification missing.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C053",
+      "target": "future",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Exact AUTOSAR version, mapping and rights review outstanding.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C054",
+      "target": "future",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Define dependency inspection for core/non-POSIX profiles.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C055",
+      "target": "pre-freeze",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Confirm actual roles, participation and publication without vendor veto.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C056",
+      "target": "1.0.0",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Require artifact-specific approved implementation terms; no blanket licensing.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C057",
+      "target": "1.0.0",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "If official translations exist, define immutable English revision links.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C058",
+      "target": "future",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "No recognition verified; primary decision and independent review needed.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C059",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Specify exact example, dependencies and reproduction environment.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C060",
+      "target": "pre-freeze",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Controlled conflict/change register and explicit resolutions still needed.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C061",
+      "target": "1.0.0",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Verify maintained versions, confidential channel and accountable response ownership.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C062",
+      "target": "pre-freeze",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Actual governance enactment, disclosures and review outstanding.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C063",
+      "target": "pre-freeze",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Define ownership/maturity/authority per controlled item; path classification insufficient.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C064",
+      "target": "pre-freeze",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Controlled work package prerequisites and evidence-based completion register needed.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C065",
+      "target": "1.0.0",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Exact versioned portal/source authority inspection outstanding.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C066",
+      "target": "future",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Define post-foundation exact dependency revisions and core change consequences.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C067",
+      "target": "pre-freeze",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Needs links exist; rationale and direct stakeholder validation pending.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C068",
+      "target": "pre-freeze",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "All 18 needs inferred; direct validation and source-level classifications pending.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C069",
+      "target": "future",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Exact external diagnostic semantics and explicit limitations require mapping evidence.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C070",
+      "target": "future",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Define supported requirements exchange format/version and trace identity; round trip pending.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C071",
+      "target": "future",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Define execution-provider mapping scope and excluded guarantees.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C072",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Define structured type revision, field meanings and conditional presence.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C073",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Enumerate negative/boundary coverage by contract, binding and applicable scenario.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C074",
+      "target": "future",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Verify target/host/supplied provenance and limits; no target bounds from host-only evidence.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C075",
+      "target": "pre-freeze",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Distinguish proposed design prerequisites from confirmed requirements prerequisites; justify empty sets.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C076",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Check attribute dispositions and justification, not only presence.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C077",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Pin generator revision and source identities; distinguish C006.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C078",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Define exact domain and refusal/rounding/loss policy per conversion.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C079",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Inventory binding-specific mappings and validate each declared outcome.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C080",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Define version-scoped feature catalog and dependencies; fixture versions not normative.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C081",
+      "target": "1.0.0",
+      "category": "FEASIBILITY_EVIDENCE",
+      "finding": "Identify storage/init assumptions and measured scope; no heap calls not full platform qualification.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C082",
+      "target": "1.0.0",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Define required/optional provenance fields; no inferred authenticity.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C083",
+      "target": "1.0.0",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Cross-domain mapping uncertainty model absent; fragment projection preserves domain.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C084",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Test refusal and subsequent valid records per exact identity; separate durable continuity.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C085",
+      "target": "1.0.0",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Define static/dynamic discovery applicability; no reachability or authentication claim.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C086",
+      "target": "1.0.0",
+      "category": "SCOPE_CLARIFICATION",
+      "finding": "Define subscription lifecycle and applicable delivery guarantees; enqueue is not remote delivery.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C087",
+      "target": "1.0.0",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Streaming inclusion unresolved; local queue is not complete stream flow control.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C088",
+      "target": "1.0.0",
+      "category": "DESIGN_OR_COVERAGE_GAP",
+      "finding": "Define supported composition matrix and cross-profile behavior; dependency validation insufficient.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C089",
+      "target": "1.0.0",
+      "category": "ACCEPTANCE_REFINEMENT",
+      "finding": "Define complete release artifact scope, identity and provenance/license records.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "requirement": "OAIF-REQ-C090",
+      "target": "pre-freeze",
+      "category": "REVIEW_OR_APPROVAL_GATE",
+      "finding": "Version-pinned external alternatives and rights review required before new normative definitions.",
+      "disposition": "OPEN_REVIEW_REQUIRED"
+    }
+  ],
+  "overlap_groups": [
+    {
+      "id": "OAIF-QO-01",
+      "requirements": [
+        "OAIF-REQ-C006",
+        "OAIF-REQ-C077"
+      ],
+      "finding": "Generation authority vs source/generator provenance.",
+      "status": "PROPOSED_DISTINCTION_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-QO-02",
+      "requirements": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C083"
+      ],
+      "finding": "Time identity vs cross-domain comparison.",
+      "status": "PROPOSED_DISTINCTION_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-QO-03",
+      "requirements": [
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C084"
+      ],
+      "finding": "Ordering identity, restart/exhaustion and refusal effects.",
+      "status": "PROPOSED_DISTINCTION_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-QO-04",
+      "requirements": [
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C009",
+        "OAIF-REQ-C080",
+        "OAIF-REQ-C088"
+      ],
+      "finding": "Dependency, exclusion, feature revision and semantic composition.",
+      "status": "PROPOSED_DISTINCTION_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-QO-05",
+      "requirements": [
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C078"
+      ],
+      "finding": "Within-domain equality vs out-of-domain disposition.",
+      "status": "PROPOSED_DISTINCTION_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-QO-06",
+      "requirements": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C073"
+      ],
+      "finding": "Requirement trace vs negative/boundary coverage.",
+      "status": "PROPOSED_DISTINCTION_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-QO-07",
+      "requirements": [
+        "OAIF-REQ-C032",
+        "OAIF-REQ-C056"
+      ],
+      "finding": "Admission rights vs published implementation terms.",
+      "status": "PROPOSED_DISTINCTION_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-QO-08",
+      "requirements": [
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C034",
+        "OAIF-REQ-C050"
+      ],
+      "finding": "Promotion, release authorization and SRS freeze are separate.",
+      "status": "PROPOSED_DISTINCTION_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-QO-09",
+      "requirements": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C085",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087"
+      ],
+      "finding": "General communication guarantees and specific patterns; resolve inclusion.",
+      "status": "PROPOSED_DISTINCTION_REVIEW_REQUIRED"
+    }
+  ],
+  "case_links": [
+    {
+      "requirement": "OAIF-REQ-C003",
+      "path": "metamodel/quantity-review-01/vectors.json",
+      "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+      "group": "vectors",
+      "case_id": "speed_36",
+      "scope": "Exact unit examples only.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C003",
+      "path": "metamodel/quantity-review-01/vectors.json",
+      "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+      "group": "vectors",
+      "case_id": "temp_32_f",
+      "scope": "Exact unit examples only.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C003",
+      "path": "metamodel/quantity-review-01/vectors.json",
+      "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+      "group": "vectors",
+      "case_id": "difference_not_absolute",
+      "scope": "Exact unit examples only.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C003",
+      "path": "metamodel/quantity-review-01/vectors.json",
+      "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+      "group": "vectors",
+      "case_id": "cross_dimension",
+      "scope": "Exact unit examples only.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C003",
+      "path": "metamodel/quantity-review-01/vectors.json",
+      "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+      "group": "vectors",
+      "case_id": "same_dimension_distinct_quantity",
+      "scope": "Exact unit examples only.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C013",
+      "path": "metamodel/outcome-review-01/vectors.json",
+      "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+      "group": "vectors",
+      "case_id": "available_zero",
+      "scope": "Narrow ppm fragment.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C013",
+      "path": "metamodel/outcome-review-01/vectors.json",
+      "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+      "group": "vectors",
+      "case_id": "unavailable_absence",
+      "scope": "Narrow ppm fragment.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C013",
+      "path": "metamodel/outcome-review-01/vectors.json",
+      "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+      "group": "vectors",
+      "case_id": "unavailable_zero_refused",
+      "scope": "Narrow ppm fragment.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C013",
+      "path": "metamodel/outcome-review-01/vectors.json",
+      "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+      "group": "vectors",
+      "case_id": "available_missing_refused",
+      "scope": "Narrow ppm fragment.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C016",
+      "path": "metamodel/outcome-review-01/vectors.json",
+      "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+      "group": "vectors",
+      "case_id": "legacy_sync_to_envelope",
+      "scope": "Two clock fragments only.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C016",
+      "path": "metamodel/outcome-review-01/vectors.json",
+      "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+      "group": "vectors",
+      "case_id": "uncertainty_one_above_u32",
+      "scope": "Two clock fragments only.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C016",
+      "path": "metamodel/outcome-review-01/vectors.json",
+      "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+      "group": "vectors",
+      "case_id": "uncertainty_u53",
+      "scope": "Two clock fragments only.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C016",
+      "path": "metamodel/outcome-review-01/vectors.json",
+      "git_blob": "1af4eb7764f0775bf680dfa5efb410bb29ac630a",
+      "group": "vectors",
+      "case_id": "invalid_negative_uncertainty",
+      "scope": "Two clock fragments only.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C018",
+      "path": "metamodel/behavior-review-01/vectors.json",
+      "git_blob": "15a5d0a345b2693fc728c8d61c1c4515a1e157a7",
+      "group": "sequences",
+      "case_id": "continuity",
+      "scope": "Live continuity, not durable restart.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C019",
+      "path": "metamodel/behavior-review-01/vectors.json",
+      "git_blob": "15a5d0a345b2693fc728c8d61c1c4515a1e157a7",
+      "group": "services",
+      "case_id": "governed_chain",
+      "scope": "Selected transition scenarios.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C019",
+      "path": "metamodel/behavior-review-01/vectors.json",
+      "git_blob": "15a5d0a345b2693fc728c8d61c1c4515a1e157a7",
+      "group": "services",
+      "case_id": "legacy_cancellation",
+      "scope": "Selected transition scenarios.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C020",
+      "path": "metamodel/behavior-review-01/vectors.json",
+      "git_blob": "15a5d0a345b2693fc728c8d61c1c4515a1e157a7",
+      "group": "services",
+      "case_id": "governed_chain",
+      "scope": "Synthetic three-service chain.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C009",
+      "path": "metamodel/compatibility-review-01/vectors.json",
+      "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+      "group": "compositions",
+      "case_id": "explicit_exclusion",
+      "scope": "Synthetic exclusions.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C009",
+      "path": "metamodel/compatibility-review-01/vectors.json",
+      "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+      "group": "compositions",
+      "case_id": "new_revision_no_exclusion",
+      "scope": "Synthetic exclusions.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C021",
+      "path": "metamodel/compatibility-review-01/vectors.json",
+      "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+      "group": "negotiations",
+      "case_id": "numeric_revision_order",
+      "scope": "Synthetic offers/pins.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C021",
+      "path": "metamodel/compatibility-review-01/vectors.json",
+      "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+      "group": "negotiations",
+      "case_id": "digest_disagreement",
+      "scope": "Synthetic offers/pins.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C021",
+      "path": "metamodel/compatibility-review-01/vectors.json",
+      "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+      "group": "negotiations",
+      "case_id": "no_shared_representation",
+      "scope": "Synthetic offers/pins.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C021",
+      "path": "metamodel/compatibility-review-01/vectors.json",
+      "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+      "group": "negotiations",
+      "case_id": "required_feature_missing",
+      "scope": "Synthetic offers/pins.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C021",
+      "path": "metamodel/compatibility-review-01/vectors.json",
+      "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+      "group": "negotiations",
+      "case_id": "representation_order",
+      "scope": "Synthetic offers/pins.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C024",
+      "path": "metamodel/communication-review-01/vectors.json",
+      "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+      "group": "requests",
+      "case_id": "completion",
+      "scope": "Local request lifecycle.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C024",
+      "path": "metamodel/communication-review-01/vectors.json",
+      "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+      "group": "requests",
+      "case_id": "cancellation",
+      "scope": "Local request lifecycle.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C024",
+      "path": "metamodel/communication-review-01/vectors.json",
+      "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+      "group": "requests",
+      "case_id": "expiry",
+      "scope": "Local request lifecycle.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C024",
+      "path": "metamodel/communication-review-01/vectors.json",
+      "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+      "group": "requests",
+      "case_id": "refusal",
+      "scope": "Local request lifecycle.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C025",
+      "path": "metamodel/representation-review-01/vectors.json",
+      "git_blob": "ed7c2f366bd01ff8ac30769251daf51824fbf843",
+      "group": "roundTrips",
+      "case_id": "zero_available",
+      "scope": "Synthetic 64-bit sample.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C025",
+      "path": "metamodel/representation-review-01/vectors.json",
+      "git_blob": "ed7c2f366bd01ff8ac30769251daf51824fbf843",
+      "group": "roundTrips",
+      "case_id": "zero_unavailable",
+      "scope": "Synthetic 64-bit sample.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C025",
+      "path": "metamodel/representation-review-01/vectors.json",
+      "git_blob": "ed7c2f366bd01ff8ac30769251daf51824fbf843",
+      "group": "roundTrips",
+      "case_id": "u64_i64_max",
+      "scope": "Synthetic 64-bit sample.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C025",
+      "path": "metamodel/representation-review-01/vectors.json",
+      "git_blob": "ed7c2f366bd01ff8ac30769251daf51824fbf843",
+      "group": "roundTrips",
+      "case_id": "i64_min",
+      "scope": "Synthetic 64-bit sample.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C025",
+      "path": "metamodel/representation-review-01/vectors.json",
+      "git_blob": "ed7c2f366bd01ff8ac30769251daf51824fbf843",
+      "group": "roundTrips",
+      "case_id": "above_safe_js_integer",
+      "scope": "Synthetic 64-bit sample.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C025",
+      "path": "metamodel/representation-review-01/vectors.json",
+      "git_blob": "ed7c2f366bd01ff8ac30769251daf51824fbf843",
+      "group": "roundTrips",
+      "case_id": "byte_order",
+      "scope": "Synthetic 64-bit sample.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C072",
+      "path": "metamodel/representation-review-01/vectors.json",
+      "git_blob": "ed7c2f366bd01ff8ac30769251daf51824fbf843",
+      "group": "encodeRefusals",
+      "case_id": "missing_available_value",
+      "scope": "Synthetic conditional fields.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C072",
+      "path": "metamodel/representation-review-01/vectors.json",
+      "git_blob": "ed7c2f366bd01ff8ac30769251daf51824fbf843",
+      "group": "encodeRefusals",
+      "case_id": "unavailable_with_value",
+      "scope": "Synthetic conditional fields.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C072",
+      "path": "metamodel/representation-review-01/vectors.json",
+      "git_blob": "ed7c2f366bd01ff8ac30769251daf51824fbf843",
+      "group": "encodeRefusals",
+      "case_id": "extra_field",
+      "scope": "Synthetic conditional fields.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C078",
+      "path": "metamodel/quantity-review-01/vectors.json",
+      "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+      "group": "vectors",
+      "case_id": "exact_only_fraction",
+      "scope": "Rational examples.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C078",
+      "path": "metamodel/quantity-review-01/vectors.json",
+      "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+      "group": "vectors",
+      "case_id": "round_tie_positive",
+      "scope": "Rational examples.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C078",
+      "path": "metamodel/quantity-review-01/vectors.json",
+      "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+      "group": "vectors",
+      "case_id": "round_tie_negative",
+      "scope": "Rational examples.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C078",
+      "path": "metamodel/quantity-review-01/vectors.json",
+      "git_blob": "8db46f2b072203cf04618658b656af980eb9bc5f",
+      "group": "vectors",
+      "case_id": "round_overflow",
+      "scope": "Rational examples.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C080",
+      "path": "metamodel/compatibility-review-01/vectors.json",
+      "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+      "group": "compositions",
+      "case_id": "feature_wrong_revision",
+      "scope": "Fixture-only features.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C080",
+      "path": "metamodel/compatibility-review-01/vectors.json",
+      "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+      "group": "compositions",
+      "case_id": "missing_feature_dependency",
+      "scope": "Fixture-only features.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C080",
+      "path": "metamodel/compatibility-review-01/vectors.json",
+      "git_blob": "070150d40cef008c9152320307c7aea44447a3f5",
+      "group": "compositions",
+      "case_id": "valid_feature_pair",
+      "scope": "Fixture-only features.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C084",
+      "path": "metamodel/behavior-review-01/vectors.json",
+      "git_blob": "15a5d0a345b2693fc728c8d61c1c4515a1e157a7",
+      "group": "sequences",
+      "case_id": "continuity",
+      "scope": "Live refusal effects only.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C085",
+      "path": "metamodel/communication-review-01/vectors.json",
+      "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+      "group": "discovery",
+      "case_id": "available",
+      "scope": "Static synthetic discovery.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C085",
+      "path": "metamodel/communication-review-01/vectors.json",
+      "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+      "group": "discovery",
+      "case_id": "unavailable",
+      "scope": "Static synthetic discovery.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C085",
+      "path": "metamodel/communication-review-01/vectors.json",
+      "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+      "group": "discovery",
+      "case_id": "unsupported",
+      "scope": "Static synthetic discovery.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C085",
+      "path": "metamodel/communication-review-01/vectors.json",
+      "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+      "group": "discovery",
+      "case_id": "unknown_service",
+      "scope": "Static synthetic discovery.",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C086",
+      "path": "metamodel/communication-review-01/vectors.json",
+      "git_blob": "dde5aa8f2047abfeb5a8ac0a312299b887f0b537",
+      "group": "subscriptions",
+      "case_id": "bounded_fifo",
+      "scope": "Local queue only.",
+      "evidence_state": "NOT_VERIFIED"
+    }
+  ],
+  "note": "Exact case links are partial, not verified acceptance evidence. Prior CI success is revision-bound."
+}

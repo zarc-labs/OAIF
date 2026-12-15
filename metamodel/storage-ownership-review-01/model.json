@@ -1,0 +1,58 @@
+{
+  "schema": "oaif.storage-ownership-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "source_commit": "4d79cb8864a5a3ec813b5acf9536e2132e4eb88f",
+  "source_tree": "be4fc54f37abb4714605208002e713cb70514fde",
+  "sources": [
+    {
+      "path": "requirements/draft-increment-01/impact-verification-review-027.json",
+      "git_blob": "30725f37cd03cda7a9165d436abd6a9f2413ccbf"
+    },
+    {
+      "path": "requirements/draft-increment-01/srs-candidate-preview-026.json",
+      "git_blob": "f9a05a7ef421f8b2999821b0acbdf02859fc124b"
+    },
+    {
+      "path": "governance/source-audit-021.json",
+      "git_blob": "48ab49890e07f42f2e9c3d7204db4fc5773739a8"
+    },
+    {
+      "path": "metamodel/communication_review.mjs",
+      "git_blob": "c74653f6e6fc257c96d5a66f137280fcb4719e69"
+    }
+  ],
+  "requirements": [
+    "OAIF-REQ-C005",
+    "OAIF-REQ-C024",
+    "OAIF-REQ-C081"
+  ],
+  "plans": [
+    "OAIF-VP-027-C024",
+    "OAIF-VP-027-C081"
+  ],
+  "source_findings": [
+    "AUD-021-03",
+    "AUD-021-04",
+    "AUD-021-05"
+  ],
+  "scope": "One synthetic serialized logical slot; no actual buffer, allocator, threads, memory ordering, device access, executor or product authority. Initial generation is a fixture seed, not persistent state.",
+  "semantics": {
+    "acquire": "Free slot only; strictly increasing generation up to u53, no wrap. One request per generation.",
+    "submit": "Exact owner and generation; one request identity.",
+    "cancel": "Intent only, once, before terminal disposition.",
+    "terminal": "Immutable COMPLETED/FAILED or CANCELLED after intent; completion can win after intent.",
+    "cease": "Separate asserted access cessation, before or after terminal; no physical evidence inferred.",
+    "release": "Unsubmitted reservation may release; submitted reservation requires terminal AND cessation. No new access is modeled after cessation.",
+    "refusal": "Every non-OK event leaves logical state unchanged. Malformed input has INVALID; stale/foreign identities rejected. No authentication or trust implied by tokens."
+  },
+  "fixture_count": 24,
+  "event_count": 87,
+  "execution": {
+    "javascript_module_body": "PASS_IN_CONNECTOR_JS_RUNTIME",
+    "python": "NOT_RUN_AT_COMMIT_CREATION",
+    "github_actions": "PENDING_NEW_REVISION",
+    "independent_qualification": "NOT_ESTABLISHED"
+  },
+  "evidence_state": "NOT_VERIFIED"
+}

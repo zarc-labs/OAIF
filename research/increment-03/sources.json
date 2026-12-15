@@ -1,0 +1,69 @@
+{
+  "schema": "oaif.research-screening/1",
+  "date": "2026-12-15",
+  "status": "REVIEW_ONLY",
+  "method": "Public search-result screening, not full-text or clause-level qualification.",
+  "sources": [
+    {
+      "id": "R03-S01",
+      "url": "https://www.investsa.gov.za/key-sectors/automotive-and-components/",
+      "organization": "InvestSA — South Africa",
+      "observation": "Describes vehicle and component manufacturing and the 2035 automotive master plan.",
+      "inference": "Include African automotive suppliers, electrification and affordability in research; does not establish a specific interface requirement."
+    },
+    {
+      "id": "R03-S02",
+      "url": "https://projects.eclipse.org/projects/automotive.autoapiframework",
+      "organization": "Eclipse Automotive API Framework",
+      "observation": "Targets application logic decoupling from underlying software.",
+      "inference": "Compare scope and integration boundaries before creating overlapping APIs."
+    },
+    {
+      "id": "R03-S03",
+      "url": "https://projects.eclipse.org/projects/automotive.score",
+      "organization": "Eclipse S-CORE",
+      "observation": "Open core stack targeting embedded high-performance ECUs.",
+      "inference": "Evaluate optional integration; avoid requiring the S-CORE runtime."
+    },
+    {
+      "id": "R03-S04",
+      "url": "https://www.soafee.io/about-soafee/",
+      "organization": "SOAFEE",
+      "observation": "Cloud-native automotive development and collaborative architecture.",
+      "inference": "Evaluate deployment and execution profiles with explicit limitations."
+    },
+    {
+      "id": "R03-S05",
+      "url": "https://www.can-cia.org/can-knowledge/standardized-higher-layer-protocols",
+      "organization": "CAN in Automation",
+      "observation": "Lists standardized higher-layer CAN protocols and application profiles.",
+      "inference": "Treat mappings as profile-specific, not automatic equivalence between protocols."
+    },
+    {
+      "id": "R03-S06",
+      "url": "https://www.omg.org/spec/ReqIF/About-ReqIF/",
+      "organization": "OMG ReqIF 1.2",
+      "observation": "Identifies a published requirements interchange specification.",
+      "inference": "Evaluate requirements exchange mapping separately from OAIF's canonical source."
+    },
+    {
+      "id": "R03-S07",
+      "url": "https://www.asam.net/standards/detail/sovd/",
+      "organization": "ASAM SOVD",
+      "observation": "Describes API for diagnostics of software-based vehicles including traditional and HPC use cases.",
+      "inference": "Evaluate diagnostic mappings before designing redundant interfaces."
+    },
+    {
+      "id": "R03-S08",
+      "url": "https://www.eclipse.org/collaborations/working-groups/sdv/charter/",
+      "organization": "Eclipse SDV charter",
+      "observation": "Describes open-source collaboration objectives and governance structure.",
+      "inference": "Evaluate participation and governance precedents; no endorsement or membership inferred."
+    }
+  ],
+  "limitations": [
+    "No direct stakeholder interviews or private source access",
+    "South Africa sample is not Africa-wide coverage",
+    "No legal or rights clearance, technical mapping qualification or external partnership"
+  ]
+}

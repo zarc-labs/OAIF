@@ -1,0 +1,814 @@
+{
+  "schema": "oaif.typed-observation-review-vectors/1",
+  "vectors": [
+    {
+      "id": "zero",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "VALID_FRAGMENT",
+        "availability": "available"
+      }
+    },
+    {
+      "id": "signed",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "-1"
+      },
+      "expected": {
+        "status": "VALID_FRAGMENT",
+        "availability": "available"
+      }
+    },
+    {
+      "id": "i32_min",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "-2147483648"
+      },
+      "expected": {
+        "status": "VALID_FRAGMENT",
+        "availability": "available"
+      }
+    },
+    {
+      "id": "i32_max",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "2147483647"
+      },
+      "expected": {
+        "status": "VALID_FRAGMENT",
+        "availability": "available"
+      }
+    },
+    {
+      "id": "unavailable",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "unavailable",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "expected": {
+        "status": "VALID_FRAGMENT",
+        "availability": "unavailable"
+      }
+    },
+    {
+      "id": "absolute",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "absolute_temperature",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "degC",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "-40"
+      },
+      "expected": {
+        "status": "VALID_FRAGMENT",
+        "availability": "available"
+      }
+    },
+    {
+      "id": "difference",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "temperature_difference",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "deltaC",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "-40"
+      },
+      "expected": {
+        "status": "VALID_FRAGMENT",
+        "availability": "available"
+      }
+    },
+    {
+      "id": "u64_max",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "information_size",
+        "type": "u64",
+        "type_revision": "0.1.0",
+        "unit": "B",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "18446744073709551615"
+      },
+      "expected": {
+        "status": "VALID_FRAGMENT",
+        "availability": "available"
+      }
+    },
+    {
+      "id": "u64_above_js_safe",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "information_size",
+        "type": "u64",
+        "type_revision": "0.1.0",
+        "unit": "B",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "9007199254740993"
+      },
+      "expected": {
+        "status": "VALID_FRAGMENT",
+        "availability": "available"
+      }
+    },
+    {
+      "id": "unsigned_negative",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "information_size",
+        "type": "u64",
+        "type_revision": "0.1.0",
+        "unit": "B",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "-1"
+      },
+      "expected": {
+        "status": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "id": "u64_overflow",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "information_size",
+        "type": "u64",
+        "type_revision": "0.1.0",
+        "unit": "B",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "18446744073709551616"
+      },
+      "expected": {
+        "status": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "id": "i32_underflow",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "-2147483649"
+      },
+      "expected": {
+        "status": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "id": "i32_overflow",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "2147483648"
+      },
+      "expected": {
+        "status": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "id": "wrong_unit",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "m",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "UNSUPPORTED_IDENTITY"
+      }
+    },
+    {
+      "id": "wrong_type",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "u32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "UNSUPPORTED_IDENTITY"
+      }
+    },
+    {
+      "id": "unknown_quantity",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "elapsed_duration",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "UNSUPPORTED_IDENTITY"
+      }
+    },
+    {
+      "id": "wrong_profile",
+      "input": {
+        "profile": "other.profile",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "UNSUPPORTED_IDENTITY"
+      }
+    },
+    {
+      "id": "wrong_revision",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.2.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "UNSUPPORTED_IDENTITY"
+      }
+    },
+    {
+      "id": "wrong_type_revision",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.2.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "UNSUPPORTED_IDENTITY"
+      }
+    },
+    {
+      "id": "absolute_difference",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "absolute_temperature",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "deltaC",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "UNSUPPORTED_IDENTITY"
+      }
+    },
+    {
+      "id": "difference_absolute",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "temperature_difference",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "degC",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "UNSUPPORTED_IDENTITY"
+      }
+    },
+    {
+      "id": "numeric",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": 0
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "boolean",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": false
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "negative_zero",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "-0"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "leading_zero",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "01"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "fraction",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "1.5"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "exponent",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "1e2"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "newline",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "1\n"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "too_long",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "1111111111111111111111"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "missing_value",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "unavailable_with_value",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "unavailable",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "unknown_availability",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "unknown",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "missing_identity",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "missing_provenance",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "value": "0"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "missing_config",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "invalid_digest",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "empty_producer",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "extra_field",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "value": "0",
+        "authority": true
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "extra_provenance",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "mm",
+        "availability": "available",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "trusted": true
+        },
+        "value": "0"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "nonobject",
+      "input": null,
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "unavailable_wrong_identity",
+      "input": {
+        "profile": "example.typed-observation",
+        "revision": "0.1.0",
+        "quantity": "distance",
+        "type": "i32",
+        "type_revision": "0.1.0",
+        "unit": "m",
+        "availability": "unavailable",
+        "provenance": {
+          "producer": "sensorA",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "expected": {
+        "status": "UNSUPPORTED_IDENTITY"
+      }
+    }
+  ]
+}

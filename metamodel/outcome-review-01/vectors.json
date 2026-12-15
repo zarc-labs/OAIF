@@ -1,0 +1,994 @@
+{
+  "schema": "oaif.scoped-outcomes-vectors-review/1",
+  "status": "REVIEW_ONLY",
+  "vectors": [
+    {
+      "id": "numeric_ok",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.numeric-scaling/1",
+        "revision": "1.0.0",
+        "facet": "operation",
+        "label": "OK"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.numeric-scaling/1",
+          "revision": "1.0.0",
+          "facet": "operation",
+          "label": "OK"
+        },
+        "semantic_class": "OPERATION_SUCCESS",
+        "state_effect": "RESULT_PRESENT"
+      }
+    },
+    {
+      "id": "binary32_overflow",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.binary32-conversion/1",
+        "revision": "1.0.0",
+        "facet": "operation",
+        "label": "OVERFLOW"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.binary32-conversion/1",
+          "revision": "1.0.0",
+          "facet": "operation",
+          "label": "OVERFLOW"
+        },
+        "semantic_class": "RANGE_REFUSAL",
+        "state_effect": "NO_RESULT_DESTINATION_UNCHANGED"
+      }
+    },
+    {
+      "id": "numeric_invalid",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.numeric-scaling/1",
+        "revision": "1.0.0",
+        "facet": "operation",
+        "label": "INVALID"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.numeric-scaling/1",
+          "revision": "1.0.0",
+          "facet": "operation",
+          "label": "INVALID"
+        },
+        "semantic_class": "INPUT_REFUSAL",
+        "state_effect": "NO_RESULT_DESTINATION_UNCHANGED"
+      }
+    },
+    {
+      "id": "envelope_available",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "facet": "availability",
+        "label": "available"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0",
+          "facet": "availability",
+          "label": "available"
+        },
+        "semantic_class": "VALUE_PRESENT",
+        "state_effect": "NOT_AN_OPERATION_OUTCOME"
+      }
+    },
+    {
+      "id": "observation_unavailable",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.observation/1",
+        "revision": "1.0.0",
+        "facet": "availability",
+        "label": "unavailable"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0",
+          "facet": "availability",
+          "label": "unavailable"
+        },
+        "semantic_class": "VALUE_ABSENT",
+        "state_effect": "NOT_AN_OPERATION_OUTCOME"
+      }
+    },
+    {
+      "id": "lost_not_trust",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "facet": "clock_quality",
+        "label": "lost"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0",
+          "facet": "clock_quality",
+          "label": "lost"
+        },
+        "semantic_class": "NO_USABLE_TIME",
+        "state_effect": "NOT_TRUST_EVIDENCE"
+      }
+    },
+    {
+      "id": "legacy_holdover_unmapped",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.observation/1",
+        "revision": "1.0.0",
+        "facet": "clock_quality",
+        "label": "holdover"
+      },
+      "expected": {
+        "status": "UNMAPPED"
+      }
+    },
+    {
+      "id": "freshness_ok",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "facet": "freshness",
+        "label": "OK"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0",
+          "facet": "freshness",
+          "label": "OK"
+        },
+        "semantic_class": "AGE_WITHIN_DECLARED_LIMIT",
+        "state_effect": "NOT_CLOCK_TRUST_EVIDENCE"
+      }
+    },
+    {
+      "id": "freshness_unavailable",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "facet": "freshness",
+        "label": "UNAVAILABLE"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0",
+          "facet": "freshness",
+          "label": "UNAVAILABLE"
+        },
+        "semantic_class": "NO_USABLE_TIME",
+        "state_effect": "NO_FRESHNESS_CLAIM"
+      }
+    },
+    {
+      "id": "sequence_refusal",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "facet": "consume",
+        "label": "OUT_OF_ORDER"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0",
+          "facet": "consume",
+          "label": "OUT_OF_ORDER"
+        },
+        "semantic_class": "ORDER_REFUSAL",
+        "state_effect": "STATE_UNCHANGED"
+      }
+    },
+    {
+      "id": "sequence_ok",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "facet": "consume",
+        "label": "OK"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0",
+          "facet": "consume",
+          "label": "OK"
+        },
+        "semantic_class": "OPERATION_SUCCESS",
+        "state_effect": "DECLARED_SEQUENCE_STATE_UPDATE"
+      }
+    },
+    {
+      "id": "service_deadline",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.governed-service/1",
+        "revision": "1.0.0",
+        "facet": "transition",
+        "label": "DEADLINE"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.governed-service/1",
+          "revision": "1.0.0",
+          "facet": "transition",
+          "label": "DEADLINE"
+        },
+        "semantic_class": "DEADLINE_REFUSAL",
+        "state_effect": "STATE_UNCHANGED"
+      }
+    },
+    {
+      "id": "service_ok",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.governed-service/1",
+        "revision": "1.0.0",
+        "facet": "transition",
+        "label": "OK"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.governed-service/1",
+          "revision": "1.0.0",
+          "facet": "transition",
+          "label": "OK"
+        },
+        "semantic_class": "OPERATION_SUCCESS",
+        "state_effect": "DECLARED_STATE_AND_EVENT_UPDATE"
+      }
+    },
+    {
+      "id": "negotiate_ok",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.negotiated-admission/1",
+        "revision": "1.0.0",
+        "facet": "negotiate",
+        "label": "OK"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.negotiated-admission/1",
+          "revision": "1.0.0",
+          "facet": "negotiate",
+          "label": "OK"
+        },
+        "semantic_class": "OPERATION_SUCCESS",
+        "state_effect": "NEGOTIATED_CONTEXT_PRESENT"
+      }
+    },
+    {
+      "id": "measurement_unavailable",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "facet": "counter_delta",
+        "label": "UNAVAILABLE"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.resource-measurement/1",
+          "revision": "1.0.0",
+          "facet": "counter_delta",
+          "label": "UNAVAILABLE"
+        },
+        "semantic_class": "VALUE_ABSENT_REFUSAL",
+        "state_effect": "NO_RESULT"
+      }
+    },
+    {
+      "id": "diagnostic_valid",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.diagnostic-correlation/1",
+        "revision": "1.0.0",
+        "facet": "quality",
+        "label": "valid"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.diagnostic-correlation/1",
+          "revision": "1.0.0",
+          "facet": "quality",
+          "label": "valid"
+        },
+        "semantic_class": "DECLARED_VALID",
+        "state_effect": "NOT_ASSURANCE_EVIDENCE"
+      }
+    },
+    {
+      "id": "diagnostic_complete",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.diagnostic-correlation/1",
+        "revision": "1.0.0",
+        "facet": "completeness",
+        "label": "COMPLETE"
+      },
+      "expected": {
+        "status": "CLASSIFIED",
+        "identity": {
+          "contract": "draft.oaif.diagnostic-correlation/1",
+          "revision": "1.0.0",
+          "facet": "completeness",
+          "label": "COMPLETE"
+        },
+        "semantic_class": "EXPECTED_METADATA_RECEIVED",
+        "state_effect": "NOT_DIAGNOSTIC_VALIDITY"
+      }
+    },
+    {
+      "id": "diagnostic_complete_wrong_facet",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.diagnostic-correlation/1",
+        "revision": "1.0.0",
+        "facet": "quality",
+        "label": "COMPLETE"
+      },
+      "expected": {
+        "status": "UNMAPPED"
+      }
+    },
+    {
+      "id": "ok_wrong_facet",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "facet": "availability",
+        "label": "OK"
+      },
+      "expected": {
+        "status": "UNMAPPED"
+      }
+    },
+    {
+      "id": "unknown_revision",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.numeric-scaling/1",
+        "revision": "2.0.0",
+        "facet": "operation",
+        "label": "OK"
+      },
+      "expected": {
+        "status": "UNMAPPED"
+      }
+    },
+    {
+      "id": "unknown_contract",
+      "kind": "classification",
+      "request": {
+        "contract": "draft.oaif.unknown/1",
+        "revision": "1.0.0",
+        "facet": "operation",
+        "label": "OK"
+      },
+      "expected": {
+        "status": "UNMAPPED"
+      }
+    },
+    {
+      "id": "legacy_sync_to_envelope",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 0,
+          "uncertainty_us": 4294967295
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "target": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 0,
+          "uncertainty_us": 4294967295
+        }
+      }
+    },
+    {
+      "id": "envelope_sync_to_legacy",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 9007199254740991,
+          "uncertainty_us": 4294967295
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 9007199254740991,
+          "uncertainty_us": 4294967295
+        }
+      }
+    },
+    {
+      "id": "uncertainty_one_above_u32",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 1,
+          "uncertainty_us": 4294967296
+        }
+      },
+      "expected": {
+        "status": "UNREPRESENTABLE_UNCERTAINTY"
+      }
+    },
+    {
+      "id": "uncertainty_u53",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 1,
+          "uncertainty_us": 9007199254740991
+        }
+      },
+      "expected": {
+        "status": "UNREPRESENTABLE_UNCERTAINTY"
+      }
+    },
+    {
+      "id": "holdover_no_downgrade",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "holdover",
+          "timestamp_ms": 1,
+          "uncertainty_us": 0
+        }
+      },
+      "expected": {
+        "status": "UNREPRESENTABLE_QUALITY"
+      }
+    },
+    {
+      "id": "lost_no_fabricated_time",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "lost"
+        }
+      },
+      "expected": {
+        "status": "UNREPRESENTABLE_QUALITY"
+      }
+    },
+    {
+      "id": "local_to_legacy",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "local",
+          "timestamp_ms": 0
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "local",
+          "timestamp_ms": 0
+        }
+      }
+    },
+    {
+      "id": "local_to_envelope",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "local",
+          "timestamp_ms": 9007199254740991
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "target": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "local",
+          "timestamp_ms": 9007199254740991
+        }
+      }
+    },
+    {
+      "id": "invalid_legacy_uncertainty",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 1,
+          "uncertainty_us": 4294967296
+        }
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "invalid_lost_has_timestamp",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "lost",
+          "timestamp_ms": 0
+        }
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "invalid_local_uncertainty",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "local",
+          "timestamp_ms": 0,
+          "uncertainty_us": 0
+        }
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "invalid_sync_missing_uncertainty",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 0
+        }
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "invalid_bool_time",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "local",
+          "timestamp_ms": false
+        }
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "invalid_timestamp_over_u53",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "local",
+          "timestamp_ms": 9007199254740992
+        }
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "invalid_negative_uncertainty",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 0,
+          "uncertainty_us": -1
+        }
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "invalid_epoch",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch\n",
+        "clock": {
+          "quality": "local",
+          "timestamp_ms": 0
+        }
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "invalid_target_revision",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.1.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "local",
+          "timestamp_ms": 0
+        }
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "same_profile_route",
+      "kind": "clock",
+      "request": {
+        "source": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "target": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "clock_domain": "domain.A",
+        "epoch": "epoch_1",
+        "clock": {
+          "quality": "local",
+          "timestamp_ms": 0
+        }
+      },
+      "expected": {
+        "status": "UNSUPPORTED_ROUTE"
+      }
+    },
+    {
+      "id": "available_zero",
+      "kind": "availability",
+      "request": {
+        "profile": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "availability": "available",
+        "value_ppm": 0
+      },
+      "expected": {
+        "status": "FRAGMENT_VALID",
+        "availability": "available",
+        "value_ppm": 0
+      }
+    },
+    {
+      "id": "available_upper",
+      "kind": "availability",
+      "request": {
+        "profile": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "availability": "available",
+        "value_ppm": 1000000
+      },
+      "expected": {
+        "status": "FRAGMENT_VALID",
+        "availability": "available",
+        "value_ppm": 1000000
+      }
+    },
+    {
+      "id": "unavailable_absence",
+      "kind": "availability",
+      "request": {
+        "profile": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "availability": "unavailable"
+      },
+      "expected": {
+        "status": "FRAGMENT_VALID",
+        "availability": "unavailable"
+      }
+    },
+    {
+      "id": "unavailable_zero_refused",
+      "kind": "availability",
+      "request": {
+        "profile": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "availability": "unavailable",
+        "value_ppm": 0
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "available_missing_refused",
+      "kind": "availability",
+      "request": {
+        "profile": {
+          "contract": "draft.oaif.observation/1",
+          "revision": "1.0.0"
+        },
+        "availability": "available"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "available_boolean_refused",
+      "kind": "availability",
+      "request": {
+        "profile": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "availability": "available",
+        "value_ppm": false
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "available_out_of_range",
+      "kind": "availability",
+      "request": {
+        "profile": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "availability": "available",
+        "value_ppm": 1000001
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "available_invalid_quality_field",
+      "kind": "availability",
+      "request": {
+        "profile": {
+          "contract": "draft.oaif.observation-envelope/1",
+          "revision": "1.0.0"
+        },
+        "availability": "available",
+        "value_ppm": 1,
+        "quality": "valid"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    }
+  ]
+}

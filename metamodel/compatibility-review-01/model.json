@@ -1,0 +1,429 @@
+{
+  "schema": "oaif.compatibility-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "source_commit": "f6306d6a3ce14ea9ef7fe9d2e3a2c17bb9474c3b",
+  "scope": "Synthetic exact-revision composition and negotiation model; no registered contract or conformance claim. Digest values in fixtures are placeholders, not actual artifact hashes.",
+  "requirements": [
+    "OAIF-REQ-C004",
+    "OAIF-REQ-C008",
+    "OAIF-REQ-C009",
+    "OAIF-REQ-C010",
+    "OAIF-REQ-C021",
+    "OAIF-REQ-C022",
+    "OAIF-REQ-C025",
+    "OAIF-REQ-C076",
+    "OAIF-REQ-C080",
+    "OAIF-REQ-C088"
+  ],
+  "gaps": [
+    "G05",
+    "G06"
+  ],
+  "profiles": [
+    {
+      "id": "candidate.core",
+      "revision": "0.1.0",
+      "target": "1.0.0",
+      "kind": "COMMON_SEMANTIC_RULES",
+      "dependencies": [],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.numeric",
+      "revision": "0.1.0",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.time",
+      "revision": "0.1.0",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.sequence",
+      "revision": "0.1.0",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.observation",
+      "revision": "0.1.0",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.service",
+      "revision": "0.1.0",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.compatibility",
+      "revision": "0.1.0",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.communication",
+      "revision": "0.1.0",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.representation",
+      "revision": "0.1.0",
+      "target": "1.0.0",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.resources",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.hardware",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.control",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.diagnostics",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.persistence",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.configuration",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.deployment",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.execution",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.simulation",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        },
+        {
+          "id": "candidate.time",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.measurement",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.accelerator",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.offboard",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.engineering",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    },
+    {
+      "id": "candidate.network",
+      "revision": "0.1.0",
+      "target": "future",
+      "kind": "OPTIONAL_CAPABILITY_FAMILY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        },
+        {
+          "id": "candidate.communication",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    }
+  ],
+  "synthetic_profiles": [
+    {
+      "id": "example.publisher",
+      "revision": "0.1.0",
+      "target": "test-only",
+      "kind": "FIXTURE_ONLY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [
+        {
+          "id": "bounded",
+          "requires": []
+        }
+      ],
+      "excludes": [
+        {
+          "id": "example.alternative",
+          "revision": "0.1.0"
+        }
+      ]
+    },
+    {
+      "id": "example.publisher",
+      "revision": "0.2.0",
+      "target": "test-only",
+      "kind": "FIXTURE_ONLY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [
+        {
+          "id": "bounded",
+          "requires": []
+        },
+        {
+          "id": "ordered",
+          "requires": [
+            "bounded"
+          ]
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "example.alternative",
+      "revision": "0.1.0",
+      "target": "test-only",
+      "kind": "FIXTURE_ONLY",
+      "dependencies": [
+        {
+          "id": "candidate.core",
+          "revision": "0.1.0"
+        }
+      ],
+      "features": [],
+      "excludes": []
+    }
+  ],
+  "compatibility_dimensions": [
+    "semantic",
+    "source",
+    "abi",
+    "wire",
+    "behavioral",
+    "timing"
+  ],
+  "policy": {
+    "revision": "Exact revision only in this increment. No SemVer range inference or implicit conversion.",
+    "composition": "Explicit selections only; mandatory prerequisites must be selected at the declared exact revision; one revision per family; features must exist at that revision and feature dependencies must be selected; exclusions reject either direction.",
+    "negotiation": "Select highest eligible exact common revision; require matching externally pinned digest; representation and required feature agreement; no claim of actual validator availability from negotiation alone.",
+    "matrix": "Unknown or unverified compatibility is not a pass. Evidence must be exact-revision and dimension-specific. No compatibility claim across different contracts without an explicit reviewed mapping."
+  }
+}

@@ -1,0 +1,11 @@
+# Scoped outcomes and clock-fragment review increment 01
+
+Date: 2026-12-15. Owner authorized continued preparation. No exact SRS freeze, normative approval or release authorization.
+
+The existing 13 registered drafts and 90 candidate requirements are unchanged. This increment records 14 contract/revision/facet groups and 51 source-scoped labels; this is a partial vocabulary, not a common interchangeable error enumeration. Source references identify existing draft specifications or observed review implementation behavior at ee4e7fba6412bfc17f97e9419c21a560b89d203b. Each result retains exact original identity; classification does not establish cross-contract equivalence or qualified state effects.
+
+The clock helper maps only normalized fragments between observation/1 and observation-envelope/1, exact revision 1.0.0, preserving caller-supplied domain/epoch and usable time. Shared local and synchronized values within both ranges can map. Holdover/lost cannot be silently reclassified as synchronized/local, and a u53 uncertainty above u32 cannot be truncated. Refusals return no projected clock. This is not a full observation, sequencing or trust mapping. Domain identity allocation and mapping of complete records require separate review. The availability helper distinguishes zero from absent data for the narrow ppm fragment; it is not full observation admission or physical validity.
+
+The 47 fixtures cover classification, clock boundaries and availability fragments, including invalid cases, wrong scope and non-mutation. A precommit test caught an identifier validation error accepting a trailing newline; corrected before commit. All fixtures passed using the JS module body in the tool's JS runtime; the ESM driver and Python wrapper are provided for repository CI. No independent implementation qualification claimed. Run node metamodel/check_outcome_review.mjs or python -m unittest discover -s tests -p test_outcome_review.py (Node required).
+
+G01/G02/G08/G09 remain OPEN_REVIEW_REQUIRED: this is limited candidate evidence, not gap closure. Full mapping of contract operations and error namespaces, cross-language bindings and state transition tests, general clock-domain mapping, physical type/quantity integration, rights, CI, independent review and complete source/caller audit remain outstanding.

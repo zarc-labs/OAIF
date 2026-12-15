@@ -1,0 +1,163 @@
+{
+  "schema": "oaif.cross-contract-gap-review/1",
+  "status": "REVIEW_ONLY",
+  "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+  "note": "Differences are not automatically defects; some reflect intentional profile boundaries. Proposed dispositions are unapproved and require mapping/verification.",
+  "gaps": [
+    {
+      "id": "G01",
+      "title": "Observation uncertainty width",
+      "observation": "observation/1: u32 uncertainty vs clock-quality/1 and envelope/1: u53.",
+      "proposed_disposition": "Do not silently narrow; qualify explicit refusal or loss mapping when projecting to legacy observation.",
+      "requirements": [
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C016",
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C078"
+      ],
+      "target": "1.0.0",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "G02",
+      "title": "Clock quality vocabularies",
+      "observation": "Observation/1 has synchronized/local only; clock-quality/1 and envelope/1 include holdover/lost.",
+      "proposed_disposition": "Keep exact profile vocabularies; no silent synonym mapping; define explicit semantic crosswalk.",
+      "requirements": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C016",
+        "OAIF-REQ-C079"
+      ],
+      "target": "1.0.0",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "G03",
+      "title": "Sequence context and continuity",
+      "observation": "Legacy record-sequence/1 scopes producer/epoch/domain; envelope adds stream, quantity, unit, build/configuration; durable restart/exhaustion not specified.",
+      "proposed_disposition": "Retain separate revisions; specify continuity policy and cross-profile compatibility evidence.",
+      "requirements": [
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C084"
+      ],
+      "target": "1.0.0",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "G04",
+      "title": "Service transitions and time",
+      "observation": "Governed-service adds STARTING→STOPPED, configuration identity, monotonic completion and event history.",
+      "proposed_disposition": "Do not merge as equivalent revisions; qualify explicit transition and timing mapping.",
+      "requirements": [
+        "OAIF-REQ-C019",
+        "OAIF-REQ-C020",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C085"
+      ],
+      "target": "1.0.0",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "G05",
+      "title": "Negotiation identity",
+      "observation": "Compatibility uses major/minor pairs; negotiated-admission uses exact revisions, digests and representation identifiers.",
+      "proposed_disposition": "Require explicit mapping or refusal; version labels alone do not prove semantic agreement.",
+      "requirements": [
+        "OAIF-REQ-C021",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C080"
+      ],
+      "target": "1.0.0",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "G06",
+      "title": "Parsed values vs bytes",
+      "observation": "Observation schemas validate parsed values; envelope-json has byte-level restrictions and 4096-byte bound.",
+      "proposed_disposition": "Separate representations and validators; do not infer general JSON interoperability.",
+      "requirements": [
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C072",
+        "OAIF-REQ-C077",
+        "OAIF-REQ-C078"
+      ],
+      "target": "1.0.0",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "G07",
+      "title": "Typed quantity coverage",
+      "observation": "Observation records still use dimensionless ppm; measurement defines limited distinct B/ns/uJ pairs.",
+      "proposed_disposition": "Develop quantity identity, dimensions and conversion model; do not infer equivalence from numerical value.",
+      "requirements": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C078"
+      ],
+      "target": "1.0.0",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "G08",
+      "title": "Outcome namespaces",
+      "observation": "Numeric INVALID/OVERFLOW, clock LOST, observation availability and diagnostic COMPLETE describe different concepts.",
+      "proposed_disposition": "Define scoped outcomes and explicit maps; no global success/failure equivalence.",
+      "requirements": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C013",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C079"
+      ],
+      "target": "1.0.0",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "G09",
+      "title": "Evidence scope",
+      "observation": "Resource host/target/supplied and diagnostic receipt metadata do not establish product qualification.",
+      "proposed_disposition": "Preserve origin, scope and assurance limits; require independent evidence.",
+      "requirements": [
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C031",
+        "OAIF-REQ-C074"
+      ],
+      "target": "1.0.0",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "G10",
+      "title": "Independent admission",
+      "observation": "All 13 registry rights statuses NOT_RECORDED and review checks do not establish independent implementations.",
+      "proposed_disposition": "Block normative admission until actual rights and independent evidence are recorded.",
+      "requirements": [
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C032",
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C034"
+      ],
+      "target": "1.0.0",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "G11",
+      "title": "Communication scope",
+      "observation": "Current registry includes a narrow encoding and negotiation but no registered general publication or stream contract.",
+      "proposed_disposition": "Evaluate external alternatives and derive essential communication scope before adding new semantics.",
+      "requirements": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087",
+        "OAIF-REQ-C090"
+      ],
+      "target": "1.0.0",
+      "status": "OPEN_REVIEW_REQUIRED"
+    }
+  ]
+}

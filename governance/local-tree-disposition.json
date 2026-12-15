@@ -1460,6 +1460,1206 @@
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Non-normative exact-reference artifact scope and rights inventory",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-01/sources.csv",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Initial public source screening and clearly labelled inferences",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial requirements research and audit evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-01/findings.md",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Pinned census, focused source audit and candidate needs",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial requirements research and audit evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/foundational-decisions.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Owner-approved project-direction decisions, distinct from normative admission",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "controlled foundational direction and execution",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/foundational-execution.md",
+      "disposition": "RETAIN",
+      "purpose": "Proposed dependency-aware execution and evidence gates",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "controlled foundational direction and execution",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_foundational_decisions.py",
+      "disposition": "RETAIN",
+      "purpose": "Consistency tests for the foundational decision record",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "controlled foundational direction and execution",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/requirements-engineering-decisions.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Owner-approved requirements engineering direction, not SRS approval",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements engineering preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/requirements-engineering-execution.md",
+      "disposition": "RETAIN",
+      "purpose": "Proposed requirements workstreams and review gates",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements engineering preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_requirements_engineering_decisions.py",
+      "disposition": "RETAIN",
+      "purpose": "Consistency of 140 decision identifiers and separate authority gates",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements engineering preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-02/sources.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Public research source screening with explicit inferences",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements derivation and partial research evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-02/findings.md",
+      "disposition": "RETAIN",
+      "purpose": "Focused source findings and candidate requirements coverage",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements derivation and partial research evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/candidates.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Unapproved candidate requirements and partial decision trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements derivation and partial research evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_candidate_requirements_increment.py",
+      "disposition": "RETAIN",
+      "purpose": "Structural trace and candidate state consistency checks",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements derivation and partial research evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-03/sources.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Additional screened public sources",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements research and partial dependency review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-03/findings.md",
+      "disposition": "RETAIN",
+      "purpose": "Candidate derivation and limitations report",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements research and partial dependency review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_candidate_dependency_increment.py",
+      "disposition": "RETAIN",
+      "purpose": "Provisional dependency and source link validation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements research and partial dependency review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/alignment.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Proposed needs, clauses and design dependency alignment",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/profile-families.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Proposed capability family boundaries and preliminary dependencies",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/OAIF-SRS-draft.md",
+      "disposition": "GENERATED",
+      "purpose": "Generated candidate SRS view",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/render_candidate_srs.py",
+      "disposition": "RETAIN",
+      "purpose": "Deterministic candidate SRS renderer",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_candidate_alignment.py",
+      "disposition": "RETAIN",
+      "purpose": "Draft alignment, dependency and generated view consistency tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-04/sources.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Directly inspected public project scope pages",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-04/findings.md",
+      "disposition": "RETAIN",
+      "purpose": "Candidate SRS and semantic architecture alignment findings",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/review-01/contracts.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only explicit contract attribute examples",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only semantic model preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/review-01/types.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Illustrative exact semantic type and unit metadata",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only semantic model preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/review-01/coverage.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Draft registry mapping disposition index",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only semantic model preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/validate_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Structural review metadata validation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only semantic model preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_review_metamodel.py",
+      "disposition": "RETAIN",
+      "purpose": "Positive and negative metadata validation tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only semantic model preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review design scope, provenance and outstanding work",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only semantic model preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/review-01/cross-contract-gaps.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review findings and proposed compatibility dispositions",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only contract reconciliation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/review-01/increment-02.md",
+      "disposition": "RETAIN",
+      "purpose": "Complete draft metamodel mapping report",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only contract reconciliation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/quantity-review-01/catalog.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Candidate dimensions, unit, quantity and type definitions",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable quantity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/quantity-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Exact conversion and refusal review fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable quantity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/quantity-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Quantity model scope and limitations",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable quantity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/quantity_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Exact rational conversion reference review helper",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable quantity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_quantity_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Fixture and catalog structural review tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable quantity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/outcome-review-01/catalog.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Source-scoped outcome and semantic facet classifications",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate outcome and clock compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/outcome-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Clock and outcome classification review fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate outcome and clock compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/outcome-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review semantics, verification and explicit limitations",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate outcome and clock compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/outcome_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only scoped classification and clock fragment mapping helper",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate outcome and clock compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_outcome_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Shared fixture execution driver",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate outcome and clock compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_outcome_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Repository CI fixture and trace checks",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate outcome and clock compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/behavior-review-01/models.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Source-scoped behavioral tables and explicit proposed continuity policy",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate behavior and continuity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/behavior-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Behavior and sequence review fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate behavior and continuity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/behavior-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review findings and limitations",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate behavior and continuity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/behavior_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Informative executable behavior model",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate behavior and continuity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_behavior_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review fixture runner",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate behavior and continuity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_behavior_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Existing source and review model comparison tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate behavior and continuity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/compatibility-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Synthetic exact revision and feature composition model",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/compatibility-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Compatibility and composition review fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/compatibility-review-01/matrix.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Unqualified compatibility dimensions and mapping review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/compatibility-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review findings and limitations",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/compatibility_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Informative composition and negotiation validator",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_compatibility_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review fixture runner",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_compatibility_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Existing negotiation comparison and review tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/communication-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Synthetic communication behavior and public source screening",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate communication semantics review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/communication-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Local communication review fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate communication semantics review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/communication-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review findings and limitations",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate communication semantics review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/communication_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Synthetic local review model",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate communication semantics review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_communication_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review fixture runner",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate communication semantics review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_communication_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review fixture and trace tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate communication semantics review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/representation-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Synthetic exact-value representation model",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/representation-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Shared exact-value representation fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/representation-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review findings and limitations",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/representation_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "JavaScript review implementation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/representation_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Python review implementation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_representation_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Node fixture runner",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_representation_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Cross-language fixture tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "generators/counter_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "generators/check_counter_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_counter_sdk_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/include/oaif/counter_review.h",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/counter_review.c",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/consumer.c",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/CMakeLists.txt",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/include/oaif/counter_metadata.h",
+      "disposition": "GENERATED",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/metadata.json",
+      "disposition": "GENERATED",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/metadata.py",
+      "disposition": "GENERATED",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/metadata.mjs",
+      "disposition": "GENERATED",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/review-evidence-index.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Consolidated candidate evidence review and pinned artifact integrity",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirement traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/review-evidence-index.md",
+      "disposition": "RETAIN",
+      "purpose": "Consolidated candidate evidence review and pinned artifact integrity",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirement traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_consolidated_evidence.py",
+      "disposition": "RETAIN",
+      "purpose": "Consolidated candidate evidence review and pinned artifact integrity",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirement traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/maintenance-and-participation-draft.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only maintenance, governance and revision-bound verification readiness",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate governance and integration preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/maintenance-review-model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only maintenance, governance and revision-bound verification readiness",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate governance and integration preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/maintenance-review-vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only maintenance, governance and revision-bound verification readiness",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate governance and integration preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_maintenance_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only maintenance, governance and revision-bound verification readiness",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate governance and integration preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/integration-readiness-015.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only maintenance, governance and revision-bound verification readiness",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate governance and integration preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/future-profile-design-review.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Future capability design and integration preparation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements traceability and reviewed integration",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/future-profile-design-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Future capability design and integration preparation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements traceability and reviewed integration",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_future_profile_design_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Future capability design and integration preparation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements traceability and reviewed integration",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/integration-reconciliation-plan-016.md",
+      "disposition": "RETAIN",
+      "purpose": "Future capability design and integration preparation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements traceability and reviewed integration",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/srs-quality-review-017.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Preliminary SRS quality review and case trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS completeness and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/srs-quality-review-017.md",
+      "disposition": "RETAIN",
+      "purpose": "Preliminary SRS quality review and case trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS completeness and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_srs_quality_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Preliminary SRS quality review and case trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS completeness and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/controlled-srs-review-018.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Controlled supplemental SRS review metadata and open conflict/completeness register",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS quality and verification traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/controlled-srs-review-018.md",
+      "disposition": "RETAIN",
+      "purpose": "Controlled supplemental SRS review metadata and open conflict/completeness register",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS quality and verification traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_controlled_srs_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Controlled supplemental SRS review metadata and open conflict/completeness register",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS quality and verification traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-019.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Revision-pinned source-content audit slice and open findings",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-019.md",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned source-content audit slice and open findings",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_source_audit_019.py",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned source-content audit slice and open findings",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-020.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Revision-pinned service, time, sensor and provider source audit",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-020.md",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned service, time, sensor and provider source audit",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_source_audit_020.py",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned service, time, sensor and provider source audit",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-021.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Revision-pinned communication execution resource and engineering exchange audit",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-021.md",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned communication execution resource and engineering exchange audit",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_source_audit_021.py",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned communication execution resource and engineering exchange audit",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-022.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Revision-pinned engineering exchange and measurement audit with candidate wording proposals",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and requirements refinement",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-022.md",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned engineering exchange and measurement audit with candidate wording proposals",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and requirements refinement",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_source_audit_022.py",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned engineering exchange and measurement audit with candidate wording proposals",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and requirements refinement",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/source-backed-refinement-023.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Consolidated source audit and review-only requirement and conflict refinement",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS quality and source traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/source-backed-refinement-023.md",
+      "disposition": "RETAIN",
+      "purpose": "Consolidated source audit and review-only requirement and conflict refinement",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS quality and source traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_source_backed_refinement_023.py",
+      "disposition": "RETAIN",
+      "purpose": "Consolidated source audit and review-only requirement and conflict refinement",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS quality and source traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-024/alternatives.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Dated external standards alternatives screening and candidate trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate reuse and scope assessment",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-024/findings.md",
+      "disposition": "RETAIN",
+      "purpose": "Dated external standards alternatives screening and candidate trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate reuse and scope assessment",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_external_alternatives_024.py",
+      "disposition": "RETAIN",
+      "purpose": "Dated external standards alternatives screening and candidate trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate reuse and scope assessment",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-025/mapping-review.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Version-scoped external mapping review, rights observations and wording proposals",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate reuse, requirements and evidence scope",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-025/findings.md",
+      "disposition": "RETAIN",
+      "purpose": "Version-scoped external mapping review, rights observations and wording proposals",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate reuse, requirements and evidence scope",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_external_mapping_025.py",
+      "disposition": "RETAIN",
+      "purpose": "Version-scoped external mapping review, rights observations and wording proposals",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate reuse, requirements and evidence scope",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/srs-candidate-preview-026.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Alternate complete SRS review preview, proposed change and impact trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS refinement and independent review preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/OAIF-SRS-review-preview-026.md",
+      "disposition": "RETAIN",
+      "purpose": "Alternate complete SRS review preview, proposed change and impact trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS refinement and independent review preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_srs_candidate_preview_026.py",
+      "disposition": "RETAIN",
+      "purpose": "Alternate complete SRS review preview, proposed change and impact trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS refinement and independent review preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/impact-verification-review-027.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only change impact and requirement-specific verification planning",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS verification readiness",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/impact-verification-review-027.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only change impact and requirement-specific verification planning",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS verification readiness",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_impact_verification_027.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only change impact and requirement-specific verification planning",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS verification readiness",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/clock-comparison-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/clock-comparison-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/clock-comparison-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/clock_comparison_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/clock_comparison_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_clock_comparison_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_clock_comparison_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/storage-ownership-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/storage-ownership-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/storage-ownership-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/storage_ownership_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/storage_ownership_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_storage_ownership_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_storage_ownership_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/typed-observation-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/typed-observation-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/typed-observation-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/typed_observation_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/typed_observation_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_typed_observation_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_typed_observation_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only typed observation fragment and shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial typed observation identity evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/branching-service-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Branching service lifecycle review and existing implementation verification",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial service lifecycle and dependency evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/branching-service-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Branching service lifecycle review and existing implementation verification",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial service lifecycle and dependency evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/branching-service-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Branching service lifecycle review and existing implementation verification",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial service lifecycle and dependency evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_branching_service_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Branching service lifecycle review and existing implementation verification",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial service lifecycle and dependency evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_branching_service_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Branching service lifecycle review and existing implementation verification",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial service lifecycle and dependency evidence",
+      "steward": "OAIF maintainers"
     }
   ]
 }
