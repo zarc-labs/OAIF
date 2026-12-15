@@ -948,6 +948,30 @@
       "consumers": "OAIF native review consumers and CI",
       "relevance": "native portability and verification",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/draft_admission.py",
+      "disposition": "RETAIN",
+      "purpose": "Current exact-revision draft admission evidence and integration direction",
+      "consumers": "OAIF maintainers and release reviewers",
+      "relevance": "review gates and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/batch-integration-direction.md",
+      "disposition": "RETAIN",
+      "purpose": "Current exact-revision draft admission evidence and integration direction",
+      "consumers": "OAIF maintainers and release reviewers",
+      "relevance": "review gates and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_draft_admission.py",
+      "disposition": "RETAIN",
+      "purpose": "Current exact-revision draft admission evidence and integration direction",
+      "consumers": "OAIF maintainers and release reviewers",
+      "relevance": "review gates and traceability",
+      "steward": "OAIF maintainers"
     }
   ]
 }
