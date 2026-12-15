@@ -12,6 +12,24 @@
       "schema": "schemas/draft-observation-v1.json",
       "vectors": "test-vectors/draft-observation-v1.json",
       "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "id": "draft.oaif.numeric-scaling/1",
+      "revision": "1.0.0",
+      "kind": "mathematical-operation",
+      "status": "DRAFT",
+      "specification": "specifications/draft-numeric-profile.md",
+      "vectors": "test-vectors/draft-numeric-v1.json",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "id": "draft.oaif.binary32-conversion/1",
+      "revision": "1.0.0",
+      "kind": "mathematical-operation",
+      "status": "DRAFT",
+      "specification": "specifications/draft-binary32-profile.md",
+      "vectors": "test-vectors/draft-binary32-v1.json",
+      "rights_clearance": "NOT_RECORDED"
     }
   ]
 }

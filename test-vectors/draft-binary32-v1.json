@@ -1,0 +1,109 @@
+{
+  "contract": "draft.oaif.binary32-conversion/1",
+  "revision": "1.0.0",
+  "status": "REVIEW_ONLY",
+  "vectors": [
+    {
+      "id": "zero",
+      "bits": 0,
+      "status": "OK",
+      "value": 0
+    },
+    {
+      "id": "negative-zero",
+      "bits": 2147483648,
+      "status": "OK",
+      "value": 0
+    },
+    {
+      "id": "subnormal",
+      "bits": 8388607,
+      "status": "OK",
+      "value": 0
+    },
+    {
+      "id": "below-half",
+      "bits": 1056964607,
+      "status": "OK",
+      "value": 0
+    },
+    {
+      "id": "half",
+      "bits": 1056964608,
+      "status": "OK",
+      "value": 1
+    },
+    {
+      "id": "negative-half",
+      "bits": 3204448256,
+      "status": "OK",
+      "value": -1
+    },
+    {
+      "id": "one-and-half",
+      "bits": 1069547520,
+      "status": "OK",
+      "value": 2
+    },
+    {
+      "id": "negative-one-and-half",
+      "bits": 3217031168,
+      "status": "OK",
+      "value": -2
+    },
+    {
+      "id": "max-finite-i32",
+      "bits": 1325400063,
+      "status": "OK",
+      "value": 2147483520
+    },
+    {
+      "id": "min-i32",
+      "bits": 3472883712,
+      "status": "OK",
+      "value": -2147483648
+    },
+    {
+      "id": "positive-overflow",
+      "bits": 1325400064,
+      "status": "OVERFLOW",
+      "value": null
+    },
+    {
+      "id": "negative-overflow",
+      "bits": 3472883713,
+      "status": "OVERFLOW",
+      "value": null
+    },
+    {
+      "id": "infinity",
+      "bits": 2139095040,
+      "status": "INVALID",
+      "value": null
+    },
+    {
+      "id": "negative-infinity",
+      "bits": 4286578688,
+      "status": "INVALID",
+      "value": null
+    },
+    {
+      "id": "nan",
+      "bits": 2143289344,
+      "status": "INVALID",
+      "value": null
+    },
+    {
+      "id": "out-of-range",
+      "bits": 4294967296,
+      "status": "INVALID",
+      "value": null
+    },
+    {
+      "id": "negative-bits",
+      "bits": -1,
+      "status": "INVALID",
+      "value": null
+    }
+  ]
+}

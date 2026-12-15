@@ -28,6 +28,7 @@ jobs:
         run: |
           node --version
           node conformance/check-observations.mjs
+          node conformance/check-binary32.mjs
       - name: Build and compare two independent review bundles
         run: |
           set -eu
