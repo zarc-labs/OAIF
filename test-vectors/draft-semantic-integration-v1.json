@@ -1,0 +1,272 @@
+{
+  "format": "oaif.semantic-integration-vectors/1",
+  "status": "REVIEW_ONLY",
+  "vectors": [
+    {
+      "id": "speed",
+      "quantity": {
+        "source": "km-per-h",
+        "target": "m-per-s",
+        "availability": "available",
+        "value": {
+          "numerator": "90",
+          "denominator": "1"
+        },
+        "output": {
+          "kind": "rational"
+        }
+      },
+      "format": "binary32",
+      "rounding": "exact",
+      "expected": {
+        "quantity_status": "OK",
+        "value": {
+          "numerator": "25",
+          "denominator": "1"
+        },
+        "float_status": "OK",
+        "bits": "41c80000",
+        "inexact": false
+      }
+    },
+    {
+      "id": "voltage",
+      "quantity": {
+        "source": "mV",
+        "target": "V",
+        "availability": "available",
+        "value": {
+          "numerator": "12500",
+          "denominator": "1"
+        },
+        "output": {
+          "kind": "rational"
+        }
+      },
+      "format": "binary16",
+      "rounding": "exact",
+      "expected": {
+        "quantity_status": "OK",
+        "value": {
+          "numerator": "25",
+          "denominator": "2"
+        },
+        "float_status": "OK",
+        "bits": "4a40",
+        "inexact": false
+      }
+    },
+    {
+      "id": "negative-temperature-delta",
+      "quantity": {
+        "source": "delta-degC",
+        "target": "delta-degF",
+        "availability": "available",
+        "value": {
+          "numerator": "-5",
+          "denominator": "1"
+        },
+        "output": {
+          "kind": "rational"
+        }
+      },
+      "format": "binary32",
+      "rounding": "exact",
+      "expected": {
+        "quantity_status": "OK",
+        "value": {
+          "numerator": "-9",
+          "denominator": "1"
+        },
+        "float_status": "OK",
+        "bits": "c1100000",
+        "inexact": false
+      }
+    },
+    {
+      "id": "energy",
+      "quantity": {
+        "source": "kWh",
+        "target": "J",
+        "availability": "available",
+        "value": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "output": {
+          "kind": "rational"
+        }
+      },
+      "format": "binary64",
+      "rounding": "exact",
+      "expected": {
+        "quantity_status": "OK",
+        "value": {
+          "numerator": "3600000",
+          "denominator": "1"
+        },
+        "float_status": "OK",
+        "bits": "414b774000000000",
+        "inexact": false
+      }
+    },
+    {
+      "id": "ratio-inexact",
+      "quantity": {
+        "source": "percent",
+        "target": "one",
+        "availability": "available",
+        "value": {
+          "numerator": "10",
+          "denominator": "1"
+        },
+        "output": {
+          "kind": "rational"
+        }
+      },
+      "format": "binary32",
+      "rounding": "nearest-even",
+      "expected": {
+        "quantity_status": "OK",
+        "value": {
+          "numerator": "1",
+          "denominator": "10"
+        },
+        "float_status": "OK",
+        "bits": "3dcccccd",
+        "inexact": true
+      }
+    },
+    {
+      "id": "ratio-refuse",
+      "quantity": {
+        "source": "percent",
+        "target": "one",
+        "availability": "available",
+        "value": {
+          "numerator": "10",
+          "denominator": "1"
+        },
+        "output": {
+          "kind": "rational"
+        }
+      },
+      "format": "binary32",
+      "rounding": "exact",
+      "expected": {
+        "quantity_status": "OK",
+        "value": {
+          "numerator": "1",
+          "denominator": "10"
+        },
+        "float_status": "INEXACT"
+      }
+    },
+    {
+      "id": "temperature-affine",
+      "quantity": {
+        "source": "degC",
+        "target": "K",
+        "availability": "available",
+        "value": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "output": {
+          "kind": "rational"
+        }
+      },
+      "format": "binary32",
+      "rounding": "exact",
+      "expected": {
+        "quantity_status": "OK",
+        "value": {
+          "numerator": "5463",
+          "denominator": "20"
+        },
+        "float_status": "INEXACT"
+      }
+    },
+    {
+      "id": "incompatible-dimensions",
+      "quantity": {
+        "source": "J",
+        "target": "N-m",
+        "availability": "available",
+        "value": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "output": {
+          "kind": "rational"
+        }
+      },
+      "format": "binary32",
+      "rounding": "exact",
+      "expected": {
+        "quantity_status": "INCOMPATIBLE"
+      }
+    },
+    {
+      "id": "domain",
+      "quantity": {
+        "source": "K",
+        "target": "K",
+        "availability": "available",
+        "value": {
+          "numerator": "-1",
+          "denominator": "1"
+        },
+        "output": {
+          "kind": "rational"
+        }
+      },
+      "format": "binary32",
+      "rounding": "exact",
+      "expected": {
+        "quantity_status": "DOMAIN"
+      }
+    },
+    {
+      "id": "unavailable",
+      "quantity": {
+        "source": "m",
+        "target": "cm",
+        "availability": "unavailable",
+        "output": {
+          "kind": "rational"
+        }
+      },
+      "format": "binary32",
+      "rounding": "exact",
+      "expected": {
+        "quantity_status": "UNAVAILABLE"
+      }
+    },
+    {
+      "id": "target-overflow",
+      "quantity": {
+        "source": "s",
+        "target": "s",
+        "availability": "available",
+        "value": {
+          "numerator": "65505",
+          "denominator": "1"
+        },
+        "output": {
+          "kind": "rational"
+        }
+      },
+      "format": "binary16",
+      "rounding": "nearest-even",
+      "expected": {
+        "quantity_status": "OK",
+        "value": {
+          "numerator": "65505",
+          "denominator": "1"
+        },
+        "float_status": "OVERFLOW"
+      }
+    }
+  ]
+}

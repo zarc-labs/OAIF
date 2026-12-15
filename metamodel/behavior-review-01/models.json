@@ -1,0 +1,173 @@
+{
+  "schema": "oaif.behavior-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "source_commit": "103e1c3cc94ff313c7ca821a95ada0218b9ea89f",
+  "scope": "Informative executable transition tables and proposed continuity policy; no change to registered contracts. Existing profile behavior and future candidate policy are distinct.",
+  "service": [
+    {
+      "contract": "draft.oaif.service-lifecycle/1",
+      "revision": "1.0.0",
+      "initial": "STOPPED",
+      "states": [
+        "STOPPED",
+        "STARTING",
+        "READY",
+        "DEGRADED",
+        "FAILED"
+      ],
+      "edges": [
+        [
+          "STOPPED",
+          "STARTING"
+        ],
+        [
+          "STARTING",
+          "READY"
+        ],
+        [
+          "STARTING",
+          "FAILED"
+        ],
+        [
+          "READY",
+          "DEGRADED"
+        ],
+        [
+          "READY",
+          "STOPPED"
+        ],
+        [
+          "READY",
+          "FAILED"
+        ],
+        [
+          "DEGRADED",
+          "READY"
+        ],
+        [
+          "DEGRADED",
+          "STOPPED"
+        ],
+        [
+          "DEGRADED",
+          "FAILED"
+        ],
+        [
+          "FAILED",
+          "STOPPED"
+        ]
+      ],
+      "refusal": "REFUSED",
+      "dependency_rule": "READY requires ready dependencies; accepted loss cascades degradation; restoration does not auto-promote.",
+      "source": "conformance/stateful.py"
+    },
+    {
+      "contract": "draft.oaif.governed-service/1",
+      "revision": "1.0.0",
+      "initial": "STOPPED",
+      "states": [
+        "STOPPED",
+        "STARTING",
+        "READY",
+        "DEGRADED",
+        "FAILED"
+      ],
+      "edges": [
+        [
+          "STOPPED",
+          "STARTING"
+        ],
+        [
+          "STARTING",
+          "READY"
+        ],
+        [
+          "STARTING",
+          "FAILED"
+        ],
+        [
+          "READY",
+          "DEGRADED"
+        ],
+        [
+          "READY",
+          "STOPPED"
+        ],
+        [
+          "READY",
+          "FAILED"
+        ],
+        [
+          "DEGRADED",
+          "READY"
+        ],
+        [
+          "DEGRADED",
+          "STOPPED"
+        ],
+        [
+          "DEGRADED",
+          "FAILED"
+        ],
+        [
+          "FAILED",
+          "STOPPED"
+        ],
+        [
+          "STARTING",
+          "STOPPED"
+        ]
+      ],
+      "refusal": "SCOPED",
+      "dependency_rule": "Same readiness rule; explicit cancellation, monotonic accepted completion, inclusive deadline and immutable event history.",
+      "source": "conformance/governed_service.py"
+    }
+  ],
+  "continuity": {
+    "contract": "draft.oaif.observation-envelope/1",
+    "revision": "1.0.0",
+    "source": "conformance/envelope.py",
+    "identity": [
+      "producer",
+      "stream",
+      "epoch",
+      "clock_domain",
+      "quantity",
+      "build",
+      "configuration",
+      "unit"
+    ],
+    "sequence_max": 9007199254740991,
+    "existing_rules": [
+      "Strictly increasing sequence; gaps permitted; usable timestamps nonregressing; loss retains last usable timestamp.",
+      "No implicit epoch replacement; retired epochs refused within live registry."
+    ],
+    "candidate_policy": {
+      "status": "PROPOSED_NOT_REGISTERED",
+      "rules": [
+        "Maximum sequence accepted once; subsequent consume in same epoch cannot succeed.",
+        "Explicit new epoch required; no wrap or inferred reset.",
+        "Restart with no authoritative continuity record cannot resume an old epoch. Durable epoch allocation, persistence and recovery protocol remain unspecified."
+      ]
+    }
+  },
+  "requirements": [
+    "OAIF-REQ-C005",
+    "OAIF-REQ-C008",
+    "OAIF-REQ-C014",
+    "OAIF-REQ-C017",
+    "OAIF-REQ-C018",
+    "OAIF-REQ-C019",
+    "OAIF-REQ-C020",
+    "OAIF-REQ-C022",
+    "OAIF-REQ-C024",
+    "OAIF-REQ-C076",
+    "OAIF-REQ-C084",
+    "OAIF-REQ-C085"
+  ],
+  "gaps": [
+    "G03",
+    "G04"
+  ]
+}

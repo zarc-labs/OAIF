@@ -1,0 +1,840 @@
+{
+  "format": "oaif.physical-quantity-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "dimension_order": [
+    "length",
+    "mass",
+    "time",
+    "electric_current",
+    "temperature",
+    "amount",
+    "luminous_intensity"
+  ],
+  "quantities": [
+    {
+      "id": "length",
+      "dimensions": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "m",
+      "affine": false
+    },
+    {
+      "id": "mass",
+      "dimensions": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "kg",
+      "affine": false
+    },
+    {
+      "id": "duration",
+      "dimensions": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "s",
+      "affine": false
+    },
+    {
+      "id": "electric-current",
+      "dimensions": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "A",
+      "affine": false
+    },
+    {
+      "id": "absolute-temperature",
+      "dimensions": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "reference_unit": "K",
+      "affine": true,
+      "reference_min": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "temperature-difference",
+      "dimensions": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "reference_unit": "delta-K",
+      "affine": false
+    },
+    {
+      "id": "amount",
+      "dimensions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "reference_unit": "mol",
+      "affine": false
+    },
+    {
+      "id": "luminous-intensity",
+      "dimensions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "reference_unit": "cd",
+      "affine": false
+    },
+    {
+      "id": "speed",
+      "dimensions": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "m-per-s",
+      "affine": false
+    },
+    {
+      "id": "acceleration",
+      "dimensions": [
+        1,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "m-per-s2",
+      "affine": false
+    },
+    {
+      "id": "force",
+      "dimensions": [
+        1,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "N",
+      "affine": false
+    },
+    {
+      "id": "energy",
+      "dimensions": [
+        2,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "J",
+      "affine": false
+    },
+    {
+      "id": "torque",
+      "dimensions": [
+        2,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "N-m",
+      "affine": false
+    },
+    {
+      "id": "power",
+      "dimensions": [
+        2,
+        1,
+        -3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "W",
+      "affine": false
+    },
+    {
+      "id": "pressure",
+      "dimensions": [
+        -1,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "Pa",
+      "affine": false
+    },
+    {
+      "id": "voltage",
+      "dimensions": [
+        2,
+        1,
+        -3,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "V",
+      "affine": false
+    },
+    {
+      "id": "resistance",
+      "dimensions": [
+        2,
+        1,
+        -3,
+        -2,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "ohm",
+      "affine": false
+    },
+    {
+      "id": "frequency",
+      "dimensions": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "Hz",
+      "affine": false
+    },
+    {
+      "id": "ratio",
+      "dimensions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_unit": "one",
+      "affine": false
+    }
+  ],
+  "units": [
+    {
+      "id": "m",
+      "quantity": "length",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "cm",
+      "quantity": "length",
+      "scale": {
+        "numerator": "1",
+        "denominator": "100"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "mm",
+      "quantity": "length",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "km",
+      "quantity": "length",
+      "scale": {
+        "numerator": "1000",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "kg",
+      "quantity": "mass",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "g",
+      "quantity": "mass",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "s",
+      "quantity": "duration",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "ms",
+      "quantity": "duration",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "us",
+      "quantity": "duration",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000000"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "ns",
+      "quantity": "duration",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000000000"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "min",
+      "quantity": "duration",
+      "scale": {
+        "numerator": "60",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "h",
+      "quantity": "duration",
+      "scale": {
+        "numerator": "3600",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "A",
+      "quantity": "electric-current",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "mA",
+      "quantity": "electric-current",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "K",
+      "quantity": "absolute-temperature",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "degC",
+      "quantity": "absolute-temperature",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "5463",
+        "denominator": "20"
+      }
+    },
+    {
+      "id": "degF",
+      "quantity": "absolute-temperature",
+      "scale": {
+        "numerator": "5",
+        "denominator": "9"
+      },
+      "offset": {
+        "numerator": "45967",
+        "denominator": "180"
+      }
+    },
+    {
+      "id": "delta-K",
+      "quantity": "temperature-difference",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "delta-degC",
+      "quantity": "temperature-difference",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "delta-degF",
+      "quantity": "temperature-difference",
+      "scale": {
+        "numerator": "5",
+        "denominator": "9"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "mol",
+      "quantity": "amount",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "cd",
+      "quantity": "luminous-intensity",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "m-per-s",
+      "quantity": "speed",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "km-per-h",
+      "quantity": "speed",
+      "scale": {
+        "numerator": "5",
+        "denominator": "18"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "m-per-s2",
+      "quantity": "acceleration",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "N",
+      "quantity": "force",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "kN",
+      "quantity": "force",
+      "scale": {
+        "numerator": "1000",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "J",
+      "quantity": "energy",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "kJ",
+      "quantity": "energy",
+      "scale": {
+        "numerator": "1000",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "Wh",
+      "quantity": "energy",
+      "scale": {
+        "numerator": "3600",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "kWh",
+      "quantity": "energy",
+      "scale": {
+        "numerator": "3600000",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "N-m",
+      "quantity": "torque",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "W",
+      "quantity": "power",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "kW",
+      "quantity": "power",
+      "scale": {
+        "numerator": "1000",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "Pa",
+      "quantity": "pressure",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "kPa",
+      "quantity": "pressure",
+      "scale": {
+        "numerator": "1000",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "bar",
+      "quantity": "pressure",
+      "scale": {
+        "numerator": "100000",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "V",
+      "quantity": "voltage",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "mV",
+      "quantity": "voltage",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "ohm",
+      "quantity": "resistance",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "milliohm",
+      "quantity": "resistance",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "Hz",
+      "quantity": "frequency",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "kHz",
+      "quantity": "frequency",
+      "scale": {
+        "numerator": "1000",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "one",
+      "quantity": "ratio",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "percent",
+      "quantity": "ratio",
+      "scale": {
+        "numerator": "1",
+        "denominator": "100"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "ppm",
+      "quantity": "ratio",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000000"
+      },
+      "offset": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    }
+  ]
+}

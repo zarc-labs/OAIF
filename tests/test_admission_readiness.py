@@ -46,7 +46,11 @@ class AdmissionReadinessTests(unittest.TestCase):
         policy = record["policy"]
         self.assertEqual(policy["target_product_version"], "1.0.0")
         self.assertEqual(policy["licensing"]["eligible_new_code"], "Apache-2.0")
-        self.assertEqual(policy["licensing"]["eligible_new_specifications"], "CC-BY-4.0")
+        self.assertEqual(policy["licensing"]["eligible_new_specifications"], "Apache-2.0")
+        amendment = json.loads((ROOT / "governance/licensing-policy-amendment.json").read_text())
+        self.assertEqual(amendment["licensing"]["eligible_new_specifications"], "Apache-2.0")
+        self.assertEqual(record["licensing_amendment"]["prior_decision_blob"], amendment["supersedes"]["blob"])
+        self.assertEqual(record["licensing_amendment"]["prior_decision_commit"], amendment["supersedes"]["revision"])
         self.assertEqual(policy["contribution"], "DCO")
         self.assertEqual(policy["branch_policy"]["required_job"], "verify")
         self.assertEqual(policy["branch_policy"]["required_independent_approvals"], 1)

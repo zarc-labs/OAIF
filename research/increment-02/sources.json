@@ -1,0 +1,98 @@
+{
+  "schema": "oaif.research-screening/1",
+  "date": "2026-12-15",
+  "status": "REVIEW_ONLY",
+  "method": "Public web search result screening; no full standards clause, legal, patent or rights assessment. Facts are paraphrased; OAIF implications are hypotheses.",
+  "sources": [
+    {
+      "id": "R02-S01",
+      "url": "https://www.autosar.org/standards/classic-platform",
+      "organization": "AUTOSAR Classic",
+      "observation": "Layered application, RTE and basic software architecture on microcontrollers.",
+      "inference": "Assess platform-neutral mapping rather than mandate a runtime."
+    },
+    {
+      "id": "R02-S02",
+      "url": "https://www.autosar.org/standards/adaptive-platform",
+      "organization": "AUTOSAR Adaptive",
+      "observation": "Runtime service discovery and software update capabilities.",
+      "inference": "Evaluate service and lifecycle semantics."
+    },
+    {
+      "id": "R02-S03",
+      "url": "https://covesa.global/project/vehicle-signal-specification/",
+      "organization": "COVESA VSS",
+      "observation": "Open vehicle data model.",
+      "inference": "Assess quantity and signal mapping instead of duplicating a catalog."
+    },
+    {
+      "id": "R02-S04",
+      "url": "https://github.com/eclipse-uprotocol/up-spec/blob/main/up-l1/README.adoc",
+      "organization": "Eclipse uProtocol",
+      "observation": "Common messaging API across transports, languages and runtime environments.",
+      "inference": "Compare communication semantics before creating new representations."
+    },
+    {
+      "id": "R02-S05",
+      "url": "https://www.asam.net/standards/detail/xil/",
+      "organization": "ASAM XIL",
+      "observation": "Interface between test automation and test benches.",
+      "inference": "Evaluate engineering provider mappings."
+    },
+    {
+      "id": "R02-S06",
+      "url": "https://www.asam.net/standards/detail/mdf/",
+      "organization": "ASAM MDF",
+      "observation": "Binary format for measured and calculated data.",
+      "inference": "Evaluate measurement mapping rather than a new recording format by default."
+    },
+    {
+      "id": "R02-S07",
+      "url": "https://fmi-standard.org/docs/3.0.2/",
+      "organization": "FMI 3.0.2",
+      "observation": "Model exchange, co-simulation and scheduled execution.",
+      "inference": "Distinguish model, execution and scheduling semantics."
+    },
+    {
+      "id": "R02-S08",
+      "url": "https://unece.org/transport/road-transport/reference-documents",
+      "organization": "UNECE",
+      "observation": "Lists UN regulations 155 and 156.",
+      "inference": "Review product-level cybersecurity and update obligations separately; no applicability conclusion."
+    },
+    {
+      "id": "R02-S09",
+      "url": "https://www.tataelxsi.com/industries/automotive/automotive-software-engineering/software-defined-vehicles",
+      "organization": "India — Tata Elxsi",
+      "observation": "Describes SDV integration across MCUs and SoCs, including AUTOSAR platforms.",
+      "inference": "Candidate need for cross-platform integration; not verified customer demand."
+    },
+    {
+      "id": "R02-S10",
+      "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/setor-automotivo/programa-mover",
+      "organization": "Brazil — MOVER",
+      "observation": "Industrial policy supporting automotive innovation and decarbonization.",
+      "inference": "Consider diverse propulsion and vehicle categories; no claim of OAIF support."
+    },
+    {
+      "id": "R02-S11",
+      "url": "https://www.pif.gov.sa/en/news-and-insights/press-releases/2022/hrh-crown-prince-launches-ceer/",
+      "organization": "Saudi Arabia — Ceer",
+      "observation": "Announcement of domestic EV brand and manufacturing initiative.",
+      "inference": "Include emerging automotive ecosystems; no technical interface requirements established by this source."
+    },
+    {
+      "id": "R02-S12",
+      "url": "https://www.ntc.gov.au/transport-reform/automated-vehicle-program",
+      "organization": "Australia — NTC",
+      "observation": "Automated vehicle deployment and safety framework program.",
+      "inference": "Distinguish regulatory and interface conformance responsibilities."
+    }
+  ],
+  "limitations": [
+    "Africa and other unsampled countries and stakeholder categories remain open",
+    "No direct stakeholder interviews",
+    "No proprietary nonpublic specifications",
+    "No rights-cleared normative mapping or verified partnership"
+  ]
+}

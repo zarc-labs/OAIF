@@ -1,0 +1,63 @@
+{
+  "schema": "oaif.maintenance-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "source_commit": "406aca93c5f40a96f6152593f290a1390f803a6e",
+  "production_supported_versions": [],
+  "channels": {
+    "ordinary": {
+      "url": "https://github.com/zarc-labs/OAIF/issues",
+      "observed_enabled": true,
+      "checked_date": "2026-12-15"
+    },
+    "confidential": {
+      "status": "NOT_VERIFIED",
+      "readiness": "BLOCKED"
+    }
+  },
+  "issue_transitions": {
+    "REPORTED": [
+      "TRIAGED"
+    ],
+    "TRIAGED": [
+      "PROPOSED",
+      "DEFERRED",
+      "REJECTED"
+    ],
+    "DEFERRED": [
+      "TRIAGED"
+    ],
+    "PROPOSED": [
+      "REVIEWED"
+    ],
+    "REVIEWED": [
+      "CORRECTED"
+    ],
+    "CORRECTED": [
+      "CLOSED"
+    ],
+    "CLOSED": [],
+    "REJECTED": []
+  },
+  "requirements": [
+    "OAIF-REQ-C055",
+    "OAIF-REQ-C058",
+    "OAIF-REQ-C061",
+    "OAIF-REQ-C062"
+  ],
+  "decision_refs": [
+    "OAIF-066",
+    "OAIF-071",
+    "OAIF-073",
+    "OAIF-079",
+    "OAIF-085",
+    "OAIF-086",
+    "OAIF-132"
+  ],
+  "limitations": [
+    "Synthetic review records only",
+    "No enacted SLA or production support",
+    "No confidential channel verification",
+    "No independent policy approval"
+  ]
+}

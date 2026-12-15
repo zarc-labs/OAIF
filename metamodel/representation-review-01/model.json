@@ -1,0 +1,84 @@
+{
+  "schema": "oaif.representation-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "source_commit": "48303056668c55f8baa901ef24f0dd4392ad7812",
+  "scope": "Synthetic exact-value representation experiment, not a registered contract, transport, product ABI or extension of observation-envelope/1.",
+  "semantic": {
+    "id": "example.oaif.counter-sample",
+    "revision": "0.1.0",
+    "fields": [
+      {
+        "id": "sequence",
+        "type": "u64",
+        "presence": "required"
+      },
+      {
+        "id": "status",
+        "type": "enum",
+        "members": [
+          "available",
+          "unavailable"
+        ],
+        "presence": "required"
+      },
+      {
+        "id": "value",
+        "type": "i64",
+        "presence": "required iff status available; forbidden otherwise"
+      }
+    ],
+    "integer_bounds": {
+      "u64": [
+        "0",
+        "18446744073709551615"
+      ],
+      "i64": [
+        "-9223372036854775808",
+        "9223372036854775807"
+      ]
+    },
+    "review_value_model": "Exact integers are held as canonical decimal strings in the review API to preserve all 64 bits. Strings are not asserted as universal semantic integer representations."
+  },
+  "representations": [
+    {
+      "id": "example.canonical-decimal-json",
+      "encoding": "ASCII JSON; keys sequence,status,value in that order; decimal strings only; no extra fields, duplicate names, whitespace, alternative escapes or noncanonical integer forms; maximum 128 bytes.",
+      "identity": "External exact semantic identity/revision supplied; not embedded in record."
+    },
+    {
+      "id": "example.fixed-big-endian",
+      "encoding": "One tag byte (00 unavailable, 01 available), then unsigned 64-bit sequence in network byte order, then signed two's-complement 64-bit value in big-endian order iff available; exact lengths 9 or 17 bytes. Fixture hex is a test adapter, not the encoding.",
+      "identity": "External exact semantic identity/revision supplied; no negotiation, framing or self-describing payload."
+    }
+  ],
+  "rules": [
+    "Round trips must preserve exact semantic values.",
+    "Refuse unsupported identity, revision and representation; no implicit downgrade.",
+    "Refuse overflow, noncanonical decimal forms, missing or surplus fields, invalid tags or lengths.",
+    "Absent value is not zero; valid representation is not authentication, freshness or authorization."
+  ],
+  "requirements": [
+    "OAIF-REQ-C002",
+    "OAIF-REQ-C004",
+    "OAIF-REQ-C012",
+    "OAIF-REQ-C025",
+    "OAIF-REQ-C072",
+    "OAIF-REQ-C076",
+    "OAIF-REQ-C078",
+    "OAIF-REQ-C079"
+  ],
+  "gap": "G06",
+  "sources": [
+    "conformance/envelope_json.py",
+    "conformance/envelope_json.mjs",
+    "idl/draft-observation-envelope-v1.json",
+    "metamodel/quantity-review-01/catalog.json"
+  ],
+  "limitations": [
+    "No general schema generator or type catalog admission.",
+    "No native struct layout, alignment, endianness or ABI assumptions.",
+    "No interoperability qualification, real transport, actual vehicle quantity, resource or timing claim.",
+    "Existing envelope canonical JSON remains restricted to its own profile."
+  ]
+}
