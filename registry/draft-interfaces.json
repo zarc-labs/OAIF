@@ -97,6 +97,15 @@
       "specification": "specifications/draft-negotiated-admission-profile.md",
       "vectors": "test-vectors/draft-negotiated-admission-v1.json",
       "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "id": "draft.oaif.envelope-json/1",
+      "revision": "1.0.0",
+      "kind": "representation",
+      "status": "DRAFT",
+      "specification": "specifications/draft-envelope-json-profile.md",
+      "vectors": "test-vectors/draft-envelope-json-v1.json",
+      "rights_clearance": "NOT_RECORDED"
     }
   ]
 }
