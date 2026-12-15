@@ -21,6 +21,7 @@ PYTHON = {
     "py-binary32": "test_binary32_profile.py",
     "py-stateful": "test_stateful_profiles.py",
     "py-envelope": "test_observation_envelope_profile.py",
+    "py-generated-envelope": "test_generated_envelope_profile.py",
     "py-governed-service": "test_governed_service_profile.py",
     "py-negotiated-admission": "test_negotiated_admission_profile.py",
     "py-envelope-json": "test_envelope_json_profile.py",

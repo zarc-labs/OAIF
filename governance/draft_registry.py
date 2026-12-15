@@ -5,7 +5,7 @@ import re
 REGISTRY = "registry/draft-interfaces.json"
 ID = re.compile(r"draft\.oaif\.[a-z][a-z0-9-]*/[1-9][0-9]*")
 REVISION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
-PATH = re.compile(r"(?:specifications|schemas|test-vectors)/[A-Za-z0-9][A-Za-z0-9._-]*")
+PATH = re.compile(r"(?:specifications|schemas|test-vectors|idl)/[A-Za-z0-9][A-Za-z0-9._-]*")
 
 
 def require(ok, message):
@@ -45,11 +45,11 @@ def inventory(read):
                 and entry.get("status") == "DRAFT" and entry.get("rights_clearance") == "NOT_RECORDED",
                 "invalid or duplicate draft identity")
         identities.add(identifier)
-        for field in ("specification", "vectors", "schema"):
-            if field == "schema" and field not in entry:
+        for field in ("specification", "vectors", "schema", "idl"):
+            if field in ("schema", "idl") and field not in entry:
                 continue
             name = entry.get(field)
-            prefix = {"specification":"specifications/", "vectors":"test-vectors/", "schema":"schemas/"}[field]
+            prefix = {"specification":"specifications/", "vectors":"test-vectors/", "schema":"schemas/", "idl":"idl/"}[field]
             require(isinstance(name, str) and PATH.fullmatch(name) and name.startswith(prefix),
                     "invalid or absent review path")
             if name not in files:

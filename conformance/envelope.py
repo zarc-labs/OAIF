@@ -1,12 +1,14 @@
 """Review-only typed envelope, clock mapping and explicit stream context."""
 from dataclasses import dataclass, replace
 from conformance.observation import identifier, integer
-from conformance.stateful import MAX
+from bindings.generated.envelope_metadata import METADATA
 
-CONTRACT = "draft.oaif.observation-envelope/1"
-IDENTITIES = ("producer", "stream", "quantity", "build", "configuration", "epoch", "clock_domain")
-REQUIRED = set(IDENTITIES) | {"contract", "revision", "sequence", "clock", "status", "unit"}
-OPTIONAL = {"correlation", "value_ppm"}
+MAX = METADATA["integer_max"]
+
+CONTRACT = METADATA["contract"]
+IDENTITIES = tuple(METADATA["identity_fields"])
+REQUIRED = set(METADATA["required_fields"])
+OPTIONAL = set(METADATA["optional_fields"])
 
 
 def valid_clock(clock):
@@ -37,15 +39,15 @@ def map_projection(projection):
 def admit(record):
     if not isinstance(record, dict) or not REQUIRED <= record.keys() <= REQUIRED | OPTIONAL:
         return False
-    if (record["contract"] != CONTRACT or record["revision"] != "1.0.0"
+    if (record["contract"] != CONTRACT or record["revision"] != METADATA["revision"]
             or not all(identifier(record[k]) for k in IDENTITIES)
-            or not integer(record["sequence"], MAX) or record["unit"] != "1"
+            or not integer(record["sequence"], MAX) or record["unit"] != METADATA["unit"]
             or not valid_clock(record["clock"])):
         return False
     if "correlation" in record and not identifier(record["correlation"]):
         return False
     if record["status"] == "available":
-        return record["clock"]["quality"] != "lost" and integer(record.get("value_ppm"), 1000000)
+        return record["clock"]["quality"] != "lost" and integer(record.get("value_ppm"), METADATA["value_max"])
     return record["status"] == "unavailable" and "value_ppm" not in record
 
 
