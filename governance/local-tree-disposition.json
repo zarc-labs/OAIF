@@ -1060,6 +1060,54 @@
       "consumers": "OAIF, ZARC and Studio integration reviewers",
       "relevance": "cross-repository review preparation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-floating-point.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Floating-point semantics — Executable verification",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/floating_point.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Floating-point semantics — Review implementation",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "idl/draft-floating-point-model-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Floating-point semantics — Machine-readable review model",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-floating-point-model.md",
+      "disposition": "RETAIN",
+      "purpose": "Floating-point semantics — Review documentation",
+      "consumers": "OAIF reviewers and maintainers",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-floating-point-model-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Floating-point semantics — Expected-outcome fixtures",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_floating_point_model.py",
+      "disposition": "RETAIN",
+      "purpose": "Floating-point semantics — Executable verification",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
     }
   ]
 }
