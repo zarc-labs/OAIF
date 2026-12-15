@@ -24,6 +24,7 @@ SUITES = {
     "observation-projection": "test_observation_projection.py",
     "outcome-model": "test_common_outcome_model.py",
     "outcome-metamodel": "test_outcome_review.py",
+    "outcome-python": "test_outcome_python_review.py",
     "physical-quantities": "test_physical_quantity_model.py",
     "portable-types": "test_portable_type_model.py",
     "quantity-metamodel": "test_quantity_review.py",
