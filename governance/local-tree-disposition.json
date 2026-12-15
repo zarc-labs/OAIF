@@ -1060,6 +1060,54 @@
       "consumers": "OAIF, ZARC and Studio integration reviewers",
       "relevance": "cross-repository review preparation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-physical-quantities.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Physical quantity conversion — Executable verification",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/physical_quantities.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Physical quantity conversion — Review implementation",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "idl/draft-physical-quantity-model-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Physical quantity conversion — Machine-readable review model",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-physical-quantity-model.md",
+      "disposition": "RETAIN",
+      "purpose": "Physical quantity conversion — Review documentation",
+      "consumers": "OAIF reviewers and maintainers",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-physical-quantity-model-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Physical quantity conversion — Expected-outcome fixtures",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_physical_quantity_model.py",
+      "disposition": "RETAIN",
+      "purpose": "Physical quantity conversion — Executable verification",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
     }
   ]
 }
