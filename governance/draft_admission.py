@@ -8,6 +8,7 @@ import subprocess
 from governance.build_review_bundle import ROOT, git
 from governance.validate_census import committed_bytes
 from governance.draft_registry import inventory, load
+from governance.review_execution import validate_report
 
 RECORDS = (
     "governance/admission-readiness.json",
@@ -40,28 +41,7 @@ def build_report(repo, revision, conformance=None):
         raise ValueError("review-only readiness rules cannot admit this state")
     verification = {}
     if conformance is not None:
-        if (conformance.get("schema") != "oaif.draft-conformance-report/2"
-                or conformance.get("source_commit") != revision
-                or conformance.get("execution_source") != "EXACT_COMMIT_ARCHIVE"
-                or conformance.get("fixture_and_specification_sha256") != hashes
-                or conformance.get("contracts") != sorted(coverage)
-                or conformance.get("scope") != "REVIEW_ONLY"
-                or conformance.get("normative_admission") is not False
-                or conformance.get("tracked_worktree_dirty") is not False):
-            raise ValueError("conformance report revision or scope mismatch")
-        if set(conformance["coverage"]) != set(coverage):
-            raise ValueError("conformance contract coverage mismatch")
-        results = {r["name"]:r["status"] for r in conformance["results"]}
-        if len(results) != len(conformance["results"]):
-            raise ValueError("duplicate conformance check")
-        for identifier, row in coverage.items():
-            actual = conformance["coverage"][identifier]
-            if any(actual.get(key) != row[key] for key in ("revision","vectors","checks","independent_review")):
-                raise ValueError("conformance row identity mismatch")
-            expected = "PASS" if all(results.get(check) == "PASS" for check in row["checks"]) else "FAIL"
-            if actual.get("status") != expected:
-                raise ValueError("conformance row outcome mismatch")
-            verification[identifier] = expected
+        verification = validate_report(conformance, revision, hashes, coverage)
     registry = load(files["registry/draft-interfaces.json"])
     rows = []
     for entry in registry["entries"]:
