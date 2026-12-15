@@ -2244,6 +2244,22 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "partial service lifecycle and dependency evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "LICENSE",
+      "disposition": "RETAIN",
+      "purpose": "Apache-2.0 license text for eligible first-party material",
+      "consumers": "contributors, maintainers and recipients",
+      "relevance": "licensing",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/licensing-policy-amendment.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Record prospective Apache-2.0 licensing direction for eligible code and specifications",
+      "consumers": "contributors, maintainers and release reviewers",
+      "relevance": "governance",
+      "steward": "OAIF maintainers"
     }
   ]
 }
