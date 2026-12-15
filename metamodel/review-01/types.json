@@ -1,7 +1,7 @@
 {
   "schema": "oaif.semantic-type-model-review/1",
   "status": "REVIEW_ONLY",
-  "note": "Illustrative normalized semantic domains derived from two existing drafts. Exact bounds are decimal strings in this metadata only, not a normative wire encoding. No arbitrary type catalog or physical quantity standard is admitted.",
+  "note": "Illustrative normalized semantic domains from registered draft sources. Unit reference scales are seconds, bytes and joules for the named dimensions; exact decimal strings are metadata, not wire encodings. No comprehensive quantity catalog, dimensional algebra or normative standard is admitted.",
   "types": [
     {
       "id": "example.math.i32",
@@ -50,6 +50,69 @@
         "local",
         "lost"
       ]
+    },
+    {
+      "id": "example.math.u32",
+      "kind": "integer",
+      "lower": "0",
+      "upper": "4294967295",
+      "boolean_allowed": false
+    },
+    {
+      "id": "example.observation_clock_quality",
+      "kind": "enumeration",
+      "members": [
+        "synchronized",
+        "local"
+      ]
+    },
+    {
+      "id": "example.numeric_outcome",
+      "kind": "enumeration",
+      "members": [
+        "OK",
+        "INVALID",
+        "OVERFLOW"
+      ]
+    },
+    {
+      "id": "example.service_state",
+      "kind": "enumeration",
+      "members": [
+        "STOPPED",
+        "STARTING",
+        "READY",
+        "DEGRADED",
+        "FAILED"
+      ]
+    },
+    {
+      "id": "example.measurement_scope",
+      "kind": "enumeration",
+      "members": [
+        "host-process",
+        "host-domain",
+        "target",
+        "supplied-samples"
+      ]
+    },
+    {
+      "id": "example.measurement_origin",
+      "kind": "enumeration",
+      "members": [
+        "observed",
+        "supplied"
+      ]
+    },
+    {
+      "id": "example.diagnostic_quality",
+      "kind": "enumeration",
+      "members": [
+        "valid",
+        "degraded",
+        "unknown",
+        "unavailable"
+      ]
     }
   ],
   "units": [
@@ -84,6 +147,33 @@
       "id": "example.unit.us",
       "symbol": "us",
       "dimension": "time",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000000"
+      }
+    },
+    {
+      "id": "example.unit.ns",
+      "symbol": "ns",
+      "dimension": "time",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000000000"
+      }
+    },
+    {
+      "id": "example.unit.byte",
+      "symbol": "B",
+      "dimension": "information",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "example.unit.uJ",
+      "symbol": "uJ",
+      "dimension": "energy",
       "scale": {
         "numerator": "1",
         "denominator": "1000000"
@@ -129,7 +219,9 @@
     "availability is not operation success",
     "clock quality is not trust",
     "provenance is not authentication",
-    "INVALID and OVERFLOW are not global status codes"
+    "INVALID and OVERFLOW are not global status codes",
+    "diagnostic COMPLETE means receipt of expected metadata, not diagnostic validity",
+    "resource origin and scope are declarations, not measurement assurance"
   ],
   "open": [
     "General physical dimension system and affine conversions",

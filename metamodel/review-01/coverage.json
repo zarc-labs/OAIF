@@ -7,7 +7,7 @@
       "id": "draft.oaif.observation/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-observation-profile.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
@@ -21,35 +21,35 @@
       "id": "draft.oaif.binary32-conversion/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-binary32-profile.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
       "id": "draft.oaif.clock-quality/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-stateful-profile.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
       "id": "draft.oaif.record-sequence/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-stateful-profile.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
       "id": "draft.oaif.service-lifecycle/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-stateful-profile.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
       "id": "draft.oaif.compatibility/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-stateful-profile.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
@@ -63,35 +63,35 @@
       "id": "draft.oaif.governed-service/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-governed-service-profile.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
       "id": "draft.oaif.negotiated-admission/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-negotiated-admission-profile.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
       "id": "draft.oaif.envelope-json/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-envelope-json-profile.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
       "id": "draft.oaif.resource-measurement/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-measurement-diagnostic-profiles.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
       "id": "draft.oaif.diagnostic-correlation/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-measurement-diagnostic-profiles.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     }
   ]

@@ -1,5 +1,4 @@
 """Positive and negative review metamodel metadata checks."""
-from copy import deepcopy
 import unittest
 
 from metamodel.validate_review import BASE, ROOT, read, validate, validate_types
@@ -43,7 +42,7 @@ class ReviewMetamodelTests(unittest.TestCase):
             self.check()
 
     def test_false_coverage(self):
-        self.coverage["entries"][0]["disposition"] = "WORKED_METADATA_EXAMPLE"
+        self.coverage["entries"][0]["disposition"] = "MAPPING_PENDING"
         with self.assertRaises(ValueError):
             self.check()
 

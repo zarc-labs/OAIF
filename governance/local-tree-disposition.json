@@ -1268,6 +1268,22 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "review-only semantic model preparation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/review-01/cross-contract-gaps.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review findings and proposed compatibility dispositions",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only contract reconciliation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/review-01/increment-02.md",
+      "disposition": "RETAIN",
+      "purpose": "Complete draft metamodel mapping report",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only contract reconciliation",
+      "steward": "OAIF maintainers"
     }
   ]
 }
