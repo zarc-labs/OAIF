@@ -868,6 +868,30 @@
       "consumers": "OAIF maintainers and downstream integration reviewers",
       "relevance": "source provenance and classification",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/consume_envelope.mjs",
+      "disposition": "RETAIN",
+      "purpose": "End-to-end review-only interoperability campaign",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "semantic integration verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/demo_interop.py",
+      "disposition": "RETAIN",
+      "purpose": "End-to-end review-only interoperability campaign",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "semantic integration verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_interop_campaign.py",
+      "disposition": "RETAIN",
+      "purpose": "End-to-end review-only interoperability campaign",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "semantic integration verification",
+      "steward": "OAIF maintainers"
     }
   ]
 }

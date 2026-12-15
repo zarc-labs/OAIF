@@ -50,3 +50,7 @@ Every registry entry declares review-check identifiers and exact fixture identit
 ## Generated representation foundation
 
 `python -m generators.envelope --check` checks the JSON Schema and Python, JavaScript and C/C++ metadata generated from the machine-readable review IDL. Both envelope validators consume the generated metadata while retaining separately coded validation logic. This is not yet a general-purpose IDL compiler or a complete native envelope API.
+
+## End-to-end interoperability review
+
+Run `python -m conformance.demo_interop --output review-interop.json` with Node.js available. The campaign uses a digest-bound negotiation, clock projection, typed envelope, canonical representation, separate JavaScript consumer, and stream sequencing. It checks synchronized, holdover, lost, incompatible revision, duplicate sequence and noncanonical refusal. The Python unit test uses a test double; the CI campaign executes Node itself. No ZARC or Studio runtime is executed by this campaign, and independent implementer review remains pending.
