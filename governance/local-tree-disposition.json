@@ -580,6 +580,38 @@
       "consumers": "OAIF review consumers and CI",
       "relevance": "standalone review evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "api/oaif/review_numeric.h",
+      "disposition": "RETAIN",
+      "purpose": "Draft source-level native binding and verification",
+      "consumers": "OAIF review examples and C/C++ consumers",
+      "relevance": "draft API and native tests",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "bindings/c/review_numeric.c",
+      "disposition": "RETAIN",
+      "purpose": "Draft source-level native binding and verification",
+      "consumers": "OAIF review examples and C/C++ consumers",
+      "relevance": "draft API and native tests",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/draft-c-binding.md",
+      "disposition": "RETAIN",
+      "purpose": "Draft source-level native binding and verification",
+      "consumers": "OAIF review examples and C/C++ consumers",
+      "relevance": "draft API and native tests",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/native/review_numeric_api.cpp",
+      "disposition": "RETAIN",
+      "purpose": "Draft source-level native binding and verification",
+      "consumers": "OAIF review examples and C/C++ consumers",
+      "relevance": "draft API and native tests",
+      "steward": "OAIF maintainers"
     }
   ]
 }
