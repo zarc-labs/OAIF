@@ -1964,6 +1964,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate reuse and scope assessment",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-025/mapping-review.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Version-scoped external mapping review, rights observations and wording proposals",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate reuse, requirements and evidence scope",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-025/findings.md",
+      "disposition": "RETAIN",
+      "purpose": "Version-scoped external mapping review, rights observations and wording proposals",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate reuse, requirements and evidence scope",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_external_mapping_025.py",
+      "disposition": "RETAIN",
+      "purpose": "Version-scoped external mapping review, rights observations and wording proposals",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate reuse, requirements and evidence scope",
+      "steward": "OAIF maintainers"
     }
   ]
 }

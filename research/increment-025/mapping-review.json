@@ -1,0 +1,490 @@
+{
+  "schema": "oaif.external-mapping-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "source_commit": "a2e61ae6c833fea4e4615e8396c8298e5c035bdb",
+  "source_tree": "377a350740be1c009359c976f3ebfde3b1e7f835",
+  "sources": [
+    {
+      "path": "research/increment-024/alternatives.json",
+      "git_blob": "4b7c7fac521960508904428755e1ab91dbf9e92e"
+    },
+    {
+      "path": "requirements/draft-increment-01/candidates.json",
+      "git_blob": "d15f4618958670e57e9e8555065249ac8ded682c"
+    },
+    {
+      "path": "requirements/draft-increment-01/source-backed-refinement-023.json",
+      "git_blob": "c98b24204f5f299eb015d76c24d0ba32c08e2a1d"
+    }
+  ],
+  "prior_ci": {
+    "run_id": 49535385637,
+    "job_id": 152510183869,
+    "head": "a2e61ae6c833fea4e4615e8396c8298e5c035bdb",
+    "conclusion": "success",
+    "unittest_count": 176
+  },
+  "scope": "All fourteen prior alternatives receive a review direction; only four publisher sources reopened in this increment. Three selected sections of FMI 3.0.2 reviewed, DDS and XIL version overviews and ReqIF version index reopened. No external artifact copied, no normative equivalence or necessity of a new interface established.",
+  "matrix": [
+    {
+      "alternative": "STD-024-01",
+      "name": "AUTOSAR Classic",
+      "version_lead": "R26-11 listed; R25-11 historical",
+      "prior_access": "DIRECT_OVERVIEW",
+      "requirements": [
+        "OAIF-REQ-C001",
+        "OAIF-REQ-C010",
+        "OAIF-REQ-C027",
+        "OAIF-REQ-C036",
+        "OAIF-REQ-C051",
+        "OAIF-REQ-C053"
+      ],
+      "disposition": "ASSESS_EXISTING_MAPPING",
+      "next": "Retrieve exact platform/interface release and evaluate embedded semantic subset.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    },
+    {
+      "alternative": "STD-024-02",
+      "name": "AUTOSAR Adaptive",
+      "version_lead": "R26-11 and R25-11 listed in search extract",
+      "prior_access": "SEARCH_EXTRACT_ONLY",
+      "requirements": [
+        "OAIF-REQ-C019",
+        "OAIF-REQ-C021",
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C053",
+        "OAIF-REQ-C071"
+      ],
+      "disposition": "ASSESS_EXISTING_MAPPING",
+      "next": "Retrieve exact application API and service lifecycle specification.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    },
+    {
+      "alternative": "STD-024-03",
+      "name": "AUTOSAR SOME/IP",
+      "version_lead": "Exact release not inspected",
+      "prior_access": "SEARCH_EXTRACT_ONLY",
+      "requirements": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C051",
+        "OAIF-REQ-C085",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087",
+        "OAIF-REQ-C090"
+      ],
+      "disposition": "ASSESS_EXISTING_MAPPING",
+      "next": "Identify exact protocol and service interface release.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    },
+    {
+      "alternative": "STD-024-04",
+      "name": "POSIX",
+      "version_lead": "1003.1-2016 certification listed; 2024 text not retrieved",
+      "prior_access": "SEARCH_EXTRACT_ONLY",
+      "requirements": [
+        "OAIF-REQ-C001",
+        "OAIF-REQ-C010",
+        "OAIF-REQ-C027",
+        "OAIF-REQ-C030",
+        "OAIF-REQ-C054"
+      ],
+      "disposition": "PREFER_EXISTING_WHERE_QUALIFIED",
+      "next": "Obtain exact OS interface edition; inspect dependencies of representative core build.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    },
+    {
+      "alternative": "STD-024-05",
+      "name": "Eclipse S-CORE",
+      "version_lead": "Project overview; release not pinned",
+      "prior_access": "DIRECT_OVERVIEW",
+      "requirements": [
+        "OAIF-REQ-C001",
+        "OAIF-REQ-C010",
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C027",
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C071",
+        "OAIF-REQ-C090"
+      ],
+      "disposition": "PREFER_EXISTING_WHERE_QUALIFIED",
+      "next": "Pin runtime component and supported target/toolchain.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    },
+    {
+      "alternative": "STD-024-06",
+      "name": "Eclipse Automotive API Framework",
+      "version_lead": "Project overview; release not pinned",
+      "prior_access": "DIRECT_OVERVIEW",
+      "requirements": [
+        "OAIF-REQ-C019",
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C038",
+        "OAIF-REQ-C039",
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C071",
+        "OAIF-REQ-C090"
+      ],
+      "disposition": "PREFER_EXISTING_WHERE_QUALIFIED",
+      "next": "Pin application API and lifecycle/communication interface revisions.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    },
+    {
+      "alternative": "STD-024-07",
+      "name": "COVESA VSS",
+      "version_lead": "v5.0 release identified; tag content not retrieved",
+      "prior_access": "DIRECT_RELEASE_INDEX",
+      "requirements": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C072",
+        "OAIF-REQ-C078"
+      ],
+      "disposition": "ASSESS_EXISTING_MAPPING",
+      "next": "Inspect exact signal tree, units and data type definitions.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    },
+    {
+      "alternative": "STD-024-08",
+      "name": "Eclipse uProtocol",
+      "version_lead": "v1.6.0-alpha.6 identified as prerelease",
+      "prior_access": "DIRECT_RELEASE_INDEX",
+      "requirements": [
+        "OAIF-REQ-C021",
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C085",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087",
+        "OAIF-REQ-C090"
+      ],
+      "disposition": "ASSESS_EXISTING_MAPPING",
+      "next": "Pin communication semantics release, including maturity and transport scope.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    },
+    {
+      "alternative": "STD-024-09",
+      "name": "OMG DDS",
+      "version_lead": "1.4 (March 2015)",
+      "prior_access": "DIRECT_VERSION_INDEX",
+      "requirements": [
+        "OAIF-REQ-C021",
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087",
+        "OAIF-REQ-C090"
+      ],
+      "disposition": "PREFER_EXISTING_WHERE_QUALIFIED",
+      "next": "Review normative QoS, delivery and ownership clauses and selected implementation.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    },
+    {
+      "alternative": "STD-024-10",
+      "name": "ASAM XIL",
+      "version_lead": "3.0.0 (30 September 2024)",
+      "prior_access": "DIRECT_VERSION_OVERVIEW",
+      "requirements": [
+        "OAIF-REQ-C027",
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C043",
+        "OAIF-REQ-C059",
+        "OAIF-REQ-C071"
+      ],
+      "disposition": "PREFER_EXISTING_WHERE_QUALIFIED",
+      "next": "Obtain licensed normative XIL 3.0.0 API artifacts and examples.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    },
+    {
+      "alternative": "STD-024-11",
+      "name": "ASAM MDF",
+      "version_lead": "4.3.0 mentioned in publisher search extract",
+      "prior_access": "SEARCH_EXTRACT_ONLY",
+      "requirements": [
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C047",
+        "OAIF-REQ-C074",
+        "OAIF-REQ-C078"
+      ],
+      "disposition": "PREFER_EXISTING_WHERE_QUALIFIED",
+      "next": "Obtain exact MDF format and conversion specifications.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    },
+    {
+      "alternative": "STD-024-12",
+      "name": "ASAM SOVD",
+      "version_lead": "1.0.0 (30 June 2022) on retrieved datasheet",
+      "prior_access": "DIRECT_VERSION_OVERVIEW",
+      "requirements": [
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C038",
+        "OAIF-REQ-C069",
+        "OAIF-REQ-C082",
+        "OAIF-REQ-C085"
+      ],
+      "disposition": "PREFER_EXISTING_WHERE_QUALIFIED",
+      "next": "Obtain exact SOVD API artifacts and metadata scope.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    },
+    {
+      "alternative": "STD-024-13",
+      "name": "FMI",
+      "version_lead": "3.0.2 (27 November 2024)",
+      "prior_access": "DIRECT_SPEC_EXCERPT",
+      "requirements": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C043",
+        "OAIF-REQ-C071",
+        "OAIF-REQ-C083"
+      ],
+      "disposition": "PREFER_EXISTING_WHERE_QUALIFIED",
+      "next": "Review supported FMI interface type and representative independent FMUs.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    },
+    {
+      "alternative": "STD-024-14",
+      "name": "OMG ReqIF",
+      "version_lead": "1.2 (July 2016)",
+      "prior_access": "DIRECT_VERSION_INDEX",
+      "requirements": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C047",
+        "OAIF-REQ-C063",
+        "OAIF-REQ-C070",
+        "OAIF-REQ-C078"
+      ],
+      "disposition": "PREFER_EXISTING_WHERE_QUALIFIED",
+      "next": "Retrieve ReqIF normative schema and compare a scoped exchange fixture.",
+      "rights": "NOT_CLEARED",
+      "equivalence": "NOT_ESTABLISHED",
+      "missing_interface": "NOT_ESTABLISHED"
+    }
+  ],
+  "details": [
+    {
+      "id": "MAP-025-01",
+      "alternative": "STD-024-13",
+      "section": "FMI 3.0.2 §2.4.3",
+      "url": "https://fmi-standard.org/docs/3.0.2/#physical-units",
+      "access": "SPECIFICATION_SECTION",
+      "observed": "Unit exponents include a radian dimension; scaling and offset account for relative quantities. Identical dimensional exponents are insufficient to distinguish all quantity meanings.",
+      "mapping": "Candidate OAIF quantity catalog has a different dimension basis and exact rational domain. Explicitly map angle semantics, quantity identity and relative/absolute conversions; do not infer equivalence from unit names.",
+      "requirements": [
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C078"
+      ],
+      "planned_verification": {
+        "id": "VP-025-01",
+        "scenario": "Compare same-dimension different-quantity, absolute vs relative temperature, and unsupported angular mappings; record exact conversion or refusal.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "equivalence": "NOT_ESTABLISHED",
+      "rights": "NOT_CLEARED"
+    },
+    {
+      "id": "MAP-025-02",
+      "alternative": "STD-024-13",
+      "section": "FMI 3.0.2 §4.2.1, fmi3DoStep",
+      "url": "https://fmi-standard.org/docs/3.0.2/#step-mode",
+      "access": "SPECIFICATION_SECTION",
+      "observed": "A step reports the simulation time actually reached; it can differ from the requested endpoint even when the status indicates success. Early return, event handling and error outcomes are distinct.",
+      "mapping": "Preserve requested and reached virtual times and applicable event/termination dispositions. No inference of elapsed wall time, remote completion or product qualification.",
+      "requirements": [
+        "OAIF-REQ-C043",
+        "OAIF-REQ-C071"
+      ],
+      "planned_verification": {
+        "id": "VP-025-02",
+        "scenario": "Synthetic requested/reached time differences, early return, event handling and failure; preserve actual reported time only when defined by the mapping.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "equivalence": "NOT_ESTABLISHED",
+      "rights": "NOT_CLEARED"
+    },
+    {
+      "id": "MAP-025-03",
+      "alternative": "STD-024-13",
+      "section": "FMI 3.0.2 §2.2.7.4",
+      "url": "https://fmi-standard.org/docs/3.0.2/#getting-and-setting-the-complete-fmu-state",
+      "access": "SPECIFICATION_SECTION",
+      "observed": "State capture and restoration depend on an advertised capability; the state API includes allocation and release responsibilities.",
+      "mapping": "Treat state support as optional; keep simulation rollback distinct from durable persistence and no-heap qualification.",
+      "requirements": [
+        "OAIF-REQ-C039",
+        "OAIF-REQ-C071",
+        "OAIF-REQ-C081"
+      ],
+      "planned_verification": {
+        "id": "VP-025-03",
+        "scenario": "Synthetic supported/unsupported state capture, release and rollback declarations; no inferred durable or static-allocation guarantee.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "equivalence": "NOT_ESTABLISHED",
+      "rights": "NOT_CLEARED"
+    },
+    {
+      "id": "MAP-025-04",
+      "alternative": "STD-024-09",
+      "section": "OMG DDS 1.4 publisher version page",
+      "url": "https://www.omg.org/spec/DDS/1.4/",
+      "access": "VERSION_OVERVIEW",
+      "observed": "DDS defines distributed data-centric publication/subscription APIs and communication behavior including quality of service.",
+      "mapping": "Reuse assessment is justified; local FIFO fixtures do not establish DDS QoS compatibility. Normative clauses and provider evidence remain outstanding.",
+      "requirements": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087",
+        "OAIF-REQ-C090"
+      ],
+      "planned_verification": {
+        "id": "VP-025-04",
+        "scenario": "Plan comparison of declared delivery, ordering, capacity and observed behavior once normative policies are retrieved.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "equivalence": "NOT_ESTABLISHED",
+      "rights": "NOT_CLEARED"
+    },
+    {
+      "id": "MAP-025-05",
+      "alternative": "STD-024-10",
+      "section": "ASAM XIL 3.0.0 publisher datasheet",
+      "url": "https://www.asam.net/standards/detail/xil/",
+      "access": "VERSION_OVERVIEW",
+      "observed": "XIL 3.0.0 covers test-tool/test-bench interaction across model, software and hardware test environments. The publisher identifies a compatibility break with older major versions.",
+      "mapping": "Prefer a scoped test-provider mapping; version mismatch must not imply interoperability. Full API deliverables not accessed.",
+      "requirements": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C043",
+        "OAIF-REQ-C071",
+        "OAIF-REQ-C090"
+      ],
+      "planned_verification": {
+        "id": "VP-025-05",
+        "scenario": "Plan version-scoped virtual test provider and evidence provenance comparison; no inference of physical acceptance.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "equivalence": "NOT_ESTABLISHED",
+      "rights": "NOT_CLEARED"
+    },
+    {
+      "id": "MAP-025-06",
+      "alternative": "STD-024-14",
+      "section": "OMG ReqIF 1.2 normative artifact index",
+      "url": "https://www.omg.org/spec/ReqIF/1.2/",
+      "access": "VERSION_INDEX",
+      "observed": "The version page lists the normative ReqIF schema with dated artifact identity; direct schema retrieval through the research tool failed.",
+      "mapping": "Preserve Studio's local profile boundary; no external XML validation or native relation mapping established.",
+      "requirements": [
+        "OAIF-REQ-C047",
+        "OAIF-REQ-C070",
+        "OAIF-REQ-C090"
+      ],
+      "planned_verification": {
+        "id": "VP-025-06",
+        "scenario": "Plan independent schema validation and hierarchy/link round trip after retrieval; explicitly refuse unsupported mapping.",
+        "state": "PLANNED_NOT_EXECUTED"
+      },
+      "equivalence": "NOT_ESTABLISHED",
+      "rights": "NOT_CLEARED"
+    }
+  ],
+  "rights_observations": [
+    {
+      "alternative": "STD-024-13",
+      "source": "https://fmi-standard.org/docs/3.0.2/",
+      "section": "Copyright and licensing notice",
+      "observed": "The versioned HTML identifies CC BY-SA 4.0 for the document and BSD-2-Clause for code, with a patent caveat.",
+      "limitation": "Linked license file points to mutable master. No exact external code artifact or patent clearance established; no incorporation authorized.",
+      "status": "NOT_CLEARED"
+    },
+    {
+      "alternative": "STD-024-10",
+      "source": "https://www.asam.net/standards/detail/xil/",
+      "section": "Downloads",
+      "observed": "Publisher identifies member access to full 3.0.0 standard and free overview documents.",
+      "limitation": "Access terms do not establish redistribution permission. No full normative package accessed.",
+      "status": "NOT_CLEARED"
+    }
+  ],
+  "prior_proposal_count": 15,
+  "new_proposals": [
+    {
+      "proposal_id": "OAIF-CHG-C003",
+      "requirement": "OAIF-REQ-C003",
+      "target": "1.0.0",
+      "original_statement": "Each physical quantity definition shall identify its dimension, permitted units and conversion semantics.",
+      "original_acceptance": "For each declared conversion, verify equivalent values and refusal of dimensionally incompatible quantities.",
+      "proposed_statement": "Each physical quantity definition shall identify its semantic quantity identity, dimension basis, permitted units and conversion domain, including applicable absolute or relative semantics. Matching dimensions alone shall not establish quantity equivalence.",
+      "proposed_acceptance": "Check supported unit conversions within one quantity, absolute and relative conversion boundaries, equal-dimension distinct quantities, and unsupported dimension-basis mappings. Verify exact conversion or the declared loss/refusal disposition.",
+      "mapping_sources": [
+        "MAP-025-01"
+      ],
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "proposal_id": "OAIF-CHG-C043",
+      "requirement": "OAIF-REQ-C043",
+      "target": "future",
+      "original_statement": "A simulation provider profile shall define the relationship between simulation time progression and observation timestamps.",
+      "original_acceptance": "Exercise pause, progression and reset in a virtual provider and compare declared timestamps.",
+      "proposed_statement": "A simulation provider profile shall define virtual time progression and observation timestamp semantics, distinguishing requested progression, actual reported progression and applicable step outcomes from wall-clock time.",
+      "proposed_acceptance": "Exercise pause, progression, reset, requested versus reached time, and partial step or event disposition where supported. Verify observations use the declared actual virtual time context; unsupported time information shall not be fabricated.",
+      "mapping_sources": [
+        "MAP-025-02"
+      ],
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED"
+    },
+    {
+      "proposal_id": "OAIF-CHG-C071",
+      "requirement": "OAIF-REQ-C071",
+      "target": "future",
+      "original_statement": "Each proposed virtual execution provider mapping shall declare its supported execution model and excluded guarantees.",
+      "original_acceptance": "Inspect provider description and test representative lifecycle and time behavior within stated scope.",
+      "proposed_statement": "Each proposed virtual execution provider mapping shall declare its exact supported interface revision, execution model, optional lifecycle/state capabilities and excluded guarantees.",
+      "proposed_acceptance": "Inspect provider declaration and exercise applicable lifecycle and virtual-time cases, including unsupported capabilities and declared state-restoration scope; do not infer timing, persistence or resource guarantees outside the selected profile.",
+      "mapping_sources": [
+        "MAP-025-02",
+        "MAP-025-03",
+        "MAP-025-05"
+      ],
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED"
+    }
+  ],
+  "combined_proposal_count": 18
+}
