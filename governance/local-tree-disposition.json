@@ -2782,6 +2782,14 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "docs/unified-native-sdk-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Document unified native review SDK installation and boundaries",
+      "consumers": "OAIF maintainers and SDK review consumers",
+      "relevance": "Review-only package installation; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "metamodel/communication_review.py",
       "disposition": "RETAIN",
       "purpose": "Parallel release-readiness review increment",
