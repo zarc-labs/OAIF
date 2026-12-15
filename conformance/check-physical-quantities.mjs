@@ -34,9 +34,32 @@ function runCases(model,fixture,compile){
       check(equal(back,{status:"OK",value}),"roundtrip-"+a.id+"-"+b.id);roundtrips++;
     }
   }
+  // Validate quantity identity and absence across every ordered unit pair,
+  // then compare direct conversion with conversion through each compatible
+  // intermediate unit. These are review algebra checks, not physical calibration.
+  let availabilityPairs=0,incompatiblePairs=0,compositions=0;
+  for(const a of model.units)for(const b of model.units){
+    const request={source:a.id,target:b.id,availability:"unavailable",output:{kind:"rational"}};
+    const compatible=a.quantity===b.quantity;
+    check(equal(engine.convert(request),{status:compatible?"UNAVAILABLE":"INCOMPATIBLE"}),"absence "+a.id+" "+b.id);
+    availabilityPairs++;
+    if(!compatible){
+      check(equal(engine.convert({...request,availability:"available",value:{numerator:"1",denominator:"1"}}),{status:"INCOMPATIBLE"}),"identity "+a.id+" "+b.id);
+      incompatiblePairs++;continue;
+    }
+    const samples=[{numerator:"0",denominator:"1"},{numerator:"301",denominator:"3"}];
+    if(a.quantity!=="absolute-temperature")samples.push({numerator:"-7",denominator:"3"});
+    for(const mid of model.units.filter(u=>u.quantity===a.quantity))for(const value of samples){
+      const input={...request,availability:"available",value};
+      const first=engine.convert({...input,target:mid.id}),direct=engine.convert(input);
+      check(first.status==="OK"&&direct.status==="OK","composition domain "+a.id+" "+mid.id+" "+b.id);
+      check(equal(engine.convert({...input,source:mid.id,value:first.value}),direct),"composition "+a.id+" "+mid.id+" "+b.id);
+      compositions++;
+    }
+  }
   const mutable=change(()=>{}),isolated=compile(mutable);mutable.units[1].scale.numerator="7";
   check(equal(isolated.convert(fixture.vectors[0].input),fixture.vectors[0].expected),"mutation isolation");
-  return {value_cases:fixture.vectors.length,invalid_models:invalid.length,roundtrips,mutation_isolation:1,quantities:model.quantities.length,units:model.units.length};
+  return {value_cases:fixture.vectors.length,invalid_models:invalid.length,roundtrips,mutation_isolation:1,availability_pairs:availabilityPairs,incompatible_pairs:incompatiblePairs,compositions,quantities:model.quantities.length,units:model.units.length};
 }
 const model=JSON.parse(readFileSync(new URL('../idl/draft-physical-quantity-model-v1.json',import.meta.url),'utf8'));
 const fixture=JSON.parse(readFileSync(new URL('../test-vectors/draft-physical-quantity-model-v1.json',import.meta.url),'utf8'));
