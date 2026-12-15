@@ -1,0 +1,1037 @@
+{
+  "schema": "oaif.quantity-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "source_commit": "88011536cfd454eea7860be8f87796051da9175f",
+  "scope": "Original candidate review definitions; not an external vocabulary mapping, approved SRS or vehicle interface. Unit conversions only, not validation of physical operating range. Quantity identity must match, even for equal dimensions. No automatic point/difference conversion. No float arithmetic, wire format or ABI claim.",
+  "dimension_axes": [
+    "length",
+    "mass",
+    "time",
+    "electric_current",
+    "temperature",
+    "amount",
+    "luminous_intensity",
+    "information"
+  ],
+  "reference_units": [
+    "m",
+    "kg",
+    "s",
+    "A",
+    "K",
+    "mol",
+    "cd",
+    "B"
+  ],
+  "dimensions": [
+    {
+      "id": "dimensionless",
+      "exponents": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "length",
+      "exponents": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "mass",
+      "exponents": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "time",
+      "exponents": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "current",
+      "exponents": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "temperature",
+      "exponents": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "speed",
+      "exponents": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "acceleration",
+      "exponents": [
+        1,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "force",
+      "exponents": [
+        1,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pressure",
+      "exponents": [
+        -1,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "energy",
+      "exponents": [
+        2,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "power",
+      "exponents": [
+        2,
+        1,
+        -3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "voltage",
+      "exponents": [
+        2,
+        1,
+        -3,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "information",
+      "exponents": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "one",
+      "symbol": "1",
+      "dimension": "dimensionless",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "ppm",
+      "symbol": "ppm",
+      "dimension": "dimensionless",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1000000"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "percent",
+      "symbol": "%",
+      "dimension": "dimensionless",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "100"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "m",
+      "symbol": "m",
+      "dimension": "length",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "km",
+      "symbol": "km",
+      "dimension": "length",
+      "kind": "linear",
+      "scale": [
+        "1000",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "mm",
+      "symbol": "mm",
+      "dimension": "length",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1000"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "kg",
+      "symbol": "kg",
+      "dimension": "mass",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "g",
+      "symbol": "g",
+      "dimension": "mass",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1000"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "s",
+      "symbol": "s",
+      "dimension": "time",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "ms",
+      "symbol": "ms",
+      "dimension": "time",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1000"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "us",
+      "symbol": "us",
+      "dimension": "time",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1000000"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "ns",
+      "symbol": "ns",
+      "dimension": "time",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1000000000"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "A",
+      "symbol": "A",
+      "dimension": "current",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "mA",
+      "symbol": "mA",
+      "dimension": "current",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1000"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "K",
+      "symbol": "K",
+      "dimension": "temperature",
+      "kind": "absolute",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "degC",
+      "symbol": "degC",
+      "dimension": "temperature",
+      "kind": "absolute",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "27315",
+        "100"
+      ]
+    },
+    {
+      "id": "degF",
+      "symbol": "degF",
+      "dimension": "temperature",
+      "kind": "absolute",
+      "scale": [
+        "5",
+        "9"
+      ],
+      "offset": [
+        "45967",
+        "180"
+      ]
+    },
+    {
+      "id": "deltaK",
+      "symbol": "K",
+      "dimension": "temperature",
+      "kind": "difference",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "deltaC",
+      "symbol": "degC",
+      "dimension": "temperature",
+      "kind": "difference",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "deltaF",
+      "symbol": "degF",
+      "dimension": "temperature",
+      "kind": "difference",
+      "scale": [
+        "5",
+        "9"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "mps",
+      "symbol": "m/s",
+      "dimension": "speed",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "kmph",
+      "symbol": "km/h",
+      "dimension": "speed",
+      "kind": "linear",
+      "scale": [
+        "5",
+        "18"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "mps2",
+      "symbol": "m/s^2",
+      "dimension": "acceleration",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "N",
+      "symbol": "N",
+      "dimension": "force",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "Pa",
+      "symbol": "Pa",
+      "dimension": "pressure",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "kPa",
+      "symbol": "kPa",
+      "dimension": "pressure",
+      "kind": "linear",
+      "scale": [
+        "1000",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "bar",
+      "symbol": "bar",
+      "dimension": "pressure",
+      "kind": "linear",
+      "scale": [
+        "100000",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "J",
+      "symbol": "J",
+      "dimension": "energy",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "uJ",
+      "symbol": "uJ",
+      "dimension": "energy",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1000000"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "Wh",
+      "symbol": "Wh",
+      "dimension": "energy",
+      "kind": "linear",
+      "scale": [
+        "3600",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "kWh",
+      "symbol": "kWh",
+      "dimension": "energy",
+      "kind": "linear",
+      "scale": [
+        "3600000",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "W",
+      "symbol": "W",
+      "dimension": "power",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "kW",
+      "symbol": "kW",
+      "dimension": "power",
+      "kind": "linear",
+      "scale": [
+        "1000",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "V",
+      "symbol": "V",
+      "dimension": "voltage",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "mV",
+      "symbol": "mV",
+      "dimension": "voltage",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1000"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "B",
+      "symbol": "B",
+      "dimension": "information",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "1"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "bit",
+      "symbol": "bit",
+      "dimension": "information",
+      "kind": "linear",
+      "scale": [
+        "1",
+        "8"
+      ],
+      "offset": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "quantities": [
+    {
+      "id": "vehicle_speed",
+      "dimension": "speed",
+      "kind": "linear",
+      "units": [
+        "mps",
+        "kmph"
+      ]
+    },
+    {
+      "id": "longitudinal_acceleration",
+      "dimension": "acceleration",
+      "kind": "linear",
+      "units": [
+        "mps2"
+      ]
+    },
+    {
+      "id": "distance",
+      "dimension": "length",
+      "kind": "linear",
+      "units": [
+        "m",
+        "km",
+        "mm"
+      ]
+    },
+    {
+      "id": "elapsed_duration",
+      "dimension": "time",
+      "kind": "linear",
+      "units": [
+        "s",
+        "ms",
+        "us",
+        "ns"
+      ]
+    },
+    {
+      "id": "clock_uncertainty",
+      "dimension": "time",
+      "kind": "linear",
+      "units": [
+        "s",
+        "ms",
+        "us",
+        "ns"
+      ]
+    },
+    {
+      "id": "absolute_temperature",
+      "dimension": "temperature",
+      "kind": "absolute",
+      "units": [
+        "K",
+        "degC",
+        "degF"
+      ]
+    },
+    {
+      "id": "temperature_difference",
+      "dimension": "temperature",
+      "kind": "difference",
+      "units": [
+        "deltaK",
+        "deltaC",
+        "deltaF"
+      ]
+    },
+    {
+      "id": "pressure",
+      "dimension": "pressure",
+      "kind": "linear",
+      "units": [
+        "Pa",
+        "kPa",
+        "bar"
+      ]
+    },
+    {
+      "id": "electrical_current",
+      "dimension": "current",
+      "kind": "linear",
+      "units": [
+        "A",
+        "mA"
+      ]
+    },
+    {
+      "id": "electrical_voltage",
+      "dimension": "voltage",
+      "kind": "linear",
+      "units": [
+        "V",
+        "mV"
+      ]
+    },
+    {
+      "id": "energy",
+      "dimension": "energy",
+      "kind": "linear",
+      "units": [
+        "J",
+        "uJ",
+        "Wh",
+        "kWh"
+      ]
+    },
+    {
+      "id": "power",
+      "dimension": "power",
+      "kind": "linear",
+      "units": [
+        "W",
+        "kW"
+      ]
+    },
+    {
+      "id": "mass",
+      "dimension": "mass",
+      "kind": "linear",
+      "units": [
+        "kg",
+        "g"
+      ]
+    },
+    {
+      "id": "force",
+      "dimension": "force",
+      "kind": "linear",
+      "units": [
+        "N"
+      ]
+    },
+    {
+      "id": "information_size",
+      "dimension": "information",
+      "kind": "linear",
+      "units": [
+        "B",
+        "bit"
+      ]
+    },
+    {
+      "id": "dimensionless_fraction",
+      "dimension": "dimensionless",
+      "kind": "linear",
+      "units": [
+        "one",
+        "ppm",
+        "percent"
+      ]
+    }
+  ],
+  "types": [
+    {
+      "id": "i8",
+      "kind": "integer",
+      "lower": "-128",
+      "upper": "127"
+    },
+    {
+      "id": "u8",
+      "kind": "integer",
+      "lower": "0",
+      "upper": "255"
+    },
+    {
+      "id": "i16",
+      "kind": "integer",
+      "lower": "-32768",
+      "upper": "32767"
+    },
+    {
+      "id": "u16",
+      "kind": "integer",
+      "lower": "0",
+      "upper": "65535"
+    },
+    {
+      "id": "i32",
+      "kind": "integer",
+      "lower": "-2147483648",
+      "upper": "2147483647"
+    },
+    {
+      "id": "u32",
+      "kind": "integer",
+      "lower": "0",
+      "upper": "4294967295"
+    },
+    {
+      "id": "i64",
+      "kind": "integer",
+      "lower": "-9223372036854775808",
+      "upper": "9223372036854775807"
+    },
+    {
+      "id": "u64",
+      "kind": "integer",
+      "lower": "0",
+      "upper": "18446744073709551615"
+    },
+    {
+      "id": "u53",
+      "kind": "integer",
+      "lower": "0",
+      "upper": "9007199254740991"
+    },
+    {
+      "id": "ppm",
+      "kind": "integer",
+      "lower": "0",
+      "upper": "1000000"
+    },
+    {
+      "id": "q16_16",
+      "kind": "scaled_integer",
+      "storage": "i32",
+      "scale": [
+        "1",
+        "65536"
+      ]
+    },
+    {
+      "id": "bool",
+      "kind": "boolean"
+    },
+    {
+      "id": "availability",
+      "kind": "enumeration",
+      "members": [
+        "available",
+        "unavailable"
+      ]
+    },
+    {
+      "id": "quality",
+      "kind": "enumeration",
+      "members": [
+        "valid",
+        "degraded",
+        "unknown"
+      ]
+    },
+    {
+      "id": "binary32_bits",
+      "kind": "bit_pattern",
+      "storage": "u32",
+      "note": "Numerical bit pattern, not a byte encoding or native floating ABI."
+    },
+    {
+      "id": "sample",
+      "kind": "record",
+      "fields": [
+        {
+          "id": "quantity",
+          "type": "identifier",
+          "required": true
+        },
+        {
+          "id": "availability",
+          "type": "availability",
+          "required": true
+        },
+        {
+          "id": "value",
+          "type": "rational",
+          "required": false
+        }
+      ],
+      "note": "Illustrative record shape only; full structured schema and conditional presence rules pending."
+    },
+    {
+      "id": "identifier",
+      "kind": "identifier"
+    },
+    {
+      "id": "rational",
+      "kind": "rational"
+    }
+  ],
+  "requirements": [
+    "OAIF-REQ-C002",
+    "OAIF-REQ-C003",
+    "OAIF-REQ-C005",
+    "OAIF-REQ-C011",
+    "OAIF-REQ-C012",
+    "OAIF-REQ-C016",
+    "OAIF-REQ-C025",
+    "OAIF-REQ-C072",
+    "OAIF-REQ-C076",
+    "OAIF-REQ-C078"
+  ],
+  "gaps": [
+    "G01",
+    "G07",
+    "G08"
+  ],
+  "outcomes": {
+    "OK": "Exact rational result or explicitly requested rounded integer; result is not a physical validity assertion.",
+    "INVALID": "Malformed request, unknown or mismatched quantity/unit, invalid integer bounds or rounding rule.",
+    "INEXACT": "Exact-only integer conversion cannot represent a fractional result.",
+    "OVERFLOW": "Rounded or exact integer result outside requested bounds."
+  }
+}

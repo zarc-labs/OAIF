@@ -1284,6 +1284,46 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "review-only contract reconciliation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/quantity-review-01/catalog.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Candidate dimensions, unit, quantity and type definitions",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable quantity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/quantity-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Exact conversion and refusal review fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable quantity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/quantity-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Quantity model scope and limitations",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable quantity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/quantity_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Exact rational conversion reference review helper",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable quantity review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_quantity_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Fixture and catalog structural review tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable quantity review",
+      "steward": "OAIF maintainers"
     }
   ]
 }
