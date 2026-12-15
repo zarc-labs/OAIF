@@ -2900,6 +2900,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "Partial evidence; no normative admission",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/compatibility_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Cross-language synthetic profile composition review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "Partial compatibility evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_compatibility_python_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Cross-language synthetic profile composition review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "Partial compatibility evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/compatibility-python-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Cross-language synthetic profile composition review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "Partial compatibility evidence; no normative admission",
+      "steward": "OAIF maintainers"
     }
   ]
 }

@@ -16,6 +16,7 @@ SUITES = {
     "communication": "test_communication_review.py",
     "communication-python": "test_communication_python_review.py",
     "compatibility": "test_compatibility_review.py",
+    "compatibility-python": "test_compatibility_python_review.py",
     "counter-sdk": "test_counter_sdk_review.py",
     "dependency": "test_dependency_model.py",
     "floating-point": "test_floating_point_model.py",
