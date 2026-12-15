@@ -9,6 +9,7 @@ from governance.build_review_bundle import ROOT
 from governance.validate_census import committed_bytes, verify_candidate_parity
 from governance.draft_registry import inventory, load
 from governance.build_draft_profile_bundle import bundle
+from governance.review_execution import validate_report
 
 SNAPSHOT = "governance/consumer-adoption-review.json"
 ZARC = "zarc-labs/ZARC"
@@ -22,12 +23,9 @@ def handoff(repo, revision, archive, conformance):
         raise ValueError("review snapshot status mismatch")
     files, coverage = inventory(lambda name: committed_bytes(repo,revision,name))
     hashes = {name:hashlib.sha256(raw).hexdigest() for name,raw in sorted(files.items())}
-    if (conformance.get("source_commit")!=revision or conformance.get("status")!="PASS"
-            or conformance.get("scope")!="REVIEW_ONLY"
-            or conformance.get("normative_admission") is not False
-            or conformance.get("fixture_and_specification_sha256")!=hashes
-            or conformance.get("contracts")!=sorted(coverage)):
-        raise ValueError("review conformance identity or outcome mismatch")
+    validate_report(conformance, revision, hashes, coverage)
+    if conformance["status"] != "PASS":
+        raise ValueError("review conformance did not pass")
     if archive != bundle(repo,revision):
         raise ValueError("draft archive differs from exact committed package")
     return {"schema":"oaif.draft-consumer-handoff/1","scope":"REVIEW_ONLY",
