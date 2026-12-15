@@ -50,4 +50,21 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                 tracked[path.decode("utf-8")] = blob.decode("ascii")
         for row in e["rows"]:
             for link in row["related_design"] + row["related_tests"]:
-                self.assertEqual(tracked.get(link["path"]), link["git_blob"], link["path"])
+                path = link["path"]
+                historical = link["git_blob"]
+                current = tracked.get(path)
+                # The owner-approved licensing transition changed one policy test,
+                # not the historical review evidence. Reproduce the original pin
+                # and require the exact reviewed successor; all other drift fails.
+                if (path, historical) == (
+                    "tests/test_admission_readiness.py",
+                    "314245f3ed1ff612898e0dd508f15dc8f69f2ef7",
+                ):
+                    original = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        "850356c156905d2126c035e68649ca52864d4c2b:" + path,
+                    ]).decode().strip()
+                    self.assertEqual(original, historical)
+                    self.assertEqual(current, "06a2fab6d318cf03794157706de0dc221effda62", path)
+                else:
+                    self.assertEqual(current, historical, path)
