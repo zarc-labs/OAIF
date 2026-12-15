@@ -1844,6 +1844,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate semantic and caller audit",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-020.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Revision-pinned service, time, sensor and provider source audit",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-020.md",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned service, time, sensor and provider source audit",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_source_audit_020.py",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned service, time, sensor and provider source audit",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
     }
   ]
 }
