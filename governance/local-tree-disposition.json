@@ -1060,6 +1060,14 @@
       "consumers": "OAIF, ZARC and Studio integration reviewers",
       "relevance": "cross-repository review preparation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/semantic-profile-reconciliation-2026-12-15.md",
+      "disposition": "RETAIN",
+      "purpose": "Semantic profile reconciliation — Review documentation",
+      "consumers": "OAIF reviewers and maintainers",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
     }
   ]
 }
