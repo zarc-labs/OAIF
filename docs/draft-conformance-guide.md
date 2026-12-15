@@ -29,3 +29,16 @@ current ZARC pins. A future admitted release must provide immutable digests,
 a compatibility matrix, offline consumption and rollback instructions.
 Both ZARC and ZARC-Studio must accept the identical approved artifact before
 retiring duplicate authoring authority. No current authority is transferred.
+
+## Draft package and interchange demonstration
+
+Run `python -m conformance.exchange_observations` to send the same review
+records to the separately coded JavaScript validator via a local JSON stream.
+This is not a standardized wire encoding or independent organizational test.
+
+Build `python -m governance.build_draft_profile_bundle --commit <exact-commit> --output draft-profiles-review.zip`.
+The archive includes only registered draft specifications, vectors and schemas;
+redistribution and normative admission remain unapproved. Verify offline with
+`python -m governance.verify_draft_profile_bundle draft-profiles-review.zip --expected-sha256 <trusted-digest> --expected-commit <exact-commit>`.
+The verifier uses only the Python standard library and no product checkout.
+The digest must come from a trusted separate process; integrity is not authentication.
