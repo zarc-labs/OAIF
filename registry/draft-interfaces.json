@@ -152,6 +152,30 @@
         "py-envelope-json",
         "js-envelope"
       ]
+    },
+    {
+      "id": "draft.oaif.resource-measurement/1",
+      "revision": "1.0.0",
+      "kind": "measurement",
+      "status": "DRAFT",
+      "specification": "specifications/draft-measurement-diagnostic-profiles.md",
+      "vectors": "test-vectors/draft-resource-measurement-v1.json",
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-measurement-diagnostic"
+      ]
+    },
+    {
+      "id": "draft.oaif.diagnostic-correlation/1",
+      "revision": "1.0.0",
+      "kind": "metadata-correlation",
+      "status": "DRAFT",
+      "specification": "specifications/draft-measurement-diagnostic-profiles.md",
+      "vectors": "test-vectors/draft-diagnostic-correlation-v1.json",
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-measurement-diagnostic"
+      ]
     }
   ]
 }

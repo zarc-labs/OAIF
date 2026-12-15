@@ -25,6 +25,7 @@ PYTHON = {
     "py-governed-service": "test_governed_service_profile.py",
     "py-negotiated-admission": "test_negotiated_admission_profile.py",
     "py-envelope-json": "test_envelope_json_profile.py",
+    "py-measurement-diagnostic": "test_measurement_diagnostic_profiles.py",
 }
 COMMANDS = {
     **{key: [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", name, "-v"]
