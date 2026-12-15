@@ -1,0 +1,108 @@
+{
+  "schema": "oaif.scoped-caller-review/1",
+  "date": "2026-12-15",
+  "status": "REVIEW_INPUT_ONLY",
+  "issue": 56,
+  "contract": "synthetic.one-to-many-delivery/1",
+  "sources": [
+    {
+      "repository": "zarc-labs/ZARC",
+      "commit": "9b8d306a2a410421c0cf31d96795259f9c6de06c",
+      "files": [
+        {
+          "path": "interfaces/schemas/engineering-exchange/delivery.json",
+          "blob": "d7fc54c0f0013a63def86912b30d84865991aadb",
+          "role": "authoritative schema; current product authority"
+        },
+        {
+          "path": "src/engineering/local_exchange/engineering_studio.py",
+          "blob": "58751780db6d83fc2954f1de572130ac6fd25ab2",
+          "role": "actual producer: build_preview constructs delivery, write_preview writes per-recipient delivery.json"
+        },
+        {
+          "path": "src/engineering/tooling/studio/exchange_recipient_verifier.py",
+          "blob": "ee3fbe4e0f2061a09e90114317a53c457193743d",
+          "role": "standalone semantic recipient verification, verify_delivery"
+        },
+        {
+          "path": "interfaces/schemas/coverage-manifest.json",
+          "blob": "bff7f5c2d8980c7fd8b834498c0553090369f525",
+          "role": "existing scope and historical paired-workflow evidence"
+        }
+      ]
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "commit": "cb294afe7c295cafab61d73c168a804331dd1302",
+      "files": [
+        {
+          "path": "contracts/zarc-interfaces/engineering-exchange/delivery.json",
+          "blob": "d7fc54c0f0013a63def86912b30d84865991aadb",
+          "role": "vendored copy, not independent authority"
+        },
+        {
+          "path": "contracts/integrity.json",
+          "blob": "60940c7f3203677b598dfce46f64dadff3e586b6",
+          "role": "byte and source revision pin"
+        },
+        {
+          "path": "contracts/contract-package.mjs",
+          "blob": "47f5367d0d44931e31c5e31ff8e54c718fb4ca8e",
+          "role": "loader rehashes vendor bytes and checks manifest; admits structural record"
+        },
+        {
+          "path": "cli/delivery-preview.mjs",
+          "blob": "284e4eeb8206782a930fcad234e915cdc8ba5198",
+          "role": "inspectDelivery validates bounded input, exact file digest, declared source pin and structure; explicitly refuses semantic, authentication or acceptance claim"
+        },
+        {
+          "path": "cli/main.mjs",
+          "blob": "160c18d5ca4c5b59a1f229f072c64a2372f71035",
+          "role": "actual product CLI caller: delivery preview FILE FILE_SHA256 SOURCE_SHA256 invokes inspectDelivery"
+        }
+      ]
+    },
+    {
+      "repository": "zarc-labs/OAIF",
+      "commit": "a90362016b8e6243c42365a5a5dbca177bf1f177",
+      "files": [
+        {
+          "path": "candidates/0.1.0-candidate.1/delivery.json",
+          "blob": "d7fc54c0f0013a63def86912b30d84865991aadb",
+          "role": "immutable experimental review candidate, no normative authority"
+        },
+        {
+          "path": "candidates/0.1.0-candidate.1/manifest.json",
+          "blob": "1d8ac911d37173dacdb1122472ed6b91315c8fb4",
+          "role": "candidate MIT license and historical source/consumer reference"
+        }
+      ]
+    }
+  ],
+  "observations": {
+    "schema_blob_equal": true,
+    "declared_sha256": "0f47cbf0ce13b20e0a9a6721f38746ce540e613699d5f473776b01f33e4594fa",
+    "studio_pin_source_commit": "65268916e223012287b5a90c1415287ffe0bb6be",
+    "scope": "Manual synthetic structural preview; ZARC separate semantic verifier; no physical operation or production acceptance."
+  },
+  "historical_evidence": {
+    "source": "ZARC coverage manifest",
+    "workflow_run": 49403382540,
+    "artifact_id": 16816890415,
+    "studio_head": "c53adda43870c8309ecdd1459e2dee9a3d89fb9e",
+    "zarc_source": "353d903663424fcceaa754cdfd54f242d41afa13",
+    "recipients": 3,
+    "scope": "Recorded historical structural PASS only; not rerun here."
+  },
+  "classification": "Shared schema review candidate; vendor copy and product adapters remain distinct",
+  "rights": "Existing MIT candidate preserved; no new legal determination",
+  "normative_admission": false,
+  "authority_transfer": false,
+  "execution_at_reviewed_revisions": "NOT RUN",
+  "independent_review": "NOT RUN",
+  "remaining": [
+    "Repeat paired exact-revision parity and actual consumer verification; preserve source and consumer pins.",
+    "Assess remaining historical inventory paths and shared record types.",
+    "Rights clearance, independent review and approved cutover remain mandatory."
+  ]
+}
