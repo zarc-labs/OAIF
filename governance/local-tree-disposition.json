@@ -1324,6 +1324,54 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate portable quantity review",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/outcome-review-01/catalog.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Source-scoped outcome and semantic facet classifications",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate outcome and clock compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/outcome-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Clock and outcome classification review fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate outcome and clock compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/outcome-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review semantics, verification and explicit limitations",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate outcome and clock compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/outcome_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only scoped classification and clock fragment mapping helper",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate outcome and clock compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_outcome_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Shared fixture execution driver",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate outcome and clock compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_outcome_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Repository CI fixture and trace checks",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate outcome and clock compatibility review",
+      "steward": "OAIF maintainers"
     }
   ]
 }
