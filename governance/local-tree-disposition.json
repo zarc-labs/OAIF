@@ -1820,6 +1820,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate SRS quality and verification traceability",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-019.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Revision-pinned source-content audit slice and open findings",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-019.md",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned source-content audit slice and open findings",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_source_audit_019.py",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned source-content audit slice and open findings",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
     }
   ]
 }
