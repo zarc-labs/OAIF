@@ -1524,6 +1524,62 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate communication semantics review",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/representation-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Synthetic exact-value representation model",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/representation-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Shared exact-value representation fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/representation-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review findings and limitations",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/representation_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "JavaScript review implementation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/representation_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Python review implementation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_representation_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Node fixture runner",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_representation_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Cross-language fixture tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate portable representation review",
+      "steward": "OAIF maintainers"
     }
   ]
 }
