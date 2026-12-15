@@ -620,6 +620,38 @@
       "consumers": "OAIF specification authors",
       "relevance": "semantic consistency",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-observation-envelope-profile.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only observation envelope and stream state",
+      "consumers": "OAIF semantic reviewers and conformance tests",
+      "relevance": "clock, identity and sequencing semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/envelope.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only observation envelope and stream state",
+      "consumers": "OAIF semantic reviewers and conformance tests",
+      "relevance": "clock, identity and sequencing semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-observation-envelope-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Review-only observation envelope and stream state",
+      "consumers": "OAIF semantic reviewers and conformance tests",
+      "relevance": "clock, identity and sequencing semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_observation_envelope_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only observation envelope and stream state",
+      "consumers": "OAIF semantic reviewers and conformance tests",
+      "relevance": "clock, identity and sequencing semantics",
+      "steward": "OAIF maintainers"
     }
   ]
 }
