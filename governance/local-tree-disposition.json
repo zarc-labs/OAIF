@@ -1740,6 +1740,38 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate governance and integration preparation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/future-profile-design-review.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Future capability design and integration preparation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements traceability and reviewed integration",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/future-profile-design-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Future capability design and integration preparation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements traceability and reviewed integration",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_future_profile_design_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Future capability design and integration preparation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements traceability and reviewed integration",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/integration-reconciliation-plan-016.md",
+      "disposition": "RETAIN",
+      "purpose": "Future capability design and integration preparation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements traceability and reviewed integration",
+      "steward": "OAIF maintainers"
     }
   ]
 }

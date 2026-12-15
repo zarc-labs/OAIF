@@ -4,7 +4,7 @@
   "normative_admission": false,
   "source_commit": "4dfb6a0ea656cb14a9e8b64513091668fa4e6652",
   "source_tree": "aaaef7c1787689b8aae9e93338ef30e25daf2798",
-  "note": "Coarse topical artifact links, not requirement-to-test-case verification closure. File identity is pinned to source_commit. Related tests are candidates for review, not necessarily sufficient or executed. All requirements remain NOT_VERIFIED. No evidence status changed in candidate register. Increment 015 adds four governance mappings from the supplemental staged tree; historical source_commit/source_tree identify the initial index, and each individual pin identifies the exact reviewed artifact. No verification closure.",
+  "note": "Coarse topical artifact links, not requirement-to-test-case verification closure. File identity is pinned to source_commit. Related tests are candidates for review, not necessarily sufficient or executed. All requirements remain NOT_VERIFIED. No evidence status changed in candidate register. Increment 015 adds four governance mappings from the supplemental staged tree; historical source_commit/source_tree identify the initial index, and each individual pin identifies the exact reviewed artifact. No verification closure. Increment 016 adds future profile design plans only; related structural tests do not verify provider behavior.",
   "rows": [
     {
       "requirement": "OAIF-REQ-C001",
@@ -1418,11 +1418,25 @@
       "clause": "OAIF-CL-C008",
       "acceptance": "Compare declared capabilities with conformance fixtures on representative providers.",
       "method": "test",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.json",
+          "git_blob": "df7fc3c6a3960e68743f7b8ac13c437d57fac69e"
+        },
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.md",
+          "git_blob": "d136e174a25e63361426fa82c306748312425da9"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_future_profile_design_review.py",
+          "git_blob": "1721854e53fd49278bdbda67044852041a3c2458"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Representative provider inventory and measured constraints; no universal device availability inferred. Design only; planned acceptance scenarios have not executed."
     },
     {
       "requirement": "OAIF-REQ-C037",
@@ -1433,11 +1447,25 @@
       "clause": "OAIF-CL-C012",
       "acceptance": "Review safety and authorization obligations; verify refusal behavior using isolated synthetic test fixtures.",
       "method": "independent review+test",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.json",
+          "git_blob": "df7fc3c6a3960e68743f7b8ac13c437d57fac69e"
+        },
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.md",
+          "git_blob": "d136e174a25e63361426fa82c306748312425da9"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_future_profile_design_review.py",
+          "git_blob": "1721854e53fd49278bdbda67044852041a3c2458"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Independent product safety/security and authority review required; no physical action or execution path implemented. Design only; planned acceptance scenarios have not executed."
     },
     {
       "requirement": "OAIF-REQ-C038",
@@ -1477,11 +1505,25 @@
       "clause": "OAIF-CL-C013",
       "acceptance": "Exercise declared failure and recovery cases against the profile's stated guarantees.",
       "method": "test",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.json",
+          "git_blob": "df7fc3c6a3960e68743f7b8ac13c437d57fac69e"
+        },
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.md",
+          "git_blob": "d136e174a25e63361426fa82c306748312425da9"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_future_profile_design_review.py",
+          "git_blob": "1721854e53fd49278bdbda67044852041a3c2458"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Crash/restart and storage-provider tests; do not infer durability from in-memory acknowledgment. Design only; planned acceptance scenarios have not executed."
     },
     {
       "requirement": "OAIF-REQ-C040",
@@ -1492,11 +1534,25 @@
       "clause": "OAIF-CL-C013",
       "acceptance": "Test acceptance of valid parameters and refusal of incompatible or out-of-range values.",
       "method": "test",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.json",
+          "git_blob": "df7fc3c6a3960e68743f7b8ac13c437d57fac69e"
+        },
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.md",
+          "git_blob": "d136e174a25e63361426fa82c306748312425da9"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_future_profile_design_review.py",
+          "git_blob": "1721854e53fd49278bdbda67044852041a3c2458"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Actual parameter schema and safe operating constraints require domain-owner review. Design only; planned acceptance scenarios have not executed."
     },
     {
       "requirement": "OAIF-REQ-C041",
@@ -1507,11 +1563,25 @@
       "clause": "OAIF-CL-C013",
       "acceptance": "Validate lifecycle fixtures and inspect applicable product assurance boundaries.",
       "method": "test+inspection",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.json",
+          "git_blob": "df7fc3c6a3960e68743f7b8ac13c437d57fac69e"
+        },
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.md",
+          "git_blob": "d136e174a25e63361426fa82c306748312425da9"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_future_profile_design_review.py",
+          "git_blob": "1721854e53fd49278bdbda67044852041a3c2458"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Independent artifact authenticity, lifecycle and recovery evidence; no live device update. Design only; planned acceptance scenarios have not executed."
     },
     {
       "requirement": "OAIF-REQ-C042",
@@ -1522,11 +1592,25 @@
       "clause": "OAIF-CL-C008",
       "acceptance": "Run applicable ordering and completion fixtures; document resource and timing scope.",
       "method": "test",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.json",
+          "git_blob": "df7fc3c6a3960e68743f7b8ac13c437d57fac69e"
+        },
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.md",
+          "git_blob": "d136e174a25e63361426fa82c306748312425da9"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_future_profile_design_review.py",
+          "git_blob": "1721854e53fd49278bdbda67044852041a3c2458"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Representative scheduling/toolchain evidence and concurrency tests; synthetic order does not prove real-time bounds. Design only; planned acceptance scenarios have not executed."
     },
     {
       "requirement": "OAIF-REQ-C043",
@@ -1537,11 +1621,25 @@
       "clause": "OAIF-CL-C014",
       "acceptance": "Exercise pause, progression and reset in a virtual provider and compare declared timestamps.",
       "method": "test",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.json",
+          "git_blob": "df7fc3c6a3960e68743f7b8ac13c437d57fac69e"
+        },
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.md",
+          "git_blob": "d136e174a25e63361426fa82c306748312425da9"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_future_profile_design_review.py",
+          "git_blob": "1721854e53fd49278bdbda67044852041a3c2458"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Virtual provider comparison and solver/tool interoperability; no real-world timing equivalence. Design only; planned acceptance scenarios have not executed."
     },
     {
       "requirement": "OAIF-REQ-C044",
@@ -1581,11 +1679,25 @@
       "clause": "OAIF-CL-C015",
       "acceptance": "Inspect capability declarations and test supported and unsupported synthetic operations.",
       "method": "test",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.json",
+          "git_blob": "df7fc3c6a3960e68743f7b8ac13c437d57fac69e"
+        },
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.md",
+          "git_blob": "d136e174a25e63361426fa82c306748312425da9"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_future_profile_design_review.py",
+          "git_blob": "1721854e53fd49278bdbda67044852041a3c2458"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Independent device/provider tests and resource measurements; no accelerator performance or AI quality claim. Design only; planned acceptance scenarios have not executed."
     },
     {
       "requirement": "OAIF-REQ-C046",
@@ -1596,11 +1708,25 @@
       "clause": "OAIF-CL-C015",
       "acceptance": "Exercise disconnection and reconnection; compare state and outcome to declared behavior.",
       "method": "test",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.json",
+          "git_blob": "df7fc3c6a3960e68743f7b8ac13c437d57fac69e"
+        },
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.md",
+          "git_blob": "d136e174a25e63361426fa82c306748312425da9"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_future_profile_design_review.py",
+          "git_blob": "1721854e53fd49278bdbda67044852041a3c2458"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Provider-specific reconnection, offline behavior and data retention evidence; no automatic replay. Design only; planned acceptance scenarios have not executed."
     },
     {
       "requirement": "OAIF-REQ-C047",
@@ -1611,11 +1737,25 @@
       "clause": "OAIF-CL-C014",
       "acceptance": "Round-trip example artifacts and verify identity and provenance or explicit unsupported disposition.",
       "method": "test",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.json",
+          "git_blob": "df7fc3c6a3960e68743f7b8ac13c437d57fac69e"
+        },
+        {
+          "path": "requirements/draft-increment-01/future-profile-design-review.md",
+          "git_blob": "d136e174a25e63361426fa82c306748312425da9"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_future_profile_design_review.py",
+          "git_blob": "1721854e53fd49278bdbda67044852041a3c2458"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Actual exchange mapping and immutable artifact-byte verification across independent tools; digest does not establish authenticity. Design only; planned acceptance scenarios have not executed."
     },
     {
       "requirement": "OAIF-REQ-C048",
@@ -3179,6 +3319,11 @@
       "tree": "80c7b0cdd020dc2cb774e467054846ae1321a497",
       "base_commit": "406aca93c5f40a96f6152593f290a1390f803a6e",
       "scope": "Maintenance, participation, conflict and recognition review artifacts"
+    },
+    {
+      "tree": "cdff7ce20e3cc6c93834062d8620dd84d5ac82f7",
+      "base_commit": "3490f01f349cd5d9c973fe3878a59a3b62235400",
+      "scope": "Ten future profile design cards and planned acceptance scenarios"
     }
   ]
 }

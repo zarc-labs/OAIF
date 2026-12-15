@@ -1,0 +1,430 @@
+{
+  "schema": "oaif.future-profile-design-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "source_commit": "3490f01f349cd5d9c973fe3878a59a3b62235400",
+  "scope": "Design cards and proposed verification scenarios for previously unmapped future requirements. No operational interfaces, physical control, new registry entries, provider implementations or completed acceptance tests. Proposed fields are not canonical schema definitions.",
+  "cards": [
+    {
+      "requirement": "OAIF-REQ-C036",
+      "profile": "candidate.hardware",
+      "title": "Hardware capability descriptor",
+      "status": "PROPOSED_DESIGN_NOT_IMPLEMENTED",
+      "target": "future",
+      "scope": "Read-only provider descriptor with operation identities, ranges, units and operating constraints.",
+      "excluded": "Driver implementation, physical I/O and device qualification remain provider responsibilities.",
+      "proposed_fields": [
+        "provider_id",
+        "capability_revision",
+        "operation_id",
+        "quantity_type",
+        "allowed_range",
+        "constraints",
+        "evidence_scope"
+      ],
+      "dependencies": [
+        "candidate.core"
+      ],
+      "verification_plan": [
+        {
+          "id": "OAIF-VP-C036-1",
+          "scenario": "exact supported operation",
+          "expected": "declared supported",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C036-2",
+          "scenario": "unknown operation",
+          "expected": "unsupported",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C036-3",
+          "scenario": "unsupported quantity or range",
+          "expected": "refused",
+          "state": "PLANNED_NOT_EXECUTED"
+        }
+      ],
+      "remaining": "Representative provider inventory and measured constraints; no universal device availability inferred."
+    },
+    {
+      "requirement": "OAIF-REQ-C037",
+      "profile": "candidate.control",
+      "title": "Physical-state authority boundary record",
+      "status": "PROPOSED_DESIGN_NOT_IMPLEMENTED",
+      "target": "future",
+      "scope": "Metadata-only record of operation identity, applicable safety and authorization obligations and refusal reasons.",
+      "excluded": "No control authority granted by OAIF; product safety policy, authorization and actuation outside this review.",
+      "proposed_fields": [
+        "operation_id",
+        "applicability",
+        "required_preconditions",
+        "authority_scope",
+        "assurance_reference",
+        "refusal_disposition"
+      ],
+      "dependencies": [
+        "candidate.core"
+      ],
+      "verification_plan": [
+        {
+          "id": "OAIF-VP-C037-1",
+          "scenario": "missing authority evidence",
+          "expected": "not authorized",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C037-2",
+          "scenario": "unmet declared precondition",
+          "expected": "precondition unsatisfied",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C037-3",
+          "scenario": "incompatible operation scope",
+          "expected": "scope mismatch",
+          "state": "PLANNED_NOT_EXECUTED"
+        }
+      ],
+      "remaining": "Independent product safety/security and authority review required; no physical action or execution path implemented."
+    },
+    {
+      "requirement": "OAIF-REQ-C039",
+      "profile": "candidate.persistence",
+      "title": "Persistence acknowledgment semantics",
+      "status": "PROPOSED_DESIGN_NOT_IMPLEMENTED",
+      "target": "future",
+      "scope": "Distinguish accepted, committed and durable acknowledgments with explicit failure/recovery scope.",
+      "excluded": "Storage media, journaling algorithm and power-loss implementation remain provider-owned.",
+      "proposed_fields": [
+        "operation_id",
+        "object_id",
+        "revision",
+        "acknowledgment_scope",
+        "consistency_scope",
+        "failure_model",
+        "recovery_evidence"
+      ],
+      "dependencies": [
+        "candidate.core"
+      ],
+      "verification_plan": [
+        {
+          "id": "OAIF-VP-C039-1",
+          "scenario": "acceptance without durability",
+          "expected": "accepted only",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C039-2",
+          "scenario": "simulated interruption before commit",
+          "expected": "recovery outcome explicit",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C039-3",
+          "scenario": "recovery of declared durable fixture",
+          "expected": "durable claim requires evidence",
+          "state": "PLANNED_NOT_EXECUTED"
+        }
+      ],
+      "remaining": "Crash/restart and storage-provider tests; do not infer durability from in-memory acknowledgment."
+    },
+    {
+      "requirement": "OAIF-REQ-C040",
+      "profile": "candidate.configuration",
+      "title": "Typed parameter descriptor",
+      "status": "PROPOSED_DESIGN_NOT_IMPLEMENTED",
+      "target": "future",
+      "scope": "Exact revision, quantity/unit, range and update-policy metadata; no live calibration writes.",
+      "excluded": "Calibration authority, activation and safety ranges remain product-owned.",
+      "proposed_fields": [
+        "parameter_id",
+        "revision",
+        "type",
+        "quantity",
+        "unit",
+        "minimum",
+        "maximum",
+        "update_scope"
+      ],
+      "dependencies": [
+        "candidate.core"
+      ],
+      "verification_plan": [
+        {
+          "id": "OAIF-VP-C040-1",
+          "scenario": "valid synthetic parameter",
+          "expected": "candidate value valid",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C040-2",
+          "scenario": "wrong revision or unit",
+          "expected": "refused",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C040-3",
+          "scenario": "value outside declared range",
+          "expected": "refused",
+          "state": "PLANNED_NOT_EXECUTED"
+        }
+      ],
+      "remaining": "Actual parameter schema and safe operating constraints require domain-owner review."
+    },
+    {
+      "requirement": "OAIF-REQ-C041",
+      "profile": "candidate.deployment",
+      "title": "Artifact lifecycle evidence record",
+      "status": "PROPOSED_DESIGN_NOT_IMPLEMENTED",
+      "target": "future",
+      "scope": "Separate identity, verification, activation and recovery dispositions; no update execution.",
+      "excluded": "Signing trust, installation, rollback, safety/security qualification and fleet rollout remain product responsibilities.",
+      "proposed_fields": [
+        "artifact_id",
+        "revision",
+        "digest",
+        "verification_state",
+        "activation_state",
+        "recovery_state",
+        "evidence_reference"
+      ],
+      "dependencies": [
+        "candidate.core"
+      ],
+      "verification_plan": [
+        {
+          "id": "OAIF-VP-C041-1",
+          "scenario": "matching digest without independent verification",
+          "expected": "identity only",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C041-2",
+          "scenario": "verified artifact not activated",
+          "expected": "not activated",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C041-3",
+          "scenario": "failed activation with recovery pending",
+          "expected": "recovery unresolved",
+          "state": "PLANNED_NOT_EXECUTED"
+        }
+      ],
+      "remaining": "Independent artifact authenticity, lifecycle and recovery evidence; no live device update."
+    },
+    {
+      "requirement": "OAIF-REQ-C042",
+      "profile": "candidate.execution",
+      "title": "Execution guarantee declaration",
+      "status": "PROPOSED_DESIGN_NOT_IMPLEMENTED",
+      "target": "future",
+      "scope": "Describe ordering scope, completion semantics, concurrency and resource/timing limits without choosing scheduler.",
+      "excluded": "Threads, interrupts, scheduling and OS/runtime internals remain implementation-owned.",
+      "proposed_fields": [
+        "provider_id",
+        "revision",
+        "ordering_scope",
+        "concurrency_scope",
+        "completion_semantics",
+        "resource_bound",
+        "timing_bound"
+      ],
+      "dependencies": [
+        "candidate.core"
+      ],
+      "verification_plan": [
+        {
+          "id": "OAIF-VP-C042-1",
+          "scenario": "declared ordered local fixture",
+          "expected": "compare observed order",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C042-2",
+          "scenario": "unordered provider claims order",
+          "expected": "claim unsupported",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C042-3",
+          "scenario": "missing timing evidence",
+          "expected": "timing unqualified",
+          "state": "PLANNED_NOT_EXECUTED"
+        }
+      ],
+      "remaining": "Representative scheduling/toolchain evidence and concurrency tests; synthetic order does not prove real-time bounds."
+    },
+    {
+      "requirement": "OAIF-REQ-C043",
+      "profile": "candidate.simulation",
+      "title": "Virtual time contract descriptor",
+      "status": "PROPOSED_DESIGN_NOT_IMPLEMENTED",
+      "target": "future",
+      "scope": "Explicit simulation clock, epoch and progression policy, with pause/reset rules distinct from wall clock.",
+      "excluded": "Simulation engine, numerical solver and digital twin validity remain provider-owned.",
+      "proposed_fields": [
+        "clock_domain",
+        "epoch",
+        "time_unit",
+        "progression_policy",
+        "pause_policy",
+        "reset_policy",
+        "observation_time_reference"
+      ],
+      "dependencies": [
+        "candidate.core",
+        "candidate.time"
+      ],
+      "verification_plan": [
+        {
+          "id": "OAIF-VP-C043-1",
+          "scenario": "pause preserves simulated time",
+          "expected": "no progression",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C043-2",
+          "scenario": "advance within epoch",
+          "expected": "declared progression",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C043-3",
+          "scenario": "reset",
+          "expected": "new epoch required",
+          "state": "PLANNED_NOT_EXECUTED"
+        }
+      ],
+      "remaining": "Virtual provider comparison and solver/tool interoperability; no real-world timing equivalence."
+    },
+    {
+      "requirement": "OAIF-REQ-C045",
+      "profile": "candidate.accelerator",
+      "title": "Accelerator capability descriptor",
+      "status": "PROPOSED_DESIGN_NOT_IMPLEMENTED",
+      "target": "future",
+      "scope": "Declare supported operation identities, input/output domains and resource constraints without requiring vendor runtime.",
+      "excluded": "Kernel implementation, model behavior, acceleration scheduling and device admission remain provider-owned.",
+      "proposed_fields": [
+        "provider_id",
+        "revision",
+        "operation_ids",
+        "input_type",
+        "output_type",
+        "memory_scope",
+        "resource_constraints"
+      ],
+      "dependencies": [
+        "candidate.core"
+      ],
+      "verification_plan": [
+        {
+          "id": "OAIF-VP-C045-1",
+          "scenario": "declared operation",
+          "expected": "supported declaration",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C045-2",
+          "scenario": "unlisted operation",
+          "expected": "unsupported",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C045-3",
+          "scenario": "incompatible input type",
+          "expected": "refused",
+          "state": "PLANNED_NOT_EXECUTED"
+        }
+      ],
+      "remaining": "Independent device/provider tests and resource measurements; no accelerator performance or AI quality claim."
+    },
+    {
+      "requirement": "OAIF-REQ-C046",
+      "profile": "candidate.offboard",
+      "title": "Disconnected operation policy descriptor",
+      "status": "PROPOSED_DESIGN_NOT_IMPLEMENTED",
+      "target": "future",
+      "scope": "Distinguish connectivity from data freshness and operation completion; declare unavailable behavior.",
+      "excluded": "Network recovery, remote control authority and cloud service delivery remain deployment-owned.",
+      "proposed_fields": [
+        "service_id",
+        "revision",
+        "connectivity_state",
+        "offline_behavior",
+        "data_freshness_policy",
+        "reconnection_policy",
+        "completion_scope"
+      ],
+      "dependencies": [
+        "candidate.core"
+      ],
+      "verification_plan": [
+        {
+          "id": "OAIF-VP-C046-1",
+          "scenario": "disconnect before remote acknowledgment",
+          "expected": "completion unknown",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C046-2",
+          "scenario": "offline data age exceeded",
+          "expected": "stale or unavailable",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C046-3",
+          "scenario": "reconnect without confirmation of previous operation",
+          "expected": "no inferred completion",
+          "state": "PLANNED_NOT_EXECUTED"
+        }
+      ],
+      "remaining": "Provider-specific reconnection, offline behavior and data retention evidence; no automatic replay."
+    },
+    {
+      "requirement": "OAIF-REQ-C047",
+      "profile": "candidate.engineering",
+      "title": "Engineering artifact provenance descriptor",
+      "status": "PROPOSED_DESIGN_NOT_IMPLEMENTED",
+      "target": "future",
+      "scope": "Preserve artifact ID, revision, digest, source and transformation provenance through supported exchanges.",
+      "excluded": "Tool-internal format, signature trust, rights and product acceptance remain external.",
+      "proposed_fields": [
+        "artifact_id",
+        "revision",
+        "digest",
+        "source_identity",
+        "transformation_identity",
+        "rights_disposition",
+        "evidence_reference"
+      ],
+      "dependencies": [
+        "candidate.core"
+      ],
+      "verification_plan": [
+        {
+          "id": "OAIF-VP-C047-1",
+          "scenario": "unchanged fixture round trip",
+          "expected": "identity preserved",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C047-2",
+          "scenario": "modified artifact with new identity",
+          "expected": "record transformation",
+          "state": "PLANNED_NOT_EXECUTED"
+        },
+        {
+          "id": "OAIF-VP-C047-3",
+          "scenario": "missing provenance",
+          "expected": "refused or unsupported",
+          "state": "PLANNED_NOT_EXECUTED"
+        }
+      ],
+      "remaining": "Actual exchange mapping and immutable artifact-byte verification across independent tools; digest does not establish authenticity."
+    }
+  ]
+}
