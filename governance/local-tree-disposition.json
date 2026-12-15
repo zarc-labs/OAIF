@@ -1028,6 +1028,38 @@
       "consumers": "OAIF domain profile reviewers and tests",
       "relevance": "measurement and diagnostic semantics",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/consumer-adoption-review.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only consumer adoption and exact-revision handoff",
+      "consumers": "OAIF, ZARC and Studio integration reviewers",
+      "relevance": "cross-repository review preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/build_consumer_handoff.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only consumer adoption and exact-revision handoff",
+      "consumers": "OAIF, ZARC and Studio integration reviewers",
+      "relevance": "cross-repository review preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_consumer_handoff.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only consumer adoption and exact-revision handoff",
+      "consumers": "OAIF, ZARC and Studio integration reviewers",
+      "relevance": "cross-repository review preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/draft-consumer-adoption.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only consumer adoption and exact-revision handoff",
+      "consumers": "OAIF, ZARC and Studio integration reviewers",
+      "relevance": "cross-repository review preparation",
+      "steward": "OAIF maintainers"
     }
   ]
 }
