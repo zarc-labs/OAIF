@@ -1868,6 +1868,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate semantic and caller audit",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-021.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Revision-pinned communication execution resource and engineering exchange audit",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/source-audit-021.md",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned communication execution resource and engineering exchange audit",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_source_audit_021.py",
+      "disposition": "RETAIN",
+      "purpose": "Revision-pinned communication execution resource and engineering exchange audit",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate semantic and caller audit",
+      "steward": "OAIF maintainers"
     }
   ]
 }
