@@ -24,6 +24,8 @@ The [synthetic exchange review candidate 0.1.0-candidate.1](candidates/0.1.0-can
 
 The historical [transition inventory](governance/interface-inventory.json) is preserved at its original source revisions. The [current source census](governance/current-source-census.json) records exact Git blob identity changes for those same paths at the reviewed current `main` commits. It is a non-normative review input: changed paths still require semantic and caller review, and all rights-clearance and normative-admission decisions remain open.
 
+The [15 December discovery increment](governance/interface-discovery-2026-12-15.json) compares later pinned complete trees against the previous census and records additional path-based review candidates. It does not classify callers or rights. Reproduce the increment with local clones: `python -m governance.discover_interfaces --zarc ../ZARC --studio ../ZARC-Studio`.
+
 ## Standalone verification
 
 Use CPython 3.12 on a platform for which the lock includes compatible wheels. The standalone workflow runs on Ubuntu 24.04.
