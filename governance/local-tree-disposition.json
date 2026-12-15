@@ -1476,6 +1476,54 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate capability and compatibility review",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/communication-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Synthetic communication behavior and public source screening",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate communication semantics review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/communication-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Local communication review fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate communication semantics review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/communication-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review findings and limitations",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate communication semantics review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/communication_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Synthetic local review model",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate communication semantics review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_communication_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review fixture runner",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate communication semantics review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_communication_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review fixture and trace tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate communication semantics review",
+      "steward": "OAIF maintainers"
     }
   ]
 }
