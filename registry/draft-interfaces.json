@@ -79,6 +79,24 @@
       "specification": "specifications/draft-observation-envelope-profile.md",
       "vectors": "test-vectors/draft-observation-envelope-v1.json",
       "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "id": "draft.oaif.governed-service/1",
+      "revision": "1.0.0",
+      "kind": "stateful-service",
+      "status": "DRAFT",
+      "specification": "specifications/draft-governed-service-profile.md",
+      "vectors": "test-vectors/draft-governed-service-v1.json",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "id": "draft.oaif.negotiated-admission/1",
+      "revision": "1.0.0",
+      "kind": "negotiation",
+      "status": "DRAFT",
+      "specification": "specifications/draft-negotiated-admission-profile.md",
+      "vectors": "test-vectors/draft-negotiated-admission-v1.json",
+      "rights_clearance": "NOT_RECORDED"
     }
   ]
 }

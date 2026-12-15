@@ -652,6 +652,70 @@
       "consumers": "OAIF semantic reviewers and conformance tests",
       "relevance": "clock, identity and sequencing semantics",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-governed-service-profile.md",
+      "disposition": "RETAIN",
+      "purpose": "Governed service or negotiated admission review",
+      "consumers": "OAIF specification reviewers and conformance tests",
+      "relevance": "state and compatibility semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/governed_service.py",
+      "disposition": "RETAIN",
+      "purpose": "Governed service or negotiated admission review",
+      "consumers": "OAIF specification reviewers and conformance tests",
+      "relevance": "state and compatibility semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-negotiated-admission-profile.md",
+      "disposition": "RETAIN",
+      "purpose": "Governed service or negotiated admission review",
+      "consumers": "OAIF specification reviewers and conformance tests",
+      "relevance": "state and compatibility semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/negotiated.py",
+      "disposition": "RETAIN",
+      "purpose": "Governed service or negotiated admission review",
+      "consumers": "OAIF specification reviewers and conformance tests",
+      "relevance": "state and compatibility semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_governed_service_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Governed service or negotiated admission review",
+      "consumers": "OAIF specification reviewers and conformance tests",
+      "relevance": "state and compatibility semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_negotiated_admission_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Governed service or negotiated admission review",
+      "consumers": "OAIF specification reviewers and conformance tests",
+      "relevance": "state and compatibility semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-governed-service-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Governed service or negotiated admission review",
+      "consumers": "OAIF specification reviewers and conformance tests",
+      "relevance": "state and compatibility semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-negotiated-admission-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Governed service or negotiated admission review",
+      "consumers": "OAIF specification reviewers and conformance tests",
+      "relevance": "state and compatibility semantics",
+      "steward": "OAIF maintainers"
     }
   ]
 }
