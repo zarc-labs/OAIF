@@ -2924,6 +2924,14 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "Partial compatibility evidence; no normative admission",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/registered-review-execution-successor.md",
+      "disposition": "RETAIN",
+      "purpose": "Document exact review runner evidence successor",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "Preserve historical evidence and distinguish execution consistency from qualification",
+      "steward": "OAIF maintainers"
     }
   ]
 }

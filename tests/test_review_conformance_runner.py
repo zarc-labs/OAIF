@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from conformance.run_review import ROOT, inventory, read_file, run_command
+from conformance.run_review import ROOT, inventory, read_file, run_command, verify_execution
 
 
 class ReviewConformanceRunnerTests(unittest.TestCase):
@@ -21,3 +21,18 @@ class ReviewConformanceRunnerTests(unittest.TestCase):
     def test_missing_tool_is_not_pass(self):
         result = run_command("missing", ["oaif-review-no-such-tool-1763"])
         self.assertEqual(result["status"], "NOT_COMPLETED")
+
+    def test_registered_runner_requires_complete_success_summary(self):
+        base = {"name": "py-observation", "status": "PASS", "exit_code": 0, "stdout": "", "stderr": "Ran 1 test in 0.1s\n\nOK\n"}
+        self.assertEqual(verify_execution(dict(base), {})["status"], "PASS")
+        for output in ("Ran 1 test in 0.1s", "Ran 0 tests in 0.1s\nOK\n",
+                       "Ran 1 test in 0.1s\nFAILED (failures=1)\n",
+                       "Ran 1 test in 0.1s\nOK (skipped=1)\n",
+                       "Ran 1 test in 0.1s\nRan 1 test in 0.1s\nOK\n",
+                       "prefix Ran 1 test in 0.1s\nOK\n",
+                       "Ran 1 test in 0.1s\nFAILED (failures=1)\nOK\n"):
+            with self.subTest(output=output):
+                self.assertEqual(verify_execution({**base, "stderr": output}, {})["status"], "FAIL")
+        for code in (False, 1, None):
+            with self.subTest(code=code):
+                self.assertEqual(verify_execution({**base, "exit_code": code}, {})["status"], "FAIL")
