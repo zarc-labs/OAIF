@@ -540,6 +540,46 @@
       "consumers": "OAIF maintainers and independent implementers",
       "relevance": "review evidence and documentation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/exchange_observations.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only profile packaging or interchange demonstration",
+      "consumers": "OAIF review consumers and CI",
+      "relevance": "standalone review evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/exchange_observations.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only profile packaging or interchange demonstration",
+      "consumers": "OAIF review consumers and CI",
+      "relevance": "standalone review evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/build_draft_profile_bundle.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only profile packaging or interchange demonstration",
+      "consumers": "OAIF review consumers and CI",
+      "relevance": "standalone review evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/verify_draft_profile_bundle.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only profile packaging or interchange demonstration",
+      "consumers": "OAIF review consumers and CI",
+      "relevance": "standalone review evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_draft_profile_bundle.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only profile packaging or interchange demonstration",
+      "consumers": "OAIF review consumers and CI",
+      "relevance": "standalone review evidence",
+      "steward": "OAIF maintainers"
     }
   ]
 }
