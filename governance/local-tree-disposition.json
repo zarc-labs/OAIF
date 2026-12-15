@@ -1140,6 +1140,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "requirements derivation and partial research evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-03/sources.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Additional screened public sources",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements research and partial dependency review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-03/findings.md",
+      "disposition": "RETAIN",
+      "purpose": "Candidate derivation and limitations report",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements research and partial dependency review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_candidate_dependency_increment.py",
+      "disposition": "RETAIN",
+      "purpose": "Provisional dependency and source link validation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements research and partial dependency review",
+      "steward": "OAIF maintainers"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schema": "oaif.candidate-requirements/1",
   "status": "DRAFT_NOT_APPROVED",
   "decision_revision": "59d15f4373ecf267bfdf005928661fdbafab8c55",
-  "scope": "First decision-derived candidate increment; not complete SRS, exact release allocation or proof of coverage. Links identify partial relevance, not fulfillment. Dependency analysis, needs/source mappings, individual requirement atomicity review and priority refinement pending.",
+  "scope": "Decision-derived candidate increments 01–02. Not a complete or frozen SRS, exact release allocation, independently verified requirement set, or proof of coverage. Links indicate partial relevance only. New prerequisite and source links are provisional; first-increment dependency and full needs mappings remain open.",
   "records": [
     {
       "id": "OAIF-REQ-C001",
@@ -978,6 +978,597 @@
       "evidence": "NOT_VERIFIED",
       "priority": "PROVISIONAL",
       "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C051",
+      "domain": "network",
+      "applicability": "vehicle network mapping",
+      "target": "future",
+      "decisions": [
+        "OAIF-031",
+        "OAIF-020",
+        "OAIF-063"
+      ],
+      "title": "Vehicle network mappings",
+      "statement": "Each proposed vehicle-network mapping shall declare which semantic operations and guarantees are preserved, restricted or unsupported.",
+      "acceptance": "For each declared mapping, inspect the capability table and execute fixtures for supported and unsupported behavior.",
+      "method": "test+inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C025"
+      ],
+      "research_sources": [
+        "R03-S05"
+      ]
+    },
+    {
+      "id": "OAIF-REQ-C052",
+      "domain": "research",
+      "applicability": "requirements process",
+      "target": "pre-freeze",
+      "decisions": [
+        "OAIF-059",
+        "OAIF-124",
+        "OAIF-129"
+      ],
+      "title": "Geographic research coverage",
+      "statement": "The research register shall record sampled and unsampled stakeholder categories by geographical region.",
+      "acceptance": "Inspect coverage against the approved geographic scope; every unsampled region or category has an explicit limitation.",
+      "method": "inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C049"
+      ],
+      "research_sources": [
+        "R03-S01"
+      ]
+    },
+    {
+      "id": "OAIF-REQ-C053",
+      "domain": "mapping",
+      "applicability": "AUTOSAR mapping",
+      "target": "future",
+      "decisions": [
+        "OAIF-060",
+        "OAIF-007"
+      ],
+      "title": "AUTOSAR mapping boundary",
+      "statement": "Each proposed AUTOSAR Classic or Adaptive mapping shall declare the exact external version, mapped OAIF revision and semantic limitations.",
+      "acceptance": "Inspect mapping identity, rights disposition and evidence of preserved semantics before admission.",
+      "method": "inspection+test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C025"
+      ],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C054",
+      "domain": "mapping",
+      "applicability": "POSIX mapping",
+      "target": "future",
+      "decisions": [
+        "OAIF-061",
+        "OAIF-006"
+      ],
+      "title": "POSIX optionality",
+      "statement": "A POSIX mapping shall not introduce POSIX requirements into the universal semantic foundation.",
+      "acceptance": "Inspect dependency closure of core and non-POSIX profiles; demonstrate no POSIX requirement attributable to the optional mapping.",
+      "method": "inspection+demonstration",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C001",
+        "OAIF-REQ-C010"
+      ],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C055",
+      "domain": "governance",
+      "applicability": "governance process",
+      "target": "pre-freeze",
+      "decisions": [
+        "OAIF-066",
+        "OAIF-073",
+        "OAIF-079"
+      ],
+      "title": "Participation governance",
+      "statement": "The technical governance process shall publish participation and decision rules that do not grant an unreviewable veto to a particular vendor.",
+      "acceptance": "Inspect published decision, review and conflict rules and verify documented resolution authority.",
+      "method": "inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [],
+      "research_sources": [
+        "R03-S08"
+      ]
+    },
+    {
+      "id": "OAIF-REQ-C056",
+      "domain": "governance",
+      "applicability": "release process",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-067",
+        "OAIF-068",
+        "OAIF-069"
+      ],
+      "title": "Implementation access terms",
+      "statement": "The release shall publish artifact-specific terms permitting eligible open-source and proprietary implementations, subject to recorded rights dispositions.",
+      "acceptance": "Inspect approved terms and rights records for each admitted artifact; unresolved implementation restrictions block admission.",
+      "method": "independent review",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C032"
+      ],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C057",
+      "domain": "documentation",
+      "applicability": "documentation process",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-070",
+        "OAIF-102"
+      ],
+      "title": "Authoritative language",
+      "statement": "Every officially published translation shall identify the authoritative English source revision.",
+      "acceptance": "Verify translated views link to the exact source version and cannot silently replace normative authority.",
+      "method": "inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C004"
+      ],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C058",
+      "domain": "adoption",
+      "applicability": "external recognition",
+      "target": "future",
+      "decisions": [
+        "OAIF-071"
+      ],
+      "title": "Recognition claims",
+      "statement": "Any external standards recognition claim shall identify the recognizing organization, exact scope and verifiable decision.",
+      "acceptance": "Inspect each claim against primary evidence; unsupported claims are absent or explicitly labeled aspirational.",
+      "method": "inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C059",
+      "domain": "adoption",
+      "applicability": "demonstrations",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-072",
+        "OAIF-100",
+        "OAIF-111"
+      ],
+      "title": "Runnable demonstrations",
+      "statement": "Each reference interoperability demonstration shall document exact contract revisions, dependencies and reproduction steps independently of product checkout.",
+      "acceptance": "Execute the documented example from a clean environment and compare observable semantic results.",
+      "method": "demonstration",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C030"
+      ],
+      "research_sources": [
+        "R03-S02",
+        "R03-S03"
+      ]
+    },
+    {
+      "id": "OAIF-REQ-C060",
+      "domain": "governance",
+      "applicability": "governance process",
+      "target": "pre-freeze",
+      "decisions": [
+        "OAIF-079",
+        "OAIF-081",
+        "OAIF-132"
+      ],
+      "title": "Material decision records",
+      "statement": "Each material technical conflict or change proposal shall record alternatives, rationale, decision authority and unresolved objections.",
+      "acceptance": "Inspect all material conflict entries for required fields and disposition; unresolved material conflicts block affected approval.",
+      "method": "inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C061",
+      "domain": "governance",
+      "applicability": "maintenance process",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-085"
+      ],
+      "title": "Coordinated issue handling",
+      "statement": "OAIF shall publish a coordinated issue-reporting and maintenance policy identifying supported versions, reporting channels and correction lifecycle.",
+      "acceptance": "Inspect published policy and review a synthetic issue lifecycle record against it.",
+      "method": "inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C022"
+      ],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C062",
+      "domain": "governance",
+      "applicability": "governance process",
+      "target": "pre-freeze",
+      "decisions": [
+        "OAIF-086"
+      ],
+      "title": "Funding independence",
+      "statement": "The governance policy shall declare how funding-related conflicts of interest are disclosed and handled.",
+      "acceptance": "Inspect published funding and conflict rules and the decision procedure for a hypothetical sponsor conflict.",
+      "method": "inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C063",
+      "domain": "repository",
+      "applicability": "development process",
+      "target": "pre-freeze",
+      "decisions": [
+        "OAIF-089",
+        "OAIF-093",
+        "OAIF-094"
+      ],
+      "title": "Repository ownership",
+      "statement": "The repository shall maintain an explicit separation of semantic authority, draft artifacts, generated representations, verification and evidence.",
+      "acceptance": "Inspect repository ownership and maturity index; each controlled artifact has one authority and an explicit lifecycle status.",
+      "method": "inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C006"
+      ],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C064",
+      "domain": "repository",
+      "applicability": "development process",
+      "target": "pre-freeze",
+      "decisions": [
+        "OAIF-096",
+        "OAIF-103"
+      ],
+      "title": "Work package dependencies",
+      "statement": "Each implementation work package shall declare prerequisites, deliverables and evidence-based completion criteria.",
+      "acceptance": "Validate work package dependencies and check each closed package against its declared evidence.",
+      "method": "inspection+test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C048"
+      ],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C065",
+      "domain": "documentation",
+      "applicability": "documentation process",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-102",
+        "OAIF-134"
+      ],
+      "title": "Versioned specification portal",
+      "statement": "The public specification portal shall distinguish admitted, candidate and experimental material and identify exact revision authority.",
+      "acceptance": "Inspect index and sample pages, checking release labels, source links and version selection.",
+      "method": "inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C034"
+      ],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C066",
+      "domain": "roadmap",
+      "applicability": "release process",
+      "target": "future",
+      "decisions": [
+        "OAIF-118",
+        "OAIF-028"
+      ],
+      "title": "Profile evolution",
+      "statement": "Each post-foundation profile proposal shall identify dependencies on existing semantic revisions and the impact on stable core contracts.",
+      "acceptance": "Inspect change proposal and compatibility disposition before admission.",
+      "method": "inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C022"
+      ],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C067",
+      "domain": "requirements",
+      "applicability": "requirements process",
+      "target": "pre-freeze",
+      "decisions": [
+        "OAIF-123",
+        "OAIF-127",
+        "OAIF-128"
+      ],
+      "title": "Problem trace",
+      "statement": "Each candidate requirement shall identify a justified problem or need and an observable outcome relevant to that problem.",
+      "acceptance": "Inspect requirement-to-need trace and acceptance criterion; missing justification remains a gap.",
+      "method": "inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C048"
+      ],
+      "research_sources": [
+        "R03-S01",
+        "R03-S02"
+      ]
+    },
+    {
+      "id": "OAIF-REQ-C068",
+      "domain": "requirements",
+      "applicability": "requirements process",
+      "target": "pre-freeze",
+      "decisions": [
+        "OAIF-122",
+        "OAIF-124",
+        "OAIF-131"
+      ],
+      "title": "Stakeholder evidence classification",
+      "statement": "The needs catalogue shall distinguish direct stakeholder statements, publicly observed facts and inferred needs.",
+      "acceptance": "Inspect source classifications and require explicit validation status for inferred needs.",
+      "method": "inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C049"
+      ],
+      "research_sources": [
+        "R03-S01",
+        "R03-S08"
+      ]
+    },
+    {
+      "id": "OAIF-REQ-C069",
+      "domain": "diagnostics",
+      "applicability": "diagnostic mapping",
+      "target": "future",
+      "decisions": [
+        "OAIF-032",
+        "OAIF-063",
+        "OAIF-064"
+      ],
+      "title": "Diagnostic mapping",
+      "statement": "A proposed diagnostic mapping shall identify which fault and diagnostic metadata semantics are equivalent and which require explicit limitations.",
+      "acceptance": "Compare declared mapping against representative benign diagnostic metadata fixtures; record unmapped semantics.",
+      "method": "inspection+test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C038"
+      ],
+      "research_sources": [
+        "R03-S07"
+      ]
+    },
+    {
+      "id": "OAIF-REQ-C070",
+      "domain": "engineering",
+      "applicability": "requirements exchange mapping",
+      "target": "future",
+      "decisions": [
+        "OAIF-044",
+        "OAIF-064",
+        "OAIF-134"
+      ],
+      "title": "Requirements exchange identity",
+      "statement": "A requirements exchange mapping shall preserve stable requirement identities and applicable trace links or declare explicit mapping loss.",
+      "acceptance": "Round-trip a synthetic requirement set with trace relationships and compare identities and links.",
+      "method": "test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C047",
+        "OAIF-REQ-C048"
+      ],
+      "research_sources": [
+        "R03-S06"
+      ]
+    },
+    {
+      "id": "OAIF-REQ-C071",
+      "domain": "execution",
+      "applicability": "virtual execution mapping",
+      "target": "future",
+      "decisions": [
+        "OAIF-017",
+        "OAIF-026",
+        "OAIF-028",
+        "OAIF-039"
+      ],
+      "title": "Execution provider scope",
+      "statement": "Each proposed virtual execution provider mapping shall declare its supported execution model and excluded guarantees.",
+      "acceptance": "Inspect provider description and test representative lifecycle and time behavior within stated scope.",
+      "method": "inspection+test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C043"
+      ],
+      "research_sources": [
+        "R03-S03",
+        "R03-S04"
+      ]
+    },
+    {
+      "id": "OAIF-REQ-C072",
+      "domain": "representation",
+      "applicability": "representation",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-020",
+        "OAIF-021",
+        "OAIF-136"
+      ],
+      "title": "Structured observation semantics",
+      "statement": "Each supported structured observation type shall declare field identities, presence rules and field value semantics.",
+      "acceptance": "Validate representative records including absent required fields, optional fields and invalid values against the declared type.",
+      "method": "test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C025"
+      ],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C073",
+      "domain": "conformance",
+      "applicability": "release process",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-049",
+        "OAIF-050",
+        "OAIF-054"
+      ],
+      "title": "Negative and boundary coverage",
+      "statement": "Each applicable normative contract verification plan shall identify negative and boundary cases with expected outcomes.",
+      "acceptance": "Inspect verification coverage and run the applicable fixtures; unresolved coverage gaps block admission.",
+      "method": "test+inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C028"
+      ],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C074",
+      "domain": "measurement",
+      "applicability": "resource measurement",
+      "target": "future",
+      "decisions": [
+        "OAIF-041",
+        "OAIF-052",
+        "OAIF-112"
+      ],
+      "title": "Measurement scope",
+      "statement": "Resource evidence shall distinguish target measurements, host measurements and supplied samples.",
+      "acceptance": "Check representative records and reject claims that host or supplied-sample evidence alone qualifies target bounds.",
+      "method": "inspection+test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C044"
+      ],
+      "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C075",
+      "domain": "requirements",
+      "applicability": "requirements process",
+      "target": "pre-freeze",
+      "decisions": [
+        "OAIF-128",
+        "OAIF-130",
+        "OAIF-131",
+        "OAIF-140"
+      ],
+      "title": "Dependency analysis",
+      "statement": "Each requirement proposed for baseline freeze shall declare its prerequisites or an explicit absence of prerequisites.",
+      "acceptance": "Verify references and inspect cycles or unresolved dependencies; no unexplained prerequisite remains in the proposed frozen scope.",
+      "method": "inspection+test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "PROVISIONAL_PARTIAL",
+      "proposed_prerequisites": [
+        "OAIF-REQ-C048"
+      ],
+      "research_sources": []
     }
   ],
   "decision_trace": [
@@ -1020,14 +1611,16 @@
     {
       "decision": "OAIF-006",
       "requirements": [
-        "OAIF-REQ-C001"
+        "OAIF-REQ-C001",
+        "OAIF-REQ-C054"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-007",
       "requirements": [
-        "OAIF-REQ-C032"
+        "OAIF-REQ-C032",
+        "OAIF-REQ-C053"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1107,7 +1700,8 @@
     {
       "decision": "OAIF-017",
       "requirements": [
-        "OAIF-REQ-C036"
+        "OAIF-REQ-C036",
+        "OAIF-REQ-C071"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1132,7 +1726,9 @@
         "OAIF-REQ-C016",
         "OAIF-REQ-C021",
         "OAIF-REQ-C023",
-        "OAIF-REQ-C025"
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C051",
+        "OAIF-REQ-C072"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1142,7 +1738,8 @@
         "OAIF-REQ-C003",
         "OAIF-REQ-C012",
         "OAIF-REQ-C013",
-        "OAIF-REQ-C017"
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C072"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1186,7 +1783,8 @@
       "decision": "OAIF-026",
       "requirements": [
         "OAIF-REQ-C024",
-        "OAIF-REQ-C042"
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C071"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1200,7 +1798,9 @@
     {
       "decision": "OAIF-028",
       "requirements": [
-        "OAIF-REQ-C008"
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C066",
+        "OAIF-REQ-C071"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1220,13 +1820,16 @@
     },
     {
       "decision": "OAIF-031",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C051"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-032",
       "requirements": [
-        "OAIF-REQ-C038"
+        "OAIF-REQ-C038",
+        "OAIF-REQ-C069"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1277,7 +1880,8 @@
     {
       "decision": "OAIF-039",
       "requirements": [
-        "OAIF-REQ-C043"
+        "OAIF-REQ-C043",
+        "OAIF-REQ-C071"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1292,7 +1896,8 @@
       "decision": "OAIF-041",
       "requirements": [
         "OAIF-REQ-C038",
-        "OAIF-REQ-C044"
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C074"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1313,7 +1918,8 @@
     {
       "decision": "OAIF-044",
       "requirements": [
-        "OAIF-REQ-C047"
+        "OAIF-REQ-C047",
+        "OAIF-REQ-C070"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1348,7 +1954,8 @@
     {
       "decision": "OAIF-049",
       "requirements": [
-        "OAIF-REQ-C028"
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C073"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1357,7 +1964,8 @@
       "requirements": [
         "OAIF-REQ-C009",
         "OAIF-REQ-C015",
-        "OAIF-REQ-C028"
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C073"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1372,7 +1980,8 @@
       "decision": "OAIF-052",
       "requirements": [
         "OAIF-REQ-C026",
-        "OAIF-REQ-C031"
+        "OAIF-REQ-C031",
+        "OAIF-REQ-C074"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1386,7 +1995,8 @@
     {
       "decision": "OAIF-054",
       "requirements": [
-        "OAIF-REQ-C028"
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C073"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1422,18 +2032,24 @@
     },
     {
       "decision": "OAIF-059",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C052"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-060",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C053"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-061",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C054"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-062",
@@ -1445,7 +2061,9 @@
     {
       "decision": "OAIF-063",
       "requirements": [
-        "OAIF-REQ-C023"
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C051",
+        "OAIF-REQ-C069"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1454,7 +2072,9 @@
       "requirements": [
         "OAIF-REQ-C043",
         "OAIF-REQ-C044",
-        "OAIF-REQ-C047"
+        "OAIF-REQ-C047",
+        "OAIF-REQ-C069",
+        "OAIF-REQ-C070"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1467,47 +2087,61 @@
     },
     {
       "decision": "OAIF-066",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C055"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-067",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C056"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-068",
       "requirements": [
-        "OAIF-REQ-C030"
+        "OAIF-REQ-C030",
+        "OAIF-REQ-C056"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-069",
       "requirements": [
-        "OAIF-REQ-C032"
+        "OAIF-REQ-C032",
+        "OAIF-REQ-C056"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-070",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C057"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-071",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C058"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-072",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C059"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-073",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C055"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-074",
@@ -1546,8 +2180,11 @@
     },
     {
       "decision": "OAIF-079",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C055",
+        "OAIF-REQ-C060"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-080",
@@ -1559,7 +2196,8 @@
     {
       "decision": "OAIF-081",
       "requirements": [
-        "OAIF-REQ-C022"
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C060"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1586,13 +2224,17 @@
     },
     {
       "decision": "OAIF-085",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C061"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-086",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C062"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-087",
@@ -1611,8 +2253,10 @@
     },
     {
       "decision": "OAIF-089",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C063"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-090",
@@ -1637,13 +2281,16 @@
     },
     {
       "decision": "OAIF-093",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C063"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-094",
       "requirements": [
-        "OAIF-REQ-C034"
+        "OAIF-REQ-C034",
+        "OAIF-REQ-C063"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1657,8 +2304,10 @@
     },
     {
       "decision": "OAIF-096",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C064"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-097",
@@ -1684,8 +2333,10 @@
     },
     {
       "decision": "OAIF-100",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C059"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-101",
@@ -1696,13 +2347,17 @@
     },
     {
       "decision": "OAIF-102",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C057",
+        "OAIF-REQ-C065"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-103",
       "requirements": [
-        "OAIF-REQ-C033"
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C064"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1764,14 +2419,16 @@
     {
       "decision": "OAIF-111",
       "requirements": [
-        "OAIF-REQ-C029"
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C059"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-112",
       "requirements": [
-        "OAIF-REQ-C026"
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C074"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1812,8 +2469,10 @@
     },
     {
       "decision": "OAIF-118",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C066"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-119",
@@ -1839,19 +2498,24 @@
     {
       "decision": "OAIF-122",
       "requirements": [
-        "OAIF-REQ-C049"
+        "OAIF-REQ-C049",
+        "OAIF-REQ-C068"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-123",
-      "requirements": [],
-      "disposition": "DERIVATION_PENDING"
+      "requirements": [
+        "OAIF-REQ-C067"
+      ],
+      "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-124",
       "requirements": [
-        "OAIF-REQ-C049"
+        "OAIF-REQ-C049",
+        "OAIF-REQ-C052",
+        "OAIF-REQ-C068"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1872,42 +2536,50 @@
     {
       "decision": "OAIF-127",
       "requirements": [
-        "OAIF-REQ-C026"
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C067"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-128",
       "requirements": [
-        "OAIF-REQ-C048"
+        "OAIF-REQ-C048",
+        "OAIF-REQ-C067",
+        "OAIF-REQ-C075"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-129",
       "requirements": [
-        "OAIF-REQ-C049"
+        "OAIF-REQ-C049",
+        "OAIF-REQ-C052"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-130",
       "requirements": [
-        "OAIF-REQ-C050"
+        "OAIF-REQ-C050",
+        "OAIF-REQ-C075"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-131",
       "requirements": [
-        "OAIF-REQ-C049"
+        "OAIF-REQ-C049",
+        "OAIF-REQ-C068",
+        "OAIF-REQ-C075"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-132",
       "requirements": [
-        "OAIF-REQ-C050"
+        "OAIF-REQ-C050",
+        "OAIF-REQ-C060"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1921,7 +2593,9 @@
     {
       "decision": "OAIF-134",
       "requirements": [
-        "OAIF-REQ-C048"
+        "OAIF-REQ-C048",
+        "OAIF-REQ-C065",
+        "OAIF-REQ-C070"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1936,7 +2610,8 @@
       "decision": "OAIF-136",
       "requirements": [
         "OAIF-REQ-C005",
-        "OAIF-REQ-C007"
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C072"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1972,7 +2647,8 @@
     {
       "decision": "OAIF-140",
       "requirements": [
-        "OAIF-REQ-C050"
+        "OAIF-REQ-C050",
+        "OAIF-REQ-C075"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     }
