@@ -1060,6 +1060,62 @@
       "consumers": "OAIF, ZARC and Studio integration reviewers",
       "relevance": "cross-repository review preparation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-common-outcomes.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Common outcome semantics — Executable verification",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/common_outcomes.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Common outcome semantics — Review implementation",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/common_outcomes.py",
+      "disposition": "RETAIN",
+      "purpose": "Common outcome semantics — Review implementation",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "idl/draft-common-outcome-model-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Common outcome semantics — Machine-readable review model",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-common-outcome-model.md",
+      "disposition": "RETAIN",
+      "purpose": "Common outcome semantics — Review documentation",
+      "consumers": "OAIF reviewers and maintainers",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-common-outcome-model-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Common outcome semantics — Expected-outcome fixtures",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_common_outcome_model.py",
+      "disposition": "RETAIN",
+      "purpose": "Common outcome semantics — Executable verification",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
     }
   ]
 }
