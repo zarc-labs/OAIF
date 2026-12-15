@@ -86,8 +86,24 @@ class SemanticReleaseScopeTests(unittest.TestCase):
         self.assertTrue(re.fullmatch(r"(registry|governance|idl|schemas|specifications|test-vectors)/[A-Za-z0-9._-]+\.(json|md)", path))
         self.assertRegex(pin, r"^[a-f0-9]{40}$")
         data = git("show", f"{head}:{path}")
-        self.assertEqual(data, git("show", f"{reference}:{path}"))
-        self.assertEqual(hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest(), pin)
+        original = git("show", f"{reference}:{path}")
+        blob = lambda value: hashlib.sha1(b"blob " + str(len(value)).encode() + b"\0" + value).hexdigest()
+        self.assertEqual(blob(original), pin)
+        # Keep the historical release-scope anchor unchanged. Only the exact
+        # owner-approved licensing-policy successor is admitted as current.
+        if (path, pin) == (
+            "governance/project-policy-decision.json",
+            "d45b55dd4ebaacda23e9d80978368f9eef213882",
+        ):
+            self.assertEqual(blob(data), "ef17a66aea4815f6237a904bb613822241308108")
+            policy = load_object(data)
+            self.assertEqual(policy["licensing_amendment"]["prior_decision_blob"], pin)
+            self.assertEqual(policy["policy"]["licensing"]["eligible_new_code"], "Apache-2.0")
+            self.assertEqual(policy["policy"]["licensing"]["eligible_new_specifications"], "Apache-2.0")
+            self.assertFalse(policy["execution"]["normative_admission"])
+            self.assertFalse(policy["execution"]["publication_authorized_for_specific_revision"])
+        else:
+            self.assertEqual(data, original)
         return load_object(data) if path in ANCHORS else None
 
 
