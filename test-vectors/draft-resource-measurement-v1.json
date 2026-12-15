@@ -1,0 +1,328 @@
+{
+  "contract": "draft.oaif.resource-measurement/1",
+  "revision": "1.0.0",
+  "status": "REVIEW_ONLY",
+  "vectors": [
+    {
+      "id": "valid-host",
+      "record": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 0,
+        "interval_end": 10,
+        "status": "available",
+        "value": 100
+      },
+      "expected": true
+    },
+    {
+      "id": "bad-unit",
+      "record": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "ns",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 0,
+        "interval_end": 10,
+        "status": "available",
+        "value": 100
+      },
+      "expected": false
+    },
+    {
+      "id": "inverted-window",
+      "record": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 11,
+        "interval_end": 10,
+        "status": "available",
+        "value": 100
+      },
+      "expected": false
+    },
+    {
+      "id": "unavailable",
+      "record": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 0,
+        "interval_end": 10,
+        "status": "unavailable",
+        "reason": "not-observed"
+      },
+      "expected": true
+    },
+    {
+      "id": "unavailable-with-value",
+      "record": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 0,
+        "interval_end": 10,
+        "status": "unavailable",
+        "reason": "not-observed",
+        "value": 0
+      },
+      "expected": false
+    },
+    {
+      "id": "supplied-scope",
+      "record": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "supplied-samples",
+        "origin": "supplied",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 0,
+        "interval_end": 10,
+        "status": "available",
+        "value": 100
+      },
+      "expected": true
+    },
+    {
+      "id": "supplied-origin-mismatch",
+      "record": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "supplied-samples",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 0,
+        "interval_end": 10,
+        "status": "available",
+        "value": 100
+      },
+      "expected": false
+    }
+  ],
+  "delta": [
+    {
+      "id": "valid",
+      "before": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 0,
+        "interval_end": 10,
+        "status": "available",
+        "value": 100
+      },
+      "after": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 10,
+        "interval_end": 20,
+        "status": "available",
+        "value": 140
+      },
+      "expected": [
+        "OK",
+        40
+      ]
+    },
+    {
+      "id": "regression",
+      "before": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 0,
+        "interval_end": 10,
+        "status": "available",
+        "value": 100
+      },
+      "after": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 10,
+        "interval_end": 20,
+        "status": "available",
+        "value": 90
+      },
+      "expected": [
+        "REGRESSION",
+        null
+      ]
+    },
+    {
+      "id": "epoch",
+      "before": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 0,
+        "interval_end": 10,
+        "status": "available",
+        "value": 100
+      },
+      "after": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.b",
+        "interval_start": 10,
+        "interval_end": 20,
+        "status": "available",
+        "value": 140
+      },
+      "expected": [
+        "INCOMPATIBLE",
+        null
+      ]
+    },
+    {
+      "id": "scope",
+      "before": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 0,
+        "interval_end": 10,
+        "status": "available",
+        "value": 100
+      },
+      "after": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "target",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 10,
+        "interval_end": 20,
+        "status": "available",
+        "value": 140
+      },
+      "expected": [
+        "INCOMPATIBLE",
+        null
+      ]
+    },
+    {
+      "id": "unavailable",
+      "before": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 0,
+        "interval_end": 10,
+        "status": "available",
+        "value": 100
+      },
+      "after": {
+        "contract": "draft.oaif.resource-measurement/1",
+        "revision": "1.0.0",
+        "measurement": "measurement.a",
+        "scope": "host-process",
+        "origin": "observed",
+        "quantity": "storage-read",
+        "unit": "B",
+        "clock_domain": "host.a",
+        "epoch": "epoch.a",
+        "interval_start": 10,
+        "interval_end": 20,
+        "status": "unavailable",
+        "reason": "not-observed"
+      },
+      "expected": [
+        "UNAVAILABLE",
+        null
+      ]
+    }
+  ]
+}

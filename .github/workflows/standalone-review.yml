@@ -73,10 +73,14 @@ jobs:
         run: |
           cc --version
           python -m conformance.check_numeric_native
+      - name: Build and verify local review SDK installation
+        run: python -m conformance.check_sdk_install
       - name: Run consolidated draft conformance and record evidence
         run: '"$RUNNER_TEMP/oaif-verify/bin/python" -m conformance.run_review --output "$RUNNER_TEMP/oaif-review-first/draft-conformance-report.json"'
       - name: Demonstrate cross-language observation exchange
         run: python -m conformance.exchange_observations
+      - name: Run end-to-end review interoperability campaign
+        run: python -m conformance.demo_interop --output "$RUNNER_TEMP/oaif-review-first/review-interop.json"
       - name: Build and verify standalone draft profile archive
         run: |
           set -eu
@@ -87,6 +91,20 @@ jobs:
           cmp "$bundle" "$RUNNER_TEMP/draft-profiles-repeat.zip"
           python -m governance.verify_draft_profile_bundle "$bundle" --expected-sha256 "$digest" --expected-commit "$revision" > "$RUNNER_TEMP/oaif-review-first/draft-profile-inspection.json"
           printf '%s  %s\n' "$digest" "draft-profiles-review.zip" > "$RUNNER_TEMP/oaif-review-first/DRAFT-PROFILE-SHA256SUMS"
+      - name: Record current draft admission matrix and preserve production refusal
+        run: |
+          set -eu
+          revision=$(git rev-parse HEAD)
+          if python -m governance.draft_admission --commit "$revision" --conformance "$RUNNER_TEMP/oaif-review-first/draft-conformance-report.json" --require-production > "$RUNNER_TEMP/oaif-review-first/draft-admission-matrix.json"; then
+            echo "Unexpected draft production authorization"
+            exit 1
+          else
+            test "$?" -eq 2
+          fi
+      - name: Produce proposed consumer review handoff
+        run: |
+          revision=$(git rev-parse HEAD)
+          python -m governance.build_consumer_handoff --commit "$revision" --archive "$RUNNER_TEMP/oaif-review-first/draft-profiles-review.zip" --conformance "$RUNNER_TEMP/oaif-review-first/draft-conformance-report.json" > "$RUNNER_TEMP/oaif-review-first/draft-consumer-handoff.json"
       - name: Record actual isolated verification dependency inventory
         run: |
           "$RUNNER_TEMP/oaif-verify/bin/python" -m governance.verify_environment --lock tests/requirements.txt --wheelhouse "$RUNNER_TEMP/oaif-wheelhouse" > "$RUNNER_TEMP/oaif-review-first/installed-verification-environment.json"

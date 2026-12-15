@@ -1,0 +1,215 @@
+{
+  "contract": "draft.oaif.diagnostic-correlation/1",
+  "revision": "1.0.0",
+  "status": "REVIEW_ONLY",
+  "vectors": [
+    {
+      "id": "complete",
+      "allocation": {
+        "corr.a": [
+          "producer.a",
+          "producer.b"
+        ]
+      },
+      "records": [
+        {
+          "contract": "draft.oaif.diagnostic-correlation/1",
+          "revision": "1.0.0",
+          "correlation": "corr.a",
+          "producer": "producer.a",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.a",
+          "timestamp_ms": 100,
+          "quality": "valid",
+          "build_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "configuration_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "contract": "draft.oaif.diagnostic-correlation/1",
+          "revision": "1.0.0",
+          "correlation": "corr.a",
+          "producer": "producer.b",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.b",
+          "timestamp_ms": 100,
+          "quality": "valid",
+          "build_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "configuration_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "expected": [
+        "OK",
+        [
+          {
+            "correlation": "corr.a",
+            "received": [
+              "producer.a",
+              "producer.b"
+            ],
+            "missing": [],
+            "completeness": "COMPLETE"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "missing",
+      "allocation": {
+        "corr.a": [
+          "producer.a",
+          "producer.b"
+        ]
+      },
+      "records": [
+        {
+          "contract": "draft.oaif.diagnostic-correlation/1",
+          "revision": "1.0.0",
+          "correlation": "corr.a",
+          "producer": "producer.a",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.a",
+          "timestamp_ms": 100,
+          "quality": "valid",
+          "build_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "configuration_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "expected": [
+        "OK",
+        [
+          {
+            "correlation": "corr.a",
+            "received": [
+              "producer.a"
+            ],
+            "missing": [
+              "producer.b"
+            ],
+            "completeness": "INCOMPLETE"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "duplicate",
+      "allocation": {
+        "corr.a": [
+          "producer.a",
+          "producer.b"
+        ]
+      },
+      "records": [
+        {
+          "contract": "draft.oaif.diagnostic-correlation/1",
+          "revision": "1.0.0",
+          "correlation": "corr.a",
+          "producer": "producer.a",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.a",
+          "timestamp_ms": 100,
+          "quality": "valid",
+          "build_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "configuration_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "contract": "draft.oaif.diagnostic-correlation/1",
+          "revision": "1.0.0",
+          "correlation": "corr.a",
+          "producer": "producer.a",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.a",
+          "timestamp_ms": 100,
+          "quality": "valid",
+          "build_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "configuration_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "expected": [
+        "INCOMPATIBLE",
+        null
+      ]
+    },
+    {
+      "id": "unexpected",
+      "allocation": {
+        "corr.a": [
+          "producer.a",
+          "producer.b"
+        ]
+      },
+      "records": [
+        {
+          "contract": "draft.oaif.diagnostic-correlation/1",
+          "revision": "1.0.0",
+          "correlation": "corr.a",
+          "producer": "producer.c",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.a",
+          "timestamp_ms": 100,
+          "quality": "valid",
+          "build_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "configuration_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "expected": [
+        "INCOMPATIBLE",
+        null
+      ]
+    },
+    {
+      "id": "payload-refused",
+      "allocation": {
+        "corr.a": [
+          "producer.a",
+          "producer.b"
+        ]
+      },
+      "records": [
+        {
+          "contract": "draft.oaif.diagnostic-correlation/1",
+          "revision": "1.0.0",
+          "correlation": "corr.a",
+          "producer": "producer.a",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.a",
+          "timestamp_ms": 100,
+          "quality": "valid",
+          "build_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "configuration_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "payload": "not-admitted"
+        }
+      ],
+      "expected": [
+        "INVALID",
+        null
+      ]
+    },
+    {
+      "id": "digest-refused",
+      "allocation": {
+        "corr.a": [
+          "producer.a",
+          "producer.b"
+        ]
+      },
+      "records": [
+        {
+          "contract": "draft.oaif.diagnostic-correlation/1",
+          "revision": "1.0.0",
+          "correlation": "corr.a",
+          "producer": "producer.a",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.a",
+          "timestamp_ms": 100,
+          "quality": "valid",
+          "build_sha256": "wrong",
+          "configuration_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "expected": [
+        "INVALID",
+        null
+      ]
+    }
+  ]
+}

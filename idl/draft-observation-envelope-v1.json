@@ -1,0 +1,68 @@
+{
+  "clock_variants": [
+    {
+      "fields": [
+        "timestamp_ms",
+        "uncertainty_us"
+      ],
+      "quality": "synchronized"
+    },
+    {
+      "fields": [
+        "timestamp_ms",
+        "uncertainty_us"
+      ],
+      "quality": "holdover"
+    },
+    {
+      "fields": [
+        "timestamp_ms"
+      ],
+      "quality": "local"
+    },
+    {
+      "fields": [],
+      "quality": "lost"
+    }
+  ],
+  "contract": "draft.oaif.observation-envelope/1",
+  "format": "oaif.envelope-idl/1",
+  "identifier_pattern": "^[A-Za-z][A-Za-z0-9._-]{0,63}(?![\\s\\S])",
+  "identity_fields": [
+    "producer",
+    "stream",
+    "quantity",
+    "build",
+    "configuration",
+    "epoch",
+    "clock_domain"
+  ],
+  "integer_max": 9007199254740991,
+  "optional_fields": [
+    "correlation",
+    "value_ppm"
+  ],
+  "required_fields": [
+    "contract",
+    "revision",
+    "producer",
+    "stream",
+    "quantity",
+    "build",
+    "configuration",
+    "epoch",
+    "clock_domain",
+    "sequence",
+    "clock",
+    "status",
+    "unit"
+  ],
+  "revision": "1.0.0",
+  "status": "REVIEW_ONLY",
+  "status_values": [
+    "available",
+    "unavailable"
+  ],
+  "unit": "1",
+  "value_max": 1000000
+}
