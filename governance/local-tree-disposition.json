@@ -1060,6 +1060,54 @@
       "consumers": "OAIF, ZARC and Studio integration reviewers",
       "relevance": "cross-repository review preparation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "idl/draft-dependency-model-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Exact dependency negotiation review — idl/draft-dependency-model-v1.json",
+      "consumers": "OAIF reviewers and standalone conformance checks",
+      "relevance": "Non-normative dependency and representation compatibility",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-dependency-model-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Exact dependency negotiation review — test-vectors/draft-dependency-model-v1.json",
+      "consumers": "OAIF reviewers and standalone conformance checks",
+      "relevance": "Non-normative dependency and representation compatibility",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/dependency_negotiation.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Exact dependency negotiation review — conformance/dependency_negotiation.mjs",
+      "consumers": "OAIF reviewers and standalone conformance checks",
+      "relevance": "Non-normative dependency and representation compatibility",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-dependency-negotiation.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Exact dependency negotiation review — conformance/check-dependency-negotiation.mjs",
+      "consumers": "OAIF reviewers and standalone conformance checks",
+      "relevance": "Non-normative dependency and representation compatibility",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_dependency_model.py",
+      "disposition": "RETAIN",
+      "purpose": "Exact dependency negotiation review — tests/test_dependency_model.py",
+      "consumers": "OAIF reviewers and standalone conformance checks",
+      "relevance": "Non-normative dependency and representation compatibility",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-dependency-model.md",
+      "disposition": "RETAIN",
+      "purpose": "Exact dependency negotiation review — specifications/draft-dependency-model.md",
+      "consumers": "OAIF reviewers and standalone conformance checks",
+      "relevance": "Non-normative dependency and representation compatibility",
+      "steward": "OAIF maintainers"
     }
   ]
 }
