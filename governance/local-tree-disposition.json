@@ -1220,6 +1220,54 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate requirements alignment and research",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/review-01/contracts.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only explicit contract attribute examples",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only semantic model preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/review-01/types.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Illustrative exact semantic type and unit metadata",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only semantic model preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/review-01/coverage.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Draft registry mapping disposition index",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only semantic model preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/validate_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Structural review metadata validation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only semantic model preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_review_metamodel.py",
+      "disposition": "RETAIN",
+      "purpose": "Positive and negative metadata validation tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only semantic model preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review design scope, provenance and outstanding work",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "review-only semantic model preparation",
+      "steward": "OAIF maintainers"
     }
   ]
 }

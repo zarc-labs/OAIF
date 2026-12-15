@@ -1,0 +1,141 @@
+{
+  "schema": "oaif.semantic-type-model-review/1",
+  "status": "REVIEW_ONLY",
+  "note": "Illustrative normalized semantic domains derived from two existing drafts. Exact bounds are decimal strings in this metadata only, not a normative wire encoding. No arbitrary type catalog or physical quantity standard is admitted.",
+  "types": [
+    {
+      "id": "example.math.i32",
+      "kind": "integer",
+      "lower": "-2147483648",
+      "upper": "2147483647",
+      "boolean_allowed": false
+    },
+    {
+      "id": "example.math.u53",
+      "kind": "integer",
+      "lower": "0",
+      "upper": "9007199254740991",
+      "boolean_allowed": false
+    },
+    {
+      "id": "example.math.ppm",
+      "kind": "integer",
+      "lower": "0",
+      "upper": "1000000",
+      "boolean_allowed": false
+    },
+    {
+      "id": "example.math.q16_16",
+      "kind": "scaled_integer",
+      "storage_type": "example.math.i32",
+      "scale": {
+        "numerator": "1",
+        "denominator": "65536"
+      }
+    },
+    {
+      "id": "example.availability",
+      "kind": "enumeration",
+      "members": [
+        "available",
+        "unavailable"
+      ]
+    },
+    {
+      "id": "example.clock_quality",
+      "kind": "enumeration",
+      "members": [
+        "synchronized",
+        "holdover",
+        "local",
+        "lost"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "example.unit.dimensionless",
+      "symbol": "1",
+      "dimension": "dimensionless",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "example.unit.ppm",
+      "symbol": "ppm",
+      "dimension": "dimensionless",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000000"
+      }
+    },
+    {
+      "id": "example.unit.ms",
+      "symbol": "ms",
+      "dimension": "time",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000"
+      }
+    },
+    {
+      "id": "example.unit.us",
+      "symbol": "us",
+      "dimension": "time",
+      "scale": {
+        "numerator": "1",
+        "denominator": "1000000"
+      }
+    }
+  ],
+  "quantities": [
+    {
+      "id": "example.quantity.dimensionless_observation",
+      "value_type": "example.math.ppm",
+      "value_unit": "example.unit.ppm",
+      "declared_unit": "example.unit.dimensionless",
+      "conversion": "Exact ratio value_ppm/1000000; no further quantity semantics asserted."
+    }
+  ],
+  "clock_variants": [
+    {
+      "quality": "synchronized",
+      "required": [
+        "timestamp_ms",
+        "uncertainty_us"
+      ]
+    },
+    {
+      "quality": "holdover",
+      "required": [
+        "timestamp_ms",
+        "uncertainty_us"
+      ]
+    },
+    {
+      "quality": "local",
+      "required": [
+        "timestamp_ms"
+      ]
+    },
+    {
+      "quality": "lost",
+      "required": []
+    }
+  ],
+  "outcome_distinctions": [
+    "availability is not operation success",
+    "clock quality is not trust",
+    "provenance is not authentication",
+    "INVALID and OVERFLOW are not global status codes"
+  ],
+  "open": [
+    "General physical dimension system and affine conversions",
+    "Exact floating-point and structured-type model",
+    "Versioned feature constraints",
+    "Cross-domain clock mappings",
+    "Portable outcome mappings and representation fidelity"
+  ]
+}
