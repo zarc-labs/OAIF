@@ -16,3 +16,7 @@ binary ABI is approved. Namespace, rights, license and independent review
 remain unresolved; this is not a production binding or authorization.
 
 The native vector adapter now checks the full scaling and binary32 fixture sets, including invalid numerical bit patterns and destination preservation. The C++ consumer remains a source-linkage smoke test, not a platform ABI qualification.
+
+## Local review SDK installation
+
+With CMake 3.20 or newer and a C11/C++11 toolchain, run `python -m conformance.check_sdk_install`. This builds the numeric static library, installs the C headers and CMake export into a temporary prefix, then builds and runs separate C and C++ consumers using the installed package only. No network package retrieval is performed. This demonstrates source-level consumption on the executed host, not a released SDK, license grant or stable ABI. No platform beyond recorded CI is qualified.

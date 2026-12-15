@@ -892,6 +892,62 @@
       "consumers": "OAIF maintainers and conformance reviewers",
       "relevance": "semantic integration verification",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "disposition": "RETAIN",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "cmake/OAIFReviewConfig.cmake.in",
+      "disposition": "RETAIN",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "examples/native/sdk_consumer/CMakeLists.txt",
+      "disposition": "RETAIN",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "examples/native/sdk_consumer/c_consumer.c",
+      "disposition": "RETAIN",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "examples/native/sdk_consumer/cpp_consumer.cpp",
+      "disposition": "RETAIN",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check_sdk_install.py",
+      "disposition": "RETAIN",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_numeric_properties.py",
+      "disposition": "RETAIN",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
+      "steward": "OAIF maintainers"
     }
   ]
 }
