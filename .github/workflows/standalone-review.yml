@@ -101,6 +101,10 @@ jobs:
           else
             test "$?" -eq 2
           fi
+      - name: Produce proposed consumer review handoff
+        run: |
+          revision=$(git rev-parse HEAD)
+          python -m governance.build_consumer_handoff --commit "$revision" --archive "$RUNNER_TEMP/oaif-review-first/draft-profiles-review.zip" --conformance "$RUNNER_TEMP/oaif-review-first/draft-conformance-report.json" > "$RUNNER_TEMP/oaif-review-first/draft-consumer-handoff.json"
       - name: Record actual isolated verification dependency inventory
         run: |
           "$RUNNER_TEMP/oaif-verify/bin/python" -m governance.verify_environment --lock tests/requirements.txt --wheelhouse "$RUNNER_TEMP/oaif-wheelhouse" > "$RUNNER_TEMP/oaif-review-first/installed-verification-environment.json"
