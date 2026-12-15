@@ -1,6 +1,6 @@
 # Supplemental semantic review campaign
 
-This review-only campaign runs the existing 19 supplemental semantic and metamodel
+This review-only campaign runs the existing 20 supplemental semantic and metamodel
 unittest suites. The registered draft profile runner remains unchanged and is the
 source of registered profile-level review evidence. Supplemental success is not
 normative admission, independent qualification, a product execution result, or

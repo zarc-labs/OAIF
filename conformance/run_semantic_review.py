@@ -18,6 +18,7 @@ SUITES = {
     "counter-sdk": "test_counter_sdk_review.py",
     "dependency": "test_dependency_model.py",
     "floating-point": "test_floating_point_model.py",
+    "observation-projection": "test_observation_projection.py",
     "outcome-model": "test_common_outcome_model.py",
     "outcome-metamodel": "test_outcome_review.py",
     "physical-quantities": "test_physical_quantity_model.py",
