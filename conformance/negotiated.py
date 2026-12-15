@@ -73,3 +73,18 @@ def admit_record(context, record, registry):
             or context.representation != "parsed-json" or context.features):
         return "UNSUPPORTED"
     return "OK" if admit(record) else "INVALID"
+
+
+def admit_encoded(context, raw, registry):
+    """Review canonical representation admission; return no value on refusal."""
+    from conformance.envelope_json import decode
+    if not isinstance(context, Context) or registry.get((context.contract, context.revision)) != context.digest:
+        return "INCOMPATIBLE", None
+    if (context.contract != CONTRACT or context.revision != "1.0.0"
+            or context.representation != "canonical-envelope-json" or context.features):
+        return "UNSUPPORTED", None
+    try:
+        record = decode(raw)
+    except ValueError:
+        return "INVALID", None
+    return "OK", record

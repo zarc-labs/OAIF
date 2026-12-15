@@ -77,6 +77,8 @@ jobs:
         run: '"$RUNNER_TEMP/oaif-verify/bin/python" -m conformance.run_review --output "$RUNNER_TEMP/oaif-review-first/draft-conformance-report.json"'
       - name: Demonstrate cross-language observation exchange
         run: python -m conformance.exchange_observations
+      - name: Run end-to-end review interoperability campaign
+        run: python -m conformance.demo_interop --output "$RUNNER_TEMP/oaif-review-first/review-interop.json"
       - name: Build and verify standalone draft profile archive
         run: |
           set -eu
