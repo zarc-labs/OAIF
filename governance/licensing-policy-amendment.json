@@ -1,0 +1,18 @@
+{
+  "schema": "oaif.licensing-policy-amendment/1",
+  "date": "2026-12-15",
+  "source": "Project direction: Move all three repo to Apache 2.0 and merge to main",
+  "supersedes": {
+    "path": "governance/project-policy-decision.json",
+    "fields": [
+      "policy.licensing.eligible_new_specifications"
+    ]
+  },
+  "licensing": {
+    "eligible_new_code": "Apache-2.0",
+    "eligible_new_specifications": "Apache-2.0",
+    "existing_material": "Preserve original licenses and notices until individual rights clearance and explicit relicensing",
+    "eligibility": "Verify rights and provenance per artifact"
+  },
+  "limitations": "No blanket grant, no normative admission, no change to immutable candidates, no release authorization; all other governance gates remain in force."
+}
