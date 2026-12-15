@@ -24,6 +24,10 @@ jobs:
           "$RUNNER_TEMP/oaif-verify/bin/python" -m pip check
       - name: Run standalone non-normative review checks
         run: '"$RUNNER_TEMP/oaif-verify/bin/python" -m unittest discover -s tests -p "test_*.py" -v'
+      - name: Run cross-language draft observation review vectors
+        run: |
+          node --version
+          node conformance/check-observations.mjs
       - name: Build and compare two independent review bundles
         run: |
           set -eu

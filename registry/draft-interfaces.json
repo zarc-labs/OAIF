@@ -1,0 +1,17 @@
+{
+  "schema": "oaif.draft-interface-registry/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "entries": [
+    {
+      "id": "draft.oaif.observation/1",
+      "revision": "1.0.0",
+      "kind": "read-only-observation",
+      "status": "DRAFT",
+      "specification": "specifications/draft-observation-profile.md",
+      "schema": "schemas/draft-observation-v1.json",
+      "vectors": "test-vectors/draft-observation-v1.json",
+      "rights_clearance": "NOT_RECORDED"
+    }
+  ]
+}

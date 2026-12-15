@@ -300,6 +300,70 @@
       "consumers": "standalone CI",
       "relevance": "verification tests",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-observation-profile.md",
+      "disposition": "RETAIN",
+      "purpose": "Draft observation profile review: specifications/draft-observation-profile.md",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "registry/draft-interfaces.json",
+      "disposition": "RETAIN",
+      "purpose": "Draft observation profile review: registry/draft-interfaces.json",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "schemas/draft-observation-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Draft observation profile review: schemas/draft-observation-v1.json",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-observation-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Draft observation profile review: test-vectors/draft-observation-v1.json",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/observation.py",
+      "disposition": "RETAIN",
+      "purpose": "Draft observation profile review: conformance/observation.py",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/observation.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Draft observation profile review: conformance/observation.mjs",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-observations.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Draft observation profile review: conformance/check-observations.mjs",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_observation_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Draft observation profile review: tests/test_observation_profile.py",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
+      "steward": "OAIF maintainers"
     }
   ]
 }
