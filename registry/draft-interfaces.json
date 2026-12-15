@@ -11,7 +11,11 @@
       "specification": "specifications/draft-observation-profile.md",
       "schema": "schemas/draft-observation-v1.json",
       "vectors": "test-vectors/draft-observation-v1.json",
-      "rights_clearance": "NOT_RECORDED"
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-observation",
+        "js-observation"
+      ]
     },
     {
       "id": "draft.oaif.numeric-scaling/1",
@@ -20,7 +24,11 @@
       "status": "DRAFT",
       "specification": "specifications/draft-numeric-profile.md",
       "vectors": "test-vectors/draft-numeric-v1.json",
-      "rights_clearance": "NOT_RECORDED"
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-numeric",
+        "native-numeric"
+      ]
     },
     {
       "id": "draft.oaif.binary32-conversion/1",
@@ -29,7 +37,12 @@
       "status": "DRAFT",
       "specification": "specifications/draft-binary32-profile.md",
       "vectors": "test-vectors/draft-binary32-v1.json",
-      "rights_clearance": "NOT_RECORDED"
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-binary32",
+        "js-binary32",
+        "native-numeric"
+      ]
     },
     {
       "id": "draft.oaif.clock-quality/1",
@@ -39,7 +52,10 @@
       "specification": "specifications/draft-stateful-profile.md",
       "vectors": "test-vectors/draft-stateful-v1.json",
       "vector_section": "clock",
-      "rights_clearance": "NOT_RECORDED"
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-stateful"
+      ]
     },
     {
       "id": "draft.oaif.record-sequence/1",
@@ -49,7 +65,10 @@
       "specification": "specifications/draft-stateful-profile.md",
       "vectors": "test-vectors/draft-stateful-v1.json",
       "vector_section": "sequence",
-      "rights_clearance": "NOT_RECORDED"
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-stateful"
+      ]
     },
     {
       "id": "draft.oaif.service-lifecycle/1",
@@ -59,7 +78,10 @@
       "specification": "specifications/draft-stateful-profile.md",
       "vectors": "test-vectors/draft-stateful-v1.json",
       "vector_section": "service",
-      "rights_clearance": "NOT_RECORDED"
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-stateful"
+      ]
     },
     {
       "id": "draft.oaif.compatibility/1",
@@ -69,7 +91,10 @@
       "specification": "specifications/draft-stateful-profile.md",
       "vectors": "test-vectors/draft-stateful-v1.json",
       "vector_section": "compatibility",
-      "rights_clearance": "NOT_RECORDED"
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-stateful"
+      ]
     },
     {
       "id": "draft.oaif.observation-envelope/1",
@@ -78,7 +103,11 @@
       "status": "DRAFT",
       "specification": "specifications/draft-observation-envelope-profile.md",
       "vectors": "test-vectors/draft-observation-envelope-v1.json",
-      "rights_clearance": "NOT_RECORDED"
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-envelope",
+        "js-envelope"
+      ]
     },
     {
       "id": "draft.oaif.governed-service/1",
@@ -87,7 +116,10 @@
       "status": "DRAFT",
       "specification": "specifications/draft-governed-service-profile.md",
       "vectors": "test-vectors/draft-governed-service-v1.json",
-      "rights_clearance": "NOT_RECORDED"
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-governed-service"
+      ]
     },
     {
       "id": "draft.oaif.negotiated-admission/1",
@@ -96,7 +128,10 @@
       "status": "DRAFT",
       "specification": "specifications/draft-negotiated-admission-profile.md",
       "vectors": "test-vectors/draft-negotiated-admission-v1.json",
-      "rights_clearance": "NOT_RECORDED"
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-negotiated-admission"
+      ]
     },
     {
       "id": "draft.oaif.envelope-json/1",
@@ -105,7 +140,11 @@
       "status": "DRAFT",
       "specification": "specifications/draft-envelope-json-profile.md",
       "vectors": "test-vectors/draft-envelope-json-v1.json",
-      "rights_clearance": "NOT_RECORDED"
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-envelope-json",
+        "js-envelope"
+      ]
     }
   ]
 }

@@ -668,5 +668,23 @@
         null
       ]
     }
-  ]
+  ],
+  "section_identities": {
+    "clock": {
+      "contract": "draft.oaif.clock-quality/1",
+      "revision": "1.0.0"
+    },
+    "sequence": {
+      "contract": "draft.oaif.record-sequence/1",
+      "revision": "1.0.0"
+    },
+    "service": {
+      "contract": "draft.oaif.service-lifecycle/1",
+      "revision": "1.0.0"
+    },
+    "compatibility": {
+      "contract": "draft.oaif.compatibility/1",
+      "revision": "1.0.0"
+    }
+  }
 }

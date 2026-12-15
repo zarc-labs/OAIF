@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import zipfile
+from governance.draft_registry import inventory as registry_inventory
 
 INDEX = "draft-profile-index.json"
 MAX_BYTES = 2 * 1024 * 1024
@@ -41,19 +42,9 @@ def verify(raw, expected_sha256, expected_commit):
             data = archive.read(name)
             require(pin == {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()},
                     "member digest mismatch")
-        registry = json.loads(archive.read("registry/draft-interfaces.json"))
-        require(registry["status"] == "REVIEW_ONLY" and registry["normative_admission"] is False,
-                "invalid registry status")
-        ids = [entry["id"] for entry in registry["entries"]]
-        require(sorted(set(ids)) == sorted(ids) == index["contracts"], "contract inventory mismatch")
-        required = {"registry/draft-interfaces.json"}
-        for entry in registry["entries"]:
-            require(entry["status"] == "DRAFT" and entry["rights_clearance"] == "NOT_RECORDED",
-                    "unexpected admission")
-            for field in ("specification", "vectors", "schema"):
-                if field in entry:
-                    required.add(entry[field])
-        require(required == set(index["files"]), "registry member coverage mismatch")
+        files, coverage = registry_inventory(archive.read)
+        require(sorted(coverage) == index["contracts"], "contract inventory mismatch")
+        require(set(files) == set(index["files"]), "registry member coverage mismatch")
     return {"status": "REVIEW_INTEGRITY_PASS", "source_commit": expected_commit,
             "contracts": index["contracts"], "source_authentication": "NOT VERIFIED",
             "normative_admission": False}

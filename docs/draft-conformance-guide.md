@@ -42,3 +42,7 @@ redistribution and normative admission remain unapproved. Verify offline with
 `python -m governance.verify_draft_profile_bundle draft-profiles-review.zip --expected-sha256 <trusted-digest> --expected-commit <exact-commit>`.
 The verifier uses only the Python standard library and no product checkout.
 The digest must come from a trusted separate process; integrity is not authentication.
+
+## Registry-driven execution
+
+Every registry entry declares review-check identifiers and exact fixture identities. The consolidated runner selects the approved check adapters from that registry, runs them against an isolated archive of the exact Git commit, rejects missing execution evidence and records coverage, tool versions and fixture digests. Python results are still module-level review checks, not independently verified per-obligation coverage. The offline draft archive verifier requires the standard-library-only governance/draft_registry.py helper beside it.
