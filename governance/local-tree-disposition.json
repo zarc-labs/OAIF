@@ -1700,6 +1700,46 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate requirement traceability",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/maintenance-and-participation-draft.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only maintenance, governance and revision-bound verification readiness",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate governance and integration preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/maintenance-review-model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only maintenance, governance and revision-bound verification readiness",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate governance and integration preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/maintenance-review-vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only maintenance, governance and revision-bound verification readiness",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate governance and integration preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_maintenance_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only maintenance, governance and revision-bound verification readiness",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate governance and integration preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/integration-readiness-015.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only maintenance, governance and revision-bound verification readiness",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate governance and integration preparation",
+      "steward": "OAIF maintainers"
     }
   ]
 }

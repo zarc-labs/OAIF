@@ -4,7 +4,7 @@
   "normative_admission": false,
   "source_commit": "4dfb6a0ea656cb14a9e8b64513091668fa4e6652",
   "source_tree": "aaaef7c1787689b8aae9e93338ef30e25daf2798",
-  "note": "Coarse topical artifact links, not requirement-to-test-case verification closure. File identity is pinned to source_commit. Related tests are candidates for review, not necessarily sufficient or executed. All requirements remain NOT_VERIFIED. No evidence status changed in candidate register.",
+  "note": "Coarse topical artifact links, not requirement-to-test-case verification closure. File identity is pinned to source_commit. Related tests are candidates for review, not necessarily sufficient or executed. All requirements remain NOT_VERIFIED. No evidence status changed in candidate register. Increment 015 adds four governance mappings from the supplemental staged tree; historical source_commit/source_tree identify the initial index, and each individual pin identifies the exact reviewed artifact. No verification closure.",
   "rows": [
     {
       "requirement": "OAIF-REQ-C001",
@@ -1849,11 +1849,29 @@
       "clause": "OAIF-CL-C010",
       "acceptance": "Inspect published decision, review and conflict rules and verify documented resolution authority.",
       "method": "inspection",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "governance/maintenance-and-participation-draft.md",
+          "git_blob": "cb82b85fff0c88a0cf5f4953a2d92df19babcf46"
+        },
+        {
+          "path": "governance/maintenance-review-model.json",
+          "git_blob": "b990f6991a89b959c59a901e5d1ee81ac93d7b63"
+        },
+        {
+          "path": "governance/maintenance-review-vectors.json",
+          "git_blob": "255796db7a6bd69c165dd8ef9737564827be8101"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_maintenance_review.py",
+          "git_blob": "1696cec47de8841efe38fd3f8d330436acdecb99"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Draft participation and decision procedure now available. Publication, actual participation, accountable role appointment and independent review remain outstanding."
     },
     {
       "requirement": "OAIF-REQ-C056",
@@ -1934,11 +1952,29 @@
       "clause": "OAIF-CL-C017",
       "acceptance": "Inspect each claim against primary evidence; unsupported claims are absent or explicitly labeled aspirational.",
       "method": "inspection",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "governance/maintenance-and-participation-draft.md",
+          "git_blob": "cb82b85fff0c88a0cf5f4953a2d92df19babcf46"
+        },
+        {
+          "path": "governance/maintenance-review-model.json",
+          "git_blob": "b990f6991a89b959c59a901e5d1ee81ac93d7b63"
+        },
+        {
+          "path": "governance/maintenance-review-vectors.json",
+          "git_blob": "255796db7a6bd69c165dd8ef9737564827be8101"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_maintenance_review.py",
+          "git_blob": "1696cec47de8841efe38fd3f8d330436acdecb99"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Draft recognition claim rules and synthetic dispositions exist. No actual recognition or primary external decision established."
     },
     {
       "requirement": "OAIF-REQ-C059",
@@ -2035,11 +2071,29 @@
       "clause": "OAIF-CL-C010",
       "acceptance": "Inspect published policy and review a synthetic issue lifecycle record against it.",
       "method": "inspection",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "governance/maintenance-and-participation-draft.md",
+          "git_blob": "cb82b85fff0c88a0cf5f4953a2d92df19babcf46"
+        },
+        {
+          "path": "governance/maintenance-review-model.json",
+          "git_blob": "b990f6991a89b959c59a901e5d1ee81ac93d7b63"
+        },
+        {
+          "path": "governance/maintenance-review-vectors.json",
+          "git_blob": "255796db7a6bd69c165dd8ef9737564827be8101"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_maintenance_review.py",
+          "git_blob": "1696cec47de8841efe38fd3f8d330436acdecb99"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Draft maintenance and synthetic issue lifecycle available. Actual policy publication, supported-release dates, confidential channel and accountable response ownership remain unverified."
     },
     {
       "requirement": "OAIF-REQ-C062",
@@ -2050,11 +2104,29 @@
       "clause": "OAIF-CL-C010",
       "acceptance": "Inspect published funding and conflict rules and the decision procedure for a hypothetical sponsor conflict.",
       "method": "inspection",
-      "disposition": "NO_SPECIFIC_DESIGN_LINK_YET",
-      "related_design": [],
-      "related_tests": [],
+      "disposition": "PARTIAL_REVIEW_ARTIFACT",
+      "related_design": [
+        {
+          "path": "governance/maintenance-and-participation-draft.md",
+          "git_blob": "cb82b85fff0c88a0cf5f4953a2d92df19babcf46"
+        },
+        {
+          "path": "governance/maintenance-review-model.json",
+          "git_blob": "b990f6991a89b959c59a901e5d1ee81ac93d7b63"
+        },
+        {
+          "path": "governance/maintenance-review-vectors.json",
+          "git_blob": "255796db7a6bd69c165dd8ef9737564827be8101"
+        }
+      ],
+      "related_tests": [
+        {
+          "path": "tests/test_maintenance_review.py",
+          "git_blob": "1696cec47de8841efe38fd3f8d330436acdecb99"
+        }
+      ],
       "evidence_state": "NOT_VERIFIED",
-      "remaining": "No specific design or verification mapping established in this increment; derive and review before any applicable release decision."
+      "remaining": "Draft funding conflict and hypothetical sponsor procedure available. Actual governance enactment, disclosures and independent review remain outstanding."
     },
     {
       "requirement": "OAIF-REQ-C063",
@@ -3100,6 +3172,13 @@
       ],
       "evidence_state": "NOT_VERIFIED",
       "remaining": "Partial preparation artifacts, not evidence of exhaustive research, justified derivation, issue resolution or complete source audit."
+    }
+  ],
+  "supplemental_source_trees": [
+    {
+      "tree": "80c7b0cdd020dc2cb774e467054846ae1321a497",
+      "base_commit": "406aca93c5f40a96f6152593f290a1390f803a6e",
+      "scope": "Maintenance, participation, conflict and recognition review artifacts"
     }
   ]
 }
