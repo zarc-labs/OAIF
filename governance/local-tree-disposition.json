@@ -716,6 +716,54 @@
       "consumers": "OAIF specification reviewers and conformance tests",
       "relevance": "state and compatibility semantics",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-envelope-json-profile.md",
+      "disposition": "RETAIN",
+      "purpose": "Restricted canonical envelope representation review",
+      "consumers": "OAIF review implementations and tests",
+      "relevance": "representation semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/envelope_json.py",
+      "disposition": "RETAIN",
+      "purpose": "Restricted canonical envelope representation review",
+      "consumers": "OAIF review implementations and tests",
+      "relevance": "representation semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/envelope_json.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Restricted canonical envelope representation review",
+      "consumers": "OAIF review implementations and tests",
+      "relevance": "representation semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-envelope-json-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Restricted canonical envelope representation review",
+      "consumers": "OAIF review implementations and tests",
+      "relevance": "representation semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_envelope_json_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Restricted canonical envelope representation review",
+      "consumers": "OAIF review implementations and tests",
+      "relevance": "representation semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-envelope-json.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Restricted canonical envelope representation review",
+      "consumers": "OAIF review implementations and tests",
+      "relevance": "representation semantics",
+      "steward": "OAIF maintainers"
     }
   ]
 }

@@ -67,6 +67,7 @@ def run_review():
         ("python-profile-tests", [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*profile*.py", "-v"]),
         ("javascript-observation", ["node", "conformance/check-observations.mjs"]),
         ("javascript-binary32", ["node", "conformance/check-binary32.mjs"]),
+        ("javascript-envelope-json", ["node", "conformance/check-envelope-json.mjs"]),
         ("native-numeric", [sys.executable, "-m", "conformance.check_numeric_native"]),
     ]
     results = [run_command(name, cmd) for name, cmd in commands]
