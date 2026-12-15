@@ -1060,6 +1060,22 @@
       "consumers": "OAIF, ZARC and Studio integration reviewers",
       "relevance": "cross-repository review preparation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-01/sources.csv",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Initial public source screening and clearly labelled inferences",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial requirements research and audit evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-01/findings.md",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Pinned census, focused source audit and candidate needs",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial requirements research and audit evidence",
+      "steward": "OAIF maintainers"
     }
   ]
 }
