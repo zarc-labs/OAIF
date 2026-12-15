@@ -198,6 +198,54 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "specifications/draft-numeric-profile.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only numeric semantics: specifications/draft-numeric-profile.md",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft semantics and native verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-numeric-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Review-only numeric semantics: test-vectors/draft-numeric-v1.json",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft semantics and native verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/numeric.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only numeric semantics: conformance/numeric.py",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft semantics and native verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "examples/native/numeric_review.c",
+      "disposition": "RETAIN",
+      "purpose": "Review-only numeric semantics: examples/native/numeric_review.c",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft semantics and native verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check_numeric_native.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only numeric semantics: conformance/check_numeric_native.py",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft semantics and native verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_numeric_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only numeric semantics: tests/test_numeric_profile.py",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft semantics and native verification",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "specifications/draft-semantic-profile.md",
       "disposition": "RETAIN",
       "purpose": "non-normative semantics and synthetic vectors",

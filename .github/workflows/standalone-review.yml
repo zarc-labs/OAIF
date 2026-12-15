@@ -64,6 +64,10 @@ jobs:
           else
             test "$?" -eq 2
           fi
+      - name: Run C11 numeric review vectors
+        run: |
+          cc --version
+          python -m conformance.check_numeric_native
       - name: Record actual isolated verification dependency inventory
         run: |
           "$RUNNER_TEMP/oaif-verify/bin/python" -m governance.verify_environment --lock tests/requirements.txt --wheelhouse "$RUNNER_TEMP/oaif-wheelhouse" > "$RUNNER_TEMP/oaif-review-first/installed-verification-environment.json"
