@@ -14,6 +14,7 @@ SUITES = {
     "branching-service": "test_branching_service_review.py",
     "clock-comparison": "test_clock_comparison_review.py",
     "communication": "test_communication_review.py",
+    "communication-python": "test_communication_python_review.py",
     "compatibility": "test_compatibility_review.py",
     "counter-sdk": "test_counter_sdk_review.py",
     "dependency": "test_dependency_model.py",

@@ -1,0 +1,517 @@
+{
+  "schema": "oaif.owner-engineering-direction/1",
+  "date": "2026-12-15",
+  "source": {
+    "kind": "project-user-direction",
+    "statement": "I am approving everything and take all recommended decisions on behalf of me and complete everything in parallel and merge to main",
+    "scope": "Owner authorization for engineering direction, preparation and CI-verified development integration; not independent assessment, rights clearance, SRS freeze, safety qualification or exact production publication authorization."
+  },
+  "source_commit": "fe72d4a08685b67a22b018bd8c36301aadc2b53f",
+  "source_tree": "d03a54d6c726515d14db5bde40a530a93ac071f3",
+  "inputs": [
+    {
+      "path": "requirements/draft-increment-01/srs-candidate-preview-026.json",
+      "git_blob": "f9a05a7ef421f8b2999821b0acbdf02859fc124b"
+    },
+    {
+      "path": "requirements/draft-increment-01/source-backed-refinement-023.json",
+      "git_blob": "c98b24204f5f299eb015d76c24d0ba32c08e2a1d"
+    },
+    {
+      "path": "requirements/draft-increment-01/impact-verification-review-027.json",
+      "git_blob": "30725f37cd03cda7a9165d436abd6a9f2413ccbf"
+    },
+    {
+      "path": "governance/project-policy-decision.json",
+      "git_blob": "ef17a66aea4815f6237a904bb613822241308108"
+    }
+  ],
+  "status": "OWNER_AUTHORIZED_ENGINEERING_DIRECTION",
+  "normative_admission": false,
+  "production_qualified": false,
+  "publication_authorized_for_specific_revision": false,
+  "current_contract_authority": "zarc-labs/ZARC",
+  "integration": {
+    "mode": "OWNER_AUTHORIZED_DEVELOPMENT_MERGE",
+    "independent_review": "NOT_RECORDED",
+    "historical_branch_policy_retained": true,
+    "require_current_base": true,
+    "require_exact_head_ci": true,
+    "force_push": false,
+    "production_gate_exception": false,
+    "merged_review_prs": [
+      {
+        "number": 106,
+        "merge_commit": "f728fed63e3035b7f164077dcfea864ade41b933",
+        "verification_run": 49631613600
+      },
+      {
+        "number": 107,
+        "merge_commit": "caf3f4c8750dca5ca3a0deea2362d82c33f4177c",
+        "verification_run": 49634304571
+      },
+      {
+        "number": 108,
+        "merge_commit": "fe72d4a08685b67a22b018bd8c36301aadc2b53f",
+        "verification_run": 49634554763
+      }
+    ]
+  },
+  "release_scope": {
+    "target": "1.0.0",
+    "allocation": {
+      "1.0.0": 55,
+      "after admission": 1,
+      "future": 21,
+      "pre-freeze": 13
+    },
+    "policy": "Prepare all current foundation and pre-freeze obligations; preserve future and after-admission allocation until a specific reviewed scope change. Do not equate allocation with admitted contract coverage."
+  },
+  "conflict_directions": [
+    {
+      "id": "OAIF-CR-G01",
+      "requirements": [
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C016",
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C078"
+      ],
+      "engineering_direction": "Retain source widths; review exact conversion, explicit refusal and uncertainty boundaries; do not narrow silently.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-G02",
+      "requirements": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C016",
+        "OAIF-REQ-C079"
+      ],
+      "engineering_direction": "Maintain profile-specific clock quality vocabulary; separate record quality, clock quality and trust.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-G03",
+      "requirements": [
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C084"
+      ],
+      "engineering_direction": "Distinguish live context, route continuity, epoch allocation and durable restart; no inferred durable guarantee.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-G04",
+      "requirements": [
+        "OAIF-REQ-C019",
+        "OAIF-REQ-C020",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C085"
+      ],
+      "engineering_direction": "Preserve distinct deadline effects and distinguish stored state from effective readiness; do not assert state equivalence.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-G05",
+      "requirements": [
+        "OAIF-REQ-C021",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C080"
+      ],
+      "engineering_direction": "Compare exact identities, revision and representation declarations; a capability declaration is not admitted compatibility.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-G06",
+      "requirements": [
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C072",
+        "OAIF-REQ-C077",
+        "OAIF-REQ-C078"
+      ],
+      "engineering_direction": "Separate parsed argument domains, canonical bytes and format-specific fidelity; review explicit loss or refusal.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-G07",
+      "requirements": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C078"
+      ],
+      "engineering_direction": "Preserve quantity identity and aggregation, not only numerical unit equality; validate supported domains.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-G08",
+      "requirements": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C013",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C079"
+      ],
+      "engineering_direction": "Use operation-scoped outcomes and declared state effects; keep memory cessation, quality and success distinct.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-G09",
+      "requirements": [
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C031",
+        "OAIF-REQ-C074"
+      ],
+      "engineering_direction": "Preserve origin, measured population, aggregation and qualification scope; require independent evidence.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-G10",
+      "requirements": [
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C032",
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C034"
+      ],
+      "engineering_direction": "Keep independent admission and rights gates blocked until accountable evidence exists; internal tests cannot clear them.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-G11",
+      "requirements": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087",
+        "OAIF-REQ-C090"
+      ],
+      "engineering_direction": "Determine essential communication semantics using exact external alternatives and caller needs; local experiments remain nonnormative.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-01",
+      "requirements": [
+        "OAIF-REQ-C006",
+        "OAIF-REQ-C077"
+      ],
+      "engineering_direction": "Retain distinction between authoritative definition/generation and reproducibility/provenance; source audit does not resolve it.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "No directly linked finding in this audit slice; review original conflict and obtain applicable evidence."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-02",
+      "requirements": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C083"
+      ],
+      "engineering_direction": "Retain clock identity and cross-domain comparison as separate acceptance responsibilities.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-03",
+      "requirements": [
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C084"
+      ],
+      "engineering_direction": "Separate sequence identity, continuity allocation and refusal state effects.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-04",
+      "requirements": [
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C009",
+        "OAIF-REQ-C080",
+        "OAIF-REQ-C088"
+      ],
+      "engineering_direction": "Separate dependency validity, exclusions, version-scoped capability and behavioral composition.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-05",
+      "requirements": [
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C078"
+      ],
+      "engineering_direction": "Separate within-domain fidelity from unsupported/lossy mapping disposition.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-06",
+      "requirements": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C073"
+      ],
+      "engineering_direction": "Separate existence of a trace link from sufficiency of applicable boundary evidence.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-07",
+      "requirements": [
+        "OAIF-REQ-C032",
+        "OAIF-REQ-C056"
+      ],
+      "engineering_direction": "Retain distinct artifact rights admission and published access terms; no legal evidence obtained.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "No directly linked finding in this audit slice; review original conflict and obtain applicable evidence."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-08",
+      "requirements": [
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C034",
+        "OAIF-REQ-C050"
+      ],
+      "engineering_direction": "Preserve distinct reviewed integration, exact SRS approval and release authorization gates.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "No directly linked finding in this audit slice; review original conflict and obtain applicable evidence."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-09",
+      "requirements": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C085",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087"
+      ],
+      "engineering_direction": "Resolve essential scope before adopting general or pattern-specific guarantees; no automatic removal.",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "remaining_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    }
+  ],
+  "wording_directions": [
+    {
+      "requirement": "OAIF-REQ-C003",
+      "proposal_id": "OAIF-CHG-C003",
+      "target": "1.0.0",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C005",
+      "proposal_id": "OAIF-CHG-C005",
+      "target": "1.0.0",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C012",
+      "proposal_id": "OAIF-CHG-C012",
+      "target": "1.0.0",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C018",
+      "proposal_id": "OAIF-CHG-C018",
+      "target": "1.0.0",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C019",
+      "proposal_id": "OAIF-CHG-C019",
+      "target": "1.0.0",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C020",
+      "proposal_id": "OAIF-CHG-C020",
+      "target": "1.0.0",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C023",
+      "proposal_id": "OAIF-CHG-C023",
+      "target": "1.0.0",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C024",
+      "proposal_id": "OAIF-CHG-C024",
+      "target": "1.0.0",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C043",
+      "proposal_id": "OAIF-CHG-C043",
+      "target": "future",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C044",
+      "proposal_id": "OAIF-CHG-C044",
+      "target": "future",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C047",
+      "proposal_id": "OAIF-CHG-C047",
+      "target": "future",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C069",
+      "proposal_id": "OAIF-CHG-C069",
+      "target": "future",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C070",
+      "proposal_id": "OAIF-CHG-C070",
+      "target": "future",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C071",
+      "proposal_id": "OAIF-CHG-C071",
+      "target": "future",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C074",
+      "proposal_id": "OAIF-CHG-C074",
+      "target": "future",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C079",
+      "proposal_id": "OAIF-CHG-C079",
+      "target": "1.0.0",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C081",
+      "proposal_id": "OAIF-CHG-C081",
+      "target": "1.0.0",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    },
+    {
+      "requirement": "OAIF-REQ-C083",
+      "proposal_id": "OAIF-CHG-C083",
+      "target": "1.0.0",
+      "owner_direction": "AUTHORIZED_TO_PREPARE",
+      "independent_disposition": "OPEN_REVIEW_REQUIRED",
+      "verification": "NOT_VERIFIED"
+    }
+  ],
+  "impacted_requirements": [
+    "OAIF-REQ-C003",
+    "OAIF-REQ-C005",
+    "OAIF-REQ-C006",
+    "OAIF-REQ-C007",
+    "OAIF-REQ-C009",
+    "OAIF-REQ-C011",
+    "OAIF-REQ-C012",
+    "OAIF-REQ-C013",
+    "OAIF-REQ-C018",
+    "OAIF-REQ-C019",
+    "OAIF-REQ-C020",
+    "OAIF-REQ-C023",
+    "OAIF-REQ-C024",
+    "OAIF-REQ-C037",
+    "OAIF-REQ-C038",
+    "OAIF-REQ-C039",
+    "OAIF-REQ-C040",
+    "OAIF-REQ-C041",
+    "OAIF-REQ-C042",
+    "OAIF-REQ-C043",
+    "OAIF-REQ-C044",
+    "OAIF-REQ-C046",
+    "OAIF-REQ-C047",
+    "OAIF-REQ-C051",
+    "OAIF-REQ-C069",
+    "OAIF-REQ-C070",
+    "OAIF-REQ-C071",
+    "OAIF-REQ-C072",
+    "OAIF-REQ-C073",
+    "OAIF-REQ-C074",
+    "OAIF-REQ-C076",
+    "OAIF-REQ-C077",
+    "OAIF-REQ-C078",
+    "OAIF-REQ-C079",
+    "OAIF-REQ-C081",
+    "OAIF-REQ-C082",
+    "OAIF-REQ-C083",
+    "OAIF-REQ-C084",
+    "OAIF-REQ-C085",
+    "OAIF-REQ-C086",
+    "OAIF-REQ-C087",
+    "OAIF-REQ-C088"
+  ],
+  "limitations": [
+    "Historical SRS review records and existing controlled requirements are unchanged.",
+    "Owner direction permits work on the proposed changes, not independent review or normative acceptance.",
+    "Do not claim historical independent-approval policy was satisfied by owner-directed development merges. Branch enforcement remains outstanding."
+  ]
+}

@@ -2844,6 +2844,30 @@
       "consumers": "OAIF maintainers and standalone reviewers",
       "relevance": "Review-only source and verification evidence; no normative admission",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/owner-engineering-direction-2026-12-15.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Owner-approved preparation and source-based caller review",
+      "consumers": "OAIF maintainers and independent reviewers",
+      "relevance": "Review-only direction and source trace; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/synthetic-delivery-caller-review.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Owner-approved preparation and source-based caller review",
+      "consumers": "OAIF maintainers and independent reviewers",
+      "relevance": "Review-only direction and source trace; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_owner_engineering_direction.py",
+      "disposition": "RETAIN",
+      "purpose": "Owner-approved preparation and source-based caller review",
+      "consumers": "OAIF maintainers and independent reviewers",
+      "relevance": "Review-only direction and source trace; no normative admission",
+      "steward": "OAIF maintainers"
     }
   ]
 }
