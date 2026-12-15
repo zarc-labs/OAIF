@@ -26,3 +26,5 @@ establish production platform support, transfer product contract authority
 or grant rights. The existing standalone workflow provides Linux review
 evidence; other platforms, independent qualification, normative scope and
 production release admission remain outstanding.
+
+Component discovery explicitly resets known component flags before testing target presence and sets unrecognized requested components unavailable. The relocated installation checks cover an optional unknown component (successful package discovery with that component unavailable) and a required unknown component (refusal), including stale caller-side component flags. Full installed SDK verification for this revision remains required.
