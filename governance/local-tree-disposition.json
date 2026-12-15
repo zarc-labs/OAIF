@@ -1796,6 +1796,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate SRS completeness and traceability",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/controlled-srs-review-018.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Controlled supplemental SRS review metadata and open conflict/completeness register",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS quality and verification traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/controlled-srs-review-018.md",
+      "disposition": "RETAIN",
+      "purpose": "Controlled supplemental SRS review metadata and open conflict/completeness register",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS quality and verification traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_controlled_srs_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Controlled supplemental SRS review metadata and open conflict/completeness register",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS quality and verification traceability",
+      "steward": "OAIF maintainers"
     }
   ]
 }
