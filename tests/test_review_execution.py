@@ -13,7 +13,7 @@ class ReviewExecutionTests(TestCase):
         self.hashes = {"registry": "a" * 64}
         self.revision = "b" * 40
         result = {"name": "py-observation", "status": "PASS", "exit_code": 0,
-                  "stdout": "", "stderr": "Ran 1 test in 0.1s", "tests_executed": 1}
+                  "stdout": "", "stderr": "Ran 1 test in 0.1s\n\nOK\n", "tests_executed": 1}
         self.report = {"schema": "oaif.draft-conformance-report/2",
                        "source_commit": self.revision, "execution_source": "EXACT_COMMIT_ARCHIVE",
                        "fixture_and_specification_sha256": self.hashes, "contracts": sorted(self.coverage),

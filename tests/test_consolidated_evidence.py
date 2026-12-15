@@ -66,5 +66,19 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     ]).decode().strip()
                     self.assertEqual(original, historical)
                     self.assertEqual(current, "06a2fab6d318cf03794157706de0dc221effda62", path)
+                elif (path, historical) in {
+                    ("conformance/run_review.py", "c25431193bf8891032fabb46a953357368beef73"),
+                    ("tests/test_review_conformance_runner.py", "fa9a150d6bf4751b3c7a52bc04dc365399c58bdf"),
+                }:
+                    successors = {
+                        "conformance/run_review.py": "8a918dd68ebf1ff0d84c16365393707f6479d386",
+                        "tests/test_review_conformance_runner.py": "d80c659d99327d45f4145f9029fd035e85d8bd85",
+                    }
+                    original = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        "67da48a4ca62af040bc648d9ef1f45707ae31ab1:" + path,
+                    ]).decode().strip()
+                    self.assertEqual(original, historical)
+                    self.assertEqual(current, successors[path], path)
                 else:
                     self.assertEqual(current, historical, path)

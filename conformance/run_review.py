@@ -68,11 +68,14 @@ def verify_execution(result, expected_vectors):
     if result["status"] != "PASS":
         return result
     name = result["name"]
-    output = result["stdout"] + result["stderr"]
+    output = result["stdout"] + "\n" + result["stderr"]
     if name in PYTHON:
-        match = re.search(r"Ran ([0-9]+) tests?", output)
-        valid = bool(match and int(match.group(1)) > 0)
-        result["tests_executed"] = int(match.group(1)) if match else 0
+        counts = re.findall(r"^Ran ([0-9]+) tests? in [0-9.]+s$", output, re.MULTILINE)
+        valid = (type(result.get("exit_code")) is int and result["exit_code"] == 0
+                 and len(counts) == 1 and int(counts[0]) > 0
+                 and re.search(r"^OK$", output, re.MULTILINE) is not None
+                 and re.search(r"^FAILED(?:\s|\(|$)", output, re.MULTILINE) is None)
+        result["tests_executed"] = int(counts[0]) if len(counts) == 1 else 0
     else:
         expected = {
             "js-observation": ("JavaScript review vectors passed: ", "draft.oaif.observation/1"),
