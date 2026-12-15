@@ -30,6 +30,46 @@
       "specification": "specifications/draft-binary32-profile.md",
       "vectors": "test-vectors/draft-binary32-v1.json",
       "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "id": "draft.oaif.clock-quality/1",
+      "revision": "1.0.0",
+      "kind": "stateful-clock",
+      "status": "DRAFT",
+      "specification": "specifications/draft-stateful-profile.md",
+      "vectors": "test-vectors/draft-stateful-v1.json",
+      "vector_section": "clock",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "id": "draft.oaif.record-sequence/1",
+      "revision": "1.0.0",
+      "kind": "stateful-record",
+      "status": "DRAFT",
+      "specification": "specifications/draft-stateful-profile.md",
+      "vectors": "test-vectors/draft-stateful-v1.json",
+      "vector_section": "sequence",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "id": "draft.oaif.service-lifecycle/1",
+      "revision": "1.0.0",
+      "kind": "stateful-service",
+      "status": "DRAFT",
+      "specification": "specifications/draft-stateful-profile.md",
+      "vectors": "test-vectors/draft-stateful-v1.json",
+      "vector_section": "service",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "id": "draft.oaif.compatibility/1",
+      "revision": "1.0.0",
+      "kind": "negotiation",
+      "status": "DRAFT",
+      "specification": "specifications/draft-stateful-profile.md",
+      "vectors": "test-vectors/draft-stateful-v1.json",
+      "vector_section": "compatibility",
+      "rights_clearance": "NOT_RECORDED"
     }
   ]
 }

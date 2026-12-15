@@ -484,6 +484,38 @@
       "consumers": "Standalone conformance review",
       "relevance": "numeric semantics",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-stateful-profile.md",
+      "disposition": "RETAIN",
+      "purpose": "Stateful semantic review profile",
+      "consumers": "OAIF standalone reviewers and tests",
+      "relevance": "draft semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/stateful.py",
+      "disposition": "RETAIN",
+      "purpose": "Stateful semantic review profile",
+      "consumers": "OAIF standalone reviewers and tests",
+      "relevance": "draft semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_stateful_profiles.py",
+      "disposition": "RETAIN",
+      "purpose": "Stateful semantic review profile",
+      "consumers": "OAIF standalone reviewers and tests",
+      "relevance": "draft semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-stateful-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Stateful semantic review profile",
+      "consumers": "OAIF standalone reviewers and tests",
+      "relevance": "draft semantics",
+      "steward": "OAIF maintainers"
     }
   ]
 }
