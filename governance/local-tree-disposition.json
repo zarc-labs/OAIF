@@ -2092,6 +2092,62 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "partial candidate clock comparison evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/storage-ownership-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/storage-ownership-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/storage-ownership-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/storage_ownership_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/storage_ownership_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_storage_ownership_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_storage_ownership_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only logical ownership and cancellation semantics with shared fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate request and storage lifetime evidence",
+      "steward": "OAIF maintainers"
     }
   ]
 }
