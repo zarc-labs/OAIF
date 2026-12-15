@@ -6,30 +6,6 @@
   "normative_admission": false,
   "entries": [
     {
-      "path": "governance/interface-discovery-2026-12-15.json",
-      "disposition": "CONTROLLED EVIDENCE",
-      "purpose": "Pinned interface path discovery increment",
-      "consumers": "OAIF maintainers and reviewers",
-      "relevance": "source provenance and discovery",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "governance/discover_interfaces.py",
-      "disposition": "RETAIN",
-      "purpose": "Pinned interface path discovery increment",
-      "consumers": "OAIF maintainers and reviewers",
-      "relevance": "source provenance and discovery",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_interface_discovery.py",
-      "disposition": "RETAIN",
-      "purpose": "Pinned interface path discovery increment",
-      "consumers": "OAIF maintainers and reviewers",
-      "relevance": "source provenance and discovery",
-      "steward": "OAIF maintainers"
-    },
-    {
       "path": ".github/workflows/standalone-review.yml",
       "disposition": "RETAIN",
       "purpose": "CI orchestration",
@@ -38,35 +14,11 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "candidates/0.1.0-candidate.1/delivery.json",
+      "path": "CMakeLists.txt",
       "disposition": "RETAIN",
-      "purpose": "byte-pinned synthetic schema",
-      "consumers": "schema validator; bundle tools; comparison consumers",
-      "relevance": "experimental contract",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "candidates/0.1.0-candidate.1/LICENSE",
-      "disposition": "RETAIN",
-      "purpose": "candidate-specific MIT notice",
-      "consumers": "candidate recipients; bundle builder",
-      "relevance": "licensing",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "candidates/0.1.0-candidate.1/manifest.json",
-      "disposition": "RETAIN",
-      "purpose": "candidate source and contract pins",
-      "consumers": "bundle tools; admission tests",
-      "relevance": "provenance",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "candidates/0.1.0-candidate.1/README.md",
-      "disposition": "RETAIN",
-      "purpose": "experimental contract scope and limits",
-      "consumers": "candidate recipients; bundle builder",
-      "relevance": "documentation",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
       "steward": "OAIF maintainers"
     },
     {
@@ -78,6 +30,366 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "LICENSE",
+      "disposition": "RETAIN",
+      "purpose": "Apache-2.0 license text for eligible first-party material",
+      "consumers": "contributors, maintainers and recipients",
+      "relevance": "licensing",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "README.md",
+      "disposition": "RETAIN",
+      "purpose": "project scope and standalone instructions",
+      "consumers": "reviewers and package consumers",
+      "relevance": "documentation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "api/oaif/generated_envelope_metadata.h",
+      "disposition": "GENERATED",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "api/oaif/review_numeric.h",
+      "disposition": "RETAIN",
+      "purpose": "Draft source-level native binding and verification",
+      "consumers": "OAIF review examples and C/C++ consumers",
+      "relevance": "draft API and native tests",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "bindings/c/review_numeric.c",
+      "disposition": "RETAIN",
+      "purpose": "Draft source-level native binding and verification",
+      "consumers": "OAIF review examples and C/C++ consumers",
+      "relevance": "draft API and native tests",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "bindings/generated/envelope_metadata.mjs",
+      "disposition": "GENERATED",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "bindings/generated/envelope_metadata.py",
+      "disposition": "GENERATED",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "candidates/0.1.0-candidate.1/LICENSE",
+      "disposition": "RETAIN",
+      "purpose": "candidate-specific MIT notice",
+      "consumers": "candidate recipients; bundle builder",
+      "relevance": "licensing",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "candidates/0.1.0-candidate.1/README.md",
+      "disposition": "RETAIN",
+      "purpose": "experimental contract scope and limits",
+      "consumers": "candidate recipients; bundle builder",
+      "relevance": "documentation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "candidates/0.1.0-candidate.1/delivery.json",
+      "disposition": "RETAIN",
+      "purpose": "byte-pinned synthetic schema",
+      "consumers": "schema validator; bundle tools; comparison consumers",
+      "relevance": "experimental contract",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "candidates/0.1.0-candidate.1/manifest.json",
+      "disposition": "RETAIN",
+      "purpose": "candidate source and contract pins",
+      "consumers": "bundle tools; admission tests",
+      "relevance": "provenance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "cmake/OAIFReviewConfig.cmake.in",
+      "disposition": "RETAIN",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/binary32.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Draft binary32 conversion review",
+      "consumers": "Standalone conformance review",
+      "relevance": "numeric semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/binary32.py",
+      "disposition": "RETAIN",
+      "purpose": "Draft binary32 conversion review",
+      "consumers": "Standalone conformance review",
+      "relevance": "numeric semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-binary32.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Draft binary32 conversion review",
+      "consumers": "Standalone conformance review",
+      "relevance": "numeric semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-envelope-json.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Restricted canonical envelope representation review",
+      "consumers": "OAIF review implementations and tests",
+      "relevance": "representation semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-observations.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Draft observation profile review: conformance/check-observations.mjs",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-stateful.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Separate JavaScript stateful profile review",
+      "consumers": "OAIF review conformance runner",
+      "relevance": "cross-language state semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check_numeric_native.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only numeric semantics: conformance/check_numeric_native.py",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft semantics and native verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check_sdk_install.py",
+      "disposition": "RETAIN",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/consume_envelope.mjs",
+      "disposition": "RETAIN",
+      "purpose": "End-to-end review-only interoperability campaign",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "semantic integration verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/demo_interop.py",
+      "disposition": "RETAIN",
+      "purpose": "End-to-end review-only interoperability campaign",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "semantic integration verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/envelope.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only observation envelope and stream state",
+      "consumers": "OAIF semantic reviewers and conformance tests",
+      "relevance": "clock, identity and sequencing semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/envelope_json.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Restricted canonical envelope representation review",
+      "consumers": "OAIF review implementations and tests",
+      "relevance": "representation semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/envelope_json.py",
+      "disposition": "RETAIN",
+      "purpose": "Restricted canonical envelope representation review",
+      "consumers": "OAIF review implementations and tests",
+      "relevance": "representation semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/exchange_observations.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only profile packaging or interchange demonstration",
+      "consumers": "OAIF review consumers and CI",
+      "relevance": "standalone review evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/exchange_observations.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only profile packaging or interchange demonstration",
+      "consumers": "OAIF review consumers and CI",
+      "relevance": "standalone review evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/governed_service.py",
+      "disposition": "RETAIN",
+      "purpose": "Governed service or negotiated admission review",
+      "consumers": "OAIF specification reviewers and conformance tests",
+      "relevance": "state and compatibility semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/measurement.py",
+      "disposition": "RETAIN",
+      "purpose": "Portable resource measurement and diagnostic metadata review",
+      "consumers": "OAIF domain profile reviewers and tests",
+      "relevance": "measurement and diagnostic semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/negotiated.py",
+      "disposition": "RETAIN",
+      "purpose": "Governed service or negotiated admission review",
+      "consumers": "OAIF specification reviewers and conformance tests",
+      "relevance": "state and compatibility semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/numeric.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only numeric semantics: conformance/numeric.py",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft semantics and native verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/observation.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Draft observation profile review: conformance/observation.mjs",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/observation.py",
+      "disposition": "RETAIN",
+      "purpose": "Draft observation profile review: conformance/observation.py",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/run_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Standalone draft conformance execution and adoption",
+      "consumers": "OAIF maintainers and independent implementers",
+      "relevance": "review evidence and documentation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/stateful.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Separate JavaScript stateful profile review",
+      "consumers": "OAIF review conformance runner",
+      "relevance": "cross-language state semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/stateful.py",
+      "disposition": "RETAIN",
+      "purpose": "Stateful semantic review profile",
+      "consumers": "OAIF standalone reviewers and tests",
+      "relevance": "draft semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/draft-c-binding.md",
+      "disposition": "RETAIN",
+      "purpose": "Draft source-level native binding and verification",
+      "consumers": "OAIF review examples and C/C++ consumers",
+      "relevance": "draft API and native tests",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/draft-conformance-guide.md",
+      "disposition": "RETAIN",
+      "purpose": "Standalone draft conformance execution and adoption",
+      "consumers": "OAIF maintainers and independent implementers",
+      "relevance": "review evidence and documentation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/draft-consumer-adoption.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only consumer adoption and exact-revision handoff",
+      "consumers": "OAIF, ZARC and Studio integration reviewers",
+      "relevance": "cross-repository review preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/shared-interface-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Static downstream interface anchor review increment",
+      "consumers": "OAIF maintainers and downstream integration reviewers",
+      "relevance": "source provenance and classification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "examples/native/numeric_review.c",
+      "disposition": "RETAIN",
+      "purpose": "Review-only numeric semantics: examples/native/numeric_review.c",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft semantics and native verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "examples/native/sdk_consumer/CMakeLists.txt",
+      "disposition": "RETAIN",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "examples/native/sdk_consumer/c_consumer.c",
+      "disposition": "RETAIN",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "examples/native/sdk_consumer/cpp_consumer.cpp",
+      "disposition": "RETAIN",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "generators/envelope.py",
+      "disposition": "RETAIN",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "governance/admission-readiness.json",
       "disposition": "CONTROLLED EVIDENCE",
       "purpose": "unresolved admission decisions",
@@ -86,11 +398,43 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "governance/batch-integration-direction.md",
+      "disposition": "RETAIN",
+      "purpose": "Current exact-revision draft admission evidence and integration direction",
+      "consumers": "OAIF maintainers and release reviewers",
+      "relevance": "review gates and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/build_consumer_handoff.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only consumer adoption and exact-revision handoff",
+      "consumers": "OAIF, ZARC and Studio integration reviewers",
+      "relevance": "cross-repository review preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/build_draft_profile_bundle.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only profile packaging or interchange demonstration",
+      "consumers": "OAIF review consumers and CI",
+      "relevance": "standalone review evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "governance/build_review_bundle.py",
       "disposition": "RETAIN",
       "purpose": "deterministic Git-sourced review ZIP generator",
       "consumers": "CI; bundle consumer; bundle tests",
       "relevance": "build",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/consumer-adoption-review.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only consumer adoption and exact-revision handoff",
+      "consumers": "OAIF, ZARC and Studio integration reviewers",
+      "relevance": "cross-repository review preparation",
       "steward": "OAIF maintainers"
     },
     {
@@ -110,6 +454,30 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "governance/discover_interfaces.py",
+      "disposition": "RETAIN",
+      "purpose": "Pinned interface path discovery increment",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "source provenance and discovery",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/draft_admission.py",
+      "disposition": "RETAIN",
+      "purpose": "Current exact-revision draft admission evidence and integration direction",
+      "consumers": "OAIF maintainers and release reviewers",
+      "relevance": "review gates and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/draft_registry.py",
+      "disposition": "RETAIN",
+      "purpose": "Shared review registry validation and execution evidence",
+      "consumers": "OAIF package and test runners",
+      "relevance": "conformance traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "governance/initial-surface-review.json",
       "disposition": "CONTROLLED EVIDENCE",
       "purpose": "initial source and build surface review",
@@ -118,11 +486,27 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "governance/interface-discovery-2026-12-15.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Pinned interface path discovery increment",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "source provenance and discovery",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "governance/interface-inventory.json",
       "disposition": "CONTROLLED EVIDENCE",
       "purpose": "historical transition inventory",
       "consumers": "inventory and census validators; tests",
       "relevance": "provenance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/licensing-policy-amendment.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Record prospective Apache-2.0 licensing direction for eligible code and specifications",
+      "consumers": "contributors, maintainers and release reviewers",
+      "relevance": "governance",
       "steward": "OAIF maintainers"
     },
     {
@@ -166,6 +550,14 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "governance/shared-record-anchor-increment.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Static downstream interface anchor review increment",
+      "consumers": "OAIF maintainers and downstream integration reviewers",
+      "relevance": "source provenance and classification",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "governance/shared-record-review-index.json",
       "disposition": "CONTROLLED EVIDENCE",
       "purpose": "shared record review index",
@@ -198,6 +590,14 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "governance/verify_draft_profile_bundle.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only profile packaging or interchange demonstration",
+      "consumers": "OAIF review consumers and CI",
+      "relevance": "standalone review evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "governance/verify_environment.py",
       "disposition": "RETAIN",
       "purpose": "Record actual isolated verification dependency and wheel identities",
@@ -214,171 +614,19 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "README.md",
+      "path": "governance/verify_shared_record_anchors.py",
       "disposition": "RETAIN",
-      "purpose": "project scope and standalone instructions",
-      "consumers": "reviewers and package consumers",
-      "relevance": "documentation",
+      "purpose": "Static downstream interface anchor review increment",
+      "consumers": "OAIF maintainers and downstream integration reviewers",
+      "relevance": "source provenance and classification",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "specifications/draft-numeric-profile.md",
+      "path": "idl/draft-observation-envelope-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Review-only numeric semantics: specifications/draft-numeric-profile.md",
-      "consumers": "OAIF review and conformance checks",
-      "relevance": "draft semantics and native verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "test-vectors/draft-numeric-v1.json",
-      "disposition": "RETAIN",
-      "purpose": "Review-only numeric semantics: test-vectors/draft-numeric-v1.json",
-      "consumers": "OAIF review and conformance checks",
-      "relevance": "draft semantics and native verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/numeric.py",
-      "disposition": "RETAIN",
-      "purpose": "Review-only numeric semantics: conformance/numeric.py",
-      "consumers": "OAIF review and conformance checks",
-      "relevance": "draft semantics and native verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "examples/native/numeric_review.c",
-      "disposition": "RETAIN",
-      "purpose": "Review-only numeric semantics: examples/native/numeric_review.c",
-      "consumers": "OAIF review and conformance checks",
-      "relevance": "draft semantics and native verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/check_numeric_native.py",
-      "disposition": "RETAIN",
-      "purpose": "Review-only numeric semantics: conformance/check_numeric_native.py",
-      "consumers": "OAIF review and conformance checks",
-      "relevance": "draft semantics and native verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_numeric_profile.py",
-      "disposition": "RETAIN",
-      "purpose": "Review-only numeric semantics: tests/test_numeric_profile.py",
-      "consumers": "OAIF review and conformance checks",
-      "relevance": "draft semantics and native verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "specifications/draft-semantic-profile.md",
-      "disposition": "RETAIN",
-      "purpose": "non-normative semantics and synthetic vectors",
-      "consumers": "reviewers; illustrative tests",
-      "relevance": "draft specification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/requirements.txt",
-      "disposition": "RETAIN",
-      "purpose": "hash-pinned verification dependencies",
-      "consumers": "pip; standalone CI",
-      "relevance": "dependency",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_admission_readiness.py",
-      "disposition": "RETAIN",
-      "purpose": "admission decision consistency tests",
-      "consumers": "unittest; CI",
-      "relevance": "verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_current_source_census.py",
-      "disposition": "RETAIN",
-      "purpose": "census consistency and Git evidence tests",
-      "consumers": "unittest; CI",
-      "relevance": "verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_draft_semantic_profile.py",
-      "disposition": "RETAIN",
-      "purpose": "illustrative semantic vector tests",
-      "consumers": "unittest; CI",
-      "relevance": "verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_inventory_gate.py",
-      "disposition": "RETAIN",
-      "purpose": "inventory consistency tests",
-      "consumers": "unittest; CI",
-      "relevance": "verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_local_tree_disposition.py",
-      "disposition": "RETAIN",
-      "purpose": "exact tracked-path coverage check",
-      "consumers": "unittest; CI",
-      "relevance": "verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_native_surface_review.py",
-      "disposition": "RETAIN",
-      "purpose": "native review consistency tests",
-      "consumers": "unittest; CI",
-      "relevance": "verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_review_bundle_consumer.py",
-      "disposition": "RETAIN",
-      "purpose": "offline archive inspection tests",
-      "consumers": "unittest; CI",
-      "relevance": "verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_review_bundle.py",
-      "disposition": "RETAIN",
-      "purpose": "candidate build and reproducibility tests",
-      "consumers": "unittest; CI",
-      "relevance": "verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_review_inventory.py",
-      "disposition": "RETAIN",
-      "purpose": "historical review consistency tests",
-      "consumers": "unittest; CI",
-      "relevance": "verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_synthetic_exchange_candidate.py",
-      "disposition": "RETAIN",
-      "purpose": "synthetic schema conformance examples",
-      "consumers": "unittest; CI",
-      "relevance": "verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_verify_environment.py",
-      "disposition": "RETAIN",
-      "purpose": "Regression checks for isolated verification environment inventory",
-      "consumers": "standalone CI",
-      "relevance": "verification tests",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "specifications/draft-observation-profile.md",
-      "disposition": "RETAIN",
-      "purpose": "Draft observation profile review: specifications/draft-observation-profile.md",
-      "consumers": "OAIF standalone reviewers and conformance checks",
-      "relevance": "non-normative semantic review",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
       "steward": "OAIF maintainers"
     },
     {
@@ -390,75 +638,19 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "schemas/draft-observation-envelope-v1.json",
+      "disposition": "GENERATED",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "schemas/draft-observation-v1.json",
       "disposition": "RETAIN",
       "purpose": "Draft observation profile review: schemas/draft-observation-v1.json",
       "consumers": "OAIF standalone reviewers and conformance checks",
       "relevance": "non-normative semantic review",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "test-vectors/draft-observation-v1.json",
-      "disposition": "RETAIN",
-      "purpose": "Draft observation profile review: test-vectors/draft-observation-v1.json",
-      "consumers": "OAIF standalone reviewers and conformance checks",
-      "relevance": "non-normative semantic review",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/observation.py",
-      "disposition": "RETAIN",
-      "purpose": "Draft observation profile review: conformance/observation.py",
-      "consumers": "OAIF standalone reviewers and conformance checks",
-      "relevance": "non-normative semantic review",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/observation.mjs",
-      "disposition": "RETAIN",
-      "purpose": "Draft observation profile review: conformance/observation.mjs",
-      "consumers": "OAIF standalone reviewers and conformance checks",
-      "relevance": "non-normative semantic review",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/check-observations.mjs",
-      "disposition": "RETAIN",
-      "purpose": "Draft observation profile review: conformance/check-observations.mjs",
-      "consumers": "OAIF standalone reviewers and conformance checks",
-      "relevance": "non-normative semantic review",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_observation_profile.py",
-      "disposition": "RETAIN",
-      "purpose": "Draft observation profile review: tests/test_observation_profile.py",
-      "consumers": "OAIF standalone reviewers and conformance checks",
-      "relevance": "non-normative semantic review",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/binary32.py",
-      "disposition": "RETAIN",
-      "purpose": "Draft binary32 conversion review",
-      "consumers": "Standalone conformance review",
-      "relevance": "numeric semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/binary32.mjs",
-      "disposition": "RETAIN",
-      "purpose": "Draft binary32 conversion review",
-      "consumers": "Standalone conformance review",
-      "relevance": "numeric semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "test-vectors/draft-binary32-v1.json",
-      "disposition": "RETAIN",
-      "purpose": "Draft binary32 conversion review",
-      "consumers": "Standalone conformance review",
-      "relevance": "numeric semantics",
       "steward": "OAIF maintainers"
     },
     {
@@ -470,150 +662,6 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_binary32_profile.py",
-      "disposition": "RETAIN",
-      "purpose": "Draft binary32 conversion review",
-      "consumers": "Standalone conformance review",
-      "relevance": "numeric semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/check-binary32.mjs",
-      "disposition": "RETAIN",
-      "purpose": "Draft binary32 conversion review",
-      "consumers": "Standalone conformance review",
-      "relevance": "numeric semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "specifications/draft-stateful-profile.md",
-      "disposition": "RETAIN",
-      "purpose": "Stateful semantic review profile",
-      "consumers": "OAIF standalone reviewers and tests",
-      "relevance": "draft semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/stateful.py",
-      "disposition": "RETAIN",
-      "purpose": "Stateful semantic review profile",
-      "consumers": "OAIF standalone reviewers and tests",
-      "relevance": "draft semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_stateful_profiles.py",
-      "disposition": "RETAIN",
-      "purpose": "Stateful semantic review profile",
-      "consumers": "OAIF standalone reviewers and tests",
-      "relevance": "draft semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "test-vectors/draft-stateful-v1.json",
-      "disposition": "RETAIN",
-      "purpose": "Stateful semantic review profile",
-      "consumers": "OAIF standalone reviewers and tests",
-      "relevance": "draft semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/run_review.py",
-      "disposition": "RETAIN",
-      "purpose": "Standalone draft conformance execution and adoption",
-      "consumers": "OAIF maintainers and independent implementers",
-      "relevance": "review evidence and documentation",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_review_conformance_runner.py",
-      "disposition": "RETAIN",
-      "purpose": "Standalone draft conformance execution and adoption",
-      "consumers": "OAIF maintainers and independent implementers",
-      "relevance": "review evidence and documentation",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "docs/draft-conformance-guide.md",
-      "disposition": "RETAIN",
-      "purpose": "Standalone draft conformance execution and adoption",
-      "consumers": "OAIF maintainers and independent implementers",
-      "relevance": "review evidence and documentation",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/exchange_observations.mjs",
-      "disposition": "RETAIN",
-      "purpose": "Review-only profile packaging or interchange demonstration",
-      "consumers": "OAIF review consumers and CI",
-      "relevance": "standalone review evidence",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/exchange_observations.py",
-      "disposition": "RETAIN",
-      "purpose": "Review-only profile packaging or interchange demonstration",
-      "consumers": "OAIF review consumers and CI",
-      "relevance": "standalone review evidence",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "governance/build_draft_profile_bundle.py",
-      "disposition": "RETAIN",
-      "purpose": "Review-only profile packaging or interchange demonstration",
-      "consumers": "OAIF review consumers and CI",
-      "relevance": "standalone review evidence",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "governance/verify_draft_profile_bundle.py",
-      "disposition": "RETAIN",
-      "purpose": "Review-only profile packaging or interchange demonstration",
-      "consumers": "OAIF review consumers and CI",
-      "relevance": "standalone review evidence",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_draft_profile_bundle.py",
-      "disposition": "RETAIN",
-      "purpose": "Review-only profile packaging or interchange demonstration",
-      "consumers": "OAIF review consumers and CI",
-      "relevance": "standalone review evidence",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "api/oaif/review_numeric.h",
-      "disposition": "RETAIN",
-      "purpose": "Draft source-level native binding and verification",
-      "consumers": "OAIF review examples and C/C++ consumers",
-      "relevance": "draft API and native tests",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "bindings/c/review_numeric.c",
-      "disposition": "RETAIN",
-      "purpose": "Draft source-level native binding and verification",
-      "consumers": "OAIF review examples and C/C++ consumers",
-      "relevance": "draft API and native tests",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "docs/draft-c-binding.md",
-      "disposition": "RETAIN",
-      "purpose": "Draft source-level native binding and verification",
-      "consumers": "OAIF review examples and C/C++ consumers",
-      "relevance": "draft API and native tests",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/native/review_numeric_api.cpp",
-      "disposition": "RETAIN",
-      "purpose": "Draft source-level native binding and verification",
-      "consumers": "OAIF review examples and C/C++ consumers",
-      "relevance": "draft API and native tests",
-      "steward": "OAIF maintainers"
-    },
-    {
       "path": "specifications/draft-common-vocabulary.md",
       "disposition": "RETAIN",
       "purpose": "Common review terminology and binding distinctions",
@@ -622,35 +670,11 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "specifications/draft-observation-envelope-profile.md",
+      "path": "specifications/draft-envelope-json-profile.md",
       "disposition": "RETAIN",
-      "purpose": "Review-only observation envelope and stream state",
-      "consumers": "OAIF semantic reviewers and conformance tests",
-      "relevance": "clock, identity and sequencing semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/envelope.py",
-      "disposition": "RETAIN",
-      "purpose": "Review-only observation envelope and stream state",
-      "consumers": "OAIF semantic reviewers and conformance tests",
-      "relevance": "clock, identity and sequencing semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "test-vectors/draft-observation-envelope-v1.json",
-      "disposition": "RETAIN",
-      "purpose": "Review-only observation envelope and stream state",
-      "consumers": "OAIF semantic reviewers and conformance tests",
-      "relevance": "clock, identity and sequencing semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_observation_envelope_profile.py",
-      "disposition": "RETAIN",
-      "purpose": "Review-only observation envelope and stream state",
-      "consumers": "OAIF semantic reviewers and conformance tests",
-      "relevance": "clock, identity and sequencing semantics",
+      "purpose": "Restricted canonical envelope representation review",
+      "consumers": "OAIF review implementations and tests",
+      "relevance": "representation semantics",
       "steward": "OAIF maintainers"
     },
     {
@@ -662,11 +686,11 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/governed_service.py",
+      "path": "specifications/draft-measurement-diagnostic-profiles.md",
       "disposition": "RETAIN",
-      "purpose": "Governed service or negotiated admission review",
-      "consumers": "OAIF specification reviewers and conformance tests",
-      "relevance": "state and compatibility semantics",
+      "purpose": "Portable resource measurement and diagnostic metadata review",
+      "consumers": "OAIF domain profile reviewers and tests",
+      "relevance": "measurement and diagnostic semantics",
       "steward": "OAIF maintainers"
     },
     {
@@ -678,27 +702,67 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/negotiated.py",
+      "path": "specifications/draft-numeric-profile.md",
       "disposition": "RETAIN",
-      "purpose": "Governed service or negotiated admission review",
-      "consumers": "OAIF specification reviewers and conformance tests",
-      "relevance": "state and compatibility semantics",
+      "purpose": "Review-only numeric semantics: specifications/draft-numeric-profile.md",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft semantics and native verification",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_governed_service_profile.py",
+      "path": "specifications/draft-observation-envelope-profile.md",
       "disposition": "RETAIN",
-      "purpose": "Governed service or negotiated admission review",
-      "consumers": "OAIF specification reviewers and conformance tests",
-      "relevance": "state and compatibility semantics",
+      "purpose": "Review-only observation envelope and stream state",
+      "consumers": "OAIF semantic reviewers and conformance tests",
+      "relevance": "clock, identity and sequencing semantics",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_negotiated_admission_profile.py",
+      "path": "specifications/draft-observation-profile.md",
       "disposition": "RETAIN",
-      "purpose": "Governed service or negotiated admission review",
-      "consumers": "OAIF specification reviewers and conformance tests",
-      "relevance": "state and compatibility semantics",
+      "purpose": "Draft observation profile review: specifications/draft-observation-profile.md",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-semantic-profile.md",
+      "disposition": "RETAIN",
+      "purpose": "non-normative semantics and synthetic vectors",
+      "consumers": "reviewers; illustrative tests",
+      "relevance": "draft specification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-stateful-profile.md",
+      "disposition": "RETAIN",
+      "purpose": "Stateful semantic review profile",
+      "consumers": "OAIF standalone reviewers and tests",
+      "relevance": "draft semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-binary32-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Draft binary32 conversion review",
+      "consumers": "Standalone conformance review",
+      "relevance": "numeric semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-diagnostic-correlation-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Portable resource measurement and diagnostic metadata review",
+      "consumers": "OAIF domain profile reviewers and tests",
+      "relevance": "measurement and diagnostic semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-envelope-json-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Restricted canonical envelope representation review",
+      "consumers": "OAIF review implementations and tests",
+      "relevance": "representation semantics",
       "steward": "OAIF maintainers"
     },
     {
@@ -718,291 +782,27 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "specifications/draft-envelope-json-profile.md",
+      "path": "test-vectors/draft-numeric-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Restricted canonical envelope representation review",
-      "consumers": "OAIF review implementations and tests",
-      "relevance": "representation semantics",
+      "purpose": "Review-only numeric semantics: test-vectors/draft-numeric-v1.json",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft semantics and native verification",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/envelope_json.py",
+      "path": "test-vectors/draft-observation-envelope-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Restricted canonical envelope representation review",
-      "consumers": "OAIF review implementations and tests",
-      "relevance": "representation semantics",
+      "purpose": "Review-only observation envelope and stream state",
+      "consumers": "OAIF semantic reviewers and conformance tests",
+      "relevance": "clock, identity and sequencing semantics",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/envelope_json.mjs",
+      "path": "test-vectors/draft-observation-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Restricted canonical envelope representation review",
-      "consumers": "OAIF review implementations and tests",
-      "relevance": "representation semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "test-vectors/draft-envelope-json-v1.json",
-      "disposition": "RETAIN",
-      "purpose": "Restricted canonical envelope representation review",
-      "consumers": "OAIF review implementations and tests",
-      "relevance": "representation semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_envelope_json_profile.py",
-      "disposition": "RETAIN",
-      "purpose": "Restricted canonical envelope representation review",
-      "consumers": "OAIF review implementations and tests",
-      "relevance": "representation semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/check-envelope-json.mjs",
-      "disposition": "RETAIN",
-      "purpose": "Restricted canonical envelope representation review",
-      "consumers": "OAIF review implementations and tests",
-      "relevance": "representation semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "governance/draft_registry.py",
-      "disposition": "RETAIN",
-      "purpose": "Shared review registry validation and execution evidence",
-      "consumers": "OAIF package and test runners",
-      "relevance": "conformance traceability",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_draft_registry.py",
-      "disposition": "RETAIN",
-      "purpose": "Shared review registry validation and execution evidence",
-      "consumers": "OAIF package and test runners",
-      "relevance": "conformance traceability",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "idl/draft-observation-envelope-v1.json",
-      "disposition": "RETAIN",
-      "purpose": "Envelope IDL and deterministic binding metadata",
-      "consumers": "OAIF profile generators and review validators",
-      "relevance": "representation and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "schemas/draft-observation-envelope-v1.json",
-      "disposition": "GENERATED",
-      "purpose": "Envelope IDL and deterministic binding metadata",
-      "consumers": "OAIF profile generators and review validators",
-      "relevance": "representation and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "bindings/generated/envelope_metadata.py",
-      "disposition": "GENERATED",
-      "purpose": "Envelope IDL and deterministic binding metadata",
-      "consumers": "OAIF profile generators and review validators",
-      "relevance": "representation and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "bindings/generated/envelope_metadata.mjs",
-      "disposition": "GENERATED",
-      "purpose": "Envelope IDL and deterministic binding metadata",
-      "consumers": "OAIF profile generators and review validators",
-      "relevance": "representation and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "api/oaif/generated_envelope_metadata.h",
-      "disposition": "GENERATED",
-      "purpose": "Envelope IDL and deterministic binding metadata",
-      "consumers": "OAIF profile generators and review validators",
-      "relevance": "representation and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "generators/envelope.py",
-      "disposition": "RETAIN",
-      "purpose": "Envelope IDL and deterministic binding metadata",
-      "consumers": "OAIF profile generators and review validators",
-      "relevance": "representation and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_generated_envelope_profile.py",
-      "disposition": "RETAIN",
-      "purpose": "Envelope IDL and deterministic binding metadata",
-      "consumers": "OAIF profile generators and review validators",
-      "relevance": "representation and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "governance/shared-record-anchor-increment.json",
-      "disposition": "CONTROLLED EVIDENCE",
-      "purpose": "Static downstream interface anchor review increment",
-      "consumers": "OAIF maintainers and downstream integration reviewers",
-      "relevance": "source provenance and classification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "governance/verify_shared_record_anchors.py",
-      "disposition": "RETAIN",
-      "purpose": "Static downstream interface anchor review increment",
-      "consumers": "OAIF maintainers and downstream integration reviewers",
-      "relevance": "source provenance and classification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_shared_record_anchors.py",
-      "disposition": "RETAIN",
-      "purpose": "Static downstream interface anchor review increment",
-      "consumers": "OAIF maintainers and downstream integration reviewers",
-      "relevance": "source provenance and classification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "docs/shared-interface-review.md",
-      "disposition": "RETAIN",
-      "purpose": "Static downstream interface anchor review increment",
-      "consumers": "OAIF maintainers and downstream integration reviewers",
-      "relevance": "source provenance and classification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/consume_envelope.mjs",
-      "disposition": "RETAIN",
-      "purpose": "End-to-end review-only interoperability campaign",
-      "consumers": "OAIF maintainers and conformance reviewers",
-      "relevance": "semantic integration verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/demo_interop.py",
-      "disposition": "RETAIN",
-      "purpose": "End-to-end review-only interoperability campaign",
-      "consumers": "OAIF maintainers and conformance reviewers",
-      "relevance": "semantic integration verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_interop_campaign.py",
-      "disposition": "RETAIN",
-      "purpose": "End-to-end review-only interoperability campaign",
-      "consumers": "OAIF maintainers and conformance reviewers",
-      "relevance": "semantic integration verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "CMakeLists.txt",
-      "disposition": "RETAIN",
-      "purpose": "Review SDK local install and numeric differential checks",
-      "consumers": "OAIF native review consumers and CI",
-      "relevance": "native portability and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "cmake/OAIFReviewConfig.cmake.in",
-      "disposition": "RETAIN",
-      "purpose": "Review SDK local install and numeric differential checks",
-      "consumers": "OAIF native review consumers and CI",
-      "relevance": "native portability and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "examples/native/sdk_consumer/CMakeLists.txt",
-      "disposition": "RETAIN",
-      "purpose": "Review SDK local install and numeric differential checks",
-      "consumers": "OAIF native review consumers and CI",
-      "relevance": "native portability and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "examples/native/sdk_consumer/c_consumer.c",
-      "disposition": "RETAIN",
-      "purpose": "Review SDK local install and numeric differential checks",
-      "consumers": "OAIF native review consumers and CI",
-      "relevance": "native portability and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "examples/native/sdk_consumer/cpp_consumer.cpp",
-      "disposition": "RETAIN",
-      "purpose": "Review SDK local install and numeric differential checks",
-      "consumers": "OAIF native review consumers and CI",
-      "relevance": "native portability and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/check_sdk_install.py",
-      "disposition": "RETAIN",
-      "purpose": "Review SDK local install and numeric differential checks",
-      "consumers": "OAIF native review consumers and CI",
-      "relevance": "native portability and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_numeric_properties.py",
-      "disposition": "RETAIN",
-      "purpose": "Review SDK local install and numeric differential checks",
-      "consumers": "OAIF native review consumers and CI",
-      "relevance": "native portability and verification",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "governance/draft_admission.py",
-      "disposition": "RETAIN",
-      "purpose": "Current exact-revision draft admission evidence and integration direction",
-      "consumers": "OAIF maintainers and release reviewers",
-      "relevance": "review gates and traceability",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "governance/batch-integration-direction.md",
-      "disposition": "RETAIN",
-      "purpose": "Current exact-revision draft admission evidence and integration direction",
-      "consumers": "OAIF maintainers and release reviewers",
-      "relevance": "review gates and traceability",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "tests/test_draft_admission.py",
-      "disposition": "RETAIN",
-      "purpose": "Current exact-revision draft admission evidence and integration direction",
-      "consumers": "OAIF maintainers and release reviewers",
-      "relevance": "review gates and traceability",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/stateful.mjs",
-      "disposition": "RETAIN",
-      "purpose": "Separate JavaScript stateful profile review",
-      "consumers": "OAIF review conformance runner",
-      "relevance": "cross-language state semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/check-stateful.mjs",
-      "disposition": "RETAIN",
-      "purpose": "Separate JavaScript stateful profile review",
-      "consumers": "OAIF review conformance runner",
-      "relevance": "cross-language state semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "specifications/draft-measurement-diagnostic-profiles.md",
-      "disposition": "RETAIN",
-      "purpose": "Portable resource measurement and diagnostic metadata review",
-      "consumers": "OAIF domain profile reviewers and tests",
-      "relevance": "measurement and diagnostic semantics",
-      "steward": "OAIF maintainers"
-    },
-    {
-      "path": "conformance/measurement.py",
-      "disposition": "RETAIN",
-      "purpose": "Portable resource measurement and diagnostic metadata review",
-      "consumers": "OAIF domain profile reviewers and tests",
-      "relevance": "measurement and diagnostic semantics",
+      "purpose": "Draft observation profile review: test-vectors/draft-observation-v1.json",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
       "steward": "OAIF maintainers"
     },
     {
@@ -1014,35 +814,43 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "test-vectors/draft-diagnostic-correlation-v1.json",
+      "path": "test-vectors/draft-stateful-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Portable resource measurement and diagnostic metadata review",
-      "consumers": "OAIF domain profile reviewers and tests",
-      "relevance": "measurement and diagnostic semantics",
+      "purpose": "Stateful semantic review profile",
+      "consumers": "OAIF standalone reviewers and tests",
+      "relevance": "draft semantics",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_measurement_diagnostic_profiles.py",
+      "path": "tests/native/review_numeric_api.cpp",
       "disposition": "RETAIN",
-      "purpose": "Portable resource measurement and diagnostic metadata review",
-      "consumers": "OAIF domain profile reviewers and tests",
-      "relevance": "measurement and diagnostic semantics",
+      "purpose": "Draft source-level native binding and verification",
+      "consumers": "OAIF review examples and C/C++ consumers",
+      "relevance": "draft API and native tests",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "governance/consumer-adoption-review.json",
-      "disposition": "CONTROLLED EVIDENCE",
-      "purpose": "Review-only consumer adoption and exact-revision handoff",
-      "consumers": "OAIF, ZARC and Studio integration reviewers",
-      "relevance": "cross-repository review preparation",
+      "path": "tests/requirements.txt",
+      "disposition": "RETAIN",
+      "purpose": "hash-pinned verification dependencies",
+      "consumers": "pip; standalone CI",
+      "relevance": "dependency",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "governance/build_consumer_handoff.py",
+      "path": "tests/test_admission_readiness.py",
       "disposition": "RETAIN",
-      "purpose": "Review-only consumer adoption and exact-revision handoff",
-      "consumers": "OAIF, ZARC and Studio integration reviewers",
-      "relevance": "cross-repository review preparation",
+      "purpose": "admission decision consistency tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_binary32_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Draft binary32 conversion review",
+      "consumers": "Standalone conformance review",
+      "relevance": "numeric semantics",
       "steward": "OAIF maintainers"
     },
     {
@@ -1054,11 +862,219 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/draft-consumer-adoption.md",
+      "path": "tests/test_current_source_census.py",
       "disposition": "RETAIN",
-      "purpose": "Review-only consumer adoption and exact-revision handoff",
-      "consumers": "OAIF, ZARC and Studio integration reviewers",
-      "relevance": "cross-repository review preparation",
+      "purpose": "census consistency and Git evidence tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_draft_admission.py",
+      "disposition": "RETAIN",
+      "purpose": "Current exact-revision draft admission evidence and integration direction",
+      "consumers": "OAIF maintainers and release reviewers",
+      "relevance": "review gates and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_draft_profile_bundle.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only profile packaging or interchange demonstration",
+      "consumers": "OAIF review consumers and CI",
+      "relevance": "standalone review evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_draft_registry.py",
+      "disposition": "RETAIN",
+      "purpose": "Shared review registry validation and execution evidence",
+      "consumers": "OAIF package and test runners",
+      "relevance": "conformance traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_draft_semantic_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "illustrative semantic vector tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_envelope_json_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Restricted canonical envelope representation review",
+      "consumers": "OAIF review implementations and tests",
+      "relevance": "representation semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_generated_envelope_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Envelope IDL and deterministic binding metadata",
+      "consumers": "OAIF profile generators and review validators",
+      "relevance": "representation and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_governed_service_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Governed service or negotiated admission review",
+      "consumers": "OAIF specification reviewers and conformance tests",
+      "relevance": "state and compatibility semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_interface_discovery.py",
+      "disposition": "RETAIN",
+      "purpose": "Pinned interface path discovery increment",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "source provenance and discovery",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_interop_campaign.py",
+      "disposition": "RETAIN",
+      "purpose": "End-to-end review-only interoperability campaign",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "semantic integration verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_inventory_gate.py",
+      "disposition": "RETAIN",
+      "purpose": "inventory consistency tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_local_tree_disposition.py",
+      "disposition": "RETAIN",
+      "purpose": "exact tracked-path coverage check",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_measurement_diagnostic_profiles.py",
+      "disposition": "RETAIN",
+      "purpose": "Portable resource measurement and diagnostic metadata review",
+      "consumers": "OAIF domain profile reviewers and tests",
+      "relevance": "measurement and diagnostic semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_native_surface_review.py",
+      "disposition": "RETAIN",
+      "purpose": "native review consistency tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_negotiated_admission_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Governed service or negotiated admission review",
+      "consumers": "OAIF specification reviewers and conformance tests",
+      "relevance": "state and compatibility semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_numeric_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only numeric semantics: tests/test_numeric_profile.py",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft semantics and native verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_numeric_properties.py",
+      "disposition": "RETAIN",
+      "purpose": "Review SDK local install and numeric differential checks",
+      "consumers": "OAIF native review consumers and CI",
+      "relevance": "native portability and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_observation_envelope_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only observation envelope and stream state",
+      "consumers": "OAIF semantic reviewers and conformance tests",
+      "relevance": "clock, identity and sequencing semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_observation_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Draft observation profile review: tests/test_observation_profile.py",
+      "consumers": "OAIF standalone reviewers and conformance checks",
+      "relevance": "non-normative semantic review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_review_bundle.py",
+      "disposition": "RETAIN",
+      "purpose": "candidate build and reproducibility tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_review_bundle_consumer.py",
+      "disposition": "RETAIN",
+      "purpose": "offline archive inspection tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_review_conformance_runner.py",
+      "disposition": "RETAIN",
+      "purpose": "Standalone draft conformance execution and adoption",
+      "consumers": "OAIF maintainers and independent implementers",
+      "relevance": "review evidence and documentation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_review_inventory.py",
+      "disposition": "RETAIN",
+      "purpose": "historical review consistency tests",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_shared_record_anchors.py",
+      "disposition": "RETAIN",
+      "purpose": "Static downstream interface anchor review increment",
+      "consumers": "OAIF maintainers and downstream integration reviewers",
+      "relevance": "source provenance and classification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_stateful_profiles.py",
+      "disposition": "RETAIN",
+      "purpose": "Stateful semantic review profile",
+      "consumers": "OAIF standalone reviewers and tests",
+      "relevance": "draft semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_synthetic_exchange_candidate.py",
+      "disposition": "RETAIN",
+      "purpose": "synthetic schema conformance examples",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_verify_environment.py",
+      "disposition": "RETAIN",
+      "purpose": "Regression checks for isolated verification environment inventory",
+      "consumers": "standalone CI",
+      "relevance": "verification tests",
       "steward": "OAIF maintainers"
     }
   ]
