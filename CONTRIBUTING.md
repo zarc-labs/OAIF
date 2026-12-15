@@ -14,8 +14,8 @@ A sign-off is not an independent rights clearance or a cryptographic signature.
 Do not sign on behalf of another contributor.
 
 Before admission, identify the origin, applicable license, copyright and
-redistribution rights of every affected artifact. Use Apache-2.0 for eligible
-new code and CC BY 4.0 for eligible new specification prose after the responsible
+redistribution rights of every affected artifact. Under the [licensing amendment](governance/licensing-policy-amendment.json), use
+Apache-2.0 for eligible new code and specification prose after the responsible
 rights holder confirms eligibility. Preserve original licenses and notices for
 existing material. Do not copy restricted specifications or private product
 material. Unresolved rights block normative admission.
