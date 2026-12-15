@@ -1060,6 +1060,54 @@
       "consumers": "OAIF, ZARC and Studio integration reviewers",
       "relevance": "cross-repository review preparation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-portable-types.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Portable semantic types — Executable verification",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/portable_types.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Portable semantic types — Review implementation",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "idl/draft-portable-type-model-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Portable semantic types — Machine-readable review model",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-portable-type-model.md",
+      "disposition": "RETAIN",
+      "purpose": "Portable semantic types — Review documentation",
+      "consumers": "OAIF reviewers and maintainers",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-portable-type-model-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Portable semantic types — Expected-outcome fixtures",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_portable_type_model.py",
+      "disposition": "RETAIN",
+      "purpose": "Portable semantic types — Executable verification",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "Non-normative semantic engineering and verification",
+      "steward": "OAIF maintainers"
     }
   ]
 }
