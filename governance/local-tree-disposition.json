@@ -972,6 +972,22 @@
       "consumers": "OAIF maintainers and release reviewers",
       "relevance": "review gates and traceability",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/stateful.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Separate JavaScript stateful profile review",
+      "consumers": "OAIF review conformance runner",
+      "relevance": "cross-language state semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-stateful.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Separate JavaScript stateful profile review",
+      "consumers": "OAIF review conformance runner",
+      "relevance": "cross-language state semantics",
+      "steward": "OAIF maintainers"
     }
   ]
 }
