@@ -2692,6 +2692,22 @@
       "consumers": "Standalone review verification",
       "relevance": "Review evidence integrity; not independent qualification or normative admission",
       "steward": "OAIF governance"
+    },
+    {
+      "path": "governance/interface-discovery-refresh-2026-12-15.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Later exact downstream path discovery snapshot",
+      "consumers": "OAIF interface classification reviewers",
+      "relevance": "Static interface discovery; no runtime, rights or normative admission claim",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_interface_discovery_refresh.py",
+      "disposition": "RETAIN",
+      "purpose": "Structural verification of refreshed discovery evidence",
+      "consumers": "Standalone review verification",
+      "relevance": "Static interface discovery; no runtime, rights or normative admission claim",
+      "steward": "OAIF maintainers"
     }
   ]
 }
