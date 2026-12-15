@@ -1916,6 +1916,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate semantic and requirements refinement",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/source-backed-refinement-023.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Consolidated source audit and review-only requirement and conflict refinement",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS quality and source traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/source-backed-refinement-023.md",
+      "disposition": "RETAIN",
+      "purpose": "Consolidated source audit and review-only requirement and conflict refinement",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS quality and source traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_source_backed_refinement_023.py",
+      "disposition": "RETAIN",
+      "purpose": "Consolidated source audit and review-only requirement and conflict refinement",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS quality and source traceability",
+      "steward": "OAIF maintainers"
     }
   ]
 }

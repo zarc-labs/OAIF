@@ -1,0 +1,1170 @@
+{
+  "schema": "oaif.source-backed-refinement-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "source_commit": "8995f0a2a3da4eaf329333aefecc66a738fce038",
+  "source_tree": "13d33916a90fc67fb9d77d446f6a65f514dfd68c",
+  "sources": [
+    {
+      "path": "requirements/draft-increment-01/candidates.json",
+      "git_blob": "d15f4618958670e57e9e8555065249ac8ded682c"
+    },
+    {
+      "path": "requirements/draft-increment-01/controlled-srs-review-018.json",
+      "git_blob": "03b0a5b5c0d3b76cbf5dcb5ed1618a8e257b87a8"
+    },
+    {
+      "path": "governance/source-audit-019.json",
+      "git_blob": "8960fcab282d6651b3f510df87a203484943787d"
+    },
+    {
+      "path": "governance/source-audit-020.json",
+      "git_blob": "fffd2b4d367090c82c516552833c92d0ef3c0873"
+    },
+    {
+      "path": "governance/source-audit-021.json",
+      "git_blob": "48ab49890e07f42f2e9c3d7204db4fc5773739a8"
+    },
+    {
+      "path": "governance/source-audit-022.json",
+      "git_blob": "b5a02ecdf7db204e2e56299fbdeeb0eab2beecbd"
+    }
+  ],
+  "prior_ci": {
+    "run_id": 49533923451,
+    "job_id": 152505122212,
+    "head": "8995f0a2a3da4eaf329333aefecc66a738fce038",
+    "conclusion": "success",
+    "unittest_count": 172
+  },
+  "scope": "Consolidated audit findings, review work groups, proposed requirement wording and conflict directions. No accepted resolution, normative change or executed acceptance claims. Related findings indicate review relevance, not closure or independent proof.",
+  "findings": [
+    {
+      "id": "AUD-019-01",
+      "topic": "NUMERIC_SCOPED_OUTCOME",
+      "requirements": [
+        "OAIF-REQ-C011",
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C079"
+      ],
+      "observation": "ZARC numeric overflow uses ZARC_FULL while OAIF numeric uses OVERFLOW. ZARC_FULL also describes a full queue in the core test. Match only exact numeric operation and refusal state; never global enum or ordinal equivalence.",
+      "next": "Propose scoped adapter mapping review, check actual production callers and shared vectors; no adapter implemented.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-019.json",
+      "source_blob": "8960fcab282d6651b3f510df87a203484943787d"
+    },
+    {
+      "id": "AUD-019-02",
+      "topic": "NATIVE_FLOAT_BOUNDARY",
+      "requirements": [
+        "OAIF-REQ-C011",
+        "OAIF-REQ-C027",
+        "OAIF-REQ-C079"
+      ],
+      "observation": "ZARC has a fourth native float adapter, checks representation and can return ZARC_UNAVAILABLE. OAIF binary32 accepts numerical bits only.",
+      "next": "Keep native float adaptation outside admitted bit-pattern semantics; review platform evidence before considering an optional adapter.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-019.json",
+      "source_blob": "8960fcab282d6651b3f510df87a203484943787d"
+    },
+    {
+      "id": "AUD-019-03",
+      "topic": "PARSED_BINDING_DISTINCTION",
+      "requirements": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C079"
+      ],
+      "observation": "Python numeric requires actual int, whereas parsed observation permits integral finite float within its bounds; JS represents parsed numbers differently. Common vocabulary explicitly documents this.",
+      "next": "Preserve distinction. Check representative boundary fixtures; do not normalize every binding to one coercion policy.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-019.json",
+      "source_blob": "8960fcab282d6651b3f510df87a203484943787d"
+    },
+    {
+      "id": "AUD-019-04",
+      "topic": "OBSERVATION_PROJECTION_SCOPE",
+      "requirements": [
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C013",
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C072",
+        "OAIF-REQ-C082",
+        "OAIF-REQ-C083"
+      ],
+      "observation": "Studio report projection carries provider-specific fields and optional clock/time; retains zero and false and does not infer a time domain. OAIF legacy observation is dimensionless ppm with required timestamp and declared quality.",
+      "next": "No direct general conversion established. Identify quantity/type identity and unsupported time, preserve original provenance and provider-specific payload.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-019.json",
+      "source_blob": "8960fcab282d6651b3f510df87a203484943787d"
+    },
+    {
+      "id": "AUD-019-05",
+      "topic": "RESOURCE_MEASUREMENT_SCOPE",
+      "requirements": [
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C074",
+        "OAIF-REQ-C078"
+      ],
+      "observation": "Studio retained host reports include seconds, microseconds, KiB and host intervals; supplied memory summaries contain sample completeness. OAIF draft uses explicit integer ns/B and origin/scope. Some source fields are fractional and meanings differ.",
+      "next": "Compare exact unit conversion plus scope, interval, aggregation and sample evidence before mapping. No silent rounding or host-to-target promotion.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-019.json",
+      "source_blob": "8960fcab282d6651b3f510df87a203484943787d"
+    },
+    {
+      "id": "AUD-019-06",
+      "topic": "CALLER_COVERAGE",
+      "requirements": [
+        "OAIF-REQ-C035",
+        "OAIF-REQ-C049",
+        "OAIF-REQ-C067",
+        "OAIF-REQ-C090"
+      ],
+      "observation": "Observed downstream test calls are not production caller coverage. Studio projection expects prior runtime-client admission and imported validators; their implementation and caller tree not reviewed in this slice.",
+      "next": "Continue source and caller audit; preserve ZARC and Studio authority; no replacement, rights clearance or migration approval.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-019.json",
+      "source_blob": "8960fcab282d6651b3f510df87a203484943787d"
+    },
+    {
+      "id": "AUD-020-01",
+      "topic": "CLOCK_SEMANTIC_MAPPING",
+      "requirements": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C016",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C083"
+      ],
+      "observation": "ZARC clock source/accuracy allocation, integer projection, holdover and reset conventions differ from the OAIF review clock. Width, uncertainty interpretation, rounding, overflow and lifetime semantics require explicit compatibility review.",
+      "next": "Keep separate contracts; obtain maintainer-reviewed arithmetic and clock continuity evidence before mapping. Do not equate loss placeholders with timestamps or infer synchronization trust.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-020.json",
+      "source_blob": "fffd2b4d367090c82c516552833c92d0ef3c0873"
+    },
+    {
+      "id": "AUD-020-02",
+      "topic": "SERVICE_FAILURE_EFFECTS",
+      "requirements": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C019",
+        "OAIF-REQ-C020",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C079"
+      ],
+      "observation": "ZARC service expiry can apply declared hold, stop or restart disposition, while OAIF governed-service DEADLINE refuses without registry change. These are observably different contracts.",
+      "next": "Record timeout effects separately and preserve both existing behaviors; no automatic adapter, state equivalence or global refusal mapping.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-020.json",
+      "source_blob": "fffd2b4d367090c82c516552833c92d0ef3c0873"
+    },
+    {
+      "id": "AUD-020-03",
+      "topic": "READINESS_VERSUS_HEALTH",
+      "requirements": [
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C019",
+        "OAIF-REQ-C020",
+        "OAIF-REQ-C085",
+        "OAIF-REQ-C088"
+      ],
+      "observation": "ZARC recursively computes effective readiness from descriptor dependencies; OAIF review registry validates a complete dependency graph and explicitly degrades dependent states. Stored health is not necessarily effective readiness.",
+      "next": "Separate effective readiness, stored lifecycle state and discovery availability. Require reviewed graph and recovery semantics; no inferred readiness promotion.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-020.json",
+      "source_blob": "fffd2b4d367090c82c516552833c92d0ef3c0873"
+    },
+    {
+      "id": "AUD-020-04",
+      "topic": "SENSOR_TYPE_AND_REPRESENTATION",
+      "requirements": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C013",
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C072",
+        "OAIF-REQ-C078",
+        "OAIF-REQ-C079",
+        "OAIF-REQ-C082"
+      ],
+      "observation": "ZARC sensor sample carries unit/calibration IDs, signed value and distinct sensor quality; native observation carries a separate generation and producer identity. OAIF envelope covers a narrower dimensionless value domain and different clock/availability semantics. Exact sensor codec fidelity needs maintainer review.",
+      "next": "Preserve identities and unavailable/invalid distinctions. Require reviewed field-layout, value-domain and output-effect evidence before any conversion or reuse; no general equivalence claim.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-020.json",
+      "source_blob": "fffd2b4d367090c82c516552833c92d0ef3c0873"
+    },
+    {
+      "id": "AUD-020-05",
+      "topic": "DIAGNOSTIC_AND_OWNERSHIP_BOUNDARY",
+      "requirements": [
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C035",
+        "OAIF-REQ-C037",
+        "OAIF-REQ-C038",
+        "OAIF-REQ-C069",
+        "OAIF-REQ-C082"
+      ],
+      "observation": "ZARC header-level diagnostic identity allocation and lifecycle domain/phase ownership have product-specific scope. OAIF metadata and lifecycle proposals do not establish that authority or diagnostic equivalence.",
+      "next": "Review implementation and callers separately; preserve product authority and distinguish diagnostic metadata, lifecycle and authorization. No control-path implementation.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-020.json",
+      "source_blob": "fffd2b4d367090c82c516552833c92d0ef3c0873"
+    },
+    {
+      "id": "AUD-020-06",
+      "topic": "STUDIO_PROVIDER_AND_EVIDENCE_SCOPE",
+      "requirements": [
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C027",
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C074",
+        "OAIF-REQ-C085"
+      ],
+      "observation": "Selected Studio client and contract helpers preserve workspace/project/session, exact provider/mode and scoped host resource metadata. OAIF draft discovery or measurement identities are not replacements for Studio admission or evidence semantics.",
+      "next": "Continue admission and provider/caller inventory; map only proven compatible read-only fields and keep exact evidence limitations.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-020.json",
+      "source_blob": "fffd2b4d367090c82c516552833c92d0ef3c0873"
+    },
+    {
+      "id": "AUD-020-07",
+      "topic": "CALLER_AND_QUALIFICATION_GAP",
+      "requirements": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C035",
+        "OAIF-REQ-C049",
+        "OAIF-REQ-C073",
+        "OAIF-REQ-C090"
+      ],
+      "observation": "Three actual ZARC test files declare direct calls to the audited interfaces. They were read, not executed. Other headers and Studio sections do not establish production caller coverage.",
+      "next": "Review full caller sets, independent source rights, exact-revision provider evidence and regression results before any change proposal.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-020.json",
+      "source_blob": "fffd2b4d367090c82c516552833c92d0ef3c0873"
+    },
+    {
+      "id": "AUD-021-01",
+      "topic": "QUEUE_SEMANTICS",
+      "requirements": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C084",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087"
+      ],
+      "observation": "ZARC owner-serialized native queue has route-specific continuity, reservations, ordering and scoped occupancy evidence. The OAIF synthetic subscription represents only one local FIFO and allows sequence gaps.",
+      "next": "Keep distinct; compare accepted-work identity, loss, cancellation and delivery effects by exact profile. Do not equate enqueue with delivery.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-021.json",
+      "source_blob": "48ab49890e07f42f2e9c3d7204db4fc5773739a8"
+    },
+    {
+      "id": "AUD-021-02",
+      "topic": "TRANSPORT_DECLARATIONS",
+      "requirements": [
+        "OAIF-REQ-C021",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C051",
+        "OAIF-REQ-C080",
+        "OAIF-REQ-C087",
+        "OAIF-REQ-C090"
+      ],
+      "observation": "ZARC declares ordering, delivery, capacity, latency, backpressure and failure mappings. Declaration comparison is not measured transport behavior or external standards qualification.",
+      "next": "Record declaration versus observed behavior and exact protocol/version evidence; evaluate external alternatives before new normative definitions.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-021.json",
+      "source_blob": "48ab49890e07f42f2e9c3d7204db4fc5773739a8"
+    },
+    {
+      "id": "AUD-021-03",
+      "topic": "EXECUTION_SCOPE",
+      "requirements": [
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C027",
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C071",
+        "OAIF-REQ-C081"
+      ],
+      "observation": "ZARC execution header declares caller-owned aligned storage, callback lifecycle, logical time and distinct resource/queue evidence. OAIF execution profile is a design plan only.",
+      "next": "Separate source API, binary ABI, scheduling, completion and timing obligations. Inspect implementation and actual provider callers before mapping.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-021.json",
+      "source_blob": "48ab49890e07f42f2e9c3d7204db4fc5773739a8"
+    },
+    {
+      "id": "AUD-021-04",
+      "topic": "CANCELLATION_AND_STORAGE",
+      "requirements": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C079",
+        "OAIF-REQ-C081"
+      ],
+      "observation": "Work-buffer lifetime and executor acknowledgement are distinct from a local request terminal outcome. Completion can coexist with a prior cancellation request; cessation of storage access does not establish physical outcome.",
+      "next": "Keep memory ownership and request completion independently specified; require scoped provider evidence for storage reuse and terminal outcomes.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-021.json",
+      "source_blob": "48ab49890e07f42f2e9c3d7204db4fc5773739a8"
+    },
+    {
+      "id": "AUD-021-05",
+      "topic": "RESOURCE_PROVIDER_BOUNDARIES",
+      "requirements": [
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C035",
+        "OAIF-REQ-C036",
+        "OAIF-REQ-C037",
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C081"
+      ],
+      "observation": "Product resource-provider declarations include identity, range, semantics and lifetime obligations. Callback outcome and independently measured physical evidence have different scopes.",
+      "next": "Retain product authority; portable read-only capability declarations must not substitute for product admission or resource ownership.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-021.json",
+      "source_blob": "48ab49890e07f42f2e9c3d7204db4fc5773739a8"
+    },
+    {
+      "id": "AUD-021-06",
+      "topic": "ENGINEERING_EXCHANGE",
+      "requirements": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C031",
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C047",
+        "OAIF-REQ-C063",
+        "OAIF-REQ-C070",
+        "OAIF-REQ-C089"
+      ],
+      "observation": "Shared engineering manifest has explicit artifact digests, source authority, evidence classes, decisions, unresolved items and exit limitations. Studio exchange tests separate signature validity from key trust and acceptance.",
+      "next": "Preserve exact source/evidence scope and transformation identity. Compare actual exporter/importer semantics before qualification.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-021.json",
+      "source_blob": "48ab49890e07f42f2e9c3d7204db4fc5773739a8"
+    },
+    {
+      "id": "AUD-021-07",
+      "topic": "SCHEMA_DUPLICATION",
+      "requirements": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C035",
+        "OAIF-REQ-C049",
+        "OAIF-REQ-C063",
+        "OAIF-REQ-C070",
+        "OAIF-REQ-C090"
+      ],
+      "observation": "At pinned revisions 13 of 13 corresponding local-engineering files have exact Git blob identity. This is byte identity only, not ownership or validation equivalence.",
+      "next": "Keep existing authority and mirrored artifacts pending reviewed source-of-truth and consumer mapping. Audit actual validators and generators.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-021.json",
+      "source_blob": "48ab49890e07f42f2e9c3d7204db4fc5773739a8"
+    },
+    {
+      "id": "AUD-022-01",
+      "topic": "MEASUREMENT_AGGREGATION",
+      "requirements": [
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C074",
+        "OAIF-REQ-C078"
+      ],
+      "observation": "Process lifetime RSS, traced Python allocations and supplied sampled maxima describe different populations and aggregation intervals. Shared byte units do not establish equivalence.",
+      "next": "Require aggregation basis, scope, interval, collector limitations and provenance; do not promote sampled maxima to continuous bounds.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-022.json",
+      "source_blob": "b5a02ecdf7db204e2e56299fbdeeb0eab2beecbd"
+    },
+    {
+      "id": "AUD-022-02",
+      "topic": "DOMAIN_COUNTER_EVIDENCE",
+      "requirements": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C074",
+        "OAIF-REQ-C083"
+      ],
+      "observation": "Whole-interface and power-domain observations differ from process-attributed resource measurements. Source counter width, identity, sampling windows and declared bounds affect comparability.",
+      "next": "Preserve declared source scope and counter interpretation; qualify conversions and exclude unsupported attribution.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-022.json",
+      "source_blob": "b5a02ecdf7db204e2e56299fbdeeb0eab2beecbd"
+    },
+    {
+      "id": "AUD-022-03",
+      "topic": "DIAGNOSTIC_METADATA",
+      "requirements": [
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C038",
+        "OAIF-REQ-C069",
+        "OAIF-REQ-C082"
+      ],
+      "observation": "ZARC diagnostic identity distinguishes record quality from clock synchronization and checks source/epoch provenance consistency; OAIF review correlates membership with different quality labels.",
+      "next": "Keep separate dimensions and preserve unmapped semantics. Do not equate group completeness with diagnostic validity.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-022.json",
+      "source_blob": "b5a02ecdf7db204e2e56299fbdeeb0eab2beecbd"
+    },
+    {
+      "id": "AUD-022-04",
+      "topic": "DECLARED_CLOCK_MAPPING",
+      "requirements": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C016",
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C069",
+        "OAIF-REQ-C083"
+      ],
+      "observation": "ZARC finite capture collection has caller-pinned clock anchors, interval comparisons, reference identity and loss completeness. OAIF current diagnostic correlation does not establish cross-clock ordering.",
+      "next": "Evaluate a separately scoped read-only interval mapping, distinguishing declared calibration from independently validated measurement.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-022.json",
+      "source_blob": "b5a02ecdf7db204e2e56299fbdeeb0eab2beecbd"
+    },
+    {
+      "id": "AUD-022-05",
+      "topic": "REQUIREMENTS_EXCHANGE_BOUNDARY",
+      "requirements": [
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C047",
+        "OAIF-REQ-C063",
+        "OAIF-REQ-C070",
+        "OAIF-REQ-C078"
+      ],
+      "observation": "Studio's CSV and local ReqIF profiles exchange a limited set of requirement fields and declared links, while local review history and authoritative baseline evidence have separate identity. ReqIF native relations and external vendor mappings are outside its profile.",
+      "next": "Define format/version and supported field/link subset, preserve original controlled records separately and record excluded fields. No universal ReqIF compliance claim.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-022.json",
+      "source_blob": "b5a02ecdf7db204e2e56299fbdeeb0eab2beecbd"
+    },
+    {
+      "id": "AUD-022-06",
+      "topic": "SCHEMA_MIGRATION_AUTHORITY",
+      "requirements": [
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C035",
+        "OAIF-REQ-C047",
+        "OAIF-REQ-C063",
+        "OAIF-REQ-C066",
+        "OAIF-REQ-C070"
+      ],
+      "observation": "Studio document migration uses registered integer version steps and explicit validation. This is not equivalent to OAIF exact semantic contract revision admission or the shared engineering registry's version declarations.",
+      "next": "Keep product migration ownership; require explicit source/target identities and independently reviewed loss disposition.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "source_path": "governance/source-audit-022.json",
+      "source_blob": "b5a02ecdf7db204e2e56299fbdeeb0eab2beecbd"
+    }
+  ],
+  "work_groups": [
+    {
+      "id": "OAIF-WR-numeric",
+      "findings": [
+        "AUD-019-01",
+        "AUD-019-02",
+        "AUD-019-03"
+      ],
+      "title": "Exact operation and binding outcomes, native representation boundary",
+      "next": "Review numeric outcome mappings, exact argument domains and representable conversion evidence.",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-WR-observations",
+      "findings": [
+        "AUD-019-04",
+        "AUD-020-04"
+      ],
+      "title": "Typed observations and provenance",
+      "next": "Preserve quantity/type/calibration identity, availability and clock context; review unmapped fields.",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-WR-clock",
+      "findings": [
+        "AUD-020-01",
+        "AUD-022-04"
+      ],
+      "title": "Clock uncertainty and continuity",
+      "next": "Review applicable clock mappings, epoch lifetime and interval ordering; keep lost and unavailable distinct.",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-WR-lifecycle",
+      "findings": [
+        "AUD-020-02",
+        "AUD-020-03"
+      ],
+      "title": "Lifecycle and effective readiness",
+      "next": "Define deadline refusal versus failure disposition and graph-based readiness/recovery.",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-WR-communication",
+      "findings": [
+        "AUD-021-01",
+        "AUD-021-02"
+      ],
+      "title": "Communication and transport scope",
+      "next": "Compare declared and observed delivery, ordering, continuity and resource policies; external standards review remains open.",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-WR-execution",
+      "findings": [
+        "AUD-021-03",
+        "AUD-021-04"
+      ],
+      "title": "Execution and storage ownership",
+      "next": "Separate cancellation request, acknowledgement, completion, resource lifetime and qualified timing.",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-WR-resources",
+      "findings": [
+        "AUD-019-05",
+        "AUD-022-01",
+        "AUD-022-02"
+      ],
+      "title": "Measurement provenance and aggregation",
+      "next": "Preserve measured population, origin, aggregation, intervals and limitations.",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-WR-diagnostics",
+      "findings": [
+        "AUD-020-05",
+        "AUD-022-03"
+      ],
+      "title": "Diagnostic metadata and authority",
+      "next": "Keep diagnostic quality, correlation, clock semantics and product authority separate.",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-WR-ownership",
+      "findings": [
+        "AUD-020-06",
+        "AUD-021-05",
+        "AUD-021-07",
+        "AUD-022-06"
+      ],
+      "title": "Provider, schema and migration authority",
+      "next": "Retain product admission, existing source authority, exact version/representation identity and reviewed migration.",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-WR-exchange",
+      "findings": [
+        "AUD-021-06",
+        "AUD-022-05"
+      ],
+      "title": "Engineering exchange",
+      "next": "Preserve trace identity, original artifact bytes, provenance and explicit loss.",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "OAIF-WR-qualification",
+      "findings": [
+        "AUD-019-06",
+        "AUD-020-07"
+      ],
+      "title": "Caller and qualification evidence",
+      "next": "Complete caller inventory, independent review, rights and representative regression evidence.",
+      "status": "OPEN_REVIEW_REQUIRED"
+    }
+  ],
+  "proposals": [
+    {
+      "proposal_id": "OAIF-CHG-C005",
+      "requirement": "OAIF-REQ-C005",
+      "target": "1.0.0",
+      "source_findings": [
+        "AUD-020-02",
+        "AUD-021-04"
+      ],
+      "original_statement": "Each operation shall specify its semantic refusal outcomes and any permitted state effects.",
+      "original_acceptance": "Exercise each documented refusal; verify observed state effects equal the contract.",
+      "proposed_statement": "Each operation shall specify its semantic refusal outcomes and the permitted effects on observable state, output storage and evidence records, distinguishing unchanged refusal from a declared failure-induced transition.",
+      "proposed_acceptance": "For each declared refusal, compare pre/post state, outputs and applicable evidence records; verify the exact declared effect, including an unchanged refusal and a separately declared failure-induced transition.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "proposal_origin": "INCREMENT_023"
+    },
+    {
+      "proposal_id": "OAIF-CHG-C012",
+      "requirement": "OAIF-REQ-C012",
+      "target": "1.0.0",
+      "source_findings": [
+        "AUD-019-04",
+        "AUD-020-04"
+      ],
+      "original_statement": "Each typed observation shall identify its quantity and declared type revision.",
+      "original_acceptance": "Verify that unknown or incompatible quantity/type pairs refuse admission.",
+      "proposed_statement": "Each typed observation shall identify its quantity and declared type revision, with applicable unit and value-domain semantics defined by the exact contract; an unsupported identity or value domain shall not be silently substituted.",
+      "proposed_acceptance": "Test exact supported and incompatible quantity/type/unit combinations, missing identity and signed or unavailable values outside the selected profile; verify refusal or explicitly declared unsupported mapping.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "proposal_origin": "INCREMENT_023"
+    },
+    {
+      "proposal_id": "OAIF-CHG-C018",
+      "requirement": "OAIF-REQ-C018",
+      "target": "1.0.0",
+      "source_findings": [
+        "AUD-020-01",
+        "AUD-021-01"
+      ],
+      "original_statement": "A sequencing profile shall define restart, counter exhaustion and epoch replacement behavior.",
+      "original_acceptance": "Exercise each applicable transition; verify no implicit reuse of an invalid continuity context.",
+      "proposed_statement": "A sequencing profile shall define restart, counter exhaustion and epoch replacement behavior within its declared continuity and persistence scope, without implicitly reusing a retired or invalid context.",
+      "proposed_acceptance": "Exercise live replacement, exhaustion, retired-epoch refusal and applicable restart behavior; distinguish bounded live context from durable continuity and record unsupported restart guarantees.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "proposal_origin": "INCREMENT_023"
+    },
+    {
+      "proposal_id": "OAIF-CHG-C019",
+      "requirement": "OAIF-REQ-C019",
+      "target": "1.0.0",
+      "source_findings": [
+        "AUD-020-02",
+        "AUD-020-03"
+      ],
+      "original_statement": "The service lifecycle profile shall specify permitted transitions and refusal effects.",
+      "original_acceptance": "Exercise allowed and forbidden transitions from each declared state.",
+      "proposed_statement": "Each service lifecycle profile shall specify initial state, permitted transitions, deadline semantics and the effects of refusal or declared failure disposition, without treating effective readiness as an interchangeable state label.",
+      "proposed_acceptance": "Exercise allowed and forbidden transitions from each declared state, inclusive/exclusive deadline boundaries as specified, and the declared state effect of timeout and refusal.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "proposal_origin": "INCREMENT_023"
+    },
+    {
+      "proposal_id": "OAIF-CHG-C020",
+      "requirement": "OAIF-REQ-C020",
+      "target": "1.0.0",
+      "source_findings": [
+        "AUD-020-03"
+      ],
+      "original_statement": "The service profile shall define the effects of dependency readiness loss on dependent services.",
+      "original_acceptance": "Verify declared dependency-loss behavior and explicit recovery against a service graph.",
+      "proposed_statement": "A service profile shall define mandatory dependency readiness, its relationship to declared lifecycle state, the effect of dependency loss on dependent services and the conditions for explicit recovery.",
+      "proposed_acceptance": "Exercise a branching service graph with dependency loss and restoration; compare declared states and effective readiness separately and verify the specified recovery policy.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "proposal_origin": "INCREMENT_023"
+    },
+    {
+      "proposal_id": "OAIF-CHG-C023",
+      "requirement": "OAIF-REQ-C023",
+      "target": "1.0.0",
+      "source_findings": [
+        "AUD-021-01",
+        "AUD-021-02"
+      ],
+      "original_statement": "Each essential communication contract shall specify its applicable delivery and ordering guarantees independently of transport.",
+      "original_acceptance": "Run shared behavior fixtures on each claimed mapping and record deviations or unsupported guarantees.",
+      "proposed_statement": "Each essential communication contract shall specify the scope of accepted work, delivery, ordering, continuity and capacity guarantees independently of a selected transport, distinguishing declarations from verified behavior.",
+      "proposed_acceptance": "Run scoped shared behavior cases on each claimed mapping, including accepted enqueue versus delivery, ordering, loss, full capacity and continuity; record unsupported guarantees without inferring transport qualification.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "proposal_origin": "INCREMENT_023"
+    },
+    {
+      "proposal_id": "OAIF-CHG-C024",
+      "requirement": "OAIF-REQ-C024",
+      "target": "1.0.0",
+      "source_findings": [
+        "AUD-021-03",
+        "AUD-021-04"
+      ],
+      "original_statement": "A request-response contract shall define the permitted terminal outcomes and cancellation behavior.",
+      "original_acceptance": "Exercise successful, refused and cancelled requests and applicable late completion cases.",
+      "proposed_statement": "A request-response contract shall define permitted terminal outcomes, cancellation request and acknowledgement semantics, and applicable completion ordering; no terminal label shall imply storage release or physical effect outside its declared scope.",
+      "proposed_acceptance": "Exercise success, refusal, cancellation request, acknowledged cancellation, completion after a cancellation request and applicable late completion; verify scope and terminal disposition without inferring storage or physical effects.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "proposal_origin": "INCREMENT_023"
+    },
+    {
+      "requirement": "OAIF-REQ-C044",
+      "target": "future",
+      "source_finding": "AUD-022-01",
+      "original_statement": "A measurement record shall identify its quantity, unit, time context, origin and validity.",
+      "original_acceptance": "Test observed, supplied and unavailable cases; reject unsupported conflation of measurement scopes.",
+      "proposed_statement": "For each supported measurement profile, declare the quantity, unit, measured population, aggregation basis, time context, origin, availability and applicable validity limitations.",
+      "proposed_acceptance": "Compare a process lifetime maximum, supplied sampled maximum and observed workload value in synthetic records; incompatible aggregation or scope must not be silently treated as equivalent.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "source_findings": [
+        "AUD-022-01"
+      ],
+      "proposal_origin": "AUDIT_022_PRESERVED",
+      "proposal_id": "OAIF-CHG-C044"
+    },
+    {
+      "requirement": "OAIF-REQ-C047",
+      "target": "future",
+      "source_finding": "AUD-022-06",
+      "original_statement": "An engineering exchange contract shall preserve artifact identity and provenance through supported exchanges.",
+      "original_acceptance": "Round-trip example artifacts and verify identity and provenance or explicit unsupported disposition.",
+      "proposed_statement": "A supported engineering exchange shall identify source artifact and revision, representation identity, transformation identity where applicable, and integrity/provenance disposition without implying source authority or authenticity.",
+      "proposed_acceptance": "Compare unchanged and transformed synthetic artifacts, unsupported migration and missing provenance. Verify exact identities or explicit disposition; independently verify trust before any authority claim.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "source_findings": [
+        "AUD-022-06"
+      ],
+      "proposal_origin": "AUDIT_022_PRESERVED",
+      "proposal_id": "OAIF-CHG-C047"
+    },
+    {
+      "requirement": "OAIF-REQ-C069",
+      "target": "future",
+      "source_finding": "AUD-022-03",
+      "original_statement": "A proposed diagnostic mapping shall identify which fault and diagnostic metadata semantics are equivalent and which require explicit limitations.",
+      "original_acceptance": "Compare declared mapping against representative benign diagnostic metadata fixtures; record unmapped semantics.",
+      "proposed_statement": "A diagnostic mapping shall explicitly identify the supported source and target revisions and separately dispose of record quality, clock quality, source identity, correlation completeness and other applicable metadata.",
+      "proposed_acceptance": "Compare benign synthetic records with independent record/clock quality and complete/incomplete membership; report unsupported fields and do not infer validity from completeness.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "source_findings": [
+        "AUD-022-03"
+      ],
+      "proposal_origin": "AUDIT_022_PRESERVED",
+      "proposal_id": "OAIF-CHG-C069"
+    },
+    {
+      "requirement": "OAIF-REQ-C070",
+      "target": "future",
+      "source_finding": "AUD-022-05",
+      "original_statement": "A requirements exchange mapping shall preserve stable requirement identities and applicable trace links or declare explicit mapping loss.",
+      "original_acceptance": "Round-trip a synthetic requirement set with trace relationships and compare identities and links.",
+      "proposed_statement": "Each supported requirements exchange mapping shall identify its exact source and target format/profile revisions and preserve stable identities and applicable trace links, or explicitly report mapping loss or refusal.",
+      "proposed_acceptance": "Round-trip a synthetic requirement hierarchy and declared trace links within the supported profile. Include fields outside the profile and require explicit unsupported disposition without changing the authoritative source.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "source_findings": [
+        "AUD-022-05"
+      ],
+      "proposal_origin": "AUDIT_022_PRESERVED",
+      "proposal_id": "OAIF-CHG-C070"
+    },
+    {
+      "requirement": "OAIF-REQ-C074",
+      "target": "future",
+      "source_finding": "AUD-022-02",
+      "original_statement": "Resource evidence shall distinguish target measurements, host measurements and supplied samples.",
+      "original_acceptance": "Check representative records and reject claims that host or supplied-sample evidence alone qualifies target bounds.",
+      "proposed_statement": "A resource evidence declaration shall preserve measured population, acquisition origin and qualification scope when projecting observations between supported representations.",
+      "proposed_acceptance": "Exercise distinct host-process, host-domain, target and supplied-sample declarations; reject unsupported promotion of evidence to a different measured population or qualification scope.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "source_findings": [
+        "AUD-022-02"
+      ],
+      "proposal_origin": "AUDIT_022_PRESERVED",
+      "proposal_id": "OAIF-CHG-C074"
+    },
+    {
+      "proposal_id": "OAIF-CHG-C079",
+      "requirement": "OAIF-REQ-C079",
+      "target": "1.0.0",
+      "source_findings": [
+        "AUD-019-01",
+        "AUD-019-02",
+        "AUD-019-03",
+        "AUD-020-02"
+      ],
+      "original_statement": "Each binding mapping shall identify how its exposed error outcomes correspond to semantic contract outcomes.",
+      "original_acceptance": "For each declared semantic outcome, verify the binding returns the mapped outcome without ambiguous success.",
+      "proposed_statement": "Each binding mapping shall identify operation-specific correspondence between exposed outcomes and the exact semantic contract revision, including permitted state/output effects and unsupported outcomes; shared labels or enum ordinals alone shall not establish correspondence.",
+      "proposed_acceptance": "Compare declared mappings for success, invalid input, numeric range refusal and unrelated capacity refusal; verify scoped state/output effects and explicit unsupported disposition without ambiguous success.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "proposal_origin": "INCREMENT_023"
+    },
+    {
+      "proposal_id": "OAIF-CHG-C081",
+      "requirement": "OAIF-REQ-C081",
+      "target": "1.0.0",
+      "source_findings": [
+        "AUD-021-03",
+        "AUD-021-04",
+        "AUD-021-05"
+      ],
+      "original_statement": "A profile that declares static allocation support shall identify its required storage and initialization assumptions without requiring a heap.",
+      "original_acceptance": "Inspect declared resource assumptions and execute its applicable conformance cases in a representative no-heap configuration.",
+      "proposed_statement": "A profile declaring static allocation support shall identify its required storage, alignment, initialization, lifetime and access-cessation obligations without requiring a heap, within the declared binding and platform scope.",
+      "proposed_acceptance": "Inspect storage and initialization assumptions and execute representative no-heap cases for acquisition, pending work, cancellation and acknowledged release; measure applicable resource limits and record unsupported platform claims.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "proposal_origin": "INCREMENT_023"
+    },
+    {
+      "requirement": "OAIF-REQ-C083",
+      "target": "1.0.0",
+      "source_finding": "AUD-022-04",
+      "original_statement": "A time profile shall prohibit comparison of distinct clock domains unless an applicable declared mapping is available.",
+      "original_acceptance": "Test same-domain comparison, distinct domains without mapping and an applicable synthetic mapping with documented uncertainty.",
+      "proposed_statement": "Comparison of distinct clock domains shall require an applicable declared mapping with reference domain and epoch, validity scope and uncertainty semantics; absent or incompatible mapping shall not establish temporal order.",
+      "proposed_acceptance": "Compare same-domain, unmapped, incompatible-reference and overlapping uncertainty interval examples; assert order only within the declared supported mapping semantics. Independently validate calibration before claiming physical timing.",
+      "status": "PROPOSED_CHANGE_REVIEW_REQUIRED",
+      "evidence_state": "NOT_VERIFIED",
+      "source_findings": [
+        "AUD-022-04"
+      ],
+      "proposal_origin": "AUDIT_022_PRESERVED",
+      "proposal_id": "OAIF-CHG-C083"
+    }
+  ],
+  "conflicts": [
+    {
+      "conflict": "OAIF-CR-G01",
+      "requirements": [
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C016",
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C078"
+      ],
+      "source_findings": [
+        "AUD-020-01",
+        "AUD-022-04"
+      ],
+      "proposed_direction": "Retain source widths; review exact conversion, explicit refusal and uncertainty boundaries; do not narrow silently.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-G02",
+      "requirements": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C016",
+        "OAIF-REQ-C079"
+      ],
+      "source_findings": [
+        "AUD-019-04",
+        "AUD-020-01",
+        "AUD-022-03"
+      ],
+      "proposed_direction": "Maintain profile-specific clock quality vocabulary; separate record quality, clock quality and trust.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-G03",
+      "requirements": [
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C084"
+      ],
+      "source_findings": [
+        "AUD-020-01",
+        "AUD-021-01"
+      ],
+      "proposed_direction": "Distinguish live context, route continuity, epoch allocation and durable restart; no inferred durable guarantee.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-G04",
+      "requirements": [
+        "OAIF-REQ-C019",
+        "OAIF-REQ-C020",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C085"
+      ],
+      "source_findings": [
+        "AUD-020-02",
+        "AUD-020-03"
+      ],
+      "proposed_direction": "Preserve distinct deadline effects and distinguish stored state from effective readiness; do not assert state equivalence.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-G05",
+      "requirements": [
+        "OAIF-REQ-C021",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C080"
+      ],
+      "source_findings": [
+        "AUD-021-02"
+      ],
+      "proposed_direction": "Compare exact identities, revision and representation declarations; a capability declaration is not admitted compatibility.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-G06",
+      "requirements": [
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C072",
+        "OAIF-REQ-C077",
+        "OAIF-REQ-C078"
+      ],
+      "source_findings": [
+        "AUD-019-03",
+        "AUD-020-04",
+        "AUD-022-05"
+      ],
+      "proposed_direction": "Separate parsed argument domains, canonical bytes and format-specific fidelity; review explicit loss or refusal.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-G07",
+      "requirements": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C078"
+      ],
+      "source_findings": [
+        "AUD-019-04",
+        "AUD-019-05",
+        "AUD-020-04",
+        "AUD-022-01"
+      ],
+      "proposed_direction": "Preserve quantity identity and aggregation, not only numerical unit equality; validate supported domains.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-G08",
+      "requirements": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C013",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C079"
+      ],
+      "source_findings": [
+        "AUD-019-01",
+        "AUD-019-02",
+        "AUD-020-02",
+        "AUD-021-04",
+        "AUD-022-03"
+      ],
+      "proposed_direction": "Use operation-scoped outcomes and declared state effects; keep memory cessation, quality and success distinct.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-G09",
+      "requirements": [
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C031",
+        "OAIF-REQ-C074"
+      ],
+      "source_findings": [
+        "AUD-019-05",
+        "AUD-020-06",
+        "AUD-022-01",
+        "AUD-022-02"
+      ],
+      "proposed_direction": "Preserve origin, measured population, aggregation and qualification scope; require independent evidence.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-G10",
+      "requirements": [
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C032",
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C034"
+      ],
+      "source_findings": [
+        "AUD-020-07"
+      ],
+      "proposed_direction": "Keep independent admission and rights gates blocked until accountable evidence exists; internal tests cannot clear them.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-G11",
+      "requirements": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087",
+        "OAIF-REQ-C090"
+      ],
+      "source_findings": [
+        "AUD-021-01",
+        "AUD-021-02",
+        "AUD-021-04"
+      ],
+      "proposed_direction": "Determine essential communication semantics using exact external alternatives and caller needs; local experiments remain nonnormative.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-OAIF-QO-01",
+      "requirements": [
+        "OAIF-REQ-C006",
+        "OAIF-REQ-C077"
+      ],
+      "source_findings": [],
+      "proposed_direction": "Retain distinction between authoritative definition/generation and reproducibility/provenance; source audit does not resolve it.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "No directly linked finding in this audit slice; review original conflict and obtain applicable evidence."
+    },
+    {
+      "conflict": "OAIF-CR-OAIF-QO-02",
+      "requirements": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C083"
+      ],
+      "source_findings": [
+        "AUD-020-01",
+        "AUD-022-04"
+      ],
+      "proposed_direction": "Retain clock identity and cross-domain comparison as separate acceptance responsibilities.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-OAIF-QO-03",
+      "requirements": [
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C084"
+      ],
+      "source_findings": [
+        "AUD-020-01",
+        "AUD-021-01"
+      ],
+      "proposed_direction": "Separate sequence identity, continuity allocation and refusal state effects.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-OAIF-QO-04",
+      "requirements": [
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C009",
+        "OAIF-REQ-C080",
+        "OAIF-REQ-C088"
+      ],
+      "source_findings": [
+        "AUD-020-03",
+        "AUD-021-02"
+      ],
+      "proposed_direction": "Separate dependency validity, exclusions, version-scoped capability and behavioral composition.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-OAIF-QO-05",
+      "requirements": [
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C078"
+      ],
+      "source_findings": [
+        "AUD-019-03",
+        "AUD-020-04",
+        "AUD-022-05"
+      ],
+      "proposed_direction": "Separate within-domain fidelity from unsupported/lossy mapping disposition.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-OAIF-QO-06",
+      "requirements": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C073"
+      ],
+      "source_findings": [
+        "AUD-020-07"
+      ],
+      "proposed_direction": "Separate existence of a trace link from sufficiency of applicable boundary evidence.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    },
+    {
+      "conflict": "OAIF-CR-OAIF-QO-07",
+      "requirements": [
+        "OAIF-REQ-C032",
+        "OAIF-REQ-C056"
+      ],
+      "source_findings": [],
+      "proposed_direction": "Retain distinct artifact rights admission and published access terms; no legal evidence obtained.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "No directly linked finding in this audit slice; review original conflict and obtain applicable evidence."
+    },
+    {
+      "conflict": "OAIF-CR-OAIF-QO-08",
+      "requirements": [
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C034",
+        "OAIF-REQ-C050"
+      ],
+      "source_findings": [],
+      "proposed_direction": "Preserve distinct reviewed integration, exact SRS approval and release authorization gates.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "No directly linked finding in this audit slice; review original conflict and obtain applicable evidence."
+    },
+    {
+      "conflict": "OAIF-CR-OAIF-QO-09",
+      "requirements": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C085",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087"
+      ],
+      "source_findings": [
+        "AUD-021-01",
+        "AUD-021-02",
+        "AUD-021-04"
+      ],
+      "proposed_direction": "Resolve essential scope before adopting general or pattern-specific guarantees; no automatic removal.",
+      "status": "OPEN_REVIEW_REQUIRED",
+      "decision": "NOT_ACCEPTED",
+      "missing_evidence": "Review applicable exact source semantics, alternatives, acceptance evidence and independent disposition."
+    }
+  ]
+}
