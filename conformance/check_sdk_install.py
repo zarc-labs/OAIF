@@ -1,4 +1,5 @@
 """Build and consume the local review C SDK from an isolated install prefix."""
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -9,6 +10,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def run(args, cwd):
     subprocess.run(args,cwd=cwd,check=True,timeout=90)
+
+
+def verify_consumer_tests(build, root):
+    command = ["ctest", "--test-dir", str(build), "-C", "Release"]
+    inventory = subprocess.run(command + ["--show-only=json-v1"], cwd=root,
+                               check=True, capture_output=True, text=True, timeout=90)
+    tests = json.loads(inventory.stdout)["tests"]
+    names = sorted(test["name"] for test in tests)
+    if names != ["c_consumer", "cpp_consumer"]:
+        raise RuntimeError(f"Installed consumer test inventory differs: {names}")
+    subprocess.run(command + ["--output-on-failure", "--no-tests=error"], cwd=root,
+                   check=True, timeout=90)
 
 
 def main():
@@ -31,7 +44,7 @@ def main():
              "-DCMAKE_BUILD_TYPE=Release",f"-DOAIFReview_DIR={config}",
              "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF","-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"],root)
         run(["cmake","--build",str(root/"consumer-build"),"--config","Release"],root)
-        run(["ctest","--test-dir",str(root/"consumer-build"),"-C","Release","--output-on-failure"],root)
+        verify_consumer_tests(root/"consumer-build", root)
         # Optional unknown components must be explicitly unavailable, even
         # when the caller's prior discovery variables contain a stale value.
         optional = root/"optional-component"

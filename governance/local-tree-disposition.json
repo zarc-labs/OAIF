@@ -2932,6 +2932,14 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "Preserve historical evidence and distinguish execution consistency from qualification",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_installed_sdk_inventory.py",
+      "disposition": "RETAIN",
+      "purpose": "Verify complete installed C and C++ consumer test inventory",
+      "consumers": "OAIF maintainers and SDK reviewers",
+      "relevance": "Review-only install regression evidence",
+      "steward": "OAIF maintainers"
     }
   ]
 }
