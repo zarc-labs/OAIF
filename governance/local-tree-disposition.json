@@ -1676,6 +1676,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate source-level binding and generation evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/review-evidence-index.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Consolidated candidate evidence review and pinned artifact integrity",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirement traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/review-evidence-index.md",
+      "disposition": "RETAIN",
+      "purpose": "Consolidated candidate evidence review and pinned artifact integrity",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirement traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_consolidated_evidence.py",
+      "disposition": "RETAIN",
+      "purpose": "Consolidated candidate evidence review and pinned artifact integrity",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirement traceability",
+      "steward": "OAIF maintainers"
     }
   ]
 }

@@ -1,7 +1,7 @@
 name: Standalone review verification
 on:
   push:
-    branches: [main, pre-main]
+    branches: [main, pre-main, requirements/candidate-increment-01]
   pull_request:
     branches: [main, pre-main]
   workflow_dispatch:
