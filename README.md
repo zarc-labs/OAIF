@@ -24,6 +24,8 @@ The [synthetic exchange review candidate 0.1.0-candidate.1](candidates/0.1.0-can
 
 The historical [transition inventory](governance/interface-inventory.json) is preserved at its original source revisions. The [current source census](governance/current-source-census.json) records exact Git blob identity changes for those same paths at the reviewed current `main` commits. It is a non-normative review input: changed paths still require semantic and caller review, and all rights-clearance and normative-admission decisions remain open.
 
+The [15 December discovery increment](governance/interface-discovery-2026-12-15.json) compares later pinned complete trees against the previous census and records additional path-based review candidates. It does not classify callers or rights. Reproduce the increment with local clones: `python -m governance.discover_interfaces --zarc ../ZARC --studio ../ZARC-Studio`.
+
 ## Standalone verification
 
 Use CPython 3.12 on a platform for which the lock includes compatible wheels. The standalone workflow runs on Ubuntu 24.04.
@@ -96,3 +98,11 @@ The consumer checks the bounded archive without extraction, requires the exact f
 To inspect the optional review metadata without a checkout, also copy the three JSON sidecars and obtain the expected provenance SHA-256 through a trusted separate process. Add `--metadata-dir . --expected-provenance-sha256 "$PROVENANCE_SHA256"` to the inspection command. The verifier checks the provenance subject and sidecar hashes, SBOM member hashes and relationships, and the declared verification dependency inventory. This is not external SPDX validation, proof of installed dependencies, signature verification, or production qualification. The production readiness report is separate from these three metadata sidecars.
 
 The standalone workflow also records `installed-verification-environment.json` after installation in its isolated virtual environment. The inventory compares the actual installed distribution versions and downloaded wheel identities with the verification lock, separates bootstrap tools, and records declared license metadata without making a legal license conclusion. It is verification-environment evidence, not proof of installed-file integrity or production dependency qualification.
+
+### Draft observation profile review
+
+The [draft observation profile](specifications/draft-observation-profile.md) defines a provisional read-only dimensionless observation, with a [draft registry](registry/draft-interfaces.json), JSON Schema and shared review vectors. The Python and JavaScript validators are separately coded review examples, not independently qualified implementations. Run `node conformance/check-observations.mjs` for the JavaScript review check. No normative admission, release or authority transfer follows.
+
+### Core draft profiles and consolidated review
+
+See the [draft interface registry](registry/draft-interfaces.json) and [standalone conformance guide](docs/draft-conformance-guide.md). The registry includes numeric scaling, binary32 conversion, observation, clock quality, record sequencing, service lifecycle and compatibility proposals. Run `python -m conformance.run_review` with the locked Python dependencies, Node.js and C11 compiler available. This remains review evidence only.
