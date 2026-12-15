@@ -2972,6 +2972,14 @@
       "consumers": "OAIF maintainers and SDK reviewers",
       "relevance": "Review-only SDK execution evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/delivery-caller-review-2026-12-15.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Exact-revision producer, consumer and pinned review candidate source classification",
+      "consumers": "OAIF maintainers and interoperability reviewers",
+      "relevance": "Issue 56 partial source review; no normative admission or current paired execution",
+      "steward": "OAIF maintainers"
     }
   ]
 }
