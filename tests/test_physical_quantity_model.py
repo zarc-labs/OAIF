@@ -21,6 +21,16 @@ class PhysicalQuantityModelTest(unittest.TestCase):
         self.assertEqual(report["invalid_models"], 14)
         self.assertGreater(report["roundtrips"], 0)
         self.assertEqual(report["mutation_isolation"], 1)
+        counts = {}
+        for unit in model["units"]:
+            kind = unit["quantity"]
+            counts[kind] = counts.get(kind, 0) + 1
+        self.assertEqual(report["availability_pairs"], len(model["units"]) ** 2)
+        self.assertEqual(report["incompatible_pairs"],
+                         len(model["units"]) ** 2 - sum(n ** 2 for n in counts.values()))
+        self.assertEqual(report["compositions"],
+                         sum(n ** 3 * (2 if kind == "absolute-temperature" else 3)
+                             for kind, n in counts.items()))
 
 
 if __name__ == "__main__":
