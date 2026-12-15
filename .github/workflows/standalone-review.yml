@@ -73,6 +73,8 @@ jobs:
         run: |
           cc --version
           python -m conformance.check_numeric_native
+      - name: Build and verify local review SDK installation
+        run: python -m conformance.check_sdk_install
       - name: Run consolidated draft conformance and record evidence
         run: '"$RUNNER_TEMP/oaif-verify/bin/python" -m conformance.run_review --output "$RUNNER_TEMP/oaif-review-first/draft-conformance-report.json"'
       - name: Demonstrate cross-language observation exchange
