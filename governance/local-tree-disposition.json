@@ -1988,6 +1988,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate reuse, requirements and evidence scope",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/srs-candidate-preview-026.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Alternate complete SRS review preview, proposed change and impact trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS refinement and independent review preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/OAIF-SRS-review-preview-026.md",
+      "disposition": "RETAIN",
+      "purpose": "Alternate complete SRS review preview, proposed change and impact trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS refinement and independent review preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_srs_candidate_preview_026.py",
+      "disposition": "RETAIN",
+      "purpose": "Alternate complete SRS review preview, proposed change and impact trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate SRS refinement and independent review preparation",
+      "steward": "OAIF maintainers"
     }
   ]
 }
