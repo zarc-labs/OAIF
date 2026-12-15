@@ -2204,6 +2204,46 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "partial typed observation identity evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/branching-service-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Branching service lifecycle review and existing implementation verification",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial service lifecycle and dependency evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/branching-service-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Branching service lifecycle review and existing implementation verification",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial service lifecycle and dependency evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/branching-service-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Branching service lifecycle review and existing implementation verification",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial service lifecycle and dependency evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_branching_service_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Branching service lifecycle review and existing implementation verification",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial service lifecycle and dependency evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_branching_service_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Branching service lifecycle review and existing implementation verification",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial service lifecycle and dependency evidence",
+      "steward": "OAIF maintainers"
     }
   ]
 }
