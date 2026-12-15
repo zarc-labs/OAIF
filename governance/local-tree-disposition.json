@@ -516,6 +516,30 @@
       "consumers": "OAIF standalone reviewers and tests",
       "relevance": "draft semantics",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/run_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Standalone draft conformance execution and adoption",
+      "consumers": "OAIF maintainers and independent implementers",
+      "relevance": "review evidence and documentation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_review_conformance_runner.py",
+      "disposition": "RETAIN",
+      "purpose": "Standalone draft conformance execution and adoption",
+      "consumers": "OAIF maintainers and independent implementers",
+      "relevance": "review evidence and documentation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/draft-conformance-guide.md",
+      "disposition": "RETAIN",
+      "purpose": "Standalone draft conformance execution and adoption",
+      "consumers": "OAIF maintainers and independent implementers",
+      "relevance": "review evidence and documentation",
+      "steward": "OAIF maintainers"
     }
   ]
 }

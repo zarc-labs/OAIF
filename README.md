@@ -102,3 +102,7 @@ The standalone workflow also records `installed-verification-environment.json` a
 ### Draft observation profile review
 
 The [draft observation profile](specifications/draft-observation-profile.md) defines a provisional read-only dimensionless observation, with a [draft registry](registry/draft-interfaces.json), JSON Schema and shared review vectors. The Python and JavaScript validators are separately coded review examples, not independently qualified implementations. Run `node conformance/check-observations.mjs` for the JavaScript review check. No normative admission, release or authority transfer follows.
+
+### Core draft profiles and consolidated review
+
+See the [draft interface registry](registry/draft-interfaces.json) and [standalone conformance guide](docs/draft-conformance-guide.md). The registry includes numeric scaling, binary32 conversion, observation, clock quality, record sequencing, service lifecycle and compatibility proposals. Run `python -m conformance.run_review` with the locked Python dependencies, Node.js and C11 compiler available. This remains review evidence only.

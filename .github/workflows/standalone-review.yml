@@ -73,6 +73,8 @@ jobs:
         run: |
           cc --version
           python -m conformance.check_numeric_native
+      - name: Run consolidated draft conformance and record evidence
+        run: '"$RUNNER_TEMP/oaif-verify/bin/python" -m conformance.run_review --output "$RUNNER_TEMP/oaif-review-first/draft-conformance-report.json"'
       - name: Record actual isolated verification dependency inventory
         run: |
           "$RUNNER_TEMP/oaif-verify/bin/python" -m governance.verify_environment --lock tests/requirements.txt --wheelhouse "$RUNNER_TEMP/oaif-wheelhouse" > "$RUNNER_TEMP/oaif-review-first/installed-verification-environment.json"
