@@ -106,3 +106,7 @@ The [draft observation profile](specifications/draft-observation-profile.md) def
 ### Core draft profiles and consolidated review
 
 See the [draft interface registry](registry/draft-interfaces.json) and [standalone conformance guide](docs/draft-conformance-guide.md). The registry includes numeric scaling, binary32 conversion, observation, clock quality, record sequencing, service lifecycle and compatibility proposals. Run `python -m conformance.run_review` with the locked Python dependencies, Node.js and C11 compiler available. This remains review evidence only.
+
+### Current draft engineering and admission evidence
+
+The [draft registry](registry/draft-interfaces.json) now includes the typed envelope, governed service, negotiated admission and canonical representation profiles alongside the original seven drafts. The common vocabulary and generated IDL foundation are review proposals. The consolidated conformance runner executes exact committed sources; the current draft admission matrix (governance.draft_admission) records artifact identities, review execution and remaining independent/rights/production gates without replacing the historical candidate readiness report. See the [review guide](docs/draft-conformance-guide.md) and [shared source review](docs/shared-interface-review.md).
