@@ -14,3 +14,5 @@ implementation, not a duplicate.
 No calling convention, shared-library layout, compiler matrix or stable
 binary ABI is approved. Namespace, rights, license and independent review
 remain unresolved; this is not a production binding or authorization.
+
+The native vector adapter now checks the full scaling and binary32 fixture sets, including invalid numerical bit patterns and destination preservation. The C++ consumer remains a source-linkage smoke test, not a platform ABI qualification.

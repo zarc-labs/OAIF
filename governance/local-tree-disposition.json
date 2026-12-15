@@ -612,6 +612,14 @@
       "consumers": "OAIF review examples and C/C++ consumers",
       "relevance": "draft API and native tests",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-common-vocabulary.md",
+      "disposition": "RETAIN",
+      "purpose": "Common review terminology and binding distinctions",
+      "consumers": "OAIF specification authors",
+      "relevance": "semantic consistency",
+      "steward": "OAIF maintainers"
     }
   ]
 }
