@@ -1396,6 +1396,46 @@
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Exact artifact identity and non-normative interoperability verification",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/semantic-metamodel-index-review.json",
+      "disposition": "RETAIN",
+      "purpose": "Semantic metamodel discovery review — governance/semantic-metamodel-index-review.json",
+      "consumers": "OAIF maintainers and standalone conformance checks",
+      "relevance": "Non-normative exact-reference semantic discovery and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/semantic_index.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Semantic metamodel discovery review — conformance/semantic_index.mjs",
+      "consumers": "OAIF maintainers and standalone conformance checks",
+      "relevance": "Non-normative exact-reference semantic discovery and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-semantic-index.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Semantic metamodel discovery review — conformance/check-semantic-index.mjs",
+      "consumers": "OAIF maintainers and standalone conformance checks",
+      "relevance": "Non-normative exact-reference semantic discovery and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_semantic_index.py",
+      "disposition": "RETAIN",
+      "purpose": "Semantic metamodel discovery review — tests/test_semantic_index.py",
+      "consumers": "OAIF maintainers and standalone conformance checks",
+      "relevance": "Non-normative exact-reference semantic discovery and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/semantic-metamodel-index-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Semantic metamodel discovery review — docs/semantic-metamodel-index-review.md",
+      "consumers": "OAIF maintainers and standalone conformance checks",
+      "relevance": "Non-normative exact-reference semantic discovery and traceability",
+      "steward": "OAIF maintainers"
     }
   ]
 }
