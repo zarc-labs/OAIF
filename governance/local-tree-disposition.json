@@ -1108,6 +1108,38 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "requirements engineering preparation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-02/sources.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Public research source screening with explicit inferences",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements derivation and partial research evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-02/findings.md",
+      "disposition": "RETAIN",
+      "purpose": "Focused source findings and candidate requirements coverage",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements derivation and partial research evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/candidates.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Unapproved candidate requirements and partial decision trace",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements derivation and partial research evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_candidate_requirements_increment.py",
+      "disposition": "RETAIN",
+      "purpose": "Structural trace and candidate state consistency checks",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements derivation and partial research evidence",
+      "steward": "OAIF maintainers"
     }
   ]
 }
