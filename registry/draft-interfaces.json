@@ -54,7 +54,8 @@
       "vector_section": "clock",
       "rights_clearance": "NOT_RECORDED",
       "review_checks": [
-        "py-stateful"
+        "py-stateful",
+        "js-stateful"
       ]
     },
     {
@@ -67,7 +68,8 @@
       "vector_section": "sequence",
       "rights_clearance": "NOT_RECORDED",
       "review_checks": [
-        "py-stateful"
+        "py-stateful",
+        "js-stateful"
       ]
     },
     {
@@ -80,7 +82,8 @@
       "vector_section": "service",
       "rights_clearance": "NOT_RECORDED",
       "review_checks": [
-        "py-stateful"
+        "py-stateful",
+        "js-stateful"
       ]
     },
     {
@@ -93,7 +96,8 @@
       "vector_section": "compatibility",
       "rights_clearance": "NOT_RECORDED",
       "review_checks": [
-        "py-stateful"
+        "py-stateful",
+        "js-stateful"
       ]
     },
     {

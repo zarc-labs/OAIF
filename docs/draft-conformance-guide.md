@@ -15,7 +15,7 @@ records the Git commit and tracked worktree state, and executes the Python
 profile tests, JavaScript observation and binary32 checks and C11 numeric
 checks. A missing tool, failed command or dirty tracked tree is not PASS.
 The report is unsigned review evidence, not proof of source authenticity.
-The stateful profiles currently have only a Python review implementation.
+The original clock, record sequence, service lifecycle and compatibility profiles now have separately coded Python and JavaScript review implementations. The newer governed service and negotiated-admission profiles still have Python-only state models.
 
 To prepare an independent implementation, read the profile specification
 and expected vectors directly, write a separate implementation, document

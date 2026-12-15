@@ -32,6 +32,7 @@ COMMANDS = {
     "js-observation": ["node", "conformance/check-observations.mjs"],
     "js-binary32": ["node", "conformance/check-binary32.mjs"],
     "js-envelope": ["node", "conformance/check-envelope-json.mjs"],
+    "js-stateful": ["node", "conformance/check-stateful.mjs"],
     "native-numeric": [sys.executable, "-B", "-m", "conformance.check_numeric_native"],
 }
 
@@ -79,7 +80,12 @@ def verify_execution(result, expected_vectors):
         }
         pairs = ([("C11 numeric review vectors passed: ", "draft.oaif.numeric-scaling/1"),
                   ("C11 binary32 review vectors passed: ", "draft.oaif.binary32-conversion/1")]
-                 if name == "native-numeric" else [expected[name]])
+                 if name == "native-numeric" else [
+                    ("JavaScript clock stateful vectors passed: ", "draft.oaif.clock-quality/1"),
+                    ("JavaScript sequence stateful vectors passed: ", "draft.oaif.record-sequence/1"),
+                    ("JavaScript service stateful vectors passed: ", "draft.oaif.service-lifecycle/1"),
+                    ("JavaScript compatibility stateful vectors passed: ", "draft.oaif.compatibility/1"),
+                 ] if name == "js-stateful" else [expected[name]])
         valid = True
         for prefix, contract in pairs:
             count = expected_vectors[contract]
