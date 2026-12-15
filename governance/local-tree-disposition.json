@@ -1420,6 +1420,62 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate behavior and continuity review",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/compatibility-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Synthetic exact revision and feature composition model",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/compatibility-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Compatibility and composition review fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/compatibility-review-01/matrix.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Unqualified compatibility dimensions and mapping review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/compatibility-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review findings and limitations",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/compatibility_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Informative composition and negotiation validator",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_compatibility_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review fixture runner",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_compatibility_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Existing negotiation comparison and review tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate capability and compatibility review",
+      "steward": "OAIF maintainers"
     }
   ]
 }
