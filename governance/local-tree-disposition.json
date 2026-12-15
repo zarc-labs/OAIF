@@ -436,6 +436,54 @@
       "consumers": "OAIF standalone reviewers and conformance checks",
       "relevance": "non-normative semantic review",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/binary32.py",
+      "disposition": "RETAIN",
+      "purpose": "Draft binary32 conversion review",
+      "consumers": "Standalone conformance review",
+      "relevance": "numeric semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/binary32.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Draft binary32 conversion review",
+      "consumers": "Standalone conformance review",
+      "relevance": "numeric semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-binary32-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Draft binary32 conversion review",
+      "consumers": "Standalone conformance review",
+      "relevance": "numeric semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-binary32-profile.md",
+      "disposition": "RETAIN",
+      "purpose": "Draft binary32 conversion review",
+      "consumers": "Standalone conformance review",
+      "relevance": "numeric semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_binary32_profile.py",
+      "disposition": "RETAIN",
+      "purpose": "Draft binary32 conversion review",
+      "consumers": "Standalone conformance review",
+      "relevance": "numeric semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-binary32.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Draft binary32 conversion review",
+      "consumers": "Standalone conformance review",
+      "relevance": "numeric semantics",
+      "steward": "OAIF maintainers"
     }
   ]
 }
