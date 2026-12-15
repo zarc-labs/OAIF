@@ -25,6 +25,17 @@ static int parse(const char *text, int32_t *out)
     return 1;
 }
 
+static int parse_bits(const char *text, uint32_t *out)
+{
+    char *end = NULL;
+    errno = 0;
+    if (*text == '-') return 0;
+    uintmax_t value = strtoumax(text, &end, 10);
+    if (errno || end == text || *end != '\0' || value > UINT32_MAX) return 0;
+    *out = (uint32_t)value;
+    return 1;
+}
+
 int main(int argc, char **argv)
 {
     int32_t destination = INT32_C(123456789);
@@ -36,6 +47,11 @@ int main(int argc, char **argv)
     } else if (argc == 4 && strcmp(argv[1], "q16") == 0 &&
                parse(argv[2], &a) && parse(argv[3], &b)) {
         status = label(oaif_review_q16_multiply(a, b, &destination));
+    }
+    else if (argc == 3 && strcmp(argv[1], "binary32") == 0) {
+        uint32_t bits;
+        if (parse_bits(argv[2], &bits))
+            status = label(oaif_review_binary32_to_i32(bits, &destination));
     }
     printf("%s %" PRId32 "\n", status, destination);
     return 0;
