@@ -1,0 +1,1237 @@
+{
+  "format": "oaif.common-outcomes-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "sources": {
+    "numeric": {
+      "path": "conformance/numeric.py",
+      "commit": "850356c156905d2126c035e68649ca52864d4c2b",
+      "blob": "ca558e5b1ba8c4bff39f9c5c1702108909b29f75"
+    },
+    "binary32": {
+      "path": "conformance/binary32.py",
+      "commit": "850356c156905d2126c035e68649ca52864d4c2b",
+      "blob": "ca1132a10e91980540792c3b9571cd0065c12a64"
+    },
+    "stateful": {
+      "path": "conformance/stateful.py",
+      "commit": "850356c156905d2126c035e68649ca52864d4c2b",
+      "blob": "70a93d6447426fcd7bb6d9bc82ea256f83a87693"
+    },
+    "service": {
+      "path": "conformance/governed_service.py",
+      "commit": "850356c156905d2126c035e68649ca52864d4c2b",
+      "blob": "91380c05c4fdbf38c546af71269ae8070ef72b8a"
+    },
+    "negotiated": {
+      "path": "conformance/negotiated.py",
+      "commit": "850356c156905d2126c035e68649ca52864d4c2b",
+      "blob": "a38568ac3cfc23d6eda9efc646988c120a12ee16"
+    },
+    "envelope": {
+      "path": "conformance/envelope.py",
+      "commit": "850356c156905d2126c035e68649ca52864d4c2b",
+      "blob": "fe8b4e829d584ab494462657943aacb2e8ed722f"
+    },
+    "measurement": {
+      "path": "conformance/measurement.py",
+      "commit": "850356c156905d2126c035e68649ca52864d4c2b",
+      "blob": "bd4e41633d0ebbc69a82f61557f7cbc68bb2d7eb"
+    },
+    "quantity": {
+      "path": "conformance/physical_quantities.mjs",
+      "commit": "d4c1b855f67db07e699325d12537c31cf8965f82",
+      "blob": "be60f6e2d0e895a1109e77004267a966f2dfe3e8"
+    },
+    "float": {
+      "path": "conformance/floating_point.mjs",
+      "commit": "8b2082d658ae5628f0619102ebd9d2f25e269dd7",
+      "blob": "820b1ef9b6b0ecbfe208c70cf1c168d1ae6b493a"
+    },
+    "types": {
+      "path": "conformance/portable_types.mjs",
+      "commit": "820aa3ff8233daa5570c4a5de26de7ea262ebd9b",
+      "blob": "8dacc908a74a7e4dab2816acdf540770cf9a6a31"
+    }
+  },
+  "operations": [
+    {
+      "id": "numeric.scale",
+      "source": "numeric",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "OVERFLOW",
+          "decision": "refused",
+          "category": "out-of-range",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "numeric.q16",
+      "source": "numeric",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "OVERFLOW",
+          "decision": "refused",
+          "category": "out-of-range",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "binary32.convert",
+      "source": "binary32",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "OVERFLOW",
+          "decision": "refused",
+          "category": "out-of-range",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "clock.project",
+      "source": "stateful",
+      "rows": [
+        {
+          "local": "SYNCHRONIZED",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "may-change",
+          "availability": "available",
+          "quality": "synchronized",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "HOLDOVER",
+          "decision": "accepted",
+          "category": "degraded",
+          "result": "required",
+          "effect": "may-change",
+          "availability": "available",
+          "quality": "holdover",
+          "recovery": "review-context",
+          "severity": "warning"
+        },
+        {
+          "local": "LOST",
+          "decision": "accepted",
+          "category": "clock-lost",
+          "result": "forbidden",
+          "effect": "may-change",
+          "availability": "unavailable",
+          "quality": "lost",
+          "recovery": "review-context",
+          "severity": "warning"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "sequence.observe",
+      "source": "stateful",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "forbidden",
+          "effect": "may-change",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INCOMPATIBLE",
+          "decision": "refused",
+          "category": "incompatible-context",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "OUT_OF_ORDER",
+          "decision": "refused",
+          "category": "order-violation",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "service.transition",
+      "source": "stateful",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "forbidden",
+          "effect": "may-change",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "REFUSED",
+          "decision": "refused",
+          "category": "unspecified-refusal",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "compatibility.negotiate",
+      "source": "stateful",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INCOMPATIBLE",
+          "decision": "refused",
+          "category": "incompatible-context",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "governed-service.request",
+      "source": "service",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "forbidden",
+          "effect": "may-change",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INCOMPATIBLE",
+          "decision": "refused",
+          "category": "incompatible-context",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "UNKNOWN_SERVICE",
+          "decision": "refused",
+          "category": "unknown-reference",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "PRECONDITION",
+          "decision": "refused",
+          "category": "precondition",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "DEADLINE",
+          "decision": "refused",
+          "category": "deadline",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "TRANSITION",
+          "decision": "refused",
+          "category": "invalid-transition",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "DEPENDENCY",
+          "decision": "refused",
+          "category": "dependency",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "negotiated.negotiate",
+      "source": "negotiated",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "CONTRACT",
+          "decision": "refused",
+          "category": "contract-mismatch",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INCOMPATIBLE",
+          "decision": "refused",
+          "category": "incompatible-context",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "negotiated.admit-record",
+      "source": "negotiated",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INCOMPATIBLE",
+          "decision": "refused",
+          "category": "incompatible-context",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "UNSUPPORTED",
+          "decision": "refused",
+          "category": "unsupported",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "negotiated.admit-encoded",
+      "source": "negotiated",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INCOMPATIBLE",
+          "decision": "refused",
+          "category": "incompatible-context",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "UNSUPPORTED",
+          "decision": "refused",
+          "category": "unsupported",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "envelope.freshness",
+      "source": "envelope",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INCOMPATIBLE",
+          "decision": "refused",
+          "category": "incompatible-context",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "UNAVAILABLE",
+          "decision": "indeterminate",
+          "category": "unavailable",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "unavailable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "unassessed"
+        },
+        {
+          "local": "FUTURE",
+          "decision": "refused",
+          "category": "future-time",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "STALE",
+          "decision": "refused",
+          "category": "stale-data",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "envelope.register",
+      "source": "envelope",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "forbidden",
+          "effect": "may-change",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "REFUSED",
+          "decision": "refused",
+          "category": "unspecified-refusal",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "envelope.replace-epoch",
+      "source": "envelope",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "forbidden",
+          "effect": "may-change",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "REFUSED",
+          "decision": "refused",
+          "category": "unspecified-refusal",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "envelope.consume",
+      "source": "envelope",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "forbidden",
+          "effect": "may-change",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INCOMPATIBLE",
+          "decision": "refused",
+          "category": "incompatible-context",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "OUT_OF_ORDER",
+          "decision": "refused",
+          "category": "order-violation",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "measurement.counter-delta",
+      "source": "measurement",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "unchanged",
+          "availability": "available",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INCOMPATIBLE",
+          "decision": "refused",
+          "category": "incompatible-context",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "UNAVAILABLE",
+          "decision": "indeterminate",
+          "category": "unavailable",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "unavailable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "unassessed"
+        },
+        {
+          "local": "REGRESSION",
+          "decision": "refused",
+          "category": "counter-regression",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic.correlate",
+      "source": "measurement",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INCOMPATIBLE",
+          "decision": "refused",
+          "category": "incompatible-context",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "quantity.convert",
+      "source": "quantity",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "unchanged",
+          "availability": "available",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "UNKNOWN_UNIT",
+          "decision": "refused",
+          "category": "unknown-reference",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INCOMPATIBLE",
+          "decision": "refused",
+          "category": "incompatible-context",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "UNAVAILABLE",
+          "decision": "accepted",
+          "category": "unavailable",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "unavailable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "DOMAIN",
+          "decision": "refused",
+          "category": "out-of-domain",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INEXACT",
+          "decision": "refused",
+          "category": "precision-loss",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "OVERFLOW",
+          "decision": "refused",
+          "category": "out-of-range",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "float.inspect",
+      "source": "float",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "float.from-rational",
+      "source": "float",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INEXACT",
+          "decision": "refused",
+          "category": "precision-loss",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "OVERFLOW",
+          "decision": "refused",
+          "category": "out-of-range",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "float.convert",
+      "source": "float",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INEXACT",
+          "decision": "refused",
+          "category": "precision-loss",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "OVERFLOW",
+          "decision": "refused",
+          "category": "out-of-range",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "NONFINITE",
+          "decision": "refused",
+          "category": "nonfinite-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "float.to-integer",
+      "source": "float",
+      "rows": [
+        {
+          "local": "OK",
+          "decision": "accepted",
+          "category": "success",
+          "result": "required",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "INVALID",
+          "decision": "refused",
+          "category": "invalid-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "INEXACT",
+          "decision": "refused",
+          "category": "precision-loss",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "review-context",
+          "severity": "unassessed"
+        },
+        {
+          "local": "OVERFLOW",
+          "decision": "refused",
+          "category": "out-of-range",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        },
+        {
+          "local": "NONFINITE",
+          "decision": "refused",
+          "category": "nonfinite-input",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "correct-input",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "types.admit",
+      "source": "types",
+      "rows": [
+        {
+          "local": true,
+          "decision": "accepted",
+          "category": "success",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": false,
+          "decision": "refused",
+          "category": "unspecified-refusal",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "unassessed"
+        }
+      ]
+    },
+    {
+      "id": "types.assess-compatibility",
+      "source": "types",
+      "rows": [
+        {
+          "local": "STRUCTURAL_SUBSET",
+          "decision": "accepted",
+          "category": "success",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "information"
+        },
+        {
+          "local": "NOT_PROVEN",
+          "decision": "indeterminate",
+          "category": "not-proven",
+          "result": "forbidden",
+          "effect": "unchanged",
+          "availability": "not-applicable",
+          "quality": "unassessed",
+          "recovery": "caller-decision",
+          "severity": "unassessed"
+        }
+      ]
+    }
+  ]
+}
