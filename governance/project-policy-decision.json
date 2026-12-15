@@ -20,8 +20,8 @@
     },
     "licensing": {
       "eligible_new_code": "Apache-2.0",
-      "eligible_new_specifications": "CC-BY-4.0",
-      "existing_material": "Preserve original licenses and notices",
+      "eligible_new_specifications": "Apache-2.0",
+      "existing_material": "Apache-2.0 for owner-authorized original material after artifact review; retain applicable historical and third-party grants and notices",
       "eligibility": "Verify rights and provenance per artifact before applying any license."
     },
     "contribution": "DCO",
@@ -63,5 +63,13 @@
     "production artifact scope and qualification",
     "immutable release and consumer compatibility",
     "exact-revision publication decision"
-  ]
+  ],
+  "licensing_amendment": {
+    "date": "2026-12-15",
+    "source": "Explicit owner approval for Apache-2.0 across project-owned material",
+    "record": "governance/licensing-policy-amendment.json",
+    "prior_decision_blob": "d45b55dd4ebaacda23e9d80978368f9eef213882",
+    "prior_decision_commit": "850356c156905d2126c035e68649ca52864d4c2b",
+    "scope": "Licensing only; not independent review, normative admission or release qualification."
+  }
 }
