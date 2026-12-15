@@ -1,5 +1,7 @@
 """Build and consume the local review C SDK from an isolated install prefix."""
 import json
+import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -20,8 +22,18 @@ def verify_consumer_tests(build, root):
     names = sorted(test["name"] for test in tests)
     if names != ["c_consumer", "cpp_consumer"]:
         raise RuntimeError(f"Installed consumer test inventory differs: {names}")
-    subprocess.run(command + ["--output-on-failure", "--no-tests=error"], cwd=root,
-                   check=True, timeout=90)
+    # CTest 3.20 can return success when a discovered test is disabled or skipped.
+    # Require explicit per-test pass results without raising the minimum CMake version.
+    result = subprocess.run(command + ["--output-on-failure", "--no-tests=error"],
+                            cwd=root, capture_output=True, text=True, timeout=90,
+                            env={**os.environ, "LC_ALL": "C"})
+    print(result.stdout, end="")
+    print(result.stderr, end="")
+    result.check_returncode()
+    passed = re.findall(r"^\s*\d+/\d+\s+Test\s+#\d+:\s+(\S+)\s+\.+\s+Passed\s+[0-9.]+\s+sec\s*$",
+                        result.stdout, re.MULTILINE)
+    if sorted(passed) != names:
+        raise RuntimeError(f"Installed consumer tests did not all pass: {passed}")
 
 
 def main():
