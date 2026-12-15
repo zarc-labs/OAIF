@@ -1580,6 +1580,102 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate portable representation review",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "generators/counter_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "generators/check_counter_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_counter_sdk_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/include/oaif/counter_review.h",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/counter_review.c",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/consumer.c",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/CMakeLists.txt",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/include/oaif/counter_metadata.h",
+      "disposition": "GENERATED",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/metadata.json",
+      "disposition": "GENERATED",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/metadata.py",
+      "disposition": "GENERATED",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/review-counter/metadata.mjs",
+      "disposition": "GENERATED",
+      "purpose": "Isolated counter sample SDK and deterministic metadata review",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate source-level binding and generation evidence",
+      "steward": "OAIF maintainers"
     }
   ]
 }
