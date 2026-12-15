@@ -1164,6 +1164,62 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate requirements research and partial dependency review",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/alignment.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Proposed needs, clauses and design dependency alignment",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/profile-families.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Proposed capability family boundaries and preliminary dependencies",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/OAIF-SRS-draft.md",
+      "disposition": "GENERATED",
+      "purpose": "Generated candidate SRS view",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/render_candidate_srs.py",
+      "disposition": "RETAIN",
+      "purpose": "Deterministic candidate SRS renderer",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_candidate_alignment.py",
+      "disposition": "RETAIN",
+      "purpose": "Draft alignment, dependency and generated view consistency tests",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-04/sources.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Directly inspected public project scope pages",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "research/increment-04/findings.md",
+      "disposition": "RETAIN",
+      "purpose": "Candidate SRS and semantic architecture alignment findings",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "candidate requirements alignment and research",
+      "steward": "OAIF maintainers"
     }
   ]
 }

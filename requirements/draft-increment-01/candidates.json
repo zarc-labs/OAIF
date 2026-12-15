@@ -2,7 +2,7 @@
   "schema": "oaif.candidate-requirements/1",
   "status": "DRAFT_NOT_APPROVED",
   "decision_revision": "59d15f4373ecf267bfdf005928661fdbafab8c55",
-  "scope": "Decision-derived candidate increments 01–02. Not a complete or frozen SRS, exact release allocation, independently verified requirement set, or proof of coverage. Links indicate partial relevance only. New prerequisite and source links are provisional; first-increment dependency and full needs mappings remain open.",
+  "scope": "Decision-derived candidate increments 01–03; separate proposed architecture/needs alignment. Not a complete or frozen SRS, exact release allocation, independently verified requirement set, or proof of coverage. Prior requirement records are unchanged. Linkage and design prerequisites are preliminary.",
   "records": [
     {
       "id": "OAIF-REQ-C001",
@@ -1569,6 +1569,287 @@
         "OAIF-REQ-C048"
       ],
       "research_sources": []
+    },
+    {
+      "id": "OAIF-REQ-C076",
+      "domain": "foundation",
+      "applicability": "core",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-009",
+        "OAIF-010",
+        "OAIF-106",
+        "OAIF-136"
+      ],
+      "title": "Semantic contract fields",
+      "statement": "The semantic metamodel shall define the required fields and explicit not-applicable disposition for each contract attribute.",
+      "acceptance": "Validate a synthetic contract containing every required attribute or permitted not-applicable disposition; reject omitted mandatory attributes.",
+      "method": "test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C077",
+      "domain": "foundation",
+      "applicability": "core",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-010",
+        "OAIF-095"
+      ],
+      "title": "Generation provenance",
+      "statement": "Each generated representation shall identify its source semantic revision and generator revision.",
+      "acceptance": "Regenerate from a pinned source and generator and verify that the recorded identities match the actual inputs.",
+      "method": "test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C078",
+      "domain": "foundation",
+      "applicability": "core",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-012",
+        "OAIF-014",
+        "OAIF-020"
+      ],
+      "title": "Conversion loss",
+      "statement": "A conversion outside its declared exact representability domain shall have an explicitly specified rounding, loss indication or refusal outcome.",
+      "acceptance": "Exercise exact, inexact and out-of-domain conversion cases against the declared rule; prohibit silent unreported loss.",
+      "method": "test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C079",
+      "domain": "foundation",
+      "applicability": "core",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-014",
+        "OAIF-018",
+        "OAIF-136"
+      ],
+      "title": "Error mapping",
+      "statement": "Each binding mapping shall identify how its exposed error outcomes correspond to semantic contract outcomes.",
+      "acceptance": "For each declared semantic outcome, verify the binding returns the mapped outcome without ambiguous success.",
+      "method": "test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C080",
+      "domain": "composition",
+      "applicability": "core",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-016",
+        "OAIF-028",
+        "OAIF-138"
+      ],
+      "title": "Version-scoped features",
+      "statement": "Each optional profile feature shall identify the contract revisions in which its semantics are defined.",
+      "acceptance": "Validate feature declarations against pinned profile revisions; reject unknown feature-revision pairs.",
+      "method": "test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C081",
+      "domain": "composition",
+      "applicability": "core",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-008",
+        "OAIF-025",
+        "OAIF-137"
+      ],
+      "title": "Allocation independence",
+      "statement": "A profile that declares static allocation support shall identify its required storage and initialization assumptions without requiring a heap.",
+      "acceptance": "Inspect declared resource assumptions and execute its applicable conformance cases in a representative no-heap configuration.",
+      "method": "test+inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C082",
+      "domain": "observation",
+      "applicability": "observation",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-021",
+        "OAIF-062",
+        "OAIF-136"
+      ],
+      "title": "Observation provenance",
+      "statement": "An observation profile shall specify which producer and configuration identity claims are carried with a value and their provenance limitations.",
+      "acceptance": "Validate representative observations with complete, absent and inconsistent provenance according to the profile; verify no inferred authenticity.",
+      "method": "test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C083",
+      "domain": "time",
+      "applicability": "time",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-022",
+        "OAIF-050"
+      ],
+      "title": "Cross-domain comparison",
+      "statement": "A time profile shall prohibit comparison of distinct clock domains unless an applicable declared mapping is available.",
+      "acceptance": "Test same-domain comparison, distinct domains without mapping and an applicable synthetic mapping with documented uncertainty.",
+      "method": "test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C084",
+      "domain": "sequence",
+      "applicability": "sequence",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-022",
+        "OAIF-107"
+      ],
+      "title": "Sequence rejection effects",
+      "statement": "A sequencing profile shall specify the state effects of rejected sequence records.",
+      "acceptance": "Submit duplicate and stale synthetic records; verify subsequent valid records observe only permitted state effects.",
+      "method": "test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C085",
+      "domain": "service",
+      "applicability": "service",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-024",
+        "OAIF-107"
+      ],
+      "title": "Discovery identity",
+      "statement": "A supported service discovery profile shall identify the exact advertised contract revisions and availability state.",
+      "acceptance": "Exercise a synthetic static or dynamic discovery provider and verify declared identity, unavailable state and unsupported revision handling.",
+      "method": "test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C086",
+      "domain": "communication",
+      "applicability": "communication",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-019",
+        "OAIF-023",
+        "OAIF-107"
+      ],
+      "title": "Publication lifecycle",
+      "statement": "A publish/subscribe profile shall declare when subscription creation, termination and delivery outcomes take effect.",
+      "acceptance": "Exercise a synthetic producer and consumer through creation, publication and termination; compare outcomes to the contract.",
+      "method": "test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C087",
+      "domain": "communication",
+      "applicability": "communication",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-019",
+        "OAIF-023",
+        "OAIF-107"
+      ],
+      "title": "Stream limits",
+      "statement": "A streaming profile, if included in the declared release scope, shall specify its applicable capacity and overload behavior.",
+      "acceptance": "Exercise the declared capacity boundary on an isolated synthetic stream and verify the specified outcome.",
+      "method": "test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C088",
+      "domain": "conformance",
+      "applicability": "release process",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-050",
+        "OAIF-056",
+        "OAIF-101"
+      ],
+      "title": "Composition verification",
+      "statement": "Each supported profile combination shall have verification criteria for cross-profile semantic consistency.",
+      "acceptance": "Inspect the supported composition matrix and execute representative cross-profile fixtures; unresolved conflicts block its qualification.",
+      "method": "inspection+test",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C089",
+      "domain": "governance",
+      "applicability": "release process",
+      "target": "1.0.0",
+      "decisions": [
+        "OAIF-084",
+        "OAIF-113"
+      ],
+      "title": "Release manifest contents",
+      "statement": "The release manifest shall identify each included artifact, its revision, digest and applicable provenance or license record.",
+      "acceptance": "Verify every included artifact against the manifest and reject missing, mismatched or unlisted artifacts according to packaging rules.",
+      "method": "test+inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
+    },
+    {
+      "id": "OAIF-REQ-C090",
+      "domain": "research",
+      "applicability": "requirements process",
+      "target": "pre-freeze",
+      "decisions": [
+        "OAIF-007",
+        "OAIF-129",
+        "OAIF-135"
+      ],
+      "title": "Overlap disposition",
+      "statement": "Each proposed new portable contract shall record whether existing public specifications can meet its intended semantics.",
+      "acceptance": "Inspect each proposal for reviewed alternatives, source version, known limitations and justification for new semantics or a mapping.",
+      "method": "inspection",
+      "status": "CANDIDATE",
+      "evidence": "NOT_VERIFIED",
+      "priority": "PROVISIONAL",
+      "dependencies": "NOT_YET_ANALYZED"
     }
   ],
   "decision_trace": [
@@ -1620,7 +1901,8 @@
       "decision": "OAIF-007",
       "requirements": [
         "OAIF-REQ-C032",
-        "OAIF-REQ-C053"
+        "OAIF-REQ-C053",
+        "OAIF-REQ-C090"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1630,7 +1912,8 @@
         "OAIF-REQ-C001",
         "OAIF-REQ-C008",
         "OAIF-REQ-C010",
-        "OAIF-REQ-C026"
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C081"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1639,14 +1922,17 @@
       "requirements": [
         "OAIF-REQ-C001",
         "OAIF-REQ-C002",
-        "OAIF-REQ-C013"
+        "OAIF-REQ-C013",
+        "OAIF-REQ-C076"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
     {
       "decision": "OAIF-010",
       "requirements": [
-        "OAIF-REQ-C006"
+        "OAIF-REQ-C006",
+        "OAIF-REQ-C076",
+        "OAIF-REQ-C077"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1663,7 +1949,8 @@
         "OAIF-REQ-C002",
         "OAIF-REQ-C003",
         "OAIF-REQ-C011",
-        "OAIF-REQ-C013"
+        "OAIF-REQ-C013",
+        "OAIF-REQ-C078"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1677,7 +1964,9 @@
     {
       "decision": "OAIF-014",
       "requirements": [
-        "OAIF-REQ-C005"
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C078",
+        "OAIF-REQ-C079"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1693,7 +1982,8 @@
       "requirements": [
         "OAIF-REQ-C004",
         "OAIF-REQ-C021",
-        "OAIF-REQ-C022"
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C080"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1708,7 +1998,8 @@
     {
       "decision": "OAIF-018",
       "requirements": [
-        "OAIF-REQ-C027"
+        "OAIF-REQ-C027",
+        "OAIF-REQ-C079"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1716,7 +2007,9 @@
       "decision": "OAIF-019",
       "requirements": [
         "OAIF-REQ-C023",
-        "OAIF-REQ-C024"
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1728,7 +2021,8 @@
         "OAIF-REQ-C023",
         "OAIF-REQ-C025",
         "OAIF-REQ-C051",
-        "OAIF-REQ-C072"
+        "OAIF-REQ-C072",
+        "OAIF-REQ-C078"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1739,7 +2033,8 @@
         "OAIF-REQ-C012",
         "OAIF-REQ-C013",
         "OAIF-REQ-C017",
-        "OAIF-REQ-C072"
+        "OAIF-REQ-C072",
+        "OAIF-REQ-C082"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1750,7 +2045,9 @@
         "OAIF-REQ-C015",
         "OAIF-REQ-C016",
         "OAIF-REQ-C017",
-        "OAIF-REQ-C018"
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C083",
+        "OAIF-REQ-C084"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1758,7 +2055,9 @@
       "decision": "OAIF-023",
       "requirements": [
         "OAIF-REQ-C026",
-        "OAIF-REQ-C042"
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1767,7 +2066,8 @@
       "requirements": [
         "OAIF-REQ-C019",
         "OAIF-REQ-C020",
-        "OAIF-REQ-C021"
+        "OAIF-REQ-C021",
+        "OAIF-REQ-C085"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1775,7 +2075,8 @@
       "decision": "OAIF-025",
       "requirements": [
         "OAIF-REQ-C026",
-        "OAIF-REQ-C042"
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C081"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1800,7 +2101,8 @@
       "requirements": [
         "OAIF-REQ-C008",
         "OAIF-REQ-C066",
-        "OAIF-REQ-C071"
+        "OAIF-REQ-C071",
+        "OAIF-REQ-C080"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -1965,7 +2267,9 @@
         "OAIF-REQ-C009",
         "OAIF-REQ-C015",
         "OAIF-REQ-C028",
-        "OAIF-REQ-C073"
+        "OAIF-REQ-C073",
+        "OAIF-REQ-C083",
+        "OAIF-REQ-C088"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -2010,7 +2314,8 @@
     {
       "decision": "OAIF-056",
       "requirements": [
-        "OAIF-REQ-C031"
+        "OAIF-REQ-C031",
+        "OAIF-REQ-C088"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -2054,7 +2359,8 @@
     {
       "decision": "OAIF-062",
       "requirements": [
-        "OAIF-REQ-C003"
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C082"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -2218,7 +2524,8 @@
     {
       "decision": "OAIF-084",
       "requirements": [
-        "OAIF-REQ-C034"
+        "OAIF-REQ-C034",
+        "OAIF-REQ-C089"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -2298,7 +2605,8 @@
       "decision": "OAIF-095",
       "requirements": [
         "OAIF-REQ-C006",
-        "OAIF-REQ-C025"
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C077"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -2341,7 +2649,8 @@
     {
       "decision": "OAIF-101",
       "requirements": [
-        "OAIF-REQ-C028"
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C088"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -2378,7 +2687,8 @@
     {
       "decision": "OAIF-106",
       "requirements": [
-        "OAIF-REQ-C002"
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C076"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -2391,7 +2701,11 @@
         "OAIF-REQ-C017",
         "OAIF-REQ-C019",
         "OAIF-REQ-C023",
-        "OAIF-REQ-C025"
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C084",
+        "OAIF-REQ-C085",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -2435,7 +2749,8 @@
     {
       "decision": "OAIF-113",
       "requirements": [
-        "OAIF-REQ-C034"
+        "OAIF-REQ-C034",
+        "OAIF-REQ-C089"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -2554,7 +2869,8 @@
       "decision": "OAIF-129",
       "requirements": [
         "OAIF-REQ-C049",
-        "OAIF-REQ-C052"
+        "OAIF-REQ-C052",
+        "OAIF-REQ-C090"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -2602,7 +2918,8 @@
     {
       "decision": "OAIF-135",
       "requirements": [
-        "OAIF-REQ-C049"
+        "OAIF-REQ-C049",
+        "OAIF-REQ-C090"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -2611,7 +2928,10 @@
       "requirements": [
         "OAIF-REQ-C005",
         "OAIF-REQ-C007",
-        "OAIF-REQ-C072"
+        "OAIF-REQ-C072",
+        "OAIF-REQ-C076",
+        "OAIF-REQ-C079",
+        "OAIF-REQ-C082"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -2620,7 +2940,8 @@
       "requirements": [
         "OAIF-REQ-C001",
         "OAIF-REQ-C008",
-        "OAIF-REQ-C010"
+        "OAIF-REQ-C010",
+        "OAIF-REQ-C081"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
@@ -2630,7 +2951,8 @@
         "OAIF-REQ-C008",
         "OAIF-REQ-C009",
         "OAIF-REQ-C010",
-        "OAIF-REQ-C020"
+        "OAIF-REQ-C020",
+        "OAIF-REQ-C080"
       ],
       "disposition": "CANDIDATE_LINK_PARTIAL"
     },
