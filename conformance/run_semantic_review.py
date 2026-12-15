@@ -28,6 +28,8 @@ SUITES = {
     "representation": "test_representation_review.py",
     "semantic-index": "test_semantic_index.py",
     "semantic-integration": "test_semantic_integration.py",
+    "sequence-continuity": "test_sequence_continuity_review.py",
+    "trace-reconciliation": "test_trace_reconciliation_review.py",
     "storage-ownership": "test_storage_ownership_review.py",
     "structured-types": "test_structured_type_model.py",
     "typed-observation": "test_typed_observation_review.py",

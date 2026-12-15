@@ -2868,6 +2868,38 @@
       "consumers": "OAIF maintainers and independent reviewers",
       "relevance": "Review-only direction and source trace; no normative admission",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_sequence_continuity_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only sequence continuity and candidate trace reconciliation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "Partial evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_trace_reconciliation_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only sequence continuity and candidate trace reconciliation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "Partial evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/review-trace-reconciliation-029.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only sequence continuity and candidate trace reconciliation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "Partial evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/sequence-continuity-and-trace-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only sequence continuity and candidate trace reconciliation",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "Partial evidence; no normative admission",
+      "steward": "OAIF maintainers"
     }
   ]
 }
