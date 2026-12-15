@@ -1,0 +1,170 @@
+{
+  "format": "oaif.portable-types-review/2",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "types": [
+    {
+      "id": "flag",
+      "kind": "boolean"
+    },
+    {
+      "id": "int32",
+      "kind": "integer",
+      "min": "-2147483648",
+      "max": "2147483647"
+    },
+    {
+      "id": "uint64",
+      "kind": "integer",
+      "min": "0",
+      "max": "18446744073709551615"
+    },
+    {
+      "id": "ratio",
+      "kind": "rational",
+      "max_numerator_magnitude": "18446744073709551615",
+      "max_denominator": "18446744073709551615"
+    },
+    {
+      "id": "identity",
+      "kind": "identifier",
+      "max_length": 64
+    },
+    {
+      "id": "quality",
+      "kind": "enum",
+      "members": [
+        "valid",
+        "degraded",
+        "unknown"
+      ]
+    },
+    {
+      "id": "sample",
+      "kind": "record",
+      "fields": [
+        {
+          "name": "producer",
+          "type": "identity",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "ratio",
+          "required": true
+        },
+        {
+          "name": "quality",
+          "type": "quality",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "samples",
+      "kind": "sequence",
+      "item": "sample",
+      "max_items": 2
+    },
+    {
+      "id": "availability",
+      "kind": "union",
+      "variants": [
+        {
+          "tag": "available",
+          "type": "sample"
+        },
+        {
+          "tag": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "kind": "text",
+      "max_length": 16
+    },
+    {
+      "id": "payload",
+      "kind": "bytes",
+      "max_bytes": 4
+    },
+    {
+      "id": "nullable-int",
+      "kind": "nullable",
+      "item": "int32"
+    },
+    {
+      "id": "row",
+      "kind": "array",
+      "item": "nullable-int",
+      "length": 2
+    },
+    {
+      "id": "matrix",
+      "kind": "array",
+      "item": "row",
+      "length": 2
+    },
+    {
+      "id": "measurements",
+      "kind": "map",
+      "item": "sample",
+      "max_entries": 2,
+      "max_key_length": 8
+    },
+    {
+      "id": "flags",
+      "kind": "bitfield",
+      "width": 8,
+      "fields": [
+        {
+          "name": "ready",
+          "offset": 0,
+          "width": 1
+        },
+        {
+          "name": "mode",
+          "offset": 2,
+          "width": 2
+        }
+      ]
+    },
+    {
+      "id": "frame",
+      "kind": "record",
+      "fields": [
+        {
+          "name": "label",
+          "type": "label",
+          "required": true
+        },
+        {
+          "name": "payload",
+          "type": "payload",
+          "required": true
+        },
+        {
+          "name": "matrix",
+          "type": "matrix",
+          "required": true
+        },
+        {
+          "name": "flags",
+          "type": "flags",
+          "required": true
+        },
+        {
+          "name": "measurements",
+          "type": "measurements",
+          "required": false
+        },
+        {
+          "name": "optional",
+          "type": "nullable-int",
+          "required": false
+        }
+      ]
+    }
+  ]
+}
