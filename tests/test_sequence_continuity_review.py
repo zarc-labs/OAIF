@@ -56,6 +56,26 @@ class SequenceContinuityReviewTests(unittest.TestCase):
         self.assert_refused(consume, registry, dict(record, build="other"), "INCOMPATIBLE")
         self.assertEqual(consume(registry, dict(record, sequence=11))[1], "OK")
 
+    def test_lost_clock_preserves_last_known_timestamp(self):
+        record = dict(BASE, sequence=10, clock={"quality": "local", "timestamp_ms": 100})
+        registry, status = register({}, record)
+        self.assertEqual(status, "OK")
+        registry, status = consume(registry, record)
+        self.assertEqual(status, "OK")
+        unavailable = dict(record, sequence=11, status="unavailable", clock={"quality": "lost"})
+        unavailable.pop("value_ppm", None)
+        registry, status = consume(registry, unavailable)
+        self.assertEqual(status, "OK")
+        self.assert_refused(consume, registry,
+                            dict(record, sequence=12, clock={"quality": "local", "timestamp_ms": 99}),
+                            "OUT_OF_ORDER")
+        registry, status = consume(registry, dict(record, sequence=12))
+        self.assertEqual(status, "OK")
+        self.assert_refused(consume, registry, unavailable, "OUT_OF_ORDER")
+        self.assertEqual(consume(registry, dict(record, sequence=13,
+                                               clock={"quality": "local", "timestamp_ms": 101}))[1],
+                         "OK")
+
     def test_independent_lanes(self):
         left = dict(BASE, sequence=MAX)
         right = dict(BASE, stream="stream.other", sequence=0)
