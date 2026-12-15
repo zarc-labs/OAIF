@@ -1,0 +1,617 @@
+{
+  "schema": "oaif.observation-projection-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "vectors": [
+    {
+      "id": "u32-boundary-zero",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 4294967295
+        },
+        "status": "available",
+        "value_ppm": 0
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "REVIEW_PROJECTED",
+        "record": {
+          "contract": "draft.oaif.observation/1",
+          "major": 1,
+          "minor": 0,
+          "producer": "producer.a",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.a",
+          "sequence": 1,
+          "timestamp_ms": 100,
+          "quality": "synchronized",
+          "status": "available",
+          "unit": "1",
+          "mandatory": [],
+          "uncertainty_us": 4294967295,
+          "value_ppm": 0
+        },
+        "context": {
+          "producer": "producer.a",
+          "stream": "stream.a",
+          "quantity": "ratio.a",
+          "build": "build.a",
+          "configuration": "config.a",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.a",
+          "unit": "1"
+        }
+      }
+    },
+    {
+      "id": "u32-overflow",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 4294967296
+        },
+        "status": "available",
+        "value_ppm": 0
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "UNREPRESENTABLE_UNCERTAINTY"
+      }
+    },
+    {
+      "id": "u53-maximum",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 9007199254740991
+        },
+        "status": "available",
+        "value_ppm": 0
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "UNREPRESENTABLE_UNCERTAINTY"
+      }
+    },
+    {
+      "id": "local",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "local",
+          "timestamp_ms": 100
+        },
+        "status": "available",
+        "value_ppm": 0
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "REVIEW_PROJECTED",
+        "record": {
+          "contract": "draft.oaif.observation/1",
+          "major": 1,
+          "minor": 0,
+          "producer": "producer.a",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.a",
+          "sequence": 1,
+          "timestamp_ms": 100,
+          "quality": "local",
+          "status": "available",
+          "unit": "1",
+          "mandatory": [],
+          "value_ppm": 0
+        },
+        "context": {
+          "producer": "producer.a",
+          "stream": "stream.a",
+          "quantity": "ratio.a",
+          "build": "build.a",
+          "configuration": "config.a",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.a",
+          "unit": "1"
+        }
+      }
+    },
+    {
+      "id": "unavailable",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 4294967295
+        },
+        "status": "unavailable"
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "REVIEW_PROJECTED",
+        "record": {
+          "contract": "draft.oaif.observation/1",
+          "major": 1,
+          "minor": 0,
+          "producer": "producer.a",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.a",
+          "sequence": 1,
+          "timestamp_ms": 100,
+          "quality": "synchronized",
+          "status": "unavailable",
+          "unit": "1",
+          "mandatory": [],
+          "uncertainty_us": 4294967295
+        },
+        "context": {
+          "producer": "producer.a",
+          "stream": "stream.a",
+          "quantity": "ratio.a",
+          "build": "build.a",
+          "configuration": "config.a",
+          "epoch": "epoch.a",
+          "clock_domain": "clock.a",
+          "unit": "1"
+        }
+      }
+    },
+    {
+      "id": "holdover",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "holdover",
+          "timestamp_ms": 100,
+          "uncertainty_us": 4294967295
+        },
+        "status": "available",
+        "value_ppm": 0
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "UNREPRESENTABLE_CLOCK"
+      }
+    },
+    {
+      "id": "lost",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "lost"
+        },
+        "status": "unavailable"
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "UNREPRESENTABLE_CLOCK"
+      }
+    },
+    {
+      "id": "correlation",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 4294967295
+        },
+        "status": "available",
+        "value_ppm": 0,
+        "correlation": "corr.a"
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "UNREPRESENTABLE_CORRELATION"
+      }
+    },
+    {
+      "id": "wrong-stream",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.b",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 4294967295
+        },
+        "status": "available",
+        "value_ppm": 0
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "CONTEXT_MISMATCH"
+      }
+    },
+    {
+      "id": "wrong-build",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.b",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 4294967295
+        },
+        "status": "available",
+        "value_ppm": 0
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "CONTEXT_MISMATCH"
+      }
+    },
+    {
+      "id": "wrong-epoch",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.b",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 4294967295
+        },
+        "status": "available",
+        "value_ppm": 0
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "CONTEXT_MISMATCH"
+      }
+    },
+    {
+      "id": "missing-context",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 4294967295
+        },
+        "status": "available",
+        "value_ppm": 0
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "INVALID_CONTEXT"
+      }
+    },
+    {
+      "id": "extra-context",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 4294967295
+        },
+        "status": "available",
+        "value_ppm": 0
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "extra": "x"
+      },
+      "expected": {
+        "status": "INVALID_CONTEXT"
+      }
+    },
+    {
+      "id": "invalid-source",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 4294967295
+        },
+        "status": "available",
+        "value_ppm": true
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "INVALID_SOURCE"
+      }
+    },
+    {
+      "id": "invalid-source-clock",
+      "record": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1",
+        "sequence": 1,
+        "clock": {
+          "quality": "lost"
+        },
+        "status": "available",
+        "value_ppm": 0
+      },
+      "context": {
+        "producer": "producer.a",
+        "stream": "stream.a",
+        "quantity": "ratio.a",
+        "build": "build.a",
+        "configuration": "config.a",
+        "epoch": "epoch.a",
+        "clock_domain": "clock.a",
+        "unit": "1"
+      },
+      "expected": {
+        "status": "INVALID_SOURCE"
+      }
+    }
+  ]
+}

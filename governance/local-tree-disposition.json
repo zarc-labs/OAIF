@@ -2732,6 +2732,54 @@
       "consumers": "OAIF reviewers",
       "relevance": "Supplemental review verification; not normative admission",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/observation_projection.py",
+      "disposition": "RETAIN",
+      "purpose": "Scoped observation projection review implementation",
+      "consumers": "Semantic review tests",
+      "relevance": "Review-only cross-profile mapping; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/observation_projection.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Cross-language observation projection review implementation",
+      "consumers": "Semantic review tests",
+      "relevance": "Review-only cross-profile mapping; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-observation-projection.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Execute shared projection vectors in JavaScript",
+      "consumers": "Standalone verification",
+      "relevance": "Review-only cross-profile mapping; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/review-observation-projection-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Explicit review projection expected results",
+      "consumers": "Python and JavaScript review tests",
+      "relevance": "Review-only cross-profile mapping; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_observation_projection.py",
+      "disposition": "RETAIN",
+      "purpose": "Cross-language projection regression checks",
+      "consumers": "Standalone verification",
+      "relevance": "Review-only cross-profile mapping; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/observation-projection-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Document projection scope and refusal policy",
+      "consumers": "OAIF reviewers",
+      "relevance": "Review-only cross-profile mapping; no normative admission",
+      "steward": "OAIF maintainers"
     }
   ]
 }
