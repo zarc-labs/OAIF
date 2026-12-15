@@ -1060,6 +1060,30 @@
       "consumers": "OAIF, ZARC and Studio integration reviewers",
       "relevance": "cross-repository review preparation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/foundational-decisions.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Owner-approved project-direction decisions, distinct from normative admission",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "controlled foundational direction and execution",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/foundational-execution.md",
+      "disposition": "RETAIN",
+      "purpose": "Proposed dependency-aware execution and evidence gates",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "controlled foundational direction and execution",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_foundational_decisions.py",
+      "disposition": "RETAIN",
+      "purpose": "Consistency tests for the foundational decision record",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "controlled foundational direction and execution",
+      "steward": "OAIF maintainers"
     }
   ]
 }
