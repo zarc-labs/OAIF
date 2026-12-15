@@ -1,0 +1,140 @@
+{
+  "schema": "oaif.requirements-engineering-decisions/1",
+  "date": "2026-12-15",
+  "status": "APPROVED_PROJECT_DIRECTION",
+  "source": {
+    "kind": "project-user-direction",
+    "method": "Explicit selections in the requirements-engineering decision sequence OAIF-121 through OAIF-140.",
+    "representation": "Concise faithful transcription; not a signed requirements baseline."
+  },
+  "extends": "governance/foundational-decisions.json",
+  "scope": {
+    "requirements_preparation_authorized": true,
+    "requirements_baseline_approved": false,
+    "normative_admission": false,
+    "release_authorized": false,
+    "current_contract_authority": "zarc-labs/ZARC"
+  },
+  "decisions": [
+    {
+      "id": "OAIF-121",
+      "choice": "B",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Define the complete long-term OAIF requirements baseline, classified by domain, priority, target release, dependencies, applicability and verification method; maintain a controlled 1.0.0 subset."
+    },
+    {
+      "id": "OAIF-122",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Use comprehensive multi-source requirements engineering combining approved decisions, worldwide industry needs, stakeholder expectations, standards, proprietary and open-source ecosystems, source analysis, future technology, cost, safety, security and interoperability gaps. Reconcile overlaps and trace sources."
+    },
+    {
+      "id": "OAIF-123",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Address portability, interoperability, affordability, hardware independence, vendor lock-in, duplicated engineering, integration complexity, legacy compatibility, technology evolution, resource efficiency, assurance boundaries, tool fragmentation and maintainability through interface specifications; establish measurable success criteria."
+    },
+    {
+      "id": "OAIF-124",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Consider all relevant global automotive stakeholder categories, including manufacturers, tiers, hardware and software vendors, engineering organizations, researchers, regulators, independent developers, aftermarket, fleets and emerging mobility companies; include proprietary and open-source ecosystems."
+    },
+    {
+      "id": "OAIF-125",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Support all automotive vehicle categories, propulsion technologies, architectures and automation levels through modular profiles. Permit adjacent mobility reuse where applicable without expanding the mandatory core unnecessarily."
+    },
+    {
+      "id": "OAIF-126",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Accommodate legacy, current, emerging and future technologies through stable semantics, optional profiles, extensibility, compatibility mappings and incremental migration; avoid speculative mandatory requirements."
+    },
+    {
+      "id": "OAIF-127",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Address lifecycle hardware, software, licensing, development, integration, testing, migration, maintenance and training costs with measurable cost and resource requirements without compromising safety, security or reliability; accommodate low-cost and advanced platforms."
+    },
+    {
+      "id": "OAIF-128",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Require atomic, unambiguous, necessary, feasible, implementation-independent where appropriate and verifiable requirements. Maintain bidirectional traceability, measurable acceptance, provenance, applicability, release allocation, evidence and controlled approval. Detect gaps, contradictions, duplication and unverifiable requirements."
+    },
+    {
+      "id": "OAIF-129",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Conduct systematic worldwide research and gap analysis across regions, stakeholder categories, architectures, proprietary/open ecosystems, historical and emerging technology, academic research and applicable regulation. Record sources, unmet needs, alternatives and justified requirements; document inaccessible information, uncertainty and coverage limitations."
+    },
+    {
+      "id": "OAIF-130",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Prioritize using architectural necessity, stakeholder value, safety/security relevance, interoperability, affordability, dependencies, feasibility, maturity and verification evidence. Allocate controlled releases and distinguish foundational from optional profile requirements."
+    },
+    {
+      "id": "OAIF-131",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Cross-check completeness against decisions, needs, architecture, interface families, lifecycle, operating and failure conditions, standards, implementations and verification coverage. Detect missing, contradictory, duplicated, unsupported and unjustified requirements with automation and independent review."
+    },
+    {
+      "id": "OAIF-132",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Resolve conflicts through applicable legal, safety, security and IP constraints, approved principles, stakeholder needs, evidence, interoperability, affordability and compatibility. Use optional profiles or mappings where justified; record material conflicts, rationale, resolutions and approval."
+    },
+    {
+      "id": "OAIF-133",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Maintain independent OAIF, ZARC and ZARC-Studio requirements and controlled cross-project traceability. OAIF owns admitted portable contracts and conformance obligations; ZARC owns runtime requirements, Studio owns engineering product requirements, external implementations own internal design. No duplicated authority or premature transfer."
+    },
+    {
+      "id": "OAIF-134",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Maintain authoritative structured requirements, needs, sources, clauses, vocabulary, applicability, dependencies, verification and bidirectional traceability. Generate human-readable SRS, website and release views from controlled data; retain manifests, integrity checks and approval records."
+    },
+    {
+      "id": "OAIF-135",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Discover interfaces through repository audit, architecture, stakeholder needs, global industry research, standards, interaction analysis and future technology needs. Classify existing, missing, duplicated, incompatible and unnecessary interfaces by responsibility, authority, applicability, maturity, dependencies and verification. Design new interfaces only for justified gaps."
+    },
+    {
+      "id": "OAIF-136",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Specify complete formal semantic contracts covering identity, purpose, authority, applicability, data, behavior, pre/postconditions, invariants, lifecycle, errors, timing, resources, concurrency, ownership, security, safety, compatibility, mappings and conformance. Explicitly decide applicability to avoid burdening simple interfaces."
+    },
+    {
+      "id": "OAIF-137",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Keep universal semantic core minimal. Allocate operational capabilities to selectable profiles with explicit dependencies, applicability, compatibility and resource obligations; no hidden dependencies or mandatory unselected capabilities."
+    },
+    {
+      "id": "OAIF-138",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Define machine-readable profile dependencies, version constraints, optional features, incompatibilities, resource obligations and composition rules; validate configurations and explicitly refuse unsupported combinations. Optional predefined bundles may be provided."
+    },
+    {
+      "id": "OAIF-139",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Maintain immutable published contracts, semantic versioning, explicit compatibility matrices, feature negotiation, historical tests, deprecation, migration and support policies. Evaluate semantic, source, ABI, wire, behavioral and applicable timing compatibility separately; prevent silent breaking changes."
+    },
+    {
+      "id": "OAIF-140",
+      "choice": "D",
+      "status": "APPROVED_PROJECT_DIRECTION",
+      "statement": "Complete research, stakeholder analysis, discovery, derivation, conflict resolution, architecture alignment, traceability and independent quality review. Present material gaps and unresolved decisions for approval. Freeze an exact approved requirements revision before dependency-aware implementation with continuous verification and formal change control."
+    }
+  ]
+}

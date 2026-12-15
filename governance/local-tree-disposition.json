@@ -1084,6 +1084,30 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "controlled foundational direction and execution",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/requirements-engineering-decisions.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Owner-approved requirements engineering direction, not SRS approval",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements engineering preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/requirements-engineering-execution.md",
+      "disposition": "RETAIN",
+      "purpose": "Proposed requirements workstreams and review gates",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements engineering preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_requirements_engineering_decisions.py",
+      "disposition": "RETAIN",
+      "purpose": "Consistency of 140 decision identifiers and separate authority gates",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "requirements engineering preparation",
+      "steward": "OAIF maintainers"
     }
   ]
 }
