@@ -2708,6 +2708,30 @@
       "consumers": "Standalone review verification",
       "relevance": "Static interface discovery; no runtime, rights or normative admission claim",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/run_semantic_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Execute existing supplemental semantic model suites at exact source revision",
+      "consumers": "Standalone verification and maintainers",
+      "relevance": "Supplemental review verification; not normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_semantic_review_runner.py",
+      "disposition": "RETAIN",
+      "purpose": "Regression checks for supplemental runner execution evidence",
+      "consumers": "Standalone verification",
+      "relevance": "Supplemental review verification; not normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/semantic-campaign-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Document supplemental review campaign scope and reproduction",
+      "consumers": "OAIF reviewers",
+      "relevance": "Supplemental review verification; not normative admission",
+      "steward": "OAIF maintainers"
     }
   ]
 }
