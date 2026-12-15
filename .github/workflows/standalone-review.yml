@@ -80,6 +80,8 @@ jobs:
         run: python -m conformance.check_sdk_install
       - name: Run consolidated draft conformance and record evidence
         run: '"$RUNNER_TEMP/oaif-verify/bin/python" -m conformance.run_review --output "$RUNNER_TEMP/oaif-review-first/draft-conformance-report.json"'
+      - name: Record supplemental semantic and metamodel execution evidence
+        run: '"$RUNNER_TEMP/oaif-verify/bin/python" -m conformance.run_semantic_review --output "$RUNNER_TEMP/oaif-review-first/semantic-review-report.json"'
       - name: Demonstrate cross-language observation exchange
         run: python -m conformance.exchange_observations
       - name: Run end-to-end review interoperability campaign
