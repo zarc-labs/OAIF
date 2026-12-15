@@ -1,14 +1,38 @@
-"""Standalone review runner; report exact fixture identities and actual results."""
+"""Registry-driven standalone review runner; exact committed source execution."""
 import argparse
 import hashlib
+import io
 import json
+import os
 from pathlib import Path
+import platform
+import re
 import subprocess
 import sys
-import unittest
+import tempfile
+import zipfile
+
+from governance.draft_registry import inventory as registry_inventory, REGISTRY
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRY = "registry/draft-interfaces.json"
+PYTHON = {
+    "py-observation": "test_observation_profile.py",
+    "py-numeric": "test_numeric_profile.py",
+    "py-binary32": "test_binary32_profile.py",
+    "py-stateful": "test_stateful_profiles.py",
+    "py-envelope": "test_observation_envelope_profile.py",
+    "py-governed-service": "test_governed_service_profile.py",
+    "py-negotiated-admission": "test_negotiated_admission_profile.py",
+    "py-envelope-json": "test_envelope_json_profile.py",
+}
+COMMANDS = {
+    **{key: [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", name, "-v"]
+       for key, name in PYTHON.items()},
+    "js-observation": ["node", "conformance/check-observations.mjs"],
+    "js-binary32": ["node", "conformance/check-binary32.mjs"],
+    "js-envelope": ["node", "conformance/check-envelope-json.mjs"],
+    "native-numeric": [sys.executable, "-B", "-m", "conformance.check_numeric_native"],
+}
 
 
 def read_file(root, name):
@@ -21,61 +45,77 @@ def read_file(root, name):
 
 
 def inventory(root):
-    raw = read_file(root, REGISTRY)
-    registry = json.loads(raw)
-    if (registry["status"] != "REVIEW_ONLY" or registry["normative_admission"] is not False
-            or registry["schema"] != "oaif.draft-interface-registry/1"):
-        raise ValueError("not a supported review registry")
-    seen = set()
-    hashes = {REGISTRY: hashlib.sha256(raw).hexdigest()}
-    for entry in registry["entries"]:
-        if entry["id"] in seen or entry["status"] != "DRAFT" or entry["rights_clearance"] != "NOT_RECORDED":
-            raise ValueError("invalid draft entry")
-        seen.add(entry["id"])
-        for field in ("specification", "vectors", "schema"):
-            if field in entry:
-                path = entry[field]
-                hashes[path] = hashlib.sha256(read_file(root, path)).hexdigest()
-        fixture = json.loads(read_file(root, entry["vectors"]))
-        if fixture["status"] != "REVIEW_ONLY":
-            raise ValueError("unexpected fixture status")
-        if "vector_section" in entry:
-            if not isinstance(fixture.get(entry["vector_section"]), list) or not fixture[entry["vector_section"]]:
-                raise ValueError("missing fixture section")
-        elif (fixture.get("contract") != entry["id"] or fixture.get("revision") != entry["revision"]
-              or not isinstance(fixture.get("vectors"), list) or not fixture["vectors"]):
-            raise ValueError("fixture identity mismatch")
-    if not seen:
-        raise ValueError("empty registry")
-    return dict(sorted(hashes.items())), sorted(seen)
+    files, coverage = registry_inventory(lambda name: read_file(root, name))
+    return ({name: hashlib.sha256(raw).hexdigest() for name, raw in sorted(files.items())},
+            sorted(coverage))
 
 
-def run_command(name, command):
+def run_command(name, command, root=ROOT):
+    env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    env.update(PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1")
     try:
-        result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=90)
+        result = subprocess.run(command, cwd=root, env=env, capture_output=True, text=True, timeout=90)
         return {"name": name, "status": "PASS" if result.returncode == 0 else "FAIL",
                 "exit_code": result.returncode, "stdout": result.stdout, "stderr": result.stderr}
     except (OSError, subprocess.TimeoutExpired) as error:
         return {"name": name, "status": "NOT_COMPLETED", "detail": str(error)}
 
 
+def verify_execution(result, expected_vectors):
+    if result["status"] != "PASS":
+        return result
+    name = result["name"]
+    output = result["stdout"] + result["stderr"]
+    if name in PYTHON:
+        match = re.search(r"Ran ([0-9]+) tests?", output)
+        valid = bool(match and int(match.group(1)) > 0)
+        result["tests_executed"] = int(match.group(1)) if match else 0
+    else:
+        expected = {
+            "js-observation": ("JavaScript review vectors passed: ", "draft.oaif.observation/1"),
+            "js-binary32": ("Binary32 JavaScript vectors passed: ", "draft.oaif.binary32-conversion/1"),
+            "js-envelope": ("Envelope JSON canonical vectors passed: ", "draft.oaif.envelope-json/1"),
+        }
+        pairs = ([("C11 numeric review vectors passed: ", "draft.oaif.numeric-scaling/1"),
+                  ("C11 binary32 review vectors passed: ", "draft.oaif.binary32-conversion/1")]
+                 if name == "native-numeric" else [expected[name]])
+        valid = True
+        for prefix, contract in pairs:
+            count = expected_vectors[contract]
+            valid &= re.search(re.escape(prefix) + str(count) + r"(?![0-9])", output) is not None
+    if not valid:
+        result["status"] = "FAIL"
+        result["detail"] = "expected execution evidence missing"
+    return result
+
+
 def run_review():
-    hashes, contracts = inventory(ROOT)
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     dirty = bool(subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT))
-    commands = [
-        ("python-profile-tests", [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*profile*.py", "-v"]),
-        ("javascript-observation", ["node", "conformance/check-observations.mjs"]),
-        ("javascript-binary32", ["node", "conformance/check-binary32.mjs"]),
-        ("javascript-envelope-json", ["node", "conformance/check-envelope-json.mjs"]),
-        ("native-numeric", [sys.executable, "-m", "conformance.check_numeric_native"]),
-    ]
-    results = [run_command(name, cmd) for name, cmd in commands]
-    return {"schema": "oaif.draft-conformance-report/1", "source_commit": revision,
-            "tracked_worktree_dirty": dirty, "scope": "REVIEW_ONLY",
-            "normative_admission": False, "independent_qualification": "NOT RUN",
-            "contracts": contracts, "fixture_and_specification_sha256": hashes,
-            "results": results, "status": "PASS" if not dirty and all(r["status"] == "PASS" for r in results) else "FAIL"}
+    archive = subprocess.check_output(["git", "archive", "--format=zip", revision], cwd=ROOT)
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+            zipped.extractall(root)
+        files, coverage = registry_inventory(lambda name: read_file(root, name))
+        hashes = {name: hashlib.sha256(raw).hexdigest() for name, raw in sorted(files.items())}
+        selected = sorted({c for row in coverage.values() for c in row["checks"]})
+        if set(selected) != set(COMMANDS):
+            raise ValueError("unrecognized or omitted review check")
+        expected = {key: len(row["vectors"]) for key, row in coverage.items()}
+        results = [verify_execution(run_command(name, COMMANDS[name], root), expected) for name in selected]
+        tools = [run_command(name, command, root) for name, command in (
+            ("node", ["node","--version"]), ("cc", ["cc","--version"]), ("c++", ["c++","--version"]))]
+    outcomes = {r["name"]: r["status"] for r in results}
+    for row in coverage.values():
+        row["status"] = "PASS" if all(outcomes[c] == "PASS" for c in row["checks"]) else "FAIL"
+    return {"schema": "oaif.draft-conformance-report/2", "source_commit": revision,
+            "tracked_worktree_dirty": dirty, "execution_source": "EXACT_COMMIT_ARCHIVE",
+            "scope": "REVIEW_ONLY", "normative_admission": False,
+            "independent_qualification": "NOT RUN", "contracts": sorted(coverage),
+            "coverage": coverage, "fixture_and_specification_sha256": hashes,
+            "environment": {"python": sys.version, "platform": platform.platform(), "tools": tools},
+            "results": results, "status": "PASS" if not dirty and all(r["status"] == "PASS" for r in results + tools) else "FAIL"}
 
 
 def main():

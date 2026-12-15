@@ -764,6 +764,22 @@
       "consumers": "OAIF review implementations and tests",
       "relevance": "representation semantics",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/draft_registry.py",
+      "disposition": "RETAIN",
+      "purpose": "Shared review registry validation and execution evidence",
+      "consumers": "OAIF package and test runners",
+      "relevance": "conformance traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_draft_registry.py",
+      "disposition": "RETAIN",
+      "purpose": "Shared review registry validation and execution evidence",
+      "consumers": "OAIF package and test runners",
+      "relevance": "conformance traceability",
+      "steward": "OAIF maintainers"
     }
   ]
 }

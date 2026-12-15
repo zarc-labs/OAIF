@@ -8,32 +8,15 @@ import zipfile
 
 from governance.build_review_bundle import ROOT, git, require
 from governance.validate_census import committed_bytes
+from governance.draft_registry import inventory as registry_inventory
 
 REGISTRY = "registry/draft-interfaces.json"
 INDEX = "draft-profile-index.json"
 
 
 def bundle(repo, revision):
-    registry_bytes = committed_bytes(repo, revision, REGISTRY)
-    registry = json.loads(registry_bytes)
-    require(registry["status"] == "REVIEW_ONLY" and registry["normative_admission"] is False,
-            "review registry required")
-    entries = registry["entries"]
-    require(isinstance(entries, list) and entries, "empty registry")
-    files = {REGISTRY: registry_bytes}
-    identities = set()
-    for entry in entries:
-        require(entry["id"] not in identities and entry["status"] == "DRAFT"
-                and entry["rights_clearance"] == "NOT_RECORDED", "invalid draft entry")
-        identities.add(entry["id"])
-        for field in ("specification", "vectors", "schema"):
-            if field not in entry:
-                continue
-            name = entry[field]
-            parts = name.split("/")
-            require(len(parts) == 2 and parts[0] in {"specifications", "test-vectors", "schemas"}
-                    and parts[1] not in {"", ".", ".."}, "invalid draft path")
-            files[name] = committed_bytes(repo, revision, name)
+    files, coverage = registry_inventory(lambda name: committed_bytes(repo, revision, name))
+    identities = set(coverage)
     index = {"schema": "oaif.draft-profile-bundle/1", "source_commit": revision,
              "status": "REVIEW_ONLY", "normative_admission": False,
              "source_authentication": "NOT VERIFIED", "rights_clearance": "NOT RECORDED",
