@@ -1436,6 +1436,30 @@
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Non-normative exact-reference semantic discovery and traceability",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/semantic-release-scope-review.json",
+      "disposition": "RETAIN",
+      "purpose": "Semantic release scope review — governance/semantic-release-scope-review.json",
+      "consumers": "OAIF maintainers and standalone conformance checks",
+      "relevance": "Non-normative exact-reference artifact scope and rights inventory",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_semantic_release_scope.py",
+      "disposition": "RETAIN",
+      "purpose": "Semantic release scope review — tests/test_semantic_release_scope.py",
+      "consumers": "OAIF maintainers and standalone conformance checks",
+      "relevance": "Non-normative exact-reference artifact scope and rights inventory",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/semantic-release-scope-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Semantic release scope review — docs/semantic-release-scope-review.md",
+      "consumers": "OAIF maintainers and standalone conformance checks",
+      "relevance": "Non-normative exact-reference artifact scope and rights inventory",
+      "steward": "OAIF maintainers"
     }
   ]
 }
