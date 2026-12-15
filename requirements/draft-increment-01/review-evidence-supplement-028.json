@@ -1,0 +1,334 @@
+{
+  "schema": "oaif.srs-evidence-supplement/1",
+  "scope": "REVIEW_ONLY_NOT_FROZEN",
+  "normative_admission": false,
+  "source_commit": "95a949324868af2618fe3d01cdee8ce04cf756c2",
+  "inputs": [
+    {
+      "path": "requirements/draft-increment-01/srs-candidate-preview-026.json",
+      "git_blob": "f9a05a7ef421f8b2999821b0acbdf02859fc124b"
+    },
+    {
+      "path": "requirements/draft-increment-01/impact-verification-review-027.json",
+      "git_blob": "30725f37cd03cda7a9165d436abd6a9f2413ccbf"
+    },
+    {
+      "path": "requirements/draft-increment-01/controlled-srs-review-018.json",
+      "git_blob": "03b0a5b5c0d3b76cbf5dcb5ed1618a8e257b87a8"
+    },
+    {
+      "path": "requirements/draft-increment-01/source-backed-refinement-023.json",
+      "git_blob": "c98b24204f5f299eb015d76c24d0ba32c08e2a1d"
+    },
+    {
+      "path": "test-vectors/review-observation-projection-v1.json",
+      "git_blob": "2c8371f0ee058b2a0076fdd9843753be69d956df"
+    },
+    {
+      "path": "tests/test_observation_projection.py",
+      "git_blob": "0e8a26261cb0ffe6ca881f8de33fd97fa0a06bf0"
+    }
+  ],
+  "summary": {
+    "candidates": 90,
+    "impacted": 42,
+    "conflicts": 20,
+    "proposed_wording_changes": 18
+  },
+  "prior_ci": {
+    "run_id": 49631111212,
+    "source_commit": "95a949324868af2618fe3d01cdee8ce04cf756c2",
+    "conclusion": "success"
+  },
+  "conflict_review": [
+    {
+      "id": "OAIF-CR-G01",
+      "requirements": [
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C016",
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C078"
+      ],
+      "prior_direction": "Retain source widths; review exact conversion, explicit refusal and uncertainty boundaries; do not narrow silently.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [
+        "u32-boundary-zero",
+        "u32-overflow",
+        "u53-maximum"
+      ],
+      "remaining": "Explicit one-way refusal; general uncertainty mapping and independent acceptance remain open."
+    },
+    {
+      "id": "OAIF-CR-G02",
+      "requirements": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C016",
+        "OAIF-REQ-C079"
+      ],
+      "prior_direction": "Maintain profile-specific clock quality vocabulary; separate record quality, clock quality and trust.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [
+        "local",
+        "holdover",
+        "lost",
+        "invalid-source-clock"
+      ],
+      "remaining": "No holdover or lost alias; general clock trust and freshness are not qualified."
+    },
+    {
+      "id": "OAIF-CR-G03",
+      "requirements": [
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C084"
+      ],
+      "prior_direction": "Distinguish live context, route continuity, epoch allocation and durable restart; no inferred durable guarantee.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [
+        "wrong-stream",
+        "wrong-build",
+        "wrong-epoch",
+        "missing-context",
+        "extra-context"
+      ],
+      "remaining": "Declared lane identity only; no durable restart, ordering or exhaustion closure."
+    },
+    {
+      "id": "OAIF-CR-G04",
+      "requirements": [
+        "OAIF-REQ-C019",
+        "OAIF-REQ-C020",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C085"
+      ],
+      "prior_direction": "Preserve distinct deadline effects and distinguish stored state from effective readiness; do not assert state equivalence.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-G05",
+      "requirements": [
+        "OAIF-REQ-C021",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C080"
+      ],
+      "prior_direction": "Compare exact identities, revision and representation declarations; a capability declaration is not admitted compatibility.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-G06",
+      "requirements": [
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C072",
+        "OAIF-REQ-C077",
+        "OAIF-REQ-C078"
+      ],
+      "prior_direction": "Separate parsed argument domains, canonical bytes and format-specific fidelity; review explicit loss or refusal.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-G07",
+      "requirements": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C078"
+      ],
+      "prior_direction": "Preserve quantity identity and aggregation, not only numerical unit equality; validate supported domains.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-G08",
+      "requirements": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C013",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C079"
+      ],
+      "prior_direction": "Use operation-scoped outcomes and declared state effects; keep memory cessation, quality and success distinct.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-G09",
+      "requirements": [
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C031",
+        "OAIF-REQ-C074"
+      ],
+      "prior_direction": "Preserve origin, measured population, aggregation and qualification scope; require independent evidence.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-G10",
+      "requirements": [
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C032",
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C034"
+      ],
+      "prior_direction": "Keep independent admission and rights gates blocked until accountable evidence exists; internal tests cannot clear them.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-G11",
+      "requirements": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087",
+        "OAIF-REQ-C090"
+      ],
+      "prior_direction": "Determine essential communication semantics using exact external alternatives and caller needs; local experiments remain nonnormative.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-01",
+      "requirements": [
+        "OAIF-REQ-C006",
+        "OAIF-REQ-C077"
+      ],
+      "prior_direction": "Retain distinction between authoritative definition/generation and reproducibility/provenance; source audit does not resolve it.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-02",
+      "requirements": [
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C083"
+      ],
+      "prior_direction": "Retain clock identity and cross-domain comparison as separate acceptance responsibilities.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-03",
+      "requirements": [
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C084"
+      ],
+      "prior_direction": "Separate sequence identity, continuity allocation and refusal state effects.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-04",
+      "requirements": [
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C009",
+        "OAIF-REQ-C080",
+        "OAIF-REQ-C088"
+      ],
+      "prior_direction": "Separate dependency validity, exclusions, version-scoped capability and behavioral composition.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-05",
+      "requirements": [
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C078"
+      ],
+      "prior_direction": "Separate within-domain fidelity from unsupported/lossy mapping disposition.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-06",
+      "requirements": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C073"
+      ],
+      "prior_direction": "Separate existence of a trace link from sufficiency of applicable boundary evidence.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-07",
+      "requirements": [
+        "OAIF-REQ-C032",
+        "OAIF-REQ-C056"
+      ],
+      "prior_direction": "Retain distinct artifact rights admission and published access terms; no legal evidence obtained.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-08",
+      "requirements": [
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C034",
+        "OAIF-REQ-C050"
+      ],
+      "prior_direction": "Preserve distinct reviewed integration, exact SRS approval and release authorization gates.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    },
+    {
+      "id": "OAIF-CR-OAIF-QO-09",
+      "requirements": [
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C085",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087"
+      ],
+      "prior_direction": "Resolve essential scope before adopting general or pattern-specific guarantees; no automatic removal.",
+      "decision": "NOT_ACCEPTED",
+      "state": "OPEN_REVIEW_REQUIRED",
+      "new_partial_case_ids": [],
+      "remaining": "Prior proposed direction retained; independent review and applicable acceptance evidence remain outstanding."
+    }
+  ],
+  "limitations": [
+    "Fixture links are topical review evidence, not accepted SRS verification.",
+    "No baseline wording, allocation, conflict decision, or normative authority changed."
+  ]
+}

@@ -2780,6 +2780,62 @@
       "consumers": "OAIF reviewers",
       "relevance": "Review-only cross-profile mapping; no normative admission",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/communication_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Parallel release-readiness review increment",
+      "consumers": "OAIF maintainers and standalone reviewers",
+      "relevance": "Review-only source and verification evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_communication_python_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Parallel release-readiness review increment",
+      "consumers": "OAIF maintainers and standalone reviewers",
+      "relevance": "Review-only source and verification evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/communication-python-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Parallel release-readiness review increment",
+      "consumers": "OAIF maintainers and standalone reviewers",
+      "relevance": "Review-only source and verification evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/review-evidence-supplement-028.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Parallel release-readiness review increment",
+      "consumers": "OAIF maintainers and standalone reviewers",
+      "relevance": "Review-only source and verification evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/downstream-anchor-refresh-review.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Parallel release-readiness review increment",
+      "consumers": "OAIF maintainers and standalone reviewers",
+      "relevance": "Review-only source and verification evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/production-integration-review-2026-12-15.md",
+      "disposition": "RETAIN",
+      "purpose": "Parallel release-readiness review increment",
+      "consumers": "OAIF maintainers and standalone reviewers",
+      "relevance": "Review-only source and verification evidence; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_parallel_release_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Parallel release-readiness review increment",
+      "consumers": "OAIF maintainers and standalone reviewers",
+      "relevance": "Review-only source and verification evidence; no normative admission",
+      "steward": "OAIF maintainers"
     }
   ]
 }

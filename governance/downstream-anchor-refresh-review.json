@@ -1,0 +1,2466 @@
+{
+  "schema": "oaif.downstream-anchor-refresh/1",
+  "status": "REVIEW_INPUT_ONLY",
+  "normative_admission": false,
+  "source_commit": "95a949324868af2618fe3d01cdee8ce04cf756c2",
+  "authority": "zarc-labs/ZARC",
+  "sources": {
+    "zarc-labs/ZARC": {
+      "commit": "f2fdb1697c9c66fadb3218de92f05d16ae4dc545",
+      "tree": "42bf613e3735fc7326a3463bb4fe00199642676f",
+      "blob_count": 2456
+    },
+    "zarc-labs/ZARC-Studio": {
+      "commit": "5b5bd5cf59b1e9c6d697025334522e6fe254d8e1",
+      "tree": "774ca41bc2c5368735f8abffe83e3415910a8bf3",
+      "blob_count": 751
+    }
+  },
+  "historical_input": {
+    "path": "governance/shared-record-anchor-increment.json",
+    "git_blob": "4fd3770ea16f3fd4a535159be81f279a863114fa"
+  },
+  "inventory_input": {
+    "path": "governance/interface-inventory.json",
+    "git_blob": "12be5a526ed356ea8028935ce086ad297d568825"
+  },
+  "discovery_input": {
+    "path": "governance/interface-discovery-refresh-2026-12-15.json",
+    "git_blob": "f81f8c18606836e89b5635f5088b612d404ebb86"
+  },
+  "historical_paths": [
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/coverage-manifest.json",
+      "previous_blob": "811ea5d5602f609ed2848c1f7c2d2bd395b047c5",
+      "current_blob": "bff7f5c2d8980c7fd8b834498c0553090369f525",
+      "state": "CHANGED",
+      "category": "PACKAGE_METADATA_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/engineering-exchange/delivery.json",
+      "previous_blob": "d7fc54c0f0013a63def86912b30d84865991aadb",
+      "current_blob": "d7fc54c0f0013a63def86912b30d84865991aadb",
+      "state": "UNCHANGED",
+      "category": "PUBLIC_CONTRACT_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/local-engineering/case.schema.json",
+      "previous_blob": "1f03944a062df0488f3e8c4dfa73861f35b57cda",
+      "current_blob": "1f03944a062df0488f3e8c4dfa73861f35b57cda",
+      "state": "UNCHANGED",
+      "category": "PUBLIC_CONTRACT_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/local-engineering/change-request.schema.json",
+      "previous_blob": "47e4c03a6ba968d15441d94aaec9eabe12ecbe50",
+      "current_blob": "47e4c03a6ba968d15441d94aaec9eabe12ecbe50",
+      "state": "UNCHANGED",
+      "category": "PUBLIC_CONTRACT_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/local-engineering/conformance.schema.json",
+      "previous_blob": "559cdd946567c53f2bedc4756e23659bdc8481e9",
+      "current_blob": "559cdd946567c53f2bedc4756e23659bdc8481e9",
+      "state": "UNCHANGED",
+      "category": "PUBLIC_CONTRACT_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/local-engineering/design.schema.json",
+      "previous_blob": "5ec8546c6f1ef4d29a7f0741fbf3824496f9327c",
+      "current_blob": "5ec8546c6f1ef4d29a7f0741fbf3824496f9327c",
+      "state": "UNCHANGED",
+      "category": "PUBLIC_CONTRACT_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/local-engineering/evidence.schema.json",
+      "previous_blob": "b8eaa4997babd7924fe00042a042efde5a665bd1",
+      "current_blob": "b8eaa4997babd7924fe00042a042efde5a665bd1",
+      "state": "UNCHANGED",
+      "category": "PUBLIC_CONTRACT_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/local-engineering/exchange-package.schema.json",
+      "previous_blob": "276a4961591da123608ae447278a9d6438f510c4",
+      "current_blob": "276a4961591da123608ae447278a9d6438f510c4",
+      "state": "UNCHANGED",
+      "category": "PUBLIC_CONTRACT_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/local-engineering/inventory.schema.json",
+      "previous_blob": "de733ac719bfe051e6f94a8def50bc7c2a2e52d7",
+      "current_blob": "de733ac719bfe051e6f94a8def50bc7c2a2e52d7",
+      "state": "UNCHANGED",
+      "category": "PUBLIC_CONTRACT_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/local-engineering/needs.schema.json",
+      "previous_blob": "fb3fb9d2dcfa2f4e09bed8fb1d0bcacd1845100e",
+      "current_blob": "fb3fb9d2dcfa2f4e09bed8fb1d0bcacd1845100e",
+      "state": "UNCHANGED",
+      "category": "PUBLIC_CONTRACT_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/local-engineering/permissions.schema.json",
+      "previous_blob": "199c6aee1b8ad14f20065ad0f279ce47c3d09682",
+      "current_blob": "199c6aee1b8ad14f20065ad0f279ce47c3d09682",
+      "state": "UNCHANGED",
+      "category": "PUBLIC_CONTRACT_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/local-engineering/registry.json",
+      "previous_blob": "9fd21b0bd5a258e33127530c14063b9d158a09eb",
+      "current_blob": "9fd21b0bd5a258e33127530c14063b9d158a09eb",
+      "state": "UNCHANGED",
+      "category": "PACKAGE_METADATA_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/local-engineering/requirements.schema.json",
+      "previous_blob": "bee4160a66fbaa9b10ae4fc5ec94abf70aac3998",
+      "current_blob": "bee4160a66fbaa9b10ae4fc5ec94abf70aac3998",
+      "state": "UNCHANGED",
+      "category": "PUBLIC_CONTRACT_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/local-engineering/verification.schema.json",
+      "previous_blob": "129c3e5da7c8f8cca27d7e068f76902fc4bd67bc",
+      "current_blob": "129c3e5da7c8f8cca27d7e068f76902fc4bd67bc",
+      "state": "UNCHANGED",
+      "category": "PUBLIC_CONTRACT_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/local-engineering/workspace.schema.json",
+      "previous_blob": "7f7c893f3040c99983e8ecbc12007db19ba6262e",
+      "current_blob": "7f7c893f3040c99983e8ecbc12007db19ba6262e",
+      "state": "UNCHANGED",
+      "category": "PUBLIC_CONTRACT_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "interfaces/schemas/studio-bridge/provider-protocol.json",
+      "previous_blob": "b7ffdef9ffa9dd6f2eb17f9883f0ce369d7bffc3",
+      "current_blob": "b7ffdef9ffa9dd6f2eb17f9883f0ce369d7bffc3",
+      "state": "UNCHANGED",
+      "category": "PACKAGE_METADATA_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/accelerator_admission.h",
+      "previous_blob": "938a50dd9c7f1be4a4b340950b5b0d18e5e75540",
+      "current_blob": "938a50dd9c7f1be4a4b340950b5b0d18e5e75540",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/accelerator_contract.h",
+      "previous_blob": "b9a663c31c425b238ebea851fe585b0e180eba35",
+      "current_blob": "b9a663c31c425b238ebea851fe585b0e180eba35",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/access_policy.h",
+      "previous_blob": "51d8b2abab7dbc903645628d75e5a1673f92eeb6",
+      "current_blob": "51d8b2abab7dbc903645628d75e5a1673f92eeb6",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/actuator_service.h",
+      "previous_blob": "04130c9f9f95caaaeb3be6200898729dab7ae059",
+      "current_blob": "04130c9f9f95caaaeb3be6200898729dab7ae059",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/advisory_inference.h",
+      "previous_blob": "3cab9a25bb2db91af9555102fd9fb274afbd3a4e",
+      "current_blob": "3cab9a25bb2db91af9555102fd9fb274afbd3a4e",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/ai_gate.h",
+      "previous_blob": "46850be8c1a1e70a8584bcac4e7939f6a63a1815",
+      "current_blob": "46850be8c1a1e70a8584bcac4e7939f6a63a1815",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/broker_lease.h",
+      "previous_blob": "bd405915733dd0cf0bcd5d717947cf56b9db3387",
+      "current_blob": "bd405915733dd0cf0bcd5d717947cf56b9db3387",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/broker_quota.h",
+      "previous_blob": "ac42459b7e89c1875db9dfd8cd4da4b96d50c3ca",
+      "current_blob": "ac42459b7e89c1875db9dfd8cd4da4b96d50c3ca",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/campaign_capture.h",
+      "previous_blob": "475dd7ef99d551abdf1f12a62481edd33fba68d6",
+      "current_blob": "475dd7ef99d551abdf1f12a62481edd33fba68d6",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/cbor_schema.h",
+      "previous_blob": "98c8d1c80362abf4a5d9d1bf3e38148598932853",
+      "current_blob": "98c8d1c80362abf4a5d9d1bf3e38148598932853",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/contract_semantics.h",
+      "previous_blob": "3fc795d097e21ada0315dbe556123885ae5e8170",
+      "current_blob": "3fc795d097e21ada0315dbe556123885ae5e8170",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/core.h",
+      "previous_blob": "b248e50dd4d07c3bb3611d62ef2af9543e98682e",
+      "current_blob": "b248e50dd4d07c3bb3611d62ef2af9543e98682e",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/cyclic_exchange.h",
+      "previous_blob": "596336d7f797feef71097f0b03113f4de49b036d",
+      "current_blob": "596336d7f797feef71097f0b03113f4de49b036d",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/device_binding.h",
+      "previous_blob": "661145e82cb4451620897149e0a2e77c0ca21c8e",
+      "current_blob": "661145e82cb4451620897149e0a2e77c0ca21c8e",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/diagnostic_catalog.h",
+      "previous_blob": "1f53053f94571c67ef03cda8d252ccff9c9eddf7",
+      "current_blob": "1f53053f94571c67ef03cda8d252ccff9c9eddf7",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/diagnostic_event.h",
+      "previous_blob": "9e2bc43c45cbfe038f248850948e0210dacb3938",
+      "current_blob": "9e2bc43c45cbfe038f248850948e0210dacb3938",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/diagnostic_file.h",
+      "previous_blob": "2089fff00f5524f4ac661c3ffd470d744da10569",
+      "current_blob": "2089fff00f5524f4ac661c3ffd470d744da10569",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/diagnostic_history_codec.h",
+      "previous_blob": "ac4c2a2beef8cdb74cdc48493c76574640c6ffc3",
+      "current_blob": "ac4c2a2beef8cdb74cdc48493c76574640c6ffc3",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/diagnostic_journal.h",
+      "previous_blob": "9e10d0e04b138d642fad23e8b71fac08eb88bfb5",
+      "current_blob": "9e10d0e04b138d642fad23e8b71fac08eb88bfb5",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/diagnostic_readonly.h",
+      "previous_blob": "f3518ce0cb7f16b4bad7d321553904092768afca",
+      "current_blob": "f3518ce0cb7f16b4bad7d321553904092768afca",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/diagnostic_session.h",
+      "previous_blob": "5f1dc0c360cb5953e8702aae66641ed78e8da012",
+      "current_blob": "5f1dc0c360cb5953e8702aae66641ed78e8da012",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/dma_ownership.h",
+      "previous_blob": "5737633a376ff34321f7854eeb92bf2925587c9b",
+      "current_blob": "5737633a376ff34321f7854eeb92bf2925587c9b",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/doip.h",
+      "previous_blob": "27db16a7744a0b224e361b1dba44793ff6abea99",
+      "current_blob": "27db16a7744a0b224e361b1dba44793ff6abea99",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/domain_compat.h",
+      "previous_blob": "9bb49e6fae9f5dcb7bf8e23b49b48c4d122ddcd6",
+      "current_blob": "9bb49e6fae9f5dcb7bf8e23b49b48c4d122ddcd6",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/event_count.h",
+      "previous_blob": "8be0e04aef2b8764aadc08701f85cec5c0d4986a",
+      "current_blob": "8be0e04aef2b8764aadc08701f85cec5c0d4986a",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/execution.hpp",
+      "previous_blob": "9a19704ed61fbee195819cf0eaf5af333d4a0ea2",
+      "current_blob": "9a19704ed61fbee195819cf0eaf5af333d4a0ea2",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/execution_c.h",
+      "previous_blob": "d01bd68ba400a488d0d864c35375a6a827b8d397",
+      "current_blob": "d01bd68ba400a488d0d864c35375a6a827b8d397",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/execution_wire.hpp",
+      "previous_blob": "0d550057460f385c26542c35781338cd5086fad9",
+      "current_blob": "0d550057460f385c26542c35781338cd5086fad9",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/grouped_signals.h",
+      "previous_blob": "6f53d3ce88d9ca4cec2c9975e6b7d7f5a2069ec3",
+      "current_blob": "6f53d3ce88d9ca4cec2c9975e6b7d7f5a2069ec3",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/guest_lifecycle.h",
+      "previous_blob": "07d1c0a5266ed692c01e0625192782cc101e5383",
+      "current_blob": "07d1c0a5266ed692c01e0625192782cc101e5383",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/hal_mapping.h",
+      "previous_blob": "088409bf1f122d3ac0e5abe4f767cb99fd3b300b",
+      "current_blob": "088409bf1f122d3ac0e5abe4f767cb99fd3b300b",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/host_adapter.h",
+      "previous_blob": "db0d6281dae38bb9876c37c422ca259eca04454e",
+      "current_blob": "db0d6281dae38bb9876c37c422ca259eca04454e",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/host_binding.h",
+      "previous_blob": "6207ce82ce73a3db133604b771c0b42f54da620a",
+      "current_blob": "6207ce82ce73a3db133604b771c0b42f54da620a",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/host_services.h",
+      "previous_blob": "942a90faf0c66d3908d3de1ed6ca5f0d23183516",
+      "current_blob": "942a90faf0c66d3908d3de1ed6ca5f0d23183516",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/interop_profile.h",
+      "previous_blob": "2a9ec85d4e7ff652797b8459a4c236b668d2ddf9",
+      "current_blob": "2a9ec85d4e7ff652797b8459a4c236b668d2ddf9",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/ipc_session.h",
+      "previous_blob": "b1a42a5ce626c1bd4c502c8a18135f08c44013dc",
+      "current_blob": "b1a42a5ce626c1bd4c502c8a18135f08c44013dc",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/isotp.h",
+      "previous_blob": "137b894875fe6b364a8cd23dfe4ef345e18105ae",
+      "current_blob": "137b894875fe6b364a8cd23dfe4ef345e18105ae",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/lifecycle_ownership.h",
+      "previous_blob": "ac70cc6f595d5a727c28c4b023db6e044c20a84b",
+      "current_blob": "ac70cc6f595d5a727c28c4b023db6e044c20a84b",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/lin_schedule.h",
+      "previous_blob": "378846b197edef78fb7bd5c6fa643ad371b0460c",
+      "current_blob": "378846b197edef78fb7bd5c6fa643ad371b0460c",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/link_session.hpp",
+      "previous_blob": "1e2ca5131aade07398645dfc3c5df6dfe24aa53f",
+      "current_blob": "1e2ca5131aade07398645dfc3c5df6dfe24aa53f",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/lock_policy.h",
+      "previous_blob": "db283d6fa4d00f4bb9bf9303ed9d22c320417ec7",
+      "current_blob": "db283d6fa4d00f4bb9bf9303ed9d22c320417ec7",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/model_budget.h",
+      "previous_blob": "3d53987ad36b951406a4cc4b40101c8c64345645",
+      "current_blob": "3d53987ad36b951406a4cc4b40101c8c64345645",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/model_deploy.h",
+      "previous_blob": "179429aa17289f977840ca745163b878721469d4",
+      "current_blob": "179429aa17289f977840ca745163b878721469d4",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/model_identity.h",
+      "previous_blob": "52ee8e7c3b76dc6153bceac81652faf29420409d",
+      "current_blob": "52ee8e7c3b76dc6153bceac81652faf29420409d",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/native_app.h",
+      "previous_blob": "cc7e7355cbb179252ca65c61da52376d0576e426",
+      "current_blob": "cc7e7355cbb179252ca65c61da52376d0576e426",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/native_arbitration.h",
+      "previous_blob": "4f762a3dafbf757f8cc83249f2a00105d8e74d53",
+      "current_blob": "4f762a3dafbf757f8cc83249f2a00105d8e74d53",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/native_diagnostic_gate.h",
+      "previous_blob": "945ffd12d432c13722083ab876e1d67f7983ee75",
+      "current_blob": "945ffd12d432c13722083ab876e1d67f7983ee75",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/native_e2e.h",
+      "previous_blob": "d374d4aaa4f3a29084b031dc1001fda5c4c83d0e",
+      "current_blob": "d374d4aaa4f3a29084b031dc1001fda5c4c83d0e",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/native_indicator_sampler.h",
+      "previous_blob": "83a1670de24ec51ede9f51d7878dd93155c5c6ac",
+      "current_blob": "83a1670de24ec51ede9f51d7878dd93155c5c6ac",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/native_observation.h",
+      "previous_blob": "08f9aace68a961616425b9539d6273e50e532140",
+      "current_blob": "08f9aace68a961616425b9539d6273e50e532140",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/native_profile.h",
+      "previous_blob": "404d1daf14259ff718f5e7637b100b54d8dd029f",
+      "current_blob": "404d1daf14259ff718f5e7637b100b54d8dd029f",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/native_queue.h",
+      "previous_blob": "270ed4d7cfab2b7579fbd125a708f02c716e3a06",
+      "current_blob": "270ed4d7cfab2b7579fbd125a708f02c716e3a06",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/native_records.h",
+      "previous_blob": "af41c5aab8fa8005087fcb22cceb207a22c5c63a",
+      "current_blob": "af41c5aab8fa8005087fcb22cceb207a22c5c63a",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/native_request.h",
+      "previous_blob": "30e814ee77af8bbbb0054eb39ce2fd3351d34718",
+      "current_blob": "30e814ee77af8bbbb0054eb39ce2fd3351d34718",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/native_selection.h",
+      "previous_blob": "406db9ae5a5c93849395caabc5ee00cbbc5e86ca",
+      "current_blob": "406db9ae5a5c93849395caabc5ee00cbbc5e86ca",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/native_signal_conversion.h",
+      "previous_blob": "53827e50bd4c7438e65f97a050ffdd65db8e445f",
+      "current_blob": "53827e50bd4c7438e65f97a050ffdd65db8e445f",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/native_trust.h",
+      "previous_blob": "bdc3178b633a5c9922edb6f147e832eac6293fea",
+      "current_blob": "bdc3178b633a5c9922edb6f147e832eac6293fea",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/network_management.h",
+      "previous_blob": "089fab012584af2f0fdb77678b878630242836b4",
+      "current_blob": "089fab012584af2f0fdb77678b878630242836b4",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/numeric.h",
+      "previous_blob": "4b7f02a72ae8ceb1dba344d1ab15bb6d15f2b05a",
+      "current_blob": "4b7f02a72ae8ceb1dba344d1ab15bb6d15f2b05a",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/observation_freshness.h",
+      "previous_blob": "5cf51b7824558f404e81a5ab0989b549574bd8fc",
+      "current_blob": "5cf51b7824558f404e81a5ab0989b549574bd8fc",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/packed_signals.h",
+      "previous_blob": "9ffb80d0a11afc2fcb62439e6cd0ae92b891d741",
+      "current_blob": "9ffb80d0a11afc2fcb62439e6cd0ae92b891d741",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/periodic_supervision.h",
+      "previous_blob": "bd8d502f1b019b68330c482af32c8558b1926bfd",
+      "current_blob": "bd8d502f1b019b68330c482af32c8558b1926bfd",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/placement.h",
+      "previous_blob": "ed19b67bb0d61b83a10b9ea89076774a9e66fde3",
+      "current_blob": "ed19b67bb0d61b83a10b9ea89076774a9e66fde3",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/portfolio_evidence.h",
+      "previous_blob": "92f5b5bab1741fe33d9b1f8ed13880a04d0892c3",
+      "current_blob": "92f5b5bab1741fe33d9b1f8ed13880a04d0892c3",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/portfolio_lifecycle.h",
+      "previous_blob": "c9803562b41aec0a7d9578bd42c2dc7f22cdb04a",
+      "current_blob": "c9803562b41aec0a7d9578bd42c2dc7f22cdb04a",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/power_budget.h",
+      "previous_blob": "baf633752b41a1f7c01d86c7d035998928835f14",
+      "current_blob": "baf633752b41a1f7c01d86c7d035998928835f14",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/power_loss_response.h",
+      "previous_blob": "2814f4b824c61c5fc966bf4bf2a6514b270cf77d",
+      "current_blob": "2814f4b824c61c5fc966bf4bf2a6514b270cf77d",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/power_sequence.h",
+      "previous_blob": "a29af417f7a07a8718e41bc8acbef935bdb18642",
+      "current_blob": "a29af417f7a07a8718e41bc8acbef935bdb18642",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/record_buffer.h",
+      "previous_blob": "e36816fb6ec121f18425aa02e2e7e22350274fd0",
+      "current_blob": "e36816fb6ec121f18425aa02e2e7e22350274fd0",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/record_identity.h",
+      "previous_blob": "4626bac0c7788ceaaf3ce7afb4a83fd54686a62d",
+      "current_blob": "4626bac0c7788ceaaf3ce7afb4a83fd54686a62d",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/redundant_observation.h",
+      "previous_blob": "06afa9c5b0a2c97800d1ae223860924c025fcda6",
+      "current_blob": "06afa9c5b0a2c97800d1ae223860924c025fcda6",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/relocation.h",
+      "previous_blob": "ab12ab26efe3e929f693a72bda9dfb1c320e231f",
+      "current_blob": "ab12ab26efe3e929f693a72bda9dfb1c320e231f",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/replica_observation.h",
+      "previous_blob": "4716d43bcc840dace697ba1b1468aab213981232",
+      "current_blob": "4716d43bcc840dace697ba1b1468aab213981232",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/request_link.hpp",
+      "previous_blob": "7ee28a43d33e4c4f0b48aef09566d8270bba0fad",
+      "current_blob": "7ee28a43d33e4c4f0b48aef09566d8270bba0fad",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/resource_feedback.h",
+      "previous_blob": "3a0ff327406e3794b440beecf3ab23cf360ea864",
+      "current_blob": "3a0ff327406e3794b440beecf3ab23cf360ea864",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/resource_provider.h",
+      "previous_blob": "e03e342a1c5a0287fd50f0642669e508030d8aa9",
+      "current_blob": "e03e342a1c5a0287fd50f0642669e508030d8aa9",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/routing_map.h",
+      "previous_blob": "0670253309c056a9322ffc25027dd4048b3d51e2",
+      "current_blob": "0670253309c056a9322ffc25027dd4048b3d51e2",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/rt_allocation.h",
+      "previous_blob": "1cc059d22ad5e752d6efb7c8084c7a1b860498db",
+      "current_blob": "1cc059d22ad5e752d6efb7c8084c7a1b860498db",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/rt_campaign.h",
+      "previous_blob": "cd032d2cae5266efe7414158fe1de10e5cc5ac6c",
+      "current_blob": "cd032d2cae5266efe7414158fe1de10e5cc5ac6c",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/rt_measurement.h",
+      "previous_blob": "24f60f54cc92b23ef59aa0b62da14d9a48835559",
+      "current_blob": "24f60f54cc92b23ef59aa0b62da14d9a48835559",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/rt_memory_map.h",
+      "previous_blob": "3bf76e5fd4b5831e4cc4835c3d27c43c34f19c63",
+      "current_blob": "3bf76e5fd4b5831e4cc4835c3d27c43c34f19c63",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/safety_monitor.h",
+      "previous_blob": "d69aaaf5098b8f554e8339459f265e84c8608492",
+      "current_blob": "d69aaaf5098b8f554e8339459f265e84c8608492",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/sample_admission.h",
+      "previous_blob": "851101605e35724e8d17b0786f0a7c6ae20b177a",
+      "current_blob": "851101605e35724e8d17b0786f0a7c6ae20b177a",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/scheduling.h",
+      "previous_blob": "8dbdf6c627231ff3574f18fa146fefed96ed579e",
+      "current_blob": "8dbdf6c627231ff3574f18fa146fefed96ed579e",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/security_lifecycle.h",
+      "previous_blob": "9cc3606796c79b523b39296f6d6aefa6302696ef",
+      "current_blob": "9cc3606796c79b523b39296f6d6aefa6302696ef",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/sensor_sample.h",
+      "previous_blob": "de1ce0e6cf4a4d10af08165d518e7d22391cd54a",
+      "current_blob": "de1ce0e6cf4a4d10af08165d518e7d22391cd54a",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/service_descriptor.h",
+      "previous_blob": "994e77ab5bfdfe9ee713c2c16175c673cc9c95b0",
+      "current_blob": "994e77ab5bfdfe9ee713c2c16175c673cc9c95b0",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/session_reset.h",
+      "previous_blob": "69c08c70e7d1be5c73bd7af07d0491a0b89f1753",
+      "current_blob": "69c08c70e7d1be5c73bd7af07d0491a0b89f1753",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/someip_service.h",
+      "previous_blob": "41193262ec0e12fef8ee2e5a33e3358029384055",
+      "current_blob": "41193262ec0e12fef8ee2e5a33e3358029384055",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/telemetry_export.h",
+      "previous_blob": "36e73a6163d3b7ee819d0b0d39cd5e26fad216cf",
+      "current_blob": "36e73a6163d3b7ee819d0b0d39cd5e26fad216cf",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/time_sync.h",
+      "previous_blob": "6dc6b5a084634eb04c9adc53fdf4b4f08d0d7073",
+      "current_blob": "6dc6b5a084634eb04c9adc53fdf4b4f08d0d7073",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/transport_profile.h",
+      "previous_blob": "de499f8224d08884b36af5d3b2661ec77d92c1f6",
+      "current_blob": "de499f8224d08884b36af5d3b2661ec77d92c1f6",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/trigger_observation.h",
+      "previous_blob": "d4e045ab256684192e340dcd3a5e614e0e5c0a08",
+      "current_blob": "d4e045ab256684192e340dcd3a5e614e0e5c0a08",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/update_admission.h",
+      "previous_blob": "9c039f4150ae74c52d122c412e8aa8c7a750e6c6",
+      "current_blob": "9c039f4150ae74c52d122c412e8aa8c7a750e6c6",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/update_plan.h",
+      "previous_blob": "77b45f23c1d67dfa6bac102d0fb6ef5dbf561a19",
+      "current_blob": "77b45f23c1d67dfa6bac102d0fb6ef5dbf561a19",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/vehicle_mode.h",
+      "previous_blob": "56d34b2c087d3c7179b3032f9557bc3a4c8267a8",
+      "current_blob": "56d34b2c087d3c7179b3032f9557bc3a4c8267a8",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/work_buffer.h",
+      "previous_blob": "947b3009d2332ad131aded6fa906ae3c8c77b603",
+      "current_blob": "947b3009d2332ad131aded6fa906ae3c8c77b603",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_bounded_ingress.h",
+      "previous_blob": "336ae8db7ba5791d8ec26ae34d102a27c2628f77",
+      "current_blob": "336ae8db7ba5791d8ec26ae34d102a27c2628f77",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_bounded_isr.h",
+      "previous_blob": "4a6ef0e1bdc8bbf7ef0073ae837639628fbf6abc",
+      "current_blob": "4a6ef0e1bdc8bbf7ef0073ae837639628fbf6abc",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_context_inventory.h",
+      "previous_blob": "c736351ae9edf986c7d37932c0de4cf7c219d0b5",
+      "current_blob": "c736351ae9edf986c7d37932c0de4cf7c219d0b5",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_device_ownership.h",
+      "previous_blob": "7491cafb21e86c9e14d98432117f706917db886d",
+      "current_blob": "7491cafb21e86c9e14d98432117f706917db886d",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_diagnostic_flash.h",
+      "previous_blob": "06da5b4e42f4a18db72388fc1343460b71fd2498",
+      "current_blob": "06da5b4e42f4a18db72388fc1343460b71fd2498",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_dma_boundary.h",
+      "previous_blob": "f303e818545d34ae4be58d0c79224116a3e16a78",
+      "current_blob": "f303e818545d34ae4be58d0c79224116a3e16a78",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_event_work.h",
+      "previous_blob": "500925ddcbb296297e7d066a3d74f620fe3d5011",
+      "current_blob": "500925ddcbb296297e7d066a3d74f620fe3d5011",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_gpio_provider.h",
+      "previous_blob": "03d60919ecca578040e83d80830f2209c0e3001b",
+      "current_blob": "03d60919ecca578040e83d80830f2209c0e3001b",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_health.h",
+      "previous_blob": "8d1849139a9521f1ab9af285f1a07d9223940ab2",
+      "current_blob": "8d1849139a9521f1ab9af285f1a07d9223940ab2",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_host_outbox.h",
+      "previous_blob": "a0f7ac322edc681adb41dad46ba968a400b76d8b",
+      "current_blob": "a0f7ac322edc681adb41dad46ba968a400b76d8b",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_indicator_probes.h",
+      "previous_blob": "c79b2f5779f5bb0d491526c3c1ae3cd3dde4185f",
+      "current_blob": "c79b2f5779f5bb0d491526c3c1ae3cd3dde4185f",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_interference_probe.h",
+      "previous_blob": "e4e1ce3ed7d93d3b045a39e13a4f35f3e4c427a6",
+      "current_blob": "e4e1ce3ed7d93d3b045a39e13a4f35f3e4c427a6",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_measured_ingress.h",
+      "previous_blob": "28ef163ae48f388db6e14584284a9e744bb76c5c",
+      "current_blob": "28ef163ae48f388db6e14584284a9e744bb76c5c",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_periodic.h",
+      "previous_blob": "7c8453b4cd5bbcadd96cd70d3a8152ba71e76dd5",
+      "current_blob": "7c8453b4cd5bbcadd96cd70d3a8152ba71e76dd5",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_pm_guard.h",
+      "previous_blob": "c577958f2ac7605d0ff3b5b368abe7db07c33b2c",
+      "current_blob": "c577958f2ac7605d0ff3b5b368abe7db07c33b2c",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_progress_watchdog.h",
+      "previous_blob": "fb4760a8b68cc2b85f5cffc66e5b60ddb2c6947c",
+      "current_blob": "fb4760a8b68cc2b85f5cffc66e5b60ddb2c6947c",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_ranked_lock.h",
+      "previous_blob": "4e2b588d6f5b7623406273027c9d558b739c7f98",
+      "current_blob": "4e2b588d6f5b7623406273027c9d558b739c7f98",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_reserved_dispatch.h",
+      "previous_blob": "333300a0deabe202e530d312570af79df643eb16",
+      "current_blob": "333300a0deabe202e530d312570af79df643eb16",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_resource_measurement.h",
+      "previous_blob": "21b2e537b5637af474b61f612a6d2aa0f3d12720",
+      "current_blob": "21b2e537b5637af474b61f612a6d2aa0f3d12720",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_smp_channel.h",
+      "previous_blob": "3282909b0db545f1f2564873c54f3943736bd9f2",
+      "current_blob": "3282909b0db545f1f2564873c54f3943736bd9f2",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_timing_marker.h",
+      "previous_blob": "f807c27fb9e8d0813d6ec9dca75a459fb86ed632",
+      "current_blob": "f807c27fb9e8d0813d6ec9dca75a459fb86ed632",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_trigger_capture.h",
+      "previous_blob": "dc9db80541f175b185c7fc8ae2e8eb3b7613adb0",
+      "current_blob": "dc9db80541f175b185c7fc8ae2e8eb3b7613adb0",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_work_buffer.h",
+      "previous_blob": "a430e1e01047a40b05d0e2b08af87c2b461bd2fa",
+      "current_blob": "a430e1e01047a40b05d0e2b08af87c2b461bd2fa",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zephyr_zbus_observation.h",
+      "previous_blob": "817596317999317025c1599051d9d1ba6013d39e",
+      "current_blob": "817596317999317025c1599051d9d1ba6013d39e",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/include/zarc/zonal_traffic.h",
+      "previous_blob": "d6274c7d960d87e00328f7febec5e0321e149693",
+      "current_blob": "d6274c7d960d87e00328f7febec5e0321e149693",
+      "state": "UNCHANGED",
+      "category": "API_ABI_REVIEW_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "simulation/typed-observation-native/generated/observation.proto",
+      "previous_blob": "8b6e1e8d23d6497138a72a055da461afec9970c3",
+      "current_blob": "8b6e1e8d23d6497138a72a055da461afec9970c3",
+      "state": "UNCHANGED",
+      "category": "GENERATED_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "simulation/typed-observation-native/generated/observation.schema.json",
+      "previous_blob": "d5eb3ea8b623a0fb569eb114b5e2cd5a3b1c3a71",
+      "current_blob": "d5eb3ea8b623a0fb569eb114b5e2cd5a3b1c3a71",
+      "state": "UNCHANGED",
+      "category": "GENERATED_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "simulation/typed-observation-native/generated/observation_contract.h",
+      "previous_blob": "ccaba4bc081db8f0b54f82521a90d798faf5ed79",
+      "current_blob": "ccaba4bc081db8f0b54f82521a90d798faf5ed79",
+      "state": "UNCHANGED",
+      "category": "GENERATED_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "docs/architecture/5.0.0/interfaces.csv",
+      "previous_blob": "231e6081d6ba5236c12e80ed1d8ff0ddc11c195a",
+      "current_blob": "231e6081d6ba5236c12e80ed1d8ff0ddc11c195a",
+      "state": "UNCHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "docs/architecture/5.0.0/08-interfaces.md",
+      "previous_blob": "286ef7c4feca99e6bd809cb1753cba6d12da0172",
+      "current_blob": "286ef7c4feca99e6bd809cb1753cba6d12da0172",
+      "state": "UNCHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/CMakeLists.txt",
+      "previous_blob": "31e9049bfd59c466fca415119ce7c5e44bf596d1",
+      "current_blob": "31e9049bfd59c466fca415119ce7c5e44bf596d1",
+      "state": "UNCHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/package-scope.md",
+      "previous_blob": "248a855481936c4fedf92d4e410dc5d604aea609",
+      "current_blob": "248a855481936c4fedf92d4e410dc5d604aea609",
+      "state": "UNCHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/engineering/local_exchange/json_schema.py",
+      "previous_blob": "945cede24d8765ee70f3a746e900071ba8d8a403",
+      "current_blob": "531c608e3a88a2fa77f3471c2ea5b102c3a42c92",
+      "state": "CHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/engineering/simulation/observation_schema_export.py",
+      "previous_blob": "e9ef6956ebad54f065642e8d64c179e8aad7c82a",
+      "current_blob": "e9ef6956ebad54f065642e8d64c179e8aad7c82a",
+      "state": "UNCHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/integrity.json",
+      "previous_blob": "6f3dad4424032704e25bfc26824a47fe3c4117bd",
+      "current_blob": "60940c7f3203677b598dfce46f64dadff3e586b6",
+      "state": "CHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/contract-package.mjs",
+      "previous_blob": "fbd443c3324812d33730275aa0f9d96631031a2e",
+      "current_blob": "47f5367d0d44931e31c5e31ff8e54c718fb4ca8e",
+      "state": "CHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/schema-subset.mjs",
+      "previous_blob": "6846fec13abf4e40ff9be82b26db6f7d1d107856",
+      "current_blob": "d014507b64d347e3a4da8cabb901f9a8f0c54d47",
+      "state": "CHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "docs/api-contracts.md",
+      "previous_blob": "55c35c6804f42d1fc7f40b0454ffc29ecbf8512e",
+      "current_blob": "55c35c6804f42d1fc7f40b0454ffc29ecbf8512e",
+      "state": "UNCHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "core/contracts.mjs",
+      "previous_blob": "a27118678c6659afea73dc9d146e81217a5e6094",
+      "current_blob": "a27118678c6659afea73dc9d146e81217a5e6094",
+      "state": "UNCHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "runtime/bridge.mjs",
+      "previous_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+      "current_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+      "state": "UNCHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "runtime/bridge.py",
+      "previous_blob": "dc9e3b74a189ad8b4e73f94f7a7b5fce0cde1112",
+      "current_blob": "a376dabd1b0bad6e12fc4ce1b1abe1128e16f4f2",
+      "state": "CHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "desktop/ipc.mjs",
+      "previous_blob": "8ea0197ce8a8fcdb736ec6552fd9e2fe63e033dc",
+      "current_blob": "8ea0197ce8a8fcdb736ec6552fd9e2fe63e033dc",
+      "state": "UNCHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "lab/measurement.mjs",
+      "previous_blob": "ff544f4f197d90b394be486c4daf82fad00225df",
+      "current_blob": "7febc285847341dbdb0b15cf5d5f40e1d8c59e82",
+      "state": "CHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "lab/project.mjs",
+      "previous_blob": "1612f2c1a648666ae8d0c664f1952f6744037e4e",
+      "current_blob": "1612f2c1a648666ae8d0c664f1952f6744037e4e",
+      "state": "UNCHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "studio/runtime-observation.mjs",
+      "previous_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+      "current_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+      "state": "UNCHANGED",
+      "category": "REVIEW_ANCHOR",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    }
+  ],
+  "additional_candidates": [
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "docs/governance/cr-003-semantic-contract-direction.json",
+      "previous_blob": "00f6b45f7645c5edefac34f264c2b15aac08d4da",
+      "current_blob": "00f6b45f7645c5edefac34f264c2b15aac08d4da",
+      "state": "UNCHANGED",
+      "prior_disposition": "GOVERNANCE_OR_EVIDENCE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "simulation/providers/runtime-qemu/grant_protocol.h",
+      "previous_blob": "4e379aea230694ab3bf04faed8e2960d8e7902ce",
+      "current_blob": "4e379aea230694ab3bf04faed8e2960d8e7902ce",
+      "state": "UNCHANGED",
+      "prior_disposition": "SIMULATION_IMPLEMENTATION_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "simulation/vehicle/firmware/src/contract.h",
+      "previous_blob": "253e9ff17abaf6f1276aa7ad55cee74bf1ee4a77",
+      "current_blob": "253e9ff17abaf6f1276aa7ad55cee74bf1ee4a77",
+      "state": "UNCHANGED",
+      "prior_disposition": "SIMULATION_IMPLEMENTATION_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "simulation/virtual-lab/scenarios/scenario-schema.json",
+      "previous_blob": "865b726f68e915d5bf5b21e7772ab016bb3b4d33",
+      "current_blob": "865b726f68e915d5bf5b21e7772ab016bb3b4d33",
+      "state": "UNCHANGED",
+      "prior_disposition": "SIMULATION_IMPLEMENTATION_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "simulation/virtual-lab/target-boot/firmware/src/session_protocol.h",
+      "previous_blob": "de65bb8cfd8fa5f5f89bf0917cfbd37f35966a4a",
+      "current_blob": "de65bb8cfd8fa5f5f89bf0917cfbd37f35966a4a",
+      "state": "UNCHANGED",
+      "prior_disposition": "SIMULATION_IMPLEMENTATION_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/applications/p01-network/protocol.h",
+      "previous_blob": "6245cc7db5d6f41f820abc0f038c281055554ca0",
+      "current_blob": "6245cc7db5d6f41f820abc0f038c281055554ca0",
+      "state": "UNCHANGED",
+      "prior_disposition": "PRODUCT_IMPLEMENTATION_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "src/runtime/core/tests/test_cbor_schema.h",
+      "previous_blob": "06889da3c97ef7a2b832deac571dd51eae5321a2",
+      "current_blob": "06889da3c97ef7a2b832deac571dd51eae5321a2",
+      "state": "UNCHANGED",
+      "prior_disposition": "TEST_OR_FIXTURE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "path": "tests/fixtures/conformance/declaration-structure-report.schema.json",
+      "previous_blob": "9f03e7907b6d978171a05b01e9f169a481c91a44",
+      "current_blob": "9f03e7907b6d978171a05b01e9f169a481c91a44",
+      "state": "UNCHANGED",
+      "prior_disposition": "TEST_OR_FIXTURE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/coverage-manifest.json",
+      "previous_blob": "bff7f5c2d8980c7fd8b834498c0553090369f525",
+      "current_blob": "bff7f5c2d8980c7fd8b834498c0553090369f525",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/engineering-exchange/delivery.json",
+      "previous_blob": "d7fc54c0f0013a63def86912b30d84865991aadb",
+      "current_blob": "d7fc54c0f0013a63def86912b30d84865991aadb",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/local-engineering/case.schema.json",
+      "previous_blob": "1f03944a062df0488f3e8c4dfa73861f35b57cda",
+      "current_blob": "1f03944a062df0488f3e8c4dfa73861f35b57cda",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/local-engineering/change-request.schema.json",
+      "previous_blob": "47e4c03a6ba968d15441d94aaec9eabe12ecbe50",
+      "current_blob": "47e4c03a6ba968d15441d94aaec9eabe12ecbe50",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/local-engineering/conformance.schema.json",
+      "previous_blob": "559cdd946567c53f2bedc4756e23659bdc8481e9",
+      "current_blob": "559cdd946567c53f2bedc4756e23659bdc8481e9",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/local-engineering/design.schema.json",
+      "previous_blob": "5ec8546c6f1ef4d29a7f0741fbf3824496f9327c",
+      "current_blob": "5ec8546c6f1ef4d29a7f0741fbf3824496f9327c",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/local-engineering/evidence.schema.json",
+      "previous_blob": "b8eaa4997babd7924fe00042a042efde5a665bd1",
+      "current_blob": "b8eaa4997babd7924fe00042a042efde5a665bd1",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/local-engineering/exchange-package.schema.json",
+      "previous_blob": "276a4961591da123608ae447278a9d6438f510c4",
+      "current_blob": "276a4961591da123608ae447278a9d6438f510c4",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/local-engineering/inventory.schema.json",
+      "previous_blob": "de733ac719bfe051e6f94a8def50bc7c2a2e52d7",
+      "current_blob": "de733ac719bfe051e6f94a8def50bc7c2a2e52d7",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/local-engineering/needs.schema.json",
+      "previous_blob": "fb3fb9d2dcfa2f4e09bed8fb1d0bcacd1845100e",
+      "current_blob": "fb3fb9d2dcfa2f4e09bed8fb1d0bcacd1845100e",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/local-engineering/permissions.schema.json",
+      "previous_blob": "199c6aee1b8ad14f20065ad0f279ce47c3d09682",
+      "current_blob": "199c6aee1b8ad14f20065ad0f279ce47c3d09682",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/local-engineering/registry.json",
+      "previous_blob": "9fd21b0bd5a258e33127530c14063b9d158a09eb",
+      "current_blob": "9fd21b0bd5a258e33127530c14063b9d158a09eb",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/local-engineering/requirements.schema.json",
+      "previous_blob": "bee4160a66fbaa9b10ae4fc5ec94abf70aac3998",
+      "current_blob": "bee4160a66fbaa9b10ae4fc5ec94abf70aac3998",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/local-engineering/verification.schema.json",
+      "previous_blob": "129c3e5da7c8f8cca27d7e068f76902fc4bd67bc",
+      "current_blob": "129c3e5da7c8f8cca27d7e068f76902fc4bd67bc",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/local-engineering/workspace.schema.json",
+      "previous_blob": "7f7c893f3040c99983e8ecbc12007db19ba6262e",
+      "current_blob": "7f7c893f3040c99983e8ecbc12007db19ba6262e",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "contracts/zarc-interfaces/studio-bridge/provider-protocol.json",
+      "previous_blob": "b7ffdef9ffa9dd6f2eb17f9883f0ce369d7bffc3",
+      "current_blob": "b7ffdef9ffa9dd6f2eb17f9883f0ce369d7bffc3",
+      "state": "UNCHANGED",
+      "prior_disposition": "VENDORED_ZARC_PACKAGE_COPY",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "docs/governance/cr-003-semantic-contract-direction.json",
+      "previous_blob": "00f6b45f7645c5edefac34f264c2b15aac08d4da",
+      "current_blob": "00f6b45f7645c5edefac34f264c2b15aac08d4da",
+      "state": "UNCHANGED",
+      "prior_disposition": "GOVERNANCE_OR_EVIDENCE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "examples/execution-contract-v1.json",
+      "previous_blob": "25b090dfa8f51716e11fd638202d5c689f796f83",
+      "current_blob": "25b090dfa8f51716e11fd638202d5c689f796f83",
+      "state": "UNCHANGED",
+      "prior_disposition": "UNCLASSIFIED_INTERFACE_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "path": "schemas/extension.schema.json",
+      "previous_blob": "85a17204c68c7c2aa775acc02928b608a06a6a2d",
+      "current_blob": "85a17204c68c7c2aa775acc02928b608a06a6a2d",
+      "state": "UNCHANGED",
+      "prior_disposition": "STUDIO_LOCAL_SCHEMA_CANDIDATE",
+      "caller_review": "NOT_REVIEWED_IN_THIS_INCREMENT"
+    }
+  ],
+  "records": [
+    {
+      "record_type": "synthetic.one-to-many-delivery",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "interfaces/schemas/engineering-exchange/delivery.json",
+          "previous_blob": "d7fc54c0f0013a63def86912b30d84865991aadb",
+          "current_blob": "d7fc54c0f0013a63def86912b30d84865991aadb",
+          "state": "UNCHANGED",
+          "historical_path": "interfaces/schemas/engineering-exchange/delivery.json",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "contracts/contract-package.mjs",
+          "previous_blob": "47f5367d0d44931e31c5e31ff8e54c718fb4ca8e",
+          "current_blob": "47f5367d0d44931e31c5e31ff8e54c718fb4ca8e",
+          "state": "UNCHANGED",
+          "historical_path": "contracts/contract-package.mjs",
+          "prior_role": "consumer-or-test"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "tests/zarc-contract-package.test.mjs",
+          "previous_blob": "e96419296f50c11db985b86223be3488bc78a229",
+          "current_blob": "e96419296f50c11db985b86223be3488bc78a229",
+          "state": "UNCHANGED",
+          "historical_path": "tests/zarc-contract-package.test.mjs",
+          "prior_role": "consumer-or-test"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "tests/zarc-contract-package.test.mjs",
+          "previous_blob": "e96419296f50c11db985b86223be3488bc78a229",
+          "current_blob": "e96419296f50c11db985b86223be3488bc78a229",
+          "state": "UNCHANGED",
+          "historical_path": "tests/zarc-contract-consumption.test.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.diagnostic-collection-evidence/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/diagnostic_collection.py",
+          "previous_blob": "0dccd9eef0449a2dfc3f2b512ef9ab84a0b1dd04",
+          "current_blob": "0dccd9eef0449a2dfc3f2b512ef9ab84a0b1dd04",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/diagnostic_collection.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "studio/runtime-observation.mjs",
+          "previous_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "current_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "UNCHANGED",
+          "historical_path": "studio/runtime-observation.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.diagnostic-identity/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/diagnostic_identity.py",
+          "previous_blob": "2ac6f683dabaa1850097e5cf2162167490ce0b2f",
+          "current_blob": "2ac6f683dabaa1850097e5cf2162167490ce0b2f",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/diagnostic_identity.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "studio/runtime-observation.mjs",
+          "previous_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "current_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "UNCHANGED",
+          "historical_path": "studio/runtime-observation.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.distributed-build-progress/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/distributed_topology_build.py",
+          "previous_blob": "949180244985cee732f1ce37eff65b84e9c5488b",
+          "current_blob": "949180244985cee732f1ce37eff65b84e9c5488b",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/distributed_topology_build.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "core/contracts.mjs",
+          "previous_blob": "a27118678c6659afea73dc9d146e81217a5e6094",
+          "current_blob": "a27118678c6659afea73dc9d146e81217a5e6094",
+          "state": "UNCHANGED",
+          "historical_path": "core/contracts.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.distributed-topology-build/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/distributed_topology_build.py",
+          "previous_blob": "949180244985cee732f1ce37eff65b84e9c5488b",
+          "current_blob": "949180244985cee732f1ce37eff65b84e9c5488b",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/distributed_topology_build.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "desktop/development.mjs",
+          "previous_blob": "108abd563493cd9ffbdcecc21de03589193eaef3",
+          "current_blob": "108abd563493cd9ffbdcecc21de03589193eaef3",
+          "state": "UNCHANGED",
+          "historical_path": "desktop/development.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.host-domain-observations/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/host_domain_observations.py",
+          "previous_blob": "821b5b59ac0f75d0a09e992c7bdf5251d0d8cdd2",
+          "current_blob": "821b5b59ac0f75d0a09e992c7bdf5251d0d8cdd2",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/host_domain_observations.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "studio/runtime-observation.mjs",
+          "previous_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "current_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "UNCHANGED",
+          "historical_path": "studio/runtime-observation.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.host-resource-evidence/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/host_resources.py",
+          "previous_blob": "2074711f195bdf106d32be35955e72954a7c81a7",
+          "current_blob": "2074711f195bdf106d32be35955e72954a7c81a7",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/host_resources.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "studio/runtime-observation.mjs",
+          "previous_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "current_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "UNCHANGED",
+          "historical_path": "studio/runtime-observation.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.host-resource-measurement/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/host_resources.py",
+          "previous_blob": "2074711f195bdf106d32be35955e72954a7c81a7",
+          "current_blob": "2074711f195bdf106d32be35955e72954a7c81a7",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/host_resources.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "studio/runtime-observation.mjs",
+          "previous_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "current_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "UNCHANGED",
+          "historical_path": "studio/runtime-observation.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.p01-demand/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/p01_retained.py",
+          "previous_blob": "e37663ce9bef88740debae3b96b1f2db2b2ade15",
+          "current_blob": "e37663ce9bef88740debae3b96b1f2db2b2ade15",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/p01_retained.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "simulation/virtual-lab/models/vehicle-plant/p01_thermal.py",
+          "previous_blob": "04bbf7ff4c872f07a3ba1365b67ca371048eb986",
+          "current_blob": "04bbf7ff4c872f07a3ba1365b67ca371048eb986",
+          "state": "UNCHANGED",
+          "historical_path": "virtual-lab/models/vehicle-plant/p01_thermal.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "lab/project.mjs",
+          "previous_blob": "1612f2c1a648666ae8d0c664f1952f6744037e4e",
+          "current_blob": "1612f2c1a648666ae8d0c664f1952f6744037e4e",
+          "state": "UNCHANGED",
+          "historical_path": "lab/project.mjs",
+          "prior_role": "consumer-or-test"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "runtime/bridge.mjs",
+          "previous_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "current_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "UNCHANGED",
+          "historical_path": "runtime/bridge.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.p01-grant-host-timing/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/p01_demo.py",
+          "previous_blob": "1443c93d2c4f27f76e0ace007ddd182ca72a35e7",
+          "current_blob": "1443c93d2c4f27f76e0ace007ddd182ca72a35e7",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/p01_demo.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "simulation/renode/p01_plant.py",
+          "previous_blob": "1bdbfeea769dfe88c8f84ee436fe4ea789262263",
+          "current_blob": "1bdbfeea769dfe88c8f84ee436fe4ea789262263",
+          "state": "UNCHANGED",
+          "historical_path": "renode/p01_plant.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "runtime/bridge.mjs",
+          "previous_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "current_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "UNCHANGED",
+          "historical_path": "runtime/bridge.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.p01-live-observation/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/p01_live.py",
+          "previous_blob": "edc18c3d383b74aba03349114ef4dfc5ddde398c",
+          "current_blob": "edc18c3d383b74aba03349114ef4dfc5ddde398c",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/p01_live.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "desktop/ipc.mjs",
+          "previous_blob": "8ea0197ce8a8fcdb736ec6552fd9e2fe63e033dc",
+          "current_blob": "8ea0197ce8a8fcdb736ec6552fd9e2fe63e033dc",
+          "state": "UNCHANGED",
+          "historical_path": "desktop/ipc.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.p01-native-endpoint-observations/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/p01_vehicle_view.py",
+          "previous_blob": "3e1caa695c2084452c5bb33924b58bb267926d6c",
+          "current_blob": "3e1caa695c2084452c5bb33924b58bb267926d6c",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/p01_vehicle_view.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "lab/measurement.mjs",
+          "previous_blob": "7febc285847341dbdb0b15cf5d5f40e1d8c59e82",
+          "current_blob": "7febc285847341dbdb0b15cf5d5f40e1d8c59e82",
+          "state": "UNCHANGED",
+          "historical_path": "lab/measurement.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.p01-retained-campaign-review/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/p01_retained.py",
+          "previous_blob": "e37663ce9bef88740debae3b96b1f2db2b2ade15",
+          "current_blob": "e37663ce9bef88740debae3b96b1f2db2b2ade15",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/p01_retained.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "runtime/bridge.mjs",
+          "previous_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "current_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "UNCHANGED",
+          "historical_path": "runtime/bridge.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.p01-sustained-demand/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/p01_demo.py",
+          "previous_blob": "1443c93d2c4f27f76e0ace007ddd182ca72a35e7",
+          "current_blob": "1443c93d2c4f27f76e0ace007ddd182ca72a35e7",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/p01_demo.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/p01_project.py",
+          "previous_blob": "deb831b517e2a0bbac305c0348985c3f952454cf",
+          "current_blob": "deb831b517e2a0bbac305c0348985c3f952454cf",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/p01_project.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/studio_native_soak.py",
+          "previous_blob": "009ee4feeeb1909d6c2ab66fd5ab35e18e3ebea4",
+          "current_blob": "009ee4feeeb1909d6c2ab66fd5ab35e18e3ebea4",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/studio_native_soak.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "simulation/virtual-lab/models/vehicle-plant/p01_thermal.py",
+          "previous_blob": "04bbf7ff4c872f07a3ba1365b67ca371048eb986",
+          "current_blob": "04bbf7ff4c872f07a3ba1365b67ca371048eb986",
+          "state": "UNCHANGED",
+          "historical_path": "virtual-lab/models/vehicle-plant/p01_thermal.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "lab/project.mjs",
+          "previous_blob": "1612f2c1a648666ae8d0c664f1952f6744037e4e",
+          "current_blob": "1612f2c1a648666ae8d0c664f1952f6744037e4e",
+          "state": "UNCHANGED",
+          "historical_path": "lab/project.mjs",
+          "prior_role": "consumer-or-test"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "runtime/bridge.mjs",
+          "previous_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "current_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "UNCHANGED",
+          "historical_path": "runtime/bridge.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.reference-host-campaign/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/reference_host_campaign.py",
+          "previous_blob": "bba0448211270581b4f302a04dbe4dd9b1cb5b11",
+          "current_blob": "bba0448211270581b4f302a04dbe4dd9b1cb5b11",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/reference_host_campaign.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/reference_twin.py",
+          "previous_blob": "aeee8ee7e03af1e2f87f3c24ca6d8bcbc9c0b82e",
+          "current_blob": "aeee8ee7e03af1e2f87f3c24ca6d8bcbc9c0b82e",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/reference_twin.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/studio_transport_recording.py",
+          "previous_blob": "1e111976c1d0495c71c18d0d46c2ddda97977ae4",
+          "current_blob": "1e111976c1d0495c71c18d0d46c2ddda97977ae4",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/studio_transport_recording.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "runtime/bridge.mjs",
+          "previous_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "current_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "UNCHANGED",
+          "historical_path": "runtime/bridge.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.reference-socket-campaign/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/reference_socket_campaign.py",
+          "previous_blob": "d6b51da23adc48cfb37d2b6cec59ddb95b4c0f4e",
+          "current_blob": "d6b51da23adc48cfb37d2b6cec59ddb95b4c0f4e",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/reference_socket_campaign.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/reference_studio.py",
+          "previous_blob": "d2d2b16dbcc8bbe5d38d691b734d0db1b967999c",
+          "current_blob": "d2d2b16dbcc8bbe5d38d691b734d0db1b967999c",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/reference_studio.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/studio_transport_recording.py",
+          "previous_blob": "1e111976c1d0495c71c18d0d46c2ddda97977ae4",
+          "current_blob": "1e111976c1d0495c71c18d0d46c2ddda97977ae4",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/studio_transport_recording.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "runtime/bridge.mjs",
+          "previous_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "current_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "UNCHANGED",
+          "historical_path": "runtime/bridge.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.reference-studio/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/p01_vehicle_view.py",
+          "previous_blob": "3e1caa695c2084452c5bb33924b58bb267926d6c",
+          "current_blob": "3e1caa695c2084452c5bb33924b58bb267926d6c",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/p01_vehicle_view.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/reference_native_view.py",
+          "previous_blob": "306830645b7dd329295f35803c289d96459d92cc",
+          "current_blob": "306830645b7dd329295f35803c289d96459d92cc",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/reference_native_view.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/reference_studio.py",
+          "previous_blob": "d2d2b16dbcc8bbe5d38d691b734d0db1b967999c",
+          "current_blob": "d2d2b16dbcc8bbe5d38d691b734d0db1b967999c",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/reference_studio.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/reference_vehicle_view.py",
+          "previous_blob": "e54e80ccfbdf6c25e5c533ae1d2c8ba3931a7235",
+          "current_blob": "e54e80ccfbdf6c25e5c533ae1d2c8ba3931a7235",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/reference_vehicle_view.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "lab/measurement.mjs",
+          "previous_blob": "7febc285847341dbdb0b15cf5d5f40e1d8c59e82",
+          "current_blob": "7febc285847341dbdb0b15cf5d5f40e1d8c59e82",
+          "state": "UNCHANGED",
+          "historical_path": "lab/measurement.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.runtime-memory-summary/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/runtime_memory.py",
+          "previous_blob": "af3cb34747472c1128412976f6607f0c01a79916",
+          "current_blob": "af3cb34747472c1128412976f6607f0c01a79916",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/runtime_memory.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "studio/runtime-observation.mjs",
+          "previous_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "current_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "UNCHANGED",
+          "historical_path": "studio/runtime-observation.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.studio-native-soak/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/studio_native_soak.py",
+          "previous_blob": "009ee4feeeb1909d6c2ab66fd5ab35e18e3ebea4",
+          "current_blob": "009ee4feeeb1909d6c2ab66fd5ab35e18e3ebea4",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/studio_native_soak.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "runtime/bridge.mjs",
+          "previous_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "current_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "UNCHANGED",
+          "historical_path": "runtime/bridge.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.studio-native-vehicle-project/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/p01_project.py",
+          "previous_blob": "deb831b517e2a0bbac305c0348985c3f952454cf",
+          "current_blob": "deb831b517e2a0bbac305c0348985c3f952454cf",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/p01_project.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "lab/project.mjs",
+          "previous_blob": "1612f2c1a648666ae8d0c664f1952f6744037e4e",
+          "current_blob": "1612f2c1a648666ae8d0c664f1952f6744037e4e",
+          "state": "UNCHANGED",
+          "historical_path": "lab/project.mjs",
+          "prior_role": "consumer-or-test"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "runtime/bridge.mjs",
+          "previous_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "current_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "UNCHANGED",
+          "historical_path": "runtime/bridge.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.studio-p01-demo/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/p01_demo.py",
+          "previous_blob": "1443c93d2c4f27f76e0ace007ddd182ca72a35e7",
+          "current_blob": "1443c93d2c4f27f76e0ace007ddd182ca72a35e7",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/p01_demo.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "lab/measurement.mjs",
+          "previous_blob": "7febc285847341dbdb0b15cf5d5f40e1d8c59e82",
+          "current_blob": "7febc285847341dbdb0b15cf5d5f40e1d8c59e82",
+          "state": "UNCHANGED",
+          "historical_path": "lab/measurement.mjs",
+          "prior_role": "consumer-or-test"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "runtime/bridge.mjs",
+          "previous_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "current_blob": "e2c2b6795ab79b9379c5d8dc3f6c90e07d214c7f",
+          "state": "UNCHANGED",
+          "historical_path": "runtime/bridge.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.studio-portable-topology/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/simulation/portable_topology_build.py",
+          "previous_blob": "12da8cb49d6a3c86589d8f3babf0d6934c7124c3",
+          "current_blob": "12da8cb49d6a3c86589d8f3babf0d6934c7124c3",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/simulation/portable_topology_build.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "lab/architecture-model.mjs",
+          "previous_blob": "cc6da56c18fb5450b7e2b1859e710db24fc0877a",
+          "current_blob": "cc6da56c18fb5450b7e2b1859e710db24fc0877a",
+          "state": "UNCHANGED",
+          "historical_path": "lab/architecture-model.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    {
+      "record_type": "zarc.virtual-deployment-observation/1",
+      "anchors": [
+        {
+          "repository": "zarc-labs/ZARC",
+          "path": "src/engineering/services/virtual_artifact_deployment.py",
+          "previous_blob": "09de13134c1028611efb077e854be5700caefd86",
+          "current_blob": "09de13134c1028611efb077e854be5700caefd86",
+          "state": "UNCHANGED",
+          "historical_path": "src/engineering/services/virtual_artifact_deployment.py",
+          "prior_role": "producer-or-definition"
+        },
+        {
+          "repository": "zarc-labs/ZARC-Studio",
+          "path": "studio/runtime-observation.mjs",
+          "previous_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "current_blob": "1e016ab9cc637d53796ef0d5e56dd1cc7af1d290",
+          "state": "UNCHANGED",
+          "historical_path": "studio/runtime-observation.mjs",
+          "prior_role": "consumer-or-test"
+        }
+      ],
+      "caller_review": "STATIC_TREE_ONLY",
+      "semantic_review": "PENDING",
+      "rights_clearance": "NOT_RECORDED"
+    }
+  ],
+  "limitations": [
+    "Tree identity refresh of previously known paths only; not exhaustive discovery of new paths.",
+    "Does not establish runtime callers or semantic equivalence, qualification, rights, or cutover."
+  ]
+}
