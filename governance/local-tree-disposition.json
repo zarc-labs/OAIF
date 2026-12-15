@@ -2676,6 +2676,22 @@
       "consumers": "contributors, maintainers and release reviewers",
       "relevance": "governance",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/review_execution.py",
+      "disposition": "RETAIN",
+      "purpose": "Validate revision-bound review execution consistency",
+      "consumers": "Draft admission and consumer handoff",
+      "relevance": "Review evidence integrity; not independent qualification or normative admission",
+      "steward": "OAIF governance"
+    },
+    {
+      "path": "tests/test_review_execution.py",
+      "disposition": "RETAIN",
+      "purpose": "Regression coverage for incomplete and inconsistent review reports",
+      "consumers": "Standalone review verification",
+      "relevance": "Review evidence integrity; not independent qualification or normative admission",
+      "steward": "OAIF governance"
     }
   ]
 }
