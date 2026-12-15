@@ -2036,6 +2036,62 @@
       "consumers": "OAIF maintainers and reviewers",
       "relevance": "candidate SRS verification readiness",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/clock-comparison-review-01/model.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/clock-comparison-review-01/vectors.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/clock-comparison-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/clock_comparison_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/clock_comparison_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_clock_comparison_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_clock_comparison_review.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only declared clock interval comparison and executable fixtures",
+      "consumers": "OAIF maintainers and reviewers",
+      "relevance": "partial candidate clock comparison evidence",
+      "steward": "OAIF maintainers"
     }
   ]
 }
