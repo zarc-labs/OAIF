@@ -1,0 +1,342 @@
+{
+  "format": "oaif.portable-type-vectors/1",
+  "status": "REVIEW_ONLY",
+  "vectors": [
+    {
+      "id": "boolean-true",
+      "type": "flag",
+      "value": true,
+      "expected": true
+    },
+    {
+      "id": "boolean-not-int",
+      "type": "flag",
+      "value": 1,
+      "expected": false
+    },
+    {
+      "id": "i32-min",
+      "type": "int32",
+      "value": "-2147483648",
+      "expected": true
+    },
+    {
+      "id": "i32-max",
+      "type": "int32",
+      "value": "2147483647",
+      "expected": true
+    },
+    {
+      "id": "i32-low",
+      "type": "int32",
+      "value": "-2147483649",
+      "expected": false
+    },
+    {
+      "id": "i32-high",
+      "type": "int32",
+      "value": "2147483648",
+      "expected": false
+    },
+    {
+      "id": "unsafe-int-exact",
+      "type": "uint64",
+      "value": "9007199254740993",
+      "expected": true
+    },
+    {
+      "id": "unsafe-js-number",
+      "type": "uint64",
+      "value": 9007199254740992,
+      "expected": false
+    },
+    {
+      "id": "u64-max",
+      "type": "uint64",
+      "value": "18446744073709551615",
+      "expected": true
+    },
+    {
+      "id": "u64-over",
+      "type": "uint64",
+      "value": "18446744073709551616",
+      "expected": false
+    },
+    {
+      "id": "leading-zero",
+      "type": "int32",
+      "value": "01",
+      "expected": false
+    },
+    {
+      "id": "negative-zero",
+      "type": "int32",
+      "value": "-0",
+      "expected": false
+    },
+    {
+      "id": "newline",
+      "type": "int32",
+      "value": "1\n",
+      "expected": false
+    },
+    {
+      "id": "ratio",
+      "type": "ratio",
+      "value": {
+        "numerator": "-3",
+        "denominator": "2"
+      },
+      "expected": true
+    },
+    {
+      "id": "ratio-reduced",
+      "type": "ratio",
+      "value": {
+        "numerator": "2",
+        "denominator": "4"
+      },
+      "expected": false
+    },
+    {
+      "id": "zero-ratio",
+      "type": "ratio",
+      "value": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "expected": true
+    },
+    {
+      "id": "zero-not-reduced",
+      "type": "ratio",
+      "value": {
+        "numerator": "0",
+        "denominator": "2"
+      },
+      "expected": false
+    },
+    {
+      "id": "zero-denominator",
+      "type": "ratio",
+      "value": {
+        "numerator": "1",
+        "denominator": "0"
+      },
+      "expected": false
+    },
+    {
+      "id": "negative-denominator",
+      "type": "ratio",
+      "value": {
+        "numerator": "1",
+        "denominator": "-2"
+      },
+      "expected": false
+    },
+    {
+      "id": "identity",
+      "type": "identity",
+      "value": "ecu.a",
+      "expected": true
+    },
+    {
+      "id": "identity-newline",
+      "type": "identity",
+      "value": "ecu.a\n",
+      "expected": false
+    },
+    {
+      "id": "bad-identity",
+      "type": "identity",
+      "value": "3ecu",
+      "expected": false
+    },
+    {
+      "id": "enum",
+      "type": "quality",
+      "value": "valid",
+      "expected": true
+    },
+    {
+      "id": "unknown-enum",
+      "type": "quality",
+      "value": "OK",
+      "expected": false
+    },
+    {
+      "id": "record",
+      "type": "sample",
+      "value": {
+        "producer": "ecu.a",
+        "value": {
+          "numerator": "3",
+          "denominator": "2"
+        }
+      },
+      "expected": true
+    },
+    {
+      "id": "optional",
+      "type": "sample",
+      "value": {
+        "producer": "ecu.a",
+        "value": {
+          "numerator": "3",
+          "denominator": "2"
+        },
+        "quality": "valid"
+      },
+      "expected": true
+    },
+    {
+      "id": "missing",
+      "type": "sample",
+      "value": {
+        "producer": "ecu.a"
+      },
+      "expected": false
+    },
+    {
+      "id": "extra",
+      "type": "sample",
+      "value": {
+        "producer": "ecu.a",
+        "value": {
+          "numerator": "3",
+          "denominator": "2"
+        },
+        "extra": 1
+      },
+      "expected": false
+    },
+    {
+      "id": "null-not-absent",
+      "type": "sample",
+      "value": {
+        "producer": "ecu.a",
+        "value": {
+          "numerator": "3",
+          "denominator": "2"
+        },
+        "quality": null
+      },
+      "expected": false
+    },
+    {
+      "id": "sequence-empty",
+      "type": "samples",
+      "value": [],
+      "expected": true
+    },
+    {
+      "id": "sequence-bound",
+      "type": "samples",
+      "value": [
+        {
+          "producer": "ecu.a",
+          "value": {
+            "numerator": "3",
+            "denominator": "2"
+          }
+        },
+        {
+          "producer": "ecu.a",
+          "value": {
+            "numerator": "3",
+            "denominator": "2"
+          }
+        }
+      ],
+      "expected": true
+    },
+    {
+      "id": "sequence-over",
+      "type": "samples",
+      "value": [
+        {
+          "producer": "ecu.a",
+          "value": {
+            "numerator": "3",
+            "denominator": "2"
+          }
+        },
+        {
+          "producer": "ecu.a",
+          "value": {
+            "numerator": "3",
+            "denominator": "2"
+          }
+        },
+        {
+          "producer": "ecu.a",
+          "value": {
+            "numerator": "3",
+            "denominator": "2"
+          }
+        }
+      ],
+      "expected": false
+    },
+    {
+      "id": "union-available",
+      "type": "availability",
+      "value": {
+        "tag": "available",
+        "value": {
+          "producer": "ecu.a",
+          "value": {
+            "numerator": "3",
+            "denominator": "2"
+          }
+        }
+      },
+      "expected": true
+    },
+    {
+      "id": "union-unavailable",
+      "type": "availability",
+      "value": {
+        "tag": "unavailable"
+      },
+      "expected": true
+    },
+    {
+      "id": "union-conflict",
+      "type": "availability",
+      "value": {
+        "tag": "unavailable",
+        "value": {
+          "producer": "ecu.a",
+          "value": {
+            "numerator": "3",
+            "denominator": "2"
+          }
+        }
+      },
+      "expected": false
+    },
+    {
+      "id": "union-missing",
+      "type": "availability",
+      "value": {
+        "tag": "available"
+      },
+      "expected": false
+    },
+    {
+      "id": "union-unknown",
+      "type": "availability",
+      "value": {
+        "tag": "lost"
+      },
+      "expected": false
+    },
+    {
+      "id": "unknown-type",
+      "type": "missing",
+      "value": null,
+      "expected": false
+    }
+  ]
+}
