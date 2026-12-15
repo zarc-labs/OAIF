@@ -1356,6 +1356,46 @@
       "consumers": "OAIF reviewers and standalone conformance checks",
       "relevance": "Non-normative dependency and representation compatibility",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/semantic-review-integration.json",
+      "disposition": "RETAIN",
+      "purpose": "Combined semantic review — governance/semantic-review-integration.json",
+      "consumers": "OAIF maintainers and standalone conformance checks",
+      "relevance": "Exact artifact identity and non-normative interoperability verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/draft-semantic-integration-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Combined semantic review — test-vectors/draft-semantic-integration-v1.json",
+      "consumers": "OAIF maintainers and standalone conformance checks",
+      "relevance": "Exact artifact identity and non-normative interoperability verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check-semantic-integration.mjs",
+      "disposition": "RETAIN",
+      "purpose": "Combined semantic review — conformance/check-semantic-integration.mjs",
+      "consumers": "OAIF maintainers and standalone conformance checks",
+      "relevance": "Exact artifact identity and non-normative interoperability verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_semantic_integration.py",
+      "disposition": "RETAIN",
+      "purpose": "Combined semantic review — tests/test_semantic_integration.py",
+      "consumers": "OAIF maintainers and standalone conformance checks",
+      "relevance": "Exact artifact identity and non-normative interoperability verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/semantic-integration-review.md",
+      "disposition": "RETAIN",
+      "purpose": "Combined semantic review — docs/semantic-integration-review.md",
+      "consumers": "OAIF maintainers and standalone conformance checks",
+      "relevance": "Exact artifact identity and non-normative interoperability verification",
+      "steward": "OAIF maintainers"
     }
   ]
 }
