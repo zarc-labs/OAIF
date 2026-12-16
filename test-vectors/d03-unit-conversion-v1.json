@@ -1,0 +1,354 @@
+{
+  "contract": "draft.oaif.d03-numeric-semantics/1",
+  "revision": "1.0.0",
+  "status": "REVIEW_ONLY",
+  "family": "unit-conversion",
+  "description": "Binary64 quantity conversion: Celsius to Fahrenheit (x * 9.0 / 5.0 + 32.0) and kilometres to miles (x * 1.609344), inputs given as exact hexadecimal float strings so every language parses identical values.",
+  "protocol": {
+    "result_line": "<id> <STATUS> <value>",
+    "integer_value": "decimal integer, or null when the outcome carries no value",
+    "binary64_value": "16 lowercase hex digits of the big-endian IEEE 754 binary64 bits, or null",
+    "float_argument": "hexadecimal float string (IEEE 754-2008 5.12.13), e.g. 0x1.8p+30",
+    "integer_argument": "decimal integer string, exact beyond the 2^53 binary64 hinge (f64_exact)",
+    "statuses": [
+      "OK",
+      "OVERFLOW",
+      "INVALID",
+      "SATURATED",
+      "NOT_EXACT"
+    ],
+    "evaluators": {
+      "python": "python -m conformance.numeric_vectors_d03",
+      "node": "node conformance/check-numeric-vectors-d03.mjs",
+      "c": "tests/native/d03_numeric_vectors.c (gcc -std=c11)",
+      "cpp": "tests/native/d03_numeric_vectors.cpp (g++ -std=c++11)"
+    }
+  },
+  "vectors": [
+    {
+      "id": "d03-unit-celsius-freezing",
+      "op": "celsius_to_fahrenheit",
+      "args": [
+        "0x0.0p+0"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "4040000000000000"
+        },
+        "node": {
+          "status": "OK",
+          "value": "4040000000000000"
+        },
+        "c": {
+          "status": "OK",
+          "value": "4040000000000000"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "4040000000000000"
+        }
+      }
+    },
+    {
+      "id": "d03-unit-celsius-boiling",
+      "op": "celsius_to_fahrenheit",
+      "args": [
+        "0x1.9000000000000p+6"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "406a800000000000"
+        },
+        "node": {
+          "status": "OK",
+          "value": "406a800000000000"
+        },
+        "c": {
+          "status": "OK",
+          "value": "406a800000000000"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "406a800000000000"
+        }
+      }
+    },
+    {
+      "id": "d03-unit-celsius-crossover",
+      "op": "celsius_to_fahrenheit",
+      "args": [
+        "-0x1.4000000000000p+5"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "c044000000000000"
+        },
+        "node": {
+          "status": "OK",
+          "value": "c044000000000000"
+        },
+        "c": {
+          "status": "OK",
+          "value": "c044000000000000"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "c044000000000000"
+        }
+      }
+    },
+    {
+      "id": "d03-unit-celsius-body",
+      "op": "celsius_to_fahrenheit",
+      "args": [
+        "0x1.24ccccccccccdp+5"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "40587851eb851eb9"
+        },
+        "node": {
+          "status": "OK",
+          "value": "40587851eb851eb9"
+        },
+        "c": {
+          "status": "OK",
+          "value": "40587851eb851eb9"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "40587851eb851eb9"
+        }
+      }
+    },
+    {
+      "id": "d03-unit-celsius-negative-fraction",
+      "op": "celsius_to_fahrenheit",
+      "args": [
+        "-0x1.1800000000000p+4"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "3fe0000000000000"
+        },
+        "node": {
+          "status": "OK",
+          "value": "3fe0000000000000"
+        },
+        "c": {
+          "status": "OK",
+          "value": "3fe0000000000000"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "3fe0000000000000"
+        }
+      }
+    },
+    {
+      "id": "d03-unit-celsius-very-cold",
+      "op": "celsius_to_fahrenheit",
+      "args": [
+        "-0x1.1126666666666p+8"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "c07cbab851eb851e"
+        },
+        "node": {
+          "status": "OK",
+          "value": "c07cbab851eb851e"
+        },
+        "c": {
+          "status": "OK",
+          "value": "c07cbab851eb851e"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "c07cbab851eb851e"
+        }
+      }
+    },
+    {
+      "id": "d03-unit-km-zero",
+      "op": "km_to_miles",
+      "args": [
+        "0x0.0p+0"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "0000000000000000"
+        },
+        "node": {
+          "status": "OK",
+          "value": "0000000000000000"
+        },
+        "c": {
+          "status": "OK",
+          "value": "0000000000000000"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "0000000000000000"
+        }
+      }
+    },
+    {
+      "id": "d03-unit-km-one",
+      "op": "km_to_miles",
+      "args": [
+        "0x1.0000000000000p+0"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "3ff9bfdf7e8038a0"
+        },
+        "node": {
+          "status": "OK",
+          "value": "3ff9bfdf7e8038a0"
+        },
+        "c": {
+          "status": "OK",
+          "value": "3ff9bfdf7e8038a0"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "3ff9bfdf7e8038a0"
+        }
+      }
+    },
+    {
+      "id": "d03-unit-km-marathon",
+      "op": "km_to_miles",
+      "args": [
+        "0x1.518f5c28f5c29p+5"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "4050fa005438bc5f"
+        },
+        "node": {
+          "status": "OK",
+          "value": "4050fa005438bc5f"
+        },
+        "c": {
+          "status": "OK",
+          "value": "4050fa005438bc5f"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "4050fa005438bc5f"
+        }
+      }
+    },
+    {
+      "id": "d03-unit-km-tenth",
+      "op": "km_to_miles",
+      "args": [
+        "0x1.999999999999ap-4"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "3fc4997f986693b4"
+        },
+        "node": {
+          "status": "OK",
+          "value": "3fc4997f986693b4"
+        },
+        "c": {
+          "status": "OK",
+          "value": "3fc4997f986693b4"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "3fc4997f986693b4"
+        }
+      }
+    },
+    {
+      "id": "d03-unit-km-thousand",
+      "op": "km_to_miles",
+      "args": [
+        "0x1.f400000000000p+9"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "409925604189374c"
+        },
+        "node": {
+          "status": "OK",
+          "value": "409925604189374c"
+        },
+        "c": {
+          "status": "OK",
+          "value": "409925604189374c"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "409925604189374c"
+        }
+      }
+    },
+    {
+      "id": "d03-unit-km-half",
+      "op": "km_to_miles",
+      "args": [
+        "0x1.0000000000000p-1"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "3fe9bfdf7e8038a0"
+        },
+        "node": {
+          "status": "OK",
+          "value": "3fe9bfdf7e8038a0"
+        },
+        "c": {
+          "status": "OK",
+          "value": "3fe9bfdf7e8038a0"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "3fe9bfdf7e8038a0"
+        }
+      }
+    },
+    {
+      "id": "d03-unit-km-large",
+      "op": "km_to_miles",
+      "args": [
+        "0x1.e240c9fbe76c9p+16"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "410840e38a84f617"
+        },
+        "node": {
+          "status": "OK",
+          "value": "410840e38a84f617"
+        },
+        "c": {
+          "status": "OK",
+          "value": "410840e38a84f617"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "410840e38a84f617"
+        }
+      }
+    }
+  ]
+}

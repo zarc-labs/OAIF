@@ -1,0 +1,405 @@
+{
+  "contract": "draft.oaif.d03-numeric-semantics/1",
+  "revision": "1.0.0",
+  "status": "REVIEW_ONLY",
+  "family": "fixed-point",
+  "description": "Fixed-point scaling: Q16 multiplication and rational scaling with half-away-from-zero rounding, including ties and sub-unit magnitudes.",
+  "protocol": {
+    "result_line": "<id> <STATUS> <value>",
+    "integer_value": "decimal integer, or null when the outcome carries no value",
+    "binary64_value": "16 lowercase hex digits of the big-endian IEEE 754 binary64 bits, or null",
+    "float_argument": "hexadecimal float string (IEEE 754-2008 5.12.13), e.g. 0x1.8p+30",
+    "integer_argument": "decimal integer string, exact beyond the 2^53 binary64 hinge (f64_exact)",
+    "statuses": [
+      "OK",
+      "OVERFLOW",
+      "INVALID",
+      "SATURATED",
+      "NOT_EXACT"
+    ],
+    "evaluators": {
+      "python": "python -m conformance.numeric_vectors_d03",
+      "node": "node conformance/check-numeric-vectors-d03.mjs",
+      "c": "tests/native/d03_numeric_vectors.c (gcc -std=c11)",
+      "cpp": "tests/native/d03_numeric_vectors.cpp (g++ -std=c++11)"
+    }
+  },
+  "vectors": [
+    {
+      "id": "d03-fixed-point-q16-identity",
+      "op": "q16_mul",
+      "args": [
+        65536,
+        65536
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 65536
+        },
+        "node": {
+          "status": "OK",
+          "value": 65536
+        },
+        "c": {
+          "status": "OK",
+          "value": 65536
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 65536
+        }
+      }
+    },
+    {
+      "id": "d03-fixed-point-q16-positive-tie",
+      "op": "q16_mul",
+      "args": [
+        1,
+        32768
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 1
+        },
+        "node": {
+          "status": "OK",
+          "value": 1
+        },
+        "c": {
+          "status": "OK",
+          "value": 1
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "d03-fixed-point-q16-negative-tie",
+      "op": "q16_mul",
+      "args": [
+        -1,
+        32768
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": -1
+        },
+        "node": {
+          "status": "OK",
+          "value": -1
+        },
+        "c": {
+          "status": "OK",
+          "value": -1
+        },
+        "cpp": {
+          "status": "OK",
+          "value": -1
+        }
+      }
+    },
+    {
+      "id": "d03-fixed-point-q16-max-times-two",
+      "op": "q16_mul",
+      "args": [
+        2147483647,
+        131072
+      ],
+      "expected": {
+        "python": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "node": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "c": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "cpp": {
+          "status": "OVERFLOW",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "d03-fixed-point-q16-min-times-one",
+      "op": "q16_mul",
+      "args": [
+        -2147483648,
+        65536
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "node": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "c": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "cpp": {
+          "status": "OK",
+          "value": -2147483648
+        }
+      }
+    },
+    {
+      "id": "d03-fixed-point-q16-sub-unit",
+      "op": "q16_mul",
+      "args": [
+        1,
+        1
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 0
+        },
+        "node": {
+          "status": "OK",
+          "value": 0
+        },
+        "c": {
+          "status": "OK",
+          "value": 0
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "d03-fixed-point-q16-two-and-quarter",
+      "op": "q16_mul",
+      "args": [
+        3,
+        49152
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 2
+        },
+        "node": {
+          "status": "OK",
+          "value": 2
+        },
+        "c": {
+          "status": "OK",
+          "value": 2
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 2
+        }
+      }
+    },
+    {
+      "id": "d03-fixed-point-q16-three-quarters",
+      "op": "q16_mul",
+      "args": [
+        1,
+        49152
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 1
+        },
+        "node": {
+          "status": "OK",
+          "value": 1
+        },
+        "c": {
+          "status": "OK",
+          "value": 1
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "d03-fixed-point-scale-exact",
+      "op": "fixed_scale",
+      "args": [
+        12,
+        3,
+        2,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 18
+        },
+        "node": {
+          "status": "OK",
+          "value": 18
+        },
+        "c": {
+          "status": "OK",
+          "value": 18
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 18
+        }
+      }
+    },
+    {
+      "id": "d03-fixed-point-scale-below-half",
+      "op": "fixed_scale",
+      "args": [
+        1,
+        1,
+        3,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 0
+        },
+        "node": {
+          "status": "OK",
+          "value": 0
+        },
+        "c": {
+          "status": "OK",
+          "value": 0
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "d03-fixed-point-scale-above-half",
+      "op": "fixed_scale",
+      "args": [
+        2,
+        1,
+        3,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 1
+        },
+        "node": {
+          "status": "OK",
+          "value": 1
+        },
+        "c": {
+          "status": "OK",
+          "value": 1
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "d03-fixed-point-scale-negative-below-half",
+      "op": "fixed_scale",
+      "args": [
+        -1,
+        1,
+        3,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 0
+        },
+        "node": {
+          "status": "OK",
+          "value": 0
+        },
+        "c": {
+          "status": "OK",
+          "value": 0
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "d03-fixed-point-scale-two-negatives",
+      "op": "fixed_scale",
+      "args": [
+        -1,
+        -1,
+        2,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 1
+        },
+        "node": {
+          "status": "OK",
+          "value": 1
+        },
+        "c": {
+          "status": "OK",
+          "value": 1
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "d03-fixed-point-scale-negative-numerator",
+      "op": "fixed_scale",
+      "args": [
+        1,
+        -1,
+        2,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": -1
+        },
+        "node": {
+          "status": "OK",
+          "value": -1
+        },
+        "c": {
+          "status": "OK",
+          "value": -1
+        },
+        "cpp": {
+          "status": "OK",
+          "value": -1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "model": "d02-namespace-review-01",
+  "format": "oaif.namespace-model-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "evidence_state": "NOT_VERIFIED",
+  "fixture_count": 8,
+  "event_count": 31,
+  "implementations": [
+    "metamodel/d02_namespace_model.py",
+    "metamodel/d02_namespace_model.mjs"
+  ],
+  "note": "Review-only serialized model of explicitly declared namespaces and monotonically revised identifiers. No registry service, transport, storage or provider technology assumed. Not a certification, admission or normative statement."
+}
