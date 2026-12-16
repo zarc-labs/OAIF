@@ -101,9 +101,25 @@ state, not by the D07 content:
   was committed (stale disposition) and the new implementation files were
   still untracked. Resolved by the implementation commit.
 
-### 3. Post-change full unittest suite (run 2: clean committed tree — FINAL)
+### 3. Post-change full unittest suite (run 2: clean committed tree at 272a69b — FINAL)
 
-PLACEHOLDER_RUN2
+```
+Ran 267 tests in 372.673s
+
+FAILED (errors=1)
+```
+
+267 = 252 baseline + 15 new D07 tests. All 15 D07 tests passed. The ONLY
+error is the pre-existing `test_counter_sdk_review.test_installed_native_consumers`
+`cc`-absence environment failure, identical to the pristine baseline (section 1).
+The four run-1 problems caused by the uncommitted tree state (draft_admission
+disposition coverage, semantic-index, semantic-integration, local-tree-disposition)
+all PASS in this clean-tree run, confirming the run-1 attribution:
+
+- `test_local_tree_disposition.LocalTreeDispositionTests.test_complete_tracked_path_coverage ... ok`
+- `test_draft_admission.DraftAdmissionTests.test_exact_revision_and_blocked_status ... ok`
+- `test_semantic_index.SemanticIndexTests.test_exact_artifact_and_relationship_campaign ... ok`
+- `test_semantic_integration.SemanticIntegrationTests.test_exact_checkout_cross_model_review ... ok`
 
 ### 4. Other required gates (verbatim)
 
