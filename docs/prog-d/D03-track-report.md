@@ -6,10 +6,10 @@ Owner review gate stands; this PR is never merged by the track agent.
 
 - Branch: `prog-d/d03-numeric-semantics`
 - Base: `origin/main` `8b700b6` (includes merged PR #126)
-- Commits: `b2c914d` (ownership declaration, committed first), `989c34f`
-  (vector protocol + evaluators + tests + disposition appends), report commit
-  (this file + final totals), confirmation commit (final gate totals) as
-  recorded below.
+- Commits on `prog-d/d03-numeric-semantics` (newest last): `b2c914d`
+  (ownership declaration, committed first), `989c34f` (vector protocol +
+  evaluators + tests + disposition appends), `50396f1` (this report with Run A
+  totals), and the confirmation commit recording the Run B totals below.
 
 ## Toolchain versions (verbatim)
 
@@ -135,7 +135,20 @@ attributed per the load-flake rule:
 Run B (final confirmation after the report commit; items 2 and 3 of Run A were
 the transient ledger entries for this report file before it became tracked):
 
-SUITE_B_PLACEHOLDER — replaced with verbatim totals in the confirmation commit after Run B completes.
+```
+Ran 259 tests in 395.108s
+FAILED (errors=1)
+```
+
+The single error is the pre-existing environmental `test_installed_native_consumers`
+(`cc` compiler name missing on this host), identical to the baseline error and
+to its standalone re-runs before and after the D03 changes (`Ran 2 tests in
+48.209s` / `FAILED (errors=1)` post-change). Both Run A transient items
+(`test_draft_admission` disposition coverage and `test_local_tree_disposition`
+stale entry) are resolved: standalone re-run after the report commit gave
+`Ran 4 tests in 24.454s` / `OK`. All 7 D03 tests passed in Run B. Parity with
+baseline: the same single environmental error, plus the 7 new passing D03
+tests (252 → 259).
 
 ### 3. Common conformance gates (post-change)
 
