@@ -3140,6 +3140,14 @@
       "consumers": "OAIF maintainers and programme D integration",
       "relevance": "Track governance record; no normative content",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D08-track-report.md",
+      "disposition": "RETAIN",
+      "purpose": "Programme D track D08 completion report with verbatim gate totals",
+      "consumers": "OAIF maintainers and programme D integration",
+      "relevance": "Track governance record; review-only, no normative content",
+      "steward": "OAIF maintainers"
     }
   ]
 }
