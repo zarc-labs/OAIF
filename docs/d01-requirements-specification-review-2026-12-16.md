@@ -45,10 +45,12 @@ future versioned specification draft would rest on:
 
 ## Honest discrepancy record
 
-The programme plan's "64 without explicit case links" is not a literal
-repository count. The controlled index shows 7 rows without related_tests and
-all 90 rows NOT_VERIFIED. The 64 figure is recorded as a plan-level statement
-only; it was not reproduced, adopted, or fabricated anywhere in this track.
+The controlled records measure two distinct kinds of linkage. The evidence
+index has 7 rows without related_tests; review-trace-reconciliation-029.json
+has 64 of 90 rows with neither original_case_links nor
+additional_partial_case_links. The programme plan's explicit-case-link gap
+is therefore confirmed. File-level associations do not close case-level
+traceability, and all 90 rows remain NOT_VERIFIED.
 
 ## Non-normative boundary
 
