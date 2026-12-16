@@ -1,0 +1,415 @@
+{
+  "format": "oaif.d08-golden-vectors/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "contract": "d08.golden.envelope/1",
+  "domain": "time",
+  "requirements": [
+    "OAIF-REQ-C014",
+    "OAIF-REQ-C015",
+    "OAIF-REQ-C016"
+  ],
+  "evaluator": "conformance.envelope.admit",
+  "reference_vectors": [
+    "test-vectors/draft-observation-envelope-v1.json"
+  ],
+  "vectors": [
+    {
+      "id": "positive-synchronized-available",
+      "kind": "positive",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 0,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 10
+        },
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 250000
+      },
+      "expected": {
+        "admit": true
+      }
+    },
+    {
+      "id": "positive-holdover-available",
+      "kind": "positive",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 0,
+        "clock": {
+          "quality": "holdover",
+          "timestamp_ms": 90,
+          "uncertainty_us": 50
+        },
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 250000
+      },
+      "expected": {
+        "admit": true
+      }
+    },
+    {
+      "id": "positive-local-clock-available",
+      "kind": "positive",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 0,
+        "clock": {
+          "quality": "local",
+          "timestamp_ms": 95
+        },
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 250000
+      },
+      "expected": {
+        "admit": true
+      }
+    },
+    {
+      "id": "positive-unavailable-lost-clock",
+      "kind": "positive",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 0,
+        "clock": {
+          "quality": "lost"
+        },
+        "status": "unavailable",
+        "unit": "1"
+      },
+      "expected": {
+        "admit": true
+      }
+    },
+    {
+      "id": "negative-unsupported-revision",
+      "kind": "negative",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.1.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 0,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 10
+        },
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 250000
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "negative-synchronized-missing-uncertainty",
+      "kind": "negative",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 0,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100
+        },
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 250000
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "negative-invalid-correlation",
+      "kind": "negative",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 0,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 10
+        },
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 250000,
+        "correlation": "9bad"
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "negative-available-without-value",
+      "kind": "negative",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 0,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 10
+        },
+        "status": "available",
+        "unit": "1"
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "negative-unavailable-with-value",
+      "kind": "negative",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 0,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 10
+        },
+        "status": "unavailable",
+        "unit": "1",
+        "value_ppm": 250000
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "negative-lost-clock-available",
+      "kind": "negative",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 0,
+        "clock": {
+          "quality": "lost"
+        },
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 250000
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "boundary-sequence-max",
+      "kind": "boundary",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 9007199254740991,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 10
+        },
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 250000
+      },
+      "expected": {
+        "admit": true
+      }
+    },
+    {
+      "id": "boundary-sequence-above-max",
+      "kind": "boundary",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 9007199254740992,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 10
+        },
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 250000
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "boundary-value-max",
+      "kind": "boundary",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 0,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 10
+        },
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 1000000
+      },
+      "expected": {
+        "admit": true
+      }
+    },
+    {
+      "id": "boundary-value-above-max",
+      "kind": "boundary",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 0,
+        "clock": {
+          "quality": "synchronized",
+          "timestamp_ms": 100,
+          "uncertainty_us": 10
+        },
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 1000001
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "boundary-clock-epoch-zero",
+      "kind": "boundary",
+      "input": {
+        "contract": "draft.oaif.observation-envelope/1",
+        "revision": "1.0.0",
+        "producer": "lab.source",
+        "stream": "propulsion.temp",
+        "quantity": "temperature",
+        "build": "lab.build-1",
+        "configuration": "lab.config-1",
+        "epoch": "boot.1",
+        "clock_domain": "lab.clock",
+        "sequence": 0,
+        "clock": {
+          "quality": "local",
+          "timestamp_ms": 0
+        },
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 250000
+      },
+      "expected": {
+        "admit": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "format": "oaif.d08-golden-vectors/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "contract": "d08.golden.numeric/1",
+  "domain": "numeric",
+  "requirements": [
+    "OAIF-REQ-C011"
+  ],
+  "evaluator": "conformance.numeric.scale",
+  "reference_vectors": [
+    "test-vectors/draft-numeric-v1.json"
+  ],
+  "vectors": [
+    {
+      "id": "positive-exact-scale",
+      "kind": "positive",
+      "input": {
+        "value": 1000000,
+        "numerator": 3,
+        "denominator": 2
+      },
+      "expected": {
+        "status": "OK",
+        "result": 1500000
+      }
+    },
+    {
+      "id": "boundary-positive-third-rounds-to-zero",
+      "kind": "boundary",
+      "input": {
+        "value": 1,
+        "numerator": 2,
+        "denominator": 3
+      },
+      "expected": {
+        "status": "OK",
+        "result": 1
+      }
+    },
+    {
+      "id": "boundary-negative-value-half-rounds-away",
+      "kind": "boundary",
+      "input": {
+        "value": -7,
+        "numerator": 5,
+        "denominator": 2
+      },
+      "expected": {
+        "status": "OK",
+        "result": -18
+      }
+    },
+    {
+      "id": "boundary-zero",
+      "kind": "boundary",
+      "input": {
+        "value": 0,
+        "numerator": 12345,
+        "denominator": 65536
+      },
+      "expected": {
+        "status": "OK",
+        "result": 0
+      }
+    },
+    {
+      "id": "boundary-int32-max",
+      "kind": "boundary",
+      "input": {
+        "value": 2147483647,
+        "numerator": 1,
+        "denominator": 1
+      },
+      "expected": {
+        "status": "OK",
+        "result": 2147483647
+      }
+    },
+    {
+      "id": "boundary-int32-min",
+      "kind": "boundary",
+      "input": {
+        "value": -2147483648,
+        "numerator": 1,
+        "denominator": 1
+      },
+      "expected": {
+        "status": "OK",
+        "result": -2147483648
+      }
+    },
+    {
+      "id": "negative-zero-denominator",
+      "kind": "negative",
+      "input": {
+        "value": 1,
+        "numerator": -1,
+        "denominator": 0
+      },
+      "expected": {
+        "status": "INVALID",
+        "result": null
+      }
+    },
+    {
+      "id": "negative-value-above-int32-max",
+      "kind": "negative",
+      "input": {
+        "value": 2147483648,
+        "numerator": 1,
+        "denominator": 1
+      },
+      "expected": {
+        "status": "INVALID",
+        "result": null
+      }
+    },
+    {
+      "id": "positive-zero-numerator",
+      "kind": "positive",
+      "input": {
+        "value": 1000000,
+        "numerator": 0,
+        "denominator": 1
+      },
+      "expected": {
+        "status": "OK",
+        "result": 0
+      }
+    },
+    {
+      "id": "negative-negative-denominator",
+      "kind": "negative",
+      "input": {
+        "value": 1000000,
+        "numerator": 1,
+        "denominator": -1
+      },
+      "expected": {
+        "status": "INVALID",
+        "result": null
+      }
+    },
+    {
+      "id": "negative-overflow-positive",
+      "kind": "negative",
+      "input": {
+        "value": 1073741824,
+        "numerator": 4,
+        "denominator": 1
+      },
+      "expected": {
+        "status": "OVERFLOW",
+        "result": null
+      }
+    },
+    {
+      "id": "negative-overflow-negative",
+      "kind": "negative",
+      "input": {
+        "value": -1073741824,
+        "numerator": 4,
+        "denominator": 1
+      },
+      "expected": {
+        "status": "OVERFLOW",
+        "result": null
+      }
+    },
+    {
+      "id": "boundary-overflow-at-int32-max-plus-one",
+      "kind": "boundary",
+      "input": {
+        "value": 1073741824,
+        "numerator": 2,
+        "denominator": 1
+      },
+      "expected": {
+        "status": "OVERFLOW",
+        "result": null
+      }
+    },
+    {
+      "id": "boundary-just-below-overflow",
+      "kind": "boundary",
+      "input": {
+        "value": 1073741823,
+        "numerator": 2,
+        "denominator": 1
+      },
+      "expected": {
+        "status": "OK",
+        "result": 2147483646
+      }
+    },
+    {
+      "id": "positive-q16-style-rounding",
+      "kind": "positive",
+      "input": {
+        "value": 1,
+        "numerator": 10,
+        "denominator": 3
+      },
+      "expected": {
+        "status": "OK",
+        "result": 3
+      }
+    }
+  ]
+}

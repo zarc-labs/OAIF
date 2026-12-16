@@ -3012,6 +3012,134 @@
       "consumers": "OAIF maintainers and interface inventory reviewers",
       "relevance": "Non-normative scoped review increment only; not caller-complete or admission evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/d08_golden_runner.py",
+      "disposition": "RETAIN",
+      "purpose": "Standalone D08 golden-vector runner over the shared d08 positive/negative/boundary vectors",
+      "consumers": "OAIF maintainers, conformance reviewers and programme D integration",
+      "relevance": "Review-only execution tooling; no normative admission and no registry wiring",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/d08_crosslang_aggregate.py",
+      "disposition": "RETAIN",
+      "purpose": "Standalone D08 cross-language execution aggregator referencing the shared pinned vectors",
+      "consumers": "OAIF maintainers, conformance reviewers and programme D integration",
+      "relevance": "Review-only aggregation of Python/JavaScript/C11 execution evidence; C11 checks NOT RUN without a cc toolchain",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/d08_bundle.py",
+      "disposition": "RETAIN",
+      "purpose": "Deterministic offline D08 conformance bundle builder and outside-checkout verifier",
+      "consumers": "OAIF maintainers, conformance reviewers and programme D integration",
+      "relevance": "Review-only review artifact; deterministic bytes, no production qualification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/d08_version_compat.py",
+      "disposition": "RETAIN",
+      "purpose": "D08 version-compatibility check harness with explicit declared support matrix",
+      "consumers": "OAIF maintainers, conformance reviewers and programme D integration",
+      "relevance": "Review-only compatibility probing; no normative version policy",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/d08_disposition.py",
+      "disposition": "RETAIN",
+      "purpose": "Single source of truth computing the D08 verification disposition for all 90 candidate requirements",
+      "consumers": "OAIF maintainers, conformance reviewers and programme D integration",
+      "relevance": "Read-only computation over candidates.json and review-evidence-index.json; no index edits",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/d08-golden-observation-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "D08 golden observation vectors (positive, negative, boundary)",
+      "consumers": "OAIF maintainers and observation profile reviewers",
+      "relevance": "Draft review-only vectors referencing the pinned observation vectors",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/d08-golden-numeric-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "D08 golden numeric scaling vectors (positive, negative, boundary)",
+      "consumers": "OAIF maintainers and numeric profile reviewers",
+      "relevance": "Draft review-only vectors referencing the pinned numeric vectors",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/d08-golden-binary32-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "D08 golden binary32 conversion vectors (positive, negative, boundary)",
+      "consumers": "OAIF maintainers and binary32 profile reviewers",
+      "relevance": "Draft review-only vectors cross-checked against the pinned binary32 vectors",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/d08-golden-envelope-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "D08 golden observation-envelope vectors (positive, negative, boundary)",
+      "consumers": "OAIF maintainers and envelope profile reviewers",
+      "relevance": "Draft review-only vectors referencing the pinned envelope vectors",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/d08-verification-disposition-review.md",
+      "disposition": "RETAIN",
+      "purpose": "D08 verification-disposition review covering every one of the 90 candidate requirements",
+      "consumers": "OAIF maintainers and requirements reviewers",
+      "relevance": "Non-normative review proposal computed from read-only inputs; not verification closure",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d08_golden_vectors.py",
+      "disposition": "RETAIN",
+      "purpose": "D08 golden-vector schema, coverage and execution regression tests",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "Draft tests only; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d08_crosslang_aggregate.py",
+      "disposition": "RETAIN",
+      "purpose": "D08 cross-language aggregator logic regression tests",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "Draft tests only; no toolchain execution inside the suite",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d08_bundle.py",
+      "disposition": "RETAIN",
+      "purpose": "D08 offline bundle determinism, verification and tamper regression tests",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "Draft tests only; bundles build from exact Git commits",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d08_version_compat.py",
+      "disposition": "RETAIN",
+      "purpose": "D08 version-compatibility harness regression tests",
+      "consumers": "OAIF maintainers and compatibility reviewers",
+      "relevance": "Draft tests only; declared support matrix expectations are explicit",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d08_disposition_review.py",
+      "disposition": "RETAIN",
+      "purpose": "D08 disposition review document drift regression tests",
+      "consumers": "OAIF maintainers and requirements reviewers",
+      "relevance": "Draft tests only; recompute dispositions from read-only inputs",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D08-ownership.json",
+      "disposition": "RETAIN",
+      "purpose": "Programme D track D08 ownership manifest",
+      "consumers": "OAIF maintainers and programme D integration",
+      "relevance": "Track governance record; no normative content",
+      "steward": "OAIF maintainers"
     }
   ]
 }
