@@ -3012,6 +3012,230 @@
       "consumers": "OAIF maintainers and interface inventory reviewers",
       "relevance": "Non-normative scoped review increment only; not caller-complete or admission evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02_namespace_model.py",
+      "disposition": "COMPLETE",
+      "purpose": "Python review model of declared namespaces and revised identifiers; draft, provider-independent",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02_namespace_model.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "JavaScript review model of declared namespaces and revised identifiers; draft, provider-independent",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_d02_namespace_review.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "Node vector check for the D02 namespace review model",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02-namespace-review-01/README.md",
+      "disposition": "COMPLETE",
+      "purpose": "Review notes for the D02 namespace and identifier increment",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02-namespace-review-01/model.json",
+      "disposition": "COMPLETE",
+      "purpose": "Review scope and fixture counts for the D02 namespace increment",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02-namespace-review-01/vectors.json",
+      "disposition": "COMPLETE",
+      "purpose": "Hand-written namespace review vectors; draft review evidence only",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02_versioning_model.py",
+      "disposition": "COMPLETE",
+      "purpose": "Python review model of three-component version policy; draft, provider-independent",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02_versioning_model.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "JavaScript review model of three-component version policy; draft, provider-independent",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_d02_versioning_review.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "Node case check for the D02 versioning review model",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02-versioning-review-01/README.md",
+      "disposition": "COMPLETE",
+      "purpose": "Review notes for the D02 versioning policy increment",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02-versioning-review-01/model.json",
+      "disposition": "COMPLETE",
+      "purpose": "Review scope and case counts for the D02 versioning increment",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02-versioning-review-01/vectors.json",
+      "disposition": "COMPLETE",
+      "purpose": "Hand-written versioning review cases; draft review evidence only",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02_capability_model.py",
+      "disposition": "COMPLETE",
+      "purpose": "Python review model of declared capabilities and quality ladder; draft, provider-independent",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02_capability_model.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "JavaScript review model of declared capabilities and quality ladder; draft, provider-independent",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_d02_capability_review.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "Node vector check for the D02 capability review model",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02-capability-review-01/README.md",
+      "disposition": "COMPLETE",
+      "purpose": "Review notes for the D02 capability and quality increment",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02-capability-review-01/model.json",
+      "disposition": "COMPLETE",
+      "purpose": "Review scope and fixture counts for the D02 capability increment",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/d02-capability-review-01/vectors.json",
+      "disposition": "COMPLETE",
+      "purpose": "Hand-written capability review vectors; draft review evidence only",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "idl/draft-namespace-model-v1.json",
+      "disposition": "COMPLETE",
+      "purpose": "Draft IDL for the namespace and identifier review model; review proposal only",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "idl/draft-versioning-policy-v1.json",
+      "disposition": "COMPLETE",
+      "purpose": "Draft IDL for the versioning policy review model; review proposal only",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "idl/draft-capability-model-v1.json",
+      "disposition": "COMPLETE",
+      "purpose": "Draft IDL for the capability and quality review model; review proposal only",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check_d02_namespace_review.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "Conformance validator pairing namespace vectors with the draft IDL",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check_d02_versioning_review.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "Conformance validator pairing versioning cases with the draft IDL",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check_d02_capability_review.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "Conformance validator pairing capability vectors with the draft IDL",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d02_namespace_model.py",
+      "disposition": "COMPLETE",
+      "purpose": "D02 namespace review model tests; review-only, no admission",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d02_versioning_model.py",
+      "disposition": "COMPLETE",
+      "purpose": "D02 versioning review model tests; review-only, no admission",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d02_capability_model.py",
+      "disposition": "COMPLETE",
+      "purpose": "D02 capability review model tests; review-only, no admission",
+      "consumers": "OAIF maintainers and semantic foundation reviewers",
+      "relevance": "Draft review proposal only; non-normative, no admission, certification or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D02-ownership.json",
+      "disposition": "RETAIN",
+      "purpose": "Programme D track D02 ownership declaration for the semantic foundation increment",
+      "consumers": "OAIF maintainers and Programme D reviewers",
+      "relevance": "Track scoping record only; non-normative, no admission or approval claimed",
+      "steward": "OAIF maintainers"
     }
   ]
 }

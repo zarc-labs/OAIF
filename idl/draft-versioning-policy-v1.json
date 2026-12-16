@@ -1,0 +1,40 @@
+{
+  "format": "oaif.versioning-policy-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "track": "D02 semantic foundation",
+  "note": "Portable draft model of three-component version policy. Provider-independent; assumes no package manager, toolchain, repository or vendor technology. Review proposal only; no normative admission, certification or release.",
+  "grammar": {
+    "version": "(0|[1-9][0-9]{0,9})\\.(0|[1-9][0-9]{0,9})\\.(0|[1-9][0-9]{0,9})",
+    "components": 3,
+    "leading_zeros": "forbidden",
+    "max_sequence_length": 64,
+    "prerelease_and_build": "out of scope for this review increment"
+  },
+  "operations": ["compare", "classify", "compatible", "admit_sequence"],
+  "statuses": {
+    "compare": ["LESS", "EQUAL", "GREATER", "INVALID"],
+    "classify": ["COMPATIBLE_PATCH", "COMPATIBLE_MINOR", "BREAKING_MAJOR", "UNCHANGED", "NON_MONOTONIC", "INVALID"],
+    "compatible": ["COMPATIBLE", "INCOMPATIBLE", "INVALID"],
+    "admit_sequence": ["OK", "NON_MONOTONIC", "INVALID"]
+  },
+  "rules": [
+    "Major change is breaking; minor change is additive-compatible; patch change is editorial.",
+    "A published version sequence never decreases; the first decreasing index is rejected.",
+    "Compatibility holds only within the same major component and a non-decreasing revision.",
+    "Malformed version strings are INVALID everywhere; no coercion is performed."
+  ],
+  "examples": {
+    "versions": ["1.0.0", "1.0.1", "1.1.0", "2.0.0"],
+    "sequences": [["1.0.0", "1.0.1", "1.1.0"], ["2.0.0", "1.0.0"]]
+  },
+  "models": {
+    "python": "metamodel/d02_versioning_model.py",
+    "javascript": "metamodel/d02_versioning_model.mjs",
+    "vectors": "metamodel/d02-versioning-review-01/vectors.json",
+    "checks": [
+      "metamodel/check_d02_versioning_review.mjs",
+      "conformance/check_d02_versioning_review.mjs"
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "format": "oaif.capability-model-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "vectors": [
+    {
+      "id": "cap-lifecycle",
+      "input": {
+        "events": [
+          {"kind": "declare", "capability": "cap-a", "mode": "read"},
+          {"kind": "invoke", "capability": "cap-a", "mode": "read"},
+          {"kind": "invoke", "capability": "cap-a", "mode": "write"},
+          {"kind": "annotate", "capability": "cap-a", "quality": "SELF_DECLARED"},
+          {"kind": "annotate", "capability": "cap-a", "quality": "SELF_DECLARED"},
+          {"kind": "annotate", "capability": "cap-a", "quality": "UNREVIEWED"},
+          {"kind": "annotate", "capability": "cap-a", "quality": "QUALIFIED"},
+          {"kind": "retire", "capability": "cap-a"},
+          {"kind": "invoke", "capability": "cap-a", "mode": "read"},
+          {"kind": "annotate", "capability": "cap-a", "quality": "QUALIFIED"}
+        ]
+      },
+      "expected": {
+        "status": "OK",
+        "steps": [
+          {"status": "OK"},
+          {"status": "OK", "mode": "read"},
+          {"status": "MODE_MISMATCH"},
+          {"status": "OK", "quality": "SELF_DECLARED"},
+          {"status": "NO_CHANGE"},
+          {"status": "DOWNGRADE_REFUSED"},
+          {"status": "OK", "quality": "QUALIFIED"},
+          {"status": "OK"},
+          {"status": "RETIRED"},
+          {"status": "RETIRED"}
+        ]
+      }
+    },
+    {
+      "id": "cap-duplicate-invalid",
+      "input": {
+        "events": [
+          {"kind": "declare", "capability": "cap-b", "mode": "write"},
+          {"kind": "declare", "capability": "cap-b", "mode": "read"},
+          {"kind": "declare", "capability": "9bad", "mode": "read"}
+        ]
+      },
+      "expected": {
+        "status": "OK",
+        "steps": [
+          {"status": "OK"},
+          {"status": "DUPLICATE"},
+          {"status": "INVALID"}
+        ]
+      }
+    },
+    {
+      "id": "cap-unknown",
+      "input": {
+        "events": [
+          {"kind": "invoke", "capability": "cap-x", "mode": "read"},
+          {"kind": "annotate", "capability": "cap-x", "quality": "QUALIFIED"},
+          {"kind": "retire", "capability": "cap-x"}
+        ]
+      },
+      "expected": {
+        "status": "OK",
+        "steps": [
+          {"status": "UNDEFINED"},
+          {"status": "UNDEFINED"},
+          {"status": "UNDEFINED"}
+        ]
+      }
+    },
+    {
+      "id": "cap-invalid-events",
+      "input": {
+        "events": [
+          {"kind": "declare", "capability": "cap-c", "mode": "destroy"},
+          {"kind": "invoke", "capability": "cap-c"},
+          {"kind": "annotate", "capability": "cap-c", "quality": "GOLD"},
+          {"kind": "declare", "capability": "", "mode": "read"}
+        ]
+      },
+      "expected": {
+        "status": "OK",
+        "steps": [
+          {"status": "INVALID"},
+          {"status": "INVALID"},
+          {"status": "INVALID"},
+          {"status": "INVALID"}
+        ]
+      }
+    },
+    {
+      "id": "cap-modes",
+      "input": {
+        "events": [
+          {"kind": "declare", "capability": "cap-d", "mode": "configure"},
+          {"kind": "invoke", "capability": "cap-d", "mode": "configure"},
+          {"kind": "declare", "capability": "cap-e", "mode": "diagnose"},
+          {"kind": "invoke", "capability": "cap-e", "mode": "diagnose"}
+        ]
+      },
+      "expected": {
+        "status": "OK",
+        "steps": [
+          {"status": "OK"},
+          {"status": "OK", "mode": "configure"},
+          {"status": "OK"},
+          {"status": "OK", "mode": "diagnose"}
+        ]
+      }
+    },
+    {
+      "id": "cap-bad-query",
+      "input": {"events": [], "extra": 1},
+      "expected": {"status": "INVALID"}
+    }
+  ]
+}
