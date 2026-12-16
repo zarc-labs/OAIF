@@ -1,0 +1,171 @@
+{
+  "format": "oaif.d08-golden-vectors/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "contract": "d08.golden.binary32/1",
+  "domain": "representation",
+  "requirements": [
+    "OAIF-REQ-C025",
+    "OAIF-REQ-C078"
+  ],
+  "evaluator": "conformance.binary32.convert",
+  "reference_vectors": [
+    "test-vectors/draft-binary32-v1.json"
+  ],
+  "vectors": [
+    {
+      "id": "boundary-zero",
+      "kind": "boundary",
+      "input": {
+        "bits": 0
+      },
+      "expected": {
+        "status": "OK",
+        "result": 0
+      }
+    },
+    {
+      "id": "boundary-negative-zero",
+      "kind": "boundary",
+      "input": {
+        "bits": 2147483648
+      },
+      "expected": {
+        "status": "OK",
+        "result": 0
+      }
+    },
+    {
+      "id": "boundary-smallest-subnormal-rounds-to-zero",
+      "kind": "boundary",
+      "input": {
+        "bits": 8388607
+      },
+      "expected": {
+        "status": "OK",
+        "result": 0
+      }
+    },
+    {
+      "id": "boundary-half-rounds-away-from-zero",
+      "kind": "boundary",
+      "input": {
+        "bits": 1056964608
+      },
+      "expected": {
+        "status": "OK",
+        "result": 1
+      }
+    },
+    {
+      "id": "positive-one",
+      "kind": "positive",
+      "input": {
+        "bits": 1065353216
+      },
+      "expected": {
+        "status": "OK",
+        "result": 1
+      }
+    },
+    {
+      "id": "positive-negative-one-and-a-half",
+      "kind": "positive",
+      "input": {
+        "bits": 3233808384
+      },
+      "expected": {
+        "status": "OK",
+        "result": -6
+      }
+    },
+    {
+      "id": "negative-infinity",
+      "kind": "negative",
+      "input": {
+        "bits": 2139095040
+      },
+      "expected": {
+        "status": "INVALID",
+        "result": null
+      }
+    },
+    {
+      "id": "negative-negative-infinity",
+      "kind": "negative",
+      "input": {
+        "bits": 4286578688
+      },
+      "expected": {
+        "status": "INVALID",
+        "result": null
+      }
+    },
+    {
+      "id": "negative-nan",
+      "kind": "negative",
+      "input": {
+        "bits": 2139095041
+      },
+      "expected": {
+        "status": "INVALID",
+        "result": null
+      }
+    },
+    {
+      "id": "negative-bits-above-range",
+      "kind": "negative",
+      "input": {
+        "bits": 4294967296
+      },
+      "expected": {
+        "status": "INVALID",
+        "result": null
+      }
+    },
+    {
+      "id": "negative-bits-below-range",
+      "kind": "negative",
+      "input": {
+        "bits": -1
+      },
+      "expected": {
+        "status": "INVALID",
+        "result": null
+      }
+    },
+    {
+      "id": "boundary-max-normal-overflows",
+      "kind": "boundary",
+      "input": {
+        "bits": 2139095039
+      },
+      "expected": {
+        "status": "OVERFLOW",
+        "result": null
+      }
+    },
+    {
+      "id": "boundary-65536-inside-range",
+      "kind": "boundary",
+      "input": {
+        "bits": 1258291200
+      },
+      "expected": {
+        "status": "OK",
+        "result": 8388608
+      }
+    },
+    {
+      "id": "boundary-50176-inside-range",
+      "kind": "boundary",
+      "input": {
+        "bits": 1123680256
+      },
+      "expected": {
+        "status": "OK",
+        "result": 125
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "oaif.availability-dependency-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "source_commit": "8b700b63491f097409cd7e05661aab4b0918aabe",
+  "scope": "Synthetic in-memory dependency-graph availability composition experiment: declared mandatory dependencies, intrinsic availability flags, recursive effective availability with cycle detection, and governed invoke outcomes with request identity and an inclusive logical deadline. Not resource admission, scheduling, health monitoring, recovery policy or proof of gap closure. No physical clock, measured availability or qualification claim.",
+  "requirements": [
+    "OAIF-REQ-C019",
+    "OAIF-REQ-C020",
+    "OAIF-REQ-C075",
+    "OAIF-REQ-C088"
+  ],
+  "gap": "G11",
+  "experiments": [
+    {
+      "id": "example.local-dependency-graph",
+      "scope": "One process, one graph of named services with declared dependencies and boolean availability; logical integer request times only.",
+      "rules": [
+        "Declare adds one service; a repeated name is DUPLICATE_SERVICE and a self-dependency, malformed name or non-boolean availability is INVALID.",
+        "Effective availability requires intrinsic availability and every declared dependency to resolve recursively: undeclared is DEPENDENCY_MISSING, declared but unavailable is DEPENDENCY_UNAVAILABLE, a cycle is CYCLIC_DEPENDENCY, and the deepest distinct cause propagates.",
+        "Invoke checks request identity, an inclusive logical deadline (time > deadline is DEADLINE_EXCEEDED) and effective availability before COMPLETED; a duplicate accepted request id is DUPLICATE_REQUEST.",
+        "Refusals never mutate the graph; accepted request ids are recorded in order.",
+        "No automatic recovery, restart, admission control or dependency-failure policy is inferred."
+      ]
+    }
+  ]
+}
