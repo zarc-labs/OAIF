@@ -3124,6 +3124,14 @@
       "consumers": "OAIF maintainers and CI",
       "relevance": "Non-normative review evidence; no new execution authority or independent acceptance",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D04-track-report.md",
+      "disposition": "COMPLETE",
+      "purpose": "Programme D track D04 audit, verbatim gate totals, honest NOT RUN gaps and integration items",
+      "consumers": "OAIF maintainers, Programme D integrator and track reviewers",
+      "relevance": "Draft review record only; no normative admission, approval or release claim",
+      "steward": "OAIF maintainers"
     }
   ]
 }
