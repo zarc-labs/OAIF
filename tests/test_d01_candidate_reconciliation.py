@@ -127,6 +127,15 @@ class D01ReviewLayerTests(unittest.TestCase):
                           if not r.get("related_tests"))
         self.assertEqual(s["rows_without_related_tests_ids"], no_tests)
         self.assertEqual(s["rows_without_related_tests"], len(no_tests))
+        trace = load_json(REQ / "review-trace-reconciliation-029.json")["records"]
+        self.assertEqual(len(trace), 90)
+        self.assertEqual({r["requirement"] for r in trace},
+                         {r["requirement"] for r in self.index["rows"]})
+        no_cases = sorted(r["requirement"] for r in trace
+                          if not r["original_case_links"] and not r["additional_partial_case_links"])
+        self.assertEqual(len(no_cases), 64)
+        self.assertEqual(s["rows_without_explicit_case_links_ids"], no_cases)
+        self.assertEqual(s["rows_without_explicit_case_links"], len(no_cases))
         self.assertTrue(s["all_requirements_not_verified"])
         self.assertTrue(s["register_status_uniform"])
         self.assertTrue(s["evidence_uniform_not_verified"])
