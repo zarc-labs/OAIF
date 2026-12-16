@@ -16,7 +16,7 @@ A candidate release must be independently consumable without a product checkout,
 
 ## Unresolved decisions
 
-The approved project direction selects prospective namespaces, Apache-2.0 for eligible new code, CC BY 4.0 for eligible new specifications, DCO and a 1.0.0 target. Name/trademark clearance, application of licensing to individual artifacts, rights and public/private classifications, compatibility review and exact-revision release approval remain open under ZARC #1217, #1227 and #1231. Preserve existing identifiers and licenses until a reviewed transition; the policy grants no rights on behalf of other rights holders.
+The approved project direction selects prospective namespaces, DCO and a 1.0.0 target. Under the [licensing amendment](licensing-policy-amendment.json), Apache-2.0 is the default for eligible new code and specifications after artifact-specific rights and provenance review. Name/trademark clearance, application of licensing to individual artifacts, rights and public/private classifications, compatibility review and exact-revision release approval remain open under ZARC #1217, #1227 and #1231. Preserve existing identifiers and licenses until a reviewed transition; the policy grants no rights on behalf of other rights holders.
 
 ## Admission readiness and integration policy
 
