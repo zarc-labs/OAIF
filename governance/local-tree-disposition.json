@@ -3060,6 +3060,14 @@
       "consumers": "OAIF maintainers, reviewers and the owner release-authorization decision",
       "relevance": "Non-normative design and honest state; names D09, D-contract and B/C prerequisites",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-e/E08-track-report.md",
+      "disposition": "RETAIN",
+      "purpose": "Programme E track E08 audit, verbatim gate totals, honest NOT RUN gaps and integration items",
+      "consumers": "OAIF maintainers, reviewers, the owner release-authorization decision and the track integrator",
+      "relevance": "Review-only track evidence; no release, qualification, approval or normative admission",
+      "steward": "OAIF maintainers"
     }
   ]
 }
