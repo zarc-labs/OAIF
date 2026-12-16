@@ -1,0 +1,565 @@
+{
+  "contract": "draft.oaif.d05-interop-scenario/1",
+  "revision": "1.0.0",
+  "status": "REVIEW_ONLY",
+  "description": "Shared interop scenario for the two separately implemented D05 local participants (Python and Node ESM). Frames are exchanged over local stdio subprocess fixtures only; no network services. expect.result is a recursive subset match; expect.error is exact. Each case runs in a fresh participant session.",
+  "source_commit": "8b700b63491f097409cd7e05661aab4b0918aabe",
+  "cases": [
+    {
+      "id": "handshake",
+      "description": "Identity handshake over the local stdio fixture.",
+      "frames": [
+        {
+          "method": "describe",
+          "params": {},
+          "expect": {
+            "result": {
+              "protocol": "oaif.d05-interop/1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "register-discover",
+      "description": "Governed registration and exact discovery.",
+      "frames": [
+        {
+          "method": "register",
+          "params": {
+            "service": "svc.a",
+            "contract": "contract.a",
+            "revision": "1.0.0",
+            "available": true,
+            "dependencies": []
+          },
+          "expect": {
+            "result": {
+              "status": "REGISTERED"
+            }
+          }
+        },
+        {
+          "method": "register",
+          "params": {
+            "service": "svc.b",
+            "contract": "contract.a",
+            "revision": "1.0.0",
+            "available": true,
+            "dependencies": [
+              "svc.a"
+            ]
+          },
+          "expect": {
+            "result": {
+              "status": "REGISTERED"
+            }
+          }
+        },
+        {
+          "method": "discover",
+          "params": {
+            "service": "svc.a",
+            "contract": "contract.a",
+            "revision": "1.0.0"
+          },
+          "expect": {
+            "result": {
+              "status": "AVAILABLE"
+            }
+          }
+        },
+        {
+          "method": "discover",
+          "params": {
+            "service": "svc.b",
+            "contract": "contract.a",
+            "revision": "1.0.0"
+          },
+          "expect": {
+            "result": {
+              "status": "AVAILABLE"
+            }
+          }
+        },
+        {
+          "method": "register",
+          "params": {
+            "service": "svc.a",
+            "contract": "contract.a",
+            "revision": "1.0.0",
+            "available": true,
+            "dependencies": []
+          },
+          "expect": {
+            "error": "DUPLICATE_SERVICE"
+          }
+        },
+        {
+          "method": "discover",
+          "params": {
+            "service": "svc.x",
+            "contract": "contract.a",
+            "revision": "1.0.0"
+          },
+          "expect": {
+            "error": "UNKNOWN_SERVICE"
+          }
+        },
+        {
+          "method": "discover",
+          "params": {
+            "service": "svc.a",
+            "contract": "contract.a",
+            "revision": "2.0.0"
+          },
+          "expect": {
+            "error": "UNSUPPORTED_REVISION"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dependency-unavailable",
+      "description": "Invoke refusals for unavailable, missing and intrinsic-unavailable dependencies.",
+      "frames": [
+        {
+          "method": "register",
+          "params": {
+            "service": "svc.a",
+            "contract": "contract.a",
+            "revision": "1.0.0",
+            "available": false,
+            "dependencies": []
+          },
+          "expect": {
+            "result": {
+              "status": "REGISTERED"
+            }
+          }
+        },
+        {
+          "method": "register",
+          "params": {
+            "service": "svc.b",
+            "contract": "contract.a",
+            "revision": "1.0.0",
+            "available": true,
+            "dependencies": [
+              "svc.a"
+            ]
+          },
+          "expect": {
+            "result": {
+              "status": "REGISTERED"
+            }
+          }
+        },
+        {
+          "method": "register",
+          "params": {
+            "service": "svc.c",
+            "contract": "contract.a",
+            "revision": "1.0.0",
+            "available": true,
+            "dependencies": [
+              "svc.z"
+            ]
+          },
+          "expect": {
+            "result": {
+              "status": "REGISTERED"
+            }
+          }
+        },
+        {
+          "method": "start",
+          "params": {
+            "service": "svc.b"
+          },
+          "expect": {
+            "result": {
+              "status": "RUNNING"
+            }
+          }
+        },
+        {
+          "method": "invoke",
+          "params": {
+            "service": "svc.b",
+            "request_id": "r1",
+            "time": 0,
+            "deadline": 5
+          },
+          "expect": {
+            "error": "DEPENDENCY_UNAVAILABLE"
+          }
+        },
+        {
+          "method": "start",
+          "params": {
+            "service": "svc.c"
+          },
+          "expect": {
+            "result": {
+              "status": "RUNNING"
+            }
+          }
+        },
+        {
+          "method": "invoke",
+          "params": {
+            "service": "svc.c",
+            "request_id": "r2",
+            "time": 0,
+            "deadline": 5
+          },
+          "expect": {
+            "error": "DEPENDENCY_UNAVAILABLE"
+          }
+        },
+        {
+          "method": "start",
+          "params": {
+            "service": "svc.a"
+          },
+          "expect": {
+            "result": {
+              "status": "RUNNING"
+            }
+          }
+        },
+        {
+          "method": "invoke",
+          "params": {
+            "service": "svc.a",
+            "request_id": "r3",
+            "time": 0,
+            "deadline": 5
+          },
+          "expect": {
+            "error": "UNAVAILABLE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lifecycle-terminal",
+      "description": "Lifecycle violation after the terminal state.",
+      "frames": [
+        {
+          "method": "register",
+          "params": {
+            "service": "svc.a",
+            "contract": "contract.a",
+            "revision": "1.0.0",
+            "available": true,
+            "dependencies": []
+          },
+          "expect": {
+            "result": {
+              "status": "REGISTERED"
+            }
+          }
+        },
+        {
+          "method": "start",
+          "params": {
+            "service": "svc.a"
+          },
+          "expect": {
+            "result": {
+              "status": "RUNNING"
+            }
+          }
+        },
+        {
+          "method": "start",
+          "params": {
+            "service": "svc.a"
+          },
+          "expect": {
+            "error": "LIFECYCLE_VIOLATION"
+          }
+        },
+        {
+          "method": "stop",
+          "params": {
+            "service": "svc.a"
+          },
+          "expect": {
+            "result": {
+              "status": "STOPPED"
+            }
+          }
+        },
+        {
+          "method": "invoke",
+          "params": {
+            "service": "svc.a",
+            "request_id": "r1",
+            "time": 0,
+            "deadline": 5
+          },
+          "expect": {
+            "error": "LIFECYCLE_VIOLATION"
+          }
+        },
+        {
+          "method": "stop",
+          "params": {
+            "service": "svc.a"
+          },
+          "expect": {
+            "error": "LIFECYCLE_VIOLATION"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-governance",
+      "description": "Governed request/response identity and inclusive logical deadline.",
+      "frames": [
+        {
+          "method": "register",
+          "params": {
+            "service": "svc.a",
+            "contract": "contract.a",
+            "revision": "1.0.0",
+            "available": true,
+            "dependencies": []
+          },
+          "expect": {
+            "result": {
+              "status": "REGISTERED"
+            }
+          }
+        },
+        {
+          "method": "start",
+          "params": {
+            "service": "svc.a"
+          },
+          "expect": {
+            "result": {
+              "status": "RUNNING"
+            }
+          }
+        },
+        {
+          "method": "invoke",
+          "params": {
+            "service": "svc.a",
+            "request_id": "r1",
+            "time": 0,
+            "deadline": 5
+          },
+          "expect": {
+            "result": {
+              "status": "COMPLETED",
+              "response": {
+                "service": "svc.a",
+                "request_id": "r1"
+              }
+            }
+          }
+        },
+        {
+          "method": "invoke",
+          "params": {
+            "service": "svc.a",
+            "request_id": "r1",
+            "time": 1,
+            "deadline": 5
+          },
+          "expect": {
+            "error": "DUPLICATE_REQUEST"
+          }
+        },
+        {
+          "method": "invoke",
+          "params": {
+            "service": "svc.a",
+            "request_id": "r2",
+            "time": 6,
+            "deadline": 5
+          },
+          "expect": {
+            "error": "DEADLINE_EXCEEDED"
+          }
+        },
+        {
+          "method": "invoke",
+          "params": {
+            "service": "svc.a",
+            "request_id": "r2",
+            "time": 1,
+            "deadline": 5
+          },
+          "expect": {
+            "result": {
+              "status": "COMPLETED",
+              "response": {
+                "service": "svc.a",
+                "request_id": "r2"
+              }
+            }
+          }
+        },
+        {
+          "method": "invoke",
+          "params": {
+            "service": "svc.x",
+            "request_id": "r3",
+            "time": 0,
+            "deadline": 5
+          },
+          "expect": {
+            "error": "UNKNOWN_SERVICE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pubsub-governed",
+      "description": "Publication/subscription exchange with duplicate and terminal refusals.",
+      "frames": [
+        {
+          "method": "subscribe",
+          "params": {
+            "topic": "t1",
+            "subscriber": "sub.a"
+          },
+          "expect": {
+            "result": {
+              "status": "SUBSCRIBED"
+            }
+          }
+        },
+        {
+          "method": "subscribe",
+          "params": {
+            "topic": "t1",
+            "subscriber": "sub.a"
+          },
+          "expect": {
+            "error": "DUPLICATE_SUBSCRIPTION"
+          }
+        },
+        {
+          "method": "publish",
+          "params": {
+            "topic": "t1",
+            "sequence": 0,
+            "value": 7
+          },
+          "expect": {
+            "result": {
+              "status": "PUBLISHED"
+            }
+          }
+        },
+        {
+          "method": "poll",
+          "params": {
+            "subscriber": "sub.a"
+          },
+          "expect": {
+            "result": {
+              "status": "OK",
+              "messages": [
+                {
+                  "topic": "t1",
+                  "sequence": 0,
+                  "value": 7
+                }
+              ]
+            }
+          }
+        },
+        {
+          "method": "publish",
+          "params": {
+            "topic": "t1",
+            "sequence": 0,
+            "value": 8
+          },
+          "expect": {
+            "error": "DUPLICATE_PUBLICATION"
+          }
+        },
+        {
+          "method": "publish",
+          "params": {
+            "topic": "t1",
+            "sequence": 1,
+            "value": 8
+          },
+          "expect": {
+            "result": {
+              "status": "PUBLISHED"
+            }
+          }
+        },
+        {
+          "method": "poll",
+          "params": {
+            "subscriber": "sub.a"
+          },
+          "expect": {
+            "result": {
+              "status": "OK",
+              "messages": [
+                {
+                  "topic": "t1",
+                  "sequence": 1,
+                  "value": 8
+                }
+              ]
+            }
+          }
+        },
+        {
+          "method": "poll",
+          "params": {
+            "subscriber": "sub.z"
+          },
+          "expect": {
+            "error": "UNKNOWN_SUBSCRIBER"
+          }
+        },
+        {
+          "method": "close",
+          "params": {
+            "subscriber": "sub.a"
+          },
+          "expect": {
+            "result": {
+              "status": "CLOSED",
+              "discarded": 0
+            }
+          }
+        },
+        {
+          "method": "poll",
+          "params": {
+            "subscriber": "sub.a"
+          },
+          "expect": {
+            "error": "SUBSCRIBER_CLOSED"
+          }
+        },
+        {
+          "method": "subscribe",
+          "params": {
+            "topic": "t1",
+            "subscriber": "sub.a"
+          },
+          "expect": {
+            "error": "LIFECYCLE_VIOLATION"
+          }
+        }
+      ]
+    }
+  ]
+}

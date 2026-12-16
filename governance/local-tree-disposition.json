@@ -3012,6 +3012,326 @@
       "consumers": "OAIF maintainers and interface inventory reviewers",
       "relevance": "Non-normative scoped review increment only; not caller-complete or admission evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/service_discovery_model.mjs",
+      "disposition": "RETAIN",
+      "purpose": "D05 service discovery review pair: registration, exact-identity discovery refusals and dependency-composed availability",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/service_discovery_model.py",
+      "disposition": "RETAIN",
+      "purpose": "D05 service discovery review pair: registration, exact-identity discovery refusals and dependency-composed availability",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_service_discovery_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "D05 service discovery review pair: registration, exact-identity discovery refusals and dependency-composed availability",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/service-discovery-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "D05 service discovery review pair: registration, exact-identity discovery refusals and dependency-composed availability",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/service-discovery-review-01/model.json",
+      "disposition": "RETAIN",
+      "purpose": "D05 service discovery review pair: registration, exact-identity discovery refusals and dependency-composed availability",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/service-discovery-review-01/vectors.json",
+      "disposition": "RETAIN",
+      "purpose": "D05 service discovery review pair: registration, exact-identity discovery refusals and dependency-composed availability",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/publication_subscription_model.mjs",
+      "disposition": "RETAIN",
+      "purpose": "D05 publication/subscription review pair: bounded broker, FIFO delivery, duplicate-publication and terminal-close refusals",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/publication_subscription_model.py",
+      "disposition": "RETAIN",
+      "purpose": "D05 publication/subscription review pair: bounded broker, FIFO delivery, duplicate-publication and terminal-close refusals",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_publication_subscription_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "D05 publication/subscription review pair: bounded broker, FIFO delivery, duplicate-publication and terminal-close refusals",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/publication-subscription-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "D05 publication/subscription review pair: bounded broker, FIFO delivery, duplicate-publication and terminal-close refusals",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/publication-subscription-review-01/model.json",
+      "disposition": "RETAIN",
+      "purpose": "D05 publication/subscription review pair: bounded broker, FIFO delivery, duplicate-publication and terminal-close refusals",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/publication-subscription-review-01/vectors.json",
+      "disposition": "RETAIN",
+      "purpose": "D05 publication/subscription review pair: bounded broker, FIFO delivery, duplicate-publication and terminal-close refusals",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/availability_dependency_model.mjs",
+      "disposition": "RETAIN",
+      "purpose": "D05 availability/dependency composition review pair: effective availability, cycle detection and governed invoke outcomes",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/availability_dependency_model.py",
+      "disposition": "RETAIN",
+      "purpose": "D05 availability/dependency composition review pair: effective availability, cycle detection and governed invoke outcomes",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_availability_dependency_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "D05 availability/dependency composition review pair: effective availability, cycle detection and governed invoke outcomes",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/availability-dependency-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "D05 availability/dependency composition review pair: effective availability, cycle detection and governed invoke outcomes",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/availability-dependency-review-01/model.json",
+      "disposition": "RETAIN",
+      "purpose": "D05 availability/dependency composition review pair: effective availability, cycle detection and governed invoke outcomes",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/availability-dependency-review-01/vectors.json",
+      "disposition": "RETAIN",
+      "purpose": "D05 availability/dependency composition review pair: effective availability, cycle detection and governed invoke outcomes",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/governed_communication_model.mjs",
+      "disposition": "RETAIN",
+      "purpose": "D05 governed communication review pair: contract compatibility, channel lifecycle, sessions and mode governance",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/governed_communication_model.py",
+      "disposition": "RETAIN",
+      "purpose": "D05 governed communication review pair: contract compatibility, channel lifecycle, sessions and mode governance",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_governed_communication_review.mjs",
+      "disposition": "RETAIN",
+      "purpose": "D05 governed communication review pair: contract compatibility, channel lifecycle, sessions and mode governance",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/governed-communication-review-01/README.md",
+      "disposition": "RETAIN",
+      "purpose": "D05 governed communication review pair: contract compatibility, channel lifecycle, sessions and mode governance",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/governed-communication-review-01/model.json",
+      "disposition": "RETAIN",
+      "purpose": "D05 governed communication review pair: contract compatibility, channel lifecycle, sessions and mode governance",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/governed-communication-review-01/vectors.json",
+      "disposition": "RETAIN",
+      "purpose": "D05 governed communication review pair: contract compatibility, channel lifecycle, sessions and mode governance",
+      "consumers": "OAIF reviewers and D05 conformance checks",
+      "relevance": "Non-normative draft service and communication semantics; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check_service_d05.mjs",
+      "disposition": "RETAIN",
+      "purpose": "D05 service conformance gate and separately implemented local interop participants (Python and Node ESM)",
+      "consumers": "OAIF maintainers, CI and D05 tests",
+      "relevance": "Review-only interoperability evidence over local stdio fixtures; no network services or external infrastructure",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check_service_d05.py",
+      "disposition": "RETAIN",
+      "purpose": "D05 service conformance gate and separately implemented local interop participants (Python and Node ESM)",
+      "consumers": "OAIF maintainers, CI and D05 tests",
+      "relevance": "Review-only interoperability evidence over local stdio fixtures; no network services or external infrastructure",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/d05-interop/participant_python.py",
+      "disposition": "RETAIN",
+      "purpose": "D05 service conformance gate and separately implemented local interop participants (Python and Node ESM)",
+      "consumers": "OAIF maintainers, CI and D05 tests",
+      "relevance": "Review-only interoperability evidence over local stdio fixtures; no network services or external infrastructure",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/d05-interop/participant_node.mjs",
+      "disposition": "RETAIN",
+      "purpose": "D05 service conformance gate and separately implemented local interop participants (Python and Node ESM)",
+      "consumers": "OAIF maintainers, CI and D05 tests",
+      "relevance": "Review-only interoperability evidence over local stdio fixtures; no network services or external infrastructure",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/d05-discovery-refusals-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "D05 discovery refusal vectors: unknown service id, unsupported revision, unavailable availability and dependency-composition refusals",
+      "consumers": "D05 conformance checks and tests",
+      "relevance": "Non-normative review vectors",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/d05-dependency-unavailability-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "D05 dependency-unavailability outcome vectors: missing, unavailable, transitively unavailable and cyclic dependency outcomes",
+      "consumers": "D05 conformance checks and tests",
+      "relevance": "Non-normative review vectors",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/d05-service-lifecycle-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "D05 service lifecycle vectors: contract compatibility, terminal channel close, session identity, deadline and mode-governance refusals",
+      "consumers": "D05 conformance checks and tests",
+      "relevance": "Non-normative review vectors",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/d05-interop-scenario-v1.json",
+      "disposition": "RETAIN",
+      "purpose": "Shared D05 interop scenario exchanged by the two separately implemented local participants over stdio fixtures",
+      "consumers": "D05 conformance checks and tests",
+      "relevance": "Non-normative review scenario; no network services",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d05_service_discovery.py",
+      "disposition": "RETAIN",
+      "purpose": "D05 service discovery review tests driving both language implementations",
+      "consumers": "OAIF CI and reviewers",
+      "relevance": "Non-normative review tests",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d05_publication_subscription.py",
+      "disposition": "RETAIN",
+      "purpose": "D05 publication/subscription review tests driving both language implementations",
+      "consumers": "OAIF CI and reviewers",
+      "relevance": "Non-normative review tests",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d05_availability_dependency.py",
+      "disposition": "RETAIN",
+      "purpose": "D05 availability/dependency review tests driving both language implementations",
+      "consumers": "OAIF CI and reviewers",
+      "relevance": "Non-normative review tests",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d05_governed_communication.py",
+      "disposition": "RETAIN",
+      "purpose": "D05 governed communication review tests driving both language implementations",
+      "consumers": "OAIF CI and reviewers",
+      "relevance": "Non-normative review tests",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d05_test_vectors.py",
+      "disposition": "RETAIN",
+      "purpose": "D05 track test vector replay comparing both language implementations",
+      "consumers": "OAIF CI and reviewers",
+      "relevance": "Non-normative review tests",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d05_interop.py",
+      "disposition": "RETAIN",
+      "purpose": "D05 interop tests driving both local participants, both conformance gates and the unchanged demo_interop campaign",
+      "consumers": "OAIF CI and reviewers",
+      "relevance": "Non-normative review tests",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D05-ownership.json",
+      "disposition": "RETAIN",
+      "purpose": "Programme D track D05 ownership declaration",
+      "consumers": "OAIF maintainers and track integrators",
+      "relevance": "Track scoping declaration; review only",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D05-track-report.md",
+      "disposition": "RETAIN",
+      "purpose": "Programme D track D05 audit report with verbatim gate totals and honest gaps",
+      "consumers": "OAIF maintainers and track integrators",
+      "relevance": "Track execution report; review only",
+      "steward": "OAIF maintainers"
     }
   ]
 }
