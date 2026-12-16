@@ -127,6 +127,23 @@ The digests differ from those recorded at `7653e6c` (§2.6) because the observed
 commit identity is part of each record; build→build byte-identity is the
 determinism claim.
 
+Required gates re-run at the final HEAD `2116949d5d2f21acc9080459fc9c1df966cb98ef`
+(clean work tree):
+
+```
+node conformance/check-observations.mjs        → JavaScript review vectors passed: 38   (exit 0)
+node conformance/check-binary32.mjs            → Binary32 JavaScript vectors passed: 17 (exit 0)
+node conformance/check-semantic-index.mjs      → status PASS                             (exit 0)
+node conformance/check-semantic-integration.mjs → status PASS                            (exit 0)
+python -m governance.release_readiness --require-production   → exit 2
+python -m governance.draft_admission --require-production     → exit 2 (tracked 383)
+python -m unittest tests.test_local_tree_disposition → Ran 3 tests in 0.096s / OK
+```
+
+The node conformance scripts are unchanged by this track; the semantic-index and
+semantic-integration scripts pass with a clean work tree, confirming the §2.2
+dirty-tree attribution.
+
 ### 2.3 New E08 tests (standalone)
 
 ```
