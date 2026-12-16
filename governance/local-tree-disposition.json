@@ -3084,6 +3084,14 @@
       "consumers": "OAIF CI and maintainers running the unittest suite",
       "relevance": "Draft non-normative review layer only; no candidate status, approval, or admission change",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D01-track-report.md",
+      "disposition": "COMPLETE",
+      "purpose": "Programme D track D01 report: plan audit table, verbatim gate totals, honest NOT RUN gaps, integration items",
+      "consumers": "OAIF maintainers and Programme D integration review",
+      "relevance": "Draft track report only; no normative admission, approval, or release authorization",
+      "steward": "OAIF maintainers"
     }
   ]
 }
