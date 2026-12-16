@@ -1,0 +1,629 @@
+{
+  "contract": "draft.oaif.d03-numeric-semantics/1",
+  "revision": "1.0.0",
+  "status": "REVIEW_ONLY",
+  "family": "integer-edge",
+  "description": "Signed 32-bit boundary behaviour of fixed-point scaling and saturating addition/multiplication: identity, overflow, invalid operands and exact-preservation cases.",
+  "protocol": {
+    "result_line": "<id> <STATUS> <value>",
+    "integer_value": "decimal integer, or null when the outcome carries no value",
+    "binary64_value": "16 lowercase hex digits of the big-endian IEEE 754 binary64 bits, or null",
+    "float_argument": "hexadecimal float string (IEEE 754-2008 5.12.13), e.g. 0x1.8p+30",
+    "integer_argument": "decimal integer string, exact beyond the 2^53 binary64 hinge (f64_exact)",
+    "statuses": [
+      "OK",
+      "OVERFLOW",
+      "INVALID",
+      "SATURATED",
+      "NOT_EXACT"
+    ],
+    "evaluators": {
+      "python": "python -m conformance.numeric_vectors_d03",
+      "node": "node conformance/check-numeric-vectors-d03.mjs",
+      "c": "tests/native/d03_numeric_vectors.c (gcc -std=c11)",
+      "cpp": "tests/native/d03_numeric_vectors.cpp (g++ -std=c++11)"
+    }
+  },
+  "vectors": [
+    {
+      "id": "d03-integer-edge-min-identity",
+      "op": "fixed_scale",
+      "args": [
+        -2147483648,
+        1,
+        1,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "node": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "c": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "cpp": {
+          "status": "OK",
+          "value": -2147483648
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-max-identity",
+      "op": "fixed_scale",
+      "args": [
+        2147483647,
+        1,
+        1,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 2147483647
+        },
+        "node": {
+          "status": "OK",
+          "value": 2147483647
+        },
+        "c": {
+          "status": "OK",
+          "value": 2147483647
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 2147483647
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-max-times-two",
+      "op": "fixed_scale",
+      "args": [
+        2147483647,
+        2,
+        1,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "node": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "c": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "cpp": {
+          "status": "OVERFLOW",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-min-times-two",
+      "op": "fixed_scale",
+      "args": [
+        -2147483648,
+        2,
+        1,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "node": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "c": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "cpp": {
+          "status": "OVERFLOW",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-negate-min",
+      "op": "fixed_scale",
+      "args": [
+        -2147483648,
+        -1,
+        1,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "node": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "c": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "cpp": {
+          "status": "OVERFLOW",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-arg-above-max",
+      "op": "fixed_scale",
+      "args": [
+        2147483648,
+        1,
+        1,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "INVALID",
+          "value": null
+        },
+        "node": {
+          "status": "INVALID",
+          "value": null
+        },
+        "c": {
+          "status": "INVALID",
+          "value": null
+        },
+        "cpp": {
+          "status": "INVALID",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-arg-below-min",
+      "op": "fixed_scale",
+      "args": [
+        -2147483649,
+        1,
+        1,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "INVALID",
+          "value": null
+        },
+        "node": {
+          "status": "INVALID",
+          "value": null
+        },
+        "c": {
+          "status": "INVALID",
+          "value": null
+        },
+        "cpp": {
+          "status": "INVALID",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-zero-denominator",
+      "op": "fixed_scale",
+      "args": [
+        1,
+        1,
+        0,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "INVALID",
+          "value": null
+        },
+        "node": {
+          "status": "INVALID",
+          "value": null
+        },
+        "c": {
+          "status": "INVALID",
+          "value": null
+        },
+        "cpp": {
+          "status": "INVALID",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-negative-denominator",
+      "op": "fixed_scale",
+      "args": [
+        1,
+        1,
+        -1,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "INVALID",
+          "value": null
+        },
+        "node": {
+          "status": "INVALID",
+          "value": null
+        },
+        "c": {
+          "status": "INVALID",
+          "value": null
+        },
+        "cpp": {
+          "status": "INVALID",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-unknown-mode",
+      "op": "fixed_scale",
+      "args": [
+        1,
+        1,
+        2,
+        "truncate"
+      ],
+      "expected": {
+        "python": {
+          "status": "INVALID",
+          "value": null
+        },
+        "node": {
+          "status": "INVALID",
+          "value": null
+        },
+        "c": {
+          "status": "INVALID",
+          "value": null
+        },
+        "cpp": {
+          "status": "INVALID",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-zero-numerator",
+      "op": "fixed_scale",
+      "args": [
+        -2147483648,
+        0,
+        1,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 0
+        },
+        "node": {
+          "status": "OK",
+          "value": 0
+        },
+        "c": {
+          "status": "OK",
+          "value": 0
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-max-product-preserving",
+      "op": "fixed_scale",
+      "args": [
+        2147483647,
+        2147483647,
+        2147483647,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 2147483647
+        },
+        "node": {
+          "status": "OK",
+          "value": 2147483647
+        },
+        "c": {
+          "status": "OK",
+          "value": 2147483647
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 2147483647
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-min-product-preserving",
+      "op": "fixed_scale",
+      "args": [
+        -2147483648,
+        2147483647,
+        2147483647,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "node": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "c": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "cpp": {
+          "status": "OK",
+          "value": -2147483648
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-round-to-overflow",
+      "op": "fixed_scale",
+      "args": [
+        2147483647,
+        2147483647,
+        2147483646,
+        "half_away"
+      ],
+      "expected": {
+        "python": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "node": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "c": {
+          "status": "OVERFLOW",
+          "value": null
+        },
+        "cpp": {
+          "status": "OVERFLOW",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-sat-add-max-plus-one",
+      "op": "sat_add",
+      "args": [
+        2147483647,
+        1
+      ],
+      "expected": {
+        "python": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "node": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "c": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "cpp": {
+          "status": "SATURATED",
+          "value": 2147483647
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-sat-add-min-minus-one",
+      "op": "sat_add",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "expected": {
+        "python": {
+          "status": "SATURATED",
+          "value": -2147483648
+        },
+        "node": {
+          "status": "SATURATED",
+          "value": -2147483648
+        },
+        "c": {
+          "status": "SATURATED",
+          "value": -2147483648
+        },
+        "cpp": {
+          "status": "SATURATED",
+          "value": -2147483648
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-sat-add-exact-max",
+      "op": "sat_add",
+      "args": [
+        2147483646,
+        1
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 2147483647
+        },
+        "node": {
+          "status": "OK",
+          "value": 2147483647
+        },
+        "c": {
+          "status": "OK",
+          "value": 2147483647
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 2147483647
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-sat-mul-max-square",
+      "op": "sat_mul",
+      "args": [
+        2147483647,
+        2147483647
+      ],
+      "expected": {
+        "python": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "node": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "c": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "cpp": {
+          "status": "SATURATED",
+          "value": 2147483647
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-sat-mul-min-square",
+      "op": "sat_mul",
+      "args": [
+        -2147483648,
+        -2147483648
+      ],
+      "expected": {
+        "python": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "node": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "c": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "cpp": {
+          "status": "SATURATED",
+          "value": 2147483647
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-sat-mul-min-times-max",
+      "op": "sat_mul",
+      "args": [
+        -2147483648,
+        2147483647
+      ],
+      "expected": {
+        "python": {
+          "status": "SATURATED",
+          "value": -2147483648
+        },
+        "node": {
+          "status": "SATURATED",
+          "value": -2147483648
+        },
+        "c": {
+          "status": "SATURATED",
+          "value": -2147483648
+        },
+        "cpp": {
+          "status": "SATURATED",
+          "value": -2147483648
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-sat-mul-zero",
+      "op": "sat_mul",
+      "args": [
+        -2147483648,
+        0
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 0
+        },
+        "node": {
+          "status": "OK",
+          "value": 0
+        },
+        "c": {
+          "status": "OK",
+          "value": 0
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "d03-integer-edge-sat-add-arg-out-of-range",
+      "op": "sat_add",
+      "args": [
+        2147483648,
+        0
+      ],
+      "expected": {
+        "python": {
+          "status": "INVALID",
+          "value": null
+        },
+        "node": {
+          "status": "INVALID",
+          "value": null
+        },
+        "c": {
+          "status": "INVALID",
+          "value": null
+        },
+        "cpp": {
+          "status": "INVALID",
+          "value": null
+        }
+      }
+    }
+  ]
+}

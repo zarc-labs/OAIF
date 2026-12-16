@@ -3012,6 +3012,110 @@
       "consumers": "OAIF maintainers and interface inventory reviewers",
       "relevance": "Non-normative scoped review increment only; not caller-complete or admission evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+        "path": "docs/prog-d/D03-ownership.json",
+        "disposition": "COMPLETE",
+        "purpose": "Programme D track D03 ownership declaration: new-file scope, read-only inputs and disposition append range",
+        "consumers": "OAIF maintainers and Programme D integrator",
+        "relevance": "Review-only draft increment executed by the D03 evaluators; no normative admission, approval or release authorization",
+        "steward": "OAIF maintainers"
+    },
+    {
+        "path": "docs/prog-d/D03-track-report.md",
+        "disposition": "COMPLETE",
+        "purpose": "Programme D track D03 completion report with verbatim gate totals, toolchain versions and honest gaps",
+        "consumers": "OAIF maintainers and Programme D integrator",
+        "relevance": "Review-only draft increment executed by the D03 evaluators; no normative admission, approval or release authorization",
+        "steward": "OAIF maintainers"
+    },
+    {
+        "path": "test-vectors/d03-integer-edge-v1.json",
+        "disposition": "COMPLETE",
+        "purpose": "D03 draft numeric vector family: signed 32-bit integer edge-case vectors",
+        "consumers": "OAIF maintainers and interoperability reviewers",
+        "relevance": "Review-only draft increment executed by the D03 evaluators; no normative admission, approval or release authorization",
+        "steward": "OAIF maintainers"
+    },
+    {
+        "path": "test-vectors/d03-fixed-point-v1.json",
+        "disposition": "COMPLETE",
+        "purpose": "D03 draft numeric vector family: fixed-point scaling vectors",
+        "consumers": "OAIF maintainers and interoperability reviewers",
+        "relevance": "Review-only draft increment executed by the D03 evaluators; no normative admission, approval or release authorization",
+        "steward": "OAIF maintainers"
+    },
+    {
+        "path": "test-vectors/d03-rounding-modes-v1.json",
+        "disposition": "COMPLETE",
+        "purpose": "D03 draft numeric vector family: rounding-mode vector grid",
+        "consumers": "OAIF maintainers and interoperability reviewers",
+        "relevance": "Review-only draft increment executed by the D03 evaluators; no normative admission, approval or release authorization",
+        "steward": "OAIF maintainers"
+    },
+    {
+        "path": "test-vectors/d03-saturation-v1.json",
+        "disposition": "COMPLETE",
+        "purpose": "D03 draft numeric vector family: saturating arithmetic vectors",
+        "consumers": "OAIF maintainers and interoperability reviewers",
+        "relevance": "Review-only draft increment executed by the D03 evaluators; no normative admission, approval or release authorization",
+        "steward": "OAIF maintainers"
+    },
+    {
+        "path": "test-vectors/d03-unit-conversion-v1.json",
+        "disposition": "COMPLETE",
+        "purpose": "D03 draft numeric vector family: unit conversion vectors",
+        "consumers": "OAIF maintainers and interoperability reviewers",
+        "relevance": "Review-only draft increment executed by the D03 evaluators; no normative admission, approval or release authorization",
+        "steward": "OAIF maintainers"
+    },
+    {
+        "path": "test-vectors/d03-precision-boundary-v1.json",
+        "disposition": "COMPLETE",
+        "purpose": "D03 draft numeric vector family: precision boundary vectors",
+        "consumers": "OAIF maintainers and interoperability reviewers",
+        "relevance": "Review-only draft increment executed by the D03 evaluators; no normative admission, approval or release authorization",
+        "steward": "OAIF maintainers"
+    },
+    {
+        "path": "conformance/numeric_vectors_d03.py",
+        "disposition": "COMPLETE",
+        "purpose": "D03 Python reference evaluator for the draft.oaif.d03-numeric-semantics/1 vector protocol",
+        "consumers": "OAIF maintainers and interoperability reviewers",
+        "relevance": "Review-only draft increment executed by the D03 evaluators; no normative admission, approval or release authorization",
+        "steward": "OAIF maintainers"
+    },
+    {
+        "path": "conformance/check-numeric-vectors-d03.mjs",
+        "disposition": "COMPLETE",
+        "purpose": "D03 Node ESM evaluator for the draft.oaif.d03-numeric-semantics/1 vector protocol",
+        "consumers": "OAIF maintainers and interoperability reviewers",
+        "relevance": "Review-only draft increment executed by the D03 evaluators; no normative admission, approval or release authorization",
+        "steward": "OAIF maintainers"
+    },
+    {
+        "path": "tests/native/d03_numeric_vectors.c",
+        "disposition": "COMPLETE",
+        "purpose": "D03 C11 evaluator for the draft.oaif.d03-numeric-semantics/1 vector protocol",
+        "consumers": "OAIF maintainers and interoperability reviewers",
+        "relevance": "Review-only draft increment executed by the D03 evaluators; no normative admission, approval or release authorization",
+        "steward": "OAIF maintainers"
+    },
+    {
+        "path": "tests/native/d03_numeric_vectors.cpp",
+        "disposition": "COMPLETE",
+        "purpose": "D03 C++11 evaluator for the draft.oaif.d03-numeric-semantics/1 vector protocol",
+        "consumers": "OAIF maintainers and interoperability reviewers",
+        "relevance": "Review-only draft increment executed by the D03 evaluators; no normative admission, approval or release authorization",
+        "steward": "OAIF maintainers"
+    },
+    {
+        "path": "tests/test_d03_numeric_vectors.py",
+        "disposition": "COMPLETE",
+        "purpose": "D03 cross-language agreement test: Python, Node, C and C++ evaluators over the same vectors",
+        "consumers": "OAIF maintainers and interoperability reviewers",
+        "relevance": "Review-only draft increment executed by the D03 evaluators; no normative admission, approval or release authorization",
+        "steward": "OAIF maintainers"
     }
   ]
 }
