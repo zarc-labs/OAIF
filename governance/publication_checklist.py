@@ -47,6 +47,7 @@ def validate_checklist(repo, revision, directory):
     checklist_path = directory / "publication-checklist.json"
     require(checklist_path.is_file(), "publication-checklist.json missing")
     checklist = json.loads(checklist_path.read_text(encoding="utf-8"))
+    require(isinstance(checklist, dict), "publication checklist must be an object")
     require(checklist.get("schema") == SCHEMA, "unknown publication checklist schema")
     require(checklist.get("source_commit") == revision,
             "checklist source commit does not match the requested revision")
@@ -89,6 +90,7 @@ def validate_checklist(repo, revision, directory):
     subject_name = checklist.get("subject_file")
     if (isinstance(provenance_name, str) and (directory / provenance_name).is_file()
             and isinstance(subject_name, str)
+            and subject_name == manifest_name
             and (directory / subject_name).is_file()):
         try:
             report = verify_provenance(
@@ -104,7 +106,7 @@ def validate_checklist(repo, revision, directory):
     else:
         items["provenance_verified"] = {"status": "FAIL",
                                         "file": provenance_name,
-                                        "error": "provenance or subject missing"}
+                                        "error": "provenance or release-manifest subject missing or mismatched"}
 
     policy_pins = {}
     policy_ok = True
@@ -160,7 +162,9 @@ def main():
     except (OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Publication checklist refused: {error}\n")
     print(json.dumps(report, indent=2, sort_keys=True))
-    return 2 if args.require_publication else 0
+    if args.require_publication:
+        return 2
+    return 0 if report["status"] == "DRAFT_CHECKLIST_COMPLETE" else 1
 
 
 if __name__ == "__main__":
