@@ -85,7 +85,11 @@ exit 0 — `node conformance/check-binary32.mjs`
   because the ledger already classifies `docs/prog-d/D09-track-report.md`
   before that file is committed (stale disposition). This is an intermediate
   branch state, not a weakened gate; resolved by committing the report.
-  FINAL-STATE RESULT: PENDING — see §2.6.
+- FINAL STATE at `a54823c07c9dc070a6387493d1c5eb6b0de6fccb`:
+  - `python -m governance.draft_admission --require-production --commit a54823c…`
+    → exit 2 (status BLOCKED, tracked_paths 387). VERIFIED.
+  - `python -m governance.release_readiness --require-production --commit a54823c…`
+    → exit 2 (status BLOCKED). VERIFIED.
 
 ### 2.5 Area gate: manifest build → verify round-trip deterministic
 
@@ -93,18 +97,43 @@ At `9b2d4be`: two independent `governance.release_manifest build` runs
 produced byte-identical 89,521-byte manifests (`cmp` clean);
 `verify` passed (377 files, digest
 `c3e1444e877c77121e072cacae5f1e340957fc9462109a10384cf13a0a837ad2`).
-SBOM build→verify deterministic (two byte-identical 279,272-byte SPDX
-documents). Provenance record deterministic and verify round-trip passed.
-Tampered manifest, tampered SBOM, wrong subject, and wrong revision are all
-rejected (unit-tested). FINAL-STATE ROUND-TRIP: PENDING — see §2.6.
 
-### 2.6 Post-change full suite and final-state gate reruns
+FINAL STATE at `a54823c…` (all round-trips deterministic, `cmp` clean):
+- Release manifest: two builds byte-identical (91,835 bytes); verify passed —
+  387 files, digest
+  `7de5c4870ad7b6b48b12cae66f05b89b27ff78ffa662c300979ca0db88e101b2`.
+- Review SBOM: two builds byte-identical (286,606 bytes); verify passed —
+  387 files at `a54823c…`.
+- Provenance: two records byte-identical (1,376 bytes); verify passed —
+  subject sha256
+  `3d392395137c9f9b9b501f0eb99f84a74f21e3f2869017f38fe258669c24fcb9`.
+- Rejections (unit-tested): tampered manifest, tampered SBOM, wrong subject,
+  wrong revision, and invalid commit are all refused.
 
-PENDING: the definitive post-change full-suite run and the final-state
-rejection-gate/round-trip reruns are recorded in the PR body and appended to
-this report in a follow-up documentation-only commit (this report commit adds
-the file the ledger already classifies, so gate runs before it see a stale
-disposition by design of the append-only rule).
+### 2.6 Post-change full unittest suite (definitive run at `a54823c`)
+
+```
+Ran 277 tests in 349.570s
+FAILED (errors=1)
+```
+
+The single error is the same pre-existing host-environment failure present in
+the pristine baseline (§2.1):
+`test_counter_sdk_review.CounterSDKReviewTests.test_installed_native_consumers`
+(`cc`/`c++` not on PATH). 277 = 252 baseline tests + 25 new D09 tests; all 25
+D09 tests pass. No D09 regression.
+
+An earlier intermediate-state run at `002e34a` (before the report commit)
+recorded verbatim:
+
+```
+Ran 277 tests in 413.691s
+FAILED (errors=1)
+```
+
+with the same single pre-existing error. The documentation-only commit that
+appends these totals to this report changes no code, test, or ledger content,
+so the gate results above apply to the final tree.
 
 ## 3. Honest NOT RUN gaps
 
