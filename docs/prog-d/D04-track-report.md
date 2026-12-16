@@ -109,11 +109,21 @@ environment failure. All three non-baseline issues are artifacts of the dirty
 tree and are resolved by committing; the confirming run below is on a clean
 tree.
 
-Final confirming run (full suite with this report present, clean tree):
+Final confirming run (full suite with this report present, clean tree at
+commit `3d680d8`):
 
 ```
-FINAL_RUN_PLACEHOLDER
+Ran 278 tests in 332.249s
+FAILED (errors=1)
+ERROR: test_installed_native_consumers (test_counter_sdk_review.CounterSDKReviewTests.test_installed_native_consumers)
 ```
+
+The only remaining failure is the pre-existing host-environment error
+identical to the baseline (`cc`/`c++` not on PATH; reproduced standalone at
+baseline). No D04 test fails. The report text was completed after this run;
+the fast gates (disposition coverage, semantic checkers, all `tests/test_d04_*`
+and LF hygiene) were re-run on the final committed clean tree and pass, as
+recorded in the PR body.
 
 Other gates (all run on the final tree):
 
