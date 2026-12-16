@@ -2988,6 +2988,14 @@
       "consumers": "OAIF maintainers and engineering reviewers",
       "relevance": "Non-normative source inventory and review preparation; no exhaustive semantic review, verification execution or admission",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/2026-12-16-runner-trace-anchor-review.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Dated exact-source runner and trace anchor delta review",
+      "consumers": "OAIF maintainers and interoperability reviewers",
+      "relevance": "Non-normative source review only; no new execution or independent acceptance",
+      "steward": "OAIF maintainers"
     }
   ]
 }
