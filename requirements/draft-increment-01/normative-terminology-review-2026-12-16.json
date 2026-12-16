@@ -1,0 +1,487 @@
+{
+  "schema": "oaif.d01.normative-terminology-review/1",
+  "status": "DRAFT_NON_NORMATIVE_REVIEW",
+  "normative_admission": false,
+  "review_date": "2026-12-16",
+  "track": "prog-d/d01",
+  "base_commit": "8b700b63491f097409cd7e05661aab4b0918aabe",
+  "note": "Draft terminology layer for a future versioned specification. Definitions are review proposals only; no term is normatively admitted. Occurrence sets are recomputed case-insensitively over title+statement+acceptance of every candidate record.",
+  "source_readonly": {
+    "path": "requirements/draft-increment-01/candidates.json",
+    "status": "DRAFT_NOT_APPROVED"
+  },
+  "modals": {
+    "shall": {
+      "occurrence_count": 91,
+      "record_count": 90,
+      "record_ids": [
+        "OAIF-REQ-C001",
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C006",
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C009",
+        "OAIF-REQ-C010",
+        "OAIF-REQ-C011",
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C013",
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C016",
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C019",
+        "OAIF-REQ-C020",
+        "OAIF-REQ-C021",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C027",
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C030",
+        "OAIF-REQ-C031",
+        "OAIF-REQ-C032",
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C034",
+        "OAIF-REQ-C035",
+        "OAIF-REQ-C036",
+        "OAIF-REQ-C037",
+        "OAIF-REQ-C038",
+        "OAIF-REQ-C039",
+        "OAIF-REQ-C040",
+        "OAIF-REQ-C041",
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C043",
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C045",
+        "OAIF-REQ-C046",
+        "OAIF-REQ-C047",
+        "OAIF-REQ-C048",
+        "OAIF-REQ-C049",
+        "OAIF-REQ-C050",
+        "OAIF-REQ-C051",
+        "OAIF-REQ-C052",
+        "OAIF-REQ-C053",
+        "OAIF-REQ-C054",
+        "OAIF-REQ-C055",
+        "OAIF-REQ-C056",
+        "OAIF-REQ-C057",
+        "OAIF-REQ-C058",
+        "OAIF-REQ-C059",
+        "OAIF-REQ-C060",
+        "OAIF-REQ-C061",
+        "OAIF-REQ-C062",
+        "OAIF-REQ-C063",
+        "OAIF-REQ-C064",
+        "OAIF-REQ-C065",
+        "OAIF-REQ-C066",
+        "OAIF-REQ-C067",
+        "OAIF-REQ-C068",
+        "OAIF-REQ-C069",
+        "OAIF-REQ-C070",
+        "OAIF-REQ-C071",
+        "OAIF-REQ-C072",
+        "OAIF-REQ-C073",
+        "OAIF-REQ-C074",
+        "OAIF-REQ-C075",
+        "OAIF-REQ-C076",
+        "OAIF-REQ-C077",
+        "OAIF-REQ-C078",
+        "OAIF-REQ-C079",
+        "OAIF-REQ-C080",
+        "OAIF-REQ-C081",
+        "OAIF-REQ-C082",
+        "OAIF-REQ-C083",
+        "OAIF-REQ-C084",
+        "OAIF-REQ-C085",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087",
+        "OAIF-REQ-C088",
+        "OAIF-REQ-C089",
+        "OAIF-REQ-C090"
+      ]
+    },
+    "should": {
+      "occurrence_count": 0,
+      "record_count": 0,
+      "record_ids": []
+    },
+    "must": {
+      "occurrence_count": 0,
+      "record_count": 0,
+      "record_ids": []
+    },
+    "may": {
+      "occurrence_count": 0,
+      "record_count": 0,
+      "record_ids": []
+    },
+    "will": {
+      "occurrence_count": 0,
+      "record_count": 0,
+      "record_ids": []
+    }
+  },
+  "terms": [
+    {
+      "term": "shall",
+      "definition": "The only normative modal verb used in candidate statements and acceptance text. Marks a draft-level obligation; no normative admission exists.",
+      "occurrence_count": 91,
+      "record_ids": [
+        "OAIF-REQ-C001",
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C006",
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C009",
+        "OAIF-REQ-C010",
+        "OAIF-REQ-C011",
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C013",
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C016",
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C019",
+        "OAIF-REQ-C020",
+        "OAIF-REQ-C021",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C023",
+        "OAIF-REQ-C024",
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C027",
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C030",
+        "OAIF-REQ-C031",
+        "OAIF-REQ-C032",
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C034",
+        "OAIF-REQ-C035",
+        "OAIF-REQ-C036",
+        "OAIF-REQ-C037",
+        "OAIF-REQ-C038",
+        "OAIF-REQ-C039",
+        "OAIF-REQ-C040",
+        "OAIF-REQ-C041",
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C043",
+        "OAIF-REQ-C044",
+        "OAIF-REQ-C045",
+        "OAIF-REQ-C046",
+        "OAIF-REQ-C047",
+        "OAIF-REQ-C048",
+        "OAIF-REQ-C049",
+        "OAIF-REQ-C050",
+        "OAIF-REQ-C051",
+        "OAIF-REQ-C052",
+        "OAIF-REQ-C053",
+        "OAIF-REQ-C054",
+        "OAIF-REQ-C055",
+        "OAIF-REQ-C056",
+        "OAIF-REQ-C057",
+        "OAIF-REQ-C058",
+        "OAIF-REQ-C059",
+        "OAIF-REQ-C060",
+        "OAIF-REQ-C061",
+        "OAIF-REQ-C062",
+        "OAIF-REQ-C063",
+        "OAIF-REQ-C064",
+        "OAIF-REQ-C065",
+        "OAIF-REQ-C066",
+        "OAIF-REQ-C067",
+        "OAIF-REQ-C068",
+        "OAIF-REQ-C069",
+        "OAIF-REQ-C070",
+        "OAIF-REQ-C071",
+        "OAIF-REQ-C072",
+        "OAIF-REQ-C073",
+        "OAIF-REQ-C074",
+        "OAIF-REQ-C075",
+        "OAIF-REQ-C076",
+        "OAIF-REQ-C077",
+        "OAIF-REQ-C078",
+        "OAIF-REQ-C079",
+        "OAIF-REQ-C080",
+        "OAIF-REQ-C081",
+        "OAIF-REQ-C082",
+        "OAIF-REQ-C083",
+        "OAIF-REQ-C084",
+        "OAIF-REQ-C085",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087",
+        "OAIF-REQ-C088",
+        "OAIF-REQ-C089",
+        "OAIF-REQ-C090"
+      ]
+    },
+    {
+      "term": "profile",
+      "definition": "A named family of semantic rules and capabilities (candidate profile family). A planning construct, not a registered contract ID or normative conformance profile.",
+      "occurrence_count": 34,
+      "record_ids": [
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C009",
+        "OAIF-REQ-C010",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C019",
+        "OAIF-REQ-C020",
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C039",
+        "OAIF-REQ-C040",
+        "OAIF-REQ-C041",
+        "OAIF-REQ-C042",
+        "OAIF-REQ-C043",
+        "OAIF-REQ-C045",
+        "OAIF-REQ-C046",
+        "OAIF-REQ-C066",
+        "OAIF-REQ-C080",
+        "OAIF-REQ-C081",
+        "OAIF-REQ-C082",
+        "OAIF-REQ-C083",
+        "OAIF-REQ-C084",
+        "OAIF-REQ-C085",
+        "OAIF-REQ-C086",
+        "OAIF-REQ-C087",
+        "OAIF-REQ-C088"
+      ]
+    },
+    {
+      "term": "semantic",
+      "definition": "Relating to the common semantic foundation layer, which is technology-independent and not executable by itself.",
+      "occurrence_count": 24,
+      "record_ids": [
+        "OAIF-REQ-C001",
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C004",
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C006",
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C021",
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C027",
+        "OAIF-REQ-C051",
+        "OAIF-REQ-C053",
+        "OAIF-REQ-C054",
+        "OAIF-REQ-C059",
+        "OAIF-REQ-C063",
+        "OAIF-REQ-C066",
+        "OAIF-REQ-C076",
+        "OAIF-REQ-C077",
+        "OAIF-REQ-C079",
+        "OAIF-REQ-C088"
+      ]
+    },
+    {
+      "term": "version",
+      "definition": "Version identity of records, decisions, and specification artifacts; versioning does not imply approval.",
+      "occurrence_count": 6,
+      "record_ids": [
+        "OAIF-REQ-C009",
+        "OAIF-REQ-C053",
+        "OAIF-REQ-C057",
+        "OAIF-REQ-C065",
+        "OAIF-REQ-C080",
+        "OAIF-REQ-C090"
+      ]
+    },
+    {
+      "term": "conformance",
+      "definition": "Verification that an implementation satisfies profile rules; treated as a release-process obligation in the 1.0.0 target set.",
+      "occurrence_count": 6,
+      "record_ids": [
+        "OAIF-REQ-C030",
+        "OAIF-REQ-C031",
+        "OAIF-REQ-C036",
+        "OAIF-REQ-C081"
+      ]
+    },
+    {
+      "term": "binding",
+      "definition": "A concrete language or tooling binding to a profile; scope is fixed by selected bindings and remains draft.",
+      "occurrence_count": 5,
+      "record_ids": [
+        "OAIF-REQ-C011",
+        "OAIF-REQ-C027",
+        "OAIF-REQ-C079"
+      ]
+    },
+    {
+      "term": "candidate",
+      "definition": "A requirement or decision artifact in CANDIDATE status; candidate status is never approval.",
+      "occurrence_count": 4,
+      "record_ids": [
+        "OAIF-REQ-C048",
+        "OAIF-REQ-C065",
+        "OAIF-REQ-C067"
+      ]
+    },
+    {
+      "term": "registry",
+      "definition": "The draft interface registration surface; registry artifacts remain draft and unregistered.",
+      "occurrence_count": 2,
+      "record_ids": [
+        "OAIF-REQ-C008",
+        "OAIF-REQ-C009"
+      ]
+    },
+    {
+      "term": "model",
+      "definition": "A formal or semi-formal description of quantities, types, or behaviour used as review evidence.",
+      "occurrence_count": 2,
+      "record_ids": [
+        "OAIF-REQ-C006",
+        "OAIF-REQ-C071"
+      ]
+    },
+    {
+      "term": "requirement",
+      "definition": "A single obligation record (OAIF-REQ-Cxxx) with statement, acceptance text, and verification method.",
+      "occurrence_count": 9,
+      "record_ids": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C048",
+        "OAIF-REQ-C054",
+        "OAIF-REQ-C067",
+        "OAIF-REQ-C070",
+        "OAIF-REQ-C075"
+      ]
+    },
+    {
+      "term": "decision",
+      "definition": "A governance decision record (OAIF-xxx) from which candidate requirements derive via decision links.",
+      "occurrence_count": 8,
+      "record_ids": [
+        "OAIF-REQ-C035",
+        "OAIF-REQ-C048",
+        "OAIF-REQ-C055",
+        "OAIF-REQ-C058",
+        "OAIF-REQ-C060",
+        "OAIF-REQ-C062"
+      ]
+    },
+    {
+      "term": "evidence",
+      "definition": "Verification material linked to a requirement; every candidate remains NOT_VERIFIED at base.",
+      "occurrence_count": 20,
+      "record_ids": [
+        "OAIF-REQ-C022",
+        "OAIF-REQ-C026",
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C031",
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C035",
+        "OAIF-REQ-C049",
+        "OAIF-REQ-C053",
+        "OAIF-REQ-C058",
+        "OAIF-REQ-C063",
+        "OAIF-REQ-C064",
+        "OAIF-REQ-C068",
+        "OAIF-REQ-C074"
+      ]
+    },
+    {
+      "term": "verification",
+      "definition": "Confirmation of a requirement through its stated method; not yet performed for any candidate.",
+      "occurrence_count": 9,
+      "record_ids": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C041",
+        "OAIF-REQ-C063",
+        "OAIF-REQ-C073",
+        "OAIF-REQ-C088"
+      ]
+    },
+    {
+      "term": "acceptance",
+      "definition": "The acceptance criterion text attached to each candidate requirement; review text, not executed acceptance.",
+      "occurrence_count": 4,
+      "record_ids": [
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C040",
+        "OAIF-REQ-C048",
+        "OAIF-REQ-C067"
+      ]
+    },
+    {
+      "term": "normative",
+      "definition": "Reserved for owner-admitted content; the register is DRAFT_NOT_APPROVED, so no normative claim is made anywhere in this track.",
+      "occurrence_count": 7,
+      "record_ids": [
+        "OAIF-REQ-C001",
+        "OAIF-REQ-C028",
+        "OAIF-REQ-C029",
+        "OAIF-REQ-C033",
+        "OAIF-REQ-C034",
+        "OAIF-REQ-C057",
+        "OAIF-REQ-C073"
+      ]
+    },
+    {
+      "term": "specification",
+      "definition": "The versioned SRS artifact; OAIF-SRS-draft.md is GENERATED by render_candidate_srs.py and remains a draft.",
+      "occurrence_count": 2,
+      "record_ids": [
+        "OAIF-REQ-C065"
+      ]
+    },
+    {
+      "term": "oaif",
+      "definition": "The vendor-neutral interface framework name itself; usage does not imply product endorsement.",
+      "occurrence_count": 3,
+      "record_ids": [
+        "OAIF-REQ-C035",
+        "OAIF-REQ-C053",
+        "OAIF-REQ-C061"
+      ]
+    }
+  ],
+  "status_vocabulary": {
+    "register_status": "DRAFT_NOT_APPROVED",
+    "candidate_status_counts": {
+      "CANDIDATE": 90
+    },
+    "evidence_counts": {
+      "NOT_VERIFIED": 90
+    },
+    "priority_counts": {
+      "PROVISIONAL": 90
+    },
+    "dependency_counts": {
+      "NOT_YET_ANALYZED": 65,
+      "PROVISIONAL_PARTIAL": 25
+    },
+    "target_counts": {
+      "1.0.0": 55,
+      "after admission": 1,
+      "future": 21,
+      "pre-freeze": 13
+    },
+    "index_evidence_state_counts": {
+      "NOT_VERIFIED": 90
+    }
+  },
+  "consistency_findings": [
+    "'shall' is the only normative modal in use: 91 occurrences across all 90 records (one record carries two 'shall' clauses: OAIF-REQ-C013). 'should', 'must', 'may', and 'will' have zero occurrences, so the modal vocabulary is consistent.",
+    "Status vocabulary is uniform: 90/90 CANDIDATE, 90/90 NOT_VERIFIED evidence, 90/90 PROVISIONAL priority.",
+    "All 90 index rows are NOT_VERIFIED with disposition PARTIAL_REVIEW_ARTIFACT (76), EXTERNAL_OR_APPROVAL_GATE (7), or RESEARCH_LEAD_ONLY (7).",
+    "The plan's 64 explicit-case-link gap is confirmed by review-trace-reconciliation-029.json; the separate count of 7 rows without related_tests in the evidence index measures file-level association, not explicit case linkage.",
+    "No terminology in this review creates normative force; admission of any term or requirement remains owner-gated."
+  ]
+}
