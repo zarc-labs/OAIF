@@ -102,6 +102,31 @@ class PublicationChecklistTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_checklist(ROOT, other, directory)
 
+    def test_incomplete_checklist_cli_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            directory = write_checklist(d, self.revision, sbom=False)
+            proc = subprocess.run(
+                ["python", "-m", "governance.publication_checklist",
+                 "--commit", self.revision, "--directory", str(directory)],
+                cwd=ROOT, capture_output=True, text=True, timeout=300)
+        self.assertEqual(proc.returncode, 1)
+        self.assertEqual(json.loads(proc.stdout)["status"], "INCOMPLETE")
+
+    def test_provenance_must_identify_the_verified_manifest(self):
+        with tempfile.TemporaryDirectory() as d:
+            directory = write_checklist(d, self.revision)
+            subject = directory / "other.json"
+            subject.write_text("{}", encoding="utf-8")
+            (directory / "provenance.json").write_bytes(record_provenance(
+                ROOT, self.revision, subject))
+            path = directory / "publication-checklist.json"
+            record = json.loads(path.read_text(encoding="utf-8"))
+            record["subject_file"] = subject.name
+            path.write_text(json.dumps(record), encoding="utf-8")
+            report = validate_checklist(ROOT, self.revision, directory)
+        self.assertEqual(report["status"], "INCOMPLETE")
+        self.assertEqual(report["items"]["provenance_verified"]["status"], "FAIL")
+
     def test_main_require_publication_exits_two(self):
         with tempfile.TemporaryDirectory() as d:
             directory = write_checklist(d, self.revision)
