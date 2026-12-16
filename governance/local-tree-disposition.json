@@ -3020,6 +3020,70 @@
       "consumers": "OAIF maintainers and Programme D integration review",
       "relevance": "Draft track governance artifact only; no normative admission or approval",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/candidate-reconciliation-2026-12-16.json",
+      "disposition": "COMPLETE",
+      "purpose": "D01 per-candidate reconciliation of the 90 controlled candidates: boundary classes, target separation, evidence-index cross-reference",
+      "consumers": "OAIF maintainers, Programme D integration review, and requirements reviewers",
+      "relevance": "Draft non-normative review layer only; no candidate status, approval, or admission change",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/candidate-reconciliation-2026-12-16.md",
+      "disposition": "COMPLETE",
+      "purpose": "Narrative companion to the D01 candidate reconciliation review",
+      "consumers": "OAIF maintainers and requirements reviewers",
+      "relevance": "Draft non-normative review layer only; no candidate status, approval, or admission change",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/normative-terminology-review-2026-12-16.json",
+      "disposition": "COMPLETE",
+      "purpose": "D01 draft terminology and modal-vocabulary review over the 90 candidates with recomputed occurrence sets",
+      "consumers": "OAIF maintainers and specification terminology reviewers",
+      "relevance": "Draft non-normative review layer only; no candidate status, approval, or admission change",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/normative-terminology-review-2026-12-16.md",
+      "disposition": "COMPLETE",
+      "purpose": "Narrative companion to the D01 normative terminology review",
+      "consumers": "OAIF maintainers and specification terminology reviewers",
+      "relevance": "Draft non-normative review layer only; no candidate status, approval, or admission change",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/profile-boundary-map-2026-12-16.json",
+      "disposition": "COMPLETE",
+      "purpose": "D01 boundary map aligning the 90 candidates with the draft candidate profile families, coverage gaps, and target tensions",
+      "consumers": "OAIF maintainers and profile-design reviewers",
+      "relevance": "Draft non-normative review layer only; no candidate status, approval, or admission change",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "requirements/draft-increment-01/profile-boundary-map-2026-12-16.md",
+      "disposition": "COMPLETE",
+      "purpose": "Narrative companion to the D01 profile boundary map",
+      "consumers": "OAIF maintainers and profile-design reviewers",
+      "relevance": "Draft non-normative review layer only; no candidate status, approval, or admission change",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/d01-requirements-specification-review-2026-12-16.md",
+      "disposition": "COMPLETE",
+      "purpose": "Dated D01 review record for the requirements and specification review layer",
+      "consumers": "OAIF maintainers and Programme D integration review",
+      "relevance": "Draft non-normative review layer only; no candidate status, approval, or admission change",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d01_candidate_reconciliation.py",
+      "disposition": "RETAIN",
+      "purpose": "D01 consistency validator cross-referencing every candidate id exactly once against the new review files (read-only vs controlled sources)",
+      "consumers": "OAIF CI and maintainers running the unittest suite",
+      "relevance": "Draft non-normative review layer only; no candidate status, approval, or admission change",
+      "steward": "OAIF maintainers"
     }
   ]
 }
