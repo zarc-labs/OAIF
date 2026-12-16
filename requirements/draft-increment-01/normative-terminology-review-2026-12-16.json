@@ -481,7 +481,7 @@
     "'shall' is the only normative modal in use: 91 occurrences across all 90 records (one record carries two 'shall' clauses: OAIF-REQ-C013). 'should', 'must', 'may', and 'will' have zero occurrences, so the modal vocabulary is consistent.",
     "Status vocabulary is uniform: 90/90 CANDIDATE, 90/90 NOT_VERIFIED evidence, 90/90 PROVISIONAL priority.",
     "All 90 index rows are NOT_VERIFIED with disposition PARTIAL_REVIEW_ARTIFACT (76), EXTERNAL_OR_APPROVAL_GATE (7), or RESEARCH_LEAD_ONLY (7).",
-    "The plan-level '64 without explicit case links' figure does not match the literal index count of 7 rows without related_tests; recorded as a discrepancy, not adopted.",
+    "The plan's 64 explicit-case-link gap is confirmed by review-trace-reconciliation-029.json; the separate count of 7 rows without related_tests in the evidence index measures file-level association, not explicit case linkage.",
     "No terminology in this review creates normative force; admission of any term or requirement remains owner-gated."
   ]
 }
