@@ -3236,6 +3236,14 @@
       "consumers": "OAIF maintainers and Programme D reviewers",
       "relevance": "Track scoping record only; non-normative, no admission or approval claimed",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D02-track-report.md",
+      "disposition": "RETAIN",
+      "purpose": "Programme D track D02 completion report with audit table, verbatim gate totals, honest gaps and integration items",
+      "consumers": "OAIF maintainers, Programme D reviewers and the PR integrator",
+      "relevance": "Track completion record only; non-normative, no admission, approval or release claimed",
+      "steward": "OAIF maintainers"
     }
   ]
 }
