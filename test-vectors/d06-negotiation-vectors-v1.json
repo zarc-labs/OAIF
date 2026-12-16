@@ -1,0 +1,343 @@
+{
+  "format": "oaif.d06-negotiation-vectors/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "negotiation_vectors": [
+    {
+      "id": "compatible-cross-profile",
+      "provider": {
+        "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+        "offers": ["sampling"]
+      },
+      "consumer": {
+        "profile": {"id": "beta.controller", "revision": "2.1.0"},
+        "needs": [{"id": "sampling"}],
+        "representations": ["parsed-json"],
+        "budget": {"memory_bytes": 8192}
+      },
+      "expected": {
+        "status": "OK",
+        "selected": [
+          {"id": "sampling", "version": "1.0.0", "representations": ["parsed-json"]}
+        ],
+        "closure": ["alpha.telemetry@1.0.0", "beta.controller@2.1.0"]
+      }
+    },
+    {
+      "id": "compatible-expanded-offers",
+      "provider": {
+        "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+        "offers": ["filtering", "sampling"]
+      },
+      "consumer": {
+        "profile": {"id": "delta.minimal", "revision": "1.0.0"},
+        "needs": [{"id": "filtering"}],
+        "representations": ["parsed-json", "cbor"],
+        "budget": {"memory_bytes": 4096}
+      },
+      "expected": {
+        "status": "OK",
+        "selected": [
+          {"id": "filtering", "version": "1.0.0", "representations": ["parsed-json"]}
+        ],
+        "closure": ["alpha.telemetry@1.0.0", "delta.minimal@1.0.0"]
+      }
+    },
+    {
+      "id": "compatible-dual-representation",
+      "provider": {
+        "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+        "offers": ["sampling"]
+      },
+      "consumer": {
+        "profile": {"id": "beta.controller", "revision": "2.1.0"},
+        "needs": [{"id": "sampling"}],
+        "representations": ["parsed-json", "cbor"],
+        "budget": {"memory_bytes": 4096}
+      },
+      "expected": {
+        "status": "OK",
+        "selected": [
+          {"id": "sampling", "version": "1.0.0", "representations": ["cbor", "parsed-json"]}
+        ],
+        "closure": ["alpha.telemetry@1.0.0", "beta.controller@2.1.0"]
+      }
+    },
+    {
+      "id": "unsupported-feature-refusal",
+      "provider": {
+        "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+        "offers": ["sampling"]
+      },
+      "consumer": {
+        "profile": {"id": "delta.minimal", "revision": "1.0.0"},
+        "needs": [{"id": "aggregation"}],
+        "representations": ["parsed-json"],
+        "budget": {}
+      },
+      "expected": {
+        "status": "UNSUPPORTED_FEATURE",
+        "details": {"capability": "aggregation"}
+      }
+    },
+    {
+      "id": "capability-not-offered",
+      "provider": {
+        "profile": {"id": "delta.minimal", "revision": "1.0.0"},
+        "offers": ["core"]
+      },
+      "consumer": {
+        "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+        "needs": [{"id": "sampling"}],
+        "representations": ["parsed-json"],
+        "budget": {"memory_bytes": 4096}
+      },
+      "expected": {
+        "status": "UNSUPPORTED_FEATURE",
+        "details": {"capability": "sampling"}
+      }
+    },
+    {
+      "id": "capability-version-mismatch",
+      "provider": {
+        "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+        "offers": ["sampling"]
+      },
+      "consumer": {
+        "profile": {"id": "beta.controller", "revision": "2.1.0"},
+        "needs": [{"id": "sampling", "version": "2.0.0"}],
+        "representations": ["parsed-json"],
+        "budget": {"memory_bytes": 4096}
+      },
+      "expected": {
+        "status": "INCOMPATIBLE_CAPABILITY_VERSION",
+        "details": {"capability": "sampling", "required": "2.0.0", "offered": "1.0.0"}
+      }
+    },
+    {
+      "id": "representation-incompatible",
+      "provider": {
+        "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+        "offers": ["sampling"]
+      },
+      "consumer": {
+        "profile": {"id": "beta.controller", "revision": "2.1.0"},
+        "needs": [{"id": "sampling"}],
+        "representations": ["binary-frame"],
+        "budget": {"memory_bytes": 4096}
+      },
+      "expected": {
+        "status": "NO_SHARED_REPRESENTATION",
+        "details": {"capability": "sampling"}
+      }
+    },
+    {
+      "id": "resource-unsatisfied",
+      "provider": {
+        "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+        "offers": ["sampling"]
+      },
+      "consumer": {
+        "profile": {"id": "beta.controller", "revision": "2.1.0"},
+        "needs": [{"id": "sampling"}],
+        "representations": ["parsed-json"],
+        "budget": {"memory_bytes": 1024}
+      },
+      "expected": {
+        "status": "RESOURCE_UNSATISFIED",
+        "details": {"kind": "memory_bytes", "required": 4096, "available": 1024}
+      }
+    },
+    {
+      "id": "resource-budget-missing",
+      "provider": {
+        "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+        "offers": ["sampling"]
+      },
+      "consumer": {
+        "profile": {"id": "beta.controller", "revision": "2.1.0"},
+        "needs": [{"id": "sampling"}],
+        "representations": ["parsed-json"],
+        "budget": {"cpu_units": 4}
+      },
+      "expected": {
+        "status": "RESOURCE_BUDGET_MISSING",
+        "details": {"kind": "memory_bytes"}
+      }
+    },
+    {
+      "id": "combination-conflict",
+      "provider": {
+        "profile": {"id": "beta.controller", "revision": "2.1.0"},
+        "offers": ["regulation"]
+      },
+      "consumer": {
+        "profile": {"id": "gamma.sandbox", "revision": "0.5.0"},
+        "needs": [{"id": "regulation"}],
+        "representations": ["parsed-json"],
+        "budget": {"cpu_units": 2}
+      },
+      "expected": {
+        "status": "INCOMPATIBLE_COMBINATION",
+        "details": {"excluded_by": "gamma.sandbox@0.5.0", "excluded": "beta.controller@2.1.0"}
+      }
+    },
+    {
+      "id": "unknown-provider-revision",
+      "provider": {
+        "profile": {"id": "alpha.telemetry", "revision": "9.9.9"},
+        "offers": ["sampling"]
+      },
+      "consumer": {
+        "profile": {"id": "delta.minimal", "revision": "1.0.0"},
+        "needs": [{"id": "core"}],
+        "representations": ["parsed-json"],
+        "budget": {}
+      },
+      "expected": {
+        "status": "UNKNOWN_PROFILE_REVISION",
+        "details": {"side": "provider", "profile": "alpha.telemetry@9.9.9"}
+      }
+    },
+    {
+      "id": "invalid-endpoint-shape",
+      "provider": {
+        "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+        "offers": ["sampling"]
+      },
+      "consumer": {
+        "profile": {"id": "delta.minimal", "revision": "1.0.0"},
+        "needs": "sampling",
+        "representations": ["parsed-json"],
+        "budget": {}
+      },
+      "expected": {
+        "status": "INVALID_ENDPOINT",
+        "details": {"side": "consumer", "reason": "shape"}
+      }
+    },
+    {
+      "id": "unknown-offered-capability",
+      "provider": {
+        "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+        "offers": ["core"]
+      },
+      "consumer": {
+        "profile": {"id": "delta.minimal", "revision": "1.0.0"},
+        "needs": [{"id": "core"}],
+        "representations": ["parsed-json"],
+        "budget": {}
+      },
+      "expected": {
+        "status": "UNKNOWN_CAPABILITY",
+        "details": {"side": "provider", "profile": "alpha.telemetry@1.0.0", "capability": "core"}
+      }
+    },
+    {
+      "id": "missing-feature-dependency",
+      "provider": {
+        "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+        "offers": ["filtering"]
+      },
+      "consumer": {
+        "profile": {"id": "delta.minimal", "revision": "1.0.0"},
+        "needs": [{"id": "filtering"}],
+        "representations": ["parsed-json"],
+        "budget": {"memory_bytes": 4096}
+      },
+      "expected": {
+        "status": "MISSING_FEATURE_DEPENDENCY",
+        "details": {"capability": "filtering", "dependency": "sampling"}
+      }
+    }
+  ],
+  "selection_vectors": [
+    {
+      "id": "selection-expands-requirements",
+      "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+      "requested": ["filtering"],
+      "expected": {
+        "status": "OK",
+        "selected": [
+          {"id": "filtering", "version": "1.0.0", "representations": ["parsed-json"]},
+          {"id": "sampling", "version": "1.0.0", "representations": ["cbor", "parsed-json"]}
+        ]
+      }
+    },
+    {
+      "id": "selection-single",
+      "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+      "requested": ["sampling"],
+      "expected": {
+        "status": "OK",
+        "selected": [
+          {"id": "sampling", "version": "1.0.0", "representations": ["cbor", "parsed-json"]}
+        ]
+      }
+    },
+    {
+      "id": "selection-empty",
+      "profile": {"id": "delta.minimal", "revision": "1.0.0"},
+      "requested": [],
+      "expected": {"status": "OK", "selected": []}
+    },
+    {
+      "id": "selection-unknown-capability",
+      "profile": {"id": "alpha.telemetry", "revision": "1.0.0"},
+      "requested": ["nonexistent"],
+      "expected": {
+        "status": "UNKNOWN_CAPABILITY",
+        "details": {"profile": "alpha.telemetry@1.0.0", "capability": "nonexistent"}
+      }
+    },
+    {
+      "id": "selection-unknown-revision",
+      "profile": {"id": "alpha.telemetry", "revision": "2.0.0"},
+      "requested": ["sampling"],
+      "expected": {
+        "status": "UNKNOWN_PROFILE_REVISION",
+        "details": {"profile": "alpha.telemetry@2.0.0"}
+      }
+    }
+  ],
+  "composition_vectors": [
+    {
+      "id": "composition-transitive-depends",
+      "refs": [{"id": "beta.controller", "revision": "2.1.0"}],
+      "expected": {
+        "status": "OK",
+        "closure": ["alpha.telemetry@1.0.0", "beta.controller@2.1.0"]
+      }
+    },
+    {
+      "id": "composition-multiple-roots",
+      "refs": [
+        {"id": "alpha.telemetry", "revision": "1.0.0"},
+        {"id": "delta.minimal", "revision": "1.0.0"}
+      ],
+      "expected": {
+        "status": "OK",
+        "closure": ["alpha.telemetry@1.0.0", "delta.minimal@1.0.0"]
+      }
+    },
+    {
+      "id": "composition-exclusion-conflict",
+      "refs": [
+        {"id": "gamma.sandbox", "revision": "0.5.0"},
+        {"id": "beta.controller", "revision": "2.1.0"}
+      ],
+      "expected": {
+        "status": "INCOMPATIBLE_COMBINATION",
+        "details": {"excluded_by": "gamma.sandbox@0.5.0", "excluded": "beta.controller@2.1.0"}
+      }
+    },
+    {
+      "id": "composition-unknown-profile",
+      "refs": [{"id": "nope", "revision": "1.0.0"}],
+      "expected": {
+        "status": "UNKNOWN_PROFILE_REVISION",
+        "details": {"profile": "nope@1.0.0"}
+      }
+    }
+  ]
+}

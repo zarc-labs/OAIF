@@ -3012,6 +3012,78 @@
       "consumers": "OAIF maintainers and interface inventory reviewers",
       "relevance": "Non-normative scoped review increment only; not caller-complete or admission evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D06-ownership.json",
+      "disposition": "RETAIN",
+      "purpose": "Programme D track D06 ownership manifest for profile and capability negotiation",
+      "consumers": "OAIF maintainers, Programme D integrator and track reviewers",
+      "relevance": "Draft ownership declaration only; no normative admission or release authorization",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/profile_declaration_model.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "Review-only D06 profile declaration, capability selection and negotiation model (JavaScript)",
+      "consumers": "D06 conformance checks, D06 tests and interoperability reviewers",
+      "relevance": "Non-normative vendor-neutral review proposal only; no admission or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/profile_declaration_model.py",
+      "disposition": "COMPLETE",
+      "purpose": "Review-only D06 profile declaration, capability selection and negotiation model (Python)",
+      "consumers": "D06 conformance checks, D06 tests and interoperability reviewers",
+      "relevance": "Non-normative vendor-neutral review proposal only; no admission or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check_negotiation_d06.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "Review-only D06 negotiation conformance check (JavaScript) over D06 vectors",
+      "consumers": "D06 gate runs, D06 tests and interoperability reviewers",
+      "relevance": "Non-normative review check only; no admission or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check_negotiation_d06.py",
+      "disposition": "COMPLETE",
+      "purpose": "Review-only D06 negotiation conformance check (Python) over D06 vectors",
+      "consumers": "D06 gate runs, D06 tests and interoperability reviewers",
+      "relevance": "Non-normative review check only; no admission or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/d06-abstract-catalog-v1.json",
+      "disposition": "COMPLETE",
+      "purpose": "Abstract vendor-neutral profile declaration catalog fixture for D06 vectors",
+      "consumers": "D06 conformance checks and D06 tests",
+      "relevance": "Review-only draft fixture; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/d06-negotiation-vectors-v1.json",
+      "disposition": "COMPLETE",
+      "purpose": "D06 negotiation, capability selection and dependency composition vectors",
+      "consumers": "D06 conformance checks and D06 tests",
+      "relevance": "Review-only draft vectors; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/d06-resource-requirement-vectors-v1.json",
+      "disposition": "COMPLETE",
+      "purpose": "D06 resource requirement negotiation vectors including explicit refusals",
+      "consumers": "D06 conformance checks and D06 tests",
+      "relevance": "Review-only draft vectors; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d06_profile_negotiation.py",
+      "disposition": "COMPLETE",
+      "purpose": "D06 unittest coverage for structured refusals, immutability, vendor neutrality and cross-language agreement",
+      "consumers": "Full unittest suite and Programme D gate runs",
+      "relevance": "Review-only test draft; no admission or release",
+      "steward": "OAIF maintainers"
     }
   ]
 }
