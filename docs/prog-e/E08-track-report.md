@@ -92,8 +92,40 @@ OK
 ```
 
 Both edits were committed with the report commit, so the final HEAD work tree is
-clean and the clean-tree full-suite re-run at the final HEAD is recorded verbatim
-in the pull-request body.
+clean. The clean-tree full-suite re-run at the final HEAD is:
+
+```
+67bf0ff8b0af90ca6a58a6c78e44666ea5cf3352
+python -m unittest discover -s tests -p "test_*.py"
+Ran 277 tests in 145.418s
+FAILED (errors=1)
+```
+
+The single error is `test_counter_sdk_review.CounterSDKReviewTests.test_installed_native_consumers`
+— the same pre-existing `cc`/`c++` host-environment failure as the baseline (§2.1).
+Errors 2 and 3 from §2.2 disappeared once the work tree was clean, confirming the
+dirty-tree attribution. No E08-attributable test failure remains.
+
+Round-trip determinism and verification at the final HEAD (clean work tree):
+
+```
+python -m governance.release_sync_manifest build --commit 67bf0ff8... --output final-m1.json
+python -m governance.release_sync_manifest build --commit 67bf0ff8... --output final-m2.json
+(cmp: byte-identical) MANIFEST_DETERMINISTIC
+python -m governance.release_sync_manifest verify --commit 67bf0ff8... --manifest final-m1.json
+manifest verify PASS 335f7d67b3ac1b4efe21681b6e20180f59ea1d865028a7ea96c208c5764d31d4
+python -m governance.compatibility_matrix build --commit 67bf0ff8... --output final-c1.json
+python -m governance.compatibility_matrix build --commit 67bf0ff8... --output final-c2.json
+(cmp: byte-identical) MATRIX_DETERMINISTIC
+python -m governance.compatibility_matrix verify --commit 67bf0ff8... --manifest final-c1.json
+matrix verify PASS 683cd20ccb604d67c215f77af3e008f9d77e3795abd6b1252dbe3c9c6b6f73ec
+python -m governance.compatibility_matrix check --commit 67bf0ff8... --consumer zarc-studio \
+    --contract draft.oaif.observation/1   -> exit 3 (never 0)
+```
+
+The digests differ from those recorded at `7653e6c` (§2.6) because the observed
+commit identity is part of each record; build→build byte-identity is the
+determinism claim.
 
 ### 2.3 New E08 tests (standalone)
 
