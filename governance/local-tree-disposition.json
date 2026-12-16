@@ -3012,6 +3012,14 @@
       "consumers": "OAIF maintainers and interface inventory reviewers",
       "relevance": "Non-normative scoped review increment only; not caller-complete or admission evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D04-ownership.json",
+      "disposition": "COMPLETE",
+      "purpose": "Programme D track D04 ownership declaration for new time, sequence and observation artifacts",
+      "consumers": "OAIF maintainers, Programme D integrator and track reviewers",
+      "relevance": "Draft track scoping record only; no normative admission, approval or release claim",
+      "steward": "OAIF maintainers"
     }
   ]
 }
