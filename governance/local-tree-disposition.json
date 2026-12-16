@@ -3012,6 +3012,166 @@
       "consumers": "OAIF maintainers and interface inventory reviewers",
       "relevance": "Non-normative scoped review increment only; not caller-complete or admission evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D07-ownership.json",
+      "disposition": "COMPLETE",
+      "purpose": "D07 track ownership declaration for IDL, SDK and language bindings",
+      "consumers": "OAIF maintainers and Programme D integrators",
+      "relevance": "Non-normative track scoping only; no admission or release authorization",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D07-track-report.md",
+      "disposition": "RETAIN",
+      "purpose": "D07 track report with audit table, verbatim gate totals and honest gaps",
+      "consumers": "OAIF maintainers and Programme D integrators",
+      "relevance": "Non-normative review evidence; not caller-complete or admission evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "generators/model_metadata.py",
+      "disposition": "COMPLETE",
+      "purpose": "Deterministic review metadata generator for the six non-envelope IDL models",
+      "consumers": "D07 tests, SDK consumer examples and the CMake review build",
+      "relevance": "Review-only generation; rejects non-REVIEW_ONLY or changed-shape IDLs",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "bindings/d07/generated/model_metadata.json",
+      "disposition": "GENERATED",
+      "purpose": "Generated review model metadata JSON for the non-envelope IDL models",
+      "consumers": "D07 semantic-consistency tests and downstream tooling",
+      "relevance": "Review-only generated metadata; regenerate via generators.model_metadata; not an ABI",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "bindings/d07/generated/model_metadata.py",
+      "disposition": "GENERATED",
+      "purpose": "Generated review model metadata Python literal for the non-envelope IDL models",
+      "consumers": "bindings/python/oaif_d07.py and D07 semantic-consistency tests",
+      "relevance": "Review-only generated metadata; regenerate via generators.model_metadata; not an ABI",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "bindings/d07/generated/model_metadata.mjs",
+      "disposition": "GENERATED",
+      "purpose": "Generated review model metadata JavaScript module for the non-envelope IDL models",
+      "consumers": "bindings/js/d07_model_metadata.mjs and D07 semantic-consistency tests",
+      "relevance": "Review-only generated metadata; regenerate via generators.model_metadata; not an ABI",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "bindings/c/include/oaif/d07/model_metadata.h",
+      "disposition": "GENERATED",
+      "purpose": "Generated C11 review metadata header for the non-envelope IDL models",
+      "consumers": "bindings/c/d07_model_metadata.c, native tests and installed SDK consumers",
+      "relevance": "Review-only generated metadata; source-level API, not an approved ABI",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "bindings/c/d07_model_metadata.c",
+      "disposition": "GENERATED",
+      "purpose": "Generated C11 review metadata library for the non-envelope IDL models",
+      "consumers": "CMake target oaif_d07_model_metadata, native tests and SDK consumer examples",
+      "relevance": "Review-only generated implementation; not an approved ABI",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "bindings/python/oaif_d07.py",
+      "disposition": "COMPLETE",
+      "purpose": "Hand-written stdlib Python runtime view over the generated D07 metadata",
+      "consumers": "SDK Python consumer example and D07 binding tests",
+      "relevance": "Review-only runtime view; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "bindings/js/d07_model_metadata.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "Hand-written ESM JavaScript runtime view over the generated D07 metadata",
+      "consumers": "SDK JavaScript consumer example and D07 binding tests",
+      "relevance": "Review-only runtime view; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/consumer-examples/README.md",
+      "disposition": "RETAIN",
+      "purpose": "D07 consumer example usage and scope notes",
+      "consumers": "SDK consumers and OAIF maintainers",
+      "relevance": "Non-normative draft documentation; no release authorization",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/consumer-examples/consume_model_metadata.py",
+      "disposition": "COMPLETE",
+      "purpose": "Python SDK consumer example asserting generated metadata semantic consistency",
+      "consumers": "D07 tests and independent-consumption verification",
+      "relevance": "Review-only example; exits non-zero on semantic disagreement",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/consumer-examples/consume_model_metadata.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "JavaScript SDK consumer example asserting generated metadata semantic consistency",
+      "consumers": "D07 tests and independent-consumption verification",
+      "relevance": "Review-only example; exits non-zero on semantic disagreement",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/consumer-examples/model_metadata_consumer.c",
+      "disposition": "COMPLETE",
+      "purpose": "C11 SDK consumer example asserting generated metadata semantic consistency",
+      "consumers": "D07 tests and independent-consumption verification",
+      "relevance": "Review-only example; exits non-zero on semantic disagreement; not an ABI claim",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "sdk/packaging-d07.md",
+      "disposition": "RETAIN",
+      "purpose": "D07 packaging notes, verification trace and known gaps",
+      "consumers": "OAIF maintainers and Programme D integrators",
+      "relevance": "Non-normative draft packaging proposal; owner gating stands",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d07_model_metadata_generator.py",
+      "disposition": "COMPLETE",
+      "purpose": "D07 generator tests: exact generation, determinism and IDL semantic consistency",
+      "consumers": "Full unittest suite and Programme D gates",
+      "relevance": "Review-only regression evidence; no admission claim",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d07_bindings_semantics.py",
+      "disposition": "COMPLETE",
+      "purpose": "D07 binding tests: C/Python/JS semantic consistency with source IDL content",
+      "consumers": "Full unittest suite and Programme D gates",
+      "relevance": "Review-only regression evidence; no admission claim",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d07_independent_consumption.py",
+      "disposition": "COMPLETE",
+      "purpose": "D07 independent-consumption tests running examples from an outside-checkout copy",
+      "consumers": "Full unittest suite and Programme D gates",
+      "relevance": "Review-only regression evidence; no admission claim",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d07_cmake_build.py",
+      "disposition": "COMPLETE",
+      "purpose": "D07 CMake gate: configure, build and CTest semantic test with the new target",
+      "consumers": "Full unittest suite and Programme D gates",
+      "relevance": "Review-only regression evidence; no admission claim",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/native/d07_model_metadata.c",
+      "disposition": "COMPLETE",
+      "purpose": "Native C semantic-consistency test for the generated D07 C metadata",
+      "consumers": "CMake CTest, D07 binding tests and installed SDK consumers",
+      "relevance": "Review-only native test evidence; not an ABI qualification",
+      "steward": "OAIF maintainers"
     }
   ]
 }
