@@ -3020,6 +3020,46 @@
       "consumers": "OAIF maintainers, reviewers and the track integrator",
       "relevance": "Scope and boundary evidence only; no normative admission or release authorization",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/release_sync_manifest.py",
+      "disposition": "RETAIN",
+      "purpose": "Cross-repository synchronized-release manifest build and verify tooling",
+      "consumers": "OAIF maintainers, release-engineering reviewers and the Programme E integrator",
+      "relevance": "Review-only manifest preparation and immutable identity references; no release, admission or publication",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/compatibility_matrix.py",
+      "disposition": "RETAIN",
+      "purpose": "Consumer compatibility matrix, migration state and rollback-note tooling",
+      "consumers": "OAIF maintainers, consumer reviewers and the Programme E integrator",
+      "relevance": "Review-only compatibility candidates and rules; no approved compatibility or consumer acceptance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_e08_release_sync_manifest.py",
+      "disposition": "RETAIN",
+      "purpose": "Deterministic round-trip, SKIP, tamper and boundary-refusal checks for the release-sync manifest",
+      "consumers": "unittest; CI; OAIF release reviewers",
+      "relevance": "Verification of review-only manifest boundaries; no qualification claim",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_e08_compatibility_matrix.py",
+      "disposition": "RETAIN",
+      "purpose": "Deterministic round-trip, candidate, migration and non-approval checks for the compatibility matrix",
+      "consumers": "unittest; CI; OAIF consumer reviewers",
+      "relevance": "Verification of review-only compatibility boundaries; no acceptance claim",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/e08-release-engineering.md",
+      "disposition": "RETAIN",
+      "purpose": "Release-engineering design with executable-now versus PENDING state and integration items",
+      "consumers": "OAIF maintainers, reviewers and the owner release-authorization decision",
+      "relevance": "Non-normative design and honest state; names D09, D-contract and B/C prerequisites",
+      "steward": "OAIF maintainers"
     }
   ]
 }
