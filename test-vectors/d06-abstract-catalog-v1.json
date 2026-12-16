@@ -1,0 +1,81 @@
+{
+  "format": "oaif.profile-declaration-catalog/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "profiles": [
+    {
+      "id": "alpha.telemetry",
+      "revision": "1.0.0",
+      "capabilities": [
+        {
+          "id": "sampling",
+          "version": "1.0.0",
+          "requires": [],
+          "representations": ["parsed-json", "cbor"],
+          "resources": [{"kind": "memory_bytes", "amount": 4096}]
+        },
+        {
+          "id": "filtering",
+          "version": "1.0.0",
+          "requires": ["sampling"],
+          "representations": ["parsed-json"],
+          "resources": [{"kind": "memory_bytes", "amount": 2048}]
+        }
+      ],
+      "depends": [],
+      "excludes": []
+    },
+    {
+      "id": "beta.controller",
+      "revision": "2.1.0",
+      "capabilities": [
+        {
+          "id": "regulation",
+          "version": "2.1.0",
+          "requires": [],
+          "representations": ["parsed-json"],
+          "resources": [{"kind": "cpu_units", "amount": 2}]
+        },
+        {
+          "id": "interlock",
+          "version": "2.0.0",
+          "requires": ["regulation"],
+          "representations": ["parsed-json", "binary-frame"],
+          "resources": []
+        }
+      ],
+      "depends": [{"id": "alpha.telemetry", "revision": "1.0.0"}],
+      "excludes": []
+    },
+    {
+      "id": "gamma.sandbox",
+      "revision": "0.5.0",
+      "capabilities": [
+        {
+          "id": "isolation",
+          "version": "0.5.0",
+          "requires": [],
+          "representations": ["parsed-json"],
+          "resources": [{"kind": "memory_bytes", "amount": 1024}]
+        }
+      ],
+      "depends": [],
+      "excludes": [{"id": "beta.controller", "revision": "2.1.0"}]
+    },
+    {
+      "id": "delta.minimal",
+      "revision": "1.0.0",
+      "capabilities": [
+        {
+          "id": "core",
+          "version": "1.0.0",
+          "requires": [],
+          "representations": ["parsed-json"],
+          "resources": []
+        }
+      ],
+      "depends": [],
+      "excludes": []
+    }
+  ]
+}

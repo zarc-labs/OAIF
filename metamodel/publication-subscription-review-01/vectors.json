@@ -1,0 +1,314 @@
+{
+  "schema": "oaif.publication-subscription-vectors-review/1",
+  "status": "REVIEW_ONLY",
+  "brokers": [
+    {
+      "id": "bounded-fifo-and-terminal-close",
+      "capacity": 4,
+      "steps": [
+        {
+          "action": {
+            "kind": "subscribe",
+            "topic": "t1",
+            "subscriber": "sub.a"
+          },
+          "expected": {
+            "status": "SUBSCRIBED"
+          }
+        },
+        {
+          "action": {
+            "kind": "publish",
+            "topic": "t1",
+            "sequence": 0,
+            "value": 10
+          },
+          "expected": {
+            "status": "PUBLISHED"
+          }
+        },
+        {
+          "action": {
+            "kind": "publish",
+            "topic": "t1",
+            "sequence": 0,
+            "value": 11
+          },
+          "expected": {
+            "status": "DUPLICATE_PUBLICATION"
+          }
+        },
+        {
+          "action": {
+            "kind": "publish",
+            "topic": "t1",
+            "sequence": 1,
+            "value": 11
+          },
+          "expected": {
+            "status": "PUBLISHED"
+          }
+        },
+        {
+          "action": {
+            "kind": "poll",
+            "subscriber": "sub.a"
+          },
+          "expected": {
+            "status": "OK",
+            "messages": [
+              {
+                "topic": "t1",
+                "sequence": 0,
+                "value": 10
+              },
+              {
+                "topic": "t1",
+                "sequence": 1,
+                "value": 11
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "kind": "poll",
+            "subscriber": "sub.a"
+          },
+          "expected": {
+            "status": "OK",
+            "messages": []
+          }
+        },
+        {
+          "action": {
+            "kind": "subscribe",
+            "topic": "t1",
+            "subscriber": "sub.a"
+          },
+          "expected": {
+            "status": "DUPLICATE_SUBSCRIPTION"
+          }
+        },
+        {
+          "action": {
+            "kind": "subscribe",
+            "topic": "t2",
+            "subscriber": "sub.b"
+          },
+          "expected": {
+            "status": "SUBSCRIBED"
+          }
+        },
+        {
+          "action": {
+            "kind": "publish",
+            "topic": "t2",
+            "sequence": 5,
+            "value": "x"
+          },
+          "expected": {
+            "status": "PUBLISHED"
+          }
+        },
+        {
+          "action": {
+            "kind": "close",
+            "subscriber": "sub.a"
+          },
+          "expected": {
+            "status": "CLOSED",
+            "discarded": 0
+          }
+        },
+        {
+          "action": {
+            "kind": "poll",
+            "subscriber": "sub.a"
+          },
+          "expected": {
+            "status": "SUBSCRIBER_CLOSED"
+          }
+        },
+        {
+          "action": {
+            "kind": "subscribe",
+            "topic": "t1",
+            "subscriber": "sub.a"
+          },
+          "expected": {
+            "status": "LIFECYCLE_VIOLATION"
+          }
+        },
+        {
+          "action": {
+            "kind": "close",
+            "subscriber": "sub.a"
+          },
+          "expected": {
+            "status": "LIFECYCLE_VIOLATION"
+          }
+        }
+      ]
+    },
+    {
+      "id": "capacity-refusal",
+      "capacity": 4,
+      "steps": [
+        {
+          "action": {
+            "kind": "subscribe",
+            "topic": "t1",
+            "subscriber": "sub.a"
+          },
+          "expected": {
+            "status": "SUBSCRIBED"
+          }
+        },
+        {
+          "action": {
+            "kind": "subscribe",
+            "topic": "t1",
+            "subscriber": "sub.b"
+          },
+          "expected": {
+            "status": "SUBSCRIBED"
+          }
+        },
+        {
+          "action": {
+            "kind": "publish",
+            "topic": "t1",
+            "sequence": 0,
+            "value": 1
+          },
+          "expected": {
+            "status": "PUBLISHED"
+          }
+        },
+        {
+          "action": {
+            "kind": "publish",
+            "topic": "t1",
+            "sequence": 1,
+            "value": 2
+          },
+          "expected": {
+            "status": "PUBLISHED"
+          }
+        },
+        {
+          "action": {
+            "kind": "publish",
+            "topic": "t1",
+            "sequence": 2,
+            "value": 3
+          },
+          "expected": {
+            "status": "FULL"
+          }
+        },
+        {
+          "action": {
+            "kind": "poll",
+            "subscriber": "sub.a"
+          },
+          "expected": {
+            "status": "OK",
+            "messages": [
+              {
+                "topic": "t1",
+                "sequence": 0,
+                "value": 1
+              },
+              {
+                "topic": "t1",
+                "sequence": 1,
+                "value": 2
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "kind": "publish",
+            "topic": "t1",
+            "sequence": 2,
+            "value": 3
+          },
+          "expected": {
+            "status": "PUBLISHED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "late-subscriber-sees-only-future",
+      "capacity": 4,
+      "steps": [
+        {
+          "action": {
+            "kind": "publish",
+            "topic": "t1",
+            "sequence": 0,
+            "value": 7
+          },
+          "expected": {
+            "status": "PUBLISHED"
+          }
+        },
+        {
+          "action": {
+            "kind": "subscribe",
+            "topic": "t1",
+            "subscriber": "sub.a"
+          },
+          "expected": {
+            "status": "SUBSCRIBED"
+          }
+        },
+        {
+          "action": {
+            "kind": "publish",
+            "topic": "t1",
+            "sequence": 1,
+            "value": 8
+          },
+          "expected": {
+            "status": "PUBLISHED"
+          }
+        },
+        {
+          "action": {
+            "kind": "poll",
+            "subscriber": "sub.a"
+          },
+          "expected": {
+            "status": "OK",
+            "messages": [
+              {
+                "topic": "t1",
+                "sequence": 1,
+                "value": 8
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "invalidInitializations": [
+    {
+      "id": "zero-capacity",
+      "capacity": 0
+    },
+    {
+      "id": "negative-capacity",
+      "capacity": -3
+    },
+    {
+      "id": "non-integer-capacity",
+      "capacity": "2"
+    }
+  ]
+}

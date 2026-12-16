@@ -1,0 +1,28 @@
+{
+  "schema": "oaif.governed-communication-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "source_commit": "8b700b63491f097409cd7e05661aab4b0918aabe",
+  "scope": "Synthetic in-memory governed communication contract experiment: exact contract identity compatibility, one-mode channels with a terminal OPEN -> CLOSED lifecycle, request/response sessions with request identity and an inclusive logical deadline, and mode-governed publication. Not a transport, wire protocol, binding, negotiated admission or proof of gap closure. No authentication, authorization, delivery assurance or authority claim.",
+  "requirements": [
+    "OAIF-REQ-C004",
+    "OAIF-REQ-C005",
+    "OAIF-REQ-C019",
+    "OAIF-REQ-C023",
+    "OAIF-REQ-C024"
+  ],
+  "gap": "G11",
+  "experiments": [
+    {
+      "id": "example.local-governed-channel",
+      "scope": "One process, one channel per experiment, integer logical times; no peer process is required for this review pair.",
+      "rules": [
+        "Contract compatibility is exact: a different contract id is UNKNOWN_CONTRACT and a different revision is INCOMPATIBLE_REVISION; only an exact identity match is COMPATIBLE.",
+        "A channel declares exactly one governed mode, request-response or pubsub; publication on a non-pubsub channel is MODE_NOT_GOVERNED.",
+        "Close is terminal: any later begin, settle, close or publish is LIFECYCLE_VIOLATION.",
+        "Sessions enforce unique request ids per channel (DUPLICATE_REQUEST), unknown ids are UNKNOWN_REQUEST, settlement at or before the inclusive deadline completes or refuses, and settlement after it is DEADLINE_EXCEEDED; explicit expiry strictly after the deadline establishes TIMED_OUT, expiry at the deadline is NOT_DUE.",
+        "Settling an already settled request is LIFECYCLE_VIOLATION; refusals never mutate the channel."
+      ]
+    }
+  ]
+}

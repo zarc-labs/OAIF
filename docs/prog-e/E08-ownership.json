@@ -1,0 +1,84 @@
+{
+  "schema": "oaif.prog-e-track-ownership/1",
+  "track": "E08",
+  "responsibility": "Release engineering: synchronized releases across OAIF, ZARC and ZARC-Studio (plan section 7.8)",
+  "repository": "zarc-labs/OAIF",
+  "branch": "prog-e/e08-release-engineering",
+  "base_commit": "8b700b63491f097409cd7e05661aab4b0918aabe",
+  "status": "DRAFT_NON_NORMATIVE",
+  "normative_admission": false,
+  "owned_new_files": [
+    "governance/release_sync_manifest.py",
+    "governance/compatibility_matrix.py",
+    "tests/test_e08_release_sync_manifest.py",
+    "tests/test_e08_compatibility_matrix.py",
+    "docs/e08-release-engineering.md",
+    "docs/prog-e/E08-ownership.json",
+    "docs/prog-e/E08-track-report.md"
+  ],
+  "owned_new_file_globs": [
+    "tests/test_e08_*.py",
+    "docs/e08-*.md",
+    "docs/prog-e/E08-*.json",
+    "docs/prog-e/E08-*.md"
+  ],
+  "read_only_inputs": [
+    "governance/release_readiness.py",
+    "governance/draft_admission.py",
+    "governance/build_review_bundle.py",
+    "governance/verify_review_bundle.py",
+    "governance/validate_census.py",
+    "governance/validate_inventory.py",
+    "governance/draft_registry.py",
+    "governance/project-policy-decision.json",
+    "governance/admission-readiness.json",
+    "governance/local-tree-disposition.json (append-only)",
+    "governance/production-qualification.md",
+    "governance/semantic-release-scope-review.json",
+    "registry/draft-interfaces.json",
+    "candidates/",
+    "requirements/draft-increment-01/review-evidence-index.json",
+    "C:/workspace/ZARC (sibling, read-only)",
+    "C:/workspace/ZARC-Studio (sibling, read-only)"
+  ],
+  "not_owned": [
+    "governance/publication-* (Programme D track D09)",
+    "governance/sbom-* (Programme D track D09)",
+    "governance/provenance-* (Programme D track D09)",
+    "governance/release-manifest-* (Programme D track D09)",
+    "governance/release_manifest.py (Programme D track D09)",
+    "governance/sbom_generator.py (Programme D track D09)",
+    "governance/provenance_recorder.py (Programme D track D09)",
+    "governance/publication_checklist.py (Programme D track D09)",
+    "All pre-existing governance modules and policy JSONs (CONTROLLED or read-only references)",
+    ".github/workflows/**, LICENSE, CONTRIBUTING.md, README.md",
+    "requirements/draft-increment-01/** pinned evidence",
+    "registry/draft-interfaces.json, schemas/**, bindings/generated/**",
+    "candidates/** (byte-pinned MIT review candidate)",
+    "Any path pinned with git_blob in requirements/draft-increment-01/review-evidence-index.json",
+    "C:/workspace/ZARC and C:/workspace/ZARC-Studio (read-only sibling references; no branches, commits or PRs)"
+  ],
+  "disposition_append": {
+    "file": "governance/local-tree-disposition.json",
+    "mode": "append-only; no existing entry modified or removed; entries are appended in three commits because a disposition row may not reference an untracked path (this file first, the five implementation files with the implementation commit, the track report with the report commit)",
+    "appended_entry_count": 7,
+    "appended_path_range": "entries[376]..entries[382] appended to the end of the entries array (376 pre-existing entries at base 8b700b63491f097409cd7e05661aab4b0918aabe); entries[376] = docs/prog-e/E08-ownership.json in the ownership commit, entries[377]..entries[381] = the two governance modules, two test files and docs/e08-release-engineering.md in the implementation commit, entries[382] = docs/prog-e/E08-track-report.md in the report commit",
+    "appended_paths": [
+      "docs/prog-e/E08-ownership.json",
+      "governance/release_sync_manifest.py",
+      "governance/compatibility_matrix.py",
+      "tests/test_e08_release_sync_manifest.py",
+      "tests/test_e08_compatibility_matrix.py",
+      "docs/e08-release-engineering.md",
+      "docs/prog-e/E08-track-report.md"
+    ]
+  },
+  "boundaries": [
+    "No release is performed, approved, packaged or published by this track; release approval remains an owner act.",
+    "Any release-approval statement produced by owned tooling must state that physical qualification is OUTSTANDING.",
+    "Everything added stays draft/review-proposal; no normative admission, certification, trademark or rights clearance is claimed.",
+    "Sibling repositories are read-only: absent or unapproved sibling state is reported as SKIP with an explicit reason, never inferred.",
+    "SBOM, provenance, signature and publication infrastructure is owned by Programme D track D09; this track records references only and never fabricates those artifacts.",
+    "Executable-now checks are limited to OAIF-local manifest and compatibility-matrix construction and deterministic round-trip verification."
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "format": "oaif.d08-golden-vectors/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "contract": "d08.golden.observation/1",
+  "domain": "observation",
+  "requirements": [
+    "OAIF-REQ-C012",
+    "OAIF-REQ-C013",
+    "OAIF-REQ-C082"
+  ],
+  "evaluator": "conformance.observation.admit",
+  "reference_vectors": [
+    "test-vectors/draft-observation-v1.json"
+  ],
+  "vectors": [
+    {
+      "id": "positive-synchronized-available",
+      "kind": "positive",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 1,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": 0,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "synchronized",
+        "uncertainty_us": 10,
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 500000,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": true
+      }
+    },
+    {
+      "id": "positive-local-without-uncertainty",
+      "kind": "positive",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 1,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": 0,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "local",
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 500000,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": true
+      }
+    },
+    {
+      "id": "positive-unavailable-without-value",
+      "kind": "positive",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 1,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": 0,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "synchronized",
+        "uncertainty_us": 10,
+        "status": "unavailable",
+        "unit": "1",
+        "mandatory": []
+      },
+      "expected": {
+        "admit": true
+      }
+    },
+    {
+      "id": "negative-unknown-contract",
+      "kind": "negative",
+      "input": {
+        "contract": "draft.oaif.observation/2",
+        "major": 1,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": 0,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "synchronized",
+        "uncertainty_us": 10,
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 500000,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "negative-unsupported-major",
+      "kind": "negative",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 2,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": 0,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "synchronized",
+        "uncertainty_us": 10,
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 500000,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "negative-non-identifier-producer",
+      "kind": "negative",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 1,
+        "minor": 0,
+        "producer": "9bad",
+        "epoch": "boot.1",
+        "sequence": 0,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "synchronized",
+        "uncertainty_us": 10,
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 500000,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "negative-synchronized-missing-uncertainty",
+      "kind": "negative",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 1,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": 0,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "synchronized",
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 500000,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "negative-local-with-uncertainty",
+      "kind": "negative",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 1,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": 0,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "local",
+        "uncertainty_us": 10,
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 500000,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "negative-value-above-max",
+      "kind": "negative",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 1,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": 0,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "synchronized",
+        "uncertainty_us": 10,
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 1000001,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "negative-unavailable-with-value",
+      "kind": "negative",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 1,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": 0,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "synchronized",
+        "uncertainty_us": 10,
+        "status": "unavailable",
+        "unit": "1",
+        "value_ppm": 500000,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "boundary-sequence-max",
+      "kind": "boundary",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 1,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": 9007199254740991,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "synchronized",
+        "uncertainty_us": 10,
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 500000,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": true
+      }
+    },
+    {
+      "id": "boundary-timestamp-max",
+      "kind": "boundary",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 1,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": 0,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 9007199254740991,
+        "quality": "synchronized",
+        "uncertainty_us": 10,
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 500000,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": true
+      }
+    },
+    {
+      "id": "boundary-sequence-negative",
+      "kind": "boundary",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 1,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": -1,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "synchronized",
+        "uncertainty_us": 10,
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 500000,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": false
+      }
+    },
+    {
+      "id": "boundary-uncertainty-max",
+      "kind": "boundary",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 1,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": 0,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "synchronized",
+        "uncertainty_us": 4294967295,
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 500000,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": true
+      }
+    },
+    {
+      "id": "boundary-value-max",
+      "kind": "boundary",
+      "input": {
+        "contract": "draft.oaif.observation/1",
+        "major": 1,
+        "minor": 0,
+        "producer": "lab.source",
+        "epoch": "boot.1",
+        "sequence": 0,
+        "clock_domain": "lab.clock",
+        "timestamp_ms": 100,
+        "quality": "synchronized",
+        "uncertainty_us": 10,
+        "status": "available",
+        "unit": "1",
+        "value_ppm": 1000000,
+        "mandatory": []
+      },
+      "expected": {
+        "admit": true
+      }
+    }
+  ]
+}

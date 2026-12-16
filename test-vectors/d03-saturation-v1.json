@@ -1,0 +1,471 @@
+{
+  "contract": "draft.oaif.d03-numeric-semantics/1",
+  "revision": "1.0.0",
+  "status": "REVIEW_ONLY",
+  "family": "saturation",
+  "description": "Saturating 32-bit addition and multiplication: in-range results, clamp-at-either-boundary cases and invalid out-of-range operands.",
+  "protocol": {
+    "result_line": "<id> <STATUS> <value>",
+    "integer_value": "decimal integer, or null when the outcome carries no value",
+    "binary64_value": "16 lowercase hex digits of the big-endian IEEE 754 binary64 bits, or null",
+    "float_argument": "hexadecimal float string (IEEE 754-2008 5.12.13), e.g. 0x1.8p+30",
+    "integer_argument": "decimal integer string, exact beyond the 2^53 binary64 hinge (f64_exact)",
+    "statuses": [
+      "OK",
+      "OVERFLOW",
+      "INVALID",
+      "SATURATED",
+      "NOT_EXACT"
+    ],
+    "evaluators": {
+      "python": "python -m conformance.numeric_vectors_d03",
+      "node": "node conformance/check-numeric-vectors-d03.mjs",
+      "c": "tests/native/d03_numeric_vectors.c (gcc -std=c11)",
+      "cpp": "tests/native/d03_numeric_vectors.cpp (g++ -std=c++11)"
+    }
+  },
+  "vectors": [
+    {
+      "id": "d03-saturation-add-zero",
+      "op": "sat_add",
+      "args": [
+        0,
+        0
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 0
+        },
+        "node": {
+          "status": "OK",
+          "value": 0
+        },
+        "c": {
+          "status": "OK",
+          "value": 0
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-add-max-plus-zero",
+      "op": "sat_add",
+      "args": [
+        2147483647,
+        0
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 2147483647
+        },
+        "node": {
+          "status": "OK",
+          "value": 2147483647
+        },
+        "c": {
+          "status": "OK",
+          "value": 2147483647
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 2147483647
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-add-min-plus-zero",
+      "op": "sat_add",
+      "args": [
+        -2147483648,
+        0
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "node": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "c": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "cpp": {
+          "status": "OK",
+          "value": -2147483648
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-add-half-plus-half",
+      "op": "sat_add",
+      "args": [
+        1073741824,
+        1073741824
+      ],
+      "expected": {
+        "python": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "node": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "c": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "cpp": {
+          "status": "SATURATED",
+          "value": 2147483647
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-add-below-min",
+      "op": "sat_add",
+      "args": [
+        -1073741824,
+        -1073741825
+      ],
+      "expected": {
+        "python": {
+          "status": "SATURATED",
+          "value": -2147483648
+        },
+        "node": {
+          "status": "SATURATED",
+          "value": -2147483648
+        },
+        "c": {
+          "status": "SATURATED",
+          "value": -2147483648
+        },
+        "cpp": {
+          "status": "SATURATED",
+          "value": -2147483648
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-add-negatives-cancel",
+      "op": "sat_add",
+      "args": [
+        -1000000,
+        1000000
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 0
+        },
+        "node": {
+          "status": "OK",
+          "value": 0
+        },
+        "c": {
+          "status": "OK",
+          "value": 0
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-add-arg-above-max",
+      "op": "sat_add",
+      "args": [
+        1,
+        2147483648
+      ],
+      "expected": {
+        "python": {
+          "status": "INVALID",
+          "value": null
+        },
+        "node": {
+          "status": "INVALID",
+          "value": null
+        },
+        "c": {
+          "status": "INVALID",
+          "value": null
+        },
+        "cpp": {
+          "status": "INVALID",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-add-arg-below-min",
+      "op": "sat_add",
+      "args": [
+        -2147483649,
+        0
+      ],
+      "expected": {
+        "python": {
+          "status": "INVALID",
+          "value": null
+        },
+        "node": {
+          "status": "INVALID",
+          "value": null
+        },
+        "c": {
+          "status": "INVALID",
+          "value": null
+        },
+        "cpp": {
+          "status": "INVALID",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-mul-two-power-31",
+      "op": "sat_mul",
+      "args": [
+        65536,
+        32768
+      ],
+      "expected": {
+        "python": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "node": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "c": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "cpp": {
+          "status": "SATURATED",
+          "value": 2147483647
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-mul-negative-two-power-31",
+      "op": "sat_mul",
+      "args": [
+        -65536,
+        32768
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "node": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "c": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "cpp": {
+          "status": "OK",
+          "value": -2147483648
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-mul-negative-square",
+      "op": "sat_mul",
+      "args": [
+        -65536,
+        -32768
+      ],
+      "expected": {
+        "python": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "node": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "c": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "cpp": {
+          "status": "SATURATED",
+          "value": 2147483647
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-mul-in-range",
+      "op": "sat_mul",
+      "args": [
+        100000,
+        21474
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 2147400000
+        },
+        "node": {
+          "status": "OK",
+          "value": 2147400000
+        },
+        "c": {
+          "status": "OK",
+          "value": 2147400000
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 2147400000
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-mul-just-above",
+      "op": "sat_mul",
+      "args": [
+        100000,
+        21475
+      ],
+      "expected": {
+        "python": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "node": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "c": {
+          "status": "SATURATED",
+          "value": 2147483647
+        },
+        "cpp": {
+          "status": "SATURATED",
+          "value": 2147483647
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-mul-min-by-one",
+      "op": "sat_mul",
+      "args": [
+        -2147483648,
+        1
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "node": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "c": {
+          "status": "OK",
+          "value": -2147483648
+        },
+        "cpp": {
+          "status": "OK",
+          "value": -2147483648
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-mul-max-by-minus-one",
+      "op": "sat_mul",
+      "args": [
+        2147483647,
+        -1
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": -2147483647
+        },
+        "node": {
+          "status": "OK",
+          "value": -2147483647
+        },
+        "c": {
+          "status": "OK",
+          "value": -2147483647
+        },
+        "cpp": {
+          "status": "OK",
+          "value": -2147483647
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-mul-zero",
+      "op": "sat_mul",
+      "args": [
+        0,
+        2147483647
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": 0
+        },
+        "node": {
+          "status": "OK",
+          "value": 0
+        },
+        "c": {
+          "status": "OK",
+          "value": 0
+        },
+        "cpp": {
+          "status": "OK",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "d03-saturation-mul-arg-out-of-range",
+      "op": "sat_mul",
+      "args": [
+        2147483648,
+        1
+      ],
+      "expected": {
+        "python": {
+          "status": "INVALID",
+          "value": null
+        },
+        "node": {
+          "status": "INVALID",
+          "value": null
+        },
+        "c": {
+          "status": "INVALID",
+          "value": null
+        },
+        "cpp": {
+          "status": "INVALID",
+          "value": null
+        }
+      }
+    }
+  ]
+}

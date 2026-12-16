@@ -1,0 +1,9 @@
+# Governed communication review increment 01 — 2026-12-16
+
+Review only (Programme D track D05). The 90 candidate requirements and 13 registered draft contracts remain unchanged. No freeze, normative admission, certification or release authorization.
+
+This pair completes the D05 governed communication contract slice of plan §6.5: exact contract identity compatibility (COMPATIBLE, INCOMPATIBLE_REVISION, UNKNOWN_CONTRACT), one-mode channels with a terminal OPEN -> CLOSED lifecycle, request/response sessions with unique request ids and an inclusive logical deadline (complete/refuse settle, explicit expiry strictly after the deadline establishing TIMED_OUT, expiry at the deadline refused as NOT_DUE, settlement after the deadline refused as DEADLINE_EXCEEDED), mode-governed publication (MODE_NOT_GOVERNED outside a pubsub channel) and duplicate-publication refusal. Any action after the terminal close is LIFECYCLE_VIOLATION.
+
+Synthetic in-memory semantics only: no transport, wire protocol, binding, negotiated admission, authentication, authorization, delivery assurance or authority claim. Gap G11 remains OPEN_REVIEW_REQUIRED; requirements C004/C005/C019/C023/C024 are candidate links only.
+
+Executed 3 compatibility cases and 3 channel replays (23 steps) in both language implementations (Python `metamodel/governed_communication_model.py` and Node `metamodel/governed_communication_model.mjs`); refusals verified to leave the channel unmutated. Track-level vectors: `test-vectors/d05-service-lifecycle-v1.json`. Cross-language governed channel exchange is exercised by the D05 interop participants. Independent external mapping review remains outstanding. Run `node metamodel/check_governed_communication_review.mjs`.
