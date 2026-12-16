@@ -80,5 +80,20 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     ]).decode().strip()
                     self.assertEqual(original, historical)
                     self.assertEqual(current, successors[path], path)
+                elif (path, historical) == (
+                    "governance/specification-governance.md",
+                    "bc2ca2651c17f9b68de5eb6dfb3790eace666c37",
+                ):
+                    # Commit 7329f2f (PR #121, ZL-ZR-GH-1231-C3) aligned this
+                    # governance summary with the approved licensing amendment
+                    # without updating its consolidated pin. The frozen historical
+                    # records keep the prior pin; require the exact reviewed
+                    # successor introduced by that commit. All other drift fails.
+                    original = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        "73d355b2482d28bbabbd282f162abfd85e93f979:" + path,
+                    ]).decode().strip()
+                    self.assertEqual(original, historical)
+                    self.assertEqual(current, "fbac72b76775f5001e6be798458d446cb5586ff7", path)
                 else:
                     self.assertEqual(current, historical, path)

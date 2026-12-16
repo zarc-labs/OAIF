@@ -2996,6 +2996,22 @@
       "consumers": "OAIF maintainers and interoperability reviewers",
       "relevance": "Non-normative source review only; no new execution or independent acceptance",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/2026-12-16-numeric-source-review.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Dated exact-source numeric boundary regression review",
+      "consumers": "OAIF maintainers and numeric profile reviewers",
+      "relevance": "Non-normative source review only; no new execution or independent acceptance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/interface-census-scope-review-2026-12-16.md",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Dated interface census reconciliation scope review",
+      "consumers": "OAIF maintainers and interface inventory reviewers",
+      "relevance": "Non-normative scoped review increment only; not caller-complete or admission evidence",
+      "steward": "OAIF maintainers"
     }
   ]
 }
