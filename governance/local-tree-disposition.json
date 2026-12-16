@@ -1064,7 +1064,7 @@
     {
       "path": "docs/semantic-profile-reconciliation-2026-12-15.md",
       "disposition": "RETAIN",
-      "purpose": "Semantic profile reconciliation — Review documentation",
+      "purpose": "Semantic profile reconciliation \u2014 Review documentation",
       "consumers": "OAIF reviewers and maintainers",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1072,7 +1072,7 @@
     {
       "path": "conformance/check-portable-types.mjs",
       "disposition": "RETAIN",
-      "purpose": "Portable semantic types — Executable verification",
+      "purpose": "Portable semantic types \u2014 Executable verification",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1080,7 +1080,7 @@
     {
       "path": "conformance/portable_types.mjs",
       "disposition": "RETAIN",
-      "purpose": "Portable semantic types — Review implementation",
+      "purpose": "Portable semantic types \u2014 Review implementation",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1088,7 +1088,7 @@
     {
       "path": "idl/draft-portable-type-model-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Portable semantic types — Machine-readable review model",
+      "purpose": "Portable semantic types \u2014 Machine-readable review model",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1096,7 +1096,7 @@
     {
       "path": "specifications/draft-portable-type-model.md",
       "disposition": "RETAIN",
-      "purpose": "Portable semantic types — Review documentation",
+      "purpose": "Portable semantic types \u2014 Review documentation",
       "consumers": "OAIF reviewers and maintainers",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1104,7 +1104,7 @@
     {
       "path": "test-vectors/draft-portable-type-model-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Portable semantic types — Expected-outcome fixtures",
+      "purpose": "Portable semantic types \u2014 Expected-outcome fixtures",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1112,7 +1112,7 @@
     {
       "path": "tests/test_portable_type_model.py",
       "disposition": "RETAIN",
-      "purpose": "Portable semantic types — Executable verification",
+      "purpose": "Portable semantic types \u2014 Executable verification",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1120,7 +1120,7 @@
     {
       "path": "conformance/check-physical-quantities.mjs",
       "disposition": "RETAIN",
-      "purpose": "Physical quantity conversion — Executable verification",
+      "purpose": "Physical quantity conversion \u2014 Executable verification",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1128,7 +1128,7 @@
     {
       "path": "conformance/physical_quantities.mjs",
       "disposition": "RETAIN",
-      "purpose": "Physical quantity conversion — Review implementation",
+      "purpose": "Physical quantity conversion \u2014 Review implementation",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1136,7 +1136,7 @@
     {
       "path": "idl/draft-physical-quantity-model-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Physical quantity conversion — Machine-readable review model",
+      "purpose": "Physical quantity conversion \u2014 Machine-readable review model",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1144,7 +1144,7 @@
     {
       "path": "specifications/draft-physical-quantity-model.md",
       "disposition": "RETAIN",
-      "purpose": "Physical quantity conversion — Review documentation",
+      "purpose": "Physical quantity conversion \u2014 Review documentation",
       "consumers": "OAIF reviewers and maintainers",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1152,7 +1152,7 @@
     {
       "path": "test-vectors/draft-physical-quantity-model-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Physical quantity conversion — Expected-outcome fixtures",
+      "purpose": "Physical quantity conversion \u2014 Expected-outcome fixtures",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1160,7 +1160,7 @@
     {
       "path": "tests/test_physical_quantity_model.py",
       "disposition": "RETAIN",
-      "purpose": "Physical quantity conversion — Executable verification",
+      "purpose": "Physical quantity conversion \u2014 Executable verification",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1168,7 +1168,7 @@
     {
       "path": "conformance/check-floating-point.mjs",
       "disposition": "RETAIN",
-      "purpose": "Floating-point semantics — Executable verification",
+      "purpose": "Floating-point semantics \u2014 Executable verification",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1176,7 +1176,7 @@
     {
       "path": "conformance/floating_point.mjs",
       "disposition": "RETAIN",
-      "purpose": "Floating-point semantics — Review implementation",
+      "purpose": "Floating-point semantics \u2014 Review implementation",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1184,7 +1184,7 @@
     {
       "path": "idl/draft-floating-point-model-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Floating-point semantics — Machine-readable review model",
+      "purpose": "Floating-point semantics \u2014 Machine-readable review model",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1192,7 +1192,7 @@
     {
       "path": "specifications/draft-floating-point-model.md",
       "disposition": "RETAIN",
-      "purpose": "Floating-point semantics — Review documentation",
+      "purpose": "Floating-point semantics \u2014 Review documentation",
       "consumers": "OAIF reviewers and maintainers",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1200,7 +1200,7 @@
     {
       "path": "test-vectors/draft-floating-point-model-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Floating-point semantics — Expected-outcome fixtures",
+      "purpose": "Floating-point semantics \u2014 Expected-outcome fixtures",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1208,7 +1208,7 @@
     {
       "path": "tests/test_floating_point_model.py",
       "disposition": "RETAIN",
-      "purpose": "Floating-point semantics — Executable verification",
+      "purpose": "Floating-point semantics \u2014 Executable verification",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1216,7 +1216,7 @@
     {
       "path": "conformance/check-structured-types.mjs",
       "disposition": "RETAIN",
-      "purpose": "Structured semantic types — Executable verification",
+      "purpose": "Structured semantic types \u2014 Executable verification",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1224,7 +1224,7 @@
     {
       "path": "idl/draft-portable-type-model-v2.json",
       "disposition": "RETAIN",
-      "purpose": "Structured semantic types — Machine-readable review model",
+      "purpose": "Structured semantic types \u2014 Machine-readable review model",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1232,7 +1232,7 @@
     {
       "path": "specifications/draft-structured-type-model.md",
       "disposition": "RETAIN",
-      "purpose": "Structured semantic types — Review documentation",
+      "purpose": "Structured semantic types \u2014 Review documentation",
       "consumers": "OAIF reviewers and maintainers",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1240,7 +1240,7 @@
     {
       "path": "test-vectors/draft-structured-type-model-v2.json",
       "disposition": "RETAIN",
-      "purpose": "Structured semantic types — Expected-outcome fixtures",
+      "purpose": "Structured semantic types \u2014 Expected-outcome fixtures",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1248,7 +1248,7 @@
     {
       "path": "tests/test_structured_type_model.py",
       "disposition": "RETAIN",
-      "purpose": "Structured semantic types — Executable verification",
+      "purpose": "Structured semantic types \u2014 Executable verification",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1256,7 +1256,7 @@
     {
       "path": "conformance/check-common-outcomes.mjs",
       "disposition": "RETAIN",
-      "purpose": "Common outcome semantics — Executable verification",
+      "purpose": "Common outcome semantics \u2014 Executable verification",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1264,7 +1264,7 @@
     {
       "path": "conformance/common_outcomes.mjs",
       "disposition": "RETAIN",
-      "purpose": "Common outcome semantics — Review implementation",
+      "purpose": "Common outcome semantics \u2014 Review implementation",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1272,7 +1272,7 @@
     {
       "path": "conformance/common_outcomes.py",
       "disposition": "RETAIN",
-      "purpose": "Common outcome semantics — Review implementation",
+      "purpose": "Common outcome semantics \u2014 Review implementation",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1280,7 +1280,7 @@
     {
       "path": "idl/draft-common-outcome-model-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Common outcome semantics — Machine-readable review model",
+      "purpose": "Common outcome semantics \u2014 Machine-readable review model",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1288,7 +1288,7 @@
     {
       "path": "specifications/draft-common-outcome-model.md",
       "disposition": "RETAIN",
-      "purpose": "Common outcome semantics — Review documentation",
+      "purpose": "Common outcome semantics \u2014 Review documentation",
       "consumers": "OAIF reviewers and maintainers",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1296,7 +1296,7 @@
     {
       "path": "test-vectors/draft-common-outcome-model-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Common outcome semantics — Expected-outcome fixtures",
+      "purpose": "Common outcome semantics \u2014 Expected-outcome fixtures",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1304,7 +1304,7 @@
     {
       "path": "tests/test_common_outcome_model.py",
       "disposition": "RETAIN",
-      "purpose": "Common outcome semantics — Executable verification",
+      "purpose": "Common outcome semantics \u2014 Executable verification",
       "consumers": "OAIF review and conformance checks",
       "relevance": "Non-normative semantic engineering and verification",
       "steward": "OAIF maintainers"
@@ -1312,7 +1312,7 @@
     {
       "path": "idl/draft-dependency-model-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Exact dependency negotiation review — idl/draft-dependency-model-v1.json",
+      "purpose": "Exact dependency negotiation review \u2014 idl/draft-dependency-model-v1.json",
       "consumers": "OAIF reviewers and standalone conformance checks",
       "relevance": "Non-normative dependency and representation compatibility",
       "steward": "OAIF maintainers"
@@ -1320,7 +1320,7 @@
     {
       "path": "test-vectors/draft-dependency-model-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Exact dependency negotiation review — test-vectors/draft-dependency-model-v1.json",
+      "purpose": "Exact dependency negotiation review \u2014 test-vectors/draft-dependency-model-v1.json",
       "consumers": "OAIF reviewers and standalone conformance checks",
       "relevance": "Non-normative dependency and representation compatibility",
       "steward": "OAIF maintainers"
@@ -1328,7 +1328,7 @@
     {
       "path": "conformance/dependency_negotiation.mjs",
       "disposition": "RETAIN",
-      "purpose": "Exact dependency negotiation review — conformance/dependency_negotiation.mjs",
+      "purpose": "Exact dependency negotiation review \u2014 conformance/dependency_negotiation.mjs",
       "consumers": "OAIF reviewers and standalone conformance checks",
       "relevance": "Non-normative dependency and representation compatibility",
       "steward": "OAIF maintainers"
@@ -1336,7 +1336,7 @@
     {
       "path": "conformance/check-dependency-negotiation.mjs",
       "disposition": "RETAIN",
-      "purpose": "Exact dependency negotiation review — conformance/check-dependency-negotiation.mjs",
+      "purpose": "Exact dependency negotiation review \u2014 conformance/check-dependency-negotiation.mjs",
       "consumers": "OAIF reviewers and standalone conformance checks",
       "relevance": "Non-normative dependency and representation compatibility",
       "steward": "OAIF maintainers"
@@ -1344,7 +1344,7 @@
     {
       "path": "tests/test_dependency_model.py",
       "disposition": "RETAIN",
-      "purpose": "Exact dependency negotiation review — tests/test_dependency_model.py",
+      "purpose": "Exact dependency negotiation review \u2014 tests/test_dependency_model.py",
       "consumers": "OAIF reviewers and standalone conformance checks",
       "relevance": "Non-normative dependency and representation compatibility",
       "steward": "OAIF maintainers"
@@ -1352,7 +1352,7 @@
     {
       "path": "specifications/draft-dependency-model.md",
       "disposition": "RETAIN",
-      "purpose": "Exact dependency negotiation review — specifications/draft-dependency-model.md",
+      "purpose": "Exact dependency negotiation review \u2014 specifications/draft-dependency-model.md",
       "consumers": "OAIF reviewers and standalone conformance checks",
       "relevance": "Non-normative dependency and representation compatibility",
       "steward": "OAIF maintainers"
@@ -1360,7 +1360,7 @@
     {
       "path": "governance/semantic-review-integration.json",
       "disposition": "RETAIN",
-      "purpose": "Combined semantic review — governance/semantic-review-integration.json",
+      "purpose": "Combined semantic review \u2014 governance/semantic-review-integration.json",
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Exact artifact identity and non-normative interoperability verification",
       "steward": "OAIF maintainers"
@@ -1368,7 +1368,7 @@
     {
       "path": "test-vectors/draft-semantic-integration-v1.json",
       "disposition": "RETAIN",
-      "purpose": "Combined semantic review — test-vectors/draft-semantic-integration-v1.json",
+      "purpose": "Combined semantic review \u2014 test-vectors/draft-semantic-integration-v1.json",
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Exact artifact identity and non-normative interoperability verification",
       "steward": "OAIF maintainers"
@@ -1376,7 +1376,7 @@
     {
       "path": "conformance/check-semantic-integration.mjs",
       "disposition": "RETAIN",
-      "purpose": "Combined semantic review — conformance/check-semantic-integration.mjs",
+      "purpose": "Combined semantic review \u2014 conformance/check-semantic-integration.mjs",
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Exact artifact identity and non-normative interoperability verification",
       "steward": "OAIF maintainers"
@@ -1384,7 +1384,7 @@
     {
       "path": "tests/test_semantic_integration.py",
       "disposition": "RETAIN",
-      "purpose": "Combined semantic review — tests/test_semantic_integration.py",
+      "purpose": "Combined semantic review \u2014 tests/test_semantic_integration.py",
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Exact artifact identity and non-normative interoperability verification",
       "steward": "OAIF maintainers"
@@ -1392,7 +1392,7 @@
     {
       "path": "docs/semantic-integration-review.md",
       "disposition": "RETAIN",
-      "purpose": "Combined semantic review — docs/semantic-integration-review.md",
+      "purpose": "Combined semantic review \u2014 docs/semantic-integration-review.md",
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Exact artifact identity and non-normative interoperability verification",
       "steward": "OAIF maintainers"
@@ -1400,7 +1400,7 @@
     {
       "path": "governance/semantic-metamodel-index-review.json",
       "disposition": "RETAIN",
-      "purpose": "Semantic metamodel discovery review — governance/semantic-metamodel-index-review.json",
+      "purpose": "Semantic metamodel discovery review \u2014 governance/semantic-metamodel-index-review.json",
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Non-normative exact-reference semantic discovery and traceability",
       "steward": "OAIF maintainers"
@@ -1408,7 +1408,7 @@
     {
       "path": "conformance/semantic_index.mjs",
       "disposition": "RETAIN",
-      "purpose": "Semantic metamodel discovery review — conformance/semantic_index.mjs",
+      "purpose": "Semantic metamodel discovery review \u2014 conformance/semantic_index.mjs",
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Non-normative exact-reference semantic discovery and traceability",
       "steward": "OAIF maintainers"
@@ -1416,7 +1416,7 @@
     {
       "path": "conformance/check-semantic-index.mjs",
       "disposition": "RETAIN",
-      "purpose": "Semantic metamodel discovery review — conformance/check-semantic-index.mjs",
+      "purpose": "Semantic metamodel discovery review \u2014 conformance/check-semantic-index.mjs",
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Non-normative exact-reference semantic discovery and traceability",
       "steward": "OAIF maintainers"
@@ -1424,7 +1424,7 @@
     {
       "path": "tests/test_semantic_index.py",
       "disposition": "RETAIN",
-      "purpose": "Semantic metamodel discovery review — tests/test_semantic_index.py",
+      "purpose": "Semantic metamodel discovery review \u2014 tests/test_semantic_index.py",
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Non-normative exact-reference semantic discovery and traceability",
       "steward": "OAIF maintainers"
@@ -1432,7 +1432,7 @@
     {
       "path": "docs/semantic-metamodel-index-review.md",
       "disposition": "RETAIN",
-      "purpose": "Semantic metamodel discovery review — docs/semantic-metamodel-index-review.md",
+      "purpose": "Semantic metamodel discovery review \u2014 docs/semantic-metamodel-index-review.md",
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Non-normative exact-reference semantic discovery and traceability",
       "steward": "OAIF maintainers"
@@ -1440,7 +1440,7 @@
     {
       "path": "governance/semantic-release-scope-review.json",
       "disposition": "RETAIN",
-      "purpose": "Semantic release scope review — governance/semantic-release-scope-review.json",
+      "purpose": "Semantic release scope review \u2014 governance/semantic-release-scope-review.json",
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Non-normative exact-reference artifact scope and rights inventory",
       "steward": "OAIF maintainers"
@@ -1448,7 +1448,7 @@
     {
       "path": "tests/test_semantic_release_scope.py",
       "disposition": "RETAIN",
-      "purpose": "Semantic release scope review — tests/test_semantic_release_scope.py",
+      "purpose": "Semantic release scope review \u2014 tests/test_semantic_release_scope.py",
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Non-normative exact-reference artifact scope and rights inventory",
       "steward": "OAIF maintainers"
@@ -1456,7 +1456,7 @@
     {
       "path": "docs/semantic-release-scope-review.md",
       "disposition": "RETAIN",
-      "purpose": "Semantic release scope review — docs/semantic-release-scope-review.md",
+      "purpose": "Semantic release scope review \u2014 docs/semantic-release-scope-review.md",
       "consumers": "OAIF maintainers and standalone conformance checks",
       "relevance": "Non-normative exact-reference artifact scope and rights inventory",
       "steward": "OAIF maintainers"
@@ -3083,6 +3083,14 @@
       "purpose": "D06 unittest coverage for structured refusals, immutability, vendor neutrality and cross-language agreement",
       "consumers": "Full unittest suite and Programme D gate runs",
       "relevance": "Review-only test draft; no admission or release",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D06-track-report.md",
+      "disposition": "COMPLETE",
+      "purpose": "D06 track report: audit table vs plan section 6.6, verbatim gate totals, honest NOT RUN gaps, integration items",
+      "consumers": "Programme D integration review and owner merge decision",
+      "relevance": "Review-only draft record; no admission, approval or release claim",
       "steward": "OAIF maintainers"
     }
   ]
