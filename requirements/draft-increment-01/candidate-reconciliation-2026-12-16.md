@@ -45,9 +45,11 @@ which is a research-coverage record; all seven index rows are RESEARCH_LEAD_ONLY
 
 ## Recorded discrepancy (honest, not fabricated)
 
-The programme plan's '64 without explicit case links' is not a literal repository count. The
-controlled index shows exactly 7 rows without related_tests (C051-C054, C069-C071) and all 90
-rows NOT_VERIFIED. The 64 figure is retained only as a plan-level statement.
+The controlled index has 7 rows without related_tests (C051-C054, C069-C071).
+Separately, review-trace-reconciliation-029.json has 64 of 90 rows with both
+original_case_links and additional_partial_case_links empty. The programme plan's
+64 explicit-case-link gap is confirmed; related test files are not explicit case
+links. All 90 rows remain NOT_VERIFIED.
 
 ## Integration items
 
