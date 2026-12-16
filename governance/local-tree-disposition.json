@@ -2980,6 +2980,14 @@
       "consumers": "OAIF maintainers and interoperability reviewers",
       "relevance": "Issue 56 partial source review; no normative admission or current paired execution",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/2026-12-16-exact-main-review-register.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Dated exact-main source census and scoped gap reconciliation supplement",
+      "consumers": "OAIF maintainers and engineering reviewers",
+      "relevance": "Non-normative source inventory and review preparation; no exhaustive semantic review, verification execution or admission",
+      "steward": "OAIF maintainers"
     }
   ]
 }
