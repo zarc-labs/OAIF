@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 import unittest
 
-from conformance.d08_crosslang_aggregate import (CHECKS, aggregate, binary32_count,
+from conformance.d08_crosslang_aggregate import (CHECKS, DEPENDENCIES, TOOLS,
+                                                 aggregate, binary32_count,
                                                  golden_total, verify)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +36,13 @@ class CheckDeclarationTests(unittest.TestCase):
             total += len(json.loads(path.read_text(encoding="utf-8"))["vectors"])
         self.assertEqual(golden_total(), total)
         self.assertGreater(total, 0)
+
+    def test_tool_and_dependency_declarations_reference_known_checks(self):
+        for name in TOOLS:
+            self.assertIn(name, CHECKS)
+        for name, modules in DEPENDENCIES.items():
+            self.assertIn(name, CHECKS)
+            self.assertTrue(modules)
 
 
 class VerifyEvidenceTests(unittest.TestCase):

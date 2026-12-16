@@ -24,6 +24,10 @@ ROOT = Path(__file__).resolve().parents[1]
 TIMEOUT = 180
 # Toolchain binaries each check requires on PATH before execution.
 TOOLS = {"native-numeric": ("cc",)}
+# Python modules each check imports inside the clean review environment
+# (PYTHONNOUSERSITE=1). A missing dependency is recorded as NOT_RUN naming
+# the dependency, per the Programme D common rules; never as PASS.
+DEPENDENCIES = {"py-observation": ("jsonschema",)}
 
 
 def fixture(path):
@@ -160,6 +164,23 @@ def verify(name, result):
     return result
 
 
+def clean_env():
+    env = {key: value for key, value in os.environ.items() if key != "PYTHONPATH"}
+    env.update(PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1")
+    return env
+
+
+def missing_dependencies(modules):
+    env = clean_env()
+    missing = []
+    for module in modules:
+        probe = subprocess.run([sys.executable, "-B", "-c", f"import {module}"],
+                               env=env, capture_output=True, text=True, timeout=30)
+        if probe.returncode != 0:
+            missing.append(module)
+    return missing
+
+
 def run_check(name, root=ROOT):
     language, command, sources, _markers = CHECKS[name]
     for tool in TOOLS.get(name, ()):
@@ -167,13 +188,18 @@ def run_check(name, root=ROOT):
             return {"name": name, "language": language, "status": "NOT_RUN",
                     "detail": f"toolchain unavailable: {tool} not on PATH",
                     "vector_sources": sources}
+    missing = missing_dependencies(DEPENDENCIES.get(name, ()))
+    if missing:
+        return {"name": name, "language": language, "status": "NOT_RUN",
+                "detail": "missing dependency in clean review environment: "
+                          + ", ".join(missing),
+                "vector_sources": sources}
     for source in sources:
         if not (root / source).is_file():
             return {"name": name, "language": language, "status": "NOT_RUN",
                     "detail": f"missing shared vector source: {source}",
                     "vector_sources": sources}
-    env = {key: value for key, value in os.environ.items() if key != "PYTHONPATH"}
-    env.update(PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1")
+    env = clean_env()
     try:
         completed = subprocess.run(command, cwd=root, env=env,
                                    capture_output=True, text=True, timeout=TIMEOUT)
