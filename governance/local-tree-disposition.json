@@ -3012,6 +3012,94 @@
       "consumers": "OAIF maintainers and interface inventory reviewers",
       "relevance": "Non-normative scoped review increment only; not caller-complete or admission evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D09-ownership.json",
+      "disposition": "RETAIN",
+      "purpose": "Programme D track D09 ownership record for governance, publication and adoption",
+      "consumers": "OAIF maintainers and Programme D integrators",
+      "relevance": "Draft track-ownership scope declaration; no normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/release_manifest.py",
+      "disposition": "RETAIN",
+      "purpose": "Deterministic draft release-manifest builder and verifier for exact OAIF commits",
+      "consumers": "OAIF maintainers and publication reviewers",
+      "relevance": "Review-only publication infrastructure; not a release authorization",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/sbom_generator.py",
+      "disposition": "RETAIN",
+      "purpose": "Deterministic SPDX-2.3-style review SBOM generator for exact OAIF commits",
+      "consumers": "OAIF maintainers and supply-chain reviewers",
+      "relevance": "Review-only SBOM with NOASSERTION licensing; no rights clearance or license grant",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/provenance_recorder.py",
+      "disposition": "RETAIN",
+      "purpose": "Deterministic unsigned review-provenance recorder for exact OAIF commits and subjects",
+      "consumers": "OAIF maintainers and provenance reviewers",
+      "relevance": "Unsigned, NOT VERIFIED review provenance; signing remains owner-gated",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/publication_checklist.py",
+      "disposition": "RETAIN",
+      "purpose": "Draft publication-checklist validator with owner-gated items always NOT_RECORDED",
+      "consumers": "OAIF maintainers and publication reviewers",
+      "relevance": "Draft consistency checking only; --require-publication exits 2; never authorizes publication",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d09_release_manifest.py",
+      "disposition": "RETAIN",
+      "purpose": "D09 review tests for deterministic release-manifest build and verify round-trip",
+      "consumers": "OAIF maintainers and CI",
+      "relevance": "Review-only test coverage; not conformance or admission evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d09_sbom_generator.py",
+      "disposition": "RETAIN",
+      "purpose": "D09 review tests for deterministic review SBOM generation and licensing boundaries",
+      "consumers": "OAIF maintainers and CI",
+      "relevance": "Review-only test coverage; not conformance or admission evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d09_provenance_recorder.py",
+      "disposition": "RETAIN",
+      "purpose": "D09 review tests for deterministic unsigned provenance recording and verification",
+      "consumers": "OAIF maintainers and CI",
+      "relevance": "Review-only test coverage; not conformance or admission evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d09_publication_checklist.py",
+      "disposition": "RETAIN",
+      "purpose": "D09 review tests for the draft publication-checklist validator",
+      "consumers": "OAIF maintainers and CI",
+      "relevance": "Review-only test coverage; not conformance or admission evidence",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/d09-publication-infrastructure-review.md",
+      "disposition": "COMPLETE",
+      "purpose": "D09 draft review record describing the added publication-infrastructure modules",
+      "consumers": "OAIF maintainers and governance reviewers",
+      "relevance": "Non-normative review record; no approval, rights clearance or adoption claimed",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D09-track-report.md",
+      "disposition": "COMPLETE",
+      "purpose": "Programme D track D09 completion report with audit table and verbatim gate totals",
+      "consumers": "OAIF maintainers and Programme D integrators",
+      "relevance": "Non-normative track report; honest NOT RUN gaps recorded; owner review gate stands",
+      "steward": "OAIF maintainers"
     }
   ]
 }
