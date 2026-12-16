@@ -3020,6 +3020,110 @@
       "consumers": "OAIF maintainers, Programme D integrator and track reviewers",
       "relevance": "Draft track scoping record only; no normative admission, approval or release claim",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/epoch_model.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "Review-only epoch, restart, sequence continuity and clock-domain identity stream model (JavaScript)",
+      "consumers": "OAIF maintainers, conformance reviewers and Programme D integrator",
+      "relevance": "Non-normative review evidence; no new execution authority or independent acceptance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/epoch_model.py",
+      "disposition": "COMPLETE",
+      "purpose": "Review-only epoch, restart, sequence continuity and clock-domain identity stream model (Python mirror)",
+      "consumers": "OAIF maintainers, conformance reviewers and Programme D integrator",
+      "relevance": "Non-normative review evidence; no new execution authority or independent acceptance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "metamodel/check_epoch_model.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "Checker running the D04 epoch-stream review vectors against the JavaScript model",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "Non-normative review evidence; no new execution authority or independent acceptance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/observation_extensions.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "Review-only envelope extension admission for provenance chains, restart annotations and clock uncertainty (JavaScript)",
+      "consumers": "OAIF maintainers, envelope reviewers and Programme D integrator",
+      "relevance": "Non-normative review evidence; no new execution authority or independent acceptance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/observation_extensions.py",
+      "disposition": "COMPLETE",
+      "purpose": "Review-only envelope extension admission for provenance chains, restart annotations and clock uncertainty (Python mirror)",
+      "consumers": "OAIF maintainers, envelope reviewers and Programme D integrator",
+      "relevance": "Non-normative review evidence; no new execution authority or independent acceptance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check_observations_d04.mjs",
+      "disposition": "COMPLETE",
+      "purpose": "Conformance runner for the D04 stream and envelope-extension review vectors (JavaScript)",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "Non-normative review evidence; no new execution authority or independent acceptance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "conformance/check_observations_d04.py",
+      "disposition": "COMPLETE",
+      "purpose": "Conformance runner companion for the D04 stream and envelope-extension review vectors (Python)",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "Non-normative review evidence; no new execution authority or independent acceptance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "idl/draft-observation-provenance-v1.json",
+      "disposition": "COMPLETE",
+      "purpose": "Draft non-normative IDL extending the observation envelope v1 identity and clock semantics with provenance and restart fields",
+      "consumers": "OAIF maintainers, IDL reviewers and Programme D integrator",
+      "relevance": "Draft review-proposal artifact only; no normative admission, approval, certification or release claim",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/d04-epoch-stream-v1.json",
+      "disposition": "COMPLETE",
+      "purpose": "Synthetic D04 epoch/restart, sequence continuity and clock-domain review vectors including mandated refusals",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "Non-normative review evidence; no new execution authority or independent acceptance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "test-vectors/d04-observation-provenance-v1.json",
+      "disposition": "COMPLETE",
+      "purpose": "Synthetic D04 envelope-extension review vectors for provenance chains, restarts and clock annotations",
+      "consumers": "OAIF maintainers and conformance reviewers",
+      "relevance": "Non-normative review evidence; no new execution authority or independent acceptance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d04_epoch_model.py",
+      "disposition": "COMPLETE",
+      "purpose": "Unit tests for the D04 epoch stream model, mandatory negative outcomes and cross-language checker parity",
+      "consumers": "OAIF maintainers and CI",
+      "relevance": "Non-normative review evidence; no new execution authority or independent acceptance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d04_observation_extensions.py",
+      "disposition": "COMPLETE",
+      "purpose": "Unit tests for the D04 envelope extension admission and companion checker parity",
+      "consumers": "OAIF maintainers and CI",
+      "relevance": "Non-normative review evidence; no new execution authority or independent acceptance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_d04_provenance_idl.py",
+      "disposition": "COMPLETE",
+      "purpose": "Unit tests aligning the D04 draft provenance IDL with the envelope v1 IDL, module constants, fixtures and LF hygiene",
+      "consumers": "OAIF maintainers and CI",
+      "relevance": "Non-normative review evidence; no new execution authority or independent acceptance",
+      "steward": "OAIF maintainers"
     }
   ]
 }
