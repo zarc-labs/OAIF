@@ -93,7 +93,23 @@ Ran 6 tests in 34.083s
 OK
 ```
 
-Post-change full unittest discovery run and governance gate results: recorded in the track report update commit and the PR body (see §5).
+Post-change full unittest discovery (integrator re-run on head `6fe4527`,
+background, full log captured):
+
+```
+Ran 274 tests in 191.314s
+FAILED (errors=1)
+```
+
+274 = 252 baseline tests + 22 D05 tests; all 22 D05 tests pass. The single
+error is the same pre-existing environment gap recorded in the baseline
+section: `test_counter_sdk_review.CounterSDKReviewTests.test_installed_native_consumers`
+(`FileNotFoundError` — no `cc`/`c++` on this host's PATH). No new failures;
+no D05 regression.
+
+Governance gates (integrator re-run): `python -m governance.release_readiness
+--require-production` → exit 2; `python -m governance.draft_admission
+--require-production` → exit 2.
 
 ## 4. Honest NOT RUN gaps
 
