@@ -25,3 +25,27 @@ class NumericProfileTests(unittest.TestCase):
                 self.assertEqual(scale(value, 1, 1), ("INVALID", None))
                 self.assertEqual(scale(1, value, 1), ("INVALID", None))
                 self.assertEqual(scale(1, 1, value), ("INVALID", None))
+
+    def test_all_positions_reject_signed_32_bit_range_overflow(self):
+        for value in (-(2**31)-1, 2**31):
+            for index in range(3):
+                args = [1, 1, 1]
+                args[index] = value
+                with self.subTest(value=value, index=index):
+                    self.assertEqual(scale(*args), ("INVALID", None))
+            self.assertEqual(q16(value, 1), ("INVALID", None))
+            self.assertEqual(q16(1, value), ("INVALID", None))
+
+    def test_q16_matches_exact_rational_rounding_at_boundaries(self):
+        from fractions import Fraction
+        from math import floor
+        lo, hi = -(2**31), 2**31-1
+        values = (lo, lo+1, -65536, -3, -2, -1, 0, 1, 2, 3, 65536, hi-1, hi)
+        for value in values:
+            for numerator in values:
+                exact = Fraction(value*numerator, 65536)
+                rounded = floor(abs(exact) + Fraction(1, 2))
+                rounded = -rounded if exact < 0 else rounded
+                expected = ("OK", rounded) if lo <= rounded <= hi else ("OVERFLOW", None)
+                with self.subTest(value=value, numerator=numerator):
+                    self.assertEqual(q16(value, numerator), expected)
