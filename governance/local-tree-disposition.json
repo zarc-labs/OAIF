@@ -3012,6 +3012,14 @@
       "consumers": "OAIF maintainers and interface inventory reviewers",
       "relevance": "Non-normative scoped review increment only; not caller-complete or admission evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-d/D01-ownership.json",
+      "disposition": "COMPLETE",
+      "purpose": "Programme D track D01 ownership declaration: new-file scope, read-only inputs, not-owned list, disposition append range",
+      "consumers": "OAIF maintainers and Programme D integration review",
+      "relevance": "Draft track governance artifact only; no normative admission or approval",
+      "steward": "OAIF maintainers"
     }
   ]
 }
