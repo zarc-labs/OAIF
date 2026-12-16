@@ -3012,6 +3012,14 @@
       "consumers": "OAIF maintainers and interface inventory reviewers",
       "relevance": "Non-normative scoped review increment only; not caller-complete or admission evidence",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/prog-e/E08-ownership.json",
+      "disposition": "RETAIN",
+      "purpose": "Programme E track E08 owned-file, boundary and disposition-append declaration",
+      "consumers": "OAIF maintainers, reviewers and the track integrator",
+      "relevance": "Scope and boundary evidence only; no normative admission or release authorization",
+      "steward": "OAIF maintainers"
     }
   ]
 }
