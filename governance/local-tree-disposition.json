@@ -4707,6 +4707,14 @@
       "consumers": "OAIF readers, reviewers and consumers",
       "relevance": "documentation navigation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/codename-rename-map.md",
+      "disposition": "RETAIN",
+      "purpose": "Decision-support record mapping the D0x/E0x codename blast radius (123 paths, 153 referencing files, 27 published contract IDs) to proposed semantic names, pin impact and an ordered migration plan; recommends deferring the rename to the 1.0.0 boundary",
+      "consumers": "OAIF readers, reviewers and consumers",
+      "relevance": "governance decision support",
+      "steward": "OAIF maintainers"
     }
   ]
 }
