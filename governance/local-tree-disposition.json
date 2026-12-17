@@ -4444,6 +4444,38 @@
       "consumers": "OAIF CI and reviewers",
       "relevance": "Prevents fixture/vector drift without modifying the pinned counter SDK review test",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "disposition": "RETAIN",
+      "purpose": "Repository changelog derived strictly from actual Git history; records that no release is approved",
+      "consumers": "reviewers, consumers and OAIF maintainers",
+      "relevance": "Community surface; honest change and release-status documentation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "SUPPORT.md",
+      "disposition": "RETAIN",
+      "purpose": "Support-scope statement: no product runtime, no support obligation; reporting and contribution routes",
+      "consumers": "reporters, contributors and OAIF maintainers",
+      "relevance": "Community surface; support expectations derived from README and SECURITY.md",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "GOVERNANCE.md",
+      "disposition": "RETAIN",
+      "purpose": "Governance summary of existing authoritative records; introduces no new policy",
+      "consumers": "reviewers, consumers and OAIF maintainers",
+      "relevance": "Community surface; authority, licensing and review model documentation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_exchange_observations.py",
+      "disposition": "RETAIN",
+      "purpose": "Dedicated regression coverage for the cross-language observation exchange entry point executed by the standalone review workflow",
+      "consumers": "OAIF CI and reviewers",
+      "relevance": "Pins exchange entry-point contract and both refusal paths without modifying the exchange modules",
+      "steward": "OAIF maintainers"
     }
   ]
 }
