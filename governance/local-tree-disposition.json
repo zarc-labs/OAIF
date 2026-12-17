@@ -4651,6 +4651,46 @@
       "consumers": "OAIF specification authors",
       "relevance": "specification authoring consistency",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "disposition": "RETAIN",
+      "purpose": "Contributor Covenant 2.1 code of conduct with enforcement via the repository private advisory channel",
+      "consumers": "OAIF community, contributors and maintainers",
+      "relevance": "community policy",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": ".gitattributes",
+      "disposition": "RETAIN",
+      "purpose": "LF normalization contract and binary file rules for deterministic bytes",
+      "consumers": "Git, the verification suite and all consumers",
+      "relevance": "repository hygiene and reproducibility",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "CMakePresets.json",
+      "disposition": "RETAIN",
+      "purpose": "Configure/build/test presets for the standalone OAIFReview review build",
+      "consumers": "OAIF reviewers and CI",
+      "relevance": "build reproducibility",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/spec-comment.yml",
+      "disposition": "RETAIN",
+      "purpose": "YAML issue form for specification comments: spec ID, comment type, normative vs editorial",
+      "consumers": "OAIF community and maintainers",
+      "relevance": "specification feedback intake",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "disposition": "RETAIN",
+      "purpose": "Weekly dependency updates for the hash-pinned pip requirements and SHA-pinned GitHub Actions",
+      "consumers": "OAIF maintainers and CI",
+      "relevance": "dependency hygiene",
+      "steward": "OAIF maintainers"
     }
   ]
 }

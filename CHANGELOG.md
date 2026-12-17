@@ -43,49 +43,6 @@ decision as a goal, not achieved.
   no implemented capability beyond the records and marks every open gate as
   not implemented/NOT RUN (2026-12-17). Covered by
   `tests/test_status_site.py` in the standalone suite (2026-12-17).
-
-### Changed
-
-- Consolidated duplicated governance code: one shared read-only Git-object
-  reader (`git`, `require_commit`, `commit_tree`, `commit_timestamp`,
-  `tree_entries`, `read_blobs`, `CommittedSource`, `committed_source`,
-  `read_committed`, `committed_bytes`) and one shared SPDX/provenance path
-  (`spdx_document`, `spdx_file_entry`, `spdx_relationships`,
-  `package_verification_code`, `builder_identity`, `provenance_envelope`) live
-  in `governance/build_review_bundle.py`. `validate_census`,
-  `release_manifest`, `release_sync_manifest`, `compatibility_matrix`,
-  `sbom_generator`, `provenance_recorder`, `publication_checklist` and the
-  review bundle builder now use them instead of parallel copies (2026-12-17).
-- The offline review-bundle consumer still needs only the two standard-library
-  modules `governance/build_review_bundle.py` and
-  `governance/verify_review_bundle.py`; generated SBOM, manifest, archive and
-  provenance schemas are unchanged (2026-12-17).
-
-### Fixed
-
-- Use `PYTHON` when set and `python3` otherwise instead of a hardcoded
-  `python` launcher in the Node D05 gate and participant relay
-  (`conformance/check_service_d05.mjs`,
-  `conformance/d05-interop/participant_node.mjs`), and use `sys.executable`
-  in the publication checklist tests (`tests/test_d09_publication_checklist.py`),
-  so the review checks run on hosts that only provide `python3` (2026-12-17).
-- Reject unsafe member paths before extracting the `git archive` used by the
-  consolidated review runner (`conformance/run_review.py`) (2026-12-17).
-- Report a missing or oversized draft profile archive with exit 1 instead of a
-  traceback (`governance/verify_draft_profile_bundle.py`) (2026-12-17).
-- State the full standalone verification prerequisites (Node.js, C11/C++
-  compiler, CMake with CTest, Python launcher) in `README.md` and
-  `docs/draft-conformance-guide.md` (2026-12-17).
-- Correct documentation drift: CHANGELOG CI trigger description, the D05 track
-  report command (`conformance.interop_campaign`), and "registered" instead of
-  "approved" check adapters in the draft conformance guide (2026-12-17).
-- Raise the standalone review workflow `verify` job timeout to 30 minutes, and
-  remove the duplicated committed-file reader in
-  `governance/publication_checklist.py` and duplicated Git helper in
-  `governance/compatibility_matrix.py` (2026-12-17).
-
-### Added
-
 - Dedicated regression test for the cross-language observation exchange entry
   point (`tests/test_exchange_observations.py`), covering the entry-point
   result contract, shared-vector agreement between the Python and JavaScript
@@ -123,6 +80,79 @@ decision as a goal, not achieved.
   `tests/test_consumption_pin_manifest.py`,
   `docs/draft-consumer-adoption.md`); no release authorization inferred
   (issue #60) (2026-12-17).
+
+- `LICENSING.md` and `REUSE.toml`: the single-record licensing posture —
+  executed Apache-2.0 appendix ("Copyright 2024-2026 ZARC Labs"), SPDX
+  header policy for hand-written source, REUSE annotations for generated
+  JSON data files, the frozen blob-pinned evidence exclusions, the D06
+  vendor-neutrality exception and the immutable MIT candidate
+  dual-posture exception (PR #147, 2026-12-17).
+- SPDX `SPDX-License-Identifier`/`SPDX-FileCopyrightText` headers across
+  hand-written Python, Node ESM, C/C++/header, CMake and workflow source;
+  generated artifacts carry identifiers plus "Generated from" markers
+  (PR #147, 2026-12-17).
+- `CODE_OF_CONDUCT.md`: Contributor Covenant 2.1 with enforcement via the
+  repository private advisory channel and GitHub abuse reporting.
+- `.github/ISSUE_TEMPLATE/spec-comment.yml`: YAML issue form for
+  specification comments (spec ID, comment type, normative vs editorial).
+- `.gitattributes`: LF normalization (`* text=auto eol=lf`) with binary
+  rules; the repository is LF/UTF-8 by contract.
+- `.github/dependabot.yml`: weekly pip updates for the hash-pinned
+  `tests/requirements.txt` and SHA-pinned GitHub Actions updates.
+- `CMakePresets.json` and an explicit `VERSION 0.1.0` on the
+  `OAIFReview` project (matching the synthetic review-candidate identity;
+  not a release); the `review` and `review-make` presets configure and
+  build the standalone review libraries and tests.
+- `specifications/README.md` (OAIF-STD-001..020 registry with the
+  content-frozen draft map), `docs/spec-template.md` and the RFC 2119/817
+  normative-keywords section with the sole-normative-language (English)
+  policy in `specifications/draft-common-vocabulary.md` (PR #148,
+  2026-12-17).
+
+### Changed
+
+- Consolidated duplicated governance code: one shared read-only Git-object
+  reader (`git`, `require_commit`, `commit_tree`, `commit_timestamp`,
+  `tree_entries`, `read_blobs`, `CommittedSource`, `committed_source`,
+  `read_committed`, `committed_bytes`) and one shared SPDX/provenance path
+  (`spdx_document`, `spdx_file_entry`, `spdx_relationships`,
+  `package_verification_code`, `builder_identity`, `provenance_envelope`) live
+  in `governance/build_review_bundle.py`. `validate_census`,
+  `release_manifest`, `release_sync_manifest`, `compatibility_matrix`,
+  `sbom_generator`, `provenance_recorder`, `publication_checklist` and the
+  review bundle builder now use them instead of parallel copies (2026-12-17).
+- The offline review-bundle consumer still needs only the two standard-library
+  modules `governance/build_review_bundle.py` and
+  `governance/verify_review_bundle.py`; generated SBOM, manifest, archive and
+  provenance schemas are unchanged (2026-12-17).
+- Uniform specification status header blocks (stable OAIF-STD ID,
+  version, honest status, contract registration state) retrofitted onto
+  the eight non-frozen specification drafts, and clearly normative
+  obligations/permissions upgraded to uppercase RFC 2119/8179 keywords
+  without meaning change (PR #148, 2026-12-17).
+
+### Fixed
+
+- Use `PYTHON` when set and `python3` otherwise instead of a hardcoded
+  `python` launcher in the Node D05 gate and participant relay
+  (`conformance/check_service_d05.mjs`,
+  `conformance/d05-interop/participant_node.mjs`), and use `sys.executable`
+  in the publication checklist tests (`tests/test_d09_publication_checklist.py`),
+  so the review checks run on hosts that only provide `python3` (2026-12-17).
+- Reject unsafe member paths before extracting the `git archive` used by the
+  consolidated review runner (`conformance/run_review.py`) (2026-12-17).
+- Report a missing or oversized draft profile archive with exit 1 instead of a
+  traceback (`governance/verify_draft_profile_bundle.py`) (2026-12-17).
+- State the full standalone verification prerequisites (Node.js, C11/C++
+  compiler, CMake with CTest, Python launcher) in `README.md` and
+  `docs/draft-conformance-guide.md` (2026-12-17).
+- Correct documentation drift: CHANGELOG CI trigger description, the D05 track
+  report command (`conformance.interop_campaign`), and "registered" instead of
+  "approved" check adapters in the draft conformance guide (2026-12-17).
+- Raise the standalone review workflow `verify` job timeout to 30 minutes, and
+  remove the duplicated committed-file reader in
+  `governance/publication_checklist.py` and duplicated Git helper in
+  `governance/compatibility_matrix.py` (2026-12-17).
 
 ## Historical milestones (from Git history)
 

@@ -1,0 +1,19 @@
+# Normalize text files to LF on commit; the repository is LF/UTF-8 by
+# contract (see LICENSING.md and the deterministic build checks).
+* text=auto eol=lf
+
+# Intentional exceptions and binary formats.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.xz binary
+*.7z binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
