@@ -5,8 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from governance.build_review_bundle import ROOT, git
-from governance.validate_census import committed_bytes
+from governance.build_review_bundle import ROOT, committed_bytes, git
 from governance.draft_registry import inventory, load
 from governance.review_execution import validate_report
 

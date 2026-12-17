@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import datetime, timezone
+from functools import lru_cache
 import hashlib
 import io
 import json
@@ -26,12 +27,170 @@ def git_blob(raw):
 
 
 def git(repo, *args):
-    return subprocess.check_output(["git", "--no-replace-objects", "-C", str(repo), *args])
+    """Run one quiet read-only Git query against a repository."""
+    result = subprocess.run(
+        ["git", "--no-replace-objects", "-C", str(repo), *map(str, args)],
+        check=False, capture_output=True)
+    if result.returncode != 0:
+        raise subprocess.CalledProcessError(result.returncode, list(args))
+    return result.stdout
 
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+COMMIT_RE = re.compile(r"[0-9a-f]{40}")
+
+
+def require_commit(repo, revision):
+    """Require an exact 40-hex commit object in the repository."""
+    require(isinstance(revision, str) and COMMIT_RE.fullmatch(revision) is not None,
+            "exact 40-hex Git commit required")
+    require(git(repo, "cat-file", "-t", revision).strip() == b"commit",
+            "source revision must be a commit")
+
+
+def commit_tree(repo, revision):
+    return git(repo, "rev-parse", f"{revision}^{{tree}}").strip().decode("ascii")
+
+
+def commit_timestamp(repo, revision):
+    """Commit epoch formatted deterministically for reproducible records."""
+    epoch = int(git(repo, "show", "-s", "--format=%ct", revision).strip())
+    return datetime.fromtimestamp(epoch, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def tree_entries(repo, revision):
+    """Yield (mode, kind, object_id, path) for every committed tree entry."""
+    for record in git(repo, "ls-tree", "-r", "-z", revision).split(b"\0"):
+        if not record:
+            continue
+        metadata, _, path = record.partition(b"\t")
+        mode, kind, oid = metadata.split()
+        yield (mode.decode("ascii"), kind.decode("ascii"),
+               oid.decode("ascii"), path.decode("utf-8", errors="surrogateescape"))
+
+
+def read_blobs(repo, oids):
+    """Read committed blobs by object id in one Git process.
+
+    Returns a mapping from object id to bytes, or to None when Git reports the
+    object as missing. Bytes are verified against the computed Git digest.
+    """
+    ordered = list(dict.fromkeys(oids))
+    if not ordered:
+        return {}
+    completed = subprocess.run(
+        ["git", "--no-replace-objects", "-C", str(repo), "cat-file", "--batch"],
+        input=b"".join(oid.encode("ascii") + b"\n" for oid in ordered),
+        stdout=subprocess.PIPE, check=True)
+    out = completed.stdout
+    result = {}
+    position = 0
+    for _ in ordered:
+        end = out.find(b"\n", position)
+        if end == -1:
+            raise ValueError("truncated cat-file batch content")
+        header = out[position:end].split()
+        position = end + 1
+        if len(header) == 2 and header[1] == b"missing":
+            result[header[0].decode("ascii")] = None
+            continue
+        if len(header) != 3 or header[1] != b"blob":
+            raise ValueError("expected a blob in cat-file batch")
+        blob_id = header[0].decode("ascii")
+        size = int(header[2])
+        data = out[position:position + size]
+        if len(data) != size:
+            raise ValueError("truncated cat-file batch content")
+        position += size + 1
+        if git_blob(data) != blob_id:
+            raise ValueError(f"blob identity mismatch: {blob_id}")
+        result[blob_id] = data
+    return result
+
+
+class CommittedSource:
+    """Read committed blobs from one repository revision with one shared cache.
+
+    The tree listing and blob bytes come only from Git objects; worktree copies
+    are never read. Blob identity is verified against the computed Git digest.
+    """
+
+    def __init__(self, repository, commit):
+        require(isinstance(commit, str) and COMMIT_RE.fullmatch(commit) is not None,
+                "an exact 40-hex commit is required")
+        self.repository = Path(repository)
+        self.commit = commit
+        require(git(self.repository, "cat-file", "-t", commit).strip() == b"commit",
+                "revision must identify a commit")
+        self._modes = {path: (mode, oid)
+                       for mode, kind, oid, path in tree_entries(self.repository, commit)
+                       if kind == "blob"}
+        self._raw = {}
+        self._missing = set()
+        self._contents = {}
+
+    def preload(self, paths):
+        """Batch-fetch regular-file blobs for the given committed paths."""
+        pending = sorted({self._modes[path][1] for path in paths
+                          if path in self._modes and self._modes[path][0] == "100644"
+                          and self._modes[path][1] not in self._raw
+                          and self._modes[path][1] not in self._missing})
+        if not pending:
+            return
+        for blob, raw in read_blobs(self.repository, pending).items():
+            if raw is None:
+                self._missing.add(blob)
+            else:
+                self._raw[blob] = raw
+
+    def read(self, path):
+        """Return (raw bytes, None) or (None, reason); never an uncommitted copy."""
+        if path in self._contents:
+            return self._contents[path]
+        entry = self._modes.get(path)
+        if entry is None or entry[0] != "100644":
+            result = (None, f"expected regular committed file: {path}")
+        else:
+            blob = entry[1]
+            if blob not in self._raw and blob not in self._missing:
+                raw = read_blobs(self.repository, [blob]).get(blob)
+                if raw is None:
+                    self._missing.add(blob)
+                else:
+                    self._raw[blob] = raw
+            raw = self._raw.get(blob)
+            result = (raw, None) if raw is not None else (
+                None, f"blob object unreadable: {path}")
+        self._contents[path] = result
+        return result
+
+
+@lru_cache(maxsize=8)
+def committed_source(repository, commit):
+    """Share one committed-tree reader per (repository, commit)."""
+    return CommittedSource(repository, commit)
+
+
+def read_committed(repository, commit, path):
+    """Read one committed file, returning (raw, error) instead of raising."""
+    try:
+        return committed_source(repository, commit).read(path)
+    except (OSError, ValueError, TypeError, subprocess.CalledProcessError) as error:
+        return None, str(error)
+
+
+def committed_bytes(repository, revision, path):
+    """Read a regular committed file; raise ValueError for anything else."""
+    require(isinstance(revision, str) and COMMIT_RE.fullmatch(revision) is not None,
+            "exact commit ID required")
+    raw, reason = committed_source(repository, revision).read(path)
+    if raw is None:
+        raise ValueError(reason)
+    return raw
 
 
 def candidate_files(repo, revision):
@@ -156,6 +315,88 @@ def parse_verification_lock(raw):
     return [entries[key] for key in sorted(entries)]
 
 
+def package_verification_code(sha1_values):
+    """SPDX package verification code over sorted raw member SHA-1 values."""
+    return hashlib.sha1("".join(sorted(sha1_values)).encode("ascii")).hexdigest()
+
+
+def spdx_file_entry(file_id, file_name, checksums, *, file_types=None, comment=None):
+    """One NOASSERTION SPDX file record shared by every review SBOM."""
+    entry = {
+        "SPDXID": file_id,
+        "fileName": file_name,
+        "checksums": checksums,
+        "licenseConcluded": "NOASSERTION",
+        "licenseInfoInFiles": ["NOASSERTION"],
+        "copyrightText": "NOASSERTION",
+    }
+    if file_types is not None:
+        entry["fileTypes"] = list(file_types)
+    if comment is not None:
+        entry["comment"] = comment
+    return entry
+
+
+def spdx_relationships(package_id, file_ids):
+    """SPDX document and package relationship records for one SBOM package."""
+    return [{"spdxElementId": "SPDXRef-DOCUMENT", "relationshipType": "DESCRIBES",
+             "relatedSpdxElement": package_id}] + [
+        {"spdxElementId": package_id, "relationshipType": "CONTAINS",
+         "relatedSpdxElement": file_id} for file_id in file_ids]
+
+
+def spdx_document(*, name, namespace, created, creators, creation_comment,
+                  comment, package, files, relationships, extra=None):
+    """Shared SPDX-2.3 review document envelope; licensing stays NOASSERTION."""
+    document = {
+        "spdxVersion": "SPDX-2.3",
+        "dataLicense": "CC0-1.0",
+        "SPDXID": "SPDXRef-DOCUMENT",
+        "name": name,
+        "documentNamespace": namespace,
+        "creationInfo": {
+            "creators": list(creators),
+            "created": created,
+            "comment": creation_comment,
+        },
+        "comment": comment,
+        "packages": [package],
+        "files": files,
+        "relationships": relationships,
+    }
+    if extra:
+        document.update(extra)
+    return document
+
+
+def builder_identity(committed, executed, path=None):
+    """Unsigned builder identity: committed vs executed bytes, never a signer."""
+    record = {"path": path} if path is not None else {}
+    record.update({
+        "committed_sha256": sha256(committed),
+        "executed_sha256": sha256(executed),
+        "matches_committed_bytes": executed == committed,
+    })
+    return record
+
+
+def provenance_envelope(schema, status, revision, tree, created, builder, subject):
+    """Shared unsigned provenance envelope; never a signature or admission."""
+    return {
+        "schema": schema,
+        "status": status,
+        "normative_admission": False,
+        "source_authentication": "NOT VERIFIED",
+        "signature": "NONE",
+        "source_repository": "zarc-labs/OAIF",
+        "source_commit": revision,
+        "source_tree": tree,
+        "source_commit_time": created,
+        "builder": builder,
+        "subject": subject,
+    }
+
+
 def review_metadata(repo, revision, raw):
     """Generate reproducible review-only SBOM and unsigned source provenance."""
     require(raw == build_bundle(repo, revision), "archive does not match exact revision")
@@ -163,52 +404,42 @@ def review_metadata(repo, revision, raw):
         members = {name: archive.read(name) for name in archive.namelist()}
     archive_hash = sha256(raw)
     files = []
-    relationships = [{"spdxElementId": "SPDXRef-DOCUMENT",
-                      "relationshipType": "DESCRIBES",
-                      "relatedSpdxElement": "SPDXRef-ReviewBundle"}]
+    file_ids = []
     sha1s = []
     for number, (name, data) in enumerate(sorted(members.items()), 1):
         digest = hashlib.sha1(data).hexdigest()
         sha1s.append(digest)
         file_id = f"SPDXRef-File-{number}"
-        entry = {
-            "SPDXID": file_id, "fileName": f"./{name}",
-            "checksums": [{"algorithm": "SHA1", "checksumValue": digest},
-                          {"algorithm": "SHA256", "checksumValue": sha256(data)}],
-            "licenseConcluded": "NOASSERTION",
-            "licenseInfoInFiles": ["NOASSERTION"],
-            "copyrightText": "NOASSERTION",
-        }
-        if name == "delivery.json":
-            entry["comment"] = "Source candidate manifest declares MIT; individual normative rights review remains open."
-        files.append(entry)
-        relationships.append({"spdxElementId": "SPDXRef-ReviewBundle",
-                              "relationshipType": "CONTAINS",
-                              "relatedSpdxElement": file_id})
-    epoch = int(git(repo, "show", "-s", "--format=%ct", revision).strip())
-    timestamp = datetime.fromtimestamp(epoch, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    sbom = {
-        "spdxVersion": "SPDX-2.3", "dataLicense": "CC0-1.0",
-        "SPDXID": "SPDXRef-DOCUMENT",
-        "name": f"OAIF {VERSION} experimental review inventory",
-        "documentNamespace": f"https://github.com/zarc-labs/OAIF/spdx/review/{revision}/{archive_hash}",
-        "creationInfo": {"creators": ["Tool: OAIF review bundle builder"],
-                         "created": timestamp,
-                         "comment": "Timestamp is derived from source commit for reproducible generation."},
-        "comment": "Review-only inventory; no production qualification or package-wide license conclusion.",
-        "packages": [{
-            "SPDXID": "SPDXRef-ReviewBundle", "name": f"oaif-{VERSION}-review",
-            "versionInfo": VERSION, "packageFileName": ARCHIVE,
-            "downloadLocation": "NOASSERTION", "filesAnalyzed": True,
-            "packageVerificationCode": {"packageVerificationCodeValue":
-                hashlib.sha1("".join(sorted(sha1s)).encode("ascii")).hexdigest()},
-            "checksums": [{"algorithm": "SHA256", "checksumValue": archive_hash}],
-            "licenseConcluded": "NOASSERTION", "licenseDeclared": "NOASSERTION",
-            "licenseInfoFromFiles": ["NOASSERTION"], "copyrightText": "NOASSERTION",
-        }],
-        "files": files, "relationships": relationships,
+        file_ids.append(file_id)
+        comment = ("Source candidate manifest declares MIT; individual normative rights "
+                   "review remains open." if name == "delivery.json" else None)
+        files.append(spdx_file_entry(
+            file_id, f"./{name}",
+            [{"algorithm": "SHA1", "checksumValue": digest},
+             {"algorithm": "SHA256", "checksumValue": sha256(data)}],
+            comment=comment))
+    timestamp = commit_timestamp(repo, revision)
+    package = {
+        "SPDXID": "SPDXRef-ReviewBundle", "name": f"oaif-{VERSION}-review",
+        "versionInfo": VERSION, "packageFileName": ARCHIVE,
+        "downloadLocation": "NOASSERTION", "filesAnalyzed": True,
+        "packageVerificationCode": {"packageVerificationCodeValue":
+            package_verification_code(sha1s)},
+        "checksums": [{"algorithm": "SHA256", "checksumValue": archive_hash}],
+        "licenseConcluded": "NOASSERTION", "licenseDeclared": "NOASSERTION",
+        "licenseInfoFromFiles": ["NOASSERTION"], "copyrightText": "NOASSERTION",
     }
-    lock = git(repo, "show", f"{revision}:tests/requirements.txt")
+    sbom = spdx_document(
+        name=f"OAIF {VERSION} experimental review inventory",
+        namespace=f"https://github.com/zarc-labs/OAIF/spdx/review/{revision}/{archive_hash}",
+        created=timestamp,
+        creators=["Tool: OAIF review bundle builder"],
+        creation_comment="Timestamp is derived from source commit for reproducible generation.",
+        comment=("Review-only inventory; no production qualification or package-wide "
+                 "license conclusion."),
+        package=package, files=files,
+        relationships=spdx_relationships("SPDXRef-ReviewBundle", file_ids))
+    lock = committed_bytes(repo, revision, "tests/requirements.txt")
     dependencies = {
         "schema": "oaif.review-verification-dependencies/1",
         "scope": "VERIFICATION_ONLY_DECLARED_LOCK_NOT_RUNTIME_OR_INSTALLED_SBOM",
@@ -218,22 +449,17 @@ def review_metadata(repo, revision, raw):
     }
     result = {"review-sbom.spdx.json": json_bytes(sbom),
               "review-verification-dependencies.json": json_bytes(dependencies)}
-    committed_builder = git(repo, "show", f"{revision}:governance/build_review_bundle.py")
+    committed_builder = committed_bytes(repo, revision, "governance/build_review_bundle.py")
     executed_builder = Path(__file__).read_bytes()
-    provenance = {
-        "schema": "oaif.unsigned-review-provenance/1",
-        "status": "REVIEW_CANDIDATE",
-        "normative_admission": False, "production_qualification": "NOT RUN",
-        "source_authentication": "NOT VERIFIED", "signature": "NONE",
-        "source_repository": "zarc-labs/OAIF", "source_commit": revision,
-        "source_tree": git(repo, "rev-parse", f"{revision}^{{tree}}").strip().decode("ascii"),
-        "source_commit_time": timestamp,
-        "builder": {"committed_sha256": sha256(committed_builder),
-                    "executed_sha256": sha256(executed_builder),
-                    "matches_committed_bytes": executed_builder == committed_builder},
-        "subject": {"name": ARCHIVE, "sha256": archive_hash},
+    provenance = provenance_envelope(
+        "oaif.unsigned-review-provenance/1", "REVIEW_CANDIDATE", revision,
+        commit_tree(repo, revision), timestamp,
+        builder_identity(committed_builder, executed_builder),
+        {"name": ARCHIVE, "sha256": archive_hash})
+    provenance.update({
+        "production_qualification": "NOT RUN",
         "metadata": {name: sha256(data) for name, data in sorted(result.items())},
-    }
+    })
     result["review-provenance.json"] = json_bytes(provenance)
     return result
 

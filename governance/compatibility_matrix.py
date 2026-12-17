@@ -21,10 +21,10 @@ from pathlib import Path
 import subprocess
 import sys
 
-from governance.build_review_bundle import git_blob, require, sha256
+from governance.build_review_bundle import git, git_blob, read_committed, require, sha256
 from governance.release_sync_manifest import (
-    OAIF, ROOT, STUDIO, ZARC, _git, canonical_bytes, observe_repository, preload_contract_paths,
-    read_committed, repository_root, sibling_source, valid_digest,
+    OAIF, ROOT, STUDIO, ZARC, canonical_bytes, observe_repository, preload_contract_paths,
+    repository_root, sibling_source, valid_digest,
 )
 from governance.validate_inventory import HEX40
 
@@ -126,20 +126,12 @@ ROLLBACK_NOTES = (
 )
 
 
-def _read_committed(root, commit, path):
-    """Read one committed file, returning (raw, error) instead of raising."""
-    try:
-        return read_committed(root, commit, path)
-    except (OSError, ValueError, TypeError, subprocess.CalledProcessError) as error:
-        return None, str(error)
-
-
 def _pin_present(root, object_id):
     """Check whether a recorded commit or blob object exists in a sibling repository."""
     if not isinstance(object_id, str) or not object_id:
         return "NOT_RECORDED"
     try:
-        kind = _git(root, "cat-file", "-t", object_id).strip().decode("ascii", errors="replace")
+        kind = git(root, "cat-file", "-t", object_id).strip().decode("ascii", errors="replace")
     except subprocess.CalledProcessError:
         return "ABSENT_IN_SIBLING"
     except OSError:
@@ -149,7 +141,7 @@ def _pin_present(root, object_id):
 
 def contract_candidates(commit):
     """Registered draft contract identities offered as review candidates to consumers."""
-    raw, error = _read_committed(ROOT, commit, "registry/draft-interfaces.json")
+    raw, error = read_committed(ROOT, commit, "registry/draft-interfaces.json")
     require(raw is not None, f"registry/draft-interfaces.json unreadable: {error}")
     registry = json.loads(raw.decode("utf-8"))
     require(registry.get("schema") == "oaif.draft-interface-registry/1"
@@ -164,7 +156,7 @@ def contract_candidates(commit):
             path = entry.get(key)
             if not isinstance(path, str) or not path:
                 continue
-            content, problem = _read_committed(ROOT, commit, path)
+            content, problem = read_committed(ROOT, commit, path)
             if content is None:
                 artifacts.append({"role": key.upper(), "path": path, "state": "NOT_PRESENT",
                                   "reason": problem, "sha256": None, "git_blob": None})
@@ -191,7 +183,7 @@ def consumer_evidence(consumer, oaif_observation):
     sibling_root = repository_root(sibling, oaif_observation)
     rows = []
     for record in EVIDENCE_RECORDS:
-        raw, error = _read_committed(ROOT, oaif_observation["commit"], record)
+        raw, error = read_committed(ROOT, oaif_observation["commit"], record)
         if raw is None:
             rows.append({"record": record, "state": "UNREADABLE", "reason": error, "pins": []})
             continue

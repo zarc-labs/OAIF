@@ -14,6 +14,23 @@ decision as a goal, not achieved.
 
 ## [Unreleased]
 
+### Changed
+
+- Consolidated duplicated governance code: one shared read-only Git-object
+  reader (`git`, `require_commit`, `commit_tree`, `commit_timestamp`,
+  `tree_entries`, `read_blobs`, `CommittedSource`, `committed_source`,
+  `read_committed`, `committed_bytes`) and one shared SPDX/provenance path
+  (`spdx_document`, `spdx_file_entry`, `spdx_relationships`,
+  `package_verification_code`, `builder_identity`, `provenance_envelope`) live
+  in `governance/build_review_bundle.py`. `validate_census`,
+  `release_manifest`, `release_sync_manifest`, `compatibility_matrix`,
+  `sbom_generator`, `provenance_recorder`, `publication_checklist` and the
+  review bundle builder now use them instead of parallel copies (2026-12-17).
+- The offline review-bundle consumer still needs only the two standard-library
+  modules `governance/build_review_bundle.py` and
+  `governance/verify_review_bundle.py`; generated SBOM, manifest, archive and
+  provenance schemas are unchanged (2026-12-17).
+
 ### Fixed
 
 - Use `PYTHON` when set and `python3` otherwise instead of a hardcoded

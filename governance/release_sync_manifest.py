@@ -16,14 +16,15 @@ a later verification of the same inputs are byte-identical.
 """
 import argparse
 import json
-from functools import lru_cache
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
 
-from governance.build_review_bundle import git_blob, require, sha256
+from governance.build_review_bundle import (
+    committed_source, git as _git, git_blob, read_committed, require, sha256,
+)
 from governance.validate_inventory import HEX40, valid_digest, valid_path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -217,128 +218,6 @@ BASE_LIMITATIONS = (
 )
 
 
-def _git(repository, *arguments):
-    """Run a read-only Git query with stderr captured so refusals stay quiet."""
-    result = subprocess.run(
-        ["git", "--no-replace-objects", "-C", str(repository), *arguments],
-        check=False, capture_output=True)
-    if result.returncode != 0:
-        raise subprocess.CalledProcessError(result.returncode, list(arguments))
-    return result.stdout
-
-
-def _git_batch(repository, blob_ids):
-    """Fetch several blob objects in one Git process."""
-    request = ("\n".join(blob_ids) + "\n").encode("ascii")
-    result = subprocess.run(
-        ["git", "--no-replace-objects", "-C", str(repository), "cat-file", "--batch"],
-        input=request, capture_output=True, check=False)
-    if result.returncode != 0:
-        raise subprocess.CalledProcessError(result.returncode, ["cat-file", "--batch"])
-    return result.stdout
-
-
-def _parse_batch(stdout):
-    """Split `cat-file --batch` output into {blob id: bytes or None}."""
-    result = {}
-    position = 0
-    while position < len(stdout):
-        end = stdout.find(b"\n", position)
-        if end == -1:
-            break
-        fields = stdout[position:end].decode("ascii", errors="replace").split()
-        position = end + 1
-        if len(fields) == 2 and fields[1] == "missing":
-            result[fields[0]] = None
-            continue
-        if len(fields) != 3:
-            raise ValueError("unexpected cat-file batch header")
-        size = int(fields[2])
-        result[fields[0]] = stdout[position:position + size]
-        position += size + 1
-    return result
-
-
-class CommittedSource:
-    """Read committed regular files from one repository with batched Git access.
-
-    The tree listing and every blob fetch are cached, so a manifest build costs a
-    handful of Git processes instead of one per file. Blob identity is verified
-    against the computed Git blob digest of the fetched bytes.
-    """
-
-    def __init__(self, repository, commit):
-        require(valid_digest(commit, HEX40), "an exact 40-hex commit is required")
-        self.repository = Path(repository)
-        self.commit = commit
-        require(_git(self.repository, "cat-file", "-t", commit).strip() == b"commit",
-                "revision must identify a commit")
-        self._modes = {}
-        for entry in _git(self.repository, "ls-tree", "-r", "-z", commit).split(b"\0"):
-            if not entry:
-                continue
-            metadata, separator, path = entry.partition(b"\t")
-            fields = metadata.split()
-            if separator and len(fields) == 3 and fields[1] == b"blob":
-                self._modes[path.decode("utf-8", errors="surrogateescape")] = (
-                    fields[0].decode("ascii"), fields[2].decode("ascii"))
-        self._raw = {}
-        self._missing = set()
-        self._contents = {}
-
-    def preload(self, paths):
-        pending = sorted({self._modes[path][1] for path in paths
-                          if path in self._modes and self._modes[path][0] == "100644"
-                          and self._modes[path][1] not in self._raw
-                          and self._modes[path][1] not in self._missing})
-        if not pending:
-            return
-        fetched = _parse_batch(_git_batch(self.repository, pending))
-        for blob in pending:
-            raw = fetched.get(blob)
-            if raw is None:
-                self._missing.add(blob)
-            elif git_blob(raw) != blob:
-                raise ValueError(f"blob identity mismatch: {blob}")
-            else:
-                self._raw[blob] = raw
-
-    def read(self, path):
-        """Return (raw bytes, None) or (None, reason); never an uncommitted copy."""
-        if path in self._contents:
-            return self._contents[path]
-        entry = self._modes.get(path)
-        if entry is None or entry[0] != "100644":
-            result = (None, f"expected regular committed file: {path}")
-        else:
-            blob = entry[1]
-            if blob not in self._raw and blob not in self._missing:
-                fetched = _parse_batch(_git_batch(self.repository, [blob]))
-                raw = fetched.get(blob)
-                if raw is None:
-                    self._missing.add(blob)
-                elif git_blob(raw) != blob:
-                    raise ValueError(f"blob identity mismatch: {blob}")
-                else:
-                    self._raw[blob] = raw
-            raw = self._raw.get(blob)
-            result = (raw, None) if raw is not None else (
-                None, f"blob object unreadable: {path}")
-        self._contents[path] = result
-        return result
-
-
-@lru_cache(maxsize=8)
-def committed_source(repository, commit):
-    """Cached per (repository, commit) so repeated reads share one tree listing."""
-    return CommittedSource(repository, commit)
-
-
-def read_committed(repository, commit, path):
-    """Public single-file read with the same (raw, error) contract."""
-    return committed_source(repository, commit).read(path)
-
-
 def canonical_bytes(record):
     """Deterministic serialization: sorted keys, two-space indent, single trailing LF."""
     return (json.dumps(record, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
@@ -450,14 +329,6 @@ def observe_repository(repository, commit=None, environment=None):
     }
 
 
-def _read_committed(root, commit, path):
-    """Read one committed file, returning (raw, error) instead of raising."""
-    try:
-        return read_committed(root, commit, path)
-    except (OSError, ValueError, TypeError, subprocess.CalledProcessError) as error:
-        return None, str(error)
-
-
 def _toml_version(raw):
     match = re.search(r'^version\s*=\s*"([^"]+)"',
                       raw.decode("utf-8", errors="replace"), re.MULTILINE)
@@ -479,7 +350,7 @@ def observe_version(repository, observation, environment=None):
     root = repository_root(repository, observation, environment)
     commit = observation["commit"]
     if repository == OAIF:
-        raw, error = _read_committed(root, commit, OAIF_POLICY)
+        raw, error = read_committed(root, commit, OAIF_POLICY)
         if raw is None:
             return {
                 "repository": meta["repository"],
@@ -502,7 +373,7 @@ def observe_version(repository, observation, environment=None):
                                "authorization are owner acts"),
         }
     for path in VERSION_PROBES[repository]:
-        raw, error = _read_committed(root, commit, path)
+        raw, error = read_committed(root, commit, path)
         if raw is None:
             continue
         version = None
@@ -549,7 +420,7 @@ def observe_dependencies(repository, observation, environment=None):
     root = repository_root(repository, observation, environment)
     manifests = []
     for path in DEPENDENCY_PROBES[repository]:
-        raw, error = _read_committed(root, observation["commit"], path)
+        raw, error = read_committed(root, observation["commit"], path)
         if raw is None:
             manifests.append({
                 "path": path,
@@ -592,7 +463,7 @@ def preload_contract_paths(root, commit, registry):
 
 def contract_identities(root, commit):
     """Immutable identities of the registered draft contract artifacts."""
-    raw, error = _read_committed(root, commit, "registry/draft-interfaces.json")
+    raw, error = read_committed(root, commit, "registry/draft-interfaces.json")
     require(raw is not None, f"registry/draft-interfaces.json unreadable: {error}")
     registry = json.loads(raw.decode("utf-8"))
     require(registry.get("schema") == "oaif.draft-interface-registry/1"
@@ -607,7 +478,7 @@ def contract_identities(root, commit):
             path = entry.get(key)
             if not isinstance(path, str) or not valid_path(path):
                 continue
-            content, problem = _read_committed(root, commit, path)
+            content, problem = read_committed(root, commit, path)
             if content is None:
                 identities.append({
                     "contract": identifier,
@@ -647,7 +518,7 @@ def candidate_identity(root, commit):
         pass  # individual reads report their own reason
     for name in names:
         path = f"candidates/0.1.0-candidate.1/{name}"
-        raw, error = _read_committed(root, commit, path)
+        raw, error = read_committed(root, commit, path)
         if raw is None:
             rows.append({"path": path, "state": "NOT_PRESENT", "reason": error,
                          "sha256": None, "git_blob": None, "bytes": None})

@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 import subprocess
 
-from governance.build_review_bundle import PREFIX, FILES, validate_candidate, git_blob
+from governance.build_review_bundle import (
+    PREFIX, FILES, committed_bytes, git, git_blob, tree_entries, validate_candidate,
+)
 from governance.validate_inventory import HEX40, validate_inventory, valid_digest, valid_path
 
 
@@ -113,22 +115,10 @@ def validate_census(data, inventory):
     return errors
 
 
-def git(repository, *arguments):
-    return subprocess.run(
-        ["git", "--no-replace-objects", "-C", str(repository), *arguments],
-        check=True, capture_output=True,
-    ).stdout
-
-
 def read_tree(repository, commit):
     tree = git(repository, "rev-parse", "--verify", f"{commit}^{{tree}}").strip().decode("ascii")
-    entries = {}
-    for entry in git(repository, "ls-tree", "-r", "-z", tree).split(b"\0"):
-        if entry:
-            metadata, path = entry.split(b"\t", 1)
-            _, object_type, digest = metadata.split()
-            if object_type == b"blob":
-                entries[path.decode("utf-8", errors="surrogateescape")] = digest.decode("ascii")
+    entries = {path: oid for _, kind, oid, path in tree_entries(repository, tree)
+               if kind == "blob"}
     return tree, entries
 
 
@@ -176,24 +166,6 @@ def verify_git_sources(census, inventory, repositories):
         if name in current and current[name].get(path) != row["current_git_blob"]:
             errors.append(f"{name}:{path}: census blob differs from the pinned Git tree")
     return errors
-
-
-def committed_bytes(repository, revision, path):
-    """Read a regular committed file, never an uncommitted worktree copy."""
-    if not valid_digest(revision, HEX40):
-        raise ValueError("exact commit ID required")
-    if git(repository, "cat-file", "-t", revision).strip() != b"commit":
-        raise ValueError("revision must identify a commit")
-    entry = git(repository, "ls-tree", revision, "--", path).rstrip(b"\n")
-    metadata, separator, name = entry.partition(b"\t")
-    fields = metadata.split()
-    if (not separator or name != path.encode("utf-8") or len(fields) != 3
-            or fields[:2] != [b"100644", b"blob"]):
-        raise ValueError(f"expected regular committed file: {path}")
-    raw = git(repository, "cat-file", "blob", fields[2].decode("ascii"))
-    if git_blob(raw).encode("ascii") != fields[2]:
-        raise ValueError(f"blob identity mismatch: {path}")
-    return raw
 
 
 def verify_candidate_parity(oaif, oaif_commit, zarc, zarc_commit,

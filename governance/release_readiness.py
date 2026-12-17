@@ -10,10 +10,10 @@ from pathlib import Path
 import subprocess
 
 from governance.build_review_bundle import (
-    ROOT, candidate_files, git, require, sha256, unique_manifest_fields,
-    validate_candidate,
+    ROOT, candidate_files, committed_bytes, git, require, sha256,
+    unique_manifest_fields, validate_candidate,
 )
-from governance.validate_census import committed_bytes, same_counts, validate_census
+from governance.validate_census import same_counts, validate_census
 from governance.validate_inventory import valid_path
 
 DECISIONS = {

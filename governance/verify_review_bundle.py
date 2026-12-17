@@ -10,7 +10,7 @@ import sys
 import zipfile
 
 from .build_review_bundle import (
-    ARCHIVE, FILES, VERSION, bundle_index, require, sha256,
+    ARCHIVE, FILES, VERSION, bundle_index, package_verification_code, require, sha256,
     unique_manifest_fields, validate_candidate,
 )
 
@@ -145,8 +145,7 @@ def verify_review_metadata(raw, expected_sha256, expected_commit,
         ids.add(file_id)
     require(seen == set(members), "incomplete SBOM file coverage")
     require(package.get("packageVerificationCode") == {
-                "packageVerificationCodeValue":
-                    hashlib.sha1("".join(sorted(sha1s)).encode("ascii")).hexdigest()},
+                "packageVerificationCodeValue": package_verification_code(sha1s)},
             "SBOM package verification code mismatch")
     relationships = sbom.get("relationships")
     require(isinstance(relationships, list)

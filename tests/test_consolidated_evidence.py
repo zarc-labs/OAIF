@@ -119,5 +119,20 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     ]).decode().strip()
                     self.assertEqual(original, historical)
                     self.assertEqual(current, "fbac72b76775f5001e6be798458d446cb5586ff7", path)
+                elif (path, historical) == (
+                    "governance/build_review_bundle.py",
+                    "f82f95a23ce908780bbf8abaa590aa63fb467f1a",
+                ):
+                    # Reviewed successor: the 2026-12-17 governance
+                    # consolidation moved the shared Git-object reader and the
+                    # shared SPDX/provenance helpers into this standard-library
+                    # module. The frozen historical records keep the prior pin;
+                    # require the exact reviewed successor. All other drift fails.
+                    original = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        "bb01890fac5b10384158c224f760002de542f15c:" + path,
+                    ]).decode().strip()
+                    self.assertEqual(original, historical)
+                    self.assertEqual(current, "c6c4d1bdf7bce54d46dae37c6ee4d91c061a857a", path)
                 else:
                     self.assertEqual(current, historical, path)

@@ -11,20 +11,17 @@ Determinism rules:
   wall clock, so the same commit always yields identical bytes.
 """
 import argparse
-from datetime import datetime, timezone
 import json
 from pathlib import Path
 import subprocess
 
-from governance.build_review_bundle import ROOT, git, json_bytes, require, sha256
+from governance.build_review_bundle import (
+    ROOT, commit_timestamp, json_bytes, require, sha256, spdx_document, spdx_file_entry,
+    spdx_relationships,
+)
 from governance.release_manifest import require_exact_commit, tracked_blob_entries
 
 SCHEMA = "oaif.d09-review-sbom/1"
-
-
-def commit_timestamp(repo, revision):
-    epoch = int(git(repo, "show", "-s", "--format=%ct", revision).strip())
-    return datetime.fromtimestamp(epoch, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def content_hash(entries):
@@ -39,56 +36,41 @@ def build_sbom(repo, revision):
     digest = content_hash(entries)
     timestamp = commit_timestamp(repo, revision)
     files = []
-    relationships = [{"spdxElementId": "SPDXRef-DOCUMENT",
-                      "relationshipType": "DESCRIBES",
-                      "relatedSpdxElement": "SPDXRef-OAIFTree"}]
+    file_ids = []
     for number, row in enumerate(entries, 1):
         file_id = f"SPDXRef-File-{number}"
-        files.append({
-            "SPDXID": file_id,
-            "fileName": f"./{row['path']}",
-            "checksums": [
-                {"algorithm": "SHA256", "checksumValue": row["sha256"]},
-                {"algorithm": "SHA1", "checksumValue": row["git_blob"]},
-            ],
-            "fileTypes": ["SOURCE"],
-            "licenseConcluded": "NOASSERTION",
-            "licenseInfoInFiles": ["NOASSERTION"],
-            "copyrightText": "NOASSERTION",
-        })
-        relationships.append({"spdxElementId": "SPDXRef-OAIFTree",
-                              "relationshipType": "CONTAINS",
-                              "relatedSpdxElement": file_id})
-    sbom = {
-        "spdxVersion": "SPDX-2.3",
-        "dataLicense": "CC0-1.0",
-        "SPDXID": "SPDXRef-DOCUMENT",
-        "name": "OAIF committed-tree review inventory",
-        "documentNamespace": f"https://github.com/zarc-labs/OAIF/spdx/d09/{revision}/{digest}",
-        "creationInfo": {
-            "creators": ["Tool: OAIF d09 SBOM generator (draft, non-normative)"],
-            "created": timestamp,
-            "comment": "Timestamp is derived from the source commit epoch for reproducible generation.",
-        },
-        "comment": ("Review-only inventory. NOASSERTION throughout: no license conclusion, "
-                    "rights clearance, license grant, production qualification or adoption "
-                    "is asserted by this document."),
-        "packages": [{
-            "SPDXID": "SPDXRef-OAIFTree",
-            "name": "oaif-source-tree",
-            "versionInfo": "REVIEW_ONLY",
-            "downloadLocation": "NOASSERTION",
-            "filesAnalyzed": True,
-            "checksums": [{"algorithm": "SHA256", "checksumValue": digest}],
-            "licenseConcluded": "NOASSERTION",
-            "licenseDeclared": "NOASSERTION",
-            "licenseInfoFromFiles": ["NOASSERTION"],
-            "copyrightText": "NOASSERTION",
-        }],
-        "files": files,
-        "relationships": relationships,
-        "hasExtractedLicensingInfos": [],
+        file_ids.append(file_id)
+        files.append(spdx_file_entry(
+            file_id, f"./{row['path']}",
+            [{"algorithm": "SHA256", "checksumValue": row["sha256"]},
+             {"algorithm": "SHA1", "checksumValue": row["git_blob"]}],
+            file_types=["SOURCE"]))
+    package = {
+        "SPDXID": "SPDXRef-OAIFTree",
+        "name": "oaif-source-tree",
+        "versionInfo": "REVIEW_ONLY",
+        "downloadLocation": "NOASSERTION",
+        "filesAnalyzed": True,
+        "checksums": [{"algorithm": "SHA256", "checksumValue": digest}],
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "licenseInfoFromFiles": ["NOASSERTION"],
+        "copyrightText": "NOASSERTION",
     }
+    sbom = spdx_document(
+        name="OAIF committed-tree review inventory",
+        namespace=f"https://github.com/zarc-labs/OAIF/spdx/d09/{revision}/{digest}",
+        created=timestamp,
+        creators=["Tool: OAIF d09 SBOM generator (draft, non-normative)"],
+        creation_comment=("Timestamp is derived from the source commit epoch for "
+                          "reproducible generation."),
+        comment=("Review-only inventory. NOASSERTION throughout: no license conclusion, "
+                 "rights clearance, license grant, production qualification or adoption "
+                 "is asserted by this document."),
+        package=package, files=files,
+        relationships=spdx_relationships("SPDXRef-OAIFTree", file_ids),
+        extra={"hasExtractedLicensingInfos": []},
+    )
     return json_bytes(sbom)
 
 

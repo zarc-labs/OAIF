@@ -11,36 +11,29 @@ Determinism rules:
   clock, so the same commit and subject always yield identical bytes.
 """
 import argparse
-from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
 import subprocess
 
-from governance.build_review_bundle import ROOT, git, git_blob, json_bytes, require, sha256
+from governance.build_review_bundle import (
+    ROOT, builder_identity, commit_timestamp, commit_tree, committed_bytes,
+    git_blob, json_bytes, provenance_envelope, read_committed, require, sha256,
+)
 from governance.release_manifest import require_exact_commit
 
 SCHEMA = "oaif.d09-review-provenance/1"
 RECORDER_PATH = "governance/provenance_recorder.py"
 
 
-def commit_timestamp(repo, revision):
-    epoch = int(git(repo, "show", "-s", "--format=%ct", revision).strip())
-    return datetime.fromtimestamp(epoch, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
 def committed_subject(repo, revision, tree_path):
     """Locate a repo-relative subject path in the committed tree, if present."""
     if not tree_path or tree_path.startswith("/") or re.fullmatch(r"[A-Za-z]:.*", tree_path):
         return None
-    try:
-        entry = git(repo, "ls-tree", revision, "--", tree_path).split()
-    except subprocess.CalledProcessError:
+    raw, _ = read_committed(repo, revision, tree_path)
+    if raw is None:
         return None
-    if len(entry) != 4 or entry[1] != b"blob":
-        return None
-    raw = git(repo, "show", f"{revision}:{tree_path}")
-    return {"path": tree_path, "git_blob": entry[2].decode("ascii"),
+    return {"path": tree_path, "git_blob": git_blob(raw),
             "bytes": len(raw), "sha256": sha256(raw)}
 
 
@@ -71,33 +64,22 @@ def record_provenance(repo, revision, subject_path):
                                    committed["sha256"] == subject_record["sha256"],
                                "committed_record": committed})
     recorder = Path(__file__).resolve()
-    committed_builder = git(repo, "show", f"{revision}:{RECORDER_PATH}")
+    committed_builder = committed_bytes(repo, revision, RECORDER_PATH)
     executed_builder = recorder.read_bytes()
-    provenance = {
-        "schema": SCHEMA,
-        "status": "UNSIGNED_REVIEW_PROVENANCE",
-        "normative_admission": False,
+    provenance = provenance_envelope(
+        SCHEMA, "UNSIGNED_REVIEW_PROVENANCE", revision,
+        commit_tree(repo, revision), commit_timestamp(repo, revision),
+        builder_identity(committed_builder, executed_builder, path=RECORDER_PATH),
+        subject_record)
+    provenance.update({
         "production_publication_authorized": False,
-        "source_authentication": "NOT VERIFIED",
-        "signature": "NONE",
         "rights_clearance": "NOT_RECORDED",
-        "source_repository": "zarc-labs/OAIF",
-        "source_commit": revision,
-        "source_tree": git(repo, "rev-parse", f"{revision}^{{tree}}").strip().decode("ascii"),
-        "source_commit_time": commit_timestamp(repo, revision),
-        "builder": {
-            "path": RECORDER_PATH,
-            "committed_sha256": sha256(committed_builder),
-            "executed_sha256": sha256(executed_builder),
-            "matches_committed_bytes": executed_builder == committed_builder,
-        },
-        "subject": subject_record,
         "limitations": [
             "Unsigned provenance is not source authentication or a signed release.",
             "Builder identity comparison does not qualify the build environment.",
             "No rights clearance, license grant or adoption is asserted.",
         ],
-    }
+    })
     return json_bytes(provenance)
 
 

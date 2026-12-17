@@ -14,67 +14,31 @@ Determinism rules:
 import argparse
 import json
 from pathlib import Path
-import re
 import subprocess
 
-from governance.build_review_bundle import ROOT, git, git_blob, json_bytes, require, sha256
+from governance.build_review_bundle import (
+    ROOT, commit_tree, git_blob, json_bytes, read_blobs, require, require_commit, sha256,
+    tree_entries,
+)
 
 SCHEMA = "oaif.release-manifest/1"
-COMMIT_RE = re.compile(r"[0-9a-f]{40}")
-
-
-def require_exact_commit(repo, revision):
-    require(isinstance(revision, str) and COMMIT_RE.fullmatch(revision) is not None,
-            "exact 40-hex Git commit required")
-    require(git(repo, "cat-file", "-t", revision).strip() == b"commit",
-            "source revision must be a commit")
-
-
-def blob_batch(repo, oids):
-    """Read committed blobs in input order via a single cat-file --batch.
-
-    The whole batch is fed through communicate() to avoid the classic
-    stdin-stdout pipe deadlock on large trees.
-    """
-    completed = subprocess.run(
-        ["git", "--no-replace-objects", "-C", str(repo), "cat-file", "--batch"],
-        input=b"".join(oid.encode("ascii") + b"\n" for oid in oids),
-        stdout=subprocess.PIPE, check=True)
-    out = completed.stdout
-    result = []
-    pos = 0
-    for _ in oids:
-        line_end = out.index(b"\n", pos)
-        oid, kind, size = out[pos:line_end].split()
-        require(kind == b"blob", "expected a blob in cat-file batch")
-        size = int(size)
-        start = line_end + 1
-        data = out[start:start + size]
-        require(len(data) == size, "truncated cat-file batch content")
-        result.append((oid.decode("ascii"), data))
-        pos = start + size + 1  # skip the trailing newline after each blob
-    return result
+require_exact_commit = require_commit
 
 
 def tracked_blob_entries(repo, revision):
     """Deterministic inventory of every tracked blob at the exact revision."""
     require_exact_commit(repo, revision)
-    listing = git(repo, "ls-tree", "-r", "-z", revision).split(b"\0")
     records = []
-    for record in listing:
-        if not record:
-            continue
-        meta, _, path = record.partition(b"\t")
-        mode, kind, oid = meta.split()
-        require(kind == b"blob" and mode in (b"100644", b"100755"),
-                f"unexpected tree entry type: {path.decode('utf-8', 'replace')}")
-        records.append((path.decode("utf-8"), oid.decode("ascii")))
+    for mode, kind, oid, path in tree_entries(repo, revision):
+        require(kind == "blob" and mode in ("100644", "100755"),
+                f"unexpected tree entry type: {path}")
+        records.append((path, oid))
     records.sort(key=lambda item: item[0])
-    blobs = dict(blob_batch(repo, [oid for _, oid in records]))
+    blobs = read_blobs(repo, [oid for _, oid in records])
     entries = []
     for path, oid in records:
-        raw = blobs[oid]
-        require(git_blob(raw) == oid, f"blob digest mismatch for {path}")
+        raw = blobs.get(oid)
+        require(raw is not None and git_blob(raw) == oid, f"blob digest mismatch for {path}")
         entries.append({"path": path, "git_blob": oid,
                         "bytes": len(raw), "sha256": sha256(raw)})
     return entries
@@ -89,7 +53,7 @@ def content_digest(entries):
 def build_manifest(repo, revision):
     """Return the deterministic manifest bytes for the exact revision."""
     entries = tracked_blob_entries(repo, revision)
-    tree = git(repo, "rev-parse", f"{revision}^{{tree}}").strip().decode("ascii")
+    tree = commit_tree(repo, revision)
     manifest = {
         "schema": SCHEMA,
         "source_repository": "zarc-labs/OAIF",
