@@ -7,6 +7,20 @@ on:
 permissions:
   contents: read
 jobs:
+  terminology:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      # OAIF's controlled vocabulary is the D01 terminology layer
+      # (requirements/draft-increment-01/normative-terminology-review-2026-12-16.json);
+      # this gate recomputes every recorded term, modal and status count against the
+      # candidate register at the exact revision. No new vocabulary is introduced.
+      - name: Verify the D01 controlled terminology layer against the candidate register
+        run: python -m unittest discover -s tests -p "test_d01_candidate_reconciliation.py" -v
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -117,3 +131,28 @@ jobs:
           name: oaif-non-normative-review-bundle
           path: ${{ runner.temp }}/oaif-review-first/
           if-no-files-found: error
+  verdict:
+    name: Required consolidated verification verdict
+    if: always()
+    needs:
+      - terminology
+      - verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CALL_RESULTS: ${{ toJSON(needs) }}
+    steps:
+      - name: Require every consolidated verification job to succeed
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          results = json.loads(os.environ["CALL_RESULTS"])
+          if len(results) != 2:
+              raise SystemExit("Incomplete consolidated verification inventory")
+          incomplete = {name: result.get("result") for name, result in results.items()
+                        if result.get("result") != "success"}
+          if incomplete:
+              raise SystemExit("Consolidated verification incomplete: " + json.dumps(incomplete, sort_keys=True))
+          print("All consolidated verification jobs succeeded; normative admission and product acceptance NOT RUN")
+          PY
