@@ -23,7 +23,7 @@ import sys
 
 from governance.build_review_bundle import git_blob, require, sha256
 from governance.release_sync_manifest import (
-    OAIF, ROOT, STUDIO, ZARC, canonical_bytes, observe_repository, preload_contract_paths,
+    OAIF, ROOT, STUDIO, ZARC, _git, canonical_bytes, observe_repository, preload_contract_paths,
     read_committed, repository_root, sibling_source, valid_digest,
 )
 from governance.validate_inventory import HEX40
@@ -124,16 +124,6 @@ ROLLBACK_NOTES = (
     "Rollback of a published immutable identity is impossible by definition; a corrected "
     "artifact receives a new identity and a new version.",
 )
-
-
-def _git(repository, *arguments):
-    """Run a read-only Git query with stderr captured so refusals stay quiet."""
-    result = subprocess.run(
-        ["git", "--no-replace-objects", "-C", str(repository), *arguments],
-        check=False, capture_output=True)
-    if result.returncode != 0:
-        raise subprocess.CalledProcessError(result.returncode, list(arguments))
-    return result.stdout
 
 
 def _read_committed(root, commit, path):

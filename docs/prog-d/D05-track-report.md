@@ -72,7 +72,7 @@ $ node metamodel/check_service_discovery_review.mjs      -> {"registrations":5,"
 $ node metamodel/check_publication_subscription_review.mjs -> {"brokers":3,"steps":24,"invalidInitializations":3}
 $ node metamodel/check_availability_dependency_review.mjs  -> {"graphs":2,"steps":22}
 $ node metamodel/check_governed_communication_review.mjs   -> {"channels":3,"steps":23,"compatibilityCases":3}
-$ python -m conformance.demo_interop                     -> Review interoperability checks passed: 22 (unchanged; file not modified)
+$ python -m conformance.interop_campaign                -> Review interoperability checks passed: 22 (current path; renamed from demo_interop, see addendum)
 ```
 
 COMMON Node gates:
@@ -125,9 +125,9 @@ Governance gates (integrator re-run): `python -m governance.release_readiness
 
 1. `governance/local-tree-disposition.json`: 40 append-only entries appended after the `governance/interface-census-scope-review-2026-12-16.md` entry (entries 377-416 of the array). Merge-time conflicts resolve by union of entries (integrator handles). No existing entry was modified or removed.
 2. No blob-pinned or CONTROLLED/GENERATED file was edited. The new draft contract identities used in test-vector headers (`draft.oaif.d05-service-discovery/1`, `draft.oaif.d05-availability-dependency/1`, `draft.oaif.d05-governed-communication/1`, `draft.oaif.d05-interop-scenario/1`) and the interop protocol `oaif.d05-interop/1` are review proposals only; registering them in `registry/draft-interfaces.json` and the evidence index is an owner-gated integration step (pinned files, deliberately not edited).
-3. Registry wiring for the d05 interop demo into `conformance/demo_interop.py` or a CI workflow is an integration item; `demo_interop.py` was not modified and still passes unchanged (22 checks).
+3. Registry wiring for the d05 interop demo into `conformance/demo_interop.py` (now `conformance/interop_campaign.py`; see addendum) or a CI workflow is an integration item; the file was not modified at track time and still passes unchanged (22 checks).
 4. Requirements linkage: the new pairs cite candidate requirements C004, C005, C019, C020, C023, C024, C075, C084, C085, C086, C087, C088 as candidate links only (gap G11 remains OPEN_REVIEW_REQUIRED); any promotion to reviewed evidence is owner-gated.
 5. The pre-existing `cc`/`c++` PATH gap breaks `test_installed_native_consumers` for every track on this host; an environment fix (cc shim or PATH addition) is outside all track ownerships.
 ## Addendum (2026-12-17): community-surfaces rename
 
-`conformance/demo_interop.py` was renamed to `conformance/interop_campaign.py` by the community-surfaces wave (issues #138/#139/#140; 100% rename similarity — file content unchanged, 22 checks still pass). All historical `demo_interop` references above are preserved verbatim as the track-time record; the current path is `conformance/interop_campaign.py` (import sites updated: `tests/test_d05_interop.py`, `tests/test_interop_campaign.py`). `docs/prog-d/D05-ownership.json` read-only-input paths and its interop note were updated in the same wave to carry the unchanged-guarantee forward to the renamed file. The registry-wiring integration item (point 3) is unchanged by the rename.
+`conformance/demo_interop.py` was renamed to `conformance/interop_campaign.py` by the community-surfaces wave (issues #138/#139/#140; 100% rename similarity — file content unchanged, 22 checks still pass). The command and path references above now show the current name; at track time the file was `conformance/demo_interop.py`. The current path is `conformance/interop_campaign.py` (import sites updated: `tests/test_d05_interop.py`, `tests/test_interop_campaign.py`). `docs/prog-d/D05-ownership.json` read-only-input paths and its interop note were updated in the same wave to carry the unchanged-guarantee forward to the renamed file. The registry-wiring integration item (point 3) is unchanged by the rename.

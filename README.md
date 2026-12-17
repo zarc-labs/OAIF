@@ -30,6 +30,8 @@ The [15 December discovery increment](governance/interface-discovery-2026-12-15.
 
 Use CPython 3.12 on a platform for which the lock includes compatible wheels. The standalone workflow runs on Ubuntu 24.04.
 
+The full suite and the draft review runner also need Node.js (`node`), a C11 compiler (`cc` and `c++`), CMake 3.20 or newer (`cmake` and `ctest`), and a Python interpreter. The commands below use `python`; use `python3` where that is the interpreter name. Node-spawned Python peers use the `PYTHON` environment variable when set, otherwise `python3`.
+
 ```sh
 python -m pip install --require-hashes --only-binary=:all: --no-deps -r tests/requirements.txt
 python -m pip check

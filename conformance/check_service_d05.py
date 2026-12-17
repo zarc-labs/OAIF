@@ -50,9 +50,9 @@ def subset(expected, actual):
     return expected == actual
 
 
-def run_case(command, case):
+def run_case(command, case, env=None):
     with subprocess.Popen(command, cwd=ROOT, stdin=subprocess.PIPE,
-                          stdout=subprocess.PIPE, text=True) as child:
+                          stdout=subprocess.PIPE, text=True, env=env) as child:
         frames = 0
         try:
             for index, frame in enumerate(case["frames"]):

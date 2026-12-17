@@ -14,6 +14,29 @@ decision as a goal, not achieved.
 
 ## [Unreleased]
 
+### Fixed
+
+- Use `PYTHON` when set and `python3` otherwise instead of a hardcoded
+  `python` launcher in the Node D05 gate and participant relay
+  (`conformance/check_service_d05.mjs`,
+  `conformance/d05-interop/participant_node.mjs`), and use `sys.executable`
+  in the publication checklist tests (`tests/test_d09_publication_checklist.py`),
+  so the review checks run on hosts that only provide `python3` (2026-12-17).
+- Reject unsafe member paths before extracting the `git archive` used by the
+  consolidated review runner (`conformance/run_review.py`) (2026-12-17).
+- Report a missing or oversized draft profile archive with exit 1 instead of a
+  traceback (`governance/verify_draft_profile_bundle.py`) (2026-12-17).
+- State the full standalone verification prerequisites (Node.js, C11/C++
+  compiler, CMake with CTest, Python launcher) in `README.md` and
+  `docs/draft-conformance-guide.md` (2026-12-17).
+- Correct documentation drift: CHANGELOG CI trigger description, the D05 track
+  report command (`conformance.interop_campaign`), and "registered" instead of
+  "approved" check adapters in the draft conformance guide (2026-12-17).
+- Raise the standalone review workflow `verify` job timeout to 30 minutes, and
+  remove the duplicated committed-file reader in
+  `governance/publication_checklist.py` and duplicated Git helper in
+  `governance/compatibility_matrix.py` (2026-12-17).
+
 ### Added
 
 - Dedicated regression test for the cross-language observation exchange entry
@@ -41,8 +64,9 @@ decision as a goal, not achieved.
 - **2026-12-16** — Programmes D01–D09 and E08 review increments integrated
   (`62eb4d5`, `a5360a2`, PR #137 `f91799e`); D01 normative terminology review
   layer recorded (`requirements/draft-increment-01/normative-terminology-review-2026-12-16.json`).
-- **2026-12-17** — CI model consolidated to single verification on push to
-  main (`291a647`); community surfaces, counter fixture parity and interop
+- **2026-12-17** — CI model consolidated into a single standalone review
+  workflow that runs on push and pull request to `main` and `pre-main`
+  (`291a647`, `acc5d1a`); community surfaces, counter fixture parity and interop
   campaign naming fixes (`7647534b`, issues #138–#140); portability/encoding
   and compiler-fallback fix waves (`5b58976`, `d42c11b`); Apache-2.0 SPDX
   header added to the standalone review workflow (`4240dbc`).

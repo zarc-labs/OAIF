@@ -57,9 +57,9 @@ def main():
     parser.add_argument("--expected-sha256", required=True)
     parser.add_argument("--expected-commit", required=True)
     args = parser.parse_args()
-    if args.archive.stat().st_size > MAX_BYTES:
-        parser.exit(1, "archive too large\n")
     try:
+        if args.archive.stat().st_size > MAX_BYTES:
+            parser.exit(1, "archive too large\n")
         report = verify(args.archive.read_bytes(), args.expected_sha256, args.expected_commit)
     except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as error:
         parser.exit(1, f"draft bundle refused: {error}\n")

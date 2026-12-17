@@ -5,7 +5,8 @@ contract, production release, external certification or authorized product
 cutover follows from a passing report.
 
 On a Git checkout, install the hash-pinned Python verification dependencies
-using the main README, and make Node.js and a C11 compiler available.
+using the main README, and make Node.js, a C11 compiler (`cc` and `c++`), and
+CMake 3.20 or newer (`cmake` and `ctest`) available.
 Run the entire standalone test suite, then:
 
     python -m conformance.run_review --output draft-conformance-report.json
@@ -45,7 +46,7 @@ The digest must come from a trusted separate process; integrity is not authentic
 
 ## Registry-driven execution
 
-Every registry entry declares review-check identifiers and exact fixture identities. The consolidated runner selects the approved check adapters from that registry, runs them against an isolated archive of the exact Git commit, rejects missing execution evidence and records coverage, tool versions and fixture digests. Python results are still module-level review checks, not independently verified per-obligation coverage. The offline draft archive verifier requires the standard-library-only governance/draft_registry.py helper beside it.
+Every registry entry declares review-check identifiers and exact fixture identities. The consolidated runner selects the registered check adapters from that registry, runs them against an isolated archive of the exact Git commit, rejects missing execution evidence and records coverage, tool versions and fixture digests. Python results are still module-level review checks, not independently verified per-obligation coverage. The offline draft archive verifier requires the standard-library-only governance/draft_registry.py helper beside it.
 
 ## Generated representation foundation
 

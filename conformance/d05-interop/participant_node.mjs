@@ -189,7 +189,7 @@ function hostLoop() {
 }
 
 function relayLoop(peer) {
-  const command = peer.endsWith(".py") ? "python" : process.execPath;
+  const command = peer.endsWith(".py") ? (process.env.PYTHON || "python3") : process.execPath;
   const peerProcess = spawn(command, [peer], {stdio: ["pipe", "pipe", "inherit"]});
   let buffer = "";
   process.stdin.setEncoding("utf8");

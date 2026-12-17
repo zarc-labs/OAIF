@@ -82,8 +82,9 @@ async function interop() {
   if (scenario.status !== "REVIEW_ONLY" || scenario.contract !== "draft.oaif.d05-interop-scenario/1") throw Error("scenario scope");
   const python = ROOT + "conformance/d05-interop/participant_python.py";
   const node = ROOT + "conformance/d05-interop/participant_node.mjs";
+  const pythonCommand = process.env.PYTHON || "python3";
   const phases = [
-    {name: "direct-python-host", command: "python", args: [python]},
+    {name: "direct-python-host", command: pythonCommand, args: [python]},
     {name: "relay-node-host-to-python-peer", command: process.execPath, args: [node, "--peer", python]}
   ];
   const results = [];

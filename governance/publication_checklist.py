@@ -20,6 +20,7 @@ from governance.build_review_bundle import ROOT, git, require, sha256
 from governance.release_manifest import require_exact_commit, verify_manifest
 from governance.sbom_generator import verify_sbom
 from governance.provenance_recorder import verify_provenance
+from governance.validate_census import committed_bytes
 
 SCHEMA = "oaif.d09-publication-checklist/1"
 POLICY_RECORDS = (
@@ -33,10 +34,6 @@ OWNER_GATED_ITEMS = (
     "release_authorization",
     "adoption_decision",
 )
-
-
-def committed_bytes(repo, revision, path):
-    return git(repo, "show", f"{revision}:{path}")
 
 
 def validate_checklist(repo, revision, directory):

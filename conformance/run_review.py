@@ -107,6 +107,11 @@ def run_review():
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+            for member in zipped.infolist():
+                name = member.filename
+                if (not name or name.startswith("/") or "\\" in name
+                        or ".." in Path(name).parts):
+                    raise ValueError("unsafe review archive member")
             zipped.extractall(root)
         files, coverage = registry_inventory(lambda name: read_file(root, name))
         hashes = {name: hashlib.sha256(raw).hexdigest() for name, raw in sorted(files.items())}

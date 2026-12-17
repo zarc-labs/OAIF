@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -106,7 +107,7 @@ class PublicationChecklistTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             directory = write_checklist(d, self.revision, sbom=False)
             proc = subprocess.run(
-                ["python", "-m", "governance.publication_checklist",
+                [sys.executable, "-m", "governance.publication_checklist",
                  "--commit", self.revision, "--directory", str(directory)],
                 cwd=ROOT, capture_output=True, text=True, timeout=300)
         self.assertEqual(proc.returncode, 1)
@@ -131,7 +132,7 @@ class PublicationChecklistTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             directory = write_checklist(d, self.revision)
             proc = subprocess.run(
-                ["python", "-m", "governance.publication_checklist",
+                [sys.executable, "-m", "governance.publication_checklist",
                  "--commit", self.revision, "--directory", str(directory),
                  "--require-publication"],
                 cwd=ROOT, capture_output=True, text=True, timeout=300)

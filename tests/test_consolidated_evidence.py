@@ -75,10 +75,12 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                 }:
                     # Reviewed successor chain: run_review.py moved from
                     # 8a918dd to 2b3e0a2 in the portability fix wave (explicit
-                    # UTF-8 read + LF-canonical report write); the runner test
-                    # was not touched by the wave and keeps its successor.
+                    # UTF-8 read + LF-canonical report write), then to 57c1fca
+                    # with review-archive member path validation; the runner
+                    # test was not touched by either wave and keeps its
+                    # successor.
                     successors = {
-                        "conformance/run_review.py": "2b3e0a217c5dfd00d8cd73da8aaf7770eb144d26",
+                        "conformance/run_review.py": "57c1fcae4e1b6c57df00c3632906cd5b9febe7e1",
                         "tests/test_review_conformance_runner.py": "d80c659d99327d45f4145f9029fd035e85d8bd85",
                     }
                     original = subprocess.check_output([

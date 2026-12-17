@@ -6,6 +6,7 @@ Local stdio subprocess fixtures only: no network services, no external
 infrastructure. Review-only; no product execution or independent qualification.
 """
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -15,11 +16,12 @@ from conformance.check_service_d05 import NODE_PARTICIPANT, PYTHON_PARTICIPANT, 
 
 PY = sys.executable
 NODE = "node"
+ENV = {**os.environ, "PYTHON": PY}
 
 
 def gate(command):
     run = subprocess.run(command, cwd=ROOT, check=True, capture_output=True,
-                         text=True, timeout=600)
+                         text=True, timeout=600, env=ENV)
     report = json.loads(run.stdout)
     return report
 
@@ -107,7 +109,7 @@ class D05InteropTests(unittest.TestCase):
                     "frames": [{"method": "describe", "params": {},
                                 "expect": {"result": {"protocol": "oaif.d05-interop/1",
                                                      "participant": expected}}}]}
-            self.assertEqual(run_case(command, case)["frames"], 1)
+            self.assertEqual(run_case(command, case, env=ENV)["frames"], 1)
 
     def test_scenario_covers_mandatory_negatives(self):
         scenario = json.loads((ROOT / "test-vectors/d05-interop-scenario-v1.json").read_text(encoding="utf-8"))
