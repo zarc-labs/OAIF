@@ -16,6 +16,19 @@ decision as a goal, not achieved.
 
 ### Added
 
+- `governance/full-tree-audit-evidence-2026-12-17.json` and
+  `tests/test_full_tree_audit_evidence.py`: measured audit evidence for issue
+  #24. Reconciles the disposition ledger's `baseline_commit`
+  (`95b7604`, 29 tracked files) against the current tree and concludes the
+  pair is an immutable historical pointer rather than a stale value, so it is
+  left byte-identical. Records the SPDX header rollout metric (4 files at
+  `51859e7` to 238 files at `c802ab7`, rolled out by `70d22e2` and merged by
+  pull request #147), the verification commands actually executed at
+  `c802ab7`, and a deterministic triage of all 87 `COMPLETE` disposition
+  entries. The ledger `status` stays
+  `PROVISIONAL_DISPOSITION_NOT_FULL_AUDIT`; no status is upgraded and nothing
+  normative is admitted. The test recomputes every recorded number from the
+  live tree and the Git object database (issue #24, 2026-12-17).
 - Draft release staging workflow `.github/workflows/release-staging.yml`
   (`workflow_dispatch`, optional exact revision): double-builds and verifies
   the release manifest, review SBOM, unsigned manifest provenance, draft
