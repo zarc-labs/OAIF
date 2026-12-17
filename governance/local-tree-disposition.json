@@ -326,6 +326,14 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "tests/test_local_tree_disposition_semantics.py",
+      "disposition": "RETAIN",
+      "purpose": "Semantic half of the disposition ledger gate: recomputes the declared baseline claim, resolves every register digest pin against Git and checks CONTROLLED EVIDENCE and GENERATED claims against the tree",
+      "consumers": "unittest; CI",
+      "relevance": "verification",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "tests/test_native_surface_review.py",
       "disposition": "RETAIN",
       "purpose": "native review consistency tests",
