@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Review-only impact set, planned cases and fixture reference integrity."""
 import json
 from pathlib import Path

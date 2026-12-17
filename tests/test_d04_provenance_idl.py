@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Programme D track D04 draft IDL alignment and hygiene checks.
 
 Review-only, draft, non-normative. The envelope IDL v1 itself is not owned or

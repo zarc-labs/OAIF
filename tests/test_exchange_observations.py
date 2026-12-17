@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Regression coverage for the cross-language observation exchange entry point.
 
 conformance.exchange_observations is executed directly by the standalone review

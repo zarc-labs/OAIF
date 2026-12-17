@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 /** Synthetic local service discovery review, not a transport or normative API. */
 const token=x=>typeof x==="string"&&/^[A-Za-z][A-Za-z0-9._-]{0,63}$/.test(x);
 const version=x=>typeof x==="string"&&/^(0|[1-9][0-9]{0,4})(\.(0|[1-9][0-9]{0,4})){2}$/.test(x)&&x.split(".").every(n=>Number(n)<=65535);

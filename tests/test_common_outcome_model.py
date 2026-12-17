@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Shared outcome catalogue and existing Python operation checks."""
 import json
 from pathlib import Path

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Independent structural validation of the synthetic review candidate."""
 from copy import deepcopy
 from hashlib import sha256, sha1

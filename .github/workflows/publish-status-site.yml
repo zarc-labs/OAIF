@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 # Publishes OAIF's truthful public status site. The site is generated
 # deterministically from committed repository artifacts (governance records,
 # the draft interface registry and the committed file inventory) by

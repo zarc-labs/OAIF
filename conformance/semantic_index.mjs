@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 // Review-only discovery; no runtime or admission authority.
 export function compileSemanticIndex(index,registry,models){
  const check=ok=>{if(!ok)throw new TypeError("invalid semantic review index");};

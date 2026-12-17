@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Structural integrity checks for source audit and wording proposals 022."""
 import json
 from pathlib import Path

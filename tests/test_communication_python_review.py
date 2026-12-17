@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Run the unchanged shared synthetic communication fixture in Python."""
 from copy import deepcopy
 import json

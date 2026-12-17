@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Build exact-revision literal caller evidence for the shared record types.
 
 This is review input only. For every record type in

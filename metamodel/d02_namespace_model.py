@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Provider-independent namespace and identifier review model; draft only.
 
 Serialized review model of qualified identifiers inside explicitly declared

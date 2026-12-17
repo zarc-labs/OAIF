@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Build and verify a review-only consumer compatibility matrix.
 
 The matrix records which consumer (the ZARC reference runtime and ZARC-Studio)

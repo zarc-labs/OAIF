@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """D07 binding runtime tests: semantic consistency of the C, Python and JS views.
 
 Each generated/hand-written binding is exercised against expected CONTENT

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """D08 verification-disposition review document regression tests.
 
 Recomputes the disposition of every one of the 90 candidate requirements

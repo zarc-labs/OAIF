@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """D02 versioning policy review model checks; review-only, no admission."""
 import json
 from pathlib import Path

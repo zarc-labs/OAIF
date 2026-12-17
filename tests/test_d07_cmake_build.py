@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """D07 CMake gate: the root project configures, builds and passes the D07
 native semantic test with the new generated-metadata target. Review-only.
 """

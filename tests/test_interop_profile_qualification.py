@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Validate the #59 interop profile qualification document references.
 
 Extracts the machine-readable artifact block from

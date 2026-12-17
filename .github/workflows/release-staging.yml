@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 # Draft, non-normative release staging for OAIF (issue #25).
 #
 # This workflow BUILDS AND VERIFIES a candidate release artifact set at an exact

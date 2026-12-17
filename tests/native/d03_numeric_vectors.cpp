@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 // D03 numerical and quantity semantics C++11 evaluator (review only).
 //
 // Independent C++ implementation of the draft.oaif.d03-numeric-semantics/1

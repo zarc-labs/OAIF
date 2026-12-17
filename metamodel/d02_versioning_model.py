@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Provider-independent version policy review model; draft only.
 
 Pure comparison and classification of three-component versions under review

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Consistency gate for OAIF's non-normative source inventory."""
 from collections import Counter
 import re

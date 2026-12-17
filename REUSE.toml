@@ -1,0 +1,31 @@
+# REUSE annotations for OAIF.
+#
+# Generated JSON data files cannot carry in-file license headers (JSON has
+# no comment syntax). These annotations record the licensing posture for
+# them, following REUSE conventions for files that cannot hold headers.
+# See LICENSING.md for the full licensing posture, including the immutable
+# MIT-licensed snapshot under candidates/0.1.0-candidate.1 (annotated below
+# as NOASSERTION because it preserves its original notice verbatim).
+
+version = 1
+
+[[annotations]]
+path = "bindings/d07/generated/model_metadata.json"
+SPDX-FileCopyrightText = "Copyright 2024-2026 ZARC Labs"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "sdk/review-counter/metadata.json"
+SPDX-FileCopyrightText = "Copyright 2024-2026 ZARC Labs"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "schemas/draft-observation-envelope-v1.json"
+SPDX-FileCopyrightText = "Copyright 2024-2026 ZARC Labs"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "candidates/0.1.0-candidate.1/**"
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "NOASSERTION"
+comment = "Immutable review snapshot; preserves its original MIT notice per governance/licensing-policy-amendment.json. See LICENSING.md."

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Execute version-2 structured type review checks in the existing Node tool."""
 import json
 from pathlib import Path

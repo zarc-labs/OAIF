@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 // Read-only review demonstration; no product dependencies or transport claims.
 import {readFileSync} from 'node:fs';
 import {admit} from './observation.mjs';

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 /** Provider-independent namespace and identifier review model; draft only. */
 const MAX=Number.MAX_SAFE_INTEGER;
 const TOKEN=/^[A-Za-z][A-Za-z0-9._-]{0,63}$/;

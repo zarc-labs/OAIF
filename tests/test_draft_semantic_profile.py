@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Executable, non-normative S01-S10 laboratory examples; no product dependencies."""
 import unittest
 

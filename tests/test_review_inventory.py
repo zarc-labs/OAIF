@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Structural checks for non-normative review inputs, not conformance tests."""
 from collections import Counter
 import json

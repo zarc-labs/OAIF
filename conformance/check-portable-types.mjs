@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 import {readFileSync} from 'node:fs';
 import {compilePortableTypes} from './portable_types.mjs';
 function runCases(model,vectors,compile){

@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Build a deterministic, honest public status site for OAIF.
 
 The site is derived exclusively from committed repository artifacts at one

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Review-input checks for the literal record-type caller evidence artifact.
 
 Validates internal consistency of governance/record-type-caller-evidence-2026-12-17.json

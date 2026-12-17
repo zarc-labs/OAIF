@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """D05 local interoperability participant, Python implementation.
 
 Speaks oaif.d05-interop/1: one JSON frame per line on stdin, one JSON response

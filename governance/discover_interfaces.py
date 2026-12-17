@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Reproduce the review-only discovery increment from pinned downstream Git trees.
 
 Discovery is deliberately path based; results are not public API, caller,

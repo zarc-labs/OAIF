@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {convert} from './binary32.mjs';

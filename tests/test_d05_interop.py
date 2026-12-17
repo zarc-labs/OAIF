@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Exercise the two separately implemented D05 local interop participants.
 
 Both conformance gates, the unchanged interoperability campaign, direct negative

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Execute review-only floating-point checks using the existing Node tool."""
 import json
 from pathlib import Path

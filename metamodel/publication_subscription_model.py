@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Synthetic local publication/subscription review: bounded broker, no transport.
 
 Mutable in-memory broker fixture: one topic log per name, one subscription

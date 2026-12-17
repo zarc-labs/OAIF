@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Check explicitly provisional prerequisite and new research source references."""
 import json
 from pathlib import Path

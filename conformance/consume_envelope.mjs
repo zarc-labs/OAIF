@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 // Separate local review consumer for canonical envelope bytes.
 import {readFileSync} from 'node:fs';
 import {decode} from './envelope_json.mjs';

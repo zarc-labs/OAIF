@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 import {readFileSync,writeFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {generate} from "./counter_review.mjs";

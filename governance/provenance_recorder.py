@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Record deterministic, unsigned review provenance for OAIF subjects.
 
 Provenance here is an inventory of what was built from which exact commit; it

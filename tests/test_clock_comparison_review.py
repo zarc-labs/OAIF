@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Shared review fixtures for bounded declared clock interval comparison."""
 import copy
 import json

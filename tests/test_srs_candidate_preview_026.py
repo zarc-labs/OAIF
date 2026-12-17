@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Compare alternate SRS candidate preview against exact source proposals."""
 import json
 from pathlib import Path

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Execute the standalone physical quantity review campaign in Node."""
 import json
 from pathlib import Path

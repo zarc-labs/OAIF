@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 /** Provider-independent capability and quality review model; draft only. */
 const MODES=["read","write","configure","diagnose"];
 const QUALITY_LADDER=["UNREVIEWED","SELF_DECLARED","QUALIFIED"];

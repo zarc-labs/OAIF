@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 // Numerical bit pattern, not a byte-order or native-float binding.
 export function convert(bits) {
   if (!Number.isInteger(bits) || bits < 0 || bits > 0xffffffff) return ['INVALID', null];

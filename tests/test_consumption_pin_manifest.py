@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Review-only checks for the #60 consumption pin manifest.
 
 Verifies internal consistency of governance/consumption-pin-manifest.json and

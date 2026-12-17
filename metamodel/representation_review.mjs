@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 /** Review-only exact 64-bit sample representations. */
 const ID="example.oaif.counter-sample", REV="0.1.0";
 const JSON_ID="example.canonical-decimal-json", BIN_ID="example.fixed-big-endian";

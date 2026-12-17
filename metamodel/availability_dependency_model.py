@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Synthetic availability and dependency composition review; no transport.
 
 Mutable in-memory dependency graph fixture. A service is effectively available

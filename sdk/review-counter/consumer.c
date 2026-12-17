@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 #include "oaif/counter_review.h"
 #include <stdio.h>
 #include <string.h>

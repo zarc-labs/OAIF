@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Generate deterministic, SPDX-2.3-style review SBOMs for exact OAIF commits.
 
 The SBOM inventories the committed OAIF tree at an exact revision. Every

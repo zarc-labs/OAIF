@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Build and verify deterministic, draft, non-normative OAIF release manifests.
 
 A release manifest records the exact committed content of the OAIF tree at an

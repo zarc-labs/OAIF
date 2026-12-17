@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Existing scoped outcome vectors and all catalogue labels in Python."""
 from copy import deepcopy
 import json

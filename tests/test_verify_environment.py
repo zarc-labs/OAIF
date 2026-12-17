@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Exercise verification inventory with isolated synthetic wheel fixtures."""
 from email.message import Message
 from hashlib import sha256

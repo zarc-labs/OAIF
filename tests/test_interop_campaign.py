@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 import unittest
 from conformance.interop_campaign import campaign
 from conformance.envelope_json import decode

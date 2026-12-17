@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Validate a draft, non-normative OAIF publication checklist.
 
 The checklist mechanically verifies that a candidate publication directory

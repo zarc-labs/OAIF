@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Produce a revision-bound, non-normative release readiness report.
 
 This is a preflight for the current review-only transition, not a production

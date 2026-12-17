@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Execute existing supplemental semantic review suites at an exact Git revision."""
 import argparse
 import json

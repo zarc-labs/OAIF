@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Cross-language agreement for the D03 numeric vector protocol (review only).
 
 Runs the Python, Node ESM, C and C++ evaluators over the same d03 vector

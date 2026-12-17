@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Dependency review campaign and existing pair-negotiation regression."""
 import json
 from pathlib import Path

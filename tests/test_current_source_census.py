@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Structural checks for the non-normative current-source census."""
 import json
 from hashlib import sha256

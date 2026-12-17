@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Review-only SDK consumer example: consume the generated D07 model metadata.
 
 Runs from any copy of the tree (independent consumption). Exits non-zero on
