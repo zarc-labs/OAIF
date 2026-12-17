@@ -55,7 +55,7 @@
     }
   ],
   "read_only_inputs": [
-    "conformance/demo_interop.py",
+    "conformance/interop_campaign.py",
     "conformance/governed_service.py",
     "conformance/stateful.py",
     "conformance/envelope.py",
@@ -102,10 +102,10 @@
     "governance/current-source-census.json",
     "governance/interface-discovery-*.json",
     "governance/shared-record-*",
-    "conformance/demo_interop.py",
+    "conformance/interop_campaign.py",
     "any path pinned with git_blob in requirements/draft-increment-01/review-evidence-index.json"
   ],
   "naming_note": "The D05 brief illustrates metamodel pair names such as metamodel/service-discovery-model.{mjs,py}. This track follows the repository convention for importable Python modules (metamodel/communication_review.py): underscore module filenames (service_discovery_model.py), hyphenated review-01 asset directories (service-discovery-review-01/), and underscore checker filenames (check_service_discovery_review.mjs). conformance/check_service_d05.{mjs,py} matches the brief exactly.",
   "disposition_append_range": "New disposition entries are appended only at the end of the governance/local-tree-disposition.json entries array (after the governance/interface-census-scope-review-2026-12-16.md entry added by commit bf7bd5f), one entry per owned new path above plus this ownership file and the track report. Merge-time conflicts resolve by union of entries.",
-  "interop_note": "Two separately implemented local participants (conformance/d05-interop/participant_python.py and participant_node.mjs) exchange governed request/response and publication/subscription frames over local stdio subprocess fixtures only; no network services, no external infrastructure. conformance/demo_interop.py is not modified; registry wiring for the d05 demo is an integration item."
+  "interop_note": "Two separately implemented local participants (conformance/d05-interop/participant_python.py and participant_node.mjs) exchange governed request/response and publication/subscription frames over local stdio subprocess fixtures only; no network services, no external infrastructure. conformance/demo_interop.py (renamed to conformance/interop_campaign.py by the community-surfaces wave, issues #138/#139/#140, 100% rename similarity, content unchanged) was not modified by the D05 track; the unchanged guarantee carries over to the renamed file; registry wiring for the d05 demo remains an integration item."
 }
