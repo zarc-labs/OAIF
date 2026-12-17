@@ -60,6 +60,10 @@ the verification suite fails on any change to their bytes:
   pin their source files.
 - Review IDLs (`idl/draft-*-v1.json`) pin the conformance validators that
   implement them via `sources` blob entries.
+- The semantic review campaigns
+  (`governance/semantic-review-integration.json`,
+  `governance/semantic-metamodel-index-review.json`) pin campaign artifacts
+  at exact blobs/sha256 and verify them through committed-tree checks.
 - `governance/provenance_recorder.py` content is bound to committed-tree
   checks by `tests/test_d09_provenance_recorder.py`.
 
@@ -71,6 +75,8 @@ SPDX header. The excluded hand-written source files are:
 - `bindings/c/review_numeric.c`
 - `conformance/binary32.py`
 - `conformance/check_numeric_native.py`
+- `conformance/common_outcomes.mjs`
+- `conformance/dependency_negotiation.mjs`
 - `conformance/envelope.py`
 - `conformance/floating_point.mjs`
 - `conformance/governed_service.py`
