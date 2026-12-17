@@ -61,6 +61,37 @@ Per `CONTRIBUTING.md` and the policy decision:
 - A merge does not admit a normative contract or authorize a production
   release.
 
+## Tree-usage census methodology
+
+This tree is **import-wired**: usage is expressed as module and target
+identifiers, not as filename tokens. A census that greps for a file's path or
+basename therefore reports false negatives here and must not be used as a
+deletion signal. A 2026-12-17 path-token census classified 59 of 61 non-test
+paths (96.7%) as unreferenced in error.
+
+Before any path in this repository is judged unreferenced, resolve usage through
+all three of:
+
+1. **Dotted module imports** — `from conformance.binary32 import convert`
+   references `conformance/binary32.py` with no filename token; intra-package
+   imports between sibling `governance/` modules are invisible to a path scan.
+2. **Module invocations** — `python -m conformance.check_numeric_native`
+   (for example `.github/workflows/standalone-review.yml`) omits the `.py`
+   extension, so the basename never appears.
+3. **Build and test target name lists** — `CMakeLists.txt` names sources and
+   CTest cases (`add_library(oaif_review_numeric STATIC bindings/c/review_numeric.c)`,
+   `add_test(NAME c_consumer ...)`), and `unittest discover -s tests -p "test_*.py"`
+   makes every test module live by construction with no explicit referrer.
+   Generated artifacts are additionally named by a computed key rather than a
+   literal path.
+
+`governance/local-tree-disposition.json` is **authoritative** over any census
+output: it classifies every tracked path with a disposition and purpose, and
+`tests/test_local_tree_disposition.py` fails on any path missing from it or any
+stale row. Where a census and the ledger disagree, the ledger is correct. Changing
+a disposition, removing a path, or amending a dated review register or a reviewed
+successor chain is an owner decision requiring re-review, not a census result.
+
 ## Ownership
 
 - Repository ownership: `CODEOWNERS` assigns all paths to `@NewtonRedRing`
