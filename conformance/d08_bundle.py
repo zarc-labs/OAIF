@@ -90,12 +90,34 @@ def selected_paths(repo, revision):
 
 
 def read_selected(repo, revision, paths):
+    require(re.fullmatch(r"[0-9a-f]{40}", revision) is not None,
+            "exact Git commit required")
+    # Use literal tree names and blob IDs. Never treat a name as a pathspec.
+    entries = {}
+    for entry in git(repo, "ls-tree", "-r", "-z", revision).split(b"\0"):
+        if entry:
+            meta, name = entry.split(b"\t", 1)
+            mode, kind, oid = meta.split()
+            if (mode, kind) == (b"100644", b"blob"):
+                entries[name.decode("utf-8")] = oid
+    paths = list(paths)
+    for path in paths:
+        require(path in entries, f"expected regular tracked file: {path}")
+    # One Git process for all contents, preserving binary data and input order.
+    request = b"".join(entries[path] + b"\n" for path in paths)
+    response = io.BytesIO(subprocess.check_output(
+        ["git", "--no-replace-objects", "-C", str(repo), "cat-file", "--batch"],
+        input=request))
     files = {}
     for path in paths:
-        entry = git(repo, "ls-tree", revision, "--", path).split()
-        require(len(entry) == 4 and entry[:2] == [b"100644", b"blob"],
-                f"expected regular tracked file: {path}")
-        files[path] = git(repo, "show", f"{revision}:{path}")
+        header = response.readline().split()
+        require(len(header) == 3 and header[:2] == [entries[path], b"blob"]
+                and header[2].isdigit(), f"invalid blob header: {path}")
+        data = response.read(int(header[2]))
+        require(response.read(1) == b"\n" and git_blob(data).encode() == entries[path],
+                f"invalid blob contents: {path}")
+        files[path] = data
+    require(not response.read(1), "unexpected trailing blob data")
     return files
 
 
