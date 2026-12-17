@@ -81,6 +81,21 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     self.assertEqual(original, historical)
                     self.assertEqual(current, successors[path], path)
                 elif (path, historical) == (
+                    "tests/test_counter_sdk_review.py",
+                    "4a2463bdc6f602c3a91b4c43925436936fc253a4",
+                ):
+                    # TR-23/OR-1: the owner-approved fix-all wave replaced the
+                    # hardcoded "cc"/"c++" invocations with shutil.which
+                    # fallback resolution plus compiler attribution logging.
+                    # The frozen historical records keep the prior pin; require
+                    # the exact reviewed successor. All other drift fails.
+                    original = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        "7462eaa4623240b73a10ec2c73c9f0f8e3ca835f:" + path,
+                    ]).decode().strip()
+                    self.assertEqual(original, historical)
+                    self.assertEqual(current, "fbec1cd9de14dd79b27f597e8d8d157a0255a1a9", path)
+                elif (path, historical) == (
                     "governance/specification-governance.md",
                     "bc2ca2651c17f9b68de5eb6dfb3790eace666c37",
                 ):

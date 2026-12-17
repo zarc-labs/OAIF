@@ -21,7 +21,7 @@ def _copy_tree(destination):
 @unittest.skipIf(shutil.which("node") is None, "node unavailable")
 class D07IndependentConsumptionTests(unittest.TestCase):
     def test_all_consumer_examples_run_from_outside_checkout_copy(self):
-        compiler = shutil.which("cc") or shutil.which("gcc")
+        compiler = (shutil.which("cc") or shutil.which("gcc") or shutil.which("clang"))
         if compiler is None:
             self.skipTest("no C compiler available")
         with tempfile.TemporaryDirectory() as directory:
