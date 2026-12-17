@@ -1,5 +1,5 @@
 import unittest
-from conformance.demo_interop import campaign
+from conformance.interop_campaign import campaign
 from conformance.envelope_json import decode
 
 

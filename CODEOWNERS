@@ -1,0 +1,52 @@
+# Code Owners for OAIF
+#
+# These owners are automatically requested for review when a pull request
+# touches the listed paths. See CONTRIBUTING.md for the review process.
+#
+# The zarc-labs organization currently has no teams (verified 2026-12-17 via
+# `gh api orgs/zarc-labs/teams`, which returned an empty list). Until a
+# maintainer team is created, review ownership is assigned to the individual
+# maintainer account. Replace these entries with the team when it exists.
+
+# Specification, interface and schema definitions
+/specifications/ @NewtonRedRing
+/idl/ @NewtonRedRing
+/schemas/ @NewtonRedRing
+/metamodel/ @NewtonRedRing
+/registry/ @NewtonRedRing
+/api/ @NewtonRedRing
+
+# Requirements and review records
+/requirements/ @NewtonRedRing
+/candidates/ @NewtonRedRing
+/research/ @NewtonRedRing
+/docs/ @NewtonRedRing
+
+# Bindings, SDK, generators and examples
+/bindings/ @NewtonRedRing
+/sdk/ @NewtonRedRing
+/generators/ @NewtonRedRing
+/examples/ @NewtonRedRing
+/cmake/ @NewtonRedRing
+
+# Shared vectors, conformance checks and tests
+/test-vectors/ @NewtonRedRing
+/conformance/ @NewtonRedRing
+/tests/ @NewtonRedRing
+
+# Governance and provenance tooling
+/governance/ @NewtonRedRing
+
+# CI/CD and infrastructure
+/.github/workflows/ @NewtonRedRing
+
+# Public project files
+/README.md @NewtonRedRing
+/CONTRIBUTING.md @NewtonRedRing
+/SECURITY.md @NewtonRedRing
+/CODEOWNERS @NewtonRedRing
+/LICENSE @NewtonRedRing
+/CMakeLists.txt @NewtonRedRing
+
+# Fallback for unmapped paths
+* @NewtonRedRing

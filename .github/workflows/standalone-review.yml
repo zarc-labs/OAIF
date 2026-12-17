@@ -83,7 +83,7 @@ jobs:
       - name: Demonstrate cross-language observation exchange
         run: python -m conformance.exchange_observations
       - name: Run end-to-end review interoperability campaign
-        run: python -m conformance.demo_interop --output "$RUNNER_TEMP/oaif-review-first/review-interop.json"
+        run: python -m conformance.interop_campaign --output "$RUNNER_TEMP/oaif-review-first/review-interop.json"
       - name: Build and verify standalone draft profile archive
         run: |
           set -eu
