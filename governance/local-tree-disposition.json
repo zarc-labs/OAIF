@@ -4476,6 +4476,94 @@
       "consumers": "OAIF CI and reviewers",
       "relevance": "Pins exchange entry-point contract and both refusal paths without modifying the exchange modules",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/caller_evidence_census.py",
+      "disposition": "RETAIN",
+      "purpose": "Exact-revision literal caller evidence builder for the 23 shared record types",
+      "consumers": "OAIF maintainers and integration reviewers",
+      "relevance": "cross-repository census completion",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/record-type-caller-evidence-2026-12-17.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Literal record-type caller evidence at exact downstream revisions; review input only",
+      "consumers": "OAIF maintainers and integration reviewers",
+      "relevance": "cross-repository census completion",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/build_consumption_pins.py",
+      "disposition": "RETAIN",
+      "purpose": "Review-only consumption pin manifest builder for prospective release consumption",
+      "consumers": "OAIF maintainers and integration reviewers",
+      "relevance": "cross-repository cutover preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/consumption-pin-manifest.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Immutable candidate digests at recorded OAIF main plus read-only consumer reference observations",
+      "consumers": "OAIF maintainers and integration reviewers",
+      "relevance": "cross-repository cutover preparation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-d03-numeric-semantics.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only D03 numeric semantics: specifications/draft-d03-numeric-semantics.md",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft semantics and cross-language verification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-d04-observation-stream.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only D04 observation stream: specifications/draft-d04-observation-stream.md",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft observation semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/draft-d04-observation-envelope-extension.md",
+      "disposition": "RETAIN",
+      "purpose": "Review-only D04 envelope extension: specifications/draft-d04-observation-envelope-extension.md",
+      "consumers": "OAIF review and conformance checks",
+      "relevance": "draft observation semantics",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/interop-profile-qualification-2026-12-17.md",
+      "disposition": "RETAIN",
+      "purpose": "Portable simulation/observation/engineering interop profile qualification review input",
+      "consumers": "OAIF maintainers and interoperability reviewers",
+      "relevance": "non-normative profile qualification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_record_type_caller_evidence.py",
+      "disposition": "RETAIN",
+      "purpose": "Validates the literal caller evidence artifact structure and sibling identities",
+      "consumers": "OAIF verification suite",
+      "relevance": "cross-repository census completion",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_interop_profile_qualification.py",
+      "disposition": "RETAIN",
+      "purpose": "Validates interop profile qualification document references and honest status",
+      "consumers": "OAIF verification suite",
+      "relevance": "non-normative profile qualification",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_consumption_pin_manifest.py",
+      "disposition": "RETAIN",
+      "purpose": "Validates consumption pin manifest digests and honest review status",
+      "consumers": "OAIF verification suite",
+      "relevance": "cross-repository cutover preparation",
+      "steward": "OAIF maintainers"
     }
   ]
 }

@@ -66,6 +66,33 @@ decision as a goal, not achieved.
   when any consolidated verification job does not succeed (2026-12-17).
 - Root `CHANGELOG.md`, `SUPPORT.md` and `GOVERNANCE.md` hygiene documents,
   derived strictly from existing authoritative material (2026-12-17).
+- Exact-revision literal caller evidence for all 23 shared record types at the
+  current downstream mains (`governance/caller_evidence_census.py`,
+  `governance/record-type-caller-evidence-2026-12-17.json`,
+  `tests/test_record_type_caller_evidence.py`); review input only, no semantic
+  or rights clearance inferred (issue #56) (2026-12-17).
+- Registry entries, review specifications and semantic-index profiles for the
+  already-implemented D03 numeric semantics and D04 observation stream /
+  envelope extension contracts
+  (`registry/draft-interfaces.json`,
+  `specifications/draft-d03-numeric-semantics.md`,
+  `specifications/draft-d04-observation-stream.md`,
+  `specifications/draft-d04-observation-envelope-extension.md`,
+  `metamodel/review-01/coverage.json`,
+  `conformance/run_review.py`); all remain DRAFT with rights NOT_RECORDED and
+  no normative admission (issue #57) (2026-12-17).
+- Portable simulation/observation/engineering interoperability profile
+  qualification review input
+  (`docs/interop-profile-qualification-2026-12-17.md`,
+  `tests/test_interop_profile_qualification.py`); qualified as review input
+  only, external mappings remain unqualified (issue #59) (2026-12-17).
+- Review-only consumption pin manifest with immutable candidate digests at the
+  recorded OAIF main and read-only consumer reference observations
+  (`governance/build_consumption_pins.py`,
+  `governance/consumption-pin-manifest.json`,
+  `tests/test_consumption_pin_manifest.py`,
+  `docs/draft-consumer-adoption.md`); no release authorization inferred
+  (issue #60) (2026-12-17).
 
 ## Historical milestones (from Git history)
 

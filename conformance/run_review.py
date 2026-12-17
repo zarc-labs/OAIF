@@ -26,6 +26,9 @@ PYTHON = {
     "py-negotiated-admission": "test_negotiated_admission_profile.py",
     "py-envelope-json": "test_envelope_json_profile.py",
     "py-measurement-diagnostic": "test_measurement_diagnostic_profiles.py",
+    "py-d03-numeric": "test_d03_numeric_vectors.py",
+    "py-d04-epoch-stream": "test_d04_epoch_model.py",
+    "py-d04-envelope-extension": "test_d04_observation_extensions.py",
 }
 COMMANDS = {
     **{key: [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", name, "-v"]

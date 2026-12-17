@@ -176,6 +176,42 @@
       "review_checks": [
         "py-measurement-diagnostic"
       ]
+    },
+    {
+      "id": "draft.oaif.d03-numeric-semantics/1",
+      "revision": "1.0.0",
+      "kind": "mathematical-operation",
+      "status": "DRAFT",
+      "specification": "specifications/draft-d03-numeric-semantics.md",
+      "vectors": "test-vectors/d03-fixed-point-v1.json",
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-d03-numeric"
+      ]
+    },
+    {
+      "id": "draft.oaif.observation-stream/1",
+      "revision": "1.0.0",
+      "kind": "observation-stream",
+      "status": "DRAFT",
+      "specification": "specifications/draft-d04-observation-stream.md",
+      "vectors": "test-vectors/d04-epoch-stream-v1.json",
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-d04-epoch-stream"
+      ]
+    },
+    {
+      "id": "draft.oaif.observation-envelope-extension/1",
+      "revision": "1.0.0",
+      "kind": "observation-envelope-extension",
+      "status": "DRAFT",
+      "specification": "specifications/draft-d04-observation-envelope-extension.md",
+      "vectors": "test-vectors/d04-observation-provenance-v1.json",
+      "rights_clearance": "NOT_RECORDED",
+      "review_checks": [
+        "py-d04-envelope-extension"
+      ]
     }
   ]
 }

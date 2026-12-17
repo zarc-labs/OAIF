@@ -5,7 +5,7 @@
   "reference_commit": "0741c52b534628dc2db5bd291031c0db177e5a1f",
   "registry": {
     "path": "registry/draft-interfaces.json",
-    "blob": "b731276bbab208cf0e4a131fec168ba4137e5f83"
+    "blob": "505840b247405bc75c2423abfa4e35ded2a945da"
   },
   "models": [
     {
@@ -306,6 +306,69 @@
         }
       ],
       "limit": "Correlation metadata does not establish calibration or distributed time order."
+    },
+    {
+      "id": "draft.oaif.d03-numeric-semantics/1",
+      "revision": "1.0.0",
+      "relations": [
+        {
+          "model": "float",
+          "space": "rounding",
+          "symbol": "nearest-away",
+          "relation": "RELATED_REVIEW_ONLY"
+        },
+        {
+          "model": "float",
+          "space": "format",
+          "symbol": "binary64",
+          "relation": "RELATED_REVIEW_ONLY"
+        },
+        {
+          "model": "quantity",
+          "space": "quantity",
+          "symbol": "absolute-temperature",
+          "relation": "RELATED_REVIEW_ONLY"
+        }
+      ],
+      "limit": "Vector protocol fixes exact rational and binary64 outcomes for review only; no IEEE-754 conformance, hardware behavior or product quantity catalog is established."
+    },
+    {
+      "id": "draft.oaif.observation-stream/1",
+      "revision": "1.0.0",
+      "relations": [
+        {
+          "model": "portable-v1",
+          "space": "type",
+          "symbol": "identity",
+          "relation": "RELATED_REVIEW_ONLY"
+        },
+        {
+          "model": "portable-v2",
+          "space": "type",
+          "symbol": "quality",
+          "relation": "RELATED_REVIEW_ONLY"
+        }
+      ],
+      "limit": "Epoch, sequence and clock-domain rules are review models for synthetic streams; not a durable store, trusted epoch allocator, clock authority or physical qualification."
+    },
+    {
+      "id": "draft.oaif.observation-envelope-extension/1",
+      "revision": "1.0.0",
+      "relations": [
+        {
+          "model": "portable-v1",
+          "space": "type",
+          "symbol": "identity",
+          "relation": "RELATED_REVIEW_ONLY"
+        },
+        {
+          "model": "portable-v2",
+          "space": "type",
+          "symbol": "quality",
+          "relation": "RELATED_REVIEW_ONLY"
+        }
+      ],
+      "limit": "Digests are syntactic only; the extension claims no authentication, trust, durability, expected-pin comparison or physical clock accuracy."
     }
   ],
   "operation_bindings": [
