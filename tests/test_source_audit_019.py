@@ -52,6 +52,25 @@ class SourceAudit019Tests(unittest.TestCase):
                     ).decode().strip()
                     self.assertEqual(blob, "a0ab89302cd13f86e6e200115d272503736ff2ac")
                     continue
+                if (row["path"] == "specifications/draft-common-vocabulary.md"
+                        and row["git_blob"] == "d2f28d04cec903f2a7480d01fc19f70b1a843bd0"):
+                    # The RFC 2119/817 keywords wave (owner-directed) added
+                    # the normative-keywords section, the sole-normative-
+                    # language policy and the uniform specification header
+                    # block to the vocabulary draft after this audit was
+                    # frozen. Reproduce the audited blob at the audit commit,
+                    # then require the exact reviewed successor; any other
+                    # drift still fails.
+                    audited = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        row["commit"] + ":" + row["path"],
+                    ]).decode().strip()
+                    self.assertEqual(audited, row["git_blob"])
+                    blob = subprocess.check_output(
+                        ["git", "-C", str(ROOT), "rev-parse", ":" + row["path"]]
+                    ).decode().strip()
+                    self.assertEqual(blob, "2cda2053c8446ecfb866bc784b99ec879086b319")
+                    continue
                 blob = subprocess.check_output(
                     ["git", "-C", str(ROOT), "rev-parse", ":" + row["path"]]
                 ).decode().strip()

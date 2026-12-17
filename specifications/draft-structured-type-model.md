@@ -1,5 +1,7 @@
 # Structured portable type model — review increment 2
 
+> **Specification:** OAIF-STD-020 · **Version:** 1.0.0 · **Status:** DRAFT — review increment 2 · **Contract:** unregistered · See [`README.md`](README.md) for the specification registry.
+
 Review only. This extends the compiler from the version-1 portable type
 review (PR #86). Its source base is 081f07146867282c358dfc44e8e7e005ed904715.
 The original format, model, fixture and admission interface are retained.
@@ -18,8 +20,8 @@ declared length limit, not arbitrary JSON objects. Array nesting is
 expressed by references to fixed array types; jagged arrays refuse.
 Nullable values admit null or an admitted value of the referenced type.
 Omission of a record member remains governed separately by required.
-Bitfields are canonical unsigned decimal strings. Named fields must not
-overlap and must lie within the bit width; every unallocated bit is zero.
+Bitfields are canonical unsigned decimal strings. Named fields MUST NOT
+overlap and MUST lie within the bit width; every unallocated bit is zero.
 Named bits are numerical offsets, not native layout or byte ordering.
 Reference resolution, acyclic graph, depth and aggregate node limits
 remain inherited from the original compiler.
@@ -36,7 +38,7 @@ representation length is 65536 ASCII bytes. Decode parses and requires
 the entire original string to equal a fresh canonical encoding of the
 admitted value; alternate escapes, duplicate member names, unexpected
 members, noncanonical whitespace and malformed data refuse. A semantic
-value may be admitted but exceed the separate representation limit.
+value MAY be admitted but exceed the separate representation limit.
 This representation is distinct from the existing observation-envelope
 JSON profile. The evaluator assumes ordinary JSON-like host values,
 not hostile host objects.
@@ -46,10 +48,10 @@ not hostile host objects.
 assessCompatibility(writer, writerId, reader, readerId) validates both
 models and proves only a conservative structural subset for the same
 model-format and matching type IDs throughout the referenced graph.
-Bounds must widen in the reader, writer enum/union members must be
-recognized, fixed array lengths and bitfield layouts must match, every
-writer field must exist in the closed reader, and every required reader
-field must be required in the writer. New reader optional fields are
+Bounds MUST widen in the reader, writer enum/union members MUST be
+recognized, fixed array lengths and bitfield layouts MUST match, every
+writer field MUST exist in the closed reader, and every required reader
+field MUST be required in the writer. New reader optional fields are
 allowed; new unknown writer fields are not. NOT_PROVEN is not a proof of
 incompatibility. No semantic identity, release compatibility, field
 meaning, unit equivalence, representation negotiation or authentication

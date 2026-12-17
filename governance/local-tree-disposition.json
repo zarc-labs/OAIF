@@ -4635,6 +4635,22 @@
       "consumers": "OAIF maintainers, reviewers and consumers",
       "relevance": "licensing and provenance",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "specifications/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Stable OAIF-STD-0NN specification identifier registry and content-frozen draft map",
+      "consumers": "OAIF specification authors, reviewers and consumers",
+      "relevance": "specification navigation and traceability",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/spec-template.md",
+      "disposition": "RETAIN",
+      "purpose": "Authoring template for OAIF specification drafts: header block, RFC 2119/8179 keywords, conformance criteria",
+      "consumers": "OAIF specification authors",
+      "relevance": "specification authoring consistency",
+      "steward": "OAIF maintainers"
     }
   ]
 }

@@ -1,5 +1,7 @@
 # Operation-scoped common outcome vocabulary — review increment 1
 
+> **Specification:** OAIF-STD-002 · **Version:** 1.0.0 · **Status:** DRAFT — review only · **Contract:** unregistered · See [`README.md`](README.md) for the specification registry.
+
 Status: REVIEW ONLY. Refs #57, #58, #59, #85–89. This is an unregistered
 descriptive mapping, not a normative error code assignment, safety
 classification, transport, product ABI, or authority to recover a system.
@@ -17,14 +19,14 @@ The description separates decision (accepted/refused/indeterminate),
 category, result presence, permitted state effect, availability, declared
 quality, severity and recovery guidance. Result presence denotes usable
 operation output apart from status and returned state; a Boolean admission
-decision is not a data payload. A clock LOST event may change the state
-and has no usable timestamp. HOLDOVER may carry usable but degraded time.
+decision is not a data payload. A clock LOST event MAY change the state
+and has no usable timestamp. HOLDOVER MAY carry usable but degraded time.
 A compatible quantity conversion of unavailable input preserves absence;
 a freshness or counter-delta check without a usable observation is
 indeterminate. A structurally unproven compatibility mapping is not proof
 of incompatibility. Diagnostic correlation success is collection success,
 not diagnostic validity or complete producer coverage. A successful
-governed service transition may include cancellation or cascade degradation;
+governed service transition MAY include cancellation or cascade degradation;
 the OK status alone cannot identify which. Deadline refusals are distinct
 from cancellation and do not imply automatic timeout actions.
 
@@ -38,9 +40,9 @@ It does not prove a causal chain, copy arbitrary messages or log payloads.
 
 The evidence checker compares caller-supplied result-presence and
 state-change facts with the declared mapping. It cannot observe or prove
-state preservation by itself; actual operation tests must establish the
+state preservation by itself; actual operation tests MUST establish the
 facts. Refused/indeterminate outcomes in this catalogue forbid a result
-and require unchanged state. Accepted stateful outcomes may change state,
+and require unchanged state. Accepted stateful outcomes MAY change state,
 not necessarily on every call. No exceptions are normalized by matching
 exception text; especially, structured serialization TypeError is not
 silently treated as one particular refusal reason. Float success flags

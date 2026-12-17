@@ -1,5 +1,7 @@
 # Physical quantities and unit conversion — review increment 1
 
+> **Specification:** OAIF-STD-016 · **Version:** 1.0.0 · **Status:** DRAFT — review only · **Contract:** unregistered · See [`README.md`](README.md) for the specification registry.
+
 Status: REVIEW ONLY. This is a separate, unregistered engineering model,
 not a new normative OAIF contract, wire encoding, product ABI or claim
 of conformance to any external standard. Refs #57, #58, #59.
