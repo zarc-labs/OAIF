@@ -26,6 +26,10 @@ The historical [transition inventory](governance/interface-inventory.json) is pr
 
 The [15 December discovery increment](governance/interface-discovery-2026-12-15.json) compares later pinned complete trees against the previous census and records additional path-based review candidates. It does not classify callers or rights. Reproduce the increment with local clones: `python -m governance.discover_interfaces --zarc ../ZARC --studio ../ZARC-Studio`.
 
+## Public status site
+
+`.github/workflows/publish-status-site.yml` (workflow_dispatch on `main`) publishes a truthful status page at GitHub Pages. The page is generated deterministically from committed repository artifacts by `python -m governance.build_status_site --commit "$(git rev-parse HEAD)" --output build/status-site`: it lists exactly what exists as review-only material (draft registry entries, draft specifications, test vectors, conformance checks, the synthetic review candidate) and states explicitly that no normative specification, production release, signed artifact or consumer authority change exists. Building the same commit twice yields byte-identical output; `tests/test_status_site.py` covers the generator in the standalone suite. Pages must be enabled by a repository administrator before the first dispatch; until then no site is published.
+
 ## Standalone verification
 
 Use CPython 3.12 on a platform for which the lock includes compatible wheels. The standalone workflow runs on Ubuntu 24.04.

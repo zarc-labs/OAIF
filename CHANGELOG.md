@@ -33,6 +33,16 @@ decision as a goal, not achieved.
   none is recordable under delegated-agent authority, because the recorded
   owner delegation explicitly excludes independent assessment, rights
   clearance and exact-revision publication authorization (2026-12-17).
+- Public status site pipeline: `governance/build_status_site.py` generates a
+  deterministic HTML/JSON status page derived only from committed artifacts
+  (project policy decision, admission readiness record, draft interface
+  registry, committed file inventory) with an optional publish-time open-issue
+  snapshot; `.github/workflows/publish-status-site.yml` (workflow_dispatch on
+  `main`) rebuilds it twice, compares bytes, refuses to publish without the
+  honest status declarations, and deploys via GitHub Pages. The site states
+  no implemented capability beyond the records and marks every open gate as
+  not implemented/NOT RUN (2026-12-17). Covered by
+  `tests/test_status_site.py` in the standalone suite (2026-12-17).
 
 ### Changed
 
