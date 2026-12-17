@@ -1,5 +1,7 @@
 # Portable semantic type model — review increment 1
 
+> **Specification:** OAIF-STD-017 · **Version:** 1.0.0 · **Status:** DRAFT — review only · **Contract:** unregistered · See [`README.md`](README.md) for the specification registry.
+
 Status: REVIEW ONLY. This is a separate, unregistered engineering model,
 not a new admitted OAIF contract, wire format, language ABI or replacement
 for the existing common vocabulary, envelope IDL or thirteen draft profiles.
@@ -9,7 +11,7 @@ The machine-readable model is `idl/draft-portable-type-model-v1.json`.
 It demonstrates eight kinds: boolean, bounded integer, bounded reduced
 rational, ASCII identifier, enum, closed record, bounded ordered sequence,
 and tagged union with or without a value. Type names are local identifiers.
-References must resolve; recursion and type depth above sixteen are refused.
+References MUST resolve; recursion and type depth above sixteen are refused.
 Review limits are 32 types, 32 fields or variants, 64 sequence items and
 4096 visited value nodes per admission. These are example evaluator limits,
 not universal OAIF implementation limits.

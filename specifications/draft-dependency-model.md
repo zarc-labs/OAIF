@@ -1,5 +1,7 @@
 # Exact dependency and representation negotiation — review increment 1
 
+> **Specification:** OAIF-STD-007 · **Version:** 1.0.0 · **Status:** DRAFT — review only · **Contract:** unregistered · See [`README.md`](README.md) for the specification registry.
+
 Status: REVIEW ONLY. Refs #57–60, #89–90. This separate, unregistered
 model extends the exact-revision negotiation principles of the existing
 draft-negotiated-admission profile to a finite graph. The original Python
@@ -28,11 +30,11 @@ The illustrative catalogue uses synthetic digests, not released artifacts.
 One revision per contract, one representation per selected revision,
 and all mutually offered catalogue-known features are selected. Required
 features from either endpoint and from all active dependency constraints
-must be selected. A conditional dependency activates whenever its named
+MUST be selected. A conditional dependency activates whenever its named
 feature is selected; an unconditional dependency always activates.
 No optional feature is silently removed to repair an unsatisfied graph.
 Root and dependency revision sets are exact allowed lists, not ranges.
-Every dependency target and allowed revision must exist in the catalogue.
+Every dependency target and allowed revision MUST exist in the catalogue.
 
 Search picks the next unresolved required contract in ascending ASCII
 order, tries available revisions greatest numeric triple first, and
@@ -47,7 +49,7 @@ installation operation occurs.
 
 The review model bounds contracts to 32, revisions per contract to 16,
 representations per revision to 16, features and dependencies to 32.
-A search visits at most 4096 states (an explicit lower caller limit may
+A search visits at most 4096 states (an explicit lower caller limit MAY
 be selected). INVALID means malformed request; malformed catalogue raises
 TypeError; NO_SOLUTION means search exhausted without an acyclic compatible
 selection; LIMIT means the search budget was exhausted and no conclusion

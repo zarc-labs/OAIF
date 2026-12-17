@@ -1,5 +1,7 @@
 # Common semantic vocabulary — review proposal
 
+> **Specification:** OAIF-STD-003 · **Version:** 1.0.0 · **Status:** DRAFT — review proposal, not normatively admitted · **Contract:** unregistered (no `draft.oaif.*` contract ID) · See [`README.md`](README.md) for the specification registry.
+
 Not normative. This document distinguishes mathematical meaning, parsed
 representation and language binding. It does not choose a wire encoding.
 
@@ -21,15 +23,54 @@ range; JSON Schema and the JavaScript example therefore permit a parsed
 integral number. Python observation admission accepts an exactly integral
 finite float within the same bound. The native numeric Python binding
 requires actual int arguments, excludes bool, and does not coerce floats.
-C uses exact-width typed inputs. A language adapter must check range and
+C uses exact-width typed inputs. A language adapter MUST check range and
 meaning before invoking a binding. These distinctions are deliberate;
-a JSON lexical encoding profile and conversions must be separately reviewed.
+a JSON lexical encoding profile and conversions MUST be separately reviewed.
 
 Outcome names are contract-specific until the common status vocabulary is
 admitted. No implicit mapping between LOST, unavailable, INVALID, refusal
-and overflow is established by similar names. A refused operation may not
+and overflow is established by similar names. A refused operation MAY NOT
 invent a result. Stateful transitions define any explicitly allowed
 failure effects; otherwise refusal preserves state.
 
 No existing draft revision or historical candidate is overwritten by this
 informative vocabulary.
+
+## Normative keywords (RFC 2119 and RFC 8179)
+
+OAIF specification drafts and requirements records use the keywords
+`MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, `RECOMMENDED`, `MAY` and
+`OPTIONAL` with the meanings defined by RFC 2119 ("Key words for use in
+RFCs to Indicate Requirement Levels", S. Bradner, IETF, March 2017) as
+clarified by RFC 8179 ("Ambiguity of Uppercase vs Lowercase in RFC 2119
+Key Words", B. Leiba and S. Bradner, IETF, May 2017):
+
+- **MUST**, **MUST NOT**, **SHALL**, **SHALL NOT**: absolute requirement
+  of the specification; an implementation that violates them does not
+  conform.
+- **SHOULD**, **SHOULD NOT**: there may exist reasons under particular
+  circumstances to ignore a particular item, but the full implications
+  MUST be understood and evaluated before the choice is made.
+- **RECOMMENDED**: synonym for **SHOULD**.
+- **MAY**: optional; a conforming implementation is permitted but not
+  required to implement the item.
+- **OPTIONAL**: synonym for **MAY**.
+
+Per RFC 8179, only the uppercase spellings carry the keyword meanings;
+lowercase or mixed-case occurrences of "must", "should" or "may" in
+prose are ordinary English and carry no keyword force.
+
+These drafts are DRAFT review proposals and are not normatively admitted
+(see `GOVERNANCE.md`); within a draft, a keyword expresses a
+draft-level obligation of the proposed contract, pending owner admission.
+The candidate SRS register (`requirements/draft-increment-01/`, generated
+into `OAIF-SRS-draft.md`) uses "shall" as its single draft-level
+normative modal; there "shall" carries the RFC 2119/8179 `MUST` sense at
+draft level.
+
+## Normative language
+
+English is the sole normative language of OAIF specification drafts and
+requirements records. Any translation, summary or localized rendering is
+a non-normative aid; in any conflict or ambiguity, the English text
+governs.
