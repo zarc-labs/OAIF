@@ -1,14 +1,14 @@
 {
   "schema": "oaif.semantic-release-scope-review/1",
-  "reference_commit": "c6eb7927ae8f48e63ebfb57e1788d9be963776e8",
+  "reference_commit": "f334a15e3fb27dc35533535b88f74b5387db7a1f",
   "target_product_version": "1.0.0",
   "status": "REVIEW_ONLY_BLOCKED",
   "authority": "zarc-labs/ZARC",
   "normative_admission": false,
   "production_publication_authorized": false,
   "anchors": {
-    "registry/draft-interfaces.json": "b731276bbab208cf0e4a131fec168ba4137e5f83",
-    "governance/semantic-metamodel-index-review.json": "a459a5daf5c933cfdcdbad7a47b0a1b24b4cc224",
+    "registry/draft-interfaces.json": "505840b247405bc75c2423abfa4e35ded2a945da",
+    "governance/semantic-metamodel-index-review.json": "67bf6ce30ebac443b59b43aeb16d284e921da407",
     "governance/project-policy-decision.json": "d45b55dd4ebaacda23e9d80978368f9eef213882",
     "governance/admission-readiness.json": "3ad1c0c34bca155f97ead4cb216c41d5fdcebff5"
   },
@@ -112,6 +112,39 @@
       "normative_admission": false
     },
     {
+      "path": "specifications/draft-d03-numeric-semantics.md",
+      "git_blob": "08244c4d1866445f89f4fd1c69901be3ee915502",
+      "role": "REGISTERED_DRAFT_INPUT",
+      "profiles": [
+        "draft.oaif.d03-numeric-semantics/1"
+      ],
+      "license_concluded": "NOASSERTION",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "path": "specifications/draft-d04-observation-envelope-extension.md",
+      "git_blob": "0c26184687347973c020cb3565c21831c1fd598d",
+      "role": "REGISTERED_DRAFT_INPUT",
+      "profiles": [
+        "draft.oaif.observation-envelope-extension/1"
+      ],
+      "license_concluded": "NOASSERTION",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "path": "specifications/draft-d04-observation-stream.md",
+      "git_blob": "190b64da2fe5e2a829815b05ac2dee25f371c759",
+      "role": "REGISTERED_DRAFT_INPUT",
+      "profiles": [
+        "draft.oaif.observation-stream/1"
+      ],
+      "license_concluded": "NOASSERTION",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
       "path": "specifications/draft-envelope-json-profile.md",
       "git_blob": "56700c4e2a320879b50c511eb990f0444058ca78",
       "role": "REGISTERED_DRAFT_INPUT",
@@ -198,6 +231,39 @@
         "draft.oaif.compatibility/1",
         "draft.oaif.record-sequence/1",
         "draft.oaif.service-lifecycle/1"
+      ],
+      "license_concluded": "NOASSERTION",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "path": "test-vectors/d03-fixed-point-v1.json",
+      "git_blob": "eaaa8ddbef00d4129565a0ed556fb582192c1531",
+      "role": "REGISTERED_DRAFT_INPUT",
+      "profiles": [
+        "draft.oaif.d03-numeric-semantics/1"
+      ],
+      "license_concluded": "NOASSERTION",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "path": "test-vectors/d04-epoch-stream-v1.json",
+      "git_blob": "bbe5696c5c072f1d2e405a7ddad5353ea5be0176",
+      "role": "REGISTERED_DRAFT_INPUT",
+      "profiles": [
+        "draft.oaif.observation-stream/1"
+      ],
+      "license_concluded": "NOASSERTION",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "path": "test-vectors/d04-observation-provenance-v1.json",
+      "git_blob": "691d66be13a1ea04bf2a22600e024887cb38e55a",
+      "role": "REGISTERED_DRAFT_INPUT",
+      "profiles": [
+        "draft.oaif.observation-envelope-extension/1"
       ],
       "license_concluded": "NOASSERTION",
       "rights_clearance": "NOT_RECORDED",
