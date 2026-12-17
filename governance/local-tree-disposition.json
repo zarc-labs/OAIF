@@ -4699,6 +4699,38 @@
       "consumers": "OAIF maintainers and CI",
       "relevance": "dependency hygiene",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Documentation index covering getting-started, specification, programme track, review-record and research-increment documents",
+      "consumers": "OAIF readers, reviewers and consumers",
+      "relevance": "documentation navigation",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/codename-rename-map.md",
+      "disposition": "RETAIN",
+      "purpose": "Decision-support record mapping the D0x/E0x codename blast radius (123 paths, 153 referencing files, 27 published contract IDs) to proposed semantic names, pin impact and an ordered migration plan; recommends deferring the rename to the 1.0.0 boundary",
+      "consumers": "OAIF readers, reviewers and consumers",
+      "relevance": "governance decision support",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/full-tree-audit-evidence-2026-12-17.json",
+      "disposition": "RETAIN",
+      "purpose": "Dated issue #24 audit evidence: disposition-ledger baseline reconciliation, SPDX rollout metrics at exact revisions, executed verification commands and the COMPLETE-entry triage; upgrades no status and admits nothing normative. Labelled RETAIN, not CONTROLLED EVIDENCE, because no governed register digest-pins it and relabelling it as controlled evidence without a pin is an owner disposition decision",
+      "consumers": "tests/test_full_tree_audit_evidence.py; OAIF maintainers and reviewers",
+      "relevance": "audit evidence and provenance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_full_tree_audit_evidence.py",
+      "disposition": "RETAIN",
+      "purpose": "Recomputes every issue #24 audit measurement from the live tree, the Git index and the Git object database, and refuses a record that upgrades the disposition status or admits anything normative",
+      "consumers": "unittest discover; OAIF maintainers and reviewers",
+      "relevance": "build/test",
+      "steward": "OAIF maintainers"
     }
   ]
 }
