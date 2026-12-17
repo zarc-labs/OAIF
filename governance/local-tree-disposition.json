@@ -4707,6 +4707,22 @@
       "consumers": "OAIF readers, reviewers and consumers",
       "relevance": "documentation navigation",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/full-tree-audit-evidence-2026-12-17.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Dated issue #24 audit evidence: disposition-ledger baseline reconciliation, SPDX rollout metrics at exact revisions, executed verification commands and the COMPLETE-entry triage; upgrades no status and admits nothing normative",
+      "consumers": "tests/test_full_tree_audit_evidence.py; OAIF maintainers and reviewers",
+      "relevance": "audit evidence and provenance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_full_tree_audit_evidence.py",
+      "disposition": "RETAIN",
+      "purpose": "Recomputes every issue #24 audit measurement from the live tree, the Git index and the Git object database, and refuses a record that upgrades the disposition status or admits anything normative",
+      "consumers": "unittest discover; OAIF maintainers and reviewers",
+      "relevance": "build/test",
+      "steward": "OAIF maintainers"
     }
   ]
 }
