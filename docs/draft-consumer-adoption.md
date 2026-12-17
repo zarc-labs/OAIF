@@ -49,3 +49,35 @@ This observation changes no authority. Release qualification and admission
 decisions remain owner-gated (issues #25 and #16); dual-product verification
 against the same artifact, rollback evidence and duplicate-authority retirement
 are NOT RUN.
+
+## Reproducing the record-type caller evidence (observed 2026-12-17)
+
+`governance/record-type-caller-evidence-2026-12-17.json` (schema
+`oaif.record-type-caller-evidence/1`, status `REVIEW_INPUT_ONLY`) is the literal
+caller evidence for issue #56. It is produced by the sibling tool
+`governance/caller_evidence_census.py`, which for every record type in
+`governance/shared-record-review-index.json` runs `git grep -F` for the exact
+record-type identity at one commit of each downstream checkout and records the
+matching paths, blob identities and line numbers.
+
+Reproduce it with local clones:
+
+    python -m governance.caller_evidence_census --zarc ../ZARC --studio ../ZARC-Studio --output governance/record-type-caller-evidence-2026-12-17.json
+
+Omit `--output` to print canonical JSON to stdout instead of refreshing the
+recorded artifact. `--ref` defaults to `origin/main`; the committed artifact
+bound itself to `zarc-labs/ZARC@343a7e5bcbc489439e0f1c5c41f58ca0fd64a774` and
+`zarc-labs/ZARC-Studio@e5e2561497fa984fcc99c2ba8a0cae49c4d6fcad`, so a later
+checkout tip yields a *current* census, not a byte reproduction of that snapshot.
+Because `--ref` is one value applied to both repositories and the two recorded
+commits differ, the recorded snapshot is not re-derivable from a single
+invocation and cannot be regenerated hermetically in CI, where neither sibling
+checkout exists. `tests/test_record_type_caller_evidence.py` therefore asserts
+the artifact's internal identity and provenance consistency, plus the existence
+of this reproduce command, rather than byte equality; it additionally
+re-verifies recorded commit/tree/blob identities against the sibling trees when
+those checkouts are present.
+
+Literal matches are path/line evidence only. No semantic caller role, producer
+or consumer behaviour, vendor-copy disposition, rights clearance or normative
+admission is inferred, and historical snapshots are never rewritten.
