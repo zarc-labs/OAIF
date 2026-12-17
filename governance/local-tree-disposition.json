@@ -4476,6 +4476,30 @@
       "consumers": "OAIF CI and reviewers",
       "relevance": "Pins exchange entry-point contract and both refusal paths without modifying the exchange modules",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": ".github/workflows/release-staging.yml",
+      "disposition": "RETAIN",
+      "purpose": "draft non-normative release staging CI (issue #25)",
+      "consumers": "GitHub Actions workflow_dispatch; release preparers",
+      "relevance": "build/test",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/branch-protection-enforcement.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "branch protection observed/desired state and exact admin commands (issue #23)",
+      "consumers": "repository administrators; admission-readiness cross-reference",
+      "relevance": "governance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/admission-decision-review-2026-12-17.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "honest assessment of the eight admission gates under the recorded delegation boundary (issue #16)",
+      "consumers": "admission decision authorities; issue #16 history",
+      "relevance": "governance",
+      "steward": "OAIF maintainers"
     }
   ]
 }

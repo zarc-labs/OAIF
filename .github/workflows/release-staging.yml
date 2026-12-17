@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: Apache-2.0
+# Draft, non-normative release staging for OAIF (issue #25).
+#
+# This workflow BUILDS AND VERIFIES a candidate release artifact set at an exact
+# committed revision: deterministic release manifest, review SBOM, unsigned
+# provenance, publication checklist and SHA-256 checksums, each double-built to
+# prove reproducibility. It NEVER publishes a release, creates a tag, attaches
+# assets to an existing release, signs anything, or claims production
+# qualification. Publication authorization is an owner-gated act recorded via
+# governance/admission-readiness.json and OAIF issue #16.
+name: Release staging (draft, non-normative)
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: >-
+          Exact commit SHA to stage. Empty means the currently selected
+          ref's HEAD commit.
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          # Provenance and manifest verification compare exact committed bytes.
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Resolve the exact staged revision
+        run: |
+          set -eu
+          if [ -n "${{ inputs.revision }}" ]; then
+            revision="${{ inputs.revision }}"
+          else
+            revision=$(git rev-parse HEAD)
+          fi
+          git cat-file -e "$revision^{commit}"
+          echo "OAIF_REVISION=$revision" >> "$GITHUB_ENV"
+          echo "Staging exact revision: $revision"
+      - name: Build reproducible release manifest (double build, byte-compare)
+        run: |
+          set -eu
+          mkdir -p staged
+          python -m governance.release_manifest build --commit "$OAIF_REVISION" \
+            --output staged/oaif-release-manifest.json
+          python -m governance.release_manifest build --commit "$OAIF_REVISION" \
+            --output staged/oaif-release-manifest.repeat.json
+          cmp staged/oaif-release-manifest.json staged/oaif-release-manifest.repeat.json
+          rm staged/oaif-release-manifest.repeat.json
+          python -m governance.release_manifest verify --commit "$OAIF_REVISION" \
+            --manifest staged/oaif-release-manifest.json
+      - name: Build reproducible review SBOM (double build, byte-compare)
+        run: |
+          set -eu
+          python -m governance.sbom_generator build --commit "$OAIF_REVISION" \
+            --output staged/oaif-release-sbom.spdx.json
+          python -m governance.sbom_generator build --commit "$OAIF_REVISION" \
+            --output staged/oaif-release-sbom.spdx.repeat.json
+          cmp staged/oaif-release-sbom.spdx.json staged/oaif-release-sbom.spdx.repeat.json
+          rm staged/oaif-release-sbom.spdx.repeat.json
+          python -m governance.sbom_generator verify --commit "$OAIF_REVISION" \
+            --sbom staged/oaif-release-sbom.spdx.json
+      - name: Record reproducible unsigned provenance for the manifest (double record, byte-compare)
+        run: |
+          set -eu
+          python -m governance.provenance_recorder record \
+            --commit "$OAIF_REVISION" --subject staged/oaif-release-manifest.json \
+            --output staged/oaif-release-manifest.provenance.json
+          python -m governance.provenance_recorder record \
+            --commit "$OAIF_REVISION" --subject staged/oaif-release-manifest.json \
+            --output staged/oaif-release-manifest.provenance.repeat.json
+          cmp staged/oaif-release-manifest.provenance.json \
+              staged/oaif-release-manifest.provenance.repeat.json
+          rm staged/oaif-release-manifest.provenance.repeat.json
+          python -m governance.provenance_recorder verify \
+            --commit "$OAIF_REVISION" --subject staged/oaif-release-manifest.json \
+            --provenance staged/oaif-release-manifest.provenance.json
+      - name: Assemble and validate the draft publication checklist
+        run: |
+          set -eu
+          python - "$OAIF_REVISION" <<'PY'
+          import json, os, sys
+          revision = sys.argv[1]
+          checklist = {
+              "schema": "oaif.d09-publication-checklist/1",
+              "source_commit": revision,
+              "normative_admission": False,
+              "release_manifest": "oaif-release-manifest.json",
+              "sbom": "oaif-release-sbom.spdx.json",
+              "provenance": "oaif-release-manifest.provenance.json",
+              "subject_file": "oaif-release-manifest.json",
+          }
+          with open(os.path.join("staged", "publication-checklist.json"), "w",
+                    encoding="utf-8", newline="\n") as handle:
+              json.dump(checklist, handle, indent=2, sort_keys=True)
+              handle.write("\n")
+          PY
+          python -m governance.publication_checklist --commit "$OAIF_REVISION" \
+            --directory staged > staged/publication-checklist-report.json
+          grep -q '"status": "DRAFT_CHECKLIST_COMPLETE"' \
+            staged/publication-checklist-report.json
+      - name: Confirm publication is never authorized by tooling
+        run: |
+          set -eu
+          if python -m governance.publication_checklist --commit "$OAIF_REVISION" \
+              --directory staged --require-publication > /dev/null; then
+            echo "Unexpected publication authorization from staging tooling"
+            exit 1
+          else
+            test "$?" -eq 2
+          fi
+      - name: Record revision-bound release readiness preflight
+        run: |
+          set -eu
+          if python -m governance.release_readiness --commit "$OAIF_REVISION" \
+              --require-production > staged/release-readiness.json; then
+            echo "Unexpected production readiness for draft staging scope"
+            exit 1
+          else
+            test "$?" -eq 2
+          fi
+      - name: Checksum the staged artifact set
+        run: |
+          set -eu
+          (cd staged && sha256sum oaif-release-manifest.json \
+            oaif-release-sbom.spdx.json \
+            oaif-release-manifest.provenance.json \
+            publication-checklist.json \
+            publication-checklist-report.json \
+            release-readiness.json > SHA256SUMS)
+          (cd staged && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: oaif-draft-release-staging-${{ env.OAIF_REVISION }}
+          path: staged/
+          if-no-files-found: error
