@@ -1,5 +1,3 @@
-// SPDX-License-Identifier: Apache-2.0
-// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 // Review-only operation-scoped status descriptions, no recovery authority.
 export function compileOutcomes(model){
  const require=ok=>{if(!ok)throw new TypeError("invalid outcome review input");};
