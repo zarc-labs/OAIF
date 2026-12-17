@@ -4588,6 +4588,37 @@
       "consumers": "admission decision authorities; issue #16 history",
       "relevance": "governance",
       "steward": "OAIF maintainers"
+    },    {
+      "path": ".github/workflows/publish-status-site.yml",
+      "disposition": "RETAIN",
+      "purpose": "Truthful public status site publish workflow (workflow_dispatch on main; double-build reproducibility gate; honesty grep-guard)",
+      "consumers": "GitHub Actions workflow_dispatch; public site readers",
+      "relevance": "build/test",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": ".gitignore",
+      "disposition": "RETAIN",
+      "purpose": "Ignores Python bytecode caches and build directories so test runs do not litter the tree",
+      "consumers": "repository tooling and reviewers",
+      "relevance": "build/test",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/build_status_site.py",
+      "disposition": "RETAIN",
+      "purpose": "Deterministic public status site generator derived only from committed artifacts",
+      "consumers": "publish-status-site.yml; public site readers",
+      "relevance": "build/test",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_status_site.py",
+      "disposition": "RETAIN",
+      "purpose": "Validates deterministic status-site generation, honesty declarations, issue-snapshot embedding and non-commit rejection",
+      "consumers": "OAIF verification suite",
+      "relevance": "build/test",
+      "steward": "OAIF maintainers"
     }
   ]
 }

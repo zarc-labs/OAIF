@@ -76,11 +76,13 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     # Reviewed successor chain: run_review.py moved from
                     # 8a918dd to 2b3e0a2 in the portability fix wave (explicit
                     # UTF-8 read + LF-canonical report write), then to 57c1fca
-                    # with review-archive member path validation; the runner
-                    # test was not touched by either wave and keeps its
+                    # with review-archive member path validation, then to
+                    # e306cda when the standards wave (f334a15, issues
+                    # #56-#59) routed the D03/D04 profile tests; the runner
+                    # test was not touched by the later waves and keeps its
                     # successor.
                     successors = {
-                        "conformance/run_review.py": "57c1fcae4e1b6c57df00c3632906cd5b9febe7e1",
+                        "conformance/run_review.py": "e306cdac27d9730a9fd69855485f0aa9bb0f8f97",
                         "tests/test_review_conformance_runner.py": "d80c659d99327d45f4145f9029fd035e85d8bd85",
                     }
                     original = subprocess.check_output([
@@ -134,5 +136,21 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     ]).decode().strip()
                     self.assertEqual(original, historical)
                     self.assertEqual(current, "c6c4d1bdf7bce54d46dae37c6ee4d91c061a857a", path)
+                elif (path, historical) == (
+                    "registry/draft-interfaces.json",
+                    "b731276bbab208cf0e4a131fec168ba4137e5f83",
+                ):
+                    # Reviewed successor: the standards wave (f334a15,
+                    # issues #56-#59) registered the D03/D04 draft interfaces
+                    # and qualified the interop profiles, extending this
+                    # registry. The frozen historical records keep the prior
+                    # pin; require the exact reviewed successor. All other
+                    # drift fails.
+                    original = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        "d5e841f82bcedac9b63a7b71b7390f444e53927f:" + path,
+                    ]).decode().strip()
+                    self.assertEqual(original, historical)
+                    self.assertEqual(current, "505840b247405bc75c2423abfa4e35ded2a945da", path)
                 else:
                     self.assertEqual(current, historical, path)
