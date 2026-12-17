@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 cmake_minimum_required(VERSION 3.20)
-project(OAIFReview LANGUAGES C)
+# 0.1.0 matches the only published artifact identity, the synthetic review
+# candidate candidates/0.1.0-candidate.1/. It is a review-build version, not
+# a release: the target product version 1.0.0 remains a recorded goal.
+project(OAIFReview VERSION 0.1.0 LANGUAGES C)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 

@@ -3,50 +3,49 @@
 # These owners are automatically requested for review when a pull request
 # touches the listed paths. See CONTRIBUTING.md for the review process.
 #
-# The zarc-labs organization currently has no teams (verified 2026-12-17 via
-# `gh api orgs/zarc-labs/teams`, which returned an empty list). Until a
-# maintainer team is created, review ownership is assigned to the individual
-# maintainer account. Replace these entries with the team when it exists.
+# Review ownership is assigned to the zarc-labs maintainer team (created
+# 2026-12-17, team id 21239784), replacing the individual maintainer account
+# as this file anticipated.
 
 # Specification, interface and schema definitions
-/specifications/ @NewtonRedRing
-/idl/ @NewtonRedRing
-/schemas/ @NewtonRedRing
-/metamodel/ @NewtonRedRing
-/registry/ @NewtonRedRing
-/api/ @NewtonRedRing
+/specifications/ @zarc-labs/maintainers
+/idl/ @zarc-labs/maintainers
+/schemas/ @zarc-labs/maintainers
+/metamodel/ @zarc-labs/maintainers
+/registry/ @zarc-labs/maintainers
+/api/ @zarc-labs/maintainers
 
 # Requirements and review records
-/requirements/ @NewtonRedRing
-/candidates/ @NewtonRedRing
-/research/ @NewtonRedRing
-/docs/ @NewtonRedRing
+/requirements/ @zarc-labs/maintainers
+/candidates/ @zarc-labs/maintainers
+/research/ @zarc-labs/maintainers
+/docs/ @zarc-labs/maintainers
 
 # Bindings, SDK, generators and examples
-/bindings/ @NewtonRedRing
-/sdk/ @NewtonRedRing
-/generators/ @NewtonRedRing
-/examples/ @NewtonRedRing
-/cmake/ @NewtonRedRing
+/bindings/ @zarc-labs/maintainers
+/sdk/ @zarc-labs/maintainers
+/generators/ @zarc-labs/maintainers
+/examples/ @zarc-labs/maintainers
+/cmake/ @zarc-labs/maintainers
 
 # Shared vectors, conformance checks and tests
-/test-vectors/ @NewtonRedRing
-/conformance/ @NewtonRedRing
-/tests/ @NewtonRedRing
+/test-vectors/ @zarc-labs/maintainers
+/conformance/ @zarc-labs/maintainers
+/tests/ @zarc-labs/maintainers
 
 # Governance and provenance tooling
-/governance/ @NewtonRedRing
+/governance/ @zarc-labs/maintainers
 
 # CI/CD and infrastructure
-/.github/workflows/ @NewtonRedRing
+/.github/workflows/ @zarc-labs/maintainers
 
 # Public project files
-/README.md @NewtonRedRing
-/CONTRIBUTING.md @NewtonRedRing
-/SECURITY.md @NewtonRedRing
-/CODEOWNERS @NewtonRedRing
-/LICENSE @NewtonRedRing
-/CMakeLists.txt @NewtonRedRing
+/README.md @zarc-labs/maintainers
+/CONTRIBUTING.md @zarc-labs/maintainers
+/SECURITY.md @zarc-labs/maintainers
+/CODEOWNERS @zarc-labs/maintainers
+/LICENSE @zarc-labs/maintainers
+/CMakeLists.txt @zarc-labs/maintainers
 
 # Fallback for unmapped paths
-* @NewtonRedRing
+* @zarc-labs/maintainers

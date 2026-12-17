@@ -1,0 +1,45 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "review",
+      "displayName": "OAIF standalone review build",
+      "description": "Local non-normative review build of the OAIFReview C libraries and tests. No production binary ABI is asserted.",
+      "binaryDir": "${sourceDir}/build/review",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "review-make",
+      "displayName": "OAIF standalone review build (Makefiles)",
+      "description": "Same review build with the default Makefile generator for hosts without Ninja.",
+      "binaryDir": "${sourceDir}/build/review-make"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "review",
+      "configurePreset": "review"
+    },
+    {
+      "name": "review-make",
+      "configurePreset": "review-make"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "review",
+      "configurePreset": "review",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}
