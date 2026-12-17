@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Exact rational quantity conversion review helper, not a normative API."""
 from fractions import Fraction
 import json

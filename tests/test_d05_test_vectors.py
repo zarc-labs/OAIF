@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Replay the D05 track test vectors through both language implementations."""
 import json
 from pathlib import Path

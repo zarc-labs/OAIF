@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 // Separate review implementation of the restricted observation envelope representation.
 import {METADATA} from '../bindings/generated/envelope_metadata.mjs';
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);

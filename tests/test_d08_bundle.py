@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """D08 offline conformance bundle tests: determinism, verification, tampering.
 
 Bundles are built from the exact HEAD commit (Git objects only), mirroring

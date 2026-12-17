@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Structural checks for the later discovery snapshot; local Git reproduction remains separate."""
 import json
 from pathlib import Path

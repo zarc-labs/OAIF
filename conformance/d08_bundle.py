@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """D08 deterministic offline conformance bundle builder and verifier.
 
 Builds a standalone, review-only offline bundle of the shared conformance

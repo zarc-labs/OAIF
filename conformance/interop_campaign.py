@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Read-only, two-language review campaign; no product execution or authority."""
 import argparse
 import hashlib

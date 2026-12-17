@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Validate reported review execution consistently; this does not authenticate a report."""
 from conformance.run_review import COMMANDS, verify_execution
 

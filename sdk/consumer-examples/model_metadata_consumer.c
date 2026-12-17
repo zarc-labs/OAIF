@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 /* Review-only SDK consumer example: consume the generated D07 C metadata API.
  * Compile with: cc -std=c11 -I <root>/bindings/c/include this_file <root>/bindings/c/d07_model_metadata.c
  * Exits non-zero on any semantic disagreement. No normative admission or ABI claim. */

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Execute the standalone portable type review vectors in Node."""
 import pathlib
 import subprocess

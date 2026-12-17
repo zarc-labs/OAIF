@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Structural SRS quality review checks, not independent qualification."""
 import json
 from pathlib import Path

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Review-only classifier of exact contract/revision/facet/label identities.
 
 Uses the existing scoped catalogue; it does not assert interchangeable

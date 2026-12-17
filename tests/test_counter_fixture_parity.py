@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Byte-parity check between the hand-copied counter fixture table and shared review vectors.
 
 The C consumer fixture table in sdk/review-counter/consumer.c was hand-copied

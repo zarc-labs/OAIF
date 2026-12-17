@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 /** Synthetic typed observation review; no physical sensor or authority. */
 const token=x=>typeof x==="string"&&x.length<=64&&/^[A-Za-z][A-Za-z0-9._-]*$/.test(x)&&!/[^A-Za-z0-9._-]/.test(x);
 const digest=x=>typeof x==="string"&&x.length===64&&!/[^0-9a-f]/.test(x);

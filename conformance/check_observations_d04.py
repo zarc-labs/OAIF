@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Python companion to conformance/check_observations_d04.mjs (Programme D D04).
 
 Runs the same review-only vectors through the Python mirrors of the D04

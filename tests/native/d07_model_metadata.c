@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 /* D07 native semantic-consistency test for the generated C model metadata.
  * Every asserted value is derived from the committed review IDLs under idl/
  * at base commit 8b700b6; this test proves the generated C binding carries

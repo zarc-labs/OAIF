@@ -4619,6 +4619,22 @@
       "consumers": "OAIF verification suite",
       "relevance": "build/test",
       "steward": "OAIF maintainers"
+    },
+{
+      "path": "LICENSING.md",
+      "disposition": "RETAIN",
+      "purpose": "Single-record licensing posture: Apache-2.0 repository license, SPDX header policy, generated-file annotation policy, and the immutable MIT candidate exception",
+      "consumers": "OAIF maintainers, reviewers and consumers",
+      "relevance": "licensing and provenance",
+      "steward": "OAIF maintainers"
+    },
+{
+      "path": "REUSE.toml",
+      "disposition": "RETAIN",
+      "purpose": "REUSE-style licensing annotations for generated JSON data files that cannot carry in-file SPDX headers",
+      "consumers": "OAIF maintainers, reviewers and consumers",
+      "relevance": "licensing and provenance",
+      "steward": "OAIF maintainers"
     }
   ]
 }

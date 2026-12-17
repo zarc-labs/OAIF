@@ -1,0 +1,155 @@
+# Licensing posture
+
+This document is the single place where OAIF records how licensing is
+applied across the repository. It makes no rights clearance, no license
+grant, and no release authorization; those remain governed acts recorded
+in `governance/`.
+
+## Repository license
+
+The OAIF repository, including all hand-written source code and
+specification drafts, is licensed under the Apache License, Version 2.0
+(see [`LICENSE`](LICENSE)). The Apache-2.0 appendix in `LICENSE` is
+executed: the copyright notice reads "Copyright 2024-2026 ZARC Labs".
+
+## SPDX headers
+
+Hand-written source files carry SPDX headers near the top of the file:
+
+```text
+SPDX-License-Identifier: Apache-2.0
+SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
+```
+
+using the comment syntax of the file format. Generated files carry the
+same identifiers plus a "Generated from" marker naming their source
+artifact; generated files are always produced by the repository
+generators (`generators/`, `governance/`) and must never be edited by
+hand. Because generator output is ASCII-only by contract, generated
+files use the plain-text form "Copyright 2024-2026 ZARC Labs" instead of
+the "©" symbol.
+
+Generated JSON data files (for example `bindings/d07/generated/model_metadata.json`)
+cannot carry comments; their licensing annotation is recorded in
+[`REUSE.toml`](REUSE.toml) following REUSE conventions for annotating
+files that cannot hold headers.
+
+Data files under `test-vectors/`, `conformance/`, `metamodel/`, and
+`idl/` are review fixtures and contract data, not hand-written source;
+they are intentionally left without in-file headers. Their digests are
+pinned by governance records and conformance checks, and modifying them
+to insert headers would break vector identity.
+
+## Frozen-evidence exception: blob-pinned review files
+
+A set of source files are byte-pinned by committed review evidence and
+the verification suite fails on any change to their bytes:
+
+- Dated source audits (`governance/source-audit-019.json` …
+  `governance/source-audit-022.json`) and the exact-main review register
+  (`governance/2026-12-16-exact-main-review-register.json`) pin review
+  inputs at exact Git blobs.
+- The consolidated review evidence
+  (`requirements/draft-increment-01/review-evidence-index.json`,
+  `review-evidence-supplement-028.json`,
+  `review-trace-reconciliation-029.json`) pins every referenced design
+  and test file at its exact current blob; `tests/test_consolidated_evidence.py`
+  enforces this against the Git index.
+- Metamodel review models (`metamodel/storage-ownership-review-01/model.json`,
+  `branching-service-review-01/model.json`, `clock-comparison-review-01/model.json`)
+  pin their source files.
+- Review IDLs (`idl/draft-*-v1.json`) pin the conformance validators that
+  implement them via `sources` blob entries.
+- `governance/provenance_recorder.py` content is bound to committed-tree
+  checks by `tests/test_d09_provenance_recorder.py`.
+
+Amending a dated review register is an owner decision requiring re-review
+(`GOVERNANCE.md`), so these files keep their original bytes and carry no
+SPDX header. The excluded hand-written source files are:
+
+- `api/oaif/review_numeric.h`
+- `bindings/c/review_numeric.c`
+- `conformance/binary32.py`
+- `conformance/check_numeric_native.py`
+- `conformance/envelope.py`
+- `conformance/floating_point.mjs`
+- `conformance/governed_service.py`
+- `conformance/measurement.py`
+- `conformance/negotiated.py`
+- `conformance/numeric.py`
+- `conformance/observation.mjs`
+- `conformance/observation.py`
+- `conformance/observation_projection.mjs`
+- `conformance/observation_projection.py`
+- `conformance/physical_quantities.mjs`
+- `conformance/portable_types.mjs`
+- `conformance/run_review.py`
+- `conformance/stateful.py`
+- `generators/counter_review.mjs`
+- `governance/build_draft_profile_bundle.py`
+- `governance/build_review_bundle.py`
+- `metamodel/behavior_review.mjs`
+- `metamodel/communication_review.mjs`
+- `metamodel/outcome_review.mjs`
+- `sdk/review-counter/include/oaif/counter_review.h`
+- `tests/test_admission_readiness.py`
+- `tests/test_behavior_review.py`
+- `tests/test_candidate_alignment.py`
+- `tests/test_candidate_requirements_increment.py`
+- `tests/test_communication_review.py`
+- `tests/test_compatibility_review.py`
+- `tests/test_counter_sdk_review.py`
+- `tests/test_draft_admission.py`
+- `tests/test_draft_profile_bundle.py`
+- `tests/test_future_profile_design_review.py`
+- `tests/test_governed_service_profile.py`
+- `tests/test_local_tree_disposition.py`
+- `tests/test_maintenance_review.py`
+- `tests/test_measurement_diagnostic_profiles.py`
+- `tests/test_numeric_properties.py`
+- `tests/test_observation_envelope_profile.py`
+- `tests/test_observation_profile.py`
+- `tests/test_observation_projection.py`
+- `tests/test_outcome_review.py`
+- `tests/test_quantity_review.py`
+- `tests/test_representation_review.py`
+- `tests/test_review_bundle.py`
+- `tests/test_review_conformance_runner.py`
+- `tests/test_review_metamodel.py`
+- `tests/test_sequence_continuity_review.py`
+- `tests/test_stateful_profiles.py`
+
+Re-add headers to these files only together with an explicit,
+owner-recorded pin-refresh decision. Pinned specification drafts (for
+example `specifications/draft-observation-profile.md`) and pinned JSON
+evidence are likewise unmodified.
+
+## Vendor-neutrality exception: D06 negotiation files
+
+The D06 profile-negotiation review files are verified to contain no
+implementation- or vendor-specific references
+(`tests/test_d06_profile_negotiation.py`, forbidden token `zarc`). They
+therefore carry no copyright-notice header:
+
+- `conformance/check_negotiation_d06.mjs`
+- `conformance/check_negotiation_d06.py`
+- `metamodel/profile_declaration_model.mjs`
+- `metamodel/profile_declaration_model.py`
+
+## Dual-posture exception: immutable candidates
+
+`candidates/0.1.0-candidate.1/` is an immutable review snapshot. Its
+`LICENSE` file is the MIT License naming an individual contributor, and
+those bytes are pinned by `governance/consumption-pin-manifest.json` and
+verified against the working tree by the test suite. Per
+`governance/licensing-policy-amendment.json`, existing material preserves
+its original licenses and notices until individual rights clearance and
+explicit relicensing. Do not add headers to, relicense, or otherwise
+modify candidate files.
+
+## SBOM
+
+Deterministic review SBOMs are produced by `governance/sbom_generator.py`
+for exact commits. SBOM licensing fields are intentionally `NOASSERTION`:
+the SBOM is a review artifact and draws no license conclusion from the
+presence or absence of file headers.

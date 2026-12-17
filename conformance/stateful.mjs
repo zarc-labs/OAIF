@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 // Separately coded review state models; no hardware effects or host clock reads.
 import {admit} from './observation.mjs';
 const MAX=Number.MAX_SAFE_INTEGER;

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Review-only D06 profile and capability negotiation tests.
 
 Covers the D06 metamodel pair, conformance checkers and vectors: structured

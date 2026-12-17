@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 /** Review-only serialized single-slot ownership; no actual memory or executor. */
 const MAX=Number.MAX_SAFE_INTEGER;
 const uint=x=>Number.isSafeInteger(x)&&x>=0;

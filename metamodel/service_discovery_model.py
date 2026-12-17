@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Synthetic local service discovery review: second language, no transport.
 
 Mutable in-memory registry fixture. Register appends one exact-identity row;

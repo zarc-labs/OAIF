@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Programme D track D04 review vectors for the epoch/restart/sequence/clock-domain model.
 
 Review-only, draft, non-normative. No durable store, trusted epoch allocator,

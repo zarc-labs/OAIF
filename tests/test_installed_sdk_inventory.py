@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Review-only installed CTest inventory regression."""
 from pathlib import Path
 import subprocess

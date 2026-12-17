@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """D07 independent consumption: run the SDK consumer examples from a COPY of
 the tree outside the repository checkout (same evidence style as CI's
 outside-checkout verification). Review-only; no normative admission.

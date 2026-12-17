@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Programme D track D04 review vectors for the envelope provenance/restart/clock extension.
 
 Review-only, draft, non-normative. Digests are syntactic only; no

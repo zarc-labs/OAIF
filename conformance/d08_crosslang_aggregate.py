@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """D08 cross-language execution aggregator (standalone, review-only).
 
 Aggregates execution evidence from the existing Python, JavaScript and C11

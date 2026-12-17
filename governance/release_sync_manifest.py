@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Build and verify a non-normative cross-repository synchronized-release manifest.
 
 Preparation layer only. This module assembles version identities, immutable

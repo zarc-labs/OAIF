@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 // Review-only dependency negotiation; exact identity, no migration or runtime authority.
 export function compileDependencyResolver(catalogue){
   const require=ok=>{if(!ok)throw new TypeError("invalid dependency review input");};

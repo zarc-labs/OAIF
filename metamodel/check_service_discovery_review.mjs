@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 import {readFileSync} from "node:fs";
 import {verify} from "./service_discovery_model.mjs";
 const load=name=>JSON.parse(readFileSync(new URL("./service-discovery-review-01/"+name,import.meta.url),"utf8"));

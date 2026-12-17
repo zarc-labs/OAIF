@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Build a review-only consumption pin manifest for prospective OAIF release use.
 
 Records immutable digest identities of the published synthetic review candidate

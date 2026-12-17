@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """D08 golden-vector runner: standalone review-only execution of the shared
 d08 positive/negative/boundary golden vectors.
 

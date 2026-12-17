@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """D05 service and communication conformance gate, Python companion.
 
 Replays the D05 review vectors and track test vectors through the Python

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 #include "oaif/review_numeric.h"
 #include "oaif/generated_envelope_metadata.h"
 #include "oaif/counter_review.h"

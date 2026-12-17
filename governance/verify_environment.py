@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Record actual locked verification environment and wheel evidence.
 
 Run within the isolated verification environment after hash-pinned installation.

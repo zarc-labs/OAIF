@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """D03 numerical and quantity semantics reference evaluator (review only).
 
 Implements the draft.oaif.d03-numeric-semantics/1 vector protocol shared by

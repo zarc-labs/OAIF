@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Synthetic governed communication contract review: channels and sessions.
 
 Mutable in-memory channel fixture governed by a contract identity and a single

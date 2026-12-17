@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 // D03 numerical and quantity semantics evaluator (Node ESM, review only).
 //
 // Independent JavaScript implementation of the draft.oaif.d03-numeric-semantics/1

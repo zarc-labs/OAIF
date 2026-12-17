@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Regression checks for review evidence consistency, not source authentication."""
 from copy import deepcopy
 from unittest import TestCase
