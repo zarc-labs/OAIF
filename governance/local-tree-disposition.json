@@ -4710,8 +4710,8 @@
     },
     {
       "path": "governance/full-tree-audit-evidence-2026-12-17.json",
-      "disposition": "CONTROLLED EVIDENCE",
-      "purpose": "Dated issue #24 audit evidence: disposition-ledger baseline reconciliation, SPDX rollout metrics at exact revisions, executed verification commands and the COMPLETE-entry triage; upgrades no status and admits nothing normative",
+      "disposition": "RETAIN",
+      "purpose": "Dated issue #24 audit evidence: disposition-ledger baseline reconciliation, SPDX rollout metrics at exact revisions, executed verification commands and the COMPLETE-entry triage; upgrades no status and admits nothing normative. Labelled RETAIN, not CONTROLLED EVIDENCE, because no governed register digest-pins it and relabelling it as controlled evidence without a pin is an owner disposition decision",
       "consumers": "tests/test_full_tree_audit_evidence.py; OAIF maintainers and reviewers",
       "relevance": "audit evidence and provenance",
       "steward": "OAIF maintainers"

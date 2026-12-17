@@ -31,12 +31,13 @@
       "tracked_file_count": 589,
       "growth_explanation": "At the audit start revision c802ab7 the ledger and the tracked-file count both stood at 579. pre-main then advanced to 74e1813 through pull requests #148 and #150, taking the ledger to 587 rows. This record adds its own two paths (this evidence file and its verifying test), which takes both to 589. The disposition distribution moved from RETAIN 401 / COMPLETE 87 / CONTROLLED EVIDENCE 77 / GENERATED 14 to the counts below. The COMPLETE count is unchanged at 87, so the triage below is unaffected by this record.",
       "disposition_counts": {
-        "RETAIN": 410,
+        "RETAIN": 411,
         "COMPLETE": 87,
-        "CONTROLLED EVIDENCE": 78,
+        "CONTROLLED EVIDENCE": 77,
         "GENERATED": 14
       }
     },
+    "self_classification_note": "This record classifies itself as RETAIN, not CONTROLLED EVIDENCE. tests/test_local_tree_disposition_semantics.py requires every CONTROLLED EVIDENCE row to be digest-pinned by a governed register or to appear in an owner-maintained reviewed-debt register that may only shrink. No governed register pins this file and adding it to that register is an owner disposition decision, so the weaker and accurate label is used.",
     "status_upgrade": {
       "upgraded": false,
       "target_status": "PROVISIONAL_DISPOSITION_NOT_FULL_AUDIT",
