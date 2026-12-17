@@ -14,6 +14,26 @@ decision as a goal, not achieved.
 
 ## [Unreleased]
 
+### Added
+
+- Draft release staging workflow `.github/workflows/release-staging.yml`
+  (`workflow_dispatch`, optional exact revision): double-builds and verifies
+  the release manifest, review SBOM, unsigned manifest provenance, draft
+  publication checklist and SHA-256 checksums for an exact revision, confirms
+  `--require-publication` and the production preflight both refuse
+  authorization, and uploads the staged set as a CI artifact. It never
+  publishes, tags, signs or claims production qualification (issue #25,
+  2026-12-17).
+- `governance/branch-protection-enforcement.json`: records the live observed
+  protection state of `main`/`pre-main`, the desired state per the approved
+  branch policy, and the exact administrator `gh api` commands to apply it.
+  Documents the action; performs no enforcement (issue #23, 2026-12-17).
+- `governance/admission-decision-review-2026-12-17.json`: honest assessment of
+  the eight admission gates for issue #16. All eight remain NOT RECORDED and
+  none is recordable under delegated-agent authority, because the recorded
+  owner delegation explicitly excludes independent assessment, rights
+  clearance and exact-revision publication authorization (2026-12-17).
+
 ### Changed
 
 - Consolidated duplicated governance code: one shared read-only Git-object

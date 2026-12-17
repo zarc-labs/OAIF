@@ -1,0 +1,74 @@
+{
+  "schema": "oaif.branch-protection-enforcement/1",
+  "date": "2026-12-17",
+  "status": "ENFORCEMENT_PENDING_ADMINISTRATOR_ACTION",
+  "normative_admission": false,
+  "policy_source": {
+    "approved_policy": "Project user approved the recommended branch policy (OAIF issue #23 comment): require one independent PR approval, the actual standalone verify check, current base, resolved conversations, prohibit force push/deletion and administrator bypass on main and pre-main.",
+    "repository_documentation": "governance/specification-governance.md ('Admission readiness and integration policy' section)"
+  },
+  "live_state_observed": {
+    "method": "gh api repos/zarc-labs/OAIF/branches/<branch>/protection and /rulesets, 2026-12-17, administrator-scoped token",
+    "main": {
+      "protected": true,
+      "required_pull_request_reviews": {
+        "required_approving_review_count": 1,
+        "require_code_owner_reviews": true,
+        "dismiss_stale_reviews": true
+      },
+      "required_status_checks": "NOT ENABLED (endpoint returned 404)",
+      "required_conversation_resolution": false,
+      "enforce_admins": false,
+      "allow_force_pushes": false,
+      "allow_deletions": false
+    },
+    "pre-main": {
+      "protected": false,
+      "note": "Branch protection endpoint returned 404 'Branch not protected'"
+    },
+    "rulesets": []
+  },
+  "workflow_enforcement_present": {
+    "workflow": ".github/workflows/standalone-review.yml",
+    "triggers": ["push: main, pre-main", "pull_request: main, pre-main", "workflow_dispatch"],
+    "job_contexts": ["terminology", "verify", "Required consolidated verification verdict"],
+    "recommended_required_context": "Required consolidated verification verdict",
+    "rationale": "The verdict job (if: always(), needs: terminology+verify) fails unless every consolidated verification job succeeded, so requiring it enforces the full standalone verification suite. The context can run on both protected targets (push and pull_request triggers), satisfying 'avoid required checks that cannot run for the protected target'."
+  },
+  "desired_state": {
+    "main": {
+      "required_pull_request_reviews": 1,
+      "require_code_owner_reviews": true,
+      "required_status_checks_contexts": ["Required consolidated verification verdict"],
+      "required_conversation_resolution": true,
+      "enforce_admins": true,
+      "allow_force_pushes": false,
+      "allow_deletions": false
+    },
+    "pre-main": {
+      "required_pull_request_reviews": 1,
+      "require_code_owner_reviews": true,
+      "required_status_checks_contexts": ["Required consolidated verification verdict"],
+      "required_conversation_resolution": true,
+      "enforce_admins": true,
+      "allow_force_pushes": false,
+      "allow_deletions": false
+    }
+  },
+  "exact_commands_for_authorized_administrator": [
+    "gh api -X PUT repos/zarc-labs/OAIF/branches/main/protection -f required_status_checks='[null]' -F 'required_status_checks[strict]=true' -F 'required_status_checks[contexts][]=Required consolidated verification verdict' -F required_pull_request_reviews='[null]' -F 'required_pull_request_reviews[dismiss_stale_reviews]=true' -F 'required_pull_request_reviews[required_approving_review_count]=1' -F required_conversation_resolution=true -F 'enforce_admins[enabled]=true' -F 'allow_force_pushes[enabled]=false' -F 'allow_deletions[enabled]=false'",
+    "gh api -X PUT repos/zarc-labs/OAIF/branches/pre-main/protection -f required_status_checks='[null]' -F 'required_status_checks[strict]=true' -F 'required_status_checks[contexts][]=Required consolidated verification verdict' -F required_pull_request_reviews='[null]' -F 'required_pull_request_reviews[dismiss_stale_reviews]=true' -F 'required_pull_request_reviews[required_approving_review_count]=1' -F required_conversation_resolution=true -F 'enforce_admins[enabled]=true' -F 'allow_force_pushes[enabled]=false' -F 'allow_deletions[enabled]=false'",
+    "gh api repos/zarc-labs/OAIF/branches/main/protection --jq '{reviews: .required_pull_request_reviews.required_approving_review_count, checks: .required_status_checks.contexts, conversation: .required_conversation_resolution.enabled, admins: .enforce_admins.enabled}'",
+    "gh api repos/zarc-labs/OAIF/branches/pre-main/protection --jq '{reviews: .required_pull_request_reviews.required_approving_review_count, checks: .required_status_checks.contexts, conversation: .required_conversation_resolution.enabled, admins: .enforce_admins.enabled}'"
+  ],
+  "command_notes": [
+    "The PUT commands replace the full protection configuration; they preserve the currently approved review policy (1 approval, code owners, dismiss stale) already live on main and extend pre-main to match.",
+    "Enforce_admins=true means administrators are also bound; per the approved policy there is no administrator bypass.",
+    "The check context name must exactly match the verdict job name 'Required consolidated verification verdict' (from .github/workflows/standalone-review.yml). Verify the context appears in a check run on main before or immediately after applying protection.",
+    "Applying protection requires repository administrator permission; this record documents the action and does not perform it."
+  ],
+  "limitations": [
+    "This record documents desired and observed state only; no enforcement is claimed until an administrator applies the commands and independently re-reads the settings.",
+    "CI tests validate governance records, not live GitHub permissions."
+  ]
+}

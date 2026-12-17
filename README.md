@@ -86,6 +86,10 @@ For release preparation, add `--review-metadata` to the build command. This writ
 
 The archive is a review artifact only, not a normative specification or an approved production release. The standalone workflow retains it after the review tests and byte-comparison checks succeed. Production qualification and release authorization remain separate.
 
+### Draft release staging
+
+The `Release staging (draft, non-normative)` workflow (`.github/workflows/release-staging.yml`, `workflow_dispatch` with an optional exact revision input) assembles the candidate release artifact set for an exact committed revision: a deterministic release manifest, review SBOM, unsigned provenance for the manifest, a validated draft publication checklist and SHA-256 checksums. Every artifact is double-built and byte-compared for reproducibility, then verified against the exact revision, and the publication checklist is validated with `--require-publication` expected to refuse authorization (exit 2). The workflow uploads the staged set as a CI artifact; it never publishes a release, creates a tag, attaches assets, signs anything, or claims production qualification. Release publication remains an owner-gated act recorded through [admission-readiness.json](governance/admission-readiness.json) and OAIF issue #16.
+
 ### Offline review bundle consumption
 
 Copy the archive and the two standard-library modules `governance/build_review_bundle.py` and `governance/verify_review_bundle.py` to an isolated local directory, preserving the `governance/` paths. Obtain the expected archive SHA-256 and exact source commit through a trusted separate process. Run from that directory:
