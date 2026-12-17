@@ -19,8 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VECTORS = sorted((ROOT / "test-vectors").glob("d03-*.json"))
 NODE = shutil.which("node")
-CC = shutil.which("cc") or shutil.which("gcc")
-CXX = shutil.which("c++") or shutil.which("g++")
+CC = shutil.which("cc") or shutil.which("gcc") or shutil.which("clang")
+CXX = shutil.which("c++") or shutil.which("g++") or shutil.which("clang++")
 LANGUAGES = ("python", "node", "c", "cpp")
 
 
@@ -110,12 +110,12 @@ class D03CrossLanguageVectorTests(unittest.TestCase):
         lines = self.run_evaluator("node")
         self.assertEqual(lines, self.expected_lines["node"])
 
-    @unittest.skipIf(CC is None, "no C11 compiler (cc/gcc) available")
+    @unittest.skipIf(CC is None, "no C11 compiler (cc/gcc/clang) available")
     def test_c_evaluator_verifies_expected(self):
         lines = self.run_evaluator("c")
         self.assertEqual(lines, self.expected_lines["c"])
 
-    @unittest.skipIf(CXX is None, "no C++ compiler (c++/g++) available")
+    @unittest.skipIf(CXX is None, "no C++ compiler (c++/g++/clang++) available")
     def test_cpp_evaluator_verifies_expected(self):
         lines = self.run_evaluator("cpp")
         self.assertEqual(lines, self.expected_lines["cpp"])

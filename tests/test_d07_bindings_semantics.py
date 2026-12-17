@@ -24,14 +24,14 @@ def _load_python_binding():
 
 
 def _compiler():
-    for name in ("cc", "gcc"):
+    for name in ("cc", "gcc", "clang"):
         if shutil.which(name):
             return shutil.which(name)
     return None
 
 
 def _cxx_compiler():
-    for name in ("c++", "g++"):
+    for name in ("c++", "g++", "clang++"):
         if shutil.which(name):
             return shutil.which(name)
     return None
