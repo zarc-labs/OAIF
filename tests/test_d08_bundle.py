@@ -24,6 +24,24 @@ def head_revision():
                                    text=True).strip()
 
 
+class BatchReadTests(unittest.TestCase):
+    def test_batch_preserves_order_and_matches_git_bytes(self):
+        revision = head_revision()
+        paths = list(reversed(selected_paths(ROOT, revision)))
+        files = read_selected(ROOT, revision, iter(paths))
+        self.assertEqual(list(files), paths)
+        for path in (paths[0], paths[-1]):
+            expected = subprocess.check_output(
+                ["git", "--no-replace-objects", "-C", str(ROOT), "show", f"{revision}:{path}"])
+            self.assertEqual(files[path], expected)
+
+    def test_requires_exact_revision_and_literal_tracked_path(self):
+        with self.assertRaises(ValueError):
+            read_selected(ROOT, "HEAD", [])
+        with self.assertRaises(ValueError):
+            read_selected(ROOT, head_revision(), ["tests/test_d08_bundl?.py"])
+
+
 class BundleDeterminismTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
