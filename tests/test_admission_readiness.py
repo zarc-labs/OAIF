@@ -19,8 +19,10 @@ DECISIONS = {
 
 class AdmissionReadinessTests(unittest.TestCase):
     def test_candidate_remains_review_only(self):
-        record = json.loads((ROOT / "governance/admission-readiness.json").read_text())
-        manifest = json.loads((ROOT / "candidates/0.1.0-candidate.1/manifest.json").read_text())
+        record = json.loads((ROOT / "governance/admission-readiness.json")
+                            .read_text(encoding="utf-8"))
+        manifest = json.loads((ROOT / "candidates/0.1.0-candidate.1/manifest.json")
+                              .read_text(encoding="utf-8"))
         self.assertEqual(record["schema"], "oaif.admission-readiness/1")
         self.assertEqual(record["candidate_version"], manifest["version"])
         self.assertEqual(record["contract_id"], manifest["contracts"][0]["id"])
@@ -40,14 +42,16 @@ class AdmissionReadinessTests(unittest.TestCase):
         })
 
     def test_project_policy_is_distinct_from_contract_admission(self):
-        record = json.loads((ROOT / "governance/project-policy-decision.json").read_text())
+        record = json.loads((ROOT / "governance/project-policy-decision.json")
+                            .read_text(encoding="utf-8"))
         self.assertEqual(record["schema"], "oaif.project-policy-decision/1")
         self.assertEqual(record["status"], "APPROVED_PROJECT_DIRECTION")
         policy = record["policy"]
         self.assertEqual(policy["target_product_version"], "1.0.0")
         self.assertEqual(policy["licensing"]["eligible_new_code"], "Apache-2.0")
         self.assertEqual(policy["licensing"]["eligible_new_specifications"], "Apache-2.0")
-        amendment = json.loads((ROOT / "governance/licensing-policy-amendment.json").read_text())
+        amendment = json.loads((ROOT / "governance/licensing-policy-amendment.json")
+                               .read_text(encoding="utf-8"))
         self.assertEqual(amendment["licensing"]["eligible_new_specifications"], "Apache-2.0")
         self.assertEqual(record["licensing_amendment"]["prior_decision_blob"], amendment["supersedes"]["blob"])
         self.assertEqual(record["licensing_amendment"]["prior_decision_commit"], amendment["supersedes"]["revision"])

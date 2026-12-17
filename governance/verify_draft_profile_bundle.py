@@ -25,11 +25,12 @@ def verify(raw, expected_sha256, expected_commit):
         names = [entry.filename for entry in members]
         require(names == sorted(set(names)) and INDEX in names, "invalid member inventory")
         require(sum(entry.file_size for entry in members) <= MAX_BYTES, "invalid expanded size")
-        require(all(entry.compress_type == zipfile.ZIP_STORED and not entry.is_dir()
-                    and entry.date_time == (1980, 1, 1, 0, 0, 0)
-                    and re.fullmatch(r"(?:registry|specifications|schemas|test-vectors|idl)/[A-Za-z0-9._-]+", entry.filename)
-                    is not None and entry.filename.rsplit("/", 1)[-1] not in {".", ".."}
-                    or entry.filename == INDEX and entry.compress_type == zipfile.ZIP_STORED
+        require(all((entry.filename == INDEX and entry.compress_type == zipfile.ZIP_STORED)
+                    or (entry.compress_type == zipfile.ZIP_STORED
+                        and not entry.is_dir()
+                        and entry.date_time == (1980, 1, 1, 0, 0, 0)
+                        and re.fullmatch(r"(?:registry|specifications|schemas|test-vectors|idl)/[A-Za-z0-9._-]+", entry.filename)
+                        is not None and entry.filename.rsplit("/", 1)[-1] not in {".", ".."})
                     for entry in members), "invalid archive member")
         index = json.loads(archive.read(INDEX))
         require(index["schema"] == "oaif.draft-profile-bundle/1"

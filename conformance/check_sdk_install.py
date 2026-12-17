@@ -69,7 +69,7 @@ def main():
             "if(NOT OAIFReview_numeric_FOUND OR OAIFReview_not_a_component_FOUND)\n"
             "  message(FATAL_ERROR \"component result incorrect\")\n"
             "endif()\n",
-            encoding="utf-8")
+            encoding="utf-8", newline="")
         run(["cmake","-S",str(optional),"-B",str(root/"optional-build"),
              f"-DOAIFReview_DIR={config}", "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
              "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"],root)
@@ -81,7 +81,7 @@ def main():
             "project(MissingComponent LANGUAGES C)\n"
             "set(OAIFReview_not_a_component_FOUND TRUE)\n"
             "find_package(OAIFReview CONFIG REQUIRED COMPONENTS not_a_component)\n",
-            encoding="utf-8")
+            encoding="utf-8", newline="")
         refused = subprocess.run(["cmake","-S",str(missing),"-B",str(root/"missing-build"),
             f"-DOAIFReview_DIR={config}", "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
             "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"], cwd=root,

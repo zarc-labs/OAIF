@@ -48,7 +48,8 @@ def main():
     parser.add_argument("--zarc", type=Path, required=True)
     parser.add_argument("--studio", type=Path, required=True)
     args = parser.parse_args()
-    snapshot = json.loads((ROOT / "governance/shared-record-anchor-increment.json").read_text())
+    snapshot = json.loads((ROOT / "governance/shared-record-anchor-increment.json")
+                          .read_text(encoding="utf-8"))
     try:
         verify(snapshot, {"zarc-labs/ZARC": args.zarc, "zarc-labs/ZARC-Studio": args.studio})
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:

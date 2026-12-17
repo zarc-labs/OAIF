@@ -16,7 +16,6 @@ can be checked by a reviewer who does not trust the build machine.
 Review-only: no normative admission, no production qualification.
 """
 import argparse
-import fnmatch
 import hashlib
 import io
 import json
@@ -32,7 +31,9 @@ ARCHIVE = "oaif-d08-conformance-review.zip"
 INDEX = "bundle-index.json"
 PATTERNS = (
     "conformance/*.py",
+    "conformance/*/*.py",
     "conformance/*.mjs",
+    "conformance/*/*.mjs",
     "test-vectors/d08-golden-*.json",
     "test-vectors/draft-*.json",
     "docs/d08-*.md",
@@ -42,6 +43,13 @@ PATTERNS = (
     "requirements/draft-increment-01/candidates.json",
     "requirements/draft-increment-01/review-evidence-index.json",
 )
+# ``*`` in a selection pattern matches within one path component only (it does
+# not cross ``/``), so e.g. "conformance/*.py" selects only direct children;
+# nested conformance assets are selected by the explicit "conformance/*/*"
+# patterns above.
+PATTERN_REGEXES = tuple(
+    re.compile("[^/]*".join(re.escape(part) for part in pattern.split("*")))
+    for pattern in PATTERNS)
 REQUIRED = (
     "requirements/draft-increment-01/candidates.json",
     "requirements/draft-increment-01/review-evidence-index.json",
@@ -73,7 +81,7 @@ def selected_paths(repo, revision):
     raw = git(repo, "ls-tree", "-r", "--name-only", "-z", revision)
     paths = [p.decode("utf-8") for p in raw.split(b"\0") if p]
     selected = sorted({p for p in paths
-                       if any(fnmatch.fnmatch(p, pattern) for pattern in PATTERNS)})
+                       if any(regex.fullmatch(p) for regex in PATTERN_REGEXES)})
     missing = [p for p in REQUIRED if p not in selected]
     require(not missing, f"required review inputs absent from commit: {missing}")
     require(any(p.startswith("test-vectors/d08-golden-") for p in selected),

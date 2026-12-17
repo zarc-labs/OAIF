@@ -136,7 +136,7 @@ def main():
     report = run_review()
     raw = json.dumps(report, indent=2, sort_keys=True) + "\n"
     if args.output:
-        args.output.write_text(raw, encoding="utf-8")
+        args.output.write_text(raw, encoding="utf-8", newline="")
     else:
         print(raw, end="")
     return 0 if report["status"] == "PASS" else 1

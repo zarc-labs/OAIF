@@ -63,7 +63,8 @@ def main():
     parser.add_argument("--studio", type=Path, required=True)
     args = parser.parse_args()
     try:
-        verify(json.loads(SNAPSHOT.read_text()), json.loads(BASELINE.read_text()),
+        verify(json.loads(SNAPSHOT.read_text(encoding="utf-8")),
+               json.loads(BASELINE.read_text(encoding="utf-8")),
                {"zarc-labs/ZARC": args.zarc, "zarc-labs/ZARC-Studio": args.studio})
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Discovery verification refused: {error}\n")

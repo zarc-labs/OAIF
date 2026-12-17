@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    vectors = json.loads((ROOT / "test-vectors/draft-observation-v1.json").read_text())["vectors"]
+    vectors = json.loads((ROOT / "test-vectors/draft-observation-v1.json").read_text(encoding="utf-8"))["vectors"]
     records = [vector["record"] for vector in vectors]
     request = json.dumps(records, allow_nan=False)
     result = subprocess.run(["node", str(ROOT / "conformance/exchange_observations.mjs")],
