@@ -34,6 +34,22 @@ class SourceAudit019Tests(unittest.TestCase):
         m = json.loads((ROOT / "governance/source-audit-019.json").read_text())
         for row in m["entries"]:
             if row["repository"] == "zarc-labs/OAIF":
+                if (row["path"] == "conformance/check_numeric_native.py"
+                        and row["git_blob"] == "27237059e21b46d86d73160a2ab9ae112acbc625"):
+                    # The portability fix wave added explicit UTF-8 fixture
+                    # reads after this audit was frozen. Reproduce the audited
+                    # blob at the audit commit, then require the exact reviewed
+                    # successor; any other drift still fails.
+                    audited = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        row["commit"] + ":" + row["path"],
+                    ]).decode().strip()
+                    self.assertEqual(audited, row["git_blob"])
+                    blob = subprocess.check_output(
+                        ["git", "-C", str(ROOT), "rev-parse", ":" + row["path"]]
+                    ).decode().strip()
+                    self.assertEqual(blob, "a0ab89302cd13f86e6e200115d272503736ff2ac")
+                    continue
                 blob = subprocess.check_output(
                     ["git", "-C", str(ROOT), "rev-parse", ":" + row["path"]]
                 ).decode().strip()

@@ -111,7 +111,8 @@ def main():
     args = parser.parse_args()
     try:
         report = campaign()
-        args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n",
+                               encoding="utf-8", newline="")
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Semantic review campaign refused: {error}\n")
     return 0 if report["status"] == "PASS" else 1

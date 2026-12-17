@@ -11,10 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    fixture = json.loads((ROOT / "test-vectors/draft-numeric-v1.json").read_text())
+    fixture = json.loads((ROOT / "test-vectors/draft-numeric-v1.json").read_text(encoding="utf-8"))
     if fixture["status"] != "REVIEW_ONLY" or not fixture["vectors"]:
         raise ValueError("invalid review fixture")
-    binary32 = json.loads((ROOT / "test-vectors/draft-binary32-v1.json").read_text())
+    binary32 = json.loads((ROOT / "test-vectors/draft-binary32-v1.json").read_text(encoding="utf-8"))
     if binary32["status"] != "REVIEW_ONLY" or not binary32["vectors"]:
         raise ValueError("invalid binary32 review fixture")
     with tempfile.TemporaryDirectory() as directory:

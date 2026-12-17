@@ -1,7 +1,7 @@
 """Review-only conformance check for the D06 profile negotiation model.
 
 Runs every D06 vector (negotiation, selection, composition, resource) through
-the Python metamodel, asserts each outcome matches the expected projection,
+the Python metamodel, requires each outcome to match the expected projection,
 verifies input immutability and structured refusals, and rejects mutated
 catalogs. Prints a canonical JSON summary; exits non-zero on any failure.
 """
@@ -31,41 +31,47 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
 
+def require(condition, message):
+    """Raise explicitly so validation also holds under ``python -O``."""
+    if not condition:
+        raise ValueError(message)
+
+
 def check_outcome(result, expected, vector_id, expect_matrix=False):
-    assert isinstance(result, dict), vector_id + ": not a structured outcome"
+    require(isinstance(result, dict), vector_id + ": not a structured outcome")
     status = result.get("status")
-    assert isinstance(status, str) and status, vector_id + ": missing status"
-    assert status == expected["status"], vector_id + ": status " + status
+    require(isinstance(status, str) and status, vector_id + ": missing status")
+    require(status == expected["status"], vector_id + ": status " + status)
     if status == "OK" and expect_matrix:
-        assert "matrix" in result, vector_id + ": missing matrix"
-        assert set(result["matrix"]) == set(DIMENSIONS), vector_id + ": matrix dimensions"
-        assert all(v in ("COMPATIBLE", "INCOMPATIBLE") for v in result["matrix"].values()), \
-            vector_id + ": matrix verdicts"
-        assert all(v == "COMPATIBLE" for v in result["matrix"].values()), \
-            vector_id + ": OK with incompatible dimension"
+        require("matrix" in result, vector_id + ": missing matrix")
+        require(set(result["matrix"]) == set(DIMENSIONS), vector_id + ": matrix dimensions")
+        require(all(v in ("COMPATIBLE", "INCOMPATIBLE") for v in result["matrix"].values()),
+                vector_id + ": matrix verdicts")
+        require(all(v == "COMPATIBLE" for v in result["matrix"].values()),
+                vector_id + ": OK with incompatible dimension")
     elif "matrix" in result:
-        assert set(result["matrix"]) == set(DIMENSIONS), vector_id + ": matrix dimensions"
-        assert all(v in ("COMPATIBLE", "INCOMPATIBLE") for v in result["matrix"].values()), \
-            vector_id + ": matrix verdicts"
+        require(set(result["matrix"]) == set(DIMENSIONS), vector_id + ": matrix dimensions")
+        require(all(v in ("COMPATIBLE", "INCOMPATIBLE") for v in result["matrix"].values()),
+                vector_id + ": matrix verdicts")
         if status != "OK":
-            assert any(v == "INCOMPATIBLE" for v in result["matrix"].values()), \
-                vector_id + ": refusal without incompatible dimension"
+            require(any(v == "INCOMPATIBLE" for v in result["matrix"].values()),
+                    vector_id + ": refusal without incompatible dimension")
     if status == "OK":
-        assert set(expected) <= set(result), vector_id + ": missing result keys"
+        require(set(expected) <= set(result), vector_id + ": missing result keys")
     else:
-        assert status in REFUSAL_STATUSES, vector_id + ": unknown refusal status"
+        require(status in REFUSAL_STATUSES, vector_id + ": unknown refusal status")
         details = result.get("details")
-        assert isinstance(details, dict) and details, vector_id + ": empty refusal details"
-    assert set(expected) <= set(result), vector_id + ": missing result keys"
+        require(isinstance(details, dict) and details, vector_id + ": empty refusal details")
+    require(set(expected) <= set(result), vector_id + ": missing result keys")
     projected = {key: result[key] for key in expected}
-    assert canonical(projected) == canonical(expected), \
-        vector_id + ": outcome " + canonical(projected) + " != " + canonical(expected)
+    require(canonical(projected) == canonical(expected),
+            vector_id + ": outcome " + canonical(projected) + " != " + canonical(expected))
 
 
 def run_vector(run, inputs, expected, vector_id, expect_matrix=False):
     before = canonical(inputs)
     result = run()
-    assert canonical(inputs) == before, vector_id + ": input mutated"
+    require(canonical(inputs) == before, vector_id + ": input mutated")
     check_outcome(result, expected, vector_id, expect_matrix)
     return result
 
@@ -105,14 +111,14 @@ def run():
     resources = read(RESOURCE_VECTORS)
     for document, fmt in ((negotiation, "oaif.d06-negotiation-vectors/1"),
                           (resources, "oaif.d06-resource-vectors/1")):
-        assert document["format"] == fmt, "vector format"
-        assert document["status"] == "REVIEW_ONLY", "vector status"
-        assert document["normative_admission"] is False, "vector admission"
+        require(document["format"] == fmt, "vector format")
+        require(document["status"] == "REVIEW_ONLY", "vector status")
+        require(document["normative_admission"] is False, "vector admission")
     ids = [v["id"] for v in negotiation["negotiation_vectors"]]
     ids += [v["id"] for v in negotiation["selection_vectors"]]
     ids += [v["id"] for v in negotiation["composition_vectors"]]
     ids += [v["id"] for v in resources["vectors"]]
-    assert len(ids) == len(set(ids)), "duplicate vector ids"
+    require(len(ids) == len(set(ids)), "duplicate vector ids")
 
     negotiation_count = selection_count = composition_count = resource_count = 0
     refusals = 0
@@ -162,9 +168,9 @@ def run():
         for outcome in (negotiate(broken, valid_provider, valid_consumer),
                         select_capabilities(broken, valid_provider["profile"], ["sampling"]),
                         compose(broken, [valid_provider["profile"]])):
-            assert outcome["status"] == "INVALID_CATALOG", "bad catalog " + name
-            assert isinstance(outcome.get("details"), dict) and outcome["details"], \
-                "bad catalog details " + name
+            require(outcome["status"] == "INVALID_CATALOG", "bad catalog " + name)
+            require(isinstance(outcome.get("details"), dict) and outcome["details"],
+                    "bad catalog details " + name)
             invalid_catalogs += 1
     invalid_endpoints = 0
     bad_endpoints = [
@@ -187,12 +193,12 @@ def run():
          "budget": {"memory_bytes": -1}},
     ]
     for endpoint in bad_endpoints:
-        assert negotiate(catalog, endpoint, valid_consumer)["status"] == "INVALID_ENDPOINT", \
-            "bad provider endpoint"
+        require(negotiate(catalog, endpoint, valid_consumer)["status"] == "INVALID_ENDPOINT",
+                "bad provider endpoint")
         invalid_endpoints += 1
     for endpoint in bad_consumers:
-        assert negotiate(catalog, valid_provider, endpoint)["status"] == "INVALID_ENDPOINT", \
-            "bad consumer endpoint"
+        require(negotiate(catalog, valid_provider, endpoint)["status"] == "INVALID_ENDPOINT",
+                "bad consumer endpoint")
         invalid_endpoints += 1
     return {
         "composition_vectors": composition_count,

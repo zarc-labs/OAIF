@@ -57,7 +57,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    outputs = generate(json.loads((ROOT / IDL).read_text()))
+    outputs = generate(json.loads((ROOT / IDL).read_text(encoding="utf-8")))
     for name, value in outputs.items():
         path = ROOT / name
         raw = value.encode("ascii")

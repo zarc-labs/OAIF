@@ -93,7 +93,7 @@ def main():
     report = campaign()
     raw = json.dumps(report,indent=2,sort_keys=True)+"\n"
     if args.output:
-        args.output.write_text(raw,encoding="utf-8")
+        args.output.write_text(raw,encoding="utf-8",newline="")
     print(f"Review interoperability checks passed: {len(report['results'])}")
     return 0
 
