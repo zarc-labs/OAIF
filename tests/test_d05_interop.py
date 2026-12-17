@@ -1,6 +1,6 @@
 """Exercise the two separately implemented D05 local interop participants.
 
-Both conformance gates, the unchanged demo_interop campaign, direct negative
+Both conformance gates, the unchanged interoperability campaign, direct negative
 cases against each participant, and both peer-relay directions are covered.
 Local stdio subprocess fixtures only: no network services, no external
 infrastructure. Review-only; no product execution or independent qualification.
@@ -86,8 +86,8 @@ class D05InteropTests(unittest.TestCase):
         self.assertEqual(report["interop"]["cases"], 12)
         self.assertEqual(report["interop"]["frames"], 82)
 
-    def test_demo_interop_still_passes_unchanged(self):
-        run = subprocess.run([PY, "-m", "conformance.demo_interop"], cwd=ROOT, check=True,
+    def test_interop_campaign_still_passes_unchanged(self):
+        run = subprocess.run([PY, "-m", "conformance.interop_campaign"], cwd=ROOT, check=True,
                              capture_output=True, text=True, timeout=300)
         self.assertIn("Review interoperability checks passed: 22", run.stdout)
 

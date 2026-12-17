@@ -878,9 +878,9 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/demo_interop.py",
+      "path": "conformance/interop_campaign.py",
       "disposition": "RETAIN",
-      "purpose": "End-to-end review-only interoperability campaign",
+      "purpose": "End-to-end review-only interoperability campaign (renamed from conformance/demo_interop.py to remove misleading demo naming)",
       "consumers": "OAIF maintainers and conformance reviewers",
       "relevance": "semantic integration verification",
       "steward": "OAIF maintainers"
@@ -4176,7 +4176,7 @@
     {
       "path": "tests/test_d05_interop.py",
       "disposition": "RETAIN",
-      "purpose": "D05 interop tests driving both local participants, both conformance gates and the unchanged demo_interop campaign",
+      "purpose": "D05 interop tests driving both local participants, both conformance gates and the unchanged interoperability campaign",
       "consumers": "OAIF CI and reviewers",
       "relevance": "Non-normative review tests",
       "steward": "OAIF maintainers"
@@ -4387,6 +4387,62 @@
       "purpose": "Programme E track E08 audit, verbatim gate totals, honest NOT RUN gaps and integration items",
       "consumers": "OAIF maintainers, reviewers, the owner release-authorization decision and the track integrator",
       "relevance": "Review-only track evidence; no release, qualification, approval or normative admission",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "SECURITY.md",
+      "disposition": "RETAIN",
+      "purpose": "Private security reporting process for specification, schema and tooling defects",
+      "consumers": "reporters, OAIF maintainers and reviewers",
+      "relevance": "Community surface; security and evidence-scope reporting guidance",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "CODEOWNERS",
+      "disposition": "RETAIN",
+      "purpose": "Automatic review-request path rules; individual owner until a maintainer team exists",
+      "consumers": "GitHub review routing, OAIF maintainers and contributors",
+      "relevance": "Community surface; review ownership assignment",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug-report.md",
+      "disposition": "RETAIN",
+      "purpose": "Structured defect report for specification artifacts, vectors, tools and tests",
+      "consumers": "issue reporters and OAIF maintainers",
+      "relevance": "Community surface; reproduction and environment capture",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature-request.md",
+      "disposition": "RETAIN",
+      "purpose": "Structured proposal for specification artifacts, profiles, vectors and tooling",
+      "consumers": "issue reporters and OAIF maintainers",
+      "relevance": "Community surface; requirement-linked proposal capture",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "disposition": "RETAIN",
+      "purpose": "Issue template chooser configuration and private security contact link",
+      "consumers": "GitHub issue form routing",
+      "relevance": "Community surface; security contact routing",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "disposition": "RETAIN",
+      "purpose": "Pull request scope and verification checklist aligned with CONTRIBUTING.md",
+      "consumers": "contributors, reviewers and OAIF maintainers",
+      "relevance": "Community surface; honest verification and review capture",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_counter_fixture_parity.py",
+      "disposition": "RETAIN",
+      "purpose": "Byte-parity check between the hand-copied counter fixture table and the shared representation review vectors",
+      "consumers": "OAIF CI and reviewers",
+      "relevance": "Prevents fixture/vector drift without modifying the pinned counter SDK review test",
       "steward": "OAIF maintainers"
     }
   ]
