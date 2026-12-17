@@ -65,13 +65,20 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                         "850356c156905d2126c035e68649ca52864d4c2b:" + path,
                     ]).decode().strip()
                     self.assertEqual(original, historical)
-                    self.assertEqual(current, "06a2fab6d318cf03794157706de0dc221effda62", path)
+                    # Reviewed successor 06a2fab (licensing transition), then
+                    # the portability fix wave added explicit UTF-8 fixture
+                    # reads (encoding="utf-8"), moving the blob to 03afc02.
+                    self.assertEqual(current, "03afc0266b9dba049e112d5493bcd2e92761e7fa", path)
                 elif (path, historical) in {
                     ("conformance/run_review.py", "c25431193bf8891032fabb46a953357368beef73"),
                     ("tests/test_review_conformance_runner.py", "fa9a150d6bf4751b3c7a52bc04dc365399c58bdf"),
                 }:
+                    # Reviewed successor chain: run_review.py moved from
+                    # 8a918dd to 2b3e0a2 in the portability fix wave (explicit
+                    # UTF-8 read + LF-canonical report write); the runner test
+                    # was not touched by the wave and keeps its successor.
                     successors = {
-                        "conformance/run_review.py": "8a918dd68ebf1ff0d84c16365393707f6479d386",
+                        "conformance/run_review.py": "2b3e0a217c5dfd00d8cd73da8aaf7770eb144d26",
                         "tests/test_review_conformance_runner.py": "d80c659d99327d45f4145f9029fd035e85d8bd85",
                     }
                     original = subprocess.check_output([
