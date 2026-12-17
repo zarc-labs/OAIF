@@ -4699,6 +4699,14 @@
       "consumers": "OAIF maintainers and CI",
       "relevance": "dependency hygiene",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/README.md",
+      "disposition": "RETAIN",
+      "purpose": "Documentation index covering getting-started, specification, programme track, review-record and research-increment documents",
+      "consumers": "OAIF readers, reviewers and consumers",
+      "relevance": "documentation navigation",
+      "steward": "OAIF maintainers"
     }
   ]
 }
