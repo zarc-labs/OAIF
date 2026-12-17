@@ -34,6 +34,10 @@ class StatusSiteTests(unittest.TestCase):
                 self.assertEqual(entry["status"], "DRAFT")
                 self.assertIn(entry["id"], page)
             self.assertFalse(facts["registry_normative_admission"])
+            # Test-module inventory must be real, not an empty match.
+            self.assertTrue(facts["tests"])
+            for path in facts["tests"]:
+                self.assertTrue(path.startswith("tests/test_") and path.endswith(".py"))
             # Honest declarations are present verbatim.
             self.assertIn("no normative specification or production release",
                           page)

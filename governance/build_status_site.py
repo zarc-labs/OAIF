@@ -58,7 +58,11 @@ def collect(repo, revision, issues=None):
     vectors = _committed_paths(repo, revision, "test-vectors/", ".json")
     python_checks = _committed_paths(repo, revision, "conformance/", ".py")
     node_checks = _committed_paths(repo, revision, "conformance/", ".mjs")
-    tests = _committed_paths(repo, revision, "tests/", "test_")
+    tests = sorted(
+        path for _, kind, _, path in tree_entries(repo, revision)
+        if kind == "blob" and path.startswith("tests/")
+        and path.rsplit("/", 1)[-1].startswith("test_") and path.endswith(".py")
+    )
     return {
         "revision": revision,
         "policy_status": policy["status"],
