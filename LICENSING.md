@@ -64,6 +64,14 @@ the verification suite fails on any change to their bytes:
   (`governance/semantic-review-integration.json`,
   `governance/semantic-metamodel-index-review.json`) pin campaign artifacts
   at exact blobs/sha256 and verify them through committed-tree checks.
+- The review-counter generated metadata
+  (`sdk/review-counter/metadata.py`, `sdk/review-counter/metadata.mjs`,
+  `sdk/review-counter/include/oaif/counter_metadata.h`) is produced by the
+  blob-pinned generator `generators/counter_review.mjs` and must remain
+  byte-identical to its output (enforced by
+  `generators/check_counter_review.mjs --check` via
+  `tests/test_counter_sdk_review.py`). Because the frozen generator emits
+  these bytes without SPDX headers, the outputs carry none.
 - `governance/provenance_recorder.py` content is bound to committed-tree
   checks by `tests/test_d09_provenance_recorder.py`.
 
