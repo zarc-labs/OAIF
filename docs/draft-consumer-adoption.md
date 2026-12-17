@@ -21,3 +21,31 @@ PROPOSED_REVIEW_HANDOFF_NOT_CONSUMED.
 
 No product runtime compatibility, normative contract admission or
 publication is established by this metadata.
+
+## Current consumer reference state (observed 2026-12-17)
+
+`governance/consumption-pin-manifest.json` (schema
+`oaif.consumption-pin-manifest/1`, status `REVIEW_ONLY`) records immutable
+digest identities of the published synthetic review candidate at OAIF main
+revision `d5e841f82bcedac9b63a7b71b7390f444e53927f`, plus the read-only
+observation of both consumer checkouts at their current `origin/main`:
+
+- `zarc-labs/ZARC` at `343a7e5bcbc489439e0f1c5c41f58ca0fd64a774`:
+  `docs/oaif-review-pin.json` still pins the original review candidate commit
+  `9040bd3f0000dbefe908f42ac562205a54b2f9c0` (version 0.1.0-candidate.1,
+  REVIEW_ONLY). No OAIF main consumption is recorded in ZARC.
+- `zarc-labs/ZARC-Studio` at `e5e2561497fa984fcc99c2ba8a0cae49c4d6fcad`:
+  the same review pin, plus `evidence/xrepo-sdk-bindings-20261217.json`,
+  which verifies read-only draft contract consumption against OAIF main
+  `d5e841f82bcedac9b63a7b71b7390f444e53927f` (scope
+  READ_ONLY_DRAFT_CONTRACT_VERIFICATION, contract approval PENDING,
+  acceptance NOT RUN).
+
+Reproduce the observation with:
+
+    python -m governance.build_consumption_pins --zarc ../ZARC --studio ../ZARC-Studio
+
+This observation changes no authority. Release qualification and admission
+decisions remain owner-gated (issues #25 and #16); dual-product verification
+against the same artifact, rollback evidence and duplicate-authority retirement
+are NOT RUN.
