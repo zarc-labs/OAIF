@@ -155,6 +155,52 @@ jobs:
           # Nothing downloads this bundle: the review verdict it carries is recorded in the
           # committed registers, so the bytes only need to outlive investigation of a failure.
           retention-days: 14
+  # OAIF-B06: the native build/install/consumer path used to run on Linux only,
+  # while the repository itself recorded the gap (sdk/review-counter/README.md
+  # "Windows ... remain outstanding", sdk/packaging-model-metadata.md "Known gaps"
+  # Windows host entry). This job EXTENDS execution coverage to a Windows host so
+  # the CMake package, its components and the installed consumers are exercised
+  # there too. It is deliberately NOT an admission of platform support and it
+  # qualifies nothing: no cross-language conformance, no timing, no target
+  # hardware and no production claim is made from it, and it is not a needs-edge
+  # of the consolidated verdict below, which still requires exactly the two
+  # Linux jobs it has always required. It installs no package manager and depends
+  # only on tooling present on the runner image.
+  native-windows:
+    name: Native review build and installed consumers on Windows (coverage only)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          # Read-only checkout: this job builds and installs into runner temp.
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Record the host tool versions actually used
+        # No cc assumption: the runner's own CMake and generator are what the
+        # presets resolve. conformance/check_numeric_native.py keeps its OR-1
+        # cc/gcc/clang fallback for hosts where cc is absent.
+        run: |
+          cmake --version
+          cmake --list-presets
+          python --version
+      - name: Configure, build and test the native review surface
+        # review-make carries no generator, so CMake selects the host default, which
+        # on a Windows runner is a multi-config generator; the Release configuration
+        # is therefore named once in both the review-make build and test presets
+        # rather than repeated here. ctest --preset review-make is the documented
+        # quickstart leg that previously had no test preset at all.
+        run: |
+          cmake --preset review-make
+          cmake --build --preset review-make
+          ctest --preset review-make
+      - name: Build, install and consume the review SDK from an isolated prefix
+        # Exercises find_package(OAIFReview CONFIG REQUIRED COMPONENTS numeric
+        # counter model_metadata) against a relocated install tree, plus the
+        # unknown- and retired-codename-component refusals.
+        run: python -m conformance.check_sdk_install
   verdict:
     name: Required consolidated verification verdict
     if: always()
@@ -167,6 +213,11 @@ jobs:
       CALL_RESULTS: ${{ toJSON(needs) }}
     steps:
       - name: Require every consolidated verification job to succeed
+        # The inventory stays exactly the two jobs this verdict has always
+        # consolidated. native-windows above is a coverage extension, not a
+        # qualification of Windows, so promoting it into this required verdict
+        # would turn a non-claim into a platform-support claim: that is an owner
+        # decision, not a CI edit.
         run: |
           python3 - <<'PY'
           import json

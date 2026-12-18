@@ -52,6 +52,21 @@ def generate(definition):
         f"/* {SPDX_COPYRIGHT} */\n"
         "#ifndef OAIF_GENERATED_ENVELOPE_METADATA_H\n#define OAIF_GENERATED_ENVELOPE_METADATA_H\n#include <stdint.h>\n"
         f'#define OAIF_REVIEW_ENVELOPE_CONTRACT "{d["contract"]}"\n'
+        # Namespace disambiguation, emitted into the generated header
+        # (GOVERNANCE.md, "Versioning and namespaces").
+        "/* OAIF_REVIEW_ENVELOPE_REVISION is the frozen oaif/1.0.0 SPECIFICATION\n"
+        " * contract revision, copied verbatim from the \"revision\" of\n"
+        " * idl/draft-observation-envelope-v1.json (blob-pinned by\n"
+        " * governance/semantic-release-scope-review.json and guarded by\n"
+        " * tests/test_semantic_release_scope.py\n"
+        " * ::test_specification_baseline_stays_distinct_and_unrenumbered).\n"
+        " * Its digits coincide with the PRODUCT version of the OAIF interface\n"
+        " * library, which is declared once at project(OAIFReview VERSION ...)\n"
+        " * in the top-level CMakeLists.txt. They are two different identities:\n"
+        " * a product bump never renumbers the specification baseline, and a\n"
+        " * specification revision never moves the product version. The third\n"
+        " * coexisting identity, the review candidate 0.1.0-candidate.1, is not\n"
+        " * stated in this header at all. */\n"
         f'#define OAIF_REVIEW_ENVELOPE_REVISION "{d["revision"]}"\n'
         f'#define OAIF_REVIEW_ENVELOPE_INTEGER_MAX UINT64_C({d["integer_max"]})\n'
         f'#define OAIF_REVIEW_ENVELOPE_VALUE_MAX UINT32_C({d["value_max"]})\n'

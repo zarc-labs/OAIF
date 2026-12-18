@@ -17,8 +17,12 @@ cmake_minimum_required(VERSION 3.20)
 project(OAIFReview VERSION 1.0.0 LANGUAGES C)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
+include(CheckLanguage)
 
 # Local review build only. No production binary ABI or license assertion.
+# Nothing here asserts a supported platform, a measured toolchain or a
+# qualification result: the review build is exercised on the CI runners named in
+# .github/workflows/standalone-review.yml and no other host is claimed.
 add_library(oaif_review_numeric STATIC bindings/c/review_numeric.c)
 add_library(OAIFReview::numeric ALIAS oaif_review_numeric)
 set_target_properties(oaif_review_numeric PROPERTIES
@@ -35,6 +39,14 @@ target_include_directories(oaif_counter_review PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/sdk/review-counter/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 # model-metadata: generated review model metadata library for the non-envelope IDLs.
+# EXPORT_NAME is the public package component name: consumers write
+# find_package(OAIFReview CONFIG REQUIRED COMPONENTS model_metadata) and resolve
+# OAIFReview::model_metadata. The retired campaign codename
+# "d07_model_metadata" is not a component and no alias is published for it
+# (governance/codename-cutover-decision-2026-12-18.json, scope decision A).
+# tests/test_model_metadata_bindings_semantics.py::D07CMakeSurfaceTests asserts this
+# EXPORT_NAME list equals the component list in cmake/OAIFReviewConfig.cmake.in so
+# the two cannot drift, on hosts with no CMake installed as well.
 add_library(oaif_model_metadata STATIC bindings/c/model_metadata.c)
 add_library(OAIFReview::model_metadata ALIAS oaif_model_metadata)
 set_target_properties(oaif_model_metadata PROPERTIES
@@ -59,10 +71,159 @@ configure_package_config_file(cmake/OAIFReviewConfig.cmake.in
     INSTALL_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/OAIFReview")
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/OAIFReviewConfig.cmake"
         DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/OAIFReview")
-# model-metadata native semantic-consistency test for the generated metadata binding.
+# ---------------------------------------------------------------------------
+# Native review test surface.
+#
+# Every native program the review tree compiles is registered here so a
+# single `ctest` run covers the whole C/C++ surface instead of one target.
+# The Python-side gates (tests/test_numeric_semantics_vectors.py,
+# tests/test_model_metadata_bindings_semantics.py and conformance/) stay the
+# authority for cross-language outcome AGREEMENT; the CTest registrations below
+# add build coverage and an executable smoke assertion for the same programs,
+# they replace no gate.
+# ---------------------------------------------------------------------------
 enable_testing()
+
+# model-metadata native semantic-consistency test for the generated metadata binding.
 add_executable(model_metadata_test tests/native/model_metadata.c)
 set_target_properties(model_metadata_test PROPERTIES
     C_STANDARD 11 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
 target_link_libraries(model_metadata_test PRIVATE oaif_model_metadata)
+# With --scales the program dumps "<unit-id> <numerator> <denominator>" decimal
+# strings for tests/test_model_metadata_bindings_semantics.py to compare against
+# the Python and JavaScript bindings. Both modes must exit zero.
 add_test(NAME model_metadata_test COMMAND model_metadata_test)
+add_test(NAME model_metadata_scales COMMAND model_metadata_test --scales)
+
+# The numeric review example is the CLI the conformance differential harness
+# drives. Registered as a target so the review build compiles it, and as tests
+# that pin the documented refusal behaviour: a refused call leaves *destination
+# untouched (api/oaif/review_numeric.h), which is what the sentinel 123456789
+# below proves.
+add_executable(numeric_review_example examples/native/numeric_review.c)
+set_target_properties(numeric_review_example PROPERTIES
+    C_STANDARD 11 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
+target_link_libraries(numeric_review_example PRIVATE oaif_review_numeric)
+add_test(NAME numeric_review_ok_scale COMMAND numeric_review_example scale 1 1 2)
+set_tests_properties(numeric_review_ok_scale PROPERTIES
+    PASS_REGULAR_EXPRESSION "OK 1")
+add_test(NAME numeric_review_refused_denominator
+         COMMAND numeric_review_example scale 1 1 0)
+set_tests_properties(numeric_review_refused_denominator PROPERTIES
+    PASS_REGULAR_EXPRESSION "INVALID 123456789")
+add_test(NAME numeric_review_refused_q16_overflow
+         COMMAND numeric_review_example q16 2147483647 131072)
+set_tests_properties(numeric_review_refused_q16_overflow PROPERTIES
+    PASS_REGULAR_EXPRESSION "OVERFLOW 123456789")
+add_test(NAME numeric_review_refused_binary32_nonfinite
+         COMMAND numeric_review_example binary32 2139095040)
+set_tests_properties(numeric_review_refused_binary32_nonfinite PROPERTIES
+    PASS_REGULAR_EXPRESSION "INVALID 123456789")
+
+# numeric-semantics vector evaluators. The C and C++ programs consume a
+# flattened "<id> <op> <argument>..." file, the same form the Python gate feeds
+# them. It is produced here, at configure time, from the pinned
+# test-vectors/d03-*.json families using CMake's own JSON reader, so the CTest
+# surface needs no interpreter or package manager beyond CMake itself.
+file(GLOB OAIF_NUMERIC_VECTOR_FILES CONFIGURE_DEPENDS
+     "${CMAKE_CURRENT_SOURCE_DIR}/test-vectors/d03-*.json")
+list(SORT OAIF_NUMERIC_VECTOR_FILES)
+if(NOT OAIF_NUMERIC_VECTOR_FILES)
+    message(FATAL_ERROR
+        "no test-vectors/d03-*.json files found; the native numeric-semantics "
+        "CTest surface cannot be registered")
+endif()
+set(OAIF_NUMERIC_VECTOR_LINES "")
+set(OAIF_NUMERIC_VECTOR_COUNT 0)
+foreach(vector_file IN LISTS OAIF_NUMERIC_VECTOR_FILES)
+    file(READ "${vector_file}" vector_json)
+    string(JSON vector_count ERROR_VARIABLE vector_error LENGTH "${vector_json}" vectors)
+    if(vector_error OR vector_count LESS 1)
+        message(FATAL_ERROR "${vector_file}: no vectors array (${vector_error})")
+    endif()
+    math(vector_last "${vector_count} - 1")
+    foreach(vector_index RANGE 0 "${vector_last}")
+        string(JSON vector_id ERROR_VARIABLE vector_error
+               GET "${vector_json}" vectors "${vector_index}" id)
+        string(JSON vector_op GET "${vector_json}" vectors "${vector_index}" op)
+        string(JSON argument_count LENGTH "${vector_json}" vectors "${vector_index}" args)
+        set(argument_text "")
+        if(argument_count GREATER 0)
+            math(argument_last "${argument_count} - 1")
+            foreach(argument_index RANGE 0 "${argument_last}")
+                string(JSON argument GET "${vector_json}" vectors "${vector_index}"
+                       args "${argument_index}")
+                string(APPEND argument_text " ${argument}")
+            endforeach()
+        endif()
+        string(APPEND OAIF_NUMERIC_VECTOR_LINES "${vector_id} ${vector_op}${argument_text}\n")
+        math(OAIF_NUMERIC_VECTOR_COUNT "${OAIF_NUMERIC_VECTOR_COUNT} + 1")
+    endforeach()
+endforeach()
+set(OAIF_NUMERIC_VECTOR_FILE
+    "${CMAKE_CURRENT_BINARY_DIR}/numeric-semantics-vectors.flattened.txt")
+file(GENERATE OUTPUT "${OAIF_NUMERIC_VECTOR_FILE}" CONTENT "${OAIF_NUMERIC_VECTOR_LINES}")
+if(OAIF_NUMERIC_VECTOR_COUNT LESS 1)
+    message(FATAL_ERROR "flattened numeric-semantics vector file is empty")
+endif()
+# The CTest registrations below consume the flattened text, so the only way this
+# surface can weaken is if the configure-time flattening changed a token's spelling
+# while still producing the right line count. Two pinned tokens probe that directly:
+# 2**53 + 1, which the vector families use as a JSON number to locate the exact
+# binary64 integer boundary, and one rounding-mode name, which is a JSON string.
+# If string(JSON GET) ever renders a number through anything other than its exact
+# decimal text, the first probe fails configure loudly instead of handing the
+# evaluators silently different arguments.
+foreach(oaif_flatten_probe IN ITEMS "-9007199254740993" "half_away")
+    string(FIND "${OAIF_NUMERIC_VECTOR_LINES}" "${oaif_flatten_probe}"
+           oaif_flatten_probe_offset)
+    if(oaif_flatten_probe_offset EQUAL -1)
+        message(FATAL_ERROR
+                "flattened numeric-semantics vector text lost the token "
+                "${oaif_flatten_probe}: the configure-time JSON flattening above is "
+                "not preserving the pinned vector arguments, so the native CTest "
+                "surface would evaluate text that is not the drafted vectors")
+    endif()
+endforeach()
+
+add_executable(numeric_semantics_vectors_c tests/native/numeric_semantics_vectors.c)
+set_target_properties(numeric_semantics_vectors_c PROPERTIES
+    C_STANDARD 11 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
+add_test(NAME numeric_semantics_vectors_c
+         COMMAND numeric_semantics_vectors_c "${OAIF_NUMERIC_VECTOR_FILE}")
+# Each evaluator reports how many vector lines it evaluated; requiring the exact
+# flattened count stops an empty or truncated input from passing silently.
+set_tests_properties(numeric_semantics_vectors_c PROPERTIES
+    PASS_REGULAR_EXPRESSION "vectors evaluated: ${OAIF_NUMERIC_VECTOR_COUNT}")
+
+# The C++ evaluators are registered only where a C++ compiler is present: the
+# review project declares LANGUAGES C, and a host without a C++ compiler must
+# still be able to configure and build the C surface. The C++ side is
+# compile-tested on every CI runner that provides one, and the Python gate
+# records which languages actually ran.
+check_language(CXX)
+if(CMAKE_CXX_COMPILER)
+    enable_language(CXX)
+    add_executable(numeric_semantics_vectors_cpp
+        tests/native/numeric_semantics_vectors.cpp)
+    set_target_properties(numeric_semantics_vectors_cpp PROPERTIES
+        CXX_STANDARD 11 CXX_STANDARD_REQUIRED YES CXX_EXTENSIONS NO)
+    add_test(NAME numeric_semantics_vectors_cpp
+             COMMAND numeric_semantics_vectors_cpp "${OAIF_NUMERIC_VECTOR_FILE}")
+    set_tests_properties(numeric_semantics_vectors_cpp PROPERTIES
+        PASS_REGULAR_EXPRESSION "vectors evaluated: ${OAIF_NUMERIC_VECTOR_COUNT}")
+
+    # Source-level C++11 consumption of the review numeric API: self-asserting,
+    # including that a refused call preserves the destination value.
+    add_executable(review_numeric_api_cpp
+        tests/native/review_numeric_api.cpp bindings/c/review_numeric.c)
+    set_target_properties(review_numeric_api_cpp PROPERTIES
+        CXX_STANDARD 11 CXX_STANDARD_REQUIRED YES CXX_EXTENSIONS NO)
+    target_include_directories(review_numeric_api_cpp PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/api")
+    add_test(NAME review_numeric_api_cpp COMMAND review_numeric_api_cpp)
+else()
+    message(STATUS "No C++ compiler found: the native C++ review tests "
+                   "(numeric_semantics_vectors_cpp, review_numeric_api_cpp) are "
+                   "not registered. C-only coverage is unaffected.")
+endif()

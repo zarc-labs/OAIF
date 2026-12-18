@@ -90,6 +90,56 @@ def main():
             capture_output=True,text=True,timeout=90)
         if refused.returncode == 0 or "OAIFReview_FOUND" not in refused.stdout + refused.stderr:
             raise RuntimeError("unknown required component did not produce expected refusal")
+        # OAIF-B01: the advertised model-metadata component must resolve under the
+        # name the root project exports, set its _FOUND variable, and yield a target
+        # that compiles, links and runs against the installed header.
+        component = root/"component"
+        component.mkdir()
+        (component/"CMakeLists.txt").write_text(
+            "cmake_minimum_required(VERSION 3.20)\n"
+            "project(ComponentConsumer LANGUAGES C)\n"
+            "enable_testing()\n"
+            "find_package(OAIFReview CONFIG REQUIRED COMPONENTS model_metadata)\n"
+            "if(NOT OAIFReview_model_metadata_FOUND)\n"
+            "  message(FATAL_ERROR \"model_metadata component not reported as found\")\n"
+            "endif()\n"
+            "add_executable(component_check component_check.c)\n"
+            "target_link_libraries(component_check PRIVATE OAIFReview::model_metadata)\n"
+            "add_test(NAME component_check COMMAND component_check)\n",
+            encoding="utf-8", newline="")
+        (component/"component_check.c").write_text(
+            '#include "oaif/model_metadata/model_metadata.h"\n'
+            "#include <string.h>\n"
+            "int main(void) {\n"
+            "    if (oaif_model_metadata_model_count() != 6u) return 1;\n"
+            "    if (strcmp(oaif_model_metadata_unit_scale_denominator(45u),"
+            " \"1000000\") != 0) return 2;\n"
+            "    if (oaif_model_metadata_unit_id(46u) != NULL) return 3;\n"
+            "    return 0;\n"
+            "}\n", encoding="utf-8", newline="")
+        run(["cmake","-S",str(component),"-B",str(root/"component-build"),
+             "-DCMAKE_BUILD_TYPE=Release",f"-DOAIFReview_DIR={config}",
+             "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+             "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"],root)
+        run(["cmake","--build",str(root/"component-build"),"--config","Release"],root)
+        run(["ctest","--test-dir",str(root/"component-build"),"-C","Release",
+             "--output-on-failure","--no-tests=error"],root)
+        # The retired campaign codename is not a component and must not resolve:
+        # governance/codename-cutover-decision-2026-12-18.json renamed the public
+        # CMake surface to model_metadata and publishes no alias.
+        retired = root/"retired-component"
+        retired.mkdir()
+        (retired/"CMakeLists.txt").write_text(
+            "cmake_minimum_required(VERSION 3.20)\n"
+            "project(RetiredComponent LANGUAGES NONE)\n"
+            "find_package(OAIFReview CONFIG REQUIRED COMPONENTS d07_model_metadata)\n",
+            encoding="utf-8", newline="")
+        stale = subprocess.run(["cmake","-S",str(retired),"-B",str(root/"retired-build"),
+            f"-DOAIFReview_DIR={config}", "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+            "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"], cwd=root,
+            capture_output=True,text=True,timeout=90)
+        if stale.returncode == 0:
+            raise RuntimeError("retired codename component still resolves as required")
     print("Installed review C and C++ consumer checks passed")
     return 0
 
