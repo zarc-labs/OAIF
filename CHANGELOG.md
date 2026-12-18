@@ -168,6 +168,32 @@ baseline**, a separate namespace that this product bump did not change.
   normative-keywords section with the sole-normative-language (English)
   policy in `specifications/draft-common-vocabulary.md` (PR #148,
   2026-12-17).
+- `governance/decision-records/2026-12-18-001-release-claim-scoping.md`
+  and `governance/decision-records/index.md`: the first record of a new
+  decision-record directory, recording the delegated decision (provenance
+  `DELEGATED_AGENT_DECISION_2026-12-18`; no reviewer, approver or
+  acceptance date is recorded) that the OAIF interface library 1.0.0 is
+  an engineering / conformance candidate version and not a claim of
+  normative admission, legal or trademark clearance, independent-
+  conformance certification or production readiness. The record enumerates
+  all eight decisions that `governance/admission-readiness.json` holds
+  `NOT RECORDED` (`contract-rights`, `public-namespace`,
+  `trademark-clearance`, `license-and-contributor-terms`,
+  `semantic-and-compatibility-review`, `independent-conformance`,
+  `release-authorization`, `consumer-cutover`) with the named blocking
+  scope and the authority that alone can clear each, and reports the
+  live published-surface measurement of 2026-12-18: the status site,
+  `status.json`, README, SUPPORT, SECURITY, LICENSING and the
+  specification drafts make no admission, certification or production
+  claim beyond the `NOT RECORDED` state, while
+  `governance/production-qualification.md` line 11 asserts a `pre-1.0.0`
+  tag that does not exist (measured: 0 tags, 0 releases); that file is
+  outside this change's ownership and the false claim is reported to the
+  owner rather than edited here. The record decides no admission, creates
+  no tag and authorizes no publication.
+  `tests/test_release_claim_scoping.py` gates the record against the
+  live admission register, the index row, the naming convention and the
+  README status banner (owner delegation of 2026-12-18, 2026-12-18).
 
 ### Changed
 
