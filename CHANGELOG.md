@@ -10,8 +10,11 @@ direction is approved
 single product-version authority in `CMakeLists.txt` (see
 `[1.0.0]` below), but no normative specification or production release is approved
 (see `README.md`). Declaring the interface library version is a version
-declaration, not a publication act: no tag, GitHub Release or release asset
-exists. The only published artifact identity remains the synthetic,
+declaration, not a publication act: no release tag, GitHub Release or release
+asset exists. Re-measured 2026-12-18: `git ls-remote --tags origin` returns 11
+refs and all 11 are non-release `archive/2026-12-18/**` work-in-progress rescue
+snapshots (`gh api repos/zarc-labs/OAIF/releases` → 0), so the true statement is
+"no release-shaped tag", not "no tag". The only published artifact identity remains the synthetic,
 non-normative review candidate `0.1.0-candidate.1`
 (`candidates/0.1.0-candidate.1/`, MIT-licensed byte-pinned review copy); it is a
 frozen candidate name, not a version of the product. The `1.0.0` contract
@@ -21,6 +24,27 @@ baseline**, a separate namespace that this product bump did not change.
 ## [Unreleased]
 
 ### Added
+
+- `governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md`
+  (indexed in `governance/decision-records/index.md`): extends record 001 without
+  superseding it. For each of the eight `NOT RECORDED` admission gates it names the
+  actor class that must act (legal counsel, org owner, repository administrator,
+  independent reviewer body), the concrete evidence artifact that would close it, the
+  measured blocker and whether it is achievable today — and closes none of them
+  (`gates_closed: 0`). It records the newly measured ecosystem facts: both consumers
+  still pin OAIF `9040bd3f…` at their live `main` tips (ZARC `38927068…`, Studio
+  `80f76037…`), 508 OAIF commits behind while ZARC and Studio moved 812 and 1102
+  commits since 2026-12-14; OAIF carries 1 of the 16 interface schema files that ZARC
+  and Studio hold byte-identically 16/16; the OAIF outcome taxonomy shares only 4
+  tokens with ZARC's 9-member `enum zarc_result`. It lists five exact
+  `ADMIN_ACTION_REQUIRED` commands, none of which was executed, and it reports a
+  stop-and-report conflict rather than editing a gate: `governance/admission-readiness.json`
+  still says `ADMINISTRATION REQUIRED` for both branches although both are protected,
+  because `tests/test_admission_readiness.py` asserts that exact dictionary and
+  `tests/test_semantic_release_scope.py` requires the file's bytes to equal release-scope
+  anchor blob `3ad1c0c34bca155f97ead4cb216c41d5fdcebff5`. Correcting the file needs
+  owner-approved anchor regeneration, so the truthful gate content lives in this record
+  instead and the file was left byte-identical (2026-12-18).
 
 - `governance/full-tree-audit-evidence-2026-12-17.json` and
   `tests/test_full_tree_audit_evidence.py`: measured audit evidence for issue
@@ -187,10 +211,14 @@ baseline**, a separate namespace that this product bump did not change.
   specification drafts make no admission, certification or production
   claim beyond the `NOT RECORDED` state, while
   `governance/production-qualification.md` line 11 asserts a `pre-1.0.0`
-  tag that does not exist (measured: 0 tags, 0 releases); that file is
-  outside this change's ownership and the false claim is reported to the
-  owner rather than edited here. The record decides no admission, creates
-  no tag and authorizes no publication.
+  tag that does not exist (measured then: 0 releases and no fetchable release
+  tag; re-measured 2026-12-18 the remote carries 11 non-release
+  `archive/2026-12-18/**` snapshot refs alongside 0 version tags and 0 GitHub
+  Releases, which is why the corrected wording is scoped to *release* tags);
+  record 001 left that file alone and reported the false claim to the owner
+  instead. The 2026-12-18 governance-reality wave below is the change that
+  repaired it. Record 001 decides no admission, creates
+  no release tag and authorizes no publication.
   `tests/test_release_claim_scoping.py` gates the record against the
   live admission register, the index row, the naming convention and the
   README status banner (owner delegation of 2026-12-18, 2026-12-18).
@@ -271,21 +299,94 @@ baseline**, a separate namespace that this product bump did not change.
   `tests/test_semantic_release_scope.py` pins and therefore needs an
   owner-recorded pin refresh; they are recorded as checked exemptions rather
   than repaired here. `governance/production-qualification.md` told a maintainer
-  to preserve a `pre-1.0.0` tag: the repository now has no tag and no GitHub
-  Release at all, so the line cites the commit `088d70c2e30953c09c46e988a8ce422d35174402`
-  instead, states that no tag is published, and notes that the `1.0.0` tag is an
+  to preserve a `pre-1.0.0` tag: at that measurement the repository had no
+  version tag and no GitHub Release, so the line cites the commit
+  `088d70c2e30953c09c46e988a8ce422d35174402`
+  instead, states that no version tag is published, and notes that the `1.0.0` tag is an
   owner release action. `tests/test_specification_path_citations.py` is the
   durable fix: it fails on any specification citation that does not resolve,
   admits only the two checked exemption reasons, voids a frozen-document
   exemption the moment its register pin moves, and refuses a stale exemption, a
   stale attribution, or a sweep that matched nothing (2026-12-18).
+- `governance/production-qualification.md` told a maintainer to preserve a
+  `pre-1.0.0` tag. That tag is gone, so the line cites the commit
+  `088d70c2e30953c09c46e988a8ce422d35174402` instead and notes that publishing a
+  `1.0.0` tag is an owner release action. Its wording there said the repository has
+  no tag at all, which the 2026-12-18 re-measurement disproved: 11 non-version
+  `archive/2026-12-18/**` snapshot tags exist
+  (`git ls-remote --tags origin | wc -l` → 11), with 0 version tags and 0 GitHub
+  Releases. The record now says "no version tag", the claim that actually matters
+  (2026-12-18).
+- Governance records that contradicted the live repository are re-recorded against
+  read-only measurement, with the measuring command written next to each value in
+  `governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md`.
+  `GOVERNANCE.md` claimed `CODEOWNERS` assigns all paths to `@NewtonRedRing` and
+  that the organization has no teams; both were false — the team
+  `@zarc-labs/maintainers` exists and holds all 27 rules, and every one of those
+  rules reports `Unknown owner`
+  (`gh api repos/zarc-labs/OAIF/codeowners/errors` → 27), so the owner string is
+  inert and is now stated as such.
+  `governance/branch-protection-enforcement.json` kept a pre-enforcement assertion
+  that `required_status_checks` was "NOT ENABLED" and that `pre-main` was
+  unprotected; a dated `reverification_2026_12_18` block now records the applied
+  configuration together with the gaps that remain (`enforce_admins: false`,
+  `required_signatures: false`, 27 unresolved owner rules, one-member org), and it
+  corrects that record's stale "GOVERNANCE.md is 119 lines" citation (measured 136
+  at `ec01cf3d` before this wave). `governance/production-qualification.md` asserted
+  empty tag and release lists; re-measured on 2026-12-18 the repository carries 11
+  non-version `archive/2026-12-18/**` tags, 0 version tags and 0 releases, and its
+  "protected=false / HTTP 403" branch observation now carries the live values and
+  the commands that read them. The same absolute census in
+  `governance/decision-records/2026-12-18-001-release-claim-scoping.md` ("0 tags")
+  is restated as *no version tag and no GitHub Release* with the 11 archive refs
+  named; record 001 stays `ACCEPTED` because only its measurement wording was
+  stale, not its decision. Both re-recorded blob-pinned files
+  (`governance/production-qualification.md`, `governance/maintenance-review-model.json`)
+  are paired with their exact successor blobs in
+  `tests/test_consolidated_evidence.py`. `SECURITY.md` described OAIF as "a normative
+  interface-specification repository", contradicting `README.md` and
+  `normative_admission: false`; the wording now says draft and unadmitted, and
+  records that private vulnerability reporting is disabled
+  (`gh api repos/zarc-labs/OAIF/private-vulnerability-reporting` → `enabled: false`).
+  `docs/codename-rename-map.md` prose cited 106 renameable paths and 17 immutable
+  vectors where the authoritative cutover record holds 104 and 19
+  (`len(d['renames']), len(d['preserved_immutable_vectors'])` → `104 19`; 19
+  codename-bearing `test-vectors/*-v1.json` files live, also 19 at the map's own
+  revision `5c43591`). `docs/standards/naming-exceptions.json` named
+  "OAIF maintainers" as owner on all 38 rows, a label that resolves to nobody; the
+  field now names the sole accountable account and says why that is not independent
+  review. `docs/README.md` indexes the 20 `docs/track-reports/` files with a
+  per-file reader census (4 read, 16 with zero code readers) and their
+  informational status; none was deleted, because deletion is an owner decision.
+  `governance/consumption-pin-manifest.json` now labels its consumer commits as
+  point-in-time sibling-local observations that were never remote-verified and
+  records the 2026-12-18 remote re-measurement showing both are stale against each
+  consumer's live `main`. `SUPPORT.md` no longer directs reporters to a disabled
+  channel or asks for "one independent approval" as though it were obtainable. No
+  gate was weakened, no admission decision was recorded, and no GitHub setting was
+  changed by this work (2026-12-18).
+- The `[1.0.0]` entry below no longer opens with "First product release of the
+  frozen interface baseline". Nothing was released: `gh api
+  repos/zarc-labs/OAIF/releases` → 0 and no version tag exists. The lead sentence now
+  declares the version and states that it is not a release, consistent with
+  `governance/decision-records/2026-12-18-001-release-claim-scoping.md`, which
+  records `release_performed: false` and calls product 1.0.0 "a possible future
+  version, not authorized" (2026-12-18).
 
 ## [1.0.0] - 2026-12-18
 
-First product release of the frozen interface baseline. This entry declares the
-**OAIF interface library version 1.0.0**, stated once in this repository at the
+**This entry declares a version; it is not a release and does not report one.**
+No product release of OAIF has been made: `gh api repos/zarc-labs/OAIF/tags` and
+`.../releases` were re-read on 2026-12-18 and show **0 version tags and 0 GitHub
+Releases** (the only refs are 11 non-version `archive/2026-12-18/**` WIP snapshot
+tags). This entry declares the **OAIF interface library version 1.0.0** as an
+engineering / conformance candidate, stated once in this repository at the
 `project(OAIFReview VERSION 1.0.0 ...)` declaration in `CMakeLists.txt` and
-derived or validated everywhere else.
+derived or validated everywhere else. Per
+`governance/decision-records/2026-12-18-001-release-claim-scoping.md`, product
+1.0.0 is "a possible future version, not authorized"; the interface baseline it
+names is frozen for review purposes only, and the eight admission decisions
+remain `NOT RECORDED`.
 
 ### What 1.0.0 is
 
@@ -324,7 +425,8 @@ derived or validated everywhere else.
   preflight `governance.release_readiness --require-production` still exits 2,
   and `governance/release_sync_manifest.py` still reports OAIF's version identity
   as `OBSERVED_TARGET_NOT_APPROVED`.
-- No tag and no GitHub Release are created by this version declaration, and no
+- No version tag and no GitHub Release are created by this version declaration,
+  and no
   release assets are attached to any revision.
 
 Historical entries below are preserved verbatim and are not renumbered.

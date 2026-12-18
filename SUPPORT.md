@@ -31,13 +31,25 @@ is not the `oaif/1.0.0` specification baseline in `idl/` and `registry/`.
 - **Usage and review questions**: open a GitHub issue on
   `zarc-labs/OAIF`. Keep product internals, supplier exports, vehicle data and
   restricted third-party material out of public issues (`SECURITY.md`).
-- **Suspected vulnerabilities**: use GitHub private vulnerability reporting
-  (<https://github.com/zarc-labs/OAIF/security/advisories/new>), including the
-  affected commit, affected specification/schema/conformance tool and sanitized
-  reproduction information (`SECURITY.md`).
-- **Contributions**: follow `CONTRIBUTING.md` — DCO sign-off, focused pull
-  requests targeting `pre-main`, one independent approval plus the standalone
-  verification check.
+- **Suspected vulnerabilities**: GitHub private vulnerability reporting is
+  measured **disabled** on this repository (`gh api
+  repos/zarc-labs/OAIF/private-vulnerability-reporting` → `{"enabled": false}`,
+  2026-12-18T15:51Z), so the advisories form at
+  <https://github.com/zarc-labs/OAIF/security/advisories/new> does not currently
+  accept a report. Until an administrator enables it, file a regular issue with
+  the minimum detail needed to act, or use a private channel the maintainer has
+  published, and include the affected commit, affected
+  specification/schema/conformance tool and sanitized reproduction information
+  (`SECURITY.md`).
+- **Contributions**: follow `CONTRIBUTING.md` — DCO sign-off (a convention; only
+  4 of the last 15 commits carried a `Signed-off-by:` trailer at `ec01cf3d` on
+  2026-12-18, and no DCO bot or
+  signature requirement is configured), focused pull requests targeting
+  `pre-main`, and the standalone verification check. Branch protection asks for
+  one approving review and a code-owner review, but **an independent approval is
+  not obtainable today**: the organization has one human member and `CODEOWNERS`
+  currently reports 27 `Unknown owner` errors, so no path has an effective owner.
+  Do not read a merged pull request as evidence of independent review.
 
 ## Reproducing verification locally
 

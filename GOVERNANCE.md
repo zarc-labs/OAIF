@@ -51,13 +51,63 @@ Per `CONTRIBUTING.md` and the policy decision:
 - Contributions use the Developer Certificate of Origin (DCO 1.1); a sign-off
   is not an independent rights clearance or cryptographic signature.
 - Focused pull requests target `pre-main`; promotion to `main` is by PR.
-- Required independent approvals: 1; required workflow: "Standalone review
-  verification" (policy `branch_policy`, with `require_current_base`, resolved
-  conversations, no force pushes, no deletion, no admin bypass recorded).
-- Actual enforcement depends on repository administrator settings;
-  `governance/admission-readiness.json` records branch protection on `main` and
-  `pre-main` as `ADMINISTRATION REQUIRED`. Do not claim enforcement until
-  verified.
+- Branch protection is **applied on both `main` and `pre-main`** and was
+  re-read live on 2026-12-18 (commands and values in
+  `governance/branch-protection-enforcement.json`, `reverified_2026_12_18`):
+  required workflow context "Required consolidated verification verdict" with
+  `strict: true` (current base), `required_approving_review_count: 1`,
+  `require_code_owner_reviews: true`, `dismiss_stale_reviews: true`,
+  `require_last_push_approval: false`, `required_conversation_resolution: true`,
+  `allow_force_pushes: false`, `allow_deletions: false`. No rulesets exist.
+
+### What is configured but NOT achievable (measured 2026-12-18)
+
+Configuration is not capability. Three of the claims above are unenforced or
+unenforceable in practice, and this document states that plainly rather than
+implying otherwise:
+
+1. **An independent approval is NOT ACHIEVABLE TODAY.** The organization has
+   one human member and the repository has one author account
+   (`gh api orgs/zarc-labs/members` → `["NewtonRedRing"]`; contributors
+   `NewtonRedRing 424`, `dependabot[bot] 6`). The merged pull requests reviewed
+   in this campaign carry **zero reviews** and were merged by their own author:
+   `gh api repos/zarc-labs/OAIF/pulls/180/reviews` → `[]`, `.../pulls/182/reviews`
+   → `[]`, `.../pulls/183/reviews` → `[]`, each with `author == merged_by ==
+   NewtonRedRing` (measured 2026-12-18T15:49Z). The `required_approving_review_count: 1`
+   setting is satisfied only by the author's own approval, or bypassed by
+   administrator merge; neither is an independent review. No sentence in this
+   repository may be read as asserting that independent review has occurred.
+2. **The administrator-bypass prohibition is NOT applied.** `enforce_admins`
+   reads `false` on both branches while `policy_source.approved_policy` above
+   prohibits administrator bypass. This is a recorded, deliberate deviation, not
+   an oversight — see `deviation_from_approved_policy` and the owner-posture
+   decision in `governance/branch-protection-enforcement.json`.
+3. **The DCO is a convention, not an enforced mechanism.** `web_commit_signoff_required`
+   now reads `true` (`gh api repos/zarc-labs/OAIF`, measured 2026-12-18T15:49Z),
+   which GitHub applies to commits authored through the web interface only. There
+   is no DCO application configuration in `.github/` (`ls .github` →
+   `ISSUE_TEMPLATE PULL_REQUEST_TEMPLATE.md dependabot.yml workflows`; no
+   `dco.yml`), branch-level `required_signatures` reads `false` on both branches
+   (`gh api repos/zarc-labs/OAIF/branches/main/protection/required_signatures`),
+   and only 4 of the 15 most recent commits carried a `Signed-off-by:` trailer
+   (`git log -15 --format=%B | grep -ci signed-off-by` → 4, measured at
+   `ec01cf3d` on 2026-12-18; this count moves with every commit, so re-run the
+   command rather than trusting the number).
+   Nothing in the pipeline rejects an unsigned-off commit pushed from a command line.
+
+The settings that would make each claim true are recorded as
+`ADMIN_ACTION_REQUIRED` items with exact commands in
+`governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md`
+and in that record's PR body. They have not been applied, and this document does
+not assume they will be.
+
+`governance/admission-readiness.json` still records `branch_protection` for both
+branches as `ADMINISTRATION REQUIRED`. That value is **stale in the
+understating direction**: it is deliberately not refreshed here because the file
+is a byte-pinned release-scope anchor
+(`governance/semantic-release-scope-review.json` → blob
+`3ad1c0c34bca155f97ead4cb216c41d5fdcebff5`) whose correction requires an
+owner-approved pin regeneration. See "Stop-and-report" in decision record 002.
 - A merge does not admit a normative contract or authorize a production
   release.
 
@@ -94,8 +144,36 @@ successor chain is an owner decision requiring re-review, not a census result.
 
 ## Ownership
 
-- Repository ownership: `CODEOWNERS` assigns all paths to `@NewtonRedRing`
-  (organization has no teams).
+- Repository ownership: `CODEOWNERS` assigns **all 27 rules** to the
+  organization team `@zarc-labs/maintainers`. It does **not** assign paths to
+  `@NewtonRedRing`, and the organization **does** have a team. Both of those
+  statements were false here until 2026-12-18 and are re-recorded from the live
+  repository.
+- **The owner string is currently inert.** `gh api
+  repos/zarc-labs/OAIF/codeowners/errors` returns **27 errors**, every one of
+  them `Unknown owner` on a `@zarc-labs/maintainers` line (measured
+  2026-12-18T15:47Z; error count `jq '[.errors[]|{line,kind}]|length'` → 27,
+  kinds `jq '[.errors[].kind]|unique'` → `["Unknown owner"]`). All 27 rules are
+  unresolved, so **no path in this repository has an effective code owner** and
+  `require_code_owner_reviews: true` cannot be satisfied by a routing that does
+  not exist. Do not read the presence of this file as evidence that review
+  routing works.
+- The team exists and is not misnamed: `gh api orgs/zarc-labs/teams` →
+  `{slug: "maintainers", id: 21239784, privacy: "closed"}`, with
+  `gh api orgs/zarc-labs/teams/maintainers/members` → `["NewtonRedRing"]`. The
+  measured cause is a **missing repository grant**, not the handle form and not
+  the path form: `gh api orgs/zarc-labs/teams/maintainers/repos` returns `0`
+  repositories and `gh api repos/zarc-labs/OAIF/teams/maintainers` returns HTTP
+  404. The 43-line file's 27 rules point at 20 real tracked directories (19
+  top-level plus `.github/workflows/`) and 6 root files, all of
+  which exist in the tree. Diagnosis, the exact administrator command and the
+  honest statement that the errors would and would not clear are recorded in
+  `governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md`
+  (finding OAIF-G01, state `ADMIN_ACTION_REQUIRED`).
+- Even after the grant, code-owner review cannot be *independent* in this
+  organization: the team has exactly one member, who is also the sole org member
+  and the sole author of the merged pull requests (see "What is configured but
+  NOT achievable" above).
 - Work-track ownership: the Programme D/E tracks record per-track
   responsibility, branch and owned new paths in
   `docs/track-reports/*-ownership.json` (Programme D and E tracks)
