@@ -203,6 +203,17 @@ successor chain is an owner decision requiring re-review, not a census result.
 - Namespace policy: `oaif_` C prefix, `oaif::` C++, `oaif/` headers; existing
   identifiers are preserved until a reviewed compatible migration — no
   automatic rename (policy decision).
+- Namespace *identity* policy. The root of the OAIF namespace tree, the
+  reserved/partner/open/illustrative segments, the scoped-uniqueness rule and the
+  delegation model are declared in `idl/namespace-authority-v1.json`; the schema
+  `$id` scheme and the statement that `urn:oaif` is an unregistered,
+  repository-local token are declared in `idl/schema-identity-v1.json`. Both are
+  `REVIEW_ONLY` with `normative_admission: false`: they name no registry, obtain
+  no registration, allocate nothing to any third party, and are machine-checked by
+  `python -m unittest tests.test_namespace_authority tests.test_schema_identity`
+  and `node conformance/check_namespace_authority.mjs`. The ZARC-side independent
+  verification of the profile drafts' derivation claim stays `NOT_RECORDED`
+  (`governance/zarc-derivation-register-v1.json`); that is an external act.
 
 ## Publication
 

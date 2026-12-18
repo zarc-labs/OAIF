@@ -7,35 +7,133 @@
       "id": "ns-lifecycle",
       "input": {
         "events": [
-          {"kind": "declare", "namespace": "example.telemetry"},
-          {"kind": "define", "namespace": "example.telemetry", "identifier": "temperature", "revision": 1, "body": "celsius reference scale"},
-          {"kind": "resolve", "namespace": "example.telemetry", "identifier": "temperature"},
-          {"kind": "define", "namespace": "example.telemetry", "identifier": "temperature", "revision": 2, "body": "kelvin reference scale"},
-          {"kind": "resolve", "namespace": "example.telemetry", "identifier": "temperature"},
-          {"kind": "resolve", "namespace": "example.telemetry", "identifier": "temperature", "revision": 2},
-          {"kind": "resolve", "namespace": "example.telemetry", "identifier": "temperature", "revision": 1},
-          {"kind": "define", "namespace": "example.telemetry", "identifier": "temperature", "revision": 2, "body": "duplicate revision body"},
-          {"kind": "define", "namespace": "example.telemetry", "identifier": "temperature", "revision": 1, "body": "stale revision body"},
-          {"kind": "retire", "namespace": "example.telemetry", "identifier": "temperature"},
-          {"kind": "resolve", "namespace": "example.telemetry", "identifier": "temperature"},
-          {"kind": "define", "namespace": "example.telemetry", "identifier": "temperature", "revision": 3, "body": "after retirement"}
+          {
+            "kind": "declare",
+            "namespace": "example.telemetry"
+          },
+          {
+            "kind": "define",
+            "namespace": "example.telemetry",
+            "identifier": "temperature",
+            "revision": 1,
+            "body": "celsius reference scale"
+          },
+          {
+            "kind": "resolve",
+            "namespace": "example.telemetry",
+            "identifier": "temperature"
+          },
+          {
+            "kind": "define",
+            "namespace": "example.telemetry",
+            "identifier": "temperature",
+            "revision": 2,
+            "body": "kelvin reference scale"
+          },
+          {
+            "kind": "resolve",
+            "namespace": "example.telemetry",
+            "identifier": "temperature"
+          },
+          {
+            "kind": "resolve",
+            "namespace": "example.telemetry",
+            "identifier": "temperature",
+            "revision": 2
+          },
+          {
+            "kind": "resolve",
+            "namespace": "example.telemetry",
+            "identifier": "temperature",
+            "revision": 1
+          },
+          {
+            "kind": "define",
+            "namespace": "example.telemetry",
+            "identifier": "temperature",
+            "revision": 2,
+            "body": "duplicate revision body"
+          },
+          {
+            "kind": "define",
+            "namespace": "example.telemetry",
+            "identifier": "temperature",
+            "revision": 1,
+            "body": "stale revision body"
+          },
+          {
+            "kind": "retire",
+            "namespace": "example.telemetry",
+            "identifier": "temperature"
+          },
+          {
+            "kind": "resolve",
+            "namespace": "example.telemetry",
+            "identifier": "temperature"
+          },
+          {
+            "kind": "define",
+            "namespace": "example.telemetry",
+            "identifier": "temperature",
+            "revision": 3,
+            "body": "after retirement"
+          }
         ]
       },
       "expected": {
         "status": "OK",
         "steps": [
-          {"status": "OK"},
-          {"status": "OK", "revision": 1},
-          {"status": "OK", "value": {"revision": 1, "body": "celsius reference scale"}},
-          {"status": "OK", "revision": 2},
-          {"status": "OK", "value": {"revision": 2, "body": "kelvin reference scale"}},
-          {"status": "OK", "value": {"revision": 2, "body": "kelvin reference scale"}},
-          {"status": "REVISION_MISMATCH"},
-          {"status": "DUPLICATE_REVISION"},
-          {"status": "STALE_REVISION"},
-          {"status": "OK", "revision": 2},
-          {"status": "RETIRED"},
-          {"status": "RETIRED"}
+          {
+            "status": "OK"
+          },
+          {
+            "status": "OK",
+            "revision": 1
+          },
+          {
+            "status": "OK",
+            "value": {
+              "revision": 1,
+              "body": "celsius reference scale"
+            }
+          },
+          {
+            "status": "OK",
+            "revision": 2
+          },
+          {
+            "status": "OK",
+            "value": {
+              "revision": 2,
+              "body": "kelvin reference scale"
+            }
+          },
+          {
+            "status": "OK",
+            "value": {
+              "revision": 2,
+              "body": "kelvin reference scale"
+            }
+          },
+          {
+            "status": "REVISION_MISMATCH"
+          },
+          {
+            "status": "DUPLICATE_REVISION"
+          },
+          {
+            "status": "STALE_REVISION"
+          },
+          {
+            "status": "OK",
+            "revision": 2
+          },
+          {
+            "status": "RETIRED"
+          },
+          {
+            "status": "RETIRED"
+          }
         ]
       }
     },
@@ -43,19 +141,39 @@
       "id": "ns-duplicate-and-invalid",
       "input": {
         "events": [
-          {"kind": "declare", "namespace": "example.a"},
-          {"kind": "declare", "namespace": "example.a"},
-          {"kind": "declare", "namespace": "9invalid"},
-          {"kind": "declare", "namespace": 5}
+          {
+            "kind": "declare",
+            "namespace": "example.a"
+          },
+          {
+            "kind": "declare",
+            "namespace": "example.a"
+          },
+          {
+            "kind": "declare",
+            "namespace": "9invalid"
+          },
+          {
+            "kind": "declare",
+            "namespace": 5
+          }
         ]
       },
       "expected": {
         "status": "OK",
         "steps": [
-          {"status": "OK"},
-          {"status": "DUPLICATE"},
-          {"status": "INVALID"},
-          {"status": "INVALID"}
+          {
+            "status": "OK"
+          },
+          {
+            "status": "DUPLICATE"
+          },
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          }
         ]
       }
     },
@@ -63,17 +181,37 @@
       "id": "ns-unknown-namespace",
       "input": {
         "events": [
-          {"kind": "resolve", "namespace": "example.missing", "identifier": "x"},
-          {"kind": "define", "namespace": "example.missing", "identifier": "x", "revision": 1, "body": "b"},
-          {"kind": "retire", "namespace": "example.missing", "identifier": "x"}
+          {
+            "kind": "resolve",
+            "namespace": "example.missing",
+            "identifier": "x"
+          },
+          {
+            "kind": "define",
+            "namespace": "example.missing",
+            "identifier": "x",
+            "revision": 1,
+            "body": "b"
+          },
+          {
+            "kind": "retire",
+            "namespace": "example.missing",
+            "identifier": "x"
+          }
         ]
       },
       "expected": {
         "status": "OK",
         "steps": [
-          {"status": "UNKNOWN_NAMESPACE"},
-          {"status": "UNKNOWN_NAMESPACE"},
-          {"status": "UNKNOWN_NAMESPACE"}
+          {
+            "status": "UNKNOWN_NAMESPACE"
+          },
+          {
+            "status": "UNKNOWN_NAMESPACE"
+          },
+          {
+            "status": "UNKNOWN_NAMESPACE"
+          }
         ]
       }
     },
@@ -81,17 +219,34 @@
       "id": "ns-undefined",
       "input": {
         "events": [
-          {"kind": "declare", "namespace": "example.b"},
-          {"kind": "resolve", "namespace": "example.b", "identifier": "nope"},
-          {"kind": "retire", "namespace": "example.b", "identifier": "nope"}
+          {
+            "kind": "declare",
+            "namespace": "example.b"
+          },
+          {
+            "kind": "resolve",
+            "namespace": "example.b",
+            "identifier": "nope"
+          },
+          {
+            "kind": "retire",
+            "namespace": "example.b",
+            "identifier": "nope"
+          }
         ]
       },
       "expected": {
         "status": "OK",
         "steps": [
-          {"status": "OK"},
-          {"status": "UNDEFINED"},
-          {"status": "UNDEFINED"}
+          {
+            "status": "OK"
+          },
+          {
+            "status": "UNDEFINED"
+          },
+          {
+            "status": "UNDEFINED"
+          }
         ]
       }
     },
@@ -99,21 +254,56 @@
       "id": "ns-first-revision",
       "input": {
         "events": [
-          {"kind": "declare", "namespace": "example.c"},
-          {"kind": "define", "namespace": "example.c", "identifier": "v", "revision": 2, "body": "b"},
-          {"kind": "define", "namespace": "example.c", "identifier": "v", "revision": 1, "body": "b"},
-          {"kind": "retire", "namespace": "example.c", "identifier": "v"},
-          {"kind": "retire", "namespace": "example.c", "identifier": "v"}
+          {
+            "kind": "declare",
+            "namespace": "example.c"
+          },
+          {
+            "kind": "define",
+            "namespace": "example.c",
+            "identifier": "v",
+            "revision": 2,
+            "body": "b"
+          },
+          {
+            "kind": "define",
+            "namespace": "example.c",
+            "identifier": "v",
+            "revision": 1,
+            "body": "b"
+          },
+          {
+            "kind": "retire",
+            "namespace": "example.c",
+            "identifier": "v"
+          },
+          {
+            "kind": "retire",
+            "namespace": "example.c",
+            "identifier": "v"
+          }
         ]
       },
       "expected": {
         "status": "OK",
         "steps": [
-          {"status": "OK"},
-          {"status": "BAD_FIRST_REVISION"},
-          {"status": "OK", "revision": 1},
-          {"status": "OK", "revision": 1},
-          {"status": "RETIRED"}
+          {
+            "status": "OK"
+          },
+          {
+            "status": "BAD_FIRST_REVISION"
+          },
+          {
+            "status": "OK",
+            "revision": 1
+          },
+          {
+            "status": "OK",
+            "revision": 1
+          },
+          {
+            "status": "RETIRED"
+          }
         ]
       }
     },
@@ -121,31 +311,229 @@
       "id": "ns-invalid-events",
       "input": {
         "events": [
-          {"kind": "nope"},
-          {"kind": "define", "namespace": "example.d", "identifier": "x", "revision": 1},
-          {"kind": "resolve", "namespace": "example.d", "identifier": "x", "extra": 1},
-          {"kind": "declare", "namespace": ""}
+          {
+            "kind": "nope"
+          },
+          {
+            "kind": "define",
+            "namespace": "example.d",
+            "identifier": "x",
+            "revision": 1
+          },
+          {
+            "kind": "resolve",
+            "namespace": "example.d",
+            "identifier": "x",
+            "extra": 1
+          },
+          {
+            "kind": "declare",
+            "namespace": ""
+          }
         ]
       },
       "expected": {
         "status": "OK",
         "steps": [
-          {"status": "INVALID"},
-          {"status": "INVALID"},
-          {"status": "INVALID"},
-          {"status": "INVALID"}
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          }
         ]
       }
     },
     {
       "id": "ns-bad-query-extra",
-      "input": {"events": [], "extra": 1},
-      "expected": {"status": "INVALID"}
+      "input": {
+        "events": [],
+        "extra": 1
+      },
+      "expected": {
+        "status": "INVALID"
+      }
     },
     {
       "id": "ns-bad-query-events",
-      "input": {"events": "nope"},
-      "expected": {"status": "INVALID"}
+      "input": {
+        "events": "nope"
+      },
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "ns-label-grammar-conforming",
+      "input": {
+        "events": [
+          {
+            "kind": "declare",
+            "namespace": "vendor.acme.telemetry"
+          },
+          {
+            "kind": "declare",
+            "namespace": "partner.bloc.diagnostics"
+          },
+          {
+            "kind": "declare",
+            "namespace": "oaif.review"
+          },
+          {
+            "kind": "declare",
+            "namespace": "single"
+          },
+          {
+            "kind": "declare",
+            "namespace": "a_b.c-d"
+          },
+          {
+            "kind": "define",
+            "namespace": "vendor.acme.telemetry",
+            "identifier": "channel.count",
+            "revision": 1,
+            "body": "dimensionless channel count"
+          }
+        ]
+      },
+      "expected": {
+        "status": "OK",
+        "steps": [
+          {
+            "status": "OK"
+          },
+          {
+            "status": "OK"
+          },
+          {
+            "status": "OK"
+          },
+          {
+            "status": "OK"
+          },
+          {
+            "status": "OK"
+          },
+          {
+            "status": "OK",
+            "revision": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-label-grammar-non-conforming",
+      "input": {
+        "events": [
+          {
+            "kind": "declare",
+            "namespace": "a..b"
+          },
+          {
+            "kind": "declare",
+            "namespace": "a."
+          },
+          {
+            "kind": "declare",
+            "namespace": "a-"
+          },
+          {
+            "kind": "declare",
+            "namespace": "a--b"
+          },
+          {
+            "kind": "declare",
+            "namespace": ".a"
+          },
+          {
+            "kind": "declare",
+            "namespace": "9invalid"
+          },
+          {
+            "kind": "declare",
+            "namespace": "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "kind": "declare",
+            "namespace": "a b"
+          },
+          {
+            "kind": "declare",
+            "namespace": "a\tb"
+          },
+          {
+            "kind": "resolve",
+            "namespace": "a..b",
+            "identifier": "x"
+          },
+          {
+            "kind": "define",
+            "namespace": "a.-b",
+            "identifier": "x",
+            "revision": 1,
+            "body": "b"
+          },
+          {
+            "kind": "declare",
+            "namespace": "valid.after.refusal"
+          },
+          {
+            "kind": "resolve",
+            "namespace": "valid.after.refusal",
+            "identifier": "x"
+          }
+        ]
+      },
+      "expected": {
+        "status": "OK",
+        "steps": [
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "INVALID"
+          },
+          {
+            "status": "OK"
+          },
+          {
+            "status": "UNDEFINED"
+          }
+        ]
+      }
     }
   ]
 }

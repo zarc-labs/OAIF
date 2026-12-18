@@ -4,8 +4,8 @@
   "status": "REVIEW_ONLY",
   "normative_admission": false,
   "evidence_state": "NOT_VERIFIED",
-  "fixture_count": 8,
-  "event_count": 31,
+  "fixture_count": 10,
+  "event_count": 50,
   "implementations": [
     "metamodel/namespace_model.py",
     "metamodel/namespace_model.mjs"

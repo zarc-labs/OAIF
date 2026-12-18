@@ -2,11 +2,15 @@
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 /** Provider-independent namespace and identifier review model; draft only. */
 const MAX=Number.MAX_SAFE_INTEGER;
-const TOKEN=/^[A-Za-z][A-Za-z0-9._-]{0,63}$/;
+// Tightened label grammar; mirrors metamodel/namespace_model.py and
+// idl/namespace-authority-v1.json label_grammar. No empty label between
+// separators and no separator at either end, plus an explicit length bound.
+const TOKEN=/^(?:[A-Za-z][A-Za-z0-9]*(?:[._-][A-Za-z0-9]+)*)$/;
+const MAX_TOKEN=64;
 const PRINTABLE=/^[\x20-\x7e]*$/;
 const MAX_EVENTS=128;
 const MAX_BODY=256;
-const token=x=>typeof x==="string"&&TOKEN.test(x);
+const token=x=>typeof x==="string"&&x.length<=MAX_TOKEN&&TOKEN.test(x);
 const revision=x=>Number.isSafeInteger(x)&&x>=1&&x<=MAX;
 const body=x=>typeof x==="string"&&x.length<=MAX_BODY&&PRINTABLE.test(x);
 const fields=(x,k)=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y));
