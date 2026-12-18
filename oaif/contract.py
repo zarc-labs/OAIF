@@ -1,0 +1,415 @@
+"""Bounded input, structural and selected semantic validation."""
+from __future__ import annotations
+import hashlib
+import json
+from fractions import Fraction
+from pathlib import Path
+import re
+from typing import Any
+
+import yaml
+from jsonschema import Draft202012Validator
+from yaml.events import (AliasEvent, DocumentStartEvent, MappingStartEvent,
+                         MappingEndEvent, SequenceStartEvent, SequenceEndEvent)
+from yaml.nodes import ScalarNode, MappingNode, SequenceNode
+
+ROOT = Path(__file__).resolve().parents[1]
+MAX_BYTES = 1_048_576
+MAX_DEPTH = 48
+MAX_NODES = 50_000
+SAFE_INT = (1 << 53) - 1
+INT_RX = re.compile(r"-?(?:0|[1-9][0-9]*)\Z")
+DEC_RX = re.compile(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?\Z")
+RAT_RX = re.compile(r"(-?(?:0|[1-9][0-9]*))/([1-9][0-9]*)\Z")
+NUM_LIKE = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?\Z")
+PRIMITIVES = {"bool", "unit", "decimal", "rational", "float16", "float32",
+              "float64", "bfloat16", *[f"{p}{n}" for p in ("int", "uint") for n in (8,16,32,64)]}
+NUMERIC = PRIMITIVES - {"bool", "unit"}
+
+class InvalidContract(ValueError):
+    """Expected invalid source, structure or proposed semantics."""
+
+def fail(where: str, message: str) -> None:
+    raise InvalidContract(f"{where}: {message}")
+
+def strict_int(token: str) -> int:
+    if token == "-0" or len(token) > 17 or not INT_RX.fullmatch(token):
+        fail("source", "noncanonical or oversized integer token")
+    value = int(token)
+    if abs(value) > SAFE_INT:
+        fail("source", "integer token exceeds interoperable range; use a string for exact quantities")
+    return value
+
+def no_number(token: str) -> None:
+    fail("source", f"non-integer or non-finite numeric token {token[:40]!r}; use a quoted exact value")
+
+def unique_dict(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            fail("source", f"duplicate key {key!r}")
+        result[key] = value
+    return result
+
+def scan_json_depth(text: str) -> None:
+    level = 0
+    quote = escape = False
+    for ch in text:
+        if quote:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                quote = False
+        elif ch == '"':
+            quote = True
+        elif ch in "{[":
+            level += 1
+            if level > MAX_DEPTH:
+                fail("source", "document nesting limit exceeded")
+        elif ch in "}]":
+            level -= 1
+
+def parse_yaml(text: str) -> Any:
+    level = docs = events = 0
+    for event in yaml.parse(text, Loader=yaml.BaseLoader):
+        events += 1
+        if events > MAX_NODES * 2 + 10:
+            fail("source", "document event limit exceeded")
+        if isinstance(event, DocumentStartEvent):
+            docs += 1
+            if docs > 1 or event.version or event.tags:
+                fail("source", "multiple documents and YAML directives are not supported")
+        if isinstance(event, AliasEvent) or getattr(event, "anchor", None) is not None or getattr(event, "tag", None) is not None:
+            fail("source", "anchors, aliases and explicit YAML tags are not supported")
+        if isinstance(event, (MappingStartEvent, SequenceStartEvent)):
+            level += 1
+            if level > MAX_DEPTH:
+                fail("source", "document nesting limit exceeded")
+        elif isinstance(event, (MappingEndEvent, SequenceEndEvent)):
+            level -= 1
+    root = yaml.compose(text, Loader=yaml.BaseLoader)
+    def convert(node: Any) -> Any:
+        if isinstance(node, ScalarNode):
+            value = node.value
+            if node.style is not None:
+                return value
+            if value in ("true", "false", "null"):
+                return {"true": True, "false": False, "null": None}[value]
+            if not value:
+                fail("source", "empty plain scalar; use null or quoted empty string")
+            if INT_RX.fullmatch(value):
+                return strict_int(value)
+            if NUM_LIKE.fullmatch(value) or value.lower() in (".nan", ".inf", "+.inf", "-.inf"):
+                no_number(value)
+            return value
+        if isinstance(node, SequenceNode):
+            return [convert(x) for x in node.value]
+        if isinstance(node, MappingNode):
+            pairs = []
+            for key, value in node.value:
+                k = convert(key)
+                if not isinstance(k, str):
+                    fail("source", "mapping keys must be strings")
+                pairs.append((k, convert(value)))
+            return unique_dict(pairs)
+        fail("source", "empty or unsupported document")
+    return convert(root)
+
+def check_tree(value: Any) -> None:
+    pending = [(value, 1)]
+    count = 0
+    while pending:
+        node, depth = pending.pop()
+        count += 1
+        if count > MAX_NODES or depth > MAX_DEPTH + 1:
+            fail("source", "parsed node or depth limit exceeded")
+        if isinstance(node, dict):
+            for k, v in node.items():
+                pending.append((k, depth+1))
+                pending.append((v, depth+1))
+        elif isinstance(node, list):
+            pending.extend((v, depth+1) for v in node)
+        elif isinstance(node, str):
+            try:
+                node.encode("utf-8", errors="strict")
+            except UnicodeEncodeError:
+                fail("source", "invalid Unicode surrogate")
+        elif node is None or isinstance(node, bool):
+            pass
+        elif isinstance(node, int):
+            if abs(node) > SAFE_INT:
+                fail("source", "integer exceeds interoperable range")
+        else:
+            fail("source", "unsupported structural value")
+
+def load(path: str | Path) -> dict[str, Any]:
+    p = Path(path)
+    try:
+        with p.open("rb") as f:
+            data = f.read(MAX_BYTES + 1)
+        if len(data) > MAX_BYTES:
+            fail("source", "file exceeds 1 MiB")
+        text = data.decode("utf-8", errors="strict")
+        if p.suffix.lower() == ".json":
+            scan_json_depth(text)
+            value = json.loads(text, object_pairs_hook=unique_dict,
+                               parse_int=strict_int, parse_float=no_number,
+                               parse_constant=no_number)
+        elif p.suffix.lower() in (".yaml", ".yml"):
+            value = parse_yaml(text)
+        else:
+            fail("source", "expected .json, .yaml or .yml")
+    except (OSError, UnicodeError, yaml.YAMLError, json.JSONDecodeError, RecursionError) as exc:
+        raise InvalidContract(f"source: {str(exc)[:500]}") from exc
+    check_tree(value)
+    if not isinstance(value, dict):
+        fail("source", "top-level document must be an object")
+    return value
+
+def read_local_schema(name: str) -> dict:
+    return json.loads((ROOT / "schemas" / name).read_text(encoding="utf-8"))
+
+def structural(doc: dict, schema: str) -> None:
+    validator = Draft202012Validator(read_local_schema(schema))
+    errors = sorted(validator.iter_errors(doc), key=lambda e: (tuple(str(p) for p in e.absolute_path), e.message))
+    if errors:
+        err = errors[0]
+        if err.context:
+            # Prefer the deepest useful child diagnostic for a variant; the top-level
+            # oneOf error can contain the entire object.
+            candidates = list(err.context)
+            err = max(candidates, key=lambda e: len(e.absolute_path))
+        loc = ".".join(str(p) for p in err.absolute_path) or "$"
+        fail(loc, err.message[:400])
+
+def canonical(doc: dict) -> bytes:
+    check_tree(doc)
+    return json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+def digest(doc: dict) -> str:
+    return hashlib.sha256(canonical(doc)).hexdigest()
+
+def exact(value: str, where: str) -> Fraction:
+    m = RAT_RX.fullmatch(value)
+    if m:
+        f = Fraction(int(m[1]), int(m[2]))
+        if f.denominator <= 1 or str(f) != value:
+            fail(where, "rational must be reduced, with denominator greater than one")
+        return f
+    if not DEC_RX.fullmatch(value) or value == "-0" or ("." in value and value.endswith("0")):
+        fail(where, "expected canonical exact decimal or reduced rational string")
+    return Fraction(value)
+
+def check_range(rng: list[str], base: str, where: str) -> tuple[Fraction,Fraction]:
+    if base not in NUMERIC:
+        fail(where, "range requires numeric scalar")
+    lo, hi = [exact(v, where) for v in rng]
+    if lo > hi:
+        fail(where, "range endpoints reversed")
+    m = re.fullmatch(r"(u?)int(8|16|32|64)", base)
+    if m:
+        bits = int(m[2])
+        lower, upper = (0, (1<<bits)-1) if m[1] else (-(1<<(bits-1)), (1<<(bits-1))-1)
+        if any(v.denominator != 1 or v < lower or v > upper for v in (lo, hi)):
+            fail(where, f"range not representable by {base}")
+    return lo, hi
+
+def references(t: dict) -> list[str]:
+    k = t["kind"]
+    if k == "scalar": return [t["base"]]
+    if k == "record": return [x["type"] for x in t["fields"].values()]
+    if k == "union": return list(t["variants"].values())
+    if k in ("array", "sequence"): return [t["items"]]
+    if k == "map": return [t["values"]]
+    if k == "nullable": return [t["value"]]
+    if k == "tensor": return [t["element"]]
+    return []
+
+def validate(doc: dict) -> dict:
+    check_tree(doc)
+    structural(doc, "interface.schema.json")
+    types = doc.get("types", {})
+    members = doc["members"]
+    facets = doc.get("facets", {})
+    profiles = set(doc.get("profiles", []))
+    if PRIMITIVES & set(types):
+        fail("types", "primitive name reserved")
+    heights: dict[str, int] = {}
+    visiting: set[str] = set()
+    def visit(t: str, where: str, depth: int = 0) -> int:
+        if t in PRIMITIVES:
+            return 0
+        if t not in types:
+            fail(where, f"unresolved type {t}")
+        if t in visiting:
+            fail(where, f"recursive type {t}")
+        if depth > 64:
+            fail(where, "type graph depth exceeds 64")
+        if t in heights:
+            if depth + heights[t] > 64:
+                fail(where, "type graph depth exceeds 64")
+            return heights[t]
+        visiting.add(t)
+        height = 1 + max((visit(child, f"types.{t}", depth+1) for child in references(types[t])), default=0)
+        visiting.remove(t)
+        if depth + height > 64:
+            fail(where, "type graph depth exceeds 64")
+        heights[t] = height
+        return height
+    for name, spec in types.items():
+        visit(name, f"types.{name}")
+        if spec["kind"] == "enum" and len(set(spec["values"].values())) != len(spec["values"]):
+            fail(f"types.{name}", "duplicate enum code")
+        if spec["kind"] == "scalar" and "range" in spec:
+            check_range(spec["range"], spec["base"], f"types.{name}.range")
+    def effect(m: dict) -> str:
+        return m.get("effect", "read_only")
+    for n, m in members.items():
+        where = f"members.{n}"
+        for key in ("type", "input", "output", "feedback"):
+            if key in m:
+                visit(m[key], f"{where}.{key}")
+        for e, t in m.get("errors", {}).items():
+            visit(t, f"{where}.errors.{e}")
+        if "type" in m and ("range" in m or "unit" in m):
+            name = m["type"]
+            ali = types.get(name, {})
+            base = ali["base"] if ali.get("kind") == "scalar" else name
+            if base not in NUMERIC:
+                fail(where, "unit/range requires numeric scalar")
+            if "unit" in m and "unit" in ali and m["unit"] != ali["unit"]:
+                fail(where, "member unit conflicts with named type")
+            if "range" in m:
+                lo, hi = check_range(m["range"], base, where+".range")
+                if "range" in ali:
+                    a, b = check_range(ali["range"], base, where+".type_range")
+                    if lo < a or hi > b:
+                        fail(where, "member range widens named type range")
+        if m["kind"] == "property":
+            if m["access"] == "read" and "effect" in m and effect(m) != "read_only":
+                fail(where, "read-only property cannot declare write effect")
+            if m["access"] != "read" and effect(m) == "read_only":
+                fail(where, "writable property requires logical_write or physical effect")
+        if effect(m) != "read_only" and "trust" not in facets:
+            fail(where, "effectful member requires explicit trust facet")
+        if effect(m) == "physical" and ("safety" not in facets or "timing" not in facets):
+            fail(where, "physical effect requires safety and timing facets")
+        if (m["kind"] == "action" or m.get("execution") == "async") and "delivery" not in facets:
+            fail(where, "asynchronous member requires delivery facet")
+    registry = read_local_schema("profiles.json")["profiles"]
+    for p in sorted(profiles):
+        missing = set(registry[p]["required_facets"]) - facets.keys()
+        if missing:
+            fail(f"profiles.{p}", "missing facet(s): "+", ".join(sorted(missing)))
+    if {"stateful", "stateless"} <= profiles:
+        fail("profiles", "stateful and stateless conflict")
+    for p in ("stateful","stateless"):
+        if p in profiles and facets["state"]["mode"] != p:
+            fail("facets.state.mode", f"must be {p}")
+    for p, expected in (("streaming","stream"),):
+        if p in profiles and not any(m["kind"] == expected for m in members.values()):
+            fail("profiles."+p, f"requires a {expected} member")
+    f = facets
+    if "embedded" in profiles and f["resource"]["allocation"] == "dynamic":
+        fail("facets.resource.allocation", "embedded requires static or bounded allocation")
+    t = f.get("timing")
+    if t:
+        if "period_ns" in t and int(t["jitter_ns"]) > int(t["period_ns"]):
+            fail("facets.timing.jitter_ns", "cannot exceed period")
+        if ("realtime" in profiles or "safety" in profiles or
+            any(effect(m) == "physical" for m in members.values())) and t["class"] == "best_effort":
+            fail("facets.timing.class", "cannot be best effort for required realtime or physical/safety effect")
+        dist = f.get("distribution")
+        if t["class"] == "hard" and dist:
+            if dist["discovery"] == "dynamic":
+                fail("facets.distribution.discovery", "dynamic discovery forbidden on hard real-time contract")
+            if dist["connectivity"] in ("intermittent","offline") and dist["partition"] != "local_fallback":
+                fail("facets.distribution.partition", "hard real-time intermittent/offline connectivity requires local fallback")
+    if "secure" in profiles:
+        trust = f["trust"]
+        if not trust["integrity"] or trust["revocation"] != "required":
+            fail("facets.trust", "secure profile requires integrity and revocation")
+    if any(effect(m) != "read_only" for m in members.values()) and not f["trust"]["integrity"]:
+        fail("facets.trust.integrity", "effectful member requires integrity")
+    if "delivery" in f and f["delivery"]["history"] > f["delivery"]["queue_depth"]:
+        fail("facets.delivery.history", "cannot exceed queue_depth")
+    state = f.get("state")
+    if state and state["mode"] == "stateful":
+        states = set(state["states"])
+        if state["initial"] not in states:
+            fail("facets.state.initial", "unknown initial state")
+        triggers = set(members) | set(state["system_events"])
+        if set(members) & set(state["system_events"]):
+            fail("facets.state.system_events", "system event shadows a member")
+        seen = set()
+        for tr in state["transitions"]:
+            key = tr["from"], tr["trigger"]
+            if tr["from"] not in states or tr["to"] not in states or tr["trigger"] not in triggers:
+                fail("facets.state.transitions", "unknown state or trigger")
+            if key in seen:
+                fail("facets.state.transitions", "ambiguous transition")
+            seen.add(key)
+    adapt = f.get("adaptation")
+    if adapt and ((adapt["mode"] == "static") != (not adapt["allowed_changes"])):
+        fail("facets.adaptation", "static must have no changes; approved_only requires a permitted change")
+    agent = f.get("agent")
+    if agent:
+        for name in agent["exposed_members"]:
+            if name not in members:
+                fail("facets.agent.exposed_members", f"unknown member {name}")
+            if agent["approval"] == "read_only" and effect(members[name]) != "read_only":
+                fail("facets.agent.approval", "read-only agent cannot expose effectful member")
+    compute = f.get("compute")
+    if compute:
+        if compute["transfer"] != "copied" and (compute["synchronization"] == "none" or compute["lifetime"] == "copied"):
+            fail("facets.compute", "borrowed/shared buffer requires explicit synchronization and lifetime")
+        if compute["transfer"] == "copied" and compute["lifetime"] != "copied":
+            fail("facets.compute", "copied buffer requires copied lifetime")
+    robot = f.get("robotics")
+    if robot and robot["reference_frame"] not in robot["frames"]:
+        fail("facets.robotics.reference_frame", "reference frame undeclared")
+    sim = f.get("simulation")
+    if sim:
+        if not t or ((sim["time_mode"] == "virtual") != (t["clock"]["kind"] == "simulation")):
+            fail("facets.simulation.time_mode", "simulation time mode and timing clock must agree")
+    return doc
+
+def validate_binding(doc: dict, binding: dict) -> None:
+    validate(doc)
+    check_tree(binding)
+    structural(binding, "binding.schema.json")
+    if binding["contract"] != {"id":doc["id"],"version":doc["version"],"sha256":digest(doc)}:
+        fail("binding.contract", "contract reference does not match exact source")
+    if set(binding["members"]) != set(doc["members"]):
+        fail("binding.members", "must cover exactly all contract members")
+    for n, entry in binding["members"].items():
+        c = entry["classification"]
+        where = f"binding.members.{n}"
+        if c == "unsupported":
+            if entry["target"] is not None:
+                fail(where, "unsupported mapping must not advertise target")
+        elif entry["target"] is None:
+            fail(where, "mapping requires target")
+        if c in ("exact","conditional") and not entry["evidence_refs"]:
+            fail(where, "exact/conditional proposal needs evidence reference")
+        if c == "conditional" and not entry["assumptions"]:
+            fail(where, "conditional mapping needs assumptions")
+        if c == "lossy" and not entry["losses"]:
+            fail(where, "lossy mapping must enumerate loss")
+        if c in ("exact","conditional") and entry["losses"]:
+            fail(where, "mapping with loss cannot claim exact/conditional equivalence")
+
+def compare(a: dict, b: dict) -> dict:
+    validate(a)
+    validate(b)
+    if a["id"] != b["id"]:
+        status = "DIFFERENT_ID"
+    elif digest(a) == digest(b):
+        status = "IDENTICAL"
+    elif {k:v for k,v in a.items() if k not in ("version","description")} == {k:v for k,v in b.items() if k not in ("version","description")}:
+        status = "SAME_DECLARATION"
+    else:
+        status = "NOT_PROVEN"
+    return {"status":status,"old_sha256":digest(a),"new_sha256":digest(b),"runtime_conformance":"NOT_ASSESSED"}
