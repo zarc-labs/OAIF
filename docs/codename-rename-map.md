@@ -47,6 +47,16 @@ material only; it changes no code, data or contract.
 
 ## 2. Blast-radius counts (measured at `pre-main` 5c43591)
 
+> **Status of this section (2026-12-18).** These are pre-cutover measurements and
+> are kept as the map's own baseline. The cutover was executed afterwards under
+> `governance/codename-cutover-decision-2026-12-18.json` (status
+> `OWNER_AUTHORIZED_COMPATIBLE_MIGRATION`), and its authoritative counts are
+> **104 renames + 19 preserved immutable vectors = 123**, not the 106 + 17 that
+> prose in §7 and §8 of this map carried. Only the 19 preserved `test-vectors`
+> codename paths still contain a codename token in their path today
+> (`git ls-files | grep -cE '(^|/|[-_.])(d0[1-9]|e0[0-9])'` → **19**, measured
+> 2026-12-18T15:53Z). See §8 phase 2 for the measurement method.
+
 | Measure | Count |
 | --- | --- |
 | Tracked paths whose *path* contains a codename token | **123** (74 with the token as a path segment/prefix — the "~74" estimate in the campaign brief — plus 49 with the token embedded mid-filename) |
@@ -300,7 +310,7 @@ path string (each would need updating in the same migration commit).
 | `REUSE.toml` | 1 of 4 path keys | license-scan workflows | Path key must move with the file |
 | `.github/workflows/*` | 1 file-name ref + 1 schema string + D01 step names | standalone-review CI; estate digest pins on job names | File-name ref moves; job/step names must NOT change |
 | `CMakeLists.txt` | 12 lines (target/alias/export/ctest/install) | `test_d07_cmake_build.py`, native ctest runs | Target and ctest names change together; verify export-set consumers |
-| `test-vectors/*-v1.json` | 17 files; tokens inside vector ids | byte-pinned by scope review + golden-vector tests | Never edited; semantic `-v2` revisions only |
+| `test-vectors/*-v1.json` | **19** codename-bearing files (of 36 total `-v1.json` in `test-vectors/`, measured 2026-12-18T15:53Z; this cell previously said 17 — see the §8 phase-2 correction); tokens inside vector ids | byte-pinned by scope review + golden-vector tests | Never edited; semantic `-v2` revisions only |
 | `governance/current-source-census.json` | 0 direct codename-path hits | census validator | No impact |
 
 ## 8. Ordered migration plan (validation green at every step)
@@ -324,7 +334,7 @@ Ordered so that each sub-step is verifiable before the next:
 1. Publish semantic `-v2` vector revisions with semantic vector ids
    (`test-vectors/numeric-semantics-fixed-point-v2.json`, …); `-v1` files stay
    byte-identical and pinned forever.
-2. `git mv` the 106 renameable paths (§5; the 17 `-v1` vectors are excluded).
+2. `git mv` the 104 renameable paths (§5; the 19 codename-bearing `test-vectors/*-v1.json` are excluded). *Corrected 2026-12-18: this line previously read "106 renameable paths (§5; the 17 `-v1` vectors are excluded)". The authoritative cutover record already carries the correction — `governance/codename-cutover-decision-2026-12-18.json` `scope_decisions.A` states verbatim that "The map prose cites 106 renameable paths and 17 immutable vectors; the authoritative table (validated against the current tree) holds 123 codename paths = 104 renames + 19 `test-vectors/*-v1.json`, all 19 of which are excluded as immutable." Measurement method: `python -c "import json;d=json.load(open('governance/codename-cutover-decision-2026-12-18.json'));print(len(d['renames']),len(d['preserved_immutable_vectors']))"` → `104 19` (sum 123 = this map's own §5 total), and `ls test-vectors/ | grep -cE '^(d|e)[0-9]{2}-.*-v1\.json$'` → **19** live codename `-v1` files, which is also **19 at the map's own measurement revision `5c43591`** (`git ls-tree -r --name-only 5c43591 -- test-vectors/` filtered the same way) — so 17 was wrong when written, not merely stale. 106 = 123 − 17 was correspondingly wrong; 104 = 123 − 19 is right. Measured 2026-12-18T15:53Z.*
 3. Update in the same commit: generators, `CMakeLists.txt`, `REUSE.toml`,
    registry + specifications README, all validator path literals and
    contract-ID assertions (old IDs registered as deprecated aliases),

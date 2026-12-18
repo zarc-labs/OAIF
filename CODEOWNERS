@@ -6,6 +6,20 @@
 # Review ownership is assigned to the zarc-labs maintainer team (created
 # 2026-12-17, team id 21239784), replacing the individual maintainer account
 # as this file anticipated.
+#
+# MEASURED STATUS OF THIS FILE (2026-12-18, read-only re-check): every rule
+# below is currently INERT. `gh api repos/zarc-labs/OAIF/codeowners/errors`
+# returns 27 errors, all `Unknown owner`, one for each of the 27 rules. The
+# team exists (`gh api orgs/zarc-labs/teams` -> slug `maintainers`, id
+# 21239784, privacy closed, member NewtonRedRing) but holds no grant on this
+# repository: `gh api orgs/zarc-labs/teams/maintainers/repos` returns 0 repos
+# and `gh api repos/zarc-labs/OAIF/teams/maintainers` returns HTTP 404. The
+# org-slug/team-slug handle form is correct and all 19 referenced directories
+# exist in the tracked tree, so nothing in this file can fix that; closing it
+# is a repository-administrator
+# action (ADMIN_ACTION_REQUIRED), recorded with the exact command in
+# governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md.
+# Until then `require_code_owner_reviews` routes to nobody.
 
 # Specification, interface and schema definitions
 /specifications/ @zarc-labs/maintainers

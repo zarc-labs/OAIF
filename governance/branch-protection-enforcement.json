@@ -147,6 +147,112 @@
     "rulesets_after_enforcement": 0,
     "review_policy_preserved": "main already carried 1 approving review, code-owner reviews and dismiss-stale before this change; those three settings are unchanged. pre-main was unprotected and now matches main. CODEOWNERS assigns /specifications/ and /idl/ to @zarc-labs/maintainers (team id 21239784), which require_code_owner_reviews consumes."
   },
+  "status_meaning": "enforcement of six of the seven approved policy elements was applied on 2026-12-18 and read back; the seventh (prohibit administrator bypass) was deliberately NOT applied, so 'enforcement applied' and 'admin bypass preserved' describe different elements of one configuration. The label is retained for register compatibility and because no test reads it; the unambiguous statement of what is and is not enforced is reverified_2026_12_18.unmet_gaps below.",
+  "reverification_2026_12_18": {
+    "measured_at": "2026-12-18T15:47Z-15:53Z",
+    "measured_by": "DELEGATED_AGENT fix/p3-governance-records (read-only gh api GETs; no setting was changed by this block)",
+    "revision_measured_against": "ec01cf3d0096f680360e07fe974ad17ef9d1705a (origin/main == origin/pre-main)",
+    "commands": [
+      "gh api repos/zarc-labs/OAIF/branches/main/protection --jq '{strict:.required_status_checks.strict,contexts:.required_status_checks.contexts,require_code_owner_reviews:.required_pull_request_reviews.require_code_owner_reviews,approvals:.required_pull_request_reviews.required_approving_review_count,dismiss_stale:.required_pull_request_reviews.dismiss_stale_reviews,require_last_push:.required_pull_request_reviews.require_last_push_approval}'",
+      "gh api repos/zarc-labs/OAIF/branches/pre-main/protection (same projection)",
+      "gh api repos/zarc-labs/OAIF/branches/main/protection --jq '{conv:.required_conversation_resolution.enabled,force:.allow_force_pushes.enabled,del:.allow_deletions.enabled}'",
+      "gh api repos/zarc-labs/OAIF/branches/<branch>/protection/required_signatures",
+      "gh api repos/zarc-labs/OAIF/rulesets --jq 'length'",
+      "gh api repos/zarc-labs/OAIF/codeowners/errors --jq '[.errors[]|{line,kind}]|length'",
+      "gh api orgs/zarc-labs/teams/maintainers/repos --jq 'length'",
+      "gh api repos/zarc-labs/OAIF/teams/maintainers",
+      "gh api repos/zarc-labs/OAIF --jq '{signoff:.web_commit_signoff_required}'",
+      "gh api orgs/zarc-labs/teams/maintainers/members --jq '[.[].login]'",
+      "gh api repos/zarc-labs/OAIF/pulls/180/reviews --jq 'length'"
+    ],
+    "live_state_confirmed": {
+      "main": {
+        "protected": true,
+        "required_status_checks_strict": true,
+        "required_status_checks_contexts": [
+          "Required consolidated verification verdict"
+        ],
+        "required_approving_review_count": 1,
+        "require_code_owner_reviews": true,
+        "dismiss_stale_reviews": true,
+        "require_last_push_approval": false,
+        "required_conversation_resolution": true,
+        "allow_force_pushes": false,
+        "allow_deletions": false
+      },
+      "pre-main": {
+        "protected": true,
+        "required_status_checks_strict": true,
+        "required_status_checks_contexts": [
+          "Required consolidated verification verdict"
+        ],
+        "required_approving_review_count": 1,
+        "require_code_owner_reviews": true,
+        "dismiss_stale_reviews": true,
+        "require_last_push_approval": false,
+        "required_conversation_resolution": true,
+        "allow_force_pushes": false,
+        "allow_deletions": false
+      },
+      "rulesets": 0,
+      "agreement_with_enforcement_applied_readback": "The 2026-12-18T00:12:01Z readback in enforcement_applied.readback still holds on both branches; the two fields it did not capture (require_last_push_approval false, required_signatures false) are recorded here."
+    },
+    "stale_assertions_in_this_record": [
+      {
+        "location": "live_state_observed.main.required_status_checks",
+        "recorded": "NOT ENABLED (endpoint returned 404)",
+        "live_2026_12_18": "enabled; strict=true with context 'Required consolidated verification verdict'",
+        "disposition": "Retained unchanged as the pre-enforcement before-state, per live_state_observed_note. Readers must not take it as current; the current value is live_state_confirmed above."
+      },
+      {
+        "location": "live_state_observed.pre-main",
+        "recorded": "protected=false, endpoint 404 'Branch not protected'",
+        "live_2026_12_18": "protected=true with the identical configuration to main",
+        "disposition": "Retained unchanged as the before-state for the same reason."
+      },
+      {
+        "location": "dependent_artifacts_not_refreshed[0].governance_documentation_gap.finding",
+        "recorded": "GOVERNANCE.md is 119 lines and contains zero matches for 'pin', 'digest', 'blob' or 'refresh'",
+        "live_2026_12_18": "GOVERNANCE.md measured 136 lines at ec01cf3d before this wave, and after this wave's Ownership and review-model corrections it carries pin/vocabulary prose that names the semantic-release-scope-review anchor and its blob. The line count is therefore stale in both directions and the zero-match sub-assertion no longer holds at HEAD.",
+        "disposition": "The operational conclusion the finding relied on is unchanged and stronger than the citation: the admission-readiness refresh is blocked by the hard CI gates named in 'why', not by the absence of a GOVERNANCE.md sentence. The sub-assertion is corrected here rather than silently re-measured, and the final line count is recorded in governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md."
+      }
+    ],
+    "unmet_gaps": [
+      {
+        "gap": "enforce_admins = false on main and pre-main",
+        "policy_provision": "policy_source.approved_policy prohibits administrator bypass; desired_state and approved_policy_elements both demand enforce_admins true",
+        "state": "OWNER_DECISION_RECORDED_NOT_ACHIEVABLE_TODAY",
+        "why": "Arithmetic, not preference: one org member plus required_approving_review_count 1 plus enforce_admins true makes every pull request unmergeable. Recorded as option-3-keep-current-state in deviation_from_approved_policy. Flipping it without a second human reviewer would not create independence; it would block integration."
+      },
+      {
+        "gap": "require_code_owner_reviews is enforced against an owner set that does not resolve",
+        "state": "ADMIN_ACTION_REQUIRED",
+        "measured": "gh api repos/zarc-labs/OAIF/codeowners/errors -> 27 errors, kinds unique -> ['Unknown owner']; CODEOWNERS has exactly 27 rules and every one is unresolved",
+        "diagnosis": "The team exists (orgs/zarc-labs/teams -> slug maintainers, id 21239784, privacy closed, members ['NewtonRedRing']) but has no grant on this repository: orgs/zarc-labs/teams/maintainers/repos -> 0 repos and repos/zarc-labs/OAIF/teams/maintainers -> HTTP 404. Handle form and all 19 referenced directories are correct, so no edit to CODEOWNERS can clear the errors.",
+        "command_for_authorized_administrator": "gh api -X PUT orgs/zarc-labs/teams/maintainers/repos/zarc-labs/OAIF -f permission=maintain",
+        "performed": false,
+        "note": "Not executed by this record: granting team permissions is a shared-state administration action reserved to the lead/owner. See decision record 002 for the consequences."
+      },
+      {
+        "gap": "required_signatures = false while the DCO is mandated by CONTRIBUTING.md",
+        "state": "OWNER_DECISION_REQUIRED",
+        "measured": "gh api repos/zarc-labs/OAIF/branches/main/protection/required_signatures -> {\"enabled\": false}; same for pre-main; gh api repos/zarc-labs/OAIF -> web_commit_signoff_required true; .github/ carries no dco.yml",
+        "why": "web_commit_signoff_required covers web-interface authored commits only, so a command-line commit without Signed-off-by reaches pre-main unchallenged. Required signatures is a different mechanism (cryptographic verification) and is off. Enabling it would reject the existing unsigned history on any protected branch force operation and every future unsigned commit, so it is an owner decision, not a documentation fix."
+      },
+      {
+        "gap": "Independent code-owner review is unachievable with this membership",
+        "state": "NOT_ACHIEVABLE_TODAY",
+        "measured": "gh api orgs/zarc-labs/members -> ['NewtonRedRing'] (one human); gh api orgs/zarc-labs/teams/maintainers/members -> ['NewtonRedRing'] (one member); contributors NewtonRedRing 424 and dependabot[bot] 6; gh api repos/zarc-labs/OAIF/pulls/{180,182,183}/reviews -> [] with author == merged_by == NewtonRedRing on all three",
+        "consequence": "Any approval recorded against this repository from 2026-12-18 forward is a self-review unless a second human principal joins the org and the team. Governance text must not describe it as independent, and this record's own enforcement readback was produced by the same single principal."
+      }
+    ],
+    "settings_that_would_make_the_documented_claims_true": [
+      "gh api -X PUT orgs/zarc-labs/teams/maintainers/repos/zarc-labs/OAIF -f permission=maintain  # clears the 27 CODEOWNERS Unknown-owner errors",
+      "add a second human member to orgs/zarc-labs/teams/maintainers  # the precondition for any claim of independent review",
+      "gh api -X PATCH repos/zarc-labs/OAIF/branches/main/protection/required_signatures -F enabled=true  # and the same for pre-main, if cryptographic signatures are actually wanted",
+      "gh api -X PUT repos/zarc-labs/OAIF/branches/<branch>/protection ... enforce_admins.enabled=true  # only after a second reviewer exists, else integration stops"
+    ]
+  },
   "check_context_satisfiability": {
     "required_context": "Required consolidated verification verdict",
     "source_of_truth": ".github/workflows/standalone-review.yml job named Required consolidated verification verdict, declared with if: always() and needs: terminology + verify, so it fails unless every consolidated verification job succeeded",

@@ -199,19 +199,51 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     # It told the reader to preserve a `pre-1.0.0` tag, but the
                     # estate-wide tag purge of 2026-12-18 removed that tag, and
                     # because deleting a tag deletes its GitHub Release the
-                    # prerelease listing went with it; the repository now has no
-                    # tag and no release at all. The record cites the commit
-                    # 088d70c2e30953c09c46e988a8ce422d35174402 instead and states
-                    # plainly that no tag is published, and the matching
-                    # version/history gate row no longer instructs retaining a
-                    # prerelease that cannot be fetched. The historical pin still
-                    # holds at this index's own source revision; require the exact
-                    # reviewed successor. All other drift fails.
+                    # prerelease listing went with it; the record was then rewritten
+                    # to state that no version tag and no GitHub Release exist and to
+                    # cite the commit 088d70c2e30953c09c46e988a8ce422d35174402 instead,
+                    # and the matching version/history gate row no longer instructs
+                    # retaining a prerelease that cannot be fetched. That successor
+                    # was itself overtaken by the 2026-12-18 governance-reality
+                    # reconciliation wave: the absolute "no tag at all" wording had
+                    # gone stale again (measured 2026-12-18: 11 `archive/2026-12-18/**`
+                    # refs remain on the remote while `git ls-remote --tags` yields no
+                    # version tag and no GitHub Release), the branch-policy observation
+                    # still asserted protected=false against a protection the same
+                    # repository now records as applied, and the version/history gate row
+                    # was restated to PARTIALLY APPLIED - NOT INDEPENDENT. The historical
+                    # pin still holds at this index's own source revision; require the
+                    # exact reviewed successor. All other drift fails.
                     original = subprocess.check_output([
                         "git", "-C", str(ROOT), "rev-parse",
                         "4dfb6a0ea656cb14a9e8b64513091668fa4e6652:" + path,
                     ]).decode().strip()
                     self.assertEqual(original, historical)
-                    self.assertEqual(current, "3b54e7ae67d7ac5386418005bc7e05d4e6c09755", path)
+                    self.assertEqual(current, "35fa8fa1479b12203c6d13feb6b73799e84f4837", path)
+                elif (path, historical) == (
+                    "governance/maintenance-review-model.json",
+                    "b990f6991a89b959c59a901e5d1ee81ac93d7b63",
+                ):
+                    # Reviewed successor: the 2026-12-18 governance-reality
+                    # reconciliation wave re-measured the two channels this model
+                    # documents. GitHub private vulnerability reporting is disabled
+                    # (`gh api repos/zarc-labs/OAIF/private-vulnerability-reporting`
+                    # -> {"enabled": false}), so the confidential channel the model
+                    # described as available is NOT_ACHIEVABLE_AS_DOCUMENTED until an
+                    # administrator enables it; issues are enabled and the repository
+                    # health percentage was re-read; and two limitations record that
+                    # the sole-member maintainer team cannot supply an independent
+                    # reviewer and that the "OAIF maintainers" steward label routes to
+                    # nobody while CODEOWNERS reports 27 Unknown-owner errors. No
+                    # channel was removed and no capability was claimed that is not
+                    # measured. The historical pin holds at the commit this wave
+                    # branched from; require the exact reviewed successor. All other
+                    # drift fails.
+                    original = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        "ec01cf3d0096f680360e07fe974ad17ef9d1705a:" + path,
+                    ]).decode().strip()
+                    self.assertEqual(original, historical)
+                    self.assertEqual(current, "183e42d5bbab580dfb24f7d2aa637875fcc14533", path)
                 else:
                     self.assertEqual(current, historical, path)
