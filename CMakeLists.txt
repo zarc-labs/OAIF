@@ -42,8 +42,10 @@ target_include_directories(oaif_counter_review PUBLIC
 # EXPORT_NAME is the public package component name: consumers write
 # find_package(OAIFReview CONFIG REQUIRED COMPONENTS model_metadata) and resolve
 # OAIFReview::model_metadata. The retired campaign codename
-# "d07_model_metadata" is not a component and no alias is published for it
-# (governance/codename-cutover-decision-2026-12-18.json, scope decision A).
+# "d07_model_metadata" is not a component and no alias is published for it:
+# docs/codename-rename-map.md section 6 item 1 lists the EXPORT_NAME among the
+# non-path renames, executed under scope decision A of
+# governance/codename-cutover-decision-2026-12-18.json.
 # tests/test_model_metadata_bindings_semantics.py::D07CMakeSurfaceTests asserts this
 # EXPORT_NAME list equals the component list in cmake/OAIFReviewConfig.cmake.in so
 # the two cannot drift, on hosts with no CMake installed as well.
@@ -168,13 +170,25 @@ if(OAIF_NUMERIC_VECTOR_COUNT LESS 1)
 endif()
 # The CTest registrations below consume the flattened text, so the only way this
 # surface can weaken is if the configure-time flattening changed a token's spelling
-# while still producing the right line count. Two pinned tokens probe that directly:
-# 2**53 + 1, which the vector families use as a JSON number to locate the exact
-# binary64 integer boundary, and one rounding-mode name, which is a JSON string.
-# If string(JSON GET) ever renders a number through anything other than its exact
-# decimal text, the first probe fails configure loudly instead of handing the
-# evaluators silently different arguments.
-foreach(oaif_flatten_probe IN ITEMS "-9007199254740993" "half_away")
+# while still producing the right line count. Three pinned tokens probe that, one
+# per way an argument can reach the evaluators:
+#   -2147483649  a JSON NUMBER, below INT32_MIN, present in
+#                test-vectors/d03-integer-edge-v1.json and
+#                test-vectors/d03-saturation-v1.json and in no vector id. This is
+#                the only probe of numeric rendering: if string(JSON GET) ever
+#                returns a number through anything other than its exact decimal
+#                text, configure fails loudly here instead of handing the
+#                evaluators silently different arguments.
+#   -9007199254740993  the same boundary value as a JSON STRING. The d03 families
+#                encode 2**53 + 1 quoted precisely so no JSON number parse can
+#                round it, so this probes that a quoted value is handed back
+#                unquoted and unmodified rather than any number formatting.
+#   half_away  a rounding-mode name, i.e. a bare JSON string token. Note it also
+#                occurs inside vector ids, so on its own it would pass even if
+#                argument flattening were broken; it is kept for the argument
+#                ordering it proves together with the two above, not as the sole
+#                guard on any token class.
+foreach(oaif_flatten_probe IN ITEMS "-2147483649" "-9007199254740993" "half_away")
     string(FIND "${OAIF_NUMERIC_VECTOR_LINES}" "${oaif_flatten_probe}"
            oaif_flatten_probe_offset)
     if(oaif_flatten_probe_offset EQUAL -1)

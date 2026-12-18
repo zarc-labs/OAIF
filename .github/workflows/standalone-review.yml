@@ -166,9 +166,28 @@ jobs:
   # of the consolidated verdict below, which still requires exactly the two
   # Linux jobs it has always required. It installs no package manager and depends
   # only on tooling present on the runner image.
+  # Runner image is version-pinned, not a moving label, for the same reason every
+  # other job here names ubuntu-24.04: the result must be attributable to a known
+  # toolchain. windows-2022 is the pinned member of the windows-latest family.
+  # SCOPE, stated so a green job cannot be read as more than it is: this job runs
+  # only the two native legs that do not need a POSIX toolchain -- the CMake
+  # presets/CTest surface and the relocated find_package consumer. The cross-
+  # language conformance campaign (conformance/run_review.py,
+  # verification_crosslang_aggregate.py, exchange_observations, interop_campaign)
+  # and every governance bundle/digest step stay on Linux, because they invoke
+  # cc/c++ and POSIX shell utilities that a Windows runner does not provide on
+  # PATH. Promoting this job into the required verdict is an owner decision, not a
+  # CI edit; until then a red here is a real signal on the PR page but does not
+  # gate a promotion.
+  # NOTE FOR THE REGISTER OWNER: the blob-pinned sdk/review-counter/README.md
+  # (git_blob f9285199a3eb089dbd1965e756f9db1f68a60c8a in
+  # requirements/draft-increment-01/review-evidence-index.json) still states that
+  # "Windows ... remain outstanding". This job narrows that sentence but does not
+  # retire it, and that file is not editable here without a deliberate successor
+  # blob; refreshing it is a register action, not a CI action.
   native-windows:
     name: Native review build and installed consumers on Windows (coverage only)
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -181,8 +200,11 @@ jobs:
       - name: Record the host tool versions actually used
         # No cc assumption: the runner's own CMake and generator are what the
         # presets resolve. conformance/check_numeric_native.py keeps its OR-1
-        # cc/gcc/clang fallback for hosts where cc is absent.
+        # cc/gcc/clang fallback for hosts where cc is absent, and this job does
+        # not run that module at all.
+        shell: bash
         run: |
+          set -eu
           cmake --version
           cmake --list-presets
           python --version
@@ -192,15 +214,24 @@ jobs:
         # is therefore named once in both the review-make build and test presets
         # rather than repeated here. ctest --preset review-make is the documented
         # quickstart leg that previously had no test preset at all.
+        # shell: bash + set -eu is load-bearing, not stylistic: the Windows default
+        # shell propagates only the LAST command's exit status, so a failed
+        # configure or build could otherwise be reported as success.
+        shell: bash
         run: |
+          set -eu
           cmake --preset review-make
           cmake --build --preset review-make
           ctest --preset review-make
       - name: Build, install and consume the review SDK from an isolated prefix
         # Exercises find_package(OAIFReview CONFIG REQUIRED COMPONENTS numeric
         # counter model_metadata) against a relocated install tree, plus the
-        # unknown- and retired-codename-component refusals.
-        run: python -m conformance.check_sdk_install
+        # unknown- and retired-codename-component refusals. The module raises on
+        # any leg, so a non-zero exit is the only possible outcome of a failure.
+        shell: bash
+        run: |
+          set -eu
+          python -m conformance.check_sdk_install
   verdict:
     name: Required consolidated verification verdict
     if: always()

@@ -11,9 +11,18 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Each leg is bounded. The root review project is the expensive one: it now
+# registers the whole native CTest surface (three libraries plus the model-metadata,
+# numeric-example and numeric-semantics evaluator programs) and the review build is
+# exercised on a Windows runner too, where the default multi-config generator
+# compiles those targets one process at a time. The bound stays finite on purpose:
+# a hung configure must fail the leg, not the job.
+ROOT_LEG_TIMEOUT = 300
+CONSUMER_LEG_TIMEOUT = 90
 
-def run(args, cwd):
-    subprocess.run(args,cwd=cwd,check=True,timeout=90)
+
+def run(args, cwd, timeout=CONSUMER_LEG_TIMEOUT):
+    subprocess.run(args,cwd=cwd,check=True,timeout=timeout)
 
 
 def verify_consumer_tests(build, root):
@@ -43,9 +52,9 @@ def main():
         root = Path(directory)
         build, prefix, consumer = root/"build", root/"prefix", root/"consumer"
         run(["cmake","-S",str(ROOT),"-B",str(build),"-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_INSTALL_LIBDIR=lib",
-             "-DCMAKE_INSTALL_INCLUDEDIR=include"],root)
-        run(["cmake","--build",str(build),"--config","Release"],root)
-        run(["cmake","--install",str(build),"--config","Release","--prefix",str(prefix)],root)
+             "-DCMAKE_INSTALL_INCLUDEDIR=include"],root,ROOT_LEG_TIMEOUT)
+        run(["cmake","--build",str(build),"--config","Release"],root,ROOT_LEG_TIMEOUT)
+        run(["cmake","--install",str(build),"--config","Release","--prefix",str(prefix)],root,ROOT_LEG_TIMEOUT)
         # Move the installation before discovery to test relocatability.
         relocated = root/"relocated"
         prefix.rename(relocated)

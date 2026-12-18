@@ -12,18 +12,21 @@ set(OAIFReview_VERSION_MINOR "@OAIFReview_VERSION_MINOR@")
 set(OAIFReview_VERSION_PATCH "@OAIFReview_VERSION_PATCH@")
 include("${CMAKE_CURRENT_LIST_DIR}/OAIFReviewTargets.cmake")
 # Component names are exactly the EXPORT_NAME properties declared by the targets
-# in the top-level CMakeLists.txt, because the loop below resolves a component
-# through OAIFReview::<name>. This list is the single authority for the package's
-# component spelling: the CMakeLists.txt EXPORT_NAME values and
-# sdk/packaging-model-metadata.md must name the same components. The guard test
+# in the top-level CMakeLists.txt: that target property is the single source of
+# the package's component spelling, because the loop below resolves a component
+# through OAIFReview::<name>. The list here is a mirror of it, never an
+# independent name. sdk/packaging-model-metadata.md must use the same spelling.
+# The guard test
 # tests/test_model_metadata_bindings_semantics.py::D07CMakeSurfaceTests recomputes
-# this list from both files, so a target renamed on one side and not the other
-# fails at once, on hosts with no CMake installed too.
-# The model-metadata component is "model_metadata", not the retired campaign
-# codename "d07_model_metadata": governance/codename-cutover-decision-2026-12-18.json
-# (scope decision A) renamed the public CMake surface to the semantic name, and no
-# alias for the codename spelling is published. Requesting the retired spelling
-# fails as an unknown component, which is the intended cutover behaviour.
+# both lists and fails if they differ, so a target renamed on one side and not the
+# other cannot ship, even on hosts with no CMake installed.
+# The model-metadata component is the semantic name only. The campaign codename
+# prefix this track used before the 2026-12-18 owner-authorized cutover is not a
+# component and no alias is published for it: the rename of the public CMake
+# surface is docs/codename-rename-map.md section 6 item 1, executed under scope
+# decision A of governance/codename-cutover-decision-2026-12-18.json. Requesting
+# the retired spelling fails as an unknown component, which is the intended
+# cutover behaviour.
 set(_OAIFReview_COMPONENTS numeric counter model_metadata)
 foreach(component IN LISTS _OAIFReview_COMPONENTS)
     set(OAIFReview_${component}_FOUND FALSE)

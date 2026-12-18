@@ -307,10 +307,15 @@ class D07CrossBindingContractTests(unittest.TestCase):
                        "returns NULL when the index is >= the",
                        "absence and out-of-range are one and the same answer"):
             self.assertIn(phrase, header)
-        python_text = (ROOT / "bindings/python/oaif_model_metadata.py").read_text(encoding="ascii")
+        # UTF-8, not ASCII: both runtime bindings carry a non-ASCII SPDX
+        # copyright line, so an ascii read would fail on decoding rather than on
+        # the wording this test is actually checking. The generated C header is
+        # read as ascii on purpose - it is a generator artifact and ASCII purity
+        # is part of what the generator must emit.
+        python_text = (ROOT / "bindings/python/oaif_model_metadata.py").read_text(encoding="utf-8")
         self.assertIn("A lookup that misses returns ``None``", python_text)
         self.assertIn("no scale can overflow", python_text)
-        js_text = (ROOT / "bindings/js/model_metadata.mjs").read_text(encoding="ascii")
+        js_text = (ROOT / "bindings/js/model_metadata.mjs").read_text(encoding="utf-8")
         self.assertIn("A lookup that misses returns null", js_text)
         self.assertIn("converting to Number is FORBIDDEN", js_text)
 
@@ -321,11 +326,28 @@ class D07CMakeSurfaceTests(unittest.TestCase):
     Source-level guard so the drift is caught even on a host with no CMake: the
     package configuration template and the root project declare the same component
     names, and the retired campaign codename is advertised nowhere.
+
+    Every check runs against the CODE text of these files, with whole-line comments
+    removed. Two reasons, both measured here rather than assumed: the exports and
+    the component list are properties, so prose must not be mistaken for one (an
+    unstripped scan of the explanatory comments matches "EXPORT_NAME is" and
+    "EXPORT_NAME list" as if they were declarations), and the codename ban exists to
+    stop a retired name being RESOLVED, which a comment cannot do. A comment naming
+    the retired spelling is what tells a consumer why their request is refused, so
+    it is allowed and the code surface is not.
     """
 
+    @staticmethod
+    def _code(text):
+        """Whole-line comments out; CMake has no other comment form."""
+        return "\n".join(line for line in text.splitlines()
+                         if not line.lstrip().startswith("#"))
+
     def test_component_names_match_exported_targets(self):
-        project = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
-        template = (ROOT / "cmake/OAIFReviewConfig.cmake.in").read_text(encoding="utf-8")
+        project = self._code(
+            (ROOT / "CMakeLists.txt").read_text(encoding="utf-8"))
+        template = self._code(
+            (ROOT / "cmake/OAIFReviewConfig.cmake.in").read_text(encoding="utf-8"))
         exported = re.findall(r"EXPORT_NAME\s+(\w+)", project)
         self.assertEqual(exported, ["numeric", "counter", "model_metadata"],
                          "unexpected CMake EXPORT_NAME surface")
@@ -336,11 +358,36 @@ class D07CMakeSurfaceTests(unittest.TestCase):
         self.assertNotIn("d07_model_metadata", template,
                          "the retired codename is still advertised as a component")
 
+    def test_retired_codename_is_documented_not_declared(self):
+        """The comments that explain the cutover are present, and name no alias.
+
+        Without this, stripping comments above would leave the retired spelling
+        unmentioned anywhere a consumer would look for it.
+        """
+        project = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+        template = (ROOT / "cmake/OAIFReviewConfig.cmake.in").read_text(encoding="utf-8")
+        for text in (project, template):
+            self.assertIn("no alias is published", text)
+        self.assertNotIn("d07_model_metadata", template,
+                         "the retired spelling must not be declared as a component")
+
     def test_documentation_names_the_same_component(self):
         for name in ("sdk/packaging-model-metadata.md", "sdk/consumer-examples/README.md"):
             text = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn("COMPONENTS model_metadata", text, name)
-            self.assertNotIn("d07_model_metadata", text, name)
+            # Match the request as a request: a find_package COMPONENTS list that
+            # contains the exported name. An exact-substring check would be satisfied
+            # by nothing a real document writes (the README lists all three components
+            # on one line) and would not be satisfied by the correct alternative
+            # spelling either.
+            requests = re.findall(r"find_package\(OAIFReview[^\n]*COMPONENTS([^\n]*)\)", text)
+            self.assertTrue(requests, f"{name} shows no find_package COMPONENTS request")
+            self.assertTrue(any("model_metadata" in group for group in requests),
+                            f"{name} never requests the model_metadata component: {requests}")
+            self.assertIn("OAIFReview::model_metadata", text, name)
+            # The defect this guards is a document telling a consumer to ASK for the
+            # retired name. Explaining that asking for it is refused stays allowed, so
+            # the ban is on the request form, not on the string appearing at all.
+            self.assertNotIn("COMPONENTS d07", text, name)
         consumer = (ROOT / "examples/native/sdk_consumer/CMakeLists.txt"
                     ).read_text(encoding="utf-8")
         self.assertIn("REQUIRED COMPONENTS numeric counter model_metadata", consumer)

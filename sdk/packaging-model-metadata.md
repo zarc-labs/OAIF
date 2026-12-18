@@ -86,16 +86,21 @@ target_link_libraries(my_target PRIVATE
 `cmake/OAIFReviewConfig.cmake.in` sets `OAIFReview_<component>_FOUND` from the
 imported target and then calls `check_required_components(OAIFReview)`. A
 component spelled any other way — including the retired campaign codename prefix
-(`d07_…`) that named this track before the 2026-12-18 owner-authorized cutover
-(`governance/codename-cutover-decision-2026-12-18.json`, scope decision A) — is
+(`d07_…`) that named this track before the 2026-12-18 owner-authorized cutover —
+listed as a non-path rename in `docs/codename-rename-map.md` section 6 item 1 and
+executed under scope decision A of
+`governance/codename-cutover-decision-2026-12-18.json` — is
 an unknown component and a `REQUIRED` request for it fails to configure. That
 refusal is the intended cutover behaviour, not a bug to paper over with an alias.
 
 `tests/test_model_metadata_bindings_semantics.py::D07CMakeSurfaceTests`
-recomputes the component list from both `CMakeLists.txt` and the config template,
-and checks that this document, `sdk/consumer-examples/README.md` and
-`examples/native/sdk_consumer/CMakeLists.txt` name the same spelling, so the
-advertised component cannot drift from the exported target on one side only.
+recomputes the component list from the `EXPORT_NAME` properties in
+`CMakeLists.txt` and the `_OAIFReview_COMPONENTS` mirror in the config template,
+scanning executable text only so explanatory comments are neither counted as
+declarations nor banned, and checks that this document,
+`sdk/consumer-examples/README.md` and
+`examples/native/sdk_consumer/CMakeLists.txt` actually request the same spelling,
+so the advertised component cannot drift from the exported target on one side only.
 `python -m conformance.check_sdk_install` proves the same thing against a real
 relocated install tree: it configures a consumer that requires COMPONENTS
 model_metadata, and separately asserts that requiring the retired codename
@@ -234,7 +239,8 @@ What is NOT established here, and must not be inferred from it:
   an installable package.
 - Windows host: `.github/workflows/standalone-review.yml` now has a
   `native-windows` job that CONFIGURES, BUILDS, `ctest`s and installs/consumes
-  the review SDK on `windows-latest`. That is execution COVERAGE only: it does
+  the review SDK on the version-pinned `windows-2022` image. That is execution
+  COVERAGE only: it does
   not qualify Windows, and nothing here states that Windows is a supported
   platform. The cross-language conformance and review-bundle campaign stays on
   the Linux job, because `conformance/run_review.py` and
