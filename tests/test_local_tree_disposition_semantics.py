@@ -69,8 +69,9 @@ REVIEWED_UNPINNED_CONTROLLED_EVIDENCE = {
     "governance/admission-decision-review-2026-12-17.json":
         "dated admission-gate assessment named only by CHANGELOG.md; no register pins it",
     "governance/branch-protection-enforcement.json":
-        "point-in-time administration observation whose content is a command set for a"
-        " repository administrator; no register pins it",
+        "administration record holding the pre-enforcement observation, the applied payload"
+        " with its independent readback, and one recorded owner-gated deviation; no register"
+        " pins it",
     "governance/consumption-pin-manifest.json":
         "the pin manifest itself: its digests are resolved against the tree by"
         " tests/test_consumption_pin_manifest.py rather than pinned elsewhere",

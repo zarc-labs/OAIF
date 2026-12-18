@@ -41,6 +41,19 @@ decision as a goal, not achieved.
   protection state of `main`/`pre-main`, the desired state per the approved
   branch policy, and the exact administrator `gh api` commands to apply it.
   Documents the action; performs no enforcement (issue #23, 2026-12-17).
+  Extended 2026-12-18 with the enforcement that was subsequently applied to
+  both branches: the exact payload, the API-shape constraint that the classic
+  protection endpoint rejects the whole update unless `restrictions` is supplied
+  explicitly, and an independent readback of all nine settings on each branch.
+  Six of the seven approved-policy elements are applied. The
+  administrator-bypass prohibition is deliberately left unapplied and recorded
+  as an owner decision, because a required approving review combined with
+  `enforce_admins: true` cannot be satisfied in an estate with no second human
+  reviewer. The record also reports that
+  `governance/admission-readiness.json` still reads `ADMINISTRATION REQUIRED`
+  for both branches and is a blob-pinned release-scope anchor at
+  `3ad1c0c`, so refreshing it — and the published status-site text derived from
+  it — is owner-gated and was not worked around (issue #23, 2026-12-18).
 - `governance/admission-decision-review-2026-12-17.json`: honest assessment of
   the eight admission gates for issue #16. All eight remain NOT RECORDED and
   none is recordable under delegated-agent authority, because the recorded
