@@ -15,6 +15,14 @@ over ``census_scope`` every run, so an artifact that cites an edition without be
 fails, and a record naming an artifact that no longer cites either fails too. Freeze status
 is re-derived from the release-scope register rather than trusted from the census, so the
 census can never claim a frozen artifact is editable -- or claim to have edited one.
+
+The prose is gated too, because a ``residual_gap`` sentence is a published claim. This
+register shipped one asserting that no executable artifact carried IEEE 754-2019 while its
+own ``artifacts`` rows recorded the edition in two of the six executed ``-v2`` families.
+``gap_overclaims`` re-derives the executed, non-frozen rows and refuses a ``residual_gap``
+sentence that quantifies universally over that set without naming the rows that contradict
+it, so the same contradiction cannot be republished by a later wave that lands vectors and
+forgets to re-derive the prose.
 """
 import hashlib
 import json
@@ -23,11 +31,24 @@ import subprocess
 import unittest
 from pathlib import Path
 
+# The executed numeric set, imported from the evaluator module exactly as
+# tests/test_numeric_semantics_vectors.py does it, so this gate and the runner that decides
+# what is executable cannot drift apart.
+from conformance.numeric_semantics_vectors import CURRENT_VECTOR_FILES
+
 ROOT = Path(__file__).resolve().parents[1]
 CENSUS = "governance/external-standard-edition-census.json"
 SCOPE_REGISTER = "governance/semantic-release-scope-review.json"
 EDITION = re.compile(r"754-(\d{4})")
 CLAUSE = re.compile(r"\b5\.12\.13\b")
+# Targeted prose rules, deliberately not an English parser. A residual_gap sentence is only
+# examined when it carries all three markers in the same sentence: a universal quantifier, an
+# explicit executable/executed subject, and an edition assertion. "Frozen" surfaces are out of
+# scope here by construction: the executed set is the executable one.
+UNIVERSAL = re.compile(r"\b(every|all|any|no|none|never|each)\b", re.I)
+EXEC_SUBJECT = re.compile(r"\b(executable|executed)\b", re.I)
+EDITION_ASSERT = re.compile(r"754-\d{4}|\bedition\b", re.I)
+SENTENCES = re.compile(r"(?<=[.!?])\s+")
 
 
 def git(*args):
@@ -125,6 +146,56 @@ def validate(census, measured, frozen):
     return errors
 
 
+def family_stem(path):
+    """How honest prose must refer to an executed vector family: d03-<stem>-vN.json -> <stem>."""
+    name = Path(path).name.rsplit(".", 1)[0].lower()
+    return re.sub(r"-v\d+$", "", re.sub(r"^d03-", "", name))
+
+
+def executable_split(census, frozen):
+    """Split the register's OWN artifact rows over the executed set by current-edition citation.
+
+    Returns (current_edition, [paths citing it], [paths not citing it]), restricted to
+    executable artifacts that are not pinned byte-for-byte by the release-scope register.
+    """
+    current = "754-" + census["editions"]["current"]["identifier"].rsplit("-", 1)[1]
+    rows = {row["path"]: row for row in census["artifacts"]}
+    executable = [p for p in CURRENT_VECTOR_FILES if p in rows and p not in frozen]
+    citing = [p for p in executable if current in rows[p]["editions_cited_at_authoring"]]
+    stale = [p for p in executable if p not in citing]
+    return current, citing, stale
+
+
+def gap_overclaims(census, frozen):
+    """Every way a residual_gap sentence denies what the register's artifact rows record."""
+    errors = []
+    current, citing, _stale = executable_split(census, frozen)
+    for index, entry in enumerate(census.get("residual_gap", [])):
+        for sentence in SENTENCES.split(entry):
+            if not (UNIVERSAL.search(sentence) and EXEC_SUBJECT.search(sentence)
+                    and EDITION_ASSERT.search(sentence)):
+                continue
+            unnamed = [family_stem(p) for p in citing if family_stem(p) not in sentence.lower()]
+            if unnamed:
+                errors.append(
+                    'residual_gap[%d] ("%s...") quantifies universally over the executed artifact '
+                    "set while this register's own rows record %s in %d of them; name each one it "
+                    "quantifies over: %s" % (index, sentence[:48], current, len(citing),
+                                              ", ".join(unnamed)))
+    return errors
+
+
+def release_scope_conflicts(citing, frozen):
+    """The 2019-citing artifacts that a release-scope pin nevertheless freezes.
+
+    ``residual_gap`` states that the 2019 edition reaches no release-scope-pinned artifact, so
+    that sentence is only true while this list is empty. Deriving it each run turns the prose
+    into a measured claim: a later wave that pins a 2019-citing file into
+    ``semantic-release-scope-review.json`` must re-derive the gap text instead of republishing it.
+    """
+    return sorted(p for p in citing if p in frozen)
+
+
 class ExternalStandardEditionCensusTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -175,6 +246,63 @@ class ExternalStandardEditionCensusTests(unittest.TestCase):
             if row["path"].startswith(("conformance/", "test-vectors/")):
                 self.assertFalse(row["editable_by_this_wave"],
                                  row["path"] + " is outside this track's edit scope")
+
+    def test_residual_gap_prose_cannot_deny_the_executable_rows(self):
+        """Rot guard for the defect this register shipped: prose contradicting its own table.
+
+        The sentence rule is one-sided by design -- it only refuses a gap claim that hides a
+        current-edition citation the rows already record. Its verdict must follow the rows, so
+        the non-vacuity control flips the rows to make the same sentence TRUE and requires the
+        scanner to fall silent.
+        """
+        current, citing, _stale = executable_split(self.census, self.frozen)
+        self.assertTrue(citing, "no executed artifact row cites %s, so this rule has nothing to "
+                                "measure against and its premise changed: re-derive the executed "
+                                "edition split before trusting the gap prose" % current)
+        self.assertEqual([], gap_overclaims(self.census, self.frozen),
+                         "residual_gap asserts a universal over the executed set that the "
+                         "register's own artifact rows contradict")
+        planted = json.loads(json.dumps(self.census))
+        planted["residual_gap"] = [
+            "Every executable artifact in the D03 numeric family still cites IEEE 754-2008 only. "
+            "The 2019 edition is now cited by a live specification and by this register, but no "
+            "frozen or executable artifact carries it.",
+            planted["residual_gap"][1],
+        ]
+        errors = gap_overclaims(planted, self.frozen)
+        self.assertTrue(errors, "the scanner accepted the sentence this register actually shipped "
+                                "at 7e26185: the rule is vacuous")
+        for stem in (family_stem(p) for p in citing):
+            self.assertIn(stem, " ".join(errors), "the error does not name the row the prose denies")
+        # The scanner keys on the rows, not on the wording: with no executed row citing the
+        # current edition the planted sentence would be true, and must no longer be refused.
+        flipped = json.loads(json.dumps(planted))
+        for row in flipped["artifacts"]:
+            if row["path"] in CURRENT_VECTOR_FILES:
+                row["editions_cited_at_authoring"] = ["754-2008"]
+        self.assertEqual([], gap_overclaims(flipped, self.frozen),
+                         "the scanner fired on prose alone instead of on a rows-vs-prose conflict")
+
+    def test_residue_claim_matches_the_release_scope_pins(self):
+        """The gap text asserts the 2019 edition reaches no release-scope pin. Gate it.
+
+        ``test_frozen_artifacts_still_read_2008_and_are_declared_as_such`` proves the 2008 side
+        of that sentence. This proves the other side, which no row of this register carries: the
+        pins themselves. A pin covering a 2019-citing artifact makes the published sentence false.
+        """
+        current = "754-" + self.census["editions"]["current"]["identifier"].rsplit("-", 1)[1]
+        citing = sorted(p for p, (editions, _) in self.measured.items() if current in editions)
+        self.assertTrue(citing, "nothing in the census scope cites %s any more, so the residue "
+                                "sentence has no subject: re-derive it before trusting this rule"
+                                % current)
+        self.assertEqual([], release_scope_conflicts(citing, self.frozen),
+                         "residual_gap claims no release-scope pin covers a %s-citing artifact, "
+                         "but governance/semantic-release-scope-review.json pins: %s"
+                         % (current, ", ".join(release_scope_conflicts(citing, self.frozen))))
+        planted = dict(self.frozen)
+        planted[citing[0]] = "0" * 40
+        self.assertEqual([citing[0]], release_scope_conflicts(citing, planted),
+                         "the rule is vacuous: it did not notice a pin planted on a 2019-citing artifact")
 
     def test_positive_control_a_record_that_disagrees_with_the_tree_fails(self):
         broken = json.loads(json.dumps(self.census))
