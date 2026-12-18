@@ -161,27 +161,43 @@ successor chain is an owner decision requiring re-review, not a census result.
   `@NewtonRedRing`, and the organization **does** have a team. Both of those
   statements were false here until 2026-12-18 and are re-recorded from the live
   repository.
-- **The owner string is currently inert.** `gh api
-  repos/zarc-labs/OAIF/codeowners/errors` returns **27 errors**, every one of
-  them `Unknown owner` on a `@zarc-labs/maintainers` line (measured
-  2026-12-18T15:47Z; error count `jq '[.errors[]|{line,kind}]|length'` → 27,
-  kinds `jq '[.errors[].kind]|unique'` → `["Unknown owner"]`). All 27 rules are
-  unresolved, so **no path in this repository has an effective code owner** and
-  `require_code_owner_reviews: true` cannot be satisfied by a routing that does
-  not exist. Do not read the presence of this file as evidence that review
-  routing works.
-- The team exists and is not misnamed: `gh api orgs/zarc-labs/teams` →
-  `{slug: "maintainers", id: 21239784, privacy: "closed"}`, with
-  `gh api orgs/zarc-labs/teams/maintainers/members` → `["NewtonRedRing"]`. The
-  measured cause is a **missing repository grant**, not the handle form and not
-  the path form: `gh api orgs/zarc-labs/teams/maintainers/repos` returns `0`
-  repositories and `gh api repos/zarc-labs/OAIF/teams/maintainers` returns HTTP
-  404. The 43-line file's 27 rules point at 20 real tracked directories (19
-  top-level plus `.github/workflows/`) and 6 root files, all of
-  which exist in the tree. Diagnosis, the exact administrator command and the
-  honest statement that the errors would and would not clear are recorded in
+- **The owner string resolves.** `gh api repos/zarc-labs/OAIF/codeowners/errors`
+  returns `{"errors": []}` — **0** errors — measured 2026-12-18T19:35Z with
+  `gh api repos/zarc-labs/OAIF/codeowners/errors --jq
+  '[.errors[]|{line,kind}]|length'` → `0` and `--jq
+  '[.errors[].kind]|unique'` → `[]`. All 27 rules resolve to
+  `@zarc-labs/maintainers`. The sentence this bullet carried until this
+  correction — **"the owner string is currently inert … no path in this
+  repository has an effective code owner"** — is **retracted by this one**.
+- **Before state, retained as a dated observation rather than silently deleted.**
+  Measured 2026-12-18T15:47Z, the same endpoint returned **27 errors**, every one
+  `Unknown owner` on a `@zarc-labs/maintainers` line, and the cause was a
+  **missing repository grant**: `gh api orgs/zarc-labs/teams/maintainers/repos`
+  returned `0` repositories. That diagnosis was correct and is what an
+  administrator subsequently acted on. It is superseded by the bullet above and by
+  the grant re-measured in the bullet below.
+- The team and its grant, re-measured 2026-12-18T19:35Z: `gh api
+  orgs/zarc-labs/teams` → one team `{slug: "maintainers", id: 21239784,
+  privacy: "closed"}`, with `gh api
+  orgs/zarc-labs/teams/maintainers/members` → `["NewtonRedRing"]` (one member,
+  re-measured same timestamp); `gh api repos/zarc-labs/OAIF/teams` → that same team with
+  `permission: "push"`; `gh api orgs/zarc-labs/teams/maintainers/repos` →
+  `zarc-labs/OAIF` with `push=true, maintain=false, admin=false`, and `gh api
+  orgs/zarc-labs/teams/maintainers/repos/zarc-labs/OAIF` → HTTP 204 (access
+  present). The write grant is what cleared the errors; no rule in `CODEOWNERS`
+  was changed to obtain it. One earlier probe remains misleading and is corrected
+  here: `gh api repos/zarc-labs/OAIF/teams/maintainers` still returns HTTP 404
+  even now that the grant exists, so that 404 was never sound evidence of a
+  missing grant. The file carried 66 lines and 27 owner rules at the measured
+  revision `3f0c8b1`, not the "43-line file" previously stated; this correction
+  changes comment lines only, so the 27 rules and their owner tokens are
+  unchanged. Those rules point at 20 real tracked directories (19
+  top-level plus `.github/workflows/`) and 6 root files, all of which exist in
+  the tree. Diagnosis, the exact administrator command and the honest statement
+  that the errors would and would not clear are recorded in
   `governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md`
-  (finding OAIF-G01, state `ADMIN_ACTION_REQUIRED`).
+  (finding OAIF-G01, state `ADMIN_ACTION_REQUIRED` — a state this record
+  supersedes for the resolution half of the finding only).
 - Even after the grant, code-owner review cannot be *independent* in this
   organization: the team has exactly one member, who is also the sole org member
   and the sole author of the merged pull requests (see "What is configured but
