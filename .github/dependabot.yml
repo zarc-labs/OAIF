@@ -1,11 +1,15 @@
 # Dependabot configuration for OAIF.
 # Python dependencies are hash-pinned in tests/requirements.txt; Dependabot
 # updates both the pinned versions and their hashes together. GitHub Actions
-# are SHA-pinned in .github/workflows/; Dependabot updates the SHAs.
+# are SHA-pinned in .github/workflows/; Dependabot updates the SHAs. Proposals
+# target pre-main: main only moves by integrating pre-main together with its
+# consolidated verification run, so a proposal merged straight into main would
+# skip that run.
 version: 2
 updates:
   - package-ecosystem: "pip"
     directory: "/tests"
+    target-branch: pre-main
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
@@ -14,6 +18,7 @@ updates:
 
   - package-ecosystem: "github-actions"
     directory: "/"
+    target-branch: pre-main
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5

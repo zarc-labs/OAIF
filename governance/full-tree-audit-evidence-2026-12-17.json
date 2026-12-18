@@ -1,0 +1,179 @@
+{
+  "schema": "oaif.full-tree-audit-evidence/1",
+  "status": "REVIEW_ONLY_NON_NORMATIVE_EVIDENCE",
+  "normative_admission": false,
+  "issue": "zarc-labs/OAIF#24",
+  "date": "2026-12-17",
+  "provenance": "DELEGATED_AGENT_EXECUTED_2026-12-17",
+  "scope_statement": "This record captures audit measurements and verification output for issue #24. It records no new disposition decision, admits no normative contract, authorizes no release and upgrades no status label. Every numeric field here is recomputed from the live tree by tests/test_full_tree_audit_evidence.py.",
+  "audit_start_revision": "c802ab7c8959d763e24e1f83d8bff7e24df78148",
+  "disposition_ledger": {
+    "path": "governance/local-tree-disposition.json",
+    "status": "PROVISIONAL_DISPOSITION_NOT_FULL_AUDIT",
+    "normative_admission": false,
+    "baseline_commit": "95b7604f235c10a25fb16bbd111d4be4e2e87de1",
+    "baseline_tracked_file_count": 29,
+    "baseline_reconciliation": {
+      "conclusion": "BASELINE_POINTER_IS_HISTORICAL_AND_NOT_STALE",
+      "baseline_commit_subject": "Merge pull request #35 from zarc-labs/pre-main",
+      "baseline_commit_tracked_file_count": 29,
+      "ledger_first_commit": "395be232b1bb9515bc99e2c2758da5b634178186",
+      "ledger_first_commit_subject": "Track OAIF local qualification evidence and file coverage: governance/local-tree-disposition.json",
+      "ledger_first_commit_tracked_file_count": 30,
+      "ledger_first_commit_entry_count": 32,
+      "explanation": "The ledger's baseline_commit and baseline_tracked_file_count describe the revision the audit started from, not the revision the ledger is currently measured against. 95b7604 is a real commit on this repository whose tree holds exactly 29 tracked files, and the ledger first appears one commit later at 395be23, where the tree already held 30 tracked files and the ledger already held 32 entries. The pair is therefore an immutable provenance pointer that was correct when written and remains correct now. Overwriting it with the current revision would destroy the only record of where the classification pass started, so it is deliberately left unchanged. What was genuinely missing was an explicit statement of the relationship between the baseline pointer and the current coverage; that is what this record supplies.",
+      "corrective_action_taken": "none; the ledger baseline fields are left byte-identical"
+    },
+    "current_coverage": {
+      "tracked_file_count_at_audit_start": 579,
+      "ledger_entry_count_at_audit_start": 579,
+      "ledger_entry_count": 591,
+      "tracked_file_count": 591,
+      "growth_explanation": "At the audit start revision c802ab7 the ledger and the tracked-file count both stood at 579. pre-main then advanced to 74e1813 through pull requests #148 and #150, taking the ledger to 587 rows, and to 5c43591 through pull request #158 (README and docs index restructure, which adds the docs/README.md row), taking it to 588. pre-main then advanced to 1a602fc through pull request #159 (the D0x/E0x codename rename map, which adds the docs/codename-rename-map.md row as RETAIN), taking it to 589. This record adds its own two paths (this evidence file and its verifying test, both RETAIN), which takes both to 591. The disposition distribution moved from RETAIN 401 / COMPLETE 87 / CONTROLLED EVIDENCE 77 / GENERATED 14 to the counts below. The COMPLETE count is unchanged at 87, so the triage below is unaffected by this record.",
+      "disposition_counts": {
+        "RETAIN": 413,
+        "COMPLETE": 87,
+        "CONTROLLED EVIDENCE": 77,
+        "GENERATED": 14
+      }
+    },
+    "self_classification_note": "This record classifies itself as RETAIN, not CONTROLLED EVIDENCE. tests/test_local_tree_disposition_semantics.py requires every CONTROLLED EVIDENCE row to be digest-pinned by a governed register or to appear in an owner-maintained reviewed-debt register that may only shrink. No governed register pins this file and adding it to that register is an owner disposition decision, so the weaker and accurate label is used.",
+    "status_upgrade": {
+      "upgraded": false,
+      "target_status": "PROVISIONAL_DISPOSITION_NOT_FULL_AUDIT",
+      "reason": "Issue #24 acceptance requires a full-tree engineering audit: inspection of dependencies, branches, public contracts, generators, packaging and documentation, plus a fresh-checkout final audit against the resulting remote main. What exists is a complete per-path disposition classification of every tracked file, which is necessary but not sufficient. No full audit has been executed against the current revision, and normative admission remains a separate owner decision (issue #16). The status label is therefore left exactly as it is."
+    }
+  },
+  "licensing_rollout": {
+    "rollout_commit": "70d22e228d5754fdc30255f33785425f1087efa8",
+    "rollout_subject": "Execute Apache-2.0 appendix and roll out SPDX headers across hand-written source",
+    "pull_request": 147,
+    "merged_revision": "c802ab7c8959d763e24e1f83d8bff7e24df78148",
+    "gap_status": "CLOSED_ON_MAIN",
+    "spdx_tracked_files_before": 4,
+    "spdx_before_revision": "51859e783db31de5003060c9abb30bc1ad63f667",
+    "spdx_before_paths": [
+      ".github/workflows/publish-status-site.yml",
+      ".github/workflows/release-staging.yml",
+      ".github/workflows/standalone-review.yml",
+      "governance/build_status_site.py"
+    ],
+    "spdx_tracked_files_after": 238,
+    "spdx_after_revision": "c802ab7c8959d763e24e1f83d8bff7e24df78148",
+    "measurement": "git grep -l SPDX-License-Identifier <revision> -- | wc -l",
+    "note": "The issue #24 thread recorded this rollout as unmerged. It merged with pull request #147 and is present on both main and pre-main at c802ab7. The remaining un-headered files are the documented exceptions in LICENSING.md (blob-pinned frozen evidence, review fixtures, the vendor-neutral D06 negotiation files and the immutable MIT candidate), not an unfinished rollout."
+  },
+  "verification_at_audit_start": {
+    "revision": "c802ab7c8959d763e24e1f83d8bff7e24df78148",
+    "environment": {
+      "python": "CPython 3.14.10 (host)",
+      "node": "v26.13.0",
+      "compiler": "cc.exe (MinGW-W64 x86_64-ucrt-posix-seh) 16.2.0",
+      "platform": "Windows 10 (10.0.26300) x64",
+      "verification_dependencies": {
+        "attrs": "26.1.0",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
+        "referencing": "0.37.0",
+        "rpds-py": "2026.9.1",
+        "typing-extensions": "4.16.0"
+      },
+      "hash_locked_venv_replicated": false,
+      "hash_locked_venv_note": "tests/requirements.txt pins CPython 3.12 Linux/manylinux wheels. On this host pip rejected rpds-py==2026.5.1 because the only available wheel is cp314 win_amd64 with digest cef8ac28d26f4dda3533060c20fbf80a325458fa9fd23ea72a73cdfa8e978838, which is not in the pinned hash set. The suite was therefore run against an unpinned local install. Only rpds-py differs from the pin (2026.9.1 vs 2026.5.1). CI on CPython 3.12 with the hash-locked wheelhouse remains the authority for these results."
+    },
+    "commands": [
+      {
+        "command": "python -m unittest discover -s tests -p \"test_*.py\" -v",
+        "exit_code": 0,
+        "result": "Ran 488 tests in 200.081s; OK"
+      },
+      {
+        "command": "node conformance/check-observations.mjs",
+        "exit_code": 0,
+        "result": "JavaScript review vectors passed: 38"
+      },
+      {
+        "command": "node conformance/check-binary32.mjs",
+        "exit_code": 0,
+        "result": "Binary32 JavaScript vectors passed: 17"
+      },
+      {
+        "command": "python -m conformance.check_numeric_native",
+        "exit_code": 0,
+        "result": "C11 deterministic differential checks passed: 256; C11 binary32 review vectors passed: 17; C11 numeric review vectors passed: 28"
+      },
+      {
+        "command": "python -m governance.draft_admission --commit c802ab7c8959d763e24e1f83d8bff7e24df78148 --require-production",
+        "exit_code": 2,
+        "result": "Refused with the expected production-blocked exit status 2"
+      },
+      {
+        "command": "python -m governance.release_readiness --commit c802ab7c8959d763e24e1f83d8bff7e24df78148 --require-production",
+        "exit_code": 2,
+        "result": "Refused with the expected production-blocked exit status 2"
+      }
+    ]
+  },
+  "complete_entry_triage": {
+    "total_entries": 87,
+    "unfinished_authoring_work_found": 0,
+    "grouping_rule": "Deterministic path-prefix classification. Every group is a finished artifact class; no group is pending authoring.",
+    "groups": [
+      {
+        "name": "TEST_MODULES",
+        "count": 12,
+        "rule": "tests/test_*.py",
+        "assessment": "Live by construction under unittest discover (GOVERNANCE.md, tree-usage census methodology). All 12 executed and passed in the audit-start suite run."
+      },
+      {
+        "name": "NATIVE_EVALUATORS",
+        "count": 3,
+        "rule": "tests/native/*",
+        "assessment": "C and C++ evaluators compiled and run by the D03 and D07 test modules; exercised by the C11 conformance run."
+      },
+      {
+        "name": "CONTRACT_AND_MODEL_ARTIFACTS",
+        "count": 55,
+        "rule": "everything under bindings/, conformance/, generators/, idl/, metamodel/, sdk/ and test-vectors/",
+        "assessment": "Review models, IDLs, vector families, cross-language checkers, bindings and SDK consumer examples. Each is read by a named test module or conformance checker; none is dead code."
+      },
+      {
+        "name": "DATED_REVIEW_RECORDS",
+        "count": 17,
+        "rule": "docs/ and requirements/draft-increment-01/",
+        "assessment": "Dated track reports, ownership declarations and review narratives. Terminal human-read evidence: complete by nature, not executable, and retained as controlled provenance."
+      }
+    ],
+    "owner_gated_registration_gaps": [
+      {
+        "finding": "idl/draft-namespace-model-v1.json, idl/draft-versioning-policy-v1.json, idl/draft-capability-model-v1.json and idl/draft-observation-provenance-v1.json are complete as authored but are not registered in governance/semantic-metamodel-index-review.json, which still lists only the six pre-existing non-envelope IDLs.",
+        "source": "Recorded as integration item 2 in docs/prog-d/D02-track-report.md and deferred to the owner and integrator.",
+        "verified_still_open": true,
+        "action_taken": "none. governance/semantic-metamodel-index-review.json pins campaign artifacts at exact blobs and sha256 digests; adding entries requires a pin refresh, which GOVERNANCE.md reserves as an owner decision requiring re-review."
+      },
+      {
+        "finding": "The same four IDLs claim no identity in registry/draft-interfaces.json, which holds 16 REVIEW_ONLY entries and none of them.",
+        "source": "Recorded as integration item 3 in docs/prog-d/D02-track-report.md.",
+        "verified_still_open": true,
+        "action_taken": "none. Claiming a registry identity is a controlled edit."
+      },
+      {
+        "finding": "The four IDLs are not consumed by generators/model_metadata.py, which reads only the six pre-existing non-envelope IDLs.",
+        "source": "Recorded as integration item 4 in docs/prog-d/D02-track-report.md.",
+        "verified_still_open": true,
+        "action_taken": "none. Extending the generator changes generated binding bytes that are blob-pinned by LICENSING.md and the review bundle checks."
+      },
+      {
+        "finding": "The D01 and D02 dated review records are not pinned in requirements/draft-increment-01/review-evidence-index.json or its supplements.",
+        "source": "Recorded as integration item 5 in docs/prog-d/D02-track-report.md.",
+        "verified_still_open": true,
+        "action_taken": "none. tests/test_consolidated_evidence.py enforces the index against the Git index; amending a dated review register is an owner decision."
+      }
+    ]
+  },
+  "remaining_blockers": [
+    "A fresh-checkout full-tree engineering audit against the resulting remote main has not been executed; issue #24 acceptance requires it.",
+    "The four owner-gated registration gaps above require pin-refresh decisions that GOVERNANCE.md reserves to the owner.",
+    "Normative admission is governed by issue #16 and is outside this record."
+  ]
+}
