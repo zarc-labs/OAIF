@@ -48,6 +48,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
+      - name: Resolve the review bundle archive name from its single source
+        # governance/build_review_bundle.py renders ARCHIVE from VERSION, so the
+        # workflow must not re-state the rendered filename: a version bump would
+        # leave three literals naming an archive nothing produces.
+        run: echo "REVIEW_ARCHIVE=$(python -c 'import governance.build_review_bundle as b; print(b.ARCHIVE)')" >> "$GITHUB_ENV"
       - name: Install version-pinned independent schema verification dependencies
         run: |
           python -m venv "$RUNNER_TEMP/oaif-verify"
@@ -67,7 +72,7 @@ jobs:
           revision=$(git rev-parse HEAD)
           python -m governance.build_review_bundle --commit "$revision" --review-metadata --output "$RUNNER_TEMP/oaif-review-first"
           python -m governance.build_review_bundle --commit "$revision" --review-metadata --output "$RUNNER_TEMP/oaif-review-second"
-          cmp "$RUNNER_TEMP/oaif-review-first/oaif-0.1.0-candidate.1-review.zip" "$RUNNER_TEMP/oaif-review-second/oaif-0.1.0-candidate.1-review.zip"
+          cmp "$RUNNER_TEMP/oaif-review-first/$REVIEW_ARCHIVE" "$RUNNER_TEMP/oaif-review-second/$REVIEW_ARCHIVE"
           cmp "$RUNNER_TEMP/oaif-review-first/SHA256SUMS" "$RUNNER_TEMP/oaif-review-second/SHA256SUMS"
           for file in review-sbom.spdx.json review-verification-dependencies.json review-provenance.json METADATA-SHA256SUMS; do
             cmp "$RUNNER_TEMP/oaif-review-first/$file" "$RUNNER_TEMP/oaif-review-second/$file"
@@ -81,13 +86,13 @@ jobs:
           consumer="$RUNNER_TEMP/oaif-offline-consumer"
           mkdir -p "$consumer/governance"
           cp governance/{build_review_bundle,verify_review_bundle}.py "$consumer/governance/"
-          cp "$bundle/oaif-0.1.0-candidate.1-review.zip" "$consumer/"
+          cp "$bundle/$REVIEW_ARCHIVE" "$consumer/"
           cp "$bundle"/review-{provenance.json,sbom.spdx.json,verification-dependencies.json} "$consumer/"
           provenance_digest=$(sha256sum "$bundle/review-provenance.json" | cut -d' ' -f1)
           digest=$(cut -d' ' -f1 "$bundle/SHA256SUMS")
           cd "$consumer"
           env -u PYTHONPATH python -B -m governance.verify_review_bundle \
-            oaif-0.1.0-candidate.1-review.zip --expected-sha256 "$digest" \
+            "$REVIEW_ARCHIVE" --expected-sha256 "$digest" \
             --expected-commit "$revision" --metadata-dir . \
             --expected-provenance-sha256 "$provenance_digest" > "$bundle/inspection.json"
       - name: Record revision-bound admission matrix and blocked production preflight
