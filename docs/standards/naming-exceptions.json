@@ -198,7 +198,7 @@
    "path": "conformance/check-numeric-semantics-vectors.mjs",
    "reason": "Hyphenated ES-module entry point invoked directly by the numeric-semantics vector gate and by .github/workflows; the conformance grammar refuses an underscored module name here",
    "owner": "OAIF maintainers",
-   "requirement": "node-module-entrypoint"
+   "requirement": "exact"
   }
  ],
  "directories": [
@@ -230,7 +230,7 @@
    "path": "bindings/c/include/oaif/model_metadata",
    "reason": "Header include root carrying the underscored C identifier stem that generated model_metadata.h resolves to; renaming it would change published include paths",
    "owner": "OAIF maintainers",
-   "requirement": "c-include-root"
+   "requirement": "exact"
   }
  ]
 }
