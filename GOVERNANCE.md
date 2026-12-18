@@ -90,24 +90,66 @@ implying otherwise:
    prohibits administrator bypass. This is a recorded, deliberate deviation, not
    an oversight — see `deviation_from_approved_policy` and the owner-posture
    decision in `governance/branch-protection-enforcement.json`.
-3. **The DCO is a convention, not an enforced mechanism.** `web_commit_signoff_required`
-   now reads `true` (`gh api repos/zarc-labs/OAIF`, measured 2026-12-18T15:49Z),
-   which GitHub applies to commits authored through the web interface only. There
-   is no DCO application configuration in `.github/` (`ls .github` →
-   `ISSUE_TEMPLATE PULL_REQUEST_TEMPLATE.md dependabot.yml workflows`; no
-   `dco.yml`), branch-level `required_signatures` reads `false` on both branches
-   (`gh api repos/zarc-labs/OAIF/branches/main/protection/required_signatures`),
-   and only 4 of the 15 most recent commits carried a `Signed-off-by:` trailer
-   (`git log -15 --format=%B | grep -ci signed-off-by` → 4, measured at
-   `ec01cf3d` on 2026-12-18; this count moves with every commit, so re-run the
-   command rather than trusting the number).
-   Nothing in the pipeline rejects an unsigned-off commit pushed from a command line.
+3. **The DCO is enforced on pull requests, not on direct pushes.**
+   `web_commit_signoff_required` reads `true` (`gh api repos/zarc-labs/OAIF`,
+   measured 2026-12-18T15:49Z and re-read 2026-12-18T19:40Z). A sentence in the
+   2026-12-18T15:49Z revision said GitHub applies this "to commits authored through
+   the web interface only". That reading is **retracted**: the setting makes GitHub
+   run a DCO status check on every pull request and require a `Signed-off-by:`
+   trailer on each of its commits regardless of how the commit was authored, which
+   is why command-line-authored branches in this campaign had to be rebuilt with
+   `git rebase --signoff` before their pull requests could merge. Four limits are
+   real, and each was read rather than inferred:
+   - The check is not retroactive, so a head pushed while the setting was off
+     shows no DCO check-run and reads as compliant.
+   - Enforcement is GitHub-side only. There is no DCO application configuration in
+     `.github/` (`ls .github` → `ISSUE_TEMPLATE PULL_REQUEST_TEMPLATE.md
+     dependabot.yml workflows`; no `dco.yml`) and branch-level
+     `required_signatures` reads `false` on both branches (`gh api
+     repos/zarc-labs/OAIF/branches/main/protection/required_signatures` →
+     `{"enabled": false}`, re-read 2026-12-18T19:40Z), so a consumer that clones
+     outside GitHub has no equivalent gate.
+   - `enforce_admins` reads `false` (item 2 above), so an administrator can merge
+     past a failing DCO check.
+   - The requirement is on the pull-request path only, but that path is the only
+     one open to a non-administrator: "Require a pull request before merging" is
+     enabled on both branches, so a direct push is rejected outright. Read that
+     from the `required_pull_request_reviews` block of `gh api
+     repos/zarc-labs/OAIF/branches/<branch>/protection`. The similarly-named
+     `required_pull_request` key is absent from that response and returns `null`
+     for every branch; a probe built on it reports the requirement as missing and
+     must not be relied on.
+   Sign-off coverage in the 15 most recent commits was 4 at `ec01cf3d`
+   (`git log -15 --format=%B origin/pre-main | grep -ci signed-off-by` → 4, measured
+   2026-12-18T15:49Z), is 8 at the live `pre-main` tip `3f0c8b1` and 9 at the
+   unmerged `w3/codeowners` head (same commands, measured 2026-12-18T19:53Z); this
+   count moves with every commit, so re-run the command rather than trusting any of
+   these numbers.
 
-The settings that would make each claim true are recorded as
+The settings that would make each remaining claim true were recorded as
 `ADMIN_ACTION_REQUIRED` items with exact commands in
 `governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md`
-and in that record's PR body. They have not been applied, and this document does
-not assume they will be.
+and in that record's PR body. That record is immutable, so the earlier sentence
+"They have not been applied" is **superseded by this table**, and each row was
+re-read (not inferred) on 2026-12-18T19:40Z:
+
+| Recorded action | Live measurement | State |
+|---|---|---|
+| team grant on this repository (`PUT orgs/zarc-labs/teams/maintainers/repos/zarc-labs/OAIF -f permission=maintain`) | `push: true`, `maintain: false`, `admin: false` (`gh api orgs/zarc-labs/teams/maintainers/repos`) | APPLIED at write, not at the recorded `maintain` role; this grant is what makes the 27 CODEOWNERS rules resolve |
+| DCO sign-off required | `web_commit_signoff_required: true` (`gh api repos/zarc-labs/OAIF`) | APPLIED on 2026-12-18 under owner instruction; not one of record 002's commands |
+| second human team membership (`PUT orgs/zarc-labs/teams/maintainers/memberships/<second-human-username>`) | team members: 1 (`NewtonRedRing`); org members: 1 | NOT APPLIED, and not applicable while the organization has a single member |
+| `enforce_admins` | `{"enabled": false}` on `main` and on `pre-main` | NOT APPLIED |
+| `required_signatures` | `{"enabled": false}` on `main` and on `pre-main` | NOT APPLIED |
+| private vulnerability reporting (`PATCH repos/zarc-labs/OAIF/private-vulnerability-reporting`) | `enabled: true` (`gh api repos/zarc-labs/OAIF/private-vulnerability-reporting`) | APPLIED |
+
+Three of the six recorded actions are now applied; the document assumes nothing
+about the remaining three. Each unapplied item is an administrator act, recorded as
+a deviation here and in `governance/branch-protection-enforcement.json`. Note that
+`governance/maintenance-review-model.json` still carries the pre-application
+wording (private reporting described as unavailable, and the maintainer team
+described as unroutable) because its blob is pinned by
+`tests/test_consolidated_evidence.py`: that file is corrected only by an owner pin
+refresh, and the discrepancy is reported rather than edited around.
 
 `governance/admission-readiness.json` still records `branch_protection` for both
 branches as `ADMINISTRATION REQUIRED`. That value is **stale in the
