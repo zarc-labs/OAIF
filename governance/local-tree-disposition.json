@@ -4876,6 +4876,13 @@
    "consumers": "release reviewers, maintainers and the decision-record naming gate",
    "relevance": "release authorization scope and measured release surface",
    "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/decision-records/2026-12-18-004-release-act-execution.md",
+   "disposition": "RETAIN",
+   "purpose": "Release-act execution evidence decision record for the 1.0.0 engineering / conformance candidate tag, GitHub Release and status-site publish",
+   "consumers": "release reviewers, maintainers and the decision-record naming gate",
+   "relevance": "measured post-release surface, tag immutability rule and the gates that remain open"
   }
  ]
 }

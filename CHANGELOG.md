@@ -3,24 +3,34 @@
 All notable changes to this repository are documented here. Dates and commits
 are taken from this repository's actual Git history; no release is fabricated.
 
-OAIF has **no published release**. The owner authorized one release act on
-2026-12-18, scoped strictly to an engineering / conformance candidate
-(`governance/decision-records/2026-12-18-003-release-act-authorization.md`); publication of a
-normative or production release remains unauthorized. The project
+OAIF has **one published release, and it is a candidate**: the annotated tag
+`v1.0.0` at `234a1cda7b0d42c626701588124e78bac6c4bc66` with GitHub Release
+`488208468`, marked prerelease and carrying the seven staged draft artifacts.
+The owner authorized that release act on 2026-12-18, scoped strictly to an
+engineering / conformance candidate
+(`governance/decision-records/2026-12-18-003-release-act-authorization.md`), and
+the executed acts with their measured remote evidence are recorded in
+`governance/decision-records/2026-12-18-004-release-act-execution.md`;
+publication of a normative or production release remains unauthorized. The project
 direction is approved
 (`governance/project-policy-decision.json`, status `APPROVED_PROJECT_DIRECTION`,
 2026-12-14), and the OAIF interface library version is now declared `1.0.0` by the
 single product-version authority in `CMakeLists.txt` (see
 `[1.0.0]` below), but no normative specification or production release is approved
 (see `README.md`). Declaring the interface library version is a version
-declaration, not a publication act: no release tag, GitHub Release or release
-asset exists. Re-measured 2026-12-18: `git ls-remote --tags origin` returns 11
-refs and all 11 are non-release `archive/2026-12-18/**` work-in-progress rescue
-snapshots (`gh api repos/zarc-labs/OAIF/releases` → 0), so the true statement is
-"no release-shaped tag", not "no tag". The only published artifact identity remains the synthetic,
-non-normative review candidate `0.1.0-candidate.1`
-(`candidates/0.1.0-candidate.1/`, MIT-licensed byte-pinned review copy); it is a
-frozen candidate name, not a version of the product. The `1.0.0` contract
+declaration, not a publication act: the tag and Release exist because of the
+separate authorized act, not because of the declaration. Re-measured 2026-12-18
+after that act: `gh api repos/zarc-labs/OAIF/releases` → 1, `git ls-remote --tags
+origin` returns 13 lines of which 11 are non-release `archive/2026-12-18/**`
+work-in-progress rescue snapshots and 2 are the `v1.0.0` tag object plus its
+peeled commit, so the true statement was formerly "no release-shaped tag" and is
+now "one release-shaped tag, `v1.0.0`". Earlier wording in this preamble asserted
+that no release tag, GitHub Release or release asset exists; it was accurate when
+measured and is superseded here. Published artifact identities are therefore two:
+the synthetic, non-normative review candidate `0.1.0-candidate.1`
+(`candidates/0.1.0-candidate.1/`, MIT-licensed byte-pinned review copy), which is a
+frozen candidate name rather than a version of the product, and the unsigned draft
+artifact set attached to the `v1.0.0` Release. The `1.0.0` contract
 revision in the IDL and schema material is the **oaif/1.0.0 specification
 baseline**, a separate namespace that this product bump did not change.
 
@@ -28,6 +38,31 @@ baseline**, a separate namespace that this product bump did not change.
 
 ### Added
 
+- `governance/decision-records/2026-12-18-004-release-act-execution.md`
+  (indexed in `governance/decision-records/index.md`): execution evidence for the
+  release act that record 003 authorized, not an authorization of its own. It
+  re-measures the release surface on the remote after the act (annotated tag
+  `v1.0.0` = tag object `3ddcf0054d429db7dd034725ee8e94c7d607147b` at
+  `234a1cda7b0d42c626701588124e78bac6c4bc66`, tree
+  `d84433dd8fb2cc293eb0ae29562f5a9b59cb697b`; GitHub Release `488208468`,
+  `draft: false`, `prerelease: true`, 7 assets; 12 API tags of which 11 are the
+  pre-existing `archive/2026-12-18/**` rescue refs), records the
+  fast-forward promotion proof for `main` (ancestry checked before the ref
+  update, 17 commits / 110 files), the `Required consolidated verification
+  verdict` success at exactly the released revision (run `50343601355`, job
+  `155302925986`) and the staging and status-site runs behind the attached
+  artifacts (`50343667874` / artifact `17247219037`, `50344382323`), and states
+  what the release does not claim: the tag object is unsigned,
+  `required_signatures` and `enforce_admins` are `false`, the manifest reports
+  `rights_clearance: NOT_RECORDED` and `source_authentication: NOT VERIFIED`, the
+  production preflight stays `BLOCKED`, all eight admission decisions stay
+  `NOT RECORDED`, contract authority stays `zarc-labs/ZARC`, and
+  `fix/p3-numeric-conformance` stays excluded. It also fixes the immutability rule
+  for this ref: `v1.0.0` is never re-targeted, so post-release work moves `main`
+  forward and any repair is published as a later tag
+  (`governance/decision-records/2026-12-18-003-release-act-authorization.md` stays
+  the authorization of record, with `release_performed: false` because a decision
+  record cannot perform a release).
 - `governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md`
   (indexed in `governance/decision-records/index.md`): extends record 001 without
   superseding it. For each of the eight `NOT RECORDED` admission gates it names the
@@ -428,11 +463,17 @@ baseline**, a separate namespace that this product bump did not change.
 
 ## [1.0.0] - 2026-12-18
 
-**This entry declares a version; it is not a release and does not report one.**
-No product release of OAIF has been made: `gh api repos/zarc-labs/OAIF/tags` and
-`.../releases` were re-read on 2026-12-18 and show **0 version tags and 0 GitHub
-Releases** (the only refs are 11 non-version `archive/2026-12-18/**` WIP snapshot
-tags). This entry declares the **OAIF interface library version 1.0.0** as an
+**This entry declares a version; the release itself is a separate authorized
+act, recorded in `governance/decision-records/2026-12-18-004-release-act-execution.md`.**
+When this entry was written, no product release of OAIF existed: `gh api
+repos/zarc-labs/OAIF/tags` and `.../releases` were re-read on 2026-12-18 and
+showed **0 version tags and 0 GitHub Releases** (the only refs were 11
+non-version `archive/2026-12-18/**` WIP snapshot tags). That measurement is
+superseded by the release act executed later the same day: re-measured after it,
+`.../releases` → **1** (`488208468`, `prerelease: true`, 7 draft assets) and the
+release-shaped tag filter resolves **`v1.0.0`** (annotated tag object
+`3ddcf0054d429db7dd034725ee8e94c7d607147b`) at
+`234a1cda7b0d42c626701588124e78bac6c4bc66`. This entry declares the **OAIF interface library version 1.0.0** as an
 engineering / conformance candidate, stated once in this repository at the
 `project(OAIFReview VERSION 1.0.0 ...)` declaration in `CMakeLists.txt` and
 derived or validated everywhere else. Per
@@ -481,9 +522,15 @@ remain `NOT RECORDED`.
   preflight `governance.release_readiness --require-production` still exits 2,
   and `governance/release_sync_manifest.py` still reports OAIF's version identity
   as `OBSERVED_TARGET_NOT_APPROVED`.
-- No version tag and no GitHub Release are created by this version declaration,
-  and no
-  release assets are attached to any revision.
+- **The version declaration is not the release.** This declaration created no tag,
+  GitHub Release or release asset by itself. The owner-authorized release act of
+  2026-12-18 later cut the `v1.0.0` tag and published one prerelease-marked
+  GitHub Release with seven unsigned draft artifacts at
+  `234a1cda7b0d42c626701588124e78bac6c4bc66`, as measured in
+  `governance/decision-records/2026-12-18-004-release-act-execution.md`. That act
+  publishes a candidate; it creates no admission, clearance, certification or
+  production claim, and no signed or authenticated asset is attached to any
+  revision.
 
 Historical entries below are preserved verbatim and are not renumbered.
 

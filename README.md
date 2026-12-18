@@ -9,10 +9,21 @@
 `project(OAIFReview VERSION 1.0.0 ...)` authority in `CMakeLists.txt`; the installed
 CMake package config derives it from that line. This is a version declaration only:
 by itself it creates no tag, GitHub Release or release asset, and publication of a
-normative or production release remains blocked. `governance/production-qualification.md`
+normative or production release remains blocked. The separate owner-authorized
+release act of 2026-12-18 has been executed: annotated tag `v1.0.0` at
+`234a1cda7b0d42c626701588124e78bac6c4bc66` with one GitHub Release marked
+prerelease, carrying seven unsigned draft review artifacts
+(manifest, review SBOM, unsigned provenance, draft publication checklist and its report,
+the revision-bound release-readiness preflight and `SHA256SUMS`). That release
+publishes a candidate only — no admission, clearance, certification, signature or
+production claim attaches to it, and contract authority remains
+[zarc-labs/ZARC](https://github.com/zarc-labs/ZARC).
+`governance/production-qualification.md`
 records the measured release surface, and
 `governance/decision-records/2026-12-18-003-release-act-authorization.md` records the owner
-release-act authorization for this candidate and what it does not authorize.
+release-act authorization for this candidate and what it does not authorize, while
+`governance/decision-records/2026-12-18-004-release-act-execution.md` records the measured
+execution evidence.
 It is not the **oaif/1.0.0 specification baseline** (the contract revision recorded
 in `idl/` and `registry/draft-interfaces.json`), and it is not the review candidate
 identity `0.1.0-candidate.1`; see [Versioning](GOVERNANCE.md#versioning-and-namespaces)

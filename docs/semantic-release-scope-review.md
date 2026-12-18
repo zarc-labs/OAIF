@@ -29,8 +29,17 @@ registry entry, product pin or publication authorization changes. Measured
 repos/zarc-labs/OAIF/releases` lists 0 releases and `git ls-remote --tags
 origin` lists 11 non-version `archive/2026-12-18/**` work-in-progress rescue
 refs, so no version tag or GitHub Release existed at that measurement either.
-The owner has since authorized the release act for an engineering /
-conformance candidate version only; that authorization records no admission,
-clearance, certification or production claim. See
+The owner then authorized the release act, scoped to an engineering /
+conformance candidate version only, and that act has since been executed:
+re-measured afterwards, `gh api repos/zarc-labs/OAIF/releases` lists **1**
+release (`488208468`, `prerelease: true`, 7 unsigned draft assets) and the
+release-shaped tag filter resolves **`v1.0.0`** (tag object
+`3ddcf0054d429db7dd034725ee8e94c7d607147b`) at
+`234a1cda7b0d42c626701588124e78bac6c4bc66`. Neither the authorization nor the
+execution records any admission, clearance, certification or production claim,
+and this scope review's own `REVIEW_ONLY / BLOCKED` status is unchanged by them:
+the attached artifacts stay draft, non-normative and unsigned. See
 [governance/production-qualification.md](../governance/production-qualification.md)
-for the measured release surface.
+for the measured release surface and
+[governance/decision-records/2026-12-18-004-release-act-execution.md](../governance/decision-records/2026-12-18-004-release-act-execution.md)
+for the execution evidence.
