@@ -9,6 +9,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# One run per (workflow, event, ref): a push to the same branch twice replaces
+# its own queued predecessor instead of occupying two slots. Cancellation stays
+# off because main/pre-main protection is strict, so a promotion waits on the
+# exact run this ref produced and cancelling it would stall the estate.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   terminology:
     runs-on: ubuntu-24.04
