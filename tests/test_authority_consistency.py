@@ -41,6 +41,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ZARC = "zarc-labs/ZARC"
+DECLARATION_FILE = "tests/test_authority_consistency.py"
 TEXT_SUFFIXES = (".md", ".json", ".py", ".yml", ".yaml", ".txt", ".c", ".h", ".mjs", ".toml")
 # A completed transfer is what may not be claimed. Each of these is zero-hit today;
 # the count is asserted below so an accidental edit that adds one is caught.
@@ -81,7 +82,12 @@ def load(rel):
 
 
 def text_files():
-    return [p for p in git("ls-files") if p and p.endswith(TEXT_SUFFIXES)]
+    # The module that declares the forbidden phrases cannot also be swept by them: every literal
+    # appears verbatim in FORBIDDEN_CLAIMS below, so including this file makes the negative half
+    # unsatisfiable rather than strict. The exclusion is one path and is bounded by
+    # test_the_self_exclusion_stays_confined_to_the_declaration.
+    return [p for p in git("ls-files")
+            if p and p.endswith(TEXT_SUFFIXES) and p != DECLARATION_FILE]
 
 
 class AuthorityConsistencyTests(unittest.TestCase):
@@ -164,6 +170,30 @@ class AuthorityConsistencyTests(unittest.TestCase):
         self.assertGreater(affirmations, 100,
                            "the sweep found almost no reference to the current authority, "
                            "so its scan is not working")
+
+    def test_the_self_exclusion_stays_confined_to_the_declaration(self):
+        # Positive control for the one-path exclusion in text_files(): the sweep cannot see this
+        # module, so prove the phrases it hides are the declaration itself and nothing else in
+        # the code. An assertion, comment-in-code or message that states the transfer happened
+        # would be invisible to the negative half; here it reddens. The module docstring is
+        # exempt because it names the risk the sweep guards against, and substring matching
+        # would otherwise flag prose that only describes that risk.
+        text = (ROOT / DECLARATION_FILE).read_text(encoding="utf-8", errors="replace")
+        docstring_end = text.index('"""', text.index('"""') + 3) + 3
+        begin = text.index("FORBIDDEN_CLAIMS = [")
+        end = text.index("AUTHORITY_FIELDS", begin)
+        declared = text[begin:end]
+        code = text[docstring_end:begin] + text[end:]
+        self.assertIn(DECLARATION_FILE, git("ls-files"), "the declaration file is not tracked")
+        self.assertNotIn(DECLARATION_FILE, text_files(), "the exclusion stopped applying")
+        for claim in FORBIDDEN_CLAIMS:
+            self.assertEqual(declared.count(claim), 1,
+                             "%r is not declared exactly once in FORBIDDEN_CLAIMS" % claim)
+            self.assertNotIn(claim, code,
+                             "%r occurs in this module outside the declaration block, so the "
+                             "exclusion hides more than the phrase list" % claim)
+        self.assertGreater(len(text_files()), 500,
+                           "the bounded exclusion emptied the prose sweep")
 
     def test_release_scope_and_consumption_records_stay_blocked(self):
         scope = load("governance/semantic-release-scope-review.json")
