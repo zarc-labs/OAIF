@@ -38,6 +38,35 @@ baseline**, a separate namespace that this product bump did not change.
 
 ### Added
 
+- `governance/decision-records/2026-12-18-005-post-promotion-release-surface-evidence.md`
+  (indexed in `governance/decision-records/index.md`): post-promotion release-surface
+  evidence, `record_type: EVIDENCE`, `authorizes: false` — it cuts no tag, publishes
+  nothing and authorizes no second act. Records the Wave-2 promotion of `main` to
+  `3f0c8b143b5e9932f11e6464c09ee2936f712ba8` as a proven fast-forward (`main` ==
+  `pre-main`; `137acf3e...3f0c8b14` reports `ahead_by 22 / behind_by 0`), the green
+  verification at that exact tip (`Standalone review verification` run `50369697624`,
+  all 6 jobs success including the required context `Required consolidated
+  verification verdict` job `155394692862` and both gating OS legs, 820 tests OK on
+  Linux, macOS and Windows; CodeQL run `50369697039`), the status-site republish run
+  `50370443737` after which the live page cites exactly one 40-hex revision —
+  `3f0c8b14` — and no longer cites `137acf3e`, and a fresh reproducible staging set
+  at the new tip (run `50370684880`, artifact `17260600229`, 650 files,
+  `DRAFT_CHECKLIST_COMPLETE`, `release-readiness.json` still `BLOCKED`,
+  `staged_revision_named_in_authorization_records: false`). **`v1.0.0` was left
+  untouched**: tag object `3ddcf0054d429db7dd034725ee8e94c7d607147b` still peels to
+  `234a1cda7b0d42c626701588124e78bac6c4bc66` and Release `488208468` is still
+  `prerelease: true` with the same 7 `uploaded` assets. The record states the
+  consequence plainly — the candidate is 26 commits behind `main`, the delta is 80
+  paths of which 13 are normative/interface and the tree moved `609 → 650` files, so
+  the published artifact set under-describes current `main` — corrects the
+  branch-protection reading (the classic protection payload carries no
+  `required_pull_request` key; the requirement is under
+  `required_pull_request_reviews`, and `enforce_admins` / `required_signatures` are
+  both `false`, so the tip's own green verdict is the control, not branch
+  protection), and leaves the candidate-revision question as an open owner decision
+  across three measured options, with re-targeting `v1.0.0` excluded because a
+  published tag is never moved (2026-12-18).
+
 - `governance/decision-records/2026-12-18-004-release-act-execution.md`
   (indexed in `governance/decision-records/index.md`): execution evidence for the
   release act that record 003 authorized, not an authorization of its own. It
