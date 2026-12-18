@@ -1,7 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-// Separately coded review state models; no hardware effects or host clock reads.
+// Review state models. Independent-implementation status: this module and
+// conformance/stateful.py were authored in the same campaign and are
+// transliterations of one algorithm (identical ceil(elapsed*drift/1000) growth,
+// identical guard order, identical elapsed>holdover test, identical
+// original-anchor projection). They are cross-language agreement evidence, not
+// independent organizational conformance. They must now agree by clause with
+// OAIF-CL-VDM-001..009 in idl/version-domain-v1.json. No hardware effects or
+// host clock reads.
+// Version domain (OAIF-CL-VDM-001/002/003): an endpoint revision pair component
+// is an unsigned integer 0..MAX_COMPONENT, at most five digits, no leading zero.
 import {admit} from './observation.mjs';
+const MAX_COMPONENT=65535;
 const MAX=Number.MAX_SAFE_INTEGER;
 const uint=(n,max=MAX)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
 const token=s=>typeof s==='string'&&/^[A-Za-z][A-Za-z0-9._-]{0,63}(?![\s\S])/.test(s);
@@ -69,11 +79,16 @@ export function transition(deps,states,service,target,preconditions,elapsed,dead
     degraded.forEach(id=>next[id]='DEGRADED');
   }
 }
+// Endpoint shape, OAIF-CL-VDM-005: exactly the keys contract, revisions,
+// offered, required. Revisions are endpoint revision PAIRS (arity 2), not
+// triples: OAIF-CL-VDM-003. Components bounded per OAIF-CL-VDM-001/002;
+// uniqueness per OAIF-CL-VDM-006; required-subset-of-offered per
+// OAIF-CL-VDM-009. conformance/stateful.py enforces the same five clauses.
 function endpoint(e){
   if(!e||typeof e!=='object'||Array.isArray(e)||Object.keys(e).sort().join(',')!=='contract,offered,required,revisions'||
      typeof e.contract!=='string'||!e.contract||!Array.isArray(e.revisions)||!e.revisions.length)return false;
   const rev=e.revisions;
-  if(rev.some(r=>!Array.isArray(r)||r.length!==2||!r.every(x=>uint(x,65535)))||
+  if(rev.some(r=>!Array.isArray(r)||r.length!==2||!r.every(x=>uint(x,MAX_COMPONENT)))||
      new Set(rev.map(r=>r.join('.'))).size!==rev.length)return false;
   for(const key of ['offered','required']){
     if(!Array.isArray(e[key])||!e[key].every(token)||new Set(e[key]).size!==e[key].length)return false;
@@ -86,6 +101,8 @@ export function negotiate(left,right){
   const features=left.offered.filter(x=>right.offered.includes(x)).sort();
   if(left.contract!==right.contract||!common.length||[...left.required,...right.required].some(x=>!features.includes(x)))
     return ['INCOMPATIBLE',null];
+  // Selection, OAIF-CL-VDM-007: numerically greatest common pair (major first,
+  // then minor). Pairs are unique, so no further tie-break is reachable.
   common.sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
   return ['OK',{revision:common[0],features}];
 }

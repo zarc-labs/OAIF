@@ -13,8 +13,12 @@ repository or vendor technology.
 
 ## Rules under review
 
-- Version grammar: exactly three components, each `0|[1-9][0-9]{0,9}`; no
-  leading zeros, no build or prerelease metadata in this review scope.
+- Version grammar: exactly three components, each `0|[1-9][0-9]{0,4}` and
+  numerically `0..65535`; no leading zeros, no build or prerelease metadata in
+  this review scope. The five-digit grammar alone admits up to 99999, so the
+  numeric bound is asserted separately, as every other evaluator in this
+  repository does. See `idl/version-domain-v1.json` for the single version
+  domain and its clause identifiers.
 - `compare`: `LESS` / `EQUAL` / `GREATER`, or `INVALID`.
 - `classify`: `COMPATIBLE_PATCH` (patch increase), `COMPATIBLE_MINOR` (minor
   increase), `BREAKING_MAJOR` (major increase), `UNCHANGED`, `NON_MONOTONIC`

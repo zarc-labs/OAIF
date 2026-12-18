@@ -25,6 +25,78 @@ from artifact bytes by the resolver; authenticity, byte verification,
 source provenance and release approval remain separate external gates.
 The illustrative catalogue uses synthetic digests, not released artifacts.
 
+## Version domain
+
+Every version component in this model is drawn from one domain, recorded
+in [`idl/version-domain-v1.json`](idl/version-domain-v1.json) as clauses
+OAIF-CL-VDM-001 through OAIF-CL-VDM-011: an unsigned integer from 0 through
+65535 inclusive, written with at most five decimal digits and never with a
+leading zero. Two arities are deliberately distinct and neither is accepted
+where the other is required. A revision triple `major.minor.patch` carries
+the versioning-policy, dependency and release-identity contracts,
+including the exact revision lists above. An endpoint revision pair
+`major.minor` carries compatibility negotiation in the stateful profile.
+The pair is named separately rather than described as a triple with an
+ignored tail, because negotiation never reads a patch component.
+
+Malformed input is INVALID everywhere. A component above 65535, a sixth
+digit, a leading zero, a sign, surrounding whitespace, a non-integer value
+or the wrong arity is rejected; no evaluator coerces, clamps, truncates or
+re-reads it. The grammar alone does not enforce the bound, since
+`0|[1-9][0-9]{0,4}` admits 99999, so every evaluator asserts the numeric
+bound separately. `metamodel/versioning_model.py`,
+`metamodel/versioning_model.mjs`, `metamodel/compatibility_review.py`,
+`metamodel/compatibility_review.mjs`, `metamodel/communication_review.py`,
+`metamodel/communication_review.mjs` and `conformance/stateful.mjs` declare
+`MAX_COMPONENT` together with `MAX_COMPONENT_DIGITS`, and
+[`idl/draft-versioning-policy-v1.json`](idl/draft-versioning-policy-v1.json)
+declares `grammar.max_component`. Before this clause existed the domain
+disagreed with itself: `metamodel/versioning_model.py` accepted 1.0.70000,
+1.0.65536 and 9999999999.0.0 while
+`metamodel/compatibility_review.py` rejected all three.
+[`tests/test_versioning_model.py`](tests/test_versioning_model.py) now reads
+the bound declaration out of each module's source text and compares it to
+the record without executing any evaluator, so a future widening at one
+site fails on its own.
+
+## Endpoint compatibility rules
+
+The endpoint negotiation the stateful profile describes enforces rules the
+registered profile never stated. They are clauses now, and they are
+vectors. An endpoint is malformed unless its key set is exactly `contract`,
+`revisions`, `offered` and `required`; a surplus key is as invalid as a
+missing one (OAIF-CL-VDM-005). `contract` is a non-empty identifier
+(OAIF-CL-VDM-008). `revisions` is a non-empty list of unique two-component
+pairs within the domain above (OAIF-CL-VDM-001, OAIF-CL-VDM-003,
+OAIF-CL-VDM-006). `offered` and `required` are duplicate-free identifier
+lists and `required` is a subset of `offered` (OAIF-CL-VDM-009). Two valid
+endpoints are INCOMPATIBLE when their contract names differ, when they share
+no revision pair, or when a feature either side requires is not mutually
+offered; otherwise the selection is the greatest common pair and the
+selected features are the sorted intersection of both offers
+(OAIF-CL-VDM-007, OAIF-CL-VDM-010).
+[`test-vectors/d08-version-compat-v1.json`](test-vectors/d08-version-compat-v1.json)
+carries the boundary cases: 65535 against 65536, duplicate revision pairs,
+a missing and an extra endpoint key, a required feature outside `offered`,
+and pair-versus-triple arity confusion. Every expectation there is tagged
+SPECIFICATION_CLAUSE with the clause it derives from. The probe matrices in
+the same file are a review expectation, not a standard; the harness reports
+them as REVIEW_EXPECTATION_NOT_A_STANDARD, and the negotiated-admission
+profile must say so once its pin moves.
+
+## Implementation independence
+
+The Python and JavaScript evaluators here were authored in one campaign and
+are transliterations of a single algorithm: same guard order, same integer
+ceiling for uncertainty growth, same `elapsed > holdover` degradation test,
+same original-anchor arithmetic. Their agreement is cross-language evidence
+and must not be cited as independent organizational conformance. The pairs
+are named under implementation_independence in `idl/version-domain-v1.json`.
+What the clause set does require of them is agreement by clause, so
+[`tests/test_stateful_profiles.py`](tests/test_stateful_profiles.py) runs
+both `conformance/stateful.py` and `conformance/stateful.mjs` over every
+case above and fails on any divergence.
+
 ## Selection
 
 One revision per contract, one representation per selected revision,

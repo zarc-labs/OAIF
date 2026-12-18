@@ -1,7 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""Review-only exact-revision composition; no implicit feature enablement."""
+"""Review-only exact-revision composition; no implicit feature enablement.
+
+Version domain: OAIF-CL-VDM-001/002/004 in ``idl/version-domain-v1.json`` — an
+unsigned 0..65535 component, at most five digits, no leading zero; malformed
+input is rejected with no coercion.
+"""
 import re
+
+MAX_COMPONENT = 65535
+MAX_COMPONENT_DIGITS = 5
+REVISION_TRIPLE = re.compile(r"(0|[1-9][0-9]{0,4})(\.(0|[1-9][0-9]{0,4})){2}")
 
 
 def token(value):
@@ -10,8 +19,8 @@ def token(value):
 
 def revision(value):
     return (type(value) is str
-            and re.fullmatch(r"(0|[1-9][0-9]{0,4})(\.(0|[1-9][0-9]{0,4})){2}", value) is not None
-            and all(int(part) <= 65535 for part in value.split(".")))
+            and REVISION_TRIPLE.fullmatch(value) is not None
+            and all(int(part) <= MAX_COMPONENT for part in value.split(".")))
 
 
 def fields(value, expected):

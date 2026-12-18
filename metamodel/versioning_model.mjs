@@ -1,11 +1,23 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-/** Provider-independent version policy review model; draft only. */
-const VERSION=/^(0|[1-9][0-9]{0,9})\.(0|[1-9][0-9]{0,9})\.(0|[1-9][0-9]{0,9})$/;
+/** Provider-independent version policy review model; draft only.
+ *
+ * Version domain (OAIF-CL-VDM-001, OAIF-CL-VDM-002): each component is an
+ * unsigned integer 0..65535 written with at most five digits and no leading
+ * zero, exactly as every other evaluator in this repository applies it. The
+ * machine-readable contract is idl/version-domain-v1.json. Malformed input is
+ * INVALID everywhere and is never coerced.
+ */
+// Literal, not assembled from the constants below, so the accepted grammar is
+// grep-visible and comparable against idl/version-domain-v1.json by source text.
+const MAX_COMPONENT=65535;
+const MAX_COMPONENT_DIGITS=5;
+const VERSION=/^(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})$/;
 const MAX_SEQUENCE=64;
 function parse(value){
   if(typeof value!=="string"||!VERSION.test(value))return null;
-  return value.split(".").map(Number);
+  const parts=value.split(".").map(Number);
+  return parts.every(n=>n<=MAX_COMPONENT)?parts:null;
 }
 function compare(before,after){
   const left=parse(before),right=parse(after);

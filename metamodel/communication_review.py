@@ -1,10 +1,19 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""Synthetic local communication review: second language, no transport."""
+"""Synthetic local communication review: second language, no transport.
+
+Version domain: OAIF-CL-VDM-001/002/004 in ``idl/version-domain-v1.json``.
+"""
 import math
 import re
 
 MAX = (1 << 53) - 1
+# Version domain (OAIF-CL-VDM-001/002/004, idl/version-domain-v1.json): an
+# unsigned 0..65535 component, at most five decimal digits, no leading zero.
+# Kept module-level so the bound is greppable and comparable across evaluators.
+MAX_COMPONENT = 65535
+MAX_COMPONENT_DIGITS = 5
+VERSION_TRIPLE = re.compile(r"(0|[1-9][0-9]{0,4})(\.(0|[1-9][0-9]{0,4})){2}")
 
 
 def uint(value):
@@ -17,8 +26,8 @@ def token(value):
 
 
 def version(value):
-    return type(value) is str and re.fullmatch(r"(0|[1-9][0-9]{0,4})(\.(0|[1-9][0-9]{0,4})){2}", value) is not None and all(
-        int(part) <= 65535 for part in value.split("."))
+    return type(value) is str and VERSION_TRIPLE.fullmatch(value) is not None and all(
+        int(part) <= MAX_COMPONENT for part in value.split("."))
 
 
 def subscription(capacity):
