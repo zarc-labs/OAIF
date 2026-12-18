@@ -4731,6 +4731,30 @@
       "consumers": "unittest discover; OAIF maintainers and reviewers",
       "relevance": "build/test",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_repository_naming.py",
+      "disposition": "RETAIN",
+      "purpose": "Repository path-naming gate ported from ZARC's terminology tooling using only the standard library: sweeps every tracked file and directory against the kebab-case, numeric, ADR and Python-package conventions, refuses a register entry whose path is gone or whose path already conforms, and refuses a register section that is malformed",
+      "consumers": "unittest discover; CI; OAIF maintainers and reviewers",
+      "relevance": "build/test",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "docs/standards/naming-exceptions.json",
+      "disposition": "RETAIN",
+      "purpose": "Naming-exception register for the paths the conventions cannot admit: one entry per exact path carrying its reason, owner and the external requirement that fixes the name. Grants no rename authority; a rename still needs an owner decision and a disposition row here",
+      "consumers": "tests/test_repository_naming.py; OAIF maintainers and reviewers",
+      "relevance": "governance standard",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "pyproject.toml",
+      "disposition": "RETAIN",
+      "purpose": "Static naming analysis configuration only: declares the Ruff naming rule family (N) at target-version py312. Declares no build-system or project table, so it changes no packaging or build behaviour; tests/test_repository_naming.py asserts that no other Ruff setting is authorised here",
+      "consumers": "Ruff; tests/test_repository_naming.py; OAIF maintainers",
+      "relevance": "toolchain configuration",
+      "steward": "OAIF maintainers"
     }
   ]
 }
