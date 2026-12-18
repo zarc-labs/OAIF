@@ -408,7 +408,7 @@ def compare(a: dict, b: dict) -> dict:
         status = "DIFFERENT_ID"
     elif digest(a) == digest(b):
         status = "IDENTICAL"
-    elif {k:v for k,v in a.items() if k not in ("version","description")} == {k:v for k,v in b.items() if k not in ("version","description")}:
+    elif canonical({k:v for k,v in a.items() if k not in ("version","description")}) == canonical({k:v for k,v in b.items() if k not in ("version","description")}):
         status = "SAME_DECLARATION"
     else:
         status = "NOT_PROVEN"

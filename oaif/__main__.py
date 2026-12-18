@@ -3,6 +3,7 @@ import argparse
 import json
 import sys
 from .contract import InvalidContract, canonical, compare, digest, load, validate, validate_binding
+from .value import validate_value
 
 def safe_text(v):
     # Escape markup; the card can be rendered by a Markdown application.
@@ -23,10 +24,10 @@ def card(doc):
 def main():
     parser = argparse.ArgumentParser(description="OAIF 2.0.0 candidate authoring checker")
     sub = parser.add_subparsers(dest="command", required=True)
-    for cmd in ("validate","normalize","card","compare","binding"):
+    for cmd in ("validate","normalize","card","compare","binding","value"):
         p = sub.add_parser(cmd)
         p.add_argument("contract")
-        if cmd in ("compare","binding"): p.add_argument("other")
+        if cmd in ("compare","binding","value"): p.add_argument("other")
     args = parser.parse_args()
     try:
         doc = validate(load(args.contract))
@@ -39,6 +40,9 @@ def main():
         elif args.command == "binding":
             validate_binding(doc,load(args.other))
             print(json.dumps({"status":"VALID_REVIEW_RECORD","wire_equivalence":"NOT_ASSESSED"}))
+        elif args.command == "value":
+            validate_value(doc,load(args.other))
+            print(json.dumps({"status":"VALID_REVIEW_VALUE","wire_conformance":"NOT_ASSESSED"}))
         else:
             card(doc)
         return 0

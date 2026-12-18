@@ -8,13 +8,13 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 80,
-      "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
     },
     "typeRef": {
       "type": "string",
       "minLength": 1,
       "maxLength": 80,
-      "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
     },
     "namedType": {
       "oneOf": [
@@ -53,7 +53,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80,
-                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?$"
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?(?![\\s\\S])"
               },
               "minItems": 2,
               "maxItems": 2,
@@ -381,7 +381,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80,
-                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?$"
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?(?![\\s\\S])"
               },
               "minItems": 2,
               "maxItems": 2,
@@ -535,7 +535,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80,
-                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?$"
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?(?![\\s\\S])"
               },
               "minItems": 2,
               "maxItems": 2,
@@ -573,7 +573,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80,
-                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?$"
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?(?![\\s\\S])"
               },
               "minItems": 2,
               "maxItems": 2,
@@ -663,25 +663,25 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 25,
-              "pattern": "^[1-9][0-9]{0,24}$"
+              "pattern": "^[1-9][0-9]{0,24}(?![\\s\\S])"
             },
             "freshness_ns": {
               "type": "string",
               "minLength": 1,
               "maxLength": 25,
-              "pattern": "^[1-9][0-9]{0,24}$"
+              "pattern": "^[1-9][0-9]{0,24}(?![\\s\\S])"
             },
             "jitter_ns": {
               "type": "string",
               "minLength": 1,
               "maxLength": 25,
-              "pattern": "^(0|[1-9][0-9]{0,24})$"
+              "pattern": "^(0|[1-9][0-9]{0,24})(?![\\s\\S])"
             },
             "period_ns": {
               "type": "string",
               "minLength": 1,
               "maxLength": 25,
-              "pattern": "^[1-9][0-9]{0,24}$"
+              "pattern": "^[1-9][0-9]{0,24}(?![\\s\\S])"
             },
             "on_miss": {
               "enum": [
@@ -780,7 +780,7 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 80,
-                    "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
                   },
                   "minItems": 1,
                   "maxItems": 128,
@@ -790,7 +790,7 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 80,
-                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
                 },
                 "system_events": {
                   "type": "array",
@@ -798,7 +798,7 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 80,
-                    "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
                   },
                   "minItems": 0,
                   "maxItems": 128,
@@ -813,19 +813,19 @@
                         "type": "string",
                         "minLength": 1,
                         "maxLength": 80,
-                        "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                        "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
                       },
                       "trigger": {
                         "type": "string",
                         "minLength": 1,
                         "maxLength": 80,
-                        "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                        "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
                       },
                       "to": {
                         "type": "string",
                         "minLength": 1,
                         "maxLength": 80,
-                        "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                        "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
                       }
                     },
                     "required": [
@@ -1051,7 +1051,7 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 64,
-              "pattern": "^[0-9a-f]{64}$"
+              "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
             },
             "intended_use": {
               "type": "string",
@@ -1089,7 +1089,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80,
-                "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
               },
               "minItems": 1,
               "maxItems": 128,
@@ -1186,7 +1186,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80,
-                "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
               },
               "minItems": 1,
               "maxItems": 128,
@@ -1196,7 +1196,7 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 80,
-              "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
             },
             "convention": {
               "type": "string",
@@ -1230,7 +1230,7 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 25,
-              "pattern": "^(0|[1-9][0-9]{0,24})$"
+              "pattern": "^(0|[1-9][0-9]{0,24})(?![\\s\\S])"
             },
             "replay": {
               "enum": [
@@ -1292,13 +1292,13 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 240,
-      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){2,}$"
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){2,}(?![\\s\\S])"
     },
     "version": {
       "type": "string",
       "minLength": 1,
       "maxLength": 32,
-      "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})(?![\\s\\S])"
     },
     "description": {
       "type": "string",
@@ -1366,7 +1366,7 @@
         "type": "string",
         "minLength": 1,
         "maxLength": 240,
-        "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){2,}$"
+        "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){2,}(?![\\s\\S])"
       },
       "minProperties": 0,
       "maxProperties": 32

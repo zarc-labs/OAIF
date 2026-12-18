@@ -14,6 +14,7 @@
 | safety_observation.yaml | Safety context and evidence boundary, no qualification |
 | stateful_config.yaml | Logical write, access policy and state graph |
 | structured_data.yaml | Bounded structured types, nullable vs optional, exact rationals |
+| values/temperature.json, values/structured.json | Exact semantic sample value documents |
 | temperature.binding.json | Deliberately unsupported illustrative mapping, source identity bound |
 
 All examples are fictitious, review-only. No real vehicle identifiers, proprietary interfaces, actual model artifacts, executable controls or claims of qualified hardware. The checker validates authoring structure and selected semantics, not runtime exchange. Run commands from root as shown in README.

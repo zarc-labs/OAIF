@@ -34,6 +34,7 @@ optional standards-based bindings; no mandatory runtime, middleware, OS, program
 | --- | --- |
 | [Vision and architecture](specification/architecture.md) | Scope, stakeholders, project boundaries, profiles and adaptation |
 | [Core contract](specification/core.md) | Authoring grammar, identity, types, interaction semantics and normalization |
+| [Review values](specification/review-values.md) | Portable, exact semantic test-value representation |
 | [Profiles](specification/profiles.md) | Required facets and specialized behavior |
 | [Interoperability](specification/interoperability.md) | Binding, discovery, compatibility, third-party standards and limitations |
 | [Assurance](specification/assurance.md) | Timing, safety, zero trust, AI, privacy, lifecycle, evidence |
@@ -53,11 +54,12 @@ python -m pip install -r requirements.txt
 python -m oaif validate examples/temperature.yaml
 python -m oaif normalize examples/temperature.yaml
 python -m oaif card examples/temperature.yaml
+python -m oaif value examples/temperature.yaml examples/values/temperature.json
 python -m oaif compare examples/temperature.yaml examples/temperature.yaml
 python -m unittest discover -s tests -v
 ```
 
-See [examples](examples/README.md) and [machine-readable schemas](schemas/README.md). JSON Schema checks document structure; the separate semantic checker checks references, bounds, profile completeness and selected cross-field invariants. It does **not** prove payload, protocol, hardware, real-time, security or system conformance.
+See [examples](examples/README.md) and [machine-readable schemas](schemas/README.md). JSON Schema checks document structure; the separate semantic checker checks references, bounds, profile completeness and selected cross-field invariants. The review-value checker verifies sample values against candidate types; this does **not** prove runtime payload, protocol, hardware, real-time, security or system conformance.
 
 ## Ecosystem
 

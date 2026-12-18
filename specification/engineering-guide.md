@@ -19,6 +19,7 @@ Run from the repository root with installed requirements:
 - `python -m oaif normalize FILE`: deterministic JSON file representation.
 - `python -m oaif card FILE`: Markdown view of contract identity, members, types, profiles and facets; not normative.
 - `python -m oaif compare OLD NEW`: conservative declaration comparison; output status IDENTICAL, SAME_DECLARATION, DIFFERENT_ID or NOT_PROVEN, not a runtime qualification verdict.
+- `python -m oaif value CONTRACT VALUE_FILE`: checks a portable review value against declared type/member, not actual runtime encoding.
 - `python -m oaif binding CONTRACT BINDING`: checks candidate binding record structure and source coverage/digest, not actual target behavior.
 - `python -m unittest discover -s tests -v`: authored example and negative checker tests.
 

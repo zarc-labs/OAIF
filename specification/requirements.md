@@ -34,5 +34,6 @@ Status values below describe evidence scope, never product acceptance. Every req
 | OAIF2-028 | No mandatory runtime, cloud, vendor or AI | Architecture review; independent consumer implementations pending |
 | OAIF2-029 | External standards evaluation, licensing and provenance | references and governance; rights clearance pending |
 | OAIF2-030 | No silent release admission, certification or cutover | release-gates.json; exact independent approval required |
+| OAIF2-031 | Portable review-value validation without mandatory runtime encoding | test_value campaign; independent payload implementation pending |
 
-Further domain-specific requirements should be derived from rights-cleared OEM/supplier use cases and reviewed with stakeholders. These 30 candidate obligations establish the architecture and reference-tool scope; they are not a claim that every possible automotive interface has been cataloged.
+Further domain-specific requirements should be derived from rights-cleared OEM/supplier use cases and reviewed with stakeholders. These 31 candidate obligations establish the architecture and reference-tool scope; they are not a claim that every possible automotive interface has been cataloged.
