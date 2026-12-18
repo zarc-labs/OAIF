@@ -190,5 +190,28 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     ]).decode().strip()
                     self.assertEqual(original, historical)
                     self.assertEqual(current, successors[path], path)
+                elif (path, historical) == (
+                    "governance/production-qualification.md",
+                    "4222d550c0fe429fed6c8578f0d47b181a65ce2b",
+                ):
+                    # Reviewed successor: the 2026-12-18 citation-truthfulness fix
+                    # corrected two untrue statements in this qualification record.
+                    # It told the reader to preserve a `pre-1.0.0` tag, but the
+                    # estate-wide tag purge of 2026-12-18 removed that tag, and
+                    # because deleting a tag deletes its GitHub Release the
+                    # prerelease listing went with it; the repository now has no
+                    # tag and no release at all. The record cites the commit
+                    # 088d70c2e30953c09c46e988a8ce422d35174402 instead and states
+                    # plainly that no tag is published, and the matching
+                    # version/history gate row no longer instructs retaining a
+                    # prerelease that cannot be fetched. The historical pin still
+                    # holds at this index's own source revision; require the exact
+                    # reviewed successor. All other drift fails.
+                    original = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        "4dfb6a0ea656cb14a9e8b64513091668fa4e6652:" + path,
+                    ]).decode().strip()
+                    self.assertEqual(original, historical)
+                    self.assertEqual(current, "3b54e7ae67d7ac5386418005bc7e05d4e6c09755", path)
                 else:
                     self.assertEqual(current, historical, path)
