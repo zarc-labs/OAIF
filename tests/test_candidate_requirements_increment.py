@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class CandidateRequirementsTests(unittest.TestCase):
     def test_candidate_scope_and_trace(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C048 (see conformance/verification_disposition.py).
         def read(path):
             return json.loads((ROOT / path).read_text(encoding="utf-8"))
         data = read("requirements/draft-increment-01/candidates.json")

@@ -29,8 +29,20 @@ level agreements or admission decisions.
 
 ## Files
 
-- `vectors.json` — 6 hand-written vectors, 24 events, expected per-event
-  statuses written before implementation and verified unchanged.
+- `vectors.json` — 6 vectors, 24 events, with an `oracle_provenance` block.
+  Earlier revisions of this README stated that the expected per-event statuses
+  were "written before implementation and verified unchanged". **That claim is
+  not supported by the repository history and is withdrawn.** `vectors.json`,
+  `metamodel/capability_model.py`, `metamodel/capability_model.mjs`, both
+  `check_capability_review.mjs` harnesses and
+  `idl/draft-capability-model-v1.json` were first committed together in
+  `e1abca8` (2026-12-16 12:15), so git cannot show that any expectation preceded
+  the code it locks. The vectors are therefore classified
+  `IMPLEMENTATION_CAPTURED` with `independent_signoff: NOT_RECORDED`: they are
+  behavior-locking regression captures of this repository's own implementation,
+  not an independent oracle. The rules they exercise are stated above and in the
+  IDL, but re-deriving each expected status from those rules (and recording an
+  independent sign-off) is an open item, not a completed one.
 - `model.json` — review scope and fixture counts.
 - Implementations: `metamodel/capability_model.py` and
   `metamodel/capability_model.mjs`; vector checks:

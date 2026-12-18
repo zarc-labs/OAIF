@@ -35,10 +35,12 @@ def compiler_version_line(compiler):
 
 class CounterSDKReviewTests(unittest.TestCase):
     def test_generation(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C077 (see conformance/verification_disposition.py).
         subprocess.run(["node", str(ROOT / "generators/check_counter_review.mjs"), "--check"],
                        cwd=ROOT, check=True, timeout=30)
 
     def test_installed_native_consumers(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C027 (see conformance/verification_disposition.py).
         c_compiler = resolve_compiler(C_COMPILER_CANDIDATES)
         cxx_compiler = resolve_compiler(CXX_COMPILER_CANDIDATES)
         if c_compiler is None and cxx_compiler is None:

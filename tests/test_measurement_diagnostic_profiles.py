@@ -12,6 +12,7 @@ def fixture(name):
 
 class MeasurementDiagnosticTests(unittest.TestCase):
     def test_measurement(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C044, OAIF-REQ-C074 (see conformance/verification_disposition.py).
         f = fixture("draft-resource-measurement-v1.json")
         for v in f["vectors"]:
             self.assertEqual(admit_measurement(v["record"]),v["expected"],v["id"])
@@ -19,5 +20,6 @@ class MeasurementDiagnosticTests(unittest.TestCase):
             self.assertEqual(list(counter_delta(v["before"],v["after"])),v["expected"],v["id"])
 
     def test_diagnostics(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C038 (see conformance/verification_disposition.py).
         for v in fixture("draft-diagnostic-correlation-v1.json")["vectors"]:
             self.assertEqual(list(correlate(v["allocation"],v["records"])),v["expected"],v["id"])

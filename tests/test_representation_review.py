@@ -11,6 +11,7 @@ BASE = ROOT / "metamodel/representation-review-01"
 
 class RepresentationReviewTests(unittest.TestCase):
     def test_python_fixtures(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C005, OAIF-REQ-C011, OAIF-REQ-C016, OAIF-REQ-C025, OAIF-REQ-C078 (see conformance/verification_disposition.py).
         f = json.loads((BASE / "vectors.json").read_text(encoding="utf-8"))
         for row in f["roundTrips"]:
             for case in row["cases"]:
@@ -23,6 +24,7 @@ class RepresentationReviewTests(unittest.TestCase):
             self.assertEqual(decode(row["context"], row["data"]), {"status": "REFUSED"}, row["id"])
 
     def test_js_fixtures(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C005, OAIF-REQ-C025 (see conformance/verification_disposition.py).
         f = json.loads((BASE / "vectors.json").read_text(encoding="utf-8"))
         expected = {"roundTrips": sum(len(r["cases"]) for r in f["roundTrips"]),
                     "encodeRefusals": len(f["encodeRefusals"]),

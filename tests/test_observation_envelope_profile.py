@@ -9,6 +9,7 @@ FIXTURE = json.loads((ROOT / "test-vectors/draft-observation-envelope-v1.json").
 
 class EnvelopeTests(unittest.TestCase):
     def test_vectors(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C015, OAIF-REQ-C016 (see conformance/verification_disposition.py).
         for v in FIXTURE["vectors"]:
             with self.subTest(case=v["id"]):
                 self.assertEqual(admit(v["record"]), v["expected"])
@@ -16,6 +17,7 @@ class EnvelopeTests(unittest.TestCase):
             self.assertEqual(map_projection(v["input"]), v["expected"])
 
     def test_freshness(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C014, OAIF-REQ-C083 (see conformance/verification_disposition.py).
         r = FIXTURE["vectors"][0]["record"]
         self.assertEqual(freshness(r, "clock.a", "epoch.a", 110, 10), "OK")
         self.assertEqual(freshness(r, "clock.a", "epoch.a", 111, 10), "STALE")
@@ -23,6 +25,7 @@ class EnvelopeTests(unittest.TestCase):
         self.assertEqual(freshness(r, "clock.b", "epoch.a", 110, 10), "INCOMPATIBLE")
 
     def test_streams_and_epoch(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C017, OAIF-REQ-C018 (see conformance/verification_disposition.py).
         r = FIXTURE["vectors"][0]["record"]
         registry, result = register({}, r)
         self.assertEqual(result, "OK")
