@@ -23,9 +23,9 @@ single product-version authority in `CMakeLists.txt` (see
 declaration, not a publication act: the tag and Release exist because of the
 separate authorized act, not because of the declaration. Re-measured 2026-12-18
 after that act: `gh api repos/zarc-labs/OAIF/releases` → 1, `git ls-remote --tags
-origin` returns 13 lines of which 11 are non-release `archive/2026-12-18/**`
-work-in-progress rescue snapshots and 2 are the `v1.0.0` tag object plus its
-peeled commit, so the true statement was formerly "no release-shaped tag" and is
+origin` returns 26 lines of which 24 are non-release `archive/2026-12-18/**`
+work-in-progress rescue snapshots (18 tag names plus 6 peeled entries) and 2 are the
+`v1.0.0` tag object plus its peeled commit, so the true statement was formerly "no release-shaped tag" and is
 now "one release-shaped tag, `v1.0.0`". Earlier wording in this preamble asserted
 that no release tag, GitHub Release or release asset exists; it was accurate when
 measured and is superseded here. Published artifact identities are therefore two:
@@ -40,6 +40,31 @@ baseline**, a separate namespace that this product bump did not change.
 ## [Unreleased]
 
 ### Added
+
+- `governance/decision-records/2026-12-18-006-branch-protection-anchor-refresh.md`:
+  the owner-approved anchor regeneration that issue #204 names as the only admissible
+  route to correct `governance/admission-readiness.json`. Its `branch_protection`
+  object now states `ENFORCED EXCEPT ADMINISTRATOR BYPASS` for both branches with the
+  2026-12-18 read-back (`required_approving_review_count 1`,
+  `require_code_owner_reviews`, `required_conversation_resolution`, strict required
+  context `Required consolidated verification verdict`, `enforce_admins false`,
+  `required_signatures false`, no ruleset), the corrected `required_job` (`verdict`,
+  which is the job that produces that context — `verify` is a different job in the same
+  workflow), the measurement source, and a limitation saying plainly that an
+  administrator can still merge without the review or the verdict. The gate was
+  strengthened, not relaxed: `tests/test_semantic_release_scope.py` still reproduces
+  the historical anchor blob `3ad1c0c34bca155f97ead4cb216c41d5fdcebff5` at the
+  release-scope reference commit, now additionally requires the HEAD bytes to hash to
+  the declared successor `f247fc028a424c97dcf0f7a9d49638d3ed2861d1`, and requires every
+  other top-level key to stay byte-identical, so only `branch_protection` can differ.
+  `requirements/draft-increment-01/review-evidence-index.json` keeps its seven
+  historical pins and carries the successor through `REVIEWED_SUCCESSORS`; records 002
+  and 005 are byte-unchanged; `governance/branch-protection-enforcement.json` moves the
+  entry from `dependent_artifacts_not_refreshed` to `dependent_artifacts_refreshed`
+  instead of deleting it; `governance/build_status_site.py` no longer narrates a
+  stale pin that has been refreshed. Nothing is admitted: all eight decisions stay
+  `NOT RECORDED`, `normative_admission` stays `false`, and no tag, ref, protection
+  setting or release is touched by this change (2026-12-18).
 
 - `.github/workflows/shared-free-quality-review.yml`: a `workflow_dispatch`-only
   caller of `zarc-labs/.github/.github/workflows/shared-free-quality-review.yml`
@@ -129,7 +154,7 @@ baseline**, a separate namespace that this product bump did not change.
   tokens with ZARC's 9-member `enum zarc_result`. It lists five exact
   `ADMIN_ACTION_REQUIRED` commands, none of which was executed, and it reports a
   stop-and-report conflict rather than editing a gate: `governance/admission-readiness.json`
-  still says `ADMINISTRATION REQUIRED` for both branches although both are protected,
+  said `ADMINISTRATION REQUIRED` for both branches although both are protected,
   because `tests/test_admission_readiness.py` asserts that exact dictionary and
   `tests/test_semantic_release_scope.py` requires the file's bytes to equal release-scope
   anchor blob `3ad1c0c34bca155f97ead4cb216c41d5fdcebff5`. Correcting the file needs
@@ -170,10 +195,11 @@ baseline**, a separate namespace that this product bump did not change.
   as an owner decision, because a required approving review combined with
   `enforce_admins: true` cannot be satisfied in an estate with no second human
   reviewer. The record also reports that
-  `governance/admission-readiness.json` still reads `ADMINISTRATION REQUIRED`
-  for both branches and is a blob-pinned release-scope anchor at
+  `governance/admission-readiness.json` read `ADMINISTRATION REQUIRED`
+  for both branches and was a blob-pinned release-scope anchor at
   `3ad1c0c`, so refreshing it — and the published status-site text derived from
-  it — is owner-gated and was not worked around (issue #23, 2026-12-18).
+  it — was owner-gated and was not worked around; the authorized refresh landed the
+  same day under decision record 006 (issue #23, 2026-12-18).
 - `governance/admission-decision-review-2026-12-17.json`: honest assessment of
   the eight admission gates for issue #16. All eight remain NOT RECORDED and
   none is recordable under delegated-agent authority, because the recorded

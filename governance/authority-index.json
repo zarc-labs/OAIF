@@ -232,7 +232,7 @@
       ],
       "authority_field": "current_authority",
       "mutation_rule": "governance/release_readiness.py raises unless all eight decisions stay {\"state\": \"NOT RECORDED\", \"evidence\": null}, and governance/publication_checklist.py returns 2 unconditionally. This index records that constraint; it relaxes nothing.",
-      "stale_field_note": "Its branch_protection entries read 'ADMINISTRATION REQUIRED' and are stale in the understating direction per GOVERNANCE.md and decision record 002; deliberately not refreshed because the file is blob-anchored by governance/semantic-release-scope-review.json.",
+      "stale_field_note": "Its branch_protection entries read 'ENFORCED EXCEPT ADMINISTRATOR BYPASS' and carry the 2026-12-18 read-back with an explicit enforce_admins limitation. The pre-enforcement 'ADMINISTRATION REQUIRED' wording was stale in the understating direction per GOVERNANCE.md and decision record 002 and was refreshed under owner authorization by decision record 006, which declares the successor blob rather than rewriting the release-scope anchor.",
       "revision_repository": null
     },
     {

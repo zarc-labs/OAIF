@@ -5214,6 +5214,14 @@
    "steward": "OAIF maintainers"
   },
   {
+   "path": "governance/decision-records/2026-12-18-006-branch-protection-anchor-refresh.md",
+   "disposition": "RETAIN",
+   "purpose": "Decision record 006: owner-approved refresh of the branch_protection anchor in governance/admission-readiness.json (issue zarc-labs/OAIF#204, the stop-and-report item of record 002) — declares reference pin 3ad1c0c34bca155f97ead4cb216c41d5fdcebff5 and successor blob f247fc028a424c97dcf0f7a9d49638d3ed2861d1, records the 2026-12-18 live branch-protection readback for both refs (one approving review, code-owner reviews, conversation resolution, strict required context Required consolidated verification verdict, enforce_admins false, required_signatures false, no ruleset), and states the rule that only the branch_protection object may differ from the release-scope reference-commit bytes. Admits nothing; records no admission decision; authorizes no publication.",
+   "consumers": "tests/test_semantic_release_scope.py check_pin (declared successor validation), tests/test_admission_readiness.py, governance/build_status_site.py, release reviewers and the decision-record naming gate; indexed by governance/decision-records/index.md; continues governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md stop_and_report and governance/decision-records/2026-12-18-005-post-promotion-release-surface-evidence.md",
+   "relevance": "release-surface truthfulness: retires the last pinned record that contradicted the measured enforcement state",
+   "steward": "OAIF maintainers"
+  },
+  {
    "path": ".github/workflows/shared-free-quality-review.yml",
    "disposition": "RETAIN",
    "purpose": "workflow_dispatch-only caller of the org-pinned shared free quality review, using zarc-labs/.github/.github/workflows/shared-free-quality-review.yml at revision c274b6b43efcc26043f8bc4026ad30e547c53c19",

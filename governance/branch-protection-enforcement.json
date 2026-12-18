@@ -384,36 +384,68 @@
       "scope_not_claimed_as_solved": "Issue #23 is not reported as fully closed by this record: the administrator-bypass element of the approved policy is unapplied and awaits an owner decision."
     }
   ],
-  "dependent_artifacts_not_refreshed": [
+  "dependent_artifacts_not_refreshed": [],
+  "dependent_artifacts_refreshed": [
     {
       "path": "governance/admission-readiness.json",
       "field": "branch_protection",
-      "current_recorded_value": {
+      "prior_recorded_value": {
         "main": "ADMINISTRATION REQUIRED",
         "pre-main": "ADMINISTRATION REQUIRED",
         "required_workflow": "Standalone review verification",
         "required_job": "verify"
       },
+      "refreshed_value_state": "ENFORCED EXCEPT ADMINISTRATOR BYPASS on both branches, with required_job corrected to verdict, the required context named, a measured block carrying the read-back platform fields, a measured_on date, the measurement source and an explicit enforce_admins limitation",
       "blob_pin": "3ad1c0c34bca155f97ead4cb216c41d5fdcebff5",
+      "successor_blob": "f247fc028a424c97dcf0f7a9d49638d3ed2861d1",
       "pinned_by": "governance/semantic-release-scope-review.json -> anchors",
       "pin_verified_live": true,
+      "pin_rewritten": false,
       "consumers": [
         "tests/test_admission_readiness.py asserts the exact branch_protection dictionary",
-        "governance/build_status_site.py renders branch_protection for main into the published status site and states that enforcement depends on repository administrator settings",
+        "tests/test_semantic_release_scope.py check_pin compares HEAD bytes against the release-scope anchor bytes and now validates the declared successor",
+        "tests/test_consolidated_evidence.py compares the seven historical related_design pins of requirements/draft-increment-01/review-evidence-index.json against the git index and now carries the successor through REVIEWED_SUCCESSORS",
+        "governance/build_status_site.py quotes branch_protection verbatim into the published status site",
         "governance/release_readiness.py RECORDS includes the file in the admission matrix"
       ],
-      "action_taken": "none",
-      "why": "The file is a blob-pinned release-scope anchor. Editing it without refreshing the anchor fails tests/test_semantic_release_scope.py, which requires the HEAD bytes of this file to equal the reference-commit bytes of its pinned anchor; tests/test_admission_readiness.py additionally asserts the exact branch_protection dictionary above, and five governed files pin blob 3ad1c0c34bca155f97ead4cb216c41d5fdcebff5 (governance/2026-12-16-exact-main-review-register.json, this file, governance/semantic-release-scope-review.json, requirements/draft-increment-01/review-evidence-index.json, requirements/draft-increment-01/review-trace-reconciliation-029.json). Refreshing therefore requires owner-approved anchor regeneration and cannot be done by weakening those gates, which is forbidden. The published status-site text consequently still reads ADMINISTRATION REQUIRED and understates the applied enforcement until that anchor is refreshed. This is reported rather than worked around.",
+      "action_taken": "owner-approved anchor refresh executed",
+      "why": "The file is a blob-pinned release-scope anchor, so the refresh required a declared successor rather than a silent re-pin. tests/test_semantic_release_scope.py still reproduces blob 3ad1c0c34bca155f97ead4cb216c41d5fdcebff5 at the release-scope reference commit and now additionally requires the HEAD bytes to hash to the successor declared in decision record 006, with every top-level key other than branch_protection byte-identical to the reference-commit object. The historical pin is not rewritten anywhere it functions as history: governance/semantic-release-scope-review.json keeps it, the seven rows in requirements/draft-increment-01/review-evidence-index.json keep it and are carried through the successor table, requirements/draft-increment-01/review-trace-reconciliation-029.json resolves against its own source_commit, governance/2026-12-16-exact-main-review-register.json stays anchored at its own revision, and decision records 002 and 005 are byte-unchanged.",
       "governance_documentation_gap": {
         "finding": "Issue #167 asserts that refreshing admission-readiness.json requires an owner pin-refresh decision under GOVERNANCE.md. Measured 2026-12-18 against origin/main: GOVERNANCE.md is 119 lines and contains zero matches for 'pin', 'digest', 'blob' or 'refresh'; it references governance/admission-readiness.json (lines 25 and 58-59) and its 'ADMINISTRATION REQUIRED' text but contains no anchor pin-refresh provision. The assertion is therefore not backed by GOVERNANCE.md text (finding b: a genuine documentation gap in the cited provision), but the operational blocker is real and stronger than the citation: the refresh is blocked by the hard CI gates named in 'why'. No GOVERNANCE.md provision was added speculatively; recording a provision there is an owner decision.",
         "recorded": "2026-12-18",
-        "recorded_by": "DELEGATED_AGENT_EXECUTED_2026-12-18"
+        "recorded_by": "DELEGATED_AGENT_EXECUTED_2026-12-18",
+        "reverified": "2026-12-18",
+        "reverified_by": "DELEGATED_AGENT_ANCHOR_REFRESH_2026-12-18",
+        "reverification": "The finding above is kept as authored and is no longer current. Re-measured at b3d62678a70b1589c48d2025b0766f90a217158f, GOVERNANCE.md is 318 lines and carries ten matches for that vocabulary, including the pin-refresh provision the finding said was absent (lines 153-163 and 297-304), so the documentation gap in the cited provision has been closed by later waves. The owner pin-refresh provision now exists and this refresh is the first decision taken under it."
       },
       "refresh_decision": {
-        "decision": "do-not-refresh",
+        "decision": "refreshed",
+        "prior_decision": "do-not-refresh",
         "recorded": "2026-12-18",
         "recorded_by": "DELEGATED_AGENT_EXECUTED_2026-12-18",
-        "reason": "Refreshing governance/admission-readiness.json would fail tests/test_semantic_release_scope.py (HEAD bytes must equal the reference-commit bytes for this pinned anchor) and tests/test_admission_readiness.py (exact branch_protection dictionary assertion), and would orphan five historical blob pins of 3ad1c0c34bca155f97ead4cb216c41d5fdcebff5. Correcting the pin requires owner-approved regeneration of the release-scope anchor; doing it unilaterally would either weaken a gate or rewrite a pinned release-scope artifact. The stale ADMINISTRATION REQUIRED text is reported here instead."
+        "executed_by": "DELEGATED_AGENT_ANCHOR_REFRESH_2026-12-18",
+        "reason": "The blocker was that correcting the pin requires owner-approved regeneration of the release-scope anchor, and doing it unilaterally would either weaken a gate or rewrite a pinned release-scope artifact. The owner authorized the route on 2026-12-18 for issue zarc-labs/OAIF#204, so the anchor is refreshed by declared successor rather than by weakening any gate: the historical pin, the reference-commit byte comparison and the requirement that only branch_protection may differ are all still asserted.",
+        "record": "governance/decision-records/2026-12-18-006-branch-protection-anchor-refresh.md",
+        "issue": "zarc-labs/OAIF#204",
+        "live_state_read_back": {
+          "measured_on": "2026-12-18",
+          "method": "gh api repos/zarc-labs/OAIF/branches/main/protection and gh api repos/zarc-labs/OAIF/branches/pre-main/protection",
+          "both_branches": {
+            "required_status_contexts": ["Required consolidated verification verdict"],
+            "strict_status_checks": true,
+            "required_approving_review_count": 1,
+            "require_code_owner_reviews": true,
+            "dismiss_stale_reviews": true,
+            "require_last_push_approval": false,
+            "required_conversation_resolution": true,
+            "allow_force_pushes": false,
+            "allow_deletions": false,
+            "required_signatures": false,
+            "enforce_admins": false
+          },
+          "rulesets": [],
+          "unapplied_element": "enforce_admins remains false, so the administrator-bypass element of the approved policy is still unapplied and issue #23 is still not reported as fully closed by this record"
+        }
       }
     }
   ]

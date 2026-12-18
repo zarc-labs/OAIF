@@ -37,6 +37,20 @@ CUTOVER_DECISION = "governance/codename-cutover-decision-2026-12-18.json"
 CUTOVER_LABELS = {"py-d03-numeric": "py-numeric-semantics",
                   "py-d04-epoch-stream": "py-observation-stream-epoch",
                   "py-d04-envelope-extension": "py-observation-envelope-extension"}
+# Owner-approved anchor regeneration for issue #204 (decision record 006): the
+# branch_protection object of the admission-readiness record was refreshed to the
+# measured platform state. The release-scope register keeps the historical pin, so
+# the successor is admitted by declaration, and only that one object may drift.
+ANCHOR_REFRESH_RECORD = ("governance/decision-records/"
+                         "2026-12-18-006-branch-protection-anchor-refresh.md")
+ADMISSION_BRANCH_PIN = ("governance/admission-readiness.json",
+                        "3ad1c0c34bca155f97ead4cb216c41d5fdcebff5")
+
+
+def json_block(text):
+    match = re.search(r"```json\n(.*?)\n```", text, re.DOTALL)
+    assert match, "decision record carries no machine-readable JSON block"
+    return json.loads(match.group(1))
 
 
 def git(*args):
@@ -314,6 +328,31 @@ class SemanticReleaseScopeTests(unittest.TestCase):
                         new["registry"]["blob"],
                         decision["pin_refresh"]["anchor_successors"][
                             "registry/draft-interfaces.json"]["successor_blob"])
+            elif (path, pin) == ADMISSION_BRANCH_PIN:
+                # Owner-approved branch_protection anchor refresh, validated against
+                # decision record 006: exact successor blob, and only the
+                # branch_protection object may differ from the reference-commit bytes.
+                refresh = json_block(git("show", f"{head}:{ANCHOR_REFRESH_RECORD}")
+                                     .decode("utf-8"))["pin_refresh"]
+                self.assertEqual(refresh["anchor"], path)
+                self.assertEqual(refresh["field"], "branch_protection")
+                self.assertEqual(refresh["reference_pin"], pin)
+                self.assertEqual(refresh["reference_commit"], reference)
+                self.assertEqual(blob(data), refresh["successor_blob"])
+                self.assertEqual(len(data), refresh["successor_bytes"])
+                old = load_object(original)
+                new = load_object(data)
+                self.assertEqual(sorted(old), sorted(new))
+                for key in sorted(set(old) - {"branch_protection"}):
+                    self.assertEqual(new[key], old[key],
+                                     f"{key} drifted under the anchor refresh")
+                self.assertEqual(sorted(new["branch_protection"]),
+                                 refresh["admitted_key_set"])
+                for name, value in sorted(refresh["admitted_values"].items()):
+                    self.assertEqual(new["branch_protection"][name], value)
+                self.assertIs(new["normative_admission"], False)
+                self.assertTrue(all(row["state"] == "NOT RECORDED"
+                                    for row in new["decisions"].values()))
             else:
                 self.assertEqual(data, original)
         return load_object(data) if path in ANCHORS else None

@@ -24,6 +24,15 @@ BASE = ROOT / "requirements/draft-increment-01"
 # change test bytes without changing any reviewed expectation, so each pin is
 # carried forward explicitly instead of being silently re-pinned.
 REVIEWED_SUCCESSORS = {
+    # Owner-approved anchor refresh (issue zarc-labs/OAIF#204, decision record 006):
+    # governance/admission-readiness.json branch_protection was corrected from the
+    # pre-enforcement "ADMINISTRATION REQUIRED" to the measured state, with the
+    # enforce_admins limit stated in the record itself. Only that one object changed;
+    # the eight NOT RECORDED decisions, the candidate/contract identity and
+    # normative_admission are byte-identical to the reviewed input. The historical pin
+    # holds at the index's own source_commit.
+    ('governance/admission-readiness.json',
+     '3ad1c0c34bca155f97ead4cb216c41d5fdcebff5'): 'f247fc028a424c97dcf0f7a9d49638d3ed2861d1',
     # Research-provenance wave (finding OAIF-C14): governance/requirements-engineering-execution.md
     # gained the measured research-coverage section -- the 47 screened source records with their
     # review levels, the single-pass convenience-sample method and its limits, and the review-level
@@ -139,8 +148,12 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     self.assertEqual(original, historical)
                     # Reviewed successor 06a2fab (licensing transition), then
                     # the portability fix wave added explicit UTF-8 fixture
-                    # reads (encoding="utf-8"), moving the blob to 03afc02.
-                    self.assertEqual(current, "03afc0266b9dba049e112d5493bcd2e92761e7fa", path)
+                    # reads (encoding="utf-8"), moving the blob to 03afc02,
+                    # then the owner-approved branch_protection anchor refresh
+                    # (issue zarc-labs/OAIF#204, decision record 006) replaced
+                    # the exact-dictionary assertion with the measured read-back
+                    # plus the workflow-name coupling, moving it to 6e784c8.
+                    self.assertEqual(current, "6e784c81239b13a7927157cd60ddc01e892067b0", path)
                 elif (path, historical) in {
                     ("conformance/run_review.py", "c25431193bf8891032fabb46a953357368beef73"),
                     ("tests/test_review_conformance_runner.py", "fa9a150d6bf4751b3c7a52bc04dc365399c58bdf"),
