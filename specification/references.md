@@ -45,3 +45,5 @@ These public entry points support the design rationale. No full-text licensed st
 | ISO 26262, ISO 21448, ISO/SAE 21434, ISO 24089, ISO/PAS 8800 | Applicability and independent automotive assurance evaluation |
 
 European, American, Japanese, Chinese, Korean, Indian and other regional catalogs, suppliers and regulatory ecosystems are in future mapping evaluation scope. Do not infer access to nonpublic OEM interfaces. External standards provide complementary layers, not a mandate to incorporate dozens of dependencies.
+
+The binding register adds publisher entry points for the specific global and regional evaluation targets; see [global binding catalog](../bindings/catalog.json). The executable slice references are pinned by the candidate profile specification, not qualified native-stack or vendor versions.

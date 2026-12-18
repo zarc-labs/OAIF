@@ -4,6 +4,8 @@
 - profiles.json: profile-to-required-facet registry; semantic checker resolves it.
 - binding.schema.json: review-only mapping record, separate from the contract. No runtime binding generation is asserted.
 - composition.schema.json: review-only graph with exact identity/version/digest and component roles; not a runtime topology or deployment descriptor.
+- wire-plan.schema.json: exact per-member versioned executable slice plan, cross-checked semantically against the source.
+- binding-catalog.schema.json: global evaluation register, with planned and executable-slice states only; no qualified state asserted.
 - Semantic rules in specification/core.md and profiles.md are additional to these schemas. A schema pass is not semantic or runtime conformance.
 
 The specifications and schemas are versioned together. Reconcile contradictions before admission.

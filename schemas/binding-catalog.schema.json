@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/2/binding-catalog.schema.json",
+  "title": "Global candidate binding evaluation catalog",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "oaif.binding-catalog/2.0.0"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9-]+$",
+            "maxLength": 80
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "layer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "regions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "reference": {
+            "type": "string",
+            "pattern": "^https://",
+            "maxLength": 4096
+          },
+          "state": {
+            "enum": [
+              "EXECUTABLE_SLICE",
+              "PLANNED_NOT_TESTED"
+            ]
+          },
+          "profile": {
+            "enum": [
+              null,
+              "json_u32",
+              "xml_u32",
+              "cbor_u32",
+              "protobuf_u32",
+              "msgpack_u32",
+              "can_payload_u32_le",
+              "modbus_read_u32",
+              "http_openapi_u32",
+              "cloudevents_u32"
+            ]
+          },
+          "profile_version": {
+            "enum": [
+              null,
+              "1.0.0"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "qualification": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "layer",
+          "regions",
+          "reference",
+          "state",
+          "profile",
+          "profile_version",
+          "scope",
+          "qualification"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "EXECUTABLE_SLICE"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "profile": {
+                  "enum": [
+                    "json_u32",
+                    "xml_u32",
+                    "cbor_u32",
+                    "protobuf_u32",
+                    "msgpack_u32",
+                    "can_payload_u32_le",
+                    "modbus_read_u32",
+                    "http_openapi_u32",
+                    "cloudevents_u32"
+                  ]
+                },
+                "profile_version": {
+                  "const": "1.0.0"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "profile": {
+                  "type": "null"
+                },
+                "profile_version": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "format",
+    "scope",
+    "entries"
+  ],
+  "additionalProperties": false
+}

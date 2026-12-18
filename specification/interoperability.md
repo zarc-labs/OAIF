@@ -12,7 +12,7 @@ A deployment chooses a verified provider/binding and records that choice, source
 
 A real binding specification defines representation for primitive values, overflow and rounding, optional vs nullable, type identifiers, enum/union evolution, bounded lengths, endianness, layout/alignment/ABI when applicable, timestamp domain, reference frame, status and error codes, correlation, sequence, delivery/QoS, deadlines, cancellation, recovery, identity and authorization, supported versions and limitations. Native buffers specify lifetime, ownership, synchronization, alignment, memory domain, accessibility, transfer and explicit fallback; a shared pointer is never a universal wire address. Timing and actual resource limits are verified on the implementation, not derived solely from the mapping.
 
-## Technology targets (evaluation backlog, not implemented)
+## Technology targets (see global evaluation register and limited executable slices)
 
 | Domain | Existing approach | OAIF role |
 | --- | --- | --- |
@@ -30,6 +30,8 @@ A real binding specification defines representation for primitive values, overfl
 | Requirements | OMG ReqIF | Trace and requirement exchange |
 | AI tools | MCP | Explicitly authorized read-only/approved operation projection, not a trust boundary |
 | Other vehicle domains | ISO 15118/OCPP, SAE J1939/FMS, V2X standards, regional OEM profiles | Domain-specific evaluation |
+
+The [global binding program](../bindings/README.md) defines the executable slices, scope and qualification gate. The core binding review records remain distinct from versioned single-member wire plans. A tested slice does not establish full native-stack compatibility.
 
 Imported specifications are untrusted content until checked; no automatic execution of embedded code or supplied generators. Referencing external standards does not grant reproduction rights or compliance. Pin exact external standards/versions and licenses during actual binding admission; use clean-room independent mappings when permitted. Do not copy restricted OEM contracts into the public catalog.
 

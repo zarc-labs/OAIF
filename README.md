@@ -37,6 +37,7 @@ optional standards-based bindings; no mandatory runtime, middleware, OS, program
 | [Review values](specification/review-values.md) | Portable, exact semantic test-value representation |
 | [Profiles](specification/profiles.md) | Required facets and specialized behavior |
 | [Interoperability](specification/interoperability.md) | Binding, discovery, compatibility, third-party standards and limitations |
+| [Global binding program](bindings/README.md) | 103 technology targets, executable slices, qualification and completion gate |
 | [Existing and future technology coverage](specification/future-interoperability.md) | Crosswalk, extensibility, composition and qualification boundaries |
 | [Assurance](specification/assurance.md) | Timing, safety, zero trust, AI, privacy, lifecycle, evidence |
 | [Engineering guide](specification/engineering-guide.md) | Customer/supplier workflows, CLI, examples, acceptance and UX |
@@ -46,7 +47,7 @@ optional standards-based bindings; no mandatory runtime, middleware, OS, program
 
 ## Use locally
 
-Python 3.12; install the declared verification dependencies in a dedicated environment (a pre-provisioned wheelhouse can be used without internet). No OAIF runtime dependency is imposed on a consumer. The Python tool is an authoring/reference checker, not a production runtime.
+Python 3.12 for authoring and Node.js for the mandatory cross-language verification suite; install the declared verification dependencies in a dedicated environment (a pre-provisioned wheelhouse can be used without internet). No OAIF runtime dependency is imposed on a consumer. The Python tool is an authoring/reference checker, not a production runtime.
 
 ```sh
 python -m venv .venv
@@ -59,6 +60,8 @@ python -m oaif value examples/temperature.yaml examples/values/temperature.json
 python -m oaif compare examples/temperature.yaml examples/temperature.yaml
 python -m oaif inspect examples/external_observation.yaml
 python -m oaif composition examples/compositions/mixed_system.json examples/embedded_speed.yaml examples/ai_perception.yaml examples/fleet_events.yaml examples/external_observation.yaml
+python -m oaif binding-catalog
+python -m oaif wire-plan examples/bindings/observation.yaml count protobuf_u32
 python -m unittest discover -s tests -v
 ```
 
@@ -80,6 +83,8 @@ Customer / OEM / supplier / architect / engineer / AI
 OAIF describes public contracts; ZARC is a candidate reference runtime and engineering implementation; ZARC-Studio is a candidate visual engineering and simulation environment. Existing product contract authority is not transferred by this candidate.
 
 ## Status and scope
+
+Nine deliberately narrow executable binding profiles are included. They are tested as reference slices, not complete native protocol conformance. See the [global catalog](bindings/catalog.json).
 
 This is a proposed OAIF 2.0.0 baseline developed as a fresh design. It does not provide historical API support, migration shims or old release artifacts. Past tags and Git history are not rewritten. No existing product pin is changed. Publication, normative admission, external licensing clearance, independent review, interoperability qualification, product acceptance, safety certification and production readiness are **not established**. See [release gates](governance/release-gates.json).
 

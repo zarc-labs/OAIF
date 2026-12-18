@@ -5,6 +5,8 @@ import sys
 from .contract import InvalidContract, canonical, compare, digest, inspect, load, validate, validate_binding
 from .value import validate_value
 from .composition import validate_composition
+from .wire import plan, encode, decode, openapi
+from .catalog import summary as binding_summary
 
 def safe_text(v):
     # Escape markup; the card can be rendered by a Markdown application.
@@ -32,8 +34,38 @@ def main():
     p = sub.add_parser("composition")
     p.add_argument("composition")
     p.add_argument("contracts", nargs="+")
+    p = sub.add_parser("wire-plan")
+    p.add_argument("contract"); p.add_argument("member"); p.add_argument("profile")
+    for cmd in ("wire-encode","wire-decode","wire-openapi"):
+        p = sub.add_parser(cmd)
+        p.add_argument("contract"); p.add_argument("plan")
+        if cmd == "wire-encode":
+            p.add_argument("value"); p.add_argument("--event-id")
+        elif cmd == "wire-decode": p.add_argument("hex")
+    p = sub.add_parser("binding-catalog")
+    p.add_argument("--require-complete",action="store_true")
     args = parser.parse_args()
     try:
+        if args.command == "binding-catalog":
+            result=binding_summary()
+            print(json.dumps(result,sort_keys=True))
+            return 2 if args.require_complete and result["completion"]!="COMPLETE" else 0
+        if args.command.startswith("wire-"):
+            doc = validate(load(args.contract))
+            if args.command == "wire-plan":
+                result = plan(doc,args.member,args.profile)
+            else:
+                p = load(args.plan)
+                if args.command == "wire-encode":
+                    print(encode(doc,p,args.value,event_id=args.event_id).hex())
+                    return 0
+                if args.command == "wire-decode":
+                    if len(args.hex)>4096 or len(args.hex)%2 or any(c not in "0123456789abcdefABCDEF" for c in args.hex):
+                        raise InvalidContract("wire: expected bounded hexadecimal octets")
+                    result = decode(doc,p,bytes.fromhex(args.hex))
+                else: result = openapi(doc,p)
+            print(json.dumps(result,sort_keys=True))
+            return 0
         if args.command == "composition":
             if len(args.contracts) > 128:
                 raise InvalidContract("contracts: too many supplied contracts")

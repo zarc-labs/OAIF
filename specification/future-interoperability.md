@@ -17,7 +17,7 @@ The framework is intentionally not an all-purpose runtime, IDL, transport, opera
 
 ## Technology crosswalk
 
-The following is a design feasibility review, not a catalog of implemented adapters. The named native specifications are examples, not mandatory libraries. Consult the [source register](references.md) and pin applicable versions, profiles and licensing per actual mapping. No proprietary OEM descriptions were used.
+The following is a design feasibility review, not a catalog of fully implemented adapters. The [global binding program](../bindings/README.md) contains the detailed executable slices and open qualification targets. The named native specifications are examples, not mandatory libraries. Consult the [source register](references.md) and pin applicable versions, profiles and licensing per actual mapping. No proprietary OEM descriptions were used.
 
 | Existing interface family | Typical representation in OAIF | What must be preserved or added by a binding/extension |
 | --- | --- | --- |
@@ -52,3 +52,5 @@ The framework is extensible to previously unknown families by design. It cannot 
 ## Demonstrated evidence and next gate
 
 The reference campaign checks synthetic source contracts, declared external identity (not actual content), blocked mandatory extensions, required/optional mapping disposition and exact composition pins/roles. The example mixed graph bridges separate embedded, accelerated AI, external data and cloud contract declarations. This proves structural review capability only. The next qualification campaign should implement independent native adapters for at least AUTOSAR or IFEX, DDS/ROS 2, OpenAPI/AsyncAPI and one constrained network/accelerator format using versioned rights-cleared examples; verify bidirectional semantic preservation, fail cases, actual performance and security constraints. Until that campaign and subsequent approval, no single listed technology has an independently qualified OAIF 2.0.0 binding.
+
+The candidate now also exercises explicitly scoped uint32 wire profiles across separate Python and Node.js implementations and actual local HTTP/CloudEvents/Modbus exchanges. These are bounded reference slices only; native targets and complete semantic coverage remain open. The global catalog completion gate returns BLOCKED.
