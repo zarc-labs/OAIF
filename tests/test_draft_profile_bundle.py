@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class DraftProfileBundleTests(unittest.TestCase):
     def test_exact_commit_reproducibility_and_offline_inspection(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C030 (see conformance/verification_disposition.py).
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         raw = bundle(ROOT, revision)
         self.assertEqual(raw, bundle(ROOT, revision))

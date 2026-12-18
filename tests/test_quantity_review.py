@@ -7,6 +7,7 @@ from metamodel.quantity_review import BASE, convert, load_catalog
 
 class QuantityReviewTests(unittest.TestCase):
     def test_all_vectors(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C003 (see conformance/verification_disposition.py).
         catalog = load_catalog()
         fixtures = json.loads((BASE / "vectors.json").read_text(encoding="utf-8"))
         self.assertEqual(fixtures["status"], "REVIEW_ONLY")
@@ -17,6 +18,7 @@ class QuantityReviewTests(unittest.TestCase):
                 self.assertEqual(vector["request"], original)
 
     def test_catalog_structure(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C002, OAIF-REQ-C003, OAIF-REQ-C012 (see conformance/verification_disposition.py).
         catalog = load_catalog()
         self.assertIs(catalog["normative_admission"], False)
         for key in ("dimensions", "units", "quantities", "types"):

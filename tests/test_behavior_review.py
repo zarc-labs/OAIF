@@ -25,6 +25,7 @@ class BehaviorReviewTests(unittest.TestCase):
         self.assertEqual(json.loads(run.stdout), expected)
 
     def test_existing_transition_table(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C019 (see conformance/verification_disposition.py).
         model = json.loads((BASE / "models.json").read_text(encoding="utf-8"))
         legacy = {(a, b) for a, targets in TRANSITIONS.items() for b in targets}
         self.assertEqual({tuple(x) for x in model["service"][0]["edges"]}, legacy)
@@ -32,6 +33,7 @@ class BehaviorReviewTests(unittest.TestCase):
                          legacy | {("STARTING", "STOPPED")})
 
     def test_governed_source_behavior(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C019 (see conformance/verification_disposition.py).
         fixture = json.loads((BASE / "vectors.json").read_text(encoding="utf-8"))
         for case in fixture["services"]:
             if case["model"] != 1:

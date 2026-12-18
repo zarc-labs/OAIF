@@ -356,5 +356,97 @@
         "admit": true
       }
     }
-  ]
+  ],
+  "oracle_provenance": {
+    "schema": "oaif.vector-provenance/1",
+    "derivation": "IMPLEMENTATION_CAPTURED",
+    "clause": [
+      "OAIF-CL-C004"
+    ],
+    "reference": "OAIF repository implementation module conformance/observation (same repository; no external authoritative source recorded)",
+    "author": "DELEGATED_AGENT",
+    "date": "2026-12-18",
+    "independent_signoff": "NOT_RECORDED",
+    "per_case": {
+      "positive-synchronized-available": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "positive case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome admitted; no independent authorship record"
+      },
+      "positive-local-without-uncertainty": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "positive case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome admitted; no independent authorship record"
+      },
+      "positive-unavailable-without-value": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "positive case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome admitted; no independent authorship record"
+      },
+      "negative-unknown-contract": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "negative case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome refused; no independent authorship record"
+      },
+      "negative-unsupported-major": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "negative case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome refused; no independent authorship record"
+      },
+      "negative-non-identifier-producer": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "negative case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome refused; no independent authorship record"
+      },
+      "negative-synchronized-missing-uncertainty": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "negative case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome refused; no independent authorship record"
+      },
+      "negative-local-with-uncertainty": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "negative case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome refused; no independent authorship record"
+      },
+      "negative-value-above-max": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "negative case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome refused; no independent authorship record"
+      },
+      "negative-unavailable-with-value": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "negative case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome refused; no independent authorship record"
+      },
+      "boundary-sequence-max": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "boundary case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome admitted; no independent authorship record"
+      },
+      "boundary-timestamp-max": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "boundary case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome admitted; no independent authorship record"
+      },
+      "boundary-sequence-negative": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "boundary case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome refused; no independent authorship record"
+      },
+      "boundary-uncertainty-max": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "boundary case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome admitted; no independent authorship record"
+      },
+      "boundary-value-max": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "boundary case: expected value read back from conformance.observation.admit executed on this input (captured in fb4e869; the evaluated module was already committed in a881af9), observed outcome admitted; no independent authorship record"
+      }
+    }
+  },
+  "coverage_categories": {
+    "schema": "oaif.vector-coverage-category/1",
+    "case_field": "kind",
+    "declared": [
+      "positive",
+      "negative",
+      "boundary"
+    ],
+    "counts": {
+      "positive": 3,
+      "negative": 7,
+      "boundary": 5,
+      "version_compat": 0
+    },
+    "version_compat": "NOT_COVERED_BY_THIS_FILE: revision-boundary probes live in conformance/verification_version_compat.py",
+    "mutation_or_fuzz": "ABSENT: no mutation or fuzz category exists in this corpus",
+    "status": "REVIEW_ONLY",
+    "normative_admission": false
+  }
 }

@@ -9,10 +9,21 @@ them, and it is deliberately registry-free (registration in
 ``conformance/run_review.py`` / ``governance/draft_registry.py`` is an
 integration item because those files are pinned/forbidden).
 
-Each check is executed from the exact working tree with a clean environment.
+Execution binding (finding OAIF-C05)
+------------------------------------
+Aggregated results are only attributable if a reader can tell WHICH source they
+ran against. The aggregator therefore extracts an exact ``git archive`` of
+``HEAD`` into a temporary directory and executes every check there (the pattern
+``conformance/run_review.py`` uses), refuses a dirty tracked tree instead of
+reporting on it, and records ``source_commit``, ``source_tree`` and the sha256 of
+every referenced vector fixture on every check record. Nothing is executed
+against the mutable working tree.
+
 Missing toolchains are reported honestly as NOT_RUN, never as PASS.
 """
 import argparse
+import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -21,9 +32,12 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 TIMEOUT = 180
+HEX40 = re.compile(r"[0-9a-f]{40}")
 # Toolchain binaries each check requires on PATH before execution.
 TOOLS = {"native-numeric": ("cc",)}
 # Python modules each check imports inside the clean review environment
@@ -32,38 +46,76 @@ TOOLS = {"native-numeric": ("cc",)}
 DEPENDENCIES = {"py-observation": ("jsonschema",)}
 
 
-def fixture(path):
-    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+def fixture(path, root=ROOT):
+    return json.loads((Path(root) / path).read_text(encoding="utf-8"))
 
 
-def golden_total():
+def sha256_file(path, root=ROOT):
+    """Digest of one fixture as it exists in the tree the checks execute against."""
+    return hashlib.sha256((Path(root) / path).read_bytes()).hexdigest()
+
+
+def git(repository, *arguments):
+    return subprocess.check_output(["git", "--no-replace-objects", "-C", str(repository),
+                                    *arguments], text=True).strip()
+
+
+def revision_binding(root=ROOT):
+    """Return (commit, tree, dirty) for the checkout, or (None, None, None) outside Git."""
+    try:
+        commit = git(root, "rev-parse", "HEAD")
+        tree = git(root, "rev-parse", "HEAD^{tree}")
+        dirty = bool(git(root, "status", "--porcelain", "--untracked-files=no"))
+    except (OSError, subprocess.CalledProcessError):
+        return None, None, None
+    return commit, tree, dirty
+
+
+def extract(commit, root=ROOT):
+    """Extract the exact committed tree into a temporary directory."""
+    archive = subprocess.check_output(
+        ["git", "--no-replace-objects", "-C", str(root), "archive",
+         "--format=zip", commit])
+    target = Path(tempfile.mkdtemp(prefix="oaif-crosslang-"))
+    with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+        for member in zipped.infolist():
+            name = member.filename
+            if (not name or name.startswith("/") or "\\" in name
+                    or ".." in Path(name).parts):
+                raise ValueError("unsafe cross-language archive member")
+        zipped.extractall(target)
+    return target
+
+
+def golden_total(root=ROOT):
     total = 0
-    for path in sorted((ROOT / "test-vectors").glob("d08-golden-*.json")):
-        total += len(fixture(f"test-vectors/{path.name}")["vectors"])
+    for path in sorted((Path(root) / "test-vectors").glob("d08-golden-*.json")):
+        total += len(fixture(f"test-vectors/{path.name}", root)["vectors"])
     return total
 
 
-def observation_ids():
-    vectors = fixture("test-vectors/draft-observation-v1.json")["vectors"]
+def observation_ids(root=ROOT):
+    vectors = fixture("test-vectors/draft-observation-v1.json", root)["vectors"]
     return len({vector["id"] for vector in vectors})
 
 
-def stateful_sections():
-    document = fixture("test-vectors/draft-stateful-v1.json")
+def stateful_sections(root=ROOT):
+    document = fixture("test-vectors/draft-stateful-v1.json", root)
     return {name: len(document[name])
             for name in ("clock", "sequence", "service", "compatibility")}
 
 
-def binary32_count():
-    return len(fixture("test-vectors/draft-binary32-v1.json")["vectors"])
+def binary32_count(root=ROOT):
+    return len(fixture("test-vectors/draft-binary32-v1.json", root)["vectors"])
 
 
-def numeric_count():
-    return len(fixture("test-vectors/draft-numeric-v1.json")["vectors"])
+def numeric_count(root=ROOT):
+    return len(fixture("test-vectors/draft-numeric-v1.json", root)["vectors"])
 
 
-def envelope_count():
-    return len(fixture("test-vectors/draft-envelope-json-v1.json")["vectors"])
+def envelope_count(root=ROOT):
+    return len(fixture("test-vectors/draft-envelope-json-v1.json", root)["vectors"])
+
 
 
 def python_check(name):
@@ -111,21 +163,21 @@ CHECKS = {
 }
 
 
-def expected_marker_value(kind):
+def expected_marker_value(kind, root=ROOT):
     if kind == "binary32":
-        return binary32_count()
+        return binary32_count(root)
     if kind == "numeric":
-        return numeric_count()
+        return numeric_count(root)
     if kind == "envelope":
-        return envelope_count()
+        return envelope_count(root)
     if kind == "observation-ids":
-        return observation_ids()
+        return observation_ids(root)
     if kind in ("clock", "sequence", "service", "compatibility"):
-        return stateful_sections()[kind]
+        return stateful_sections(root)[kind]
     return None
 
 
-def verify(name, result):
+def verify(name, result, root=ROOT):
     language, _command, _sources, markers = CHECKS[name]
     output = (result.get("stdout") or "") + "\n" + (result.get("stderr") or "")
     if result["status"] != "PASS":
@@ -144,11 +196,11 @@ def verify(name, result):
                 return result
         else:
             _kind, prefix, kind = spec
-            count = expected_marker_value(kind)
+            count = expected_marker_value(kind, root)
             if count is None and name == "d08-golden":
                 match = re.search(re.escape(prefix) + r"([0-9]+) of ([0-9]+)", output)
                 valid = match is not None and match.group(1) == match.group(2) \
-                    and int(match.group(2)) == golden_total()
+                    and int(match.group(2)) == golden_total(root)
                 count = int(match.group(2)) if match else 0
             elif count is None:
                 match = re.search(re.escape(prefix) + r"([0-9]+)", output)
@@ -164,6 +216,7 @@ def verify(name, result):
             evidence[prefix.strip()] = count
     result["evidence"] = evidence
     return result
+
 
 
 def clean_env():
@@ -183,50 +236,81 @@ def missing_dependencies(modules):
     return missing
 
 
-def run_check(name, root=ROOT):
+def not_run(name, language, sources, detail, binding):
+    """An honest NOT_RUN record: attributed, digest-bound, never a pass."""
+    return {"name": name, "language": language, "status": "NOT_RUN",
+            "detail": detail, "vector_sources": sources, "executed": False,
+            "exit_code": None, "evidence": {}, **binding}
+
+
+def run_check(name, root, binding):
+    """Execute one check inside the extracted exact-commit tree."""
     language, command, sources, _markers = CHECKS[name]
     for tool in TOOLS.get(name, ()):
         if shutil.which(tool) is None:
-            return {"name": name, "language": language, "status": "NOT_RUN",
-                    "detail": f"toolchain unavailable: {tool} not on PATH",
-                    "vector_sources": sources}
+            return not_run(name, language, sources,
+                           f"toolchain unavailable: {tool} not on PATH", binding)
     missing = missing_dependencies(DEPENDENCIES.get(name, ()))
     if missing:
-        return {"name": name, "language": language, "status": "NOT_RUN",
-                "detail": "missing dependency in clean review environment: "
-                          + ", ".join(missing),
-                "vector_sources": sources}
+        return not_run(name, language, sources,
+                       "missing dependency in clean review environment: "
+                       + ", ".join(missing), binding)
     for source in sources:
-        if not (root / source).is_file():
-            return {"name": name, "language": language, "status": "NOT_RUN",
-                    "detail": f"missing shared vector source: {source}",
-                    "vector_sources": sources}
+        if not (Path(root) / source).is_file():
+            return not_run(name, language, sources,
+                           f"missing shared vector source: {source}", binding)
     env = clean_env()
     try:
         completed = subprocess.run(command, cwd=root, env=env,
                                    capture_output=True, text=True, timeout=TIMEOUT)
         result = {"name": name, "language": language,
                   "status": "PASS" if completed.returncode == 0 else "FAIL",
-                  "exit_code": completed.returncode, "vector_sources": sources}
+                  "exit_code": completed.returncode, "executed": True,
+                  "vector_sources": sources, **binding}
         if completed.returncode != 0:
             result["detail"] = f"exit code {completed.returncode}"
     except FileNotFoundError as error:
-        return {"name": name, "language": language, "status": "NOT_RUN",
-                "detail": f"toolchain unavailable: {error}", "vector_sources": sources}
+        return not_run(name, language, sources, f"toolchain unavailable: {error}", binding)
     except subprocess.TimeoutExpired:
-        return {"name": name, "language": language, "status": "NOT_RUN",
-                "detail": "timeout", "vector_sources": sources}
+        return not_run(name, language, sources, "timeout", binding)
     result["stdout"] = completed.stdout or ""
     result["stderr"] = completed.stderr or ""
-    result = verify(name, result)
+    result = verify(name, result, root)
     result["stdout_tail"] = "\n".join(result.pop("stdout").splitlines()[-3:])
     result.pop("stderr", None)
     return result
 
 
 def aggregate(only=None, root=ROOT):
+    """Run the selected checks against an exact committed tree with digests recorded."""
     names = sorted(only) if only is not None else sorted(CHECKS)
-    results = [run_check(name, root) for name in names]
+    commit, tree, dirty = revision_binding(root)
+    binding = {"source_commit": commit, "source_tree": tree,
+               "tracked_worktree_dirty": dirty,
+               "execution_source": "EXACT_COMMIT_ARCHIVE" if names else "NO_CHECKS_SELECTED",
+               "fixture_sha256": {}}
+    if not names:
+        results = []
+    elif commit is None:
+        results = [not_run(name, CHECKS[name][0], CHECKS[name][2],
+                           "no Git revision available: results would be unattributable",
+                           binding) for name in names]
+    elif dirty:
+        # A dirty tracked tree means the bytes a reviewer hashes are not the bytes
+        # that ran. Refuse, exactly as conformance/run_review.py does.
+        results = [not_run(name, CHECKS[name][0], CHECKS[name][2],
+                           "tracked worktree is dirty: refusing to attribute results to "
+                           f"{commit[:7]}", binding) for name in names]
+    else:
+        archive = extract(commit, root)
+        try:
+            binding = dict(binding, fixture_sha256={
+                source: sha256_file(source, archive)
+                for name in names for source in CHECKS[name][2]
+                if (archive / source).is_file()})
+            results = [run_check(name, archive, binding) for name in names]
+        finally:
+            shutil.rmtree(archive, ignore_errors=True)
     statuses = {result["status"] for result in results}
     if "FAIL" in statuses:
         summary = "FAIL"
@@ -237,8 +321,15 @@ def aggregate(only=None, root=ROOT):
     return {"schema": "oaif.d08-crosslang-report/1", "status": "REVIEW_ONLY",
             "normative_admission": False, "independent_qualification": "NOT RUN",
             "vector_policy": "SHARED_PINNED_VECTORS_REFERENCED_NOT_DUPLICATED",
+            "source_commit": commit, "source_tree": tree,
+            "tracked_worktree_dirty": dirty,
+            "execution_source": binding["execution_source"],
+            "fixture_sha256": binding["fixture_sha256"],
+            "attribution": ("EXACT_COMMIT_AND_FIXTURE_DIGESTS" if commit and tree
+                            else "UNATTRIBUTED_NO_GIT_REVISION"),
             "environment": {"python": sys.version, "platform": platform.platform()},
             "checks": results, "status_summary": summary}
+
 
 
 def main(argv=None):
@@ -251,6 +342,10 @@ def main(argv=None):
     for row in report["checks"]:
         print(f"{row['name']}: {row['status']}"
               + (f" ({row.get('detail', '')})" if row["status"] != "PASS" else ""))
+    commit = report.get("source_commit") or "unknown"
+    print(f"execution attribution: commit {commit[:7]} tree "
+          f"{(report.get('source_tree') or 'unknown')[:7]} "
+          f"({report['attribution']}; {len(report['fixture_sha256'])} fixture digests)")
     print(f"verification-bundle cross-language aggregation: {report['status_summary']}")
     if args.output:
         args.output.write_text(raw, encoding="utf-8", newline="")

@@ -8,6 +8,7 @@ FIXTURE = json.loads((Path(__file__).resolve().parents[1] / "test-vectors/draft-
 
 class GovernedServiceTests(unittest.TestCase):
     def test_vectors(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C019, OAIF-REQ-C020, OAIF-REQ-C084 (see conformance/verification_disposition.py).
         for case in FIXTURE["vectors"]:
             registry = create("config.a", case["descriptors"])
             for step in case["steps"]:

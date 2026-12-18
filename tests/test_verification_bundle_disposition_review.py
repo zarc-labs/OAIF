@@ -6,13 +6,20 @@ Recomputes the disposition of every one of the 90 candidate requirements
 from the read-only candidates.json + review-evidence-index.json via
 conformance/verification_disposition.py and checks the committed review document
 against the computation, so the document can never silently drift.
+
+The executable-test class is bound to evidence, not to a method string: every
+``executable-test`` row must carry at least one ``file#Class.method`` citation
+whose case body literally names the requirement ID. These tests also lock the
+documented binding counts to the computation, so claiming more bindings than
+exist fails here.
 """
 import re
 import unittest
 from pathlib import Path
 
-from conformance.verification_disposition import (CANDIDATES, DISPOSITIONS, INDEX,
-                                         SUPPLEMENTS, compute_all, summary)
+from conformance.verification_disposition import (BOUND, CANDIDATES, CASE_BINDINGS, DISPOSITIONS,
+                                         INDEX, SUPPLEMENTS, UNBOUND, UNBOUND_NOTES,
+                                         binding_summary, compute_all, summary, validate_binding)
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCUMENT = ROOT / "docs/verification-bundle-disposition-review.md"
@@ -108,6 +115,78 @@ class DispositionDocumentTests(unittest.TestCase):
             self.assertIn(requirement, self.results)
             for path in paths:
                 self.assertTrue((ROOT / path).is_file(), path)
+
+
+class ObligationBindingTests(unittest.TestCase):
+    """executable-test is only reachable through a validated case citation."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.results = compute_all(ROOT)
+        cls.binding = binding_summary(cls.results)
+        cls.text = DOCUMENT.read_text(encoding="utf-8")
+
+    def test_executable_test_never_exceeds_validated_bindings(self):
+        self.assertEqual(self.binding["executable_test_unbound"], 0)
+        self.assertLessEqual(self.binding["executable_test"], self.binding["bound"])
+        for requirement, row in self.results.items():
+            if row["disposition"] == "executable-test":
+                with self.subTest(requirement=requirement):
+                    self.assertEqual(row["binding"], BOUND)
+                    self.assertTrue(row["bindings"])
+                    self.assertNotIn(requirement, UNBOUND_NOTES)
+
+    def test_bound_rows_cite_a_case_identifier_not_just_a_file(self):
+        for requirement, cites in CASE_BINDINGS.items():
+            with self.subTest(requirement=requirement):
+                self.assertTrue(cites, requirement)
+                for cite in cites:
+                    self.assertIn("#", cite, f"{requirement}: {cite} cites no case")
+                    self.assertTrue(cite.split("#", 1)[1].split(".")[-1].startswith("test"),
+                                    f"{requirement}: {cite} is not a test case")
+
+    def test_every_declared_binding_revalidates_against_the_tree(self):
+        failures = []
+        for requirement, cites in CASE_BINDINGS.items():
+            for cite in cites:
+                ok, reason = validate_binding(ROOT, requirement, cite)
+                if not ok:
+                    failures.append(f"{requirement} {cite}: {reason}")
+        self.assertEqual(failures, [])
+
+    def test_documented_binding_counts_match_the_computation(self):
+        expected = {
+            "Candidate requirements": 90,
+            "Requirements with a validated case binding (`BOUND`)": self.binding["bound"],
+            "Requirements with no validated case binding (`UNBOUND`)": self.binding["unbound"],
+            "`executable-test` dispositions": self.binding["executable_test"],
+            "`executable-test` dispositions WITHOUT a validated binding": 0,
+            "Test-case citations declared as bindings": self.binding["cases_cited"],
+            "Distinct test cases cited as bindings": self.binding["cases_cited_distinct"],
+        }
+        for label, value in expected.items():
+            pattern = re.compile(r"\| " + re.escape(label) + r" \| (\d+) \|")
+            match = pattern.search(self.text)
+            with self.subTest(label=label):
+                self.assertIsNotNone(match, label)
+                self.assertEqual(int(match.group(1)), value)
+
+    def test_unbound_rows_state_a_blocking_scope(self):
+        for requirement, row in self.results.items():
+            if row["binding"] == UNBOUND and row["disposition"] not in ("external-gate",):
+                with self.subTest(requirement=requirement):
+                    self.assertTrue(row["note"], requirement)
+                    self.assertRegex(row["note"],
+                                     r"NO_EXECUTING_CASE|DESIGN_REVIEW_ONLY|BINDING_FAILED|"
+                                     r"research-lead gated")
+
+    def test_no_override_promotes_a_requirement_without_a_binding(self):
+        # The hand-written OAIF-REQ-C030 promotion is gone; C030 is executable-test
+        # only because a case in the tree now names it.
+        self.assertEqual(self.results["OAIF-REQ-C030"]["disposition"], "executable-test")
+        self.assertEqual(self.results["OAIF-REQ-C030"]["binding"], BOUND)
+        self.assertTrue(all(row["disposition"] != "executable-test"
+                            or row["binding"] == BOUND for row in self.results.values()))
 
 
 if __name__ == "__main__":

@@ -18,6 +18,7 @@ class GoldenVectorSchemaTests(unittest.TestCase):
         self.assertEqual(len(paths), EXPECTED_FILES)
 
     def test_every_file_covers_positive_negative_and_boundary(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C073 (see conformance/verification_disposition.py).
         for path in sorted((ROOT / "test-vectors").glob("d08-golden-*.json")):
             with self.subTest(file=path.name):
                 doc = load_vector_file(path)
@@ -27,6 +28,7 @@ class GoldenVectorSchemaTests(unittest.TestCase):
                     self.assertRegex(requirement, r"^OAIF-REQ-C[0-9]{3}$")
 
     def test_reference_vectors_exist_and_are_review_only(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C082 (see conformance/verification_disposition.py).
         for path in sorted((ROOT / "test-vectors").glob("d08-golden-*.json")):
             doc = load_vector_file(path)
             self.assertTrue(doc["reference_vectors"])
