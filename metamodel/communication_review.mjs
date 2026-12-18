@@ -1,7 +1,15 @@
-/** Synthetic local communication review, not a transport or normative API. */
+/** Synthetic local communication review, not a transport or normative API.
+ *
+ * Version domain (OAIF-CL-VDM-001/002/004, idl/version-domain-v1.json): each
+ * component is an unsigned integer 0..MAX_COMPONENT with at most
+ * MAX_COMPONENT_DIGITS decimal digits and no leading zero; malformed input is
+ * rejected with no coercion.
+ */
+const MAX_COMPONENT=65535;
+const MAX_COMPONENT_DIGITS=5;
 const uint=x=>Number.isSafeInteger(x)&&x>=0;
 const token=x=>typeof x==="string"&&x.length>0&&x.length<=64&&/^[A-Za-z]/.test(x)&&!/[^A-Za-z0-9._-]/.test(x);
-const version=x=>typeof x==="string"&&x.split(".").length===3&&x.split(".").every(n=>n.length>0&&n.length<=5&&!/[^0-9]/.test(n)&&(n==="0"||n[0]!=="0")&&Number(n)<=65535);
+const version=x=>typeof x==="string"&&x.split(".").length===3&&x.split(".").every(n=>n.length>0&&n.length<=MAX_COMPONENT_DIGITS&&!/[^0-9]/.test(n)&&(n==="0"||n[0]!=="0")&&Number(n)<=MAX_COMPONENT);
 function subscription(capacity) {
   if(!uint(capacity)||capacity===0)throw Error("capacity");
   return {phase:"NEW",capacity,last:null,queue:[]};
