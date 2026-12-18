@@ -32,10 +32,10 @@ level agreements or admission decisions.
 - `vectors.json` — 6 hand-written vectors, 24 events, expected per-event
   statuses written before implementation and verified unchanged.
 - `model.json` — review scope and fixture counts.
-- Implementations: `metamodel/d02_capability_model.py` and
-  `metamodel/d02_capability_model.mjs`; vector checks:
-  `metamodel/check_d02_capability_review.mjs` and
-  `conformance/check_d02_capability_review.mjs` (adds IDL cross-check).
+- Implementations: `metamodel/capability_model.py` and
+  `metamodel/capability_model.mjs`; vector checks:
+  `metamodel/check_capability_review.mjs` and
+  `conformance/check_capability_review.mjs` (adds IDL cross-check).
 - IDL: `idl/draft-capability-model-v1.json`.
 
 ## Limits

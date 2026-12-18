@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-// D03 numerical and quantity semantics evaluator (Node ESM, review only).
+// numeric-semantics numerical and quantity semantics evaluator (Node ESM, review only).
 //
 // Independent JavaScript implementation of the draft.oaif.d03-numeric-semantics/1
-// vector protocol shared with conformance/numeric_vectors_d03.py,
-// tests/native/d03_numeric_vectors.c and tests/native/d03_numeric_vectors.cpp.
+// vector protocol shared with conformance/numeric_semantics_vectors.py,
+// tests/native/numeric_semantics_vectors.c and tests/native/numeric_semantics_vectors.cpp.
 // Integer operations use BigInt so 32-bit saturation products are computed
 // exactly; binary64 results are reported as the 16 lowercase hex digits of the
 // big-endian IEEE 754 bits. No normative admission and no IEEE-754 conformance
 // claim beyond what the executed vectors prove.
 //
-// Usage: node conformance/check-numeric-vectors-d03.mjs [vector-file ...]
+// Usage: node conformance/check-numeric-semantics-vectors.mjs [vector-file ...]
 // With no argument every test-vectors/d03-*.json file is evaluated. Exit
 // status is 0 only when every vector agrees with its expected "node" outcome.
 import {readFileSync, readdirSync} from 'node:fs';
@@ -160,12 +160,12 @@ for (const path of paths) {
     count += 1;
   }
 }
-console.log(`# D03 JavaScript vectors evaluated: ${count}`);
+console.log(`# numeric-semantics JavaScript vectors evaluated: ${count}`);
 if (mismatches.length > 0) {
   for (const [id, expected, actual] of mismatches) {
     console.log(`# MISMATCH node ${id}: expected ${expected} got ${actual}`);
   }
   process.exitCode = 1;
 } else {
-  console.log(`# D03 JavaScript vectors verified: ${count}`);
+  console.log(`# numeric-semantics JavaScript vectors verified: ${count}`);
 }

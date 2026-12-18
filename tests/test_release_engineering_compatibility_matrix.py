@@ -52,7 +52,7 @@ def make_sibling_repository(root, version="0.0.0-track-test"):
     def git(*arguments):
         subprocess.run(["git", "-C", str(root), "-c", "core.autocrlf=false",
                         "-c", "user.email=track-test@invalid.example",
-                        "-c", "user.name=E08 Track Test",
+                        "-c", "user.name=release-engineering Track Test",
                         "-c", "commit.gpgsign=false", *arguments],
                        check=True, capture_output=True, timeout=120)
 
@@ -63,7 +63,7 @@ def make_sibling_repository(root, version="0.0.0-track-test"):
 
 
 def absent_environment():
-    workspace = Path(tempfile.gettempdir()) / f"e08-matrix-absent-{os.getpid()}-{uuid.uuid4().hex}"
+    workspace = Path(tempfile.gettempdir()) / f"release-engineering-matrix-absent-{os.getpid()}-{uuid.uuid4().hex}"
     environment = dict(os.environ)
     environment["ZARC_ROOT"] = str(workspace / "zarc-absent")
     environment["STUDIO_ROOT"] = str(workspace / "studio-absent")
@@ -74,7 +74,7 @@ class CompatibilityMatrixTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.revision = head_revision()
-        cls.temp = tempfile.TemporaryDirectory(prefix="e08-matrix-")
+        cls.temp = tempfile.TemporaryDirectory(prefix="release-engineering-matrix-")
         cls.environment = absent_environment()
         cls.matrix = build_matrix(cls.revision, cls.environment)
         cls.raw = canonical_bytes(cls.matrix)

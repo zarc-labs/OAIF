@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D08 version-compatibility harness tests."""
+"""verification-bundle version-compatibility harness tests."""
 import json
 import unittest
 
-from conformance.d08_version_compat import (FIXTURE_INVENTORY, ENVELOPE_PROBES,
+from conformance.verification_version_compat import (FIXTURE_INVENTORY, ENVELOPE_PROBES,
                                             NEGOTIATION_PROBES, OBSERVATION_PROBES,
                                             run_all)
 

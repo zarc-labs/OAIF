@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D09 review tests for the deterministic unsigned provenance recorder."""
+"""publication-infrastructure review tests for the deterministic unsigned provenance recorder."""
 import json
 from pathlib import Path
 import subprocess
@@ -25,7 +25,7 @@ class ProvenanceRecorderTests(unittest.TestCase):
 
     def _subject(self, directory):
         path = Path(directory) / "subject.bin"
-        path.write_bytes(b"oaif d09 provenance test subject\n")
+        path.write_bytes(b"oaif publication-infrastructure provenance test subject\n")
         return path
 
     def test_record_is_deterministic(self):
@@ -44,7 +44,7 @@ class ProvenanceRecorderTests(unittest.TestCase):
             path.write_bytes(raw)
             report = verify_provenance(ROOT, self.revision, subject, path.read_bytes())
         self.assertTrue(report["verified"])
-        self.assertEqual(report["subject_sha256"], sha256(b"oaif d09 provenance test subject\n"))
+        self.assertEqual(report["subject_sha256"], sha256(b"oaif publication-infrastructure provenance test subject\n"))
 
     def test_wrong_subject_is_rejected(self):
         with tempfile.TemporaryDirectory() as d:

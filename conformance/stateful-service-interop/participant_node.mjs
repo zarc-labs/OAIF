@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 /**
- * D05 local interoperability participant, Node ESM implementation.
+ * stateful-service local interoperability participant, Node ESM implementation.
  *
  * Speaks oaif.d05-interop/1: one JSON frame per line on stdin, one JSON
  * response per line on stdout. Local fixture only — no sockets, no network
@@ -9,7 +9,7 @@
  * acts as a pure relay: every frame is forwarded to the peer participant
  * subprocess and the peer response is passed through unchanged.
  *
- * Separately implemented from conformance/d05-interop/participant_python.py;
+ * Separately implemented from conformance/stateful-service-interop/participant_python.py;
  * the two implementations must agree on the shared scenario in
  * test-vectors/d05-interop-scenario-v1.json. Review-only synthetic semantics;
  * no transport, wire protocol, delivery assurance or authority claim.

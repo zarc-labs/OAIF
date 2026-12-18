@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""Drive the D05 governed communication review pair in both language implementations."""
+"""Drive the stateful-service governed communication review pair in both language implementations."""
 import copy
 import json
 from pathlib import Path

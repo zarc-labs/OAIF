@@ -7,7 +7,7 @@ approval, certification or release authorization. Branch
 
 ## Scope and deliverables
 
-New files only, inside declared ownership (`docs/prog-d/D04-ownership.json`):
+New files only, inside declared ownership (`docs/track-reports/observation-stream-ownership.json`):
 
 - `metamodel/epoch_model.mjs` / `metamodel/epoch_model.py` + `metamodel/check_epoch_model.mjs`:
   review-only stream model `draft.oaif.observation-stream/1` covering epochs,
@@ -22,15 +22,15 @@ New files only, inside declared ownership (`docs/prog-d/D04-ownership.json`):
 - `idl/draft-observation-provenance-v1.json`: draft non-normative IDL that
   extends `draft.oaif.observation-envelope/1`. The envelope IDL v1 itself was
   not edited.
-- `conformance/check_observations_d04.mjs` + `conformance/check_observations_d04.py`:
+- `conformance/check_observation_stream.mjs` + `conformance/check_observation_stream.py`:
   conformance runners for both vector sets (JavaScript and Python parity).
 - `test-vectors/d04-epoch-stream-v1.json` (24 vectors) and
   `test-vectors/d04-observation-provenance-v1.json` (18 vectors), including the
   mandated negatives: unknown clock domain (`UNKNOWN_CLOCK_DOMAIN`), duplicate
   sequence ids (`DUPLICATE_SEQUENCE_ID`) and post-restart epoch violations
   (`RESTART_EPOCH_MISMATCH`, `EPOCH_REGRESSION`).
-- `tests/test_d04_epoch_model.py`, `tests/test_d04_observation_extensions.py`,
-  `tests/test_d04_provenance_idl.py` (26 unit tests).
+- `tests/test_observation_stream_epoch_model.py`, `tests/test_observation_stream_observation_extensions.py`,
+  `tests/test_observation_stream_provenance_idl.py` (26 unit tests).
 - Append-only disposition entries in `governance/local-tree-disposition.json`
   for all 15 new committed files (14 in commits `1a34a2b`/`5f5ca82`, the track
   report entry in the final commit). No existing entry was modified or removed.
@@ -39,7 +39,7 @@ New files only, inside declared ownership (`docs/prog-d/D04-ownership.json`):
 
 | Plan §6.4 target | State at base 8b700b6 | Implemented by D04 | Remaining |
 |---|---|---|---|
-| Observation identity | Envelope v1 identity fields (`idl/draft-observation-envelope-v1.json`, pinned); typed-observation review pair (pinned) | Extension IDL mirrors envelope v1 identity fields exactly; test-enforced parity (`tests/test_d04_provenance_idl.py`) | Registry admission of the two new draft contracts (owner gate; integration item) |
+| Observation identity | Envelope v1 identity fields (`idl/draft-observation-envelope-v1.json`, pinned); typed-observation review pair (pinned) | Extension IDL mirrors envelope v1 identity fields exactly; test-enforced parity (`tests/test_observation_stream_provenance_idl.py`) | Registry admission of the two new draft contracts (owner gate; integration item) |
 | Observation quality / clock variants | Envelope clock_variants synchronized/holdover/local/lost (`conformance/envelope.py`, pinned) | Stream model and extension admit mirror all four variants; violations refuse with `INVALID_CLOCK_ANNOTATION` | None in scope |
 | Provenance | Typed-observation provenance `{producer, configuration_sha256}` (pinned) | Provenance chain with upstream links, `PROVENANCE_CYCLE` and `PROVENANCE_MALFORMED` refusals, chain max 16; digests syntactic only | Expected-pin comparison, authentication and trust: out of scope by design; owner review |
 | Clock domains | `clock_domain` identifier field only | Stream header declares domains; undeclared domains refuse with `UNKNOWN_CLOCK_DOMAIN`; timestamps compared only within one declared domain | Domain registry/authority: out of scope; owner review |
@@ -85,7 +85,7 @@ FAIL: test_owned_new_files_use_lf_line_endings (test_d04_provenance_idl.Provenan
 
 The `errors=1` entry is the same pre-existing environment failure recorded at
 baseline. The `failures=1` entry is the D04 LF-hygiene test failing solely
-because `docs/prog-d/D04-track-report.md` did not exist yet at that run; it is
+because `docs/track-reports/observation-stream-track-report.md` did not exist yet at that run; it is
 resolved by the confirming run below.
 
 Intermediate run on a dirty tree (report and ledger append present but not yet
@@ -101,7 +101,7 @@ FAIL: test_complete_tracked_path_coverage (test_local_tree_disposition.LocalTree
 ```
 
 Attribution per the load-flake rule: the disposition failure was
-`stale disposition: docs/prog-d/D04-track-report.md` because the report was
+`stale disposition: docs/track-reports/observation-stream-track-report.md` because the report was
 not yet tracked; the two semantic failures were caused by their Node checkers
 requiring `git diff --quiet HEAD` (a clean tree) while the report and ledger
 append were uncommitted; the native-consumer error is the pre-existing
@@ -130,10 +130,10 @@ Other gates (all run on the final tree):
 ```
 node conformance/check-observations.mjs      -> JavaScript review vectors passed: 38   (exit 0; file unchanged)
 node conformance/check-binary32.mjs          -> Binary32 JavaScript vectors passed: 17 (exit 0)
-node conformance/check_observations_d04.mjs  -> D04 stream review vectors passed: 24
+node conformance/check_observation_stream.mjs  -> D04 stream review vectors passed: 24
                                                  D04 envelope extension review vectors passed: 18
                                                  D04 total review vectors passed: 42   (exit 0)
-python -m conformance.check_observations_d04 -> D04 stream review vectors passed: 24
+python -m conformance.check_observation_stream -> D04 stream review vectors passed: 24
                                                  D04 envelope extension review vectors passed: 18
                                                  D04 total review vectors passed: 42   (exit 0)
 node metamodel/check_epoch_model.mjs         -> {"vectors":24}                         (exit 0)
@@ -164,8 +164,8 @@ validator, approval gate or rejection behavior was weakened.
 ## Integration items
 
 1. CI wiring (CONTROLLED `.github/workflows/**`, not editable here): add
-   `node conformance/check_observations_d04.mjs`,
-   `python -m conformance.check_observations_d04` and
+   `node conformance/check_observation_stream.mjs`,
+   `python -m conformance.check_observation_stream` and
    `node metamodel/check_epoch_model.mjs` alongside the existing observation
    checks.
 2. Registry/admission (CONTROLLED `registry/draft-interfaces.json` and
@@ -173,7 +173,7 @@ validator, approval gate or rejection behavior was weakened.
    contracts `draft.oaif.observation-stream/1` and
    `draft.oaif.observation-envelope-extension/1` need owner review before any
    registration; D04 adds no registration.
-3. Envelope IDL v1 dependency: `tests/test_d04_provenance_idl.py` asserts the
+3. Envelope IDL v1 dependency: `tests/test_observation_stream_provenance_idl.py` asserts the
    extension IDL mirrors envelope v1 `identifier_pattern`, `integer_max`,
    `value_max`, `unit`, `status_values`, `identity_fields` and `clock_variants`.
    Any future revision of envelope v1 must re-check this parity.
@@ -189,4 +189,4 @@ validator, approval gate or rejection behavior was weakened.
 ## Line endings
 
 All JSON/MD/Python/JavaScript files added by this track use LF line endings
-only (enforced by `tests/test_d04_provenance_idl.py`).
+only (enforced by `tests/test_observation_stream_provenance_idl.py`).

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-/* D03 numerical and quantity semantics C11 evaluator (review only).
+/* numeric-semantics numerical and quantity semantics C11 evaluator (review only).
  *
  * Independent C implementation of the draft.oaif.d03-numeric-semantics/1
- * vector protocol shared with conformance/numeric_vectors_d03.py,
- * conformance/check-numeric-vectors-d03.mjs and
- * tests/native/d03_numeric_vectors.cpp. One normative vector set, four
- * evaluators, exact agreement asserted by tests/test_d03_numeric_vectors.py.
+ * vector protocol shared with conformance/numeric_semantics_vectors.py,
+ * conformance/check-numeric-semantics-vectors.mjs and
+ * tests/native/numeric_semantics_vectors.cpp. One normative vector set, four
+ * evaluators, exact agreement asserted by tests/test_numeric_semantics_vectors.py.
  * No normative admission and no IEEE-754 conformance claim beyond what the
  * executed vectors prove.
  *
@@ -18,7 +18,7 @@
  * of the big-endian IEEE 754 binary64 bits (binary64 operations), or "null".
  *
  * Build: gcc -std=c11 -Wall -Wextra -Werror -pedantic
- *        tests/native/d03_numeric_vectors.c -o d03_numeric_vectors
+ *        tests/native/numeric_semantics_vectors.c -o d03_numeric_vectors
  */
 #include <stdint.h>
 #include <stdio.h>
@@ -170,7 +170,7 @@ static void evaluate(const char *id, const char *op, char **args, int count)
             print_bits(id, x * 1.609344);
         return;
     }
-    fprintf(stderr, "d03: unsupported vector line: %s %s\n", id, op);
+    fprintf(stderr, "numeric-semantics: unsupported vector line: %s %s\n", id, op);
     exit(2);
 }
 
@@ -182,7 +182,7 @@ int main(int argc, char **argv)
     }
     FILE *stream = fopen(argv[1], "r");
     if (stream == NULL) {
-        fprintf(stderr, "d03: cannot open %s\n", argv[1]);
+        fprintf(stderr, "numeric-semantics: cannot open %s\n", argv[1]);
         return 2;
     }
     char line[D03_LINE_LIMIT];
@@ -199,7 +199,7 @@ int main(int argc, char **argv)
         if (count == 0 || fields[0][0] == '#')
             continue;
         if (count < 2) {
-            fprintf(stderr, "d03: malformed vector line\n");
+            fprintf(stderr, "numeric-semantics: malformed vector line\n");
             fclose(stream);
             return 2;
         }
@@ -207,6 +207,6 @@ int main(int argc, char **argv)
         evaluated += 1;
     }
     fclose(stream);
-    printf("# D03 C vectors evaluated: %d\n", evaluated);
+    printf("# numeric-semantics C vectors evaluated: %d\n", evaluated);
     return 0;
 }

@@ -6,7 +6,7 @@ this track was never merged by its agent.
 
 - Branch: `prog-d/d07-idl-sdk-bindings`, base `origin/main` `8b700b6`
   (full: `8b700b63491f097409cd7e05661aab4b0918aabe`).
-- Ownership declaration: `docs/prog-d/D07-ownership.json` (committed first).
+- Ownership declaration: `docs/track-reports/model-metadata-ownership.json` (committed first).
 - Rust bindings: NOT allocated to D07 — recorded as out of scope, not implemented.
 
 ## Audit table (plan §6.7 target → current state → implemented → remaining)
@@ -15,13 +15,13 @@ this track was never merged by its agent.
 | --- | --- | --- | --- |
 | Machine-readable interface definitions | 7 JSON IDLs under `idl/`; only the envelope IDL consumed by a generator | Unchanged inputs; `generators/model_metadata.py` consumes all six non-envelope IDLs with strict review-format rejection | IDL evolution belongs to other tracks |
 | Common IDL model (selected scope) | Envelope-only wired model (`generators/envelope.py`) | Deterministic normalized metadata model for portable-types v1/v2, common-outcomes, dependency, floating-point, physical-quantity (`model-metadata/1`) | Unified cross-model IDL schema is a later increment |
-| Metadata generation | `generators/envelope.py` + `generators/counter_review.mjs` only | New deterministic generator emitting JSON/Python/JS/C artifacts under new paths (`bindings/d07/generated/**`, `bindings/c/**`); `--check` mode; byte-stable across invocations | Wiring into `bindings/generated/**` or `sdk/review-counter/metadata.*` is CONTROLLED — integration item |
+| Metadata generation | `generators/envelope.py` + `generators/counter_review.mjs` only | New deterministic generator emitting JSON/Python/JS/C artifacts under new paths (`bindings/model-metadata/generated/**`, `bindings/c/**`); `--check` mode; byte-stable across invocations | Wiring into `bindings/generated/**` or `sdk/review-counter/metadata.*` is CONTROLLED — integration item |
 | Schema generation | `schemas/draft-observation-envelope-v1.json` (+ observation profile) | NOT done: `schemas/**` is CONTROLLED and forbidden to D07 | Registering generated JSON Schemas for non-envelope IDLs is an integration item for the owner/integrator |
-| C/C++/Python/JavaScript bindings (selected scope) | Hand-written `bindings/c/review_numeric.c`; generated envelope metadata (forbidden path) | New C11 generated library `bindings/c/d07_model_metadata.c` + header `bindings/c/include/oaif/d07/model_metadata.h` (C11 and source-level C++11 consumable via extern "C"); `bindings/python/oaif_d07.py`; `bindings/js/d07_model_metadata.mjs` | Broader generated codecs remain out of selected scope; Rust NOT allocated |
-| SDK packaging | `sdk/review-counter/` isolated review SDK only | Root CMake target `oaif_d07_model_metadata` (component `d07_model_metadata`), installed header dir `oaif/d07/`, updated `cmake/OAIFReviewConfig.cmake.in`; `sdk/packaging-d07.md` | Packaging policy, binary qualification remain owner-gated/NOT RUN |
+| C/C++/Python/JavaScript bindings (selected scope) | Hand-written `bindings/c/review_numeric.c`; generated envelope metadata (forbidden path) | New C11 generated library `bindings/c/model_metadata.c` + header `bindings/c/include/oaif/model_metadata/model_metadata.h` (C11 and source-level C++11 consumable via extern "C"); `bindings/python/oaif_model_metadata.py`; `bindings/js/model_metadata.mjs` | Broader generated codecs remain out of selected scope; Rust NOT allocated |
+| SDK packaging | `sdk/review-counter/` isolated review SDK only | Root CMake target `oaif_model_metadata` (component `model_metadata`), installed header dir `oaif/model_metadata/`, updated `cmake/OAIFReviewConfig.cmake.in`; `sdk/packaging-model-metadata.md` | Packaging policy, binary qualification remain owner-gated/NOT RUN |
 | Consumer examples | `sdk/review-counter/consumer.c`, `examples/native/` | `sdk/consumer-examples/`: Python, Node ESM and C11 examples asserting semantic CONTENT agreement (25/27/35 checks respectively) | More interface families as IDLs evolve |
-| Independent consumption | CI-style outside-checkout verification exists for the counter SDK | `tests/test_d07_independent_consumption.py` runs all three examples plus generator `--check` from a full copy of the tree outside the checkout | Emulator/hardware independent consumption NOT RUN |
-| Semantic-consistency testing (track deliverable) | None for non-envelope IDLs | `tests/test_d07_model_metadata_generator.py`, `tests/test_d07_bindings_semantics.py`, `tests/native/d07_model_metadata.c`, `tests/test_d07_cmake_build.py` (15 tests) assert metadata CONTENT agreement with source IDLs (type tables/kinds, enum members, record fields, unit scales, dimensions/quantities, operation/contract ids, binary32 fields, rounding modes), not mere compilation | — |
+| Independent consumption | CI-style outside-checkout verification exists for the counter SDK | `tests/test_model_metadata_independent_consumption.py` runs all three examples plus generator `--check` from a full copy of the tree outside the checkout | Emulator/hardware independent consumption NOT RUN |
+| Semantic-consistency testing (track deliverable) | None for non-envelope IDLs | `tests/test_model_metadata_generator.py`, `tests/test_model_metadata_bindings_semantics.py`, `tests/native/model_metadata.c`, `tests/test_model_metadata_cmake_build.py` (15 tests) assert metadata CONTENT agreement with source IDLs (type tables/kinds, enum members, record fields, unit scales, dimensions/quantities, operation/contract ids, binary32 fields, rounding modes), not mere compilation | — |
 | Generator determinism (track deliverable) | Envelope generator implicitly deterministic | Two full CLI invocations proven byte-identical and equal to committed artifacts (SHA-256 compared) in `test_generator_determinism_two_invocations` | — |
 
 ## Toolchain versions recorded for this run
@@ -97,7 +97,7 @@ state, not by the D07 content:
   working tree was dirty with uncommitted D07 files. Resolved once the tree
   is committed; verified by the clean-tree run below.
 - `FAIL test_local_tree_disposition.test_complete_tracked_path_coverage` —
-  the ledger referenced `docs/prog-d/D07-track-report.md` before that file
+  the ledger referenced `docs/track-reports/model-metadata-track-report.md` before that file
   was committed (stale disposition) and the new implementation files were
   still untracked. Resolved by the implementation commit.
 
@@ -148,16 +148,16 @@ exit code 2
 $ cmake -S . -B /tmp/d07_cmake_gate -G Ninja -DCMAKE_BUILD_TYPE=Release
 -- Configuring done (9.0s)
 $ cmake --build /tmp/d07_cmake_gate
-[8/8] Linking C executable d07_model_metadata_test.exe
+[8/8] Linking C executable model_metadata_test.exe
 $ ctest --test-dir /tmp/d07_cmake_gate --output-on-failure
-1/1 Test #1: d07_model_metadata_test ..........   Passed    2.67 sec
+1/1 Test #1: model_metadata_test ..........   Passed    2.67 sec
 100% tests passed out of 1
 
-$ cmake --install /tmp/d07_cmake_gate --prefix /tmp/d07_prefix   (installs include/oaif/d07/model_metadata.h)
-$ find_package(OAIFReview CONFIG REQUIRED COMPONENTS numeric counter d07_model_metadata)
-Generating done — OAIFReview_d07_model_metadata_FOUND true (component discovery verified)
+$ cmake --install /tmp/d07_cmake_gate --prefix /tmp/d07_prefix   (installs include/oaif/model_metadata/model_metadata.h)
+$ find_package(OAIFReview CONFIG REQUIRED COMPONENTS numeric counter model_metadata)
+Generating done — OAIFReview_model_metadata_FOUND true (component discovery verified)
 
-$ python -m unittest tests.test_d07_model_metadata_generator tests.test_d07_bindings_semantics tests.test_d07_independent_consumption tests.test_d07_cmake_build
+$ python -m unittest tests.test_model_metadata_generator tests.test_d07_bindings_semantics tests.test_d07_independent_consumption tests.test_d07_cmake_build
 Ran 15 tests in 59.397s
 
 OK
@@ -183,23 +183,23 @@ OK
 
 1. `schemas/**` is CONTROLLED: generated JSON Schemas for the non-envelope
    IDLs are not registered. If wanted, the integrator may add them from
-   `bindings/d07/generated/model_metadata.json` content.
+   `bindings/model-metadata/generated/model_metadata.json` content.
 2. `bindings/generated/**`, `api/oaif/generated_envelope_metadata.h` and
    `sdk/review-counter/metadata.*` are GENERATED/forbidden: D07 outputs live
    under new paths only; any consolidation into those locations requires an
    owner decision.
 3. `cmake/OAIFReviewConfig.cmake.in` and root `CMakeLists.txt` were modified
-   within D07-exclusive ownership (new component `d07_model_metadata`, new
+   within D07-exclusive ownership (new component `model_metadata`, new
    static library, new CTest). `python -m conformance.check_sdk_install`
    still passes (verbatim output recorded above).
 4. Disposition ledger: D07 appended 20 entries at the END of the
    `governance/local-tree-disposition.json` entries array (append-only;
    merge-time conflicts resolve by union). Appended path range:
-   `docs/prog-d/D07-*`, `generators/model_metadata.py`,
-   `bindings/d07/generated/*`, `bindings/c/d07_model_metadata.c`,
-   `bindings/c/include/oaif/d07/model_metadata.h`, `bindings/python/*`,
-   `bindings/js/*`, `sdk/consumer-examples/*`, `sdk/packaging-d07.md`,
-   `tests/test_d07_*.py`, `tests/native/d07_model_metadata.c`.
+   `docs/track-reports/D07-*`, `generators/model_metadata.py`,
+   `bindings/model-metadata/generated/*`, `bindings/c/model_metadata.c`,
+   `bindings/c/include/oaif/model_metadata/model_metadata.h`, `bindings/python/*`,
+   `bindings/js/*`, `sdk/consumer-examples/*`, `sdk/packaging-model-metadata.md`,
+   `tests/test_d07_*.py`, `tests/native/model_metadata.c`.
 5. Pre-existing `test_counter_sdk_review.test_installed_native_consumers`
    fails on Windows hosts lacking `cc`; suggest a future track replace `cc`
    with a resolver (file is not D07-owned).
@@ -211,9 +211,9 @@ OK
 
 - New generator: `generators/model_metadata.py` (revision `model-metadata/1`).
 - Generated artifacts (committed, `--check` verified): 5 files under
-  `bindings/d07/generated/` and `bindings/c/`.
-- Bindings: `bindings/python/oaif_d07.py`, `bindings/js/d07_model_metadata.mjs`.
-- SDK: `sdk/consumer-examples/` (3 examples + README), `sdk/packaging-d07.md`.
+  `bindings/model-metadata/generated/` and `bindings/c/`.
+- Bindings: `bindings/python/oaif_model_metadata.py`, `bindings/js/model_metadata.mjs`.
+- SDK: `sdk/consumer-examples/` (3 examples + README), `sdk/packaging-model-metadata.md`.
 - CMake: root `CMakeLists.txt` + `cmake/OAIFReviewConfig.cmake.in` (D07-owned).
 - Tests: 4 new test modules + 1 native C test (15 test cases, all passing).
 - Never merged; owner review gate stands.

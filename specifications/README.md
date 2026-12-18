@@ -27,9 +27,9 @@ translations are non-normative aids.
 | OAIF-STD-001 | `draft-binary32-profile.md` | `draft.oaif.binary32-conversion/1` | 1.0.0 | DRAFT — review proposal |
 | OAIF-STD-002 | `draft-common-outcome-model.md` | unregistered | 1.0.0 | DRAFT — review only |
 | OAIF-STD-003 | `draft-common-vocabulary.md` | unregistered | 1.0.0 | DRAFT — review proposal |
-| OAIF-STD-004 | `draft-d03-numeric-semantics.md` | `draft.oaif.d03-numeric-semantics/1` | 1.0.0 | DRAFT — review proposal |
-| OAIF-STD-005 | `draft-d04-observation-envelope-extension.md` | `draft.oaif.observation-envelope-extension/1` | 1.0.0 | DRAFT — review proposal |
-| OAIF-STD-006 | `draft-d04-observation-stream.md` | `draft.oaif.observation-stream/1` | 1.0.0 | DRAFT — review proposal |
+| OAIF-STD-004 | `draft-numeric-semantics.md` | `draft.oaif.d03-numeric-semantics/1` | 1.0.0 | DRAFT — review proposal |
+| OAIF-STD-005 | `draft-observation-envelope-extension.md` | `draft.oaif.observation-envelope-extension/1` | 1.0.0 | DRAFT — review proposal |
+| OAIF-STD-006 | `draft-observation-stream.md` | `draft.oaif.observation-stream/1` | 1.0.0 | DRAFT — review proposal |
 | OAIF-STD-007 | `draft-dependency-model.md` | unregistered | 1.0.0 | DRAFT — review only |
 | OAIF-STD-008 | `draft-envelope-json-profile.md` | `draft.oaif.envelope-json/1` | 1.0.0 | DRAFT — review representation |
 | OAIF-STD-009 | `draft-floating-point-model.md` | unregistered | 1.0.0 | DRAFT — review only |
@@ -59,9 +59,9 @@ owner-recorded pin-refresh decision, the same mechanism documented in
 | File | Frozen by (enforced) |
 | --- | --- |
 | `draft-binary32-profile.md` | `governance/semantic-release-scope-review.json`; `governance/source-audit-019.json` |
-| `draft-d03-numeric-semantics.md` | `governance/semantic-release-scope-review.json` |
-| `draft-d04-observation-envelope-extension.md` | `governance/semantic-release-scope-review.json` |
-| `draft-d04-observation-stream.md` | `governance/semantic-release-scope-review.json` |
+| `draft-numeric-semantics.md` | `governance/semantic-release-scope-review.json` |
+| `draft-observation-envelope-extension.md` | `governance/semantic-release-scope-review.json` |
+| `draft-observation-stream.md` | `governance/semantic-release-scope-review.json` |
 | `draft-envelope-json-profile.md` | `governance/semantic-release-scope-review.json`; conformance interop campaign digest |
 | `draft-governed-service-profile.md` | review-evidence index; trace reconciliation; release scope |
 | `draft-measurement-diagnostic-profiles.md` | `governance/source-audit-019.json`; review-evidence index; trace reconciliation; release scope |

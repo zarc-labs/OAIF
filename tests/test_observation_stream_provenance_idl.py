@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""Programme D track D04 draft IDL alignment and hygiene checks.
+"""Programme D track observation-stream draft IDL alignment and hygiene checks.
 
 Review-only, draft, non-normative. The envelope IDL v1 itself is not owned or
 modified by this track; the extension IDL only extends it.
@@ -18,21 +18,21 @@ ENVELOPE_IDL = ROOT / "idl" / "draft-observation-envelope-v1.json"
 STREAM_FIXTURE = ROOT / "test-vectors" / "d04-epoch-stream-v1.json"
 EXTENSION_FIXTURE = ROOT / "test-vectors" / "d04-observation-provenance-v1.json"
 OWNED_NEW_FILES = [
-    "docs/prog-d/D04-ownership.json",
-    "docs/prog-d/D04-track-report.md",
+    "docs/track-reports/observation-stream-ownership.json",
+    "docs/track-reports/observation-stream-track-report.md",
     "metamodel/epoch_model.mjs",
     "metamodel/epoch_model.py",
     "metamodel/check_epoch_model.mjs",
     "conformance/observation_extensions.mjs",
     "conformance/observation_extensions.py",
-    "conformance/check_observations_d04.mjs",
-    "conformance/check_observations_d04.py",
+    "conformance/check_observation_stream.mjs",
+    "conformance/check_observation_stream.py",
     "idl/draft-observation-provenance-v1.json",
     "test-vectors/d04-epoch-stream-v1.json",
     "test-vectors/d04-observation-provenance-v1.json",
-    "tests/test_d04_epoch_model.py",
-    "tests/test_d04_observation_extensions.py",
-    "tests/test_d04_provenance_idl.py",
+    "tests/test_observation_stream_epoch_model.py",
+    "tests/test_observation_stream_observation_extensions.py",
+    "tests/test_observation_stream_provenance_idl.py",
 ]
 
 

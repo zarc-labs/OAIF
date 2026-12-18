@@ -31,30 +31,30 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-unsigned oaif_d07_model_count(void);
-const char *oaif_d07_model_key(unsigned index);
-const char *oaif_d07_model_format(const char *key);
-unsigned oaif_d07_portable_type_count(unsigned model_index);
-const char *oaif_d07_portable_type_id(unsigned model_index, unsigned type_index);
-const char *oaif_d07_portable_type_kind(unsigned model_index, unsigned type_index);
-unsigned oaif_d07_rounding_mode_count(void);
-const char *oaif_d07_rounding_mode(unsigned index);
-unsigned oaif_d07_quality_member_count(void);
-const char *oaif_d07_quality_member(unsigned index);
-unsigned oaif_d07_dimension_count(void);
-const char *oaif_d07_dimension(unsigned index);
-unsigned oaif_d07_quantity_count(void);
-const char *oaif_d07_quantity_id(unsigned index);
-unsigned oaif_d07_unit_count(void);
-const char *oaif_d07_unit_id(unsigned index);
-const char *oaif_d07_unit_quantity(unsigned index);
-const char *oaif_d07_unit_scale_numerator(unsigned index);
-const char *oaif_d07_unit_scale_denominator(unsigned index);
-unsigned oaif_d07_operation_count(void);
-const char *oaif_d07_operation_id(unsigned index);
-unsigned oaif_d07_contract_count(void);
-const char *oaif_d07_contract_id(unsigned index);
-int oaif_d07_binary32_fields(unsigned *exponent_bits, unsigned *fraction_bits, unsigned *bias);
+unsigned oaif_model_metadata_model_count(void);
+const char *oaif_model_metadata_model_key(unsigned index);
+const char *oaif_model_metadata_model_format(const char *key);
+unsigned oaif_model_metadata_portable_type_count(unsigned model_index);
+const char *oaif_model_metadata_portable_type_id(unsigned model_index, unsigned type_index);
+const char *oaif_model_metadata_portable_type_kind(unsigned model_index, unsigned type_index);
+unsigned oaif_model_metadata_rounding_mode_count(void);
+const char *oaif_model_metadata_rounding_mode(unsigned index);
+unsigned oaif_model_metadata_quality_member_count(void);
+const char *oaif_model_metadata_quality_member(unsigned index);
+unsigned oaif_model_metadata_dimension_count(void);
+const char *oaif_model_metadata_dimension(unsigned index);
+unsigned oaif_model_metadata_quantity_count(void);
+const char *oaif_model_metadata_quantity_id(unsigned index);
+unsigned oaif_model_metadata_unit_count(void);
+const char *oaif_model_metadata_unit_id(unsigned index);
+const char *oaif_model_metadata_unit_quantity(unsigned index);
+const char *oaif_model_metadata_unit_scale_numerator(unsigned index);
+const char *oaif_model_metadata_unit_scale_denominator(unsigned index);
+unsigned oaif_model_metadata_operation_count(void);
+const char *oaif_model_metadata_operation_id(unsigned index);
+unsigned oaif_model_metadata_contract_count(void);
+const char *oaif_model_metadata_contract_id(unsigned index);
+int oaif_model_metadata_binary32_fields(unsigned *exponent_bits, unsigned *fraction_bits, unsigned *bias);
 #ifdef __cplusplus
 }
 #endif

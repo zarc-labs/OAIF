@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""Exercise the two separately implemented D05 local interop participants.
+"""Exercise the two separately implemented stateful-service local interop participants.
 
 Both conformance gates, the unchanged interoperability campaign, direct negative
 cases against each participant, and both peer-relay directions are covered.
@@ -73,7 +73,7 @@ def negative_case():
 
 class D05InteropTests(unittest.TestCase):
     def test_node_conformance_gate_passes(self):
-        report = gate([NODE, str(ROOT / "conformance/check_service_d05.mjs")])
+        report = gate([NODE, str(ROOT / "conformance/check_stateful_service.mjs")])
         self.assertEqual(report["status"], "PASS")
         self.assertIs(report["normative_admission"], False)
         self.assertEqual(report["product_execution"], "NOT RUN")

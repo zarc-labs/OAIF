@@ -80,7 +80,7 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     # UTF-8 read + LF-canonical report write), then to 57c1fca
                     # with review-archive member path validation, then to
                     # e306cda when the standards wave (f334a15, issues
-                    # #56-#59) routed the D03/D04 profile tests; the runner
+                    # #56-#59) routed the numeric-semantics/observation-stream profile tests; the runner
                     # test was not touched by the later waves and keeps its
                     # successor.
                     successors = {
@@ -143,7 +143,7 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     "b731276bbab208cf0e4a131fec168ba4137e5f83",
                 ):
                     # Reviewed successor: the standards wave (f334a15,
-                    # issues #56-#59) registered the D03/D04 draft interfaces
+                    # issues #56-#59) registered the numeric-semantics/observation-stream draft interfaces
                     # and qualified the interop profiles, extending this
                     # registry. The frozen historical records keep the prior
                     # pin; require the exact reviewed successor. All other

@@ -2,16 +2,16 @@
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
-import {compare,classify,compatible,admitSequence} from "../metamodel/d02_versioning_model.mjs";
+import {compare,classify,compatible,admitSequence} from "../metamodel/versioning_model.mjs";
 const root=new URL("../",import.meta.url);
 const read=p=>JSON.parse(readFileSync(new URL(p,root),"utf8"));
-const model=read("metamodel/d02-versioning-review-01/model.json");
-const fixture=read("metamodel/d02-versioning-review-01/vectors.json");
+const model=read("metamodel/versioning-review-01/model.json");
+const fixture=read("metamodel/versioning-review-01/vectors.json");
 const idl=read("idl/draft-versioning-policy-v1.json");
 assert(model.status==="REVIEW_ONLY"&&model.normative_admission===false,"model scope");
 assert(fixture.status==="REVIEW_ONLY"&&fixture.normative_admission===false,"fixture scope");
 assert(idl.format==="oaif.versioning-policy-review/1"&&idl.status==="REVIEW_ONLY"&&idl.normative_admission===false,"idl scope");
-assert(idl.models.vectors==="metamodel/d02-versioning-review-01/vectors.json","idl vector pointer");
+assert(idl.models.vectors==="metamodel/versioning-review-01/vectors.json","idl vector pointer");
 for(const p of [idl.models.python,idl.models.javascript,...idl.models.checks])assert(p.startsWith("metamodel/")||p.startsWith("conformance/"),"idl pointer shape");
 const ops={compare,classify,compatible,admit_sequence:admitSequence};
 assert.deepEqual([...idl.operations].sort(),Object.keys(ops).sort(),"idl operations");

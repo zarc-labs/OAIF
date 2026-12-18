@@ -1,7 +1,7 @@
 /**
- * Review-only conformance check for the D06 profile negotiation model.
+ * Review-only conformance check for the negotiated-admission profile negotiation model.
  *
- * Runs every D06 vector (negotiation, selection, composition, resource)
+ * Runs every negotiated-admission vector (negotiation, selection, composition, resource)
  * through the JavaScript metamodel, asserts each outcome matches the expected
  * projection, verifies input immutability and structured refusals, and
  * rejects mutated catalogs. Prints a canonical JSON summary; exits non-zero

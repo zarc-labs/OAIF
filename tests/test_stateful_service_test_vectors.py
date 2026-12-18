@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""Replay the D05 track test vectors through both language implementations."""
+"""Replay the stateful-service track test vectors through both language implementations."""
 import json
 from pathlib import Path
 import subprocess
@@ -8,7 +8,7 @@ import unittest
 
 from conformance.check_service_d05 import TRACK_VECTORS, read, ROOT
 
-NODE_GATE = ROOT / "conformance/check_service_d05.mjs"
+NODE_GATE = ROOT / "conformance/check_stateful_service.mjs"
 
 
 class D05TrackVectorTests(unittest.TestCase):

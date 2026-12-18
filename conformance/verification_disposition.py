@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D08 verification-disposition computation over the 90 draft-increment
+"""verification-bundle verification-disposition computation over the 90 draft-increment
 candidate requirements.
 
 Single source of truth shared by the review document
-(``docs/d08-verification-disposition-review.md``) and its regression test
-(``tests/test_d08_disposition_review.py``). Inputs are the read-only
+(``docs/verification-bundle-disposition-review.md``) and its regression test
+(``tests/test_verification_bundle_disposition_review.py``). Inputs are the read-only
 ``requirements/draft-increment-01/candidates.json`` and
 ``requirements/draft-increment-01/review-evidence-index.json``; nothing here
 modifies them and nothing claims normative admission.
@@ -24,7 +24,7 @@ Disposition rules (applied in order, deterministically):
 4. Otherwise -> ``review``; references the indexed ``related_design``.
 
 One documented override: ``OAIF-REQ-C030`` (offline conformance) moves from
-``review`` to ``executable-test`` because the D08 offline conformance bundle
+``review`` to ``executable-test`` because the verification-bundle offline conformance bundle
 builder/verifier and its tests now provide an executable artifact.
 """
 import json
@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CANDIDATES = "requirements/draft-increment-01/candidates.json"
 INDEX = "requirements/draft-increment-01/review-evidence-index.json"
 
-# D08 supplementary artifacts cited for requirements they directly exercise.
+# verification-bundle supplementary artifacts cited for requirements they directly exercise.
 SUPPLEMENTS = {
     "OAIF-REQ-C011": ["test-vectors/d08-golden-numeric-v1.json"],
     "OAIF-REQ-C012": ["test-vectors/d08-golden-observation-v1.json"],
@@ -42,11 +42,11 @@ SUPPLEMENTS = {
     "OAIF-REQ-C014": ["test-vectors/d08-golden-envelope-v1.json"],
     "OAIF-REQ-C015": ["test-vectors/d08-golden-envelope-v1.json"],
     "OAIF-REQ-C016": ["test-vectors/d08-golden-envelope-v1.json"],
-    "OAIF-REQ-C021": ["conformance/d08_version_compat.py"],
-    "OAIF-REQ-C022": ["conformance/d08_version_compat.py"],
+    "OAIF-REQ-C021": ["conformance/verification_version_compat.py"],
+    "OAIF-REQ-C022": ["conformance/verification_version_compat.py"],
     "OAIF-REQ-C025": ["test-vectors/d08-golden-binary32-v1.json"],
-    "OAIF-REQ-C028": ["conformance/d08_crosslang_aggregate.py"],
-    "OAIF-REQ-C030": ["conformance/d08_bundle.py", "tests/test_d08_bundle.py"],
+    "OAIF-REQ-C028": ["conformance/verification_crosslang_aggregate.py"],
+    "OAIF-REQ-C030": ["conformance/verification_bundle.py", "tests/test_verification_bundle.py"],
     "OAIF-REQ-C073": ["test-vectors/d08-golden-observation-v1.json",
                       "test-vectors/d08-golden-numeric-v1.json",
                       "test-vectors/d08-golden-binary32-v1.json",
@@ -58,8 +58,8 @@ SUPPLEMENTS = {
 # Documented deliberate overrides of the rule outcome.
 OVERRIDES = {
     "OAIF-REQ-C030": ("executable-test",
-                      "D08 offline conformance bundle builder/verifier plus "
-                      "tests/test_d08_bundle.py make offline conformance an "
+                      "verification-bundle offline conformance bundle builder/verifier plus "
+                      "tests/test_verification_bundle.py make offline conformance an "
                       "executable review artifact"),
 }
 

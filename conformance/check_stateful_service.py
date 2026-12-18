@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D05 service and communication conformance gate, Python companion.
+"""stateful-service service and communication conformance gate, Python companion.
 
-Replays the D05 review vectors and track test vectors through the Python
+Replays the stateful-service review vectors and track test vectors through the Python
 metamodel implementations, then exchanges the shared interop scenario with the
 separately implemented Node ESM participant over local stdio subprocess
 fixtures: phase 1 talks to the Node participant host directly; phase 2 relays
@@ -34,8 +34,8 @@ TRACK_VECTORS = [
     ("d05-service-lifecycle-v1", "test-vectors/d05-service-lifecycle-v1.json", verify_governed),
 ]
 
-PYTHON_PARTICIPANT = ROOT / "conformance/d05-interop/participant_python.py"
-NODE_PARTICIPANT = ROOT / "conformance/d05-interop/participant_node.mjs"
+PYTHON_PARTICIPANT = ROOT / "conformance/stateful-service-interop/participant_python.py"
+NODE_PARTICIPANT = ROOT / "conformance/stateful-service-interop/participant_node.mjs"
 
 
 def read(relative):

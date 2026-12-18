@@ -1,19 +1,19 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""Review-only Python runtime view over the generated D07 model metadata.
+"""Review-only Python runtime view over the generated model-metadata model metadata.
 
-Loads bindings/d07/generated/model_metadata.py (GENERATED) and exposes
+Loads bindings/model-metadata/generated/model_metadata.py (GENERATED) and exposes
 typed lookup helpers for the six non-envelope review IDL models. Pure
 stdlib; no normative admission, no release authorization.
 """
 import importlib.util
 from pathlib import Path
 
-_GENERATED = Path(__file__).resolve().parents[1] / "d07" / "generated" / "model_metadata.py"
+_GENERATED = Path(__file__).resolve().parents[1] / "model-metadata" / "generated" / "model_metadata.py"
 
 
 def _load():
-    spec = importlib.util.spec_from_file_location("oaif_d07_generated_metadata", _GENERATED)
+    spec = importlib.util.spec_from_file_location("oaif_model_metadata_generated_metadata", _GENERATED)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.METADATA

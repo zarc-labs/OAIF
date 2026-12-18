@@ -10,8 +10,8 @@ release-approval statement must state that **physical qualification is
 outstanding**.
 
 Owner of the files described here: Programme E track E08
-(`docs/prog-e/E08-ownership.json`). Gate totals and the audit table are recorded
-verbatim in `docs/prog-e/E08-track-report.md`.
+(`docs/track-reports/release-engineering-ownership.json`). Gate totals and the audit table are recorded
+verbatim in `docs/track-reports/release-engineering-track-report.md`.
 
 ## 1. Plan target and what this track can honestly deliver
 
@@ -174,7 +174,7 @@ PENDING (named prerequisite, not performed):
 - Prefix separation from Programme D track D09 is respected: this track creates
   and edits only `governance/release_sync_manifest.py`,
   `governance/compatibility_matrix.py`, `tests/test_e08_*.py`,
-  `docs/e08-release-engineering.md` and `docs/prog-e/E08-*`. No
+  `docs/release-engineering-review.md` and `docs/track-reports/E08-*`. No
   `publication-*`, `sbom-*`, `provenance-*` or `release-manifest-*` file is
   created or edited.
 - No controlled or blob-pinned file is modified. The only pre-existing file

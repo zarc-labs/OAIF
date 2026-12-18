@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D08 version-compatibility check harness (standalone, review-only).
+"""verification-bundle version-compatibility check harness (standalone, review-only).
 
 Probes how the existing review-only evaluators behave across contract
 versions:
@@ -186,7 +186,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     report = run_all()
     raw = json.dumps(report, indent=2, sort_keys=True) + "\n"
-    print(f"D08 version-compatibility probes: "
+    print(f"verification-bundle version-compatibility probes: "
           f"{report['probes_total'] - report['findings']}/{report['probes_total']} "
           f"match the declared support matrix ({report['status_summary']})")
     if args.output:

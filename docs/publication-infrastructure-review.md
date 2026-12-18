@@ -71,6 +71,6 @@ claims, no consumer cutover.
 
 - `governance.release_readiness --require-production` and
   `governance.draft_admission --require-production` still exit 2 (verified
-  post-change; see `docs/prog-d/D09-track-report.md` for verbatim totals).
+  post-change; see `docs/track-reports/publication-infrastructure-track-report.md` for verbatim totals).
 - No existing governance module, policy JSON, or blob-pinned file was edited.
 - The disposition ledger received append-only entries for the D09 files.

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""Programme D track D04 review vectors for the epoch/restart/sequence/clock-domain model.
+"""Programme D track observation-stream review vectors for the epoch/restart/sequence/clock-domain model.
 
 Review-only, draft, non-normative. No durable store, trusted epoch allocator,
 clock authority or physical qualification is claimed.
@@ -47,9 +47,9 @@ class EpochModelVectorTests(unittest.TestCase):
 
     def test_js_conformance_checker(self):
         run = subprocess.run(
-            ["node", str(ROOT / "conformance" / "check_observations_d04.mjs")],
+            ["node", str(ROOT / "conformance" / "check_observation_stream.mjs")],
             cwd=ROOT, check=True, capture_output=True, text=True, timeout=30)
-        self.assertIn("D04 stream review vectors passed: " + str(len(load_vectors())), run.stdout)
+        self.assertIn("observation-stream stream review vectors passed: " + str(len(load_vectors())), run.stdout)
 
 
 class EpochModelMandatoryNegativeTests(unittest.TestCase):

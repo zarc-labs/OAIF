@@ -7,8 +7,8 @@
   "fixture_count": 6,
   "event_count": 24,
   "implementations": [
-    "metamodel/d02_capability_model.py",
-    "metamodel/d02_capability_model.mjs"
+    "metamodel/capability_model.py",
+    "metamodel/capability_model.mjs"
   ],
   "note": "Review-only serialized model of declared capabilities and a review-status quality ladder. Quality labels describe review standing only; they are not certifications, measurements or admission decisions. No runtime, transport or provider technology assumed."
 }

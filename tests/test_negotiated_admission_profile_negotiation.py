@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""Review-only D06 profile and capability negotiation tests.
+"""Review-only negotiated-admission profile and capability negotiation tests.
 
-Covers the D06 metamodel pair, conformance checkers and vectors: structured
+Covers the negotiated-admission metamodel pair, conformance checkers and vectors: structured
 outcomes for every refusal (never a silent default), input immutability,
 vendor neutrality, and cross-language agreement between the Python and
 JavaScript models. Nothing here admits normative status or approves a release.
@@ -20,7 +20,7 @@ VECTORS_DIR = ROOT / "test-vectors"
 from metamodel.profile_declaration_model import (  # noqa: E402
     DIMENSIONS, REFUSAL_STATUSES, compose, negotiate, select_capabilities,
 )
-from conformance.check_negotiation_d06 import run as run_python_check  # noqa: E402
+from conformance.check_profile_negotiation import run as run_python_check  # noqa: E402
 
 CATALOG = json.loads((VECTORS_DIR / "d06-abstract-catalog-v1.json").read_text(encoding="utf-8"))
 NEGOTIATION = json.loads((VECTORS_DIR / "d06-negotiation-vectors-v1.json").read_text(encoding="utf-8"))
@@ -29,8 +29,8 @@ RESOURCES = json.loads((VECTORS_DIR / "d06-resource-requirement-vectors-v1.json"
 D06_FILES = [
     "metamodel/profile_declaration_model.mjs",
     "metamodel/profile_declaration_model.py",
-    "conformance/check_negotiation_d06.mjs",
-    "conformance/check_negotiation_d06.py",
+    "conformance/check_profile_negotiation.mjs",
+    "conformance/check_profile_negotiation.py",
     "test-vectors/d06-abstract-catalog-v1.json",
     "test-vectors/d06-negotiation-vectors-v1.json",
     "test-vectors/d06-resource-requirement-vectors-v1.json",
@@ -211,7 +211,7 @@ class ConformanceCheckTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "node not available")
     def test_cross_language_consistency(self):
         completed = subprocess.run(
-            ["node", str(ROOT / "conformance" / "check_negotiation_d06.mjs")],
+            ["node", str(ROOT / "conformance" / "check_profile_negotiation.mjs")],
             cwd=ROOT, check=True, capture_output=True, text=True, timeout=120)
         node_summary = json.loads(completed.stdout.strip())
         self.assertEqual(node_summary, run_python_check())

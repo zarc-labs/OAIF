@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-// D03 numerical and quantity semantics C++11 evaluator (review only).
+// numeric-semantics numerical and quantity semantics C++11 evaluator (review only).
 //
 // Independent C++ implementation of the draft.oaif.d03-numeric-semantics/1
-// vector protocol shared with conformance/numeric_vectors_d03.py,
-// conformance/check-numeric-vectors-d03.mjs and
-// tests/native/d03_numeric_vectors.c. One normative vector set, four
-// evaluators, exact agreement asserted by tests/test_d03_numeric_vectors.py.
+// vector protocol shared with conformance/numeric_semantics_vectors.py,
+// conformance/check-numeric-semantics-vectors.mjs and
+// tests/native/numeric_semantics_vectors.c. One normative vector set, four
+// evaluators, exact agreement asserted by tests/test_numeric_semantics_vectors.py.
 // No normative admission and no IEEE-754 conformance claim beyond what the
 // executed vectors prove.
 //
@@ -18,7 +18,7 @@
 // of the big-endian IEEE 754 binary64 bits (binary64 operations), or "null".
 //
 // Build: g++ -std=c++11 -Wall -Wextra -Werror -pedantic
-//        tests/native/d03_numeric_vectors.cpp -o d03_numeric_vectors_cpp
+//        tests/native/numeric_semantics_vectors.cpp -o d03_numeric_vectors_cpp
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -202,7 +202,7 @@ int main(int argc, char **argv)
     }
     std::ifstream input(argv[1]);
     if (!input) {
-        std::fprintf(stderr, "d03: cannot open %s\n", argv[1]);
+        std::fprintf(stderr, "numeric-semantics: cannot open %s\n", argv[1]);
         return 2;
     }
     std::string line;
@@ -216,17 +216,17 @@ int main(int argc, char **argv)
         if (fields.empty() || fields[0].front() == '#')
             continue;
         if (fields.size() < 2) {
-            std::fprintf(stderr, "d03: malformed vector line\n");
+            std::fprintf(stderr, "numeric-semantics: malformed vector line\n");
             return 2;
         }
         const std::vector<std::string> args(fields.begin() + 2, fields.end());
         if (!evaluate(fields[0], fields[1], args)) {
-            std::fprintf(stderr, "d03: unsupported vector line: %s %s\n",
+            std::fprintf(stderr, "numeric-semantics: unsupported vector line: %s %s\n",
                          fields[0].c_str(), fields[1].c_str());
             return 2;
         }
         evaluated += 1;
     }
-    std::printf("# D03 C++ vectors evaluated: %d\n", evaluated);
+    std::printf("# numeric-semantics C++ vectors evaluated: %d\n", evaluated);
     return 0;
 }

@@ -4,7 +4,7 @@ Date: 2026-12-16. Branch `prog-d/d02-semantic-foundation`, base `origin/main`
 `8b700b6` (includes merged PR #126). Draft, review-only, non-normative. No
 owner approval, normative admission, certification or release is claimed or
 implied. All work is new files inside the declared ownership
-(`docs/prog-d/D02-ownership.json`), plus the append-only disposition ledger
+(`docs/track-reports/metamodel-core-ownership.json`), plus the append-only disposition ledger
 rule.
 
 ## Scope delivered
@@ -12,13 +12,13 @@ rule.
 Three provider-independent paired review models completing semantic
 foundation areas that were not covered at base commit `8b700b6`:
 
-1. Namespace and identifier semantics (`d02-namespace-review-01`): explicit
+1. Namespace and identifier semantics (`namespace-review-01`): explicit
    namespace declaration, token grammar, monotonic identifier revisions,
    exact-revision resolution, terminal retirement, no implicit global search.
-2. Versioning policy semantics (`d02-versioning-review-01`): three-component
+2. Versioning policy semantics (`versioning-review-01`): three-component
    version grammar, comparison, change classification (patch/minor/major),
    compatibility, non-decreasing published-sequence admission.
-3. Capability and quality semantics (`d02-capability-review-01`): declared
+3. Capability and quality semantics (`capability-review-01`): declared
    capabilities with modes, review-status quality ladder
    (UNREVIEWED -> SELF_DECLARED -> QUALIFIED), up-only annotation, terminal
    retirement. Quality labels are review standing only — not certifications,
@@ -103,12 +103,12 @@ node conformance/check-binary32.mjs       -> exit 0 :: Binary32 JavaScript vecto
 New D02 validators (all exit 0):
 
 ```
-node metamodel/check_d02_namespace_review.mjs    -> {"vectors":8,"steps":31}
-node metamodel/check_d02_versioning_review.mjs   -> {"cases":25}
-node metamodel/check_d02_capability_review.mjs   -> {"vectors":6,"steps":24}
-node conformance/check_d02_namespace_review.mjs  -> {"schema":"oaif.d02-namespace-conformance/1","scope":"REVIEW_ONLY","vectors":8,"steps":31,"statuses_exercised":["BAD_FIRST_REVISION","DUPLICATE","DUPLICATE_REVISION","INVALID","OK","RETIRED","REVISION_MISMATCH","STALE_REVISION","UNDEFINED","UNKNOWN_NAMESPACE"],"idl_statuses":10,"status":"PASS","normative_admission":false,"independent_qualification":"NOT RUN"}
-node conformance/check_d02_versioning_review.mjs -> {"schema":"oaif.d02-versioning-conformance/1","scope":"REVIEW_ONLY","cases":25,"status":"PASS","normative_admission":false,"independent_qualification":"NOT RUN"}
-node conformance/check_d02_capability_review.mjs -> {"schema":"oaif.d02-capability-conformance/1","scope":"REVIEW_ONLY","vectors":6,"steps":24,"statuses_exercised":["DOWNGRADE_REFUSED","DUPLICATE","INVALID","MODE_MISMATCH","NO_CHANGE","OK","RETIRED","UNDEFINED"],"idl_statuses":8,"status":"PASS","normative_admission":false,"independent_qualification":"NOT RUN"}
+node metamodel/check_namespace_review.mjs    -> {"vectors":8,"steps":31}
+node metamodel/check_versioning_review.mjs   -> {"cases":25}
+node metamodel/check_capability_review.mjs   -> {"vectors":6,"steps":24}
+node conformance/check_namespace_review.mjs  -> {"schema":"oaif.d02-namespace-conformance/1","scope":"REVIEW_ONLY","vectors":8,"steps":31,"statuses_exercised":["BAD_FIRST_REVISION","DUPLICATE","DUPLICATE_REVISION","INVALID","OK","RETIRED","REVISION_MISMATCH","STALE_REVISION","UNDEFINED","UNKNOWN_NAMESPACE"],"idl_statuses":10,"status":"PASS","normative_admission":false,"independent_qualification":"NOT RUN"}
+node conformance/check_versioning_review.mjs -> {"schema":"oaif.d02-versioning-conformance/1","scope":"REVIEW_ONLY","cases":25,"status":"PASS","normative_admission":false,"independent_qualification":"NOT RUN"}
+node conformance/check_capability_review.mjs -> {"schema":"oaif.d02-capability-conformance/1","scope":"REVIEW_ONLY","vectors":6,"steps":24,"statuses_exercised":["DOWNGRADE_REFUSED","DUPLICATE","INVALID","MODE_MISMATCH","NO_CHANGE","OK","RETIRED","UNDEFINED"],"idl_statuses":8,"status":"PASS","normative_admission":false,"independent_qualification":"NOT RUN"}
 ```
 
 Namespace and capability status tables are fully exercised (10/10 and 8/8
@@ -147,7 +147,7 @@ or blob-pinned file was modified.
 1. `governance/local-tree-disposition.json`: D02 appended 28 entries
    (27 `COMPLETE` + 1 `RETAIN` for the ownership JSON) after the final
    pre-existing entry (the two `governance/2026-12-16-*` entries from bf7bd5f),
-   plus one `RETAIN` entry for `docs/prog-d/D02-track-report.md` in the report
+   plus one `RETAIN` entry for `docs/track-reports/metamodel-core-track-report.md` in the report
    commit. Merge-time conflicts resolve by union of entries. Total entries
    after D02: 405.
 2. `governance/semantic-metamodel-index-review.json` and

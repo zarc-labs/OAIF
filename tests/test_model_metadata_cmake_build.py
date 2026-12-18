@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D07 CMake gate: the root project configures, builds and passes the D07
+"""model-metadata CMake gate: the root project configures, builds and passes the model-metadata
 native semantic test with the new generated-metadata target. Review-only.
 """
 import json
@@ -33,9 +33,9 @@ class D07CMakeBuildTests(unittest.TestCase):
                 cwd=directory, capture_output=True, text=True, timeout=60)
             self.assertEqual(inventory.returncode, 0, inventory.stderr)
             names = sorted(test["name"] for test in json.loads(inventory.stdout)["tests"])
-            self.assertIn("d07_model_metadata_test", names)
+            self.assertIn("model_metadata_test", names)
             tested = subprocess.run(
-                ["ctest", "--test-dir", str(build), "-R", "d07_model_metadata_test",
+                ["ctest", "--test-dir", str(build), "-R", "model_metadata_test",
                  "--output-on-failure", "--no-tests=error"],
                 cwd=directory, capture_output=True, text=True, timeout=120)
             self.assertEqual(tested.returncode, 0, tested.stdout + tested.stderr)

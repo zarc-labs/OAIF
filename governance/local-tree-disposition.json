@@ -3022,7 +3022,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D01-ownership.json",
+      "path": "docs/track-reports/requirements-terminology-ownership.json",
       "disposition": "COMPLETE",
       "purpose": "Programme D track D01 ownership declaration: new-file scope, read-only inputs, not-owned list, disposition append range",
       "consumers": "OAIF maintainers and Programme D integration review",
@@ -3078,7 +3078,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/d01-requirements-specification-review-2026-12-16.md",
+      "path": "docs/requirements-terminology-specification-review-2026-12-16.md",
       "disposition": "COMPLETE",
       "purpose": "Dated D01 review record for the requirements and specification review layer",
       "consumers": "OAIF maintainers and Programme D integration review",
@@ -3086,7 +3086,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d01_candidate_reconciliation.py",
+      "path": "tests/test_requirements_terminology_candidate_reconciliation.py",
       "disposition": "RETAIN",
       "purpose": "D01 consistency validator cross-referencing every candidate id exactly once against the new review files (read-only vs controlled sources)",
       "consumers": "OAIF CI and maintainers running the unittest suite",
@@ -3094,7 +3094,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D01-track-report.md",
+      "path": "docs/track-reports/requirements-terminology-track-report.md",
       "disposition": "COMPLETE",
       "purpose": "Programme D track D01 report: plan audit table, verbatim gate totals, honest NOT RUN gaps, integration items",
       "consumers": "OAIF maintainers and Programme D integration review",
@@ -3102,7 +3102,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02_namespace_model.py",
+      "path": "metamodel/namespace_model.py",
       "disposition": "COMPLETE",
       "purpose": "Python review model of declared namespaces and revised identifiers; draft, provider-independent",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3110,7 +3110,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02_namespace_model.mjs",
+      "path": "metamodel/namespace_model.mjs",
       "disposition": "COMPLETE",
       "purpose": "JavaScript review model of declared namespaces and revised identifiers; draft, provider-independent",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3118,7 +3118,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/check_d02_namespace_review.mjs",
+      "path": "metamodel/check_namespace_review.mjs",
       "disposition": "COMPLETE",
       "purpose": "Node vector check for the D02 namespace review model",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3126,7 +3126,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02-namespace-review-01/README.md",
+      "path": "metamodel/namespace-review-01/README.md",
       "disposition": "COMPLETE",
       "purpose": "Review notes for the D02 namespace and identifier increment",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3134,7 +3134,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02-namespace-review-01/model.json",
+      "path": "metamodel/namespace-review-01/model.json",
       "disposition": "COMPLETE",
       "purpose": "Review scope and fixture counts for the D02 namespace increment",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3142,7 +3142,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02-namespace-review-01/vectors.json",
+      "path": "metamodel/namespace-review-01/vectors.json",
       "disposition": "COMPLETE",
       "purpose": "Hand-written namespace review vectors; draft review evidence only",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3150,7 +3150,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02_versioning_model.py",
+      "path": "metamodel/versioning_model.py",
       "disposition": "COMPLETE",
       "purpose": "Python review model of three-component version policy; draft, provider-independent",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3158,7 +3158,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02_versioning_model.mjs",
+      "path": "metamodel/versioning_model.mjs",
       "disposition": "COMPLETE",
       "purpose": "JavaScript review model of three-component version policy; draft, provider-independent",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3166,7 +3166,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/check_d02_versioning_review.mjs",
+      "path": "metamodel/check_versioning_review.mjs",
       "disposition": "COMPLETE",
       "purpose": "Node case check for the D02 versioning review model",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3174,7 +3174,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02-versioning-review-01/README.md",
+      "path": "metamodel/versioning-review-01/README.md",
       "disposition": "COMPLETE",
       "purpose": "Review notes for the D02 versioning policy increment",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3182,7 +3182,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02-versioning-review-01/model.json",
+      "path": "metamodel/versioning-review-01/model.json",
       "disposition": "COMPLETE",
       "purpose": "Review scope and case counts for the D02 versioning increment",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3190,7 +3190,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02-versioning-review-01/vectors.json",
+      "path": "metamodel/versioning-review-01/vectors.json",
       "disposition": "COMPLETE",
       "purpose": "Hand-written versioning review cases; draft review evidence only",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3198,7 +3198,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02_capability_model.py",
+      "path": "metamodel/capability_model.py",
       "disposition": "COMPLETE",
       "purpose": "Python review model of declared capabilities and quality ladder; draft, provider-independent",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3206,7 +3206,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02_capability_model.mjs",
+      "path": "metamodel/capability_model.mjs",
       "disposition": "COMPLETE",
       "purpose": "JavaScript review model of declared capabilities and quality ladder; draft, provider-independent",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3214,7 +3214,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/check_d02_capability_review.mjs",
+      "path": "metamodel/check_capability_review.mjs",
       "disposition": "COMPLETE",
       "purpose": "Node vector check for the D02 capability review model",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3222,7 +3222,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02-capability-review-01/README.md",
+      "path": "metamodel/capability-review-01/README.md",
       "disposition": "COMPLETE",
       "purpose": "Review notes for the D02 capability and quality increment",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3230,7 +3230,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02-capability-review-01/model.json",
+      "path": "metamodel/capability-review-01/model.json",
       "disposition": "COMPLETE",
       "purpose": "Review scope and fixture counts for the D02 capability increment",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3238,7 +3238,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "metamodel/d02-capability-review-01/vectors.json",
+      "path": "metamodel/capability-review-01/vectors.json",
       "disposition": "COMPLETE",
       "purpose": "Hand-written capability review vectors; draft review evidence only",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3270,7 +3270,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/check_d02_namespace_review.mjs",
+      "path": "conformance/check_namespace_review.mjs",
       "disposition": "COMPLETE",
       "purpose": "Conformance validator pairing namespace vectors with the draft IDL",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3278,7 +3278,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/check_d02_versioning_review.mjs",
+      "path": "conformance/check_versioning_review.mjs",
       "disposition": "COMPLETE",
       "purpose": "Conformance validator pairing versioning cases with the draft IDL",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3286,7 +3286,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/check_d02_capability_review.mjs",
+      "path": "conformance/check_capability_review.mjs",
       "disposition": "COMPLETE",
       "purpose": "Conformance validator pairing capability vectors with the draft IDL",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3294,7 +3294,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d02_namespace_model.py",
+      "path": "tests/test_namespace_model.py",
       "disposition": "COMPLETE",
       "purpose": "D02 namespace review model tests; review-only, no admission",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3302,7 +3302,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d02_versioning_model.py",
+      "path": "tests/test_versioning_model.py",
       "disposition": "COMPLETE",
       "purpose": "D02 versioning review model tests; review-only, no admission",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3310,7 +3310,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d02_capability_model.py",
+      "path": "tests/test_capability_model.py",
       "disposition": "COMPLETE",
       "purpose": "D02 capability review model tests; review-only, no admission",
       "consumers": "OAIF maintainers and semantic foundation reviewers",
@@ -3318,7 +3318,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D02-ownership.json",
+      "path": "docs/track-reports/metamodel-core-ownership.json",
       "disposition": "RETAIN",
       "purpose": "Programme D track D02 ownership declaration for the semantic foundation increment",
       "consumers": "OAIF maintainers and Programme D reviewers",
@@ -3326,7 +3326,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D02-track-report.md",
+      "path": "docs/track-reports/metamodel-core-track-report.md",
       "disposition": "RETAIN",
       "purpose": "Programme D track D02 completion report with audit table, verbatim gate totals, honest gaps and integration items",
       "consumers": "OAIF maintainers, Programme D reviewers and the PR integrator",
@@ -3334,7 +3334,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D09-ownership.json",
+      "path": "docs/track-reports/publication-infrastructure-ownership.json",
       "disposition": "RETAIN",
       "purpose": "Programme D track D09 ownership record for governance, publication and adoption",
       "consumers": "OAIF maintainers and Programme D integrators",
@@ -3374,7 +3374,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d09_release_manifest.py",
+      "path": "tests/test_publication_infrastructure_release_manifest.py",
       "disposition": "RETAIN",
       "purpose": "D09 review tests for deterministic release-manifest build and verify round-trip",
       "consumers": "OAIF maintainers and CI",
@@ -3382,7 +3382,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d09_sbom_generator.py",
+      "path": "tests/test_publication_infrastructure_sbom_generator.py",
       "disposition": "RETAIN",
       "purpose": "D09 review tests for deterministic review SBOM generation and licensing boundaries",
       "consumers": "OAIF maintainers and CI",
@@ -3390,7 +3390,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d09_provenance_recorder.py",
+      "path": "tests/test_publication_infrastructure_provenance_recorder.py",
       "disposition": "RETAIN",
       "purpose": "D09 review tests for deterministic unsigned provenance recording and verification",
       "consumers": "OAIF maintainers and CI",
@@ -3398,7 +3398,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d09_publication_checklist.py",
+      "path": "tests/test_publication_infrastructure_publication_checklist.py",
       "disposition": "RETAIN",
       "purpose": "D09 review tests for the draft publication-checklist validator",
       "consumers": "OAIF maintainers and CI",
@@ -3406,7 +3406,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/d09-publication-infrastructure-review.md",
+      "path": "docs/publication-infrastructure-review.md",
       "disposition": "COMPLETE",
       "purpose": "D09 draft review record describing the added publication-infrastructure modules",
       "consumers": "OAIF maintainers and governance reviewers",
@@ -3414,7 +3414,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D09-track-report.md",
+      "path": "docs/track-reports/publication-infrastructure-track-report.md",
       "disposition": "COMPLETE",
       "purpose": "Programme D track D09 completion report with audit table and verbatim gate totals",
       "consumers": "OAIF maintainers and Programme D integrators",
@@ -3422,7 +3422,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D06-ownership.json",
+      "path": "docs/track-reports/negotiated-admission-ownership.json",
       "disposition": "RETAIN",
       "purpose": "Programme D track D06 ownership manifest for profile and capability negotiation",
       "consumers": "OAIF maintainers, Programme D integrator and track reviewers",
@@ -3446,7 +3446,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/check_negotiation_d06.mjs",
+      "path": "conformance/check_profile_negotiation.mjs",
       "disposition": "COMPLETE",
       "purpose": "Review-only D06 negotiation conformance check (JavaScript) over D06 vectors",
       "consumers": "D06 gate runs, D06 tests and interoperability reviewers",
@@ -3454,7 +3454,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/check_negotiation_d06.py",
+      "path": "conformance/check_profile_negotiation.py",
       "disposition": "COMPLETE",
       "purpose": "Review-only D06 negotiation conformance check (Python) over D06 vectors",
       "consumers": "D06 gate runs, D06 tests and interoperability reviewers",
@@ -3486,7 +3486,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d06_profile_negotiation.py",
+      "path": "tests/test_negotiated_admission_profile_negotiation.py",
       "disposition": "COMPLETE",
       "purpose": "D06 unittest coverage for structured refusals, immutability, vendor neutrality and cross-language agreement",
       "consumers": "Full unittest suite and Programme D gate runs",
@@ -3494,7 +3494,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D06-track-report.md",
+      "path": "docs/track-reports/negotiated-admission-track-report.md",
       "disposition": "COMPLETE",
       "purpose": "D06 track report: audit table vs plan section 6.6, verbatim gate totals, honest NOT RUN gaps, integration items",
       "consumers": "Programme D integration review and owner merge decision",
@@ -3502,7 +3502,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D04-ownership.json",
+      "path": "docs/track-reports/observation-stream-ownership.json",
       "disposition": "COMPLETE",
       "purpose": "Programme D track D04 ownership declaration for new time, sequence and observation artifacts",
       "consumers": "OAIF maintainers, Programme D integrator and track reviewers",
@@ -3550,7 +3550,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/check_observations_d04.mjs",
+      "path": "conformance/check_observation_stream.mjs",
       "disposition": "COMPLETE",
       "purpose": "Conformance runner for the D04 stream and envelope-extension review vectors (JavaScript)",
       "consumers": "OAIF maintainers and conformance reviewers",
@@ -3558,7 +3558,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/check_observations_d04.py",
+      "path": "conformance/check_observation_stream.py",
       "disposition": "COMPLETE",
       "purpose": "Conformance runner companion for the D04 stream and envelope-extension review vectors (Python)",
       "consumers": "OAIF maintainers and conformance reviewers",
@@ -3590,7 +3590,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d04_epoch_model.py",
+      "path": "tests/test_observation_stream_epoch_model.py",
       "disposition": "COMPLETE",
       "purpose": "Unit tests for the D04 epoch stream model, mandatory negative outcomes and cross-language checker parity",
       "consumers": "OAIF maintainers and CI",
@@ -3598,7 +3598,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d04_observation_extensions.py",
+      "path": "tests/test_observation_stream_observation_extensions.py",
       "disposition": "COMPLETE",
       "purpose": "Unit tests for the D04 envelope extension admission and companion checker parity",
       "consumers": "OAIF maintainers and CI",
@@ -3606,7 +3606,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d04_provenance_idl.py",
+      "path": "tests/test_observation_stream_provenance_idl.py",
       "disposition": "COMPLETE",
       "purpose": "Unit tests aligning the D04 draft provenance IDL with the envelope v1 IDL, module constants, fixtures and LF hygiene",
       "consumers": "OAIF maintainers and CI",
@@ -3614,7 +3614,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D04-track-report.md",
+      "path": "docs/track-reports/observation-stream-track-report.md",
       "disposition": "COMPLETE",
       "purpose": "Programme D track D04 audit, verbatim gate totals, honest NOT RUN gaps and integration items",
       "consumers": "OAIF maintainers, Programme D integrator and track reviewers",
@@ -3622,7 +3622,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D03-ownership.json",
+      "path": "docs/track-reports/numeric-semantics-ownership.json",
       "disposition": "COMPLETE",
       "purpose": "Programme D track D03 ownership declaration: new-file scope, read-only inputs and disposition append range",
       "consumers": "OAIF maintainers and Programme D integrator",
@@ -3630,7 +3630,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D03-track-report.md",
+      "path": "docs/track-reports/numeric-semantics-track-report.md",
       "disposition": "COMPLETE",
       "purpose": "Programme D track D03 completion report with verbatim gate totals, toolchain versions and honest gaps",
       "consumers": "OAIF maintainers and Programme D integrator",
@@ -3686,7 +3686,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/numeric_vectors_d03.py",
+      "path": "conformance/numeric_semantics_vectors.py",
       "disposition": "COMPLETE",
       "purpose": "D03 Python reference evaluator for the draft.oaif.d03-numeric-semantics/1 vector protocol",
       "consumers": "OAIF maintainers and interoperability reviewers",
@@ -3694,7 +3694,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/check-numeric-vectors-d03.mjs",
+      "path": "conformance/check-numeric-semantics-vectors.mjs",
       "disposition": "COMPLETE",
       "purpose": "D03 Node ESM evaluator for the draft.oaif.d03-numeric-semantics/1 vector protocol",
       "consumers": "OAIF maintainers and interoperability reviewers",
@@ -3702,7 +3702,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/native/d03_numeric_vectors.c",
+      "path": "tests/native/numeric_semantics_vectors.c",
       "disposition": "COMPLETE",
       "purpose": "D03 C11 evaluator for the draft.oaif.d03-numeric-semantics/1 vector protocol",
       "consumers": "OAIF maintainers and interoperability reviewers",
@@ -3710,7 +3710,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/native/d03_numeric_vectors.cpp",
+      "path": "tests/native/numeric_semantics_vectors.cpp",
       "disposition": "COMPLETE",
       "purpose": "D03 C++11 evaluator for the draft.oaif.d03-numeric-semantics/1 vector protocol",
       "consumers": "OAIF maintainers and interoperability reviewers",
@@ -3718,7 +3718,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d03_numeric_vectors.py",
+      "path": "tests/test_numeric_semantics_vectors.py",
       "disposition": "COMPLETE",
       "purpose": "D03 cross-language agreement test: Python, Node, C and C++ evaluators over the same vectors",
       "consumers": "OAIF maintainers and interoperability reviewers",
@@ -3726,7 +3726,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D07-ownership.json",
+      "path": "docs/track-reports/model-metadata-ownership.json",
       "disposition": "COMPLETE",
       "purpose": "D07 track ownership declaration for IDL, SDK and language bindings",
       "consumers": "OAIF maintainers and Programme D integrators",
@@ -3734,7 +3734,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D07-track-report.md",
+      "path": "docs/track-reports/model-metadata-track-report.md",
       "disposition": "RETAIN",
       "purpose": "D07 track report with audit table, verbatim gate totals and honest gaps",
       "consumers": "OAIF maintainers and Programme D integrators",
@@ -3750,7 +3750,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "bindings/d07/generated/model_metadata.json",
+      "path": "bindings/model-metadata/generated/model_metadata.json",
       "disposition": "GENERATED",
       "purpose": "Generated review model metadata JSON for the non-envelope IDL models",
       "consumers": "D07 semantic-consistency tests and downstream tooling",
@@ -3758,39 +3758,39 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "bindings/d07/generated/model_metadata.py",
+      "path": "bindings/model-metadata/generated/model_metadata.py",
       "disposition": "GENERATED",
       "purpose": "Generated review model metadata Python literal for the non-envelope IDL models",
-      "consumers": "bindings/python/oaif_d07.py and D07 semantic-consistency tests",
+      "consumers": "bindings/python/oaif_model_metadata.py and D07 semantic-consistency tests",
       "relevance": "Review-only generated metadata; regenerate via generators.model_metadata; not an ABI",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "bindings/d07/generated/model_metadata.mjs",
+      "path": "bindings/model-metadata/generated/model_metadata.mjs",
       "disposition": "GENERATED",
       "purpose": "Generated review model metadata JavaScript module for the non-envelope IDL models",
-      "consumers": "bindings/js/d07_model_metadata.mjs and D07 semantic-consistency tests",
+      "consumers": "bindings/js/model_metadata.mjs and D07 semantic-consistency tests",
       "relevance": "Review-only generated metadata; regenerate via generators.model_metadata; not an ABI",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "bindings/c/include/oaif/d07/model_metadata.h",
+      "path": "bindings/c/include/oaif/model_metadata/model_metadata.h",
       "disposition": "GENERATED",
       "purpose": "Generated C11 review metadata header for the non-envelope IDL models",
-      "consumers": "bindings/c/d07_model_metadata.c, native tests and installed SDK consumers",
+      "consumers": "bindings/c/model_metadata.c, native tests and installed SDK consumers",
       "relevance": "Review-only generated metadata; source-level API, not an approved ABI",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "bindings/c/d07_model_metadata.c",
+      "path": "bindings/c/model_metadata.c",
       "disposition": "GENERATED",
       "purpose": "Generated C11 review metadata library for the non-envelope IDL models",
-      "consumers": "CMake target oaif_d07_model_metadata, native tests and SDK consumer examples",
+      "consumers": "CMake target oaif_model_metadata, native tests and SDK consumer examples",
       "relevance": "Review-only generated implementation; not an approved ABI",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "bindings/python/oaif_d07.py",
+      "path": "bindings/python/oaif_model_metadata.py",
       "disposition": "COMPLETE",
       "purpose": "Hand-written stdlib Python runtime view over the generated D07 metadata",
       "consumers": "SDK Python consumer example and D07 binding tests",
@@ -3798,7 +3798,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "bindings/js/d07_model_metadata.mjs",
+      "path": "bindings/js/model_metadata.mjs",
       "disposition": "COMPLETE",
       "purpose": "Hand-written ESM JavaScript runtime view over the generated D07 metadata",
       "consumers": "SDK JavaScript consumer example and D07 binding tests",
@@ -3838,7 +3838,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "sdk/packaging-d07.md",
+      "path": "sdk/packaging-model-metadata.md",
       "disposition": "RETAIN",
       "purpose": "D07 packaging notes, verification trace and known gaps",
       "consumers": "OAIF maintainers and Programme D integrators",
@@ -3846,7 +3846,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d07_model_metadata_generator.py",
+      "path": "tests/test_model_metadata_generator.py",
       "disposition": "COMPLETE",
       "purpose": "D07 generator tests: exact generation, determinism and IDL semantic consistency",
       "consumers": "Full unittest suite and Programme D gates",
@@ -3854,7 +3854,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d07_bindings_semantics.py",
+      "path": "tests/test_model_metadata_bindings_semantics.py",
       "disposition": "COMPLETE",
       "purpose": "D07 binding tests: C/Python/JS semantic consistency with source IDL content",
       "consumers": "Full unittest suite and Programme D gates",
@@ -3862,7 +3862,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d07_independent_consumption.py",
+      "path": "tests/test_model_metadata_independent_consumption.py",
       "disposition": "COMPLETE",
       "purpose": "D07 independent-consumption tests running examples from an outside-checkout copy",
       "consumers": "Full unittest suite and Programme D gates",
@@ -3870,7 +3870,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d07_cmake_build.py",
+      "path": "tests/test_model_metadata_cmake_build.py",
       "disposition": "COMPLETE",
       "purpose": "D07 CMake gate: configure, build and CTest semantic test with the new target",
       "consumers": "Full unittest suite and Programme D gates",
@@ -3878,7 +3878,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/native/d07_model_metadata.c",
+      "path": "tests/native/model_metadata.c",
       "disposition": "COMPLETE",
       "purpose": "Native C semantic-consistency test for the generated D07 C metadata",
       "consumers": "CMake CTest, D07 binding tests and installed SDK consumers",
@@ -4078,7 +4078,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/check_service_d05.mjs",
+      "path": "conformance/check_stateful_service.mjs",
       "disposition": "RETAIN",
       "purpose": "D05 service conformance gate and separately implemented local interop participants (Python and Node ESM)",
       "consumers": "OAIF maintainers, CI and D05 tests",
@@ -4086,7 +4086,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/check_service_d05.py",
+      "path": "conformance/check_stateful_service.py",
       "disposition": "RETAIN",
       "purpose": "D05 service conformance gate and separately implemented local interop participants (Python and Node ESM)",
       "consumers": "OAIF maintainers, CI and D05 tests",
@@ -4094,7 +4094,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/d05-interop/participant_python.py",
+      "path": "conformance/stateful-service-interop/participant_python.py",
       "disposition": "RETAIN",
       "purpose": "D05 service conformance gate and separately implemented local interop participants (Python and Node ESM)",
       "consumers": "OAIF maintainers, CI and D05 tests",
@@ -4102,7 +4102,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/d05-interop/participant_node.mjs",
+      "path": "conformance/stateful-service-interop/participant_node.mjs",
       "disposition": "RETAIN",
       "purpose": "D05 service conformance gate and separately implemented local interop participants (Python and Node ESM)",
       "consumers": "OAIF maintainers, CI and D05 tests",
@@ -4142,7 +4142,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d05_service_discovery.py",
+      "path": "tests/test_stateful_service_service_discovery.py",
       "disposition": "RETAIN",
       "purpose": "D05 service discovery review tests driving both language implementations",
       "consumers": "OAIF CI and reviewers",
@@ -4150,7 +4150,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d05_publication_subscription.py",
+      "path": "tests/test_stateful_service_publication_subscription.py",
       "disposition": "RETAIN",
       "purpose": "D05 publication/subscription review tests driving both language implementations",
       "consumers": "OAIF CI and reviewers",
@@ -4158,7 +4158,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d05_availability_dependency.py",
+      "path": "tests/test_stateful_service_availability_dependency.py",
       "disposition": "RETAIN",
       "purpose": "D05 availability/dependency review tests driving both language implementations",
       "consumers": "OAIF CI and reviewers",
@@ -4166,7 +4166,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d05_governed_communication.py",
+      "path": "tests/test_stateful_service_governed_communication.py",
       "disposition": "RETAIN",
       "purpose": "D05 governed communication review tests driving both language implementations",
       "consumers": "OAIF CI and reviewers",
@@ -4174,7 +4174,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d05_test_vectors.py",
+      "path": "tests/test_stateful_service_test_vectors.py",
       "disposition": "RETAIN",
       "purpose": "D05 track test vector replay comparing both language implementations",
       "consumers": "OAIF CI and reviewers",
@@ -4182,7 +4182,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d05_interop.py",
+      "path": "tests/test_stateful_service_interop.py",
       "disposition": "RETAIN",
       "purpose": "D05 interop tests driving both local participants, both conformance gates and the unchanged interoperability campaign",
       "consumers": "OAIF CI and reviewers",
@@ -4190,7 +4190,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D05-ownership.json",
+      "path": "docs/track-reports/stateful-service-ownership.json",
       "disposition": "RETAIN",
       "purpose": "Programme D track D05 ownership declaration",
       "consumers": "OAIF maintainers and track integrators",
@@ -4198,7 +4198,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D05-track-report.md",
+      "path": "docs/track-reports/stateful-service-track-report.md",
       "disposition": "RETAIN",
       "purpose": "Programme D track D05 audit report with verbatim gate totals and honest gaps",
       "consumers": "OAIF maintainers and track integrators",
@@ -4206,7 +4206,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/d08_golden_runner.py",
+      "path": "conformance/verification_golden_runner.py",
       "disposition": "RETAIN",
       "purpose": "Standalone D08 golden-vector runner over the shared d08 positive/negative/boundary vectors",
       "consumers": "OAIF maintainers, conformance reviewers and programme D integration",
@@ -4214,7 +4214,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/d08_crosslang_aggregate.py",
+      "path": "conformance/verification_crosslang_aggregate.py",
       "disposition": "RETAIN",
       "purpose": "Standalone D08 cross-language execution aggregator referencing the shared pinned vectors",
       "consumers": "OAIF maintainers, conformance reviewers and programme D integration",
@@ -4222,7 +4222,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/d08_bundle.py",
+      "path": "conformance/verification_bundle.py",
       "disposition": "RETAIN",
       "purpose": "Deterministic offline D08 conformance bundle builder and outside-checkout verifier",
       "consumers": "OAIF maintainers, conformance reviewers and programme D integration",
@@ -4230,7 +4230,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/d08_version_compat.py",
+      "path": "conformance/verification_version_compat.py",
       "disposition": "RETAIN",
       "purpose": "D08 version-compatibility check harness with explicit declared support matrix",
       "consumers": "OAIF maintainers, conformance reviewers and programme D integration",
@@ -4238,7 +4238,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "conformance/d08_disposition.py",
+      "path": "conformance/verification_disposition.py",
       "disposition": "RETAIN",
       "purpose": "Single source of truth computing the D08 verification disposition for all 90 candidate requirements",
       "consumers": "OAIF maintainers, conformance reviewers and programme D integration",
@@ -4278,7 +4278,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/d08-verification-disposition-review.md",
+      "path": "docs/verification-bundle-disposition-review.md",
       "disposition": "RETAIN",
       "purpose": "D08 verification-disposition review covering every one of the 90 candidate requirements",
       "consumers": "OAIF maintainers and requirements reviewers",
@@ -4286,7 +4286,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d08_golden_vectors.py",
+      "path": "tests/test_verification_bundle_golden_vectors.py",
       "disposition": "RETAIN",
       "purpose": "D08 golden-vector schema, coverage and execution regression tests",
       "consumers": "OAIF maintainers and conformance reviewers",
@@ -4294,7 +4294,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d08_crosslang_aggregate.py",
+      "path": "tests/test_verification_crosslang_aggregate.py",
       "disposition": "RETAIN",
       "purpose": "D08 cross-language aggregator logic regression tests",
       "consumers": "OAIF maintainers and conformance reviewers",
@@ -4302,7 +4302,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d08_bundle.py",
+      "path": "tests/test_verification_bundle.py",
       "disposition": "RETAIN",
       "purpose": "D08 offline bundle determinism, verification and tamper regression tests",
       "consumers": "OAIF maintainers and conformance reviewers",
@@ -4310,7 +4310,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d08_version_compat.py",
+      "path": "tests/test_verification_version_compat.py",
       "disposition": "RETAIN",
       "purpose": "D08 version-compatibility harness regression tests",
       "consumers": "OAIF maintainers and compatibility reviewers",
@@ -4318,7 +4318,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_d08_disposition_review.py",
+      "path": "tests/test_verification_bundle_disposition_review.py",
       "disposition": "RETAIN",
       "purpose": "D08 disposition review document drift regression tests",
       "consumers": "OAIF maintainers and requirements reviewers",
@@ -4326,7 +4326,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D08-ownership.json",
+      "path": "docs/track-reports/verification-bundle-ownership.json",
       "disposition": "RETAIN",
       "purpose": "Programme D track D08 ownership manifest",
       "consumers": "OAIF maintainers and programme D integration",
@@ -4334,7 +4334,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-d/D08-track-report.md",
+      "path": "docs/track-reports/verification-bundle-track-report.md",
       "disposition": "RETAIN",
       "purpose": "Programme D track D08 completion report with verbatim gate totals",
       "consumers": "OAIF maintainers and programme D integration",
@@ -4342,7 +4342,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-e/E08-ownership.json",
+      "path": "docs/track-reports/release-engineering-ownership.json",
       "disposition": "RETAIN",
       "purpose": "Programme E track E08 owned-file, boundary and disposition-append declaration",
       "consumers": "OAIF maintainers, reviewers and the track integrator",
@@ -4366,7 +4366,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_e08_release_sync_manifest.py",
+      "path": "tests/test_release_engineering_release_sync_manifest.py",
       "disposition": "RETAIN",
       "purpose": "Deterministic round-trip, SKIP, tamper and boundary-refusal checks for the release-sync manifest",
       "consumers": "unittest; CI; OAIF release reviewers",
@@ -4374,7 +4374,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "tests/test_e08_compatibility_matrix.py",
+      "path": "tests/test_release_engineering_compatibility_matrix.py",
       "disposition": "RETAIN",
       "purpose": "Deterministic round-trip, candidate, migration and non-approval checks for the compatibility matrix",
       "consumers": "unittest; CI; OAIF consumer reviewers",
@@ -4382,7 +4382,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/e08-release-engineering.md",
+      "path": "docs/release-engineering-review.md",
       "disposition": "RETAIN",
       "purpose": "Release-engineering design with executable-now versus PENDING state and integration items",
       "consumers": "OAIF maintainers, reviewers and the owner release-authorization decision",
@@ -4390,7 +4390,7 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "docs/prog-e/E08-track-report.md",
+      "path": "docs/track-reports/release-engineering-track-report.md",
       "disposition": "RETAIN",
       "purpose": "Programme E track E08 audit, verbatim gate totals, honest NOT RUN gaps and integration items",
       "consumers": "OAIF maintainers, reviewers, the owner release-authorization decision and the track integrator",
@@ -4542,25 +4542,25 @@
       "steward": "OAIF maintainers"
     },
     {
-      "path": "specifications/draft-d03-numeric-semantics.md",
+      "path": "specifications/draft-numeric-semantics.md",
       "disposition": "RETAIN",
-      "purpose": "Review-only D03 numeric semantics: specifications/draft-d03-numeric-semantics.md",
+      "purpose": "Review-only D03 numeric semantics: specifications/draft-numeric-semantics.md",
       "consumers": "OAIF review and conformance checks",
       "relevance": "draft semantics and cross-language verification",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "specifications/draft-d04-observation-stream.md",
+      "path": "specifications/draft-observation-stream.md",
       "disposition": "RETAIN",
-      "purpose": "Review-only D04 observation stream: specifications/draft-d04-observation-stream.md",
+      "purpose": "Review-only D04 observation stream: specifications/draft-observation-stream.md",
       "consumers": "OAIF review and conformance checks",
       "relevance": "draft observation semantics",
       "steward": "OAIF maintainers"
     },
     {
-      "path": "specifications/draft-d04-observation-envelope-extension.md",
+      "path": "specifications/draft-observation-envelope-extension.md",
       "disposition": "RETAIN",
-      "purpose": "Review-only D04 envelope extension: specifications/draft-d04-observation-envelope-extension.md",
+      "purpose": "Review-only D04 envelope extension: specifications/draft-observation-envelope-extension.md",
       "consumers": "OAIF review and conformance checks",
       "relevance": "draft observation semantics",
       "steward": "OAIF maintainers"

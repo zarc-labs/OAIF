@@ -17,7 +17,7 @@ for (const vector of streamFixture.vectors) {
   assert.deepEqual(admitStream(vector.document), vector.expected, vector.id);
   assert.equal(JSON.stringify(vector.document), before, vector.id + ': mutation');
 }
-console.log('D04 stream review vectors passed: ' + streamIds.size);
+console.log('observation-stream stream review vectors passed: ' + streamIds.size);
 
 const extensionFixture = JSON.parse(readFileSync(new URL('../test-vectors/d04-observation-provenance-v1.json', import.meta.url), 'utf8'));
 assert.equal(extensionFixture.status, 'REVIEW_ONLY');
@@ -31,5 +31,5 @@ for (const vector of extensionFixture.vectors) {
   assert.deepEqual(admitExtension(vector.record), vector.expected, vector.id);
   assert.equal(JSON.stringify(vector.record), before, vector.id + ': mutation');
 }
-console.log('D04 envelope extension review vectors passed: ' + extensionIds.size);
-console.log('D04 total review vectors passed: ' + (streamIds.size + extensionIds.size));
+console.log('observation-stream envelope extension review vectors passed: ' + extensionIds.size);
+console.log('observation-stream total review vectors passed: ' + (streamIds.size + extensionIds.size));

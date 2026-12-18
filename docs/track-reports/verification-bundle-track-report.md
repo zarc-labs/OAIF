@@ -10,7 +10,7 @@ Renode/QEMU/emulators NOT installed (never installed by this track).
 
 ## Commits
 
-1. `633bf71` — ownership manifest committed FIRST (`docs/prog-d/D08-ownership.json`).
+1. `633bf71` — ownership manifest committed FIRST (`docs/track-reports/verification-bundle-ownership.json`).
 2. `fb4e869` — conformance modules, golden vectors, disposition review,
    tests, append-only disposition ledger entries (16 paths).
 3. `4ea6a45` — cross-language aggregator records missing toolchain/dependency
@@ -21,12 +21,12 @@ Renode/QEMU/emulators NOT installed (never installed by this track).
 
 | Target | State at base 8b700b6 | Implemented by D08 | Remaining |
 | --- | --- | --- | --- |
-| Requirement-level test cases | 90/90 index rows `NOT_VERIFIED`; 7 rows lack `related_tests` | `docs/d08-verification-disposition-review.md` + `conformance/d08_disposition.py`: deliberate disposition for EVERY one of the 90 ids (58 executable-test, 7 analysis, 18 review, 7 external-gate), computed programmatically from read-only inputs; drift-locked by `tests/test_d08_disposition_review.py` | Executable case linkage for the 7 `RESEARCH_LEAD_ONLY` requirements (C051–C054, C069–C071) — integration item; index update — integration item |
-| Shared golden vectors | 18 pinned draft vectors; no shared golden set for new checks | 4 `test-vectors/d08-golden-*.json` files (59 vectors) referencing (never duplicating) the pinned shared vectors; `conformance/d08_golden_runner.py` executes them standalone | Registry wiring of the runner — integration item |
-| Positive/negative/boundary tests | Boundary coverage exists per pinned profile but not as a shared golden set | Every d08 golden file declares positive+negative+boundary vectors (enforced by `tests/test_d08_golden_vectors.py`); version-compatibility probes add revision boundaries | Coverage beyond observation/numeric/binary32/envelope domains |
-| Cross-language execution | Dual Python/JS implementations + C11 native checker exist (pinned) | `conformance/d08_crosslang_aggregate.py` aggregates Python/JavaScript/C11 execution over the shared vectors with honest NOT_RUN reporting | C11 NOT RUN on this host (`cc` alias missing); registry check wiring — integration items |
-| Version compatibility tests | `draft-stateful-v1.json` compatibility section only | `conformance/d08_version_compat.py`: observation major/minor matrix, envelope exact-revision pinning probes, negotiation probes, fixture revision inventory (31 probes, explicit declared matrix) | Owner decision on future revision policy |
-| Offline conformance bundles | `governance/build_review_bundle.py` covers the synthetic candidate only | `conformance/d08_bundle.py`: deterministic builder + outside-checkout verifier for the conformance asset set; two independent builds byte-identical | CI/registry wiring; signed provenance out of scope (review-only) |
+| Requirement-level test cases | 90/90 index rows `NOT_VERIFIED`; 7 rows lack `related_tests` | `docs/verification-bundle-disposition-review.md` + `conformance/verification_disposition.py`: deliberate disposition for EVERY one of the 90 ids (58 executable-test, 7 analysis, 18 review, 7 external-gate), computed programmatically from read-only inputs; drift-locked by `tests/test_verification_bundle_disposition_review.py` | Executable case linkage for the 7 `RESEARCH_LEAD_ONLY` requirements (C051–C054, C069–C071) — integration item; index update — integration item |
+| Shared golden vectors | 18 pinned draft vectors; no shared golden set for new checks | 4 `test-vectors/d08-golden-*.json` files (59 vectors) referencing (never duplicating) the pinned shared vectors; `conformance/verification_golden_runner.py` executes them standalone | Registry wiring of the runner — integration item |
+| Positive/negative/boundary tests | Boundary coverage exists per pinned profile but not as a shared golden set | Every d08 golden file declares positive+negative+boundary vectors (enforced by `tests/test_verification_bundle_golden_vectors.py`); version-compatibility probes add revision boundaries | Coverage beyond observation/numeric/binary32/envelope domains |
+| Cross-language execution | Dual Python/JS implementations + C11 native checker exist (pinned) | `conformance/verification_crosslang_aggregate.py` aggregates Python/JavaScript/C11 execution over the shared vectors with honest NOT_RUN reporting | C11 NOT RUN on this host (`cc` alias missing); registry check wiring — integration items |
+| Version compatibility tests | `draft-stateful-v1.json` compatibility section only | `conformance/verification_version_compat.py`: observation major/minor matrix, envelope exact-revision pinning probes, negotiation probes, fixture revision inventory (31 probes, explicit declared matrix) | Owner decision on future revision policy |
+| Offline conformance bundles | `governance/build_review_bundle.py` covers the synthetic candidate only | `conformance/verification_bundle.py`: deterministic builder + outside-checkout verifier for the conformance asset set; two independent builds byte-identical | CI/registry wiring; signed provenance out of scope (review-only) |
 | Independent implementation guidance | C029 indexed `EXTERNAL_OR_APPROVAL_GATE` | Disposition document keeps C029 owner-gated and cites the d08 offline bundle as the review artifact an independent implementer can verify | Owner-led independent review — external gate, NOT RUN by this track |
 
 ## Gate totals (verbatim)
@@ -196,7 +196,7 @@ validator, approval gate or rejection behavior was weakened.
    standalone today.
 2. Evidence index: update the 90 `NOT_VERIFIED` rows in
    `requirements/draft-increment-01/review-evidence-index.json` according to
-   `docs/d08-verification-disposition-review.md` (index is forbidden; the
+   `docs/verification-bundle-disposition-review.md` (index is forbidden; the
    disposition document is the review proposal for that update).
 3. Dependency lock: hash-pinned `tests/requirements.txt` wheels fail to
    install on host Python 3.14; confirm `jsonschema`/`attrs` availability

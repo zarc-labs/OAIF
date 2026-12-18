@@ -1,5 +1,5 @@
 {
-  "schema": "oaif.prog-d.track-ownership/1",
+  "schema": "oaif.track-ownership/1",
   "programme": "prog-d",
   "track": "D01",
   "responsibility": "Requirements and specification",
@@ -10,21 +10,21 @@
   "normative_admission": false,
   "mode": "new-files-only",
   "owned_new_files": [
-    "docs/prog-d/D01-ownership.json",
-    "docs/prog-d/D01-track-report.md",
-    "docs/d01-requirements-specification-review-2026-12-16.md",
+    "docs/track-reports/requirements-terminology-ownership.json",
+    "docs/track-reports/requirements-terminology-track-report.md",
+    "docs/requirements-terminology-specification-review-2026-12-16.md",
     "requirements/draft-increment-01/candidate-reconciliation-2026-12-16.json",
     "requirements/draft-increment-01/candidate-reconciliation-2026-12-16.md",
     "requirements/draft-increment-01/normative-terminology-review-2026-12-16.json",
     "requirements/draft-increment-01/normative-terminology-review-2026-12-16.md",
     "requirements/draft-increment-01/profile-boundary-map-2026-12-16.json",
     "requirements/draft-increment-01/profile-boundary-map-2026-12-16.md",
-    "tests/test_d01_candidate_reconciliation.py"
+    "tests/test_requirements_terminology_candidate_reconciliation.py"
   ],
   "owned_new_globs": [
     "docs/d01-*.md",
-    "docs/prog-d/D01-*.json",
-    "docs/prog-d/D01-*.md",
+    "docs/track-reports/D01-*.json",
+    "docs/track-reports/D01-*.md",
     "requirements/draft-increment-01/candidate-reconciliation-*.json",
     "requirements/draft-increment-01/candidate-reconciliation-*.md",
     "requirements/draft-increment-01/normative-terminology-review-*.json",
@@ -78,16 +78,16 @@
     "file": "governance/local-tree-disposition.json",
     "rule": "append-only; no existing entry modified or removed",
     "appended_paths": [
-      "docs/prog-d/D01-ownership.json",
-      "docs/prog-d/D01-track-report.md",
-      "docs/d01-requirements-specification-review-2026-12-16.md",
+      "docs/track-reports/requirements-terminology-ownership.json",
+      "docs/track-reports/requirements-terminology-track-report.md",
+      "docs/requirements-terminology-specification-review-2026-12-16.md",
       "requirements/draft-increment-01/candidate-reconciliation-2026-12-16.json",
       "requirements/draft-increment-01/candidate-reconciliation-2026-12-16.md",
       "requirements/draft-increment-01/normative-terminology-review-2026-12-16.json",
       "requirements/draft-increment-01/normative-terminology-review-2026-12-16.md",
       "requirements/draft-increment-01/profile-boundary-map-2026-12-16.json",
       "requirements/draft-increment-01/profile-boundary-map-2026-12-16.md",
-      "tests/test_d01_candidate_reconciliation.py"
+      "tests/test_requirements_terminology_candidate_reconciliation.py"
     ],
     "position": "entries appended after the final entry present at base 8b700b6 (PR #126 state)"
   }

@@ -1,5 +1,5 @@
 {
-  "schema": "oaif.prog-d-track-ownership/1",
+  "schema": "oaif.track-ownership/1",
   "track": "D08",
   "responsibility": "Conformance and interoperability",
   "branch": "prog-d/d08-conformance-interop",
@@ -8,30 +8,30 @@
   "normative_admission": false,
   "mode": "NEW_FILES_ONLY",
   "owned_new_files": [
-    "conformance/d08_golden_runner.py",
-    "conformance/d08_crosslang_aggregate.py",
-    "conformance/d08_bundle.py",
-    "conformance/d08_version_compat.py",
+    "conformance/verification_golden_runner.py",
+    "conformance/verification_crosslang_aggregate.py",
+    "conformance/verification_bundle.py",
+    "conformance/verification_version_compat.py",
     "test-vectors/d08-golden-observation-v1.json",
     "test-vectors/d08-golden-numeric-v1.json",
     "test-vectors/d08-golden-binary32-v1.json",
     "test-vectors/d08-golden-envelope-v1.json",
-    "docs/d08-verification-disposition-review.md",
-    "tests/test_d08_golden_vectors.py",
-    "tests/test_d08_crosslang_aggregate.py",
-    "tests/test_d08_bundle.py",
-    "tests/test_d08_version_compat.py",
-    "tests/test_d08_disposition_review.py",
-    "docs/prog-d/D08-ownership.json",
-    "docs/prog-d/D08-track-report.md"
+    "docs/verification-bundle-disposition-review.md",
+    "tests/test_verification_bundle_golden_vectors.py",
+    "tests/test_verification_crosslang_aggregate.py",
+    "tests/test_verification_bundle.py",
+    "tests/test_verification_version_compat.py",
+    "tests/test_verification_bundle_disposition_review.py",
+    "docs/track-reports/verification-bundle-ownership.json",
+    "docs/track-reports/verification-bundle-track-report.md"
   ],
   "owned_globs": [
     "conformance/d08_*.py",
     "test-vectors/d08-golden-*.json",
     "docs/d08-*.md",
     "tests/test_d08_*.py",
-    "docs/prog-d/D08-*.json",
-    "docs/prog-d/D08-*.md"
+    "docs/track-reports/D08-*.json",
+    "docs/track-reports/D08-*.md"
   ],
   "read_only_inputs": [
     "requirements/draft-increment-01/candidates.json",
@@ -72,22 +72,22 @@
     "mode": "APPEND_ONLY_AT_END_OF_ENTRIES_ARRAY",
     "path_range": "appended after the final entry of 'entries' (base array length 376); no existing entry modified or removed",
     "paths_to_append": [
-      "conformance/d08_golden_runner.py",
-      "conformance/d08_crosslang_aggregate.py",
-      "conformance/d08_bundle.py",
-      "conformance/d08_version_compat.py",
+      "conformance/verification_golden_runner.py",
+      "conformance/verification_crosslang_aggregate.py",
+      "conformance/verification_bundle.py",
+      "conformance/verification_version_compat.py",
       "test-vectors/d08-golden-observation-v1.json",
       "test-vectors/d08-golden-numeric-v1.json",
       "test-vectors/d08-golden-binary32-v1.json",
       "test-vectors/d08-golden-envelope-v1.json",
-      "docs/d08-verification-disposition-review.md",
-      "tests/test_d08_golden_vectors.py",
-      "tests/test_d08_crosslang_aggregate.py",
-      "tests/test_d08_bundle.py",
-      "tests/test_d08_version_compat.py",
-      "tests/test_d08_disposition_review.py",
-      "docs/prog-d/D08-ownership.json",
-      "docs/prog-d/D08-track-report.md"
+      "docs/verification-bundle-disposition-review.md",
+      "tests/test_verification_bundle_golden_vectors.py",
+      "tests/test_verification_crosslang_aggregate.py",
+      "tests/test_verification_bundle.py",
+      "tests/test_verification_version_compat.py",
+      "tests/test_verification_bundle_disposition_review.py",
+      "docs/track-reports/verification-bundle-ownership.json",
+      "docs/track-reports/verification-bundle-track-report.md"
     ]
   }
 }

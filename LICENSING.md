@@ -29,7 +29,7 @@ hand. Because generator output is ASCII-only by contract, generated
 files use the plain-text form "Copyright 2024-2026 ZARC Labs" instead of
 the "©" symbol.
 
-Generated JSON data files (for example `bindings/d07/generated/model_metadata.json`)
+Generated JSON data files (for example `bindings/model-metadata/generated/model_metadata.json`)
 cannot carry comments; their licensing annotation is recorded in
 [`REUSE.toml`](REUSE.toml) following REUSE conventions for annotating
 files that cannot hold headers.
@@ -73,7 +73,7 @@ the verification suite fails on any change to their bytes:
   `tests/test_counter_sdk_review.py`). Because the frozen generator emits
   these bytes without SPDX headers, the outputs carry none.
 - `governance/provenance_recorder.py` content is bound to committed-tree
-  checks by `tests/test_d09_provenance_recorder.py`.
+  checks by `tests/test_publication_infrastructure_provenance_recorder.py`.
 
 Amending a dated review register is an owner decision requiring re-review
 (`GOVERNANCE.md`), so these files keep their original bytes and carry no
@@ -138,15 +138,15 @@ owner-recorded pin-refresh decision. Pinned specification drafts (for
 example `specifications/draft-observation-profile.md`) and pinned JSON
 evidence are likewise unmodified.
 
-## Vendor-neutrality exception: D06 negotiation files
+## Vendor-neutrality exception: negotiated-admission negotiation files
 
-The D06 profile-negotiation review files are verified to contain no
+The negotiated-admission profile-negotiation review files are verified to contain no
 implementation- or vendor-specific references
-(`tests/test_d06_profile_negotiation.py`, forbidden token `zarc`). They
+(`tests/test_negotiated_admission_profile_negotiation.py`, forbidden token `zarc`). They
 therefore carry no copyright-notice header:
 
-- `conformance/check_negotiation_d06.mjs`
-- `conformance/check_negotiation_d06.py`
+- `conformance/check_profile_negotiation.mjs`
+- `conformance/check_profile_negotiation.py`
 - `metamodel/profile_declaration_model.mjs`
 - `metamodel/profile_declaration_model.py`
 

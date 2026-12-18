@@ -98,8 +98,8 @@ successor chain is an owner decision requiring re-review, not a census result.
   (organization has no teams).
 - Work-track ownership: the Programme D/E tracks record per-track
   responsibility, branch and owned new paths in
-  `docs/prog-d/D0*-ownership.json` and `docs/prog-e/E08-ownership.json`
-  (schema `oaif.prog-d-ownership/1`), each `REVIEW_ONLY` with
+  `docs/track-reports/*-ownership.json` (Programme D and E tracks)
+  (schema `oaif.track-ownership/1`), each `REVIEW_ONLY` with
   `normative_admission: false`.
 
 ## Versioning and namespaces

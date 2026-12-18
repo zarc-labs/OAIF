@@ -1,5 +1,5 @@
 {
-  "schema": "oaif.prog-d.track-ownership/1",
+  "schema": "oaif.track-ownership/1",
   "track": "D03",
   "responsibility": "Numerical and quantity semantics",
   "branch": "prog-d/d03-numeric-semantics",
@@ -7,19 +7,19 @@
   "status": "REVIEW_ONLY",
   "normative_admission": false,
   "owned_new_files": [
-    "docs/prog-d/D03-ownership.json",
-    "docs/prog-d/D03-track-report.md",
+    "docs/track-reports/numeric-semantics-ownership.json",
+    "docs/track-reports/numeric-semantics-track-report.md",
     "test-vectors/d03-integer-edge-v1.json",
     "test-vectors/d03-fixed-point-v1.json",
     "test-vectors/d03-rounding-modes-v1.json",
     "test-vectors/d03-saturation-v1.json",
     "test-vectors/d03-unit-conversion-v1.json",
     "test-vectors/d03-precision-boundary-v1.json",
-    "conformance/numeric_vectors_d03.py",
-    "conformance/check-numeric-vectors-d03.mjs",
-    "tests/native/d03_numeric_vectors.c",
-    "tests/native/d03_numeric_vectors.cpp",
-    "tests/test_d03_numeric_vectors.py"
+    "conformance/numeric_semantics_vectors.py",
+    "conformance/check-numeric-semantics-vectors.mjs",
+    "tests/native/numeric_semantics_vectors.c",
+    "tests/native/numeric_semantics_vectors.cpp",
+    "tests/test_numeric_semantics_vectors.py"
   ],
   "owned_new_globs": [
     "test-vectors/d03-*.json",
@@ -64,19 +64,19 @@
     "mode": "append-only",
     "file": "governance/local-tree-disposition.json",
     "appended_paths": [
-      "docs/prog-d/D03-ownership.json",
-      "docs/prog-d/D03-track-report.md",
+      "docs/track-reports/numeric-semantics-ownership.json",
+      "docs/track-reports/numeric-semantics-track-report.md",
       "test-vectors/d03-integer-edge-v1.json",
       "test-vectors/d03-fixed-point-v1.json",
       "test-vectors/d03-rounding-modes-v1.json",
       "test-vectors/d03-saturation-v1.json",
       "test-vectors/d03-unit-conversion-v1.json",
       "test-vectors/d03-precision-boundary-v1.json",
-      "conformance/numeric_vectors_d03.py",
-      "conformance/check-numeric-vectors-d03.mjs",
-      "tests/native/d03_numeric_vectors.c",
-      "tests/native/d03_numeric_vectors.cpp",
-      "tests/test_d03_numeric_vectors.py"
+      "conformance/numeric_semantics_vectors.py",
+      "conformance/check-numeric-semantics-vectors.mjs",
+      "tests/native/numeric_semantics_vectors.c",
+      "tests/native/numeric_semantics_vectors.cpp",
+      "tests/test_numeric_semantics_vectors.py"
     ],
     "merge_conflict_resolution": "union of entries; D03 entries are appended at the end of the entries array"
   },

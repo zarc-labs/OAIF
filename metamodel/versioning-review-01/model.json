@@ -6,8 +6,8 @@
   "evidence_state": "NOT_VERIFIED",
   "case_count": 25,
   "implementations": [
-    "metamodel/d02_versioning_model.py",
-    "metamodel/d02_versioning_model.mjs"
+    "metamodel/versioning_model.py",
+    "metamodel/versioning_model.mjs"
   ],
   "note": "Review-only pure comparison and classification model for three-component versions. No provider, toolchain or package-manager technology assumed. Not a certification, admission or normative statement."
 }

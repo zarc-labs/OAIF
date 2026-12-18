@@ -2,11 +2,11 @@
 /* Generated from: idl/draft-common-outcome-model-v1.json, idl/draft-dependency-model-v1.json, idl/draft-floating-point-model-v1.json, idl/draft-physical-quantity-model-v1.json, idl/draft-portable-type-model-v1.json, idl/draft-portable-type-model-v2.json */
 /* SPDX-License-Identifier: Apache-2.0 */
 /* SPDX-FileCopyrightText: Copyright 2024-2026 ZARC Labs */
-#include "oaif/d07/model_metadata.h"
+#include "oaif/model_metadata/model_metadata.h"
 #include <stddef.h>
 #include <string.h>
 
-static const char *const oaif_d07_model_keys[6] = {
+static const char *const oaif_model_metadata_model_keys[6] = {
     "common-outcomes",
     "dependency",
     "floating-point",
@@ -15,7 +15,7 @@ static const char *const oaif_d07_model_keys[6] = {
     "portable-types-2",
 };
 
-static const char *const oaif_d07_v1_type_ids[9] = {
+static const char *const oaif_model_metadata_v1_type_ids[9] = {
     "flag",
     "int32",
     "uint64",
@@ -27,7 +27,7 @@ static const char *const oaif_d07_v1_type_ids[9] = {
     "availability",
 };
 
-static const char *const oaif_d07_v1_type_kinds[9] = {
+static const char *const oaif_model_metadata_v1_type_kinds[9] = {
     "boolean",
     "integer",
     "integer",
@@ -39,7 +39,7 @@ static const char *const oaif_d07_v1_type_kinds[9] = {
     "union",
 };
 
-static const char *const oaif_d07_v2_type_ids[17] = {
+static const char *const oaif_model_metadata_v2_type_ids[17] = {
     "flag",
     "int32",
     "uint64",
@@ -59,7 +59,7 @@ static const char *const oaif_d07_v2_type_ids[17] = {
     "frame",
 };
 
-static const char *const oaif_d07_v2_type_kinds[17] = {
+static const char *const oaif_model_metadata_v2_type_kinds[17] = {
     "boolean",
     "integer",
     "integer",
@@ -79,7 +79,7 @@ static const char *const oaif_d07_v2_type_kinds[17] = {
     "record",
 };
 
-static const char *const oaif_d07_rounding_modes[6] = {
+static const char *const oaif_model_metadata_rounding_modes[6] = {
     "exact",
     "nearest-even",
     "nearest-away",
@@ -88,13 +88,13 @@ static const char *const oaif_d07_rounding_modes[6] = {
     "toward-negative",
 };
 
-static const char *const oaif_d07_quality_members[3] = {
+static const char *const oaif_model_metadata_quality_members[3] = {
     "valid",
     "degraded",
     "unknown",
 };
 
-static const char *const oaif_d07_dimensions[7] = {
+static const char *const oaif_model_metadata_dimensions[7] = {
     "length",
     "mass",
     "time",
@@ -104,7 +104,7 @@ static const char *const oaif_d07_dimensions[7] = {
     "luminous_intensity",
 };
 
-static const char *const oaif_d07_quantity_ids[19] = {
+static const char *const oaif_model_metadata_quantity_ids[19] = {
     "length",
     "mass",
     "duration",
@@ -126,7 +126,7 @@ static const char *const oaif_d07_quantity_ids[19] = {
     "ratio",
 };
 
-static const char *const oaif_d07_unit_ids[46] = {
+static const char *const oaif_model_metadata_unit_ids[46] = {
     "m",
     "cm",
     "mm",
@@ -175,7 +175,7 @@ static const char *const oaif_d07_unit_ids[46] = {
     "ppm",
 };
 
-static const char *const oaif_d07_unit_quantities[46] = {
+static const char *const oaif_model_metadata_unit_quantities[46] = {
     "length",
     "length",
     "length",
@@ -224,7 +224,7 @@ static const char *const oaif_d07_unit_quantities[46] = {
     "ratio",
 };
 
-static const char *const oaif_d07_unit_scale_numerators[46] = {
+static const char *const oaif_model_metadata_unit_scale_numerators[46] = {
     "1",
     "1",
     "1",
@@ -273,7 +273,7 @@ static const char *const oaif_d07_unit_scale_numerators[46] = {
     "1",
 };
 
-static const char *const oaif_d07_unit_scale_denominators[46] = {
+static const char *const oaif_model_metadata_unit_scale_denominators[46] = {
     "1",
     "100",
     "1000",
@@ -322,7 +322,7 @@ static const char *const oaif_d07_unit_scale_denominators[46] = {
     "1000000",
 };
 
-static const char *const oaif_d07_operation_ids[24] = {
+static const char *const oaif_model_metadata_operation_ids[24] = {
     "numeric.scale",
     "numeric.q16",
     "binary32.convert",
@@ -349,7 +349,7 @@ static const char *const oaif_d07_operation_ids[24] = {
     "types.assess-compatibility",
 };
 
-static const char *const oaif_d07_contract_ids[6] = {
+static const char *const oaif_model_metadata_contract_ids[6] = {
     "app",
     "core",
     "telemetry",
@@ -359,13 +359,13 @@ static const char *const oaif_d07_contract_ids[6] = {
 };
 
 
-unsigned oaif_d07_model_count(void) { return 6u; }
+unsigned oaif_model_metadata_model_count(void) { return 6u; }
 
-const char *oaif_d07_model_key(unsigned index) {
-    return index < 6u ? oaif_d07_model_keys[index] : NULL;
+const char *oaif_model_metadata_model_key(unsigned index) {
+    return index < 6u ? oaif_model_metadata_model_keys[index] : NULL;
 }
 
-const char *oaif_d07_model_format(const char *key) {
+const char *oaif_model_metadata_model_format(const char *key) {
     if (key == NULL) return NULL;
     if (strcmp(key, "common-outcomes") == 0) return OAIF_D07_COMMON_OUTCOMES_FORMAT;
     if (strcmp(key, "dependency") == 0) return OAIF_D07_DEPENDENCY_FORMAT;
@@ -376,83 +376,83 @@ const char *oaif_d07_model_format(const char *key) {
     return NULL;
 }
 
-unsigned oaif_d07_portable_type_count(unsigned model_index) {
+unsigned oaif_model_metadata_portable_type_count(unsigned model_index) {
     if (model_index == 0u) return OAIF_D07_PORTABLE_TYPES_V1_TYPE_COUNT;
     if (model_index == 1u) return OAIF_D07_PORTABLE_TYPES_V2_TYPE_COUNT;
     return 0u;
 }
 
-const char *oaif_d07_portable_type_id(unsigned model_index, unsigned type_index) {
+const char *oaif_model_metadata_portable_type_id(unsigned model_index, unsigned type_index) {
     if (model_index == 0u)
-        return type_index < OAIF_D07_PORTABLE_TYPES_V1_TYPE_COUNT ? oaif_d07_v1_type_ids[type_index] : NULL;
+        return type_index < OAIF_D07_PORTABLE_TYPES_V1_TYPE_COUNT ? oaif_model_metadata_v1_type_ids[type_index] : NULL;
     if (model_index == 1u)
-        return type_index < OAIF_D07_PORTABLE_TYPES_V2_TYPE_COUNT ? oaif_d07_v2_type_ids[type_index] : NULL;
+        return type_index < OAIF_D07_PORTABLE_TYPES_V2_TYPE_COUNT ? oaif_model_metadata_v2_type_ids[type_index] : NULL;
     return NULL;
 }
 
-const char *oaif_d07_portable_type_kind(unsigned model_index, unsigned type_index) {
+const char *oaif_model_metadata_portable_type_kind(unsigned model_index, unsigned type_index) {
     if (model_index == 0u)
-        return type_index < OAIF_D07_PORTABLE_TYPES_V1_TYPE_COUNT ? oaif_d07_v1_type_kinds[type_index] : NULL;
+        return type_index < OAIF_D07_PORTABLE_TYPES_V1_TYPE_COUNT ? oaif_model_metadata_v1_type_kinds[type_index] : NULL;
     if (model_index == 1u)
-        return type_index < OAIF_D07_PORTABLE_TYPES_V2_TYPE_COUNT ? oaif_d07_v2_type_kinds[type_index] : NULL;
+        return type_index < OAIF_D07_PORTABLE_TYPES_V2_TYPE_COUNT ? oaif_model_metadata_v2_type_kinds[type_index] : NULL;
     return NULL;
 }
 
-unsigned oaif_d07_rounding_mode_count(void) { return OAIF_D07_ROUNDING_MODE_COUNT; }
+unsigned oaif_model_metadata_rounding_mode_count(void) { return OAIF_D07_ROUNDING_MODE_COUNT; }
 
-const char *oaif_d07_rounding_mode(unsigned index) {
-    return index < OAIF_D07_ROUNDING_MODE_COUNT ? oaif_d07_rounding_modes[index] : NULL;
+const char *oaif_model_metadata_rounding_mode(unsigned index) {
+    return index < OAIF_D07_ROUNDING_MODE_COUNT ? oaif_model_metadata_rounding_modes[index] : NULL;
 }
 
-unsigned oaif_d07_quality_member_count(void) { return OAIF_D07_QUALITY_MEMBER_COUNT; }
+unsigned oaif_model_metadata_quality_member_count(void) { return OAIF_D07_QUALITY_MEMBER_COUNT; }
 
-const char *oaif_d07_quality_member(unsigned index) {
-    return index < OAIF_D07_QUALITY_MEMBER_COUNT ? oaif_d07_quality_members[index] : NULL;
+const char *oaif_model_metadata_quality_member(unsigned index) {
+    return index < OAIF_D07_QUALITY_MEMBER_COUNT ? oaif_model_metadata_quality_members[index] : NULL;
 }
 
-unsigned oaif_d07_dimension_count(void) { return OAIF_D07_DIMENSION_COUNT; }
+unsigned oaif_model_metadata_dimension_count(void) { return OAIF_D07_DIMENSION_COUNT; }
 
-const char *oaif_d07_dimension(unsigned index) {
-    return index < OAIF_D07_DIMENSION_COUNT ? oaif_d07_dimensions[index] : NULL;
+const char *oaif_model_metadata_dimension(unsigned index) {
+    return index < OAIF_D07_DIMENSION_COUNT ? oaif_model_metadata_dimensions[index] : NULL;
 }
 
-unsigned oaif_d07_quantity_count(void) { return OAIF_D07_QUANTITY_COUNT; }
+unsigned oaif_model_metadata_quantity_count(void) { return OAIF_D07_QUANTITY_COUNT; }
 
-const char *oaif_d07_quantity_id(unsigned index) {
-    return index < OAIF_D07_QUANTITY_COUNT ? oaif_d07_quantity_ids[index] : NULL;
+const char *oaif_model_metadata_quantity_id(unsigned index) {
+    return index < OAIF_D07_QUANTITY_COUNT ? oaif_model_metadata_quantity_ids[index] : NULL;
 }
 
-unsigned oaif_d07_unit_count(void) { return OAIF_D07_UNIT_COUNT; }
+unsigned oaif_model_metadata_unit_count(void) { return OAIF_D07_UNIT_COUNT; }
 
-const char *oaif_d07_unit_id(unsigned index) {
-    return index < OAIF_D07_UNIT_COUNT ? oaif_d07_unit_ids[index] : NULL;
+const char *oaif_model_metadata_unit_id(unsigned index) {
+    return index < OAIF_D07_UNIT_COUNT ? oaif_model_metadata_unit_ids[index] : NULL;
 }
 
-const char *oaif_d07_unit_quantity(unsigned index) {
-    return index < OAIF_D07_UNIT_COUNT ? oaif_d07_unit_quantities[index] : NULL;
+const char *oaif_model_metadata_unit_quantity(unsigned index) {
+    return index < OAIF_D07_UNIT_COUNT ? oaif_model_metadata_unit_quantities[index] : NULL;
 }
 
-const char *oaif_d07_unit_scale_numerator(unsigned index) {
-    return index < OAIF_D07_UNIT_COUNT ? oaif_d07_unit_scale_numerators[index] : NULL;
+const char *oaif_model_metadata_unit_scale_numerator(unsigned index) {
+    return index < OAIF_D07_UNIT_COUNT ? oaif_model_metadata_unit_scale_numerators[index] : NULL;
 }
 
-const char *oaif_d07_unit_scale_denominator(unsigned index) {
-    return index < OAIF_D07_UNIT_COUNT ? oaif_d07_unit_scale_denominators[index] : NULL;
+const char *oaif_model_metadata_unit_scale_denominator(unsigned index) {
+    return index < OAIF_D07_UNIT_COUNT ? oaif_model_metadata_unit_scale_denominators[index] : NULL;
 }
 
-unsigned oaif_d07_operation_count(void) { return OAIF_D07_COMMON_OUTCOME_OPERATION_COUNT; }
+unsigned oaif_model_metadata_operation_count(void) { return OAIF_D07_COMMON_OUTCOME_OPERATION_COUNT; }
 
-const char *oaif_d07_operation_id(unsigned index) {
-    return index < OAIF_D07_COMMON_OUTCOME_OPERATION_COUNT ? oaif_d07_operation_ids[index] : NULL;
+const char *oaif_model_metadata_operation_id(unsigned index) {
+    return index < OAIF_D07_COMMON_OUTCOME_OPERATION_COUNT ? oaif_model_metadata_operation_ids[index] : NULL;
 }
 
-unsigned oaif_d07_contract_count(void) { return OAIF_D07_DEPENDENCY_CONTRACT_COUNT; }
+unsigned oaif_model_metadata_contract_count(void) { return OAIF_D07_DEPENDENCY_CONTRACT_COUNT; }
 
-const char *oaif_d07_contract_id(unsigned index) {
-    return index < OAIF_D07_DEPENDENCY_CONTRACT_COUNT ? oaif_d07_contract_ids[index] : NULL;
+const char *oaif_model_metadata_contract_id(unsigned index) {
+    return index < OAIF_D07_DEPENDENCY_CONTRACT_COUNT ? oaif_model_metadata_contract_ids[index] : NULL;
 }
 
-int oaif_d07_binary32_fields(unsigned *exponent_bits, unsigned *fraction_bits, unsigned *bias) {
+int oaif_model_metadata_binary32_fields(unsigned *exponent_bits, unsigned *fraction_bits, unsigned *bias) {
     if (exponent_bits == NULL || fraction_bits == NULL || bias == NULL) return 0;
     *exponent_bits = OAIF_D07_BINARY32_EXPONENT_BITS;
     *fraction_bits = OAIF_D07_BINARY32_FRACTION_BITS;
