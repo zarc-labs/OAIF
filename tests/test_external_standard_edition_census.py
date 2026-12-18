@@ -185,6 +185,17 @@ def gap_overclaims(census, frozen):
     return errors
 
 
+def release_scope_conflicts(citing, frozen):
+    """The 2019-citing artifacts that a release-scope pin nevertheless freezes.
+
+    ``residual_gap`` states that the 2019 edition reaches no release-scope-pinned artifact, so
+    that sentence is only true while this list is empty. Deriving it each run turns the prose
+    into a measured claim: a later wave that pins a 2019-citing file into
+    ``semantic-release-scope-review.json`` must re-derive the gap text instead of republishing it.
+    """
+    return sorted(p for p in citing if p in frozen)
+
+
 class ExternalStandardEditionCensusTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -271,6 +282,27 @@ class ExternalStandardEditionCensusTests(unittest.TestCase):
                 row["editions_cited_at_authoring"] = ["754-2008"]
         self.assertEqual([], gap_overclaims(flipped, self.frozen),
                          "the scanner fired on prose alone instead of on a rows-vs-prose conflict")
+
+    def test_residue_claim_matches_the_release_scope_pins(self):
+        """The gap text asserts the 2019 edition reaches no release-scope pin. Gate it.
+
+        ``test_frozen_artifacts_still_read_2008_and_are_declared_as_such`` proves the 2008 side
+        of that sentence. This proves the other side, which no row of this register carries: the
+        pins themselves. A pin covering a 2019-citing artifact makes the published sentence false.
+        """
+        current = "754-" + self.census["editions"]["current"]["identifier"].rsplit("-", 1)[1]
+        citing = sorted(p for p, (editions, _) in self.measured.items() if current in editions)
+        self.assertTrue(citing, "nothing in the census scope cites %s any more, so the residue "
+                                "sentence has no subject: re-derive it before trusting this rule"
+                                % current)
+        self.assertEqual([], release_scope_conflicts(citing, self.frozen),
+                         "residual_gap claims no release-scope pin covers a %s-citing artifact, "
+                         "but governance/semantic-release-scope-review.json pins: %s"
+                         % (current, ", ".join(release_scope_conflicts(citing, self.frozen))))
+        planted = dict(self.frozen)
+        planted[citing[0]] = "0" * 40
+        self.assertEqual([citing[0]], release_scope_conflicts(citing, planted),
+                         "the rule is vacuous: it did not notice a pin planted on a 2019-citing artifact")
 
     def test_positive_control_a_record_that_disagrees_with_the_tree_fails(self):
         broken = json.loads(json.dumps(self.census))
