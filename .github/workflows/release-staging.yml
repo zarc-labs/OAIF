@@ -24,6 +24,14 @@ on:
 permissions:
   contents: read
 
+# One staging run per (workflow, event, ref) so repeated dispatches on the same
+# ref queue behind each other rather than filling the free-plan runner slots.
+# Cancel-in-progress stays off: a staged artifact set is release evidence, so an
+# in-flight build is never discarded to favour a newer dispatch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   stage:
     runs-on: ubuntu-24.04
