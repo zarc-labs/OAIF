@@ -27,13 +27,13 @@
     "current_coverage": {
       "tracked_file_count_at_audit_start": 579,
       "ledger_entry_count_at_audit_start": 579,
-      "ledger_entry_count": 592,
-      "tracked_file_count": 592,
-      "growth_explanation": "At the audit start revision c802ab7 the ledger and the tracked-file count both stood at 579. pre-main then advanced to 74e1813 through pull requests #148 and #150, taking the ledger to 587 rows, and to 5c43591 through pull request #158 (README and docs index restructure, which adds the docs/README.md row), taking it to 588. pre-main then advanced to 1a602fc through pull request #159 (the D0x/E0x codename rename map, which adds the docs/codename-rename-map.md row as RETAIN), taking it to 589. This record adds its own two paths (this evidence file and its verifying test, both RETAIN), which takes both to 591. The disposition distribution moved from RETAIN 401 / COMPLETE 87 / CONTROLLED EVIDENCE 77 / GENERATED 14 to the counts below. The COMPLETE count is unchanged at 87, so the triage below is unaffected by this record. The 2026-12-18 owner-authorized codename cutover adds governance/codename-cutover-decision-2026-12-18.json (RETAIN), taking both counts to 592.",
+      "ledger_entry_count": 599,
+      "tracked_file_count": 599,
+      "growth_explanation": "At the audit start revision c802ab7 the ledger and the tracked-file count both stood at 579. pre-main then advanced to 74e1813 through pull requests #148 and #150, taking the ledger to 587 rows, and to 5c43591 through pull request #158 (README and docs index restructure, which adds the docs/README.md row), taking it to 588. pre-main then advanced to 1a602fc through pull request #159 (the D0x/E0x codename rename map, which adds the docs/codename-rename-map.md row as RETAIN), taking it to 589. This record adds its own two paths (this evidence file and its verifying test, both RETAIN), which takes both to 591. The disposition distribution moved from RETAIN 401 / COMPLETE 87 / CONTROLLED EVIDENCE 77 / GENERATED 14 to the counts below. The COMPLETE count is unchanged at 87, so the triage below is unaffected by this record. pre-main then advanced to 49e1ad4 through pull requests #153, #154, #155, #156, #157 and #165, which change dependency and pinned-action versions only and add no tracked path. The repository naming-gate leg then adds three paths (tests/test_repository_naming.py, docs/standards/naming-exceptions.json and pyproject.toml, all RETAIN), taking both counts to 594 and RETAIN to 416; that leg also registers five pre-existing root paths (.gitattributes, CMakePresets.json, CODE_OF_CONDUCT.md, LICENSING.md, REUSE.toml) in docs/standards/naming-exceptions.json, which changes no ledger count. The semantic-caller-roles leg then adds four tracked paths (governance/semantic_caller_roles.py, governance/record-type-semantic-role-anchor-2026-12-18.json and tests/test_record_type_semantic_roles.py as RETAIN, and governance/record-type-semantic-roles-2026-12-18.json as CONTROLLED EVIDENCE), taking both counts to 598, RETAIN to 419 and CONTROLLED EVIDENCE to 78. The COMPLETE count is still unchanged at 87. The 2026-12-18 owner-authorized codename cutover adds governance/codename-cutover-decision-2026-12-18.json (RETAIN), taking both counts to 599 and RETAIN to 420; its 104 path renames rewrite existing rows in place and therefore change no count.",
       "disposition_counts": {
-        "RETAIN": 414,
+        "RETAIN": 420,
         "COMPLETE": 87,
-        "CONTROLLED EVIDENCE": 77,
+        "CONTROLLED EVIDENCE": 78,
         "GENERATED": 14
       }
     },

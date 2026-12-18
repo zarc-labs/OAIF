@@ -154,5 +154,31 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     ]).decode().strip()
                     self.assertEqual(original, historical)
                     self.assertEqual(current, "505840b247405bc75c2423abfa4e35ded2a945da", path)
+                elif (path, historical) in {
+                    ("metamodel/review-01/contracts.json",
+                     "96aa20285eb5967fa40b0737b11e592ed03d7037"),
+                    ("tests/test_review_metamodel.py",
+                     "0621714e898a7d627c0f2227c68568ade2ffad85"),
+                }:
+                    # Reviewed successor: issue #57 completed the review
+                    # metamodel mapping for the D03/D04 identities that the
+                    # standards wave registered, adding the three missing
+                    # semantic contract rows plus a per-row evidence_commit
+                    # provenance gate and its tests. Both inputs keep their
+                    # historical pin at this index's own recorded source
+                    # revision; require the exact reviewed successor. All other
+                    # drift fails.
+                    successors = {
+                        "metamodel/review-01/contracts.json":
+                            "70fcf2a8f4de8ad391d8f72c191678b05fc4c167",
+                        "tests/test_review_metamodel.py":
+                            "025ff6df306bf5e7b98819f3765c5a39766fd0cd",
+                    }
+                    original = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        "4dfb6a0ea656cb14a9e8b64513091668fa4e6652:" + path,
+                    ]).decode().strip()
+                    self.assertEqual(original, historical)
+                    self.assertEqual(current, successors[path], path)
                 else:
                     self.assertEqual(current, historical, path)
