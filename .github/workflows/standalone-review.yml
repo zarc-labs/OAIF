@@ -134,6 +134,9 @@ jobs:
           name: oaif-non-normative-review-bundle
           path: ${{ runner.temp }}/oaif-review-first/
           if-no-files-found: error
+          # Nothing downloads this bundle: the review verdict it carries is recorded in the
+          # committed registers, so the bytes only need to outlive investigation of a failure.
+          retention-days: 14
   verdict:
     name: Required consolidated verification verdict
     if: always()
