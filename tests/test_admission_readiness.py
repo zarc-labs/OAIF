@@ -49,7 +49,8 @@ class AdmissionReadinessTests(unittest.TestCase):
         self.assertEqual(protection["required_context"],
                          "Required consolidated verification verdict")
         self.assertEqual(protection["required_job"], "verdict")
-        self.assertEqual(protection["measured_source"], "GitHub branch-protection REST API")
+        self.assertEqual(protection["measurement_source"],
+                         "GitHub branch-protection REST API")
         self.assertRegex(protection["measured_on"], r"^\d{4}-\d{2}-\d{2}$")
         self.assertIs(protection["enforce_admins"], False)
         self.assertIs(protection["administrator_can_bypass"], True)
