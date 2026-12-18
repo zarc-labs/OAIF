@@ -92,9 +92,12 @@ implying otherwise:
    decision in `governance/branch-protection-enforcement.json`.
 3. **The DCO is enforced on pull requests, not on direct pushes.**
    `web_commit_signoff_required` reads `true` (`gh api repos/zarc-labs/OAIF`,
-   measured 2026-12-18T15:49Z and re-read 2026-12-18T19:40Z). A sentence in the
-   2026-12-18T15:49Z revision said GitHub applies this "to commits authored through
-   the web interface only". That reading is **retracted**: the setting makes GitHub
+   measured 2026-12-18T15:49Z and re-read 2026-12-18T19:40Z). The retracted reading
+   originates in `governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md`,
+   whose `measured_blocker` line states that "`web_commit_signoff_required` true
+   covers web-authored commits"; that record is immutable and keeps its wording as
+   authored, so the correction lives here. That reading is **retracted**: the setting
+   makes GitHub
    run a DCO status check on every pull request and require a `Signed-off-by:`
    trailer on each of its commits regardless of how the commit was authored, which
    is why command-line-authored branches in this campaign had to be rebuilt with
@@ -121,10 +124,10 @@ implying otherwise:
      must not be relied on.
    Sign-off coverage in the 15 most recent commits was 4 at `ec01cf3d`
    (`git log -15 --format=%B origin/pre-main | grep -ci signed-off-by` → 4, measured
-   2026-12-18T15:49Z), is 8 at the live `pre-main` tip `3f0c8b1` and 9 at the
-   unmerged `w3/codeowners` head (same commands, measured 2026-12-18T19:53Z); this
-   count moves with every commit, so re-run the command rather than trusting any of
-   these numbers.
+   2026-12-18T15:49Z), 8 at `3f0c8b1` (measured 2026-12-18T19:53Z) and 8 again at the
+   live `pre-main` tip `49fe37d`, which is where `w3/codeowners` landed; the count
+   moves with every commit, so re-run the command rather than trusting any of these
+   numbers.
 
 The settings that would make each remaining claim true were recorded as
 `ADMIN_ACTION_REQUIRED` items with exact commands in
