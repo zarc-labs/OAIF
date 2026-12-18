@@ -62,12 +62,14 @@ class VersionCompatMatrixTests(unittest.TestCase):
         self.assertEqual(len(document["negotiation_probes"]), len(NEGOTIATION_PROBES))
         self.assertEqual({k: v for k, v in document["fixture_inventory"].items()},
                          {k: [a, b] for k, (a, b) in FIXTURE_INVENTORY.items()})
-        # No Python literal may restate a probe id that the file does not carry.
+        # No Python literal may restate a probe id: if one reappears in the
+        # module, the matrix is being hardcoded again instead of read from the
+        # registered vector file, and an external implementer cannot run it.
         source = (ROOT / "conformance/verification_version_compat.py").read_text(encoding="utf-8")
         for row in document["observation_probes"] + document["envelope_probes"] \
                 + document["negotiation_probes"]:
-            self.assertIn(row["id"], source.split("VECTORS_DOC = ")[1],
-                          f"probe {row['id']} is no longer read from the vector file")
+            self.assertNotIn(row["id"], source,
+                             f"probe {row['id']} is hardcoded in the harness again")
 
     def test_matrix_is_declared_a_review_expectation_not_a_standard(self):
         report = run_all()

@@ -19,6 +19,17 @@
     "max_decimal_digits": 5,
     "leading_zeros": "forbidden",
     "malformed_handling": "INVALID, never coerced, never truncated, never silently renormalized",
+    "canonical_component_grammar": "(0|[1-9][0-9]{0,4})",
+    "canonical_revision_triple_forms": {
+      "three_literal_components": "(0|[1-9][0-9]{0,4})\\.(0|[1-9][0-9]{0,4})\\.(0|[1-9][0-9]{0,4})",
+      "repeated_group_components": "(0|[1-9][0-9]{0,4})(\\.(0|[1-9][0-9]{0,4})){2}",
+      "note": "Both spellings accept exactly the same language and both are in use. The first is written where a grep-visible literal triple is clearer, the second where the repeated pair is shorter. A third spelling is not permitted, and the quantifier in every spelling is derived from max_decimal_digits: {0, max_decimal_digits - 1}. The grammar is deliberately NOT assembled from the numeric bound, because an assembled pattern hides the accepted language from a reader and from grep; instead tests/test_versioning_model.py asserts that each literal and each named constant in a module state the same domain."
+    },
+    "derivation_rules": {
+      "component_quantifier": "the repetition upper bound in each spelling equals max_decimal_digits minus one",
+      "numeric_bound": "maximum is 65535 and is asserted separately from the grammar (OAIF-CL-VDM-002)",
+      "digit_width_of_maximum": "len(str(maximum)) equals max_decimal_digits, so the bound and the width cannot drift apart"
+    },
     "why_a_numeric_bound_beyond_the_grammar": "The five-digit grammar alone admits 99999, so grammar conformance and domain conformance are separate assertions. Every enforcing module must assert both; a module that asserts only the grammar accepts out-of-domain values."
   },
   "contract_families": [
@@ -109,6 +120,64 @@
       "text": "Agreeing version labels never establish agreeing semantics. Registry identity, digest agreement and approved mappings remain separate gates that this domain does not subsume."
     }
   ],
+  "sweep": {
+    "method": "Every tracked .py, .mjs, .js, .json and .md file was scanned for the version-component idiom in either canonical spelling, including unbounded spellings of the form (0|[1-9][0-9]*). Re-run by tests/test_versioning_model.py on every CI run, so an unregistered grammar-bearing site fails rather than going unnoticed.",
+    "measured_at": "27b8154",
+    "wide_sites_repaired_in_this_branch": [
+      "metamodel/versioning_model.py",
+      "metamodel/versioning_model.mjs",
+      "idl/draft-versioning-policy-v1.json",
+      "metamodel/versioning-review-01/README.md"
+    ],
+    "residual_wide_sites": "See divergent_sites; two unbounded revision grammars remain outside the enforced set and are reported, not silently narrowed."
+  },
+  "divergent_sites": [
+    {
+      "path": "governance/draft_registry.py",
+      "finding": "REVISION = (0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*) accepts an unbounded number of digits per component and asserts no numeric bound, so the review registry admits 1.0.70000 while every evaluator in the enforcement inventory rejects it.",
+      "classification": "REPORTED_NOT_FIXED",
+      "why_not_fixed_here": "Outside this branch's declared file set. The registry validator is shared by governance/draft_admission.py, governance/build_draft_profile_bundle.py, conformance/run_review.py and conformance/verification_crosslang_aggregate.py, so narrowing it is a governance-area change with its own blast radius, not a version-domain change.",
+      "owner_decision_required": "Either bound REVISION to the canonical grammar and add the path to enforcement_inventory, or record that registry revision identity is deliberately a wider domain than the evaluated version domain.",
+      "risk_if_left": "A registry entry with a six-digit component would pass admission validation and then be rejected by every evaluator that consumes it."
+    },
+    {
+      "path": "tests/test_semantic_release_scope.py",
+      "finding": "PRODUCT_RE = ^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$ is unbounded per component.",
+      "classification": "OUT_OF_DOMAIN",
+      "why_not_fixed_here": "It validates the released *product* version label against CHANGELOG and CMake declarations, not the version-component domain of an interface revision. The two labels are documented as distinct in CHANGELOG.md. Changing the release-scope gate belongs to the release-readiness area.",
+      "owner_decision_required": "none recorded in this branch"
+    },
+    {
+      "path": "metamodel/clock_comparison_review.mjs",
+      "finding": "Matches (0|[1-9][0-9]*) on a single component.",
+      "classification": "NOT_A_VERSION_SITE",
+      "why_not_fixed_here": "It parses a clock magnitude, not a dotted version triple, and its own bound is Number.MAX_SAFE_INTEGER. Listed so the sweep's negative result is explicit rather than accidental."
+    },
+    {
+      "path": "tests/test_versioning_model.py",
+      "finding": "Carries the canonical grammar as the operand of an assertion.",
+      "classification": "NOT_AN_EVALUATOR",
+      "why_not_fixed_here": "A test that cites the grammar is not a module that enforces a domain. It is exempted from the inventory so the sweep stays strict about real evaluators."
+    }
+  ],
+  "parity_gate": {
+    "purpose": "A single declared domain is only as real as the check that every evaluator still agrees with it. This block names that check so the gate is discoverable from the contract, and so removing it fails a test rather than disappearing quietly.",
+    "test": "tests/test_versioning_model.py::VersionDomainParityTests",
+    "runner": "metamodel/check_version_domain_parity.mjs",
+    "second_gate": "tests/test_versioning_model.py::VersionDomainConsistencyTests",
+    "compatibility_gate": "tests/test_stateful_profiles.py::CompatibilityClauseTests",
+    "harness_gate": "tests/test_verification_version_compat.py",
+    "asserts": [
+      "component_domain is internally consistent: the canonical grammar width is max_decimal_digits - 1 and the numeric bound has exactly max_decimal_digits digits",
+      "every enforcement_inventory row restates component_domain rather than its own copy of the numbers",
+      "a sweep of the tracked tree finds no dotted version grammar that is in neither enforcement_inventory nor divergent_sites, so a new evaluator cannot join silently",
+      "every literal triple grammar in the inventory expands to the canonical component-and-separator shape, which is what makes keeping the literal instead of assembling it from the constants safe",
+      "within a module the grammar literal and the named constants state one domain, and a declared MAX_COMPONENT is actually compared against",
+      "each Python and JavaScript module pair derives the same bound and the same digit rule",
+      "the Python and JavaScript evaluators return identical parse, compare and classify verdicts for every probe and for every case in metamodel/versioning-review-01/vectors.json and the version-domain cases in test-vectors/d08-version-compat-v1.json"
+    ],
+    "known_unverified": "CI executes the behavioural assertions; the static ones are re-checked by any test run. No local build or test execution was performed while this record was written."
+  },
   "enforcement_inventory": [
     {
       "path": "metamodel/versioning_model.py",
@@ -302,6 +371,7 @@
       "Widening the minority to match would have required editing sixteen enforcing modules, fourteen of which are outside this wave's file set, and would have admitted a domain no specification supports.",
       "Sixteen of the conforming modules are consistent with one another, so narrowing preserves existing accepted-value behaviour: no previously valid triple within 0..65535 changes classification."
     ],
+    "census_correction": "The rationale above is the census taken before this branch's own edits and it is now stale in two respects, recorded here rather than rewritten. (1) \"only three were wide\" counted the sites this branch repaired; a full-tree sweep additionally finds an unbounded revision grammar in governance/draft_registry.py and an unbounded product-version grammar in tests/test_semantic_release_scope.py, both left in place and reported under divergent_sites, so four or five wide sites existed depending on whether those two areas are in scope. (2) \"specifications/draft-dependency-model.md is the single markdown file stating a numeric component bound\" stopped being true when metamodel/versioning-review-01/README.md was corrected to state 0..65535 in this same branch; the measured set of markdown files stating the bound is now those two.",
     "measured_pre_fix_contradiction": {
       "method": "Re-derived at ec01cf3d by applying each module's own declared grammar and bound to the same inputs; no evaluator was executed and no result was estimated.",
       "columns": [
