@@ -394,12 +394,12 @@
         "global"
       ],
       "reference": "https://www.can-cia.org/can-knowledge/can-fd",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "state": "EXECUTABLE_SLICE",
+      "profile": "canfd_linux_abi_u32",
+      "profile_version": "1.0.0",
+      "scope": "Actual C/Linux CAN FD user-space struct and independent byte check. Offline synthetic payload only; no CAN socket, controller or bus timing.",
       "qualification": "FD payload/DLC, timing and physical network",
-      "exercise_kind": null
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "CAN-XL",
@@ -409,12 +409,12 @@
         "global"
       ],
       "reference": "https://www.can-cia.org/can-knowledge/can-xl",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "state": "EXECUTABLE_SLICE",
+      "profile": "canxl_linux_abi_u32",
+      "profile_version": "1.0.0",
+      "scope": "Actual C/Linux CAN XL user-space header and 64-byte synthetic data, independently checked. No bus, physical layer, security or timing.",
       "qualification": "XL frame format, payload, addressing and qualified hardware",
-      "exercise_kind": null
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "DBC",
@@ -532,12 +532,12 @@
         "global"
       ],
       "reference": "https://opensig.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "state": "EXECUTABLE_SLICE",
+      "profile": "ethernet_local_abi_u32",
+      "profile_version": "1.0.0",
+      "scope": "Actual native Linux Ethernet header fixture with local experimental type and 60-byte offline buffer, independently checked. No frame transmission, automotive PHY, AVB or TSN.",
       "qualification": "Ethernet frame/PHY, VLAN and automotive target hardware",
-      "exercise_kind": null
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "TSN",
@@ -1081,12 +1081,12 @@
         "global"
       ],
       "reference": "https://flatbuffers.dev/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "state": "EXECUTABLE_SLICE",
+      "profile": "flatbuffers_table_u32",
+      "profile_version": "1.0.0",
+      "scope": "Actual official FlatBuffers 25.2.10 Python SDK builder/table read and independent bounded table layout check. One uint32 field with file identifier; no flatc, arbitrary schemas or version compatibility.",
       "qualification": "Schema evolution, offsets/alignment, generated peer and buffer validation",
-      "exercise_kind": null
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "CAPNP",
@@ -1111,12 +1111,12 @@
         "global"
       ],
       "reference": "https://arrow.apache.org/docs/format/Columnar.html",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "state": "EXECUTABLE_SLICE",
+      "profile": "arrow_c_data_u32",
+      "profile_version": "1.0.0",
+      "scope": "Actual Arrow C Data Interface compiled native producer/Python consumer, one non-null uint32 with ownership/release checks. No Arrow IPC or independent analytics framework.",
       "qualification": "Columnar layouts, nullable arrays, IPC and independent implementations",
-      "exercise_kind": null
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "PARQUET",
@@ -1322,12 +1322,12 @@
         "Europe"
       ],
       "reference": "https://fmi-standard.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "state": "EXECUTABLE_SLICE",
+      "profile": "fmi3_cs_u32",
+      "profile_version": "1.0.0",
+      "scope": "Actual limited FMI 3.0 C ABI fixture lifecycle, UInt32 output, fixed stepping, invalid state/reference refusal; official v3.0.2 headers. Not a complete FMU, SSP or general simulator.",
       "qualification": "Co-simulation/model exchange, clocks, state and independent simulators",
-      "exercise_kind": null
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "OSI",

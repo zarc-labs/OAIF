@@ -32,6 +32,19 @@ jobs:
           echo "7783e9664bdb0b1b36145b5c8587dd1bc9a399aa000edf2e3dd03003cafc6882  $RUNNER_TEMP/oaif-ort/onnxruntime_c_api.h" | sha256sum --check
           echo "OAIF_ORT_INCLUDE=$RUNNER_TEMP/oaif-ort" >> "$GITHUB_ENV"
           echo "OAIF_ORT_LIB=$(python -c 'from importlib.util import find_spec; from pathlib import Path; print(next((Path(find_spec("onnxruntime").origin).parent / "capi").glob("libonnxruntime.so.1.21*")))')" >> "$GITHUB_ENV"
+      - name: Acquire pinned Arrow C and FMI 3 test headers
+        run: |
+          mkdir -p "$RUNNER_TEMP/oaif-arrow/arrow/c" "$RUNNER_TEMP/oaif-fmi"
+          curl --fail --silent --show-error --location --proto '=https' https://raw.githubusercontent.com/apache/arrow/apache-arrow-18.1.0/cpp/src/arrow/c/abi.h -o "$RUNNER_TEMP/oaif-arrow/arrow/c/abi.h"
+          echo "66885692a1e84c178820662cda2bf654b2fc2381b994ff0c01681bb6958a2d53  $RUNNER_TEMP/oaif-arrow/arrow/c/abi.h" | sha256sum --check
+          curl --fail --silent --show-error --location --proto '=https' https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/headers/fmi3Functions.h -o "$RUNNER_TEMP/oaif-fmi/fmi3Functions.h"
+          echo "038358fb0209c3547fe8c6f03b80582960c93ce0a7d342b0d9348c8ce6137784  $RUNNER_TEMP/oaif-fmi/fmi3Functions.h" | sha256sum --check
+          curl --fail --silent --show-error --location --proto '=https' https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/headers/fmi3FunctionTypes.h -o "$RUNNER_TEMP/oaif-fmi/fmi3FunctionTypes.h"
+          echo "d247d1c5fbf58e32379f1d38e7f73990709e0501fc4a9b3901ce3f9638503a0f  $RUNNER_TEMP/oaif-fmi/fmi3FunctionTypes.h" | sha256sum --check
+          curl --fail --silent --show-error --location --proto '=https' https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/headers/fmi3PlatformTypes.h -o "$RUNNER_TEMP/oaif-fmi/fmi3PlatformTypes.h"
+          echo "1aa81efddeb84b0d9425f9226969525bd034cb63848c086b6696655179500616  $RUNNER_TEMP/oaif-fmi/fmi3PlatformTypes.h" | sha256sum --check
+          echo "OAIF_ARROW_INCLUDE=$RUNNER_TEMP/oaif-arrow" >> "$GITHUB_ENV"
+          echo "OAIF_FMI_INCLUDE=$RUNNER_TEMP/oaif-fmi" >> "$GITHUB_ENV"
       - run: python -m pip check
       - name: Require independent-language test peer
         run: |

@@ -27,3 +27,4 @@ python-dotenv==1.2.2
 click==8.4.2
 cffi==2.1.1
 pycparser==3.0
+flatbuffers==25.2.10

@@ -4,7 +4,7 @@
 
 ## Single global register
 
-[Catalog](catalog.json) is a versioned, machine-readable evaluation backlog. Its 103 entries (29 executable reference slices, 74 planned/not-tested) cover global standards, regional automotive initiatives and deployment domains. It is intentionally open-ended. Region tags describe evaluation scope, not market share, legal applicability or an exhaustive map of countries. Links are publisher/evaluation entry points; confirm exact current editions, native implementations, licenses and rights before a qualification campaign. No proprietary mappings are asserted.
+[Catalog](catalog.json) is a versioned, machine-readable evaluation backlog. Its 103 entries (35 executable reference slices, 68 planned/not-tested) cover global standards, regional automotive initiatives and deployment domains. It is intentionally open-ended. Region tags describe evaluation scope, not market share, legal applicability or an exhaustive map of countries. Links are publisher/evaluation entry points; confirm exact current editions, native implementations, licenses and rights before a qualification campaign. No proprietary mappings are asserted.
 
 States:
 
@@ -12,7 +12,7 @@ States:
 - **PLANNED_NOT_TESTED** — a technology target still needs an implementation and test campaign; no executable compatibility is claimed.
 - Full qualification is separate evidence and approval. The candidate does not admit a fully qualified binding yet. The gate refuses unsupported future catalog states rather than trusting a label.
 
-`python -m oaif binding-catalog` returns the coverage summary. `python -m oaif binding-catalog --require-complete` intentionally exits 2 while any entry lacks independently approved qualification. This is a release-readiness gate, not a way to bypass normal candidate CI. Use `python -m oaif binding-catalog --remaining` to retrieve each of the 74 specific outstanding target actions, not a generic placeholder. A future admitted qualification model must verify signed/pinned evidence against exact target stacks and licenses; changing a status string is not approval.
+`python -m oaif binding-catalog` returns the coverage summary. `python -m oaif binding-catalog --require-complete` intentionally exits 2 while any entry lacks independently approved qualification. This is a release-readiness gate, not a way to bypass normal candidate CI. Use `python -m oaif binding-catalog --remaining` to retrieve each of the 68 specific outstanding target actions, not a generic placeholder. The offline evidence intake below verifies artifact identities and completeness, but independent approval must still verify claims, signatures, applicable editions, exact target stacks and rights. Changing a status string is not approval.
 
 ## Executable wire slices (version 1.0.0)
 
@@ -65,6 +65,12 @@ The original native model files and matching pinned plans are in [examples/bindi
 | mpi_openmpi_u32 | Native Open MPI two local ranks, typed uint32 send and return; exact version-specific Open MPI C ABI |
 | mcp_resource_u32 | MCP SDK client/server memory transport, initialize, list and read a typed synthetic resource; no tools exposed |
 | onnx_cpu_identity_u32 | ONNX Runtime 1.21 CPU C API inference of original fixed IR 8 / opset 13 Identity graph, one uint32 input/output with rank/type checks |
+| canfd_linux_abi_u32 | Native Linux CAN FD structure with a synthetic local payload; offline bytes only |
+| canxl_linux_abi_u32 | Native Linux CAN XL variable payload structure; offline bytes only |
+| ethernet_local_abi_u32 | Native Linux Ethernet header structure and synthetic padded observation; no raw socket or physical link |
+| flatbuffers_table_u32 | Pinned FlatBuffers Python SDK, table builder and view, with independent bounded layout check |
+| arrow_c_data_u32 | Compiled upstream Arrow C Data Interface 18.1 header with C producer and Python consumer; release ownership checked |
+| fmi3_cs_u32 | FMI 3.0.2 upstream header, compiled synthetic Co-Simulation lifecycle; no packaged FMU or external simulator |
 
 These test-only components have no mandatory role in authoring or consumer runtime. Real technology implementations are used for their specified local API calls, not for generalized OEM, accelerator, distributed or hardware interoperability.
 
@@ -96,23 +102,45 @@ Required repository campaign (Python 3.12 and Node.js including native WebSocket
 - Known byte vectors, canonical parsing, malformed/trailing data, overflow, coverage, contract pin, range, context and unsupported-member refusal.
 - Seven actual synthetic localhost exchanges: HTTP GET, CloudEvents structured HTTP POST, Modbus TCP fixed read, TCP fragmented frame, UDP datagram, native WebSocket, and fixed CoAP GET.
 - Eight model projections including checked-in native-syntax artifacts; exact model plan and refusal cases.
-- Six native API profiles including compiled C, HDF5, NumPy DLPack, Open MPI, MCP SDK and ONNX Runtime.
+- Twelve native API/ABI profiles listed above; four additional test methods exercise six new profiles over boundary values.
+- Exact portable review-payload preservation across the Python validator and Node JSON parser for structured, tensor and exact numeric data. This is not a native transport binding.
+- All 103 qualification templates, artifact digest and size checks, stale-catalog and tampered-artifact refusal; no approval inferred.
 - Catalog/profile/schema alignment and intentionally blocked complete-qualification gate.
 - No skips for missing Node.js or native prerequisites; verification fails if required peer/runtime/header is unavailable. The consolidated CI setup provisions test-only dependencies.
 
 All criteria must be rerun against the exact release candidate. Comprehensive native vendor conformance, official certification suites, real vehicle bus and accelerator/device tests are **NOT RUN**. The project can use external libraries and vendor simulators in additional qualification jobs without adding runtime dependencies to OAIF core.
 
+## Offline evidence intake for every catalog entry
+
+Generate a report for any catalog ID, including planned targets:
+
+```sh
+python -m oaif qualification-template CAN-FD > report.json
+python -m oaif qualification-assess report.json
+# After completing the report, supply each actual local evidence artifact explicitly:
+python -m oaif qualification-assess report.json --artifact result=local-test-result.txt
+```
+
+The [qualification report schema](../schemas/qualification.schema.json) requires the exact canonical catalog hash, target ID and catalog action. Provide a precise target edition/version, scope, contract identity/version/digest, implementation name/version/source digest and test environment. Nine campaigns cover editions/rights, native implementation, data, interaction, negative/evolution behavior, timing/resources, trust/safety, deployment/devices and independent review. An unresolved campaign stays NOT_RUN; a claimed PASS or FAIL must refer to at least one declared artifact. Record precise applicability in each campaign description; merely writing PASS is not a verified test. Report paths are never followed: artifact files must be explicitly supplied by the caller, regular files, bounded to 64 MiB per artifact and 256 MiB total, and match their declared size and SHA-256. No report executes code, contacts a target or grants access.
+
+A new report returns BLOCKED (exit 2). All supplied artifact bytes and declarations can be checked locally; an apparently complete report returns EVIDENCE_PRESENT_REVIEW_REQUIRED (exit 0), **not qualified**. The report's claimed provenance, applicability, artifact relevance, reviewer independence, signatures and real-world results still need an authorized reviewer. A qualification assessment always reports release_eligibility BLOCKED. No catalog status or release gate is automatically changed.
+
 ## Verification environment and prerequisites
 
-The core CLI requires only `requirements.txt`; the expanded campaign requires `requirements-verification.txt`, C compiler, Node.js with native WebSocket, Open MPI runtime, HDF5 serial C library, ONNX Runtime 1.21 CPU native library, and its exact public header. Linux Ubuntu CI setup installs native tools and pins the ONNX dependency. No requirement for these packages is imposed on an OAIF consumer.
+The core CLI requires only `requirements.txt`; the expanded campaign requires `requirements-verification.txt`, C compiler, Node.js with native WebSocket, Open MPI runtime, HDF5 serial C library, ONNX Runtime 1.21 CPU native library, and its exact public header, pinned FlatBuffers 25.2.10, Linux CAN FD/XL and Ethernet UAPI headers, the Arrow C Data Interface 18.1.0 header, and the FMI 3.0.2 public headers. Linux Ubuntu CI installs native tools and verifies the downloaded headers against SHA-256 pins. No requirement for these packages is imposed on an OAIF consumer.
 
 Install local test prerequisites on a supported Linux test machine using the repository workflow as the reference. For ONNX, provide an existing native runtime 1.21 (or the pinned `onnxruntime==1.21.0` wheel containing its native library), set `OAIF_ORT_INCLUDE` to the verified header directory, and optionally `OAIF_ORT_LIB` to the exact native library path. The test verifies SHA-256 `7783e9664bdb0b1b36145b5c8587dd1bc9a399aa000edf2e3dd03003cafc6882` of the upstream [MIT-licensed v1.21.0 header](https://github.com/microsoft/onnxruntime/blob/v1.21.0/include/onnxruntime/core/session/onnxruntime_c_api.h) (Git blob b2f3d95e00a88a348b4590fb16ff153cdfa10a29). It is downloaded for the test environment, not incorporated into OAIF. The source-authored fixed graph is constructed offline and never loads an arbitrary external model in this test. The complete CI's external package installation and runtime availability need actual CI confirmation.
 
 ```sh
 python -m pip install -r requirements-verification.txt
-# After provisioning the native libraries, Node.js and the exact ONNX header:
-OAIF_ORT_INCLUDE=/your/verified/onnx-header-directory python -m unittest discover -s tests -v
+# After provisioning the native libraries, Node.js and verified headers:
+OAIF_ORT_INCLUDE=/your/verified/onnx-header-directory \
+OAIF_ARROW_INCLUDE=/your/verified/arrow-header-root \
+OAIF_FMI_INCLUDE=/your/verified/fmi-header-directory \
+python -m unittest discover -s tests -v
 ```
+
+The additional exact public [Arrow C header](https://github.com/apache/arrow/blob/apache-arrow-18.1.0/cpp/src/arrow/c/abi.h) and [FMI 3.0.2 headers](https://github.com/modelica/fmi-standard/tree/v3.0.2/headers) are downloaded only for tests; pins are recorded in the workflow and checked again by the tests. The official FlatBuffers Python SDK is pinned to 25.2.10; this campaign uses original OAIF schema text but does not invoke flatc. Linux frame fixtures use the platform's installed UAPI headers, not a physical bus. The example FMI modelDescription is illustrative and has not been XSD-validated.
 
 Local test environment: Python 3.12.16; Node.js 24.24.0; GCC 14.2; Open MPI 5.0.7 (local two ranks; hwloc warned that sysfs topology is unavailable); NumPy 2.3.5; websockets 16.0; MCP 1.29.0 (the SDK emitted a field-definition warning, but resource requests passed); ONNX Runtime native 1.21 C API. Dev headers and SDKs for many other targets, real vehicle bus, qualified devices and full accelerator toolchains were not available. The OpenCL loader returned no platform in the local probe; that is not an accelerator qualification. The ONNX CPU test specifically does not demonstrate GPU inference.
 

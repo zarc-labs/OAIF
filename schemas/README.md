@@ -7,6 +7,7 @@
 - wire-plan.schema.json: exact per-member versioned executable slice plan, cross-checked semantically against the source.
 - model-plan.schema.json and native-plan.schema.json: exact per-member restricted model or native API exercise plans. These plans cannot be interpreted as runtime admission.
 - binding-catalog.schema.json: global evaluation register, with planned and executable-slice states only; no qualified state asserted.
+- qualification.schema.json: offline evidence-intake report with exact catalog identity, implementation/contract pins, campaign status and artifact identities; no automatic qualification.
 - Semantic rules in specification/core.md and profiles.md are additional to these schemas. A schema pass is not semantic or runtime conformance.
 
 The specifications and schemas are versioned together. Reconcile contradictions before admission.

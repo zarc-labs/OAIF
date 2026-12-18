@@ -17,6 +17,12 @@ PROFILES={
     "dlpack_cpu_u32": "DLPack CPU one-element uint32 borrowed tensor",
     "mpi_openmpi_u32": "MPI uint32 two-rank Open MPI local exchange",
     "mcp_resource_u32": "MCP SDK read-only JSON resource via memory transport",
+    "canfd_linux_abi_u32": "Linux SocketCAN native CAN FD fixture ABI (offline)",
+    "canxl_linux_abi_u32": "Linux SocketCAN native CAN XL fixture ABI (offline)",
+    "ethernet_local_abi_u32": "Linux Ethernet header local experimental offline buffer",
+    "flatbuffers_table_u32": "FlatBuffers 25.2.10 single-field table SDK",
+    "arrow_c_data_u32": "Arrow C data interface one-element non-null uint32",
+    "fmi3_cs_u32": "FMI 3.0.2 limited Co-Simulation C ABI lifecycle fixture",
     "onnx_cpu_identity_u32": "ONNX Runtime 1.21 CPU Identity opset 13 uint32 tensor",
 }
 
@@ -212,3 +218,117 @@ def onnx_cpu(contract,p,value,runner):
         try: d=int(r.stdout.strip())
         except ValueError:fail("native","invalid ONNX peer observation")
         return _result(contract,p,d)
+
+def automotive_frame(contract,p,value,provider):
+    """Produce/verify only offline synthetic native buffers, never transmit them."""
+    import struct
+    selected=p.get("profile") if isinstance(p,dict) else None
+    profiles={"canfd_linux_abi_u32":1,"canxl_linux_abi_u32":2,"ethernet_local_abi_u32":3}
+    if selected not in profiles:fail("native","not an automotive ABI profile")
+    p=check_plan(contract,p,selected);n=checked_value(contract,p,value)
+    provider.argtypes=[C.c_uint,C.c_uint32,C.POINTER(C.c_uint8),C.c_size_t];provider.restype=C.c_size_t
+    out=(C.c_uint8*128)()
+    used=provider(profiles[selected],n,out,len(out))
+    if used>len(out):fail("native","invalid fixture buffer length")
+    data=bytes(out[:used])
+    if selected=="canfd_linux_abi_u32":
+        expected=struct.pack("=IBBBB",0x100,12,4,0,0)+struct.pack("<I",n)+bytes(60)
+        offset=8;endian="little"
+    elif selected=="canxl_linux_abi_u32":
+        expected=struct.pack("=IBBHI",0x100,0x80,0,64,0)+struct.pack("<I",n)+bytes(60)
+        offset=12;endian="little"
+    else:
+        expected=bytes.fromhex("02000000000102000000000288b5")+struct.pack(">I",n)+bytes(42)
+        offset=14;endian="big"
+    if data!=expected:fail("native","offline frame fixture differs from declared exact structure")
+    return _result(contract,p,int.from_bytes(data[offset:offset+4],endian))
+
+def flatbuffers_u32(contract,p,value):
+    from flatbuffers import Builder,table,number_types,util,__version__
+    import struct
+    p=check_plan(contract,p,"flatbuffers_table_u32");n=checked_value(contract,p,value)
+    if __version__!="25.2.10":fail("native","pinned FlatBuffers SDK version required")
+    b=Builder(64);b.ForceDefaults(True);b.StartObject(1)
+    b.PrependUint32Slot(0,n,0)
+    root=b.EndObject();b.Finish(root,file_identifier=b"OAIF")
+    data=bytes(b.Output())
+    if not 16<=len(data)<=64 or not util.BufferHasIdentifier(data,0,b"OAIF"):
+        fail("native","unexpected FlatBuffers fixture")
+    # Independent bounded check of the canonical table layout before SDK view.
+    root=struct.unpack_from("<I",data,0)[0]
+    if not 8<=root<=len(data)-8:fail("native","bad root offset")
+    back=struct.unpack_from("<i",data,root)[0];vt=root-back
+    if not 8<=vt<=root-6:fail("native","bad vtable offset")
+    vs,os,field=struct.unpack_from("<HHH",data,vt)
+    if vs!=6 or os<8 or field<4 or field+4>os or root+field+4>len(data):
+        fail("native","unexpected single-field table layout")
+    expected=struct.unpack_from("<I",data,root+field)[0]
+    t=table.Table(data,root);o=t.Offset(4)
+    if not o:fail("native","missing explicitly encoded value")
+    result=t.Get(number_types.Uint32Flags,t.Pos+o)
+    if result!=expected:fail("native","independent FlatBuffers check differs")
+    return _result(contract,p,result)
+
+def arrow_c_data(contract,p,value,provider):
+    """Consume the exact trusted local C producer, with explicit release."""
+    p=check_plan(contract,p,"arrow_c_data_u32");n=checked_value(contract,p,value)
+    class Schema(C.Structure):pass
+    class Array(C.Structure):pass
+    schema_release=C.CFUNCTYPE(None,C.POINTER(Schema))
+    array_release=C.CFUNCTYPE(None,C.POINTER(Array))
+    Schema._fields_=[("format",C.c_char_p),("name",C.c_char_p),("metadata",C.c_char_p),
+      ("flags",C.c_int64),("n_children",C.c_int64),("children",C.POINTER(C.POINTER(Schema))),
+      ("dictionary",C.POINTER(Schema)),("release",schema_release),("private_data",C.c_void_p)]
+    Array._fields_=[("length",C.c_int64),("null_count",C.c_int64),("offset",C.c_int64),
+      ("n_buffers",C.c_int64),("n_children",C.c_int64),("buffers",C.POINTER(C.c_void_p)),
+      ("children",C.POINTER(C.POINTER(Array))),("dictionary",C.POINTER(Array)),
+      ("release",array_release),("private_data",C.c_void_p)]
+    provider.argtypes=[C.c_uint32,C.POINTER(Schema),C.POINTER(Array)];provider.restype=C.c_int
+    s=Schema();a=Array()
+    if provider(n,C.byref(s),C.byref(a))!=0:fail("native","Arrow fixture failed")
+    try:
+        if s.format!=b"I" or s.name!=b"observation" or s.flags or s.n_children or s.dictionary:
+            fail("native","unexpected Arrow uint32 schema")
+        if (a.length,a.null_count,a.offset,a.n_buffers,a.n_children)!=(1,0,0,2,0) or a.dictionary:
+            fail("native","unexpected Arrow array")
+        if not a.release or not s.release or not a.buffers or a.buffers[0] or not a.buffers[1]:
+            fail("native","unexpected Arrow buffers or ownership")
+        return _result(contract,p,C.cast(a.buffers[1],C.POINTER(C.c_uint32))[0])
+    finally:
+        if a.release:a.release(C.byref(a))
+        if s.release:s.release(C.byref(s))
+        if a.release or s.release:fail("native","Arrow producer failed release contract")
+
+def fmi3_cs(contract,p,value,lib):
+    """Exercise exact trusted local FMI C fixture lifecycle; not a general FMU loader."""
+    p=check_plan(contract,p,"fmi3_cs_u32");n=checked_value(contract,p,value)
+    ptr=C.c_void_p;boolean=C.c_bool;size=C.c_size_t;u32=C.c_uint32;dbl=C.c_double
+    def signature(name,args,ret=C.c_int):
+        f=getattr(lib,name);f.argtypes=args;f.restype=ret;return f
+    version=signature("fmi3GetVersion",[],C.c_char_p)
+    if version()!=b"3.0":fail("native","unexpected FMI version")
+    signature("oaif_fixture_source",[u32],None)(n)
+    instantiate=signature("fmi3InstantiateCoSimulation",[C.c_char_p,C.c_char_p,C.c_char_p,
+      boolean,boolean,boolean,boolean,C.POINTER(u32),size,ptr,ptr,ptr],ptr)
+    instance=instantiate(b"oaif",b"oaif-synthetic-review-token",None,False,False,False,False,None,0,None,None,None)
+    if not instance:fail("native","FMI instantiate failed")
+    free=signature("fmi3FreeInstance",[ptr],None)
+    init=signature("fmi3EnterInitializationMode",[ptr,boolean,dbl,dbl,boolean,dbl])
+    exit_init=signature("fmi3ExitInitializationMode",[ptr])
+    get=signature("fmi3GetUInt32",[ptr,C.POINTER(u32),size,C.POINTER(u32),size])
+    step=signature("fmi3DoStep",[ptr,dbl,dbl,boolean,C.POINTER(boolean),C.POINTER(boolean),C.POINTER(boolean),C.POINTER(dbl)])
+    terminate=signature("fmi3Terminate",[ptr])
+    ref=u32(1);out=u32()
+    try:
+        if get(instance,C.byref(ref),1,C.byref(out),1)!=3:fail("native","FMI fixture admitted invalid pre-init read")
+        if init(instance,False,0,0,False,0)!=0 or exit_init(instance)!=0:fail("native","FMI init failed")
+        bad=u32(2)
+        if get(instance,C.byref(bad),1,C.byref(out),1)!=3:fail("native","FMI fixture accepted unknown reference")
+        event=boolean();stop=boolean();early=boolean();last=dbl()
+        if step(instance,0,0.5,True,C.byref(event),C.byref(stop),C.byref(early),C.byref(last))!=0 or event.value or stop.value or early.value or last.value!=0.5:
+            fail("native","FMI fixture step mismatch")
+        if get(instance,C.byref(ref),1,C.byref(out),1)!=0:fail("native","FMI read failed")
+        if terminate(instance)!=0:fail("native","FMI terminate failed")
+        if get(instance,C.byref(ref),1,C.byref(out),1)!=3:fail("native","FMI fixture admitted post-terminate read")
+        return _result(contract,p,out.value)
+    finally:free(instance)

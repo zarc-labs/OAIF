@@ -7,7 +7,7 @@ from .value import validate_value
 from .composition import validate_composition
 from .wire import plan, encode, decode, openapi
 from .catalog import summary as binding_summary
-from . import models,native
+from . import models,native,qualification,payload
 
 def safe_text(v):
     # Escape markup; the card can be rendered by a Markdown application.
@@ -51,8 +51,35 @@ def main():
         p=sub.add_parser(cmd);p.add_argument("contract");p.add_argument("plan")
         if cmd=="model-assess":p.add_argument("artifact")
     p=sub.add_parser("native-plan");p.add_argument("contract");p.add_argument("member");p.add_argument("profile")
+    p=sub.add_parser("qualification-template");p.add_argument("target")
+    p=sub.add_parser("qualification-assess");p.add_argument("report");p.add_argument("--artifact",action="append",default=[])
+    for cmd in ("payload-pack","payload-unpack"):
+        p=sub.add_parser(cmd);p.add_argument("contract");p.add_argument("other")
     args = parser.parse_args()
     try:
+        if args.command.startswith("payload-"):
+            doc=validate(load(args.contract))
+            if args.command=="payload-pack":
+                sys.stdout.buffer.write(payload.pack(doc,load(args.other)))
+            else:
+                from .contract import MAX_BYTES
+                try:
+                    with open(args.other,"rb") as stream: raw=stream.read(MAX_BYTES+1)
+                except OSError as exc:raise InvalidContract("payload unreadable") from exc
+                sys.stdout.buffer.write(canonical(payload.unpack(doc,raw))+b"\n")
+            return 0
+        if args.command=="qualification-template":
+            print(json.dumps(qualification.template(args.target),sort_keys=True,indent=2));return 0
+        if args.command=="qualification-assess":
+            supplied={}
+            for item in args.artifact:
+                key,sep,path=item.partition("=")
+                if not sep or not key or not path or key in supplied:
+                    raise InvalidContract("qualification: expected unique artifact ID=PATH")
+                supplied[key]=path
+            result=qualification.assess(load(args.report),supplied)
+            print(json.dumps(result,sort_keys=True))
+            return 0 if result["status"]=="EVIDENCE_PRESENT_REVIEW_REQUIRED" else 2
         if args.command=="native-plan":
             print(json.dumps(native.plan(validate(load(args.contract)),args.member,args.profile),sort_keys=True));return 0
         if args.command.startswith("model-"):

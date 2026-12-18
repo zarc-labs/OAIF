@@ -18,6 +18,7 @@
 | compositions/mixed_system.json | Exact pinned mixed embedded/AI/HPC/cloud interface graph |
 | values/temperature.json, values/structured.json | Exact semantic sample value documents |
 | bindings/observation.yaml, observation.proto, observation.avsc and observation.protobuf.plan.json | Synthetic read-only wire profile observation, original native schema and pinned plan |
+| bindings/observation.fbs, bindings/fmi-modelDescription.xml | Original synthetic FlatBuffers table schema and illustrative FMI model description (not compiled or XSD-validated) |
 | bindings/models/ | Eight original model artifacts and exact plans, restricted round-trip assessment |
 | temperature.binding.json | Deliberately unsupported illustrative mapping, source identity bound |
 

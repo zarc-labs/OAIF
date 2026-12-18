@@ -26,3 +26,7 @@ Float bit patterns are interpreted mathematically as exact binary rationals befo
 Run `python -m oaif value examples/temperature.yaml examples/values/temperature.json` or `python -m oaif value examples/structured_data.yaml examples/values/structured.json`. This is a semantic sample check, not runtime conformance.
 
 External types require an independently admitted checker for the pinned external schema and encoded representation. The core sample value command deliberately refuses such values, even if the opaque byte count would fit. Structural contract validation is not external semantic validation.
+
+## Optional portable review payload
+
+An offline envelope has exactly the keys format (constant oaif.review-payload/2.0.0), contract (exact id, version and canonical SHA-256), and document (one validated oaif.value/2.0.0 document). Encode as the candidate's canonical UTF-8 JSON, maximum 1 MiB, without a trailing newline; duplicate keys, mismatched pins, noncanonical bytes and invalid values are refused. The existing value rules apply, including decimal strings for integers, exact rational tokens, bit-pattern floats, explicit null, union tags and bounded tensor shape/data. The envelope never expresses runtime authentication, command authority, delivery or timing; it is only a portable review artifact. Use payload-pack and payload-unpack in the reference CLI.

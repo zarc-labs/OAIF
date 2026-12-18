@@ -26,6 +26,8 @@ Run from the repository root with installed requirements:
 - `python -m oaif binding-catalog`: global target register summary; use --remaining for individual unimplemented targets and --require-complete to check the deliberately blocked qualification gate.
 - `python -m oaif wire-plan CONTRACT MEMBER PROFILE`, wire-encode, wire-decode, wire-openapi: exact-pinned single-member executable review profiles. See [binding program](../bindings/README.md); no remote connection capability.
 - `python -m oaif model-plan CONTRACT MEMBER PROFILE`, model-export, model-assess: exact restricted native-syntax model projections, not general native parser/toolchain validation.
+- `python -m oaif payload-pack CONTRACT VALUE` / `payload-unpack CONTRACT ENVELOPE`: optional canonical UTF-8 review-value exchange; no mandatory wire encoding.
+- `python -m oaif qualification-template TARGET` / `qualification-assess REPORT --artifact ID=PATH`: offline evidence collection for any catalog entry, never release approval.
 - `python -m oaif native-plan CONTRACT MEMBER PROFILE`: exact native review-slice plan; exercise adapters through the test campaign.
 - `python -m unittest discover -s tests -v`: mandatory cross-language, model and native API campaigns; provision native prerequisites listed in [the program](../bindings/README.md).
 

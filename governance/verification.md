@@ -7,10 +7,10 @@ The GitHub workflow has the consolidated verification job and a read-only token;
 ## Binding reference exercise campaign (expanded)
 
 The candidate global catalog contains 103 representative technology targets:
-29 executable reference slices (15 wire, 8 restricted model, 6 native API)
-and 74 planned/not-tested targets. It is not complete worldwide qualification.
-The latest local expanded campaign ran **61 test methods with all passing**
-(Python 3.12.16 and Node.js 24.24.0, installed dependencies checked).
+35 executable reference slices (15 wire, 8 restricted model, 12 native API/ABI)
+and 68 planned/not-tested targets. It is not complete worldwide qualification.
+The latest local expanded campaign ran **70 test methods with all passing**
+(Python 3.12.16 and Node.js 24.24.0, pinned additional SDK inputs as described below; 58.250 seconds).
 
 - 750 bidirectional Python/Node data exchanges, 845 ordered same-member
   cross-binding value projections, known byte vectors, malformed inputs,
@@ -27,9 +27,12 @@ The latest local expanded campaign ran **61 test methods with all passing**
   ONNX Runtime 1.21 CPU C API running a fixed uint32 Identity graph.
   The public v1.21.0 header was retrieved from the authoritative repository and
   SHA-256 verified before compilation. It is not shipped with OAIF.
+- Six additional native API/ABI profiles: Linux CAN FD, CAN XL and Ethernet offline native structures; FlatBuffers 25.2.10 official Python SDK with independent table layout check; Arrow 18.1.0 C Data Interface compiled fixture and Python consumer with ownership release; FMI 3.0.2 compiled header ABI Co-Simulation lifecycle and invalid-state/reference refusal. These are four new test methods, each exercising boundary values; the FMI example is not a complete FMU or XSD-validated document and no external simulator was run. Arrow/FMI headers and FlatBuffers SDK source were retrieved from their authoritative pinned upstream versions and verified by Git blob identity; the C headers are also SHA-256 verified. Local FlatBuffers SDK was sourced in an isolated test path rather than installed from a wheel. External artifact sources are not added to the repository.
+- Three evidence-intake tests generate and assess blocked templates for all 103 targets, verify actual local synthetic files by hash and size, refuse stale catalog and tampered files, and preserve the independent approval gate even for a fully populated report.
+- Two portable review-payload tests verify structured values, small tensors and precision-sensitive numeric values via Python/Node JSON parsing, exact contract pin, canonical bytes and malformed input refusal. These do not imply native transport, device or application-level conformance.
 - The previous local supplemental MessagePack 1.2.4 library check passed 50
   bidirectional sample exchanges using the same uint32 scope; this optional
-  oracle is not a mandatory CI dependency and was not counted in the 61-test campaign.
+  oracle is not a mandatory CI dependency and was not counted in the 70-test campaign.
 - All entries' status, evidence category and executable registry match. The
   remaining target-specific actions are available with binding-catalog --remaining.
 
@@ -50,7 +53,7 @@ rights and independent approvals remain NOT RUN.
 - Tool discovery did not find rustc, cargo, protoc, flatc, capnp, mosquitto,
   vulkaninfo, nvcc, hipcc or clinfo. Python discovery did not find cantools,
   python-can, paho-mqtt, Cyclone DDS, ROS 2 rclpy, asyncua, a CoAP SDK, PyArrow,
-  Avro, FlatBuffers or asammdf. This is only an environment inventory, not a
+  Avro, or asammdf before provisioning the official FlatBuffers SDK for the expanded campaign. The earlier discovery did not find FlatBuffers either. This is only an environment inventory, not a
   conclusion that those technologies are unavailable worldwide.
 - The installed OpenCL loader returned CL_PLATFORM_NOT_FOUND_KHR (-1001) and
   zero platforms; no actual accelerator qualification can be inferred.
