@@ -4502,6 +4502,30 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "governance/semantic_caller_roles.py",
+      "disposition": "RETAIN",
+      "purpose": "Semantic caller role classifier for the issue #56 census pairs; regenerates the roles artifact and reconciles the 27-vs-23 count discrepancy",
+      "consumers": "OAIF maintainers and integration reviewers",
+      "relevance": "cross-repository census completion",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/record-type-semantic-roles-2026-12-18.json",
+      "disposition": "CONTROLLED EVIDENCE",
+      "purpose": "Semantic caller roles for the 191 census pairs at the exact downstream revisions, with the issue #56 count reconciliation; review input only",
+      "consumers": "OAIF maintainers and integration reviewers",
+      "relevance": "cross-repository census completion",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/record-type-semantic-role-anchor-2026-12-18.json",
+      "disposition": "RETAIN",
+      "purpose": "Digest anchor register pinning the semantic caller roles artifact so its CONTROLLED EVIDENCE label resolves against this tree",
+      "consumers": "tests/test_local_tree_disposition_semantics.py and OAIF maintainers",
+      "relevance": "cross-repository census completion",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "governance/build_consumption_pins.py",
       "disposition": "RETAIN",
       "purpose": "Review-only consumption pin manifest builder for prospective release consumption",
@@ -4553,6 +4577,14 @@
       "path": "tests/test_record_type_caller_evidence.py",
       "disposition": "RETAIN",
       "purpose": "Validates the literal caller evidence artifact structure and sibling identities",
+      "consumers": "OAIF verification suite",
+      "relevance": "cross-repository census completion",
+      "steward": "OAIF maintainers"
+    },
+    {
+      "path": "tests/test_record_type_semantic_roles.py",
+      "disposition": "RETAIN",
+      "purpose": "Validates the semantic caller roles artifact structure, reconciliation arithmetic and anchor pin hermetically",
       "consumers": "OAIF verification suite",
       "relevance": "cross-repository census completion",
       "steward": "OAIF maintainers"
