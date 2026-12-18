@@ -4731,6 +4731,14 @@
       "consumers": "unittest discover; OAIF maintainers and reviewers",
       "relevance": "build/test",
       "steward": "OAIF maintainers"
+    },
+    {
+      "path": "governance/codename-cutover-decision-2026-12-18.json",
+      "disposition": "RETAIN",
+      "purpose": "Owner-authorized codename cutover decision record (DELEGATED_AGENT provenance, owner directive 2026-12-18): scope decisions A-E, the 104-path rename table from docs/codename-rename-map.md section 5, preserved published contract IDs and immutable -v1 vectors, final semantic names, and the frozen-specification pin-refresh authorization",
+      "consumers": "tests/test_semantic_release_scope.py successor-pin validation; OAIF maintainers and reviewers",
+      "relevance": "governance decision record for the codename cutover migration",
+      "steward": "OAIF maintainers"
     }
   ]
 }
