@@ -9,7 +9,7 @@ Status values below describe evidence scope, never product acceptance. Every req
 | OAIF2-003 | Deterministic canonical JSON and digest | test_canonical_sorting_and_utf8; independent cross-language reproduction pending |
 | OAIF2-004 | Reject ambiguous, duplicate, malformed and oversized inputs | test_bad_source, test_oversize |
 | OAIF2-005 | Stable domain identity and independent contract/version dialect | test_structural_errors |
-| OAIF2-006 | Closed type system, unresolved/cyclic reference refusal | test_type_errors |
+| OAIF2-006 | Closed core type system, unresolved/cyclic reference refusal; external formats explicitly pinned | test_type_errors |
 | OAIF2-007 | Bounded structures, enum/union, nullable/optional distinction | test_all_examples, test_type_errors; independent payload implementation pending |
 | OAIF2-008 | Exact numeric limits and no silent precision loss | test_exact_ranges; wire tests pending |
 | OAIF2-009 | Describe property, operation, action, event and stream | test_all_examples; behavioral trace pending |
@@ -35,5 +35,9 @@ Status values below describe evidence scope, never product acceptance. Every req
 | OAIF2-029 | External standards evaluation, licensing and provenance | references and governance; rights clearance pending |
 | OAIF2-030 | No silent release admission, certification or cutover | release-gates.json; exact independent approval required |
 | OAIF2-031 | Portable review-value validation without mandatory runtime encoding | test_value campaign; independent payload implementation pending |
+| OAIF2-032 | Preserve exact external type artifact identity, media type and bounds; refuse unassessed content | test_external_schema, test_inspect_cli; external checker pending |
+| OAIF2-033 | Unknown mandatory semantic extensions fail closed; informational data preserved | test_required_extension; independent extension admission pending |
+| OAIF2-034 | Explicit member availability and blocked required mapping disposition | test_required_and_optional_mapping; provider capability enforcement pending |
+| OAIF2-035 | Offline exact-pinned composition with independent profiles, resolved required roles and explicit blocked state | test_composition_schema_and_example, test_composition_missing_and_wrong_connections, test_composition_exact_pin, test_composition_cli; system qualification pending |
 
-Further domain-specific requirements should be derived from rights-cleared OEM/supplier use cases and reviewed with stakeholders. These 31 candidate obligations establish the architecture and reference-tool scope; they are not a claim that every possible automotive interface has been cataloged.
+Further domain-specific requirements should be derived from rights-cleared OEM/supplier use cases and reviewed with stakeholders. These 35 candidate obligations establish the architecture and reference-tool scope; they are not a claim that every possible automotive interface has been cataloged.

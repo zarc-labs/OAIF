@@ -109,6 +109,8 @@ def validate_value(contract, document):
                 visit(d["values"],x,loc+"."+n)
         elif k=="nullable":
             if v is not None:visit(d["value"],v,loc)
+        elif k=="external":
+            fail(loc,"external schema requires an independently admitted value checker")
         elif k=="tensor":
             if d["layout"]=="opaque":fail(loc,"opaque layout needs a binding-specific value checker")
             if not isinstance(v,dict) or set(v)!={"shape","data"} or not isinstance(v["shape"],list) or not isinstance(v["data"],list):

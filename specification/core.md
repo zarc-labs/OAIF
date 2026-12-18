@@ -14,9 +14,10 @@ The terms MUST, MUST NOT, SHOULD, MAY express proposed obligations in the RFC 21
 | members | Nonempty dictionary of observable interactions |
 | profiles | Optional unique list of specialized rule sets; core is implicit |
 | facets | Optional dictionary of explicit profile-specific constraints |
-| extensions | Optional namespaced informational annotations; no normative effect without a separately admitted profile |
+| extensions | Optional namespaced data; informational unless the same key is declared in required_extensions |
+| required_extensions | Optional map of mandatory extension IDs, immutable specification artifact pins and scope; unknown or unadmitted IDs block validation |
 
-Exactly one document per source; no duplicate keys, unknown structural fields or implicit semantic defaults. Empty optional maps are equivalent only when explicitly normalized by the model; a conservative digest comparison does not assume this. IDs are stable; a name or version is not proof of identity without a trusted registry/manifest. Description text is not executable or a permission grant. Contract authoring status and approval are separate evidence, not self-declared by the author.
+Exactly one document per source; no duplicate keys or unknown structural fields. A member omitting availability is required; other defaults are only those explicitly defined in the specification. Empty optional maps are equivalent only when explicitly normalized by the model; a conservative digest comparison does not assume this. IDs are stable; a name or version is not proof of identity without a trusted registry/manifest. Description text is not executable or a permission grant. Contract authoring status and approval are separate evidence, not self-declared by the author.
 
 ## 2. File formats and limits
 
@@ -52,7 +53,10 @@ Non-finite floating values, signed-zero distinctions and NaN payload preservatio
 | array | ordered fixed-length list |
 | map | bounded number of unique UTF-8 string keys, max_key_bytes, typed values; iteration order not semantic |
 | nullable | null or the referenced value, never equivalent to omitted field |
+| external | opaque external semantic type: exact artifact URI, version and SHA-256, type selector, media type and maximum encoded bytes; its meaning is not validated by OAIF core |
 | tensor | bounded rank, element numeric or bool primitive, fixed dimension integer or variable dimension {max: N}; layout declared row_major, column_major or opaque; opaque requires binding-defined layout |
+
+An external type is not an alias for bytes or an assertion of semantic equivalence. Its `artifact.sha256` hashes the exact referenced artifact bytes, not an OAIF canonical JSON document; `artifact.uri` is an identifier, not permission to retrieve it. `selector` identifies the intended definition within that artifact (explicit root selector for a single-definition artifact). `media_type` names the carried representation without parameters; `max_bytes` bounds one serialized value. A signed manifest can be the artifact when definitions span files: it must pin dependencies and the selected definition. Nonstandard encodings, recursive graphs, foreign schema systems and future representations may be declared this way, but the core review-value checker refuses their content; an independently admitted binding-specific checker must establish correctness, resource/security constraints and exact representation. The reference tool does not resolve or execute any external artifact.
 
 All size constraints are finite; tensor dimensions are positive for fixed axes and 0..max for variable axes; values and work buffers are separately bounded by an execution provider. Rank is at least one; scalars use primitive types. Tensor shape alone does not determine data ownership, alignment or device access. An enumeration code, variant name or named member is never reused with a new meaning in the same version.
 
@@ -60,7 +64,7 @@ A scalar type or numeric property/event/stream may declare `unit` (UCUM code whe
 
 ## 4. Interaction types and outcomes
 
-Common member fields: kind, optional description. Member identifiers are scoped to the interface and stable in its lifetime. Member definitions are closed and variant-specific.
+Common member fields: kind, optional description, optional availability (required by default; only the explicit value optional permits omission). Optionality concerns support for an entire member, not whether a value may be absent or null. An omitted optional member MUST be advertised unavailable and MUST NOT be offered as a partially conforming implementation; required state transitions, safety constraints, permissions and dependencies cannot be waived by optionality. Any optional member that is implemented MUST fulfill all of its applicable semantics. Member identifiers are scoped to the interface and stable in its lifetime. Member definitions are closed and variant-specific.
 
 | Kind | Required fields | Observable behavior |
 | --- | --- | --- |
@@ -77,3 +81,11 @@ Stream and event ordering is declared by delivery facet; without one no transpor
 ## 5. Conformance separation
 
 Structural validation checks the document; semantic validation checks reference resolution, bounded exact ranges, profile-required facets, state transition names, and specified cross-facet conflicts. [Portable review sample value validation](review-values.md) checks declared types and ranges independently of any wire format. Runtime payload validation, behavioral traces, timing, security and binding-specific checks require distinct evidence. A valid contract has no automatic right to access a system. An unsupported profile, unknown required extension, unresolved reference or unpreservable required mapping blocks admission. Informational extensions cannot weaken obligations or become a source of policy truth.
+
+## 6. Future semantic extensions
+
+Every extension key is a stable namespace controlled by its publisher. It MUST NOT override core fields, type/member meanings or profile rules. An informational extension is preserved as canonical data, has no execution or policy effect, and can be ignored without changing the contract's observable guarantees.
+
+When a requirement depends on extension semantics, list that key in `required_extensions` and place its payload at the corresponding `extensions` key. The entry specifies a versioned immutable specification artifact (URI, version, SHA-256 of exact artifact bytes) and a human-readable scope. A registered extension needs a public semantic specification, machine-readable schema, validation rules, deterministic interpretation, compatibility policy, rights and provenance, negative and boundary tests, and an independent approval path. A name alone is not registration or compatibility proof. Any tool that does not recognize and admit the exact pinned specification MUST refuse validation or admission for that contract. The candidate checker admits no external mandatory extension; `inspect` can report the declaration and its digest, but returns an unsupported status and nonzero exit. Source content cannot register or download executable validators. This permits future semantic innovation without accepting an unrecognized obligation as fulfilled.
+
+New interactions that cannot be modeled by the five core kinds require a separately admitted semantic extension or a future format revision; forcing an inaccurate projection into an existing kind is forbidden. Old readers MUST refuse unsupported format dialects. See [interop review](future-interoperability.md).

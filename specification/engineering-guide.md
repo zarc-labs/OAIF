@@ -15,12 +15,14 @@ Work in an interface card or form in any tool, then export a single contract. Ch
 ## Reference commands
 
 Run from the repository root with installed requirements:
-- `python -m oaif validate FILE`: returns exit 0 only for a valid candidate contract; result contains canonical digest and profiles. Exit 2 on invalid source or schema/semantic error.
+- `python -m oaif validate FILE`: returns exit 0 only for a valid candidate contract; result contains canonical digest and profiles, plus external semantics status. Exit 2 on invalid source or schema/semantic error.
+- `python -m oaif inspect FILE`: returns base-model review, external type names and unadmitted mandatory extension IDs; exit 2 for unknown mandatory semantics, and no external content validation.
+- `python -m oaif composition GRAPH CONTRACT...`: checks exact contract pins, declared roles and required edges offline; exit 2 for incomplete required connections or invalid graph. No deployment authority.
 - `python -m oaif normalize FILE`: deterministic JSON file representation.
 - `python -m oaif card FILE`: Markdown view of contract identity, members, types, profiles and facets; not normative.
 - `python -m oaif compare OLD NEW`: conservative declaration comparison; output status IDENTICAL, SAME_DECLARATION, DIFFERENT_ID or NOT_PROVEN, not a runtime qualification verdict.
 - `python -m oaif value CONTRACT VALUE_FILE`: checks a portable review value against declared type/member, not actual runtime encoding.
-- `python -m oaif binding CONTRACT BINDING`: checks candidate binding record structure and source coverage/digest, not actual target behavior.
+- `python -m oaif binding CONTRACT BINDING`: checks candidate binding record structure and source coverage/digest, not actual target behavior; read the mapping disposition even on exit 0.
 - `python -m unittest discover -s tests -v`: authored example and negative checker tests.
 
 The CLI reports errors without tracebacks for expected invalid input; exit 0 for a successfully executed comparison includes NOT_PROVEN so check its status, not merely exit code. This is a minimal local authoring tool, not a generated SDK or deployment service.

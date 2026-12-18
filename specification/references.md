@@ -18,6 +18,8 @@ These public entry points support the design rationale. No full-text licensed st
 | [Eclipse uProtocol](https://uprotocol.org/) | Transport-independent communication |
 | [OMG IDL](https://www.omg.org/spec/IDL/) / ISO/IEC 19516 | Language-neutral type/IDL mapping |
 | [OMG DDS](https://www.omg.org/spec/DDS/) | Data-centric QoS and offered/requested matching |
+| [OMG DDS-XTypes](https://www.omg.org/spec/DDS-XTypes/) | Type evolution, assignability and representation-specific mapping |
+| [Protobuf language guide](https://protobuf.dev/programming-guides/proto3/) | Field numbering, presence and schema evolution |
 | [ROS 2 actions](https://design.ros2.org/articles/actions.html) | Long-running request, feedback and cancellation |
 | [OPC UA Companion Specifications](https://opcfoundation.org/about/opc-technologies/opc-ua/ua-companion-specifications/) | Reusable semantic information models |
 | [ASAM](https://www.asam.net/standards/) | Diagnostics, engineering, measurement and simulation |

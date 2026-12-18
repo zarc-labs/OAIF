@@ -8,7 +8,7 @@ OAIF specifies observable interfaces at boundaries of components, independent of
 
 > As easy to understand as a datasheet, as easy to edit as a configuration file, as precise as an engineering standard, and as portable as an open interface.
 
-The owner endorsed this direction on 2026-12-18. It governs candidate design decisions but is not normative approval. The foundations are human-first, data-driven, contract-first, asynchronous-capable, state-aware, bounded where needed, trust-aware, hardware-neutral, language-neutral, protocol-neutral, offline-capable, affordable, extensible, and independently verifiable. AI is a participant, never a dependency. A new technology requires a new profile or binding only when its semantics cannot already be expressed.
+The owner endorsed this direction on 2026-12-18. It governs candidate design decisions but is not normative approval. The foundations are human-first, data-driven, contract-first, asynchronous-capable, state-aware, bounded where needed, trust-aware, hardware-neutral, language-neutral, protocol-neutral, offline-capable, affordable, extensible, and independently verifiable. AI is a participant, never a dependency. Reuse the core when possible, pin external data definitions and express new normative semantics through independently admitted mandatory extensions or a new format dialect. A new technology may require a separate binding without changing the model.
 
 ## Layers and ownership
 
@@ -18,6 +18,7 @@ The owner endorsed this direction on 2026-12-18. It governs candidate design dec
 | OAIF semantic model | Identity, types, five interactions, semantics, requirements | Deployment topology |
 | OAIF profiles | Compose additional obligations, explicit conflict detection | Independent IDLs |
 | OAIF binding records | Map a contract to a particular representation/transport/API | Implicit equivalent semantics |
+| OAIF composition | Offline graph of exact contract pins and provider/consumer roles | Live deployment, scheduling or runtime routing |
 | OAIF conformance | Observable obligations, reproducible vectors, evidence scope | Certifying a complete product |
 | ZARC or other implementation | Execute, schedule, communicate, enforce authority, resource management and fallback | Changing the contract |
 | ZARC-Studio or other tools | Author, visualize, simulate, compare, generate and verify | Independent duplicate authority |

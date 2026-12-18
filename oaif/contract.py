@@ -127,6 +127,8 @@ def check_tree(value: Any) -> None:
             fail("source", "parsed node or depth limit exceeded")
         if isinstance(node, dict):
             for k, v in node.items():
+                if not isinstance(k, str):
+                    fail("source", "mapping keys must be strings")
                 pending.append((k, depth+1))
                 pending.append((v, depth+1))
         elif isinstance(node, list):
@@ -227,9 +229,12 @@ def references(t: dict) -> list[str]:
     if k == "tensor": return [t["element"]]
     return []
 
-def validate(doc: dict) -> dict:
+def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
     check_tree(doc)
     structural(doc, "interface.schema.json")
+    required = doc.get("required_extensions", {})
+    if not set(required) <= doc.get("extensions", {}).keys():
+        fail("required_extensions", "mandatory extension must have corresponding extension data")
     types = doc.get("types", {})
     members = doc["members"]
     facets = doc.get("facets", {})
@@ -348,6 +353,8 @@ def validate(doc: dict) -> dict:
             key = tr["from"], tr["trigger"]
             if tr["from"] not in states or tr["to"] not in states or tr["trigger"] not in triggers:
                 fail("facets.state.transitions", "unknown state or trigger")
+            if tr["trigger"] in members and members[tr["trigger"]].get("availability") == "optional":
+                fail("facets.state.transitions", "optional member cannot trigger a required state transition")
             if key in seen:
                 fail("facets.state.transitions", "ambiguous transition")
             seen.add(key)
@@ -374,9 +381,21 @@ def validate(doc: dict) -> dict:
     if sim:
         if not t or ((sim["time_mode"] == "virtual") != (t["clock"]["kind"] == "simulation")):
             fail("facets.simulation.time_mode", "simulation time mode and timing clock must agree")
+    if required and not allow_unadmitted:
+        fail("required_extensions", "UNSUPPORTED_REQUIRED_EXTENSION: "+", ".join(sorted(required)))
     return doc
 
-def validate_binding(doc: dict, binding: dict) -> None:
+def inspect(doc: dict) -> dict:
+    validate(doc, allow_unadmitted=True)
+    required = sorted(doc.get("required_extensions", {}))
+    external = sorted(n for n, t in doc.get("types", {}).items() if t["kind"] == "external")
+    return {"status": "UNSUPPORTED_REQUIRED_EXTENSION" if required else "VALID_CANDIDATE",
+            "sha256": digest(doc), "profiles": doc.get("profiles", []),
+            "unadmitted_required_extensions": required, "external_types": external,
+            "external_semantics": "NOT_ASSESSED" if external else "NOT_DECLARED",
+            "runtime_conformance": "NOT_ASSESSED"}
+
+def validate_binding(doc: dict, binding: dict) -> dict:
     validate(doc)
     check_tree(binding)
     structural(binding, "binding.schema.json")
@@ -400,6 +419,17 @@ def validate_binding(doc: dict, binding: dict) -> None:
             fail(where, "lossy mapping must enumerate loss")
         if c in ("exact","conditional") and entry["losses"]:
             fail(where, "mapping with loss cannot claim exact/conditional equivalence")
+
+    blocked = sorted(n for n, e in binding["members"].items()
+                     if e["classification"] in ("unsupported", "lossy")
+                     and doc["members"][n].get("availability", "required") == "required")
+    degraded = sorted(n for n, e in binding["members"].items()
+                      if e["classification"] in ("unsupported", "lossy")
+                      and doc["members"][n].get("availability") == "optional")
+    return {"status": "VALID_REVIEW_RECORD",
+            "disposition": "REQUIRED_MAPPING_BLOCKED" if blocked else "REVIEW_REQUIRED",
+            "blocked_required_members": blocked, "degraded_optional_members": degraded,
+            "wire_equivalence": "NOT_ASSESSED"}
 
 def compare(a: dict, b: dict) -> dict:
     validate(a)

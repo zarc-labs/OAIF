@@ -26,7 +26,7 @@ members:
 ```
 
 A single semantic model; controlled YAML for humans; normalized JSON for machines;
-optional standards-based bindings; no mandatory runtime, middleware, OS, programming language, cloud, AI, or commercial tool. Specialized requirements are additive profiles, not new languages.
+optional standards-based bindings; no mandatory runtime, middleware, OS, programming language, cloud, AI, or commercial tool. Specialized requirements are additive profiles, not new languages. Existing or future data formats can be pinned explicitly; unfamiliar mandatory semantics never pass silently. Compose independent contracts rather than creating one monolithic interface.
 
 ## Start here
 
@@ -37,6 +37,7 @@ optional standards-based bindings; no mandatory runtime, middleware, OS, program
 | [Review values](specification/review-values.md) | Portable, exact semantic test-value representation |
 | [Profiles](specification/profiles.md) | Required facets and specialized behavior |
 | [Interoperability](specification/interoperability.md) | Binding, discovery, compatibility, third-party standards and limitations |
+| [Existing and future technology coverage](specification/future-interoperability.md) | Crosswalk, extensibility, composition and qualification boundaries |
 | [Assurance](specification/assurance.md) | Timing, safety, zero trust, AI, privacy, lifecycle, evidence |
 | [Engineering guide](specification/engineering-guide.md) | Customer/supplier workflows, CLI, examples, acceptance and UX |
 | [Requirements and trace](specification/requirements.md) | Scope and verification obligations |
@@ -56,6 +57,8 @@ python -m oaif normalize examples/temperature.yaml
 python -m oaif card examples/temperature.yaml
 python -m oaif value examples/temperature.yaml examples/values/temperature.json
 python -m oaif compare examples/temperature.yaml examples/temperature.yaml
+python -m oaif inspect examples/external_observation.yaml
+python -m oaif composition examples/compositions/mixed_system.json examples/embedded_speed.yaml examples/ai_perception.yaml examples/fleet_events.yaml examples/external_observation.yaml
 python -m unittest discover -s tests -v
 ```
 

@@ -14,6 +14,8 @@
 | safety_observation.yaml | Safety context and evidence boundary, no qualification |
 | stateful_config.yaml | Logical write, access policy and state graph |
 | structured_data.yaml | Bounded structured types, nullable vs optional, exact rationals |
+| external_observation.yaml | Existing/future external data schema pin and optional capability; synthetic hash, not real artifact evidence |
+| compositions/mixed_system.json | Exact pinned mixed embedded/AI/HPC/cloud interface graph |
 | values/temperature.json, values/structured.json | Exact semantic sample value documents |
 | temperature.binding.json | Deliberately unsupported illustrative mapping, source identity bound |
 

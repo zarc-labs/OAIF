@@ -351,6 +351,41 @@
             "layout"
           ],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "external"
+            },
+            "artifact": {
+              "$ref": "#/$defs/artifactRef"
+            },
+            "selector": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "media_type": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 255,
+              "pattern": "^[A-Za-z0-9!#$&^_.+-]+/[A-Za-z0-9!#$&^_.+-]+(?![\\s\\S])"
+            },
+            "max_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "artifact",
+            "selector",
+            "media_type",
+            "max_bytes"
+          ],
+          "additionalProperties": false
         }
       ]
     },
@@ -399,6 +434,12 @@
                 "read_only",
                 "logical_write",
                 "physical"
+              ]
+            },
+            "availability": {
+              "enum": [
+                "required",
+                "optional"
               ]
             }
           },
@@ -449,6 +490,12 @@
               },
               "minProperties": 0,
               "maxProperties": 128
+            },
+            "availability": {
+              "enum": [
+                "required",
+                "optional"
+              ]
             }
           },
           "required": [
@@ -498,6 +545,12 @@
               },
               "minProperties": 0,
               "maxProperties": 128
+            },
+            "availability": {
+              "enum": [
+                "required",
+                "optional"
+              ]
             }
           },
           "required": [
@@ -540,6 +593,12 @@
               "minItems": 2,
               "maxItems": 2,
               "uniqueItems": false
+            },
+            "availability": {
+              "enum": [
+                "required",
+                "optional"
+              ]
             }
           },
           "required": [
@@ -578,6 +637,12 @@
               "minItems": 2,
               "maxItems": 2,
               "uniqueItems": false
+            },
+            "availability": {
+              "enum": [
+                "required",
+                "optional"
+              ]
             }
           },
           "required": [
@@ -1281,6 +1346,31 @@
       },
       "required": [],
       "additionalProperties": false
+    },
+    "artifactRef": {
+      "type": "object",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "maxLength": 4096,
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+(?![\\s\\S])"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "uri",
+        "version",
+        "sha256"
+      ],
+      "additionalProperties": false
     }
   },
   "type": "object",
@@ -1370,6 +1460,35 @@
       },
       "minProperties": 0,
       "maxProperties": 32
+    },
+    "required_extensions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240,
+        "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){2,}(?![\\s\\S])"
+      },
+      "minProperties": 1,
+      "maxProperties": 32,
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "specification": {
+            "$ref": "#/$defs/artifactRef"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "specification",
+          "scope"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [
