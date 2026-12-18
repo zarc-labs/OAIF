@@ -5212,6 +5212,14 @@
    "consumers": "release reviewers, maintainers and the decision-record naming gate; indexed by governance/decision-records/index.md; continues governance/decision-records/2026-12-18-004-release-act-execution.md without superseding it",
    "relevance": "measured candidate-to-main divergence, release-surface truthfulness and the gates that remain open after promotion",
    "steward": "OAIF maintainers"
+  },
+  {
+   "path": ".github/workflows/shared-free-quality-review.yml",
+   "disposition": "RETAIN",
+   "purpose": "Zero-cost advisory shared quality review entry point: a workflow_dispatch-only workflow whose single job delegates to the reusable workflow zarc-labs/.github/.github/workflows/shared-free-quality-review.yml at the pinned revision c274b6b43efcc26043f8bc4026ad30e547c53c19. The file declares permissions contents:read and no push, pull_request, schedule or workflow_run trigger, no write permission and no publish, release, merge or approval step.",
+   "consumers": "GitHub Actions workflow_dispatch; contributors requesting the shared advisory quality review before the standalone review verification job runs",
+   "relevance": "advisory review surface only; its findings record no normative admission, approval, qualification or release authorization",
+   "steward": "OAIF maintainers"
   }
  ]
 }
