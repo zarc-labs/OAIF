@@ -88,7 +88,7 @@
   },
   {
    "path": "bindings/model-metadata/generated/model_metadata.json",
-   "reason": "Generator output of generators/model_metadata.py; the underscored stem mirrors the model_metadata artifact family (model_metadata.py, .mjs, .h) that tests/test_d07_model_metadata_generator.py and sdk/packaging-d07.md read by name",
+   "reason": "Generator output of generators/model_metadata.py; the underscored stem mirrors the model_metadata artifact family (model_metadata.py, .mjs, .h) that tests/test_model_metadata_generator.py and sdk/packaging-model-metadata.md read by name",
    "owner": "OAIF maintainers",
    "requirement": "exact"
   },
@@ -106,7 +106,7 @@
   },
   {
    "path": "conformance/check-binary32.mjs",
-   "reason": "Legacy hyphenated ES-module entry point run directly by .github/workflows/standalone-review.yml and mapped to the js-binary32 profile by conformance/run_review.py and conformance/d08_crosslang_aggregate.py; renaming it needs an owner decision and a ledger row",
+   "reason": "Legacy hyphenated ES-module entry point run directly by .github/workflows/standalone-review.yml and mapped to the js-binary32 profile by conformance/run_review.py and conformance/verification_crosslang_aggregate.py; renaming it needs an owner decision and a ledger row",
    "owner": "OAIF maintainers",
    "requirement": "exact"
   },
@@ -118,13 +118,13 @@
   },
   {
    "path": "conformance/check-dependency-negotiation.mjs",
-   "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_dependency_model.py and cited by docs/prog-d/D06-ownership.json",
+   "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_dependency_model.py and cited by docs/track-reports/negotiated-admission-ownership.json",
    "owner": "OAIF maintainers",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-envelope-json.mjs",
-   "reason": "Legacy hyphenated ES-module entry point mapped to the js-envelope profile by conformance/run_review.py and conformance/d08_crosslang_aggregate.py and cited by docs/interop-profile-qualification-2026-12-17.md",
+   "reason": "Legacy hyphenated ES-module entry point mapped to the js-envelope profile by conformance/run_review.py and conformance/verification_crosslang_aggregate.py and cited by docs/interop-profile-qualification-2026-12-17.md",
    "owner": "OAIF maintainers",
    "requirement": "exact"
   },
@@ -154,7 +154,7 @@
   },
   {
    "path": "conformance/check-portable-types.mjs",
-   "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_portable_type_model.py and cited by docs/prog-d/D02-track-report.md",
+   "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_portable_type_model.py and cited by docs/track-reports/metamodel-core-track-report.md",
    "owner": "OAIF maintainers",
    "requirement": "exact"
   },
@@ -198,7 +198,7 @@
    "path": "conformance/check-numeric-semantics-vectors.mjs",
    "reason": "Hyphenated ES-module entry point invoked directly by the numeric-semantics vector gate and by .github/workflows; the conformance grammar refuses an underscored module name here",
    "owner": "OAIF maintainers",
-   "requirement": "node-module-entrypoint"
+   "requirement": "exact"
   }
  ],
  "directories": [
@@ -230,7 +230,7 @@
    "path": "bindings/c/include/oaif/model_metadata",
    "reason": "Header include root carrying the underscored C identifier stem that generated model_metadata.h resolves to; renaming it would change published include paths",
    "owner": "OAIF maintainers",
-   "requirement": "c-include-root"
+   "requirement": "exact"
   }
  ]
 }

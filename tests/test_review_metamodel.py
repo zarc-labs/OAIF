@@ -8,6 +8,16 @@ from metamodel.validate_review import BASE, ROOT, read, validate, validate_types
 HEX40 = re.compile(r"[a-f0-9]{40}")
 
 
+def blob_at(revision, path):
+    """The Git blob id for ``path`` at ``revision``, or None when it is absent."""
+    probe = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{revision}:{path}"],
+                           capture_output=True)
+    if probe.returncode != 0:
+        return None
+    return subprocess.check_output(["git", "-C", str(ROOT), "rev-parse",
+                                    f"{revision}:{path}"], text=True).strip()
+
+
 class ReviewMetamodelTests(unittest.TestCase):
     def setUp(self):
         self.model = read(BASE / "contracts.json")
@@ -102,6 +112,9 @@ class ReviewMetamodelTests(unittest.TestCase):
         head = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
                                        text=True).strip()
         vectors = {row["id"]: row.get("vectors") for row in self.registry["entries"]}
+        cutover = {row["to"]: row for row in
+                   read(ROOT / "governance/codename-cutover-decision-2026-12-18.json")
+                   ["pin_refresh"]["specification_successors"]}
         for row in self.model["contracts"]:
             revision = row["evidence_commit"]
             self.assertRegex(revision, HEX40)
@@ -112,10 +125,18 @@ class ReviewMetamodelTests(unittest.TestCase):
             for path in (row["specification"], vectors[row["id"]]):
                 if not path:
                     continue
-                held = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e",
-                                       f"{revision}:{path}"], capture_output=True)
-                self.assertEqual(held.returncode, 0,
-                                 f"{row['id']}: {path} is absent at {revision}")
+                if blob_at(revision, path) is not None:
+                    continue
+                entry = cutover.get(path)
+                self.assertIsNotNone(entry, f"{row['id']}: {path} is absent at {revision}")
+                # The 2026-12-18 owner-authorized codename cutover renamed the live
+                # specification file, so a pre-cutover evidence revision only holds
+                # the recorded predecessor name. Admit that alone, and require the
+                # byte-identical rename the decision pins at both ends.
+                self.assertEqual(blob_at(revision, entry["from"]), entry["git_blob"],
+                                 f"{row['id']}: {entry['from']} is not pinned at {revision}")
+                self.assertEqual(blob_at("HEAD", path), entry["git_blob"],
+                                 f"{row['id']}: {path} is not the pinned cutover successor")
 
     def test_series_base_pin_is_not_rewritten(self):
         """The series base pin stays byte-identical for every historical row."""
