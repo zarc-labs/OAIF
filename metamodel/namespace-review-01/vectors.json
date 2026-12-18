@@ -534,6 +534,110 @@
           }
         ]
       }
+    },
+    {
+      "id": "ns-cross-namespace-qualification",
+      "input": {
+        "events": [
+          {
+            "kind": "declare",
+            "namespace": "vendor.acme.telemetry"
+          },
+          {
+            "kind": "declare",
+            "namespace": "vendor.bloc.telemetry"
+          },
+          {
+            "kind": "define",
+            "namespace": "vendor.acme.telemetry",
+            "identifier": "channel.count",
+            "revision": 1,
+            "body": "alpha body"
+          },
+          {
+            "kind": "define",
+            "namespace": "vendor.bloc.telemetry",
+            "identifier": "channel.count",
+            "revision": 1,
+            "body": "beta body"
+          },
+          {
+            "kind": "resolve",
+            "namespace": "vendor.acme.telemetry",
+            "identifier": "channel.count"
+          },
+          {
+            "kind": "resolve",
+            "namespace": "vendor.bloc.telemetry",
+            "identifier": "channel.count"
+          },
+          {
+            "kind": "retire",
+            "namespace": "vendor.acme.telemetry",
+            "identifier": "channel.count"
+          },
+          {
+            "kind": "resolve",
+            "namespace": "vendor.bloc.telemetry",
+            "identifier": "channel.count"
+          },
+          {
+            "kind": "define",
+            "namespace": "vendor.acme.telemetry",
+            "identifier": "channel.count",
+            "revision": 2,
+            "body": "gamma body"
+          }
+        ]
+      },
+      "expected": {
+        "status": "OK",
+        "steps": [
+          {
+            "status": "OK"
+          },
+          {
+            "status": "OK"
+          },
+          {
+            "status": "OK",
+            "revision": 1
+          },
+          {
+            "status": "OK",
+            "revision": 1
+          },
+          {
+            "status": "OK",
+            "value": {
+              "revision": 1,
+              "body": "alpha body"
+            }
+          },
+          {
+            "status": "OK",
+            "value": {
+              "revision": 1,
+              "body": "beta body"
+            }
+          },
+          {
+            "status": "OK",
+            "revision": 1
+          },
+          {
+            "status": "OK",
+            "value": {
+              "revision": 1,
+              "body": "beta body"
+            }
+          },
+          {
+            "status": "RETIRED"
+          }
+        ]
+      },
+      "shows": "One identifier, two namespaces, two independent lifecycles: qualification is what makes uniqueness work, and retirement in one namespace does not touch the other."
     }
   ]
 }

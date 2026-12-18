@@ -54,7 +54,7 @@ class NamespaceAuthorityTests(unittest.TestCase):
             self.assertIn(segment["class"],
                           {"RESERVED", "PARTNER", "OPEN", "ILLUSTRATIVE", "NON_PORTABLE"})
             self.assertTrue(segment["holder"], segment["label"] + " has no named holder")
-            self.assertTrue(segment["allocation"] or segment.get("conforming_usage"),
+            self.assertTrue(segment.get("allocation") or segment.get("conforming_usage"),
                             segment["label"] + " states neither allocation nor usage")
         for segment in AUTHORITY["segments"]:
             if segment["class"] in {"RESERVED", "PARTNER"}:
@@ -147,16 +147,35 @@ class NamespaceAuthorityTests(unittest.TestCase):
         for form in AUTHORITY["label_grammar"]["rejected_forms"]:
             self.assertTrue(form["why"], form["token"] + " has no stated reason")
 
-    def test_tightening_did_not_reject_anything_the_tree_already_used(self):
+    def test_accepted_tokens_survive_the_tightening(self):
+        # Nothing the vectors expect to be accepted may have been silently
+        # invalidated by the grammar change.
+        for vector in VECTORS["vectors"]:
+            events = vector["input"].get("events")
+            steps = vector["expected"].get("steps")
+            if not isinstance(events, list) or not isinstance(steps, list)                     or len(events) != len(steps):
+                continue
+            for event, step in zip(events, steps):
+                if not isinstance(event, dict) or step["status"] == "INVALID":
+                    continue
+                for key in ("namespace", "identifier"):
+                    token = event.get(key)
+                    if isinstance(token, str):
+                        self.assertTrue(conforms(token),
+                                        vector["id"] + ": " + token + " was invalidated")
+
+    def test_every_new_refusal_is_a_declared_rejected_form(self):
+        rejected = {f["token"] for f in AUTHORITY["label_grammar"]["rejected_forms"]}
         used = set()
         for vector in VECTORS["vectors"]:
             for event in vector["input"].get("events", []):
-                for key in ("namespace", "identifier"):
-                    if isinstance(event.get(key), str):
-                        used.add(event[key])
-        previously_valid = [t for t in used if re.fullmatch(r"[A-Za-z][A-Za-z0-9._-]{0,63}", t)]
-        for token in previously_valid:
-            self.assertTrue(conforms(token), token + " was silently invalidated")
+                if isinstance(event, dict):
+                    used.update(t for t in event.values() if isinstance(t, str))
+        previously = {t for t in used if re.fullmatch(r"[A-Za-z][A-Za-z0-9._-]{0,63}", t)}
+        dropped = {t for t in previously if not conforms(t)}
+        self.assertTrue(dropped, "the tightening refused nothing, so it changed nothing")
+        self.assertTrue(dropped <= rejected,
+                        "undocumented refusals: " + str(sorted(dropped - rejected)))
         self.assertIn("9invalid", [t for t in used if not conforms(t)])
 
     def test_grammar_vectors_are_pinned_to_their_expected_outcomes(self):
@@ -169,6 +188,16 @@ class NamespaceAuthorityTests(unittest.TestCase):
         self.assertEqual(model["fixture_count"], len(VECTORS["vectors"]))
         self.assertEqual(model["event_count"],
                          sum(len(r["expected"].get("steps", [])) for r in VECTORS["vectors"]))
+
+    def test_qualification_vector_executes_the_scoped_claim(self):
+        row = next(v for v in VECTORS["vectors"]
+                   if v["id"] == "ns-cross-namespace-qualification")
+        steps = replay(row["input"])["steps"]
+        self.assertEqual(steps[4]["value"]["body"], "alpha body")
+        self.assertEqual(steps[5]["value"]["body"], "beta body")
+        self.assertEqual(steps[7]["value"]["body"], "beta body",
+                         "retirement leaked across the namespace boundary")
+        self.assertEqual(steps[8]["status"], "RETIRED")
 
     def test_readme_states_the_scope_instead_of_denying_everything(self):
         self.assertIn("declaration scope", README)

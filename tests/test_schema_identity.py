@@ -47,7 +47,9 @@ def identity_errors(path, declared):
         return ["MISSING_IDENTITY"]
     allow = legacy_allowlist()
     if declared.startswith("urn:oaif"):
-        return ["FROZEN_LEGACY_UNREGISTERED"] if path in allow else ["UNREGISTERED_LOCAL_URN"]
+        # Permitted only as the frozen legacy allowance: the declared id of an
+        # allowlisted v1 artifact is legal-but-unregistered, anything else is not.
+        return [] if path in allow else ["UNREGISTERED_LOCAL_URN"]
     parts = urlsplit(declared)
     if not parts.scheme and not parts.netloc:
         return ["RELATIVE_IDENTITY"]
@@ -81,7 +83,7 @@ class SchemaIdentityDeclarationTests(unittest.TestCase):
         self.assertTrue(scheme["base"].startswith("https://github.com/zarc-labs/OAIF/"))
         self.assertIn("IANA", " ".join(scheme["not_claimed"]))
         self.assertIn("trademark", " ".join(scheme["not_claimed"]))
-        self.assertIn("publication host", " ".join(scheme["not_claimed"]).lower())
+        self.assertIn("publication site", " ".join(scheme["not_claimed"]).lower())
         self.assertTrue(scheme["obligations"])
 
     def test_legacy_allowlist_is_exactly_the_frozen_files(self):

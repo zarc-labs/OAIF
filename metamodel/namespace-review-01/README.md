@@ -35,7 +35,7 @@ exact paired Python/JavaScript models with shared vectors.
 
 ## Files
 
-- `vectors.json` — 10 hand-written vectors, 50 events, expected per-event
+- `vectors.json` — 11 hand-written vectors, 59 events, expected per-event
   statuses written before implementation and verified unchanged.
 - Authority declarations: `idl/namespace-authority-v1.json` (namespace root,
   segments, scoped uniqueness, collision handling, delegation) and
@@ -53,7 +53,7 @@ exact paired Python/JavaScript models with shared vectors.
 Uniqueness is claimed only within a declaration scope, where one scope is one
 ordered replay of one event sequence: inside a scope a namespace label is
 declared once and a `(namespace, identifier)` pair addresses one live entry.
-Two namespaces in the same scope may reuse an identifier (the `ns-isolation`
+Two namespaces in the same scope may reuse an identifier (the `ns-cross-namespace-qualification`
 vector shows the same identifier resolving to two distinct bodies), and two
 independent scopes may declare the same namespace label with different
 meanings — this model replays one scope at a time and cannot see that, so it

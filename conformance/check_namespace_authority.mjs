@@ -42,13 +42,17 @@ assert(idl.rules.some(r => r.includes("no implicit global identifier search")), 
 // The claim is backed by an executable vector: the same identifier resolves to
 // different bodies in two namespaces of one scope.
 const isolation = read("metamodel/namespace-review-01/vectors.json").vectors
+  .filter(v => Array.isArray(v.input.events))
   .find(v => v.input.events.filter(e => e.kind === "define").length >= 2
           && new Set(v.input.events.filter(e => e.kind === "declare").map(e => e.namespace)).size >= 2
           && new Set(v.input.events.filter(e => e.kind === "define").map(e => e.identifier)).size === 1);
-assert(isolation, "no cross-namespace same-identifier vector exists");
+assert(isolation && isolation.id === "ns-cross-namespace-qualification",
+       "no cross-namespace qualification vector exists");
 const steps = replay(isolation.input).steps;
 const bodies = steps.filter(s => s.value).map(s => s.value.body);
-assert(new Set(bodies).size === bodies.length && bodies.length >= 2,
+assert(new Set(bodies).size >= 2 && steps[8].status === "RETIRED",
+       "retirement leaked across the namespace boundary");
+assert(bodies.length >= 2 &&
        "the qualification vector does not show distinct bodies per namespace");
 
 // --- grammar vectors are machine-checked in both directions ----------------

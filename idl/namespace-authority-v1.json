@@ -83,29 +83,82 @@
       "statement": "local.* is for experimentation inside one implementation. It MUST NOT appear in an exchanged observation, a conformance submission or any published artifact."
     }
   ],
-  "reserved_first_labels": ["oaif", "zarc", "partner", "vendor", "example", "local"],
+  "reserved_first_labels": [
+    "oaif",
+    "zarc",
+    "partner",
+    "vendor",
+    "example",
+    "local"
+  ],
   "label_grammar": {
     "token": "^[A-Za-z][A-Za-z0-9]*(?:[._-][A-Za-z0-9]+)*$",
     "max_length": 64,
     "replaces": "[A-Za-z][A-Za-z0-9._-]{0,63}",
     "rationale": "The superseded character-class grammar accepted empty labels between separators (a..b), trailing separators (a., a-), and runs of separators (a--b). Because the dot is the hierarchy separator used by the segment and delegation rules below, a label string must parse into an unambiguous, non-empty label sequence; otherwise a delegated prefix and a colliding namespace cannot be compared at all. The tightened grammar keeps the length bound and the leading-letter rule, keeps every label used by existing vectors and IDL examples, and additionally requires each separator to be followed by at least one alphanumeric character while forbidding a trailing separator. Separator runs are rejected rather than normalised, so two spellings can never denote one namespace.",
     "accepted_forms": [
-      {"token": "oaif.review", "why": "letter start, single dot, non-empty labels"},
-      {"token": "vendor.acme-v1.telemetry", "why": "hyphen sits inside a label, not at an edge"},
-      {"token": "channel.count", "why": "the existing identifier shape is preserved"},
-      {"token": "temperature", "why": "a single label with no separator"},
-      {"token": "a", "why": "one character is legal but confers no readability; segment rules make it a poor choice, not an invalid one"}
+      {
+        "token": "oaif.review",
+        "why": "letter start, single dot, non-empty labels"
+      },
+      {
+        "token": "vendor.acme-v1.telemetry",
+        "why": "hyphen sits inside a label, not at an edge"
+      },
+      {
+        "token": "channel.count",
+        "why": "the existing identifier shape is preserved"
+      },
+      {
+        "token": "temperature",
+        "why": "a single label with no separator"
+      },
+      {
+        "token": "a",
+        "why": "one character is legal but confers no readability; segment rules make it a poor choice, not an invalid one"
+      }
     ],
     "rejected_forms": [
-      {"token": "9invalid", "why": "must begin with a letter"},
-      {"token": "a..b", "why": "empty label between separators"},
-      {"token": "a.", "why": "trailing separator"},
-      {"token": "a-", "why": "trailing separator"},
-      {"token": "a--b", "why": "separator run"},
-      {"token": ".a", "why": "leading separator"},
-      {"token": "a.b ", "why": "space is not in the label alphabet"},
-      {"token": "a\tb", "why": "tab is not in the label alphabet"},
-      {"token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "why": "65 labels characters exceeds the 64-character bound"}
+      {
+        "token": "9invalid",
+        "why": "must begin with a letter"
+      },
+      {
+        "token": "a..b",
+        "why": "empty label between separators"
+      },
+      {
+        "token": "a.-b",
+        "why": "a separator immediately followed by another separator"
+      },
+      {
+        "token": "a.",
+        "why": "trailing separator"
+      },
+      {
+        "token": "a-",
+        "why": "trailing separator"
+      },
+      {
+        "token": "a--b",
+        "why": "separator run"
+      },
+      {
+        "token": ".a",
+        "why": "leading separator"
+      },
+      {
+        "token": "a.b ",
+        "why": "space is not in the label alphabet"
+      },
+      {
+        "token": "a\tb",
+        "why": "tab is not in the label alphabet"
+      },
+      {
+        "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "why": "65 labels characters exceeds the 64-character bound"
+      }
     ],
     "length_rule": "The whole token, separators included, is at most 64 characters long."
   },
@@ -122,18 +175,35 @@
       "No global identifier space exists, no implicit search across namespaces exists, and no index over scopes exists."
     ],
     "not_claimed": [
+      "A global identifier space over all namespaces: none exists, and no registry service that would maintain one is assumed or operated.",
       "Uniqueness of a namespace label across independent declaration scopes.",
-      "Uniqueness of a qualified name across a supplier boundary.",
+      "Uniqueness of a qualified name across a supplier boundary, cross-namespace reuse included.",
       "Any detection, by the model, of two scopes that chose the same label for different meanings."
     ],
     "precise_statement": "OAIF claims identifier uniqueness inside a declared namespace, and namespace uniqueness inside one declaration scope. It does not and cannot claim cross-namespace or cross-scope uniqueness, because it operates on one scope at a time."
   },
   "collision": {
     "within_scope_outcomes": [
-      {"case": "second declare of the same namespace", "outcome": "DUPLICATE", "mutation": "none"},
-      {"case": "define of a new identifier at revision 2 or later", "outcome": "BAD_FIRST_REVISION", "mutation": "none"},
-      {"case": "define at an equal or lower revision", "outcome": "DUPLICATE_REVISION or STALE_REVISION", "mutation": "none"},
-      {"case": "operation against an undeclared namespace", "outcome": "UNKNOWN_NAMESPACE", "mutation": "none"}
+      {
+        "case": "second declare of the same namespace",
+        "outcome": "DUPLICATE",
+        "mutation": "none"
+      },
+      {
+        "case": "define of a new identifier at revision 2 or later",
+        "outcome": "BAD_FIRST_REVISION",
+        "mutation": "none"
+      },
+      {
+        "case": "define at an equal or lower revision",
+        "outcome": "DUPLICATE_REVISION or STALE_REVISION",
+        "mutation": "none"
+      },
+      {
+        "case": "operation against an undeclared namespace",
+        "outcome": "UNKNOWN_NAMESPACE",
+        "mutation": "none"
+      }
     ],
     "across_scopes": {
       "detected_by_reference_model": false,
