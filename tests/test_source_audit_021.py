@@ -49,6 +49,25 @@ class SourceAudit021Tests(unittest.TestCase):
         m = json.loads((ROOT / "governance/source-audit-021.json").read_text())
         for row in m["entries"]:
             if row["repository"] == "zarc-labs/OAIF":
+                if (row["path"] == "metamodel/communication_review.mjs"
+                        and row["git_blob"] == "c74653f6e6fc257c96d5a66f137280fcb4719e69"):
+                    # The 2026-12-18 version-domain unification replaced the inline
+                    # 65535 / 5-digit literals in the version grammar with the named
+                    # MAX_COMPONENT and MAX_COMPONENT_DIGITS constants, documented
+                    # against idl/version-domain-v1.json (OAIF-CL-VDM-001/002/004). The
+                    # accepted bounds are the same values the audit read, so the audited
+                    # observation stands. Reproduce the audited blob at the audit commit,
+                    # then require the exact reviewed successor; any other drift fails.
+                    audited = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        row["commit"] + ":" + row["path"],
+                    ]).decode().strip()
+                    self.assertEqual(audited, row["git_blob"])
+                    blob = subprocess.check_output(
+                        ["git", "-C", str(ROOT), "rev-parse", ":" + row["path"]]
+                    ).decode().strip()
+                    self.assertEqual(blob, "d03c21b2b761fc946c0743bdafaeee55712f0be9")
+                    continue
                 blob = subprocess.check_output(
                     ["git", "-C", str(ROOT), "rev-parse", ":" + row["path"]]
                 ).decode().strip()

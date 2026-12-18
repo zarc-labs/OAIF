@@ -8,7 +8,11 @@
 **Version: OAIF interface library 1.0.0** — declared once in this repository by the
 `project(OAIFReview VERSION 1.0.0 ...)` authority in `CMakeLists.txt`; the installed
 CMake package config derives it from that line. This is a version declaration only:
-no tag, GitHub Release or release asset exists, and publication remains blocked.
+by itself it creates no tag, GitHub Release or release asset, and publication of a
+normative or production release remains blocked. `governance/production-qualification.md`
+records the measured release surface, and
+`governance/decision-records/2026-12-18-003-release-act-authorization.md` records the owner
+release-act authorization for this candidate and what it does not authorize.
 It is not the **oaif/1.0.0 specification baseline** (the contract revision recorded
 in `idl/` and `registry/draft-interfaces.json`), and it is not the review candidate
 identity `0.1.0-candidate.1`; see [Versioning](GOVERNANCE.md#versioning-and-namespaces)
@@ -70,7 +74,7 @@ For a native review build, use the repository presets:
 
 ## Public status site
 
-`.github/workflows/publish-status-site.yml` (workflow_dispatch on `main`) publishes a truthful status page at GitHub Pages. The page is generated deterministically from committed repository artifacts by `python -m governance.build_status_site --commit "$(git rev-parse HEAD)" --output build/status-site`: it lists exactly what exists as review-only material (draft registry entries, draft specifications, test vectors, conformance checks, the synthetic review candidate) and states explicitly that no normative specification, production release, signed artifact or consumer authority change exists. Building the same commit twice yields byte-identical output; `tests/test_status_site.py` covers the generator in the standalone suite. Pages must be enabled by a repository administrator before the first dispatch; until then no site is published.
+`.github/workflows/publish-status-site.yml` (workflow_dispatch on `main`) publishes a truthful status page at GitHub Pages. The page is generated deterministically from committed repository artifacts by `python -m governance.build_status_site --commit "$(git rev-parse HEAD)" --output build/status-site`: it lists exactly what exists as review-only material (draft registry entries, draft specifications, test vectors, conformance checks, the synthetic review candidate) and states explicitly that no normative specification, production release, signed artifact or consumer authority change exists. Commit-derived content is byte-identical across rebuilds of the same commit; the open-issue snapshot is the single documented exception, because it reflects the live issue list at dispatch time and is deliberately not pinned (see the exception noted in `governance/build_status_site.py` and the snapshot test in `tests/test_status_site.py`). `tests/test_status_site.py` covers the generator in the standalone suite. Pages must be enabled by a repository administrator before the first dispatch; this record does not assert the current deployment state, which is measured rather than restated.
 
 ## Standalone verification
 

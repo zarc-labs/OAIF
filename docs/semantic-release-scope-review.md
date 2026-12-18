@@ -23,5 +23,14 @@ Run python -m unittest discover -s tests -p test_semantic_release_scope.py.
 The scope and pin syntax were reconciled using retrieved GitHub metadata;
 the exact-checkout test remains NOT RUN.
 
-Current authority remains ZARC. No tag, release, rights clearance,
-normative registry entry, product pin or publication authorization changes.
+Current authority remains ZARC. No contract-rights clearance, normative
+registry entry, product pin or publication authorization changes. Measured
+2026-12-18 at the revision of the 1.0.0 version declaration: `gh api
+repos/zarc-labs/OAIF/releases` lists 0 releases and `git ls-remote --tags
+origin` lists 11 non-version `archive/2026-12-18/**` work-in-progress rescue
+refs, so no version tag or GitHub Release existed at that measurement either.
+The owner has since authorized the release act for an engineering /
+conformance candidate version only; that authorization records no admission,
+clearance, certification or production claim. See
+[governance/production-qualification.md](../governance/production-qualification.md)
+for the measured release surface.

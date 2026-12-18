@@ -9,6 +9,58 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "requirements/draft-increment-01"
 
+# REVIEWED_SUCCESSORS_BEGIN
+# Reviewed successor set for the 2026-12-18 remediation waves. Each entry
+# reproduces the frozen historical blob at the review index's own
+# source_commit and then requires that exact successor blob, so the gate is
+# narrowed by an enumerated set rather than loosened: any other drift still
+# falls through to the catch-all in test_source_pins.
+#
+# Reason for this set: the verification-bundle disposition work added a
+# one-line marker comment above each cited executing case in these test
+# modules (the form "Verification-bundle disposition binding: executing case
+# for OAIF-REQ-CNNN"), and the version-domain unification added the
+# CompatibilityClauseTests cases to tests/test_stateful_profiles.py. Both
+# change test bytes without changing any reviewed expectation, so each pin is
+# carried forward explicitly instead of being silently re-pinned.
+REVIEWED_SUCCESSORS = {
+    ('tests/test_behavior_review.py',
+     '1189f62b520b3e0db7582d96394d53226bc7444b'): '7eaa1816fb9ab82a46bd00a2553e51c6be66fa60',
+    ('tests/test_candidate_alignment.py',
+     '517b702077189ec6661c75e44903eb14f00ba225'): 'e0a17b5658a1878d095b1175bcbe532a080647da',
+    ('tests/test_candidate_requirements_increment.py',
+     '5e4e96cce4f8ffcf5557e16b06e10e4eaed1a470'): '7f31ca3fe7dc9cea3019a77e3f062a84a87fa2b0',
+    ('tests/test_communication_review.py',
+     '75f0a9b8687a91faaddfc1900de7f775acfb9ceb'): '31b88bacef1cfaef782d8170b96916b10b4b43a7',
+    ('tests/test_compatibility_review.py',
+     '5d46fb210dc896f57d287dd5eabd5abd27a71045'): 'bcdcb02b4b8b5cf0cb0befab27490b8de43ab382',
+    ('tests/test_counter_sdk_review.py',
+     '4a2463bdc6f602c3a91b4c43925436936fc253a4'): '61babfabf0d893a49e640c8d9b385cb789781db9',
+    ('tests/test_draft_profile_bundle.py',
+     'cc5e7408d2c489f1a858b3a48f45f63505b38cd5'): 'b7e8a6bc0020146fc0689636995cb83666411c82',
+    ('tests/test_governed_service_profile.py',
+     '37244da1be1162ad2b2751ac25ee0f19250e0b38'): '4e2f7e2d386e38cf2101c4757c2bf2f31f9d87c4',
+    ('tests/test_measurement_diagnostic_profiles.py',
+     'f14226b97cf55c4127761797daae16477a225cc1'): '76d16e590a7d3ab4bbb8832c186b9663863a2a9a',
+    ('tests/test_observation_envelope_profile.py',
+     'c1252543a5abde8ca7314ec2ff0d6190f36b29e0'): '0e256eef77b5d909d6935d9b5e2a475e04533dec',
+    ('tests/test_outcome_review.py',
+     'b136676c4d66e966a37f37995ad97609772243d9'): 'f6417c4d373f43f0d74dfa632251d04d43d7f333',
+    ('tests/test_quantity_review.py',
+     'de24a36b568e87baf9098749e24bb2b1dfa5ea01'): '17cae8934cc4d0f59e831f0c0e71080742bb1664',
+    ('tests/test_representation_review.py',
+     'ee8467bf53c9e2731401c1ebf67896c7c67180d9'): '5bf0e8fc585f5a68ec6fda199edf58c915ed367d',
+    ('tests/test_review_bundle.py',
+     'e60cc2a71f1be59a9550e26566a6c594ecf35a87'): 'ddd33bcffb87d65e99df2c6decd847697681873c',
+    ('tests/test_review_conformance_runner.py',
+     'fa9a150d6bf4751b3c7a52bc04dc365399c58bdf'): '55503bddd9d32025de11941c907924b7a9054081',
+    ('tests/test_review_metamodel.py',
+     '0621714e898a7d627c0f2227c68568ade2ffad85'): 'bbd47b76112c85f7ba6a5b437d793fc5c5c1979a',
+    ('tests/test_stateful_profiles.py',
+     'c1775a82506725e1b4ed99c31a00ac575fac782a'): '2a180ac6d65413f9881cd0d77ef94e187e8e255f',
+}
+# REVIEWED_SUCCESSORS_END
+
 
 class ConsolidatedEvidenceTests(unittest.TestCase):
     def test_pinned_index(self):
@@ -40,6 +92,7 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
 
     def test_source_pins(self):
         e = json.loads((BASE / "review-evidence-index.json").read_text(encoding="utf-8"))
+        index_source = e["source_commit"]
         # Shallow CI checkout can lack the historical commit. Compare against
         # exact tracked current blob IDs instead; changed inputs require review.
         raw = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-s", "-z"])
@@ -55,6 +108,15 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                 path = link["path"]
                 historical = link["git_blob"]
                 current = tracked.get(path)
+                reviewed = REVIEWED_SUCCESSORS.get((path, historical))
+                if reviewed is not None:
+                    reproduced = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        f"{index_source}:{path}",
+                    ]).decode().strip()
+                    self.assertEqual(reproduced, historical, path)
+                    self.assertEqual(current, reviewed, path)
+                    continue
                 # The owner-approved licensing transition changed one policy test,
                 # not the historical review evidence. Reproduce the original pin
                 # and require the exact reviewed successor; all other drift fails.
@@ -211,7 +273,13 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     # version tag and no GitHub Release), the branch-policy observation
                     # still asserted protected=false against a protection the same
                     # repository now records as applied, and the version/history gate row
-                    # was restated to PARTIALLY APPLIED - NOT INDEPENDENT. The historical
+                    # was restated to PARTIALLY APPLIED - NOT INDEPENDENT. The successor
+                    # moved again the same day when the owner authorized the release act
+                    # for an engineering / conformance candidate version: the line that
+                    # told a maintainer to expect no version tag and stated that a 1.0.0
+                    # tag was "not authorized here" now scopes that authorization (no
+                    # admission, clearance, conformance certification or production claim)
+                    # while keeping the measured tag and release counts. The historical
                     # pin still holds at this index's own source revision; require the
                     # exact reviewed successor. All other drift fails.
                     original = subprocess.check_output([
@@ -219,7 +287,7 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                         "4dfb6a0ea656cb14a9e8b64513091668fa4e6652:" + path,
                     ]).decode().strip()
                     self.assertEqual(original, historical)
-                    self.assertEqual(current, "35fa8fa1479b12203c6d13feb6b73799e84f4837", path)
+                    self.assertEqual(current, "2dc5b0d5aa5d3053f82a3b5ac8164cb2797d935c", path)
                 elif (path, historical) == (
                     "governance/maintenance-review-model.json",
                     "b990f6991a89b959c59a901e5d1ee81ac93d7b63",
