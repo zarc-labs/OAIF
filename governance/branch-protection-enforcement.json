@@ -210,7 +210,20 @@
       "applied": false,
       "applied_value_instead": "enforce_admins = false",
       "reason": "The approved policy combines requiring one independent PR approval with prohibiting administrator bypass. In a single-maintainer estate with no second human reviewer those two elements cannot both be satisfied: with enforce_admins true and a required approving review, no pull request can be merged at all. The enforce_admins flip is therefore left to the owner rather than applied speculatively. Applying the other six elements first is safe and reversible because the administrator bypass is what keeps the remaining integration work possible.",
-      "owner_decision_required": true,
+      "owner_decision_required": false,
+      "owner_decision_recorded": {
+        "decision": "option-3-keep-current-state",
+        "decision_text": "Keep enforce_admins = false as the accepted estate posture: the six applied elements stay enforced and administrator bypass stays available. enforce_admins is NOT flipped by this record.",
+        "decided": "2026-12-18",
+        "decided_by": "DELEGATED_AGENT_EXECUTED_2026-12-18 (delegated-agent record of the owner decision for issue #167; no human reviewer, approver or review date is recorded)",
+        "options_considered": [
+          "option-1-add-second-reviewer-then-flip: rejected as not executable now; the maintainers team (id 21239784) has a single member and no second human reviewer exists, so flipping enforce_admins with required_approving_review_count = 1 would make every pull request unmergeable",
+          "option-2-amend-approved-policy-via-formal-change-proposal: not chosen; the owner asked to record the posture decision, not to amend the 2026-12-14 approved policy, so no change proposal is drafted. If the owner later wants enforce_admins applied without a second reviewer, option 2 is the path: a formal change proposal amending the approved policy",
+          "option-3-keep-current-state: recorded; changes no approved policy text and keeps integration possible, so it is executable now under the owner's delegation"
+        ],
+        "justification": "The binding constraint is arithmetic, not preference: one-member maintainers team plus one required approval plus enforce_admins true yields zero mergeable pull requests. Option 3 is the only option executable today without a second human reviewer or a policy amendment, and it is reversible at any time by flipping enforce_admins once a second reviewer exists or the policy is amended.",
+        "review_trigger": "Revisit when a second human reviewer joins the maintainers team or the owner amends the 2026-12-14 approved policy."
+      },
       "effect_while_unapplied": "Administrators can still merge without an approving review, without the verdict check, and without an up-to-date base. Direct fast-forward promotion of pre-main to main therefore remains available. Non-admin contributors are fully bound.",
       "scope_not_claimed_as_solved": "Issue #23 is not reported as fully closed by this record: the administrator-bypass element of the approved policy is unapplied and awaits an owner decision."
     }
@@ -234,7 +247,18 @@
         "governance/release_readiness.py RECORDS includes the file in the admission matrix"
       ],
       "action_taken": "none",
-      "why": "The file is a blob-pinned release-scope anchor. Editing it without refreshing the anchor fails tests/test_semantic_release_scope.py; refreshing the anchor silently rewrites a pinned release-scope artifact, which GOVERNANCE.md reserves to the owner as a decision requiring re-review. The published status-site text consequently still reads ADMINISTRATION REQUIRED and understates the applied enforcement until that anchor is refreshed. This is reported rather than worked around."
+      "why": "The file is a blob-pinned release-scope anchor. Editing it without refreshing the anchor fails tests/test_semantic_release_scope.py, which requires the HEAD bytes of this file to equal the reference-commit bytes of its pinned anchor; tests/test_admission_readiness.py additionally asserts the exact branch_protection dictionary above, and five governed files pin blob 3ad1c0c34bca155f97ead4cb216c41d5fdcebff5 (governance/2026-12-16-exact-main-review-register.json, this file, governance/semantic-release-scope-review.json, requirements/draft-increment-01/review-evidence-index.json, requirements/draft-increment-01/review-trace-reconciliation-029.json). Refreshing therefore requires owner-approved anchor regeneration and cannot be done by weakening those gates, which is forbidden. The published status-site text consequently still reads ADMINISTRATION REQUIRED and understates the applied enforcement until that anchor is refreshed. This is reported rather than worked around.",
+      "governance_documentation_gap": {
+        "finding": "Issue #167 asserts that refreshing admission-readiness.json requires an owner pin-refresh decision under GOVERNANCE.md. Measured 2026-12-18 against origin/main: GOVERNANCE.md is 119 lines and contains zero matches for 'pin', 'digest', 'blob' or 'refresh'; it references governance/admission-readiness.json (lines 25 and 58-59) and its 'ADMINISTRATION REQUIRED' text but contains no anchor pin-refresh provision. The assertion is therefore not backed by GOVERNANCE.md text (finding b: a genuine documentation gap in the cited provision), but the operational blocker is real and stronger than the citation: the refresh is blocked by the hard CI gates named in 'why'. No GOVERNANCE.md provision was added speculatively; recording a provision there is an owner decision.",
+        "recorded": "2026-12-18",
+        "recorded_by": "DELEGATED_AGENT_EXECUTED_2026-12-18"
+      },
+      "refresh_decision": {
+        "decision": "do-not-refresh",
+        "recorded": "2026-12-18",
+        "recorded_by": "DELEGATED_AGENT_EXECUTED_2026-12-18",
+        "reason": "Refreshing governance/admission-readiness.json would fail tests/test_semantic_release_scope.py (HEAD bytes must equal the reference-commit bytes for this pinned anchor) and tests/test_admission_readiness.py (exact branch_protection dictionary assertion), and would orphan five historical blob pins of 3ad1c0c34bca155f97ead4cb216c41d5fdcebff5. Correcting the pin requires owner-approved regeneration of the release-scope anchor; doing it unilaterally would either weaken a gate or rewrite a pinned release-scope artifact. The stale ADMINISTRATION REQUIRED text is reported here instead."
+      }
     }
   ]
 }

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
+#
+# This file exists for static naming analysis only. OAIF is not a Python
+# distribution: the CMake tree owns the build and no [build-system] or [project]
+# table is declared here, so this file changes no packaging behaviour.
+# tests/test_repository_naming.py asserts that exactly this Ruff block, and no
+# other rule family, is authorised.
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["N"]
