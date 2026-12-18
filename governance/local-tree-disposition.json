@@ -5212,6 +5212,30 @@
    "consumers": "release reviewers, maintainers and the decision-record naming gate; indexed by governance/decision-records/index.md; continues governance/decision-records/2026-12-18-004-release-act-execution.md without superseding it",
    "relevance": "measured candidate-to-main divergence, release-surface truthfulness and the gates that remain open after promotion",
    "steward": "OAIF maintainers"
+  },
+  {
+   "path": ".github/workflows/shared-free-quality-review.yml",
+   "disposition": "RETAIN",
+   "purpose": "workflow_dispatch-only caller of the org-pinned shared free quality review, using zarc-labs/.github/.github/workflows/shared-free-quality-review.yml at revision c274b6b43efcc26043f8bc4026ad30e547c53c19",
+   "consumers": "maintainers who dispatch an advisory quality review; no gating job depends on it",
+   "relevance": "build/test; advisory surface that grants no approval and records no review outcome",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "research/global-sdv-coverage-2026-12-18/README.md",
+   "disposition": "RETAIN",
+   "purpose": "dated worldwide SDV stakeholder and public-source discovery register (55 sources), self-labelled PROPOSED / REVIEW ONLY / NON-NORMATIVE with explicit unverified-lead warnings and no company endorsement or affiliation claim",
+   "consumers": "requirements authors and reviewers weighing coverage against existing standards",
+   "relevance": "research record; asserts no requirement, admission, rights clearance or release",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "research/global-sdv-coverage-2026-12-18/coverage-obligations.csv",
+   "disposition": "RETAIN",
+   "purpose": "80 proposed coverage obligations (20 NEW, 24 EXTEND, 30 MAP, 6 RECONCILE; 44 P0), every row status PROPOSED_REVIEW_ONLY with preliminary trace leads only",
+   "consumers": "requirements authors triaging candidate coverage obligations in later increments",
+   "relevance": "research record; the related candidate requirement IDs are leads, not verified equivalence",
+   "steward": "OAIF maintainers"
   }
  ]
 }
