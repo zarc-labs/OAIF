@@ -1,0 +1,1063 @@
+{
+  "schema": "oaif.external-standards-register/1",
+  "status": "REVIEW_ONLY_NOT_ADMISSION",
+  "defect_refs": ["OAIF-S14"],
+  "normative_admission": false,
+  "compliance_claimed": false,
+  "conformance_claimed": false,
+  "certification_claimed": false,
+  "rights_clearance": "NOT_RECORDED",
+  "authored_at_commit": "137acf3e48909e7358d67c39a6dcac450829040c",
+  "purpose": "Machine-readable register of the external standards that are relevant to OAIF decisions, profiles and specification drafts, with what each standard requires, how far OAIF's position is graded, and where evidence inside this repository (if any) points. It exists because an implementer building an assurance argument from OAIF needs to know which external obligations OAIF does NOT discharge.",
+  "gap_measurement": {
+    "claim": "Before this register was authored the tree named no functional-safety, cyber-security, software-update, process-assessment, licensing-standard or numerics standard by designation anywhere outside this file's own evidence set.",
+    "patterns": [
+      "ISO/IEC 26262",
+      "ISO 26262",
+      "ISO/IEC 21434",
+      "ISO 24089",
+      "MISRA",
+      "ASPICE",
+      "OPC-UA",
+      "GDPR",
+      "SAE J"
+    ],
+    "measured_hits": 0,
+    "measured_over": "all tracked paths at authored_at_commit, case-insensitive",
+    "positive_control": "The identical sweep finds UNECE R155 and R156 at research/increment-01/sources.csv:13-14 and research/increment-02/sources.json:58-59, so the zero is a real absence and not a broken matcher.",
+    "recomputed_by": "tests/test_external_standards_register.py"
+  },
+  "decision_sources": [
+    {
+      "path": "governance/foundational-decisions.json",
+      "collection": "decisions"
+    },
+    {
+      "path": "governance/requirements-engineering-decisions.json",
+      "collection": "decisions"
+    }
+  ],
+  "relevance_rule": {
+    "description": "A decision is standards-relevant when its statement names an external standard, a standards or regulatory body, a rights/licensing posture, or an engineering-process domain that an external standard governs. The sweep below is the machine-readable form; every decision it matches MUST appear in at least one row's decisions list, so adding a decision that invokes an external mandate cannot pass CI without a standards linkage row.",
+    "pattern": "\\bISO\\b|UNECE|AUTOSAR|FMI|ASAM|ReqIF|MDF|COVESA|VSS|UAMPP|OPC|SOME/IP|DDS|MQTT|uProtocol|safety|cyber|regulat|licens|rights|CC BY|Apache|MIT\\b|DCO|patent|trademark|numeric|floating-point|conformance|interoperab|security",
+    "flags": "IGNORECASE",
+    "measured_decision_count": 50
+  },
+  "alignment_vocabulary": [
+    "RELEVANT_NOT_ASSESSED",
+    "MAPPING_ONLY_NO_ALIGNMENT_CLAIM",
+    "MECHANICAL_USE_RECORDED",
+    "PARTIAL_ALIGNMENT_REVIEW_ONLY",
+    "OUT_OF_SCOPE_WITH_REASON"
+  ],
+  "alignment_vocabulary_note": "The vocabulary is deliberately closed and contains no ALIGNED, COMPLIANT, CONFORMANT or CERTIFIED value. A stronger grade than PARTIAL_ALIGNMENT_REVIEW_ONLY requires executed evidence and an owner-recorded admission decision, neither of which exists in this repository.",
+  "clause_identifier_note": "clause.value is either a clause identifier this repository has verified against a licensed copy of the standard, or the literal sentinel NOT_LOCATED_IN_LICENSED_TEXT with the section named in prose. The standards cited here are copyright- or licence-restricted documents; this register does not reproduce their text and does not guess clause numbers.",
+  "evidence_status_vocabulary": [
+    "REPO_POINTER",
+    "NO_EVIDENCE_RECORDED"
+  ],
+  "rows": [
+    {
+      "id": "STD-ISO-26262",
+      "standard": {
+        "designation": "ISO 26262 (all parts)",
+        "subject": "Road vehicles - Functional safety",
+        "edition_observed": "2018 edition lineage",
+        "publisher": "ISO/TC 22/SC 32"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Part 8 (supporting processes) sections governing reuse and qualification of existing software components; Part 4 and Part 6 item integration, verification and confirmation-measure sections."
+      },
+      "requires": "A safety plan, hazard analysis and ASIL decomposition at vehicle level, and for a reused or qualified software component an argument that its development process and verification evidence are adequate for the target ASIL, with independent confirmation measures.",
+      "oaif_relation": "OAIF defines portable interface semantics and an interface-level conformance story. It produces no hazard analysis, no ASIL decomposition, no confirmation measures and no safety-case artifact, so it cannot be used as a qualification substitute; the framework's own decision separates interface conformance from product safety assessment.",
+      "alignment": "OUT_OF_SCOPE_WITH_REASON",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "Whether an implementer can reuse OAIF conformance output as a qualification input under Part 8 at any ASIL has never been assessed by anyone in this repository.",
+        "No ASIL has been assigned to any OAIF profile, so the applicability question itself is open."
+      ],
+      "decisions": [
+        "OAIF-029",
+        "OAIF-038",
+        "OAIF-057",
+        "OAIF-065",
+        "OAIF-125",
+        "OAIF-130",
+        "OAIF-132"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "governance/foundational-decisions.json",
+          "line": 519,
+          "note": "OAIF-065: evaluate applicable ISO, UNECE and regional assurance requirements and document responsibilities without certification claims. This is the only ISO/UNECE sentence in the tree at authored_at_commit."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Owner decision: record per-profile applicability and, if an assurance argument is wanted, commission a Part 8 gap review by a qualified assessor. Not achievable inside this repository."
+    },
+    {
+      "id": "STD-ISO-IEC-21434",
+      "standard": {
+        "designation": "ISO/IEC 21434",
+        "subject": "Road vehicles - Cybersecurity engineering",
+        "edition_observed": "2021 edition lineage",
+        "publisher": "ISO/TC 22/SC 33 WG 11"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Threat analysis and risk assessment (TARA), cybersecurity goals, cybersecurity plan, distributed work-product exchange between organizations, and end-of-support."
+      },
+      "requires": "An organization-level cybersecurity management system plus item-level threat analysis, risk determination, cybersecurity goals and case, with agreed interfaces for information exchange across the supply chain.",
+      "oaif_relation": "OAIF's security semantics (identity, authorization, integrity expectations, confidentiality classification, auditability, trust assumptions) describe what an interface carries. They are not a cybersecurity management system and contain no threat analysis of any product.",
+      "alignment": "OUT_OF_SCOPE_WITH_REASON",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "No TARA has been performed for any OAIF contract, so no claim that OAIF fields support a 21434 information-exchange argument is supported.",
+        "The distributed-work-product interface concept has not been mapped onto OAIF's authority/provenance vocabulary."
+      ],
+      "decisions": [
+        "OAIF-037",
+        "OAIF-057",
+        "OAIF-065",
+        "OAIF-130",
+        "OAIF-132"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "governance/foundational-decisions.json",
+          "line": 519,
+          "note": "OAIF-065 is the only decision-level hook; no clause-level comparison exists in research/."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Owner decision: commission a mapping of OAIF authority/provenance/quality fields to 21434 information-exchange work products, or record cyber-security as explicitly out of scope."
+    },
+    {
+      "id": "STD-UNECE-R155",
+      "standard": {
+        "designation": "UN Regulation No. 155 (UNECE R155)",
+        "subject": "Cyber-security and cyber-security management system",
+        "edition_observed": "in force as screened 2021-03",
+        "publisher": "UNECE GRVA"
+      },
+      "clause": {
+        "value": "Annex 5 (certification audit methodology) and the management-system provisions in section 6 as screened",
+        "section_named_in_prose": "Organizational CSMS, vehicle-type CSMS, threat-driven assessment for type approval."
+      },
+      "requires": "A manufacturer-level cyber-security management system and a vehicle-type cyber-security organization as a condition of type approval.",
+      "oaif_relation": "Applies to type-approval holders, not to an interface specification. OAIF can carry evidence a manufacturer needs for its own submission; it is not itself an object of any approval.",
+      "alignment": "RELEVANT_NOT_ASSESSED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "Legal applicability review for OAIF participants is recorded as outstanding in the screening source.",
+        "No assessment of which OAIF artifacts would be accepted as CSMS evidence."
+      ],
+      "decisions": [
+        "OAIF-037",
+        "OAIF-059",
+        "OAIF-065",
+        "OAIF-132"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "research/increment-01/sources.csv",
+          "line": 13,
+          "note": "SRC-012 UNECE R155 screening entry with source URL and the recorded limitation that legal applicability review is outstanding."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Owner decision: route the applicability review to legal counsel per participating entity."
+    },
+    {
+      "id": "STD-UNECE-R156",
+      "standard": {
+        "designation": "UN Regulation No. 156 (UNECE R156)",
+        "subject": "Software update and software update management system",
+        "edition_observed": "in force as screened 2021-03",
+        "publisher": "UNECE GRVA"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Software update management system, impact assessment, planning, execution and record retention for update lifecycle."
+      },
+      "requires": "An auditable software-update management process and vehicle-type provisions covering update impact assessment, planning, execution and records.",
+      "oaif_relation": "OAIF's versioning, revision, epoch and record-sequence semantics are candidate building blocks for update evidence, but no lifecycle process is defined or executed here.",
+      "alignment": "RELEVANT_NOT_ASSESSED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "Whether OAIF identity/revision fields satisfy the record-retention and impact-assessment traceability expectations of a SUMS audit has not been examined.",
+        "The update-lifecycle evidence path in research/ is scoped as an evaluation lead only."
+      ],
+      "decisions": [
+        "OAIF-065",
+        "OAIF-127",
+        "OAIF-132"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "research/increment-01/sources.csv",
+          "line": 14,
+          "note": "SRC-013 UNECE R156 screening entry; recorded next step is evaluation of update lifecycle evidence and applicability."
+        },
+        {
+          "path": "research/increment-02/sources.json",
+          "line": 58,
+          "note": "Second-increment UNECE reference-document screening record."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Owner decision: commission a SUMS-evidence mapping before any lifecycle claim is made in a specification draft."
+    },
+    {
+      "id": "STD-ISO-24089",
+      "standard": {
+        "designation": "ISO 24089",
+        "subject": "Road vehicles - Software update engineering",
+        "edition_observed": "2023 edition lineage",
+        "publisher": "ISO/TC 22/SC 33"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Software update engineering: update package, planning, implementation, distribution and post-update activities."
+      },
+      "requires": "Engineering processes for producing, packaging, distributing and verifying vehicle software updates, including rollback and communication of update information.",
+      "oaif_relation": "No OAIF profile models update packages, distribution or rollback. Any OAIF update-adjacent vocabulary today is descriptive only.",
+      "alignment": "RELEVANT_NOT_ASSESSED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "No gap analysis exists between OAIF stateful/service-lifecycle semantics and 24089 update-engineering activities."
+      ],
+      "decisions": [
+        "OAIF-065",
+        "OAIF-127"
+      ],
+      "profiles": [],
+      "evidence": [],
+      "evidence_status": "NO_EVIDENCE_RECORDED",
+      "next_action": "Owner decision: record whether software-update engineering is in scope for OAIF at all; until then no profile may cite it."
+    },
+    {
+      "id": "STD-AUTO-SPICE",
+      "standard": {
+        "designation": "Automotive SPICE (PAM/BPAM) and ISO/IEC 33000 series",
+        "subject": "Process assessment and capability determination",
+        "edition_observed": "ASPICE 4.0 lineage",
+        "publisher": "Automotive SIG / ISO/IEC JTC 1/SC 7"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Process assessment results for requirements acquisition, architectural design, unit and integration test, and configuration management; the PAM text itself is purchase-restricted."
+      },
+      "requires": "Defined process outcomes with rated capability, work-product traceability between requirements, design and test cases, and evidence of process execution.",
+      "oaif_relation": "OAIF maintains requirement records, a verification register and quality gates, but no process assessment has been performed and no capability rating exists. The requirement-to-test-case linkage is measured in the companion traceability register and is incomplete.",
+      "alignment": "PARTIAL_ALIGNMENT_REVIEW_ONLY",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "Only the traceability direction requirement-test exists in machine-readable form; the reverse direction and process-outcome ratings are absent.",
+        "No assessment has been performed by any assessor, internal or external."
+      ],
+      "decisions": [
+        "OAIF-049",
+        "OAIF-053",
+        "OAIF-058",
+        "OAIF-080",
+        "OAIF-101",
+        "OAIF-105",
+        "OAIF-119",
+        "OAIF-122",
+        "OAIF-129",
+        "OAIF-133"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "requirements/draft-increment-01/review-trace-reconciliation-029.json",
+          "note": "Per-requirement trace inventory whose rows still record verification NOT_VERIFIED."
+        },
+        {
+          "path": "governance/requirement-testcase-traceability.json",
+          "note": "This wave's coverage measurement, recorded as a number and ratcheted against regression."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Close the traceability gap recorded in governance/requirement-testcase-traceability.json; any capability rating is an external-assessment item."
+    },
+    {
+      "id": "STD-IEEE-754",
+      "standard": {
+        "designation": "IEEE Std 754",
+        "subject": "Floating-Point Arithmetic",
+        "edition_observed": "754-2008 cited by artifacts in this tree; 754-2019 is the current edition and supersedes 754-2008",
+        "publisher": "IEEE"
+      },
+      "clause": {
+        "value": "5.12.13",
+        "edition_of_clause": "754-2008",
+        "section_named_in_prose": "String-to-binary and binary-to-string conversions, including the hexadecimal floating-point string form used by the frozen D03 numeric vectors. The corresponding 754-2019 clause identifier has not been located in a licensed copy of the 2019 edition and is not guessed here."
+      },
+      "requires": "Interchange formats, rounding, conversions, special values and exception handling for conforming floating-point implementations.",
+      "oaif_relation": "The numeric semantics family cites only the superseded 754-2008 edition. This repository's own drafts state that no IEEE 754 conformance claim is made beyond the executed vectors, and the frozen artifacts were authored against 2008.",
+      "alignment": "MECHANICAL_USE_RECORDED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "Whether any 754-2019 change (for example the explicitly specified operations added after 2008) alters the semantics the frozen D03 vectors assert has not been analysed.",
+        "The 754-2019 clause identifier for the hex-string conversion form is unverified."
+      ],
+      "decisions": [
+        "OAIF-012",
+        "OAIF-106",
+        "OAIF-107",
+        "OAIF-108"
+      ],
+      "profiles": [
+        "draft.oaif.d03-numeric-semantics/1",
+        "draft.oaif.numeric-scaling/1",
+        "draft.oaif.binary32-conversion/1"
+      ],
+      "evidence": [
+        {
+          "path": "specifications/draft-numeric-semantics.md",
+          "line": 33,
+          "note": "Byte-frozen draft citing IEEE 754-2008 5.12.13; pinned by governance/semantic-release-scope-review.json."
+        },
+        {
+          "path": "specifications/draft-floating-point-model.md",
+          "note": "Non-frozen successor draft: this wave adds the 754-2019 citation alongside the historical 2008 reference here."
+        },
+        {
+          "path": "governance/external-standard-edition-census.json",
+          "note": "Per-artifact edition census and frozen-surface handoff."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Owner-gated pin refresh plus a -v2 successor vector family authored against 754-2019; the executable work belongs to the numeric-oracle track."
+    },
+    {
+      "id": "STD-IETF-RFC-2119-8179",
+      "standard": {
+        "designation": "RFC 2119 / RFC 8179 (BCP 14)",
+        "subject": "Key words for use in RFCs to Indicate Requirement Levels; ambiguity of uppercase vs lowercase",
+        "edition_observed": "RFC 2119 (BCP 14 edition dated 2017-03 as cited locally); RFC 8179 (2017-05)",
+        "publisher": "IETF"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "The keyword definition list and the RFC 8179 uppercase-only clarification, reproduced near-verbatim in the common-vocabulary draft."
+      },
+      "requires": "For a non-IETF document reproducing IETF-sourced text, the IETF Trust Legal Provisions position must be respected: preserve the copyright and BCP 78 / IETF Trust notice lines and do not present the text as an IETF document.",
+      "oaif_relation": "OAIF drafts use the keywords with RFC meanings and reproduce the definitions. Before this wave the reproduction carried attribution but no rights notice of any kind.",
+      "alignment": "MECHANICAL_USE_RECORDED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "Rights clearance for the reproduced keyword text is NOT_RECORDED; the notice has been added but whether it is sufficient is an open question for the owner and external counsel.",
+        "The local citation dates RFC 2119 to March 2017 (the BCP 14 edition date) rather than its 1997 original; the correct normative citation form is an editorial item."
+      ],
+      "decisions": [
+        "OAIF-045",
+        "OAIF-046",
+        "OAIF-093",
+        "OAIF-101",
+        "OAIF-106",
+        "OAIF-122",
+        "OAIF-136"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "specifications/draft-common-vocabulary.md",
+          "line": 41,
+          "note": "Normative keywords section; the IETF Trust notice is added by this wave and is gated by tests/test_rfc_keyword_rights_notice.py."
+        },
+        {
+          "path": "governance/rfc-keyword-rights-review.json",
+          "note": "Third-party rights position and the recorded open question."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Owner/external item: rights clearance decision on reproducing RFC keyword definitions under the repository's Apache-2.0 posture."
+    },
+    {
+      "id": "STD-ISO-IEC-9899-14882",
+      "standard": {
+        "designation": "ISO/IEC 9899 (C) and ISO/IEC 14882 (C++)",
+        "subject": "Programming language definitions",
+        "edition_observed": "C11 and C++11 lineage as stated by the native evaluators",
+        "publisher": "ISO/IEC JTC 1/SC 22"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Floating conversions, integer promotions, undefined and implementation-defined behavior, and the exact-width type macros relevant to the portable bindings."
+      },
+      "requires": "Behavior as the language definition specifies it, with implementation-defined aspects documented by the implementation.",
+      "oaif_relation": "OAIF ships native evaluators and C headers and describes them as C11/C++11; nothing in the tree runs a compiler-conformance suite, so the language level is an authoring claim, not a measured one.",
+      "alignment": "RELEVANT_NOT_ASSESSED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "No compiler-conformance evidence (for example a CTS run) exists in this repository.",
+        "The set of compilers and language levels that the published headers are exercised against is recorded per-run in CI, not concluded anywhere."
+      ],
+      "decisions": [
+        "OAIF-097",
+        "OAIF-100",
+        "OAIF-105",
+        "OAIF-113",
+        "OAIF-123"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "tests/native/numeric_semantics_vectors.c",
+          "note": "Native C evaluator built by the CI matrix; compiles, but is not a language-conformance qualification."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Owner decision: either record the compiler matrix as the limit of the language claim or run a conformance suite; no claim may be upgraded locally."
+    },
+    {
+      "id": "STD-MISRA",
+      "standard": {
+        "designation": "MISRA C / MISRA C++ guidelines",
+        "subject": "Automotive-safe subset coding guidelines",
+        "edition_observed": "MISRA C:2025 lineage",
+        "publisher": "MISRA Consortium"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Guideline identifiers are copyright-restricted and are not reproduced or numbered here."
+      },
+      "requires": "A restricted coding subset plus tool-supported deviation records, typically a contractual requirement from an OEM to its suppliers.",
+      "oaif_relation": "OAIF's native sources are not assessed against any MISRA rule set and no deviation register exists. A supplier that must ship MISRA-clean code gets no MISRA evidence from this repository.",
+      "alignment": "RELEVANT_NOT_ASSESSED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "No MISRA analysis tool has been run over the tree.",
+        "MISRA text is licence-restricted, so even the rule inventory must come from a licensed copy."
+      ],
+      "decisions": [
+        "OAIF-097",
+        "OAIF-105",
+        "OAIF-113"
+      ],
+      "profiles": [],
+      "evidence": [],
+      "evidence_status": "NO_EVIDENCE_RECORDED",
+      "next_action": "Owner decision: record MISRA conformance as out of scope for the framework and leave it to the integrator's toolchain, or procure licensed tooling."
+    },
+    {
+      "id": "STD-SPDX-REUSE",
+      "standard": {
+        "designation": "SPDX (ISO/IEC 5962:2021) and the REUSE specification",
+        "subject": "Machine-readable license and copyright metadata",
+        "edition_observed": "SPDX License List as used; REUSE.toml supported by the local tooling",
+        "publisher": "Linux Foundation / ISO"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "SPDX-License-Identifier header syntax and REUSE annotation of files that cannot carry headers."
+      },
+      "requires": "Accurate SPDX identifiers per file, plus a licence text and a documented method for files that cannot hold a header.",
+      "oaif_relation": "The repository uses SPDX headers, keeps a REUSE.toml for un-headable data files and documents its frozen-evidence exceptions in LICENSING.md. That is mechanical use of the conventions, not a conformance claim, and no REUSE tool run is recorded in CI.",
+      "alignment": "MECHANICAL_USE_RECORDED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "No REUSE or SPDX validator execution is recorded, so full-tree conformance of the metadata is unmeasured.",
+        "The immutable candidate's MIT LICENSE naming an individual contributor stays unreconciled with the Apache-2.0 repository posture until individual clearance."
+      ],
+      "decisions": [
+        "OAIF-007",
+        "OAIF-015",
+        "OAIF-067",
+        "OAIF-068",
+        "OAIF-069",
+        "OAIF-074",
+        "OAIF-075",
+        "OAIF-127"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "LICENSING.md",
+          "line": 20,
+          "note": "Recorded SPDX header convention and the frozen-evidence exceptions."
+        },
+        {
+          "path": "REUSE.toml",
+          "note": "REUSE-style annotation for data files that cannot carry headers."
+        },
+        {
+          "path": "LICENSING.md",
+          "line": 156,
+          "note": "Candidate MIT licence retained pending individual rights clearance."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Add a recorded REUSE/SPDX validator run to CI, or state in LICENSING.md that the metadata posture is unvalidated."
+    },
+    {
+      "id": "STD-DCO",
+      "standard": {
+        "designation": "Developer Certificate of Origin 1.1",
+        "subject": "Contribution provenance statement",
+        "edition_observed": "1.1",
+        "publisher": "Linux Foundation"
+      },
+      "clause": {
+        "value": "1.1",
+        "section_named_in_prose": "The sign-off certification and the requirement that the contributor has the right to submit the work."
+      },
+      "requires": "A Signed-off-by trailer from a contributor who can truthfully make that origin statement for the contribution.",
+      "oaif_relation": "DCO sign-off is enforced on this repository's commits and documented in CONTRIBUTING.md, which also records that no DCO application is configured as a status check. A sign-off is not a rights clearance.",
+      "alignment": "PARTIAL_ALIGNMENT_REVIEW_ONLY",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "Server-side DCO verification is not configured; the practice holds because the agents and reviewers follow it, and the enforcement state is recorded as measured.",
+        "Whether every historical sign-off was made by a person entitled to make it has never been reviewed."
+      ],
+      "decisions": [
+        "OAIF-067",
+        "OAIF-069",
+        "OAIF-076"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 10,
+          "note": "DCO 1.1 requirement and the statement that a sign-off is not an independent rights clearance."
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 22,
+          "note": "Measured enforcement state: no DCO application configured."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Owner decision: enable a server-side DCO check if the practice is to be a gate rather than a convention."
+    },
+    {
+      "id": "STD-AUTOSAR",
+      "standard": {
+        "designation": "AUTOSAR Classic and Adaptive Platform specifications (incl. SOME/IP PRS)",
+        "subject": "Vehicle application software architecture and communication",
+        "edition_observed": "as screened in research/increment-01",
+        "publisher": "AUTOSAR gGmbH"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "SOME/IP protocol specification and the Classic/Adaptive interface specifications; AUTOSAR documents are licence-restricted and are not quoted."
+      },
+      "requires": "Conformance to the published AUTOSAR specification text for any claim of AUTOSAR compatibility, plus AUTOSAR membership terms for redistribution.",
+      "oaif_relation": "OAIF positions itself as complementing and mapping to AUTOSAR through rights-cleared mappings with explicit limitations. No mapping document exists yet, and the screening records that the licence position must be resolved first.",
+      "alignment": "MAPPING_ONLY_NO_ALIGNMENT_CLAIM",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "Redistribution rights for AUTOSAR-derived concepts are unresolved.",
+        "No clause-level comparison against any AUTOSAR document has been performed."
+      ],
+      "decisions": [
+        "OAIF-006",
+        "OAIF-060",
+        "OAIF-063",
+        "OAIF-100",
+        "OAIF-123"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "research/increment-01/sources.csv",
+          "line": 2,
+          "note": "SRC-001 AUTOSAR Classic screening entry."
+        },
+        {
+          "path": "research/increment-01/sources.csv",
+          "line": 3,
+          "note": "SRC-002 AUTOSAR Adaptive screening entry."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Owner decision: obtain the licence position before drafting any AUTOSAR mapping."
+    },
+    {
+      "id": "STD-COVESA-VSS",
+      "standard": {
+        "designation": "COVESA Vehicle Signal Specification (VSS)",
+        "subject": "Common vehicle data vocabulary",
+        "edition_observed": "as screened",
+        "publisher": "COVESA"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Signal catalogue, unit and datatype definitions plus the VSS toolchain model."
+      },
+      "requires": "For a mapping, preservation of VSS signal identity, unit and semantics under the catalogue's own licence terms.",
+      "oaif_relation": "OAIF-062 commits to evaluating rights-cleared VSS mappings. The OAIF quantity catalog overlaps conceptually with VSS units but no mapping or rights conclusion exists.",
+      "alignment": "MAPPING_ONLY_NO_ALIGNMENT_CLAIM",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "VSS catalogue licence terms versus the repository's Apache-2.0 posture are unresolved.",
+        "No signal-level overlap analysis has been recorded."
+      ],
+      "decisions": [
+        "OAIF-062",
+        "OAIF-124"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "research/increment-01/sources.csv",
+          "line": 4,
+          "note": "SRC-003 COVESA VSS screening entry."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Owner decision: run the overlap and licence review before publishing a VSS mapping."
+    },
+    {
+      "id": "STD-OMG-DDS",
+      "standard": {
+        "designation": "DDS (Object Management Group; ISO/IEC standardization status unverified)",
+        "subject": "Data distribution service for real-time systems",
+        "edition_observed": "OMG DDS 1.4 (2015-03) as recorded in the alternatives screen",
+        "publisher": "OMG"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "QoS policies, data delivery and ordering semantics."
+      },
+      "requires": "QoS and delivery semantics defined in the OMG specification; an ISO/IEC designation, if one exists, has not been verified from a licensed copy.",
+      "oaif_relation": "OAIF-063 requires independent qualification of communication mappings. The alternatives screen explicitly records that no clause-level comparison has been made.",
+      "alignment": "MAPPING_ONLY_NO_ALIGNMENT_CLAIM",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "The screen records version-index evidence only, with the comparison against normative text still outstanding.",
+        "Any ISO/IEC designation for DDS is unverified here."
+      ],
+      "decisions": [
+        "OAIF-048",
+        "OAIF-063"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "research/increment-024/findings.md",
+          "line": 17,
+          "note": "OMG DDS 1.4 version-index entry recording that no clause-level comparison exists."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Owner decision: fund the clause-level DDS comparison before any interoperability claim."
+    },
+    {
+      "id": "STD-MQTT",
+      "standard": {
+        "designation": "MQTT Version 3.1.1 (ISO/IEC 20922)",
+        "subject": "Lightweight publish/subscribe messaging",
+        "edition_observed": "OASIS MQTT 3.1.1, published as ISO/IEC 20922:2016",
+        "publisher": "OASIS / ISO"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Quality-of-service levels, session state and will/retained-message semantics."
+      },
+      "requires": "Protocol behavior defined by the OASIS specification for a claim of MQTT compatibility.",
+      "oaif_relation": "OAIF names MQTT as a communication mapping candidate but ships no MQTT mapping, adapter or comparison.",
+      "alignment": "RELEVANT_NOT_ASSESSED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "No OAIF artifact references MQTT beyond the decision statement, so the mapping's semantics are entirely unexamined.",
+        "The ISO/IEC 20922 designation is asserted from public knowledge of the standard and has not been verified against a licensed copy."
+      ],
+      "decisions": [
+        "OAIF-048",
+        "OAIF-063"
+      ],
+      "profiles": [],
+      "evidence": [],
+      "evidence_status": "NO_EVIDENCE_RECORDED",
+      "next_action": "Owner decision: scope the MQTT mapping or drop it from the candidate list."
+    },
+    {
+      "id": "STD-UPROTOCOL",
+      "standard": {
+        "designation": "uProtocol",
+        "subject": "Vehicle interface protocol definitions",
+        "edition_observed": "as named by the decision",
+        "publisher": "community/vendor consortium (governance unverified here)"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Service and transport definition model."
+      },
+      "requires": "Conformance to the published uProtocol definitions for any compatibility claim, plus that project's licence terms.",
+      "oaif_relation": "Named as a mapping candidate in OAIF-063 with no evaluation recorded anywhere in the tree.",
+      "alignment": "RELEVANT_NOT_ASSESSED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "Publishing body, version and licence position are all unrecorded.",
+        "No semantic comparison against the OAIF service-lifecycle profile exists."
+      ],
+      "decisions": [
+        "OAIF-048",
+        "OAIF-059",
+        "OAIF-063"
+      ],
+      "profiles": [],
+      "evidence": [],
+      "evidence_status": "NO_EVIDENCE_RECORDED",
+      "next_action": "Owner decision: identify the publishing body and licence before evaluating the mapping."
+    },
+    {
+      "id": "STD-FMI-ASAM",
+      "standard": {
+        "designation": "FMI, ASAM XIL, ASAM MDF, ReqIF",
+        "subject": "Model exchange, virtual ECU, measurement data and requirements interchange",
+        "edition_observed": "as screened in research/increment-025",
+        "publisher": "modelon / ASAM / ProSTEP iViP (FMI standardization designation unverified)"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "FMI model description and status contract; ASAM file-format specifications; ReqIF schema and exchange profile."
+      },
+      "requires": "Conformance to each publisher's specification plus the documentation and code licence terms, which the screen records as differing between FMI documentation and code.",
+      "oaif_relation": "OAIF-064 commits to evaluating rights-cleared engineering mappings. The increment-025 review records a licensing-notice concern and a mutable license reference, and no mapping is complete.",
+      "alignment": "MAPPING_ONLY_NO_ALIGNMENT_CLAIM",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "FMI's standards-body designation and current ISO status were not verified from a licensed copy.",
+        "The referenced FMI license file is on a mutable path, so no stable rights position can be recorded."
+      ],
+      "decisions": [
+        "OAIF-064",
+        "OAIF-100",
+        "OAIF-108"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "research/increment-025/findings.md",
+          "line": 18,
+          "note": "FMI publisher licensing notice distinguishes documentation and code terms; referenced license file is mutable."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Owner decision: pin immutable licence references and record a rights conclusion per publisher."
+    },
+    {
+      "id": "STD-OPC-UA",
+      "standard": {
+        "designation": "OPC UA (IEC 62541)",
+        "subject": "Unified architecture for industrial information exchange",
+        "edition_observed": "IEC 62541 series",
+        "publisher": "OPC Foundation / IEC TC 65"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Information model, type system and service set; companion specifications for automotive."
+      },
+      "requires": "A declared profile conformance claim, issued through the OPC Foundation conformance-mark programme, is needed for any interoperability assertion.",
+      "oaif_relation": "OAIF overlaps with OPC UA on typed information models. Nothing in this repository compares the two, and the term appears nowhere in the tree before this register.",
+      "alignment": "RELEVANT_NOT_ASSESSED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "No overlap analysis, and no review of the OPC Foundation licence or compliance-mark terms."
+      ],
+      "decisions": [
+        "OAIF-063",
+        "OAIF-064"
+      ],
+      "profiles": [],
+      "evidence": [],
+      "evidence_status": "NO_EVIDENCE_RECORDED",
+      "next_action": "Owner decision: add OPC UA to the alternatives screen or record why it is excluded."
+    },
+    {
+      "id": "STD-ISO-80000",
+      "standard": {
+        "designation": "ISO/IEC 80000 (quantities and units) and the SI",
+        "subject": "Quantities and units",
+        "edition_observed": "80000 series parts as relevant to the quantity catalog",
+        "publisher": "ISO/IEC JTC 1 / BIPM"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Quantity and unit names, symbols and definitions per part of the 80000 series."
+      },
+      "requires": "Consistent use of defined quantity and unit names and symbols, with the SI as the coherent base system.",
+      "oaif_relation": "OAIF maintains a physical quantity model and a quantity review catalog that references SI units. No part-by-part comparison against 80000 has been recorded, so unit correctness is asserted by the catalog only.",
+      "alignment": "RELEVANT_NOT_ASSESSED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "No catalog entry has been checked against its 80000 part.",
+        "Dimension-symbol conventions have not been reviewed against the standard's typography rules."
+      ],
+      "decisions": [
+        "OAIF-012",
+        "OAIF-106",
+        "OAIF-107"
+      ],
+      "profiles": [
+        "draft.oaif.numeric-scaling/1"
+      ],
+      "evidence": [
+        {
+          "path": "metamodel/quantity-review-01/README.md",
+          "note": "Quantity review increment referencing SI units as the basis of the catalog."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Engineering item: check each catalog unit against the applicable 80000 part and record the result."
+    },
+    {
+      "id": "STD-JSON-SCHEMA",
+      "standard": {
+        "designation": "JSON Schema (json-schema.org, draft 2020-12)",
+        "subject": "Vocabulary and assertions for JSON instances",
+        "edition_observed": "draft 2020-12 as declared by the repository's schemas",
+        "publisher": "json-schema.org (IETF informational history; not an ISO/IEC standard)"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "The validation vocabulary and the meta-schema the local drafts declare."
+      },
+      "requires": "Schema documents that validate against the declared meta-schema and implementations that apply the validation vocabulary as specified.",
+      "oaif_relation": "Two draft schemas declare the 2020-12 meta-schema. The tree contains no JSON Schema validator execution, so the declarations are unvalidated.",
+      "alignment": "MECHANICAL_USE_RECORDED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "No JSON Schema validator has been recorded as run against the draft schemas in CI.",
+        "Draft-07 versus 2020-12 keyword differences have not been reviewed for the schemas that declare no meta-schema."
+      ],
+      "decisions": [
+        "OAIF-045",
+        "OAIF-046",
+        "OAIF-053",
+        "OAIF-093",
+        "OAIF-097"
+      ],
+      "profiles": [
+        "draft.oaif.observation/1",
+        "draft.oaif.observation-envelope/1"
+      ],
+      "evidence": [
+        {
+          "path": "schemas/draft-observation-v1.json",
+          "line": 2,
+          "note": "Declares the 2020-12 meta-schema."
+        },
+        {
+          "path": "schemas/draft-observation-envelope-v1.json",
+          "line": 3,
+          "note": "Declares the 2020-12 meta-schema."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Engineering item: add a recorded validator run for the declared schemas."
+    },
+    {
+      "id": "STD-ISO-IEC-DIRECTIVES-PATENT",
+      "standard": {
+        "designation": "ISO/IEC Directives Part 1 patent policy and ANSI-accredited SDO patent policies",
+        "subject": "Essential patent rights declarations for standards",
+        "edition_observed": "as referenced by the governance decisions",
+        "publisher": "ISO/IEC"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Procedure for the communication of patented procedures, the irrevocable royalty-free commitment and its conditions."
+      },
+      "requires": "For a document published through an SDO, identification and licensing commitments for essential patents; conformance marks and names are also governed by the body's rules.",
+      "oaif_relation": "OAIF is not published through any SDO. Its decisions anticipate royalty-free essential-implementation rights and truthful conformance marks, which is a self-imposed policy, not an SDO procedure with a filing record.",
+      "alignment": "OUT_OF_SCOPE_WITH_REASON",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "No patent search or declaration register exists in the repository.",
+        "Trademark position on the OAIF name and any future conformance mark is unrecorded."
+      ],
+      "decisions": [
+        "OAIF-001",
+        "OAIF-067",
+        "OAIF-069",
+        "OAIF-077",
+        "OAIF-078"
+      ],
+      "profiles": [],
+      "evidence": [
+        {
+          "path": "governance/foundational-decisions.json",
+          "note": "OAIF-077 and OAIF-078 record the intended patent and conformance-mark posture without any declaration record."
+        }
+      ],
+      "evidence_status": "REPO_POINTER",
+      "next_action": "Owner/external item: legal review of patent declaration practice and the trademark position."
+    },
+    {
+      "id": "STD-GDPR",
+      "standard": {
+        "designation": "Regulation (EU) 2016/679 (GDPR)",
+        "subject": "Personal data protection in the European Union",
+        "edition_observed": "in force",
+        "publisher": "European Union"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Lawful basis, purpose limitation, data minimisation, records of processing and international transfer provisions."
+      },
+      "requires": "For any processing of personal data, a lawful basis, documented purposes, minimisation and transfer safeguards, independent of any interface specification.",
+      "oaif_relation": "OAIF observations, diagnostics and provenance fields can carry vehicle- or driver-linked data, and the framework targets globally inclusive adoption. Nothing in the tree performs a data-category or lawful-basis analysis.",
+      "alignment": "RELEVANT_NOT_ASSESSED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "No field in any draft profile has been classified as personal data.",
+        "Applicability to OAIF participants (as controller, processor or neither) is unreviewed; this register states no legal position."
+      ],
+      "decisions": [
+        "OAIF-037",
+        "OAIF-059",
+        "OAIF-124",
+        "OAIF-129",
+        "OAIF-132"
+      ],
+      "profiles": [],
+      "evidence": [],
+      "evidence_status": "NO_EVIDENCE_RECORDED",
+      "next_action": "Owner/external item: legal review plus a data-category classification pass over the published profiles."
+    },
+    {
+      "id": "STD-SAE",
+      "standard": {
+        "designation": "SAE International J-series documents",
+        "subject": "Vehicle networks, connectors and diagnostics practice",
+        "edition_observed": "none cited in this repository",
+        "publisher": "SAE International"
+      },
+      "clause": {
+        "value": "NOT_LOCATED_IN_LICENSED_TEXT",
+        "section_named_in_prose": "Relevant J-series documents have not been selected or screened."
+      },
+      "requires": "SAE documents are copyright-restricted; a claim of alignment requires the specific J-series document and a licensed copy.",
+      "oaif_relation": "OAIF targets all automotive vehicle categories and network architectures, so J-series content is plausibly relevant. The tree currently names no SAE document, and no screening has been recorded.",
+      "alignment": "RELEVANT_NOT_ASSESSED",
+      "claims": {
+        "compliance": false,
+        "certification": false,
+        "conformance": false
+      },
+      "unverified": [
+        "No J-series document has been identified as in scope.",
+        "Access and licence terms for SAE documents are unreviewed."
+      ],
+      "decisions": [
+        "OAIF-125",
+        "OAIF-123"
+      ],
+      "profiles": [],
+      "evidence": [],
+      "evidence_status": "NO_EVIDENCE_RECORDED",
+      "next_action": "Owner decision: run an SAE screening increment or record the domain as excluded."
+    }
+  ],
+  "limitations": [
+    "Review evidence only. Nothing in this register states that OAIF complies with, conforms to or is certified against any standard, and no row may be quoted as if it did.",
+    "The requirement text for each standard is a maintainers' summary written from public knowledge of the document, not a quotation; clause identifiers are recorded only where verified.",
+    "Standards are copyright- or licence-restricted. This register deliberately reproduces no standard text and records where a licensed copy must be consulted.",
+    "Selection of decisions is mechanical (see relevance_rule). A decision that does not match the pattern is not evidence of irrelevance; it is an unreviewed assumption of the pattern.",
+    "No reviewer, approver or sign-off is recorded for any row. Grading is conservative by design and each row states what remains unverified."
+  ]
+}

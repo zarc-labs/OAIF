@@ -1,0 +1,151 @@
+{
+  "schema": "oaif.external-standard-edition-review/1",
+  "status": "REVIEW_ONLY_NOT_ADMISSION",
+  "defect_refs": ["OAIF-S12"],
+  "normative_admission": false,
+  "compliance_claimed": false,
+  "certification_claimed": false,
+  "authored_at_commit": "137acf3e48909e7358d67c39a6dcac450829040c",
+  "standard": {
+    "designation": "IEEE Std 754",
+    "subject": "Floating-Point Arithmetic",
+    "publisher": "IEEE",
+    "register_id": "STD-IEEE-754",
+    "register_path": "governance/external-standards-register.json"
+  },
+  "editions": {
+    "current": {
+      "identifier": "IEEE Std 754-2019",
+      "position": "Supersedes IEEE Std 754-2008. Cited in this repository for the first time by this register and by the non-frozen successor draft; no artifact that is byte-frozen was changed to cite it."
+    },
+    "historical": {
+      "identifier": "IEEE Std 754-2008",
+      "position": "The only edition cited by any artifact before this wave, including the byte-frozen numeric-semantics draft and the frozen D03 vector family."
+    }
+  },
+  "clause_mapping": {
+    "754-2008": "5.12.13 (string-to-binary conversion, hexadecimal floating-point string form) as cited by the artifacts.",
+    "754-2019": "Clause identifier NOT VERIFIED. The 2019 edition carries forward the interchange conversion requirements, but the corresponding numbered clause has not been located in a licensed copy of IEEE 754-2019 available to this repository, so no number is guessed here. Recording a wrong clause number in a successor vector family would propagate the error into frozen artifacts."
+  },
+  "census_scope": [
+    "specifications",
+    "test-vectors",
+    "conformance"
+  ],
+  "census_note": "tests/test_external_standard_edition_census.py recomputes the citation census over the tracked tree restricted to census_scope, so an artifact that cites an edition without appearing here fails the gate, and a record naming an artifact that no longer cites either edition fails it too.",
+  "frozen_surfaces": {
+    "register": "governance/semantic-release-scope-review.json",
+    "rule": "An artifact whose HEAD bytes still equal its register pin is byte-frozen. Editing it requires an owner-recorded pin refresh, which this wave does not perform.",
+    "recomputed_by": "tests/test_external_standard_edition_census.py"
+  },
+  "artifacts": [
+    {
+      "path": "specifications/draft-numeric-semantics.md",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008",
+      "byte_frozen_at_authoring": true,
+      "editable_by_this_wave": false,
+      "position": "Cites the superseded 2008 edition only and states that no IEEE 754 conformance claim is made beyond the executed vectors.",
+      "successor_action": "A -v2 successor draft authored against IEEE 754-2019, or an owner pin refresh; the frozen bytes stay 2008-citing until then."
+    },
+    {
+      "path": "specifications/draft-floating-point-model.md",
+      "family": "floating-point-model",
+      "editions_cited_at_authoring": ["754-2019", "754-2008"],
+      "clause_forms_cited_at_authoring": [],
+      "authored_against": "IEEE Std 754-2019 (cited alongside the historical 2008 reference)",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": true,
+      "position": "Non-frozen specification in the same numeric family. This wave records the current 2019 edition here as the successor citation surface, next to the existing statement that no full IEEE 754 conformance is claimed.",
+      "successor_action": "None further; this document is the non-frozen citation point referenced by the register."
+    },
+    {
+      "path": "test-vectors/d03-fixed-point-v1.json",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008",
+      "byte_frozen_at_authoring": true,
+      "editable_by_this_wave": false,
+      "position": "Frozen vector metadata names the 2008 clause for the hexadecimal float string argument.",
+      "successor_action": "Include in the -v2 vector family regenerated against 754-2019 by the numeric-oracle track."
+    },
+    {
+      "path": "test-vectors/d03-integer-edge-v1.json",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": false,
+      "position": "Not pinned by the release-scope register, but it is a frozen test-vector path by campaign instruction and part of the D03 vector family identity.",
+      "successor_action": "Owned by the numeric-oracle track as part of the -v2 family."
+    },
+    {
+      "path": "test-vectors/d03-precision-boundary-v1.json",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": false,
+      "position": "Same D03 family; cites the 2008 clause only.",
+      "successor_action": "Owned by the numeric-oracle track as part of the -v2 family."
+    },
+    {
+      "path": "test-vectors/d03-rounding-modes-v1.json",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": false,
+      "position": "Same D03 family; cites the 2008 clause only.",
+      "successor_action": "Owned by the numeric-oracle track as part of the -v2 family."
+    },
+    {
+      "path": "test-vectors/d03-saturation-v1.json",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": false,
+      "position": "Same D03 family; cites the 2008 clause only.",
+      "successor_action": "Owned by the numeric-oracle track as part of the -v2 family."
+    },
+    {
+      "path": "test-vectors/d03-unit-conversion-v1.json",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": false,
+      "position": "Same D03 family; cites the 2008 clause only.",
+      "successor_action": "Owned by the numeric-oracle track as part of the -v2 family."
+    },
+    {
+      "path": "conformance/check-numeric-semantics-vectors.mjs",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": false,
+      "position": "Reference evaluator; its comment cites the 2008 clause. conformance/ is outside this track's edit scope.",
+      "successor_action": "Owned by the numeric-oracle track, which must decide whether the evaluator cites both editions or whether a -v2 evaluator does."
+    }
+  ],
+  "residual_gap": [
+    "Every executable artifact in the D03 numeric family still cites IEEE 754-2008 only. The 2019 edition is now cited by a live specification and by this register, but no frozen or executable artifact carries it.",
+    "The 754-2019 clause identifier for the hexadecimal-string conversion form is still unverified, so a successor vector family cannot yet name it."
+  ],
+  "limitations": [
+    "Review evidence only. Recording the current edition is not a claim that any OAIF artifact conforms to IEEE Std 754-2019.",
+    "byte_frozen_at_authoring is a historical record of this wave's measurement; the gate re-derives the frozen state from governance/semantic-release-scope-review.json at every run.",
+    "No reviewer, approver or sign-off is recorded."
+  ]
+}
