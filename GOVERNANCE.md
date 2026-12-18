@@ -104,7 +104,24 @@ successor chain is an owner decision requiring re-review, not a census result.
 
 ## Versioning and namespaces
 
-- Versioning: SemVer 2.0.0; target product version `1.0.0` (policy decision).
+- Versioning: SemVer 2.0.0. The single authoritative product-version declaration
+  is the `VERSION` in the `project(OAIFReview ...)` call of the top-level
+  `CMakeLists.txt`; it declares the OAIF interface library version `1.0.0`, the
+  value previously recorded only as a target in
+  `governance/project-policy-decision.json` (`target_product_version`, an
+  owner-decision record preserved verbatim). Every other product version derives
+  from that line or is validated against it by
+  `tests/test_semantic_release_scope.py`; no second hand-numbered product version
+  site may be added.
+- Version namespaces. Three unrelated `1.0.0`-valued identities coexist and must
+  be named explicitly rather than renumbered: write the product version as
+  **OAIF interface library 1.0.0**; write the specification identity as
+  **oaif/1.0.0** (the frozen contract revision in `idl/`, `registry/` and the
+  `...@1.0.0` contract version identities, never renumbered by a product bump);
+  and keep the review candidate identity **`0.1.0-candidate.1`** verbatim as the
+  immutable artifact name it is. Schema `$id`s, `x-oaif-*` keys and `v1`/`v2`
+  series names belong to the specification namespace and are out of scope for a
+  product release.
 - Namespace policy: `oaif_` C prefix, `oaif::` C++, `oaif/` headers; existing
   identifiers are preserved until a reviewed compatible migration — no
   automatic rename (policy decision).

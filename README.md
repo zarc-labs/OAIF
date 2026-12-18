@@ -5,6 +5,15 @@
 
 **Status: project direction approved; no normative specification or production release is approved.**
 
+**Version: OAIF interface library 1.0.0** — declared once in this repository by the
+`project(OAIFReview VERSION 1.0.0 ...)` authority in `CMakeLists.txt`; the installed
+CMake package config derives it from that line. This is a version declaration only:
+no tag, GitHub Release or release asset exists, and publication remains blocked.
+It is not the **oaif/1.0.0 specification baseline** (the contract revision recorded
+in `idl/` and `registry/draft-interfaces.json`), and it is not the review candidate
+identity `0.1.0-candidate.1`; see [Versioning](GOVERNANCE.md#versioning-and-namespaces)
+and [CHANGELOG](CHANGELOG.md).
+
 OAIF is a proposed vendor-neutral framework of automotive interface specifications and independently executable conformance contracts. It is intended to support multiple implementations without requiring any particular runtime, operating system, hardware vendor, engineering tool or cloud service.
 
 ## Contents

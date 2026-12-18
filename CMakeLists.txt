@@ -1,10 +1,20 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 cmake_minimum_required(VERSION 3.20)
-# 0.1.0 matches the only published artifact identity, the synthetic review
-# candidate candidates/0.1.0-candidate.1/. It is a review-build version, not
-# a release: the target product version 1.0.0 remains a recorded goal.
-project(OAIFReview VERSION 0.1.0 LANGUAGES C)
+# Single authoritative product-version declaration for OAIF. Every other product
+# version in this repository DERIVES from this line (cmake/OAIFReviewConfig.cmake.in
+# substitutes it at the configure_package_config_file call on line 57) or is
+# VALIDATED against it by tests/test_semantic_release_scope.py::
+# test_single_product_version_authority.
+# Do not add a second hand-numbered product version site.
+# Two other 1.0.0-valued strings in this tree are NOT this version and must never
+# be renumbered with it: the review candidate identity 0.1.0-candidate.1
+# (candidates/0.1.0-candidate.1/, an immutable artifact name recorded in dated
+# registers) and the oaif/1.0.0 specification contract revision
+# (idl/draft-observation-envelope-v1.json "revision", blob-pinned by
+# governance/semantic-release-scope-review.json). Declaring the interface library
+# version does not authorize publication; see governance/production-qualification.md.
+project(OAIFReview VERSION 1.0.0 LANGUAGES C)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 

@@ -3,14 +3,20 @@
 All notable changes to this repository are documented here. Dates and commits
 are taken from this repository's actual Git history; no release is fabricated.
 
-OAIF has **no approved public release**. The project direction is approved
+OAIF has **no published and no publication-authorized release**. The project
+direction is approved
 (`governance/project-policy-decision.json`, status `APPROVED_PROJECT_DIRECTION`,
-2026-12-14), but no normative specification or production release is approved
-(see `README.md`). The only published artifact identity is the synthetic,
+2026-12-14), and the OAIF interface library version is now declared `1.0.0` by the
+single product-version authority in `CMakeLists.txt` (see
+`[1.0.0]` below), but no normative specification or production release is approved
+(see `README.md`). Declaring the interface library version is a version
+declaration, not a publication act: no tag, GitHub Release or release asset
+exists. The only published artifact identity remains the synthetic,
 non-normative review candidate `0.1.0-candidate.1`
-(`candidates/0.1.0-candidate.1/`, MIT-licensed byte-pinned review copy); it is
-not a version release. Target product version `1.0.0` is recorded in the policy
-decision as a goal, not achieved.
+(`candidates/0.1.0-candidate.1/`, MIT-licensed byte-pinned review copy); it is a
+frozen candidate name, not a version of the product. The `1.0.0` contract
+revision in the IDL and schema material is the **oaif/1.0.0 specification
+baseline**, a separate namespace that this product bump did not change.
 
 ## [Unreleased]
 
@@ -221,6 +227,55 @@ decision as a goal, not achieved.
   remove the duplicated committed-file reader in
   `governance/publication_checklist.py` and duplicated Git helper in
   `governance/compatibility_matrix.py` (2026-12-17).
+
+## [1.0.0] - 2026-12-18
+
+First product release of the frozen interface baseline. This entry declares the
+**OAIF interface library version 1.0.0**, stated once in this repository at the
+`project(OAIFReview VERSION 1.0.0 ...)` declaration in `CMakeLists.txt` and
+derived or validated everywhere else.
+
+### What 1.0.0 is
+
+- The first product version of the OAIF interface library (`OAIFReview` CMake
+  package): the reviewed review-only C libraries `numeric`, `counter` and
+  `model_metadata`, their installed headers, and the draft interface, IDL,
+  schema and test-vector material this tree carries.
+- The version whose interface baseline is frozen for this release, i.e. the
+  contracts recorded in `registry/draft-interfaces.json` and
+  `governance/semantic-release-scope-review.json` at this revision.
+- Distinct from the **oaif/1.0.0 specification baseline**: the contract revision
+  `1.0.0` in `idl/draft-observation-envelope-v1.json` and the contract version
+  identities `...@1.0.0` are normative specification identities. They were already
+  `1.0.0` before this bump, were not renumbered by it, and are not the product
+  version. `draft-`/`v1`/`v2` series names and `urn:oaif:` schema `$id`s are
+  likewise unchanged.
+- Also distinct from the review candidate identity `0.1.0-candidate.1`
+  (`candidates/0.1.0-candidate.1/`), an immutable byte-pinned artifact name that
+  keeps its own identifier and is not a version of the product.
+
+### What 1.0.0 does NOT claim
+
+- **Conformance NOT RUN as a release qualification.** No normative admission:
+  `normative_admission` remains `false` throughout, and the recorded conformance
+  results are draft/review-scope executions, not a qualification campaign.
+- **Interoperability NOT RUN** as an admitted cross-product claim. The recorded
+  cross-language exchange and interop campaign outputs are draft review evidence.
+- **Independent review not recorded.** All eight release admission decisions in
+  `governance/admission-readiness.json` remain `NOT RECORDED`, including
+  `independent-conformance`, `semantic-and-compatibility-review`,
+  `contract-rights`, `public-namespace`, `trademark-clearance`,
+  `license-and-contributor-terms`, `consumer-cutover` and `release-authorization`.
+- **No certification, no production qualification and no publication
+  authorization.** `governance/production-qualification.md` remains
+  `NOT QUALIFIED / NOT AUTHORIZED FOR PRODUCTION RELEASE`, the production
+  preflight `governance.release_readiness --require-production` still exits 2,
+  and `governance/release_sync_manifest.py` still reports OAIF's version identity
+  as `OBSERVED_TARGET_NOT_APPROVED`.
+- No tag and no GitHub Release are created by this version declaration, and no
+  release assets are attached to any revision.
+
+Historical entries below are preserved verbatim and are not renumbered.
 
 ## Historical milestones (from Git history)
 
