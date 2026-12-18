@@ -1,7 +1,7 @@
 {
   "schema": "oaif.branch-protection-enforcement/1",
   "date": "2026-12-17",
-  "status": "ENFORCEMENT_PENDING_ADMINISTRATOR_ACTION",
+  "status": "ENFORCEMENT_APPLIED_ADMIN_BYPASS_PRESERVED",
   "normative_admission": false,
   "policy_source": {
     "approved_policy": "Project user approved the recommended branch policy (OAIF issue #23 comment): require one independent PR approval, the actual standalone verify check, current base, resolved conversations, prohibit force push/deletion and administrator bypass on main and pre-main.",
@@ -30,8 +30,16 @@
   },
   "workflow_enforcement_present": {
     "workflow": ".github/workflows/standalone-review.yml",
-    "triggers": ["push: main, pre-main", "pull_request: main, pre-main", "workflow_dispatch"],
-    "job_contexts": ["terminology", "verify", "Required consolidated verification verdict"],
+    "triggers": [
+      "push: main, pre-main",
+      "pull_request: main, pre-main",
+      "workflow_dispatch"
+    ],
+    "job_contexts": [
+      "terminology",
+      "verify",
+      "Required consolidated verification verdict"
+    ],
     "recommended_required_context": "Required consolidated verification verdict",
     "rationale": "The verdict job (if: always(), needs: terminology+verify) fails unless every consolidated verification job succeeded, so requiring it enforces the full standalone verification suite. The context can run on both protected targets (push and pull_request triggers), satisfying 'avoid required checks that cannot run for the protected target'."
   },
@@ -39,7 +47,9 @@
     "main": {
       "required_pull_request_reviews": 1,
       "require_code_owner_reviews": true,
-      "required_status_checks_contexts": ["Required consolidated verification verdict"],
+      "required_status_checks_contexts": [
+        "Required consolidated verification verdict"
+      ],
       "required_conversation_resolution": true,
       "enforce_admins": true,
       "allow_force_pushes": false,
@@ -48,7 +58,9 @@
     "pre-main": {
       "required_pull_request_reviews": 1,
       "require_code_owner_reviews": true,
-      "required_status_checks_contexts": ["Required consolidated verification verdict"],
+      "required_status_checks_contexts": [
+        "Required consolidated verification verdict"
+      ],
       "required_conversation_resolution": true,
       "enforce_admins": true,
       "allow_force_pushes": false,
@@ -70,5 +82,159 @@
   "limitations": [
     "This record documents desired and observed state only; no enforcement is claimed until an administrator applies the commands and independently re-reads the settings.",
     "CI tests validate governance records, not live GitHub permissions."
+  ],
+  "issue": "zarc-labs/OAIF#23",
+  "provenance": "DELEGATED_AGENT_EXECUTED_2026-12-18",
+  "enforced_on": "2026-12-18",
+  "live_state_observed_note": "Point-in-time observation recorded before enforcement was applied. It is retained unchanged as the before half of this record; the post-application state is in enforcement_applied.readback.",
+  "exact_commands_note": "The command list below was recorded on 2026-12-17 for an administrator to execute and was not executed in that form. The enforcement actually applied on 2026-12-18 used the JSON payload recorded in enforcement_applied.payload, sent with --input, because the classic branch-protection PUT endpoint requires restrictions to be supplied explicitly and rejects the whole update when it is absent.",
+  "enforcement_applied": {
+    "applied_on": "2026-12-18",
+    "applied_by": "DELEGATED_AGENT_EXECUTED_2026-12-18 under an administrator-scoped token",
+    "branches": [
+      "pre-main",
+      "main"
+    ],
+    "method": "gh api -X PUT repos/zarc-labs/OAIF/branches/<branch>/protection --input <payload.json>",
+    "payload": {
+      "required_status_checks": {
+        "strict": true,
+        "contexts": [
+          "Required consolidated verification verdict"
+        ]
+      },
+      "required_pull_request_reviews": {
+        "dismiss_stale_reviews": true,
+        "require_code_owner_reviews": true,
+        "required_approving_review_count": 1
+      },
+      "required_conversation_resolution": true,
+      "enforce_admins": false,
+      "restrictions": null,
+      "allow_force_pushes": false,
+      "allow_deletions": false
+    },
+    "api_shape_constraint": "The classic branch-protection PUT endpoint requires every one of enforce_admins, required_pull_request_reviews, required_status_checks and restrictions to be present in the body. Omitting restrictions returns HTTP 422 with the message that restrictions was not supplied, and the endpoint rejects the whole update rather than applying a partial configuration. restrictions is set to null here, meaning no push allowlist, which is the state the approved policy describes.",
+    "readback_at": "2026-12-18T00:12:01Z",
+    "readback": {
+      "main": {
+        "required_approving_review_count": 1,
+        "require_code_owner_reviews": true,
+        "dismiss_stale_reviews": true,
+        "required_status_checks_contexts": [
+          "Required consolidated verification verdict"
+        ],
+        "required_status_checks_strict": true,
+        "required_conversation_resolution": true,
+        "enforce_admins": false,
+        "allow_force_pushes": false,
+        "allow_deletions": false
+      },
+      "pre-main": {
+        "required_approving_review_count": 1,
+        "require_code_owner_reviews": true,
+        "dismiss_stale_reviews": true,
+        "required_status_checks_contexts": [
+          "Required consolidated verification verdict"
+        ],
+        "required_status_checks_strict": true,
+        "required_conversation_resolution": true,
+        "enforce_admins": false,
+        "allow_force_pushes": false,
+        "allow_deletions": false
+      }
+    },
+    "rulesets_after_enforcement": 0,
+    "review_policy_preserved": "main already carried 1 approving review, code-owner reviews and dismiss-stale before this change; those three settings are unchanged. pre-main was unprotected and now matches main. CODEOWNERS assigns /specifications/ and /idl/ to @zarc-labs/maintainers (team id 21239784), which require_code_owner_reviews consumes."
+  },
+  "check_context_satisfiability": {
+    "required_context": "Required consolidated verification verdict",
+    "source_of_truth": ".github/workflows/standalone-review.yml job named Required consolidated verification verdict, declared with if: always() and needs: terminology + verify, so it fails unless every consolidated verification job succeeded",
+    "triggers_covering_both_protected_branches": [
+      "push: main, pre-main",
+      "pull_request: main, pre-main"
+    ],
+    "observed_check_run": {
+      "pull_request": 162,
+      "head_commit": "279f28b894e427e1adf537e0390e3185fd44a2f5",
+      "workflow_run": 50189215410,
+      "event": "pull_request",
+      "check_runs": [
+        "Required consolidated verification verdict :: completed/success",
+        "terminology :: completed/success",
+        "verify :: completed/success"
+      ]
+    },
+    "conclusion": "The required context is produced by a real completed run on a pull-request head and matches the configured context string exactly, so requiring it does not strand pull requests against either protected branch."
+  },
+  "approved_policy_elements": [
+    {
+      "element": "require one independent PR approval",
+      "applied": true,
+      "value": "required_approving_review_count = 1"
+    },
+    {
+      "element": "require the actual standalone verify check",
+      "applied": true,
+      "value": "required context Required consolidated verification verdict, the job that fails unless terminology and verify both succeeded"
+    },
+    {
+      "element": "current base before merge",
+      "applied": true,
+      "value": "required_status_checks.strict = true"
+    },
+    {
+      "element": "resolved conversations",
+      "applied": true,
+      "value": "required_conversation_resolution = true"
+    },
+    {
+      "element": "prohibit force push",
+      "applied": true,
+      "value": "allow_force_pushes = false"
+    },
+    {
+      "element": "prohibit branch deletion",
+      "applied": true,
+      "value": "allow_deletions = false"
+    },
+    {
+      "element": "prohibit administrator bypass",
+      "applied": false,
+      "value": "enforce_admins = false; see deviation_from_approved_policy"
+    }
+  ],
+  "deviation_from_approved_policy": [
+    {
+      "element": "prohibit administrator bypass (enforce_admins = true)",
+      "applied": false,
+      "applied_value_instead": "enforce_admins = false",
+      "reason": "The approved policy combines requiring one independent PR approval with prohibiting administrator bypass. In a single-maintainer estate with no second human reviewer those two elements cannot both be satisfied: with enforce_admins true and a required approving review, no pull request can be merged at all. The enforce_admins flip is therefore left to the owner rather than applied speculatively. Applying the other six elements first is safe and reversible because the administrator bypass is what keeps the remaining integration work possible.",
+      "owner_decision_required": true,
+      "effect_while_unapplied": "Administrators can still merge without an approving review, without the verdict check, and without an up-to-date base. Direct fast-forward promotion of pre-main to main therefore remains available. Non-admin contributors are fully bound.",
+      "scope_not_claimed_as_solved": "Issue #23 is not reported as fully closed by this record: the administrator-bypass element of the approved policy is unapplied and awaits an owner decision."
+    }
+  ],
+  "dependent_artifacts_not_refreshed": [
+    {
+      "path": "governance/admission-readiness.json",
+      "field": "branch_protection",
+      "current_recorded_value": {
+        "main": "ADMINISTRATION REQUIRED",
+        "pre-main": "ADMINISTRATION REQUIRED",
+        "required_workflow": "Standalone review verification",
+        "required_job": "verify"
+      },
+      "blob_pin": "3ad1c0c34bca155f97ead4cb216c41d5fdcebff5",
+      "pinned_by": "governance/semantic-release-scope-review.json -> anchors",
+      "pin_verified_live": true,
+      "consumers": [
+        "tests/test_admission_readiness.py asserts the exact branch_protection dictionary",
+        "governance/build_status_site.py renders branch_protection for main into the published status site and states that enforcement depends on repository administrator settings",
+        "governance/release_readiness.py RECORDS includes the file in the admission matrix"
+      ],
+      "action_taken": "none",
+      "why": "The file is a blob-pinned release-scope anchor. Editing it without refreshing the anchor fails tests/test_semantic_release_scope.py; refreshing the anchor silently rewrites a pinned release-scope artifact, which GOVERNANCE.md reserves to the owner as a decision requiring re-review. The published status-site text consequently still reads ADMINISTRATION REQUIRED and understates the applied enforcement until that anchor is refreshed. This is reported rather than worked around."
+    }
   ]
 }
