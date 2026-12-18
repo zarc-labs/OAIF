@@ -1,0 +1,71 @@
+{
+  "schema": "oaif.track-ownership/1",
+  "track": "D07",
+  "responsibility": "IDL, SDK and language bindings (plan section 6.7)",
+  "branch": "prog-d/d07-idl-sdk-bindings",
+  "base_commit": "8b700b6",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "notes": "Draft proposal track only. No normative specification, approval, certification or release authorization is claimed or granted here.",
+  "owned_new_paths": [
+    "generators/model_metadata.py",
+    "bindings/model-metadata/generated/model_metadata.json",
+    "bindings/model-metadata/generated/model_metadata.py",
+    "bindings/model-metadata/generated/model_metadata.mjs",
+    "bindings/c/include/oaif/model_metadata/model_metadata.h",
+    "bindings/c/model_metadata.c",
+    "bindings/python/oaif_model_metadata.py",
+    "bindings/js/model_metadata.mjs",
+    "sdk/consumer-examples/README.md",
+    "sdk/consumer-examples/consume_model_metadata.py",
+    "sdk/consumer-examples/consume_model_metadata.mjs",
+    "sdk/consumer-examples/model_metadata_consumer.c",
+    "sdk/packaging-model-metadata.md",
+    "tests/test_model_metadata_generator.py",
+    "tests/test_model_metadata_bindings_semantics.py",
+    "tests/test_model_metadata_independent_consumption.py",
+    "tests/test_model_metadata_cmake_build.py",
+    "tests/native/model_metadata.c",
+    "docs/track-reports/model-metadata-ownership.json",
+    "docs/track-reports/model-metadata-track-report.md"
+  ],
+  "owned_modified_paths": [
+    "CMakeLists.txt",
+    "cmake/OAIFReviewConfig.cmake.in",
+    "governance/local-tree-disposition.json (append-only entries only; never modify or remove existing entries)"
+  ],
+  "read_only_inputs": [
+    "idl/draft-portable-type-model-v1.json",
+    "idl/draft-portable-type-model-v2.json",
+    "idl/draft-common-outcome-model-v1.json",
+    "idl/draft-dependency-model-v1.json",
+    "idl/draft-floating-point-model-v1.json",
+    "idl/draft-physical-quantity-model-v1.json",
+    "generators/envelope.py",
+    "generators/counter_review.mjs",
+    "conformance/**",
+    "examples/**",
+    "sdk/review-counter/**",
+    "tests/** (existing files)",
+    "registry/**",
+    "governance/** (existing files)"
+  ],
+  "not_owned": [
+    "bindings/generated/** (GENERATED, forbidden)",
+    "schemas/** (CONTROLLED, forbidden)",
+    "api/oaif/generated_envelope_metadata.h (GENERATED, forbidden)",
+    "sdk/review-counter/metadata.{json,py,mjs} and sdk/review-counter/include/oaif/counter_metadata.h (GENERATED, forbidden)",
+    "sdk/review-counter pinned sources (consumer.c, counter_review.c, include/oaif/counter_review.h, README.md)",
+    "candidates/** (byte-pinned)",
+    "requirements/draft-increment-01/review-evidence-index.json blob-pinned files",
+    "governance controlled decision/census/inventory registers",
+    ".github/workflows/**, LICENSE, CONTRIBUTING.md, README.md",
+    "idl/** (inputs only; IDL evolution belongs to other tracks)",
+    "examples/** (other tracks; D07 adds sdk/consumer-examples/ instead)"
+  ],
+  "disposition_append_range": "governance/local-tree-disposition.json entries array: D07 appends new entries at the end of the existing entries array (append-only, union-resolved at merge time)",
+  "out_of_scope": [
+    "Rust bindings: NOT allocated to D07; recorded as out of scope, not implemented",
+    "Schema generation writing into schemas/** (CONTROLLED path; recorded as an integration item instead)"
+  ]
+}

@@ -165,6 +165,20 @@ decision as a goal, not achieved.
 
 ### Changed
 
+- Owner-authorized codename cutover
+  (`governance/codename-cutover-decision-2026-12-18.json`, DELEGATED_AGENT
+  provenance, owner directive 2026-12-18): the 104 renameable track-codename
+  paths of `docs/codename-rename-map.md` section 5 were renamed to their
+  semantic names and every in-tree path reference updated in the same commit.
+  Deliberately preserved: the 19 immutable `test-vectors/*-v1.json` vectors,
+  the 27 published contract/schema IDs (wire-format ID migration stays at the
+  1.0.0 boundary — no alias mechanism exists in the tree), GitHub workflow
+  job/step names, and the historical entries of this changelog (append-only).
+  The three byte-frozen specifications
+  (`draft-d03-numeric-semantics.md`, `draft-d04-observation-envelope-extension.md`,
+  `draft-d04-observation-stream.md`) were renamed with a content-identical,
+  owner-recorded pin refresh in `governance/semantic-release-scope-review.json`
+  validated by `tests/test_semantic_release_scope.py`.
 - Consolidated duplicated governance code: one shared read-only Git-object
   reader (`git`, `require_commit`, `commit_tree`, `commit_timestamp`,
   `tree_entries`, `read_blobs`, `CommittedSource`, `committed_source`,

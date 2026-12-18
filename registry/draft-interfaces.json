@@ -182,11 +182,11 @@
       "revision": "1.0.0",
       "kind": "mathematical-operation",
       "status": "DRAFT",
-      "specification": "specifications/draft-d03-numeric-semantics.md",
+      "specification": "specifications/draft-numeric-semantics.md",
       "vectors": "test-vectors/d03-fixed-point-v1.json",
       "rights_clearance": "NOT_RECORDED",
       "review_checks": [
-        "py-d03-numeric"
+        "py-numeric-semantics"
       ]
     },
     {
@@ -194,11 +194,11 @@
       "revision": "1.0.0",
       "kind": "observation-stream",
       "status": "DRAFT",
-      "specification": "specifications/draft-d04-observation-stream.md",
+      "specification": "specifications/draft-observation-stream.md",
       "vectors": "test-vectors/d04-epoch-stream-v1.json",
       "rights_clearance": "NOT_RECORDED",
       "review_checks": [
-        "py-d04-epoch-stream"
+        "py-observation-stream-epoch"
       ]
     },
     {
@@ -206,11 +206,11 @@
       "revision": "1.0.0",
       "kind": "observation-envelope-extension",
       "status": "DRAFT",
-      "specification": "specifications/draft-d04-observation-envelope-extension.md",
+      "specification": "specifications/draft-observation-envelope-extension.md",
       "vectors": "test-vectors/d04-observation-provenance-v1.json",
       "rights_clearance": "NOT_RECORDED",
       "review_checks": [
-        "py-d04-envelope-extension"
+        "py-observation-envelope-extension"
       ]
     }
   ]

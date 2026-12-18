@@ -98,21 +98,21 @@
     {
       "id": "draft.oaif.d03-numeric-semantics/1",
       "revision": "1.0.0",
-      "specification": "specifications/draft-d03-numeric-semantics.md",
+      "specification": "specifications/draft-numeric-semantics.md",
       "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
       "id": "draft.oaif.observation-stream/1",
       "revision": "1.0.0",
-      "specification": "specifications/draft-d04-observation-stream.md",
+      "specification": "specifications/draft-observation-stream.md",
       "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
       "id": "draft.oaif.observation-envelope-extension/1",
       "revision": "1.0.0",
-      "specification": "specifications/draft-d04-observation-envelope-extension.md",
+      "specification": "specifications/draft-observation-envelope-extension.md",
       "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     }

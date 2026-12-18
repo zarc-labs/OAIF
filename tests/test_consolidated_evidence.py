@@ -80,11 +80,14 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     # UTF-8 read + LF-canonical report write), then to 57c1fca
                     # with review-archive member path validation, then to
                     # e306cda when the standards wave (f334a15, issues
-                    # #56-#59) routed the D03/D04 profile tests; the runner
+                    # #56-#59) routed the numeric-semantics/observation-stream profile tests, then to
+                    # c1a69bd when the 2026-12-18 codename cutover renamed those
+                    # three review-check labels and their test modules to the
+                    # semantic names; the runner
                     # test was not touched by the later waves and keeps its
                     # successor.
                     successors = {
-                        "conformance/run_review.py": "e306cdac27d9730a9fd69855485f0aa9bb0f8f97",
+                        "conformance/run_review.py": "c1a69bd495477ee915774cd825e2310f19fc9661",
                         "tests/test_review_conformance_runner.py": "d80c659d99327d45f4145f9029fd035e85d8bd85",
                     }
                     original = subprocess.check_output([
@@ -143,9 +146,11 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     "b731276bbab208cf0e4a131fec168ba4137e5f83",
                 ):
                     # Reviewed successor: the standards wave (f334a15,
-                    # issues #56-#59) registered the D03/D04 draft interfaces
+                    # issues #56-#59) registered the numeric-semantics/observation-stream draft interfaces
                     # and qualified the interop profiles, extending this
-                    # registry. The frozen historical records keep the prior
+                    # registry, and the 2026-12-18 codename cutover then rewrote
+                    # its three specification paths and py-d0x labels to the
+                    # semantic names. The frozen historical records keep the prior
                     # pin; require the exact reviewed successor. All other
                     # drift fails.
                     original = subprocess.check_output([
@@ -153,7 +158,7 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                         "d5e841f82bcedac9b63a7b71b7390f444e53927f:" + path,
                     ]).decode().strip()
                     self.assertEqual(original, historical)
-                    self.assertEqual(current, "505840b247405bc75c2423abfa4e35ded2a945da", path)
+                    self.assertEqual(current, "48b0bc01da7c6d476d94313a153f0bda3d1d82e2", path)
                 elif (path, historical) in {
                     ("metamodel/review-01/contracts.json",
                      "96aa20285eb5967fa40b0737b11e592ed03d7037"),
@@ -166,13 +171,18 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     # semantic contract rows plus a per-row evidence_commit
                     # provenance gate and its tests. Both inputs keep their
                     # historical pin at this index's own recorded source
-                    # revision; require the exact reviewed successor. All other
-                    # drift fails.
+                    # revision; require the exact reviewed successor. The
+                    # 2026-12-18 codename cutover then repointed the three live
+                    # specification paths in contracts.json to the semantic file
+                    # names, moving its successor past 70fcf2a, and made the
+                    # evidence-revision gate resolve a renamed specification
+                    # through the cutover decision record, moving the test
+                    # successor past 025ff6d. All other drift fails.
                     successors = {
                         "metamodel/review-01/contracts.json":
-                            "70fcf2a8f4de8ad391d8f72c191678b05fc4c167",
+                            "d815bf9bdc7b8ed0da5590c3039e09d050cd9df6",
                         "tests/test_review_metamodel.py":
-                            "025ff6df306bf5e7b98819f3765c5a39766fd0cd",
+                            "facfda445d2c4a1f5dd88a83235007a6c16cbe43",
                     }
                     original = subprocess.check_output([
                         "git", "-C", str(ROOT), "rev-parse",

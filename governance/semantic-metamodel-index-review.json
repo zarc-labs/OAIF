@@ -5,7 +5,7 @@
   "reference_commit": "0741c52b534628dc2db5bd291031c0db177e5a1f",
   "registry": {
     "path": "registry/draft-interfaces.json",
-    "blob": "505840b247405bc75c2423abfa4e35ded2a945da"
+    "blob": "48b0bc01da7c6d476d94313a153f0bda3d1d82e2"
   },
   "models": [
     {

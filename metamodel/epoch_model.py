@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Review-only observation stream model for epochs, restarts, sequence
-continuity and clock-domain identity (Programme D track D04).
+continuity and clock-domain identity (Programme D track observation-stream).
 
 Draft, non-normative, review proposal only. Python mirror of
 ``metamodel/epoch_model.mjs``. This module admits synthetic parsed JSON stream

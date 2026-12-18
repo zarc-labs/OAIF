@@ -2,7 +2,7 @@
   "format": "oaif.namespace-model-review/1",
   "status": "REVIEW_ONLY",
   "normative_admission": false,
-  "track": "D02 semantic foundation",
+  "track": "metamodel-core semantic foundation",
   "note": "Portable draft model of qualified identifiers in explicitly declared namespaces. Provider-independent; assumes no registry service, transport, storage or vendor technology. Review proposal only; no normative admission, certification or release.",
   "grammar": {
     "token": "[A-Za-z][A-Za-z0-9._-]{0,63}",
@@ -44,12 +44,12 @@
     "bodies": ["celsius reference scale", "dimensionless channel count"]
   },
   "models": {
-    "python": "metamodel/d02_namespace_model.py",
-    "javascript": "metamodel/d02_namespace_model.mjs",
-    "vectors": "metamodel/d02-namespace-review-01/vectors.json",
+    "python": "metamodel/namespace_model.py",
+    "javascript": "metamodel/namespace_model.mjs",
+    "vectors": "metamodel/namespace-review-01/vectors.json",
     "checks": [
-      "metamodel/check_d02_namespace_review.mjs",
-      "conformance/check_d02_namespace_review.mjs"
+      "metamodel/check_namespace_review.mjs",
+      "conformance/check_namespace_review.mjs"
     ]
   }
 }

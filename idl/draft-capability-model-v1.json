@@ -2,7 +2,7 @@
   "format": "oaif.capability-model-review/1",
   "status": "REVIEW_ONLY",
   "normative_admission": false,
-  "track": "D02 semantic foundation",
+  "track": "metamodel-core semantic foundation",
   "note": "Portable draft model of declared capabilities with a review-status quality ladder. Provider-independent; assumes no runtime, transport, operating system or vendor technology. Quality labels describe review standing only; they are not certifications, measurements, service level agreements or admission decisions.",
   "grammar": {
     "token": "[A-Za-z][A-Za-z0-9._-]{0,63}",
@@ -38,12 +38,12 @@
     "quality_note": "QUALIFIED records review-vector coverage under this draft increment only; it is not approval, certification or safety."
   },
   "models": {
-    "python": "metamodel/d02_capability_model.py",
-    "javascript": "metamodel/d02_capability_model.mjs",
-    "vectors": "metamodel/d02-capability-review-01/vectors.json",
+    "python": "metamodel/capability_model.py",
+    "javascript": "metamodel/capability_model.mjs",
+    "vectors": "metamodel/capability-review-01/vectors.json",
     "checks": [
-      "metamodel/check_d02_capability_review.mjs",
-      "conformance/check_d02_capability_review.mjs"
+      "metamodel/check_capability_review.mjs",
+      "conformance/check_capability_review.mjs"
     ]
   }
 }

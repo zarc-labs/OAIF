@@ -42,13 +42,13 @@ following hold at the exact recorded revision:
   `test-vectors/draft-observation-envelope-v1.json`,
   checks `tests/test_observation_envelope_profile.py`.
 - `draft.oaif.observation-stream/1` — epochs, restarts, sequence continuity,
-  clock domains: `specifications/draft-d04-observation-stream.md`,
+  clock domains: `specifications/draft-observation-stream.md`,
   `test-vectors/d04-epoch-stream-v1.json`,
-  `tests/test_d04_epoch_model.py`, model `metamodel/epoch_model.py`.
+  `tests/test_observation_stream_epoch_model.py`, model `metamodel/epoch_model.py`.
 - `draft.oaif.observation-envelope-extension/1` — provenance chains, restarts,
-  clock uncertainty: `specifications/draft-d04-observation-envelope-extension.md`,
+  clock uncertainty: `specifications/draft-observation-envelope-extension.md`,
   `test-vectors/d04-observation-provenance-v1.json`,
-  `tests/test_d04_observation_extensions.py`.
+  `tests/test_observation_stream_observation_extensions.py`.
 - `draft.oaif.envelope-json/1` — canonical JSON representation:
   `specifications/draft-envelope-json-profile.md`,
   `test-vectors/draft-envelope-json-v1.json`,
@@ -61,21 +61,21 @@ following hold at the exact recorded revision:
   `specifications/draft-governed-service-profile.md`,
   `test-vectors/draft-governed-service-v1.json`,
   `tests/test_governed_service_profile.py`,
-  `conformance/check_service_d05.mjs`.
+  `conformance/check_stateful_service.mjs`.
 - D05 availability/dependency composition:
   `metamodel/availability_dependency_model.py`,
   `test-vectors/d05-dependency-unavailability-v1.json`,
-  `tests/test_d05_availability_dependency.py`.
+  `tests/test_stateful_service_availability_dependency.py`.
 - D05 service discovery and refusals:
   `metamodel/service_discovery_model.py`,
   `test-vectors/d05-discovery-refusals-v1.json`,
-  `tests/test_d05_service_discovery.py`.
+  `tests/test_stateful_service_service_discovery.py`.
 - D05 cross-language interop scenario and governed communication:
-  `conformance/d05-interop/participant_node.mjs`,
-  `conformance/d05-interop/participant_python.py`,
+  `conformance/stateful-service-interop/participant_node.mjs`,
+  `conformance/stateful-service-interop/participant_python.py`,
   `test-vectors/d05-interop-scenario-v1.json`,
   `test-vectors/d05-service-lifecycle-v1.json`,
-  `tests/test_d05_interop.py`, `tests/test_d05_governed_communication.py`.
+  `tests/test_stateful_service_interop.py`, `tests/test_stateful_service_governed_communication.py`.
 - `draft.oaif.negotiated-admission/1` — admission negotiation:
   `specifications/draft-negotiated-admission-profile.md`,
   `test-vectors/draft-negotiated-admission-v1.json`,
@@ -89,10 +89,10 @@ following hold at the exact recorded revision:
   `test-vectors/draft-diagnostic-correlation-v1.json`,
   `tests/test_measurement_diagnostic_profiles.py`.
 - Numeric and physical-quantity semantics:
-  `specifications/draft-d03-numeric-semantics.md`,
+  `specifications/draft-numeric-semantics.md`,
   `test-vectors/d03-fixed-point-v1.json` (and the five further D03 family
-  fixtures), `conformance/numeric_vectors_d03.py`,
-  `tests/test_d03_numeric_vectors.py`;
+  fixtures), `conformance/numeric_semantics_vectors.py`,
+  `tests/test_numeric_semantics_vectors.py`;
   `idl/draft-physical-quantity-model-v1.json`,
   `tests/test_physical_quantity_model.py`.
 - Engineering exchange delivery record: the synthetic candidate
@@ -144,13 +144,13 @@ every referenced path must exist in the repository at the recorded revision.
   "specifications": [
     "specifications/draft-observation-profile.md",
     "specifications/draft-observation-envelope-profile.md",
-    "specifications/draft-d04-observation-stream.md",
-    "specifications/draft-d04-observation-envelope-extension.md",
+    "specifications/draft-observation-stream.md",
+    "specifications/draft-observation-envelope-extension.md",
     "specifications/draft-envelope-json-profile.md",
     "specifications/draft-governed-service-profile.md",
     "specifications/draft-negotiated-admission-profile.md",
     "specifications/draft-measurement-diagnostic-profiles.md",
-    "specifications/draft-d03-numeric-semantics.md",
+    "specifications/draft-numeric-semantics.md",
     "specifications/draft-numeric-profile.md"
   ],
   "test_vectors": [
@@ -173,12 +173,12 @@ every referenced path must exist in the repository at the recorded revision.
     "metamodel/epoch_model.py",
     "metamodel/availability_dependency_model.py",
     "metamodel/service_discovery_model.py",
-    "conformance/numeric_vectors_d03.py",
+    "conformance/numeric_semantics_vectors.py",
     "conformance/check-observations.mjs",
     "conformance/check-envelope-json.mjs",
-    "conformance/check_service_d05.mjs",
-    "conformance/d05-interop/participant_node.mjs",
-    "conformance/d05-interop/participant_python.py",
+    "conformance/check_stateful_service.mjs",
+    "conformance/stateful-service-interop/participant_node.mjs",
+    "conformance/stateful-service-interop/participant_python.py",
     "idl/draft-physical-quantity-model-v1.json",
     "candidates/0.1.0-candidate.1/delivery.json",
     "research/increment-024/findings.md",
@@ -187,18 +187,18 @@ every referenced path must exist in the repository at the recorded revision.
   "tests": [
     "tests/test_observation_profile.py",
     "tests/test_observation_envelope_profile.py",
-    "tests/test_d04_epoch_model.py",
-    "tests/test_d04_observation_extensions.py",
+    "tests/test_observation_stream_epoch_model.py",
+    "tests/test_observation_stream_observation_extensions.py",
     "tests/test_envelope_json_profile.py",
     "tests/test_governed_service_profile.py",
     "tests/test_negotiated_admission_profile.py",
     "tests/test_measurement_diagnostic_profiles.py",
-    "tests/test_d03_numeric_vectors.py",
+    "tests/test_numeric_semantics_vectors.py",
     "tests/test_physical_quantity_model.py",
-    "tests/test_d05_availability_dependency.py",
-    "tests/test_d05_service_discovery.py",
-    "tests/test_d05_interop.py",
-    "tests/test_d05_governed_communication.py"
+    "tests/test_stateful_service_availability_dependency.py",
+    "tests/test_stateful_service_service_discovery.py",
+    "tests/test_stateful_service_interop.py",
+    "tests/test_stateful_service_governed_communication.py"
   ]
 }
 ```

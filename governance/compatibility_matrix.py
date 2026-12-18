@@ -32,7 +32,7 @@ from governance.validate_inventory import HEX40
 
 SCHEMA = "oaif.consumer-compatibility-matrix/1"
 TOOL = "governance/compatibility_matrix.py"
-TOOL_VERSION = "e08-compatibility-matrix/1"
+TOOL_VERSION = "release-engineering-compatibility-matrix/1"
 STATUS = "REVIEW_ONLY_NO_APPROVED_COMPATIBILITY"
 
 ZARC_RUNTIME = "zarc-runtime"

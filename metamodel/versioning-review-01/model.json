@@ -1,0 +1,13 @@
+{
+  "model": "d02-versioning-review-01",
+  "format": "oaif.versioning-policy-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "evidence_state": "NOT_VERIFIED",
+  "case_count": 25,
+  "implementations": [
+    "metamodel/versioning_model.py",
+    "metamodel/versioning_model.mjs"
+  ],
+  "note": "Review-only pure comparison and classification model for three-component versions. No provider, toolchain or package-manager technology assumed. Not a certification, admission or normative statement."
+}

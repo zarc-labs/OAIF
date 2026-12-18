@@ -34,11 +34,11 @@ MODELS = (
 )
 
 OUTPUTS = (
-    "bindings/d07/generated/model_metadata.json",
-    "bindings/d07/generated/model_metadata.py",
-    "bindings/d07/generated/model_metadata.mjs",
-    "bindings/c/include/oaif/d07/model_metadata.h",
-    "bindings/c/d07_model_metadata.c",
+    "bindings/model-metadata/generated/model_metadata.json",
+    "bindings/model-metadata/generated/model_metadata.py",
+    "bindings/model-metadata/generated/model_metadata.mjs",
+    "bindings/c/include/oaif/model_metadata/model_metadata.h",
+    "bindings/c/model_metadata.c",
 )
 
 GENERATED_FROM = ("Generated from: "
@@ -175,30 +175,30 @@ def _c_header(metadata):
         "#ifdef __cplusplus",
         "extern \"C\" {",
         "#endif",
-        "unsigned oaif_d07_model_count(void);",
-        "const char *oaif_d07_model_key(unsigned index);",
-        "const char *oaif_d07_model_format(const char *key);",
-        "unsigned oaif_d07_portable_type_count(unsigned model_index);",
-        "const char *oaif_d07_portable_type_id(unsigned model_index, unsigned type_index);",
-        "const char *oaif_d07_portable_type_kind(unsigned model_index, unsigned type_index);",
-        "unsigned oaif_d07_rounding_mode_count(void);",
-        "const char *oaif_d07_rounding_mode(unsigned index);",
-        "unsigned oaif_d07_quality_member_count(void);",
-        "const char *oaif_d07_quality_member(unsigned index);",
-        "unsigned oaif_d07_dimension_count(void);",
-        "const char *oaif_d07_dimension(unsigned index);",
-        "unsigned oaif_d07_quantity_count(void);",
-        "const char *oaif_d07_quantity_id(unsigned index);",
-        "unsigned oaif_d07_unit_count(void);",
-        "const char *oaif_d07_unit_id(unsigned index);",
-        "const char *oaif_d07_unit_quantity(unsigned index);",
-        "const char *oaif_d07_unit_scale_numerator(unsigned index);",
-        "const char *oaif_d07_unit_scale_denominator(unsigned index);",
-        "unsigned oaif_d07_operation_count(void);",
-        "const char *oaif_d07_operation_id(unsigned index);",
-        "unsigned oaif_d07_contract_count(void);",
-        "const char *oaif_d07_contract_id(unsigned index);",
-        "int oaif_d07_binary32_fields(unsigned *exponent_bits, unsigned *fraction_bits,"
+        "unsigned oaif_model_metadata_model_count(void);",
+        "const char *oaif_model_metadata_model_key(unsigned index);",
+        "const char *oaif_model_metadata_model_format(const char *key);",
+        "unsigned oaif_model_metadata_portable_type_count(unsigned model_index);",
+        "const char *oaif_model_metadata_portable_type_id(unsigned model_index, unsigned type_index);",
+        "const char *oaif_model_metadata_portable_type_kind(unsigned model_index, unsigned type_index);",
+        "unsigned oaif_model_metadata_rounding_mode_count(void);",
+        "const char *oaif_model_metadata_rounding_mode(unsigned index);",
+        "unsigned oaif_model_metadata_quality_member_count(void);",
+        "const char *oaif_model_metadata_quality_member(unsigned index);",
+        "unsigned oaif_model_metadata_dimension_count(void);",
+        "const char *oaif_model_metadata_dimension(unsigned index);",
+        "unsigned oaif_model_metadata_quantity_count(void);",
+        "const char *oaif_model_metadata_quantity_id(unsigned index);",
+        "unsigned oaif_model_metadata_unit_count(void);",
+        "const char *oaif_model_metadata_unit_id(unsigned index);",
+        "const char *oaif_model_metadata_unit_quantity(unsigned index);",
+        "const char *oaif_model_metadata_unit_scale_numerator(unsigned index);",
+        "const char *oaif_model_metadata_unit_scale_denominator(unsigned index);",
+        "unsigned oaif_model_metadata_operation_count(void);",
+        "const char *oaif_model_metadata_operation_id(unsigned index);",
+        "unsigned oaif_model_metadata_contract_count(void);",
+        "const char *oaif_model_metadata_contract_id(unsigned index);",
+        "int oaif_model_metadata_binary32_fields(unsigned *exponent_bits, unsigned *fraction_bits,"
         " unsigned *bias);",
         "#ifdef __cplusplus",
         "}",
@@ -218,42 +218,42 @@ def _c_source(metadata):
         f"/* {GENERATED_FROM} */",
         f"/* {SPDX_IDENTIFIER} */",
         f"/* {SPDX_COPYRIGHT} */",
-        '#include "oaif/d07/model_metadata.h"',
+        '#include "oaif/model_metadata/model_metadata.h"',
         "#include <stddef.h>",
         "#include <string.h>",
         "",
     ]
-    parts.append(_c_array("oaif_d07_model_keys", keys))
+    parts.append(_c_array("oaif_model_metadata_model_keys", keys))
     v1 = models["portable-types-1"]["payload"]["types"]
     v2 = models["portable-types-2"]["payload"]["types"]
-    parts.append(_c_array("oaif_d07_v1_type_ids", [t["id"] for t in v1]))
-    parts.append(_c_array("oaif_d07_v1_type_kinds", [t["kind"] for t in v1]))
-    parts.append(_c_array("oaif_d07_v2_type_ids", [t["id"] for t in v2]))
-    parts.append(_c_array("oaif_d07_v2_type_kinds", [t["kind"] for t in v2]))
-    parts.append(_c_array("oaif_d07_rounding_modes", fp["rounding_modes"]))
+    parts.append(_c_array("oaif_model_metadata_v1_type_ids", [t["id"] for t in v1]))
+    parts.append(_c_array("oaif_model_metadata_v1_type_kinds", [t["kind"] for t in v1]))
+    parts.append(_c_array("oaif_model_metadata_v2_type_ids", [t["id"] for t in v2]))
+    parts.append(_c_array("oaif_model_metadata_v2_type_kinds", [t["kind"] for t in v2]))
+    parts.append(_c_array("oaif_model_metadata_rounding_modes", fp["rounding_modes"]))
     quality = next(t for t in v1 if t["id"] == "quality")
-    parts.append(_c_array("oaif_d07_quality_members", quality["members"]))
-    parts.append(_c_array("oaif_d07_dimensions", pq["dimension_order"]))
-    parts.append(_c_array("oaif_d07_quantity_ids", [q["id"] for q in pq["quantities"]]))
+    parts.append(_c_array("oaif_model_metadata_quality_members", quality["members"]))
+    parts.append(_c_array("oaif_model_metadata_dimensions", pq["dimension_order"]))
+    parts.append(_c_array("oaif_model_metadata_quantity_ids", [q["id"] for q in pq["quantities"]]))
     units = pq["units"]
-    parts.append(_c_array("oaif_d07_unit_ids", [u["id"] for u in units]))
-    parts.append(_c_array("oaif_d07_unit_quantities", [u["quantity"] for u in units]))
-    parts.append(_c_array("oaif_d07_unit_scale_numerators",
+    parts.append(_c_array("oaif_model_metadata_unit_ids", [u["id"] for u in units]))
+    parts.append(_c_array("oaif_model_metadata_unit_quantities", [u["quantity"] for u in units]))
+    parts.append(_c_array("oaif_model_metadata_unit_scale_numerators",
                           [u["scale"]["numerator"] for u in units]))
-    parts.append(_c_array("oaif_d07_unit_scale_denominators",
+    parts.append(_c_array("oaif_model_metadata_unit_scale_denominators",
                           [u["scale"]["denominator"] for u in units]))
     ops = models["common-outcomes"]["payload"]["operations"]
-    parts.append(_c_array("oaif_d07_operation_ids", [o["id"] for o in ops]))
+    parts.append(_c_array("oaif_model_metadata_operation_ids", [o["id"] for o in ops]))
     contracts = models["dependency"]["payload"]["contracts"]
-    parts.append(_c_array("oaif_d07_contract_ids", [c["id"] for c in contracts]))
+    parts.append(_c_array("oaif_model_metadata_contract_ids", [c["id"] for c in contracts]))
     parts.append(f"""
-unsigned oaif_d07_model_count(void) {{ return {len(keys)}u; }}
+unsigned oaif_model_metadata_model_count(void) {{ return {len(keys)}u; }}
 
-const char *oaif_d07_model_key(unsigned index) {{
-    return index < {len(keys)}u ? oaif_d07_model_keys[index] : NULL;
+const char *oaif_model_metadata_model_key(unsigned index) {{
+    return index < {len(keys)}u ? oaif_model_metadata_model_keys[index] : NULL;
 }}
 
-const char *oaif_d07_model_format(const char *key) {{
+const char *oaif_model_metadata_model_format(const char *key) {{
     if (key == NULL) return NULL;
     if (strcmp(key, "common-outcomes") == 0) return OAIF_D07_COMMON_OUTCOMES_FORMAT;
     if (strcmp(key, "dependency") == 0) return OAIF_D07_DEPENDENCY_FORMAT;
@@ -264,83 +264,83 @@ const char *oaif_d07_model_format(const char *key) {{
     return NULL;
 }}
 
-unsigned oaif_d07_portable_type_count(unsigned model_index) {{
+unsigned oaif_model_metadata_portable_type_count(unsigned model_index) {{
     if (model_index == 0u) return OAIF_D07_PORTABLE_TYPES_V1_TYPE_COUNT;
     if (model_index == 1u) return OAIF_D07_PORTABLE_TYPES_V2_TYPE_COUNT;
     return 0u;
 }}
 
-const char *oaif_d07_portable_type_id(unsigned model_index, unsigned type_index) {{
+const char *oaif_model_metadata_portable_type_id(unsigned model_index, unsigned type_index) {{
     if (model_index == 0u)
-        return type_index < OAIF_D07_PORTABLE_TYPES_V1_TYPE_COUNT ? oaif_d07_v1_type_ids[type_index] : NULL;
+        return type_index < OAIF_D07_PORTABLE_TYPES_V1_TYPE_COUNT ? oaif_model_metadata_v1_type_ids[type_index] : NULL;
     if (model_index == 1u)
-        return type_index < OAIF_D07_PORTABLE_TYPES_V2_TYPE_COUNT ? oaif_d07_v2_type_ids[type_index] : NULL;
+        return type_index < OAIF_D07_PORTABLE_TYPES_V2_TYPE_COUNT ? oaif_model_metadata_v2_type_ids[type_index] : NULL;
     return NULL;
 }}
 
-const char *oaif_d07_portable_type_kind(unsigned model_index, unsigned type_index) {{
+const char *oaif_model_metadata_portable_type_kind(unsigned model_index, unsigned type_index) {{
     if (model_index == 0u)
-        return type_index < OAIF_D07_PORTABLE_TYPES_V1_TYPE_COUNT ? oaif_d07_v1_type_kinds[type_index] : NULL;
+        return type_index < OAIF_D07_PORTABLE_TYPES_V1_TYPE_COUNT ? oaif_model_metadata_v1_type_kinds[type_index] : NULL;
     if (model_index == 1u)
-        return type_index < OAIF_D07_PORTABLE_TYPES_V2_TYPE_COUNT ? oaif_d07_v2_type_kinds[type_index] : NULL;
+        return type_index < OAIF_D07_PORTABLE_TYPES_V2_TYPE_COUNT ? oaif_model_metadata_v2_type_kinds[type_index] : NULL;
     return NULL;
 }}
 
-unsigned oaif_d07_rounding_mode_count(void) {{ return OAIF_D07_ROUNDING_MODE_COUNT; }}
+unsigned oaif_model_metadata_rounding_mode_count(void) {{ return OAIF_D07_ROUNDING_MODE_COUNT; }}
 
-const char *oaif_d07_rounding_mode(unsigned index) {{
-    return index < OAIF_D07_ROUNDING_MODE_COUNT ? oaif_d07_rounding_modes[index] : NULL;
+const char *oaif_model_metadata_rounding_mode(unsigned index) {{
+    return index < OAIF_D07_ROUNDING_MODE_COUNT ? oaif_model_metadata_rounding_modes[index] : NULL;
 }}
 
-unsigned oaif_d07_quality_member_count(void) {{ return OAIF_D07_QUALITY_MEMBER_COUNT; }}
+unsigned oaif_model_metadata_quality_member_count(void) {{ return OAIF_D07_QUALITY_MEMBER_COUNT; }}
 
-const char *oaif_d07_quality_member(unsigned index) {{
-    return index < OAIF_D07_QUALITY_MEMBER_COUNT ? oaif_d07_quality_members[index] : NULL;
+const char *oaif_model_metadata_quality_member(unsigned index) {{
+    return index < OAIF_D07_QUALITY_MEMBER_COUNT ? oaif_model_metadata_quality_members[index] : NULL;
 }}
 
-unsigned oaif_d07_dimension_count(void) {{ return OAIF_D07_DIMENSION_COUNT; }}
+unsigned oaif_model_metadata_dimension_count(void) {{ return OAIF_D07_DIMENSION_COUNT; }}
 
-const char *oaif_d07_dimension(unsigned index) {{
-    return index < OAIF_D07_DIMENSION_COUNT ? oaif_d07_dimensions[index] : NULL;
+const char *oaif_model_metadata_dimension(unsigned index) {{
+    return index < OAIF_D07_DIMENSION_COUNT ? oaif_model_metadata_dimensions[index] : NULL;
 }}
 
-unsigned oaif_d07_quantity_count(void) {{ return OAIF_D07_QUANTITY_COUNT; }}
+unsigned oaif_model_metadata_quantity_count(void) {{ return OAIF_D07_QUANTITY_COUNT; }}
 
-const char *oaif_d07_quantity_id(unsigned index) {{
-    return index < OAIF_D07_QUANTITY_COUNT ? oaif_d07_quantity_ids[index] : NULL;
+const char *oaif_model_metadata_quantity_id(unsigned index) {{
+    return index < OAIF_D07_QUANTITY_COUNT ? oaif_model_metadata_quantity_ids[index] : NULL;
 }}
 
-unsigned oaif_d07_unit_count(void) {{ return OAIF_D07_UNIT_COUNT; }}
+unsigned oaif_model_metadata_unit_count(void) {{ return OAIF_D07_UNIT_COUNT; }}
 
-const char *oaif_d07_unit_id(unsigned index) {{
-    return index < OAIF_D07_UNIT_COUNT ? oaif_d07_unit_ids[index] : NULL;
+const char *oaif_model_metadata_unit_id(unsigned index) {{
+    return index < OAIF_D07_UNIT_COUNT ? oaif_model_metadata_unit_ids[index] : NULL;
 }}
 
-const char *oaif_d07_unit_quantity(unsigned index) {{
-    return index < OAIF_D07_UNIT_COUNT ? oaif_d07_unit_quantities[index] : NULL;
+const char *oaif_model_metadata_unit_quantity(unsigned index) {{
+    return index < OAIF_D07_UNIT_COUNT ? oaif_model_metadata_unit_quantities[index] : NULL;
 }}
 
-const char *oaif_d07_unit_scale_numerator(unsigned index) {{
-    return index < OAIF_D07_UNIT_COUNT ? oaif_d07_unit_scale_numerators[index] : NULL;
+const char *oaif_model_metadata_unit_scale_numerator(unsigned index) {{
+    return index < OAIF_D07_UNIT_COUNT ? oaif_model_metadata_unit_scale_numerators[index] : NULL;
 }}
 
-const char *oaif_d07_unit_scale_denominator(unsigned index) {{
-    return index < OAIF_D07_UNIT_COUNT ? oaif_d07_unit_scale_denominators[index] : NULL;
+const char *oaif_model_metadata_unit_scale_denominator(unsigned index) {{
+    return index < OAIF_D07_UNIT_COUNT ? oaif_model_metadata_unit_scale_denominators[index] : NULL;
 }}
 
-unsigned oaif_d07_operation_count(void) {{ return OAIF_D07_COMMON_OUTCOME_OPERATION_COUNT; }}
+unsigned oaif_model_metadata_operation_count(void) {{ return OAIF_D07_COMMON_OUTCOME_OPERATION_COUNT; }}
 
-const char *oaif_d07_operation_id(unsigned index) {{
-    return index < OAIF_D07_COMMON_OUTCOME_OPERATION_COUNT ? oaif_d07_operation_ids[index] : NULL;
+const char *oaif_model_metadata_operation_id(unsigned index) {{
+    return index < OAIF_D07_COMMON_OUTCOME_OPERATION_COUNT ? oaif_model_metadata_operation_ids[index] : NULL;
 }}
 
-unsigned oaif_d07_contract_count(void) {{ return OAIF_D07_DEPENDENCY_CONTRACT_COUNT; }}
+unsigned oaif_model_metadata_contract_count(void) {{ return OAIF_D07_DEPENDENCY_CONTRACT_COUNT; }}
 
-const char *oaif_d07_contract_id(unsigned index) {{
-    return index < OAIF_D07_DEPENDENCY_CONTRACT_COUNT ? oaif_d07_contract_ids[index] : NULL;
+const char *oaif_model_metadata_contract_id(unsigned index) {{
+    return index < OAIF_D07_DEPENDENCY_CONTRACT_COUNT ? oaif_model_metadata_contract_ids[index] : NULL;
 }}
 
-int oaif_d07_binary32_fields(unsigned *exponent_bits, unsigned *fraction_bits, unsigned *bias) {{
+int oaif_model_metadata_binary32_fields(unsigned *exponent_bits, unsigned *fraction_bits, unsigned *bias) {{
     if (exponent_bits == NULL || fraction_bits == NULL || bias == NULL) return 0;
     *exponent_bits = OAIF_D07_BINARY32_EXPONENT_BITS;
     *fraction_bits = OAIF_D07_BINARY32_FRACTION_BITS;
@@ -357,18 +357,18 @@ def generate(definitions):
     metadata = build_metadata(definitions)
     body = dump(metadata)
     return {
-        "bindings/d07/generated/model_metadata.json": body,
-        "bindings/d07/generated/model_metadata.py":
+        "bindings/model-metadata/generated/model_metadata.json": body,
+        "bindings/model-metadata/generated/model_metadata.py":
             "# Generated by generators.model_metadata; do not edit.\n"
             f"# {GENERATED_FROM}\n# {SPDX_IDENTIFIER}\n# {SPDX_COPYRIGHT}\n"
             "METADATA = "
             + py_dump(metadata) + "\n",
-        "bindings/d07/generated/model_metadata.mjs":
+        "bindings/model-metadata/generated/model_metadata.mjs":
             "// Generated by generators.model_metadata; do not edit.\n"
             f"// {GENERATED_FROM}\n// {SPDX_IDENTIFIER}\n// {SPDX_COPYRIGHT}\n"
             "export const METADATA = " + body.rstrip() + ";\n",
-        "bindings/c/include/oaif/d07/model_metadata.h": _c_header(metadata),
-        "bindings/c/d07_model_metadata.c": _c_source(metadata),
+        "bindings/c/include/oaif/model_metadata/model_metadata.h": _c_header(metadata),
+        "bindings/c/model_metadata.c": _c_source(metadata),
     }
 
 

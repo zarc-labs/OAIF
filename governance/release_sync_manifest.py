@@ -32,7 +32,7 @@ from governance.validate_inventory import HEX40, valid_digest, valid_path
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "oaif.release-sync-manifest/1"
 TOOL = "governance/release_sync_manifest.py"
-TOOL_VERSION = "e08-release-sync-manifest/1"
+TOOL_VERSION = "release-engineering-release-sync-manifest/1"
 STATUS = "MANIFEST_PREPARED_REVIEW_ONLY"
 
 OAIF_REPOSITORY = "zarc-labs/OAIF"
@@ -132,16 +132,16 @@ ARTIFACT_CLASSES = (
     },
     {
         "artifact": "SBOM",
-        "producer": "Programme D track D09 publication infrastructure",
+        "producer": "Programme D track publication-infrastructure publication infrastructure",
         "state": "PENDING_PREREQUISITE",
-        "prerequisite": "D09 governance/sbom_generator.py merged",
-        "limitation": "Owned by D09; this track records a reference only and never fabricates an SBOM.",
+        "prerequisite": "publication-infrastructure governance/sbom_generator.py merged",
+        "limitation": "Owned by publication-infrastructure; this track records a reference only and never fabricates an SBOM.",
     },
     {
         "artifact": "PROVENANCE_AND_SIGNATURE",
-        "producer": "Programme D track D09 publication infrastructure",
+        "producer": "Programme D track publication-infrastructure publication infrastructure",
         "state": "PENDING_PREREQUISITE",
-        "prerequisite": "D09 governance/provenance_recorder.py merged and a signing decision recorded",
+        "prerequisite": "publication-infrastructure governance/provenance_recorder.py merged and a signing decision recorded",
         "limitation": "Source authentication is NOT VERIFIED by this track.",
     },
     {
@@ -153,14 +153,14 @@ ARTIFACT_CLASSES = (
     },
     {
         "artifact": "COMPATIBILITY_MATRIX",
-        "producer": "Programme E track E08 (governance/compatibility_matrix.py)",
+        "producer": "Programme E track release-engineering (governance/compatibility_matrix.py)",
         "state": "PENDING_PREREQUISITE",
         "prerequisite": "merged B/C consumer increments and an approved semantic-and-compatibility review",
         "limitation": "The matrix tool reports review-only compatibility candidates, never approved compatibility.",
     },
     {
         "artifact": "KNOWN_LIMITATIONS",
-        "producer": "Programme E track E08 (this manifest)",
+        "producer": "Programme E track release-engineering (this manifest)",
         "state": "OBSERVED_LOCAL_INPUT",
         "prerequisite": None,
         "limitation": "The recorded limitations are a partial list, not an exhaustive audit.",
@@ -197,7 +197,7 @@ RELEASE_APPROVAL = {
 }
 
 PREREQUISITES = (
-    "D09 publication infrastructure merged (governance/publication_checklist.py, "
+    "publication-infrastructure publication infrastructure merged (governance/publication_checklist.py, "
     "governance/sbom_generator.py, governance/provenance_recorder.py, "
     "governance/release_manifest.py)",
     "Merged D-contract approvals recorded in a reviewed admission transition",
@@ -214,7 +214,7 @@ BASE_LIMITATIONS = (
     "Source authentication is NOT VERIFIED; no signer identity is established.",
     "Draft contract identities are review inputs, not normative admission or approved compatibility.",
     "The current contract authority remains zarc-labs/ZARC; OAIF draft material does not supersede it.",
-    "SBOM, provenance and signature artifacts are owned by Programme D track D09 and are not fabricated here.",
+    "SBOM, provenance and signature artifacts are owned by Programme D track publication-infrastructure and are not fabricated here.",
     "Sibling repository observations are read-only and limited to the resolved Git revision and probed files.",
     "CI pins CPython 3.12 hash-pinned dependencies; a host interpreter other than 3.12 does not qualify a release.",
 )
