@@ -1,15 +1,24 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 // Review-only SDK consumer example: consume the generated model-metadata model metadata.
-// Runs from any copy of the tree (independent consumption). Node ESM.
+// Runs from any copy of the tree (independent consumption): it resolves every input
+// relative to its own location and needs only this subtree, per the consumption
+// contract in sdk/packaging-model-metadata.md. Node ESM.
 // Exits non-zero on any semantic disagreement. No normative admission.
 import * as modelMetadata from "../../bindings/js/model_metadata.mjs";
 
 let checks = 0;
+// BigInt renders as its exact decimal text, never as a Number, so an exact
+// [BigInt, BigInt] comparison is asserted on the BigInt values themselves.
+// (The decimal-string rendering is only for the diagnostic message.)
+function render(value) {
+  return JSON.stringify(value, (_key, item) =>
+    typeof item === "bigint" ? item.toString() : item);
+}
 function expect(label, actual, expected) {
   checks += 1;
-  const a = JSON.stringify(actual);
-  const e = JSON.stringify(expected);
+  const a = render(actual);
+  const e = render(expected);
   if (a !== e) throw new Error(`model-metadata consumer mismatch ${label}: ${a} != ${e}`);
 }
 
@@ -49,8 +58,35 @@ const dims = modelMetadata.dimensionOrder();
 expect("dimension_count", dims.length, 7);
 expect("first_dimension", dims[0], "length");
 expect("unit_count", modelMetadata.units().length, 46);
-expect("ppm_scale", modelMetadata.unitScale("ppm").map(String), ["1", "1000000"]);
+// Exact BigInt equality: no downcast to Number and no decimal-string downgrade is
+// needed to assert the value (bindings/js/model_metadata.mjs, value contract).
+expect("ppm_scale_exact_bigint", modelMetadata.unitScale("ppm"), [1n, 1000000n]);
+expect("ppm_scale_bigint_type", modelMetadata.unitScale("ppm").every((v) => typeof v === "bigint"), true);
+expect("ppm_scale_wire_form", modelMetadata.unitScale("ppm").map((v) => v.toString()), ["1", "1000000"]);
 expect("degC_quantity", modelMetadata.unit("degC").quantity, "absolute-temperature");
 expect("length_quantity", modelMetadata.unit("m").quantity, "length");
+// Single error convention: every miss is null, and no miss throws.
+for (const miss of [
+  ["modelFormat", () => modelMetadata.modelFormat("no-such-model")],
+  ["portableTypes", () => modelMetadata.portableTypes("dependency")],
+  ["typeKind", () => modelMetadata.typeKind("portable-types-1", "no-such-type")],
+  ["enumMembers", () => modelMetadata.enumMembers("portable-types-1", "flag")],
+  ["recordFields", () => modelMetadata.recordFields("portable-types-1", "quality")],
+  ["floatingPointFormat", () => modelMetadata.floatingPointFormat("binary128")],
+  ["unit", () => modelMetadata.unit("furlongs")],
+  ["unitScale", () => modelMetadata.unitScale("furlongs")],
+  ["inheritedKey", () => modelMetadata.modelFormat("constructor")],
+]) {
+  checks += 1;
+  let outcome;
+  try {
+    outcome = miss[1]();
+  } catch (error) {
+    throw new Error(`model-metadata consumer: ${miss[0]} threw ${error.name} on a miss`);
+  }
+  if (outcome !== null) {
+    throw new Error(`model-metadata consumer mismatch miss ${miss[0]}: ${render(outcome)} != null`);
+  }
+}
 
 console.log(`model-metadata JavaScript consumer OK (${checks} semantic checks)`);

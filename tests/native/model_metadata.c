@@ -145,7 +145,35 @@ static const char *const MODEL_KEYS[6] = {
     "portable-types-1", "portable-types-2"
 };
 
-int main(void) {
+/* Cross-binding contract dump: "<unit-id> <numerator> <denominator>" per line,
+ * every scale rendered as the decimal string the C API exposes. Run by
+ * tests/test_model_metadata_bindings_semantics.py, which compares these exact
+ * strings against the Python int tuple and the JavaScript BigInt tuple for all
+ * 46 units. The C form is the wire form; no numeric conversion happens here. */
+static int dump_scales(void) {
+    unsigned count = oaif_model_metadata_unit_count();
+    unsigned index;
+    for (index = 0u; index < count; index++) {
+        const char *id = oaif_model_metadata_unit_id(index);
+        const char *numerator = oaif_model_metadata_unit_scale_numerator(index);
+        const char *denominator = oaif_model_metadata_unit_scale_denominator(index);
+        if (id == NULL || numerator == NULL || denominator == NULL) {
+            printf("model-metadata scale dump: NULL at index %u\n", index);
+            return 1;
+        }
+        printf("%s %s %s\n", id, numerator, denominator);
+    }
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    if (argc == 2 && strcmp(argv[1], "--scales") == 0) {
+        return dump_scales();
+    }
+    if (argc != 1) {
+        printf("model-metadata native test: usage: %s [--scales]\n", argv[0]);
+        return 2;
+    }
     expect_str("generator", OAIF_D07_GENERATOR, "model-metadata/1");
     expect_str("status", OAIF_D07_STATUS, "REVIEW_ONLY");
     expect_uint("model_count", oaif_model_metadata_model_count(), 6u);
@@ -235,6 +263,18 @@ int main(void) {
         expect_str("unit_denominator", oaif_model_metadata_unit_scale_denominator(i), UNITS[i].denominator);
     }
     expect_uint("unit_range", oaif_model_metadata_unit_id(46u) == NULL, 1u);
+    /* Documented storage contract (bindings/c/include/oaif/model_metadata/
+     * model_metadata.h): accessors hand back pointers into static process-
+     * lifetime tables and allocate nothing, so repeated calls for the same
+     * index return the same object and nothing is owned by the caller. This
+     * asserts identity across calls, not a measured lifetime. */
+    expect_uint("unit_id_static",
+                oaif_model_metadata_unit_id(0u) == oaif_model_metadata_unit_id(0u), 1u);
+    expect_uint("unit_scale_static",
+                oaif_model_metadata_unit_scale_numerator(45u)
+                    == oaif_model_metadata_unit_scale_numerator(45u), 1u);
+    expect_uint("model_key_static",
+                oaif_model_metadata_model_key(0u) == oaif_model_metadata_model_key(0u), 1u);
 
     expect_uint("operation_count_macro", OAIF_D07_COMMON_OUTCOME_OPERATION_COUNT, 24u);
     expect_uint("operation_count_api", oaif_model_metadata_operation_count(), 24u);

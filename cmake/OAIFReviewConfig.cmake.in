@@ -11,15 +11,31 @@ set(OAIFReview_VERSION_MAJOR "@OAIFReview_VERSION_MAJOR@")
 set(OAIFReview_VERSION_MINOR "@OAIFReview_VERSION_MINOR@")
 set(OAIFReview_VERSION_PATCH "@OAIFReview_VERSION_PATCH@")
 include("${CMAKE_CURRENT_LIST_DIR}/OAIFReviewTargets.cmake")
-foreach(component IN ITEMS numeric counter d07_model_metadata)
+# Component names are exactly the EXPORT_NAME properties declared by the targets
+# in the top-level CMakeLists.txt: that target property is the single source of
+# the package's component spelling, because the loop below resolves a component
+# through OAIFReview::<name>. The list here is a mirror of it, never an
+# independent name. sdk/packaging-model-metadata.md must use the same spelling.
+# The guard test
+# tests/test_model_metadata_bindings_semantics.py::D07CMakeSurfaceTests recomputes
+# both lists and fails if they differ, so a target renamed on one side and not the
+# other cannot ship, even on hosts with no CMake installed.
+# The model-metadata component is the semantic name only. The campaign codename
+# prefix this track used before the 2026-12-18 owner-authorized cutover is not a
+# component and no alias is published for it: the rename of the public CMake
+# surface is docs/codename-rename-map.md section 6 item 1, executed under scope
+# decision A of governance/codename-cutover-decision-2026-12-18.json. Requesting
+# the retired spelling fails as an unknown component, which is the intended
+# cutover behaviour.
+set(_OAIFReview_COMPONENTS numeric counter model_metadata)
+foreach(component IN LISTS _OAIFReview_COMPONENTS)
     set(OAIFReview_${component}_FOUND FALSE)
     if(TARGET OAIFReview::${component})
         set(OAIFReview_${component}_FOUND TRUE)
     endif()
 endforeach()
 foreach(component IN LISTS OAIFReview_FIND_COMPONENTS)
-    if(NOT component STREQUAL "numeric" AND NOT component STREQUAL "counter"
-       AND NOT component STREQUAL "d07_model_metadata")
+    if(NOT component IN_LIST _OAIFReview_COMPONENTS)
         set(OAIFReview_${component}_FOUND FALSE)
     endif()
 endforeach()
