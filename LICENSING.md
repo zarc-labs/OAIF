@@ -167,3 +167,28 @@ Deterministic review SBOMs are produced by `governance/sbom_generator.py`
 for exact commits. SBOM licensing fields are intentionally `NOASSERTION`:
 the SBOM is a review artifact and draws no license conclusion from the
 presence or absence of file headers.
+
+## Third-party text and external standards
+
+Two third-party rights surfaces are recorded, neither of which is cleared:
+
+- **RFC-derived keyword text.** `specifications/draft-common-vocabulary.md`
+  reproduces the RFC 2119 / RFC 8179 keyword meanings. It now carries the IETF
+  Trust / BCP 78 legal-provisions notice for that text, and
+  `governance/rfc-keyword-rights-review.json` records the position: the notice
+  is recorded, the rights question is open, and clearance is routed to the
+  owner with external legal review. `tests/test_rfc_keyword_rights_notice.py`
+  fails any future file that reproduces RFC keyword text without the notice.
+  Nothing in this repository issues a clearance opinion on that reproduction.
+- **External standard citations.** `governance/external-standards-register.json`
+  records which external standards are relevant to which OAIF decisions and
+  profiles, what each requires, how far OAIF's position is graded, and where
+  evidence inside this repository points. The standards themselves are
+  copyright- or licence-restricted documents: this repository reproduces no
+  standard text, quotes no clause text, and asserts no compliance, conformity
+  or certification against any of them. Grading is conservative and each row
+  names what remains unverified.
+
+Both registers are review evidence for an implementer's own assurance and
+rights work. They are not a licence grant, not rights clearance and not a
+statement that any OAIF artifact conforms to anything.
