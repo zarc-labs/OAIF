@@ -367,6 +367,18 @@ jobs:
     name: Python and Node conformance suite on Windows (gating)
     runs-on: windows-2022
     timeout-minutes: 45
+    defaults:
+      run:
+        # On a Windows runner the default shell is pwsh, which does not interpret
+        # `set -eu`, `$VAR/x/y` paths or `$(...)` substitution; the first step of this
+        # job failed with `Set-Variable: A parameter cannot be found that matches
+        # parameter name 'eu'` before any test executed (run 50360987652, job
+        # 155362703519). The same "shell: bash + set -eu is load-bearing" reasoning
+        # recorded on native-windows applies to every step here, so it is declared once
+        # at job level rather than per step: a new step cannot silently inherit pwsh.
+        # This is a shell-layout fact, not a capability filter, so the step bodies stay
+        # byte-identical to the macOS leg.
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

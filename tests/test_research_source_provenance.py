@@ -34,11 +34,22 @@ def read(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
+def source_csv_rows():
+    """The increment-01 register rows, read from the file's own bytes.
+
+    ``newline`` is passed to ``io.StringIO``, not to ``Path.read_text``: the latter only
+    gained the argument in Python 3.13, while the hash-pinned verification interpreter
+    this repository gates on is 3.12. Reading bytes and decoding here also keeps the CSV's
+    recorded line endings intact for the parser instead of normalising them first.
+    """
+    raw = (ROOT / "research/increment-01/sources.csv").read_bytes().decode("utf-8")
+    return csv.reader(io.StringIO(raw, newline=""))
+
+
 def register_inventory():
     """Every (increment, source_id, url) the research registers actually hold."""
     found = []
-    csv_rows = list(csv.reader(io.StringIO(
-        (ROOT / "research/increment-01/sources.csv").read_text(encoding="utf-8", newline=""))))
+    csv_rows = list(source_csv_rows())
     header = csv_rows[0]
     for row in (r for r in csv_rows[1:] if r):
         record = dict(zip(header, row))
@@ -125,8 +136,7 @@ class ResearchSourceProvenanceTests(unittest.TestCase):
                 for field in NEW_FIELDS:
                     self.assertIn(field, source,
                                   "increment-02 record lost its in-place provenance field")
-        header = next(csv.reader(io.StringIO(
-            (ROOT / "research/increment-01/sources.csv").read_text(encoding="utf-8", newline=""))))
+        header = next(source_csv_rows())
         for field in ("licence", "access_restriction"):
             self.assertIn(field, header, "increment-01 CSV dropped its " + field + " column")
         blocked = [r["increment"] for r in self.register["registers"] if not r["in_place_extension"]]
