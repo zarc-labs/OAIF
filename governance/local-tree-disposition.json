@@ -5212,6 +5212,22 @@
    "consumers": "release reviewers, maintainers and the decision-record naming gate; indexed by governance/decision-records/index.md; continues governance/decision-records/2026-12-18-004-release-act-execution.md without superseding it",
    "relevance": "measured candidate-to-main divergence, release-surface truthfulness and the gates that remain open after promotion",
    "steward": "OAIF maintainers"
+  },
+  {
+   "path": "research/global-sdv-coverage-2026-12-18/README.md",
+   "disposition": "RETAIN",
+   "purpose": "Dated 2026-12-18 worldwide software-defined-vehicle research record, labelled PROPOSED / REVIEW ONLY / NON-NORMATIVE against baseline 137acf3e48909e7358d67c39a6dcac450829040c: a regional and segment stakeholder discovery register, a 55-entry public source index with evidence type and OAIF implication per source, an explicit standards-mapping backlog of unverified leads, and a seven-step engineering execution and release-gate sequence. It records that the surfaced sources were assessed at overview or extract level only, that no complete normative clause survey, proprietary API audit, source-code import, rights clearance or external conformance campaign was completed, and that several regions lack sufficient public evidence.",
+   "consumers": "OAIF maintainers and reviewers deriving candidate requirements for the global SDV coverage increment; read together with research/global-sdv-coverage-2026-12-18/coverage-obligations.csv",
+   "relevance": "requirements research and stakeholder-discovery evidence; listing an organization is not proof of an SDV platform or of participation in OAIF, and no rights, trademark, normative admission, production qualification or release authorization is implied",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "research/global-sdv-coverage-2026-12-18/coverage-obligations.csv",
+   "disposition": "RETAIN",
+   "purpose": "Machine-readable register of the 80 proposed coverage obligations GSDV-01 to GSDV-80 (20 NEW, 24 EXTEND, 30 MAP and 6 RECONCILE; 44 P0, 35 P1 and 1 P2) across 73 domain values, each row carrying a title, the proposed obligation, the acceptance-evidence wording and preliminary related OAIF candidate requirement IDs, with every row set to status PROPOSED_REVIEW_ONLY.",
+   "consumers": "OAIF maintainers and reviewers dispositioning each proposal as existing, refinement, external mapping, genuinely new or explicitly excluded; the requirement-derivation and traceability review steps",
+   "relevance": "candidate requirements coverage research; the related requirement IDs are preliminary trace leads rather than verified equivalence, and nothing here is an accepted requirement or proof that a new interface is necessary",
+   "steward": "OAIF maintainers"
   }
  ]
 }
