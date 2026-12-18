@@ -14,7 +14,13 @@ exact paired Python/JavaScript models with shared vectors.
 
 ## Rules under review
 
-- Token grammar: `[A-Za-z][A-Za-z0-9._-]{0,63}` for namespaces and identifiers.
+- Token grammar: `^[A-Za-z][A-Za-z0-9]*(?:[._-][A-Za-z0-9]+)*$` with a
+  64-character bound, for namespaces and identifiers. The tightened form is
+  rationaled in `idl/namespace-authority-v1.json` and is exercised by the
+  `ns-label-grammar-conforming` and `ns-label-grammar-non-conforming` vectors:
+  `a..b`, `a.`, `a-`, `a--b`, `.a`, a 65-character label and any embedded
+  whitespace are refused as `INVALID`, while every token previously in use
+  still conforms.
 - Namespaces must be declared before any define/resolve/retire against them
   (`UNKNOWN_NAMESPACE` otherwise); duplicate declaration is `DUPLICATE`.
 - Identifiers start at revision 1 (`BAD_FIRST_REVISION` otherwise); later
@@ -29,8 +35,12 @@ exact paired Python/JavaScript models with shared vectors.
 
 ## Files
 
-- `vectors.json` — 8 hand-written vectors, 31 events, expected per-event
+- `vectors.json` — 11 hand-written vectors, 59 events, expected per-event
   statuses written before implementation and verified unchanged.
+- Authority declarations: `idl/namespace-authority-v1.json` (namespace root,
+  segments, scoped uniqueness, collision handling, delegation) and
+  `idl/schema-identity-v1.json` (the `urn:oaif` disclaimer and the canonical
+  `$id` scheme), checked by `conformance/check_namespace_authority.mjs`.
 - `model.json` — review scope and fixture counts.
 - Implementations: `metamodel/namespace_model.py` and
   `metamodel/namespace_model.mjs`; vector checks:
@@ -40,7 +50,23 @@ exact paired Python/JavaScript models with shared vectors.
 
 ## Limits
 
-No cross-namespace uniqueness claim, no global identifier space, no aliasing,
-no version-range semantics (see the versioning review), and no admission of
-any namespace registry as normative. Formal semantics, reviewed generation
-and versioned admission remain open work for a later canonical metamodel.
+Uniqueness is claimed only within a declaration scope, where one scope is one
+ordered replay of one event sequence: inside a scope a namespace label is
+declared once and a `(namespace, identifier)` pair addresses one live entry.
+Two namespaces in the same scope may reuse an identifier (the `ns-cross-namespace-qualification`
+vector shows the same identifier resolving to two distinct bodies), and two
+independent scopes may declare the same namespace label with different
+meanings — this model replays one scope at a time and cannot see that, so it
+detects no cross-namespace or cross-scope collision. Cross-scope collision
+handling is therefore stated as a consumer obligation in
+`idl/namespace-authority-v1.json` with `implemented_in_this_revision: false`
+rather than implied by a status no evaluator emits.
+
+There is still no global identifier space, no implicit global search, no
+aliasing, no version-range semantics (see the versioning review), and no
+admission of any namespace registry as normative. The namespace root, the
+reserved/partner/open/illustrative segments and the delegation rule are now
+declared in `idl/namespace-authority-v1.json`; that declaration is
+repository-local text and obtains no registration anywhere. Formal semantics,
+reviewed generation and versioned admission remain open work for a later
+canonical metamodel.
