@@ -20,6 +20,13 @@ every referenced vector fixture on every check record. Nothing is executed
 against the mutable working tree.
 
 Missing toolchains are reported honestly as NOT_RUN, never as PASS.
+
+A summary of PASS is the *cross-language claim*. It is withheld (status
+``NOT_CLAIMED`` with the reasons listed in ``blockers`` and
+``cross_language_claim: REFUSED: ...``) unless every selected check executed with
+exit code 0, the checkout yields an exact 40-hex ``source_commit`` and
+``source_tree``, the tracked tree is clean, and every referenced vector fixture
+has a recorded digest. An empty selection claims nothing at all.
 """
 import argparse
 import hashlib
@@ -312,12 +319,40 @@ def aggregate(only=None, root=ROOT):
         finally:
             shutil.rmtree(archive, ignore_errors=True)
     statuses = {result["status"] for result in results}
+    # A cross-language claim needs three things at once: an executed clean run per
+    # check, an exact revision those runs are attributed to, and the digests of the
+    # fixtures they consumed. Anything less is reported, never claimed.
+    blockers = []
+    if not names:
+        blockers.append("no checks selected: an empty selection aggregates no evidence")
     if "FAIL" in statuses:
         summary = "FAIL"
     elif "NOT_RUN" in statuses:
         summary = "INCOMPLETE"
+        blockers.append("one or more checks were NOT_RUN: no cross-language agreement observed")
     else:
-        summary = "PASS"
+        unexecuted = sorted(row["name"] for row in results
+                            if row.get("executed") is not True
+                            or not isinstance(row.get("exit_code"), int)
+                            or row["exit_code"] != 0)
+        if unexecuted:
+            blockers.append(f"checks without a clean exit code: {unexecuted}")
+        if not (isinstance(commit, str) and HEX40.fullmatch(commit or "")):
+            blockers.append("no exact 40-hex source_commit: results are unattributable")
+        if not (isinstance(tree, str) and HEX40.fullmatch(tree or "")):
+            blockers.append("no exact 40-hex source_tree: the checked bytes are unproven")
+        if dirty:
+            blockers.append("tracked worktree is dirty: results are not attributable")
+        unbound = sorted(row["name"] for row in results
+                         if row["status"] == "PASS"
+                         and not set(row.get("vector_sources", []))
+                         <= set(binding["fixture_sha256"]))
+        if unbound:
+            blockers.append(f"checks whose fixtures carry no digest: {unbound}")
+        if not binding["fixture_sha256"]:
+            blockers.append("no fixture digests recorded")
+        summary = "PASS" if not blockers else "NOT_CLAIMED"
+    claimed = bool(commit) and bool(tree)
     return {"schema": "oaif.d08-crosslang-report/1", "status": "REVIEW_ONLY",
             "normative_admission": False, "independent_qualification": "NOT RUN",
             "vector_policy": "SHARED_PINNED_VECTORS_REFERENCED_NOT_DUPLICATED",
@@ -325,8 +360,15 @@ def aggregate(only=None, root=ROOT):
             "tracked_worktree_dirty": dirty,
             "execution_source": binding["execution_source"],
             "fixture_sha256": binding["fixture_sha256"],
-            "attribution": ("EXACT_COMMIT_AND_FIXTURE_DIGESTS" if commit and tree
-                            else "UNATTRIBUTED_NO_GIT_REVISION"),
+            "attribution": ("EXACT_COMMIT_AND_FIXTURE_DIGESTS" if claimed and not dirty
+                            else "UNATTRIBUTED_NO_GIT_REVISION" if not claimed
+                            else "REFUSED_DIRTY_TRACKED_WORKTREE"),
+            "checks_selected": len(names), "checks_executed": sum(
+                1 for row in results if row.get("executed") is True),
+            "cross_language_claim": (
+                "CLAIMED_AGAINST_" + commit[:12] if summary == "PASS"
+                else "REFUSED: " + "; ".join(blockers)),
+            "blockers": blockers,
             "environment": {"python": sys.version, "platform": platform.platform()},
             "checks": results, "status_summary": summary}
 

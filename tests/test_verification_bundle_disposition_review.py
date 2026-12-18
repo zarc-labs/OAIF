@@ -19,7 +19,8 @@ from pathlib import Path
 
 from conformance.verification_disposition import (BOUND, CANDIDATES, CASE_BINDINGS, DISPOSITIONS,
                                          INDEX, SUPPLEMENTS, UNBOUND, UNBOUND_NOTES,
-                                         binding_summary, compute_all, summary, validate_binding)
+                                         binding_summary, compute_all, load_inputs, summary,
+                                         validate_binding)
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCUMENT = ROOT / "docs/verification-bundle-disposition-review.md"
@@ -187,6 +188,87 @@ class ObligationBindingTests(unittest.TestCase):
         self.assertEqual(self.results["OAIF-REQ-C030"]["binding"], BOUND)
         self.assertTrue(all(row["disposition"] != "executable-test"
                             or row["binding"] == BOUND for row in self.results.values()))
+
+
+class BindingRefusalTests(unittest.TestCase):
+    """The binding gate must actually refuse, not merely accept the declared set."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.results = compute_all(ROOT)
+        cls.binding = binding_summary(cls.results)
+        cls.records_in = load_inputs(ROOT)[1]
+
+    def test_cited_case_that_does_not_exist_is_refused(self):
+        ok, reason = validate_binding(ROOT, "OAIF-REQ-C002",
+                                      "tests/test_review_metamodel.py#NoSuchCaseAtAll")
+        self.assertFalse(ok)
+        self.assertIn("case absent", reason)
+
+    def test_cited_case_in_absent_file_is_refused(self):
+        ok, reason = validate_binding(ROOT, "OAIF-REQ-C002",
+                                      "tests/test_no_such_review_file.py#NoTests.test_gone")
+        self.assertFalse(ok)
+        self.assertIn("cited test file absent", reason)
+
+    def test_citation_without_a_case_identifier_is_refused(self):
+        # A bare filename is exactly the old self-confirming claim shape.
+        ok, reason = validate_binding(ROOT, "OAIF-REQ-C002", "tests/test_review_metamodel.py")
+        self.assertFalse(ok)
+        self.assertIn("names no case identifier", reason)
+
+    def test_existing_case_that_does_not_name_the_requirement_is_refused(self):
+        # The case is real and is a test; it simply executes another obligation.
+        ok, reason = validate_binding(ROOT, "OAIF-REQ-C999",
+                                      "tests/test_review_metamodel.py#ReviewMetamodelTests.test_valid")
+        self.assertFalse(ok)
+        self.assertIn("does not state OAIF-REQ-C999", reason)
+
+    def test_non_test_function_is_not_an_executing_case(self):
+        ok, reason = validate_binding(ROOT, "OAIF-REQ-C030",
+                                      "tests/test_verification_bundle.py#head_revision")
+        self.assertFalse(ok)
+        self.assertNotEqual(reason, "")
+
+    def test_unbound_requirement_never_reaches_executable_test(self):
+        # A requirement no case in the tree names cannot be promoted by any route.
+        unclaimed = [r for r in self.results if r not in CASE_BINDINGS]
+        self.assertTrue(unclaimed)
+        for requirement in unclaimed:
+            with self.subTest(requirement=requirement):
+                self.assertEqual(self.results[requirement]["binding"], UNBOUND)
+                self.assertNotEqual(self.results[requirement]["disposition"], "executable-test")
+                self.assertRegex(self.results[requirement]["note"],
+                                 r"NO_EXECUTING_CASE|DESIGN_REVIEW_ONLY")
+
+    def test_method_string_contains_test_is_not_sufficient_evidence(self):
+        # This is the retired heuristic: 63 rows once claimed executable-test because
+        # the candidate's free-text method happened to contain "test". Rows that still
+        # say "test" but name no executing case must be reported below that class.
+        demoted = [r for r in sorted(records_in)
+                   if "test" in records_in[r]["method"]
+                   and self.results[r]["disposition"] != "executable-test"]
+        self.assertTrue(demoted, "the substring heuristic would still promote every row")
+        for requirement in demoted:
+            with self.subTest(requirement=requirement):
+                row = self.results[requirement]
+                self.assertNotEqual(row["disposition"], "executable-test")
+                self.assertIn(row["disposition"], ("review", "analysis", "external-gate"))
+
+    def test_no_promotion_override_exists(self):
+        import conformance.verification_disposition as module
+        self.assertFalse(hasattr(module, "OVERRIDES"))
+        self.assertNotIn("OAIF-REQ-C030", UNBOUND_NOTES)
+        # C030 keeps its class only while its bindings keep validating against the tree.
+        for cite in CASE_BINDINGS["OAIF-REQ-C030"]:
+            self.assertTrue(validate_binding(ROOT, "OAIF-REQ-C030", cite)[0], cite)
+
+    def test_binding_counts_are_reported_not_assumed(self):
+        # The measured numbers must be internally consistent with the row set.
+        self.assertEqual(self.binding["bound"] + self.binding["unbound"],
+                         self.binding["requirements"])
+        self.assertEqual(self.binding["executable_test_unbound"], 0)
+        self.assertLess(self.binding["executable_test"], self.binding["requirements"])
 
 
 if __name__ == "__main__":
