@@ -62,6 +62,17 @@
       "successor_action": "None further; this document is the non-frozen citation point referenced by the register."
     },
     {
+      "path": "test-vectors/floating-point-model-v2.json",
+      "family": "floating-point-model",
+      "editions_cited_at_authoring": ["754-2008", "754-2019"],
+      "clause_forms_cited_at_authoring": [],
+      "authored_against": "IEEE Std 754-2008 and IEEE Std 754-2019, both named for the format parameters and the roundTiesToEven default",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": false,
+      "position": "Outside this track's edit scope: the numeric-oracle track authored this -v2 revision in the same Wave-2 integration. The review-model vector revision is executed by both the Node and the Python evaluator. Its reference line names both editions and states expressly that subclause numbers are not quoted because the normative IEEE text is paywalled and was not verifiable here, and that the ties-away and OVERFLOW-before-rounding policies are deliberate deviations, not IEEE 754 behaviour.",
+      "successor_action": "None further; the declared deviations are the point of this revision. Any IEEE 754 conformance claim stays blocked on a licensed copy of the standard."
+    },
+    {
       "path": "test-vectors/d03-fixed-point-v1.json",
       "family": "d03-numeric-semantics",
       "editions_cited_at_authoring": ["754-2008"],
@@ -71,6 +82,17 @@
       "editable_by_this_wave": false,
       "position": "Frozen vector metadata names the 2008 clause for the hexadecimal float string argument.",
       "successor_action": "Include in the -v2 vector family regenerated against 754-2019 by the numeric-oracle track."
+    },
+    {
+      "path": "test-vectors/d03-fixed-point-v2.json",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": false,
+      "position": "Outside this track's edit scope: the executable numeric surface belongs to the numeric-oracle track, which authored the -v2 successor of the frozen fixed-point family in the same Wave-2 integration. It repeats the -v1 field contract, so the only edition citation is hexadecimal float string syntax (IEEE 754-2008 subclause 5.12.13) carried over verbatim from the frozen -v1 field contract; the family's expectations are exact integer or rational arithmetic and invoke no floating-point clause of any edition.",
+      "successor_action": "None further; this revision is the successor surface for the family. No 754-2019 subclause identifier is quoted because the licensed 2019 text was not read."
     },
     {
       "path": "test-vectors/d03-integer-edge-v1.json",
@@ -84,6 +106,17 @@
       "successor_action": "Owned by the numeric-oracle track as part of the -v2 family."
     },
     {
+      "path": "test-vectors/d03-integer-edge-v2.json",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": false,
+      "position": "Outside this track's edit scope: the executable numeric surface belongs to the numeric-oracle track, which authored the -v2 successor of the frozen integer-edge family in the same Wave-2 integration. It repeats the -v1 field contract, so the only edition citation is hexadecimal float string syntax (IEEE 754-2008 subclause 5.12.13) carried over verbatim from the frozen -v1 field contract; the family's expectations are exact integer or rational arithmetic and invoke no floating-point clause of any edition.",
+      "successor_action": "None further; this revision is the successor surface for the family. No 754-2019 subclause identifier is quoted because the licensed 2019 text was not read."
+    },
+    {
       "path": "test-vectors/d03-precision-boundary-v1.json",
       "family": "d03-numeric-semantics",
       "editions_cited_at_authoring": ["754-2008"],
@@ -93,6 +126,17 @@
       "editable_by_this_wave": false,
       "position": "Same D03 family; cites the 2008 clause only.",
       "successor_action": "Owned by the numeric-oracle track as part of the -v2 family."
+    },
+    {
+      "path": "test-vectors/d03-precision-boundary-v2.json",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008", "754-2019"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008 for hexadecimal float string syntax (IEEE 754-2008 subclause 5.12.13) carried over verbatim from the frozen -v1 field contract; IEEE Std 754-2019 named as the binary64 format of the recorded encodings",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": false,
+      "position": "Outside this track's edit scope: the numeric-oracle track authored this -v2 revision in the same Wave-2 integration. It repairs two wrong -v1 expectations. Each derived binary64 value states it is the IEEE 754-2019 encoding of an integer, and the reference line names 754-2019 for the format and for correctly rounded division. The edition is cited as a format identity, never as a conformance claim, and no 2019 subclause number is quoted.",
+      "successor_action": "None further; this revision is the successor surface. A 2019 clause citation stays blocked on a licensed copy of the standard."
     },
     {
       "path": "test-vectors/d03-rounding-modes-v1.json",
@@ -106,6 +150,17 @@
       "successor_action": "Owned by the numeric-oracle track as part of the -v2 family."
     },
     {
+      "path": "test-vectors/d03-rounding-modes-v2.json",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": false,
+      "position": "Outside this track's edit scope: the executable numeric surface belongs to the numeric-oracle track, which authored the -v2 successor of the frozen rounding-modes family in the same Wave-2 integration. It repeats the -v1 field contract, so the only edition citation is hexadecimal float string syntax (IEEE 754-2008 subclause 5.12.13) carried over verbatim from the frozen -v1 field contract; the family's expectations are exact integer or rational arithmetic and invoke no floating-point clause of any edition.",
+      "successor_action": "None further; this revision is the successor surface for the family. No 754-2019 subclause identifier is quoted because the licensed 2019 text was not read."
+    },
+    {
       "path": "test-vectors/d03-saturation-v1.json",
       "family": "d03-numeric-semantics",
       "editions_cited_at_authoring": ["754-2008"],
@@ -117,6 +172,17 @@
       "successor_action": "Owned by the numeric-oracle track as part of the -v2 family."
     },
     {
+      "path": "test-vectors/d03-saturation-v2.json",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": false,
+      "position": "Outside this track's edit scope: the executable numeric surface belongs to the numeric-oracle track, which authored the -v2 successor of the frozen saturation family in the same Wave-2 integration. It repeats the -v1 field contract, so the only edition citation is hexadecimal float string syntax (IEEE 754-2008 subclause 5.12.13) carried over verbatim from the frozen -v1 field contract; the family's expectations are exact integer or rational arithmetic and invoke no floating-point clause of any edition.",
+      "successor_action": "None further; this revision is the successor surface for the family. No 754-2019 subclause identifier is quoted because the licensed 2019 text was not read."
+    },
+    {
       "path": "test-vectors/d03-unit-conversion-v1.json",
       "family": "d03-numeric-semantics",
       "editions_cited_at_authoring": ["754-2008"],
@@ -126,6 +192,17 @@
       "editable_by_this_wave": false,
       "position": "Same D03 family; cites the 2008 clause only.",
       "successor_action": "Owned by the numeric-oracle track as part of the -v2 family."
+    },
+    {
+      "path": "test-vectors/d03-unit-conversion-v2.json",
+      "family": "d03-numeric-semantics",
+      "editions_cited_at_authoring": ["754-2008", "754-2019"],
+      "clause_forms_cited_at_authoring": ["5.12.13"],
+      "authored_against": "IEEE Std 754-2008 for hexadecimal float string syntax (IEEE 754-2008 subclause 5.12.13) carried over verbatim from the frozen -v1 field contract; IEEE Std 754-2019 named for the binary64 format and correctly rounded division",
+      "byte_frozen_at_authoring": false,
+      "editable_by_this_wave": false,
+      "position": "Outside this track's edit scope: the numeric-oracle track authored this -v2 revision in the same Wave-2 integration. It carries the corrected conversion direction against the exact 1609.344 m international mile. The single 754-2019 citation is in the reference line for the format and correctly rounded division; the 2008 citation is the inherited hexadecimal float string syntax.",
+      "successor_action": "None further; this revision is the successor surface for the family."
     },
     {
       "path": "conformance/check-numeric-semantics-vectors.mjs",

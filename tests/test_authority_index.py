@@ -130,9 +130,19 @@ class AuthorityIndexTests(unittest.TestCase):
                      "governance/current-source-census.json",
                      "governance/semantic-release-scope-review.json"):
             self.assertIn(path, tracked_registers(), path + " was expected to remain tracked")
-        self.assertEqual(len(json.loads(
+        entries = json.loads(
             (ROOT / "governance/local-tree-disposition.json").read_bytes(),
-            object_pairs_hook=strict_object)["entries"]), 610)
+            object_pairs_hook=strict_object)["entries"]
+        # The consolidation must not have dropped any disposition row. The row count is
+        # owned by tests/test_full_tree_audit_evidence.py, which asserts it equals the
+        # tracked-file set, so this gate only forbids shrinkage below the count recorded
+        # when the index was authored (governance/full-tree-audit-evidence-2026-12-17.json).
+        self.assertGreaterEqual(
+            len(entries), 610,
+            "the disposition ledger lost rows; OAIF-I04 adds a precedence index, it does "
+            "not merge or truncate any register")
+        self.assertEqual(len(entries), len({e["path"] for e in entries}),
+                         "the disposition ledger gained a duplicate path")
 
     def test_precedence_is_acyclic_and_symmetric(self):
         edges = {}

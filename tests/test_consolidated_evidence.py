@@ -24,6 +24,14 @@ BASE = ROOT / "requirements/draft-increment-01"
 # change test bytes without changing any reviewed expectation, so each pin is
 # carried forward explicitly instead of being silently re-pinned.
 REVIEWED_SUCCESSORS = {
+    # Research-provenance wave (finding OAIF-C14): governance/requirements-engineering-execution.md
+    # gained the measured research-coverage section -- the 47 screened source records with their
+    # review levels, the single-pass convenience-sample method and its limits, and the review-level
+    # vocabulary. The change is additive prose that narrows an over-claim ("Survey OEMs and tiers"
+    # is now stated as a survey frame, not achieved coverage); no requirement, decision or admission
+    # statement was altered. The historical pin holds at the index's own source_commit.
+    ('governance/requirements-engineering-execution.md',
+     '8190f2ebd5406b85037876589c424138dae2ca1f'): '8033ad7b62283f69a6222003519cf82cd2d79424',
     ('tests/test_behavior_review.py',
      '1189f62b520b3e0db7582d96394d53226bc7444b'): '7eaa1816fb9ab82a46bd00a2553e51c6be66fa60',
     ('tests/test_candidate_alignment.py',

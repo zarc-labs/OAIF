@@ -21,16 +21,23 @@
     "tracked_path_disposition",
     "source_surface_currency",
     "release_artifact_scope",
-    "admission_decision_state"
+    "admission_decision_state",
+    "platform_execution_coverage",
+    "upstream_source_derivation",
+    "artifact_edition_citation",
+    "external_standard_alignment",
+    "rfc_text_attribution"
   ],
   "domains": {
     "admission_decision_state": "What state is recorded for each admission decision?",
+    "artifact_edition_citation": "Which edition of an external standard does each in-tree artifact cite or was it authored against, and which surfaces are byte-frozen on an older edition?",
     "blob_pin_identity": "What is the authoritative recorded Git blob identity of a pinned artifact?",
     "branch_protection_state": "What branch protection is actually configured, and what is not achievable?",
     "codename_migration_scope": "Which paths did the authorized codename migration rename?",
     "consumer_adoption_state": "What have the sibling products recorded about adopting OAIF material?",
     "consumer_pin_identity": "Which external revisions and file digests are pinned as consumption evidence?",
     "dated_review_findings": "What did a dated review observe at the revision it recorded?",
+    "external_standard_alignment": "Which external standard, edition and clause does each relevant OAIF decision align to, at what recorded alignment level, with what evidence pointer?",
     "foundational_engineering_decision": "Which foundational engineering choices are approved as direction?",
     "full_tree_audit_evidence": "What measurements does the full-tree audit hold at its start revision?",
     "historical_interface_inventory": "Which paths were inventoried as transition candidates at the recorded historical revisions?",
@@ -40,18 +47,22 @@
     "maintenance_policy": "What maintenance and support posture is proposed?",
     "native_surface_record": "Which native surface records were reviewed and against what install basis?",
     "owner_engineering_direction": "What owner direction on wording, conflicts and requirements was recorded?",
+    "platform_execution_coverage": "Which runner images execute the conformance legs, which of them gate the consolidated verdict, and what does each leg prove and not prove?",
     "project_direction": "What project direction is approved, and what remains unapproved?",
     "publication_authorization": "Is a release act authorized for a given revision?",
     "record_type_semantics": "What semantic role does each shared record type carry?",
     "register_precedence": "Which governance register governs a given review question?",
     "release_artifact_scope": "Which artifacts are inside the reviewed release scope, with what role?",
+    "requirement_case_traceability": "How many candidate requirements link to a conformance case or repository test today, and what non-regression floors are recorded?",
     "requirements_engineering_decision": "Which requirements-engineering choices are approved as direction?",
     "review_vector_content": "What cases exercise a review model?",
+    "rfc_text_attribution": "Which surfaces reproduce RFC 2119/8179 keyword text, what attribution notice must they carry, and what rights question about that reproduction stays open?",
     "shared_record_anchor_identity": "Which shared-record anchors were reviewed against which input?",
     "source_audit_finding": "What did a focused source audit find at its audited revisions?",
     "source_surface_currency": "Which sibling-product source paths and blob identities are current as of a recorded census?",
     "trace_anchor_identity": "Which runner trace anchors were recorded at the reviewed revision?",
-    "tracked_path_disposition": "What disposition, purpose, consumers and steward does a tracked path carry?"
+    "tracked_path_disposition": "What disposition, purpose, consumers and steward does a tracked path carry?",
+    "upstream_source_derivation": "Which upstream ZARC revision, tree and per-file blob identities was OAIF material derived from, and which of those claims are checked in-repo?"
   },
   "record_classes": {
     "ADMISSION_REGISTER": "Records the state of admission decisions; mutation-gated by tooling.",
@@ -515,6 +526,78 @@
       "revision_repository": "zarc-labs/OAIF"
     },
     {
+      "path": "governance/external-standard-edition-census.json",
+      "record_class": "CURRENT_LEDGER",
+      "answers": "Which IEEE 754 edition each in-tree artifact cites or was authored against, which surfaces are byte-frozen on 754-2008, and where the 754-2019 clause identifier is still unverified?",
+      "authoritative_for": [
+        "artifact_edition_citation"
+      ],
+      "not_authoritative_for": [
+        "external_standard_alignment",
+        "rfc_text_attribution",
+        "requirement_case_traceability",
+        "licensing_policy",
+        "publication_authorization",
+        "admission_decision_state",
+        "tracked_path_disposition",
+        "register_precedence"
+      ],
+      "currency": "MAINTAINED_CURRENT",
+      "self_validating_at_recorded_revision": false,
+      "revision_field": "authored_at_commit",
+      "revision_repository": "zarc-labs/OAIF",
+      "consumer": "tests/test_external_standard_edition_census.py",
+      "consumer_kind": "test",
+      "live_reverification_test": "tests/test_external_standard_edition_census.py",
+      "historical_only": false,
+      "precedence_over": [],
+      "subordinate_to": [
+        {
+          "path": "governance/external-standards-register.json",
+          "domain": "external_standard_alignment"
+        }
+      ],
+      "secondary_consumers": [
+        "specifications/draft-floating-point-model.md"
+      ],
+      "note": "The 754-2019 clause identifier is recorded as NOT VERIFIED rather than guessed, and the frozen surfaces are listed as frozen: naming an edition cites no compliance claim and unfreezes nothing."
+    },
+    {
+      "path": "governance/external-standards-register.json",
+      "record_class": "CURRENT_LEDGER",
+      "answers": "Which external standard, edition and clause each relevant OAIF decision touches, at what conservative alignment level, with which evidence pointer, and where nothing has been assessed?",
+      "authoritative_for": [
+        "external_standard_alignment"
+      ],
+      "not_authoritative_for": [
+        "artifact_edition_citation",
+        "licensing_policy",
+        "rfc_text_attribution",
+        "requirement_case_traceability",
+        "publication_authorization",
+        "admission_decision_state",
+        "tracked_path_disposition",
+        "blob_pin_identity",
+        "register_precedence"
+      ],
+      "currency": "MAINTAINED_CURRENT",
+      "self_validating_at_recorded_revision": false,
+      "revision_field": "authored_at_commit",
+      "revision_repository": "zarc-labs/OAIF",
+      "consumer": "tests/test_external_standards_register.py",
+      "consumer_kind": "test",
+      "live_reverification_test": "tests/test_external_standards_register.py",
+      "historical_only": false,
+      "precedence_over": [
+        {
+          "path": "governance/external-standard-edition-census.json",
+          "domain": "external_standard_alignment"
+        }
+      ],
+      "subordinate_to": [],
+      "note": "The alignment vocabulary has no ALIGNED, COMPLIANT or CERTIFIED member and rights_clearance is false, so a row records that a standard is relevant and what was read, never that OAIF conforms to it or may redistribute it. Its gate proves every relevant foundational decision carries a linkage row."
+    },
+    {
       "path": "governance/foundational-decisions.json",
       "record_class": "DECISION_RECORD",
       "answers": "Which of the 120 foundational engineering choices are approved as project direction, phase by phase?",
@@ -912,6 +995,38 @@
       "revision_repository": "zarc-labs/OAIF"
     },
     {
+      "path": "governance/platform-coverage.json",
+      "record_class": "CURRENT_LEDGER",
+      "answers": "Which runner images execute which conformance legs, whether each leg gates the consolidated verdict, and what each leg explicitly does not prove?",
+      "authoritative_for": [
+        "platform_execution_coverage"
+      ],
+      "not_authoritative_for": [
+        "register_precedence",
+        "tracked_path_disposition",
+        "release_artifact_scope",
+        "admission_decision_state",
+        "publication_authorization",
+        "blob_pin_identity",
+        "source_surface_currency",
+        "upstream_source_derivation"
+      ],
+      "currency": "MAINTAINED_CURRENT",
+      "self_validating_at_recorded_revision": false,
+      "revision_field": "measured_from_commit",
+      "revision_repository": "zarc-labs/OAIF",
+      "consumer": "tests/test_platform_coverage.py",
+      "consumer_kind": "test",
+      "live_reverification_test": "tests/test_platform_coverage.py",
+      "historical_only": false,
+      "precedence_over": [],
+      "subordinate_to": [],
+      "secondary_consumers": [
+        ".github/workflows/standalone-review.yml"
+      ],
+      "note": "The register is recomputed against the workflow YAML by a dependency-free parser, so a leg added or removed from standalone-review.yml without a matching row reddens the gate rather than drifting. It measures runner coverage only: it neither admits a platform as supported nor qualifies a release."
+    },
+    {
       "path": "governance/project-policy-decision.json",
       "record_class": "DECISION_RECORD",
       "answers": "What project direction is approved, which execution flags are false, and which gates remain outstanding?",
@@ -1046,6 +1161,37 @@
       "revision_repository": null
     },
     {
+      "path": "governance/requirement-testcase-traceability.json",
+      "record_class": "CURRENT_LEDGER",
+      "answers": "How many of the 90 candidate requirements link to a conformance case or a repository test as measured now, and which non-regression floors bound the residue?",
+      "authoritative_for": [
+        "requirement_case_traceability"
+      ],
+      "not_authoritative_for": [
+        "review_vector_content",
+        "dated_review_findings",
+        "external_standard_alignment",
+        "artifact_edition_citation",
+        "rfc_text_attribution",
+        "licensing_policy",
+        "publication_authorization",
+        "admission_decision_state",
+        "tracked_path_disposition",
+        "register_precedence"
+      ],
+      "currency": "MAINTAINED_CURRENT",
+      "self_validating_at_recorded_revision": false,
+      "revision_field": "authored_at_commit",
+      "revision_repository": "zarc-labs/OAIF",
+      "consumer": "tests/test_requirement_testcase_traceability.py",
+      "consumer_kind": "test",
+      "live_reverification_test": "tests/test_requirement_testcase_traceability.py",
+      "historical_only": false,
+      "precedence_over": [],
+      "subordinate_to": [],
+      "note": "Answers the measured current counts only. requirements/draft-increment-01/review-evidence-index.json pins per-requirement related_tests at its own historical source_commit; that record is not superseded here, which is why this domain is not declared single-winner. The gate reads its floors from the register rather than hardcoding a count."
+    },
+    {
       "path": "governance/requirements-engineering-decisions.json",
       "record_class": "DECISION_RECORD",
       "answers": "Which requirements-engineering choices are approved, and which project owns which requirements domain?",
@@ -1077,6 +1223,40 @@
       ],
       "scope_field": "scope",
       "revision_repository": null
+    },
+    {
+      "path": "governance/rfc-keyword-rights-review.json",
+      "record_class": "POLICY_RECORD",
+      "answers": "Which surfaces reproduce RFC 2119/8179 keyword text, what notice markers make the attribution complete, and what redistribution rights question stays open for external review?",
+      "authoritative_for": [
+        "rfc_text_attribution"
+      ],
+      "not_authoritative_for": [
+        "licensing_policy",
+        "external_standard_alignment",
+        "artifact_edition_citation",
+        "requirement_case_traceability",
+        "publication_authorization",
+        "admission_decision_state",
+        "tracked_path_disposition",
+        "blob_pin_identity",
+        "register_precedence"
+      ],
+      "currency": "MAINTAINED_CURRENT",
+      "self_validating_at_recorded_revision": false,
+      "revision_field": "authored_at_commit",
+      "revision_repository": "zarc-labs/OAIF",
+      "consumer": "tests/test_rfc_keyword_rights_notice.py",
+      "consumer_kind": "test",
+      "live_reverification_test": "tests/test_rfc_keyword_rights_notice.py",
+      "historical_only": false,
+      "precedence_over": [],
+      "subordinate_to": [],
+      "secondary_consumers": [
+        "tests/test_source_audit_019.py",
+        "LICENSING.md"
+      ],
+      "note": "rights_clearance and legal_opinion_recorded are both false. The register holds the detection rule and the notice text; whether near-verbatim reproduction under the repository's Apache-2.0 licence is within the IETF Trust's grant stays an open owner-routed question, and this index records no clearance."
     },
     {
       "path": "governance/semantic-metamodel-index-review.json",
@@ -1419,6 +1599,43 @@
       "precedence_over": [],
       "subordinate_to": [],
       "revision_repository": null
+    },
+    {
+      "path": "governance/zarc-derivation-register-v1.json",
+      "record_class": "PIN_MANIFEST",
+      "answers": "Which ZARC revision, tree and per-file blob identities behind the profile drafts are recorded, which of those are recomputed against this repository, and which stay NOT_RECORDED?",
+      "authoritative_for": [
+        "upstream_source_derivation"
+      ],
+      "not_authoritative_for": [
+        "register_precedence",
+        "tracked_path_disposition",
+        "release_artifact_scope",
+        "admission_decision_state",
+        "publication_authorization",
+        "consumer_pin_identity",
+        "source_surface_currency",
+        "platform_execution_coverage"
+      ],
+      "currency": "POINT_IN_TIME_CENSUS",
+      "self_validating_at_recorded_revision": false,
+      "revision_field": null,
+      "revision_fields": [
+        "source_revision.commit",
+        "source_revision.tree"
+      ],
+      "revision_repository": "zarc-labs/ZARC",
+      "revision_repository_note": "source_revision names a zarc-labs/ZARC commit that cannot resolve in this repository. The register states which of its claims were cross-checked against this tree and which are explicitly NOT_RECORDED, so the external binding is read as a claim about ZARC rather than a locally verifiable digest pin.",
+      "consumer": "governance/validate_zarc_derivation.py",
+      "consumer_kind": "gate",
+      "live_reverification_test": "tests/test_zarc_derivation_register.py",
+      "historical_only": false,
+      "precedence_over": [],
+      "subordinate_to": [],
+      "secondary_consumers": [
+        "tests/test_zarc_derivation_register.py"
+      ],
+      "note": "Distinct from governance/consumption-pin-manifest.json by direction: that manifest pins what sibling products consumed FROM OAIF, this register pins what OAIF derived FROM ZARC. Neither answers the other's question, so no precedence edge is declared between them."
     }
   ],
   "non_register_surfaces": [
