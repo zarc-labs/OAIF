@@ -1,5 +1,5 @@
 """Actual native API reference exercises. Missing dependencies fail the campaign."""
-import asyncio,copy,ctypes,ctypes.util,hashlib,json,os,subprocess,sys,tempfile
+import asyncio,copy,ctypes,ctypes.util,hashlib,json,os,re,subprocess,sys,tempfile
 from pathlib import Path
 import unittest
 from oaif.contract import ROOT,load,InvalidContract
@@ -52,6 +52,21 @@ class NativeBindings(unittest.TestCase):
                     self.assertEqual(json.loads(response.contents[0].text)["value"],v)
                     tools=await client.list_tools();self.assertEqual(tools.tools,[])
         asyncio.run(run())
+    def stage_soname(self,library,directory):
+        """A link-time path is not a loader-time name. The pinned wheel ships
+        `libonnxruntime.so.1.21.0` whose `DT_SONAME` is `libonnxruntime.so.1`, so the peer's
+        `DT_NEEDED` entry names a file that does not exist next to it and the loader exits 127.
+        Stage the alias the loader actually asks for rather than trusting the distribution to
+        carry one. Returns None when no alias is needed."""
+        probe=subprocess.run(["readelf","-d","--width=0",str(library)],capture_output=True,text=True,timeout=10)
+        self.assertEqual(0,probe.returncode,"readelf must inspect the pinned ONNX Runtime library")
+        found=re.search(r"\(?SONAME\)?[^\[]*\[([^]]+)\]",probe.stdout)
+        self.assertTrue(found,"the ONNX Runtime library must declare a SONAME")
+        soname=found.group(1)
+        if soname==library.name or (library.parent/soname).exists():return None
+        alias=directory/soname
+        os.symlink(str(library),str(alias))
+        return alias
     def test_native_onnx_cpu_identity(self):
         p=self.p("onnx_cpu_identity_u32")
         include=Path(os.environ["OAIF_ORT_INCLUDE"])
@@ -63,8 +78,12 @@ class NativeBindings(unittest.TestCase):
             peer=Path(td)/"onnx-peer"
             if Path(library).is_absolute():
                 link=[library,"-Wl,-rpath,"+str(Path(library).parent)]
+                staged=self.stage_soname(Path(library),Path(td))
+                if staged:link.append("-Wl,-rpath,"+str(td))
             else:link=["-l:"+library]
             subprocess.run(["cc","-Wall","-Wextra","-Werror","-I",str(include),str(ROOT/"tests/peers/onnx_observation.c"),"-o",str(peer),*link],check=True,timeout=30)
+            unresolved=[line for line in subprocess.run(["ldd",str(peer)],capture_output=True,text=True,check=True,timeout=10).stdout.splitlines() if "not found" in line]
+            self.assertEqual([],unresolved,"the ONNX peer links a library the loader cannot resolve")
             for v in VALUES:self.assertEqual(native.onnx_cpu(self.doc,p,v,peer)["value"],v)
     def test_native_pin_and_scope_refusal(self):
         for profile in native.PROFILES:
