@@ -1,6 +1,15 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 @PACKAGE_INIT@
+# Derived product version. These four values come from the single authoritative
+# project(OAIFReview VERSION ...) declaration in the top-level CMakeLists.txt and
+# are substituted here by configure_package_config_file. Never hand-number them.
+# This is a version display only: it asserts no ABI compatibility, so no
+# write_basic_package_version_file / -config-version.cmake is installed.
+set(OAIFReview_VERSION "@OAIFReview_VERSION@")
+set(OAIFReview_VERSION_MAJOR "@OAIFReview_VERSION_MAJOR@")
+set(OAIFReview_VERSION_MINOR "@OAIFReview_VERSION_MINOR@")
+set(OAIFReview_VERSION_PATCH "@OAIFReview_VERSION_PATCH@")
 include("${CMAKE_CURRENT_LIST_DIR}/OAIFReviewTargets.cmake")
 foreach(component IN ITEMS numeric counter d07_model_metadata)
     set(OAIFReview_${component}_FOUND FALSE)

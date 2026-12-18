@@ -44,6 +44,140 @@ def git(*args):
 
 
 class SemanticReleaseScopeTests(unittest.TestCase):
+    # --- single product-version authority -------------------------------------
+    # Release-readiness consistency for the 1.0.0 product bump. Every assertion
+    # here compares a declared value against the one authority; none of them
+    # touches a specification identity, an evidence register or a dependency pin.
+    AUTHORITY_RE = re.compile(
+        r"^\s*project\(\s*OAIFReview\s+VERSION\s+(\S+)", re.MULTILINE)
+    # Product version must be a bare semantic version: no release-candidate,
+    # no draft, no candidate suffix of any kind.
+    PRODUCT_RE = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
+    DISPLAY_RE = re.compile(r"OAIF interface library\b[^0-9\n]*?(\d+\.\d+\.\d+)")
+    HEADING_RE = re.compile(r"^## \[([^\]]+)\]", re.MULTILINE)
+    # Qualification is mandatory: a bare product number in prose is ambiguous
+    # against the oaif/1.0.0 specification baseline and the 0.1.0-candidate.1
+    # review candidate identity.
+    QUALIFIED_DISPLAYS = ("README.md", "SECURITY.md", "SUPPORT.md", "GOVERNANCE.md")
+
+    def authority(self):
+        text = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+        found = self.AUTHORITY_RE.findall(text)
+        self.assertEqual(len(found), 1,
+                         "CMakeLists.txt must carry exactly one project() VERSION "
+                         f"declaration; found {len(found)}")
+        return found[0]
+
+    def test_single_product_version_authority(self):
+        """The CMake project() VERSION is the only product-version authority."""
+        authority = self.authority()
+        self.assertRegex(authority, self.PRODUCT_RE)
+        self.assertEqual(authority, "1.0.0")
+        for suffix in ("-rc", "-candidate", "-draft", "-alpha", "-beta", ".candidate"):
+            self.assertNotIn(suffix, authority,
+                             f"product version carries a non-release suffix: {authority}")
+
+        # 1. The CMake package-version template must DERIVE from the authority,
+        #    never restate it: @OAIFReview_VERSION@ substitution and no literal digits.
+        template = (ROOT / "cmake/OAIFReviewConfig.cmake.in").read_text(encoding="utf-8")
+        self.assertIn('set(OAIFReview_VERSION "@OAIFReview_VERSION@")', template)
+        for part in ("MAJOR", "MINOR", "PATCH"):
+            self.assertIn(f'@OAIFReview_VERSION_{part}@', template)
+        self.assertIsNone(re.search(r"\d+\.\d+\.\d+", template),
+                          "cmake/OAIFReviewConfig.cmake.in hard-codes a product "
+                          "version instead of deriving it from project(VERSION)")
+        cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+        self.assertIn("configure_package_config_file(cmake/OAIFReviewConfig.cmake.in",
+                      cmake, "no configure_package_config_file carries the authority")
+        self.assertNotIn("write_basic_package_version_file", cmake,
+                         "a package-version compatibility file would assert an ABI "
+                         "compatibility claim this review-only tree does not make")
+
+        # 2. Prose displays must equal the authority and must name the namespace.
+        for path in self.QUALIFIED_DISPLAYS:
+            text = (ROOT / path).read_text(encoding="utf-8")
+            shown = self.DISPLAY_RE.findall(text)
+            self.assertTrue(shown, f"{path} declares no qualified interface library version")
+            self.assertEqual(set(shown), {authority},
+                             f"{path} displays a product version other than the "
+                             f"authority {authority}: {sorted(set(shown))}")
+
+        # 3. The newest CHANGELOG release heading must equal the authority.
+        headings = [h for h in self.HEADING_RE.findall(
+            (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")) if h != "Unreleased"]
+        self.assertTrue(headings, "CHANGELOG.md carries no dated release heading")
+        self.assertEqual(headings[0], authority,
+                         f"newest CHANGELOG heading is {headings[0]!r}, not {authority}")
+
+        # 4. The governance release-scope records agree with the authority.
+        policy = json.loads((ROOT / "governance/project-policy-decision.json")
+                            .read_text(encoding="utf-8"))
+        self.assertEqual(policy["policy"]["target_product_version"], authority,
+                         "project-policy-decision target_product_version drifted from "
+                         "the CMake authority")
+
+    def test_specification_baseline_stays_distinct_and_unrenumbered(self):
+        """A product bump must not sweep the oaif/1.0.0 normative identities.
+
+        The contract revision shares the product version's digits by coincidence,
+        so the guard is not numeric distinctness: it is that the specification
+        baseline still holds its own recorded value at its own pinned blob, and
+        that the frozen review candidate identity is untouched.
+        """
+        authority = self.authority()
+        scope = json.loads((ROOT / "governance/semantic-release-scope-review.json")
+                           .read_text(encoding="utf-8"))
+        rows = {row["path"]: row for row in scope["artifacts"]}
+
+        # The IDL contract revision is the specification baseline declaration.
+        # Read the working tree, not only the commit, so a renumber is caught
+        # before it is ever committed; the register blob pin then back-stops it.
+        idl_path = "idl/draft-observation-envelope-v1.json"
+        data = (ROOT / idl_path).read_bytes()
+        idl = json.loads(data.decode("utf-8"))
+        baseline = idl["revision"]
+        self.assertEqual(baseline, "1.0.0",
+                         f"specification baseline {idl_path} was renumbered away from "
+                         "its recorded value")
+        self.assertIn(idl_path, rows,
+                      f"{idl_path} left the frozen release-scope artifact register")
+        self.assertEqual(rows[idl_path]["git_blob"],
+                         hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest(),
+                         f"{idl_path} bytes changed since the reviewed scope register")
+        self.assertEqual(rows[idl_path]["rights_clearance"], "NOT_RECORDED")
+        self.assertIs(rows[idl_path]["normative_admission"], False)
+
+        # Specification series names (v1/v2) live in the filename and stay a
+        # specification namespace: no product-style x.y.z filename is admitted.
+        for directory in ("idl", "schemas", "specifications", "test-vectors"):
+            paths = sorted(p for p in (ROOT / directory).iterdir() if p.is_file())
+            self.assertTrue(paths, f"{directory} carries no tracked specification files")
+            for path in paths:
+                stem = re.sub(r"\.(json|md)$", "", path.name)
+                self.assertNotRegex(stem, self.PRODUCT_RE.pattern,
+                                    f"{path} renames a specification with a "
+                                    "product-style version")
+        self.assertTrue(any(n.endswith("-v1.json") for n in (p.name for p in (ROOT / "idl").glob("*.json"))),
+                        "the v1 specification series naming convention disappeared")
+        for schema in sorted((ROOT / "schemas").glob("*.json")):
+            self.assertRegex(schema.name, r"^draft-.+-v[12]\.json$",
+                             f"{schema.name} carries a product-style version suffix")
+
+        # The review candidate identity is its own namespace and keeps its digits.
+        candidate = json.loads((ROOT / "candidates/0.1.0-candidate.1/manifest.json")
+                               .read_text(encoding="utf-8"))
+        self.assertEqual(candidate["version"], "0.1.0-candidate.1")
+        self.assertNotEqual(candidate["version"], authority,
+                            "the review candidate identity collapsed onto the product version")
+        admission = json.loads((ROOT / "governance/admission-readiness.json")
+                               .read_text(encoding="utf-8"))
+        self.assertEqual(admission["candidate_version"], candidate["version"])
+        # Recorded release obligations stay unmet; the bump does not satisfy them.
+        self.assertTrue(all(row["state"] == "NOT RECORDED"
+                            for row in admission["decisions"].values()),
+                        "the product bump must not record admission decisions")
+        self.assertIs(scope["production_publication_authorized"], False)
+
     def test_exact_scope_and_preserved_release_block(self):
         head = git("rev-parse", "HEAD").decode().strip()
         manifest = load_object(git("show", f"{head}:governance/semantic-release-scope-review.json"))

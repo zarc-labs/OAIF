@@ -6,6 +6,11 @@ is deliberate and load-bearing: **project direction approved; no normative
 specification or production release is approved** (`README.md`). Support
 expectations follow from that status.
 
+The declared **OAIF interface library version is `1.0.0`** (single product-version
+authority: `project(OAIFReview VERSION 1.0.0 ...)` in `CMakeLists.txt`). That
+version identifies the code under review; it is not a support entitlement, and it
+is not the `oaif/1.0.0` specification baseline in `idl/` and `registry/`.
+
 ## What OAIF is not a support channel for
 
 - OAIF has **no product runtime**. Support scope covers interface definitions,
