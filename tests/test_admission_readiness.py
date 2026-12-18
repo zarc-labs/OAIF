@@ -34,12 +34,52 @@ class AdmissionReadinessTests(unittest.TestCase):
         self.assertEqual(set(record["decisions"]), DECISIONS)
         for decision in record["decisions"].values():
             self.assertEqual(decision, {"state": "NOT RECORDED", "evidence": None})
-        self.assertEqual(record["branch_protection"], {
-            "main": "ADMINISTRATION REQUIRED",
-            "pre-main": "ADMINISTRATION REQUIRED",
-            "required_workflow": "Standalone review verification",
-            "required_job": "verify",
-        })
+        protection = record["branch_protection"]
+        # Branch protection was measured directly on 2026-12-18 through the
+        # GitHub branch-protection REST API. The record carries the measured
+        # state; an unverified placeholder must never return.
+        for branch in ("main", "pre-main"):
+            self.assertEqual(
+                protection[branch], "ENFORCED EXCEPT ADMINISTRATOR BYPASS",
+                f"{branch} reverted to an unverified branch-protection placeholder")
+            self.assertNotIn("ADMINISTRATION REQUIRED", json.dumps(protection),
+                             "branch_protection must not regress to the "
+                             "pre-verification ADMINISTRATION REQUIRED placeholder")
+        self.assertEqual(protection["required_workflow"], "Standalone review verification")
+        self.assertEqual(protection["required_context"],
+                         "Required consolidated verification verdict")
+        self.assertEqual(protection["required_job"], "verdict")
+        self.assertEqual(protection["measured_source"], "GitHub branch-protection REST API")
+        self.assertRegex(protection["measured_on"], r"^\d{4}-\d{2}-\d{2}$")
+        self.assertIs(protection["enforce_admins"], False)
+        self.assertIs(protection["administrator_can_bypass"], True)
+        measured = protection["measured"]
+        self.assertEqual(measured["required_status_checks_contexts"],
+                         ["Required consolidated verification verdict"])
+        self.assertIs(measured["required_status_checks_strict"], True)
+        self.assertEqual(measured["required_approving_review_count"], 1)
+        self.assertIs(measured["dismiss_stale_reviews"], True)
+        self.assertIs(measured["require_code_owner_reviews"], True)
+        self.assertIs(measured["require_last_push_approval"], False)
+        self.assertIs(measured["required_conversation_resolution"], True)
+        self.assertIs(measured["allow_force_pushes"], False)
+        self.assertIs(measured["allow_deletions"], False)
+        self.assertIs(measured["required_signatures"], False)
+        self.assertIs(measured["required_linear_history"], False)
+        self.assertIs(measured["enforce_admins"], False)
+        self.assertIn("administrator", protection["limitation"].lower())
+        # The recorded required context must be a real job name in the recorded
+        # workflow, otherwise the protection record claims an unverifiable gate.
+        workflow = (ROOT / ".github/workflows/standalone-review.yml").read_text(
+            encoding="utf-8")
+        self.assertIn("name: Standalone review verification", workflow)
+        self.assertIn("name: Required consolidated verification verdict", workflow)
+        self.assertIn("  verdict:", workflow)
+        # require_code_owner_reviews is only operative because a CODEOWNERS file
+        # exists; without one the setting is inert, not an extra approval gate.
+        self.assertTrue((ROOT / protection["codeowners_file"]).exists())
+        # The enforcement record is the same on both protected refs.
+        self.assertEqual(protection["main"], protection["pre-main"])
 
     def test_project_policy_is_distinct_from_contract_admission(self):
         record = json.loads((ROOT / "governance/project-policy-decision.json")
