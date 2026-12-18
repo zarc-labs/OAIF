@@ -5,7 +5,9 @@ are taken from this repository's actual Git history; no release is fabricated.
 
 OAIF has **one published release, and it is a candidate**: the annotated tag
 `v1.0.0` at `234a1cda7b0d42c626701588124e78bac6c4bc66` with GitHub Release
-`488208468`, marked prerelease and carrying the seven staged draft artifacts.
+`488208468` — `draft: false`, `prerelease: false` (re-measured 2026-12-18T22:21Z;
+the flag was cleared on the platform at 20:51:04Z the same day) — carrying the
+seven staged unsigned review artifacts.
 The owner authorized that release act on 2026-12-18, scoped strictly to an
 engineering / conformance candidate
 (`governance/decision-records/2026-12-18-003-release-act-authorization.md`), and
@@ -29,8 +31,9 @@ that no release tag, GitHub Release or release asset exists; it was accurate whe
 measured and is superseded here. Published artifact identities are therefore two:
 the synthetic, non-normative review candidate `0.1.0-candidate.1`
 (`candidates/0.1.0-candidate.1/`, MIT-licensed byte-pinned review copy), which is a
-frozen candidate name rather than a version of the product, and the unsigned draft
-artifact set attached to the `v1.0.0` Release. The `1.0.0` contract
+frozen candidate name rather than a version of the product, and the unsigned
+artifact set attached to the `v1.0.0` Release (staged by the non-publishing
+draft-checklist workflow; the Release itself is `draft: false`). The `1.0.0` contract
 revision in the IDL and schema material is the **oaif/1.0.0 specification
 baseline**, a separate namespace that this product bump did not change.
 
@@ -402,6 +405,20 @@ baseline**, a separate namespace that this product bump did not change.
   without meaning change (PR #148, 2026-12-17).
 
 ### Fixed
+
+- Release-surface wording that asserted the `v1.0.0` GitHub Release is flagged a
+  pre-release. Measured 2026-12-18T22:21Z with
+  `gh api repos/zarc-labs/OAIF/releases/488208468`: `draft: false`,
+  `prerelease: false`, `published_at: 2026-12-18T16:59:55Z`,
+  `updated_at: 2026-12-18T20:51:04Z` — the flag was cleared on the platform after
+  records 004 and 005 measured it set, so those records keep their own snapshots
+  and carry a dated addendum instead of being rewritten. Corrected in `README.md`,
+  this file's preamble, `docs/semantic-release-scope-review.md` and
+  `governance/production-qualification.md`, whose exact-blob successor pin moves
+  with it. The platform flag is a listing label, not an assurance state: the
+  release publishes a candidate only, `normative_admission` stays `false`, all
+  eight admission decisions stay `NOT RECORDED`, and qualification stays
+  `NOT QUALIFIED / NOT AUTHORIZED FOR PRODUCTION RELEASE` (2026-12-18).
 
 - Use `PYTHON` when set and `python3` otherwise instead of a hardcoded
   `python` launcher in the Node D05 gate and participant relay

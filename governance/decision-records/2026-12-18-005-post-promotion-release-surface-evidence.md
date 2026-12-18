@@ -410,3 +410,37 @@ reproducible, protection measured with the API-shape error corrected. It carries
 no admission, clearance, certification, signature or production meaning, it
 chooses no candidate revision, and it cannot be read forward into an authorization
 for a second release act.
+
+## Dated addendum, 2026-12-18T22:21Z — the platform pre-release flag moved after the snapshots above
+
+The `release` block above records `"prerelease": true`, and record 004 records the
+same value. Both were measured accurately at their own instants. Re-measured
+2026-12-18T22:21Z with `gh api repos/zarc-labs/OAIF/releases/488208468`:
+
+| Field | Value at the re-measurement |
+| --- | --- |
+| `draft` | `false`, unchanged |
+| `prerelease` | **`false`** |
+| `published_at` | `2026-12-18T16:59:55Z`, unchanged |
+| `updated_at` | `2026-12-18T20:51:04Z` — the instant the flag was cleared |
+| assets | 7, every one `state: uploaded` with a `sha256:` digest, unchanged |
+
+The snapshots are kept as measured rather than rewritten, which is this record's own
+rule: an evidence record states the instant it observed. What was wrong was the
+present-tense prose that repeated the flag as current, and that prose is corrected at
+`README.md`, `CHANGELOG.md`, `docs/semantic-release-scope-review.md` and the
+release-surface bullet of `governance/production-qualification.md`. The attached
+`oaif-release-manifest.json` is not republishable: its bytes are digested by the
+Release, and its `status: DRAFT_REVIEW_ONLY` comes from the staging workflow, not
+from this flag.
+
+The flag is a GitHub listing label, not an assurance state. Clearing it approves,
+admits, qualifies and certifies nothing: `normative_admission` stays `false`, the
+eight admission decisions in `governance/admission-readiness.json` stay
+`NOT RECORDED`, the manifest keeps `production_publication_authorized: false`, and
+this repository's status stays
+`NOT QUALIFIED / NOT AUTHORIZED FOR PRODUCTION RELEASE`. No authorization record
+covers a post-act re-flag, so this addendum records the measured platform state and
+not a decision. The same day's measurement shows the identical label change on the
+Studio candidate (`488400521`, `updated_at: 2026-12-18T20:42:37Z`), so the two
+published candidates now carry the same listing state.
