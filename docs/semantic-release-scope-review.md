@@ -32,13 +32,17 @@ refs, so no version tag or GitHub Release existed at that measurement either.
 The owner then authorized the release act, scoped to an engineering /
 conformance candidate version only, and that act has since been executed:
 re-measured afterwards, `gh api repos/zarc-labs/OAIF/releases` lists **1**
-release (`488208468`, `prerelease: true`, 7 unsigned draft assets) and the
+release (`488208468`, 7 unsigned assets staged by the non-publishing
+draft-checklist workflow; flagged `prerelease: true` when records 004 and 005
+measured it and `prerelease: false` at the 2026-12-18T22:21Z re-measurement, the
+platform flag having been cleared at 20:51:04Z) and the
 release-shaped tag filter resolves **`v1.0.0`** (tag object
 `3ddcf0054d429db7dd034725ee8e94c7d607147b`) at
 `234a1cda7b0d42c626701588124e78bac6c4bc66`. Neither the authorization nor the
 execution records any admission, clearance, certification or production claim,
 and this scope review's own `REVIEW_ONLY / BLOCKED` status is unchanged by them:
-the attached artifacts stay draft, non-normative and unsigned. See
+the attached artifacts stay non-normative and unsigned, and the platform's
+pre-release label is a listing flag rather than an assurance state. See
 [governance/production-qualification.md](../governance/production-qualification.md)
 for the measured release surface and
 [governance/decision-records/2026-12-18-004-release-act-execution.md](../governance/decision-records/2026-12-18-004-release-act-execution.md)

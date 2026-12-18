@@ -11,8 +11,11 @@ CMake package config derives it from that line. This is a version declaration on
 by itself it creates no tag, GitHub Release or release asset, and publication of a
 normative or production release remains blocked. The separate owner-authorized
 release act of 2026-12-18 has been executed: annotated tag `v1.0.0` at
-`234a1cda7b0d42c626701588124e78bac6c4bc66` with one GitHub Release marked
-prerelease, carrying seven unsigned draft review artifacts
+`234a1cda7b0d42c626701588124e78bac6c4bc66` with one GitHub Release (`488208468`,
+`draft: false`, not flagged a pre-release — the platform `prerelease` flag was set
+false at 20:51:04Z on 2026-12-18, re-measured at 22:21Z the same day), carrying
+seven unsigned review artifacts staged by the non-publishing draft-checklist
+workflow
 (manifest, review SBOM, unsigned provenance, draft publication checklist and its report,
 the revision-bound release-readiness preflight and `SHA256SUMS`). That release
 publishes a candidate only — no admission, clearance, certification, signature or

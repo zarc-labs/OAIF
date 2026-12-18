@@ -298,14 +298,24 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     # decision records 003 and 004 for authorization and execution evidence,
                     # kept NOT QUALIFIED / NOT AUTHORIZED FOR PRODUCTION RELEASE, and added
                     # the never-re-target-a-published-tag rule to the version/history gate
-                    # row. The historical pin still holds at this index's own source revision;
+                    # row. It moved a third time the same day on a release-surface
+                    # re-measurement: the bullet and the gate row stated the platform's
+                    # `prerelease` flag as current, and `gh api
+                    # repos/zarc-labs/OAIF/releases/488208468` at 2026-12-18T22:21Z gives
+                    # `prerelease: false` with `updated_at: 2026-12-18T20:51:04Z`, the
+                    # instant the flag was cleared after records 004 and 005 measured it
+                    # set. Both now carry the act-time value and the re-measured value, name
+                    # the 7 assets by their measured state `uploaded`, and say that the flag
+                    # is a GitHub listing label rather than an assurance state; the evidence
+                    # records keep their own snapshots and record 005 carries a dated
+                    # addendum. The historical pin still holds at this index's own source revision;
                     # require the exact reviewed successor. All other drift fails.
                     original = subprocess.check_output([
                         "git", "-C", str(ROOT), "rev-parse",
                         "4dfb6a0ea656cb14a9e8b64513091668fa4e6652:" + path,
                     ]).decode().strip()
                     self.assertEqual(original, historical)
-                    self.assertEqual(current, "607c9038c53a608ba268f9c60dd12f23353c2d5b", path)
+                    self.assertEqual(current, "199fb15c363119e838c359b3fc70cafbb04c251c", path)
                 elif (path, historical) == (
                     "governance/maintenance-review-model.json",
                     "b990f6991a89b959c59a901e5d1ee81ac93d7b63",
