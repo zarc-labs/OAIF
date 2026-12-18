@@ -4,9 +4,11 @@
 
 Implements the draft.oaif.d03-numeric-semantics/1 vector protocol shared by
 the Python, Node ESM, C and C++ evaluators so one normative vector set can be
-executed independently in every supported language. Review only: no normative
-admission and no IEEE-754 conformance claim beyond what the executed vectors
-prove.
+executed in every supported language. Review only: no normative admission and
+no IEEE-754 conformance claim beyond what the executed vectors prove. The four
+evaluators were authored in one campaign and each vector file records ONE
+specification-derived expectation replicated under four keys, so cross-language
+agreement is a consistency check, not independent oracle verification.
 
 Operations (all integer arguments must be in range, else INVALID):
 
@@ -23,7 +25,8 @@ Operations (all integer arguments must be in range, else INVALID):
   (|n| <= 2^53), else NOT_EXACT.
 - celsius_to_fahrenheit(x): binary64 x * 9.0 / 5.0 + 32.0 (x parsed from a
   hexadecimal float string).
-- km_to_miles(x): binary64 x * 1.609344.
+- km_to_miles(x): binary64 x / 1.609344. The international mile is defined as
+  exactly 1.609344 km, so kilometres to miles DIVIDES by that factor.
 
 Usage:
     python -m conformance.numeric_semantics_vectors [vector-file ...]
@@ -48,6 +51,8 @@ INT64_MAX = 2**63 - 1
 BINARY64_EXACT_LIMIT = 2**53
 ROUNDING_MODES = ("half_away", "half_even", "floor", "ceil")
 BINARY64_OPS = frozenset({"f64_exact", "celsius_to_fahrenheit", "km_to_miles"})
+# kilometres -> miles divisor: the international mile is EXACTLY 1.609344 km.
+MILES_IN_KILOMETRES = 1.609344
 
 
 def _is_int32(x):
@@ -128,7 +133,12 @@ def celsius_to_fahrenheit(x):
 
 
 def km_to_miles(x):
-    return "OK", _bits(x * 1.609344)
+    """Convert a distance in kilometres to international miles.
+
+    The international mile is defined as exactly 1.609344 km, so km -> miles
+    divides by that factor. (Multiplying by it converts miles to kilometres.)
+    """
+    return "OK", _bits(x / MILES_IN_KILOMETRES)
 
 
 OPERATIONS = {
@@ -165,6 +175,23 @@ def outcome_line(vector, status, value):
     return "{} {} {}".format(vector["id"], status, rendered)
 
 
+def authoritative(vector):
+    """The single expectation a vector records, replicated per evaluator key.
+
+    Every d03 vector stores the same specification-derived outcome under the
+    four keys "python", "node", "c" and "cpp"; the keys exist so each evaluator
+    can be checked against the committed value, not because four independent
+    oracles produced it. A vector whose keys disagree is a vector-set defect, so
+    the disagreement is reported as a mismatch rather than silently resolved.
+    """
+    expected = vector["expected"]
+    reference = expected["python"]
+    for other in ("node", "c", "cpp"):
+        if expected[other] != reference:
+            return None
+    return reference
+
+
 def run(paths):
     mismatches = []
     count = 0
@@ -176,7 +203,12 @@ def run(paths):
             status, value = evaluate(vector)
             line = outcome_line(vector, status, value)
             print(line)
-            expected = vector["expected"]["python"]
+            expected = authoritative(vector)
+            if expected is None:
+                mismatches.append((vector["id"], "single authoritative expectation",
+                                   "per-language keys disagree"))
+                count += 1
+                continue
             expected_line = outcome_line(vector, expected["status"], expected["value"])
             if line != expected_line:
                 mismatches.append((vector["id"], expected_line, line))

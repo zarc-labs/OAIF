@@ -2,12 +2,15 @@
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 // numeric-semantics numerical and quantity semantics evaluator (Node ESM, review only).
 //
-// Independent JavaScript implementation of the draft.oaif.d03-numeric-semantics/1
+// JavaScript implementation of the draft.oaif.d03-numeric-semantics/1
 // vector protocol shared with conformance/numeric_semantics_vectors.py,
 // tests/native/numeric_semantics_vectors.c and tests/native/numeric_semantics_vectors.cpp.
 // Integer operations use BigInt so 32-bit saturation products are computed
 // exactly; binary64 results are reported as the 16 lowercase hex digits of the
-// big-endian IEEE 754 bits. No normative admission and no IEEE-754 conformance
+// big-endian IEEE 754 bits. The four evaluators were authored in one campaign
+// and each vector carries ONE specification-derived expectation replicated under
+// four keys, so agreement is a consistency check, not independent verification.
+// No normative admission and no IEEE-754 conformance
 // claim beyond what the executed vectors prove.
 //
 // Usage: node conformance/check-numeric-semantics-vectors.mjs [vector-file ...]
@@ -106,7 +109,10 @@ function f64Exact(n) {
 }
 
 const celsiusToFahrenheit = (x) => ['OK', bitsOf(x * 9.0 / 5.0 + 32.0)];
-const kmToMiles = (x) => ['OK', bitsOf(x * 1.609344)];
+// The international mile is exactly 1.609344 km, so kilometres -> miles divides
+// by that factor (multiplying by it converts miles -> kilometres).
+const MILES_IN_KILOMETRES = 1.609344;
+const kmToMiles = (x) => ['OK', bitsOf(x / MILES_IN_KILOMETRES)];
 
 const OPERATIONS = {
   fixed_scale: fixedScale,
