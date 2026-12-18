@@ -2,11 +2,14 @@
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 /* numeric-semantics numerical and quantity semantics C11 evaluator (review only).
  *
- * Independent C implementation of the draft.oaif.d03-numeric-semantics/1
+ * C implementation of the draft.oaif.d03-numeric-semantics/1
  * vector protocol shared with conformance/numeric_semantics_vectors.py,
  * conformance/check-numeric-semantics-vectors.mjs and
  * tests/native/numeric_semantics_vectors.cpp. One normative vector set, four
- * evaluators, exact agreement asserted by tests/test_numeric_semantics_vectors.py.
+ * evaluators authored in one campaign; each vector carries ONE
+ * specification-derived expectation replicated per language, so agreement is a
+ * consistency check rather than independent verification. The exact agreement is
+ * asserted by tests/test_numeric_semantics_vectors.py.
  * No normative admission and no IEEE-754 conformance claim beyond what the
  * executed vectors prove.
  *
@@ -167,7 +170,9 @@ static void evaluate(const char *id, const char *op, char **args, int count)
         if (strcmp(op, "celsius_to_fahrenheit") == 0)
             print_bits(id, x * 9.0 / 5.0 + 32.0);
         else
-            print_bits(id, x * 1.609344);
+            /* The international mile is exactly 1.609344 km, so kilometres to
+             * miles divides by that factor (multiplying converts the other way). */
+            print_bits(id, x / 1.609344);
         return;
     }
     fprintf(stderr, "numeric-semantics: unsupported vector line: %s %s\n", id, op);
