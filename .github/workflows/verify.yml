@@ -19,8 +19,24 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements.txt
+      - name: Install native test tools (Ubuntu package repository)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential libhdf5-dev openmpi-bin libopenmpi-dev
+      - run: python -m pip install -r requirements-verification.txt
+      - name: Acquire pinned ONNX Runtime SDK test inputs
+        run: |
+          python -m pip install onnxruntime==1.21.0
+          mkdir -p "$RUNNER_TEMP/oaif-ort"
+          curl --fail --silent --show-error --location --proto '=https' https://raw.githubusercontent.com/microsoft/onnxruntime/v1.21.0/include/onnxruntime/core/session/onnxruntime_c_api.h -o "$RUNNER_TEMP/oaif-ort/onnxruntime_c_api.h"
+          echo "7783e9664bdb0b1b36145b5c8587dd1bc9a399aa000edf2e3dd03003cafc6882  $RUNNER_TEMP/oaif-ort/onnxruntime_c_api.h" | sha256sum --check
+          echo "OAIF_ORT_INCLUDE=$RUNNER_TEMP/oaif-ort" >> "$GITHUB_ENV"
+          echo "OAIF_ORT_LIB=$(python -c 'from importlib.util import find_spec; from pathlib import Path; print(next((Path(find_spec("onnxruntime").origin).parent / "capi").glob("libonnxruntime.so.1.21*")))')" >> "$GITHUB_ENV"
       - run: python -m pip check
       - name: Require independent-language test peer
-        run: node --version
+        run: |
+          node --version
+          node -e 'if (typeof WebSocket !== "function") throw new Error("native WebSocket required")'
+          cc --version
+          mpirun --version
       - run: python -m unittest discover -s tests -v

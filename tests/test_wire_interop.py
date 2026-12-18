@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import random
 import socketserver
+from websockets.sync.server import serve
 import subprocess
 import sys
 import tempfile
@@ -35,22 +36,23 @@ class WireInterop(unittest.TestCase):
     def peer_call(self,*args):
         return subprocess.run(["node",str(self.peer),*args],capture_output=True,check=True,text=True,timeout=5).stdout
     def p(self,profile):
-        return plan(self.doc,"observed" if profile=="cloudevents_u32" else "count",profile)
+        return plan(self.doc,"observed" if PROFILES[profile][0]=="event" else "count",profile)
     def ctx(self,p):
         c=p["contract"]
         return ("sample-1","urn:oaif:"+c["id"],c["id"]+"."+p["member"],"urn:oaif:sha256:"+c["sha256"])
     def test_all_profiles_bidirectional_independent_peer(self):
         for profile in PROFILES:
             p=self.p(profile)
-            ctx=self.ctx(p) if profile=="cloudevents_u32" else ()
+            event=profile=="cloudevents_u32"
+            ctx=self.ctx(p) if event else ((p["member"],) if profile=="mqtt_publish_u32" else ())
             for n in VALUES:
                 with self.subTest(profile=profile,n=n):
-                    py=encode(self.doc,p,str(n),**({"event_id":ctx[0]} if ctx else {}))
+                    py=encode(self.doc,p,str(n),**({"event_id":ctx[0]} if event else {}))
                     self.assertEqual(self.peer_call("decode",profile,py.hex(),*ctx),str(n))
                     peer=bytes.fromhex(self.peer_call("encode",profile,str(n),*ctx))
                     result=decode(self.doc,p,peer)
                     self.assertEqual(result["document"]["value"],str(n))
-                    if ctx:
+                    if event:
                         self.assertEqual(result["event_id"],ctx[0])
                         self.assertEqual(result["source"],ctx[1])
                     else:
@@ -58,7 +60,7 @@ class WireInterop(unittest.TestCase):
     def test_pairwise_property_data_preservation(self):
         # Ordered cross-binding data projections, not transport/service equivalence.
         names=[name for name,(scope,_) in PROFILES.items() if scope!="event"]
-        self.assertEqual(len(names),8)
+        self.assertEqual(len(names),13)
         plans={name:self.p(name) for name in names}
         for n in (0,127,256,0x12345678,4294967295):
             for source in names:
@@ -73,6 +75,7 @@ class WireInterop(unittest.TestCase):
             ("xml_u32",1,"3c76616c75653e313c2f76616c75653e"),
             ("cbor_u32",23,"17"),("cbor_u32",24,"1818"),("cbor_u32",1000,"1903e8"),
             ("protobuf_u32",150,"089601"),("protobuf_u32",0,"0800"),
+            ("avro_long_u32",64,"8001"),("coap_read_u32",1,"6145123401c132ff31"),
             ("msgpack_u32",128,"cc80"),("msgpack_u32",65536,"ce00010000"),
             ("can_payload_u32_le",0x12345678,"78563412"),
             ("modbus_read_u32",0x12345678,"030412345678"),
@@ -90,6 +93,12 @@ class WireInterop(unittest.TestCase):
             "can_payload_u32_le":[b"\x00"*3,b"\x00"*5],
             "modbus_read_u32":[b"\x83\x02",b"\x03\x02\x00\x01",b"\x03\x04"+b"\x00"*5],
             "http_openapi_u32":[b"null",b"1e1"],
+            "websocket_json_u32":[b"null",b"1e1",b"4294967296"],
+            "avro_long_u32":[b"\x01",b"\x80\x00",b"\x80"],
+            "mqtt_publish_u32":[b"\x30\x00",b"\x32\x01\x00",b"\x30\x03\x00\x01x"],
+            "coap_read_u32":[b"\x60\x45",bytes.fromhex("6145123401c132ff")+b"01"],
+            "tcp_u32_be":[b"\x00"*3,b"\x00"*5],
+            "udp_u32_be":[b"\x00"*3,b"\x00"*5],
             "cloudevents_u32":[b"{}",b'{"id":"a","id":"b"}'],
         }
         self.assertEqual(set(cases),set(PROFILES))
@@ -181,6 +190,68 @@ class WireInterop(unittest.TestCase):
             self.assertEqual(self.peer_call("modbus-loopback","modbus_read_u32",str(server.server_address[1])),"305419896")
             t.join(5);self.assertFalse(t.is_alive())
         self.assertEqual(received,["000100000006010300000002"])
+    def test_tcp_actual_loopback_fragmented_frame(self):
+        p=self.p("tcp_u32_be");doc=self.doc;received=[]
+        class Handler(socketserver.BaseRequestHandler):
+            def handle(self):
+                self.request.settimeout(3)
+                incoming=b""
+                # Read exactly one fixed 4-byte frame and refuse trailing bytes.
+                while len(incoming)<4:
+                    chunk=self.request.recv(4-len(incoming))
+                    if not chunk:return
+                    incoming+=chunk
+                if self.request.recv(1):return
+                val=decode(doc,p,incoming)["document"]["value"]
+                received.append(val);self.request.sendall(encode(doc,p,val))
+        with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
+            server.timeout=5
+            t=threading.Thread(target=server.handle_request,daemon=True);t.start()
+            self.assertEqual(self.peer_call("tcp-loopback","tcp_u32_be",str(server.server_address[1]),"4294967295"),"4294967295")
+            t.join(5);self.assertFalse(t.is_alive())
+        self.assertEqual(received,["4294967295"])
+    def test_udp_actual_loopback_datagram(self):
+        p=self.p("udp_u32_be");doc=self.doc;received=[]
+        class Handler(socketserver.BaseRequestHandler):
+            def handle(self):
+                data,sock=self.request
+                val=decode(doc,p,data)["document"]["value"]
+                received.append(val);sock.sendto(encode(doc,p,val),self.client_address)
+        with socketserver.UDPServer(("127.0.0.1",0),Handler) as server:
+            server.timeout=5
+            t=threading.Thread(target=server.handle_request,daemon=True);t.start()
+            self.assertEqual(self.peer_call("udp-loopback","udp_u32_be",str(server.server_address[1]),"305419896"),"305419896")
+            t.join(5);self.assertFalse(t.is_alive())
+        self.assertEqual(received,["305419896"])
+    def test_websocket_actual_native_stack_loopback(self):
+        p=self.p("websocket_json_u32");doc=self.doc;received=[]
+        def handler(ws):
+            data=ws.recv(timeout=3)
+            if not isinstance(data,str):return
+            v=decode(doc,p,data.encode("utf-8"))["document"]["value"]
+            received.append(v);ws.send(encode(doc,p,v).decode("utf-8"))
+        with serve(handler,"127.0.0.1",0,open_timeout=3,close_timeout=3) as server:
+            t=threading.Thread(target=server.serve_forever,daemon=True);t.start()
+            try:
+                self.assertEqual(self.peer_call("ws-loopback","websocket_json_u32",str(server.socket.getsockname()[1]),"4294967295"),"4294967295")
+            finally:
+                server.shutdown();t.join(5)
+            self.assertFalse(t.is_alive())
+        self.assertEqual(received,["4294967295"])
+    def test_coap_actual_loopback_fixed_get(self):
+        p=self.p("coap_read_u32");doc=self.doc;received=[]
+        class Handler(socketserver.BaseRequestHandler):
+            def handle(self):
+                data,sock=self.request
+                received.append(data.hex())
+                if data!=bytes.fromhex("4101123401bb")+b"observation":return
+                sock.sendto(encode(doc,p,"4294967295"),self.client_address)
+        with socketserver.UDPServer(("127.0.0.1",0),Handler) as server:
+            server.timeout=5
+            t=threading.Thread(target=server.handle_request,daemon=True);t.start()
+            self.assertEqual(self.peer_call("coap-loopback","coap_read_u32",str(server.server_address[1])),"4294967295")
+            t.join(5);self.assertFalse(t.is_alive())
+        self.assertEqual(received,[(bytes.fromhex("4101123401bb")+b"observation").hex()])
     def test_cli_wire_plan_encode_decode(self):
         def run(*a):
             r=subprocess.run([sys.executable,"-m","oaif",*map(str,a)],cwd=ROOT,capture_output=True,check=True,text=True,timeout=10)

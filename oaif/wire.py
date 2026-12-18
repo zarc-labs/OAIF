@@ -22,6 +22,12 @@ PROFILES = {
     "modbus_read_u32": ("read", "Modbus Application Protocol V1.1b3 response PDU"),
     "http_openapi_u32": ("read", "HTTP/1.1 + OpenAPI 3.1.1 + JSON"),
     "cloudevents_u32": ("event", "CloudEvents 1.0 structured JSON"),
+    "tcp_u32_be": ("data", "RFC 9293 TCP + OAIF fixed four-octet big-endian framing"),
+    "udp_u32_be": ("data", "RFC 768 UDP + OAIF four-octet big-endian datagram"),
+    "websocket_json_u32": ("data", "RFC 6455 WebSocket text message + RFC 8259 JSON"),
+    "avro_long_u32": ("data", "Apache Avro binary long constrained to uint32"),
+    "mqtt_publish_u32": ("event", "MQTT 3.1.1 bounded QoS 0 PUBLISH packet"),
+    "coap_read_u32": ("read", "RFC 7252 CoAP fixed synthetic JSON GET response"),
 }
 DECIMAL = re.compile(rb"(?:0|[1-9][0-9]{0,9})\Z")
 EVENT_ID = re.compile(r"[A-Za-z0-9_.-]{1,80}\Z")
@@ -95,12 +101,21 @@ def encode(contract,p,value,*,event_id=None) -> bytes:
     profile=p["profile"]
     if profile != "cloudevents_u32" and event_id is not None:
         fail("event_id","only CloudEvents carries an event ID")
-    if profile in ("json_u32","http_openapi_u32"): return str(n).encode("ascii")
+    if profile in ("json_u32","http_openapi_u32","websocket_json_u32"): return str(n).encode("ascii")
     if profile=="xml_u32": return b"<value>"+str(n).encode("ascii")+b"</value>"
     if profile=="cbor_u32": return cbor(n)
     if profile=="protobuf_u32": return b"\x08"+varint(n)
+    if profile=="avro_long_u32": return varint(n*2)
+    if profile=="mqtt_publish_u32":
+        topic=("oaif/synthetic/"+p["member"]).encode("ascii")
+        body=struct.pack(">H",len(topic))+topic+str(n).encode("ascii")
+        if len(body)>127:fail("wire","one-byte MQTT remaining length exceeded")
+        return bytes([0x30,len(body)])+body
+    if profile=="coap_read_u32":
+        return bytes.fromhex("6145123401c132ff")+str(n).encode("ascii")
     if profile=="msgpack_u32": return msgpack(n)
     if profile=="can_payload_u32_le": return struct.pack("<I",n)
+    if profile in ("tcp_u32_be","udp_u32_be"): return struct.pack(">I",n)
     if profile=="modbus_read_u32": return b"\x03\x04"+struct.pack(">I",n)
     if profile=="cloudevents_u32":
         return canonical(dict(event_header(p,event_id),data=n))
@@ -120,7 +135,7 @@ def decode(contract,p,blob:bytes) -> dict:
     if not isinstance(blob,bytes) or not 1<=len(blob)<=2048:
         fail("wire","payload must contain 1..2048 bytes")
     profile=p["profile"]; occurrence=None
-    if profile in ("json_u32","http_openapi_u32","xml_u32"):
+    if profile in ("json_u32","http_openapi_u32","websocket_json_u32","xml_u32"):
         body=blob
         if profile=="xml_u32":
             if not blob.startswith(b"<value>") or not blob.endswith(b"</value>"):
@@ -134,12 +149,35 @@ def decode(contract,p,blob:bytes) -> dict:
         if first < (24 if profile=="cbor_u32" else 128) and len(blob)==1: n=first
         elif first in prefixes and len(blob)==prefixes[first]+1: n=int.from_bytes(blob[1:],"big")
         else: fail("wire","unsupported or malformed integer encoding")
-    elif profile=="protobuf_u32":
-        if blob[0]!=8 or not 2<=len(blob)<=6: fail("wire","expected one required varint field 1")
+    elif profile in ("protobuf_u32","avro_long_u32"):
+        if profile=="protobuf_u32":
+            if blob[0]!=8 or not 2<=len(blob)<=6:fail("wire","expected one required varint field 1")
+            data=blob[1:]
+        else:
+            if len(blob)>5:fail("wire","Avro unsigned-domain long exceeds profile width")
+            data=blob
         n=0
-        for i,b in enumerate(blob[1:]):
+        for i,b in enumerate(data):
             n|=(b&127)<<(7*i)
-            if bool(b&128)!=(i<len(blob)-2): fail("wire","varint termination/trailing fields")
+            if bool(b&128)!=(i<len(data)-1):fail("wire","varint termination/trailing fields")
+        if profile=="avro_long_u32":
+            if n&1:fail("wire","negative Avro long outside uint32 domain")
+            n//=2
+    elif profile=="mqtt_publish_u32":
+        topic=("oaif/synthetic/"+p["member"]).encode("ascii")
+        prefix=bytes([0x30,len(blob)-2]) if 2<=len(blob)<=129 else b""
+        if not prefix or not blob.startswith(prefix+struct.pack(">H",len(topic))+topic):
+            fail("wire","unsupported MQTT topic, flags or remaining length")
+        payload=blob[4+len(topic):]
+        if not DECIMAL.fullmatch(payload):fail("wire","invalid MQTT payload")
+        n=int(payload)
+    elif profile=="coap_read_u32":
+        if not blob.startswith(bytes.fromhex("6145123401c132ff")):fail("wire","CoAP response context or format mismatch")
+        if not DECIMAL.fullmatch(blob[8:]):fail("wire","invalid CoAP payload")
+        n=int(blob[8:])
+    elif profile in ("tcp_u32_be","udp_u32_be"):
+        if len(blob)!=4: fail("wire","expected exact four-octet observation")
+        n=int.from_bytes(blob,"big")
     elif profile=="can_payload_u32_le":
         if len(blob)!=4: fail("wire","expected exact four-byte signal payload")
         n=int.from_bytes(blob,"little")

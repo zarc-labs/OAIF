@@ -7,6 +7,7 @@ from .value import validate_value
 from .composition import validate_composition
 from .wire import plan, encode, decode, openapi
 from .catalog import summary as binding_summary
+from . import models,native
 
 def safe_text(v):
     # Escape markup; the card can be rendered by a Markdown application.
@@ -44,10 +45,33 @@ def main():
         elif cmd == "wire-decode": p.add_argument("hex")
     p = sub.add_parser("binding-catalog")
     p.add_argument("--require-complete",action="store_true")
+    p.add_argument("--remaining",action="store_true")
+    p = sub.add_parser("model-plan");p.add_argument("contract");p.add_argument("member");p.add_argument("profile")
+    for cmd in ("model-export","model-assess"):
+        p=sub.add_parser(cmd);p.add_argument("contract");p.add_argument("plan")
+        if cmd=="model-assess":p.add_argument("artifact")
+    p=sub.add_parser("native-plan");p.add_argument("contract");p.add_argument("member");p.add_argument("profile")
     args = parser.parse_args()
     try:
+        if args.command=="native-plan":
+            print(json.dumps(native.plan(validate(load(args.contract)),args.member,args.profile),sort_keys=True));return 0
+        if args.command.startswith("model-"):
+            doc=validate(load(args.contract))
+            if args.command=="model-plan":
+                result=models.plan(doc,args.member,args.profile)
+            else:
+                p=load(args.plan)
+                if args.command=="model-export":
+                    print(models.export(doc,p),end="")
+                    return 0
+                try:
+                    with open(args.artifact,"rb") as f:raw=f.read(65537)
+                    if len(raw)>65536:raise InvalidContract("artifact exceeds size limit")
+                    result=models.assert_exact_projection(doc,p,raw.decode("utf-8"))
+                except (OSError,UnicodeError) as exc:raise InvalidContract("artifact unreadable") from exc
+            print(json.dumps(result,sort_keys=True));return 0
         if args.command == "binding-catalog":
-            result=binding_summary()
+            result=binding_summary(include_remaining=args.remaining)
             print(json.dumps(result,sort_keys=True))
             return 2 if args.require_complete and result["completion"]!="COMPLETE" else 0
         if args.command.startswith("wire-"):

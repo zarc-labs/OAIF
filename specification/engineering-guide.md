@@ -23,9 +23,11 @@ Run from the repository root with installed requirements:
 - `python -m oaif compare OLD NEW`: conservative declaration comparison; output status IDENTICAL, SAME_DECLARATION, DIFFERENT_ID or NOT_PROVEN, not a runtime qualification verdict.
 - `python -m oaif value CONTRACT VALUE_FILE`: checks a portable review value against declared type/member, not actual runtime encoding.
 - `python -m oaif binding CONTRACT BINDING`: checks candidate binding record structure and source coverage/digest, not actual target behavior; read the mapping disposition even on exit 0.
-- `python -m oaif binding-catalog`: global target register summary; use --require-complete to check the deliberately blocked qualification gate.
+- `python -m oaif binding-catalog`: global target register summary; use --remaining for individual unimplemented targets and --require-complete to check the deliberately blocked qualification gate.
 - `python -m oaif wire-plan CONTRACT MEMBER PROFILE`, wire-encode, wire-decode, wire-openapi: exact-pinned single-member executable review profiles. See [binding program](../bindings/README.md); no remote connection capability.
-- `python -m unittest discover -s tests -v`: authored example and negative checker tests plus mandatory Python/Node.js interchange and localhost tests.
+- `python -m oaif model-plan CONTRACT MEMBER PROFILE`, model-export, model-assess: exact restricted native-syntax model projections, not general native parser/toolchain validation.
+- `python -m oaif native-plan CONTRACT MEMBER PROFILE`: exact native review-slice plan; exercise adapters through the test campaign.
+- `python -m unittest discover -s tests -v`: mandatory cross-language, model and native API campaigns; provision native prerequisites listed in [the program](../bindings/README.md).
 
 The CLI reports errors without tracebacks for expected invalid input; exit 0 for a successfully executed comparison includes NOT_PROVEN so check its status, not merely exit code. This is a minimal local authoring tool, not a generated SDK or deployment service.
 

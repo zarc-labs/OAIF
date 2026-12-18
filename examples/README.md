@@ -17,7 +17,8 @@
 | external_observation.yaml | Existing/future external data schema pin and optional capability; synthetic hash, not real artifact evidence |
 | compositions/mixed_system.json | Exact pinned mixed embedded/AI/HPC/cloud interface graph |
 | values/temperature.json, values/structured.json | Exact semantic sample value documents |
-| bindings/observation.yaml, observation.proto and observation.protobuf.plan.json | Synthetic read-only wire profile observation, original native schema and pinned plan |
+| bindings/observation.yaml, observation.proto, observation.avsc and observation.protobuf.plan.json | Synthetic read-only wire profile observation, original native schema and pinned plan |
+| bindings/models/ | Eight original model artifacts and exact plans, restricted round-trip assessment |
 | temperature.binding.json | Deliberately unsupported illustrative mapping, source identity bound |
 
 All examples are fictitious, review-only. No real vehicle identifiers, proprietary interfaces, actual model artifacts, executable controls or claims of qualified hardware. The checker validates authoring structure and selected semantics, not runtime exchange. Run commands from root as shown in README.

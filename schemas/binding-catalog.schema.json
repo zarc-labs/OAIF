@@ -67,7 +67,27 @@
               "can_payload_u32_le",
               "modbus_read_u32",
               "http_openapi_u32",
-              "cloudevents_u32"
+              "cloudevents_u32",
+              "tcp_u32_be",
+              "udp_u32_be",
+              "websocket_json_u32",
+              "avro_long_u32",
+              "mqtt_publish_u32",
+              "coap_read_u32",
+              "vss_sensor_u32",
+              "ifex_event_u32",
+              "wot_property_u32",
+              "asyncapi_event_u32",
+              "dbc_signal_u32",
+              "omg_idl_property_u32",
+              "yang_leaf_u32",
+              "wit_property_u32",
+              "c_abi_u32",
+              "hdf5_u32",
+              "dlpack_cpu_u32",
+              "mpi_openmpi_u32",
+              "mcp_resource_u32",
+              "onnx_cpu_identity_u32"
             ]
           },
           "profile_version": {
@@ -85,6 +105,14 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 4096
+          },
+          "exercise_kind": {
+            "enum": [
+              null,
+              "WIRE",
+              "MODEL",
+              "NATIVE"
+            ]
           }
         },
         "required": [
@@ -97,7 +125,8 @@
           "profile",
           "profile_version",
           "scope",
-          "qualification"
+          "qualification",
+          "exercise_kind"
         ],
         "additionalProperties": false,
         "allOf": [
@@ -121,11 +150,38 @@
                     "can_payload_u32_le",
                     "modbus_read_u32",
                     "http_openapi_u32",
-                    "cloudevents_u32"
+                    "cloudevents_u32",
+                    "tcp_u32_be",
+                    "udp_u32_be",
+                    "websocket_json_u32",
+                    "avro_long_u32",
+                    "mqtt_publish_u32",
+                    "coap_read_u32",
+                    "vss_sensor_u32",
+                    "ifex_event_u32",
+                    "wot_property_u32",
+                    "asyncapi_event_u32",
+                    "dbc_signal_u32",
+                    "omg_idl_property_u32",
+                    "yang_leaf_u32",
+                    "wit_property_u32",
+                    "c_abi_u32",
+                    "hdf5_u32",
+                    "dlpack_cpu_u32",
+                    "mpi_openmpi_u32",
+                    "mcp_resource_u32",
+                    "onnx_cpu_identity_u32"
                   ]
                 },
                 "profile_version": {
                   "const": "1.0.0"
+                },
+                "exercise_kind": {
+                  "enum": [
+                    "WIRE",
+                    "MODEL",
+                    "NATIVE"
+                  ]
                 }
               }
             },
@@ -135,6 +191,9 @@
                   "type": "null"
                 },
                 "profile_version": {
+                  "type": "null"
+                },
+                "exercise_kind": {
                   "type": "null"
                 }
               }

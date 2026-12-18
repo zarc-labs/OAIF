@@ -17,7 +17,13 @@
         "can_payload_u32_le",
         "modbus_read_u32",
         "http_openapi_u32",
-        "cloudevents_u32"
+        "cloudevents_u32",
+        "tcp_u32_be",
+        "udp_u32_be",
+        "websocket_json_u32",
+        "avro_long_u32",
+        "mqtt_publish_u32",
+        "coap_read_u32"
       ]
     },
     "profile_version": {
