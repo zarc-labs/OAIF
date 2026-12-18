@@ -4,10 +4,10 @@
   "status": "REVIEW_ONLY",
   "normative_admission": false,
   "evidence_state": "NOT_VERIFIED",
-  "case_count": 25,
+  "case_count": 36,
   "implementations": [
     "metamodel/versioning_model.py",
     "metamodel/versioning_model.mjs"
   ],
-  "note": "Review-only pure comparison and classification model for three-component versions. No provider, toolchain or package-manager technology assumed. Not a certification, admission or normative statement."
+  "note": "Review-only pure comparison and classification model for three-component versions. No provider, toolchain or package-manager technology assumed. Not a certification, admission or normative statement. The component domain is the single version domain in idl/version-domain-v1.json (OAIF-CL-VDM-001..004)."
 }

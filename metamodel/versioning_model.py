@@ -6,17 +6,31 @@ Pure comparison and classification of three-component versions under review
 rules: major changes break compatibility, minor changes are additive, patch
 changes are editorial, and a published sequence never decreases. No provider,
 toolchain or package-manager technology is assumed. Review-only proposal.
+
+Version domain (OAIF-CL-VDM-001, OAIF-CL-VDM-002): each component is an
+unsigned integer 0..65535 written with at most five digits and no leading zero.
+This is the single domain every evaluator in this repository applies; the
+machine-readable contract is ``idl/version-domain-v1.json``. Malformed input is
+INVALID everywhere and is never coerced.
 """
 import re
 
-VERSION = re.compile(r"(0|[1-9][0-9]{0,9})\.(0|[1-9][0-9]{0,9})\.(0|[1-9][0-9]{0,9})")
+# Single source of truth for the version component domain. Kept module-level so
+# tests/test_versioning_model.py can compare it against every other enforcing
+# module without executing any of them.
+MAX_COMPONENT = 65535
+MAX_COMPONENT_DIGITS = 5
+# Literal, not assembled from the constants above, so the accepted grammar is
+# grep-visible and comparable against idl/version-domain-v1.json by source text.
+VERSION = re.compile(r"(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})")
 MAX_SEQUENCE = 64
 
 
 def parse(value):
     if type(value) is not str or VERSION.fullmatch(value) is None:
         return None
-    return tuple(int(part) for part in value.split("."))
+    parts = tuple(int(part) for part in value.split("."))
+    return parts if all(part <= MAX_COMPONENT for part in parts) else None
 
 
 def compare(before, after):

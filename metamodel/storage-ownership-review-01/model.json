@@ -19,7 +19,8 @@
     },
     {
       "path": "metamodel/communication_review.mjs",
-      "git_blob": "c74653f6e6fc257c96d5a66f137280fcb4719e69"
+      "git_blob": "d03c21b2b761fc946c0743bdafaeee55712f0be9",
+      "reviewed_successor": "2026-12-18 version-domain unification named the component bounds (OAIF-CL-VDM-001/002/004); accepted values unchanged from c74653f6e6fc257c96d5a66f137280fcb4719e69"
     }
   ],
   "requirements": [

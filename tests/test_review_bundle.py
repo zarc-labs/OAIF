@@ -19,6 +19,7 @@ class ReviewBundleTests(unittest.TestCase):
         cls.files = bundle.candidate_files(bundle.ROOT, cls.revision)
 
     def test_exact_revision_and_reproducibility(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C089 (see conformance/verification_disposition.py).
         first = bundle.build_bundle(bundle.ROOT, self.revision)
         self.assertEqual(first, bundle.build_bundle(bundle.ROOT, self.revision))
         with zipfile.ZipFile(io.BytesIO(first)) as archive:
@@ -55,6 +56,7 @@ class ReviewBundleTests(unittest.TestCase):
                     bundle.build_bundle(bundle.ROOT, self.revision)
 
     def test_refuse_unlisted_files_in_committed_candidate_tree(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C089 (see conformance/verification_disposition.py).
         with tempfile.TemporaryDirectory() as directory:
             repo = Path(directory)
             bundle.git(repo, "init", "-q")

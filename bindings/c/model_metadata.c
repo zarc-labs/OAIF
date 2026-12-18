@@ -3,6 +3,8 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /* SPDX-FileCopyrightText: Copyright 2024-2026 ZARC Labs */
 #include "oaif/model_metadata/model_metadata.h"
+/* All tables below are static, read-only and process-lifetime; the
+ * ownership, numeric and error contracts are stated once in the header. */
 #include <stddef.h>
 #include <string.h>
 

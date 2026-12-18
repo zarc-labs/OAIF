@@ -4836,6 +4836,382 @@
    "consumers": "unittest discover; CI; specification authors; OAIF maintainers and reviewers",
    "relevance": "build/test",
    "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
+   "disposition": "RETAIN",
+   "purpose": "Decision record 002: re-records governance prose against read-only live measurement of 2026-12-18 (27 unresolved CODEOWNERS rules and their root cause — superseded by the 2026-12-18T19:35Z re-measurement, which reports no codeowners errors, while the immutable record keeps the wording as authored; see CODEOWNERS and GOVERNANCE.md for the correction — applied branch protection with its unmet enforce_admins and required_signatures gaps, DCO and sign-off reality, zero version tags, consumer pin staleness, 104/19 cutover counts), adds actor class, required evidence artifact and measured blocker per admission gate, and five ADMIN_ACTION_REQUIRED commands; closes nothing",
+   "consumers": "OAIF reviewers and the repository owner; indexed by governance/decision-records/index.md; extends governance/decision-records/2026-12-18-001-release-claim-scoping.md",
+   "relevance": "governance admission and claim-truthfulness record",
+   "steward": "OAIF sole accountable account NewtonRedRing (only org member; the label 'OAIF maintainers' does resolve to team @zarc-labs/maintainers id 21239784 with push on this repository as measured 2026-12-18T19:35Z, so the rules route to an account rather than to nobody, but that account is the same single member and is therefore not an independent owner; see this record)"
+  },
+  {
+   "path": "idl/version-domain-v1.json",
+   "disposition": "RETAIN",
+   "purpose": "Single machine-readable version domain and compatibility clause set shared by every evaluator",
+   "consumers": "metamodel and conformance version reviewers and the cross-language parity checks",
+   "relevance": "version domain semantics and contract parity",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "metamodel/check_version_domain_parity.mjs",
+   "disposition": "RETAIN",
+   "purpose": "JavaScript parity reporter that runs every registered version-domain case through the JS evaluator",
+   "consumers": "tests/test_versioning_model.py and version-domain reviewers",
+   "relevance": "cross-language version-domain parity review",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "test-vectors/d08-version-compat-v1.json",
+   "disposition": "RETAIN",
+   "purpose": "D08 version compatibility boundary vectors (positive, negative, boundary)",
+   "consumers": "OAIF maintainers and version-domain review checks in Python and JavaScript",
+   "relevance": "Draft review-only vectors for the version-domain compatibility clauses",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/decision-records/2026-12-18-003-release-act-authorization.md",
+   "disposition": "RETAIN",
+   "purpose": "Owner release-act authorization decision record for the 1.0.0 engineering / conformance candidate",
+   "consumers": "release reviewers, maintainers and the decision-record naming gate",
+   "relevance": "release authorization scope and measured release surface",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/decision-records/2026-12-18-004-release-act-execution.md",
+   "disposition": "RETAIN",
+   "purpose": "Release-act execution evidence decision record for the 1.0.0 engineering / conformance candidate tag, GitHub Release and status-site publish",
+   "consumers": "release reviewers, maintainers and the decision-record naming gate",
+   "relevance": "measured post-release surface, tag immutability rule and the gates that remain open",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "conformance/floating_point.py",
+   "disposition": "RETAIN",
+   "purpose": "Python implementation of the review-only floating-point semantic model, the second-language evaluator required by OAIF-C11",
+   "consumers": "tests/test_floating_point_model.py",
+   "relevance": "Only Python peer of conformance/floating_point.mjs; without it the model has a single-language oracle",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "test-vectors/d03-fixed-point-v2.json",
+   "disposition": "COMPLETE",
+   "purpose": "Provenance-annotated -v2 revision of the frozen d03 fixed-point family (14 vectors)",
+   "consumers": "conformance/numeric_semantics_vectors.py, conformance/check-numeric-semantics-vectors.mjs, tests/native/numeric_semantics_vectors.c, tests/native/numeric_semantics_vectors.cpp",
+   "relevance": "Discharges OAIF-C09 for the family whose -v1 bytes are digest-pinned",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "test-vectors/d03-integer-edge-v2.json",
+   "disposition": "COMPLETE",
+   "purpose": "Provenance-annotated -v2 revision of the frozen d03 integer-edge family",
+   "consumers": "conformance/numeric_semantics_vectors.py, conformance/check-numeric-semantics-vectors.mjs, tests/native/numeric_semantics_vectors.c, tests/native/numeric_semantics_vectors.cpp",
+   "relevance": "Carries the oracle_provenance and live evaluator paths the frozen -v1 cannot",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "test-vectors/d03-precision-boundary-v2.json",
+   "disposition": "COMPLETE",
+   "purpose": "Provenance-annotated -v2 revision of the d03 precision-boundary family with corrected km_to_miles expectations",
+   "consumers": "conformance/numeric_semantics_vectors.py, conformance/check-numeric-semantics-vectors.mjs, tests/native/numeric_semantics_vectors.c, tests/native/numeric_semantics_vectors.cpp",
+   "relevance": "Repairs two wrong -v1 values without mutating pinned bytes",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "test-vectors/d03-rounding-modes-v2.json",
+   "disposition": "COMPLETE",
+   "purpose": "Provenance-annotated -v2 revision of the d03 rounding-mode family",
+   "consumers": "conformance/numeric_semantics_vectors.py, conformance/check-numeric-semantics-vectors.mjs, tests/native/numeric_semantics_vectors.c, tests/native/numeric_semantics_vectors.cpp",
+   "relevance": "Carries the oracle_provenance and live evaluator paths the frozen -v1 cannot",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "test-vectors/d03-saturation-v2.json",
+   "disposition": "COMPLETE",
+   "purpose": "Provenance-annotated -v2 revision of the d03 saturation family",
+   "consumers": "conformance/numeric_semantics_vectors.py, conformance/check-numeric-semantics-vectors.mjs, tests/native/numeric_semantics_vectors.c, tests/native/numeric_semantics_vectors.cpp",
+   "relevance": "Carries the oracle_provenance and live evaluator paths the frozen -v1 cannot",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "test-vectors/d03-unit-conversion-v2.json",
+   "disposition": "COMPLETE",
+   "purpose": "Provenance-annotated -v2 revision of the d03 unit-conversion family with the corrected conversion direction and three physical anchors",
+   "consumers": "conformance/numeric_semantics_vectors.py, conformance/check-numeric-semantics-vectors.mjs, tests/native/numeric_semantics_vectors.c, tests/native/numeric_semantics_vectors.cpp",
+   "relevance": "Only surface where the km_to_miles defect can be repaired while -v1 stays frozen",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "test-vectors/floating-point-model-v2.json",
+   "disposition": "COMPLETE",
+   "purpose": "Vector revision for the floating-point model, executed by both the Node and Python evaluators",
+   "consumers": "conformance/check-floating-point.mjs, conformance/floating_point.py, tests/test_floating_point_model.py",
+   "relevance": "Oracle for OAIF-C11; named without the draft- prefix so conformance/verification_version_compat.py's fixture inventory stays valid",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_numeric_vector_revision_freeze.py",
+   "disposition": "RETAIN",
+   "purpose": "Machine-checks the -v1 digest freeze, the one-revision-per-family selectors and the -v2 supersession chain",
+   "consumers": "python -m unittest tests.test_numeric_vector_revision_freeze",
+   "relevance": "Turns the immutable-vector prose into an enforced gate",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_vector_provenance_coverage.py",
+   "disposition": "RETAIN",
+   "purpose": "Monotonic ratchet for author/date/oracle provenance across test-vectors",
+   "consumers": "python -m unittest tests.test_vector_provenance_coverage",
+   "relevance": "Closes the measurable half of OAIF-C14 and stops the residue regrowing",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "research/source-provenance.json",
+   "disposition": "RETAIN",
+   "purpose": "Licence, retrieval-date, access-restriction and verification-state posture for all 47 screened research sources",
+   "consumers": "OAIF maintainers and reviewers",
+   "relevance": "research provenance and requirements derivation evidence",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "research/source-provenance-schema-v1.json",
+   "disposition": "RETAIN",
+   "purpose": "Draft 2020-12 JSON Schema for one research-source provenance record",
+   "consumers": "tests/test_research_source_provenance.py and OAIF reviewers",
+   "relevance": "research provenance validation",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "requirements/draft-increment-01/source-traceability.json",
+   "disposition": "RETAIN",
+   "purpose": "Measured requirement-to-research-source traceability register with monotonic coverage floors and a widening plan",
+   "consumers": "OAIF maintainers and reviewers",
+   "relevance": "requirements traceability and research coverage evidence",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_research_source_provenance.py",
+   "disposition": "RETAIN",
+   "purpose": "Coverage and monotonic-floor gate for the research-source provenance register",
+   "consumers": "OAIF CI reviewers",
+   "relevance": "research provenance verification tooling",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_source_traceability_coverage.py",
+   "disposition": "RETAIN",
+   "purpose": "Recomputes requirement traceability coverage and ratchets the recorded floors",
+   "consumers": "OAIF CI reviewers",
+   "relevance": "requirements traceability verification tooling",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/platform-coverage.json",
+   "disposition": "RETAIN",
+   "purpose": "OAIF-B06 platform-coverage register: leg, runner image, gating status, what each leg proves and does NOT prove, plus the measured before-state",
+   "consumers": "tests/test_platform_coverage.py; CI; integration reviewers",
+   "relevance": "verification and platform coverage evidence",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_platform_coverage.py",
+   "disposition": "RETAIN",
+   "purpose": "binds governance/platform-coverage.json to the workflow YAML with a dependency-free parser so the OS-coverage claim cannot drift silently",
+   "consumers": "unittest; CI (verify, platform-macos, platform-windows legs)",
+   "relevance": "verification",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "idl/namespace-authority-v1.json",
+   "disposition": "RETAIN",
+   "purpose": "Declared namespace root, segments, scoped-uniqueness rule, collision handling and delegation model",
+   "consumers": "conformance/check_namespace_authority.mjs, tests/test_namespace_authority.py, OAIF namespace reviewers",
+   "relevance": "Draft review proposal only; declares no registration, allocation or normative admission",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "idl/schema-identity-v1.json",
+   "disposition": "RETAIN",
+   "purpose": "Schema identity scheme and the statement that urn:oaif is an unregistered, repository-local token",
+   "consumers": "tests/test_schema_identity.py, generators/envelope.py, conformance/check_namespace_authority.mjs",
+   "relevance": "Draft review proposal only; obtains no naming-authority registration",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "schemas/draft-observation-envelope-v2.json",
+   "disposition": "GENERATED",
+   "purpose": "Successor envelope schema carrying the canonical repository-scoped $id",
+   "consumers": "tests/test_schema_identity.py, tests/test_generated_envelope_profile.py, envelope profile reviewers",
+   "relevance": "Non-normative semantic review; supersedes a digest-pinned v1 artifact",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "schemas/draft-observation-v2.json",
+   "disposition": "RETAIN",
+   "purpose": "Successor observation schema carrying the canonical repository-scoped $id",
+   "consumers": "tests/test_schema_identity.py, observation profile reviewers",
+   "relevance": "Non-normative semantic review; supersedes a digest-pinned v1 artifact",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "conformance/check_namespace_authority.mjs",
+   "disposition": "RETAIN",
+   "purpose": "Node-side conformance check of the namespace authority and schema identity declarations",
+   "consumers": "tests/test_namespace_authority.py, tests/test_schema_identity.py, CI review job",
+   "relevance": "Draft review proposal only; no independent qualification is claimed",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/zarc-derivation-register-v1.json",
+   "disposition": "RETAIN",
+   "purpose": "Pinned ZARC source revision, tree and per-file blob identities behind three profile drafts",
+   "consumers": "governance/validate_zarc_derivation.py, tests/test_zarc_derivation_register.py",
+   "relevance": "Records what was cross-checked in-repo and what stays NOT_RECORDED; no independent verification",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/validate_zarc_derivation.py",
+   "disposition": "RETAIN",
+   "purpose": "Recomputes the ZARC derivation claims against the committed tree",
+   "consumers": "tests/test_zarc_derivation_register.py, CI review job",
+   "relevance": "verification",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_namespace_authority.py",
+   "disposition": "RETAIN",
+   "purpose": "Gates the namespace root, segments, scoped uniqueness and tightened label grammar",
+   "consumers": "CI review job, OAIF semantic foundation reviewers",
+   "relevance": "Draft review proposal only; no admission, certification or release",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_schema_identity.py",
+   "disposition": "RETAIN",
+   "purpose": "Gates the declared $id scheme and refuses undeclared or ambiguous schema identities",
+   "consumers": "CI review job, OAIF schema reviewers",
+   "relevance": "representation and verification tooling",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_zarc_derivation_register.py",
+   "disposition": "RETAIN",
+   "purpose": "Runs the derivation validator and refuses planted drift or over-claims",
+   "consumers": "CI review job, OAIF provenance reviewers",
+   "relevance": "controlled evidence validation",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/authority-index.json",
+   "disposition": "RETAIN",
+   "purpose": "machine-readable governance authority and precedence index over every governed register",
+   "consumers": "tests/test_authority_index.py; reviewers",
+   "relevance": "register authority arbitration",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_authority_index.py",
+   "disposition": "RETAIN",
+   "purpose": "gate the authority index coverage, acyclicity and consumers",
+   "consumers": "unittest; CI",
+   "relevance": "governance record verification",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_authority_consistency.py",
+   "disposition": "RETAIN",
+   "purpose": "pin the current contract-authority state and the read-only staging workflow structure",
+   "consumers": "unittest; CI",
+   "relevance": "governance record verification",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/external-standards-register.json",
+   "disposition": "RETAIN",
+   "purpose": "Names the external standard, edition and clause each relevant OAIF decision touches, with a conservative alignment level and an evidence pointer",
+   "consumers": "tests/test_external_standards_register.py; specification reviewers",
+   "relevance": "Supplies the citation linkage OAIF-S14 measured as absent; asserts no conformance, certification or rights clearance",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/external-standard-edition-census.json",
+   "disposition": "RETAIN",
+   "purpose": "Records which IEEE 754 edition each in-tree artifact cites or was authored against, including the byte-frozen surfaces",
+   "consumers": "tests/test_external_standard_edition_census.py; governance/external-standards-register.json; specifications/draft-floating-point-model.md",
+   "relevance": "Measures the OAIF-S12 edition surface without unfreezing the eight artifacts that still cite 754-2008",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/rfc-keyword-rights-review.json",
+   "disposition": "RETAIN",
+   "purpose": "Detection rule, notice markers, notice text and the open rights question for reproduced RFC 2119/8179 keyword text",
+   "consumers": "tests/test_rfc_keyword_rights_notice.py; tests/test_source_audit_019.py; LICENSING.md",
+   "relevance": "Records the OAIF-S13 attribution requirement; the redistribution rights question stays open and uncleared",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/requirement-testcase-traceability.json",
+   "disposition": "RETAIN",
+   "purpose": "Measured requirement-to-conformance-case and requirement-to-repository-test counts with non-regression floors",
+   "consumers": "tests/test_requirement_testcase_traceability.py; governance/external-standards-register.json",
+   "relevance": "Wave-2 traceability measurement; records the gap rather than claiming closure",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_external_standards_register.py",
+   "disposition": "RETAIN",
+   "purpose": "Gate: every relevant foundational decision carries a linkage row and no row asserts certification",
+   "consumers": "CI unittest discovery; OAIF review job",
+   "relevance": "OAIF-S14 verification",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_external_standard_edition_census.py",
+   "disposition": "RETAIN",
+   "purpose": "Gate: the edition census reproduces against the live tree and the recorded frozen surfaces",
+   "consumers": "CI unittest discovery; OAIF review job",
+   "relevance": "OAIF-S12 verification",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_rfc_keyword_rights_notice.py",
+   "disposition": "RETAIN",
+   "purpose": "Gate: any surface reproducing RFC keyword text carries the complete IETF Trust attribution notice",
+   "consumers": "CI unittest discovery; OAIF review job",
+   "relevance": "OAIF-S13 verification",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_requirement_testcase_traceability.py",
+   "disposition": "RETAIN",
+   "purpose": "Gate: coverage fails only on a measured regression against the floors recorded in the register",
+   "consumers": "CI unittest discovery; OAIF review job",
+   "relevance": "Wave-2 traceability verification",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/specification-corrigenda.json",
+   "disposition": "RETAIN",
+   "purpose": "Records that a byte-frozen specification surface is defective and names the successor surfaces that carry the corrected expectation, without editing the pinned file",
+   "consumers": "tests/test_specification_corrigenda.py; governance/authority-index.json; GOVERNANCE.md; governance/external-standard-edition-census.json",
+   "relevance": "OAIF-C09 remediation: keeps the frozen digest pin intact while making the inverted km_to_miles formula and its corrected divisor machine-readable, and states that only an owner pin refresh can change the frozen bytes",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_specification_corrigenda.py",
+   "disposition": "RETAIN",
+   "purpose": "Gate: the corrigendum's frozen blob, quoted line, successor identities and corrected arithmetic all reproduce, with the arithmetic re-derived by exact rational division rather than read from the vectors",
+   "consumers": "CI unittest discovery; OAIF review job",
+   "relevance": "OAIF-C09 verification",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/decision-records/2026-12-18-005-post-promotion-release-surface-evidence.md",
+   "disposition": "RETAIN",
+   "purpose": "Decision record 005: post-promotion release-surface EVIDENCE, re-measured on the remote at main == pre-main == 3f0c8b14 after Wave 2 — the fast-forward ancestry proof (ahead_by 22 / behind_by 0), the unmoved v1.0.0 tag object 3ddcf005 and its 7 sha256-digested Release assets, the six green jobs at the new tip including the required consolidated verdict and both gating OS legs (820 tests on Linux/macOS/Windows), the status-site republish and its live single-token revision read, the reproducible 650-file staging set at the new tip with staged_revision_named_in_authorization_records=false, the 80-path/13-normative candidate divergence (609 published files against 650 tracked), the corrected branch-protection API-shape reading (no required_pull_request key; enforce_admins and required_signatures both false), and the candidate-revision question left as an open owner decision with three measured options. Authorizes nothing; cuts no second tag.",
+   "consumers": "release reviewers, maintainers and the decision-record naming gate; indexed by governance/decision-records/index.md; continues governance/decision-records/2026-12-18-004-release-act-execution.md without superseding it",
+   "relevance": "measured candidate-to-main divergence, release-surface truthfulness and the gates that remain open after promotion",
+   "steward": "OAIF maintainers"
   }
  ]
 }

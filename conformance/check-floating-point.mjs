@@ -58,8 +58,16 @@ function runCases(model,fixture,legacy,build){
   return {value_cases:fixture.vectors.length,invalid_models:invalid.length,legacy_cases:legacyCases,binary16_finite:finite16,binary16_nonfinite:nonfinite16,host_comparisons:native};
 }
 const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
+// The executed vector revision. Named so tests/test_numeric_vector_revision_freeze.py
+// can assert it matches conformance/floating_point.py CURRENT_VECTOR_FILE; the frozen
+// -v1 file draft-floating-point-model-v1.json is unexecuted history and is not loaded.
+// The successor deliberately drops the draft- prefix: conformance/verification_version_compat.py
+// sweeps test-vectors/draft-*.json and requires an exact match against the fixture inventory
+// carried by the byte-frozen test-vectors/d08-version-compat-v1.json, so adding a draft-prefixed
+// file here would redden that gate unless the frozen inventory were edited.
+const currentVector='../test-vectors/floating-point-model-v2.json';
 const model=read('../idl/draft-floating-point-model-v1.json');
-const fixture=read('../test-vectors/draft-floating-point-model-v1.json');
+const fixture=read(currentVector);
 const legacy=read('../test-vectors/draft-binary32-v1.json');
 if(fixture.format!=='oaif.floating-point-vectors/1'||fixture.status!=='REVIEW_ONLY'||!Array.isArray(fixture.vectors)||!fixture.vectors.length||new Set(fixture.vectors.map(v=>v.id)).size!==fixture.vectors.length||legacy.contract!=='draft.oaif.binary32-conversion/1'||legacy.revision!=='1.0.0'||legacy.status!=='REVIEW_ONLY'||!Array.isArray(legacy.vectors)||!legacy.vectors.length)throw new Error('invalid review fixture');
 console.log(JSON.stringify(runCases(model,fixture,legacy,makeFloatingPoint)));

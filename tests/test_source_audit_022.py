@@ -47,6 +47,25 @@ class SourceAudit022Tests(unittest.TestCase):
         m = json.loads((ROOT / "governance/source-audit-022.json").read_text())
         local = [r for r in m["entries"] if r["repository"] == "zarc-labs/OAIF"]
         for row in local + [m["candidate_source"]]:
+            if (row["path"] == "tests/test_measurement_diagnostic_profiles.py"
+                    and row["git_blob"] == "f14226b97cf55c4127761797daae16477a225cc1"):
+                # The 2026-12-18 verification-bundle disposition work added two marker
+                # comment lines above the cited executing cases (the form
+                # "Verification-bundle disposition binding: executing case for
+                # OAIF-REQ-CNNN (see conformance/verification_disposition.py)"); the
+                # audited measurement and diagnostic checks are unchanged. Reproduce the
+                # audited blob at the audit commit, then require the exact reviewed
+                # successor; any other drift still fails.
+                audited = subprocess.check_output([
+                    "git", "-C", str(ROOT), "rev-parse",
+                    row["commit"] + ":" + row["path"],
+                ]).decode().strip()
+                self.assertEqual(audited, row["git_blob"])
+                blob = subprocess.check_output(
+                    ["git", "-C", str(ROOT), "rev-parse", ":" + row["path"]]
+                ).decode().strip()
+                self.assertEqual(blob, "76d16e590a7d3ab4bbb8832c186b9663863a2a9a")
+                continue
             blob = subprocess.check_output(
                 ["git", "-C", str(ROOT), "rev-parse", ":" + row["path"]]
             ).decode().strip()

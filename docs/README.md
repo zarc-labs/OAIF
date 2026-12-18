@@ -51,6 +51,31 @@ Track reports and ownership records for review increments requirements-terminolo
 [release-engineering release engineering](track-reports/release-engineering-track-report.md) with its ownership
 record.
 
+### Readability status of `track-reports/` (measured 2026-12-18)
+
+`docs/track-reports/` holds exactly **20 files** (`ls docs/track-reports | wc -l` → 20:
+10 `*-track-report.md` and 10 `*-ownership.json`, schema `oaif.track-ownership/1`, each
+`REVIEW_ONLY` with `normative_admission: false`). They are **informational review
+material**: none is a normative artifact, and being indexed here does not make one.
+
+A tree-wide reader census over `*.py`, `CMakeLists.txt`, `*.cmake` and workflow YAML
+(`grep -rn "track-reports" --include=*.py --include=*.cmake --include=*.txt
+--include=*.yml .`, plus the two glob patterns in `conformance/verification_bundle.py`)
+shows that "nothing reads them" is **not quite true**. The truthful split is:
+
+| Files | Count | Which | Read by |
+| --- | --- | --- | --- |
+| Have a code reader | **4** | `observation-stream-ownership.json`, `observation-stream-track-report.md` | `tests/test_observation_stream_provenance_idl.py` (literal paths) |
+| | | `verification-bundle-ownership.json`, `verification-bundle-track-report.md` | `conformance/verification_bundle.py` bundle-selection globs `docs/track-reports/verification-bundle-*.json` / `*.md` |
+| Have **zero** code readers | **16** | the remaining 8 report+ownership pairs (metamodel-core, model-metadata, negotiated-admission, **numeric-semantics**, publication-infrastructure, release-engineering, requirements-terminology, stateful-service) | nothing outside `docs/`; `numeric-semantics-ownership.json` in particular has no reader anywhere in the tree |
+
+Zero code readers is **not** a deletion signal here: per the
+[census methodology in GOVERNANCE.md](../GOVERNANCE.md#tree-usage-census-methodology)
+this tree is import-wired and the disposition ledger is authoritative. The 16 unread
+files are classified in `governance/local-tree-disposition.json`, and deleting or
+reclassifying any of them is an owner decision requiring re-review, so they are left
+in place and indexed here rather than removed.
+
 ## Review records and campaign reviews
 
 | Document | Purpose |

@@ -12,6 +12,7 @@ BASE = ROOT / "metamodel/compatibility-review-01"
 
 class CompatibilityReviewTests(unittest.TestCase):
     def test_js_vectors(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C009, OAIF-REQ-C080, OAIF-REQ-C088 (see conformance/verification_disposition.py).
         f = json.loads((BASE / "vectors.json").read_text(encoding="utf-8"))
         expected = {"compositions": len(f["compositions"]),
                     "negotiations": len(f["negotiations"]),
@@ -21,6 +22,7 @@ class CompatibilityReviewTests(unittest.TestCase):
         self.assertEqual(json.loads(run.stdout), expected)
 
     def test_existing_negotiation_comparison(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C009, OAIF-REQ-C021 (see conformance/verification_disposition.py).
         f = json.loads((BASE / "vectors.json").read_text(encoding="utf-8"))
         for case in f["negotiations"]:
             # The existing helper receives an already constructed pin map.
@@ -36,6 +38,7 @@ class CompatibilityReviewTests(unittest.TestCase):
             self.assertEqual(actual, case["expected"], case["id"])
 
     def test_candidate_profiles_preserved(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C008, OAIF-REQ-C088 (see conformance/verification_disposition.py).
         m = json.loads((BASE / "model.json").read_text(encoding="utf-8"))
         f = json.loads((ROOT / "requirements/draft-increment-01/profile-families.json").read_text(encoding="utf-8"))
         self.assertIs(m["normative_admission"], False)

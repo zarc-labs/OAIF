@@ -19,8 +19,13 @@ import {spawn} from "node:child_process";
 const PROTOCOL = "oaif.d05-interop/1";
 const PARTICIPANT = "node";
 const CAPACITY = 8;
+// Version domain (OAIF-CL-VDM-001/002/004, idl/version-domain-v1.json): an
+// unsigned 0..MAX_COMPONENT revision-triple component, at most five digits, no
+// leading zero. The identical bound is enforced by participant_python.py.
+const MAX_COMPONENT = 65535;
+const MAX_COMPONENT_DIGITS = 5;
 const token = x => typeof x === "string" && /^[A-Za-z][A-Za-z0-9._-]{0,63}$/.test(x);
-const version = x => typeof x === "string" && /^(0|[1-9][0-9]{0,4})(\.(0|[1-9][0-9]{0,4})){2}$/.test(x) && x.split(".").every(n => Number(n) <= 65535);
+const version = x => typeof x === "string" && /^(0|[1-9][0-9]{0,4})(\.(0|[1-9][0-9]{0,4})){2}$/.test(x) && x.split(".").every(n => Number(n) <= MAX_COMPONENT);
 const uint = x => Number.isSafeInteger(x) && x >= 0;
 
 class Host {

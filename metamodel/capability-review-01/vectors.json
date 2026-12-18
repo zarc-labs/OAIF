@@ -116,5 +116,60 @@
       "input": {"events": [], "extra": 1},
       "expected": {"status": "INVALID"}
     }
-  ]
+  ],
+  "oracle_provenance": {
+    "schema": "oaif.vector-provenance/1",
+    "derivation": "IMPLEMENTATION_CAPTURED",
+    "clause": [
+      "metamodel/capability-review-01/README.md#rules-under-review",
+      "idl/draft-capability-model-v1.json"
+    ],
+    "reference": "metamodel/capability-review-01/README.md (draft, review-only) plus idl/draft-capability-model-v1.json; no normative specification exists for the capability model",
+    "author": "DELEGATED_AGENT",
+    "date": "2026-12-18",
+    "independent_signoff": "NOT_RECORDED",
+    "prior_than_implementation": "NOT_ESTABLISHED",
+    "history_evidence": "vectors.json, metamodel/capability_model.py, metamodel/capability_model.mjs, both check_capability_review.mjs harnesses and idl/draft-capability-model-v1.json were first committed together in e1abca8 (2026-12-16 12:15); git cannot show that the expected statuses preceded the implementations",
+    "per_case": {
+      "cap-lifecycle": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "per-event statuses recorded from the co-committed capability model in e1abca8; the ladder transitions it asserts are stated in the README, but the expected values were not captured before the code existed"
+      },
+      "cap-duplicate-invalid": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "co-committed capture in e1abca8; DUPLICATE and INVALID follow the README grammar, the exact step statuses come from the implementation"
+      },
+      "cap-unknown": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "co-committed capture in e1abca8; UNDEFINED for an undeclared capability is README-stated, the per-event shape is implementation-derived"
+      },
+      "cap-invalid-events": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "co-committed capture in e1abca8; invalid mode, missing field, unknown quality and empty token statuses read back from the implementation"
+      },
+      "cap-modes": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "co-committed capture in e1abca8 for the configure and diagnose modes"
+      },
+      "cap-bad-query": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "co-committed capture in e1abca8 for the malformed top-level event shape"
+      }
+    }
+  },
+  "coverage_categories": {
+    "schema": "oaif.vector-coverage-category/1",
+    "case_field": "NOT_DECLARED: vectors carry no category field; the classification below is file-level and advisory only",
+    "declared": ["positive", "negative", "boundary"],
+    "counts": {"positive": 2, "negative": 3, "boundary": 1, "version_compat": 0},
+    "classification": {
+      "positive": ["cap-modes", "cap-lifecycle declare/invoke/annotate-accept steps"],
+      "negative": ["cap-duplicate-invalid", "cap-unknown", "cap-invalid-events", "cap-bad-query"],
+      "boundary": ["cap-lifecycle same-level NO_CHANGE and one-step DOWNGRADE_REFUSED at the ladder edge"],
+      "version_compat": "NOT_COVERED_BY_THIS_FILE: no revision-boundary vector exists for the capability model"
+    },
+    "mutation_or_fuzz": "ABSENT: no mutation or fuzz category exists in this corpus",
+    "status": "REVIEW_ONLY",
+    "normative_admission": false
+  }
 }

@@ -1,203 +1,203 @@
 {
  "schema": 1,
- "comment": "Every tracked OAIF path must satisfy the naming rules in tests/test_repository_naming.py or be listed here with a reason, an owner and the requirement that fixes the name. The rules are not loosened to accommodate a name; a rename needs an owner decision plus a disposition-ledger row, so no entry here authorises one. Wave 2 recorded these names as they are.",
+ "comment": "Every tracked OAIF path must satisfy the naming rules in tests/test_repository_naming.py or be listed here with a reason, an owner and the requirement that fixes the name. The rules are not loosened to accommodate a name; a rename needs an owner decision plus a disposition-ledger row, so no entry here authorises one. Wave 2 recorded these names as they are. OWNER FIELD, re-recorded 2026-12-18: all 38 rows here (33 files + 5 directories) previously named the owner 'OAIF maintainers', a label that resolves to nobody. It is not the team handle (@zarc-labs/maintainers) and not an account, and that remains true. BEFORE STATE (measured 2026-12-18T15:47Z, retained as a dated observation): gh api repos/zarc-labs/OAIF/codeowners/errors reported 27 Unknown-owner errors, one per CODEOWNERS rule, because that team then held no grant on this repository (gh api orgs/zarc-labs/teams/maintainers/repos -> 0 repos). CURRENT STATE (measured 2026-12-18T19:35Z, read-only GETs): the errors endpoint returns 0 errors; gh api repos/zarc-labs/OAIF/teams -> team maintainers id 21239784 permission push; gh api orgs/zarc-labs/teams/maintainers/repos -> zarc-labs/OAIF push=true, maintain=false, admin=false. The sentences it held to be true - that the team 'holds no grant on this repository' and that 'making the team handle resolvable is an administrator action this repository does not perform, recorded as ADMIN_ACTION_REQUIRED in decision record 002' - are superseded by this paragraph: the grant exists and the 27 rules resolve. Note also that gh api repos/zarc-labs/OAIF/teams/maintainers still returns HTTP 404 in the current state, so that 404 was never sound evidence of a missing grant. The owner value stays restated as the single accountable account, which remains honest about capacity: the team has one member, so routing a review there is NOT independent review, and one person cannot be an independent owner of their own changes. tests/test_repository_naming.py requires each row to carry exactly path, reason, owner and requirement, so this annotation lives here rather than in a new per-row field.",
  "files": [
   {
    "path": ".github/PULL_REQUEST_TEMPLATE.md",
    "reason": "GitHub only reads a pull-request template at this exact path and filename",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "git-metadata"
   },
   {
    "path": ".gitattributes",
    "reason": "Git only reads per-path attribute rules from this exact root filename; renaming it silently drops the estate's normalised-line-ending rules",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "git-metadata"
   },
   {
    "path": ".gitignore",
    "reason": "Git requires this exact root filename for the ignore ruleset that keeps build and cache output out of the tracked tree",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "git-metadata"
   },
   {
    "path": "CHANGELOG.md",
    "reason": "Root release-history filename fixed by the estate repository convention and cited by GOVERNANCE.md",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "CMakePresets.json",
    "reason": "cmake --preset reads this exact root filename fixed by the CMake presets schema; no alternative name is discoverable",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "CODEOWNERS",
    "reason": "GitHub reads review routing from a root file named exactly CODEOWNERS",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "git-metadata"
   },
   {
    "path": "CODE_OF_CONDUCT.md",
    "reason": "GitHub surfaces a code of conduct only from this exact root filename; GOVERNANCE.md cites it by name",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "CONTRIBUTING.md",
    "reason": "Root contribution filename recognised by GitHub and required by the estate repository convention; cited by GOVERNANCE.md, CODEOWNERS and both issue templates",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "GOVERNANCE.md",
    "reason": "Root authority document named by the estate convention; its review-authority text is cited by governance registers and by the disposition gate",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "LICENSE",
    "reason": "Unsuffixe root licence file that REUSE, SPDX and GitHub require by exact name; its bytes are recorded as candidate delivery content in governance/consumption-pin-manifest.json",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "license-metadata"
   },
   {
    "path": "LICENSING.md",
    "reason": "Distinct from the root LICENSE: this exact name is cited by REUSE.toml, README and GOVERNANCE.md as the licensing-posture narrative",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "REUSE.toml",
    "reason": "The REUSE specification only reads out-of-header annotations from this exact root filename",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "SECURITY.md",
    "reason": "Root security-reporting filename recognised by GitHub and cited by CODEOWNERS and the issue templates",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "SUPPORT.md",
    "reason": "Root support-expectations filename recognised by GitHub and cited by CHANGELOG.md",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "bindings/model-metadata/generated/model_metadata.json",
    "reason": "Generator output of generators/model_metadata.py; the underscored stem mirrors the model_metadata artifact family (model_metadata.py, .mjs, .h) that tests/test_model_metadata_generator.py and sdk/packaging-model-metadata.md read by name",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "candidates/0.1.0-candidate.1/LICENSE",
    "reason": "Licence copy inside the immutable candidate delivery directory; the root filename LICENSE is fixed by licence tooling and the directory name by the release version string",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "license-metadata"
   },
   {
    "path": "cmake/OAIFReviewConfig.cmake.in",
    "reason": "CMake configure_package_config_file template; CMake derives the installed OAIFReviewConfig.cmake from a template named after the package OAIFReview, and conformance/check_sdk_install.py looks for that exact installed file",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "toolchain-metadata"
   },
   {
    "path": "conformance/check-binary32.mjs",
    "reason": "Legacy hyphenated ES-module entry point run directly by .github/workflows/standalone-review.yml and mapped to the js-binary32 profile by conformance/run_review.py and conformance/verification_crosslang_aggregate.py; renaming it needs an owner decision and a ledger row",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-common-outcomes.mjs",
    "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_common_outcome_model.py and digest-pinned by the exact-main review register",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-dependency-negotiation.mjs",
    "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_dependency_model.py and cited by docs/track-reports/negotiated-admission-ownership.json",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-envelope-json.mjs",
    "reason": "Legacy hyphenated ES-module entry point mapped to the js-envelope profile by conformance/run_review.py and conformance/verification_crosslang_aggregate.py and cited by docs/interop-profile-qualification-2026-12-17.md",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-floating-point.mjs",
    "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_floating_point_model.py and digest-pinned by the exact-main review register",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-observation-projection.mjs",
    "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_observation_projection.py and digest-pinned by the exact-main review register",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-observations.mjs",
    "reason": "Legacy hyphenated ES-module entry point run directly by .github/workflows/standalone-review.yml and cited across the D01/D02 track records",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-physical-quantities.mjs",
    "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_physical_quantity_model.py and digest-pinned by the exact-main review register",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-portable-types.mjs",
    "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_portable_type_model.py and cited by docs/track-reports/metamodel-core-track-report.md",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-semantic-index.mjs",
    "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_semantic_index.py and cited by docs/semantic-metamodel-index-review.md and the E08 track report",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-semantic-integration.mjs",
    "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_semantic_integration.py and cited by docs/semantic-integration-review.md and the E08 track report",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-stateful.mjs",
    "reason": "Legacy hyphenated ES-module entry point classified in governance/local-tree-disposition.json and digest-pinned by the exact-main review register; no in-tree caller may be repointed without an owner decision",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-structured-types.mjs",
    "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_structured_type_model.py and digest-pinned by the exact-main review register",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "requirements/draft-increment-01/OAIF-SRS-draft.md",
    "reason": "Requirements specification draft carrying the OAIF-SRS document identity used by the D01 track records and GOVERNANCE.md; the generator that emits it writes this exact filename",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "requirements/draft-increment-01/OAIF-SRS-review-preview-026.md",
    "reason": "Numbered SRS review preview whose OAIF-SRS stem and -026 review number are cited by the D01 track records and the requirements review index",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "conformance/check-numeric-semantics-vectors.mjs",
    "reason": "Hyphenated ES-module entry point invoked directly by the numeric-semantics vector gate and by .github/workflows; the conformance grammar refuses an underscored module name here",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   }
  ],
@@ -205,31 +205,31 @@
   {
    "path": ".github",
    "reason": "GitHub reads repository automation only from this exact leading-dot directory name",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "git-metadata"
   },
   {
    "path": ".github/ISSUE_TEMPLATE",
    "reason": "GitHub requires this exact directory name to offer issue templates",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "git-metadata"
   },
   {
    "path": "candidates/0.1.0-candidate.1",
    "reason": "Immutable candidate delivery directory named by the release version string, written literally by governance/build_review_bundle.py VERSION, governance/build_consumption_pins.py CANDIDATE and governance/release_sync_manifest.py, and read by tests/test_admission_readiness.py",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "examples/native/sdk_consumer",
    "reason": "Native SDK consumer example copied by conformance/check_sdk_install.py with shutil.copytree and configured by examples/native/sdk_consumer/CMakeLists.txt, so the directory name is the install-check contract",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   },
   {
    "path": "bindings/c/include/oaif/model_metadata",
    "reason": "Header include root carrying the underscored C identifier stem that generated model_metadata.h resolves to; renaming it would change published include paths",
-   "owner": "OAIF maintainers",
+   "owner": "OAIF sole accountable account NewtonRedRing (only org member); the label 'OAIF maintainers' is prose, not a GitHub handle - the principal it intends, team @zarc-labs/maintainers (id 21239784), DOES resolve on this repo: measured 2026-12-18T19:35Z gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors and gh api repos/zarc-labs/OAIF/teams -> permission push, superseding the 2026-12-18T15:47Z state 'no grant on this repo, 27 CODEOWNERS Unknown-owner errors, ADMIN_ACTION_REQUIRED'; one team member only, so routing is still not independent review: see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "requirement": "exact"
   }
  ]

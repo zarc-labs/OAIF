@@ -1,6 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-/** Informative exact-revision composition and negotiation helpers. */
+/** Informative exact-revision composition and negotiation helpers.
+ *
+ * Version domain (OAIF-CL-VDM-001/002/004, idl/version-domain-v1.json): a
+ * revision triple whose components are unsigned integers 0..MAX_COMPONENT, at
+ * most MAX_COMPONENT_DIGITS decimal digits, no leading zero.
+ */
+const MAX_COMPONENT=65535;
+const MAX_COMPONENT_DIGITS=5;
 const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
 const keys=(x,ks)=>obj(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));
 const token=x=>typeof x==="string"&&x.length>0&&x.length<=64&&/^[A-Za-z]/.test(x)&&!/[^A-Za-z0-9._-]/.test(x);
@@ -8,7 +15,7 @@ const unique=x=>Array.isArray(x)&&x.every(token)&&new Set(x).size===x.length;
 const rev=x=>{
   if(typeof x!=="string"||x.length>17||/[^0-9.]/.test(x))return null;
   const a=x.split(".");
-  if(a.length!==3||a.some(n=>!n.length||(n.length>1&&n[0]==="0")||n.length>5||Number(n)>65535))return null;
+  if(a.length!==3||a.some(n=>!n.length||(n.length>1&&n[0]==="0")||n.length>MAX_COMPONENT_DIGITS||Number(n)>MAX_COMPONENT))return null;
   return a.map(Number);
 };
 const digest=x=>typeof x==="string"&&x.length===64&&!/[^a-f0-9]/.test(x);

@@ -155,24 +155,349 @@ jobs:
           # Nothing downloads this bundle: the review verdict it carries is recorded in the
           # committed registers, so the bytes only need to outlive investigation of a failure.
           retention-days: 14
+  # OAIF-B06: the native build/install/consumer path used to run on Linux only,
+  # while the repository itself recorded the gap (sdk/review-counter/README.md
+  # "Windows ... remain outstanding", sdk/packaging-model-metadata.md "Known gaps"
+  # Windows host entry). This job EXTENDS execution coverage to a Windows host so
+  # the CMake package, its components and the installed consumers are exercised
+  # there too. It is deliberately NOT an admission of platform support and it
+  # qualifies nothing: no cross-language conformance, no timing, no target
+  # hardware and no production claim is made from it, and it is not a needs-edge
+  # of the consolidated verdict below. (Re-worded by the OAIF-B06 platform-coverage
+  # leg: that verdict no longer requires "exactly the two Linux jobs" -- it now
+  # consolidates terminology, verify, platform-macos and platform-windows, while
+  # this native-build job stays non-gating for the reason given here.)
+  # It installs no package manager and depends only on tooling present on the
+  # runner image.
+  # Runner image is version-pinned, not a moving label, for the same reason every
+  # other job here names a specific image version (ubuntu-24.04, and macos-15 in
+  # the OAIF-B06 legs) rather than a -latest alias: the result must be attributable
+  # to a known toolchain. windows-2022 is the pinned member of the windows-latest
+  # family.
+  # SCOPE, stated so a green job cannot be read as more than it is: this job runs
+  # only native legs that do not need a POSIX toolchain -- the CMake
+  # presets/CTest surface and the relocated find_package consumer. Within THIS job
+  # nothing else runs, because conformance/run_review.py and
+  # conformance/check_numeric_native.py probe cc/c++ and
+  # verification_crosslang_aggregate.py depends on their output; those modules
+  # stay on the Linux verify job. As of the OAIF-B06 platform-coverage legs the
+  # statement is scoped to this job only: exchange_observations, interop_campaign
+  # and the governance bundle/digest steps now also run natively on macOS and
+  # Windows in platform-macos / platform-windows below, rewritten without
+  # sha256sum/cmp-on-Linux-only assumptions. Promoting this job into the required
+  # verdict is an owner decision, not a
+  # CI edit; until then a red here is a real signal on the PR page but does not
+  # gate a promotion.
+  # NOTE FOR THE REGISTER OWNER: the blob-pinned sdk/review-counter/README.md
+  # (git_blob f9285199a3eb089dbd1965e756f9db1f68a60c8a in
+  # requirements/draft-increment-01/review-evidence-index.json) still states that
+  # "Windows ... remain outstanding". This job narrows that sentence but does not
+  # retire it, and that file is not editable here without a deliberate successor
+  # blob; refreshing it is a register action, not a CI action.
+  native-windows:
+    name: Native review build and installed consumers on Windows (coverage only)
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          # Read-only checkout: this job builds and installs into runner temp.
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Record the host tool versions actually used
+        # No cc assumption: the runner's own CMake and generator are what the
+        # presets resolve. conformance/check_numeric_native.py keeps its OR-1
+        # cc/gcc/clang fallback for hosts where cc is absent, and this job does
+        # not run that module at all.
+        shell: bash
+        run: |
+          set -eu
+          cmake --version
+          cmake --list-presets
+          python --version
+      - name: Configure, build and test the native review surface
+        # review-make carries no generator, so CMake selects the host default, which
+        # on a Windows runner is a multi-config generator; the Release configuration
+        # is therefore named once in both the review-make build and test presets
+        # rather than repeated here. ctest --preset review-make is the documented
+        # quickstart leg that previously had no test preset at all.
+        # shell: bash + set -eu is load-bearing, not stylistic: the Windows default
+        # shell propagates only the LAST command's exit status, so a failed
+        # configure or build could otherwise be reported as success.
+        shell: bash
+        run: |
+          set -eu
+          cmake --preset review-make
+          cmake --build --preset review-make
+          ctest --preset review-make
+      - name: Build, install and consume the review SDK from an isolated prefix
+        # Exercises find_package(OAIFReview CONFIG REQUIRED COMPONENTS numeric
+        # counter model_metadata) against a relocated install tree, plus the
+        # unknown- and retired-codename-component refusals. The module raises on
+        # any leg, so a non-zero exit is the only possible outcome of a failure.
+        shell: bash
+        run: |
+          set -eu
+          python -m conformance.check_sdk_install
+  # OAIF-B06 (platform coverage): before this change the ONLY Python/Node
+  # conformance and governance legs ran on ubuntu-24.04, and the single non-Linux
+  # leg above declared itself coverage-only, so the verdict had zero
+  # Linux-independent evidence. These two legs execute the same normative tooling
+  # on macOS and Windows and ARE needs-edges of the consolidated verdict below, so
+  # a platform-dependent regression reddens "Required consolidated verification
+  # verdict". They are gating execution coverage, not an admission of supported
+  # platforms: no production, target-hardware or timing claim is made here.
+  # Platform differences are FIXED in the steps, not guarded away: there is no
+  # "if: runner.os" condition in this workflow. The only host branch is the venv
+  # interpreter path (Scripts/python.exe vs bin/python), which is a layout fact,
+  # not a capability filter; both legs run an identical step list, so neither can
+  # silently do less work than the other. Steps that genuinely need a POSIX C
+  # toolchain (cc/c++ via conformance/run_review.py and
+  # conformance/check_numeric_native.py) stay on the Linux verify job and are
+  # enumerated as recorded limitations in governance/platform-coverage.json.
+  # Timeout is 45 rather than the Linux verify job's 30: the same suite runs on a
+  # smaller host here, and a wall-clock timeout would be a false red.
+  platform-macos:
+    name: Python and Node conformance suite on macOS (gating)
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          # Pins are reproduced from history, so the checkout carries full
+          # history and no credential.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Record the host tool versions actually used
+        run: |
+          set -eu
+          uname -s
+          python --version
+          node --version
+          cmake --version
+      - name: Resolve the review bundle archive name from its single source
+        # Same single source as the Linux verify job: never re-state the filename.
+        run: echo "REVIEW_ARCHIVE=$(python -c 'import governance.build_review_bundle as b; print(b.ARCHIVE)')" >> "$GITHUB_ENV"
+      - name: Install version-pinned independent schema verification dependencies
+        # Proves tests/requirements.txt hashes carry non-Linux cp312 wheels: the
+        # same --require-hashes --only-binary=:all: recipe the Linux job uses.
+        run: |
+          set -eu
+          python -m venv "$RUNNER_TEMP/oaif-verify"
+          "$RUNNER_TEMP/oaif-verify/bin/python" -m pip download --require-hashes --only-binary=:all: --no-deps -r tests/requirements.txt --dest "$RUNNER_TEMP/oaif-wheelhouse"
+          "$RUNNER_TEMP/oaif-verify/bin/python" -m pip install --no-index --find-links "$RUNNER_TEMP/oaif-wheelhouse" --require-hashes --only-binary=:all: --no-deps -r tests/requirements.txt
+          "$RUNNER_TEMP/oaif-verify/bin/python" -m pip check
+      - name: Run standalone non-normative review checks
+        run: '"$RUNNER_TEMP/oaif-verify/bin/python" -m unittest discover -s tests -p "test_*.py" -v'
+      - name: Run cross-language draft observation review vectors
+        run: |
+          set -eu
+          node conformance/check-observations.mjs
+          node conformance/check-binary32.mjs
+      - name: Demonstrate cross-language observation exchange
+        run: '"$RUNNER_TEMP/oaif-verify/bin/python" -m conformance.exchange_observations'
+      - name: Run end-to-end review interoperability campaign
+        run: '"$RUNNER_TEMP/oaif-verify/bin/python" -m conformance.interop_campaign --output "$RUNNER_TEMP/review-interop.json"'
+      - name: Build and compare two independent review bundles
+        # Digest verification uses hashlib instead of the Linux-only sha256sum
+        # CLI, so the same archive-byte determinism claim is made on this host.
+        run: |
+          set -eu
+          revision=$(git rev-parse HEAD)
+          bundle="$RUNNER_TEMP/oaif-review-first"
+          python -m governance.build_review_bundle --commit "$revision" --review-metadata --output "$bundle"
+          python -m governance.build_review_bundle --commit "$revision" --review-metadata --output "$RUNNER_TEMP/oaif-review-second"
+          cmp "$bundle/$REVIEW_ARCHIVE" "$RUNNER_TEMP/oaif-review-second/$REVIEW_ARCHIVE"
+          cmp "$bundle/SHA256SUMS" "$RUNNER_TEMP/oaif-review-second/SHA256SUMS"
+          for file in review-sbom.spdx.json review-verification-dependencies.json review-provenance.json METADATA-SHA256SUMS; do
+            cmp "$bundle/$file" "$RUNNER_TEMP/oaif-review-second/$file"
+          done
+          "$RUNNER_TEMP/oaif-verify/bin/python" - "$bundle" <<'PY'
+          import hashlib
+          import pathlib
+          import sys
+          root = pathlib.Path(sys.argv[1])
+          for manifest in ("SHA256SUMS", "METADATA-SHA256SUMS"):
+              for line in (root / manifest).read_text(encoding="utf-8").splitlines():
+                  digest, _, target = line.partition("  ")
+                  raw = (root / target).read_bytes()
+                  if hashlib.sha256(raw).hexdigest() != digest:
+                      raise SystemExit(f"{manifest}: digest mismatch for {target}")
+              print(f"{manifest}: verified on this host")
+          PY
+      - name: Verify the review archive outside any product or OAIF checkout
+        run: |
+          set -eu
+          revision=$(git rev-parse HEAD)
+          bundle="$RUNNER_TEMP/oaif-review-first"
+          consumer="$RUNNER_TEMP/oaif-offline-consumer"
+          mkdir -p "$consumer/governance"
+          cp governance/build_review_bundle.py "$consumer/governance/"
+          cp governance/verify_review_bundle.py "$consumer/governance/"
+          cp "$bundle/$REVIEW_ARCHIVE" "$consumer/"
+          cp "$bundle/review-provenance.json" "$consumer/"
+          cp "$bundle/review-sbom.spdx.json" "$consumer/"
+          cp "$bundle/review-verification-dependencies.json" "$consumer/"
+          provenance_digest=$("$RUNNER_TEMP/oaif-verify/bin/python" -c 'import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$bundle/review-provenance.json")
+          digest=$("$RUNNER_TEMP/oaif-verify/bin/python" -c 'import pathlib,sys;print(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8").split()[0])' "$bundle/SHA256SUMS")
+          cd "$consumer"
+          env -u PYTHONPATH "$RUNNER_TEMP/oaif-verify/bin/python" -B -m governance.verify_review_bundle \
+            "$REVIEW_ARCHIVE" --expected-sha256 "$digest" \
+            --expected-commit "$revision" --metadata-dir . \
+            --expected-provenance-sha256 "$provenance_digest" > "$bundle/inspection.json"
+      - name: Record revision-bound admission matrix and preserve production refusal
+        # The SAME refusal the Linux job asserts: exit code 2. This leg must never
+        # turn that gate green; it proves the refusal holds on this platform too.
+        run: |
+          set -eu
+          revision=$(git rev-parse HEAD)
+          report="$RUNNER_TEMP/release-readiness.json"
+          if python -m governance.release_readiness --commit "$revision" --require-production > "$report"; then
+            echo "Unexpected production authorization for review-only scope"
+            exit 1
+          else
+            test "$?" -eq 2
+          fi
+  platform-windows:
+    name: Python and Node conformance suite on Windows (gating)
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        # On a Windows runner the default shell is pwsh, which does not interpret
+        # `set -eu`, `$VAR/x/y` paths or `$(...)` substitution; the first step of this
+        # job failed with `Set-Variable: A parameter cannot be found that matches
+        # parameter name 'eu'` before any test executed (run 50360987652, job
+        # 155362703519). The same "shell: bash + set -eu is load-bearing" reasoning
+        # recorded on native-windows applies to every step here, so it is declared once
+        # at job level rather than per step: a new step cannot silently inherit pwsh.
+        # This is a shell-layout fact, not a capability filter, so the step bodies stay
+        # byte-identical to the macOS leg.
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Record the host tool versions actually used
+        run: |
+          set -eu
+          uname -s
+          python --version
+          node --version
+          cmake --version
+      - name: Resolve the review bundle archive name from its single source
+        run: echo "REVIEW_ARCHIVE=$(python -c 'import governance.build_review_bundle as b; print(b.ARCHIVE)')" >> "$GITHUB_ENV"
+      - name: Install version-pinned independent schema verification dependencies
+        run: |
+          set -eu
+          python -m venv "$RUNNER_TEMP/oaif-verify"
+          "$RUNNER_TEMP/oaif-verify/Scripts/python.exe" -m pip download --require-hashes --only-binary=:all: --no-deps -r tests/requirements.txt --dest "$RUNNER_TEMP/oaif-wheelhouse"
+          "$RUNNER_TEMP/oaif-verify/Scripts/python.exe" -m pip install --no-index --find-links "$RUNNER_TEMP/oaif-wheelhouse" --require-hashes --only-binary=:all: --no-deps -r tests/requirements.txt
+          "$RUNNER_TEMP/oaif-verify/Scripts/python.exe" -m pip check
+      - name: Run standalone non-normative review checks
+        run: '"$RUNNER_TEMP/oaif-verify/Scripts/python.exe" -m unittest discover -s tests -p "test_*.py" -v'
+      - name: Run cross-language draft observation review vectors
+        run: |
+          set -eu
+          node conformance/check-observations.mjs
+          node conformance/check-binary32.mjs
+      - name: Demonstrate cross-language observation exchange
+        run: '"$RUNNER_TEMP/oaif-verify/Scripts/python.exe" -m conformance.exchange_observations'
+      - name: Run end-to-end review interoperability campaign
+        run: '"$RUNNER_TEMP/oaif-verify/Scripts/python.exe" -m conformance.interop_campaign --output "$RUNNER_TEMP/review-interop.json"'
+      - name: Build and compare two independent review bundles
+        run: |
+          set -eu
+          revision=$(git rev-parse HEAD)
+          bundle="$RUNNER_TEMP/oaif-review-first"
+          python -m governance.build_review_bundle --commit "$revision" --review-metadata --output "$bundle"
+          python -m governance.build_review_bundle --commit "$revision" --review-metadata --output "$RUNNER_TEMP/oaif-review-second"
+          cmp "$bundle/$REVIEW_ARCHIVE" "$RUNNER_TEMP/oaif-review-second/$REVIEW_ARCHIVE"
+          cmp "$bundle/SHA256SUMS" "$RUNNER_TEMP/oaif-review-second/SHA256SUMS"
+          for file in review-sbom.spdx.json review-verification-dependencies.json review-provenance.json METADATA-SHA256SUMS; do
+            cmp "$bundle/$file" "$RUNNER_TEMP/oaif-review-second/$file"
+          done
+          "$RUNNER_TEMP/oaif-verify/Scripts/python.exe" - "$bundle" <<'PY'
+          import hashlib
+          import pathlib
+          import sys
+          root = pathlib.Path(sys.argv[1])
+          for manifest in ("SHA256SUMS", "METADATA-SHA256SUMS"):
+              for line in (root / manifest).read_text(encoding="utf-8").splitlines():
+                  digest, _, target = line.partition("  ")
+                  raw = (root / target).read_bytes()
+                  if hashlib.sha256(raw).hexdigest() != digest:
+                      raise SystemExit(f"{manifest}: digest mismatch for {target}")
+              print(f"{manifest}: verified on this host")
+          PY
+      - name: Verify the review archive outside any product or OAIF checkout
+        run: |
+          set -eu
+          revision=$(git rev-parse HEAD)
+          bundle="$RUNNER_TEMP/oaif-review-first"
+          consumer="$RUNNER_TEMP/oaif-offline-consumer"
+          mkdir -p "$consumer/governance"
+          cp governance/build_review_bundle.py "$consumer/governance/"
+          cp governance/verify_review_bundle.py "$consumer/governance/"
+          cp "$bundle/$REVIEW_ARCHIVE" "$consumer/"
+          cp "$bundle/review-provenance.json" "$consumer/"
+          cp "$bundle/review-sbom.spdx.json" "$consumer/"
+          cp "$bundle/review-verification-dependencies.json" "$consumer/"
+          provenance_digest=$("$RUNNER_TEMP/oaif-verify/Scripts/python.exe" -c 'import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$bundle/review-provenance.json")
+          digest=$("$RUNNER_TEMP/oaif-verify/Scripts/python.exe" -c 'import pathlib,sys;print(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8").split()[0])' "$bundle/SHA256SUMS")
+          cd "$consumer"
+          env -u PYTHONPATH "$RUNNER_TEMP/oaif-verify/Scripts/python.exe" -B -m governance.verify_review_bundle \
+            "$REVIEW_ARCHIVE" --expected-sha256 "$digest" \
+            --expected-commit "$revision" --metadata-dir . \
+            --expected-provenance-sha256 "$provenance_digest" > "$bundle/inspection.json"
+      - name: Record revision-bound admission matrix and preserve production refusal
+        run: |
+          set -eu
+          revision=$(git rev-parse HEAD)
+          report="$RUNNER_TEMP/release-readiness.json"
+          if python -m governance.release_readiness --commit "$revision" --require-production > "$report"; then
+            echo "Unexpected production authorization for review-only scope"
+            exit 1
+          else
+            test "$?" -eq 2
+          fi
   verdict:
     name: Required consolidated verification verdict
     if: always()
     needs:
       - terminology
       - verify
+      - platform-macos
+      - platform-windows
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
       CALL_RESULTS: ${{ toJSON(needs) }}
     steps:
       - name: Require every consolidated verification job to succeed
+        # OAIF-B06: the inventory is four jobs -- the two Linux legs it has always
+        # consolidated plus the macOS and Windows execution legs, so a
+        # platform-dependent regression now fails this required context instead of
+        # being invisible. The two coverage-only native build jobs (native-windows
+        # above, and any future non-python coverage leg) stay OUT of this
+        # inventory: the verdict asserts python/node evidence, and promoting a
+        # native-build coverage job into a required check would turn a non-claim
+        # into a platform-support claim, which remains an owner decision.
         run: |
           python3 - <<'PY'
           import json
           import os
           results = json.loads(os.environ["CALL_RESULTS"])
-          if len(results) != 2:
+          if len(results) != 4:
               raise SystemExit("Incomplete consolidated verification inventory")
           incomplete = {name: result.get("result") for name, result in results.items()
                         if result.get("result") != "success"}

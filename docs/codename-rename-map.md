@@ -47,6 +47,30 @@ material only; it changes no code, data or contract.
 
 ## 2. Blast-radius counts (measured at `pre-main` 5c43591)
 
+> **Status of this section (2026-12-18).** These are pre-cutover measurements and
+> are kept as the map's own baseline. The cutover was executed afterwards under
+> `governance/codename-cutover-decision-2026-12-18.json` (status
+> `OWNER_AUTHORIZED_COMPATIBLE_MIGRATION`), and its authoritative counts are
+> **104 renames + 19 preserved immutable vectors = 123**, not the 106 + 17 that
+> prose in §7 and §8 of this map carried. Only the 19 preserved `test-vectors`
+> codename paths still contain a codename token in their path today
+> (`git ls-files | grep -cE '(^|/|[-_.])(d0[1-9]|e0[0-9])'` → **19**, measured
+> 2026-12-18T15:53Z). See §8 phase 2 for the measurement method.
+>
+> **Corrected 2026-12-18T19:34Z (tip `3f0c8b14`).** The two readings above that are
+> phrased as *live* no longer reproduce. `git ls-files | grep -cE '(^|/|[-_.])(d0[1-9]|e0[0-9])'`
+> → **26**, not 19: the set is 20 codename-shaped `test-vectors/*-v1.json` files plus the 6
+> `test-vectors/d03-*-v2.json` published after the cutover under §8 step 1. And
+> `MSYS_NO_PATHCONV=1 git ls-tree -r --name-only 3f0c8b14 test-vectors | grep -cE '(^|/)(d|e)[0-9]{2}-.*-v1\.json$'`
+> → **20** of **37** total `-v1.json`, not 19 of 36. The 20th path is
+> `test-vectors/d08-version-compat-v1.json`, added by `27b8154` *after* the cutover record, so
+> it matches the instrument while sitting outside the cutover's scope — it is in neither the
+> 104 `renames` nor the 19 `preserved_immutable_vectors`. **104 + 19 = 123 therefore remains
+> the authoritative cutover-scope arithmetic** (the decision record is unchanged and is not
+> edited or extended by this note); the 19/36 readings above stand as the dated
+> 2026-12-18T15:53Z measurement. Any count this map describes as "today"/"live"/"current" must
+> be re-measured at the reader's own revision. Details and commands: §8 phase 2 step 2.
+
 | Measure | Count |
 | --- | --- |
 | Tracked paths whose *path* contains a codename token | **123** (74 with the token as a path segment/prefix — the "~74" estimate in the campaign brief — plus 49 with the token embedded mid-filename) |
@@ -300,7 +324,7 @@ path string (each would need updating in the same migration commit).
 | `REUSE.toml` | 1 of 4 path keys | license-scan workflows | Path key must move with the file |
 | `.github/workflows/*` | 1 file-name ref + 1 schema string + D01 step names | standalone-review CI; estate digest pins on job names | File-name ref moves; job/step names must NOT change |
 | `CMakeLists.txt` | 12 lines (target/alias/export/ctest/install) | `test_d07_cmake_build.py`, native ctest runs | Target and ctest names change together; verify export-set consumers |
-| `test-vectors/*-v1.json` | 17 files; tokens inside vector ids | byte-pinned by scope review + golden-vector tests | Never edited; semantic `-v2` revisions only |
+| `test-vectors/*-v1.json` | **19** codename-bearing files (of 36 total `-v1.json` in `test-vectors/`, measured 2026-12-18T15:53Z; this cell previously said 17 — see the §8 phase-2 correction); **Corrected 2026-12-18T19:34Z: the same two instruments now read 20 codename-bearing of 37 total `-v1.json` at tip `3f0c8b14`, the extra path `test-vectors/d08-version-compat-v1.json` being post-cutover and outside the 19 — see §8 phase-2 step 2, and note the scope review names only 3 of those paths** ; tokens inside vector ids | byte-pinned by scope review + golden-vector tests (the 2026-12-18T19:34Z re-check finds no digest pin covering the 20th path) | Never edited; semantic `-v2` revisions only |
 | `governance/current-source-census.json` | 0 direct codename-path hits | census validator | No impact |
 
 ## 8. Ordered migration plan (validation green at every step)
@@ -324,7 +348,7 @@ Ordered so that each sub-step is verifiable before the next:
 1. Publish semantic `-v2` vector revisions with semantic vector ids
    (`test-vectors/numeric-semantics-fixed-point-v2.json`, …); `-v1` files stay
    byte-identical and pinned forever.
-2. `git mv` the 106 renameable paths (§5; the 17 `-v1` vectors are excluded).
+2. `git mv` the 104 renameable paths (§5; the 19 codename-bearing `test-vectors/*-v1.json` are excluded). *Corrected 2026-12-18: this line previously read "106 renameable paths (§5; the 17 `-v1` vectors are excluded)". The authoritative cutover record already carries the correction — `governance/codename-cutover-decision-2026-12-18.json` `scope_decisions.A` states verbatim that "The map prose cites 106 renameable paths and 17 immutable vectors; the authoritative table (validated against the current tree) holds 123 codename paths = 104 renames + 19 `test-vectors/*-v1.json`, all 19 of which are excluded as immutable." Measurement method: `python -c "import json;d=json.load(open('governance/codename-cutover-decision-2026-12-18.json'));print(len(d['renames']),len(d['preserved_immutable_vectors']))"` → `104 19` (sum 123 = this map's own §5 total), and `ls test-vectors/ | grep -cE '^(d|e)[0-9]{2}-.*-v1\.json$'` → **19** live codename `-v1` files, which is also **19 at the map's own measurement revision `5c43591`** (`git ls-tree -r --name-only 5c43591 -- test-vectors/` filtered the same way) — so 17 was wrong when written, not merely stale. 106 = 123 − 17 was correspondingly wrong; 104 = 123 − 19 is right. Measured 2026-12-18T15:53Z.* *Corrected 2026-12-18T19:34Z (tip `3f0c8b14`): the live half of that sentence has since drifted, and the instrument now also matches a path the cutover never scoped. `MSYS_NO_PATHCONV=1 git ls-tree -r --name-only 3f0c8b14 test-vectors | grep -cE '(^|/)(d|e)[0-9]{2}-.*-v1\.json$'` → **20** codename-bearing `-v1` files and **37** `-v1.json` in `test-vectors/` in total (same result from the `ls test-vectors/` forms quoted above), against 19 of 36 at 2026-12-18T15:53Z; both instruments still read 19 at `5c43591`, so nothing written here was wrong at its date. Cause: `test-vectors/d08-version-compat-v1.json`, added by `27b8154` "checkpoint: version-domain WIP from turn-capped agent" at 2026-12-18T17:09:29+01:00 (`git log --oneline --follow -- test-vectors/d08-version-compat-v1.json` → `27b8154`) — after the cutover record itself (`882afdf`, 2026-12-18T02:33:54+01:00). It is codename-*shaped* but outside the cutover: `python -c "import json;d=json.load(open('governance/codename-cutover-decision-2026-12-18.json',encoding='utf-8'));p='test-vectors/d08-version-compat-v1.json';print(p in d['preserved_immutable_vectors'], any(p in r.values() for r in d['renames']), len(d['renames']), len(d['preserved_immutable_vectors']))"` → `False False 104 19`. So `104 + 19 = 123` stays the authoritative **cutover-scope** arithmetic — the decision record is a historical document, is not edited or extended to absorb this file, and a reader wanting it unchanged can pin its revision — while any count worded "live"/"current"/"today" is valid only at the revision it was measured and must be re-run. Whether that 20th file is itself immutable is an **owner item, not decided by this note**; measured state: `git rev-parse HEAD:test-vectors/d08-version-compat-v1.json` → `81a59dbd9a039a12504efa165ff57464c3263424` and `MSYS_NO_PATHCONV=1 git grep -l 81a59dbd9a039a12504efa165ff57464c3263424 HEAD` → no hits, its sha256 `86941685e759d8a1ac432d8d4b4fd45cee1f89b4b06d7af933d39099995ac68b` likewise unmatched (positive control in the same block: `git grep -l 905f7892 HEAD` → `governance/2026-12-16-exact-main-review-register.json`, `governance/consumption-pin-manifest.json`, so the grep does resolve digests); `governance/semantic-release-scope-review.json` does not name it (its frozen `test-vectors` set is `d03-fixed-point-v1.json`, `d04-epoch-stream-v1.json`, `d04-observation-provenance-v1.json`); `tests/test_numeric_vector_revision_freeze.py` `FROZEN_V1_VECTOR_BLOBS` omits it; its `governance/local-tree-disposition.json` row is RETAIN — yet `conformance/verification_version_compat.py`, `idl/version-domain-v1.json` and `tests/test_floating_point_model.py` call it byte-frozen/immutable in prose. Prose without a pin is not a freeze; pinning it, or declining to, is the owner's call.*
 3. Update in the same commit: generators, `CMakeLists.txt`, `REUSE.toml`,
    registry + specifications README, all validator path literals and
    contract-ID assertions (old IDs registered as deprecated aliases),

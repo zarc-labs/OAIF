@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class StructuredTypeModelTest(unittest.TestCase):
     def test_review_campaign(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C072 (see conformance/verification_disposition.py).
         completed = subprocess.run(
             ["node", str(ROOT / "conformance/check-structured-types.mjs")],
             cwd=ROOT, capture_output=True, text=True, timeout=30, check=True)

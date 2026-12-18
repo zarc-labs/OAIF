@@ -207,5 +207,97 @@
         "result": 3
       }
     }
-  ]
+  ],
+  "oracle_provenance": {
+    "schema": "oaif.vector-provenance/1",
+    "derivation": "IMPLEMENTATION_CAPTURED",
+    "clause": [
+      "OAIF-CL-C003"
+    ],
+    "reference": "OAIF repository implementation module conformance/numeric (same repository; no external authoritative source recorded)",
+    "author": "DELEGATED_AGENT",
+    "date": "2026-12-18",
+    "independent_signoff": "NOT_RECORDED",
+    "per_case": {
+      "positive-exact-scale": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "positive case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome OK; no independent authorship record"
+      },
+      "boundary-positive-third-rounds-to-zero": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "boundary case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome OK; no independent authorship record"
+      },
+      "boundary-negative-value-half-rounds-away": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "boundary case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome OK; no independent authorship record"
+      },
+      "boundary-zero": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "boundary case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome OK; no independent authorship record"
+      },
+      "boundary-int32-max": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "boundary case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome OK; no independent authorship record"
+      },
+      "boundary-int32-min": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "boundary case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome OK; no independent authorship record"
+      },
+      "negative-zero-denominator": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "negative case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome INVALID; no independent authorship record"
+      },
+      "negative-value-above-int32-max": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "negative case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome INVALID; no independent authorship record"
+      },
+      "positive-zero-numerator": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "positive case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome OK; no independent authorship record"
+      },
+      "negative-negative-denominator": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "negative case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome INVALID; no independent authorship record"
+      },
+      "negative-overflow-positive": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "negative case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome OVERFLOW; no independent authorship record"
+      },
+      "negative-overflow-negative": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "negative case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome OVERFLOW; no independent authorship record"
+      },
+      "boundary-overflow-at-int32-max-plus-one": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "boundary case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome OVERFLOW; no independent authorship record"
+      },
+      "boundary-just-below-overflow": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "boundary case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome OK; no independent authorship record"
+      },
+      "positive-q16-style-rounding": {
+        "derivation": "IMPLEMENTATION_CAPTURED",
+        "method": "positive case: expected value read back from conformance.numeric.scale executed on this input (captured in fb4e869; the evaluated module was already committed in 26327b6), observed outcome OK; no independent authorship record"
+      }
+    }
+  },
+  "coverage_categories": {
+    "schema": "oaif.vector-coverage-category/1",
+    "case_field": "kind",
+    "declared": [
+      "positive",
+      "negative",
+      "boundary"
+    ],
+    "counts": {
+      "positive": 3,
+      "negative": 5,
+      "boundary": 7,
+      "version_compat": 0
+    },
+    "version_compat": "NOT_COVERED_BY_THIS_FILE: revision-boundary probes live in conformance/verification_version_compat.py",
+    "mutation_or_fuzz": "ABSENT: no mutation or fuzz category exists in this corpus",
+    "status": "REVIEW_ONLY",
+    "normative_admission": false
+  }
 }

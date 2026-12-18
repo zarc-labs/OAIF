@@ -48,6 +48,18 @@ with byte-identical asserted agreement:
 - `test-vectors/d03-unit-conversion-v1.json` (13) — binary64 quantity
   conversion: Celsius→Fahrenheit (`x * 9.0 / 5.0 + 32.0`) and
   km→miles (`x * 1.609344`), inputs as exact hexadecimal float strings.
+  **Corrected by this wave's integration, not by this bullet:** the km→miles
+  form stated above and in the frozen `specifications/draft-numeric-semantics.md:34`
+  is inverted — 1.609344 is kilometres per mile, so multiplying converts miles
+  to kilometres. `test-vectors/d03-unit-conversion-v2.json` supersedes the -v1
+  family with the divisor `x / 1.609344` (measured: 1 km → `0x3FE3E245D6AABF84`
+  = 0.621371192237334 mi, where -v1 recorded `0x3FF9BFDF7E8038A0` = 1.609344);
+  the -v1 file stays byte-frozen at blob `2e31f4a9c0083aeed178ea95eaafe1100cea83f9`
+  as history. The defect and its correction are recorded in
+  `governance/specification-corrigenda.json` (CORR-2026-12-18-001, finding
+  OAIF-C09) and gated by `tests/test_specification_corrigenda.py`, which
+  re-derives the expectation from the 1959 international mile definition
+  instead of reading it back out of the vector file.
 - `test-vectors/d03-precision-boundary-v1.json` (14) — binary64 integer
   exactness at the 2^53 hinge (`f64_exact`, decimal-string arguments so the
   beyond-2^53 values stay exact in every language) and boundary-mantissa

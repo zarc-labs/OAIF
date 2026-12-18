@@ -32,20 +32,24 @@ class ReviewMetamodelTests(unittest.TestCase):
                  self.registry, self.candidates)
 
     def test_valid(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C002, OAIF-REQ-C006 (see conformance/verification_disposition.py).
         self.check()
         validate_types(self.types)
 
     def test_missing_attribute(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C076 (see conformance/verification_disposition.py).
         del self.model["contracts"][0]["attributes"]["scope"]
         with self.assertRaises(ValueError):
             self.check()
 
     def test_missing_rationale(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C076 (see conformance/verification_disposition.py).
         self.model["contracts"][0]["attributes"]["recovery"]["detail"] = ""
         with self.assertRaises(ValueError):
             self.check()
 
     def test_false_admission(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C007 (see conformance/verification_disposition.py).
         self.model["normative_admission"] = True
         with self.assertRaises(ValueError):
             self.check()
@@ -77,6 +81,7 @@ class ReviewMetamodelTests(unittest.TestCase):
 
     def test_programme_d_identities_are_mapped(self):
         """The three identities registered for issue #57 are each worked and covered."""
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C004 (see conformance/verification_disposition.py).
         worked = {row["id"] for row in self.model["contracts"]}
         covered = {row["id"] for row in self.coverage["entries"]
                    if row["disposition"] == "WORKED_METADATA_EXAMPLE"}
@@ -87,6 +92,7 @@ class ReviewMetamodelTests(unittest.TestCase):
             self.assertIn(identity, covered)
 
     def test_worked_disposition_requires_a_contract_row(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C076 (see conformance/verification_disposition.py).
         worked = {(row["id"], row["revision"]) for row in self.model["contracts"]}
         for row in self.coverage["entries"]:
             if row["disposition"] == "WORKED_METADATA_EXAMPLE":
@@ -103,12 +109,14 @@ class ReviewMetamodelTests(unittest.TestCase):
             self.check()
 
     def test_absent_specification_is_refused(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C007 (see conformance/verification_disposition.py).
         self.model["contracts"][0]["specification"] = "specifications/absent-draft.md"
         with self.assertRaises(ValueError):
             self.check()
 
     def test_evidence_revision_holds_the_cited_sources(self):
         """Each row's evidence revision must actually contain the sources it cites."""
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C006 (see conformance/verification_disposition.py).
         head = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
                                        text=True).strip()
         vectors = {row["id"]: row.get("vectors") for row in self.registry["entries"]}
@@ -140,6 +148,7 @@ class ReviewMetamodelTests(unittest.TestCase):
 
     def test_series_base_pin_is_not_rewritten(self):
         """The series base pin stays byte-identical for every historical row."""
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C004 (see conformance/verification_disposition.py).
         base = "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac"
         self.assertEqual(self.model["source_commit"], base)
         self.assertEqual(self.coverage["source_commit"], base)
@@ -148,26 +157,31 @@ class ReviewMetamodelTests(unittest.TestCase):
             self.assertNotEqual(row["evidence_commit"], "")
 
     def test_reversed_integer_bounds(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C002 (see conformance/verification_disposition.py).
         self.types["types"][0]["lower"] = "2147483648"
         with self.assertRaises(ValueError):
             validate_types(self.types)
 
     def test_noncanonical_integer_bound(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C002 (see conformance/verification_disposition.py).
         self.types["types"][0]["lower"] = "-0"
         with self.assertRaises(ValueError):
             validate_types(self.types)
 
     def test_zero_scale_denominator(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C011 (see conformance/verification_disposition.py).
         self.types["units"][0]["scale"]["denominator"] = "0"
         with self.assertRaises(ValueError):
             validate_types(self.types)
 
     def test_dimension_mismatch(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C003 (see conformance/verification_disposition.py).
         self.types["quantities"][0]["declared_unit"] = "example.unit.ms"
         with self.assertRaises(ValueError):
             validate_types(self.types)
 
     def test_lost_clock_cannot_have_time_fields(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C005 (see conformance/verification_disposition.py).
         self.types["clock_variants"][-1]["required"] = ["timestamp_ms"]
         with self.assertRaises(ValueError):
             validate_types(self.types)
