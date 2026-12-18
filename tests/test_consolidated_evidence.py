@@ -279,15 +279,25 @@ class ConsolidatedEvidenceTests(unittest.TestCase):
                     # told a maintainer to expect no version tag and stated that a 1.0.0
                     # tag was "not authorized here" now scopes that authorization (no
                     # admission, clearance, conformance certification or production claim)
-                    # while keeping the measured tag and release counts. The historical
-                    # pin still holds at this index's own source revision; require the
-                    # exact reviewed successor. All other drift fails.
+                    # while keeping the measured tag and release counts. It moved again
+                    # the same day when that authorized act was executed: the release-act
+                    # wave cut annotated tag v1.0.0 (tag object 3ddcf005) at
+                    # 234a1cda7b0d42c626701588124e78bac6c4bc66 and published GitHub Release
+                    # 488208468 with seven unsigned draft artifacts, so the line that still
+                    # asserted in the present tense that no version tag and no GitHub Release
+                    # is published was restated to the re-measured post-release census (1
+                    # release, 12 API tags of which 11 are archive rescue refs), pointed at
+                    # decision records 003 and 004 for authorization and execution evidence,
+                    # kept NOT QUALIFIED / NOT AUTHORIZED FOR PRODUCTION RELEASE, and added
+                    # the never-re-target-a-published-tag rule to the version/history gate
+                    # row. The historical pin still holds at this index's own source revision;
+                    # require the exact reviewed successor. All other drift fails.
                     original = subprocess.check_output([
                         "git", "-C", str(ROOT), "rev-parse",
                         "4dfb6a0ea656cb14a9e8b64513091668fa4e6652:" + path,
                     ]).decode().strip()
                     self.assertEqual(original, historical)
-                    self.assertEqual(current, "2dc5b0d5aa5d3053f82a3b5ac8164cb2797d935c", path)
+                    self.assertEqual(current, "607c9038c53a608ba268f9c60dd12f23353c2d5b", path)
                 elif (path, historical) == (
                     "governance/maintenance-review-model.json",
                     "b990f6991a89b959c59a901e5d1ee81ac93d7b63",
