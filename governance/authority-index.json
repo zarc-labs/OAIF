@@ -26,7 +26,8 @@
     "upstream_source_derivation",
     "artifact_edition_citation",
     "external_standard_alignment",
-    "rfc_text_attribution"
+    "rfc_text_attribution",
+    "specification_defect_record"
   ],
   "domains": {
     "admission_decision_state": "What state is recorded for each admission decision?",
@@ -60,6 +61,7 @@
     "shared_record_anchor_identity": "Which shared-record anchors were reviewed against which input?",
     "source_audit_finding": "What did a focused source audit find at its audited revisions?",
     "source_surface_currency": "Which sibling-product source paths and blob identities are current as of a recorded census?",
+    "specification_defect_record": "Which byte-frozen specification surface carries a recorded defect, and which non-frozen surface carries the corrected expectation?",
     "trace_anchor_identity": "Which runner trace anchors were recorded at the reviewed revision?",
     "tracked_path_disposition": "What disposition, purpose, consumers and steward does a tracked path carry?",
     "upstream_source_derivation": "Which upstream ZARC revision, tree and per-file blob identities was OAIF material derived from, and which of those claims are checked in-repo?"
@@ -1573,6 +1575,41 @@
         "prior_ci"
       ],
       "revision_repository": null
+    },
+    {
+      "path": "governance/specification-corrigenda.json",
+      "record_class": "CURRENT_LEDGER",
+      "answers": "Which byte-frozen specification surface carries a recorded defect, which non-frozen successor surfaces carry the corrected expectation, and which owner action is the only route to changing the frozen bytes?",
+      "authoritative_for": [
+        "specification_defect_record"
+      ],
+      "not_authoritative_for": [
+        "blob_pin_identity",
+        "artifact_edition_citation",
+        "external_standard_alignment",
+        "requirement_case_traceability",
+        "review_vector_content",
+        "publication_authorization",
+        "admission_decision_state",
+        "tracked_path_disposition",
+        "register_precedence"
+      ],
+      "currency": "MAINTAINED_CURRENT",
+      "self_validating_at_recorded_revision": false,
+      "revision_field": "authored_at_commit",
+      "revision_repository": "zarc-labs/OAIF",
+      "consumer": "tests/test_specification_corrigenda.py",
+      "consumer_kind": "test",
+      "live_reverification_test": "tests/test_specification_corrigenda.py",
+      "historical_only": false,
+      "precedence_over": [],
+      "subordinate_to": [],
+      "secondary_consumers": [
+        "CHANGELOG.md",
+        "GOVERNANCE.md",
+        "docs/track-reports/numeric-semantics-track-report.md"
+      ],
+      "note": "No precedence edge is declared: the corrigendum does not override the pin it describes. governance/semantic-release-scope-review.json stays authoritative for blob_pin_identity and this register is authoritative only for the existence and content of the defect record, so the two never answer the same question. The gate re-derives the arithmetic from the 1959 mile definition rather than reading it back out of the successor vectors, and reddens if the frozen bytes ever change, which would make the corrigendum stale rather than the file repaired."
     },
     {
       "path": "governance/synthetic-delivery-caller-review.json",

@@ -1,8 +1,11 @@
 # Governance
 
 This document summarizes the governance records that already exist in this
-repository. It introduces no new policy; the authoritative records are the
-files linked below.
+repository. It introduces no new policy.
+`governance/authority-index.json` (schema `oaif.governance-authority-index/1`,
+gated by `tests/test_authority_index.py`) is the authoritative statement of
+**which register governs which question** and of the precedence between them;
+the files linked below remain the authoritative records for their own content.
 
 ## Authority and status
 
@@ -26,8 +29,13 @@ files linked below.
 
 ## Ecosystem roles
 
-Per `README.md`: OAIF is the proposed authority for reviewed, rights-cleared
-public interoperability definitions; ZARC is the reference implementation and
+Per `README.md`: OAIF's proposed role is the authority for reviewed,
+rights-cleared public interoperability definitions. That is a target, not a
+recorded state: review is recorded only for the draft surfaces, and rights
+clearance is `NOT_RECORDED` (see
+`governance/authority-index.json`, which makes `publication_authorization`
+authoritative for no register, and `LICENSING.md`).
+ZARC is the reference implementation and
 runtime platform and retains its present contract authority until an approved
 cutover; ZARC-Studio is engineering workbench, simulation orchestration and
 digital twin tooling. OAIF must remain independently consumable and testable
@@ -135,6 +143,10 @@ all three of:
    Generated artifacts are additionally named by a computed key rather than a
    literal path.
 
+For every precedence question other than path disposition, consult
+`governance/authority-index.json`; the sentence below is the index's
+`tracked_path_disposition` rule.
+
 `governance/local-tree-disposition.json` is **authoritative** over any census
 output: it classifies every tracked path with a disposition and purpose, and
 `tests/test_local_tree_disposition.py` fails on any path missing from it or any
@@ -214,6 +226,26 @@ successor chain is an owner decision requiring re-review, not a census result.
   and `node conformance/check_namespace_authority.mjs`. The ZARC-side independent
   verification of the profile drafts' derivation claim stays `NOT_RECORDED`
   (`governance/zarc-derivation-register-v1.json`); that is an external act.
+
+## Specification corrigenda
+
+A defect found in a byte-frozen surface is recorded, not silently repaired.
+`governance/specification-corrigenda.json` (schema
+`oaif.specification-corrigenda/1`, gated by
+`tests/test_specification_corrigenda.py`, finding OAIF-C09) is the register for
+that: each entry names the pinned blob it describes, quotes the defective line at
+its recorded position, states the correct semantics with the arithmetic re-derived
+from the underlying definition, and names the non-frozen successor surfaces that
+carry the corrected executable expectation. The frozen bytes stay exactly as
+reviewed, because the digest pin in
+`governance/semantic-release-scope-review.json` is the evidence that the reviewed
+bytes are the published bytes; editing them to fix a defect would invalidate that
+evidence without an owner re-pin decision. An owner pin refresh is therefore the
+only route to correcting the frozen text itself, and until then the successor
+surface is the executable one. The register's `normative_admission`,
+`compliance_claimed` and `publication_authorized` flags are all false: a corrigendum
+records that a claim is wrong, which is not a claim that the corrected text is
+admitted, conformed to, or publishable.
 
 ## Publication
 

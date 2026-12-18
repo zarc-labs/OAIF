@@ -201,8 +201,8 @@
       "authored_against": "IEEE Std 754-2008 for hexadecimal float string syntax (IEEE 754-2008 subclause 5.12.13) carried over verbatim from the frozen -v1 field contract; IEEE Std 754-2019 named for the binary64 format and correctly rounded division",
       "byte_frozen_at_authoring": false,
       "editable_by_this_wave": false,
-      "position": "Outside this track's edit scope: the numeric-oracle track authored this -v2 revision in the same Wave-2 integration. It carries the corrected conversion direction against the exact 1609.344 m international mile. The single 754-2019 citation is in the reference line for the format and correctly rounded division; the 2008 citation is the inherited hexadecimal float string syntax.",
-      "successor_action": "None further; this revision is the successor surface for the family."
+      "position": "Outside this track's edit scope: the numeric-oracle track authored this -v2 revision in the same Wave-2 integration. It carries the corrected conversion direction: the international mile is exactly 1609.344 m, hence exactly 1.609344 km, and the divisor executed is the binary64 value of that literal (0x3FF9BFDF7E8038A0), not the exact rational, which differs in the last place on one vector of this family. The single 754-2019 citation is in the reference line for the format and correctly rounded division; the 2008 citation is the inherited hexadecimal float string syntax.",
+      "successor_action": "None further; this revision is the successor surface for the family. The frozen specification line whose formula this revision corrects is recorded as defective in governance/specification-corrigenda.json (CORR-2026-12-18-001), which also pins the divisor reading measured here."
     },
     {
       "path": "conformance/check-numeric-semantics-vectors.mjs",

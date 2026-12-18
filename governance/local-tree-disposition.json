@@ -5188,6 +5188,22 @@
    "consumers": "CI unittest discovery; OAIF review job",
    "relevance": "Wave-2 traceability verification",
    "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/specification-corrigenda.json",
+   "disposition": "RETAIN",
+   "purpose": "Records that a byte-frozen specification surface is defective and names the successor surfaces that carry the corrected expectation, without editing the pinned file",
+   "consumers": "tests/test_specification_corrigenda.py; governance/authority-index.json; GOVERNANCE.md; governance/external-standard-edition-census.json",
+   "relevance": "OAIF-C09 remediation: keeps the frozen digest pin intact while making the inverted km_to_miles formula and its corrected divisor machine-readable, and states that only an owner pin refresh can change the frozen bytes",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_specification_corrigenda.py",
+   "disposition": "RETAIN",
+   "purpose": "Gate: the corrigendum's frozen blob, quoted line, successor identities and corrected arithmetic all reproduce, with the arithmetic re-derived by exact rational division rather than read from the vectors",
+   "consumers": "CI unittest discovery; OAIF review job",
+   "relevance": "OAIF-C09 verification",
+   "steward": "OAIF maintainers"
   }
  ]
 }
