@@ -7,20 +7,31 @@
 # 2026-12-17, team id 21239784), replacing the individual maintainer account
 # as this file anticipated.
 #
-# MEASURED STATUS OF THIS FILE (2026-12-18, read-only re-check): every rule
-# below is currently INERT. `gh api repos/zarc-labs/OAIF/codeowners/errors`
-# returns 27 errors, all `Unknown owner`, one for each of the 27 rules. The
-# team exists (`gh api orgs/zarc-labs/teams` -> slug `maintainers`, id
-# 21239784, privacy closed, member NewtonRedRing) but holds no grant on this
-# repository: `gh api orgs/zarc-labs/teams/maintainers/repos` returns 0 repos
-# and `gh api repos/zarc-labs/OAIF/teams/maintainers` returns HTTP 404. The
-# org-slug/team-slug handle form is correct and all 20 referenced directories
-# (19 top-level plus .github/workflows/) and 6 referenced root files
-# exist in the tracked tree, so nothing in this file can fix that; closing it
-# is a repository-administrator
-# action (ADMIN_ACTION_REQUIRED), recorded with the exact command in
-# governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md.
-# Until then `require_code_owner_reviews` routes to nobody.
+# MEASURED STATUS OF THIS FILE (re-checked 2026-12-18T19:35Z, read-only GETs).
+#
+# CURRENT STATE - the rules RESOLVE. `gh api repos/zarc-labs/OAIF/codeowners/errors`
+# returns {"errors": []}: 0 errors. `gh api repos/zarc-labs/OAIF/teams` returns
+# one team, slug `maintainers`, id 21239784, permission `push`; `gh api
+# orgs/zarc-labs/teams/maintainers/repos` lists zarc-labs/OAIF with
+# push=true, maintain=false, admin=false. That repository grant is what made the
+# 27 rules resolve; the file itself was not changed to obtain it.
+#
+# BEFORE STATE (superseded, measured 2026-12-18T15:47Z): this header asserted
+# that "every rule below is currently INERT" and that the errors endpoint
+# "returns 27 errors, all `Unknown owner`, one for each of the 27 rules", with
+# `orgs/zarc-labs/teams/maintainers/repos` returning 0 repos and
+# `repos/zarc-labs/OAIF/teams/maintainers` returning HTTP 404. THOSE TWO
+# SENTENCES, AND THE CLOSING LINE "Until then `require_code_owner_reviews`
+# routes to nobody", ARE SUPERSEDED BY THE CURRENT-STATE PARAGRAPH ABOVE and
+# were true only while the team held no grant on this repository.
+#
+# WHAT STILL HOLDS: the 27-rule count, the handle form, and the 20 referenced
+# directories (19 top-level plus .github/workflows/) and 6 referenced root
+# files are all correct and unchanged. Independent review remains arithmetically
+# impossible: `gh api orgs/zarc-labs/members` and `gh api
+# orgs/zarc-labs/teams/maintainers/members` each return exactly one login
+# (NewtonRedRing), so a required code-owner approval can only ever be a
+# self-review.
 
 # Specification, interface and schema definitions
 /specifications/ @zarc-labs/maintainers

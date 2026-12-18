@@ -38,6 +38,35 @@ baseline**, a separate namespace that this product bump did not change.
 
 ### Added
 
+- `governance/decision-records/2026-12-18-005-post-promotion-release-surface-evidence.md`
+  (indexed in `governance/decision-records/index.md`): post-promotion release-surface
+  evidence, `record_type: EVIDENCE`, `authorizes: false` — it cuts no tag, publishes
+  nothing and authorizes no second act. Records the Wave-2 promotion of `main` to
+  `3f0c8b143b5e9932f11e6464c09ee2936f712ba8` as a proven fast-forward (`main` ==
+  `pre-main`; `137acf3e...3f0c8b14` reports `ahead_by 22 / behind_by 0`), the green
+  verification at that exact tip (`Standalone review verification` run `50369697624`,
+  all 6 jobs success including the required context `Required consolidated
+  verification verdict` job `155394692862` and both gating OS legs, 820 tests OK on
+  Linux, macOS and Windows; CodeQL run `50369697039`), the status-site republish run
+  `50370443737` after which the live page cites exactly one 40-hex revision —
+  `3f0c8b14` — and no longer cites `137acf3e`, and a fresh reproducible staging set
+  at the new tip (run `50370684880`, artifact `17260600229`, 650 files,
+  `DRAFT_CHECKLIST_COMPLETE`, `release-readiness.json` still `BLOCKED`,
+  `staged_revision_named_in_authorization_records: false`). **`v1.0.0` was left
+  untouched**: tag object `3ddcf0054d429db7dd034725ee8e94c7d607147b` still peels to
+  `234a1cda7b0d42c626701588124e78bac6c4bc66` and Release `488208468` is still
+  `prerelease: true` with the same 7 `uploaded` assets. The record states the
+  consequence plainly — the candidate is 26 commits behind `main`, the delta is 80
+  paths of which 13 are normative/interface and the tree moved `609 → 650` files, so
+  the published artifact set under-describes current `main` — corrects the
+  branch-protection reading (the classic protection payload carries no
+  `required_pull_request` key; the requirement is under
+  `required_pull_request_reviews`, and `enforce_admins` / `required_signatures` are
+  both `false`, so the tip's own green verdict is the control, not branch
+  protection), and leaves the candidate-revision question as an open owner decision
+  across three measured options, with re-targeting `v1.0.0` excluded because a
+  published tag is never moved (2026-12-18).
+
 - `governance/decision-records/2026-12-18-004-release-act-execution.md`
   (indexed in `governance/decision-records/index.md`): execution evidence for the
   release act that record 003 authorized, not an authorization of its own. It
@@ -261,6 +290,49 @@ baseline**, a separate namespace that this product bump did not change.
   live admission register, the index row, the naming convention and the
   README status banner (owner delegation of 2026-12-18, 2026-12-18).
 
+- Wave-2 governance, provenance and identity registers, each `REVIEW_ONLY` with
+  `normative_admission: false` and its own gate under `tests/`:
+  `governance/authority-index.json` (`oaif.governance-authority-index/1`,
+  `tests/test_authority_index.py`) states which register governs which question
+  across 48 registers and 35 precedence domains, records that no register holds
+  `publication_authorization`, and keeps precedence acyclic and mirrored;
+  `governance/platform-coverage.json` (`tests/test_platform_coverage.py`) records
+  the measured before/after OS posture of the eight consolidated-verdict legs
+  (OAIF-B06); `governance/external-standards-register.json` (24 rows,
+  `tests/test_external_standards_register.py`) and
+  `governance/external-standard-edition-census.json` (16 artifact rows,
+  `tests/test_external_standard_edition_census.py`) name the external standards
+  and IEEE 754 editions each surface cites, with no `ALIGNED`/`COMPLIANT`
+  vocabulary member and unverified clause identifiers left as `NOT VERIFIED`;
+  `governance/rfc-keyword-rights-review.json` (`tests/test_rfc_keyword_rights_notice.py`)
+  records the IETF-Trust attribution posture for RFC 2119/8179 text;
+  `governance/requirement-testcase-traceability.json`
+  (`tests/test_requirement_testcase_traceability.py`) measures requirement-to-case
+  linkage as a floor-bearing number — at authoring 5 of 90 candidate requirements
+  reach a conformance case or vector fixture, 83 reach a repository test module and
+  64 carry no conformance-case link, with every trace row `NOT_VERIFIED`;
+  `research/source-provenance.json` and
+  `requirements/draft-increment-01/source-traceability.json`
+  (`tests/test_research_source_provenance.py`,
+  `tests/test_source_traceability_coverage.py`) put licence, retrieval-date and
+  verification posture on all 47 screened research sources and measure
+  requirement-to-source traceability (100% decision-traced, 10% directly
+  source-traced) without adding any trace claim;
+  `governance/zarc-derivation-register-v1.json` with
+  `governance/validate_zarc_derivation.py` pins the ZARC revision the profile
+  drafts claim to have been informed by and marks the independent verification of
+  that claim `NOT_RECORDED`; `idl/namespace-authority-v1.json` and
+  `idl/schema-identity-v1.json` (`tests/test_namespace_authority.py`,
+  `tests/test_schema_identity.py`, `node conformance/check_namespace_authority.mjs`)
+  declare the namespace root, the reserved/partner/open segments, the
+  scoped-uniqueness rule and the `urn:oaif` token's unregistered status;
+  `schemas/draft-observation-v2.json` and `schemas/draft-observation-envelope-v2.json`
+  are the review-only v2 schema revisions; and
+  `governance/specification-corrigenda.json` (`oaif.specification-corrigenda/1`,
+  `tests/test_specification_corrigenda.py`) is the register for defects found in
+  byte-frozen surfaces, described under Fixed below (Wave-2 integration,
+  2026-12-18).
+
 ### Changed
 
 - Owner-authorized codename cutover
@@ -460,6 +532,63 @@ baseline**, a separate namespace that this product bump did not change.
   measurement. `tests/test_consolidated_evidence.py` carries the
   reviewed-successor pin for the amended qualification record, and the
   catch-all that rejects unlisted drift is untouched (2026-12-18).
+
+- The frozen numeric-semantics defect is recorded as a corrigendum instead of
+  editing the frozen file. `specifications/draft-numeric-semantics.md:34` states
+  ``km_to_miles(x)`` as `x * 1.609344`; 1.609344 is kilometres per mile, so the
+  frozen line specifies the inverse of the operation its name declares, and the
+  frozen `test-vectors/d03-unit-conversion-v1.json` reproduces it (1 km recorded as
+  `0x3FF9BFDF7E8038A0` = 1.609344 rather than `0x3FE3E245D6AABF84` =
+  0.621371192237334 mi). Both files are digest-pinned, so neither was touched:
+  `governance/specification-corrigenda.json` (CORR-2026-12-18-001, finding OAIF-C09)
+  names the pinned blob, quotes the defective line at its position, states the
+  corrected semantics, and names the successor surfaces that carry them, with
+  `tests/test_specification_corrigenda.py` re-deriving every expectation from the
+  1959 international mile definition by exact rational arithmetic rather than
+  reading it back out of the vector file. The gate also pins two measured subtleties
+  the prose would otherwise lose: the operative divisor is binary64(`1.609344`)
+  rather than the exact rational, which one `-v2` vector
+  (`d03-anchor-hundred-km`) discriminates, and division and
+  multiply-by-reciprocal differ by one unit in the last place at seven kilometres
+  while the `-v2` family itself does not discriminate the two policies. It reddens if
+  the frozen bytes ever change, which would make the corrigendum stale rather than
+  the file repaired, and it states that an owner pin refresh is the only route to
+  correcting the frozen text. `GOVERNANCE.md`, `docs/track-reports/numeric-semantics-track-report.md`
+  and `governance/external-standard-edition-census.json` point at the register; the
+  frozen specification itself deliberately does not, because naming it there would
+  require editing a pinned surface (Wave-2 integration, 2026-12-18).
+- Numeric oracle revisions. Seven semantic `-v2` vector revisions
+  (`test-vectors/d03-{fixed-point,integer-edge,precision-boundary,rounding-modes,saturation,unit-conversion}-v2.json`
+  and `test-vectors/floating-point-model-v2.json`) now carry the executed
+  expectations, each declaring `supersedes`, an `oracle_provenance` block naming how
+  every expectation was produced, and the live evaluator paths; the byte-frozen `-v1`
+  families stay unmodified as history and `tests/test_numeric_vector_revision_freeze.py`
+  holds that split. `conformance/floating_point.py` adds a separately coded Python
+  evaluator beside the Node, C11 and C++11 ones, and each vector set states plainly
+  that four evaluators authored in one campaign are a cross-language consistency
+  check, not four independent oracles. `specifications/draft-floating-point-model.md`
+  names the deliberate deviations (ties-away, `OVERFLOW` before rounding) as
+  deviations rather than IEEE 754 behaviour, and no IEEE 754 conformance claim is
+  made because no licensed copy of the standard was read (Wave-2 integration,
+  2026-12-18).
+- The two newly gating OS legs were red on their first execution and are now green,
+  with each cause attributed from the job logs of run `50360987652` before anything was
+  changed. `.github/workflows/standalone-review.yml` declared no shell for
+  `platform-windows`, so its first step ran under pwsh and `set -eu` failed before any
+  test executed; the shell is now declared once at job level rather than per step, which
+  also means a future step cannot inherit pwsh silently. Four tracked C/C++ sources ended
+  without a final newline, which clang rejects under `-pedantic -Werror`
+  (`-Wnewline-eof`) while GCC stays silent, so only a macOS leg could observe the defect
+  at all; the four blob identities appear in no governance register, so the repair needed
+  no pin refresh. `tests/test_research_source_provenance.py` passed `newline=` to
+  `Path.read_text`, an argument added in Python 3.13 while CI pins 3.12, so the gate could
+  not construct its class on any runner and its 10 tests were silently absent (810 executed
+  rather than 820). And `governance/specification-corrigenda.json` pinned three
+  `COMPLETE` paths under a `git_blob` key, exceeding the pin-label drift ceiling by exactly
+  those rows: the ceiling moved 308 → 311 with the per-path reason recorded at the constant
+  rather than relabelling executable rows as `CONTROLLED EVIDENCE`, which the sibling gate
+  refuses (measured green on all three legs at `pre-main 033bd06c`, run `50364881622`;
+  `governance/platform-coverage.json` `execution_verification`; Wave-2 tail, 2026-12-18).
 
 ## [1.0.0] - 2026-12-18
 

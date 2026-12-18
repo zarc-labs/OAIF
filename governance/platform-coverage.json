@@ -1,0 +1,433 @@
+{
+  "schema": "oaif.platform-coverage/1",
+  "issue": "OAIF-B06",
+  "date": "2026-12-18",
+  "status": "PLATFORM_COVERAGE_RECORDED_NOT_PLATFORM_SUPPORT_ADMISSION",
+  "normative_admission": false,
+  "production_claim": false,
+  "measured_from_commit": "137acf3e48909e7358d67c39a6dcac450829040c",
+  "measurement_method": [
+    "git show HEAD:.github/workflows/standalone-review.yml plus a line scan of every file in .github/workflows, cross-checked with a YAML parse of the same files",
+    "gh api repos/zarc-labs/OAIF/actions/workflows (remote workflow inventory; three repository workflows plus Dependabot and CodeQL dynamic workflows)",
+    "gh api repos/actions/runner-images/contents/images/macos (macos-15 and macos-26 are the images GitHub currently publishes, so macos-15 is a current GA label rather than a moving alias)",
+    "PyPI release metadata for every package in tests/requirements.txt, cross-checked against the --require-hashes digests in that lock: all 128 rpds-py 2026.9.1 files are hashed, including cp312 macosx_11_0_arm64, macosx_10_12_x86_64, win_amd64 and win_arm64 wheels, and every other pinned distribution is a py3-none-any wheel"
+  ],
+  "before": {
+    "summary": "Every Python and Node conformance and governance leg ran only on ubuntu-24.04. Exactly one leg ran on another OS and it was self-declared coverage-only, so the required verdict had no Linux-independent evidence.",
+    "legs": [
+      {
+        "id": "terminology",
+        "workflow": ".github/workflows/standalone-review.yml",
+        "runs_on": "ubuntu-24.04",
+        "gates_verdict": true
+      },
+      {
+        "id": "verify",
+        "workflow": ".github/workflows/standalone-review.yml",
+        "runs_on": "ubuntu-24.04",
+        "gates_verdict": true
+      },
+      {
+        "id": "native-windows",
+        "workflow": ".github/workflows/standalone-review.yml",
+        "runs_on": "windows-2022",
+        "gates_verdict": false
+      },
+      {
+        "id": "verdict",
+        "workflow": ".github/workflows/standalone-review.yml",
+        "runs_on": "ubuntu-24.04",
+        "gates_verdict": false,
+        "required_context": true
+      },
+      {
+        "id": "stage",
+        "workflow": ".github/workflows/release-staging.yml",
+        "runs_on": "ubuntu-24.04",
+        "gates_verdict": false
+      },
+      {
+        "id": "build",
+        "workflow": ".github/workflows/publish-status-site.yml",
+        "runs_on": "ubuntu-24.04",
+        "gates_verdict": false
+      },
+      {
+        "id": "verify",
+        "workflow": ".github/workflows/publish-status-site.yml",
+        "runs_on": "ubuntu-24.04",
+        "gates_verdict": false
+      },
+      {
+        "id": "deploy",
+        "workflow": ".github/workflows/publish-status-site.yml",
+        "runs_on": "ubuntu-24.04",
+        "gates_verdict": false
+      }
+    ],
+    "verdict_needs": [
+      "terminology",
+      "verify"
+    ],
+    "non_linux_gating_legs": 0
+  },
+  "after": {
+    "verdict_context": "Required consolidated verification verdict",
+    "verdict_job_id": "verdict",
+    "verdict_workflow": ".github/workflows/standalone-review.yml",
+    "verdict_needs": [
+      "terminology",
+      "verify",
+      "platform-macos",
+      "platform-windows"
+    ],
+    "verdict_inventory_count_guard": 4,
+    "non_linux_gating_legs": 2,
+    "required_context_changed": false,
+    "branch_protection_action_required": false
+  },
+  "workflows": [
+    {
+      "path": ".github/workflows/standalone-review.yml",
+      "name": "Standalone review verification",
+      "triggers": [
+        "push: main, pre-main",
+        "pull_request: main, pre-main",
+        "workflow_dispatch"
+      ],
+      "permissions": {
+        "contents": "read"
+      },
+      "jobs": [
+        {
+          "id": "terminology",
+          "name": null,
+          "runs_on": "ubuntu-24.04",
+          "platform": "linux",
+          "gates_verdict": true,
+          "proves": [
+            "the D01 controlled terminology layer reconciles against the candidate register"
+          ],
+          "does_not_prove": [
+            "that the terminology gate holds on a non-Linux host",
+            "any runtime behaviour"
+          ]
+        },
+        {
+          "id": "verify",
+          "name": null,
+          "runs_on": "ubuntu-24.04",
+          "platform": "linux",
+          "gates_verdict": true,
+          "proves": [
+            "the full tests/test_*.py suite on Linux with the hash-pinned verification venv",
+            "the node observation and binary32 review vectors",
+            "deterministic review-bundle construction and offline archive verification",
+            "the C11 numeric review vectors through cc",
+            "the draft profile bundle, the admission matrices and the two --require-production refusals"
+          ],
+          "does_not_prove": [
+            "anything about macOS or Windows",
+            "normative admission",
+            "product acceptance"
+          ]
+        },
+        {
+          "id": "native-windows",
+          "name": "Native review build and installed consumers on Windows (coverage only)",
+          "runs_on": "windows-2022",
+          "platform": "windows",
+          "gates_verdict": false,
+          "proves": [
+            "the CMake presets and CTest surface configure, build and test on a Windows host",
+            "find_package(OAIFReview CONFIG) against a relocated install prefix, plus the unknown- and retired-component refusals, on Windows"
+          ],
+          "does_not_prove": [
+            "the python test suite or the node conformance checks on Windows",
+            "any admission, and it is deliberately not a needs-edge of the required verdict",
+            "platform support as such"
+          ]
+        },
+        {
+          "id": "platform-macos",
+          "name": "Python and Node conformance suite on macOS (gating)",
+          "runs_on": "macos-15",
+          "platform": "macos",
+          "gates_verdict": true,
+          "proves": [
+            "the whole tests/test_*.py suite executes green on a non-Linux, non-GNU userland (Darwin, arm64)",
+            "tests/requirements.txt installs under --require-hashes --only-binary=:all: from macOS wheels, so the lock is not Linux-only",
+            "node conformance/check-observations.mjs and conformance/check-binary32.mjs run against the same fixtures on macOS",
+            "conformance.exchange_observations and conformance.interop_campaign complete the python-to-node handoff on macOS",
+            "two review bundles built on macOS are byte-identical and their SHA256SUMS and METADATA-SHA256SUMS verify with hashlib rather than the Linux-only sha256sum CLI",
+            "governance.verify_review_bundle validates the archive from a relocated directory with no PYTHONPATH on macOS",
+            "governance.release_readiness --require-production still exits 2 on macOS, so the refusal gate holds per platform"
+          ],
+          "does_not_prove": [
+            "the cc/c++ numeric conformance campaign, which stays on the Linux verify job (conformance/run_review.py and conformance/check_numeric_native.py probe a POSIX C toolchain)",
+            "that OAIF supports macOS as a product target; this is conformance-tooling execution coverage",
+            "timing, target hardware, production admission or any release claim",
+            "the draft profile bundle and draft admission legs, which depend on the Linux-only run_review output"
+          ]
+        },
+        {
+          "id": "platform-windows",
+          "name": "Python and Node conformance suite on Windows (gating)",
+          "runs_on": "windows-2022",
+          "platform": "windows",
+          "gates_verdict": true,
+          "proves": [
+            "the whole tests/test_*.py suite executes on Windows, including the path, digest and git-object gates, which exposes path-separator, line-ending and locale formatting defects",
+            "tests/requirements.txt installs under --require-hashes --only-binary=:all: from win_amd64 wheels",
+            "the two node review vectors and both cross-language campaigns run on a Windows host",
+            "review-bundle determinism and archive verification hold on Windows using cmp and hashlib, with no sha256sum dependency",
+            "governance.release_readiness --require-production still exits 2 on Windows"
+          ],
+          "does_not_prove": [
+            "the cc/c++ numeric campaign, which stays on Linux because a Windows runner provides no cc on PATH",
+            "an MSVC-free native ABI story beyond what native-windows already covers",
+            "any platform-support, admission or production claim"
+          ]
+        },
+        {
+          "id": "verdict",
+          "name": "Required consolidated verification verdict",
+          "runs_on": "ubuntu-24.04",
+          "platform": "linux",
+          "gates_verdict": false,
+          "proves": [
+            "that all four consolidated verification legs succeeded, and it fails when any of them is not success, so a macOS or Windows regression reddens the required context"
+          ],
+          "does_not_prove": [
+            "that native-windows succeeded (it is coverage-only)",
+            "normative admission or product acceptance"
+          ],
+          "required_context": true
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/release-staging.yml",
+      "name": "Release staging (draft, non-normative)",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "permissions": {
+        "contents": "read"
+      },
+      "jobs": [
+        {
+          "id": "stage",
+          "name": null,
+          "runs_on": "ubuntu-24.04",
+          "platform": "linux",
+          "gates_verdict": false,
+          "proves": [
+            "staged draft release assets for a selected revision, built read-only"
+          ],
+          "does_not_prove": [
+            "any publication (the workflow holds contents: read, so it structurally cannot publish)",
+            "non-Linux staging"
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/publish-status-site.yml",
+      "name": "Publish OAIF public status site",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "permissions": {
+        "contents": "read",
+        "issues": "read"
+      },
+      "jobs": [
+        {
+          "id": "build",
+          "name": null,
+          "runs_on": "ubuntu-24.04",
+          "platform": "linux",
+          "gates_verdict": false,
+          "proves": [
+            "the status site renders from the committed registers"
+          ],
+          "does_not_prove": [
+            "anything about non-Linux rendering"
+          ]
+        },
+        {
+          "id": "verify",
+          "name": "Status-site generator verification",
+          "runs_on": "ubuntu-24.04",
+          "platform": "linux",
+          "gates_verdict": false,
+          "proves": [
+            "the generator output matches the registers it reads"
+          ],
+          "does_not_prove": [
+            "anything about non-Linux generation"
+          ]
+        },
+        {
+          "id": "deploy",
+          "name": null,
+          "runs_on": "ubuntu-24.04",
+          "platform": "linux",
+          "gates_verdict": false,
+          "proves": [
+            "Pages deployment of the rendered site on main"
+          ],
+          "does_not_prove": [
+            "anything about non-Linux deployment"
+          ]
+        }
+      ]
+    }
+  ],
+  "steps_moved_off_posix_tooling": [
+    {
+      "linux_only_form": "sha256sum -c SHA256SUMS",
+      "replacement": "hashlib digest comparison over each manifest line inside the pinned venv interpreter",
+      "legs": [
+        "platform-macos",
+        "platform-windows"
+      ]
+    },
+    {
+      "linux_only_form": "sha256sum FILE | cut -d' ' -f1",
+      "replacement": "python -c hashlib.sha256(...).hexdigest()",
+      "legs": [
+        "platform-macos",
+        "platform-windows"
+      ]
+    },
+    {
+      "linux_only_form": "$RUNNER_TEMP/oaif-verify/bin/python",
+      "replacement": "Scripts/python.exe on the Windows leg and bin/python on the macOS leg; this is a venv layout fact, not an os guard",
+      "legs": [
+        "platform-macos",
+        "platform-windows"
+      ]
+    },
+    {
+      "linux_only_form": "cp governance/{a,b}.py brace expansion",
+      "replacement": "explicit one-file-per-line cp, so the step does not depend on brace expansion",
+      "legs": [
+        "platform-macos",
+        "platform-windows"
+      ]
+    }
+  ],
+  "platform_guards_used": [],
+  "recorded_limitations": [
+    "The gating macOS and Windows legs do not run conformance/run_review.py, verification_crosslang_aggregate.py, conformance.check_numeric_native, governance.build_draft_profile_bundle, governance.verify_draft_profile_bundle, governance.draft_admission or governance.build_consumer_handoff, because run_review.py probes cc and c++ on PATH and the draft profile and admission legs consume its report. That is a real toolchain dependency, recorded here rather than hidden behind an os condition; closing it means making those modules resolve a host compiler the way conformance/check_numeric_native.py already does.",
+    "The publish-status-site and release-staging workflows stay Linux-only and dispatch-only; this record describes them so the platform inventory cannot drift silently.",
+    "Node is the runner-image interpreter on every leg, including the pre-existing Linux verify job: the python and node major versions are recorded by the steps themselves but are not pinned by the repository.",
+    "Tests inside tests/test_*.py skip themselves when a tool is absent (shutil.which checks for node, cmake, ninja, cc). Those module-level fallbacks predate this record and are not workflow guards; the register test only forbids runner.os conditions in the workflow files.",
+    "The first macOS and Windows execution of this suite was NOT green: consolidated run 50360987652 at pre-main c33c51d0 failed in verify (2), platform-macos (1 failure, 6 errors) and platform-windows (first step). Four causes were attributed from the job logs and repaired in run 50364881622; see first_execution_repairs. Recording the failure is part of this register's purpose: a leg that has never executed proves nothing.",
+    "The publish-status-site and release-staging workflows stay Linux-only and dispatch-only; this record describes them so the platform inventory cannot drift silently."
+  ],
+  "first_execution_repairs": [
+    {
+      "leg": "platform-windows",
+      "symptom": "Set-Variable: A parameter cannot be found that matches parameter name 'eu' (job 155362703519), raised by the first step before any test executed",
+      "cause": "The Windows runner default shell is pwsh, which does not interpret `set -eu`, and every step body in this job is POSIX",
+      "repair": "defaults.run.shell: bash at job level, so a step added later cannot silently inherit pwsh; step bodies were not changed and no runner.os condition was introduced",
+      "measured_before": "0 tests executed",
+      "measured_after": "820 tests, OK (skipped=3), 78.369s (job 155376249374)"
+    },
+    {
+      "leg": "platform-macos",
+      "symptom": "clang: error: no newline at end of file [-Werror,-Wnewline-eof] at tests/native/model_metadata.c:295, tests/native/numeric_semantics_vectors.c:217, tests/native/numeric_semantics_vectors.cpp:237 and sdk/consumer-examples/model_metadata_consumer.c:103",
+      "cause": "Four tracked C/C++ sources end without a final newline. The condition predates this wave and is byte-identical at main 137acf3e; GCC does not emit the diagnostic, so only a macOS leg under -pedantic -Werror could observe it",
+      "repair": "Final newline added to the four sources. None of the four blob identities appears as a digest pin in any governance register, verified by searching all four object ids, so no pin refresh was needed",
+      "measured_before": "4 test errors (D07 native bindings and the D03 cross-language vector class)",
+      "measured_after": "those 4 tests execute green"
+    },
+    {
+      "leg": "verify and platform-macos",
+      "symptom": "TypeError: Path.read_text() got an unexpected keyword argument 'newline' in tests/test_research_source_provenance.py:41 setUpClass",
+      "cause": "Path.read_text gained the newline argument in Python 3.13; the pinned verification interpreter is 3.12, and the module had been developed and run green on a 3.14 host",
+      "repair": "The CSV is read from bytes through io.StringIO(newline=\"\"), which is valid on every supported interpreter and preserves the recorded line endings; a scan of all 18 scripts added by the same wave found no other newer-than-3.12 API",
+      "measured_before": "the class could not be constructed, so its 10 tests were absent from the 810 executed",
+      "measured_after": "Ran 820 tests rather than 810 on Linux, which is the arithmetic of that class running at all"
+    },
+    {
+      "leg": "verify and platform-macos",
+      "symptom": "AssertionError: 311 not less than or equal to 308 in tests/test_local_tree_disposition_semantics.py:294",
+      "cause": "governance/specification-corrigenda.json pins two -v2 evaluators and the corrected unit-conversion vector family under a git_blob key while the ledger classifies all three COMPLETE; the drift gate reads any path plus *blob* pair as an evidence-labelling claim",
+      "repair": "Ceiling raised 308 to 311 with the per-path reason recorded at the constant in the test file. The paths were NOT relabelled CONTROLLED EVIDENCE: the sibling gate refuses that label for executable rows, and the register pins them to bind an authoring identity rather than to convert them into a review record",
+      "measured_before": "1 failure",
+      "measured_after": "green; re-measured on this tree as 4214 claims, 2353 on classified paths, 381 distinct pinned paths, 311 non-evidence-labelled"
+    }
+  ],
+  "execution_verification": {
+    "status": "ALL_THREE_CONSOLIDATED_LEGS_GREEN",
+    "normative_admission": false,
+    "platform_support_admission": false,
+    "run_id": "50364881622",
+    "run_url": "https://github.com/zarc-labs/OAIF/actions/runs/50364881622",
+    "revision": "033bd06c650e65df88d1bb3214a2a6cf01f1c0da",
+    "branch": "pre-main",
+    "concluded_at": "2026-12-18T19:03:23Z",
+    "concluded_at_meaning": "the run's updated_at, i.e. when its last job (platform-macos, completed 19:03:16Z) finished; verify completed 18:54:04Z and platform-windows 18:55:13Z",
+    "jobs": {
+      "terminology": "155376249359",
+      "verify": "155376249315",
+      "platform-macos": "155376248878",
+      "platform-windows": "155376249374",
+      "native-windows": "155376249362",
+      "verdict": "155384020825"
+    },
+    "per_leg": [
+      {
+        "leg": "verify",
+        "uname": "Linux",
+        "python": "3.12.10",
+        "node": "v22.23.5",
+        "tests_run": 820,
+        "result": "OK (skipped=3)",
+        "python_suite_seconds": 16.037
+      },
+      {
+        "leg": "platform-macos",
+        "uname": "Darwin",
+        "python": "3.12.10",
+        "node": "v22.24.0",
+        "cmake": "4.5.1",
+        "tests_run": 820,
+        "result": "OK (skipped=3)",
+        "python_suite_seconds": 63.609
+      },
+      {
+        "leg": "platform-windows",
+        "uname": "MINGW64_NT-10.0-20348",
+        "python": "3.12.10",
+        "node": "v22.24.0",
+        "cmake": "3.31.6",
+        "tests_run": 820,
+        "result": "OK (skipped=3)",
+        "python_suite_seconds": 78.369
+      }
+    ],
+    "evidence_method": "gh api repos/zarc-labs/OAIF/actions/runs/50364881622/jobs and the per-job logs of that run, re-read from the remote after it concluded. python_suite_seconds, tests_run and result are the unittest summary lines each leg printed; the tool versions are the values the legs recorded in their own first step, which is why Linux shows node v22.23.5 against v22.24.0 on the two runner images this wave added (the limitation above about runner-image node versions stays true).",
+    "what_this_does_not_prove": [
+      "the cc/c++ numeric campaign on macOS or Windows, which stays on Linux by the limitation recorded above",
+      "that OAIF supports these platforms as product targets",
+      "normative admission, conformance certification, timing, production qualification or any release claim"
+    ]
+  },
+  "pinning": {
+    "convention": "Every action is referenced by full commit SHA, never by a tag or a mutable major version.",
+    "actions": {
+      "actions/checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "actions/setup-python": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+    },
+    "images": {
+      "linux": "ubuntu-24.04",
+      "windows": "windows-2022",
+      "macos": "macos-15"
+    }
+  }
+}

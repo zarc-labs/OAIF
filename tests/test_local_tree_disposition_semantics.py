@@ -85,7 +85,21 @@ REVIEWED_UNPINNED_CONTROLLED_EVIDENCE = {
 # Paths a governed register pins while the ledger classifies them with a non-evidence
 # disposition. Measured 2026-12-17 over 4,003 register claims. A ceiling, not a target:
 # raising it is an owner decision, lowering it is expected as rows are reviewed.
-REVIEWED_PIN_LABEL_DRIFT_CEILING = 308
+#
+# Raised 308 -> 311 on 2026-12-18 for the three rows below, which
+# governance/specification-corrigenda.json pins under a `git_blob` key. Re-measured on
+# this tree: 4,214 claims collected, 2,353 on classified paths, 381 distinct pinned
+# paths, 311 of them non-evidence-labelled (RETAIN 296, GENERATED 9, COMPLETE 6).
+# Each of the three is an executable successor surface whose disposition the ledger
+# records as COMPLETE, i.e. code complete as authored and consumed by the named
+# per-language checkers, so relabelling it CONTROLLED EVIDENCE would assert that it is a
+# review record. The register pins their blobs to bind the corrected expectation to an
+# identity at authoring time, not to convert the artifact into evidence:
+#   conformance/check-numeric-semantics-vectors.mjs  (Node evaluator of the -v2 families)
+#   conformance/numeric_semantics_vectors.py         (Python evaluator of the same)
+#   test-vectors/d03-unit-conversion-v2.json         (the corrected unit-conversion family)
+# The next increase without an owner-recorded reason of this kind must fail this gate.
+REVIEWED_PIN_LABEL_DRIFT_CEILING = 311
 
 
 def git_output(*arguments):

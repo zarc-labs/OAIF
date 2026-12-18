@@ -45,7 +45,7 @@ OAIF is a proposed vendor-neutral framework of automotive interface specificatio
 
 ## Relationship to the ecosystem
 
-- OAIF: proposed authority for reviewed, rights-cleared public interoperability definitions.
+- OAIF: proposed authority for reviewed, rights-cleared public interoperability definitions. A target role, not a recorded state: review is recorded for the draft surfaces only and rights clearance is NOT_RECORDED.
 - [ZARC](https://github.com/zarc-labs/ZARC): reference implementation and runtime platform; retains its present contract authority until an approved OAIF cutover.
 - [ZARC-Studio](https://github.com/zarc-labs/ZARC-Studio): engineering workbench, simulation orchestration and digital twin tooling.
 
@@ -128,7 +128,7 @@ The archive is a review artifact only, not a normative specification or an appro
 
 ### Draft release staging
 
-The `Release staging (draft, non-normative)` workflow (`.github/workflows/release-staging.yml`, `workflow_dispatch` with an optional exact revision input) assembles the candidate release artifact set for an exact committed revision: a deterministic release manifest, review SBOM, unsigned provenance for the manifest, a validated draft publication checklist and SHA-256 checksums. Every artifact is double-built and byte-compared for reproducibility, then verified against the exact revision, and the publication checklist is validated with `--require-publication` expected to refuse authorization (exit 2). The workflow uploads the staged set as a CI artifact; it never publishes a release, creates a tag, attaches assets, signs anything, or claims production qualification. Release publication remains an owner-gated act recorded through [admission-readiness.json](governance/admission-readiness.json) and OAIF issue #16.
+The `Release staging (draft, non-normative)` workflow (`.github/workflows/release-staging.yml`, `workflow_dispatch` with an optional exact revision input) assembles the candidate release artifact set for an exact committed revision: a deterministic release manifest, review SBOM, unsigned provenance for the manifest, a validated draft publication checklist, an authorization-context report naming the release-act decision records read, and SHA-256 checksums. Every artifact is double-built and byte-compared for reproducibility, then verified against the exact revision, and the publication checklist is validated with `--require-publication` expected to refuse authorization (exit 2). Reporting that context grants no power: the workflow still holds `contents: read` only and cannot publish, tag, attach or sign. The workflow uploads the staged set as a CI artifact; it never publishes a release, creates a tag, attaches assets, signs anything, or claims production qualification. Release publication remains an owner-gated act recorded through [admission-readiness.json](governance/admission-readiness.json) and OAIF issue #16.
 
 ### Offline review bundle consumption
 

@@ -1,0 +1,1133 @@
+{
+  "schema": "oaif.research-source-provenance/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "recorded": "2026-12-18",
+  "record_schema": "research/source-provenance-schema-v1.json",
+  "purpose": "Licence, retrieval-date, access-restriction and verification-state posture for every screened research source. This register records what the research increments actually hold; a NOT_RECORDED value is an acknowledged gap, not an assessment.",
+  "authority_note": "Review evidence only. Recording these fields establishes neither rights clearance, licence compatibility, nor that any source was read beyond the stated review level.",
+  "field_vocabulary": {
+    "licence": [
+      "NOT_RECORDED",
+      "DECLARED_BY_SOURCE",
+      "OPEN_PERMISSION_STATED",
+      "RESTRICTED_OR_PAID",
+      "REVIEWED_AND_CLEARED"
+    ],
+    "access_restriction": [
+      "NOT_RECORDED",
+      "PUBLICLY_RETRIEVABLE",
+      "REGISTRATION_OR_PAYWALL",
+      "RESTRICTED_DISTRIBUTION"
+    ],
+    "verification_state": [
+      "PUBLIC_SEARCH_RESULT_SCREENING",
+      "PROJECT_PAGE_READ",
+      "VERSION_PUBLICATION_INDEX_READ",
+      "CLAUSE_TEXT_REVIEWED",
+      "NOT_RECORDED"
+    ],
+    "retrieval_date_basis": [
+      "PER_SOURCE_REGISTERED_VALUE",
+      "REGISTER_LEVEL_DATE_FIELD",
+      "NOT_RECORDED"
+    ],
+    "verification_state_basis": [
+      "PER_SOURCE_REGISTERED_VALUE",
+      "REGISTER_LEVEL_METHOD_FIELD",
+      "NOT_RECORDED"
+    ]
+  },
+  "registers": [
+    {
+      "increment": "increment-01",
+      "path": "research/increment-01/sources.csv",
+      "in_place_extension": true,
+      "in_place_fields": [
+        "access_restriction",
+        "licence"
+      ],
+      "pre_existing_fields": [
+        "accessed",
+        "review_level"
+      ],
+      "pin_state": "NOT_DIGEST_PINNED"
+    },
+    {
+      "increment": "increment-02",
+      "path": "research/increment-02/sources.json",
+      "in_place_extension": true,
+      "in_place_fields": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ],
+      "pre_existing_fields": [],
+      "pin_state": "NOT_DIGEST_PINNED"
+    },
+    {
+      "increment": "increment-03",
+      "path": "research/increment-03/sources.json",
+      "in_place_extension": false,
+      "in_place_fields": [],
+      "pre_existing_fields": [],
+      "pin_state": "DIGEST_PINNED_BY_REVIEW_EVIDENCE_INDEX",
+      "blocking_gate": "tests/test_consolidated_evidence.py::ConsolidatedEvidenceTests::test_source_pins requires the current index blob of every review-evidence-index related_design path to equal its recorded pin unless an owner registers a reviewed successor"
+    },
+    {
+      "increment": "increment-04",
+      "path": "research/increment-04/sources.json",
+      "in_place_extension": false,
+      "in_place_fields": [],
+      "pre_existing_fields": [
+        "access_date",
+        "review_level"
+      ],
+      "pin_state": "DIGEST_PINNED_BY_REVIEW_EVIDENCE_INDEX",
+      "blocking_gate": "tests/test_consolidated_evidence.py::ConsolidatedEvidenceTests::test_source_pins requires the current index blob of every review-evidence-index related_design path to equal its recorded pin unless an owner registers a reviewed successor"
+    }
+  ],
+  "coverage": {
+    "source_record_count": 47,
+    "licence_field_count": 47,
+    "declared_licence_count": 0,
+    "access_restriction_field_count": 47,
+    "declared_access_restriction_count": 0,
+    "retrieval_date_field_count": 47,
+    "per_source_retrieval_date_count": 27,
+    "register_level_retrieval_date_count": 20,
+    "verification_state_field_count": 47,
+    "in_place_extended_record_count": 34
+  },
+  "coverage_by_increment": {
+    "increment-01": {
+      "register_path": "research/increment-01/sources.csv",
+      "record_count": 22,
+      "in_place_extended_record_count": 22,
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_states": [
+        "PUBLIC_SEARCH_RESULT_SCREENING"
+      ]
+    },
+    "increment-02": {
+      "register_path": "research/increment-02/sources.json",
+      "record_count": 12,
+      "in_place_extended_record_count": 12,
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_states": [
+        "PUBLIC_SEARCH_RESULT_SCREENING"
+      ]
+    },
+    "increment-03": {
+      "register_path": "research/increment-03/sources.json",
+      "record_count": 8,
+      "in_place_extended_record_count": 0,
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_states": [
+        "PUBLIC_SEARCH_RESULT_SCREENING"
+      ]
+    },
+    "increment-04": {
+      "register_path": "research/increment-04/sources.json",
+      "record_count": 5,
+      "in_place_extended_record_count": 0,
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_states": [
+        "PROJECT_PAGE_READ"
+      ]
+    }
+  },
+  "measurement_floors": {
+    "source_record_count_min": 47,
+    "licence_field_count_min": 47,
+    "access_restriction_field_count_min": 47,
+    "retrieval_date_field_count_min": 47,
+    "verification_state_field_count_min": 47,
+    "declared_licence_count_min": 0,
+    "declared_access_restriction_count_min": 0
+  },
+  "acknowledged_gaps": [
+    "No licence or permission statement was assessed for any screened source, so the licence field is NOT_RECORDED for all records.",
+    "No access-restriction conditions were assessed, so the access_restriction field is NOT_RECORDED for all records.",
+    "increment-02 and increment-03 retrieval dates derive from the register-level date field, so they are a screening-session date rather than a per-source observation timestamp.",
+    "increment-01, increment-03 and increment-04 records do not carry the new fields in place: increment-01 carries licence and access_restriction but relies on accessed and review_level for the other two, while increment-03 and increment-04 are blocked by frozen digest pins.",
+    "Only screening-level review states are claimed; no source in any increment has CLAUSE_TEXT_REVIEWED status."
+  ],
+  "next_actions": [
+    "Assess each publisher's stated terms and replace NOT_RECORDED licence values source by source; the recorded floors only allow the declared count to grow.",
+    "Ask the owner to register reviewed successors for research/increment-03/sources.json and research/increment-04/sources.json so their records can carry the fields in place.",
+    "Record the actual retrieval timestamp per source on the next research increment instead of a register-level date."
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://www.autosar.org/standards/classic-platform",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-002",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://www.autosar.org/standards/adaptive-platform",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-003",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://covesa.global/project/vehicle-signal-specification/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-004",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://projects.eclipse.org/working-group/eclipse-software-defined-vehicle",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-005",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://github.com/eclipse-uprotocol/up-spec",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-006",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://www.omg.org/omg-dds-portal/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-007",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://www.soafee.io/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-008",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://posix.opengroup.org/testsuites.html",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-009",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://www.asam.net/standards/detail/xil/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-010",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://www.asam.net/standards/detail/mdf/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-011",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://fmi-standard.org/docs/3.0.2/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-012",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-155-cyber-security-and-cyber-security",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-013",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-156-software-update-and-software-update",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-014",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://www.volkswagen-group.com/en/press-releases/faster-leaner-more-efficient-rivian-and-volkswagen-group-announce-the-launch-of-their-joint-venture-18828",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-015",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://global.toyota/en/newsroom/corporate/39070846.html",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-016",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-motor-group-launches-%E2%80%98pleos%E2%80%99-software-brand%2C-unveiling-new-sdv-technologies-and-collaborations-0000000921",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-017",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://www.geely.com/brand",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-018",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://news.gm.com/home.detail.html/Pages/news/us/en/2026/oct/1021-gm-personal-autonomy.html",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-019",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://media.renaultgroup.com/ampere-new-team-for-a-new-game/?lang=eng",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-020",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://www.nxp.com/applications/automotive/software-defined-vehicle%3ASOFTWARE-DEFINED-CARS",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-021",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://www.qualcomm.com/automotive/solutions/snapdragon-digital-chassis",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "SRC-022",
+      "increment": "increment-01",
+      "register_path": "research/increment-01/sources.csv",
+      "url": "https://commission.europa.eu/topics/business-and-industry/boosting-european-car-sector_en",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "accessed",
+        "licence",
+        "access_restriction",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": [
+        "licence",
+        "access_restriction"
+      ]
+    },
+    {
+      "source_id": "R02-S01",
+      "increment": "increment-02",
+      "register_path": "research/increment-02/sources.json",
+      "url": "https://www.autosar.org/standards/classic-platform",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ],
+      "new_provenance_fields_in_place": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ]
+    },
+    {
+      "source_id": "R02-S02",
+      "increment": "increment-02",
+      "register_path": "research/increment-02/sources.json",
+      "url": "https://www.autosar.org/standards/adaptive-platform",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ],
+      "new_provenance_fields_in_place": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ]
+    },
+    {
+      "source_id": "R02-S03",
+      "increment": "increment-02",
+      "register_path": "research/increment-02/sources.json",
+      "url": "https://covesa.global/project/vehicle-signal-specification/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ],
+      "new_provenance_fields_in_place": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ]
+    },
+    {
+      "source_id": "R02-S04",
+      "increment": "increment-02",
+      "register_path": "research/increment-02/sources.json",
+      "url": "https://github.com/eclipse-uprotocol/up-spec/blob/main/up-l1/README.adoc",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ],
+      "new_provenance_fields_in_place": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ]
+    },
+    {
+      "source_id": "R02-S05",
+      "increment": "increment-02",
+      "register_path": "research/increment-02/sources.json",
+      "url": "https://www.asam.net/standards/detail/xil/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ],
+      "new_provenance_fields_in_place": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ]
+    },
+    {
+      "source_id": "R02-S06",
+      "increment": "increment-02",
+      "register_path": "research/increment-02/sources.json",
+      "url": "https://www.asam.net/standards/detail/mdf/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ],
+      "new_provenance_fields_in_place": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ]
+    },
+    {
+      "source_id": "R02-S07",
+      "increment": "increment-02",
+      "register_path": "research/increment-02/sources.json",
+      "url": "https://fmi-standard.org/docs/3.0.2/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ],
+      "new_provenance_fields_in_place": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ]
+    },
+    {
+      "source_id": "R02-S08",
+      "increment": "increment-02",
+      "register_path": "research/increment-02/sources.json",
+      "url": "https://unece.org/transport/road-transport/reference-documents",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ],
+      "new_provenance_fields_in_place": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ]
+    },
+    {
+      "source_id": "R02-S09",
+      "increment": "increment-02",
+      "register_path": "research/increment-02/sources.json",
+      "url": "https://www.tataelxsi.com/industries/automotive/automotive-software-engineering/software-defined-vehicles",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ],
+      "new_provenance_fields_in_place": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ]
+    },
+    {
+      "source_id": "R02-S10",
+      "increment": "increment-02",
+      "register_path": "research/increment-02/sources.json",
+      "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/setor-automotivo/programa-mover",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ],
+      "new_provenance_fields_in_place": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ]
+    },
+    {
+      "source_id": "R02-S11",
+      "increment": "increment-02",
+      "register_path": "research/increment-02/sources.json",
+      "url": "https://www.pif.gov.sa/en/news-and-insights/press-releases/2022/hrh-crown-prince-launches-ceer/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ],
+      "new_provenance_fields_in_place": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ]
+    },
+    {
+      "source_id": "R02-S12",
+      "increment": "increment-02",
+      "register_path": "research/increment-02/sources.json",
+      "url": "https://www.ntc.gov.au/transport-reform/automated-vehicle-program",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ],
+      "new_provenance_fields_in_place": [
+        "access_restriction",
+        "licence",
+        "retrieval_date",
+        "verification_state"
+      ]
+    },
+    {
+      "source_id": "R03-S01",
+      "increment": "increment-03",
+      "register_path": "research/increment-03/sources.json",
+      "url": "https://www.investsa.gov.za/key-sectors/automotive-and-components/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [],
+      "new_provenance_fields_in_place": []
+    },
+    {
+      "source_id": "R03-S02",
+      "increment": "increment-03",
+      "register_path": "research/increment-03/sources.json",
+      "url": "https://projects.eclipse.org/projects/automotive.autoapiframework",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [],
+      "new_provenance_fields_in_place": []
+    },
+    {
+      "source_id": "R03-S03",
+      "increment": "increment-03",
+      "register_path": "research/increment-03/sources.json",
+      "url": "https://projects.eclipse.org/projects/automotive.score",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [],
+      "new_provenance_fields_in_place": []
+    },
+    {
+      "source_id": "R03-S04",
+      "increment": "increment-03",
+      "register_path": "research/increment-03/sources.json",
+      "url": "https://www.soafee.io/about-soafee/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [],
+      "new_provenance_fields_in_place": []
+    },
+    {
+      "source_id": "R03-S05",
+      "increment": "increment-03",
+      "register_path": "research/increment-03/sources.json",
+      "url": "https://www.can-cia.org/can-knowledge/standardized-higher-layer-protocols",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [],
+      "new_provenance_fields_in_place": []
+    },
+    {
+      "source_id": "R03-S06",
+      "increment": "increment-03",
+      "register_path": "research/increment-03/sources.json",
+      "url": "https://www.omg.org/spec/ReqIF/About-ReqIF/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [],
+      "new_provenance_fields_in_place": []
+    },
+    {
+      "source_id": "R03-S07",
+      "increment": "increment-03",
+      "register_path": "research/increment-03/sources.json",
+      "url": "https://www.asam.net/standards/detail/sovd/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [],
+      "new_provenance_fields_in_place": []
+    },
+    {
+      "source_id": "R03-S08",
+      "increment": "increment-03",
+      "register_path": "research/increment-03/sources.json",
+      "url": "https://www.eclipse.org/collaborations/working-groups/sdv/charter/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "REGISTER_LEVEL_DATE_FIELD",
+      "verification_state": "PUBLIC_SEARCH_RESULT_SCREENING",
+      "verification_state_basis": "REGISTER_LEVEL_METHOD_FIELD",
+      "in_place_record_fields": [],
+      "new_provenance_fields_in_place": []
+    },
+    {
+      "source_id": "R04-S01",
+      "increment": "increment-04",
+      "register_path": "research/increment-04/sources.json",
+      "url": "https://projects.eclipse.org/projects/automotive.autoapiframework",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PROJECT_PAGE_READ",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "access_date",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": []
+    },
+    {
+      "source_id": "R04-S02",
+      "increment": "increment-04",
+      "register_path": "research/increment-04/sources.json",
+      "url": "https://projects.eclipse.org/projects/automotive.openvehicle-api",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PROJECT_PAGE_READ",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "access_date",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": []
+    },
+    {
+      "source_id": "R04-S03",
+      "increment": "increment-04",
+      "register_path": "research/increment-04/sources.json",
+      "url": "https://projects.eclipse.org/projects/automotive.uprotocol",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PROJECT_PAGE_READ",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "access_date",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": []
+    },
+    {
+      "source_id": "R04-S04",
+      "increment": "increment-04",
+      "register_path": "research/increment-04/sources.json",
+      "url": "https://covesa.global/project/vehicle-signal-specification/",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PROJECT_PAGE_READ",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "access_date",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": []
+    },
+    {
+      "source_id": "R04-S05",
+      "increment": "increment-04",
+      "register_path": "research/increment-04/sources.json",
+      "url": "https://projects.eclipse.org/projects/automotive.score",
+      "licence": "NOT_RECORDED",
+      "access_restriction": "NOT_RECORDED",
+      "retrieval_date": "2026-12-15",
+      "retrieval_date_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "verification_state": "PROJECT_PAGE_READ",
+      "verification_state_basis": "PER_SOURCE_REGISTERED_VALUE",
+      "in_place_record_fields": [
+        "access_date",
+        "review_level"
+      ],
+      "new_provenance_fields_in_place": []
+    }
+  ]
+}
