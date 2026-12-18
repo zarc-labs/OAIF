@@ -4828,6 +4828,14 @@
    "consumers": "Standalone review verification workflow",
    "relevance": "governance record verification",
    "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_specification_path_citations.py",
+   "disposition": "RETAIN",
+   "purpose": "Specification citation-truthfulness gate: sweeps every repository-relative path and Python module path cited in specifications/*.md and refuses one that does not resolve in the HEAD tree, unless it is excepted in the module's own closed-vocabulary register with a machine-checked reason. A frozen-document exemption records the release-scope pin that justifies it and voids itself when that pin moves, so a deferred repair cannot outlive the freeze that defers it; an external-repository exemption must be backed by the attribution the document itself states. Deliberately scoped to specification drafts, so historical register surfaces are not swept as live citations",
+   "consumers": "unittest discover; CI; specification authors; OAIF maintainers and reviewers",
+   "relevance": "build/test",
+   "steward": "OAIF maintainers"
   }
  ]
 }
