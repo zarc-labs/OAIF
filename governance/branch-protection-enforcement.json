@@ -215,6 +215,12 @@
         "recorded": "GOVERNANCE.md is 119 lines and contains zero matches for 'pin', 'digest', 'blob' or 'refresh'",
         "live_2026_12_18": "GOVERNANCE.md measured 136 lines at ec01cf3d before this wave, and after this wave's Ownership and review-model corrections it carries pin/vocabulary prose that names the semantic-release-scope-review anchor and its blob. The line count is therefore stale in both directions and the zero-match sub-assertion no longer holds at HEAD.",
         "disposition": "The operational conclusion the finding relied on is unchanged and stronger than the citation: the admission-readiness refresh is blocked by the hard CI gates named in 'why', not by the absence of a GOVERNANCE.md sentence. The sub-assertion is corrected here rather than silently re-measured, and the final line count is recorded in governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md."
+      },
+      {
+        "location": "reverification_2026_12_18.unmet_gaps[1] (this block), plus GOVERNANCE.md 'Ownership' and the CODEOWNERS header",
+        "recorded": "2026-12-18T15:47Z: 27 codeowners/errors of kind 'Unknown owner', every CODEOWNERS rule inert, no path with an effective code owner, ADMIN_ACTION_REQUIRED.",
+        "live_2026_12_18_later": "Measured 2026-12-18T19:35Z with read-only GETs only: gh api repos/zarc-labs/OAIF/codeowners/errors -> 0 errors; gh api repos/zarc-labs/OAIF/teams -> team maintainers id 21239784 permission push; gh api orgs/zarc-labs/teams/maintainers/repos -> zarc-labs/OAIF push=true maintain=false admin=false; gh api orgs/zarc-labs/teams/maintainers/repos/zarc-labs/OAIF -> HTTP 204. The rules resolve. Still true and unchanged: 27 rules, one org member and one team member (NewtonRedRing), so an independent code-owner review remains arithmetically impossible.",
+        "disposition": "The 27-error and INERT sentences were corrected in place in GOVERNANCE.md and in the CODEOWNERS header, each labelled as the before state with its measurement time and each naming the sentence it supersedes. This block's own unmet_gaps[1] is corrected above. governance/production-qualification.md and governance/maintenance-review-model.json repeat the same stale wording but are blob-anchored by exact-successor assertions in tests/test_consolidated_evidence.py, so they were deliberately NOT edited here; they are left as residue for a pin-refresh decision. CONTRIBUTING.md and SUPPORT.md also repeat it and were left outside this correction's scope. GOVERNANCE.md, CODEOWNERS and this register are not digest-pinned (verified by git grep of their current blob IDs, with 905f7892 as a positive control returning the two governance registers that do carry pins)."
       }
     ],
     "unmet_gaps": [
@@ -226,12 +232,15 @@
       },
       {
         "gap": "require_code_owner_reviews is enforced against an owner set that does not resolve",
-        "state": "ADMIN_ACTION_REQUIRED",
-        "measured": "gh api repos/zarc-labs/OAIF/codeowners/errors -> 27 errors, kinds unique -> ['Unknown owner']; CODEOWNERS has exactly 27 rules and every one is unresolved",
-        "diagnosis": "The team exists (orgs/zarc-labs/teams -> slug maintainers, id 21239784, privacy closed, members ['NewtonRedRing']) but has no grant on this repository: orgs/zarc-labs/teams/maintainers/repos -> 0 repos and repos/zarc-labs/OAIF/teams/maintainers -> HTTP 404. Handle form and all 20 referenced directories (19 top-level plus .github/workflows/, 6 referenced root files) are correct, so no edit to CODEOWNERS can clear the errors.",
+        "state": "RESOLVED_BY_REPOSITORY_TEAM_GRANT",
+        "state_superseded": "ADMIN_ACTION_REQUIRED (recorded 2026-12-18T15:47Z; superseded by the current measurement below)",
+        "measured": "BEFORE STATE, measured 2026-12-18T15:47Z: gh api repos/zarc-labs/OAIF/codeowners/errors -> 27 errors, kinds unique -> ['Unknown owner']; CODEOWNERS has exactly 27 rules and every one was unresolved. Retained as a dated observation; this sentence is superseded by current_measurement below.",
+        "current_measurement": "gh api repos/zarc-labs/OAIF/codeowners/errors -> {\"errors\": []} (0 errors), measured 2026-12-18T19:35Z. gh api repos/zarc-labs/OAIF/teams -> [{slug: maintainers, id: 21239784, permission: push}]. gh api orgs/zarc-labs/teams/maintainers/repos -> zarc-labs/OAIF with push=true, maintain=false, admin=false. gh api orgs/zarc-labs/teams/maintainers/repos/zarc-labs/OAIF -> HTTP 204. All 27 rules now resolve to @zarc-labs/maintainers.",
+        "cause_of_the_change": "An administrator granted the closed maintainers team a role on this repository. No line of CODEOWNERS was changed to obtain it; the file's rules, handle form and counts are identical to the ones measured in the before state.",
+        "diagnosis": "The 2026-12-18T15:47Z diagnosis was correct as to cause: the team existed but held no grant on this repository (orgs/zarc-labs/teams/maintainers/repos -> 0 repos). One sub-claim in it is now known to be unsound evidence and is corrected here: repos/zarc-labs/OAIF/teams/maintainers -> HTTP 404 still returns 404 even with the grant in place, so that 404 did not demonstrate a missing grant. Handle form and all 20 referenced directories (19 top-level plus .github/workflows/, 6 referenced root files) remain correct, and CODEOWNERS carried 66 lines with 27 owner rules at revision 3f0c8b1, not the 43 lines stated in GOVERNANCE.md before this correction.",
         "command_for_authorized_administrator": "gh api -X PUT orgs/zarc-labs/teams/maintainers/repos/zarc-labs/OAIF -f permission=maintain",
         "performed": false,
-        "note": "Not executed by this record: granting team permissions is a shared-state administration action reserved to the lead/owner. See decision record 002 for the consequences."
+        "note": "Not executed by this record and not executed by the correcting record either: granting team permissions is a shared-state administration action reserved to the lead/owner. This document change only records the state measured on the live remote. See decision record 002 for the consequences as originally recorded."
       },
       {
         "gap": "required_signatures = false while the DCO is mandated by CONTRIBUTING.md",
@@ -247,11 +256,52 @@
       }
     ],
     "settings_that_would_make_the_documented_claims_true": [
-      "gh api -X PUT orgs/zarc-labs/teams/maintainers/repos/zarc-labs/OAIF -f permission=maintain  # clears the 27 CODEOWNERS Unknown-owner errors",
+      "gh api -X PUT orgs/zarc-labs/teams/maintainers/repos/zarc-labs/OAIF -f permission=maintain  # this was the outstanding item for the 27 CODEOWNERS Unknown-owner errors; measured 2026-12-18T19:35Z the errors are gone (0) and the team holds a push grant, so this item is CLOSED and only the second-item independence precondition remains open",
       "add a second human member to orgs/zarc-labs/teams/maintainers  # the precondition for any claim of independent review",
       "gh api -X PATCH repos/zarc-labs/OAIF/branches/main/protection/required_signatures -F enabled=true  # and the same for pre-main, if cryptographic signatures are actually wanted",
       "gh api -X PUT repos/zarc-labs/OAIF/branches/<branch>/protection ... enforce_admins.enabled=true  # only after a second reviewer exists, else integration stops"
     ]
+  },
+  "codeowners_resolution_reverification": {
+    "measured_at": "2026-12-18T19:35Z",
+    "measured_by": "DELEGATED_AGENT w3/codeowners (read-only gh api GETs only; no POST/PATCH/PUT/DELETE, no setting, grant or branch protection was changed by this block)",
+    "revision_measured_against": "3f0c8b143b5e9932f11e6464c09ee2936f712ba8 (origin/main == origin/pre-main)",
+    "purpose": "Correct the CODEOWNERS-inert claim carried by GOVERNANCE.md and the CODEOWNERS header. The 2026-12-18T15:47Z observation is preserved as a before state; this is the current state.",
+    "commands": [
+      "gh api repos/zarc-labs/OAIF/codeowners/errors",
+      "gh api repos/zarc-labs/OAIF/codeowners/errors --jq '[.errors[]|{line,kind}]|length'",
+      "gh api repos/zarc-labs/OAIF/codeowners/errors --jq '[.errors[].kind]|unique'",
+      "gh api repos/zarc-labs/OAIF/teams --jq '.[] | {slug, id, permission}'",
+      "gh api orgs/zarc-labs/teams/maintainers/repos --jq '.[] | {full_name, permissions}'",
+      "gh api -i orgs/zarc-labs/teams/maintainers/repos/zarc-labs/OAIF  # HTTP 204 = team has access",
+      "gh api orgs/zarc-labs/teams --jq '[.[] | {slug, id, permission}]'",
+      "gh api orgs/zarc-labs/teams/maintainers --jq '{slug, id, privacy, permission}'",
+      "gh api orgs/zarc-labs/teams/maintainers/members --jq '[.[].login]'",
+      "gh api orgs/zarc-labs/members --jq '[.[].login]'",
+      "gh api repos/zarc-labs/OAIF/teams/maintainers  # still HTTP 404; unsound as grant evidence"
+    ],
+    "results": {
+      "codeowners_errors": 0,
+      "codeowners_error_kinds": [],
+      "repo_teams": [{ "slug": "maintainers", "id": 21239784, "permission": "push" }],
+      "org_team_permission_on_repo": { "pull": true, "push": true, "triage": true, "maintain": false, "admin": false },
+      "org_team_repos_returned_by_endpoint": ["zarc-labs/ZARC", "zarc-labs/ZARC-Studio", "zarc-labs/OAIF"],
+      "org_members": ["NewtonRedRing"],
+      "team_members": ["NewtonRedRing"],
+      "org_teams_count": 1,
+      "team_privacy": "closed",
+      "org_level_team_default_permission": "pull",
+      "codeowners_rules": 27,
+      "codeowners_lines": 66,
+      "codeowners_referenced_directories": 20,
+      "codeowners_referenced_root_files": 6
+    },
+    "unchanged_findings": [
+      "The 27-rule count, the 20 directories (19 top-level plus .github/workflows/) and the 6 root files were re-derived against the tracked tree and still hold.",
+      "Independent code-owner review remains arithmetically impossible: one org member and one team member, the same account, also the sole author of the merged pull requests. Resolving the owner set does not create a second reviewer.",
+      "enforce_admins=false, required_signatures=false and the single-human approval posture recorded in unmet_gaps[0], [2] and [3] are untouched by this measurement and remain open."
+    ],
+    "note": "Documentary correction only. This block records what the live remote reports; it changes nothing on the platform. codeowners_lines (66) and codeowners_rules (27) are measured at revision 3f0c8b1; this correction rewrites comment lines in CODEOWNERS only, and the 27 rule lines are byte-identical to that revision (verified by diffing the non-comment, non-empty lines)."
   },
   "check_context_satisfiability": {
     "required_context": "Required consolidated verification verdict",

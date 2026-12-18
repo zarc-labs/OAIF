@@ -4840,10 +4840,10 @@
   {
    "path": "governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md",
    "disposition": "RETAIN",
-   "purpose": "Decision record 002: re-records governance prose against read-only live measurement of 2026-12-18 (27 unresolved CODEOWNERS rules and their root cause, applied branch protection with its unmet enforce_admins and required_signatures gaps, DCO and sign-off reality, zero version tags, consumer pin staleness, 104/19 cutover counts), adds actor class, required evidence artifact and measured blocker per admission gate, and five ADMIN_ACTION_REQUIRED commands; closes nothing",
+   "purpose": "Decision record 002: re-records governance prose against read-only live measurement of 2026-12-18 (27 unresolved CODEOWNERS rules and their root cause — superseded by the 2026-12-18T19:35Z re-measurement, which reports no codeowners errors, while the immutable record keeps the wording as authored; see CODEOWNERS and GOVERNANCE.md for the correction — applied branch protection with its unmet enforce_admins and required_signatures gaps, DCO and sign-off reality, zero version tags, consumer pin staleness, 104/19 cutover counts), adds actor class, required evidence artifact and measured blocker per admission gate, and five ADMIN_ACTION_REQUIRED commands; closes nothing",
    "consumers": "OAIF reviewers and the repository owner; indexed by governance/decision-records/index.md; extends governance/decision-records/2026-12-18-001-release-claim-scoping.md",
    "relevance": "governance admission and claim-truthfulness record",
-   "steward": "OAIF sole accountable account NewtonRedRing (the label 'OAIF maintainers' resolves to no GitHub principal; see this record)"
+   "steward": "OAIF sole accountable account NewtonRedRing (only org member; the label 'OAIF maintainers' does resolve to team @zarc-labs/maintainers id 21239784 with push on this repository as measured 2026-12-18T19:35Z, so the rules route to an account rather than to nobody, but that account is the same single member and is therefore not an independent owner; see this record)"
   },
   {
    "path": "idl/version-domain-v1.json",

@@ -32,23 +32,30 @@ is not the `oaif/1.0.0` specification baseline in `idl/` and `registry/`.
   `zarc-labs/OAIF`. Keep product internals, supplier exports, vehicle data and
   restricted third-party material out of public issues (`SECURITY.md`).
 - **Suspected vulnerabilities**: GitHub private vulnerability reporting is
-  measured **disabled** on this repository (`gh api
-  repos/zarc-labs/OAIF/private-vulnerability-reporting` → `{"enabled": false}`,
-  2026-12-18T15:51Z), so the advisories form at
-  <https://github.com/zarc-labs/OAIF/security/advisories/new> does not currently
-  accept a report. Until an administrator enables it, file a regular issue with
-  the minimum detail needed to act, or use a private channel the maintainer has
-  published, and include the affected commit, affected
+  measured **enabled** on this repository (`gh api
+  repos/zarc-labs/OAIF/private-vulnerability-reporting` → `{"enabled": true}`,
+  re-read 2026-12-18T19:53Z), so the advisories form at
+  <https://github.com/zarc-labs/OAIF/security/advisories/new> accepts a report.
+  This supersedes the 2026-12-18T15:51Z reading of `{"enabled": false}` in this
+  file and in `SECURITY.md`, which was accurate when measured; the repository
+  setting changed after it was recorded. Include the affected commit, affected
   specification/schema/conformance tool and sanitized reproduction information
   (`SECURITY.md`).
-- **Contributions**: follow `CONTRIBUTING.md` — DCO sign-off (a convention; only
-  4 of the last 15 commits carried a `Signed-off-by:` trailer at `ec01cf3d` on
-  2026-12-18, and no DCO bot or
-  signature requirement is configured), focused pull requests targeting
+- **Contributions**: follow `CONTRIBUTING.md` — DCO sign-off, which GitHub checks
+  on every pull request because `web_commit_signoff_required` reads `true`
+  (re-read 2026-12-18T19:53Z), though history still lags it: 8 of the last 15
+  commits on `origin/pre-main` carried a `Signed-off-by:` trailer at `3f0c8b1`, and
+  4 of 15 at the earlier `ec01cf3d` reading; re-run the count rather than trusting
+  either. There is still no
+  signature requirement configured (`required_signatures` → `false` on both
+  branches), focused pull requests target
   `pre-main`, and the standalone verification check. Branch protection asks for
   one approving review and a code-owner review, but **an independent approval is
-  not obtainable today**: the organization has one human member and `CODEOWNERS`
-  currently reports 27 `Unknown owner` errors, so no path has an effective owner.
+  not obtainable today**: the organization has one human member. Routing is no
+  longer the obstacle — `gh api repos/zarc-labs/OAIF/codeowners/errors` reports no
+  errors as of 2026-12-18T19:35Z, superseding the 27 `Unknown owner` errors
+  measured at 15:47Z — but every resolved rule routes to that same single account,
+  so the effective code owner is never independent of the author.
   Do not read a merged pull request as evidence of independent review.
 
 ## Reproducing verification locally
