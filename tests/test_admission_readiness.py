@@ -35,11 +35,52 @@ class AdmissionReadinessTests(unittest.TestCase):
         for decision in record["decisions"].values():
             self.assertEqual(decision, {"state": "NOT RECORDED", "evidence": None})
         self.assertEqual(record["branch_protection"], {
-            "main": "ADMINISTRATION REQUIRED",
-            "pre-main": "ADMINISTRATION REQUIRED",
+            "main": "ENFORCED EXCEPT ADMINISTRATOR BYPASS",
+            "pre-main": "ENFORCED EXCEPT ADMINISTRATOR BYPASS",
             "required_workflow": "Standalone review verification",
-            "required_job": "verify",
+            "required_job": "verdict",
+            "required_context": "Required consolidated verification verdict",
+            "measured_on": "2026-12-18",
+            "measurement_source": ("GET /repos/zarc-labs/OAIF/branches/main/protection "
+                                   "and /branches/pre-main/protection at revision "
+                                   "b3d62678a70b1589c48d2025b0766f90a217158f"),
+            "measured": {
+                "required_status_contexts": ["Required consolidated verification verdict"],
+                "strict_status_checks": True,
+                "required_approving_review_count": 1,
+                "require_code_owner_reviews": True,
+                "dismiss_stale_reviews": True,
+                "require_last_push_approval": False,
+                "required_conversation_resolution": True,
+                "allow_force_pushes": False,
+                "allow_deletions": False,
+                "required_signatures": False,
+                "enforce_admins": False,
+                "verdict_job_inventory": ["terminology", "verify", "platform-macos",
+                                          "platform-windows"],
+            },
+            "limitation": ("enforce_admins is false on both refs, so a repository "
+                           "administrator can still merge without the required review or "
+                           "verdict; the value above is therefore stated short of "
+                           "administrator bypass. Every measured field is identical on "
+                           "the two branches. No commit-signature requirement is "
+                           "claimed, and a green verdict records only that the four "
+                           "consolidated verification jobs succeeded: it admits nothing "
+                           "normative and asserts no product acceptance."),
+            "refresh_record": ("governance/decision-records/"
+                               "2026-12-18-006-branch-protection-anchor-refresh.md"),
         })
+        # The refreshed value is tied to the workflow that produces the required
+        # context, so the record cannot survive a rename of the gating job.
+        workflow = (ROOT / ".github/workflows/standalone-review.yml").read_text(
+            encoding="utf-8")
+        self.assertIn("name: Standalone review verification", workflow)
+        self.assertIn("  verdict:\n    name: Required consolidated verification verdict",
+                      workflow)
+        # The pre-enforcement wording is gone from the record, not merely superseded.
+        self.assertNotIn("ADMINISTRATION REQUIRED", json.dumps(record))
+        # The refresh moved one object only; the eight admission decisions stay unmet.
+        self.assertEqual(len(record), 8)
 
     def test_project_policy_is_distinct_from_contract_admission(self):
         record = json.loads((ROOT / "governance/project-policy-decision.json")

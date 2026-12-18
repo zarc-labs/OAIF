@@ -226,13 +226,15 @@ def enforcement_view(enforcement):
 def readiness_protection(readiness, enforcement, view):
     """The admission-readiness ``branch_protection`` field, quoted verbatim.
 
-    That field is a digest-pinned historical value. Where it disagrees with the
-    enforcement record, the disagreement itself is published, together with the
-    recorded reason the pin was not refreshed, instead of being hidden behind a
-    single hardcoded string.
+    That field is digest-pinned. Where it disagrees with the enforcement record, the
+    disagreement itself is published, together with the recorded reason the pin was not
+    refreshed; where the pin has been refreshed under an owner decision, the executed
+    refresh and its successor blob are published instead. Nothing here is hidden behind
+    a single hardcoded string either way.
     """
     recorded = readiness.get("branch_protection") or {}
     divergence = []
+    refreshed = []
     for stale in enforcement.get("dependent_artifacts_not_refreshed") or []:
         if stale.get("path") == READINESS_PATH and "branch_protection" in str(
                 stale.get("field", "")):
@@ -242,12 +244,26 @@ def readiness_protection(readiness, enforcement, view):
                     "decision", NOT_RECORDED),
                 "why_present": stale.get("why"),
             })
+    for done in enforcement.get("dependent_artifacts_refreshed") or []:
+        if done.get("path") == READINESS_PATH and "branch_protection" in str(
+                done.get("field", "")):
+            refreshed.append({
+                "field": done.get("field"),
+                "decision": (done.get("refresh_decision") or {}).get(
+                    "decision", NOT_RECORDED),
+                "record": (done.get("refresh_decision") or {}).get("record",
+                                                                   NOT_RECORDED),
+                "blob_pin": done.get("blob_pin", NOT_RECORDED),
+                "successor_blob": done.get("successor_blob", NOT_RECORDED),
+            })
     return {
         "record": READINESS_PATH,
         "values": {key: recorded[key] for key in sorted(recorded)},
         "measured_on": recorded.get("measured_on",
                                     view.get("record_date", NOT_RECORDED)),
+        "refresh_record": recorded.get("refresh_record", NOT_RECORDED),
         "divergence": sorted(divergence, key=lambda item: str(item["field"])),
+        "refreshed": sorted(refreshed, key=lambda item: str(item["field"])),
     }
 
 
@@ -401,6 +417,29 @@ def render(facts):
     enforcement = facts["branch_protection_enforcement"]
     readiness_view = facts["branch_protection_readiness"]
     branches = set(enforcement["branches"])
+    if readiness_view["divergence"]:
+        readiness_note = (
+            "Where it differs from the enforcement record above, the difference is a "
+            "known unrefreshed pin recorded as <code>{}</code> in the enforcement "
+            "record. It is published as that record's own historical statement, not as "
+            "a current platform claim.".format(
+                _esc(readiness_view["divergence"][0]["refresh_decision"])))
+    elif readiness_view["refreshed"]:
+        done = readiness_view["refreshed"][0]
+        readiness_note = (
+            "This field was refreshed under an owner decision ({}; successor blob "
+            "<code>{}</code> of the historical anchor <code>{}</code>), so the values "
+            "below are the recorded read-back rather than a superseded statement. They "
+            "remain quoted verbatim from the record, and "
+            "<code>{}</code> stays the register the authority index names authoritative "
+            "for branch protection state.".format(
+                _esc(done["record"]), _esc(done["successor_blob"]),
+                _esc(done["blob_pin"]), _esc(ENFORCEMENT_PATH)))
+    else:
+        readiness_note = (
+            "No divergence from the enforcement record above is recorded, and no "
+            "refresh decision is recorded either: the values below are quoted verbatim "
+            "from the record and carry no independent live measurement here.")
     revision = _esc(facts["revision"])
     decisions = "\n".join(
         f"      <tr><td><code>{_esc(name)}</code></td>"
@@ -600,14 +639,10 @@ def render(facts):
 {chr(10).join(gap_items)}
   </ul>
 
-  <h3>What the pinned admission-readiness record still states</h3>
+  <h3>What the pinned admission-readiness record states</h3>
   <p><code>{_esc(READINESS_PATH)}</code> carries a <code>branch_protection</code>
   field quoted verbatim below (recorded measurement:
-  <code>{_esc(readiness_view['measured_on'])}</code>). Where it differs from the
-  enforcement record above, the difference is a known unrefreshed pin recorded as
-  <code>{_esc(readiness_view['divergence'][0]['refresh_decision']) if readiness_view['divergence'] else NOT_RECORDED}</code>
-  in the enforcement record. It is published as that record's own historical
-  statement, not as a current platform claim.</p>
+  <code>{_esc(readiness_view['measured_on'])}</code>). {readiness_note}</p>
   <table>
     <tr><th>Branch</th><th>admission-readiness branch_protection value</th></tr>
 {_readiness_rows(readiness_view, branches)}

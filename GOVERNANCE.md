@@ -154,13 +154,20 @@ described as unroutable) because its blob is pinned by
 `tests/test_consolidated_evidence.py`: that file is corrected only by an owner pin
 refresh, and the discrepancy is reported rather than edited around.
 
-`governance/admission-readiness.json` still records `branch_protection` for both
-branches as `ADMINISTRATION REQUIRED`. That value is **stale in the
-understating direction**: it is deliberately not refreshed here because the file
-is a byte-pinned release-scope anchor
+`governance/admission-readiness.json` records `branch_protection` for both branches
+as `ENFORCED EXCEPT ADMINISTRATOR BYPASS`, with the measured fields, the measurement
+date and the `enforce_admins` limitation written into the record itself. That value
+was `ADMINISTRATION REQUIRED` until 2026-12-18 and was **stale in the understating
+direction**: the file was deliberately not refreshed earlier because it is a
+byte-pinned release-scope anchor
 (`governance/semantic-release-scope-review.json` → blob
 `3ad1c0c34bca155f97ead4cb216c41d5fdcebff5`) whose correction requires an
-owner-approved pin regeneration. See "Stop-and-report" in decision record 002.
+owner-approved pin regeneration — see "Stop-and-report" in decision record 002. That
+regeneration was authorized for issue #204 and executed by decision record 006, which
+declares the anchor's successor blob and restricts the drift to the `branch_protection`
+object alone. An anchor is therefore corrected by a declared successor validated in
+`tests/test_semantic_release_scope.py`, never by weakening a gate or rewriting a pin
+that functions as history.
 - A merge does not admit a normative contract or authorize a production
   release.
 
