@@ -4582,6 +4582,14 @@
    "steward": "OAIF maintainers"
   },
   {
+   "path": "tests/test_caller_evidence_census_resolution.py",
+   "disposition": "RETAIN",
+   "purpose": "Validates per-repository exact-revision resolution in the caller-evidence census",
+   "consumers": "OAIF verification suite",
+   "relevance": "cross-repository census completion",
+   "steward": "OAIF maintainers"
+  },
+  {
    "path": "tests/test_record_type_caller_evidence.py",
    "disposition": "RETAIN",
    "purpose": "Validates the literal caller evidence artifact structure and sibling identities",
