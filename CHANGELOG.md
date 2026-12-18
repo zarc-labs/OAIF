@@ -38,6 +38,26 @@ baseline**, a separate namespace that this product bump did not change.
 
 ### Added
 
+- `.github/workflows/shared-free-quality-review.yml`: a `workflow_dispatch`-only
+  caller of `zarc-labs/.github/.github/workflows/shared-free-quality-review.yml`
+  pinned at `c274b6b43efcc26043f8bc4026ad30e547c53c19` (that path and revision were
+  read from the organization repository, not assumed). The job is advisory: it grants
+  no approval, satisfies no required context, records no reviewer, and no gating job
+  needs it. Landed from the open proposal PR #185, whose `verify` leg was red only
+  because the new path had no disposition row; PR #185 is closed once this lands.
+- `research/global-sdv-coverage-2026-12-18/` — a dated research register
+  (`README.md`, 55 public sources across eleven stakeholder segments, plus
+  `coverage-obligations.csv` with 80 proposals: 20 NEW, 24 EXTEND, 30 MAP,
+  6 RECONCILE, 44 P0, every row `PROPOSED_REVIEW_ONLY`). The CSV arithmetic and the
+  four baseline figures the register cites (90 requirement candidates, 16 draft
+  contract identities, 20 draft specifications, 23 planning families) were
+  re-measured against this tree before landing, so the register is not asserting a
+  stale census. It admits nothing: no listed organization is claimed to participate
+  in OAIF, endorse it, or have a verified SDV platform, and the related requirement
+  IDs are trace leads rather than verified equivalence. Landed from the draft proposal
+  PR #193, whose `verify` leg was red for the same missing disposition rows; PR #193 is
+  closed once this lands.
+
 - `governance/decision-records/2026-12-18-005-post-promotion-release-surface-evidence.md`
   (indexed in `governance/decision-records/index.md`): post-promotion release-surface
   evidence, `record_type: EVIDENCE`, `authorizes: false` — it cuts no tag, publishes
@@ -334,6 +354,18 @@ baseline**, a separate namespace that this product bump did not change.
   2026-12-18).
 
 ### Changed
+
+- `GOVERNANCE.md` item 3 now names the immutable source of the retracted DCO
+  reading instead of pointing at a timestamp: it quotes the `measured_blocker` line of
+  `governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md`
+  ("`web_commit_signoff_required` true covers web-authored commits"), states that the
+  record keeps its wording as authored because decision records are immutable, and
+  places the correction here. The same item's sign-off census was refreshed: 4 at
+  `ec01cf3d`, 8 at `3f0c8b1`, and 8 at the live `pre-main` tip `49fe37d`, replacing the
+  sentence that cited `w3/codeowners` as an unmerged head after it had merged. This
+  closes the last documentation residue of the governance re-read; the remaining DCO
+  limits (not retroactive, administrator-mergeable while `enforce_admins` is `false`,
+  GitHub-side only) are unchanged measurements, not new claims.
 
 - Owner-authorized codename cutover
   (`governance/codename-cutover-decision-2026-12-18.json`, DELEGATED_AGENT
