@@ -9,9 +9,17 @@ commit of each downstream repository and records the matching paths, Git blob
 identities and line numbers. Literal matches are path/line evidence, not
 semantic producer/consumer analysis, caller behaviour review, vendor-copy
 disposition or rights clearance. Historical snapshots are never rewritten.
+
+Each downstream repository is resolved at its own revision. ``--ref`` supplies
+one revision for both checkouts, which is correct for a fresh census of two
+current tips, but a previously recorded snapshot binds two different commits
+and cannot be re-derived from a single shared ref. ``--zarc-commit`` and
+``--studio-commit`` accept exact full Git commit IDs so a recorded snapshot can
+be re-verified at precisely the revisions it recorded.
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -23,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = "governance/shared-record-review-index.json"
 OUTPUT = "governance/record-type-caller-evidence-2026-12-17.json"
 SCHEMA = "oaif.record-type-caller-evidence/1"
+HEX40 = re.compile(r"[0-9a-f]{40}")
 LIMITATIONS = [
     "Literal substring matches are path/line evidence only; they are not semantic caller analysis, "
     "producer behaviour review or conformance evidence.",
@@ -61,13 +70,23 @@ def literal_matches(repository, commit, needle):
     return {path: sorted(set(lines)) for path, lines in sorted(matches.items())}
 
 
-def build(paths, ref):
+def build(repositories, refs):
+    """Census every indexed record type at one exact revision per repository.
+
+    ``repositories`` maps a repository name to a local checkout path and
+    ``refs`` maps the same name to the revision to resolve there. Resolving each
+    repository independently is what makes a previously recorded pair of exact
+    commits re-verifiable: the two downstream repositories do not share a tip.
+    """
+    if set(repositories) != set(refs):
+        raise ValueError("repository and revision inputs must name the same repositories")
     index = json.loads((ROOT / INDEX).read_text(encoding="utf-8"))
     record_types = [row["record_type"] for row in index["records"]]
     sources = {}
     trees = {}
-    for name, path in paths.items():
+    for name, path in repositories.items():
         repository = Path(path)
+        ref = refs[name]
         commit = resolve_commit(repository, ref)
         tree, blobs = read_tree(repository, commit)
         sources[name] = {"ref": ref, "commit": commit, "tree": tree,
@@ -108,13 +127,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--zarc", type=Path, required=True)
     parser.add_argument("--studio", type=Path, required=True)
-    parser.add_argument("--ref", default="origin/main")
+    parser.add_argument("--ref", default="origin/main",
+                        help="revision resolved in both checkouts; overridden per repository by "
+                             "--zarc-commit and --studio-commit")
+    parser.add_argument("--zarc-commit", default=None,
+                        help="exact full Git commit ID to resolve in the ZARC checkout instead of --ref")
+    parser.add_argument("--studio-commit", default=None,
+                        help="exact full Git commit ID to resolve in the ZARC-Studio checkout instead of --ref")
     parser.add_argument("--output", default=None,
                         help=f"default: print canonical JSON; use '{OUTPUT}' to refresh the recorded artifact")
     args = parser.parse_args()
+    for flag, value in (("--zarc-commit", args.zarc_commit), ("--studio-commit", args.studio_commit)):
+        if value is not None and not HEX40.fullmatch(value):
+            parser.exit(1, f"Caller evidence refused: {flag} must be a full 40-character Git commit ID\n")
+    refs = {"zarc-labs/ZARC": args.zarc_commit or args.ref,
+            "zarc-labs/ZARC-Studio": args.studio_commit or args.ref}
     try:
-        report = build({"zarc-labs/ZARC": args.zarc, "zarc-labs/ZARC-Studio": args.studio},
-                       args.ref)
+        report = build({"zarc-labs/ZARC": args.zarc, "zarc-labs/ZARC-Studio": args.studio}, refs)
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Caller evidence refused: {error}\n")
     raw = (json.dumps(report, indent=2, sort_keys=False, ensure_ascii=False) + "\n").encode("utf-8")
