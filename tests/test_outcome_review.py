@@ -21,6 +21,7 @@ class OutcomeReviewTests(unittest.TestCase):
         self.assertEqual(json.loads(completed.stdout), expected)
 
     def test_catalog_trace(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C004 (see conformance/verification_disposition.py).
         catalog = json.loads((BASE / "catalog.json").read_text(encoding="utf-8"))
         registry = json.loads((ROOT / "registry/draft-interfaces.json").read_text(encoding="utf-8"))
         candidates = json.loads((ROOT / "requirements/draft-increment-01/candidates.json").read_text(encoding="utf-8"))

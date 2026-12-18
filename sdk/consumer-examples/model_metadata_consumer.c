@@ -71,6 +71,33 @@ int main(void) {
     expect_uint("binary32_fraction", fraction, 23u);
     expect_uint("binary32_bias", bias, 127u);
     expect_uint("binary32_null_refused", (unsigned)oaif_model_metadata_binary32_fields(NULL, &fraction, &bias), 0u);
+    /* Single documented C error convention (header contract): a miss is NULL, an
+     * out-of-range index is the same answer, and no function returns a distinct
+     * cause. *_count() for a non-existent portable-type model index is 0u. */
+    expect_uint("miss_model_key_index", oaif_model_metadata_model_key(6u) == NULL, 1u);
+    expect_uint("miss_model_format_unknown", oaif_model_metadata_model_format("no-such-model") == NULL, 1u);
+    expect_uint("miss_model_format_null", oaif_model_metadata_model_format(NULL) == NULL, 1u);
+    expect_uint("miss_unit_index", oaif_model_metadata_unit_id(46u) == NULL, 1u);
+    expect_uint("miss_unit_scale_index",
+                oaif_model_metadata_unit_scale_denominator(46u) == NULL, 1u);
+    expect_uint("miss_portable_type_index",
+                oaif_model_metadata_portable_type_id(1u, 17u) == NULL, 1u);
+    expect_uint("miss_portable_type_model",
+                oaif_model_metadata_portable_type_id(2u, 0u) == NULL, 1u);
+    expect_uint("miss_rounding_index", oaif_model_metadata_rounding_mode(6u) == NULL, 1u);
+    expect_uint("miss_operation_index", oaif_model_metadata_operation_id(24u) == NULL, 1u);
+    expect_uint("miss_contract_index", oaif_model_metadata_contract_id(6u) == NULL, 1u);
+    expect_uint("miss_quantity_index", oaif_model_metadata_quantity_id(19u) == NULL, 1u);
+    expect_uint("miss_dimension_index", oaif_model_metadata_dimension(7u) == NULL, 1u);
+    expect_uint("miss_quality_index", oaif_model_metadata_quality_member(3u) == NULL, 1u);
+    expect_uint("miss_portable_type_count", oaif_model_metadata_portable_type_count(2u), 0u);
+    /* Results point into static, read-only tables: repeated calls hand back the
+     * same object, and the caller releases nothing. */
+    expect_uint("static_unit_id",
+                oaif_model_metadata_unit_id(0u) == oaif_model_metadata_unit_id(0u), 1u);
+    expect_uint("static_scale_numerator",
+                oaif_model_metadata_unit_scale_numerator(ppm)
+                    == oaif_model_metadata_unit_scale_numerator(ppm), 1u);
     printf("model-metadata C consumer OK (%d semantic checks)\n", checks);
     return 0;
 }

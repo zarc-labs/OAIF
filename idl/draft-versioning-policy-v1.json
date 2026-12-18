@@ -3,12 +3,18 @@
   "status": "REVIEW_ONLY",
   "normative_admission": false,
   "track": "metamodel-core semantic foundation",
-  "note": "Portable draft model of three-component version policy. Provider-independent; assumes no package manager, toolchain, repository or vendor technology. Review proposal only; no normative admission, certification or release.",
+  "note": "Portable draft model of three-component version policy. Provider-independent; assumes no package manager, toolchain, repository or vendor technology. Review proposal only; no normative admission, certification or release. The component domain declared in grammar below is the single repository-wide version domain recorded in idl/version-domain-v1.json.",
   "grammar": {
-    "version": "(0|[1-9][0-9]{0,9})\\.(0|[1-9][0-9]{0,9})\\.(0|[1-9][0-9]{0,9})",
+    "version": "(0|[1-9][0-9]{0,4})\\.(0|[1-9][0-9]{0,4})\\.(0|[1-9][0-9]{0,4})",
     "components": 3,
+    "component_range": [0, 65535],
+    "max_component": 65535,
+    "max_component_digits": 5,
     "leading_zeros": "forbidden",
     "max_sequence_length": 64,
+    "digit_rule": "each component is 0, or 1-9 followed by at most four further decimal digits",
+    "bound_rule": "the grammar alone admits up to 99999, so the numeric bound 65535 is asserted separately by every evaluator",
+    "version_domain": "idl/version-domain-v1.json",
     "prerelease_and_build": "out of scope for this review increment"
   },
   "operations": ["compare", "classify", "compatible", "admit_sequence"],
@@ -22,10 +28,13 @@
     "Major change is breaking; minor change is additive-compatible; patch change is editorial.",
     "A published version sequence never decreases; the first decreasing index is rejected.",
     "Compatibility holds only within the same major component and a non-decreasing revision.",
-    "Malformed version strings are INVALID everywhere; no coercion is performed."
+    "Malformed version strings are INVALID everywhere; no coercion is performed.",
+    "A component outside 0..65535, carrying more than five digits, or carrying a leading zero is malformed and yields INVALID (OAIF-CL-VDM-001, OAIF-CL-VDM-002, OAIF-CL-VDM-004).",
+    "This contract uses the three-component revision triple shape; compatibility negotiation uses the distinct two-component endpoint revision pair shape (OAIF-CL-VDM-003)."
   ],
   "examples": {
-    "versions": ["1.0.0", "1.0.1", "1.1.0", "2.0.0"],
+    "versions": ["1.0.0", "1.0.1", "1.1.0", "2.0.0", "0.0.0", "65535.65535.65535"],
+    "malformed": ["65536.0.0", "1.0.70000", "1.0.65536", "9999999999.0.0", "1.00.0", "01.0.0", "1.0.0.0", "1.0"],
     "sequences": [["1.0.0", "1.0.1", "1.1.0"], ["2.0.0", "1.0.0"]]
   },
   "models": {

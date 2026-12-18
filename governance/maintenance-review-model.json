@@ -8,11 +8,22 @@
     "ordinary": {
       "url": "https://github.com/zarc-labs/OAIF/issues",
       "observed_enabled": true,
-      "checked_date": "2026-12-15"
+      "checked_date": "2026-12-15",
+      "rechecked": {
+        "date": "2026-12-18T15:51Z",
+        "command": "gh api repos/zarc-labs/OAIF --jq '{issues:.has_issues}'",
+        "result": "has_issues true; issues remain the only working intake channel"
+      }
     },
     "confidential": {
       "status": "NOT_VERIFIED",
-      "readiness": "BLOCKED"
+      "readiness": "BLOCKED",
+      "measured_2026_12_18": {
+        "command": "gh api repos/zarc-labs/OAIF/private-vulnerability-reporting",
+        "result": "{\"enabled\": false}",
+        "conclusion": "NOT_ACHIEVABLE_AS_DOCUMENTED: SECURITY.md links the private-advisory form, and the endpoint reports the feature disabled, so no confidential channel exists on this repository. Closing this requires an administrator to enable private vulnerability reporting (ADMIN_ACTION_REQUIRED, exact command in governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md); that action is not assumed here.",
+        "team_channel_status": "There is also no resolvable private routing target: all 27 CODEOWNERS rules are Unknown-owner errors because the @zarc-labs/maintainers team holds no grant on this repository."
+      }
     }
   },
   "issue_transitions": {
@@ -58,6 +69,8 @@
     "Synthetic review records only",
     "No enacted SLA or production support",
     "No confidential channel verification",
-    "No independent policy approval"
+    "No independent policy approval",
+    "Maintenance capacity measured 2026-12-18: the organization has one human member and the maintainers team one member (gh api orgs/zarc-labs/members, gh api orgs/zarc-labs/teams/maintainers/members -> both [\"NewtonRedRing\"]), so every channel above terminates at the same single principal and no review above is independent of authorship. Community health metrics report 87 percent with no issue template configured (gh api repos/zarc-labs/OAIF/community/profile).",
+    "The 'OAIF maintainers' steward string used across this repository's registers is a label, not a GitHub principal: it is neither the team handle nor an account, and the team it intends resolves to no grant on this repository (27 CODEOWNERS Unknown-owner errors). See governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md."
   ]
 }

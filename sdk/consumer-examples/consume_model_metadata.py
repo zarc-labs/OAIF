@@ -2,15 +2,28 @@
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Review-only SDK consumer example: consume the generated model-metadata model metadata.
 
-Runs from any copy of the tree (independent consumption). Exits non-zero on
-any semantic disagreement with the source review IDL facts. No normative
-admission or release authorization is claimed.
+Runs from any copy of the tree that keeps the documented subtree layout (see
+sdk/packaging-model-metadata.md, "Python and JavaScript consumption contract"):
+this example needs ``sdk/consumer-examples/``, ``bindings/python/`` and
+``bindings/model-metadata/generated/`` under one common root. Every path is
+resolved from this file's own location, never from the working directory and
+never from an installed prefix. Exits non-zero on any semantic disagreement with
+the source review IDL facts. No normative admission or release authorization is
+claimed, and no wheel or sdist is produced or implied.
 """
 import sys
 from pathlib import Path
 
+# parents[2] is the root of the copied subtree, not "the repository": the example
+# only ever needs the three directories named in its docstring.
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "bindings" / "python"))
+BINDINGS = ROOT / "bindings" / "python"
+if not (BINDINGS / "oaif_model_metadata.py").is_file():
+    raise SystemExit(
+        f"model-metadata consumer: {BINDINGS / 'oaif_model_metadata.py'} is missing; "
+        "copy sdk/consumer-examples, bindings/python and bindings/model-metadata/"
+        "generated together, keeping their relative layout")
+sys.path.insert(0, str(BINDINGS))
 
 import oaif_model_metadata  # noqa: E402
 
@@ -58,9 +71,35 @@ dims = oaif_model_metadata.dimension_order()
 expect("dimension_count", len(dims), 7)
 expect("first_dimension", dims[0], "length")
 expect("unit_count", len(oaif_model_metadata.units()), 46)
+# Exact int tuple, never routed through float; the wire form is the decimal string.
 expect("ppm_scale", oaif_model_metadata.unit_scale("ppm"), (1, 1000000))
+expect("ppm_scale_types",
+       [type(v).__name__ for v in oaif_model_metadata.unit_scale("ppm")], ["int", "int"])
+expect("ppm_scale_wire_form",
+       [str(v) for v in oaif_model_metadata.unit_scale("ppm")], ["1", "1000000"])
 expect("degC_quantity", oaif_model_metadata.unit("degC")["quantity"], "absolute-temperature")
 expect("length_quantity", oaif_model_metadata.unit("m")["quantity"], "length")
+
+# Single error convention: every miss is None, and no miss raises. The lookup
+# surface is exercised for each documented miss class in one place so a future
+# helper that signals a miss by exception fails here rather than in a consumer.
+for label, miss in (
+    ("model_format", lambda: oaif_model_metadata.model_format("no-such-model")),
+    ("portable_types", lambda: oaif_model_metadata.portable_types("dependency")),
+    ("type_kind", lambda: oaif_model_metadata.type_kind("portable-types-1", "no-such")),
+    ("enum_members", lambda: oaif_model_metadata.enum_members("portable-types-1", "flag")),
+    ("record_fields", lambda: oaif_model_metadata.record_fields("portable-types-1", "quality")),
+    ("floating_point_format", lambda: oaif_model_metadata.floating_point_format("binary128")),
+    ("unit", lambda: oaif_model_metadata.unit("furlongs")),
+    ("unit_scale", lambda: oaif_model_metadata.unit_scale("furlongs")),
+):
+    checks.append((f"miss:{label}", None, None))
+    try:
+        outcome = miss()
+    except BaseException as error:  # noqa: BLE001 - a miss must not raise at all
+        raise SystemExit(f"model-metadata consumer: {label} raised {type(error).__name__} on a miss")
+    if outcome is not None:
+        raise SystemExit(f"model-metadata consumer mismatch miss {label}: {outcome!r} != None")
 
 print(f"model-metadata Python consumer OK ({len(checks)} semantic checks)")
 raise SystemExit(0)

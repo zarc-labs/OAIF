@@ -7,6 +7,7 @@ from conformance.run_review import ROOT, inventory, read_file, run_command, veri
 
 class ReviewConformanceRunnerTests(unittest.TestCase):
     def test_registry_inventory(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C028 (see conformance/verification_disposition.py).
         digests, contracts = inventory(ROOT)
         self.assertIn("draft.oaif.observation/1", contracts)
         self.assertEqual(len(contracts), len(set(contracts)))
@@ -19,6 +20,7 @@ class ReviewConformanceRunnerTests(unittest.TestCase):
                 read_file(Path(directory), "../not-allowed")
 
     def test_missing_tool_is_not_pass(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C028 (see conformance/verification_disposition.py).
         result = run_command("missing", ["oaif-review-no-such-tool-1763"])
         self.assertEqual(result["status"], "NOT_COMPLETED")
 

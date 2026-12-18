@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ObservationProfileTests(unittest.TestCase):
     def test_registry_and_review_vectors(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C012, OAIF-REQ-C013, OAIF-REQ-C082 (see conformance/verification_disposition.py).
         registry = json.loads((ROOT / "registry/draft-interfaces.json").read_text())
         self.assertIs(registry["normative_admission"], False)
         entries = registry["entries"]

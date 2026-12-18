@@ -4,8 +4,11 @@
 the aggregator CLI is a separate gate run)."""
 import json
 from pathlib import Path
+import shutil
+import tempfile
 import unittest
 
+import conformance.verification_crosslang_aggregate as AGG
 from conformance.verification_crosslang_aggregate import (CHECKS, DEPENDENCIES, TOOLS,
                                                  aggregate, binary32_count,
                                                  golden_total, verify)
@@ -79,13 +82,138 @@ class VerifyEvidenceTests(unittest.TestCase):
 
 
 class AggregateStructureTests(unittest.TestCase):
-    def test_empty_selection_is_pass_and_deterministic(self):
+    def test_empty_selection_claims_nothing(self):
+        # Hardened gate: an aggregate that executed no check used to report PASS.
+        # Zero results is the weakest possible evidence, so it now claims nothing.
         first = aggregate([])
         second = aggregate([])
-        self.assertEqual(first["status_summary"], "PASS")
+        self.assertNotEqual(first["status_summary"], "PASS")
+        self.assertEqual(first["status_summary"], "NOT_CLAIMED")
+        self.assertEqual(first["checks_selected"], 0)
+        self.assertEqual(first["checks_executed"], 0)
+        self.assertEqual(first["checks"], [])
+        self.assertIn("no checks selected", " ".join(first["blockers"]))
+        self.assertTrue(first["cross_language_claim"].startswith("REFUSED:"))
+        self.assertEqual(first["normative_admission"], False)
         self.assertEqual(json.dumps(first, sort_keys=True),
                          json.dumps(second, sort_keys=True))
-        self.assertEqual(first["normative_admission"], False)
+
+    def test_no_git_revision_refuses_a_cross_language_claim(self):
+        # Unattributable results may never become a cross-language claim, and no
+        # check may be reported as executed when nothing can be hashed.
+        original = AGG.revision_binding
+        try:
+            AGG.revision_binding = lambda root=None: (None, None, None)
+            report = AGG.aggregate(sorted(CHECKS), root=ROOT)
+        finally:
+            AGG.revision_binding = original
+        self.assertEqual(report["status_summary"], "INCOMPLETE")
+        self.assertNotEqual(report["status_summary"], "PASS")
+        self.assertIsNone(report["source_commit"])
+        self.assertEqual(report["attribution"], "UNATTRIBUTED_NO_GIT_REVISION")
+        self.assertTrue(report["cross_language_claim"].startswith("REFUSED:"))
+        self.assertEqual(report["fixture_sha256"], {})
+        for row in report["checks"]:
+            with self.subTest(check=row["name"]):
+                self.assertEqual(row["status"], "NOT_RUN")
+                self.assertFalse(row["executed"])
+                self.assertIsNone(row["exit_code"])
+                self.assertIn("unattributable", row["detail"])
+
+    def test_dirty_tracked_tree_is_refused_without_executing_anything(self):
+        # A dirty tree means the bytes a reviewer hashes are not the bytes that ran.
+        original_binding = AGG.revision_binding
+        original_extract = AGG.extract
+        calls = []
+        try:
+            AGG.revision_binding = lambda root=None: ("a" * 40, "b" * 40, True)
+            def refuse_extract(commit, root=None):
+                calls.append(commit)
+                raise AssertionError("extract must not run on a dirty tracked tree")
+            AGG.extract = refuse_extract
+            report = AGG.aggregate(sorted(CHECKS), root=ROOT)
+        finally:
+            AGG.revision_binding = original_binding
+            AGG.extract = original_extract
+        self.assertEqual(report["status_summary"], "INCOMPLETE")
+        self.assertTrue(report["tracked_worktree_dirty"])
+        self.assertEqual(report["attribution"], "REFUSED_DIRTY_TRACKED_WORKTREE")
+        self.assertEqual(report["checks_executed"], 0)
+        self.assertEqual(calls, [])
+        for row in report["checks"]:
+            with self.subTest(check=row["name"]):
+                self.assertEqual(row["status"], "NOT_RUN")
+                self.assertIn("dirty", row["detail"])
+        self.assertTrue(report["cross_language_claim"].startswith("REFUSED:"))
+
+    def test_pass_shape_without_fixture_digests_claims_nothing(self):
+        # Every selected check "passes" but the extracted tree exposes no fixture to
+        # hash: the claim must still be withheld, because nothing ties the run to bytes.
+        original_binding = AGG.revision_binding
+        original_extract = AGG.extract
+        original_run = AGG.run_check
+        empty = Path(tempfile.mkdtemp(prefix="oaif-crosslang-negative-"))
+        try:
+            AGG.revision_binding = lambda root=None: ("e" * 40, "f" * 40, False)
+            AGG.extract = lambda commit, root=None: empty
+            AGG.run_check = lambda name, root, binding: {
+                "name": name, "language": "python", "status": "PASS", "exit_code": 0,
+                "executed": True, "vector_sources": CHECKS[name][2], "evidence": {}, **binding}
+            report = AGG.aggregate(sorted(CHECKS), root=ROOT)
+        finally:
+            AGG.revision_binding = original_binding
+            AGG.extract = original_extract
+            AGG.run_check = original_run
+            shutil.rmtree(empty, ignore_errors=True)
+        self.assertNotEqual(report["status_summary"], "PASS")
+        self.assertEqual(report["status_summary"], "NOT_CLAIMED")
+        self.assertEqual(report["fixture_sha256"], {})
+        self.assertIn("no fixture digests recorded", report["blockers"])
+        self.assertTrue(any("no digest" in blocker for blocker in report["blockers"]))
+        self.assertTrue(report["cross_language_claim"].startswith("REFUSED:"))
+
+    def test_a_clean_exact_commit_tree_does_claim(self):
+        # Positive control, so the refusals above prove a gate and not a dead branch.
+        original_binding = AGG.revision_binding
+        original_extract = AGG.extract
+        original_run = AGG.run_check
+        empty = Path(tempfile.mkdtemp(prefix="oaif-crosslang-positive-"))
+        try:
+            AGG.revision_binding = lambda root=None: ("e" * 40, "f" * 40, False)
+            # The aggregator digests the extracted tree itself, so the fixtures have
+            # to exist there; a check cannot self-attest its own digests.
+            for name in sorted(CHECKS):
+                for source in CHECKS[name][2]:
+                    target = empty / source
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes((ROOT / source).read_bytes())
+            AGG.extract = lambda commit, root=None: empty
+            AGG.run_check = lambda name, root, binding: {
+                "name": name, "language": "python", "status": "PASS", "exit_code": 0,
+                "executed": True, "vector_sources": CHECKS[name][2], "evidence": {}, **binding}
+            report = AGG.aggregate(sorted(CHECKS), root=ROOT)
+        finally:
+            AGG.revision_binding = original_binding
+            AGG.extract = original_extract
+            AGG.run_check = original_run
+            shutil.rmtree(empty, ignore_errors=True)
+        self.assertEqual(report["status_summary"], "PASS")
+        self.assertEqual(report["attribution"], "EXACT_COMMIT_AND_FIXTURE_DIGESTS")
+        self.assertEqual(report["checks_executed"], len(CHECKS))
+        self.assertEqual(report["cross_language_claim"], "CLAIMED_AGAINST_" + "e" * 12)
+        self.assertFalse(report["blockers"])
+
+    def test_not_run_records_are_never_marked_executed(self):
+        row = AGG.not_run("probe", "python", ["test-vectors/x.json"], "probe detail",
+                          {"source_commit": "c" * 40, "source_tree": "d" * 40,
+                           "tracked_worktree_dirty": False,
+                           "execution_source": "EXACT_COMMIT_ARCHIVE",
+                           "fixture_sha256": {}})
+        self.assertEqual(row["status"], "NOT_RUN")
+        self.assertFalse(row["executed"])
+        self.assertIsNone(row["exit_code"])
+        self.assertEqual(row["source_commit"], "c" * 40)
+        self.assertEqual(row["evidence"], {})
 
 
 if __name__ == "__main__":

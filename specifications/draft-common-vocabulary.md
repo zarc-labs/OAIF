@@ -60,6 +60,26 @@ Per RFC 8179, only the uppercase spellings carry the keyword meanings;
 lowercase or mixed-case occurrences of "must", "should" or "may" in
 prose are ordinary English and carry no keyword force.
 
+### Rights notice for the RFC-derived text above
+
+The keyword definitions reproduced above are quoted from IETF documents
+(RFC 2119, RFC 8179, BCP 14). Copyright (C) IETF Trust and the persons
+identified as the document authors. This document is subject to BCP 78 and
+the IETF Trust's Legal Provisions Relating to IETF Documents
+(https://trustee.ietf.org/license-info) in effect on the date of publication
+of those documents; those provisions, including the Simplified BSD License
+grant applicable to code components extracted from IETF documents, describe
+the rights and restrictions on the quoted text. OAIF is not an IETF document
+and claims no IETF endorsement.
+
+Recording this notice is not a rights clearance. Whether near-verbatim
+reproduction of the keyword definitions in a non-IETF document distributed
+under the repository's Apache-2.0 licence is within the Legal Provisions
+grant is an open question tracked in
+[`governance/rfc-keyword-rights-review.json`](../governance/rfc-keyword-rights-review.json)
+and routed to the owner for external review; see
+[`LICENSING.md`](../LICENSING.md).
+
 These drafts are DRAFT review proposals and are not normatively admitted
 (see `GOVERNANCE.md`); within a draft, a keyword expresses a
 draft-level obligation of the proposed contract, pending owner admission.

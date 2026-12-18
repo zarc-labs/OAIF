@@ -21,7 +21,14 @@ import sys
 PROTOCOL = "oaif.d05-interop/1"
 PARTICIPANT = "python"
 CAPACITY = 8
+# Version domain (OAIF-CL-VDM-001/002/004, idl/version-domain-v1.json): an
+# unsigned 0..MAX_COMPONENT revision-triple component, at most five digits, no
+# leading zero. The identical bound is enforced by participant_node.mjs.
+MAX_COMPONENT = 65535
+MAX_COMPONENT_DIGITS = 5
 TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9._-]{0,63}")
+# Literal grammar, kept as source text so it is grep-visible and comparable
+# against idl/version-domain-v1.json by tests/test_versioning_model.py.
 VERSION = re.compile(r"(0|[1-9][0-9]{0,4})(\.(0|[1-9][0-9]{0,4})){2}")
 
 
@@ -31,7 +38,7 @@ def token(value):
 
 def version(value):
     return type(value) is str and VERSION.fullmatch(value) is not None and all(
-        int(part) <= 65535 for part in value.split("."))
+        int(part) <= MAX_COMPONENT for part in value.split("."))
 
 
 def uint(value):

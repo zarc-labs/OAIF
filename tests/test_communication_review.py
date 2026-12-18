@@ -10,6 +10,7 @@ BASE = ROOT / "metamodel/communication-review-01"
 
 class CommunicationReviewTests(unittest.TestCase):
     def test_vectors(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C023, OAIF-REQ-C024, OAIF-REQ-C085, OAIF-REQ-C086, OAIF-REQ-C087 (see conformance/verification_disposition.py).
         f = json.loads((BASE / "vectors.json").read_text(encoding="utf-8"))
         expected = {"subscriptionSteps": sum(len(x["steps"]) for x in f["subscriptions"]),
                     "requestSteps": sum(len(x["steps"]) for x in f["requests"]),

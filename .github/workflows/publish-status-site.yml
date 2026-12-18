@@ -1,10 +1,27 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 # Publishes OAIF's truthful public status site. The site is generated
-# deterministically from committed repository artifacts (governance records,
-# the draft interface registry and the committed file inventory) by
-# governance/build_status_site.py; it states no capability beyond those
-# records and declares every not-implemented gate explicitly.
+# deterministically from committed repository artifacts (the project policy
+# decision, the admission readiness record, the branch-protection enforcement
+# record, the draft interface registry and the committed file inventory) by
+# governance/build_status_site.py; it states no capability beyond those records,
+# quotes no governance value from a template literal, and declares every
+# not-implemented gate explicitly.
+#
+# Two things are verified before anything is deployed, and the deploy job depends
+# on both:
+#   1. build  - double-build byte-identity plus an honesty gate that re-derives
+#              every published declaration from the committed records, so a record
+#              change that invalidates a claim causes refusal instead of silent
+#              publication.
+#   2. verify - a separate job that runs the generator's own test module against a
+#              clean checkout of the exact revision, so a truthful-looking site
+#              cannot be published on the strength of the build job's self-report.
+# Residual gap, stated on the published page as well: the estate's consolidated
+# verification verdict (the "Required consolidated verification verdict" job in
+# .github/workflows/standalone-review.yml) is NOT evaluated by this workflow, and
+# governance/branch-protection-enforcement.json records enforce_admins = false, so
+# branch protection does not guarantee that verdict for an administrator dispatch.
 name: Publish OAIF public status site
 on:
   workflow_dispatch:
@@ -19,6 +36,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      revision: ${{ steps.revision.outputs.revision }}
+      snapshot_as_of: ${{ steps.snapshot.outputs.as_of }}
     steps:
       - name: Checkout exact revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -29,12 +49,56 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - name: Snapshot open issues for honest embedding
+      - name: Resolve the built revision
+        id: revision
+        run: echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Snapshot open issues with explicit provenance
+        id: snapshot
         env:
           GH_TOKEN: ${{ github.token }}
+          ISSUE_LIMIT: '200'
         run: |
-          gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 200 \
-            --json number,title > "$RUNNER_TEMP/oaif-open-issues.json"
+          set -eu
+          # The live tracker is third-party content the built commit does not pin, so
+          # it is captured as a self-describing snapshot: fetch time, requested limit
+          # and raw records. governance/build_status_site.py refuses a snapshot that
+          # cannot state its own provenance, and the site labels the section as
+          # non-commit-derived rather than presenting it as reproducible output.
+          as_of=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --limit "$ISSUE_LIMIT" --json number,title \
+            > "$RUNNER_TEMP/oaif-open-issues-raw.json"
+          python - "$RUNNER_TEMP/oaif-open-issues-raw.json" \
+                   "$RUNNER_TEMP/oaif-open-issues.json" "$as_of" "$ISSUE_LIMIT" \
+                   "$GITHUB_REPOSITORY" <<'PY'
+          import hashlib, json, sys
+          raw_path, out_path, as_of, limit, repository = sys.argv[1:6]
+          records = json.loads(open(raw_path, encoding="utf-8").read())
+          if not isinstance(records, list):
+              raise SystemExit("issue list must be a JSON array")
+          issues = sorted(({"number": r["number"], "title": r["title"]}
+                           for r in records), key=lambda i: i["number"])
+          limit = int(limit)
+          snapshot = {
+              "schema": "oaif.open-issue-snapshot/1",
+              "repository": repository,
+              "as_of": as_of,
+              "requested_limit": limit,
+              "returned_count": len(issues),
+              "truncated": len(issues) >= limit,
+              "sha256": hashlib.sha256(json.dumps(
+                  issues, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+              "issues": issues,
+          }
+          json.dump(snapshot, open(out_path, "w", encoding="utf-8"), indent=2)
+          print(f"issue snapshot: {len(issues)} of limit {limit}, "
+                f"truncated={snapshot['truncated']}, sha256={snapshot['sha256']}")
+          if snapshot["truncated"]:
+              print(f"::warning title=Open issue snapshot truncated::the live tracker "
+                    f"returned {len(issues)} of a requested {limit}, so the embedded "
+                    f"list is incomplete and is labelled as such on the published page")
+          PY
+          echo "as_of=$as_of" >> "$GITHUB_OUTPUT"
       - name: Build status site and verify reproducibility
         run: |
           set -eu
@@ -53,17 +117,202 @@ jobs:
           cp "$RUNNER_TEMP/oaif-site-first/index.html" \
              "$RUNNER_TEMP/oaif-site-first/status.json" build/status-site/
       - name: Refuse to publish without the honest status declarations
+        # Retained from the previous gate, and now falsifiable: the two sentences are
+        # emitted by the generator only while the committed records support them, so
+        # either a template change or a record change can break this step.
         run: |
           set -eu
           grep -q "no normative specification or production release is approved" \
             build/status-site/index.html
           grep -q "NOT implemented or NOT operational" build/status-site/index.html
+      - name: Refuse to publish unless the committed records support every claim
+        env:
+          REVISION: ${{ steps.revision.outputs.revision }}
+        run: |
+          set -eu
+          # The generator's own gate: re-derive every record-bound expectation from
+          # the committed records at this revision and compare them against the
+          # rendered site. Non-zero exit blocks the upload below, and therefore the
+          # deployment, on any unsupported or drifted declaration.
+          python -m governance.build_status_site --commit "$REVISION" \
+            --verify build/status-site \
+            --issues-json "$RUNNER_TEMP/oaif-open-issues.json"
+      - name: Refuse to publish unless an independent record read agrees
+        env:
+          REVISION: ${{ steps.revision.outputs.revision }}
+        run: |
+          set -eu
+          # Deliberately does not import governance.build_status_site: it re-reads the
+          # records and re-derives the expectations on its own, so the gate does not
+          # become a tautology in which the generator validates its own output.
+          python - <<'PY'
+          import html, json, os, subprocess
+
+          revision = os.environ["REVISION"]
+          assert subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
+                                text=True).stdout.strip() == revision, "revision drift"
+
+          def record(path):
+              return json.loads(subprocess.run(
+                  ["git", "show", f"{revision}:{path}"], capture_output=True,
+                  check=True, text=True).stdout)
+
+          policy = record("governance/project-policy-decision.json")
+          readiness = record("governance/admission-readiness.json")
+          registry = record("registry/draft-interfaces.json")
+          enforcement = record("governance/branch-protection-enforcement.json")
+          page = open("build/status-site/index.html", encoding="utf-8").read()
+          status = json.load(open("build/status-site/status.json", encoding="utf-8"))
+          problems = []
+
+          # 1. The published negative declarations must follow the record values.
+          execution = policy["execution"]
+          quoted = [
+              execution["normative_admission"], execution["production_qualified"],
+              execution["publication_authorized_for_specific_revision"],
+              readiness["normative_admission"], registry["normative_admission"]]
+          unapproved = all(value is False for value in quoted)
+          sentence = "no normative specification or production release is approved"
+          if (sentence in page) != unapproved:
+              problems.append("the unapproved-specification declaration on the page "
+                              f"({sentence in page}) disagrees with the records "
+                              f"({unapproved})")
+          # The generator opens the not-implemented section only while at least one
+          # quoted gate is still false in its record.
+          negative = any(value is False for value in quoted)
+          if ("NOT implemented or NOT operational" in page) != negative:
+              problems.append("the not-implemented section does not match the records")
+
+          # 2. Every quoted branch-protection value must equal the enforcement record.
+          applied = enforcement.get("enforcement_applied") or {}
+          readback = applied.get("readback") or {}
+          view = status["branch_protection_enforcement"]["branches"]
+          for branch in sorted(applied.get("branches") or []):
+              if branch not in view:
+                  problems.append(f"page omits protected branch {branch}")
+                  continue
+              for field, value in sorted((readback.get(branch) or {}).items()):
+                  payload = json.dumps(value, sort_keys=True, separators=(",", ":"))
+                  token = html.escape(f"{field}={payload}")
+                  if token not in page:
+                      problems.append(f"page does not quote {branch}/{field}: {token}")
+                  if view[branch]["values"].get(field) != value:
+                      problems.append(f"status.json {branch}/{field} drifted from "
+                                      "the enforcement record")
+          if status["branch_protection_readiness"]["values"] != readiness["branch_protection"]:
+              problems.append("status.json branch_protection_readiness is not the "
+                              "admission-readiness record verbatim")
+
+          # 3. No claim about a value the records do not carry. The list is derived
+          # from the record, so a refresh that starts carrying the field removes the
+          # restriction instead of breaking the gate.
+          for field in ("required_signatures",):
+              carried = any(field in (readback.get(branch) or {})
+                            for branch in (applied.get("branches") or []))
+              if not carried and any(
+                      f"{field}={json.dumps(value)}" in page for value in (True, False)):
+                  problems.append(f"page asserts {field}, which no committed record "
+                                  "evidences")
+          for value in (applied.get("readback_at"), enforcement.get("status")):
+              if value and value not in page:
+                  problems.append(f"page omits the recorded enforcement datum {value}")
+
+          # 4. The live snapshot must be provenance-bound and its digest recomputable.
+          snapshot = json.load(open(os.path.join(os.environ["RUNNER_TEMP"],
+                                    "oaif-open-issues.json"), encoding="utf-8"))
+          embedded = status["issues"]
+          for field in ("as_of", "requested_limit", "returned_count", "truncated", "sha256"):
+              if embedded.get(field) != snapshot.get(field):
+                  problems.append(f"embedded issue snapshot {field} does not match the "
+                                  "snapshot this run fetched")
+          if embedded.get("commit_derived") is not False:
+              problems.append("embedded issue snapshot is not labelled as not "
+                              "commit-derived")
+          if embedded.get("truncated") and "TRUNCATED" not in page:
+              problems.append("truncated issue snapshot is published without a "
+                              "truncation label")
+          if "LIVE SNAPSHOT" not in page:
+              problems.append("the embedded live issue snapshot is not labelled as "
+                              "non-deterministic")
+
+          if problems:
+              for problem in problems:
+                  print(f"INDEPENDENT GATE: {problem}")
+              raise SystemExit(f"refusing publication: {len(problems)} published "
+                               "statement is not supported by the committed records")
+          print("Independent record read agrees with the rendered site.")
+          PY
       - name: Upload verified site only
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: build/status-site
+  verify:
+    name: Status-site generator verification
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          # The generator reads committed blobs at the exact revision.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Run the status-site generator test module
+        # Stdlib-only module; this is the in-run verification the deploy job waits on.
+        # It is not the estate's consolidated verdict, which lives in
+        # .github/workflows/standalone-review.yml and is not reproduced here.
+        run: python -m unittest discover -s tests -p "test_status_site.py" -v
+      - name: Refuse a site whose source records are unverifiable
+        run: |
+          set -eu
+          python - <<'PY'
+          import json
+
+          problems = []
+
+          def check(requirement, condition):
+              if not condition:
+                  problems.append(requirement)
+
+          enforcement = json.load(open("governance/branch-protection-enforcement.json",
+                                       encoding="utf-8"))
+          applied = enforcement.get("enforcement_applied") or {}
+          check("the enforcement record must carry an applied payload", bool(applied))
+          check("the enforcement record must carry an independent readback",
+                isinstance(applied.get("readback"), dict))
+          check("the enforcement record must date its readback",
+                bool(applied.get("readback_at")))
+          check("the enforcement record must name the branches it read back",
+                bool(applied.get("branches")))
+          for branch in applied.get("branches") or []:
+              check(f"branch {branch} must be read back",
+                    isinstance(applied["readback"].get(branch), dict))
+          check("the enforcement record must name the required verdict context",
+                bool((enforcement.get("workflow_enforcement_present") or {})
+                     .get("recommended_required_context")))
+          readiness = json.load(open("governance/admission-readiness.json",
+                                     encoding="utf-8"))
+          check("admission-readiness must carry a branch_protection field",
+                isinstance(readiness.get("branch_protection"), dict))
+          if problems:
+              for problem in problems:
+                  print(f"SOURCE RECORD GATE: {problem}")
+              raise SystemExit("refusing publication: the records the site quotes are "
+                               "not in a verifiable shape")
+          print("The committed records the site quotes are complete enough to verify.")
+          PY
   deploy:
-    needs: build
+    # Publication waits on an in-run verification job, not only on the build job's
+    # own self-report, so a truthful-looking site cannot deploy without the gate
+    # having actually run in this same workflow run.
+    needs:
+      - build
+      - verify
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     # The build job is bounded at 10 minutes; the deploy step against the same

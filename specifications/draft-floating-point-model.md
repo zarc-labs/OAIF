@@ -10,6 +10,28 @@ The existing draft binary32-to-signed-integer contract remains unchanged.
 Its fixture is reused as a regression comparison; the new NONFINITE
 outcome maps to its INVALID outcome only in that comparison.
 
+## Floating-point edition basis
+
+This model's formats, rounding modes and conversion behavior are described
+against **IEEE Std 754-2019**, the current edition. The historical edition
+**IEEE Std 754-2008** remains the edition that the D03 numeric-semantics
+artifacts were authored against: `specifications/draft-numeric-semantics.md`
+and the `test-vectors/d03-*.json` family cite 754-2008 clause 5.12.13 and are
+byte-frozen, so those citations cannot be repointed without an owner-recorded
+pin refresh. Per-artifact edition provenance, the frozen-surface list and the
+successor action are recorded in
+[`governance/external-standard-edition-census.json`](../governance/external-standard-edition-census.json)
+and the standards linkage in
+[`governance/external-standards-register.json`](../governance/external-standards-register.json)
+(row `STD-IEEE-754`).
+
+The 2019 clause identifier corresponding to the hexadecimal floating-point
+string form is **not** stated here: it has not been located in a licensed copy
+of the 2019 edition, and guessing a clause number would propagate into the
+successor vector family. This document makes no IEEE 754 conformance claim for
+any edition; the existing statement above that no full IEEE 754 conformance is
+claimed stands, and the executed vectors remain the only numeric evidence.
+
 ## Numerical bit patterns
 
 The machine-readable model specifies binary16 (5 exponent, 10 fraction,

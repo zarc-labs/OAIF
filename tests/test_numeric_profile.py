@@ -22,6 +22,7 @@ class NumericProfileTests(unittest.TestCase):
                 self.assertEqual(operation(*vector["args"]), (vector["status"], vector["value"]))
 
     def test_invalid_noninteger_inputs(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C011 (see conformance/verification_disposition.py).
         for value in (True, False, None, "1", 1.0):
             with self.subTest(value=value):
                 self.assertEqual(scale(value, 1, 1), ("INVALID", None))
@@ -29,6 +30,7 @@ class NumericProfileTests(unittest.TestCase):
                 self.assertEqual(scale(1, 1, value), ("INVALID", None))
 
     def test_all_positions_reject_signed_32_bit_range_overflow(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C011 (see conformance/verification_disposition.py).
         for value in (-(2**31)-1, 2**31):
             for index in range(3):
                 args = [1, 1, 1]

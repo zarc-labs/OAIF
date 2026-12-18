@@ -11,6 +11,7 @@ BASE = ROOT / "requirements/draft-increment-01"
 
 class CandidateAlignmentTests(unittest.TestCase):
     def test_alignment_and_generation(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C075 (see conformance/verification_disposition.py).
         def read(name):
             return json.loads((BASE / name).read_text(encoding="utf-8"))
         data, align = read("candidates.json"), read("alignment.json")
@@ -40,6 +41,7 @@ class CandidateAlignmentTests(unittest.TestCase):
                          render(data, align).encode("utf-8"))
 
     def test_profile_graph(self):
+        # Verification-bundle disposition binding: executing case for OAIF-REQ-C075 (see conformance/verification_disposition.py).
         data = json.loads((BASE / "profile-families.json").read_text(encoding="utf-8"))
         self.assertEqual(data["status"], "DRAFT_NOT_APPROVED")
         profiles = {p["id"]: p for p in data["profiles"]}

@@ -8,7 +8,22 @@
 **Version: OAIF interface library 1.0.0** — declared once in this repository by the
 `project(OAIFReview VERSION 1.0.0 ...)` authority in `CMakeLists.txt`; the installed
 CMake package config derives it from that line. This is a version declaration only:
-no tag, GitHub Release or release asset exists, and publication remains blocked.
+by itself it creates no tag, GitHub Release or release asset, and publication of a
+normative or production release remains blocked. The separate owner-authorized
+release act of 2026-12-18 has been executed: annotated tag `v1.0.0` at
+`234a1cda7b0d42c626701588124e78bac6c4bc66` with one GitHub Release marked
+prerelease, carrying seven unsigned draft review artifacts
+(manifest, review SBOM, unsigned provenance, draft publication checklist and its report,
+the revision-bound release-readiness preflight and `SHA256SUMS`). That release
+publishes a candidate only — no admission, clearance, certification, signature or
+production claim attaches to it, and contract authority remains
+[zarc-labs/ZARC](https://github.com/zarc-labs/ZARC).
+`governance/production-qualification.md`
+records the measured release surface, and
+`governance/decision-records/2026-12-18-003-release-act-authorization.md` records the owner
+release-act authorization for this candidate and what it does not authorize, while
+`governance/decision-records/2026-12-18-004-release-act-execution.md` records the measured
+execution evidence.
 It is not the **oaif/1.0.0 specification baseline** (the contract revision recorded
 in `idl/` and `registry/draft-interfaces.json`), and it is not the review candidate
 identity `0.1.0-candidate.1`; see [Versioning](GOVERNANCE.md#versioning-and-namespaces)
@@ -16,8 +31,42 @@ and [CHANGELOG](CHANGELOG.md).
 
 OAIF is a proposed vendor-neutral framework of automotive interface specifications and independently executable conformance contracts. It is intended to support multiple implementations without requiring any particular runtime, operating system, hardware vendor, engineering tool or cloud service.
 
+## Design principle: usability first
+
+> **As easy to understand as a datasheet, as easy to edit as a configuration file,
+> as precise as an engineering standard, and as portable as an open interface.**
+
+**Simple by default. Powerful when needed. Extensible by design. Independent forever.**
+
+The project owner endorsed this design direction on 2026-12-18. OAIF should
+absorb automotive interface complexity rather than passing it on to customers,
+architects, OEMs, suppliers, developers, integrators or testers.
+
+- **Specify:** one consistent, human-readable and machine-readable contract,
+  with the minimum necessary information and progressively applicable rules.
+- **Discover:** reusable interface catalogs, templates and stakeholder-specific
+  views generated from the same authoritative meaning.
+- **Connect:** optional, validated mappings to existing and future technologies;
+  no mandatory vendor, runtime, operating system, middleware or authoring tool.
+- **Verify:** precise semantics, explicit compatibility and translation limits,
+  independent conformance evidence and understandable acceptance criteria.
+- **Evolve:** stable identities, versioned contracts, transparent change impact
+  and controlled extensions that preserve interoperability.
+
+A customer-facing interface card, an architect's model, a supplier's integration
+package and a developer's generated binding should be consistent views of one
+contract, not separately maintained definitions. Specialized profiles should add
+only the rules relevant to their intended use. The framework should remain
+usable offline and affordable even for small suppliers and constrained targets.
+Human-centered usability should be evaluated alongside technical conformance.
+
+This is an architectural design principle, not approval of any IDL syntax,
+normative specification, production qualification, release or authority cutover.
+Existing governance and review gates remain in force.
+
 ## Contents
 
+- [Design principle: usability first](#design-principle-usability-first)
 - [Relationship to the ecosystem](#relationship-to-the-ecosystem)
 - [Quickstart: consume the spec, run the validators](#quickstart-consume-the-spec-run-the-validators)
 - [Public status site](#public-status-site)
@@ -30,7 +79,7 @@ OAIF is a proposed vendor-neutral framework of automotive interface specificatio
 
 ## Relationship to the ecosystem
 
-- OAIF: proposed authority for reviewed, rights-cleared public interoperability definitions.
+- OAIF: proposed authority for reviewed, rights-cleared public interoperability definitions. A target role, not a recorded state: review is recorded for the draft surfaces only and rights clearance is NOT_RECORDED.
 - [ZARC](https://github.com/zarc-labs/ZARC): reference implementation and runtime platform; retains its present contract authority until an approved OAIF cutover.
 - [ZARC-Studio](https://github.com/zarc-labs/ZARC-Studio): engineering workbench, simulation orchestration and digital twin tooling.
 
@@ -70,7 +119,7 @@ For a native review build, use the repository presets:
 
 ## Public status site
 
-`.github/workflows/publish-status-site.yml` (workflow_dispatch on `main`) publishes a truthful status page at GitHub Pages. The page is generated deterministically from committed repository artifacts by `python -m governance.build_status_site --commit "$(git rev-parse HEAD)" --output build/status-site`: it lists exactly what exists as review-only material (draft registry entries, draft specifications, test vectors, conformance checks, the synthetic review candidate) and states explicitly that no normative specification, production release, signed artifact or consumer authority change exists. Building the same commit twice yields byte-identical output; `tests/test_status_site.py` covers the generator in the standalone suite. Pages must be enabled by a repository administrator before the first dispatch; until then no site is published.
+`.github/workflows/publish-status-site.yml` (workflow_dispatch on `main`) publishes a truthful status page at GitHub Pages. The page is generated deterministically from committed repository artifacts by `python -m governance.build_status_site --commit "$(git rev-parse HEAD)" --output build/status-site`: it lists exactly what exists as review-only material (draft registry entries, draft specifications, test vectors, conformance checks, the synthetic review candidate) and states explicitly that no normative specification, production release, signed artifact or consumer authority change exists. Commit-derived content is byte-identical across rebuilds of the same commit; the open-issue snapshot is the single documented exception, because it reflects the live issue list at dispatch time and is deliberately not pinned (see the exception noted in `governance/build_status_site.py` and the snapshot test in `tests/test_status_site.py`). `tests/test_status_site.py` covers the generator in the standalone suite. Pages must be enabled by a repository administrator before the first dispatch; this record does not assert the current deployment state, which is measured rather than restated.
 
 ## Standalone verification
 
@@ -113,7 +162,7 @@ The archive is a review artifact only, not a normative specification or an appro
 
 ### Draft release staging
 
-The `Release staging (draft, non-normative)` workflow (`.github/workflows/release-staging.yml`, `workflow_dispatch` with an optional exact revision input) assembles the candidate release artifact set for an exact committed revision: a deterministic release manifest, review SBOM, unsigned provenance for the manifest, a validated draft publication checklist and SHA-256 checksums. Every artifact is double-built and byte-compared for reproducibility, then verified against the exact revision, and the publication checklist is validated with `--require-publication` expected to refuse authorization (exit 2). The workflow uploads the staged set as a CI artifact; it never publishes a release, creates a tag, attaches assets, signs anything, or claims production qualification. Release publication remains an owner-gated act recorded through [admission-readiness.json](governance/admission-readiness.json) and OAIF issue #16.
+The `Release staging (draft, non-normative)` workflow (`.github/workflows/release-staging.yml`, `workflow_dispatch` with an optional exact revision input) assembles the candidate release artifact set for an exact committed revision: a deterministic release manifest, review SBOM, unsigned provenance for the manifest, a validated draft publication checklist, an authorization-context report naming the release-act decision records read, and SHA-256 checksums. Every artifact is double-built and byte-compared for reproducibility, then verified against the exact revision, and the publication checklist is validated with `--require-publication` expected to refuse authorization (exit 2). Reporting that context grants no power: the workflow still holds `contents: read` only and cannot publish, tag, attach or sign. The workflow uploads the staged set as a CI artifact; it never publishes a release, creates a tag, attaches assets, signs anything, or claims production qualification. Release publication remains an owner-gated act recorded through [admission-readiness.json](governance/admission-readiness.json) and OAIF issue #16.
 
 ### Offline review bundle consumption
 
