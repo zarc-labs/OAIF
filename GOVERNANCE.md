@@ -54,10 +54,32 @@ Per `CONTRIBUTING.md` and the policy decision:
 - Required independent approvals: 1; required workflow: "Standalone review
   verification" (policy `branch_policy`, with `require_current_base`, resolved
   conversations, no force pushes, no deletion, no admin bypass recorded).
-- Actual enforcement depends on repository administrator settings;
-  `governance/admission-readiness.json` records branch protection on `main` and
-  `pre-main` as `ADMINISTRATION REQUIRED`. Do not claim enforcement until
-  verified.
+- Enforcement was measured directly on 2026-12-18 through the GitHub
+  branch-protection REST API. This section previously instructed "do not claim
+  enforcement until verified"; that condition is now satisfied, so the
+  measured state replaces the instruction rather than contradicting it.
+  `main` and `pre-main` are configured
+  identically: required status context
+  `Required consolidated verification verdict` — the `verdict` job of the
+  "Standalone review verification" workflow, not its `verify` job — with
+  `strict` current base, one approving review, stale-review dismissal,
+  code-owner review required, resolved conversations required, and force
+  push and branch deletion prohibited. `require_code_owner_reviews` is
+  operative rather than inert because a root `CODEOWNERS` file exists and
+  assigns every path to `@zarc-labs/maintainers`.
+  `governance/branch-protection-enforcement.json` carries this measured
+  record; the `ADMINISTRATION REQUIRED` value still published in
+  `governance/admission-readiness.json` is a stale pre-verification
+  placeholder that understates it, and refreshing that file is owner-gated
+  because it is a blob-pinned release-scope anchor.
+- One approved policy element is NOT enforced: `enforce_admins` is `false`
+  on both branches, so a repository administrator can still merge without an
+  approving review, without the required verification context and without an
+  up-to-date base. Non-administrative contributors are fully bound. This is a
+  recorded owner decision rather than an oversight — with a single-member
+  maintainers team, `enforce_admins: true` alongside one required approving
+  review would make every pull request unmergeable. Do not describe the
+  protection as absolute.
 - A merge does not admit a normative contract or authorize a production
   release.
 

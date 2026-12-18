@@ -171,6 +171,37 @@ baseline**, a separate namespace that this product bump did not change.
 
 ### Changed
 
+- Branch-protection status corrected from placeholder to measured state
+  (`GOVERNANCE.md`, 2026-12-18). The `ADMINISTRATION REQUIRED` value in
+  `governance/admission-readiness.json` and the prose derived from it were
+  honest while enforcement was unverified; direct measurement through the
+  GitHub branch-protection REST API on 2026-12-18 shows both `main` and
+  `pre-main` identically configured with the required status context
+  `Required consolidated verification verdict` (`strict` current base), one
+  approving review, `dismiss_stale_reviews`, `require_code_owner_reviews`,
+  `required_conversation_resolution`, and force push and deletion prohibited,
+  so the placeholder was false by understatement. Two earlier assumptions were
+  corrected by measurement rather than accepted: the required workflow name
+  `Standalone review verification` was already accurate (the required context
+  is that same workflow's `verdict` job display name, so only `required_job:
+  verify` was wrong), and `require_code_owner_reviews` is operative rather
+  than inert because a root `CODEOWNERS` file exists and owns every path via
+  `*`. The binding caveat is preserved, not dropped: `enforce_admins` is
+  `false` on both branches, so an administrator can merge without an approval,
+  without the verdict context and without an up-to-date base.
+  `GOVERNANCE.md` now states the measured enforcement and that limitation,
+  replacing the "do not claim enforcement until verified" instruction whose
+  condition this measurement satisfies.
+  `governance/admission-readiness.json` and `tests/test_admission_readiness.py`
+  carry the corresponding measured record and its anti-regression assertions,
+  but their refresh is NOT self-authorizing: `governance/admission-readiness.json`
+  is a blob-pinned release-scope anchor at `3ad1c0c` and both files are pinned
+  as reviewed inputs, so landing them requires the owner-approved pin refresh
+  recorded in `governance/branch-protection-enforcement.json` as
+  `refresh_decision: do-not-refresh`. Until that refresh lands, the published
+  status site continues to read `ADMINISTRATION REQUIRED`
+  (issue #23, 2026-12-18).
+
 - Owner-authorized codename cutover
   (`governance/codename-cutover-decision-2026-12-18.json`, DELEGATED_AGENT
   provenance, owner directive 2026-12-18): the 104 renameable track-codename
