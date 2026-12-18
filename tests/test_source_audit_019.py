@@ -114,9 +114,18 @@ class SourceAudit019Tests(unittest.TestCase):
                     # the normative-keywords section, the sole-normative-
                     # language policy and the uniform specification header
                     # block to the vocabulary draft after this audit was
-                    # frozen. Reproduce the audited blob at the audit commit,
-                    # then require the exact reviewed successor; any other
-                    # drift still fails.
+                    # frozen. The 2026-12-18 standards-citation wave (finding
+                    # OAIF-S13) then inserted one additive section, "Rights
+                    # notice for the RFC-derived text above", which carries the
+                    # IETF Trust / BCP 78 attribution for the reproduced keyword
+                    # definitions and routes the unresolved redistribution
+                    # question to governance/rfc-keyword-rights-review.json and
+                    # LICENSING.md. No keyword definition, policy statement or
+                    # admission caveat was reworded, and the notice states
+                    # expressly that recording it is not a rights clearance.
+                    # Reproduce the audited blob at the audit commit, then
+                    # require the exact reviewed successor; any other drift
+                    # still fails.
                     audited = subprocess.check_output([
                         "git", "-C", str(ROOT), "rev-parse",
                         row["commit"] + ":" + row["path"],
@@ -125,7 +134,7 @@ class SourceAudit019Tests(unittest.TestCase):
                     blob = subprocess.check_output(
                         ["git", "-C", str(ROOT), "rev-parse", ":" + row["path"]]
                     ).decode().strip()
-                    self.assertEqual(blob, "2cda2053c8446ecfb866bc784b99ec879086b319")
+                    self.assertEqual(blob, "8af880087f1c80db0a31f004fe6f15c999c959fe")
                     continue
                 blob = subprocess.check_output(
                     ["git", "-C", str(ROOT), "rev-parse", ":" + row["path"]]

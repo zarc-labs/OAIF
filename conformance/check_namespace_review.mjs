@@ -28,8 +28,29 @@ assert.equal(seen.size,model.fixture_count,"fixture_count");
 assert.equal(steps,model.event_count,"event_count");
 for(const s of usedStatuses)assert(idl.statuses.includes(s),"idl status missing "+s);
 const token=new RegExp(idl.grammar.token);
-for(const ns of idl.examples.namespaces)assert(token.test(ns),"idl example namespace "+ns);
-for(const id of idl.examples.identifiers)assert(token.test(id),"idl example identifier "+id);
+// The IDL token must be self-anchored: an unanchored pattern tested with .test()
+// passes any string that merely starts with a legal token, which is how the
+// superseded grammar let a 65-character label slip through a "conforms" check.
+assert(idl.grammar.token.startsWith("^")&&idl.grammar.token.endsWith("$"),"idl token not anchored");
+assert(idl.grammar.max_length===64,"idl grammar length bound");
+const conforms=t=>token.test(t)&&t.length<=idl.grammar.max_length;
+for(const ns of idl.examples.namespaces)assert(conforms(ns),"idl example namespace "+ns);
+for(const id of idl.examples.identifiers)assert(conforms(id),"idl example identifier "+id);
+// The authority artifact and the model must state one grammar, not two.
+const authority=read("idl/namespace-authority-v1.json");
+assert(authority.format==="oaif.namespace-authority-review/1","authority format");
+assert(authority.status==="REVIEW_ONLY"&&authority.normative_admission===false,"authority scope");
+assert(authority.label_grammar.token===idl.grammar.token,"authority/model grammar drift");
+assert(authority.label_grammar.max_length===idl.grammar.max_length,"authority/model length drift");
+for(const f of authority.label_grammar.accepted_forms)
+  assert(conforms(f.token),"authority accepted form rejected: "+f.token);
+for(const f of authority.label_grammar.rejected_forms)
+  assert(!conforms(f.token),"authority rejected form accepted: "+f.token);
+for(const ns of idl.examples.illustrative_only)assert(conforms(ns),"illustrative example "+ns);
+for(const s of authority.segments)
+  assert(authority.reserved_first_labels.includes(s.label),"undeclared segment "+s.label);
+for(const ns of idl.examples.namespaces)
+  assert(["partner","vendor"].includes(ns.split(".")[0]),"conforming example outside an open segment: "+ns);
 assert(idl.events.declare.length===2&&idl.events.define.length===5&&idl.events.resolve.length===3&&idl.events.resolve_exact.length===4&&idl.events.retire.length===3,"idl event fields");
 assert(idl.grammar.max_events===128&&idl.grammar.max_body_length===256,"idl bounds");
-console.log(JSON.stringify({schema:"oaif.d02-namespace-conformance/1",scope:"REVIEW_ONLY",vectors:seen.size,steps,statuses_exercised:[...usedStatuses].sort(),idl_statuses:idl.statuses.length,status:"PASS",normative_admission:false,independent_qualification:"NOT RUN"}));
+console.log(JSON.stringify({schema:"oaif.d02-namespace-conformance/1",scope:"REVIEW_ONLY",vectors:seen.size,steps,statuses_exercised:[...usedStatuses].sort(),idl_statuses:idl.statuses.length,authority_segments:authority.segments.length,grammar_rejections_exercised:authority.label_grammar.rejected_forms.length,grammar_acceptances_exercised:authority.label_grammar.accepted_forms.length,status:"PASS",normative_admission:false,independent_qualification:"NOT RUN"}));

@@ -1,0 +1,74 @@
+{
+  "schema": "oaif.requirement-testcase-traceability/1",
+  "status": "REVIEW_ONLY_NOT_ADMISSION",
+  "defect_refs": ["OAIF-S14 traceability residue (Wave 1 PARTIAL)"],
+  "normative_admission": false,
+  "admission_claimed": false,
+  "authored_at_commit": "137acf3e48909e7358d67c39a6dcac450829040c",
+  "purpose": "Measure, as a number, how far the OAIF candidate requirement set is actually linked to executable conformance cases, and hold that number against regression. Requirements exist; most have no machine-readable link to a conformance case. This register states the size of that gap instead of asserting that traceability is complete.",
+  "measurement_sources": [
+    {
+      "role": "requirement_denominator",
+      "path": "requirements/draft-increment-01/candidates.json",
+      "collection": "records",
+      "key": "id"
+    },
+    {
+      "role": "per_requirement_links",
+      "path": "requirements/draft-increment-01/review-trace-reconciliation-029.json",
+      "collection": "records",
+      "key": "requirement"
+    }
+  ],
+  "link_fields": {
+    "conformance_case_fields": ["original_case_links", "additional_partial_case_links"],
+    "executed_test_fields": ["related_tests", "new_review_methods"],
+    "conformance_roots": ["conformance", "test-vectors"],
+    "test_roots": ["tests"]
+  },
+  "metrics": [
+    {
+      "id": "conformance_case_linked",
+      "definition": "Candidate requirements whose trace row links at least one path under conformance/ or test-vectors/, i.e. an executable conformance case or vector fixture rather than a repository test module.",
+      "measured_at_authoring": 5,
+      "denominator": "requirement count recomputed from the measurement source",
+      "direction": "must_not_regress",
+      "floor": 5
+    },
+    {
+      "id": "repository_test_linked",
+      "definition": "Candidate requirements whose trace row links at least one tests/ module or new review method.",
+      "measured_at_authoring": 83,
+      "direction": "must_not_regress",
+      "floor": 83
+    },
+    {
+      "id": "case_link_absent",
+      "definition": "Candidate requirements with no historical or partial conformance case link in either case-link field.",
+      "measured_at_authoring": 64,
+      "direction": "must_not_grow",
+      "ceiling": 64
+    },
+    {
+      "id": "verification_open",
+      "definition": "Candidate requirements whose trace row still records verification NOT_VERIFIED.",
+      "measured_at_authoring": 90,
+      "direction": "informational",
+      "floor": 0,
+      "informational_note": "Recorded so the register cannot be read as an acceptance claim. No floor or ceiling applies; the gate only checks the value is an integer and the row set is complete."
+    }
+  ],
+  "gate_semantics": "tests/test_requirement_testcase_traceability.py recomputes every metric from the measurement sources on each run. Coverage metrics fail only when they fall below their recorded floor, and the gap metric fails only when it grows past its recorded ceiling. The test contains no requirement count of its own, so improving traceability needs no test edit while any regression is caught. A metric whose floor is raised is a strengthening and must come with the measurement that supports it.",
+  "measured_reading": "At authored_at_commit, 5 of the candidate requirements reach a conformance case or vector fixture, 83 reach a repository test module, and 64 carry no conformance case link at all. Every trace row records verification NOT_VERIFIED. The requirement set is therefore traceable to review tests far better than it is traceable to the conformance harness, and none of it is verified evidence.",
+  "remaining_gaps": [
+    "Conformance-case linkage is the open majority of the register: profiles whose behavior is executed in conformance/ are not linked back to the requirement rows they discharge.",
+    "The reverse direction (case to requirement) is not recorded anywhere in machine-readable form, so an unlinked conformance check is invisible to this metric.",
+    "No metric here measures whether an executed case asserts the requirement's acceptance text; only whether a link exists.",
+    "Adding links requires editing requirements/draft-increment-01/review-trace-reconciliation-029.json, which is outside this wave's edit scope and whose rows are blob-pinned; the closure is an owner-integrated item."
+  ],
+  "limitations": [
+    "Review evidence only. A link count is not verification, not normative admission and not process-assessment evidence.",
+    "The metric set is bounded by what the trace register records; a requirement verified by a conformance run that was never linked reads as unlinked.",
+    "No reviewer, approver or sign-off is recorded."
+  ]
+}

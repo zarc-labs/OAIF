@@ -1,0 +1,251 @@
+{
+  "format": "oaif.namespace-authority-review/1",
+  "status": "REVIEW_ONLY",
+  "normative_admission": false,
+  "track": "namespace and identity (Wave 2, OAIF-S01)",
+  "note": "Declares the root, segments, scoped-uniqueness rule, collision handling and delegation model for OAIF namespace labels. Provider-independent: no registry service, allocator, transport, storage or vendor technology is assumed or operated. Review proposal only; no namespace registration, admission, certification or release is claimed.",
+  "authority": {
+    "root_label": "oaif",
+    "identity_uri": "https://github.com/zarc-labs/OAIF",
+    "holder": "the specification tree of the zarc-labs/OAIF repository",
+    "scope": "REPOSITORY_LOCAL",
+    "registration": "NONE",
+    "external_acts": {
+      "iana_urn_namespace_registration": "NOT_OBTAINED",
+      "domain_or_uri_authority_acquisition": "NOT_CLAIMED",
+      "trademark": "NOT_CLAIMED",
+      "allocator_service_operation": "NOT_OPERATED"
+    },
+    "statement": "The OAIF namespace tree has an authority only in the sense that one repository owns the text that defines it. The root is the label oaif, its holder is the zarc-labs/OAIF specification tree, and allocation of anything below a reserved segment is a pull request merged into that tree. No external body, registry or registrar is asserted, obtained or operated."
+  },
+  "segments": [
+    {
+      "label": "oaif",
+      "class": "RESERVED",
+      "holder": "zarc-labs/OAIF specification tree",
+      "allocation": "Merge of a reviewed change to this repository only.",
+      "allocations_recorded": 0,
+      "sub_segments": [
+        {
+          "label": "oaif.review",
+          "meaning": "Names carried by review-only artifacts.",
+          "usable_today": true,
+          "ceiling": "Review evidence only; a name below oaif.review is not an admitted interface name."
+        },
+        {
+          "label": "oaif.admitted",
+          "meaning": "Reserved for names that a normative admission decision would carry.",
+          "usable_today": false,
+          "ceiling": "MUST NOT be minted while every decision in governance/admission-readiness.json stays NOT RECORDED."
+        }
+      ]
+    },
+    {
+      "label": "zarc",
+      "class": "RESERVED",
+      "holder": "ZARC Labs, as steward of the reference implementation",
+      "allocation": "Steward-internal; not available to third parties.",
+      "allocations_recorded": 0
+    },
+    {
+      "label": "partner",
+      "class": "PARTNER",
+      "shape": "partner.<partner-id>[.<sub>...]",
+      "holder": "the named partner",
+      "allocation": "Bilateral written agreement with the maintainers; <partner-id> is the partner's own label and must itself conform to the label grammar.",
+      "allocations_recorded": 0,
+      "statement": "No partner allocation is recorded in this repository. Declaring the segment states how one would be made; it does not make one."
+    },
+    {
+      "label": "vendor",
+      "class": "OPEN",
+      "shape": "vendor.<vendor-id>[.<sub>...]",
+      "holder": "whoever declares the prefix",
+      "allocation": "Self-declared; no request, approval or record is required and no exclusivity is conferred.",
+      "constraints": [
+        "The first label after vendor. is the only ownership boundary; deeper labels are the vendor's own.",
+        "A vendor MUST NOT declare a namespace whose first label is oaif, zarc, partner, example or local.",
+        "Two vendors MAY choose the same vendor-id; the model cannot detect it and does not claim to."
+      ]
+    },
+    {
+      "label": "example",
+      "class": "ILLUSTRATIVE",
+      "holder": "the specification, for illustration",
+      "conforming_usage": "FORBIDDEN",
+      "statement": "example.* namespaces in this repository illustrate the model only. A conforming implementation MUST NOT declare a namespace whose first label is example."
+    },
+    {
+      "label": "local",
+      "class": "NON_PORTABLE",
+      "holder": "the declaring implementation",
+      "conforming_usage": "FORBIDDEN ACROSS BOUNDARIES",
+      "statement": "local.* is for experimentation inside one implementation. It MUST NOT appear in an exchanged observation, a conformance submission or any published artifact."
+    }
+  ],
+  "reserved_first_labels": [
+    "oaif",
+    "zarc",
+    "partner",
+    "vendor",
+    "example",
+    "local"
+  ],
+  "label_grammar": {
+    "token": "^[A-Za-z][A-Za-z0-9]*(?:[._-][A-Za-z0-9]+)*$",
+    "max_length": 64,
+    "replaces": "[A-Za-z][A-Za-z0-9._-]{0,63}",
+    "rationale": "The superseded character-class grammar accepted empty labels between separators (a..b), trailing separators (a., a-), and runs of separators (a--b). Because the dot is the hierarchy separator used by the segment and delegation rules below, a label string must parse into an unambiguous, non-empty label sequence; otherwise a delegated prefix and a colliding namespace cannot be compared at all. The tightened grammar keeps the length bound and the leading-letter rule, keeps every label used by existing vectors and IDL examples, and additionally requires each separator to be followed by at least one alphanumeric character while forbidding a trailing separator. Separator runs are rejected rather than normalised, so two spellings can never denote one namespace.",
+    "accepted_forms": [
+      {
+        "token": "oaif.review",
+        "why": "letter start, single dot, non-empty labels"
+      },
+      {
+        "token": "vendor.acme-v1.telemetry",
+        "why": "hyphen sits inside a label, not at an edge"
+      },
+      {
+        "token": "channel.count",
+        "why": "the existing identifier shape is preserved"
+      },
+      {
+        "token": "temperature",
+        "why": "a single label with no separator"
+      },
+      {
+        "token": "a",
+        "why": "one character is legal but confers no readability; segment rules make it a poor choice, not an invalid one"
+      }
+    ],
+    "rejected_forms": [
+      {
+        "token": "9invalid",
+        "why": "must begin with a letter"
+      },
+      {
+        "token": "a..b",
+        "why": "empty label between separators"
+      },
+      {
+        "token": "a.-b",
+        "why": "a separator immediately followed by another separator"
+      },
+      {
+        "token": "a.",
+        "why": "trailing separator"
+      },
+      {
+        "token": "a-",
+        "why": "trailing separator"
+      },
+      {
+        "token": "a--b",
+        "why": "separator run"
+      },
+      {
+        "token": ".a",
+        "why": "leading separator"
+      },
+      {
+        "token": "a.b ",
+        "why": "space is not in the label alphabet"
+      },
+      {
+        "token": "a\tb",
+        "why": "tab is not in the label alphabet"
+      },
+      {
+        "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "why": "65 labels characters exceeds the 64-character bound"
+      }
+    ],
+    "length_rule": "The whole token, separators included, is at most 64 characters long."
+  },
+  "uniqueness": {
+    "claimed": "SCOPED",
+    "scope_definition": "One declaration scope is one ordered replay of one event sequence against the reference model. Two replays, two files or two systems are two scopes.",
+    "within_scope": [
+      "A namespace label is declared at most once; a second declaration is DUPLICATE and does not mutate state.",
+      "A (namespace, identifier) pair addresses at most one live entry at a time.",
+      "A revision is unique per (namespace, identifier); reuse is DUPLICATE_REVISION, regression is STALE_REVISION, and no body history is retained."
+    ],
+    "cross_namespace": [
+      "Distinct namespaces MAY carry the same identifier; this is the point of qualification and is exercised by the ns-isolation vector.",
+      "No global identifier space exists, no implicit search across namespaces exists, and no index over scopes exists."
+    ],
+    "not_claimed": [
+      "A global identifier space over all namespaces: none exists, and no registry service that would maintain one is assumed or operated.",
+      "Uniqueness of a namespace label across independent declaration scopes.",
+      "Uniqueness of a qualified name across a supplier boundary, cross-namespace reuse included.",
+      "Any detection, by the model, of two scopes that chose the same label for different meanings."
+    ],
+    "precise_statement": "OAIF claims identifier uniqueness inside a declared namespace, and namespace uniqueness inside one declaration scope. It does not and cannot claim cross-namespace or cross-scope uniqueness, because it operates on one scope at a time."
+  },
+  "collision": {
+    "within_scope_outcomes": [
+      {
+        "case": "second declare of the same namespace",
+        "outcome": "DUPLICATE",
+        "mutation": "none"
+      },
+      {
+        "case": "define of a new identifier at revision 2 or later",
+        "outcome": "BAD_FIRST_REVISION",
+        "mutation": "none"
+      },
+      {
+        "case": "define at an equal or lower revision",
+        "outcome": "DUPLICATE_REVISION or STALE_REVISION",
+        "mutation": "none"
+      },
+      {
+        "case": "operation against an undeclared namespace",
+        "outcome": "UNKNOWN_NAMESPACE",
+        "mutation": "none"
+      }
+    ],
+    "across_scopes": {
+      "detected_by_reference_model": false,
+      "consumer_obligation": "A consumer that merges two declaration scopes MUST reject the merge when the same namespace label resolves to different entry sets, MUST report the merge failure rather than pick a winner, and MUST require the supplier to re-declare under its own vendor.* prefix. Last-writer-wins is forbidden.",
+      "resolution_order": [
+        "Refuse the merge if a reserved-first-label segment is claimed by a party that is not its holder.",
+        "Refuse if a label collides and either side has a different entry set.",
+        "Accept if both sides declare the identical label with identical entries (a redundant restatement).",
+        "Otherwise require explicit scope qualification before any resolution is attempted."
+      ],
+      "implemented_in_this_revision": false,
+      "statement": "Cross-scope collision handling is a consumer obligation stated by this artifact, not behaviour of metamodel/namespace_model.py or metamodel/namespace_model.mjs. Those models replay exactly one scope and refuse everything else with the statuses in the IDL. The gap is recorded here rather than papered over by a status the evaluators never emit."
+    }
+  },
+  "delegation": {
+    "model": "A segment holder may delegate a sub-tree by publishing a statement that names the delegated prefix, the delegate, and the revision boundary below which the delegate owns labels.",
+    "rules": [
+      "The delegated prefix must be a proper descendant of the holder's own segment.",
+      "A delegation may not create a cycle: a prefix may not delegate to a holder that already delegates to it.",
+      "oaif.admitted is not delegable while admission decisions stay NOT RECORDED.",
+      "A delegate may re-delegate only below the prefix it received.",
+      "Revocation is by the holder; after revocation a conforming consumer treats new declarations below the prefix as UNKNOWN_NAMESPACE at the next scope boundary and retains the last accepted entries until then."
+    ],
+    "operational_status": "NOT_OPERATED",
+    "statements_recorded_in_this_repository": 0,
+    "statement": "Delegation here is a documented rule a reviewer can check, not an allocator protocol; no delegation statement exists in this repository."
+  },
+  "third_party_independence": {
+    "claim": "A third party can implement this namespace model from the artifacts in this repository alone.",
+    "required_inputs": [
+      "idl/draft-namespace-model-v1.json",
+      "idl/namespace-authority-v1.json",
+      "metamodel/namespace-review-01/vectors.json",
+      "metamodel/namespace_model.py",
+      "metamodel/namespace_model.mjs"
+    ],
+    "assumptions": "None beyond a Python 3.12 interpreter or a Node ECMAScript module runtime. No registry, transport, storage, vendor service or network access is required.",
+    "residual_gaps": [
+      "No allocator operates today, so vendor-id and partner-id collisions are possible in the wild and are out of scope for the model.",
+      "Cross-scope collision refusal is a stated consumer obligation with no reference evaluator for it.",
+      "Normative admission of any namespace name is NOT RECORDED."
+    ]
+  },
+  "ceiling": "Review-only specification text. This artifact declares no obtained registration, no trademark, no allocation to any party, and no normative admission; governance/admission-readiness.json stays NOT RECORDED for every decision."
+}
