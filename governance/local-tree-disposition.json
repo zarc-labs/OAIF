@@ -4582,6 +4582,14 @@
       "steward": "OAIF maintainers"
     },
     {
+      "path": "tests/test_record_type_semantic_roles.py",
+      "disposition": "RETAIN",
+      "purpose": "Validates the semantic caller roles artifact structure, reconciliation arithmetic and anchor pin hermetically",
+      "consumers": "OAIF verification suite",
+      "relevance": "cross-repository census completion",
+      "steward": "OAIF maintainers"
+    },
+    {
       "path": "tests/test_interop_profile_qualification.py",
       "disposition": "RETAIN",
       "purpose": "Validates interop profile qualification document references and honest status",
