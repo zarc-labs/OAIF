@@ -217,7 +217,7 @@
     }
   ],
   "residual_gap": [
-    "Every executable artifact in the D03 numeric family still cites IEEE 754-2008 only. The 2019 edition is now cited by a live specification and by this register, but no frozen or executable artifact carries it.",
+    "Measured at commit 3f0c8b14 on 2026-12-18 against the artifact rows of this register: 2 of the 6 executed D03 -v2 families cite IEEE 754-2019 -- d03-precision-boundary-v2.json (10 citations) and d03-unit-conversion-v2.json (1 citation) -- and the remaining 4 (d03-fixed-point-v2.json, d03-integer-edge-v2.json, d03-rounding-modes-v2.json, d03-saturation-v2.json) cite IEEE 754-2008 only. The residue that does stand is the frozen surface: specifications/draft-numeric-semantics.md, the release-scope-pinned d03-fixed-point-v1.json and the reference evaluator conformance/check-numeric-semantics-vectors.mjs carry the 2008 citation alone, so the 2019 edition reaches no byte-pinned artifact.",
     "The 754-2019 clause identifier for the hexadecimal-string conversion form is still unverified, so a successor vector family cannot yet name it."
   ],
   "limitations": [
