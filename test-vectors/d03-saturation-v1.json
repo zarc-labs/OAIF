@@ -18,10 +18,10 @@
       "NOT_EXACT"
     ],
     "evaluators": {
-      "python": "python -m conformance.numeric_vectors_d03",
-      "node": "node conformance/check-numeric-vectors-d03.mjs",
-      "c": "tests/native/d03_numeric_vectors.c (gcc -std=c11)",
-      "cpp": "tests/native/d03_numeric_vectors.cpp (g++ -std=c++11)"
+      "python": "python -m conformance.numeric_semantics_vectors",
+      "node": "node conformance/check-numeric-semantics-vectors.mjs",
+      "c": "tests/native/numeric_semantics_vectors.c (gcc -std=c11)",
+      "cpp": "tests/native/numeric_semantics_vectors.cpp (g++ -std=c++11)"
     }
   },
   "vectors": [
@@ -467,5 +467,87 @@
         }
       }
     }
-  ]
+  ],
+  "note": "The four keys under each vector's expected object carry ONE specification-derived expectation replicated per evaluator language. They are not four independent oracle results: the Python, Node ESM, C11 and C++11 evaluators were authored in one campaign, so their agreement is a cross-language consistency check, not independent verification. See oracle_provenance.per_case for how each expectation was produced.",
+  "oracle_provenance": {
+    "schema": "oaif.vector-provenance/1",
+    "derivation": "SPECIFICATION_CLAUSE",
+    "clause": [
+      "specifications/draft-numeric-semantics.md#mathematical-contract"
+    ],
+    "reference": "No external numeric authority is invoked: every expectation is exact integer arithmetic over the signed 32-bit two-complement interval named by the clause",
+    "author": "DELEGATED_AGENT",
+    "date": "2026-12-18",
+    "independent_signoff": "NOT_RECORDED",
+    "per_case": {
+      "d03-saturation-add-zero": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-add-max-plus-zero": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-add-min-plus-zero": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-add-half-plus-half": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-add-below-min": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-add-negatives-cancel": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-add-arg-above-max": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-add-arg-below-min": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-mul-two-power-31": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-mul-negative-two-power-31": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-mul-negative-square": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-mul-in-range": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-mul-just-above": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-mul-min-by-one": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-mul-max-by-minus-one": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-mul-zero": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-saturation-mul-arg-out-of-range": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
+      }
+    }
+  }
 }

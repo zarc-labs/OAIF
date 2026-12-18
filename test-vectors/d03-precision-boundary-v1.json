@@ -18,10 +18,10 @@
       "NOT_EXACT"
     ],
     "evaluators": {
-      "python": "python -m conformance.numeric_vectors_d03",
-      "node": "node conformance/check-numeric-vectors-d03.mjs",
-      "c": "tests/native/d03_numeric_vectors.c (gcc -std=c11)",
-      "cpp": "tests/native/d03_numeric_vectors.cpp (g++ -std=c++11)"
+      "python": "python -m conformance.numeric_semantics_vectors",
+      "node": "node conformance/check-numeric-semantics-vectors.mjs",
+      "c": "tests/native/numeric_semantics_vectors.c (gcc -std=c11)",
+      "cpp": "tests/native/numeric_semantics_vectors.cpp (g++ -std=c++11)"
     }
   },
   "vectors": [
@@ -334,19 +334,19 @@
       "expected": {
         "python": {
           "status": "OK",
-          "value": "3ff9bfdf7e8038a2"
+          "value": "3fe3e245d6aabf85"
         },
         "node": {
           "status": "OK",
-          "value": "3ff9bfdf7e8038a2"
+          "value": "3fe3e245d6aabf85"
         },
         "c": {
           "status": "OK",
-          "value": "3ff9bfdf7e8038a2"
+          "value": "3fe3e245d6aabf85"
         },
         "cpp": {
           "status": "OK",
-          "value": "3ff9bfdf7e8038a2"
+          "value": "3fe3e245d6aabf85"
         }
       }
     },
@@ -359,21 +359,91 @@
       "expected": {
         "python": {
           "status": "OK",
-          "value": "40a9bfdf7e80389f"
+          "value": "4093e245d6aabf83"
         },
         "node": {
           "status": "OK",
-          "value": "40a9bfdf7e80389f"
+          "value": "4093e245d6aabf83"
         },
         "c": {
           "status": "OK",
-          "value": "40a9bfdf7e80389f"
+          "value": "4093e245d6aabf83"
         },
         "cpp": {
           "status": "OK",
-          "value": "40a9bfdf7e80389f"
+          "value": "4093e245d6aabf83"
         }
       }
     }
-  ]
+  ],
+  "note": "The four keys under each vector's expected object carry ONE specification-derived expectation replicated per evaluator language. They are not four independent oracle results: the Python, Node ESM, C11 and C++11 evaluators were authored in one campaign, so their agreement is a cross-language consistency check, not independent verification. See oracle_provenance.per_case for how each expectation was produced.",
+  "oracle_provenance": {
+    "schema": "oaif.vector-provenance/1",
+    "derivation": "SPECIFICATION_CLAUSE",
+    "clause": [
+      "specifications/draft-numeric-semantics.md#mathematical-contract"
+    ],
+    "reference": "International Yard and Pound Agreement (1959): the international mile is exactly 1609.344 m, hence exactly 1.609344 km; IEEE 754-2019 for the binary64 format and correctly rounded division",
+    "author": "DELEGATED_AGENT",
+    "date": "2026-12-18",
+    "independent_signoff": "NOT_RECORDED",
+    "per_case": {
+      "d03-precision-two-power-53": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "decimal integer string compared with 2**53 per the clause; the value is the IEEE 754-2019 binary64 encoding of the integer; re-derived in the 2026-12-18 remediation campaign"
+      },
+      "d03-precision-two-power-53-plus-one": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "decimal integer string compared with 2**53 per the clause; the value is the IEEE 754-2019 binary64 encoding of the integer; re-derived in the 2026-12-18 remediation campaign"
+      },
+      "d03-precision-negative-two-power-53": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "decimal integer string compared with 2**53 per the clause; the value is the IEEE 754-2019 binary64 encoding of the integer; re-derived in the 2026-12-18 remediation campaign"
+      },
+      "d03-precision-negative-two-power-53-minus-one": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "decimal integer string compared with 2**53 per the clause; the value is the IEEE 754-2019 binary64 encoding of the integer; re-derived in the 2026-12-18 remediation campaign"
+      },
+      "d03-precision-two-power-52": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "decimal integer string compared with 2**53 per the clause; the value is the IEEE 754-2019 binary64 encoding of the integer; re-derived in the 2026-12-18 remediation campaign"
+      },
+      "d03-precision-two-power-52-plus-one": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "decimal integer string compared with 2**53 per the clause; the value is the IEEE 754-2019 binary64 encoding of the integer; re-derived in the 2026-12-18 remediation campaign"
+      },
+      "d03-precision-two-power-52-minus-one": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "decimal integer string compared with 2**53 per the clause; the value is the IEEE 754-2019 binary64 encoding of the integer; re-derived in the 2026-12-18 remediation campaign"
+      },
+      "d03-precision-two-power-62": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "decimal integer string compared with 2**53 per the clause; the value is the IEEE 754-2019 binary64 encoding of the integer; re-derived in the 2026-12-18 remediation campaign"
+      },
+      "d03-precision-zero": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "decimal integer string compared with 2**53 per the clause; the value is the IEEE 754-2019 binary64 encoding of the integer; re-derived in the 2026-12-18 remediation campaign"
+      },
+      "d03-precision-celsius-one-ulp": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "the three correctly rounded binary64 steps named by the clause, in order (x*9, then /5, then +32); re-derived with exact rational arithmetic in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-precision-celsius-large": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "the three correctly rounded binary64 steps named by the clause, in order (x*9, then /5, then +32); re-derived with exact rational arithmetic in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-precision-celsius-tiny": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "the three correctly rounded binary64 steps named by the clause, in order (x*9, then /5, then +32); re-derived with exact rational arithmetic in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-precision-km-one-ulp": {
+        "derivation": "AUTHORITATIVE_REFERENCE",
+        "method": "exact rational quotient x / binary64(1.609344) rounded to nearest-even; RECOMPUTED in the 2026-12-18 remediation campaign, which CHANGED this expectation because the committed value multiplied by 1.609344 instead of dividing (1 km is 0.621371 mi, not 1.609344 mi)"
+      },
+      "d03-precision-km-near-2048": {
+        "derivation": "AUTHORITATIVE_REFERENCE",
+        "method": "exact rational quotient x / binary64(1.609344) rounded to nearest-even; RECOMPUTED in the 2026-12-18 remediation campaign, which CHANGED this expectation because the committed value multiplied by 1.609344 instead of dividing (1 km is 0.621371 mi, not 1.609344 mi)"
+      }
+    }
+  }
 }

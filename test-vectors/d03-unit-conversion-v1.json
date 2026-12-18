@@ -3,7 +3,7 @@
   "revision": "1.0.0",
   "status": "REVIEW_ONLY",
   "family": "unit-conversion",
-  "description": "Binary64 quantity conversion: Celsius to Fahrenheit (x * 9.0 / 5.0 + 32.0) and kilometres to miles (x * 1.609344), inputs given as exact hexadecimal float strings so every language parses identical values.",
+  "description": "Binary64 quantity conversion: Celsius to Fahrenheit (x * 9.0 / 5.0 + 32.0) and kilometres to miles (x / 1.609344, because the international mile is exactly 1.609344 km), inputs given as exact hexadecimal float strings so every language parses identical values.",
   "protocol": {
     "result_line": "<id> <STATUS> <value>",
     "integer_value": "decimal integer, or null when the outcome carries no value",
@@ -18,10 +18,10 @@
       "NOT_EXACT"
     ],
     "evaluators": {
-      "python": "python -m conformance.numeric_vectors_d03",
-      "node": "node conformance/check-numeric-vectors-d03.mjs",
-      "c": "tests/native/d03_numeric_vectors.c (gcc -std=c11)",
-      "cpp": "tests/native/d03_numeric_vectors.cpp (g++ -std=c++11)"
+      "python": "python -m conformance.numeric_semantics_vectors",
+      "node": "node conformance/check-numeric-semantics-vectors.mjs",
+      "c": "tests/native/numeric_semantics_vectors.c (gcc -std=c11)",
+      "cpp": "tests/native/numeric_semantics_vectors.cpp (g++ -std=c++11)"
     }
   },
   "vectors": [
@@ -209,19 +209,19 @@
       "expected": {
         "python": {
           "status": "OK",
-          "value": "3ff9bfdf7e8038a0"
+          "value": "3fe3e245d6aabf84"
         },
         "node": {
           "status": "OK",
-          "value": "3ff9bfdf7e8038a0"
+          "value": "3fe3e245d6aabf84"
         },
         "c": {
           "status": "OK",
-          "value": "3ff9bfdf7e8038a0"
+          "value": "3fe3e245d6aabf84"
         },
         "cpp": {
           "status": "OK",
-          "value": "3ff9bfdf7e8038a0"
+          "value": "3fe3e245d6aabf84"
         }
       }
     },
@@ -234,19 +234,19 @@
       "expected": {
         "python": {
           "status": "OK",
-          "value": "4050fa005438bc5f"
+          "value": "403a38007d193a36"
         },
         "node": {
           "status": "OK",
-          "value": "4050fa005438bc5f"
+          "value": "403a38007d193a36"
         },
         "c": {
           "status": "OK",
-          "value": "4050fa005438bc5f"
+          "value": "403a38007d193a36"
         },
         "cpp": {
           "status": "OK",
-          "value": "4050fa005438bc5f"
+          "value": "403a38007d193a36"
         }
       }
     },
@@ -259,19 +259,19 @@
       "expected": {
         "python": {
           "status": "OK",
-          "value": "3fc4997f986693b4"
+          "value": "3fafd06fbdddff3a"
         },
         "node": {
           "status": "OK",
-          "value": "3fc4997f986693b4"
+          "value": "3fafd06fbdddff3a"
         },
         "c": {
           "status": "OK",
-          "value": "3fc4997f986693b4"
+          "value": "3fafd06fbdddff3a"
         },
         "cpp": {
           "status": "OK",
-          "value": "3fc4997f986693b4"
+          "value": "3fafd06fbdddff3a"
         }
       }
     },
@@ -284,19 +284,19 @@
       "expected": {
         "python": {
           "status": "OK",
-          "value": "409925604189374c"
+          "value": "40836af833a2bf07"
         },
         "node": {
           "status": "OK",
-          "value": "409925604189374c"
+          "value": "40836af833a2bf07"
         },
         "c": {
           "status": "OK",
-          "value": "409925604189374c"
+          "value": "40836af833a2bf07"
         },
         "cpp": {
           "status": "OK",
-          "value": "409925604189374c"
+          "value": "40836af833a2bf07"
         }
       }
     },
@@ -309,19 +309,19 @@
       "expected": {
         "python": {
           "status": "OK",
-          "value": "3fe9bfdf7e8038a0"
+          "value": "3fd3e245d6aabf84"
         },
         "node": {
           "status": "OK",
-          "value": "3fe9bfdf7e8038a0"
+          "value": "3fd3e245d6aabf84"
         },
         "c": {
           "status": "OK",
-          "value": "3fe9bfdf7e8038a0"
+          "value": "3fd3e245d6aabf84"
         },
         "cpp": {
           "status": "OK",
-          "value": "3fe9bfdf7e8038a0"
+          "value": "3fd3e245d6aabf84"
         }
       }
     },
@@ -334,21 +334,174 @@
       "expected": {
         "python": {
           "status": "OK",
-          "value": "410840e38a84f617"
+          "value": "40f2ba87dfee6874"
         },
         "node": {
           "status": "OK",
-          "value": "410840e38a84f617"
+          "value": "40f2ba87dfee6874"
         },
         "c": {
           "status": "OK",
-          "value": "410840e38a84f617"
+          "value": "40f2ba87dfee6874"
         },
         "cpp": {
           "status": "OK",
-          "value": "410840e38a84f617"
+          "value": "40f2ba87dfee6874"
+        }
+      }
+    },
+    {
+      "id": "d03-anchor-one-mile-in-km",
+      "op": "km_to_miles",
+      "args": [
+        "0x1.9bfdf7e8038a0p+0"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "3ff0000000000000"
+        },
+        "node": {
+          "status": "OK",
+          "value": "3ff0000000000000"
+        },
+        "c": {
+          "status": "OK",
+          "value": "3ff0000000000000"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "3ff0000000000000"
+        }
+      }
+    },
+    {
+      "id": "d03-anchor-hundred-km",
+      "op": "km_to_miles",
+      "args": [
+        "0x1.9000000000000p+6"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "404f118d1f6acb3e"
+        },
+        "node": {
+          "status": "OK",
+          "value": "404f118d1f6acb3e"
+        },
+        "c": {
+          "status": "OK",
+          "value": "404f118d1f6acb3e"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "404f118d1f6acb3e"
+        }
+      }
+    },
+    {
+      "id": "d03-anchor-negative-km",
+      "op": "km_to_miles",
+      "args": [
+        "-0x1.0000000000000p+0"
+      ],
+      "expected": {
+        "python": {
+          "status": "OK",
+          "value": "bfe3e245d6aabf84"
+        },
+        "node": {
+          "status": "OK",
+          "value": "bfe3e245d6aabf84"
+        },
+        "c": {
+          "status": "OK",
+          "value": "bfe3e245d6aabf84"
+        },
+        "cpp": {
+          "status": "OK",
+          "value": "bfe3e245d6aabf84"
         }
       }
     }
-  ]
+  ],
+  "note": "The four keys under each vector's expected object carry ONE specification-derived expectation replicated per evaluator language. They are not four independent oracle results: the Python, Node ESM, C11 and C++11 evaluators were authored in one campaign, so their agreement is a cross-language consistency check, not independent verification. See oracle_provenance.per_case for how each expectation was produced.",
+  "oracle_provenance": {
+    "schema": "oaif.vector-provenance/1",
+    "derivation": "SPECIFICATION_CLAUSE",
+    "clause": [
+      "specifications/draft-numeric-semantics.md#mathematical-contract"
+    ],
+    "reference": "International Yard and Pound Agreement (1959): the international mile is exactly 1609.344 m, hence exactly 1.609344 km; IEEE 754-2019 for the binary64 format and correctly rounded division",
+    "author": "DELEGATED_AGENT",
+    "date": "2026-12-18",
+    "independent_signoff": "NOT_RECORDED",
+    "per_case": {
+      "d03-unit-celsius-freezing": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "the three correctly rounded binary64 steps named by the clause, in order (x*9, then /5, then +32); re-derived with exact rational arithmetic in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-unit-celsius-boiling": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "the three correctly rounded binary64 steps named by the clause, in order (x*9, then /5, then +32); re-derived with exact rational arithmetic in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-unit-celsius-crossover": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "the three correctly rounded binary64 steps named by the clause, in order (x*9, then /5, then +32); re-derived with exact rational arithmetic in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-unit-celsius-body": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "the three correctly rounded binary64 steps named by the clause, in order (x*9, then /5, then +32); re-derived with exact rational arithmetic in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-unit-celsius-negative-fraction": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "the three correctly rounded binary64 steps named by the clause, in order (x*9, then /5, then +32); re-derived with exact rational arithmetic in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-unit-celsius-very-cold": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "the three correctly rounded binary64 steps named by the clause, in order (x*9, then /5, then +32); re-derived with exact rational arithmetic in the 2026-12-18 remediation campaign and it matched the committed value"
+      },
+      "d03-unit-km-zero": {
+        "derivation": "AUTHORITATIVE_REFERENCE",
+        "method": "exact rational quotient x / binary64(1.609344) rounded to nearest-even; RECOMPUTED in the 2026-12-18 remediation campaign, which CHANGED this expectation because the committed value multiplied by 1.609344 instead of dividing (1 km is 0.621371 mi, not 1.609344 mi)"
+      },
+      "d03-unit-km-one": {
+        "derivation": "AUTHORITATIVE_REFERENCE",
+        "method": "exact rational quotient x / binary64(1.609344) rounded to nearest-even; RECOMPUTED in the 2026-12-18 remediation campaign, which CHANGED this expectation because the committed value multiplied by 1.609344 instead of dividing (1 km is 0.621371 mi, not 1.609344 mi)"
+      },
+      "d03-unit-km-marathon": {
+        "derivation": "AUTHORITATIVE_REFERENCE",
+        "method": "exact rational quotient x / binary64(1.609344) rounded to nearest-even; RECOMPUTED in the 2026-12-18 remediation campaign, which CHANGED this expectation because the committed value multiplied by 1.609344 instead of dividing (1 km is 0.621371 mi, not 1.609344 mi)"
+      },
+      "d03-unit-km-tenth": {
+        "derivation": "AUTHORITATIVE_REFERENCE",
+        "method": "exact rational quotient x / binary64(1.609344) rounded to nearest-even; RECOMPUTED in the 2026-12-18 remediation campaign, which CHANGED this expectation because the committed value multiplied by 1.609344 instead of dividing (1 km is 0.621371 mi, not 1.609344 mi)"
+      },
+      "d03-unit-km-thousand": {
+        "derivation": "AUTHORITATIVE_REFERENCE",
+        "method": "exact rational quotient x / binary64(1.609344) rounded to nearest-even; RECOMPUTED in the 2026-12-18 remediation campaign, which CHANGED this expectation because the committed value multiplied by 1.609344 instead of dividing (1 km is 0.621371 mi, not 1.609344 mi)"
+      },
+      "d03-unit-km-half": {
+        "derivation": "AUTHORITATIVE_REFERENCE",
+        "method": "exact rational quotient x / binary64(1.609344) rounded to nearest-even; RECOMPUTED in the 2026-12-18 remediation campaign, which CHANGED this expectation because the committed value multiplied by 1.609344 instead of dividing (1 km is 0.621371 mi, not 1.609344 mi)"
+      },
+      "d03-unit-km-large": {
+        "derivation": "AUTHORITATIVE_REFERENCE",
+        "method": "exact rational quotient x / binary64(1.609344) rounded to nearest-even; RECOMPUTED in the 2026-12-18 remediation campaign, which CHANGED this expectation because the committed value multiplied by 1.609344 instead of dividing (1 km is 0.621371 mi, not 1.609344 mi)"
+      },
+      "d03-anchor-one-mile-in-km": {
+        "derivation": "HAND_COMPUTED",
+        "method": "hand computed: the international mile is exactly 1.609344 km, so converting that many kilometres must return exactly 1 mile, and IEEE 754 division of a finite non-zero operand by itself is exactly 1.0"
+      },
+      "d03-anchor-hundred-km": {
+        "derivation": "HAND_COMPUTED",
+        "method": "hand computed: 100 km / 1.609344 km per mile = 62.1371192237334 mi, correctly rounded to binary64 as an exact rational quotient"
+      },
+      "d03-anchor-negative-km": {
+        "derivation": "HAND_COMPUTED",
+        "method": "hand computed: IEEE 754 division sign symmetry means -1 km converts to the negation of the 1 km result, so the expectation is the 1 km bits with the sign bit set"
+      }
+    }
+  }
 }
