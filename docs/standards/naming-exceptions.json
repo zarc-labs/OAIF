@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "comment": "Every tracked OAIF path must satisfy the naming rules in tests/test_repository_naming.py or be listed here with a reason, an owner and the requirement that fixes the name. The rules are not loosened to accommodate a name; a rename needs an owner decision plus a disposition-ledger row, so no entry here authorises one. Wave 2 recorded these names as they are.",
+  "comment": "Every tracked OAIF path must satisfy the naming rules in tests/test_repository_naming.py or be listed here with a reason, an owner and the requirement that fixes the name. The rules are not loosened to accommodate a name; a rename needs an owner decision plus a disposition-ledger row, so no entry here authorises one. Wave 2 recorded these names as they are. The 2026-12-18 owner-authorized codename cutover (governance/codename-cutover-decision-2026-12-18.json) renamed the D0x/E08 track paths; excepted entries now cite the semantic names, entries whose renamed paths conform to the convention were retired, and no rule was loosened.",
   "files": [
     {
       "path": ".github/PULL_REQUEST_TEMPLATE.md",
@@ -87,8 +87,8 @@
       "requirement": "exact"
     },
     {
-      "path": "bindings/d07/generated/model_metadata.json",
-      "reason": "Generator output of generators/model_metadata.py; the underscored stem mirrors the model_metadata artifact family (model_metadata.py, .mjs, .h) that tests/test_d07_model_metadata_generator.py and sdk/packaging-d07.md read by name",
+      "path": "bindings/model-metadata/generated/model_metadata.json",
+      "reason": "Generator output of generators/model_metadata.py; the underscored stem mirrors the model_metadata artifact family (model_metadata.py, .mjs, .h) that tests/test_model_metadata_generator.py and sdk/packaging-model-metadata.md read by name",
       "owner": "OAIF maintainers",
       "requirement": "exact"
     },
@@ -106,7 +106,7 @@
     },
     {
       "path": "conformance/check-binary32.mjs",
-      "reason": "Legacy hyphenated ES-module entry point run directly by .github/workflows/standalone-review.yml and mapped to the js-binary32 profile by conformance/run_review.py and conformance/d08_crosslang_aggregate.py; renaming it needs an owner decision and a ledger row",
+      "reason": "Legacy hyphenated ES-module entry point run directly by .github/workflows/standalone-review.yml and mapped to the js-binary32 profile by conformance/run_review.py and conformance/verification_crosslang_aggregate.py; renaming it needs an owner decision and a ledger row",
       "owner": "OAIF maintainers",
       "requirement": "exact"
     },
@@ -118,13 +118,13 @@
     },
     {
       "path": "conformance/check-dependency-negotiation.mjs",
-      "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_dependency_model.py and cited by docs/prog-d/D06-ownership.json",
+      "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_dependency_model.py and cited by docs/track-reports/negotiated-admission-ownership.json",
       "owner": "OAIF maintainers",
       "requirement": "exact"
     },
     {
       "path": "conformance/check-envelope-json.mjs",
-      "reason": "Legacy hyphenated ES-module entry point mapped to the js-envelope profile by conformance/run_review.py and conformance/d08_crosslang_aggregate.py and cited by docs/interop-profile-qualification-2026-12-17.md",
+      "reason": "Legacy hyphenated ES-module entry point mapped to the js-envelope profile by conformance/run_review.py and conformance/verification_crosslang_aggregate.py and cited by docs/interop-profile-qualification-2026-12-17.md",
       "owner": "OAIF maintainers",
       "requirement": "exact"
     },
@@ -135,8 +135,8 @@
       "requirement": "exact"
     },
     {
-      "path": "conformance/check-numeric-vectors-d03.mjs",
-      "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_d03_numeric_vectors.py and cross-checked against tests/native/d03_numeric_vectors.c/.cpp",
+      "path": "conformance/check-numeric-semantics-vectors.mjs",
+      "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_numeric_semantics_vectors.py and cross-checked against tests/native/numeric_semantics_vectors.c/.cpp",
       "owner": "OAIF maintainers",
       "requirement": "exact"
     },
@@ -160,7 +160,7 @@
     },
     {
       "path": "conformance/check-portable-types.mjs",
-      "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_portable_type_model.py and cited by docs/prog-d/D02-track-report.md",
+      "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_portable_type_model.py and cited by docs/track-reports/metamodel-core-track-report.md",
       "owner": "OAIF maintainers",
       "requirement": "exact"
     },
@@ -185,126 +185,6 @@
     {
       "path": "conformance/check-structured-types.mjs",
       "reason": "Legacy hyphenated ES-module entry point invoked by tests/test_structured_type_model.py and digest-pinned by the exact-main review register",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D01-ownership.json",
-      "reason": "Track ownership record whose filename carries the programme milestone identifier in its own \"track\" field; conformance/d08_bundle.py selects these documents by the docs/prog-d/DNN-* pattern, so the uppercase prefix is load-bearing",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D01-track-report.md",
-      "reason": "Track report for milestone D01, named by the same milestone identifier the ownership record carries; referenced by the disposition ledger and the D01 scoping documents",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D02-ownership.json",
-      "reason": "Track ownership record for milestone D02; the uppercase identifier matches its \"track\" field and the docs/prog-d/DNN-* selection pattern in conformance/d08_bundle.py",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D02-track-report.md",
-      "reason": "Track report for milestone D02, cited by D02-ownership.json and by the disposition ledger under its milestone-prefixed name",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D03-ownership.json",
-      "reason": "Track ownership record for milestone D03; the uppercase identifier matches its \"track\" field and the docs/prog-d/DNN-* selection pattern",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D03-track-report.md",
-      "reason": "Track report for milestone D03 (numeric semantics), cited by D03-ownership.json and the disposition ledger",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D04-ownership.json",
-      "reason": "Track ownership record for milestone D04 named literally by tests/test_d04_provenance_idl.py, which asserts the file exists at this path",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D04-track-report.md",
-      "reason": "Track report for milestone D04 named literally by tests/test_d04_provenance_idl.py; the provenance and IDL review record depends on that path",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D05-ownership.json",
-      "reason": "Track ownership record for milestone D05; the uppercase identifier matches its \"track\" field and the docs/prog-d/DNN-* selection pattern",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D05-track-report.md",
-      "reason": "Track report for milestone D05 (service semantics), cited by D05-ownership.json and the disposition ledger",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D06-ownership.json",
-      "reason": "Track ownership record for milestone D06; the uppercase identifier matches its \"track\" field and cites conformance/check-dependency-negotiation.mjs",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D06-track-report.md",
-      "reason": "Track report for milestone D06, cited by D06-ownership.json and the disposition ledger",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D07-ownership.json",
-      "reason": "Track ownership record for milestone D07; the uppercase identifier matches its \"track\" field and lists the generated model_metadata artifact family",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D07-track-report.md",
-      "reason": "Track report for milestone D07 (model metadata), cited by D07-ownership.json, sdk/packaging-d07.md and the disposition ledger",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D08-ownership.json",
-      "reason": "Track ownership record for milestone D08; conformance/d08_bundle.py selects the review bundle with the literal patterns docs/prog-d/D08-*.json and docs/prog-d/D08-*.md",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D08-track-report.md",
-      "reason": "Track report for milestone D08 selected by the literal docs/prog-d/D08-*.md pattern in conformance/d08_bundle.py, so the name is part of the bundle contract",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D09-ownership.json",
-      "reason": "Track ownership record for milestone D09; the uppercase identifier matches its \"track\" field and the docs/prog-d/DNN-* selection pattern",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-d/D09-track-report.md",
-      "reason": "Track report for milestone D09 (publication infrastructure), cited by docs/d09-publication-infrastructure-review.md and the disposition ledger",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-e/E08-ownership.json",
-      "reason": "Track ownership record for milestone E08; the uppercase identifier matches its \"track\" field and GOVERNANCE.md and docs/e08-release-engineering.md cite it by name",
-      "owner": "OAIF maintainers",
-      "requirement": "exact"
-    },
-    {
-      "path": "docs/prog-e/E08-track-report.md",
-      "reason": "Track report for milestone E08, cited by GOVERNANCE.md, docs/e08-release-engineering.md and the disposition ledger under its milestone-prefixed name",
       "owner": "OAIF maintainers",
       "requirement": "exact"
     },
@@ -343,6 +223,12 @@
     {
       "path": "examples/native/sdk_consumer",
       "reason": "Native SDK consumer example copied by conformance/check_sdk_install.py with shutil.copytree and configured by examples/native/sdk_consumer/CMakeLists.txt, so the directory name is the install-check contract",
+      "owner": "OAIF maintainers",
+      "requirement": "exact"
+    },
+    {
+      "path": "bindings/c/include/oaif/model_metadata",
+      "reason": "C include directory mirroring the underscored model_metadata artifact stem; CMakeLists.txt installs the public header there and sdk/oaif consumers include it by this path; renamed from the former d07 include directory by the owner-authorized codename cutover (governance/codename-cutover-decision-2026-12-18.json)",
       "owner": "OAIF maintainers",
       "requirement": "exact"
     }
