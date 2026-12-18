@@ -754,10 +754,11 @@ def reconcile_counts(index, census, checkouts):
                    "recorded_path": path}
         if row["repo"] == REPO_ZARC:
             prefixed = f"simulation/{path}"
-            if object_exists(repo, f"{source_revision}:{path}"):
-                raise RuntimeError(f"bare path unexpectedly present at {source_revision}: {path}")
-            if not object_exists(repo, f"{census_commit}:{prefixed}"):
-                raise RuntimeError(f"prefixed path unexpectedly absent at {census_commit}: {prefixed}")
+            for revision in (source_revision, census_commit):
+                if object_exists(repo, f"{revision}:{path}"):
+                    raise RuntimeError(f"bare path unexpectedly present at {revision}: {path}")
+                if not object_exists(repo, f"{revision}:{prefixed}"):
+                    raise RuntimeError(f"prefixed path unexpectedly absent at {revision}: {prefixed}")
             finding["finding"] = ("recorded anchor path omits the 'simulation/' directory "
                                   "prefix; the intended file exists at simulation/" + path +
                                   " at both the index source revision and the census commit, "
@@ -769,6 +770,18 @@ def reconcile_counts(index, census, checkouts):
             history = git(repo, "log", "--oneline", census_commit, "--", path).strip()
             if history:
                 raise RuntimeError(f"phantom path has history: {path}\n{history}")
+            # A census-backed alternative consumer, not a historical identity or rename.
+            alternate = "tests/zarc-contract-package.test.mjs"
+            if not any(entry["path"] == alternate and entry.get("lines") and
+                       entry.get("match_count", 0) > 0
+                       for record in census["records"]
+                       if record["record_type"] == row["record_type"]
+                       for entry in record["repositories"].get(row["repo"], [])):
+                raise RuntimeError(f"alternative consumer test absent from census for "
+                                   f"{row['record_type']}: {alternate}")
+            if not object_exists(repo, f"{census_commit}:{alternate}"):
+                raise RuntimeError(f"alternative consumer test unexpectedly absent at "
+                                   f"{census_commit}: {alternate}")
             finding["finding"] = ("phantom path: never existed in ZARC-Studio history "
                                   "(empty git log through the census commit and absent at "
                                   "the index source revision); the real consumer test is "
