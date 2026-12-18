@@ -2,6 +2,7 @@
   "schema": "oaif.contract-metamodel-coverage/1",
   "status": "REVIEW_ONLY",
   "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+  "provenance": "DELEGATED_AGENT_EXECUTED_2026-12-18",
   "entries": [
     {
       "id": "draft.oaif.observation/1",
@@ -98,21 +99,21 @@
       "id": "draft.oaif.d03-numeric-semantics/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-d03-numeric-semantics.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
       "id": "draft.oaif.observation-stream/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-d04-observation-stream.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     },
     {
       "id": "draft.oaif.observation-envelope-extension/1",
       "revision": "1.0.0",
       "specification": "specifications/draft-d04-observation-envelope-extension.md",
-      "disposition": "MAPPING_PENDING",
+      "disposition": "WORKED_METADATA_EXAMPLE",
       "rights": "NOT_RECORDED"
     }
   ]

@@ -10,6 +10,7 @@ BASE = ROOT / "metamodel/review-01"
 STATES = {"REFERENCED", "NOT_APPLICABLE", "OPEN"}
 ATTRIBUTES = frozenset(["purpose","scope","authority","applicability","capabilities","inputs","outputs","types","quantities","preconditions","postconditions","invariants","lifecycle","outcomes","recovery","timing","determinism","resources","concurrency","ownership","security","safety","compatibility","extensions","representations","bindings","dependencies","traceability","conformance","evidence","provenance_rights","limitations"])
 INTEGER = re.compile(r"(?:0|-?[1-9][0-9]*)")
+REVISION = re.compile(r"[a-f0-9]{40}")
 
 
 def require(ok, message):
@@ -41,6 +42,14 @@ def validate(model, coverage, registry, candidates):
         seen.add(key)
         require(row["status"] == "REVIEW_ONLY", "contract scope")
         require(row["source_commit"] == model["source_commit"], "source revision")
+        # ``source_commit`` is the revision the review series was opened against and is
+        # never rewritten. ``evidence_commit`` is the revision the sources cited by this
+        # row were actually inspected at, so a row added after the series base pin cannot
+        # silently claim inspection at a revision that did not yet contain its sources.
+        evidence = row.get("evidence_commit")
+        require(isinstance(evidence, str) and REVISION.fullmatch(evidence),
+                "missing evidence revision")
+        require((ROOT / row["specification"]).is_file(), "absent specification")
         require(row["specification"] == registered[key]["specification"], "source specification")
         require(bool(row["requirements"]) and set(row["requirements"]) <= requirements,
                 "candidate trace")
@@ -62,6 +71,7 @@ def validate(model, coverage, registry, candidates):
         expected = "WORKED_METADATA_EXAMPLE" if key in seen else "MAPPING_PENDING"
         require(row["disposition"] == expected, "coverage disposition")
         require(row["rights"] == registered[key]["rights_clearance"], "rights mismatch")
+        require((ROOT / row["specification"]).is_file(), "absent coverage specification")
         require(row["specification"] == registered[key]["specification"], "coverage source")
     require(covered == set(registered), "registry coverage missing")
 
