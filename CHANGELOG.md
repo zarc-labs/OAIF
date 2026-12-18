@@ -16,6 +16,19 @@ decision as a goal, not achieved.
 
 ### Added
 
+- `governance/full-tree-audit-evidence-2026-12-17.json` and
+  `tests/test_full_tree_audit_evidence.py`: measured audit evidence for issue
+  #24. Reconciles the disposition ledger's `baseline_commit`
+  (`95b7604`, 29 tracked files) against the current tree and concludes the
+  pair is an immutable historical pointer rather than a stale value, so it is
+  left byte-identical. Records the SPDX header rollout metric (4 files at
+  `51859e7` to 238 files at `c802ab7`, rolled out by `70d22e2` and merged by
+  pull request #147), the verification commands actually executed at
+  `c802ab7`, and a deterministic triage of all 87 `COMPLETE` disposition
+  entries. The ledger `status` stays
+  `PROVISIONAL_DISPOSITION_NOT_FULL_AUDIT`; no status is upgraded and nothing
+  normative is admitted. The test recomputes every recorded number from the
+  live tree and the Git object database (issue #24, 2026-12-17).
 - Draft release staging workflow `.github/workflows/release-staging.yml`
   (`workflow_dispatch`, optional exact revision): double-builds and verifies
   the release manifest, review SBOM, unsigned manifest provenance, draft
@@ -28,6 +41,19 @@ decision as a goal, not achieved.
   protection state of `main`/`pre-main`, the desired state per the approved
   branch policy, and the exact administrator `gh api` commands to apply it.
   Documents the action; performs no enforcement (issue #23, 2026-12-17).
+  Extended 2026-12-18 with the enforcement that was subsequently applied to
+  both branches: the exact payload, the API-shape constraint that the classic
+  protection endpoint rejects the whole update unless `restrictions` is supplied
+  explicitly, and an independent readback of all nine settings on each branch.
+  Six of the seven approved-policy elements are applied. The
+  administrator-bypass prohibition is deliberately left unapplied and recorded
+  as an owner decision, because a required approving review combined with
+  `enforce_admins: true` cannot be satisfied in an estate with no second human
+  reviewer. The record also reports that
+  `governance/admission-readiness.json` still reads `ADMINISTRATION REQUIRED`
+  for both branches and is a blob-pinned release-scope anchor at
+  `3ad1c0c`, so refreshing it — and the published status-site text derived from
+  it — is owner-gated and was not worked around (issue #23, 2026-12-18).
 - `governance/admission-decision-review-2026-12-17.json`: honest assessment of
   the eight admission gates for issue #16. All eight remain NOT RECORDED and
   none is recordable under delegated-agent authority, because the recorded
