@@ -4804,6 +4804,30 @@
    "consumers": "Ruff; tests/test_repository_naming.py; OAIF maintainers",
    "relevance": "toolchain configuration",
    "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/decision-records/2026-12-18-001-release-claim-scoping.md",
+   "disposition": "RETAIN",
+   "purpose": "Delegated release claim-scoping decision record (DELEGATED_AGENT_DECISION_2026-12-18)",
+   "consumers": "OAIF maintainers, reviewers and release consumers",
+   "relevance": "claim scoping and release honesty",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/decision-records/index.md",
+   "disposition": "RETAIN",
+   "purpose": "Index and conventions of the decision-records directory",
+   "consumers": "OAIF maintainers and reviewers",
+   "relevance": "decision-record discovery",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "tests/test_release_claim_scoping.py",
+   "disposition": "RETAIN",
+   "purpose": "CI gate for the release claim-scoping record against the admission register",
+   "consumers": "Standalone review verification workflow",
+   "relevance": "governance record verification",
+   "steward": "OAIF maintainers"
   }
  ]
 }
