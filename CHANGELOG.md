@@ -542,6 +542,24 @@ baseline**, a separate namespace that this product bump did not change.
   deviations rather than IEEE 754 behaviour, and no IEEE 754 conformance claim is
   made because no licensed copy of the standard was read (Wave-2 integration,
   2026-12-18).
+- The two newly gating OS legs were red on their first execution and are now green,
+  with each cause attributed from the job logs of run `50360987652` before anything was
+  changed. `.github/workflows/standalone-review.yml` declared no shell for
+  `platform-windows`, so its first step ran under pwsh and `set -eu` failed before any
+  test executed; the shell is now declared once at job level rather than per step, which
+  also means a future step cannot inherit pwsh silently. Four tracked C/C++ sources ended
+  without a final newline, which clang rejects under `-pedantic -Werror`
+  (`-Wnewline-eof`) while GCC stays silent, so only a macOS leg could observe the defect
+  at all; the four blob identities appear in no governance register, so the repair needed
+  no pin refresh. `tests/test_research_source_provenance.py` passed `newline=` to
+  `Path.read_text`, an argument added in Python 3.13 while CI pins 3.12, so the gate could
+  not construct its class on any runner and its 10 tests were silently absent (810 executed
+  rather than 820). And `governance/specification-corrigenda.json` pinned three
+  `COMPLETE` paths under a `git_blob` key, exceeding the pin-label drift ceiling by exactly
+  those rows: the ceiling moved 308 → 311 with the per-path reason recorded at the constant
+  rather than relabelling executable rows as `CONTROLLED EVIDENCE`, which the sibling gate
+  refuses (measured green on all three legs at `pre-main 033bd06c`, run `50364881622`;
+  `governance/platform-coverage.json` `execution_verification`; Wave-2 tail, 2026-12-18).
 
 ## [1.0.0] - 2026-12-18
 
