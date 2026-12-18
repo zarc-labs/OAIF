@@ -1,7 +1,11 @@
 """Positive and negative review metamodel metadata checks."""
+import re
+import subprocess
 import unittest
 
 from metamodel.validate_review import BASE, ROOT, read, validate, validate_types
+
+HEX40 = re.compile(r"[a-f0-9]{40}")
 
 
 class ReviewMetamodelTests(unittest.TestCase):
@@ -50,6 +54,77 @@ class ReviewMetamodelTests(unittest.TestCase):
         self.coverage["entries"].pop()
         with self.assertRaises(ValueError):
             self.check()
+
+    def test_no_registry_identity_remains_unmapped(self):
+        """Issue #57: every draft registry identity carries a worked mapping.
+
+        A ``MAPPING_PENDING`` disposition is only legitimate while the identity has no
+        semantic contract row, so this fails if any identity is left unmapped.
+        """
+        pending = [row["id"] for row in self.coverage["entries"]
+                   if row["disposition"] == "MAPPING_PENDING"]
+        self.assertEqual(pending, [])
+
+    def test_programme_d_identities_are_mapped(self):
+        """The three identities registered for issue #57 are each worked and covered."""
+        worked = {row["id"] for row in self.model["contracts"]}
+        covered = {row["id"] for row in self.coverage["entries"]
+                   if row["disposition"] == "WORKED_METADATA_EXAMPLE"}
+        for identity in ("draft.oaif.d03-numeric-semantics/1",
+                         "draft.oaif.observation-stream/1",
+                         "draft.oaif.observation-envelope-extension/1"):
+            self.assertIn(identity, worked)
+            self.assertIn(identity, covered)
+
+    def test_worked_disposition_requires_a_contract_row(self):
+        worked = {(row["id"], row["revision"]) for row in self.model["contracts"]}
+        for row in self.coverage["entries"]:
+            if row["disposition"] == "WORKED_METADATA_EXAMPLE":
+                self.assertIn((row["id"], row["revision"]), worked)
+
+    def test_missing_evidence_revision(self):
+        del self.model["contracts"][0]["evidence_commit"]
+        with self.assertRaises(ValueError):
+            self.check()
+
+    def test_malformed_evidence_revision(self):
+        self.model["contracts"][0]["evidence_commit"] = "pre-main"
+        with self.assertRaises(ValueError):
+            self.check()
+
+    def test_absent_specification_is_refused(self):
+        self.model["contracts"][0]["specification"] = "specifications/absent-draft.md"
+        with self.assertRaises(ValueError):
+            self.check()
+
+    def test_evidence_revision_holds_the_cited_sources(self):
+        """Each row's evidence revision must actually contain the sources it cites."""
+        head = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+                                       text=True).strip()
+        vectors = {row["id"]: row.get("vectors") for row in self.registry["entries"]}
+        for row in self.model["contracts"]:
+            revision = row["evidence_commit"]
+            self.assertRegex(revision, HEX40)
+            ancestor = subprocess.run(
+                ["git", "-C", str(ROOT), "merge-base", "--is-ancestor", revision, head],
+                capture_output=True)
+            self.assertEqual(ancestor.returncode, 0, f"{row['id']}: {revision} is not reachable from HEAD")
+            for path in (row["specification"], vectors[row["id"]]):
+                if not path:
+                    continue
+                held = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e",
+                                       f"{revision}:{path}"], capture_output=True)
+                self.assertEqual(held.returncode, 0,
+                                 f"{row['id']}: {path} is absent at {revision}")
+
+    def test_series_base_pin_is_not_rewritten(self):
+        """The series base pin stays byte-identical for every historical row."""
+        base = "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac"
+        self.assertEqual(self.model["source_commit"], base)
+        self.assertEqual(self.coverage["source_commit"], base)
+        for row in self.model["contracts"]:
+            self.assertEqual(row["source_commit"], base)
+            self.assertNotEqual(row["evidence_commit"], "")
 
     def test_reversed_integer_bounds(self):
         self.types["types"][0]["lower"] = "2147483648"

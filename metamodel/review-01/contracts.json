@@ -3,6 +3,7 @@
   "status": "REVIEW_ONLY",
   "normative_admission": false,
   "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+  "provenance": "DELEGATED_AGENT_EXECUTED_2026-12-18",
   "attribute_states": {
     "REFERENCED": "Existing draft source defines a scoped aspect; this record is informative.",
     "NOT_APPLICABLE": "Proposed scope-based exclusion with rationale; requires review.",
@@ -48,6 +49,7 @@
       "revision": "1.0.0",
       "specification": "specifications/draft-observation-profile.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "status": "REVIEW_ONLY",
       "requirements": [
         "OAIF-REQ-C002",
@@ -202,6 +204,7 @@
       "revision": "1.0.0",
       "specification": "specifications/draft-numeric-profile.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "status": "REVIEW_ONLY",
       "requirements": [
         "OAIF-REQ-C002",
@@ -349,6 +352,7 @@
       "revision": "1.0.0",
       "specification": "specifications/draft-binary32-profile.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "status": "REVIEW_ONLY",
       "requirements": [
         "OAIF-REQ-C002",
@@ -495,6 +499,7 @@
       "revision": "1.0.0",
       "specification": "specifications/draft-stateful-profile.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "status": "REVIEW_ONLY",
       "requirements": [
         "OAIF-REQ-C002",
@@ -643,6 +648,7 @@
       "revision": "1.0.0",
       "specification": "specifications/draft-stateful-profile.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "status": "REVIEW_ONLY",
       "requirements": [
         "OAIF-REQ-C005",
@@ -789,6 +795,7 @@
       "revision": "1.0.0",
       "specification": "specifications/draft-stateful-profile.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "status": "REVIEW_ONLY",
       "requirements": [
         "OAIF-REQ-C005",
@@ -935,6 +942,7 @@
       "revision": "1.0.0",
       "specification": "specifications/draft-stateful-profile.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "status": "REVIEW_ONLY",
       "requirements": [
         "OAIF-REQ-C004",
@@ -1080,6 +1088,7 @@
       "revision": "1.0.0",
       "specification": "specifications/draft-observation-envelope-profile.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "status": "REVIEW_ONLY",
       "requirements": [
         "OAIF-REQ-C002",
@@ -1236,6 +1245,7 @@
       "revision": "1.0.0",
       "specification": "specifications/draft-governed-service-profile.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "status": "REVIEW_ONLY",
       "requirements": [
         "OAIF-REQ-C005",
@@ -1383,6 +1393,7 @@
       "revision": "1.0.0",
       "specification": "specifications/draft-negotiated-admission-profile.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "status": "REVIEW_ONLY",
       "requirements": [
         "OAIF-REQ-C004",
@@ -1530,6 +1541,7 @@
       "revision": "1.0.0",
       "specification": "specifications/draft-envelope-json-profile.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "status": "REVIEW_ONLY",
       "requirements": [
         "OAIF-REQ-C002",
@@ -1676,6 +1688,7 @@
       "revision": "1.0.0",
       "specification": "specifications/draft-measurement-diagnostic-profiles.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "status": "REVIEW_ONLY",
       "requirements": [
         "OAIF-REQ-C003",
@@ -1823,6 +1836,7 @@
       "revision": "1.0.0",
       "specification": "specifications/draft-measurement-diagnostic-profiles.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "status": "REVIEW_ONLY",
       "requirements": [
         "OAIF-REQ-C004",
@@ -1962,6 +1976,450 @@
         "limitations": {
           "state": "REFERENCED",
           "detail": "No payload, command, authentication or protected-data handling defined."
+        }
+      }
+    },
+    {
+      "id": "draft.oaif.d03-numeric-semantics/1",
+      "revision": "1.0.0",
+      "specification": "specifications/draft-d03-numeric-semantics.md",
+      "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "49e1ad44fd932029b7e88148795edaae45fa3c82",
+      "status": "REVIEW_ONLY",
+      "requirements": [
+        "OAIF-REQ-C002",
+        "OAIF-REQ-C003",
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C011",
+        "OAIF-REQ-C025",
+        "OAIF-REQ-C073",
+        "OAIF-REQ-C076",
+        "OAIF-REQ-C078"
+      ],
+      "attributes": {
+        "purpose": {
+          "state": "REFERENCED",
+          "detail": "Define the D03 numeric and quantity operation contract: exact rational scaling, Q16 fixed-point scaling, saturating addition/multiplication, binary64 exactness and two unit conversions."
+        },
+        "scope": {
+          "state": "REFERENCED",
+          "detail": "Mathematical operations over signed 32-bit integers and binary64 values expressed as synthetic vectors; no product signal, wire format or storage layout."
+        },
+        "authority": {
+          "state": "REFERENCED",
+          "detail": "Review-only draft; ZARC remains current product contract authority."
+        },
+        "applicability": {
+          "state": "REFERENCED",
+          "detail": "Only implementations or tools selecting this scoped draft; no universal runtime obligation."
+        },
+        "capabilities": {
+          "state": "REFERENCED",
+          "detail": "fixed_scale, q16_mul, sat_add, sat_mul, f64_exact, celsius_to_fahrenheit and km_to_miles; fixed_scale never saturates or wraps."
+        },
+        "inputs": {
+          "state": "REFERENCED",
+          "detail": "Decimal integer operands within [-2147483648, 2147483647], a positive exact rational scale, one of four named rounding modes, and hexadecimal float strings for binary64 arguments."
+        },
+        "outputs": {
+          "state": "REFERENCED",
+          "detail": "One result line `<id> <STATUS> <value>` carrying a decimal integer or 16 lowercase hexadecimal binary64 digits, or null when the outcome carries no value."
+        },
+        "types": {
+          "state": "REFERENCED",
+          "detail": "Signed 32-bit integer domain, exact rational scale and the rounding modes half_away, half_even, floor and ceil, declared independently of any encoding."
+        },
+        "quantities": {
+          "state": "REFERENCED",
+          "detail": "Celsius to Fahrenheit as an affine binary64 conversion and kilometre to mile as a binary64 scale; general unit algebra and dimensional analysis remain open."
+        },
+        "preconditions": {
+          "state": "REFERENCED",
+          "detail": "Every integer argument inside the signed 32-bit interval and a positive denominator."
+        },
+        "postconditions": {
+          "state": "REFERENCED",
+          "detail": "Pure evaluation with no consumer-state change, no persistent effect and no mutation of operands."
+        },
+        "invariants": {
+          "state": "REFERENCED",
+          "detail": "An out-of-interval argument yields INVALID with no result; a rounded result outside the interval yields OVERFLOW and never saturates or wraps inside fixed_scale."
+        },
+        "lifecycle": {
+          "state": "NOT_APPLICABLE",
+          "detail": "Stateless mathematical operation with no service or object lifecycle to describe."
+        },
+        "outcomes": {
+          "state": "REFERENCED",
+          "detail": "OK, OVERFLOW, INVALID, SATURATED and NOT_EXACT are the complete declared outcome set."
+        },
+        "recovery": {
+          "state": "NOT_APPLICABLE",
+          "detail": "No recoverable state; a refusal leaves no partial result."
+        },
+        "timing": {
+          "state": "NOT_APPLICABLE",
+          "detail": "No clock, clock domain or real-time behaviour is claimed."
+        },
+        "determinism": {
+          "state": "REFERENCED",
+          "detail": "Exact rational arithmetic with a named rounding mode is deterministic; the reference evaluator uses arbitrary-precision integer arithmetic."
+        },
+        "resources": {
+          "state": "OPEN",
+          "detail": "Not established by the scoped draft; further applicability or qualification review required."
+        },
+        "concurrency": {
+          "state": "OPEN",
+          "detail": "Concurrent invocation and synchronization guarantees are not qualified."
+        },
+        "ownership": {
+          "state": "NOT_APPLICABLE",
+          "detail": "Operands are values; no ownership, lifetime or borrowing model is defined."
+        },
+        "security": {
+          "state": "OPEN",
+          "detail": "No authentication, trust or integrity mechanism is established."
+        },
+        "safety": {
+          "state": "OPEN",
+          "detail": "No product assurance or safety qualification."
+        },
+        "compatibility": {
+          "state": "OPEN",
+          "detail": "Compatibility dispositions for future revisions of this identity are not established."
+        },
+        "extensions": {
+          "state": "OPEN",
+          "detail": "Extension rules for additional operations or rounding modes are not defined."
+        },
+        "representations": {
+          "state": "REFERENCED",
+          "detail": "binary64 bits are published as 16 lowercase hexadecimal digits, big-endian; no ABI, byte order or wire layout is normative."
+        },
+        "bindings": {
+          "state": "REFERENCED",
+          "detail": "Four evaluators (Python, Node ESM, C11, C++11) publish per-vector expected outcomes for the same semantic result line."
+        },
+        "dependencies": {
+          "state": "REFERENCED",
+          "detail": "Reuses the signed 32-bit domain of draft.oaif.numeric-scaling/1 and the binary64 conversion vocabulary of draft.oaif.binary32-conversion/1."
+        },
+        "traceability": {
+          "state": "REFERENCED",
+          "detail": "Candidate requirement links only; not verified fulfillment."
+        },
+        "conformance": {
+          "state": "REFERENCED",
+          "detail": "Registered review check py-d03-numeric over six fixture families sharing this contract identity."
+        },
+        "evidence": {
+          "state": "REFERENCED",
+          "detail": "112 vectors with per-evaluator expected outcomes executed by four implementations authored within one programme; agreement is review evidence, not independent organizational conformance."
+        },
+        "provenance_rights": {
+          "state": "OPEN",
+          "detail": "Registry rights clearance NOT_RECORDED; no admission."
+        },
+        "limitations": {
+          "state": "REFERENCED",
+          "detail": "No IEEE-754 conformance claim beyond the executed vectors; no hardware, product or runtime qualification."
+        }
+      }
+    },
+    {
+      "id": "draft.oaif.observation-stream/1",
+      "revision": "1.0.0",
+      "specification": "specifications/draft-d04-observation-stream.md",
+      "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "49e1ad44fd932029b7e88148795edaae45fa3c82",
+      "status": "REVIEW_ONLY",
+      "requirements": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C014",
+        "OAIF-REQ-C015",
+        "OAIF-REQ-C017",
+        "OAIF-REQ-C018",
+        "OAIF-REQ-C076",
+        "OAIF-REQ-C083",
+        "OAIF-REQ-C084"
+      ],
+      "attributes": {
+        "purpose": {
+          "state": "REFERENCED",
+          "detail": "Define epoch, restart, sequence-continuity and clock-domain semantics for an observation stream document."
+        },
+        "scope": {
+          "state": "REFERENCED",
+          "detail": "Synthetic stream documents parsed by review models; not a durable store, transport, trusted epoch allocator or clock authority."
+        },
+        "authority": {
+          "state": "REFERENCED",
+          "detail": "Review-only draft; ZARC remains current product contract authority."
+        },
+        "applicability": {
+          "state": "REFERENCED",
+          "detail": "Only implementations or tools selecting this scoped draft; no universal runtime obligation."
+        },
+        "capabilities": {
+          "state": "REFERENCED",
+          "detail": "Stream admission with per-epoch sequence continuity, annotated epoch transitions and declared clock domains."
+        },
+        "inputs": {
+          "state": "REFERENCED",
+          "detail": "Stream document with contract, revision, producer, stream, clock_domains, first_epoch and records; each record carries epoch, sequence, clock_domain and quality."
+        },
+        "outputs": {
+          "state": "REFERENCED",
+          "detail": "An accepted stream or an explicit refusal outcome; the model never repairs or rewrites input."
+        },
+        "types": {
+          "state": "REFERENCED",
+          "detail": "Sequences and timestamps are unsigned integers bounded by 2^53 - 1 and quality is one of synchronized, holdover, local or lost."
+        },
+        "quantities": {
+          "state": "NOT_APPLICABLE",
+          "detail": "The stream contract carries no physical quantity; quantities are declared by the referenced observation envelope contracts."
+        },
+        "preconditions": {
+          "state": "REFERENCED",
+          "detail": "Declared clock domains and a declared first_epoch present in the stream document."
+        },
+        "postconditions": {
+          "state": "REFERENCED",
+          "detail": "Accepted records advance ordering state within the current epoch; refused records leave state unchanged."
+        },
+        "invariants": {
+          "state": "REFERENCED",
+          "detail": "The first record epoch equals first_epoch and carries no restart; within one epoch sequence starts at 0 and increases by exactly one."
+        },
+        "lifecycle": {
+          "state": "REFERENCED",
+          "detail": "An epoch transition requires a restart annotation whose previous_epoch equals the current epoch; after a restart the sequence begins at 0 again."
+        },
+        "outcomes": {
+          "state": "REFERENCED",
+          "detail": "ACCEPTED, FIRST_EPOCH_MISMATCH, RESTART_WITHOUT_PREDECESSOR, SEQUENCE_NOT_INITIAL, DUPLICATE_SEQUENCE_ID, SEQUENCE_REGRESSION, SEQUENCE_GAP, UNANNOTATED_EPOCH_TRANSITION, RESTART_EPOCH_MISMATCH, RESTART_SAME_EPOCH, EPOCH_REGRESSION, UNKNOWN_CLOCK_DOMAIN, TIMESTAMP_REGRESSION, INVALID_DOCUMENT and INVALID_CLOCK_ANNOTATION."
+        },
+        "recovery": {
+          "state": "REFERENCED",
+          "detail": "Recovery is an explicit annotated epoch transition; a retired epoch cannot be reused and durable replay protection is not established."
+        },
+        "timing": {
+          "state": "REFERENCED",
+          "detail": "Timestamps are compared only within one declared clock domain and must not regress for records of quality other than lost."
+        },
+        "determinism": {
+          "state": "REFERENCED",
+          "detail": "Admission is a pure function of the parsed document; the Python and JavaScript models accept or refuse the same documents."
+        },
+        "resources": {
+          "state": "OPEN",
+          "detail": "Not established by the scoped draft; further applicability or qualification review required."
+        },
+        "concurrency": {
+          "state": "OPEN",
+          "detail": "Concurrent stream writers and synchronization guarantees are not qualified."
+        },
+        "ownership": {
+          "state": "REFERENCED",
+          "detail": "Producer, stream and clock domain identity are declared externally by the document, never inferred by the model."
+        },
+        "security": {
+          "state": "OPEN",
+          "detail": "No authentication, trust or durability mechanism is established for stream documents."
+        },
+        "safety": {
+          "state": "OPEN",
+          "detail": "No product assurance or safety qualification."
+        },
+        "compatibility": {
+          "state": "OPEN",
+          "detail": "Compatibility dispositions against other observation revisions are not established."
+        },
+        "extensions": {
+          "state": "OPEN",
+          "detail": "Extension rules for additional stream annotations are not defined."
+        },
+        "representations": {
+          "state": "OPEN",
+          "detail": "Not established by the scoped draft; further applicability or qualification review required."
+        },
+        "bindings": {
+          "state": "OPEN",
+          "detail": "No qualified language binding is declared for this contract identity."
+        },
+        "dependencies": {
+          "state": "REFERENCED",
+          "detail": "Reuses the identity and clock context of draft.oaif.observation-envelope/1 and the clock-quality vocabulary of draft.oaif.clock-quality/1."
+        },
+        "traceability": {
+          "state": "REFERENCED",
+          "detail": "Candidate requirement links only; not verified fulfillment."
+        },
+        "conformance": {
+          "state": "REFERENCED",
+          "detail": "Registered review check py-d04-epoch-stream over the d04-epoch-stream fixture family."
+        },
+        "evidence": {
+          "state": "REFERENCED",
+          "detail": "24 vectors with per-language expected outcomes executed by metamodel/epoch_model.py and its JavaScript mirror, authored within one programme; no independent qualification asserted."
+        },
+        "provenance_rights": {
+          "state": "OPEN",
+          "detail": "Registry rights clearance NOT_RECORDED; no admission."
+        },
+        "limitations": {
+          "state": "REFERENCED",
+          "detail": "Not a durable store, trusted epoch allocator or clock authority; physical clock accuracy remains target-specific qualification and is out of scope."
+        }
+      }
+    },
+    {
+      "id": "draft.oaif.observation-envelope-extension/1",
+      "revision": "1.0.0",
+      "specification": "specifications/draft-d04-observation-envelope-extension.md",
+      "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
+      "evidence_commit": "49e1ad44fd932029b7e88148795edaae45fa3c82",
+      "status": "REVIEW_ONLY",
+      "requirements": [
+        "OAIF-REQ-C005",
+        "OAIF-REQ-C007",
+        "OAIF-REQ-C012",
+        "OAIF-REQ-C016",
+        "OAIF-REQ-C076",
+        "OAIF-REQ-C082",
+        "OAIF-REQ-C083"
+      ],
+      "attributes": {
+        "purpose": {
+          "state": "REFERENCED",
+          "detail": "Extend observation-envelope identity, provenance chain, restart annotation and explicit clock uncertainty without editing the base contract."
+        },
+        "scope": {
+          "state": "REFERENCED",
+          "detail": "Extended synthetic envelope documents with syntactic digest handling only; no transport, persistence or runtime claim."
+        },
+        "authority": {
+          "state": "REFERENCED",
+          "detail": "Review-only draft; ZARC remains current product contract authority."
+        },
+        "applicability": {
+          "state": "REFERENCED",
+          "detail": "Only implementations or tools selecting this scoped draft; no universal runtime obligation."
+        },
+        "capabilities": {
+          "state": "REFERENCED",
+          "detail": "Envelope admission with a bounded provenance chain, restart annotation, explicit uncertainty and optional value_ppm."
+        },
+        "inputs": {
+          "state": "REFERENCED",
+          "detail": "Required contract, revision, producer, stream, quantity, build, configuration, epoch, clock_domain, sequence, clock, status, unit and provenance; optional restart and value_ppm."
+        },
+        "outputs": {
+          "state": "REFERENCED",
+          "detail": "VALID_ENVELOPE_EXTENSION or an explicit refusal outcome; the model never repairs input."
+        },
+        "types": {
+          "state": "REFERENCED",
+          "detail": "Identity tuple (producer, stream, quantity, build, configuration, epoch, clock_domain); uncertainty bounded by 2^53 - 1, value_ppm bounded by 1000000 and digests restricted to 64 lowercase hexadecimal characters."
+        },
+        "quantities": {
+          "state": "REFERENCED",
+          "detail": "Only the dimensionless unit `1` is admitted, with value_ppm bounded by 1000000; general unit algebra and affine conversions remain open."
+        },
+        "preconditions": {
+          "state": "REFERENCED",
+          "detail": "All required envelope fields present and the identity tuple internally consistent."
+        },
+        "postconditions": {
+          "state": "REFERENCED",
+          "detail": "Pure admission check with no consumer-state change and no persistent effect."
+        },
+        "invariants": {
+          "state": "REFERENCED",
+          "detail": "The provenance chain holds at most 16 links and a restart whose previous_epoch equals the record epoch is refused."
+        },
+        "lifecycle": {
+          "state": "REFERENCED",
+          "detail": "A restart annotation carries previous_epoch and restart_id across epoch transitions."
+        },
+        "outcomes": {
+          "state": "REFERENCED",
+          "detail": "VALID_ENVELOPE_EXTENSION, INVALID_STRUCTURE, INVALID_VALUE, INVALID_CLOCK_ANNOTATION, PROVENANCE_MALFORMED, PROVENANCE_CYCLE and RESTART_EPOCH_MISMATCH."
+        },
+        "recovery": {
+          "state": "NOT_APPLICABLE",
+          "detail": "No recovery state; a refusal leaves no partial envelope."
+        },
+        "timing": {
+          "state": "REFERENCED",
+          "detail": "clock.uncertainty_us is an explicit unsigned microsecond value compared only within one declared clock domain."
+        },
+        "determinism": {
+          "state": "REFERENCED",
+          "detail": "Admission is a pure function of the parsed document across the Python and JavaScript mirrors."
+        },
+        "resources": {
+          "state": "REFERENCED",
+          "detail": "The only published bound is the 16-link provenance chain ceiling; no memory, time or throughput bound is claimed."
+        },
+        "concurrency": {
+          "state": "OPEN",
+          "detail": "Concurrent invocation and synchronization guarantees are not qualified."
+        },
+        "ownership": {
+          "state": "REFERENCED",
+          "detail": "Producer and configuration identity are declared by the document and never asserted by the model."
+        },
+        "security": {
+          "state": "OPEN",
+          "detail": "Digests are syntactic only: no expected-pin comparison, authentication, trust or durability claim is established."
+        },
+        "safety": {
+          "state": "OPEN",
+          "detail": "No product assurance or safety qualification."
+        },
+        "compatibility": {
+          "state": "REFERENCED",
+          "detail": "Extends draft.oaif.observation-envelope/1 without editing it; the base identity tuple and clock vocabulary are preserved."
+        },
+        "extensions": {
+          "state": "REFERENCED",
+          "detail": "restart and value_ppm are the declared optional extensions of the base envelope."
+        },
+        "representations": {
+          "state": "OPEN",
+          "detail": "Not established by the scoped draft; further applicability or qualification review required."
+        },
+        "bindings": {
+          "state": "OPEN",
+          "detail": "No qualified language binding is declared for this contract identity."
+        },
+        "dependencies": {
+          "state": "REFERENCED",
+          "detail": "References draft.oaif.observation-envelope/1 and draft.oaif.observation-stream/1."
+        },
+        "traceability": {
+          "state": "REFERENCED",
+          "detail": "Candidate requirement links only; not verified fulfillment."
+        },
+        "conformance": {
+          "state": "REFERENCED",
+          "detail": "Registered review check py-d04-envelope-extension over the d04-observation-provenance fixture family."
+        },
+        "evidence": {
+          "state": "REFERENCED",
+          "detail": "18 vectors with per-language expected outcomes executed by conformance/observation_extensions.py and its JavaScript mirror, authored within one programme; no independent qualification asserted."
+        },
+        "provenance_rights": {
+          "state": "OPEN",
+          "detail": "Registry rights clearance NOT_RECORDED; no admission."
+        },
+        "limitations": {
+          "state": "REFERENCED",
+          "detail": "Digest syntax is not verification; physical clock accuracy remains target-specific qualification and is out of scope."
         }
       }
     }

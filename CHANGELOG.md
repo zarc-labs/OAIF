@@ -94,6 +94,34 @@ decision as a goal, not achieved.
   `metamodel/review-01/coverage.json`,
   `conformance/run_review.py`); all remain DRAFT with rights NOT_RECORDED and
   no normative admission (issue #57) (2026-12-17).
+- Complete semantic metamodel mappings for the three registry identities the
+  standards wave registered without mapping
+  (`metamodel/review-01/contracts.json`,
+  `metamodel/review-01/coverage.json`): `draft.oaif.d03-numeric-semantics/1`,
+  `draft.oaif.observation-stream/1` and `draft.oaif.observation-envelope-extension/1`
+  now carry the full 32-attribute review model, so no draft registry identity
+  remains `MAPPING_PENDING`. Each mapping is traced to existing candidate
+  requirements and to the contract's own registered specification and fixture
+  family; no runtime code, product struct layout or new normative obligation is
+  added (`metamodel/review-01/README.md`, issue #57,
+  DELEGATED_AGENT_EXECUTED_2026-12-18) (2026-12-18).
+- Per-row provenance gate for the review metamodel
+  (`metamodel/validate_review.py`, `tests/test_review_metamodel.py`): every
+  contract row must record a 40-hex `evidence_commit` and a specification that
+  exists in the tree, and the test resolves the claim against Git by requiring
+  the revision to be reachable from HEAD and to actually contain the row's
+  specification and registered vector file. The series base pin
+  `a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac` is asserted unchanged so a later
+  row can never claim inspection at a revision that did not hold its sources.
+  Eight new positive and negative cases take the module from 12 to 20
+  (issue #57) (2026-12-18).
+- Reviewed successor pins for the two consolidated evidence inputs the mapping
+  completion changed (`tests/test_consolidated_evidence.py`):
+  `metamodel/review-01/contracts.json` and `tests/test_review_metamodel.py`
+  keep their historical pins and now require the exact reviewed successor at
+  the index's recorded source revision, following the existing
+  `registry/draft-interfaces.json` precedent. Unlisted drift still fails
+  (issue #57) (2026-12-18).
 - Portable simulation/observation/engineering interoperability profile
   qualification review input
   (`docs/interop-profile-qualification-2026-12-17.md`,
