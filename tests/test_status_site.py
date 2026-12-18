@@ -104,9 +104,8 @@ class StatusSiteTests(unittest.TestCase):
             self.assertTrue(path.startswith("tests/test_") and path.endswith(".py"))
         self.assertIn(facts["contract_sha256"], page)
         self.assertIn(facts["current_authority"], page)
-        self.assertEqual(
-            sorted(facts["record_sources"].values()),
-            [POLICY, READINESS, REGISTRY, ENFORCEMENT])
+        self.assertEqual(set(facts["record_sources"].values()),
+                         {POLICY, READINESS, REGISTRY, ENFORCEMENT})
         for name, path in facts["record_sources"].items():
             self.assertIn(path, page, f"{name} record path is not credited on the page")
 
@@ -178,7 +177,7 @@ class StatusSiteTests(unittest.TestCase):
             applied["readback_at"] = sentinel
             for values in applied["readback"].values():
                 values["enforce_admins"] = True
-                values.pop("required_conversation_resolution")
+                values.pop("required_conversation_resolution", None)
                 values["required_signatures"] = True
 
         original = self.build_and_read(self.tempdir())[0]
