@@ -152,3 +152,6 @@ jobs:
           name: oaif-draft-release-staging-${{ env.OAIF_REVISION }}
           path: staged/
           if-no-files-found: error
+          # Bounded: this staged set is reproducible by re-dispatching the workflow at
+          # the exact revision and its digests are committed, so it need not persist.
+          retention-days: 14
