@@ -66,6 +66,9 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    # The build job is bounded at 10 minutes; the deploy step against the same
+    # Pages artifact observed 11s, so only an unbounded wait could stall a release.
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
