@@ -245,8 +245,8 @@ class BindingRefusalTests(unittest.TestCase):
         # This is the retired heuristic: 63 rows once claimed executable-test because
         # the candidate's free-text method happened to contain "test". Rows that still
         # say "test" but name no executing case must be reported below that class.
-        demoted = [r for r in sorted(records_in)
-                   if "test" in records_in[r]["method"]
+        demoted = [r for r in sorted(self.records_in)
+                   if "test" in self.records_in[r]["method"]
                    and self.results[r]["disposition"] != "executable-test"]
         self.assertTrue(demoted, "the substring heuristic would still promote every row")
         for requirement in demoted:

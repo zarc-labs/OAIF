@@ -269,3 +269,38 @@ new numbered record).
   covers repository surfaces only, since CI cannot trust network fetches.
 - The finding at `governance/production-qualification.md:11` stays open
   until the owning owner/agent corrects it.
+
+## Amendments (2026-12-18, later the same day)
+
+This record's **decision** is unchanged and stays in force: the OAIF
+interface library `1.0.0` remains an engineering / conformance candidate and
+nothing here records an admission, clearance or production claim. Three of
+its point-in-time observations were overtaken by events and are corrected in
+place, as amendments rather than by rewriting the dated findings above:
+
+1. **Finding 5 is closed.** `governance/production-qualification.md:11` no
+   longer tells a maintainer to preserve an unfetchable `pre-1.0.0` ref; it
+   now states the measured tag and release counts and keeps commit
+   `088d70c2e30953c09c46e988a8ce422d35174402` as the durable pointer.
+2. **"0 tags, 0 releases" was true only for the instant it was measured.**
+   The estate rescue re-published eleven `archive/2026-12-18/**` WIP
+   snapshot tags, so the accurate statement is *no version tag and no GitHub
+   Release*. The `not_claimed` row and the surface findings are reworded to
+   that effect; the substance — this record creates no release surface — is
+   unchanged.
+3. **The README and status-site quotations above are pre-correction text.**
+   `README.md` line 11 now says a version declaration "by itself creates no
+   tag, GitHub Release or release asset", and its status-site determinism
+   sentence is qualified the way `governance/build_status_site.py` already
+   qualifies it: commit-derived content is byte-identical across rebuilds,
+   with the live open-issue snapshot the single unpinned exception.
+
+Separately, the owner issued the release authorization this record listed as
+missing: on 2026-12-18 the owner authorized the release **act** for a 1.0.0
+engineering / conformance candidate, with staged artifacts. That authorization
+does not touch this record's machine block or any of the eight `NOT RECORDED`
+admission decisions, which stay `NOT RECORDED` with `evidence: null`; it is
+recorded in its own numbered record because a release act and an admission
+decision are different authorities. Publishing to a normative or production
+release remains unauthorized.
+

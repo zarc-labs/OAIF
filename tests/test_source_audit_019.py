@@ -88,6 +88,26 @@ class SourceAudit019Tests(unittest.TestCase):
                     ).decode().strip()
                     self.assertEqual(blob, "d7977d30ed4d4d355aa389796cbeb45883cfd2bf")
                     continue
+                if (row["path"] == "tests/test_observation_profile.py"
+                        and row["git_blob"] == "fc109d818f9120827d7537bfe099a59b028667ad"):
+                    # The 2026-12-18 verification-bundle disposition work added one
+                    # marker comment line above the cited executing case, in the form
+                    # "Verification-bundle disposition binding: executing case for
+                    # OAIF-REQ-CNNN (see conformance/verification_disposition.py)". The
+                    # audited observation - Python/schema parity and no mutation - is
+                    # the same code the audit read. Reproduce the audited blob at the
+                    # audit commit, then require the exact reviewed successor; any other
+                    # drift still fails.
+                    audited = subprocess.check_output([
+                        "git", "-C", str(ROOT), "rev-parse",
+                        row["commit"] + ":" + row["path"],
+                    ]).decode().strip()
+                    self.assertEqual(audited, row["git_blob"])
+                    blob = subprocess.check_output(
+                        ["git", "-C", str(ROOT), "rev-parse", ":" + row["path"]]
+                    ).decode().strip()
+                    self.assertEqual(blob, "beb0cacf5e5f1d276acd557fb1908db64e71a62a")
+                    continue
                 if (row["path"] == "specifications/draft-common-vocabulary.md"
                         and row["git_blob"] == "d2f28d04cec903f2a7480d01fc19f70b1a843bd0"):
                     # The RFC 2119/817 keywords wave (owner-directed) added

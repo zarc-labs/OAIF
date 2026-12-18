@@ -4844,6 +4844,38 @@
    "consumers": "OAIF reviewers and the repository owner; indexed by governance/decision-records/index.md; extends governance/decision-records/2026-12-18-001-release-claim-scoping.md",
    "relevance": "governance admission and claim-truthfulness record",
    "steward": "OAIF sole accountable account NewtonRedRing (the label 'OAIF maintainers' resolves to no GitHub principal; see this record)"
+  },
+  {
+   "path": "idl/version-domain-v1.json",
+   "disposition": "RETAIN",
+   "purpose": "Single machine-readable version domain and compatibility clause set shared by every evaluator",
+   "consumers": "metamodel and conformance version reviewers and the cross-language parity checks",
+   "relevance": "version domain semantics and contract parity",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "metamodel/check_version_domain_parity.mjs",
+   "disposition": "RETAIN",
+   "purpose": "JavaScript parity reporter that runs every registered version-domain case through the JS evaluator",
+   "consumers": "tests/test_versioning_model.py and version-domain reviewers",
+   "relevance": "cross-language version-domain parity review",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "test-vectors/d08-version-compat-v1.json",
+   "disposition": "RETAIN",
+   "purpose": "D08 version compatibility boundary vectors (positive, negative, boundary)",
+   "consumers": "OAIF maintainers and version-domain review checks in Python and JavaScript",
+   "relevance": "Draft review-only vectors for the version-domain compatibility clauses",
+   "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/decision-records/2026-12-18-003-release-act-authorization.md",
+   "disposition": "RETAIN",
+   "purpose": "Owner release-act authorization decision record for the 1.0.0 engineering / conformance candidate",
+   "consumers": "release reviewers, maintainers and the decision-record naming gate",
+   "relevance": "release authorization scope and measured release surface",
+   "steward": "OAIF maintainers"
   }
  ]
 }

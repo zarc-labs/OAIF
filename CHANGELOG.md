@@ -3,7 +3,10 @@
 All notable changes to this repository are documented here. Dates and commits
 are taken from this repository's actual Git history; no release is fabricated.
 
-OAIF has **no published and no publication-authorized release**. The project
+OAIF has **no published release**. The owner authorized one release act on
+2026-12-18, scoped strictly to an engineering / conformance candidate
+(`governance/decision-records/2026-12-18-003-release-act-authorization.md`); publication of a
+normative or production release remains unauthorized. The project
 direction is approved
 (`governance/project-policy-decision.json`, status `APPROVED_PROJECT_DIRECTION`,
 2026-12-14), and the OAIF interface library version is now declared `1.0.0` by the
@@ -372,6 +375,56 @@ baseline**, a separate namespace that this product bump did not change.
   `governance/decision-records/2026-12-18-001-release-claim-scoping.md`, which
   records `release_performed: false` and calls product 1.0.0 "a possible future
   version, not authorized" (2026-12-18).
+- Land the remediation wave green. The consolidated verification verdict on
+  `pre-main` was red at `c7e3acd` on ten checks, and none of them were
+  advisory: `CMakeLists.txt` used the CMake 3.25+ `math(<var> <expr>)` form
+  under `cmake_minimum_required(VERSION 3.20)`, so configure failed with
+  `math does not recognize sub-command vector_last` and took the native CTest
+  surface with it (`math(EXPR ...)` at all three sites);
+  `tests/test_verification_bundle_disposition_review.py` referenced a bare
+  `records_in` where the class attribute is `self.records_in`, so a refusal
+  gate raised `NameError` instead of asserting; and the disposition ledger was
+  missing the rows for `idl/version-domain-v1.json`,
+  `metamodel/check_version_domain_parity.mjs` and
+  `test-vectors/d08-version-compat-v1.json`, which made
+  `governance/draft_admission.py` raise `disposition coverage mismatch` and the
+  full-tree audit record disagree with the live tree. The frozen-blob pin
+  registers now carry explicit reviewed successors instead of silently
+  re-pinning: seventeen test modules cited by
+  `requirements/draft-increment-01/review-evidence-index.json` gained the
+  verification-bundle disposition marker comments (and
+  `tests/test_stateful_profiles.py` the added `CompatibilityClauseTests`),
+  `governance/source-audit-019.json` / `-021.json` / `-022.json` and
+  `metamodel/storage-ownership-review-01/model.json` gained successor arms for
+  `tests/test_observation_profile.py`, `metamodel/communication_review.mjs`
+  (whose version-domain constants keep the same accepted bounds) and
+  `tests/test_measurement_diagnostic_profiles.py`, and each arm still reproduces
+  the audited blob at its own audit commit before requiring the successor. No
+  pin was widened, no `NOT RECORDED` decision changed, and every catch-all that
+  rejects unlisted drift is intact. `README.md`'s release-status sentence is
+  scoped to the candidate that decision record 003 authorizes, and
+  `docs/semantic-release-scope-review.md` now states the measured tag census
+  rather than an absolute "no tag" (2026-12-18).
+- Release-act wording is scoped rather than absolute. `README.md` stated "no
+  tag, GitHub Release or release asset exists"; it now says a version
+  declaration *by itself* creates none and points at
+  `governance/production-qualification.md` for the measured release surface.
+  The same README paragraph claimed building the same commit twice yields
+  byte-identical output, which the generator already qualifies: commit-derived
+  content is byte-identical and the live open-issue snapshot is the single
+  unpinned exception. `governance/production-qualification.md` recorded that
+  publishing a `1.0.0` tag "is not authorized here"; the owner authorized that
+  release act later on 2026-12-18 for an **engineering / conformance
+  candidate** only, so the line now carries the authorization and its limits
+  instead of a blanket refusal, and states plainly that the eight admission
+  decisions remain `NOT RECORDED`. That record gains an `## Amendments`
+  section carrying the same corrections, because its dated findings quoted the
+  pre-correction README line and asserted "0 tags, 0 releases" at the instant
+  before the archive refs were re-published. The `[1.0.0]` entry's quotation of
+  "a possible future version, not authorized" is likewise dated to that
+  measurement. `tests/test_consolidated_evidence.py` carries the
+  reviewed-successor pin for the amended qualification record, and the
+  catch-all that rejects unlisted drift is untouched (2026-12-18).
 
 ## [1.0.0] - 2026-12-18
 
@@ -384,7 +437,10 @@ engineering / conformance candidate, stated once in this repository at the
 `project(OAIFReview VERSION 1.0.0 ...)` declaration in `CMakeLists.txt` and
 derived or validated everywhere else. Per
 `governance/decision-records/2026-12-18-001-release-claim-scoping.md`, product
-1.0.0 is "a possible future version, not authorized"; the interface baseline it
+1.0.0 was recorded there (2026-12-18, before the release authorization) as "a
+possible future version, not authorized"; the owner authorized the release act
+for this candidate later the same day, as that record's `## Amendments` section
+states; the interface baseline it
 names is frozen for review purposes only, and the eight admission decisions
 remain `NOT RECORDED`.
 
