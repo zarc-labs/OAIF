@@ -31,8 +31,42 @@ and [CHANGELOG](CHANGELOG.md).
 
 OAIF is a proposed vendor-neutral framework of automotive interface specifications and independently executable conformance contracts. It is intended to support multiple implementations without requiring any particular runtime, operating system, hardware vendor, engineering tool or cloud service.
 
+## Design principle: usability first
+
+> **As easy to understand as a datasheet, as easy to edit as a configuration file,
+> as precise as an engineering standard, and as portable as an open interface.**
+
+**Simple by default. Powerful when needed. Extensible by design. Independent forever.**
+
+The project owner endorsed this design direction on 2026-12-18. OAIF should
+absorb automotive interface complexity rather than passing it on to customers,
+architects, OEMs, suppliers, developers, integrators or testers.
+
+- **Specify:** one consistent, human-readable and machine-readable contract,
+  with the minimum necessary information and progressively applicable rules.
+- **Discover:** reusable interface catalogs, templates and stakeholder-specific
+  views generated from the same authoritative meaning.
+- **Connect:** optional, validated mappings to existing and future technologies;
+  no mandatory vendor, runtime, operating system, middleware or authoring tool.
+- **Verify:** precise semantics, explicit compatibility and translation limits,
+  independent conformance evidence and understandable acceptance criteria.
+- **Evolve:** stable identities, versioned contracts, transparent change impact
+  and controlled extensions that preserve interoperability.
+
+A customer-facing interface card, an architect's model, a supplier's integration
+package and a developer's generated binding should be consistent views of one
+contract, not separately maintained definitions. Specialized profiles should add
+only the rules relevant to their intended use. The framework should remain
+usable offline and affordable even for small suppliers and constrained targets.
+Human-centered usability should be evaluated alongside technical conformance.
+
+This is an architectural design principle, not approval of any IDL syntax,
+normative specification, production qualification, release or authority cutover.
+Existing governance and review gates remain in force.
+
 ## Contents
 
+- [Design principle: usability first](#design-principle-usability-first)
 - [Relationship to the ecosystem](#relationship-to-the-ecosystem)
 - [Quickstart: consume the spec, run the validators](#quickstart-consume-the-spec-run-the-validators)
 - [Public status site](#public-status-site)
