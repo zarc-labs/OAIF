@@ -1,8 +1,23 @@
 # OAIF — Open Automotive Interface Framework
 
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Standalone review verification](https://github.com/zarc-labs/OAIF/actions/workflows/standalone-review.yml/badge.svg)
+
 **Status: project direction approved; no normative specification or production release is approved.**
 
 OAIF is a proposed vendor-neutral framework of automotive interface specifications and independently executable conformance contracts. It is intended to support multiple implementations without requiring any particular runtime, operating system, hardware vendor, engineering tool or cloud service.
+
+## Contents
+
+- [Relationship to the ecosystem](#relationship-to-the-ecosystem)
+- [Quickstart: consume the spec, run the validators](#quickstart-consume-the-spec-run-the-validators)
+- [Public status site](#public-status-site)
+- [Standalone verification](#standalone-verification)
+- [Release admission preflight](#release-admission-preflight)
+- [Reproducible review bundle](#reproducible-review-bundle)
+- [Draft profile reviews](#draft-profile-reviews)
+- [Provenance and transition](#provenance-and-transition)
+- [Current draft engineering and admission evidence](#current-draft-engineering-and-admission-evidence)
 
 ## Relationship to the ecosystem
 
@@ -12,19 +27,37 @@ OAIF is a proposed vendor-neutral framework of automotive interface specificatio
 
 OAIF must be independently consumable and testable without either product checkout. Product internals, vehicle-specific data, restricted third-party material and product requirements are not automatically OAIF specifications.
 
-## Transition
+## Quickstart: consume the spec, run the validators
 
-The controlling transition is [ZARC #1231](https://github.com/zarc-labs/ZARC/issues/1231), coordinated through [#1219](https://github.com/zarc-labs/ZARC/issues/1219). Classification and provenance precede extraction. Approved immutable releases precede consumer migration; both consumers must pass compatibility checks before duplicate authoring authority is retired.
+Everything here is review material: draft specifications, a draft interface
+registry, shared vectors and separately coded validators. Nothing is a
+normative admission, a production release or a rights clearance.
 
-The [project policy decision](governance/project-policy-decision.json) records approved governance direction, prospective licensing for eligible new material, DCO contribution policy and target version 1.0.0. It is not a blanket license grant, trademark clearance, normative contract admission, API rename, certification or release approval. The [2026-12-15 licensing amendment](governance/licensing-policy-amendment.json) updates the controlling specification licensing policy: [Apache-2.0](LICENSE) is the default for eligible new code and specifications. Existing product contracts, licenses (including the MIT review candidate) and published versions remain unchanged until separately cleared and explicitly migrated. Rights clearance and exact-revision qualification remain explicit gates.
+**Consume the specifications.** Start with the
+[specification registry](specifications/README.md) (stable `OAIF-STD-0NN`
+identifiers for every draft) and the
+[draft interface registry](registry/draft-interfaces.json) (provisional
+`draft.oaif.*` contracts, schemas, vectors and review checks). New drafts
+follow [docs/spec-template.md](docs/spec-template.md); normative keywords
+are defined by RFC 2119/8179 in
+[draft-common-vocabulary.md](specifications/draft-common-vocabulary.md).
+The full documentation index is [docs/README.md](docs/README.md).
 
-The [synthetic exchange review candidate 0.1.0-candidate.1](candidates/0.1.0-candidate.1/README.md) provides one byte-pinned, MIT-licensed experimental profile for comparison with existing consumers. It is not a normative release or a recognized international standard.
+**Run the validators.** Prerequisites: CPython 3.12, Node.js, a C11
+compiler (`cc`/`c++`), CMake 3.20+ and a Python interpreter (see
+[Standalone verification](#standalone-verification) below and the
+[standalone conformance guide](docs/draft-conformance-guide.md)).
 
-## Source review evidence
+```sh
+python -m pip install --require-hashes --only-binary=:all: --no-deps -r tests/requirements.txt
+python -m pip check
+python -m unittest discover -s tests -p 'test_*.py' -v   # full suite
+node conformance/check-observations.mjs                  # JavaScript observation review check
+python -m conformance.run_review --output draft-conformance-report.json  # consolidated review runner
+```
 
-The historical [transition inventory](governance/interface-inventory.json) is preserved at its original source revisions. The [current source census](governance/current-source-census.json) records exact Git blob identity changes for those same paths at the reviewed current `main` commits. It is a non-normative review input: changed paths still require semantic and caller review, and all rights-clearance and normative-admission decisions remain open.
-
-The [15 December discovery increment](governance/interface-discovery-2026-12-15.json) compares later pinned complete trees against the previous census and records additional path-based review candidates. It does not classify callers or rights. Reproduce the increment with local clones: `python -m governance.discover_interfaces --zarc ../ZARC --studio ../ZARC-Studio`.
+For a native review build, use the repository presets:
+`cmake --preset review-make && cmake --build --preset review-make && ctest --preset review-make` (or the Ninja-based `review` presets).
 
 ## Public status site
 
@@ -43,27 +76,6 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 For disconnected verification, first run `python -m pip download --require-hashes --only-binary=:all: --no-deps -r tests/requirements.txt --dest wheelhouse` on a compatible connected machine. Copy the wheelhouse and run the same installation command with `--no-index --find-links wheelhouse`. The wheel hashes apply to verification dependencies. Formal release signatures are still pending.
-
-To reproduce the inventory and census provenance check, use local Git clones containing the recorded commits and their trees:
-
-```sh
-python -m governance.validate_census --zarc ../ZARC --studio ../ZARC-Studio
-```
-
-The command checks the recorded tree IDs, blob counts, historical consumer copies and per-path blob identities. It verifies the declared SHA-256 of each historical public-contract candidate against its pinned Git blob. It reads committed Git objects, so the checked-out branches and uncommitted changes do not affect the results.
-
-### Pre-cutover contract parity
-
-With local clones containing the three exact commits (and the historical ZARC source pinned by Studio), run:
-
-```sh
-python -m governance.validate_census --candidate-parity \
-  --zarc ../ZARC --studio ../ZARC-Studio \
-  --oaif-commit "$OAIF_COMMIT" --zarc-commit "$ZARC_COMMIT" \
-  --studio-commit "$STUDIO_COMMIT"
-```
-
-This checks exact synthetic schema bytes and the existing Studio integrity pin. A pass establishes review byte parity only; no consumer authority changes and no production or runtime conformance claim follows.
 
 ## Release admission preflight
 
@@ -109,14 +121,53 @@ To inspect the optional review metadata without a checkout, also copy the three 
 
 The standalone workflow also records `installed-verification-environment.json` after installation in its isolated virtual environment. The inventory compares the actual installed distribution versions and downloaded wheel identities with the verification lock, separates bootstrap tools, and records declared license metadata without making a legal license conclusion. It is verification-environment evidence, not proof of installed-file integrity or production dependency qualification.
 
+## Draft profile reviews
+
 ### Draft observation profile review
 
 The [draft observation profile](specifications/draft-observation-profile.md) defines a provisional read-only dimensionless observation, with a [draft registry](registry/draft-interfaces.json), JSON Schema and shared review vectors. The Python and JavaScript validators are separately coded review examples, not independently qualified implementations. Run `node conformance/check-observations.mjs` for the JavaScript review check. No normative admission, release or authority transfer follows.
 
 ### Core draft profiles and consolidated review
 
-See the [draft interface registry](registry/draft-interfaces.json) and [standalone conformance guide](docs/draft-conformance-guide.md). The registry includes numeric scaling, binary32 conversion, observation, clock quality, record sequencing, service lifecycle and compatibility proposals. Run `python -m conformance.run_review` with the locked Python dependencies, Node.js and C11 compiler available. This remains review evidence only.
+See the [draft interface registry](registry/draft-interfaces.json), the [specification registry](specifications/README.md) and the [standalone conformance guide](docs/draft-conformance-guide.md). The registry includes numeric scaling, binary32 conversion, observation, clock quality, record sequencing, service lifecycle and compatibility proposals. Run `python -m conformance.run_review` with the locked Python dependencies, Node.js and C11 compiler available. This remains review evidence only.
 
-### Current draft engineering and admission evidence
+## Provenance and transition
+
+### Transition
+
+The controlling transition is [ZARC #1231](https://github.com/zarc-labs/ZARC/issues/1231), coordinated through [#1219](https://github.com/zarc-labs/ZARC/issues/1219). Classification and provenance precede extraction. Approved immutable releases precede consumer migration; both consumers must pass compatibility checks before duplicate authoring authority is retired.
+
+The [project policy decision](governance/project-policy-decision.json) records approved governance direction, prospective licensing for eligible new material, DCO contribution policy and target version 1.0.0. It is not a blanket license grant, trademark clearance, normative contract admission, API rename, certification or release approval. The [2026-12-15 licensing amendment](governance/licensing-policy-amendment.json) updates the controlling specification licensing policy: [Apache-2.0](LICENSE) is the default for eligible new code and specifications. Existing product contracts, licenses (including the MIT review candidate) and published versions remain unchanged until separately cleared and explicitly migrated. Rights clearance and exact-revision qualification remain explicit gates. The full licensing posture is recorded in [LICENSING.md](LICENSING.md).
+
+The [synthetic exchange review candidate 0.1.0-candidate.1](candidates/0.1.0-candidate.1/README.md) provides one byte-pinned, MIT-licensed experimental profile for comparison with existing consumers. It is not a normative release or a recognized international standard.
+
+### Source review evidence
+
+The historical [transition inventory](governance/interface-inventory.json) is preserved at its original source revisions. The [current source census](governance/current-source-census.json) records exact Git blob identity changes for those same paths at the reviewed current `main` commits. It is a non-normative review input: changed paths still require semantic and caller review, and all rights-clearance and normative-admission decisions remain open.
+
+The [15 December discovery increment](governance/interface-discovery-2026-12-15.json) compares later pinned complete trees against the previous census and records additional path-based review candidates. It does not classify callers or rights. Reproduce the increment with local clones: `python -m governance.discover_interfaces --zarc ../ZARC --studio ../ZARC-Studio`.
+
+To reproduce the inventory and census provenance check, use local Git clones containing the recorded commits and their trees:
+
+```sh
+python -m governance.validate_census --zarc ../ZARC --studio ../ZARC-Studio
+```
+
+The command checks the recorded tree IDs, blob counts, historical consumer copies and per-path blob identities. It verifies the declared SHA-256 of each historical public-contract candidate against its pinned Git blob. It reads committed Git objects, so the checked-out branches and uncommitted changes do not affect the results.
+
+### Pre-cutover contract parity
+
+With local clones containing the three exact commits (and the historical ZARC source pinned by Studio), run:
+
+```sh
+python -m governance.validate_census --candidate-parity \
+  --zarc ../ZARC --studio ../ZARC-Studio \
+  --oaif-commit "$OAIF_COMMIT" --zarc-commit "$ZARC_COMMIT" \
+  --studio-commit "$STUDIO_COMMIT"
+```
+
+This checks exact synthetic schema bytes and the existing Studio integrity pin. A pass establishes review byte parity only; no consumer authority changes and no production or runtime conformance claim follows.
+
+## Current draft engineering and admission evidence
 
 The [draft registry](registry/draft-interfaces.json) now includes the typed envelope, governed service, negotiated admission and canonical representation profiles alongside the original seven drafts. The common vocabulary and generated IDL foundation are review proposals. The consolidated conformance runner executes exact committed sources; the current draft admission matrix (governance.draft_admission) records artifact identities, review execution and remaining independent/rights/production gates without replacing the historical candidate readiness report. See the [review guide](docs/draft-conformance-guide.md) and [shared source review](docs/shared-interface-review.md).
