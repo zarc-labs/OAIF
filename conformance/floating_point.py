@@ -14,7 +14,8 @@ Status honesty: both implementations were authored in the same remediation
 campaign by the same agent, so Python/Node agreement is a cross-language
 consistency check and NOT independent oracle verification. The oracle for every
 vector is the committed expectation in
-``test-vectors/draft-floating-point-model-v1.json``, which
+``test-vectors/floating-point-model-v2.json`` (which supersedes the frozen
+``-v1`` file, retained unexecuted as history), which
 ``tests/test_floating_point_model.py`` asserts each implementation against.
 No normative admission and no IEEE-754 conformance claim beyond what the
 executed vectors prove; arithmetic operations, NaN payload policies and
@@ -63,6 +64,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_FORMAT = "oaif.floating-point-review/1"
 VECTOR_FORMAT = "oaif.floating-point-vectors/1"
+# The executed vector revision, and the frozen -v1 revision retained as
+# unexecuted history. The -v1 file stays byte-identical at the blob pinned by
+# governance/2026-12-16-exact-main-review-register.json; publishing the additive
+# -v2 revision and moving the selection here is what keeps that pin true while
+# still allowing new cases to be executed. tests/test_numeric_vector_revision_freeze.py
+# checks the -v1 bytes, this selector, and the same literal in
+# conformance/check-floating-point.mjs and tests/test_floating_point_model.py.
+CURRENT_VECTOR_FILE = "test-vectors/floating-point-model-v2.json"
+HISTORICAL_VECTOR_FILE = "test-vectors/draft-floating-point-model-v1.json"
 # The one format table the clause "The machine-readable model specifies
 # binary16 (5 exponent, 10 fraction, bias 15), binary32 (8, 23, 127) and
 # binary64 (11, 52, 1023)" admits, in the order the model file lists them.
@@ -392,7 +402,7 @@ def load_model(path=None):
 
 
 def load_vectors(path=None):
-    return json.loads((path or (ROOT / "test-vectors" / "draft-floating-point-model-v1.json"))
+    return json.loads((path or (ROOT / CURRENT_VECTOR_FILE))
                       .read_text(encoding="utf-8"))
 
 

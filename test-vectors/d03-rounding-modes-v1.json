@@ -18,10 +18,10 @@
       "NOT_EXACT"
     ],
     "evaluators": {
-      "python": "python -m conformance.numeric_semantics_vectors",
-      "node": "node conformance/check-numeric-semantics-vectors.mjs",
-      "c": "tests/native/numeric_semantics_vectors.c (gcc -std=c11)",
-      "cpp": "tests/native/numeric_semantics_vectors.cpp (g++ -std=c++11)"
+      "python": "python -m conformance.numeric_vectors_d03",
+      "node": "node conformance/check-numeric-vectors-d03.mjs",
+      "c": "tests/native/d03_numeric_vectors.c (gcc -std=c11)",
+      "cpp": "tests/native/d03_numeric_vectors.cpp (g++ -std=c++11)"
     }
   },
   "vectors": [
@@ -921,147 +921,5 @@
         }
       }
     }
-  ],
-  "note": "The four keys under each vector's expected object carry ONE specification-derived expectation replicated per evaluator language. They are not four independent oracle results: the Python, Node ESM, C11 and C++11 evaluators were authored in one campaign, so their agreement is a cross-language consistency check, not independent verification. See oracle_provenance.per_case for how each expectation was produced.",
-  "oracle_provenance": {
-    "schema": "oaif.vector-provenance/1",
-    "derivation": "SPECIFICATION_CLAUSE",
-    "clause": [
-      "specifications/draft-numeric-semantics.md#mathematical-contract"
-    ],
-    "reference": "No external numeric authority is invoked: every expectation is exact integer arithmetic over the signed 32-bit two-complement interval named by the clause",
-    "author": "DELEGATED_AGENT",
-    "date": "2026-12-18",
-    "independent_signoff": "NOT_RECORDED",
-    "per_case": {
-      "d03-rounding-3-over-2-half_away": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-3-over-2-half_even": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-3-over-2-floor": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-3-over-2-ceil": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-5-over-2-half_away": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-5-over-2-half_even": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-5-over-2-floor": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-5-over-2-ceil": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-neg-3-over-2-half_away": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-neg-3-over-2-half_even": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-neg-3-over-2-floor": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-neg-3-over-2-ceil": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-neg-5-over-2-half_away": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-neg-5-over-2-half_even": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-neg-5-over-2-floor": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-neg-5-over-2-ceil": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-2-over-3-half_away": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-2-over-3-half_even": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-2-over-3-floor": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-2-over-3-ceil": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-neg-2-over-3-half_away": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-neg-2-over-3-half_even": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-neg-2-over-3-floor": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-neg-2-over-3-ceil": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-4-over-2-half_away": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-4-over-2-half_even": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-4-over-2-floor": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-4-over-2-ceil": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-zero-numerator-half_away": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-zero-numerator-half_even": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-zero-numerator-floor": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      },
-      "d03-rounding-zero-numerator-ceil": {
-        "derivation": "SPECIFICATION_CLAUSE",
-        "method": "derived from the clause by exact rational arithmetic (floor quotient and remainder with the named tie rule); re-derived independently in the 2026-12-18 remediation campaign and it matched the committed value"
-      }
-    }
-  }
+  ]
 }

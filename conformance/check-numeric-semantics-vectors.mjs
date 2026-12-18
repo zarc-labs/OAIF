@@ -14,13 +14,32 @@
 // claim beyond what the executed vectors prove.
 //
 // Usage: node conformance/check-numeric-semantics-vectors.mjs [vector-file ...]
-// With no argument every test-vectors/d03-*.json file is evaluated. Exit
-// status is 0 only when every vector agrees with its expected "node" outcome.
-import {readFileSync, readdirSync} from 'node:fs';
+// With no argument the current revision of every family in CURRENT_VECTOR_FILES
+// is evaluated. That is an explicit selection, not a test-vectors/d03-*.json
+// glob: a family that published a semantic -v2 revision executes ONLY the -v2
+// file, because its -v1 file is frozen byte-identical as immutable history
+// (docs/codename-rename-map.md section 8 step 1). Exit status is 0 only when
+// every vector agrees with its expected "node" outcome.
+import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {dirname, resolve} from 'node:path';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// The executed numeric-semantics vector set: exactly ONE revision per family, in
+// the same sorted order as conformance/numeric_semantics_vectors.py
+// CURRENT_VECTOR_FILES. A family that published a semantic -v2 revision executes
+// only its -v2 file; the frozen -v1 file stays in the tree as history and is
+// never executed here. tests/test_numeric_vector_revision_freeze.py checks the
+// two lists name the same files, because a drift between them would silently
+// change which expectation the Node evaluator is judged against.
+const CURRENT_VECTOR_FILES = [
+  'test-vectors/d03-fixed-point-v1.json',
+  'test-vectors/d03-integer-edge-v2.json',
+  'test-vectors/d03-precision-boundary-v2.json',
+  'test-vectors/d03-rounding-modes-v2.json',
+  'test-vectors/d03-saturation-v2.json',
+  'test-vectors/d03-unit-conversion-v2.json',
+];
 const INT32_MIN = -2147483648n;
 const INT32_MAX = 2147483647n;
 const EXACT_LIMIT = 9007199254740992n; // 2^53
@@ -146,10 +165,7 @@ function outcomeLine(vector, status, value) {
 
 const paths = process.argv.slice(2).length > 0
   ? process.argv.slice(2)
-  : readdirSync(resolve(ROOT, 'test-vectors'))
-      .filter((name) => name.startsWith('d03-') && name.endsWith('.json'))
-      .sort()
-      .map((name) => resolve(ROOT, 'test-vectors', name));
+  : CURRENT_VECTOR_FILES.map((name) => resolve(ROOT, name));
 
 const mismatches = [];
 let count = 0;

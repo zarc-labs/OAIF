@@ -2,7 +2,9 @@
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Execute the review-only floating-point model in Node and Python (review only).
 
-Three checks run over ``test-vectors/draft-floating-point-model-v1.json``:
+Three checks run over the current vector revision
+``test-vectors/draft-floating-point-model-v2.json`` (which supersedes the frozen,
+unexecuted ``draft-floating-point-model-v1.json``):
 
 1. the existing Node campaign harness (vector set, invalid model refusals, the
    17 legacy binary32 vectors, exhaustive binary16 classification and the host
@@ -28,24 +30,34 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 NODE = shutil.which("node")
-FIXTURE = ROOT / "test-vectors" / "draft-floating-point-model-v1.json"
+# The executed revision comes from the implementation module so this test and the
+# Node harness cannot drift onto different vector files.
+from conformance.floating_point import CURRENT_VECTOR_FILE, HISTORICAL_VECTOR_FILE
+
+FIXTURE = ROOT / CURRENT_VECTOR_FILE
+# The frozen -v1 revision, retained as unexecuted history and digest-pinned by
+# governance/2026-12-16-exact-main-review-register.json. Kept here only so the
+# revision-freeze gate can name it; no test evaluates against it.
+HISTORICAL_FIXTURE = ROOT / HISTORICAL_VECTOR_FILE
 LEGACY = ROOT / "test-vectors" / "draft-binary32-v1.json"
 MODEL = ROOT / "idl" / "draft-floating-point-model-v1.json"
 OPERATIONS = ("inspect", "fromRational", "convert", "toInteger")
 # The Node module driver used for the per-vector parity check. It reuses the
-# committed model and fixture; no expectation is invented here.
+# committed model and fixture; no expectation is invented here. The fixture path
+# is substituted from CURRENT_VECTOR_FILE so the Python and Node sides of the
+# parity check can never read two different revisions.
 NODE_DRIVER = """
 import {readFileSync} from 'node:fs';
 import {makeFloatingPoint} from './conformance/floating_point.mjs';
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const engine = makeFloatingPoint(read('idl/draft-floating-point-model-v1.json'));
-const fixture = read('test-vectors/draft-floating-point-model-v1.json');
+const fixture = read('__FIXTURE_PATH__');
 const operations = {inspect: engine.inspect, fromRational: engine.fromRational,
   convert: engine.convert, toInteger: engine.toInteger};
 for (const vector of fixture.vectors) {
   console.log(vector.id + ' ' + JSON.stringify(operations[vector.operation](...vector.args)));
 }
-"""
+""".replace("__FIXTURE_PATH__", CURRENT_VECTOR_FILE)
 
 
 def canonical(value):

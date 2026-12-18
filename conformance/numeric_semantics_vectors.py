@@ -31,7 +31,12 @@ Operations (all integer arguments must be in range, else INVALID):
 Usage:
     python -m conformance.numeric_semantics_vectors [vector-file ...]
 
-With no argument every test-vectors/d03-*.json file is evaluated. Each vector
+With no argument the current revision of every family in CURRENT_VECTOR_FILES is
+evaluated. That list is an explicit selection, not a glob: a family that has
+published a semantic -v2 revision executes ONLY the -v2 file, because the -v1
+file is frozen byte-identical as immutable history (docs/codename-rename-map.md
+section 8 step 1) and running both would evaluate one operation twice under two
+different expectations. Each vector
 prints one line "<id> <STATUS> <value>" where <value> is a decimal integer
 (integer operations), 16 lowercase hex digits of the big-endian IEEE 754
 binary64 bits (binary64 operations), or "null". Lines starting with "#" are
@@ -53,6 +58,26 @@ ROUNDING_MODES = ("half_away", "half_even", "floor", "ceil")
 BINARY64_OPS = frozenset({"f64_exact", "celsius_to_fahrenheit", "km_to_miles"})
 # kilometres -> miles divisor: the international mile is EXACTLY 1.609344 km.
 MILES_IN_KILOMETRES = 1.609344
+
+# The executed numeric-semantics vector set: exactly ONE revision per family, in
+# the sorted order the evaluators have always printed. Families that published a
+# semantic -v2 revision execute only the -v2 file; their -v1 file stays in the
+# tree as byte-frozen history and is never executed. d03-fixed-point has no -v2
+# successor yet, so its -v1 revision is still the current one (its own repairs
+# are blocked by the owner digest pin recorded in
+# tests/test_numeric_semantics_vectors.py).
+# tests/test_numeric_vector_revision_freeze.py machine-checks this chain, the
+# -v1 digests, and the agreement of this tuple with the Node and Python
+# selectors in conformance/check-numeric-semantics-vectors.mjs and
+# tests/test_numeric_semantics_vectors.py.
+CURRENT_VECTOR_FILES = (
+    "test-vectors/d03-fixed-point-v1.json",
+    "test-vectors/d03-integer-edge-v2.json",
+    "test-vectors/d03-precision-boundary-v2.json",
+    "test-vectors/d03-rounding-modes-v2.json",
+    "test-vectors/d03-saturation-v2.json",
+    "test-vectors/d03-unit-conversion-v2.json",
+)
 
 
 def _is_int32(x):
@@ -232,7 +257,9 @@ def main(argv):
     if len(argv) > 1:
         paths = argv[1:]
     else:
-        paths = sorted(str(p) for p in (ROOT / "test-vectors").glob("d03-*.json"))
+        # An explicit current-revision selection, never a d03-*.json glob: a glob
+        # would execute a frozen -v1 file alongside its -v2 successor.
+        paths = sorted(str(ROOT / name) for name in CURRENT_VECTOR_FILES)
     return run(paths)
 
 

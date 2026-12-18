@@ -4,7 +4,10 @@
 
 Runs the Python, Node ESM, C and C++ evaluators over the same numeric-semantics vector
 files and asserts byte-identical outcome lines that also match every
-vector's recorded expected outcome. Every comparison is made against the ONE
+vector's recorded expected outcome. The executed set is the CURRENT revision of each
+family, named explicitly (see CURRENT_VECTOR_FILES): families that published a semantic
+-v2 revision on 2026-12-18 execute only the -v2 file, and their byte-frozen -v1 file is
+retained as unexecuted history. Every comparison is made against the ONE
 authoritative expectation the vector file records, never against the output of
 one of the evaluators: an evaluator cannot certify itself, so the Python
 evaluator is checked against the committed value exactly like the other three.
@@ -31,7 +34,30 @@ from decimal import Decimal, getcontext
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VECTORS = sorted((ROOT / "test-vectors").glob("d03-*.json"))
+# The executed set is the CURRENT revision of each family, named explicitly, and
+# imported from the evaluator module so this test and the runner cannot drift.
+# A family that published a semantic -v2 revision executes ONLY its -v2 file:
+# the -v1 file is byte-frozen immutable history (docs/codename-rename-map.md
+# section 8 step 1), so a plain "test-vectors/d03-*.json" glob would evaluate the
+# same operation twice against two different committed expectations. Frozen -v1
+# bytes are checked by tests/test_numeric_vector_revision_freeze.py, not here.
+from conformance.numeric_semantics_vectors import CURRENT_VECTOR_FILES
+
+VECTORS = [ROOT / name for name in CURRENT_VECTOR_FILES]
+# The superseded -v1 revisions, listed explicitly rather than globbed, and read
+# only by the pin-debt check below. No evaluator ever sees these documents: a -v1
+# file that has published a -v2 successor is byte-frozen immutable history.
+# tests/test_numeric_vector_revision_freeze.py pins their bytes and proves none of
+# them is reachable from VECTORS.
+FROZEN_V1_HISTORY = (
+    "d03-fixed-point-v1.json",
+    "d03-integer-edge-v1.json",
+    "d03-precision-boundary-v1.json",
+    "d03-rounding-modes-v1.json",
+    "d03-saturation-v1.json",
+    "d03-unit-conversion-v1.json",
+)
+HISTORY_VECTORS = [ROOT / "test-vectors" / name for name in FROZEN_V1_HISTORY]
 NODE = shutil.which("node")
 CC = shutil.which("cc") or shutil.which("gcc") or shutil.which("clang")
 CXX = shutil.which("c++") or shutil.which("g++") or shutil.which("clang++")
@@ -40,9 +66,12 @@ PROVENANCE_KEYS = {"schema", "derivation", "clause", "reference", "author", "dat
                    "independent_signoff", "per_case"}
 DERIVATIONS = {"SPECIFICATION_CLAUSE", "AUTHORITATIVE_REFERENCE", "HAND_COMPUTED",
                "IMPLEMENTATION_CAPTURED"}
-# The exact number of vectors in the d03 set after the 2026-12-18 remediation
-# campaign added the three physical-anchor cases to the unit-conversion family.
-# It was 112 before; the increase is intentional and each added case is provenanced.
+# The exact number of vectors in the EXECUTED numeric-semantics set: the frozen
+# d03-fixed-point -v1 file (no -v2 successor yet, see OWNER_PIN_BLOCKED) plus the
+# five -v2 revisions published on 2026-12-18, three of which add the physical
+# anchor cases to the unit-conversion family. The -v1 files that have a -v2
+# successor are frozen history and are deliberately not counted here.
+# 14 + 22 + 14 + 32 + 17 + 16 = 115.
 VECTOR_COUNT = 115
 # 1 km in miles, and 1 mile in km, as exact decimal facts (International Yard and
 # Pound Agreement, 1959: the international mile is exactly 1609.344 m).
@@ -50,9 +79,12 @@ MILE_IN_KILOMETRES = Decimal("1.609344")
 MARATHON_KILOMETRES = Decimal("42.195")
 
 # Documents whose bytes are frozen by a governed digest pin, so a repair that
-# belongs in them cannot land in this campaign. Each entry voids itself: once the
-# owner refreshes the pin and the fix lands, test_pending_pin_repairs_are_still_pending
-# fails and the entry must be deleted.
+# belongs in them cannot land in this campaign. The -v1 file stays byte-identical
+# forever (docs/codename-rename-map.md section 8 step 1), so the deferred repair
+# can only land in a future semantic -v2 successor. Each entry voids itself:
+# test_pending_pin_repairs_are_still_pending fails as soon as either the -v1 bytes
+# change or a -v2 successor that carries the repairs appears, and the entry must
+# then be deleted.
 OWNER_PIN_BLOCKED = {
     "d03-fixed-point-v1.json": {
         "blocker": "byte-frozen by governance/semantic-release-scope-review.json and "
@@ -63,6 +95,8 @@ OWNER_PIN_BLOCKED = {
             "protocol.evaluators dead pre-cutover module paths (finding OAIF-C10)",
         ],
         "decision": "OWNER_DECISION_REQUIRED",
+        # The -v2 revision that must exist before this entry may be deleted.
+        "successor": "d03-fixed-point-v2.json",
     },
 }
 
@@ -121,6 +155,12 @@ class D03CrossLanguageVectorTests(unittest.TestCase):
             data = json.loads(path.read_text(encoding="utf-8"))
             cls.documents[path.name] = data
             cls.vectors.extend(data["vectors"])
+        # Frozen -v1 bytes are read here for the pin-debt ledger only. Nothing in
+        # this set is handed to an evaluator; the executed set is cls.vectors.
+        cls.history_documents = {}
+        for path in HISTORY_VECTORS:
+            cls.history_documents[path.name] = json.loads(
+                path.read_text(encoding="utf-8"))
         cls.authoritative_lines = []
         for vector in cls.vectors:
             reference, problem = authoritative_expectation(vector)
@@ -279,9 +319,19 @@ class D03CrossLanguageVectorTests(unittest.TestCase):
                                         "the tree".format(name, language, target))
 
     def test_pending_pin_repairs_are_still_pending(self):
-        """The pin-blocked debt list must not outlive the defect it excuses."""
+        """The pin-blocked debt list must not outlive the defect it excuses.
+
+        The blocked file is a frozen -v1 document, so its own bytes cannot carry
+        the repair; the debt is discharged only when the semantic -v2 successor
+        named by the entry exists with live evaluators and recorded provenance, at
+        which point this test fails and the entry must be deleted.
+        """
+        self.assertTrue(OWNER_PIN_BLOCKED, "the frozen-file debt ledger must stay readable")
         for name, record in OWNER_PIN_BLOCKED.items():
-            data = self.documents[name]
+            self.assertIn(name, self.history_documents,
+                          "the pin-blocked frozen file {} is not present as -v1 "
+                          "history".format(name))
+            data = self.history_documents[name]
             with self.subTest(file=name):
                 self.assertNotIn("oracle_provenance", data,
                                  "{} now carries oracle_provenance; delete the "
@@ -291,6 +341,15 @@ class D03CrossLanguageVectorTests(unittest.TestCase):
                               json.dumps(data["protocol"]["evaluators"]),
                               "{} now names live evaluators; delete the "
                               "OWNER_PIN_BLOCKED entry".format(name))
+                self.assertNotIn(name, {path.name for path in VECTORS},
+                                 "{} is no longer an unexecuted frozen file; the "
+                                 "pin-blocked exclusion no longer applies".format(name))
+                successor = ROOT / "test-vectors" / record["successor"]
+                self.assertFalse(successor.exists(),
+                                 "{} published; the OWNER_PIN_BLOCKED entry for {} is"
+                                 " discharged - delete it ({} - {})".format(
+                                     record["successor"], name, record["decision"],
+                                     record["blocker"]))
 
     def test_km_to_miles_shortens_every_positive_distance(self):
         """Physical anchor: one kilometre is less than one mile, so km -> mi shrinks.

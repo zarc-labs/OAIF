@@ -1,0 +1,1526 @@
+{
+  "format": "oaif.floating-point-vectors/1",
+  "revision": "2.0.0",
+  "status": "REVIEW_ONLY",
+  "vectors": [
+    {
+      "id": "half-pos-zero",
+      "operation": "inspect",
+      "args": [
+        "binary16",
+        "0000"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "zero",
+        "negative": false,
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "half-neg-zero",
+      "operation": "inspect",
+      "args": [
+        "binary16",
+        "8000"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "zero",
+        "negative": true,
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "half-subnormal",
+      "operation": "inspect",
+      "args": [
+        "binary16",
+        "0001"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "subnormal",
+        "negative": false,
+        "numerator": "1",
+        "denominator": "16777216"
+      }
+    },
+    {
+      "id": "half-min-normal",
+      "operation": "inspect",
+      "args": [
+        "binary16",
+        "0400"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "normal",
+        "negative": false,
+        "numerator": "1",
+        "denominator": "16384"
+      }
+    },
+    {
+      "id": "half-max",
+      "operation": "inspect",
+      "args": [
+        "binary16",
+        "7bff"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "normal",
+        "negative": false,
+        "numerator": "65504",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "half-inf",
+      "operation": "inspect",
+      "args": [
+        "binary16",
+        "7c00"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "infinity",
+        "negative": false
+      }
+    },
+    {
+      "id": "half-neg-inf",
+      "operation": "inspect",
+      "args": [
+        "binary16",
+        "fc00"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "infinity",
+        "negative": true
+      }
+    },
+    {
+      "id": "half-qnan",
+      "operation": "inspect",
+      "args": [
+        "binary16",
+        "7e00"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "quiet-nan",
+        "negative": false,
+        "fraction": "512"
+      }
+    },
+    {
+      "id": "half-snan",
+      "operation": "inspect",
+      "args": [
+        "binary16",
+        "7c01"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "signaling-nan",
+        "negative": false,
+        "fraction": "1"
+      }
+    },
+    {
+      "id": "single-subnormal",
+      "operation": "inspect",
+      "args": [
+        "binary32",
+        "00000001"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "subnormal",
+        "negative": false,
+        "numerator": "1",
+        "denominator": "713623846352979940529142984724747568191373312"
+      }
+    },
+    {
+      "id": "double-subnormal",
+      "operation": "inspect",
+      "args": [
+        "binary64",
+        "0000000000000001"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "subnormal",
+        "negative": false,
+        "numerator": "1",
+        "denominator": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+      }
+    },
+    {
+      "id": "double-one",
+      "operation": "inspect",
+      "args": [
+        "binary64",
+        "3ff0000000000000"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "normal",
+        "negative": false,
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "double-negative-nan",
+      "operation": "inspect",
+      "args": [
+        "binary64",
+        "fff8000000000001"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "quiet-nan",
+        "negative": true,
+        "fraction": "2251799813685249"
+      }
+    },
+    {
+      "id": "double-max",
+      "operation": "inspect",
+      "args": [
+        "binary64",
+        "7fefffffffffffff"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "normal",
+        "negative": false,
+        "numerator": "179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "malformed-width",
+      "operation": "inspect",
+      "args": [
+        "binary32",
+        "0000"
+      ],
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "malformed-case",
+      "operation": "inspect",
+      "args": [
+        "binary16",
+        "7C00"
+      ],
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "invalid-format",
+      "operation": "inspect",
+      "args": [
+        "binary128",
+        "0000"
+      ],
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "number-bits",
+      "operation": "inspect",
+      "args": [
+        "binary16",
+        0
+      ],
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "rational-zero",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "exact"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "0000",
+        "inexact": false,
+        "underflow": false
+      }
+    },
+    {
+      "id": "rational-neg-zero",
+      "operation": "fromRational",
+      "args": [
+        "binary64",
+        {
+          "negative": true,
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "exact"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "8000000000000000",
+        "inexact": false,
+        "underflow": false
+      }
+    },
+    {
+      "id": "rational-one",
+      "operation": "fromRational",
+      "args": [
+        "binary32",
+        {
+          "negative": false,
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "exact"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "3f800000",
+        "inexact": false,
+        "underflow": false
+      }
+    },
+    {
+      "id": "rational-tenth",
+      "operation": "fromRational",
+      "args": [
+        "binary32",
+        {
+          "negative": false,
+          "numerator": "1",
+          "denominator": "10"
+        },
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "3dcccccd",
+        "inexact": true,
+        "underflow": false
+      }
+    },
+    {
+      "id": "rational-tenth64",
+      "operation": "fromRational",
+      "args": [
+        "binary64",
+        {
+          "negative": false,
+          "numerator": "1",
+          "denominator": "10"
+        },
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "3fb999999999999a",
+        "inexact": true,
+        "underflow": false
+      }
+    },
+    {
+      "id": "rational-tenth-exact",
+      "operation": "fromRational",
+      "args": [
+        "binary32",
+        {
+          "negative": false,
+          "numerator": "1",
+          "denominator": "10"
+        },
+        "exact"
+      ],
+      "expected": {
+        "status": "INEXACT"
+      }
+    },
+    {
+      "id": "half-tie-even",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "2049",
+          "denominator": "2048"
+        },
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "3c00",
+        "inexact": true,
+        "underflow": false
+      }
+    },
+    {
+      "id": "half-tie-away",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "2049",
+          "denominator": "2048"
+        },
+        "nearest-away"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "3c01",
+        "inexact": true,
+        "underflow": false
+      }
+    },
+    {
+      "id": "half-odd-tie-even",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "2051",
+          "denominator": "2048"
+        },
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "3c02",
+        "inexact": true,
+        "underflow": false
+      }
+    },
+    {
+      "id": "half-directed-positive",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "2049",
+          "denominator": "2048"
+        },
+        "toward-positive"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "3c01",
+        "inexact": true,
+        "underflow": false
+      }
+    },
+    {
+      "id": "half-directed-negative",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": true,
+          "numerator": "2049",
+          "denominator": "2048"
+        },
+        "toward-negative"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "bc01",
+        "inexact": true,
+        "underflow": false
+      }
+    },
+    {
+      "id": "half-directed-zero",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": true,
+          "numerator": "2049",
+          "denominator": "2048"
+        },
+        "toward-zero"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "bc00",
+        "inexact": true,
+        "underflow": false
+      }
+    },
+    {
+      "id": "half-directed-positive-negative",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": true,
+          "numerator": "2049",
+          "denominator": "2048"
+        },
+        "toward-positive"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "bc00",
+        "inexact": true,
+        "underflow": false
+      }
+    },
+    {
+      "id": "carry",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "4095",
+          "denominator": "2048"
+        },
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "4000",
+        "inexact": true,
+        "underflow": false
+      }
+    },
+    {
+      "id": "half-min-sub-exact",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "1",
+          "denominator": "16777216"
+        },
+        "exact"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "0001",
+        "inexact": false,
+        "underflow": false
+      }
+    },
+    {
+      "id": "half-underflow-even",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "1",
+          "denominator": "33554432"
+        },
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "0000",
+        "inexact": true,
+        "underflow": true
+      }
+    },
+    {
+      "id": "half-underflow-away",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "1",
+          "denominator": "33554432"
+        },
+        "nearest-away"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "0001",
+        "inexact": true,
+        "underflow": true
+      }
+    },
+    {
+      "id": "half-underflow-negative",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": true,
+          "numerator": "1",
+          "denominator": "33554432"
+        },
+        "toward-positive"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "8000",
+        "inexact": true,
+        "underflow": true
+      }
+    },
+    {
+      "id": "half-subnormal-to-normal",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "2047",
+          "denominator": "33554432"
+        },
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "0400",
+        "inexact": true,
+        "underflow": false
+      }
+    },
+    {
+      "id": "half-max-exact",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "65504",
+          "denominator": "1"
+        },
+        "exact"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "7bff",
+        "inexact": false,
+        "underflow": false
+      }
+    },
+    {
+      "id": "half-domain-overflow",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "65505",
+          "denominator": "1"
+        },
+        "toward-zero"
+      ],
+      "expected": {
+        "status": "OVERFLOW"
+      }
+    },
+    {
+      "id": "double-min-sub-exact",
+      "operation": "fromRational",
+      "args": [
+        "binary64",
+        {
+          "negative": false,
+          "numerator": "1",
+          "denominator": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+        },
+        "exact"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "0000000000000001",
+        "inexact": false,
+        "underflow": false
+      }
+    },
+    {
+      "id": "double-tiny",
+      "operation": "fromRational",
+      "args": [
+        "binary64",
+        {
+          "negative": false,
+          "numerator": "1",
+          "denominator": "404804506614621236704990693437834614099113299528284236713802716054860679135990693783920767402874248990374155728633623822779617474771586953734026799881477019843034848553132722728933815484186432682479535356945490137124014966849385397236206711298319112681620113024717539104666829230461005064372655017292012526615415482186989568"
+        },
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "0000000000000000",
+        "inexact": true,
+        "underflow": true
+      }
+    },
+    {
+      "id": "double-large-int",
+      "operation": "fromRational",
+      "args": [
+        "binary64",
+        {
+          "negative": false,
+          "numerator": "9007199254740993",
+          "denominator": "1"
+        },
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "4340000000000000",
+        "inexact": true,
+        "underflow": false
+      }
+    },
+    {
+      "id": "bad-rational",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "2",
+          "denominator": "4"
+        },
+        "exact"
+      ],
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "zero-denom",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "1",
+          "denominator": "0"
+        },
+        "exact"
+      ],
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "negative-magnitude",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "-1",
+          "denominator": "1"
+        },
+        "exact"
+      ],
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "bool-magnitude",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": true,
+          "denominator": "1"
+        },
+        "exact"
+      ],
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "bad-mode",
+      "operation": "fromRational",
+      "args": [
+        "binary16",
+        {
+          "negative": false,
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "random"
+      ],
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "widen-half",
+      "operation": "convert",
+      "args": [
+        "binary16",
+        "3c01",
+        "binary32",
+        "exact"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "3f802000",
+        "inexact": false,
+        "underflow": false
+      }
+    },
+    {
+      "id": "widen-single",
+      "operation": "convert",
+      "args": [
+        "binary32",
+        "3f800000",
+        "binary64",
+        "exact"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "3ff0000000000000",
+        "inexact": false,
+        "underflow": false
+      }
+    },
+    {
+      "id": "narrow-double",
+      "operation": "convert",
+      "args": [
+        "binary64",
+        "3fb999999999999a",
+        "binary32",
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "3dcccccd",
+        "inexact": true,
+        "underflow": false
+      }
+    },
+    {
+      "id": "narrow-inexact",
+      "operation": "convert",
+      "args": [
+        "binary64",
+        "3fb999999999999a",
+        "binary32",
+        "exact"
+      ],
+      "expected": {
+        "status": "INEXACT"
+      }
+    },
+    {
+      "id": "convert-negative-zero",
+      "operation": "convert",
+      "args": [
+        "binary32",
+        "80000000",
+        "binary16",
+        "exact"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "8000",
+        "inexact": false,
+        "underflow": false
+      }
+    },
+    {
+      "id": "convert-infinity",
+      "operation": "convert",
+      "args": [
+        "binary32",
+        "7f800000",
+        "binary64",
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "NONFINITE"
+      }
+    },
+    {
+      "id": "convert-nan",
+      "operation": "convert",
+      "args": [
+        "binary32",
+        "7fc00000",
+        "binary16",
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "NONFINITE"
+      }
+    },
+    {
+      "id": "convert-overflow",
+      "operation": "convert",
+      "args": [
+        "binary32",
+        "47800000",
+        "binary16",
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "OVERFLOW"
+      }
+    },
+    {
+      "id": "int-half-even",
+      "operation": "toInteger",
+      "args": [
+        "binary16",
+        "3800",
+        {
+          "min": "-2147483648",
+          "max": "2147483647",
+          "rounding": "nearest-even"
+        }
+      ],
+      "expected": {
+        "status": "OK",
+        "value": "0",
+        "inexact": true
+      }
+    },
+    {
+      "id": "int-half-away",
+      "operation": "toInteger",
+      "args": [
+        "binary16",
+        "3800",
+        {
+          "min": "-2147483648",
+          "max": "2147483647",
+          "rounding": "nearest-away"
+        }
+      ],
+      "expected": {
+        "status": "OK",
+        "value": "1",
+        "inexact": true
+      }
+    },
+    {
+      "id": "int-negative-half-away",
+      "operation": "toInteger",
+      "args": [
+        "binary16",
+        "b800",
+        {
+          "min": "-2147483648",
+          "max": "2147483647",
+          "rounding": "nearest-away"
+        }
+      ],
+      "expected": {
+        "status": "OK",
+        "value": "-1",
+        "inexact": true
+      }
+    },
+    {
+      "id": "int-negative-directed",
+      "operation": "toInteger",
+      "args": [
+        "binary16",
+        "b800",
+        {
+          "min": "-2147483648",
+          "max": "2147483647",
+          "rounding": "toward-negative"
+        }
+      ],
+      "expected": {
+        "status": "OK",
+        "value": "-1",
+        "inexact": true
+      }
+    },
+    {
+      "id": "int-positive-directed",
+      "operation": "toInteger",
+      "args": [
+        "binary16",
+        "b800",
+        {
+          "min": "-2147483648",
+          "max": "2147483647",
+          "rounding": "toward-positive"
+        }
+      ],
+      "expected": {
+        "status": "OK",
+        "value": "0",
+        "inexact": true
+      }
+    },
+    {
+      "id": "int-exact-refusal",
+      "operation": "toInteger",
+      "args": [
+        "binary16",
+        "3800",
+        {
+          "min": "-2147483648",
+          "max": "2147483647",
+          "rounding": "exact"
+        }
+      ],
+      "expected": {
+        "status": "INEXACT"
+      }
+    },
+    {
+      "id": "int-min",
+      "operation": "toInteger",
+      "args": [
+        "binary32",
+        "cf000000",
+        {
+          "min": "-2147483648",
+          "max": "2147483647",
+          "rounding": "nearest-even"
+        }
+      ],
+      "expected": {
+        "status": "OK",
+        "value": "-2147483648",
+        "inexact": false
+      }
+    },
+    {
+      "id": "int-overflow",
+      "operation": "toInteger",
+      "args": [
+        "binary32",
+        "4f000000",
+        {
+          "min": "-2147483648",
+          "max": "2147483647",
+          "rounding": "nearest-even"
+        }
+      ],
+      "expected": {
+        "status": "OVERFLOW"
+      }
+    },
+    {
+      "id": "int-zero",
+      "operation": "toInteger",
+      "args": [
+        "binary64",
+        "8000000000000000",
+        {
+          "min": "-2147483648",
+          "max": "2147483647",
+          "rounding": "nearest-even"
+        }
+      ],
+      "expected": {
+        "status": "OK",
+        "value": "0",
+        "inexact": false
+      }
+    },
+    {
+      "id": "int-u64-exact",
+      "operation": "toInteger",
+      "args": [
+        "binary64",
+        "4340000000000000",
+        {
+          "min": "0",
+          "max": "18446744073709551615",
+          "rounding": "exact"
+        }
+      ],
+      "expected": {
+        "status": "OK",
+        "value": "9007199254740992",
+        "inexact": false
+      }
+    },
+    {
+      "id": "int-nan",
+      "operation": "toInteger",
+      "args": [
+        "binary16",
+        "7e00",
+        {
+          "min": "-2147483648",
+          "max": "2147483647",
+          "rounding": "nearest-even"
+        }
+      ],
+      "expected": {
+        "status": "NONFINITE"
+      }
+    },
+    {
+      "id": "int-bad-range",
+      "operation": "toInteger",
+      "args": [
+        "binary16",
+        "3c00",
+        {
+          "min": "2",
+          "max": "1",
+          "rounding": "exact"
+        }
+      ],
+      "expected": {
+        "status": "INVALID"
+      }
+    },
+    {
+      "id": "convert-pos-zero-widen",
+      "operation": "convert",
+      "args": [
+        "binary16",
+        "0000",
+        "binary64",
+        "exact"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "0000000000000000",
+        "inexact": false,
+        "underflow": false
+      }
+    },
+    {
+      "id": "convert-neg-zero-widen",
+      "operation": "convert",
+      "args": [
+        "binary16",
+        "8000",
+        "binary32",
+        "exact"
+      ],
+      "expected": {
+        "status": "OK",
+        "bits": "80000000",
+        "inexact": false,
+        "underflow": false
+      }
+    },
+    {
+      "id": "single-snan",
+      "operation": "inspect",
+      "args": [
+        "binary32",
+        "7f800001"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "signaling-nan",
+        "negative": false,
+        "fraction": "1"
+      }
+    },
+    {
+      "id": "double-snan",
+      "operation": "inspect",
+      "args": [
+        "binary64",
+        "7ff0000000000001"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "signaling-nan",
+        "negative": false,
+        "fraction": "1"
+      }
+    },
+    {
+      "id": "double-qnan-full-payload",
+      "operation": "inspect",
+      "args": [
+        "binary64",
+        "7fffffffffffffff"
+      ],
+      "expected": {
+        "status": "OK",
+        "kind": "quiet-nan",
+        "negative": false,
+        "fraction": "4503599627370495"
+      }
+    },
+    {
+      "id": "convert-snan64-refused",
+      "operation": "convert",
+      "args": [
+        "binary64",
+        "7ff0000000000001",
+        "binary32",
+        "nearest-even"
+      ],
+      "expected": {
+        "status": "NONFINITE"
+      }
+    },
+    {
+      "id": "int-negative-tiny-zero",
+      "operation": "toInteger",
+      "args": [
+        "binary32",
+        "80000001",
+        {
+          "min": "-2147483648",
+          "max": "2147483647",
+          "rounding": "nearest-away"
+        }
+      ],
+      "expected": {
+        "status": "OK",
+        "value": "0",
+        "inexact": true
+      }
+    }
+  ],
+  "supersedes": "test-vectors/draft-floating-point-model-v1.json",
+  "note": "Each vector records ONE specification-derived expectation for the review model; the Node and Python implementations are checked against it, not against each other. Both implementations were authored in the same 2026-12-18 remediation campaign, so their agreement is a cross-language consistency check and not independent oracle verification. See oracle_provenance.per_case for how each expectation was produced. This -v2 revision supersedes test-vectors/draft-floating-point-model-v1.json as the executed fixture; the -v1 file is retained byte-identical (git blob 37fcdf4ac03257b860fc1517f3f6b85fb8a4d395, the digest pinned by governance/2026-12-16-exact-main-review-register.json) so the reviewed -v1 baseline stays reproducible. The change is additive: 7 vectors (convert-pos-zero-widen, convert-neg-zero-widen, single-snan, double-snan, double-qnan-full-payload, convert-snan64-refused, int-negative-tiny-zero) were added and no -v1 expectation was altered. This successor is named test-vectors/floating-point-model-v2.json rather than draft-floating-point-model-v2.json on purpose: conformance/verification_version_compat.py sweeps test-vectors/draft-*.json against the fixture inventory, and that inventory is now carried by the immutable test-vectors/d08-version-compat-v1.json, so a draft-prefixed successor could only be registered by editing a frozen -v1 file. A semantic -v2 name (docs/codename-rename-map.md section 8 step 1) avoids mutating that file; superseding the d08 inventory instead is an owner decision recorded as pending.",
+  "oracle_provenance": {
+    "schema": "oaif.vector-provenance/1",
+    "derivation": "SPECIFICATION_CLAUSE",
+    "clause": [
+      "specifications/draft-floating-point-model.md#numerical-bit-patterns",
+      "specifications/draft-floating-point-model.md#finite-conversion",
+      "specifications/draft-floating-point-model.md#verification"
+    ],
+    "reference": "Format parameters and the roundTiesToEven default come from IEEE 754-2008 and IEEE 754-2019; the ties-away mode and the OVERFLOW-before-rounding policy are deliberate deviations declared by this review model and are NOT IEEE 754 arithmetic behaviour. Subclause numbers are not quoted because the normative IEEE text is paywalled and was not verifiable in this environment.",
+    "author": "DELEGATED_AGENT",
+    "date": "2026-12-18",
+    "independent_signoff": "NOT_RECORDED",
+    "per_case": {
+      "half-pos-zero": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Zero is 0/1 with explicit sign. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "half-neg-zero": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Zero is 0/1 with explicit sign. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "half-subnormal": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: subnormal magnitude is F * 2^(1-bias-p). Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "half-min-normal": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Normal magnitude is (2^p + F) * 2^(E-bias-p). Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "half-max": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: largest finite magnitude of the format. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "half-inf": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Inspect distinguishes ... infinity. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "half-neg-inf": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Inspect distinguishes ... infinity, preserving sign. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "half-qnan": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Inspect distinguishes ... quiet NaN, preserving the full fraction field. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "half-snan": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Inspect distinguishes ... signaling NaN, preserving the full fraction field. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "single-subnormal": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: subnormal magnitude is F * 2^(1-bias-p). Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "double-subnormal": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: subnormal magnitude is F * 2^(1-bias-p). Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "double-one": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Normal magnitude is (2^p + F) * 2^(E-bias-p). Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "double-negative-nan": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: preserving sign and full NaN fraction field in inspection. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "double-max": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: largest finite magnitude of the format. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "malformed-width": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: accepts exactly 4, 8 or 16 lowercase hex characters. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "malformed-case": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: accepts exactly 4, 8 or 16 lowercase hex characters. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "invalid-format": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: unknown formats refuse. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "number-bits": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: representing numerical bits, not memory bytes. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "rational-zero": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Signed zero is preserved in ... rational encoding. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "rational-neg-zero": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Signed zero is preserved in ... rational encoding. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "rational-one": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: exact integer encoded once in the target lattice. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "rational-tenth": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: nearest-even once in the target lattice. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "rational-tenth64": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: nearest-even once in the target lattice. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "rational-tenth-exact": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: exact (reject nonrepresentable). Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-tie-even": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: nearest-even. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-tie-away": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: nearest-away (deliberate deviation from the IEEE 754 default roundTiesToEven). Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-odd-tie-even": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: nearest-even. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-directed-positive": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: toward-positive. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-directed-negative": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: toward-negative. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-directed-zero": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: toward-zero. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-directed-positive-negative": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: toward-positive. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "carry": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Rounding occurs once in the target lattice. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-min-sub-exact": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: An exactly representable subnormal is not underflow in this profile. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-underflow-even": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Underflow means an inexact result that is zero or subnormal after rounding. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-underflow-away": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Underflow means an inexact result that is zero or subnormal after rounding. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-underflow-negative": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Underflow ... tininess after rounding, with the sign preserved. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-subnormal-to-normal": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Rounding occurs once ... including the subnormal range. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-max-exact": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: exact mode over the largest finite magnitude. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "half-domain-overflow": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: a magnitude above the target's largest finite value returns OVERFLOW before rounding in every mode. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "double-min-sub-exact": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: An exactly representable subnormal is not underflow in this profile. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "double-tiny": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Underflow means an inexact result that is zero or subnormal after rounding. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "double-large-int": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: nearest-even once in the target lattice. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "bad-rational": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: unreduced values ... refuse. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "zero-denom": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: zero denominators ... refuse. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "negative-magnitude": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Negative magnitudes ... refuse. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "bool-magnitude": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: coercions ... refuse. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "bad-mode": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: unknown ... refuse. Method: quantised once into the target lattice by the 'Finite conversion' clause and encoded by hand from the formula in 'Numerical bit patterns'"
+      },
+      "widen-half": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Rounding occurs once in the target lattice; an exact widening is neither inexact nor underflow. Method: decoded in the source format, then re-encoded once in the target format under the mode named in the vector, by the 'Finite conversion' clause"
+      },
+      "widen-single": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Rounding occurs once in the target lattice; an exact widening is neither inexact nor underflow. Method: decoded in the source format, then re-encoded once in the target format under the mode named in the vector, by the 'Finite conversion' clause"
+      },
+      "narrow-double": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: nearest-even once in the target lattice. Method: decoded in the source format, then re-encoded once in the target format under the mode named in the vector, by the 'Finite conversion' clause"
+      },
+      "narrow-inexact": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Exact-mode inexactness refuses without a value. Method: decoded in the source format, then re-encoded once in the target format under the mode named in the vector, by the 'Finite conversion' clause"
+      },
+      "convert-negative-zero": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Signed zero is preserved in format conversion. Method: decoded in the source format, then re-encoded once in the target format under the mode named in the vector, by the 'Finite conversion' clause"
+      },
+      "convert-infinity": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: NONFINITE refuses infinity. Method: decoded in the source format, then re-encoded once in the target format under the mode named in the vector, by the 'Finite conversion' clause"
+      },
+      "convert-nan": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: NONFINITE refuses ... both NaN classes. Method: decoded in the source format, then re-encoded once in the target format under the mode named in the vector, by the 'Finite conversion' clause"
+      },
+      "convert-overflow": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: OVERFLOW before rounding ... no infinity or saturation is returned. Method: decoded in the source format, then re-encoded once in the target format under the mode named in the vector, by the 'Finite conversion' clause"
+      },
+      "int-half-even": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: nearest-even. Method: rounded once in the exact magnitude and then tested against the inclusive caller-selected bounds by the bounded integer rule of the 'Finite conversion' clause"
+      },
+      "int-half-away": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: nearest-away. Method: rounded once in the exact magnitude and then tested against the inclusive caller-selected bounds by the bounded integer rule of the 'Finite conversion' clause"
+      },
+      "int-negative-half-away": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: nearest-away with the sign applied after the single rounding step. Method: rounded once in the exact magnitude and then tested against the inclusive caller-selected bounds by the bounded integer rule of the 'Finite conversion' clause"
+      },
+      "int-negative-directed": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: toward-negative. Method: rounded once in the exact magnitude and then tested against the inclusive caller-selected bounds by the bounded integer rule of the 'Finite conversion' clause"
+      },
+      "int-positive-directed": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: toward-positive. Method: rounded once in the exact magnitude and then tested against the inclusive caller-selected bounds by the bounded integer rule of the 'Finite conversion' clause"
+      },
+      "int-exact-refusal": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Exact-mode inexactness refuses without a value. Method: rounded once in the exact magnitude and then tested against the inclusive caller-selected bounds by the bounded integer rule of the 'Finite conversion' clause"
+      },
+      "int-min": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: inclusive decimal min. Method: rounded once in the exact magnitude and then tested against the inclusive caller-selected bounds by the bounded integer rule of the 'Finite conversion' clause"
+      },
+      "int-overflow": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: no wrapping/clamping. Method: rounded once in the exact magnitude and then tested against the inclusive caller-selected bounds by the bounded integer rule of the 'Finite conversion' clause"
+      },
+      "int-zero": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: integer zero is unsigned in mathematical meaning. Method: rounded once in the exact magnitude and then tested against the inclusive caller-selected bounds by the bounded integer rule of the 'Finite conversion' clause"
+      },
+      "int-u64-exact": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: exact mode over a representable integer. Method: rounded once in the exact magnitude and then tested against the inclusive caller-selected bounds by the bounded integer rule of the 'Finite conversion' clause"
+      },
+      "int-nan": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: NONFINITE refuses ... both NaN classes. Method: rounded once in the exact magnitude and then tested against the inclusive caller-selected bounds by the bounded integer rule of the 'Finite conversion' clause"
+      },
+      "int-bad-range": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: min/max bounds must be ordered. Method: rounded once in the exact magnitude and then tested against the inclusive caller-selected bounds by the bounded integer rule of the 'Finite conversion' clause"
+      },
+      "convert-pos-zero-widen": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Signed zero is preserved in format conversion. Method: decoded in the source format, then re-encoded once in the target format under the mode named in the vector, by the 'Finite conversion' clause"
+      },
+      "convert-neg-zero-widen": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Signed zero is preserved in format conversion. Method: decoded in the source format, then re-encoded once in the target format under the mode named in the vector, by the 'Finite conversion' clause"
+      },
+      "single-snan": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Inspect distinguishes ... signaling NaN, preserving the full fraction field. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "double-snan": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: Inspect distinguishes ... signaling NaN, preserving the full fraction field. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "double-qnan-full-payload": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: preserving sign and full NaN fraction field in inspection. Method: decoded by hand from the format parameters in the 'Numerical bit patterns' clause: sign bit, encoded exponent field, fraction field, then the normal/subnormal magnitude formula of that clause reduced as an exact rational"
+      },
+      "convert-snan64-refused": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: NONFINITE refuses ... both NaN classes; NaN payload conversion is not specified. Method: decoded in the source format, then re-encoded once in the target format under the mode named in the vector, by the 'Finite conversion' clause"
+      },
+      "int-negative-tiny-zero": {
+        "derivation": "SPECIFICATION_CLAUSE",
+        "method": "Clause: integer zero is unsigned in mathematical meaning. Method: rounded once in the exact magnitude and then tested against the inclusive caller-selected bounds by the bounded integer rule of the 'Finite conversion' clause"
+      }
+    }
+  }
+}
