@@ -8,7 +8,7 @@ This record supports #25, #24, #23 and #16 without changing normative authority.
 ## Observed baseline
 
 - Recursive repository tree: 29 tracked files, not truncated. The OAIF-local disposition ledger records provisional roles and retention recommendations; coverage is not equivalent to exhaustive semantic or legal review.
-- Existing tag `pre-1.0.0` points to `088d70c2e30953c09c46e988a8ce422d35174402`; GitHub lists it as a prerelease with no attached release assets. Preserve it. Product 1.0.0 is a possible future version, not authorized.
+- The `pre-1.0.0` prerelease that this baseline recorded pointed to commit `088d70c2e30953c09c46e988a8ce422d35174402`. **No tag and no GitHub Release is currently published for this repository.** The estate-wide tag purge of 2026-12-18 removed `pre-1.0.0`, and because deleting a tag also deletes the GitHub Release attached to it, the prerelease listing recorded here is gone with it. Re-checked on 2026-12-18: `gh api repos/zarc-labs/OAIF/tags` and `gh api repos/zarc-labs/OAIF/releases` both return an empty list, and `git ls-remote --tags origin` resolves nothing. There is therefore no ref to preserve; the earlier instruction in this line named a ref that cannot be fetched. What is preserved instead is the **commit**: `088d70c2` remains reachable in history and is the durable pointer to that revision. Publishing a `1.0.0` tag is an owner release action and is not authorized here; product 1.0.0 is a possible future version, not authorized.
 - [Standalone main run 49399874245](https://github.com/zarc-labs/OAIF/actions/runs/49399874245) succeeded at the baseline commit. Job 152046451854 reports 49 tests, two byte-identical review ZIP builds, checksum verification, isolated archive inspection, and artifact upload. Artifact 16813505505 is a non-normative review bundle, not a production deliverable.
 - Tested environment: CPython 3.12 on Ubuntu 24.04 with the workflow's hash-pinned verification dependencies. No other supported production platform is established.
 - Main and pre-main branch metadata reported protected=false and no required status contexts; ruleset listing was empty. Detailed branch protection read returned HTTP 403 for the integration. No enforcement is asserted.
@@ -18,7 +18,7 @@ This record supports #25, #24, #23 and #16 without changing normative authority.
 
 | Gate | State | Evidence or required next action |
 | --- | --- | --- |
-| Version/history preservation | BASELINE OBSERVED | Retain prerelease and independently versioned contract IDs; obtain explicit version approval. |
+| Version/history preservation | BASELINE OBSERVED | No tag or GitHub Release is published, so there is no ref to retain; preserve the recorded commit identities and the independently versioned contract IDs, and obtain explicit version approval before any tag is created. |
 | Product scope/platforms | BLOCKED | Approve admitted normative contract inventory and actual supported environments. |
 | Candidate source package reproducibility | REVIEW ONLY PASS | Baseline workflow; existing experimental schema only. |
 | Production package, generated bindings, documentation, release notes, SBOM, provenance and checksums | BLOCKED | Establish approved normative scope and redistribution rights before building production artifacts. Do not invent bindings or dependencies. |

@@ -227,6 +227,32 @@ baseline**, a separate namespace that this product bump did not change.
   remove the duplicated committed-file reader in
   `governance/publication_checklist.py` and duplicated Git helper in
   `governance/compatibility_matrix.py` (2026-12-17).
+- Correct documentation drift left by the 2026-12-18 codename cutover, and gate
+  the class. A sweep of every repository-relative path and Python module path
+  cited in `specifications/*.md` against the HEAD tree found nine dangling
+  citations across four documents: eight are pre-cutover names that the rename
+  retired (`conformance/numeric_vectors_d03.py`,
+  `conformance/check-numeric-vectors-d03.mjs`,
+  `tests/native/d03_numeric_vectors.c`,
+  `tests/native/d03_numeric_vectors.cpp`,
+  `tests/test_d03_numeric_vectors.py`, `tests/test_d04_epoch_model.py`,
+  `tests/test_d04_provenance_idl.py`,
+  `tests/test_d04_observation_extensions.py`), and one is a correctly attributed
+  citation into ZARC (`src/engineering/simulation/host_resources.py`), not a
+  defect. All eight genuine ones sit in the three byte-frozen specifications
+  pinned by `governance/semantic-release-scope-review.json`, where an in-place
+  citation repair changes the bytes
+  `tests/test_semantic_release_scope.py` pins and therefore needs an
+  owner-recorded pin refresh; they are recorded as checked exemptions rather
+  than repaired here. `governance/production-qualification.md` told a maintainer
+  to preserve a `pre-1.0.0` tag: the repository now has no tag and no GitHub
+  Release at all, so the line cites the commit `088d70c2e30953c09c46e988a8ce422d35174402`
+  instead, states that no tag is published, and notes that the `1.0.0` tag is an
+  owner release action. `tests/test_specification_path_citations.py` is the
+  durable fix: it fails on any specification citation that does not resolve,
+  admits only the two checked exemption reasons, voids a frozen-document
+  exemption the moment its register pin moves, and refuses a stale exemption, a
+  stale attribution, or a sweep that matched nothing (2026-12-18).
 
 ## [1.0.0] - 2026-12-18
 
