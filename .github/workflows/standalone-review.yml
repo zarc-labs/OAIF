@@ -23,7 +23,7 @@ jobs:
       # this gate recomputes every recorded term, modal and status count against the
       # candidate register at the exact revision. No new vocabulary is introduced.
       - name: Verify the D01 controlled terminology layer against the candidate register
-        run: python -m unittest discover -s tests -p "test_d01_candidate_reconciliation.py" -v
+        run: python -m unittest discover -s tests -p "test_requirements_terminology_candidate_reconciliation.py" -v
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

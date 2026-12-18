@@ -4,7 +4,7 @@ Status: REVIEW_ONLY. Non-normative review proposal; no normative admission, appr
 
 ## Scope and method
 
-This document assigns a deliberate verification disposition to EVERY one of the 90 candidate requirements in draft increment 01 (`requirements/draft-increment-01/candidates.json`, read-only), cross-referenced against the evidence index (`requirements/draft-increment-01/review-evidence-index.json`, read-only; all 90 rows currently `NOT_VERIFIED`). The table below is computed programmatically by `conformance/d08_disposition.py` from those two read-only inputs; `tests/test_d08_disposition_review.py` recomputes it and fails on any drift. The evidence index itself is forbidden to edit; updating it is recorded as an integration item in the D08 track report and PR body.
+This document assigns a deliberate verification disposition to EVERY one of the 90 candidate requirements in draft increment 01 (`requirements/draft-increment-01/candidates.json`, read-only), cross-referenced against the evidence index (`requirements/draft-increment-01/review-evidence-index.json`, read-only; all 90 rows currently `NOT_VERIFIED`). The table below is computed programmatically by `conformance/verification_disposition.py` from those two read-only inputs; `tests/test_verification_bundle_disposition_review.py` recomputes it and fails on any drift. The evidence index itself is forbidden to edit; updating it is recorded as an integration item in the D08 track report and PR body.
 
 Disposition rules, applied in order:
 
@@ -13,7 +13,7 @@ Disposition rules, applied in order:
 3. Otherwise, candidate method includes `test` -> **executable-test** (references the indexed `related_tests`).
 4. Otherwise -> **review** (references the indexed `related_design`).
 
-One documented deliberate override: `OAIF-REQ-C030` (offline conformance) moves from `review` to `executable-test` because the D08 offline conformance bundle builder/verifier (`conformance/d08_bundle.py`) and `tests/test_d08_bundle.py` now provide an executable review artifact.
+One documented deliberate override: `OAIF-REQ-C030` (offline conformance) moves from `review` to `executable-test` because the D08 offline conformance bundle builder/verifier (`conformance/verification_bundle.py`) and `tests/test_verification_bundle.py` now provide an executable review artifact.
 
 D08 supplementary artifacts (golden vectors, cross-language aggregator, version-compatibility harness, offline bundle) are cited per requirement in the final column where they directly exercise the requirement; they supplement, and do not replace, the indexed evidence.
 
@@ -51,16 +51,16 @@ D08 supplementary artifacts (golden vectors, cross-language aggregator, version-
 | OAIF-REQ-C018 | sequence | test | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_stateful_profiles.py, tests/test_observation_envelope_profile.py, tests/test_behavior_review.py | - | - |
 | OAIF-REQ-C019 | service | test | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_governed_service_profile.py, tests/test_behavior_review.py | - | - |
 | OAIF-REQ-C020 | service | test | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_governed_service_profile.py, tests/test_behavior_review.py | - | - |
-| OAIF-REQ-C021 | compatibility | test | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_compatibility_review.py | conformance/d08_version_compat.py | - |
-| OAIF-REQ-C022 | compatibility | inspection | PARTIAL_REVIEW_ARTIFACT | review | metamodel/compatibility-review-01/model.json, metamodel/compatibility-review-01/matrix.json | conformance/d08_version_compat.py | - |
+| OAIF-REQ-C021 | compatibility | test | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_compatibility_review.py | conformance/verification_version_compat.py | - |
+| OAIF-REQ-C022 | compatibility | inspection | PARTIAL_REVIEW_ARTIFACT | review | metamodel/compatibility-review-01/model.json, metamodel/compatibility-review-01/matrix.json | conformance/verification_version_compat.py | - |
 | OAIF-REQ-C023 | communication | test | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_communication_review.py | - | - |
 | OAIF-REQ-C024 | communication | test | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_communication_review.py | - | - |
 | OAIF-REQ-C025 | representation | test | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_review_metamodel.py, tests/test_quantity_review.py, tests/test_outcome_review.py, tests/test_representation_review.py | test-vectors/d08-golden-binary32-v1.json | - |
 | OAIF-REQ-C026 | resources | analysis+test | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_counter_sdk_review.py | - | - |
 | OAIF-REQ-C027 | bindings | test | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_counter_sdk_review.py | - | - |
-| OAIF-REQ-C028 | conformance | inspection+test | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_review_conformance_runner.py, tests/test_draft_profile_bundle.py | conformance/d08_crosslang_aggregate.py | - |
+| OAIF-REQ-C028 | conformance | inspection+test | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_review_conformance_runner.py, tests/test_draft_profile_bundle.py | conformance/verification_crosslang_aggregate.py | - |
 | OAIF-REQ-C029 | conformance | independent review | EXTERNAL_OR_APPROVAL_GATE | external-gate | tests/test_admission_readiness.py, tests/test_draft_admission.py | - | owner-gated admission/review evidence; no track-local closure |
-| OAIF-REQ-C030 | conformance | demonstration | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_review_conformance_runner.py, tests/test_draft_profile_bundle.py | conformance/d08_bundle.py, tests/test_d08_bundle.py | D08 offline conformance bundle builder/verifier plus tests/test_d08_bundle.py make offline conformance an executable review artifact |
+| OAIF-REQ-C030 | conformance | demonstration | PARTIAL_REVIEW_ARTIFACT | executable-test | tests/test_review_conformance_runner.py, tests/test_draft_profile_bundle.py | conformance/verification_bundle.py, tests/test_verification_bundle.py | D08 offline conformance bundle builder/verifier plus tests/test_verification_bundle.py make offline conformance an executable review artifact |
 | OAIF-REQ-C031 | conformance | inspection | PARTIAL_REVIEW_ARTIFACT | review | registry/draft-interfaces.json, conformance/run_review.py, governance/build_review_bundle.py, governance/build_draft_profile_bundle.py | - | - |
 | OAIF-REQ-C032 | governance | independent review | EXTERNAL_OR_APPROVAL_GATE | external-gate | tests/test_admission_readiness.py, tests/test_draft_admission.py | - | owner-gated admission/review evidence; no track-local closure |
 | OAIF-REQ-C033 | governance | inspection | EXTERNAL_OR_APPROVAL_GATE | external-gate | tests/test_admission_readiness.py, tests/test_draft_admission.py | - | owner-gated admission/review evidence; no track-local closure |

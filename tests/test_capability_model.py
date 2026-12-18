@@ -1,16 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D02 capability and quality review model checks; review-only, no admission."""
+"""metamodel-core capability and quality review model checks; review-only, no admission."""
 import copy
 import json
 from pathlib import Path
 import subprocess
 import unittest
 
-from metamodel.d02_capability_model import replay
+from metamodel.capability_model import replay
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "metamodel/d02-capability-review-01"
+BASE = ROOT / "metamodel/capability-review-01"
 
 
 class D02CapabilityModelTests(unittest.TestCase):
@@ -30,7 +30,7 @@ class D02CapabilityModelTests(unittest.TestCase):
 
     def test_node_vectors(self):
         run = subprocess.run(
-            ["node", str(ROOT / "metamodel/check_d02_capability_review.mjs")],
+            ["node", str(ROOT / "metamodel/check_capability_review.mjs")],
             cwd=ROOT, check=True, capture_output=True, text=True, timeout=30)
         self.assertEqual(json.loads(run.stdout),
                          {"vectors": self.model["fixture_count"],
@@ -38,7 +38,7 @@ class D02CapabilityModelTests(unittest.TestCase):
 
     def test_conformance_validator(self):
         run = subprocess.run(
-            ["node", str(ROOT / "conformance/check_d02_capability_review.mjs")],
+            ["node", str(ROOT / "conformance/check_capability_review.mjs")],
             cwd=ROOT, check=True, capture_output=True, text=True, timeout=30)
         report = json.loads(run.stdout)
         self.assertEqual(report["status"], "PASS")

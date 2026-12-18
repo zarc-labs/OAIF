@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""Python companion to conformance/check_observations_d04.mjs (Programme D D04).
+"""Python companion to conformance/check_observation_stream.mjs (Programme D observation-stream).
 
-Runs the same review-only vectors through the Python mirrors of the D04
+Runs the same review-only vectors through the Python mirrors of the observation-stream
 models. Draft, non-normative; no product dependencies. Run from the repository
-root: python -m conformance.check_observations_d04
+root: python -m conformance.check_observation_stream
 """
 import copy
 import json
@@ -33,7 +33,7 @@ def run():
         actual = admit_stream(vector["document"])
         assert actual == vector["expected"], (vector["id"], actual)
         assert vector["document"] == before, vector["id"] + ": mutation"
-    print("D04 stream review vectors passed: " + str(len(stream_ids)))
+    print("observation-stream stream review vectors passed: " + str(len(stream_ids)))
 
     extension = _load("d04-observation-provenance-v1.json")
     assert extension["status"] == "REVIEW_ONLY"
@@ -47,8 +47,8 @@ def run():
         actual = admit_extension(vector["record"])
         assert actual == vector["expected"], (vector["id"], actual)
         assert vector["record"] == before, vector["id"] + ": mutation"
-    print("D04 envelope extension review vectors passed: " + str(len(extension_ids)))
-    print("D04 total review vectors passed: " + str(len(stream_ids) + len(extension_ids)))
+    print("observation-stream envelope extension review vectors passed: " + str(len(extension_ids)))
+    print("observation-stream total review vectors passed: " + str(len(stream_ids) + len(extension_ids)))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D07 independent consumption: run the SDK consumer examples from a COPY of
+"""model-metadata independent consumption: run the SDK consumer examples from a COPY of
 the tree outside the repository checkout (same evidence style as CI's
 outside-checkout verification). Review-only; no normative admission.
 """
@@ -33,22 +33,22 @@ class D07IndependentConsumptionTests(unittest.TestCase):
                 [sys.executable, str(examples / "consume_model_metadata.py")],
                 cwd=copied, capture_output=True, text=True, timeout=60)
             self.assertEqual(python_result.returncode, 0, python_result.stderr)
-            self.assertIn("D07 Python consumer OK", python_result.stdout)
+            self.assertIn("model-metadata Python consumer OK", python_result.stdout)
             js_result = subprocess.run(
                 ["node", str(examples / "consume_model_metadata.mjs")],
                 cwd=copied, capture_output=True, text=True, timeout=60)
             self.assertEqual(js_result.returncode, 0, js_result.stderr)
-            self.assertIn("D07 JavaScript consumer OK", js_result.stdout)
+            self.assertIn("model-metadata JavaScript consumer OK", js_result.stdout)
             exe = Path(directory) / "d07_outside_consumer"
             subprocess.run([compiler, "-std=c11", "-Wall", "-Wextra", "-Werror",
                             "-pedantic", "-I", str(copied / "bindings/c/include"),
                             str(examples / "model_metadata_consumer.c"),
-                            str(copied / "bindings/c/d07_model_metadata.c"),
+                            str(copied / "bindings/c/model_metadata.c"),
                             "-o", str(exe)], check=True, timeout=120)
             c_result = subprocess.run([str(exe)], capture_output=True, text=True,
                                       timeout=30)
             self.assertEqual(c_result.returncode, 0, c_result.stdout + c_result.stderr)
-            self.assertIn("D07 C consumer OK", c_result.stdout)
+            self.assertIn("model-metadata C consumer OK", c_result.stdout)
             # The copy must still regenerate byte-identical artifacts (determinism
             # outside the checkout).
             regen = subprocess.run(

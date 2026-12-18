@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""Cross-language agreement for the D03 numeric vector protocol (review only).
+"""Cross-language agreement for the numeric-semantics numeric vector protocol (review only).
 
-Runs the Python, Node ESM, C and C++ evaluators over the same d03 vector
+Runs the Python, Node ESM, C and C++ evaluators over the same numeric-semantics vector
 files and asserts byte-identical outcome lines that also match every
 vector's recorded per-language expected outcome. Also differentially checks
-the D03 fixed-point scaling reference against the existing committed
+the numeric-semantics fixed-point scaling reference against the existing committed
 conformance/numeric.py semantics. No normative admission and no IEEE-754
 conformance claim beyond what the executed vectors prove.
 """
@@ -65,13 +65,13 @@ class D03CrossLanguageVectorTests(unittest.TestCase):
         if CC is not None:
             cls.c_binary = Path(directory) / "d03c"
             subprocess.run([CC, "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
-                            str(ROOT / "tests" / "native" / "d03_numeric_vectors.c"),
+                            str(ROOT / "tests" / "native" / "numeric_semantics_vectors.c"),
                             "-o", str(cls.c_binary)],
                            check=True, timeout=120, cwd=str(ROOT))
         if CXX is not None:
             cls.cpp_binary = Path(directory) / "d03cpp"
             subprocess.run([CXX, "-std=c++11", "-Wall", "-Wextra", "-Werror", "-pedantic",
-                            str(ROOT / "tests" / "native" / "d03_numeric_vectors.cpp"),
+                            str(ROOT / "tests" / "native" / "numeric_semantics_vectors.cpp"),
                             "-o", str(cls.cpp_binary)],
                            check=True, timeout=120, cwd=str(ROOT))
 
@@ -79,12 +79,12 @@ class D03CrossLanguageVectorTests(unittest.TestCase):
         paths = [str(path) for path in VECTORS]
         if language == "python":
             result = subprocess.run(
-                [sys.executable, "-m", "conformance.numeric_vectors_d03", *paths],
+                [sys.executable, "-m", "conformance.numeric_semantics_vectors", *paths],
                 check=True, capture_output=True, text=True, timeout=120, cwd=str(ROOT))
             return outcome_lines(result.stdout)
         if language == "node":
             result = subprocess.run(
-                [NODE, "conformance/check-numeric-vectors-d03.mjs", *paths],
+                [NODE, "conformance/check-numeric-semantics-vectors.mjs", *paths],
                 check=True, capture_output=True, text=True, timeout=120, cwd=str(ROOT))
             return outcome_lines(result.stdout)
         binary = self.c_binary if language == "c" else self.cpp_binary
@@ -94,7 +94,7 @@ class D03CrossLanguageVectorTests(unittest.TestCase):
         return outcome_lines(result.stdout)
 
     def test_vector_files_are_present_and_review_only(self):
-        self.assertTrue(VECTORS, "no d03 vector files found")
+        self.assertTrue(VECTORS, "no numeric-semantics vector files found")
         self.assertEqual(len(self.vectors), 112)
         for path in VECTORS:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -139,7 +139,7 @@ class D03CrossLanguageVectorTests(unittest.TestCase):
 
     def test_fixed_point_scaling_agrees_with_existing_reference(self):
         from conformance import numeric
-        from conformance.numeric_vectors_d03 import fixed_scale, q16_mul
+        from conformance.numeric_semantics_vectors import fixed_scale, q16_mul
         rng = random.Random(20261215)
         for _ in range(256):
             a = rng.randint(-(2**31), 2**31 - 1)

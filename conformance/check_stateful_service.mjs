@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 /**
- * D05 service and communication conformance gate, Node driver.
+ * stateful-service service and communication conformance gate, Node driver.
  *
- * Replays the D05 review vectors and track test vectors through the Node
+ * Replays the stateful-service review vectors and track test vectors through the Node
  * metamodel implementations, then exchanges the shared interop scenario with
  * the separately implemented Python participant over local stdio subprocess
  * fixtures: phase 1 talks to the Python participant host directly; phase 2
@@ -82,8 +82,8 @@ function runCase(command, args, caseSpec) {
 async function interop() {
   const scenario = read("test-vectors/d05-interop-scenario-v1.json");
   if (scenario.status !== "REVIEW_ONLY" || scenario.contract !== "draft.oaif.d05-interop-scenario/1") throw Error("scenario scope");
-  const python = ROOT + "conformance/d05-interop/participant_python.py";
-  const node = ROOT + "conformance/d05-interop/participant_node.mjs";
+  const python = ROOT + "conformance/stateful-service-interop/participant_python.py";
+  const node = ROOT + "conformance/stateful-service-interop/participant_node.mjs";
   const pythonCommand = process.env.PYTHON || "python3";
   const phases = [
     {name: "direct-python-host", command: pythonCommand, args: [python]},

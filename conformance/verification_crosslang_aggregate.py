@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D08 cross-language execution aggregator (standalone, review-only).
+"""verification-bundle cross-language execution aggregator (standalone, review-only).
 
 Aggregates execution evidence from the existing Python, JavaScript and C11
 review evaluators over the SHARED pinned draft vectors. This aggregator
@@ -83,12 +83,12 @@ CHECKS = {
                     ["test-vectors/draft-binary32-v1.json"], [("unittest",)]),
     "py-envelope": ("python", python_check("test_observation_envelope_profile.py"),
                     ["test-vectors/draft-observation-envelope-v1.json"], [("unittest",)]),
-    "d08-golden": ("python", [sys.executable, "-B", "-m", "conformance.d08_golden_runner"],
+    "d08-golden": ("python", [sys.executable, "-B", "-m", "conformance.verification_golden_runner"],
                    ["test-vectors/d08-golden-observation-v1.json",
                     "test-vectors/d08-golden-numeric-v1.json",
                     "test-vectors/d08-golden-binary32-v1.json",
                     "test-vectors/d08-golden-envelope-v1.json"],
-                   [("line", "D08 golden vectors passed: ", None)]),
+                   [("line", "verification-bundle golden vectors passed: ", None)]),
     "js-observation": ("javascript", ["node", "conformance/check-observations.mjs"],
                        ["test-vectors/draft-observation-v1.json"],
                        [("line", "JavaScript review vectors passed: ",
@@ -251,7 +251,7 @@ def main(argv=None):
     for row in report["checks"]:
         print(f"{row['name']}: {row['status']}"
               + (f" ({row.get('detail', '')})" if row["status"] != "PASS" else ""))
-    print(f"D08 cross-language aggregation: {report['status_summary']}")
+    print(f"verification-bundle cross-language aggregation: {report['status_summary']}")
     if args.output:
         args.output.write_text(raw, encoding="utf-8", newline="")
     else:

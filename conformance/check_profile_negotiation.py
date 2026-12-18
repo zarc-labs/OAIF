@@ -1,6 +1,6 @@
-"""Review-only conformance check for the D06 profile negotiation model.
+"""Review-only conformance check for the negotiated-admission profile negotiation model.
 
-Runs every D06 vector (negotiation, selection, composition, resource) through
+Runs every negotiated-admission vector (negotiation, selection, composition, resource) through
 the Python metamodel, requires each outcome to match the expected projection,
 verifies input immutability and structured refusals, and rejects mutated
 catalogs. Prints a canonical JSON summary; exits non-zero on any failure.

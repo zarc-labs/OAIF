@@ -61,9 +61,9 @@ def build_sbom(repo, revision):
     }
     sbom = spdx_document(
         name="OAIF committed-tree review inventory",
-        namespace=f"https://github.com/zarc-labs/OAIF/spdx/d09/{revision}/{digest}",
+        namespace=f"https://github.com/zarc-labs/OAIF/spdx/publication-infrastructure/{revision}/{digest}",
         created=timestamp,
-        creators=["Tool: OAIF d09 SBOM generator (draft, non-normative)"],
+        creators=["Tool: OAIF publication-infrastructure SBOM generator (draft, non-normative)"],
         creation_comment=("Timestamp is derived from the source commit epoch for "
                           "reproducible generation."),
         comment=("Review-only inventory. NOASSERTION throughout: no license conclusion, "

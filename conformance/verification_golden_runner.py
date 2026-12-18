@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D08 golden-vector runner: standalone review-only execution of the shared
-d08 positive/negative/boundary golden vectors.
+"""verification-bundle golden-vector runner: standalone review-only execution of the shared
+verification-bundle positive/negative/boundary golden vectors.
 
 The runner is deliberately registry-free (registry wiring is an integration
 item) and executes the existing review-only Python evaluators
@@ -66,7 +66,7 @@ def evaluate(doc):
             status, result = convert(vector["input"]["bits"])
             return {"status": status, "result": result}
     else:
-        raise ValueError(f"no D08 evaluator registered for contract: {contract}")
+        raise ValueError(f"no verification-bundle evaluator registered for contract: {contract}")
     rows = []
     for vector in doc["vectors"]:
         actual = check(vector)
@@ -79,7 +79,7 @@ def evaluate(doc):
 def run_all(root=ROOT):
     paths = sorted(Path(root).glob(f"test-vectors/{VECTOR_GLOB}"))
     if not paths:
-        raise ValueError("no D08 golden vector files found")
+        raise ValueError("no verification-bundle golden vector files found")
     files = []
     for path in paths:
         doc = load_vector_file(path)
@@ -107,7 +107,7 @@ def main(argv=None):
     for row in report["files"]:
         print(f"{row['path']}: {row['vectors'] - row['failed']}/{row['vectors']} "
               f"golden vectors passed ({row['contract']})")
-    print(f"D08 golden vectors passed: {report['vectors_total'] - report['vectors_failed']}"
+    print(f"verification-bundle golden vectors passed: {report['vectors_total'] - report['vectors_failed']}"
           f" of {report['vectors_total']}")
     if args.output:
         args.output.write_text(raw, encoding="utf-8", newline="")

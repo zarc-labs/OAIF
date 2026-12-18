@@ -1,21 +1,21 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D08 verification-disposition review document regression tests.
+"""verification-bundle verification-disposition review document regression tests.
 
 Recomputes the disposition of every one of the 90 candidate requirements
 from the read-only candidates.json + review-evidence-index.json via
-conformance/d08_disposition.py and checks the committed review document
+conformance/verification_disposition.py and checks the committed review document
 against the computation, so the document can never silently drift.
 """
 import re
 import unittest
 from pathlib import Path
 
-from conformance.d08_disposition import (CANDIDATES, DISPOSITIONS, INDEX,
+from conformance.verification_disposition import (CANDIDATES, DISPOSITIONS, INDEX,
                                          SUPPLEMENTS, compute_all, summary)
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCUMENT = ROOT / "docs/d08-verification-disposition-review.md"
+DOCUMENT = ROOT / "docs/verification-bundle-disposition-review.md"
 
 
 def parse_table(text):

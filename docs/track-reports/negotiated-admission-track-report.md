@@ -3,7 +3,7 @@
 - Branch: `prog-d/d06-profile-negotiation` (base `origin/main` `8b700b6`)
 - Status: REVIEW_ONLY draft. No normative admission, approval, certification
   or release authorization is claimed anywhere in this track.
-- Ownership: `docs/prog-d/D06-ownership.json` (committed first, `2d0b8c5`).
+- Ownership: `docs/track-reports/negotiated-admission-ownership.json` (committed first, `2d0b8c5`).
   New files only, plus the mandated append-only disposition-ledger entries.
 
 ## 1. Audit table (plan §6.6 targets → current state → implemented → remaining)
@@ -23,12 +23,12 @@
 ## 2. Deliverables (all new files inside ownership)
 
 - `metamodel/profile_declaration_model.mjs` / `.py` — review-only model pair (validate catalog, `select_capabilities`, `compose`, `negotiate`).
-- `conformance/check_negotiation_d06.mjs` / `.py` — conformance checkers emitting an identical canonical JSON summary.
+- `conformance/check_profile_negotiation.mjs` / `.py` — conformance checkers emitting an identical canonical JSON summary.
 - `test-vectors/d06-abstract-catalog-v1.json` — abstract vendor-neutral catalog (4 profiles).
 - `test-vectors/d06-negotiation-vectors-v1.json` — 14 negotiation + 5 selection + 4 composition vectors.
 - `test-vectors/d06-resource-requirement-vectors-v1.json` — 6 resource-requirement vectors.
-- `tests/test_d06_profile_negotiation.py` — 14 tests (vectors, structured refusals, immutability, vendor neutrality, review-only status, cross-language consistency).
-- `docs/prog-d/D06-ownership.json`, this report.
+- `tests/test_negotiated_admission_profile_negotiation.py` — 14 tests (vectors, structured refusals, immutability, vendor neutrality, review-only status, cross-language consistency).
+- `docs/track-reports/negotiated-admission-ownership.json`, this report.
 - Disposition ledger: 10 append-only entries (range `entries[376]..entries[385]`); no existing entry modified or removed.
 
 ## 3. Gate totals (verbatim)
@@ -82,8 +82,8 @@ Binary32 JavaScript vectors passed: 17
 ### 3.4 D06 area gates
 
 ```
-$ node conformance/check_negotiation_d06.mjs        (exit 0)
-$ python conformance/check_negotiation_d06.py       (exit 0)
+$ node conformance/check_profile_negotiation.mjs        (exit 0)
+$ python conformance/check_profile_negotiation.py       (exit 0)
 {"composition_vectors":4,"format":"oaif.d06-negotiation-check/1","invalid_catalogs":39,"invalid_endpoints":7,"negotiation_vectors":14,"normative_admission":false,"refusal_outcomes":17,"resource_vectors":6,"selection_vectors":5,"status":"PASS"}
 ```
 

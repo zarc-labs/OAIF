@@ -490,6 +490,35 @@
         "from": "specifications/draft-d04-observation-stream.md",
         "to": "specifications/draft-observation-stream.md"
       }
+    ],
+    "anchor_successors": {
+      "registry/draft-interfaces.json": {
+        "reference_pin": "505840b247405bc75c2423abfa4e35ded2a945da",
+        "successor_blob": "48b0bc01da7c6d476d94313a153f0bda3d1d82e2",
+        "reason": "registry-local review-check labels renamed (py-d03-numeric, py-d04-epoch-stream, py-d04-envelope-extension) and the three frozen-specification path fields moved with the rename; all published contract IDs unchanged"
+      },
+      "governance/semantic-metamodel-index-review.json": {
+        "reference_pin": "67bf6ce30ebac443b59b43aeb16d284e921da407",
+        "successor_blob": "cb3158ef00821601ba03f855e6e64bf7867c7b31",
+        "reason": "registry.blob field repointed at the registry successor; models and all other content unchanged"
+      }
+    },
+    "specification_successors": [
+      {
+        "from": "specifications/draft-d03-numeric-semantics.md",
+        "to": "specifications/draft-numeric-semantics.md",
+        "git_blob": "08244c4d1866445f89f4fd1c69901be3ee915502"
+      },
+      {
+        "from": "specifications/draft-d04-observation-envelope-extension.md",
+        "to": "specifications/draft-observation-envelope-extension.md",
+        "git_blob": "0c26184687347973c020cb3565c21831c1fd598d"
+      },
+      {
+        "from": "specifications/draft-d04-observation-stream.md",
+        "to": "specifications/draft-observation-stream.md",
+        "git_blob": "190b64da2fe5e2a829815b05ac2dee25f371c759"
+      }
     ]
   }
 }

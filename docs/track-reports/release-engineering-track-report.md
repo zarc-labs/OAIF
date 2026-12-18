@@ -71,8 +71,8 @@ Errors 2 and 3 are **not** regressions from this track's code. Both node
 conformance scripts (`conformance/check-semantic-index.mjs`,
 `conformance/check-semantic-integration.mjs`) begin with `git diff --quiet HEAD --`
 and therefore require a clean work tree; at the time of that run the work tree
-carried two uncommitted trailing-newline edits to `docs/e08-release-engineering.md`
-and `docs/prog-e/E08-ownership.json`. Direct invocation reproduced it:
+carried two uncommitted trailing-newline edits to `docs/release-engineering-review.md`
+and `docs/track-reports/release-engineering-ownership.json`. Direct invocation reproduced it:
 
 ```
 node conformance/check-semantic-index.mjs
@@ -279,8 +279,8 @@ dep-dependent check in this track is affected. Verification against the pinned
    clearance, and the consumer cutover decision.
 5. **Disposition ledger**: E08 appended seven entries, `entries[376]..entries[382]`
    (376 pre-existing entries at base), across three commits — `entries[376]`
-   `docs/prog-e/E08-ownership.json`; `entries[377]..entries[381]` the two
-   governance modules, two test files and `docs/e08-release-engineering.md`;
+   `docs/track-reports/release-engineering-ownership.json`; `entries[377]..entries[381]` the two
+   governance modules, two test files and `docs/release-engineering-review.md`;
    `entries[382]` this report. Append-only; no existing entry was modified or
    removed. Merge-time conflicts resolve by union of entries.
 6. **Concurrent D09 runs on this repo**: if D09 lands `governance/release_manifest.py`
@@ -296,13 +296,13 @@ dep-dependent check in this track is affected. Verification against the pinned
 
 | File | Disposition entry | Role |
 | --- | --- | --- |
-| `docs/prog-e/E08-ownership.json` | `entries[376]`, RETAIN | owned-file and boundary declaration, committed first |
+| `docs/track-reports/release-engineering-ownership.json` | `entries[376]`, RETAIN | owned-file and boundary declaration, committed first |
 | `governance/release_sync_manifest.py` | `entries[377]`, RETAIN | synchronized-release manifest build/verify |
 | `governance/compatibility_matrix.py` | `entries[378]`, RETAIN | consumer compatibility matrix, migration and rollback state |
-| `tests/test_e08_release_sync_manifest.py` | `entries[379]`, RETAIN | manifest determinism, SKIP, tamper and boundary tests |
-| `tests/test_e08_compatibility_matrix.py` | `entries[380]`, RETAIN | matrix determinism, candidate, migration and non-approval tests |
-| `docs/e08-release-engineering.md` | `entries[381]`, RETAIN | design plus executable-now versus PENDING state |
-| `docs/prog-e/E08-track-report.md` | `entries[382]`, RETAIN | this report |
+| `tests/test_release_engineering_release_sync_manifest.py` | `entries[379]`, RETAIN | manifest determinism, SKIP, tamper and boundary tests |
+| `tests/test_release_engineering_compatibility_matrix.py` | `entries[380]`, RETAIN | matrix determinism, candidate, migration and non-approval tests |
+| `docs/release-engineering-review.md` | `entries[381]`, RETAIN | design plus executable-now versus PENDING state |
+| `docs/track-reports/release-engineering-track-report.md` | `entries[382]`, RETAIN | this report |
 
 `governance/local-tree-disposition.json` is the only pre-existing file changed,
 by append-only addition. `git diff --stat 8b700b6..HEAD` shows seven files and no

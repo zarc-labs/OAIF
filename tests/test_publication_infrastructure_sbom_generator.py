@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D09 review tests for the deterministic SPDX-style review SBOM generator."""
+"""publication-infrastructure review tests for the deterministic SPDX-style review SBOM generator."""
 import json
 import subprocess
 import tempfile

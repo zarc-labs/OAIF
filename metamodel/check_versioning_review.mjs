@@ -2,8 +2,8 @@
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
-import {compare,classify,compatible,admitSequence} from "./d02_versioning_model.mjs";
-const load=name=>JSON.parse(readFileSync(new URL("./d02-versioning-review-01/"+name,import.meta.url),"utf8"));
+import {compare,classify,compatible,admitSequence} from "./versioning_model.mjs";
+const load=name=>JSON.parse(readFileSync(new URL("./versioning-review-01/"+name,import.meta.url),"utf8"));
 const m=load("model.json"),f=load("vectors.json");
 if(m.status!=="REVIEW_ONLY"||m.normative_admission!==false||f.status!=="REVIEW_ONLY"||f.normative_admission!==false)throw new Error("invalid review scope");
 const ops={compare,classify,compatible,admit_sequence:admitSequence};

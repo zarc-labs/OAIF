@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""Programme D track D04 review vectors for the envelope provenance/restart/clock extension.
+"""Programme D track observation-stream review vectors for the envelope provenance/restart/clock extension.
 
 Review-only, draft, non-normative. Digests are syntactic only; no
 authentication, trust, pin comparison or physical qualification claim.
@@ -42,16 +42,16 @@ class ObservationExtensionVectorTests(unittest.TestCase):
 
     def test_python_companion_checker(self):
         run = subprocess.run(
-            [sys.executable, "-m", "conformance.check_observations_d04"],
+            [sys.executable, "-m", "conformance.check_observation_stream"],
             cwd=ROOT, check=True, capture_output=True, text=True, timeout=60)
-        self.assertIn("D04 envelope extension review vectors passed: " + str(len(load_vectors())),
+        self.assertIn("observation-stream envelope extension review vectors passed: " + str(len(load_vectors())),
                       run.stdout)
 
     def test_js_conformance_checker(self):
         run = subprocess.run(
-            ["node", str(ROOT / "conformance" / "check_observations_d04.mjs")],
+            ["node", str(ROOT / "conformance" / "check_observation_stream.mjs")],
             cwd=ROOT, check=True, capture_output=True, text=True, timeout=30)
-        self.assertIn("D04 envelope extension review vectors passed: " + str(len(load_vectors())),
+        self.assertIn("observation-stream envelope extension review vectors passed: " + str(len(load_vectors())),
                       run.stdout)
 
 

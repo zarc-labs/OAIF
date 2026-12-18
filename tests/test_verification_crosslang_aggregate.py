@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D08 cross-language aggregator logic tests (no toolchain execution here;
+"""verification-bundle cross-language aggregator logic tests (no toolchain execution here;
 the aggregator CLI is a separate gate run)."""
 import json
 from pathlib import Path
 import unittest
 
-from conformance.d08_crosslang_aggregate import (CHECKS, DEPENDENCIES, TOOLS,
+from conformance.verification_crosslang_aggregate import (CHECKS, DEPENDENCIES, TOOLS,
                                                  aggregate, binary32_count,
                                                  golden_total, verify)
 

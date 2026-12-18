@@ -112,39 +112,6 @@
       "normative_admission": false
     },
     {
-      "path": "specifications/draft-d03-numeric-semantics.md",
-      "git_blob": "08244c4d1866445f89f4fd1c69901be3ee915502",
-      "role": "REGISTERED_DRAFT_INPUT",
-      "profiles": [
-        "draft.oaif.d03-numeric-semantics/1"
-      ],
-      "license_concluded": "NOASSERTION",
-      "rights_clearance": "NOT_RECORDED",
-      "normative_admission": false
-    },
-    {
-      "path": "specifications/draft-d04-observation-envelope-extension.md",
-      "git_blob": "0c26184687347973c020cb3565c21831c1fd598d",
-      "role": "REGISTERED_DRAFT_INPUT",
-      "profiles": [
-        "draft.oaif.observation-envelope-extension/1"
-      ],
-      "license_concluded": "NOASSERTION",
-      "rights_clearance": "NOT_RECORDED",
-      "normative_admission": false
-    },
-    {
-      "path": "specifications/draft-d04-observation-stream.md",
-      "git_blob": "190b64da2fe5e2a829815b05ac2dee25f371c759",
-      "role": "REGISTERED_DRAFT_INPUT",
-      "profiles": [
-        "draft.oaif.observation-stream/1"
-      ],
-      "license_concluded": "NOASSERTION",
-      "rights_clearance": "NOT_RECORDED",
-      "normative_admission": false
-    },
-    {
       "path": "specifications/draft-envelope-json-profile.md",
       "git_blob": "56700c4e2a320879b50c511eb990f0444058ca78",
       "role": "REGISTERED_DRAFT_INPUT",
@@ -201,6 +168,28 @@
       "normative_admission": false
     },
     {
+      "path": "specifications/draft-numeric-semantics.md",
+      "git_blob": "08244c4d1866445f89f4fd1c69901be3ee915502",
+      "role": "REGISTERED_DRAFT_INPUT",
+      "profiles": [
+        "draft.oaif.d03-numeric-semantics/1"
+      ],
+      "license_concluded": "NOASSERTION",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "path": "specifications/draft-observation-envelope-extension.md",
+      "git_blob": "0c26184687347973c020cb3565c21831c1fd598d",
+      "role": "REGISTERED_DRAFT_INPUT",
+      "profiles": [
+        "draft.oaif.observation-envelope-extension/1"
+      ],
+      "license_concluded": "NOASSERTION",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
       "path": "specifications/draft-observation-envelope-profile.md",
       "git_blob": "1c966ab29242e48e8d83265eb2deadb92ea566ce",
       "role": "REGISTERED_DRAFT_INPUT",
@@ -217,6 +206,17 @@
       "role": "REGISTERED_DRAFT_INPUT",
       "profiles": [
         "draft.oaif.observation/1"
+      ],
+      "license_concluded": "NOASSERTION",
+      "rights_clearance": "NOT_RECORDED",
+      "normative_admission": false
+    },
+    {
+      "path": "specifications/draft-observation-stream.md",
+      "git_blob": "190b64da2fe5e2a829815b05ac2dee25f371c759",
+      "role": "REGISTERED_DRAFT_INPUT",
+      "profiles": [
+        "draft.oaif.observation-stream/1"
       ],
       "license_concluded": "NOASSERTION",
       "rights_clearance": "NOT_RECORDED",

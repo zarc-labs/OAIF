@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D08 deterministic offline conformance bundle builder and verifier.
+"""verification-bundle deterministic offline conformance bundle builder and verifier.
 
 Builds a standalone, review-only offline bundle of the shared conformance
 assets (evaluators, shared golden vectors, candidate records, evidence index,
-D08 review documents and D08 tests) from an exact committed Git revision.
+verification-bundle review documents and verification-bundle tests) from an exact committed Git revision.
 The archive is fully deterministic: members are sorted, timestamps are fixed,
 entries are stored uncompressed, and every JSON member uses sorted keys with
 two-space indentation — mirroring the CI review-bundle determinism pattern
@@ -29,7 +29,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = "oaif-d08-conformance-review.zip"
+ARCHIVE = "oaif-verification-bundle-conformance-review.zip"
 INDEX = "bundle-index.json"
 PATTERNS = (
     "conformance/*.py",
@@ -38,9 +38,9 @@ PATTERNS = (
     "conformance/*/*.mjs",
     "test-vectors/d08-golden-*.json",
     "test-vectors/draft-*.json",
-    "docs/d08-*.md",
-    "docs/prog-d/D08-*.json",
-    "docs/prog-d/D08-*.md",
+    "docs/verification-bundle-*.md",
+    "docs/track-reports/verification-bundle-*.json",
+    "docs/track-reports/verification-bundle-*.md",
     "tests/test_d08_*.py",
     "requirements/draft-increment-01/candidates.json",
     "requirements/draft-increment-01/review-evidence-index.json",
@@ -87,7 +87,7 @@ def selected_paths(repo, revision):
     missing = [p for p in REQUIRED if p not in selected]
     require(not missing, f"required review inputs absent from commit: {missing}")
     require(any(p.startswith("test-vectors/d08-golden-") for p in selected),
-            "no D08 golden vectors in commit")
+            "no verification-bundle golden vectors in commit")
     return selected
 
 

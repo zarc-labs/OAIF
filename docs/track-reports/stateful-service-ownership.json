@@ -1,5 +1,5 @@
 {
-  "schema": "oaif.prog-d-ownership/1",
+  "schema": "oaif.track-ownership/1",
   "track": "D05",
   "responsibility": "Service and communication semantics",
   "status": "REVIEW_ONLY",
@@ -7,8 +7,8 @@
   "branch": "prog-d/d05-service-communication",
   "base_commit": "8b700b63491f097409cd7e05661aab4b0918aabe",
   "owned_new_paths": [
-    "docs/prog-d/D05-ownership.json",
-    "docs/prog-d/D05-track-report.md",
+    "docs/track-reports/stateful-service-ownership.json",
+    "docs/track-reports/stateful-service-track-report.md",
     "metamodel/service_discovery_model.mjs",
     "metamodel/service_discovery_model.py",
     "metamodel/check_service_discovery_review.mjs",
@@ -33,20 +33,20 @@
     "metamodel/governed-communication-review-01/README.md",
     "metamodel/governed-communication-review-01/model.json",
     "metamodel/governed-communication-review-01/vectors.json",
-    "conformance/check_service_d05.mjs",
-    "conformance/check_service_d05.py",
-    "conformance/d05-interop/participant_python.py",
-    "conformance/d05-interop/participant_node.mjs",
+    "conformance/check_stateful_service.mjs",
+    "conformance/check_stateful_service.py",
+    "conformance/stateful-service-interop/participant_python.py",
+    "conformance/stateful-service-interop/participant_node.mjs",
     "test-vectors/d05-service-lifecycle-v1.json",
     "test-vectors/d05-discovery-refusals-v1.json",
     "test-vectors/d05-dependency-unavailability-v1.json",
     "test-vectors/d05-interop-scenario-v1.json",
-    "tests/test_d05_service_discovery.py",
-    "tests/test_d05_publication_subscription.py",
-    "tests/test_d05_availability_dependency.py",
-    "tests/test_d05_governed_communication.py",
-    "tests/test_d05_test_vectors.py",
-    "tests/test_d05_interop.py"
+    "tests/test_stateful_service_service_discovery.py",
+    "tests/test_stateful_service_publication_subscription.py",
+    "tests/test_stateful_service_availability_dependency.py",
+    "tests/test_stateful_service_governed_communication.py",
+    "tests/test_stateful_service_test_vectors.py",
+    "tests/test_stateful_service_interop.py"
   ],
   "limited_edits": [
     {
@@ -107,5 +107,5 @@
   ],
   "naming_note": "The D05 brief illustrates metamodel pair names such as metamodel/service-discovery-model.{mjs,py}. This track follows the repository convention for importable Python modules (metamodel/communication_review.py): underscore module filenames (service_discovery_model.py), hyphenated review-01 asset directories (service-discovery-review-01/), and underscore checker filenames (check_service_discovery_review.mjs). conformance/check_service_d05.{mjs,py} matches the brief exactly.",
   "disposition_append_range": "New disposition entries are appended only at the end of the governance/local-tree-disposition.json entries array (after the governance/interface-census-scope-review-2026-12-16.md entry added by commit bf7bd5f), one entry per owned new path above plus this ownership file and the track report. Merge-time conflicts resolve by union of entries.",
-  "interop_note": "Two separately implemented local participants (conformance/d05-interop/participant_python.py and participant_node.mjs) exchange governed request/response and publication/subscription frames over local stdio subprocess fixtures only; no network services, no external infrastructure. conformance/demo_interop.py (renamed to conformance/interop_campaign.py by the community-surfaces wave, issues #138/#139/#140, 100% rename similarity, content unchanged) was not modified by the D05 track; the unchanged guarantee carries over to the renamed file; registry wiring for the d05 demo remains an integration item."
+  "interop_note": "Two separately implemented local participants (conformance/stateful-service-interop/participant_python.py and participant_node.mjs) exchange governed request/response and publication/subscription frames over local stdio subprocess fixtures only; no network services, no external infrastructure. conformance/demo_interop.py (renamed to conformance/interop_campaign.py by the community-surfaces wave, issues #138/#139/#140, 100% rename similarity, content unchanged) was not modified by the D05 track; the unchanged guarantee carries over to the renamed file; registry wiring for the d05 demo remains an integration item."
 }

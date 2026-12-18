@@ -10,7 +10,7 @@
 version = 1
 
 [[annotations]]
-path = "bindings/d07/generated/model_metadata.json"
+path = "bindings/model-metadata/generated/model_metadata.json"
 SPDX-FileCopyrightText = "Copyright 2024-2026 ZARC Labs"
 SPDX-License-Identifier = "Apache-2.0"
 

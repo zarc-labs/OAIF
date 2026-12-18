@@ -8,17 +8,17 @@ claimed none of those acts.
 
 - Worktree: `C:\workspace\prog-d-wt\d09`, branch `prog-d/d09-governance-publication`
 - Base: `origin/main` `8b700b63491f097409cd7e05661aab4b0918aabe` (PR #126 merged)
-- Ownership record: `docs/prog-d/D09-ownership.json` (committed first, `9b2d4be`)
+- Ownership record: `docs/track-reports/publication-infrastructure-ownership.json` (committed first, `9b2d4be`)
 - Implementation commit: `002e34a` (modules, tests, review record, ledger appends)
 
 ## 1. Audit table (plan §6.9 target → current state → implemented → remaining)
 
 | §6.9 target | Current state at base | Implemented by D09 | Remaining (owner-gated / other tracks) |
 |---|---|---|---|
-| Source ownership | Disposition ledger covers 376 paths; no track-level ownership record | `docs/prog-d/D09-ownership.json`; 11 append-only ledger entries (entries[376]..entries[386]) | Owner review of the PR; integrator union-merge of ledger ranges |
+| Source ownership | Disposition ledger covers 376 paths; no track-level ownership record | `docs/track-reports/publication-infrastructure-ownership.json`; 11 append-only ledger entries (entries[376]..entries[386]) | Owner review of the PR; integrator union-merge of ledger ranges |
 | Interface rights review | `rights_clearance: NOT_RECORDED` across inventory/census/readiness records | None claimed; all D09 outputs keep `rights_clearance: NOT_RECORDED` and reference controlled records read-only by digest | Rights holders must actually perform and record rights review; D09 can never do this |
 | Licensing consistency | Licensing policy JSONs CONTROLLED; no consistency tooling | `publication_checklist.py` pins `licensing-policy-amendment.json` and `project-policy-decision.json` by SHA-256 read-only; SBOM is NOASSERTION throughout | Actual license-consistency adjudication remains an owner/legal act |
-| Versioning policies | No versioning proposal exists | Non-normative versioning proposal in `docs/d09-publication-infrastructure-review.md` (exact-commit identity for review artifacts) | Version approval is an owner act; proposal stays draft |
+| Versioning policies | No versioning proposal exists | Non-normative versioning proposal in `docs/publication-infrastructure-review.md` (exact-commit identity for review artifacts) | Version approval is an owner act; proposal stays draft |
 | Release manifests | `build_review_bundle.py` produces a review-bundle index only | `governance/release_manifest.py`: deterministic whole-tree manifest for an exact commit; build→verify round-trip; tamper/wrong-revision rejection | Signed production manifests remain deferred; `release-sync-*` belongs to E08 |
 | Reproducible archives | Review zip is deterministic (1980 timestamps, stored) but manifest-level reproducibility untested | Deterministic manifest/SBOM/provenance bytes (canonical JSON, commit-derived timestamps only); round-trip tests | Signed, qualified release archives remain owner-gated; emulator/hardware qualification NOT RUN |
 | SBOMs | Review-only SBOM inside `build_review_bundle.py --review-metadata` | `governance/sbom_generator.py`: standalone deterministic SPDX-2.3-style review SBOM for any exact commit, NOASSERTION licensing, verify subcommand | Third-party/dependency-complete SBOM and package qualification not in scope |
@@ -49,7 +49,7 @@ Same error standalone → pre-existing host gap, not a load flake, not a D09
 regression. Note: an earlier baseline attempt in the D09 worktree straddled
 the first ownership commit and recorded `Ran 252 tests in 183.380s /
 FAILED (failures=1, errors=1)`; the extra failure was
-`unclassified tracked path: docs/prog-d/D09-ownership.json`, resolved by the
+`unclassified tracked path: docs/track-reports/publication-infrastructure-ownership.json`, resolved by the
 ledger appends in `002e34a`. The pristine-worktree run above is the recorded
 baseline.
 
@@ -60,9 +60,9 @@ Ran 25 tests in 42.113s
 OK
 ```
 
-(25 tests across `tests/test_d09_release_manifest.py`,
-`tests/test_d09_sbom_generator.py`, `tests/test_d09_provenance_recorder.py`,
-`tests/test_d09_publication_checklist.py`.)
+(25 tests across `tests/test_publication_infrastructure_release_manifest.py`,
+`tests/test_publication_infrastructure_sbom_generator.py`, `tests/test_publication_infrastructure_provenance_recorder.py`,
+`tests/test_publication_infrastructure_publication_checklist.py`.)
 
 ### 2.3 Node conformance gates
 
@@ -82,7 +82,7 @@ exit 0 — `node conformance/check-binary32.mjs`
   → exit 2 (report status BLOCKED). VERIFIED.
 - `python -m governance.draft_admission --require-production --commit 002e34a…`
   → exit 1 "disposition coverage mismatch" at that intermediate commit only,
-  because the ledger already classifies `docs/prog-d/D09-track-report.md`
+  because the ledger already classifies `docs/track-reports/publication-infrastructure-track-report.md`
   before that file is committed (stale disposition). This is an intermediate
   branch state, not a weakened gate; resolved by committing the report.
 - FINAL STATE at `a54823c07c9dc070a6387493d1c5eb6b0de6fccb`:

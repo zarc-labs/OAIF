@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-// Review-only JavaScript runtime view over the generated D07 model metadata.
+// Review-only JavaScript runtime view over the generated model-metadata model metadata.
 // Pure ESM; no normative admission, no release authorization.
-import { METADATA } from "../d07/generated/model_metadata.mjs";
+import { METADATA } from "../model-metadata/generated/model_metadata.mjs";
 
 const models = METADATA.models;
 

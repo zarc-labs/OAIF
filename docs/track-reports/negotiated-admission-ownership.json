@@ -1,5 +1,5 @@
 {
-  "schema": "oaif.prog-d-ownership/1",
+  "schema": "oaif.track-ownership/1",
   "track": "D06",
   "responsibility": "Profile and capability negotiation",
   "branch": "prog-d/d06-profile-negotiation",
@@ -7,21 +7,21 @@
   "status": "REVIEW_ONLY",
   "normative_admission": false,
   "owned_new_files": [
-    "docs/prog-d/D06-ownership.json",
-    "docs/prog-d/D06-track-report.md",
+    "docs/track-reports/negotiated-admission-ownership.json",
+    "docs/track-reports/negotiated-admission-track-report.md",
     "metamodel/profile_declaration_model.mjs",
     "metamodel/profile_declaration_model.py",
-    "conformance/check_negotiation_d06.mjs",
-    "conformance/check_negotiation_d06.py",
+    "conformance/check_profile_negotiation.mjs",
+    "conformance/check_profile_negotiation.py",
     "test-vectors/d06-abstract-catalog-v1.json",
     "test-vectors/d06-negotiation-vectors-v1.json",
     "test-vectors/d06-resource-requirement-vectors-v1.json",
-    "tests/test_d06_profile_negotiation.py"
+    "tests/test_negotiated_admission_profile_negotiation.py"
   ],
   "owned_globs": [
-    "docs/prog-d/D06-*",
+    "docs/track-reports/D06-*",
     "metamodel/profile_declaration_model.{mjs,py}",
-    "conformance/check_negotiation_d06.{mjs,py}",
+    "conformance/check_profile_negotiation.{mjs,py}",
     "test-vectors/d06-*.json",
     "tests/test_d06_*.py"
   ],
@@ -32,16 +32,16 @@
       "base_entry_count": 376,
       "appended_entry_count": 10,
       "appended_paths": [
-        "docs/prog-d/D06-ownership.json",
-        "docs/prog-d/D06-track-report.md",
+        "docs/track-reports/negotiated-admission-ownership.json",
+        "docs/track-reports/negotiated-admission-track-report.md",
         "metamodel/profile_declaration_model.mjs",
         "metamodel/profile_declaration_model.py",
-        "conformance/check_negotiation_d06.mjs",
-        "conformance/check_negotiation_d06.py",
+        "conformance/check_profile_negotiation.mjs",
+        "conformance/check_profile_negotiation.py",
         "test-vectors/d06-abstract-catalog-v1.json",
         "test-vectors/d06-negotiation-vectors-v1.json",
         "test-vectors/d06-resource-requirement-vectors-v1.json",
-        "tests/test_d06_profile_negotiation.py"
+        "tests/test_negotiated_admission_profile_negotiation.py"
       ],
       "append_range": "entries[376]..entries[385] appended after the final entry present at base commit 8b700b6"
     }

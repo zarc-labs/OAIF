@@ -21,7 +21,7 @@ future versioned specification draft would rest on:
 3. `requirements/draft-increment-01/profile-boundary-map-2026-12-16.json`
    and `.md` — alignment of the 90 candidates with the 23 draft candidate
    profile families, including coverage gaps and the C026 target tension.
-4. `tests/test_d01_candidate_reconciliation.py` — consistency validator:
+4. `tests/test_requirements_terminology_candidate_reconciliation.py` — consistency validator:
    every candidate id in `candidates.json` is cross-referenced exactly once
    across the review files; all counts recomputed and compared.
 

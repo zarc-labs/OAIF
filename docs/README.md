@@ -31,34 +31,34 @@ and [GOVERNANCE.md](../GOVERNANCE.md).
 | [draft-consumer-adoption.md](draft-consumer-adoption.md) | Consumer adoption review input |
 | [shared-interface-review.md](shared-interface-review.md) | Shared source review across the estate |
 
-## Programme D track reports (`prog-d/`)
+## Programme D track reports (`track-reports/`)
 
-Track reports and ownership records for review increments D01–D09
-(`D0N-track-report.md`, `D0N-ownership.json` for N = 1..9):
+Track reports and ownership records for review increments requirements-terminology–publication-infrastructure
+(`<track>-track-report.md`, `<track>-ownership.json` per track):
 
-[D01](prog-d/D01-track-report.md) ·
-[D02](prog-d/D02-track-report.md) ·
-[D03](prog-d/D03-track-report.md) ·
-[D04](prog-d/D04-track-report.md) ·
-[D05](prog-d/D05-track-report.md) ·
-[D06](prog-d/D06-track-report.md) ·
-[D07](prog-d/D07-track-report.md) ·
-[D08](prog-d/D08-track-report.md) ·
-[D09](prog-d/D09-track-report.md)
+[requirements-terminology](track-reports/requirements-terminology-track-report.md) ·
+[metamodel-core](track-reports/metamodel-core-track-report.md) ·
+[numeric-semantics](track-reports/numeric-semantics-track-report.md) ·
+[observation-stream](track-reports/observation-stream-track-report.md) ·
+[stateful-service](track-reports/stateful-service-track-report.md) ·
+[negotiated-admission](track-reports/negotiated-admission-track-report.md) ·
+[model-metadata](track-reports/model-metadata-track-report.md) ·
+[verification-bundle](track-reports/verification-bundle-track-report.md) ·
+[publication-infrastructure](track-reports/publication-infrastructure-track-report.md)
 
-## Programme E track report (`prog-e/`)
+## Programme E track report (`track-reports/`)
 
-[E08 release engineering](prog-e/E08-track-report.md) with its ownership
+[release-engineering release engineering](track-reports/release-engineering-track-report.md) with its ownership
 record.
 
 ## Review records and campaign reviews
 
 | Document | Purpose |
 | --- | --- |
-| [d01-requirements-specification-review-2026-12-16.md](d01-requirements-specification-review-2026-12-16.md) | D01 requirements/SRS review |
-| [d08-verification-disposition-review.md](d08-verification-disposition-review.md) | D08 verification disposition review |
-| [d09-publication-infrastructure-review.md](d09-publication-infrastructure-review.md) | D09 publication infrastructure review |
-| [e08-release-engineering.md](e08-release-engineering.md) | E08 release engineering review |
+| [requirements-terminology-specification-review-2026-12-16.md](requirements-terminology-specification-review-2026-12-16.md) | requirements-terminology requirements/SRS review |
+| [verification-bundle-disposition-review.md](verification-bundle-disposition-review.md) | verification-bundle verification disposition review |
+| [publication-infrastructure-review.md](publication-infrastructure-review.md) | publication-infrastructure publication infrastructure review |
+| [release-engineering-review.md](release-engineering-review.md) | release-engineering release engineering review |
 | [communication-python-review.md](communication-python-review.md) | Governed-communication Python review |
 | [compatibility-python-review.md](compatibility-python-review.md) | Compatibility Python review |
 | [observation-projection-review.md](observation-projection-review.md) | Observation projection review |

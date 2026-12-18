@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""Draft D01 consistency validator.
+"""Draft requirements-terminology consistency validator.
 
 Cross-references every candidate id in the controlled register
 (requirements/draft-increment-01/candidates.json, READ-ONLY) exactly once
-against the new Programme D D01 review files. Recomputes all counts and
+against the new Programme D requirements-terminology review files. Recomputes all counts and
 classification rules and compares them; never modifies any source.
 All review artifacts are DRAFT and non-normative.
 """
@@ -23,7 +23,7 @@ BOUNDARY_PATH = REQ / f"profile-boundary-map-{DATE}.json"
 RECON_MD = REQ / f"candidate-reconciliation-{DATE}.md"
 TERMS_MD = REQ / f"normative-terminology-review-{DATE}.md"
 BOUNDARY_MD = REQ / f"profile-boundary-map-{DATE}.md"
-DOC_RECORD = ROOT / "docs" / f"d01-requirements-specification-review-{DATE}.md"
+DOC_RECORD = ROOT / "docs" / f"requirements-terminology-specification-review-{DATE}.md"
 
 CORE_DOMAINS = {"foundation", "composition"}
 PROCESS_EXTRA = {"demonstrations"}

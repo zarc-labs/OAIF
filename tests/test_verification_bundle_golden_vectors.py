@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D08 golden-vector regression tests: schema, coverage and execution."""
+"""verification-bundle golden-vector regression tests: schema, coverage and execution."""
 import json
 from pathlib import Path
 import unittest
 
-from conformance.d08_golden_runner import KINDS, FORMAT, evaluate, load_vector_file, run_all
+from conformance.verification_golden_runner import KINDS, FORMAT, evaluate, load_vector_file, run_all
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_FILES = 4

@@ -32,10 +32,10 @@ exact paired Python/JavaScript models with shared vectors.
 - `vectors.json` — 8 hand-written vectors, 31 events, expected per-event
   statuses written before implementation and verified unchanged.
 - `model.json` — review scope and fixture counts.
-- Implementations: `metamodel/d02_namespace_model.py` and
-  `metamodel/d02_namespace_model.mjs`; vector checks:
-  `metamodel/check_d02_namespace_review.mjs` and
-  `conformance/check_d02_namespace_review.mjs` (adds IDL cross-check).
+- Implementations: `metamodel/namespace_model.py` and
+  `metamodel/namespace_model.mjs`; vector checks:
+  `metamodel/check_namespace_review.mjs` and
+  `conformance/check_namespace_review.mjs` (adds IDL cross-check).
 - IDL: `idl/draft-namespace-model-v1.json`.
 
 ## Limits

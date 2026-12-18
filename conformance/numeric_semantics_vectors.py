@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D03 numerical and quantity semantics reference evaluator (review only).
+"""numeric-semantics numerical and quantity semantics reference evaluator (review only).
 
 Implements the draft.oaif.d03-numeric-semantics/1 vector protocol shared by
 the Python, Node ESM, C and C++ evaluators so one normative vector set can be
@@ -26,7 +26,7 @@ Operations (all integer arguments must be in range, else INVALID):
 - km_to_miles(x): binary64 x * 1.609344.
 
 Usage:
-    python -m conformance.numeric_vectors_d03 [vector-file ...]
+    python -m conformance.numeric_semantics_vectors [vector-file ...]
 
 With no argument every test-vectors/d03-*.json file is evaluated. Each vector
 prints one line "<id> <STATUS> <value>" where <value> is a decimal integer
@@ -181,13 +181,13 @@ def run(paths):
             if line != expected_line:
                 mismatches.append((vector["id"], expected_line, line))
             count += 1
-    print("# D03 Python vectors evaluated: {}".format(count))
+    print("# numeric-semantics Python vectors evaluated: {}".format(count))
     if mismatches:
         for vector_id, expected, actual in mismatches:
             print("# MISMATCH python {}: expected {!r} got {!r}".format(
                 vector_id, expected, actual))
         return 1
-    print("# D03 Python vectors verified: {}".format(count))
+    print("# numeric-semantics Python vectors verified: {}".format(count))
     return 0
 
 

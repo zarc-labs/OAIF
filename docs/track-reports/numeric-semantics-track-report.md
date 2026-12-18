@@ -52,13 +52,13 @@ with byte-identical asserted agreement:
   exactness at the 2^53 hinge (`f64_exact`, decimal-string arguments so the
   beyond-2^53 values stay exact in every language) and boundary-mantissa
   conversion inputs.
-- Evaluators: `conformance/numeric_vectors_d03.py` (Python reference),
-  `conformance/check-numeric-vectors-d03.mjs` (Node ESM, BigInt integer
-  arithmetic, own hexadecimal-float parser), `tests/native/d03_numeric_vectors.c`
-  (C11), `tests/native/d03_numeric_vectors.cpp` (C++11). The native harnesses
-  are compiled directly with gcc/g++ inside `tests/test_d03_numeric_vectors.py`;
+- Evaluators: `conformance/numeric_semantics_vectors.py` (Python reference),
+  `conformance/check-numeric-semantics-vectors.mjs` (Node ESM, BigInt integer
+  arithmetic, own hexadecimal-float parser), `tests/native/numeric_semantics_vectors.c`
+  (C11), `tests/native/numeric_semantics_vectors.cpp` (C++11). The native harnesses
+  are compiled directly with gcc/g++ inside `tests/test_numeric_semantics_vectors.py`;
   the root `CMakeLists.txt` was not touched.
-- `tests/test_d03_numeric_vectors.py` (7 tests) — asserts every vector's
+- `tests/test_numeric_semantics_vectors.py` (7 tests) — asserts every vector's
   recorded per-language expected outcome in each language, byte-identical
   outcome lines across all available evaluators, and 256-case differential
   agreement of the D03 fixed-point reference with the committed
@@ -124,13 +124,13 @@ attributed per the load-flake rule:
 2. `ERROR: test_exact_revision_and_blocked_status (test_draft_admission)` —
    `ValueError("disposition coverage mismatch")`: `governance/draft_admission.py`
    requires ledger entries to equal the tracked file set exactly, and the
-   ledger entry for `docs/prog-d/D03-track-report.md` existed before that file
+   ledger entry for `docs/track-reports/numeric-semantics-track-report.md` existed before that file
    became tracked (run A predates the report commit). Transient by design of
    the append-only ledger rule; resolved by committing this report, then
    re-verified standalone (see Run B).
 3. `FAIL: test_complete_tracked_path_coverage
    (test_local_tree_disposition)` — `stale disposition:
-   docs/prog-d/D03-track-report.md`; the same transient untracked-report state.
+   docs/track-reports/numeric-semantics-track-report.md`; the same transient untracked-report state.
 
 Run B (final confirmation after the report commit; items 2 and 3 of Run A were
 the transient ledger entries for this report file before it became tracked):
@@ -162,10 +162,10 @@ Binary32 JavaScript vectors passed: 17   (exit 0)
 ### 4. D03 area gates (post-change)
 
 ```
-$ python -m conformance.numeric_vectors_d03
+$ python -m conformance.numeric_semantics_vectors
 # D03 Python vectors evaluated: 112
 # D03 Python vectors verified: 112   (exit 0)
-$ node conformance/check-numeric-vectors-d03.mjs
+$ node conformance/check-numeric-semantics-vectors.mjs
 # D03 JavaScript vectors evaluated: 112
 # D03 JavaScript vectors verified: 112   (exit 0)
 ```
@@ -180,7 +180,7 @@ flattened vectors:
 ```
 
 All four evaluators produce byte-identical outcome lines for all 112 vectors
-(asserted by `tests/test_d03_numeric_vectors.py`, 7 tests, OK).
+(asserted by `tests/test_numeric_semantics_vectors.py`, 7 tests, OK).
 
 ### 5. `python -m conformance.check_numeric_native`
 
@@ -219,23 +219,23 @@ $ python -m governance.draft_admission --require-production     → exit 2 (requ
 ## Integration items (recorded, not performed by D03)
 
 1. Root `CMakeLists.txt` (D07-owned): add targets compiling
-   `tests/native/d03_numeric_vectors.c` (`-std=c11`) and
-   `tests/native/d03_numeric_vectors.cpp` (`-std=c++11`) with ctest entries
+   `tests/native/numeric_semantics_vectors.c` (`-std=c11`) and
+   `tests/native/numeric_semantics_vectors.cpp` (`-std=c++11`) with ctest entries
    analogous to the existing native consumer tests.
 2. CI workflows (CONTROLLED): optionally add
-   `python -m conformance.numeric_vectors_d03` and
-   `node conformance/check-numeric-vectors-d03.mjs` as gates; ensure a `cc`
+   `python -m conformance.numeric_semantics_vectors` and
+   `node conformance/check-numeric-semantics-vectors.mjs` as gates; ensure a `cc`
    provider (or gcc-aliased invocation) so `check_numeric_native` and
    `test_installed_native_consumers` run on hosts like this one.
 3. Review-bundle/metamodel owners (blob-pinned files): register the
    `draft.oaif.d03-numeric-semantics/1` contract and the six `d03-*` vector
    families if the consolidated review evidence index should carry them.
 4. Disposition ledger merge: D03 appended exactly 13 entries at the END of the
-   `entries` array (paths `docs/prog-d/D03-*`, `test-vectors/d03-*`,
-   `conformance/numeric_vectors_d03.py`,
-   `conformance/check-numeric-vectors-d03.mjs`,
+   `entries` array (paths `docs/track-reports/D03-*`, `test-vectors/d03-*`,
+   `conformance/numeric_semantics_vectors.py`,
+   `conformance/check-numeric-semantics-vectors.mjs`,
    `tests/native/d03_numeric_vectors.{c,cpp}`,
-   `tests/test_d03_numeric_vectors.py`); resolve merge conflicts by union of
+   `tests/test_numeric_semantics_vectors.py`); resolve merge conflicts by union of
    entries; no existing entry was modified.
 5. `test_installed_native_consumers` baseline failure is environmental
    (missing `cc.exe` on this host class); no D03 file is involved.

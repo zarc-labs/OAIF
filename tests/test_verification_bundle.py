@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
-"""D08 offline conformance bundle tests: determinism, verification, tampering.
+"""verification-bundle offline conformance bundle tests: determinism, verification, tampering.
 
 Bundles are built from the exact HEAD commit (Git objects only), mirroring
 the CI review-bundle determinism pattern; the working tree is never the
@@ -15,7 +15,7 @@ import tempfile
 import unittest
 import zipfile
 
-from conformance.d08_bundle import (ARCHIVE, INDEX, build_archive, read_selected,
+from conformance.verification_bundle import (ARCHIVE, INDEX, build_archive, read_selected,
                                     selected_paths, verify_bundle, write_bundle)
 
 ROOT = Path(__file__).resolve().parents[1]

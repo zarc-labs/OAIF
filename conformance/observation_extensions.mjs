@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 /**
  * Review-only observation envelope extension for provenance chains, restart
- * annotations and clock uncertainty annotation (Programme D track D04).
+ * annotations and clock uncertainty annotation (Programme D track observation-stream).
  *
  * Draft, non-normative, review proposal only. Extends the identity and clock
  * semantics of draft.oaif.observation-envelope/1 without editing it: adds a

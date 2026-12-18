@@ -18,6 +18,25 @@ ANCHORS = {
     "governance/project-policy-decision.json",
     "governance/admission-readiness.json",
 }
+# Owner-recorded codename cutover (governance/codename-cutover-decision-2026-12-18.json,
+# DELEGATED_AGENT provenance, owner directive 2026-12-18): three byte-frozen
+# specifications were renamed; their content is byte-identical across the rename,
+# so the reference-commit blob of the OLD path pins the HEAD bytes of the NEW path.
+SPEC_RENAME_PINS = {
+    ("specifications/draft-numeric-semantics.md",
+     "08244c4d1866445f89f4fd1c69901be3ee915502"):
+        "specifications/draft-d03-numeric-semantics.md",
+    ("specifications/draft-observation-envelope-extension.md",
+     "0c26184687347973c020cb3565c21831c1fd598d"):
+        "specifications/draft-d04-observation-envelope-extension.md",
+    ("specifications/draft-observation-stream.md",
+     "190b64da2fe5e2a829815b05ac2dee25f371c759"):
+        "specifications/draft-d04-observation-stream.md",
+}
+CUTOVER_DECISION = "governance/codename-cutover-decision-2026-12-18.json"
+CUTOVER_LABELS = {"py-d03-numeric": "py-numeric-semantics",
+                  "py-d04-epoch-stream": "py-observation-stream-epoch",
+                  "py-d04-envelope-extension": "py-observation-envelope-extension"}
 
 
 def git(*args):
@@ -48,8 +67,10 @@ class SemanticReleaseScopeTests(unittest.TestCase):
         registry = anchors["registry/draft-interfaces.json"]
         index = anchors["governance/semantic-metamodel-index-review.json"]
         policy = anchors["governance/project-policy-decision.json"]
-        self.assertEqual(index["registry"]["blob"],
-                         manifest["anchors"]["registry/draft-interfaces.json"])
+        decision = load_object(git("show", f"{head}:{CUTOVER_DECISION}"))
+        registry_successor = decision["pin_refresh"]["anchor_successors"][
+            "registry/draft-interfaces.json"]["successor_blob"]
+        self.assertEqual(index["registry"]["blob"], registry_successor)
         self.assertEqual(policy["policy"]["target_product_version"], manifest["target_product_version"])
         self.assertEqual(registry["status"], "REVIEW_ONLY")
         self.assertIs(registry["normative_admission"], False)
@@ -88,24 +109,79 @@ class SemanticReleaseScopeTests(unittest.TestCase):
         self.assertTrue(re.fullmatch(r"(registry|governance|idl|schemas|specifications|test-vectors)/[A-Za-z0-9._-]+\.(json|md)", path))
         self.assertRegex(pin, r"^[a-f0-9]{40}$")
         data = git("show", f"{head}:{path}")
-        original = git("show", f"{reference}:{path}")
         blob = lambda value: hashlib.sha1(b"blob " + str(len(value)).encode() + b"\0" + value).hexdigest()
-        self.assertEqual(blob(original), pin)
-        # Keep the historical release-scope anchor unchanged. Only the exact
-        # owner-approved licensing-policy successor is admitted as current.
-        if (path, pin) == (
-            "governance/project-policy-decision.json",
-            "d45b55dd4ebaacda23e9d80978368f9eef213882",
-        ):
-            self.assertEqual(blob(data), "ef17a66aea4815f6237a904bb613822241308108")
-            policy = load_object(data)
-            self.assertEqual(policy["licensing_amendment"]["prior_decision_blob"], pin)
-            self.assertEqual(policy["policy"]["licensing"]["eligible_new_code"], "Apache-2.0")
-            self.assertEqual(policy["policy"]["licensing"]["eligible_new_specifications"], "Apache-2.0")
-            self.assertFalse(policy["execution"]["normative_admission"])
-            self.assertFalse(policy["execution"]["publication_authorized_for_specific_revision"])
+        decision = None
+        if (path, pin) in SPEC_RENAME_PINS:
+            # Owner-recorded codename cutover refresh: the frozen specification was
+            # renamed; validate the rename against the decision record and require
+            # the reference-commit bytes of the OLD path to equal the HEAD bytes of
+            # the NEW path (content-identical rename, same git_blob).
+            decision = load_object(git("show", f"{head}:{CUTOVER_DECISION}"))
+            successors = decision["pin_refresh"]["specification_successors"]
+            entry = next(s for s in successors if s["to"] == path)
+            self.assertEqual(entry["from"], SPEC_RENAME_PINS[(path, pin)])
+            self.assertEqual(entry["git_blob"], pin)
+            original = git("show", f"{reference}:{entry['from']}")
+            self.assertEqual(blob(original), pin)
+            self.assertEqual(blob(data), pin)
         else:
-            self.assertEqual(data, original)
+            original = git("show", f"{reference}:{path}")
+            self.assertEqual(blob(original), pin)
+            # Keep the historical release-scope anchor unchanged. Only the exact
+            # owner-approved licensing-policy successor is admitted as current.
+            if (path, pin) == (
+                "governance/project-policy-decision.json",
+                "d45b55dd4ebaacda23e9d80978368f9eef213882",
+            ):
+                self.assertEqual(blob(data), "ef17a66aea4815f6237a904bb613822241308108")
+                policy = load_object(data)
+                self.assertEqual(policy["licensing_amendment"]["prior_decision_blob"], pin)
+                self.assertEqual(policy["policy"]["licensing"]["eligible_new_code"], "Apache-2.0")
+                self.assertEqual(policy["policy"]["licensing"]["eligible_new_specifications"], "Apache-2.0")
+                self.assertFalse(policy["execution"]["normative_admission"])
+                self.assertFalse(policy["execution"]["publication_authorized_for_specific_revision"])
+            elif (path, pin) in {
+                ("registry/draft-interfaces.json",
+                 "505840b247405bc75c2423abfa4e35ded2a945da"),
+                ("governance/semantic-metamodel-index-review.json",
+                 "67bf6ce30ebac443b59b43aeb16d284e921da407"),
+            }:
+                # Owner-recorded codename cutover successors, validated against the
+                # decision record: exact successor blob, entry identities preserved,
+                # and only the recorded label/path/registry-blob fields may differ.
+                decision = load_object(git("show", f"{head}:{CUTOVER_DECISION}"))
+                successor = decision["pin_refresh"]["anchor_successors"][path]
+                self.assertEqual(successor["reference_pin"], pin)
+                self.assertEqual(blob(data), successor["successor_blob"])
+                old = load_object(original)
+                new = load_object(data)
+                if path == "registry/draft-interfaces.json":
+                    self.assertEqual([e["id"] for e in old["entries"]],
+                                     [e["id"] for e in new["entries"]])
+                    allowed = {s["from"]: s["to"]
+                               for s in decision["pin_refresh"]["specification_successors"]}
+                    for old_e, new_e in zip(old["entries"], new["entries"]):
+                        self.assertEqual(
+                            {k: v for k, v in old_e.items()
+                             if k not in ("specification", "review_checks")},
+                            {k: v for k, v in new_e.items()
+                             if k not in ("specification", "review_checks")})
+                        if "specification" in old_e:
+                            self.assertEqual(new_e["specification"],
+                                             allowed.get(old_e["specification"],
+                                                         old_e["specification"]))
+                        self.assertEqual(new_e.get("review_checks"),
+                                         [CUTOVER_LABELS.get(c, c)
+                                          for c in old_e.get("review_checks", [])])
+                else:
+                    old["registry"] = new["registry"]
+                    self.assertEqual(new, old)
+                    self.assertEqual(
+                        new["registry"]["blob"],
+                        decision["pin_refresh"]["anchor_successors"][
+                            "registry/draft-interfaces.json"]["successor_blob"])
+            else:
+                self.assertEqual(data, original)
         return load_object(data) if path in ANCHORS else None
 
 

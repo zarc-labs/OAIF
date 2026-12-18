@@ -1,5 +1,5 @@
 {
-  "schema": "oaif.prog-d-track-ownership/1",
+  "schema": "oaif.track-ownership/1",
   "track": "D09",
   "responsibility": "Governance, publication and adoption (plan section 6.9)",
   "branch": "prog-d/d09-governance-publication",
@@ -11,13 +11,13 @@
     "governance/sbom_generator.py",
     "governance/provenance_recorder.py",
     "governance/publication_checklist.py",
-    "tests/test_d09_release_manifest.py",
-    "tests/test_d09_sbom_generator.py",
-    "tests/test_d09_provenance_recorder.py",
-    "tests/test_d09_publication_checklist.py",
-    "docs/d09-publication-infrastructure-review.md",
-    "docs/prog-d/D09-ownership.json",
-    "docs/prog-d/D09-track-report.md"
+    "tests/test_publication_infrastructure_release_manifest.py",
+    "tests/test_publication_infrastructure_sbom_generator.py",
+    "tests/test_publication_infrastructure_provenance_recorder.py",
+    "tests/test_publication_infrastructure_publication_checklist.py",
+    "docs/publication-infrastructure-review.md",
+    "docs/track-reports/publication-infrastructure-ownership.json",
+    "docs/track-reports/publication-infrastructure-track-report.md"
   ],
   "owned_new_file_globs": [
     "governance/publication-*.py",
@@ -26,8 +26,8 @@
     "governance/release-manifest-*.py",
     "tests/test_d09_*.py",
     "docs/d09-*.md",
-    "docs/prog-d/D09-*.json",
-    "docs/prog-d/D09-*.md"
+    "docs/track-reports/D09-*.json",
+    "docs/track-reports/D09-*.md"
   ],
   "read_only_inputs": [
     "governance/build_review_bundle.py",
@@ -67,17 +67,17 @@
     "appended_entry_count": 11,
     "appended_path_range": "entries[376]..entries[386] appended to the end of the entries array (376 pre-existing entries at base 8b700b6)",
     "appended_paths": [
-      "docs/prog-d/D09-ownership.json",
+      "docs/track-reports/publication-infrastructure-ownership.json",
       "governance/release_manifest.py",
       "governance/sbom_generator.py",
       "governance/provenance_recorder.py",
       "governance/publication_checklist.py",
-      "tests/test_d09_release_manifest.py",
-      "tests/test_d09_sbom_generator.py",
-      "tests/test_d09_provenance_recorder.py",
-      "tests/test_d09_publication_checklist.py",
-      "docs/d09-publication-infrastructure-review.md",
-      "docs/prog-d/D09-track-report.md"
+      "tests/test_publication_infrastructure_release_manifest.py",
+      "tests/test_publication_infrastructure_sbom_generator.py",
+      "tests/test_publication_infrastructure_provenance_recorder.py",
+      "tests/test_publication_infrastructure_publication_checklist.py",
+      "docs/publication-infrastructure-review.md",
+      "docs/track-reports/publication-infrastructure-track-report.md"
     ]
   },
   "boundaries": [

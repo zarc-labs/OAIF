@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: © 2024-2026 ZARC Labs
 """Review-only observation envelope extension for provenance chains, restart
-annotations and clock uncertainty annotation (Programme D track D04).
+annotations and clock uncertainty annotation (Programme D track observation-stream).
 
 Draft, non-normative, review proposal only. Python mirror of
 ``conformance/observation_extensions.mjs``. Extends the identity and clock

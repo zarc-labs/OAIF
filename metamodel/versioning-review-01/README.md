@@ -30,10 +30,10 @@ repository or vendor technology.
 - `vectors.json` — 25 hand-written cases with expected results written before
   implementation and verified unchanged.
 - `model.json` — review scope and case count.
-- Implementations: `metamodel/d02_versioning_model.py` and
-  `metamodel/d02_versioning_model.mjs`; vector checks:
-  `metamodel/check_d02_versioning_review.mjs` and
-  `conformance/check_d02_versioning_review.mjs` (adds IDL cross-check).
+- Implementations: `metamodel/versioning_model.py` and
+  `metamodel/versioning_model.mjs`; vector checks:
+  `metamodel/check_versioning_review.mjs` and
+  `conformance/check_versioning_review.mjs` (adds IDL cross-check).
 - IDL: `idl/draft-versioning-policy-v1.json`.
 
 ## Limits

@@ -1,5 +1,5 @@
 {
-  "schema": "oaif.prog-e-track-ownership/1",
+  "schema": "oaif.track-ownership/1",
   "track": "E08",
   "responsibility": "Release engineering: synchronized releases across OAIF, ZARC and ZARC-Studio (plan section 7.8)",
   "repository": "zarc-labs/OAIF",
@@ -10,17 +10,17 @@
   "owned_new_files": [
     "governance/release_sync_manifest.py",
     "governance/compatibility_matrix.py",
-    "tests/test_e08_release_sync_manifest.py",
-    "tests/test_e08_compatibility_matrix.py",
-    "docs/e08-release-engineering.md",
-    "docs/prog-e/E08-ownership.json",
-    "docs/prog-e/E08-track-report.md"
+    "tests/test_release_engineering_release_sync_manifest.py",
+    "tests/test_release_engineering_compatibility_matrix.py",
+    "docs/release-engineering-review.md",
+    "docs/track-reports/release-engineering-ownership.json",
+    "docs/track-reports/release-engineering-track-report.md"
   ],
   "owned_new_file_globs": [
     "tests/test_e08_*.py",
     "docs/e08-*.md",
-    "docs/prog-e/E08-*.json",
-    "docs/prog-e/E08-*.md"
+    "docs/track-reports/E08-*.json",
+    "docs/track-reports/E08-*.md"
   ],
   "read_only_inputs": [
     "governance/release_readiness.py",
@@ -62,15 +62,15 @@
     "file": "governance/local-tree-disposition.json",
     "mode": "append-only; no existing entry modified or removed; entries are appended in three commits because a disposition row may not reference an untracked path (this file first, the five implementation files with the implementation commit, the track report with the report commit)",
     "appended_entry_count": 7,
-    "appended_path_range": "entries[376]..entries[382] appended to the end of the entries array (376 pre-existing entries at base 8b700b63491f097409cd7e05661aab4b0918aabe); entries[376] = docs/prog-e/E08-ownership.json in the ownership commit, entries[377]..entries[381] = the two governance modules, two test files and docs/e08-release-engineering.md in the implementation commit, entries[382] = docs/prog-e/E08-track-report.md in the report commit",
+    "appended_path_range": "entries[376]..entries[382] appended to the end of the entries array (376 pre-existing entries at base 8b700b63491f097409cd7e05661aab4b0918aabe); entries[376] = docs/track-reports/release-engineering-ownership.json in the ownership commit, entries[377]..entries[381] = the two governance modules, two test files and docs/release-engineering-review.md in the implementation commit, entries[382] = docs/track-reports/release-engineering-track-report.md in the report commit",
     "appended_paths": [
-      "docs/prog-e/E08-ownership.json",
+      "docs/track-reports/release-engineering-ownership.json",
       "governance/release_sync_manifest.py",
       "governance/compatibility_matrix.py",
-      "tests/test_e08_release_sync_manifest.py",
-      "tests/test_e08_compatibility_matrix.py",
-      "docs/e08-release-engineering.md",
-      "docs/prog-e/E08-track-report.md"
+      "tests/test_release_engineering_release_sync_manifest.py",
+      "tests/test_release_engineering_compatibility_matrix.py",
+      "docs/release-engineering-review.md",
+      "docs/track-reports/release-engineering-track-report.md"
     ]
   },
   "boundaries": [

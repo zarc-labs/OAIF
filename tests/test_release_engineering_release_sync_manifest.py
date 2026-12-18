@@ -57,7 +57,7 @@ def make_sibling_repository(root, version="0.0.0-track-test", dependency="requir
     def git(*arguments):
         subprocess.run(["git", "-C", str(root), "-c", "core.autocrlf=false",
                         "-c", "user.email=track-test@invalid.example",
-                        "-c", "user.name=E08 Track Test",
+                        "-c", "user.name=release-engineering Track Test",
                         "-c", "commit.gpgsign=false", *arguments],
                        check=True, capture_output=True, timeout=120)
 
@@ -78,7 +78,7 @@ class ReleaseSyncManifestTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.revision = head_revision()
-        cls.temp = tempfile.TemporaryDirectory(prefix="e08-manifest-")
+        cls.temp = tempfile.TemporaryDirectory(prefix="release-engineering-manifest-")
         cls.added = tempfile.mkdtemp(dir=cls.temp.name, prefix="missing-")
         cls.environment = absent_environment(
             ZARC_ROOT=str(Path(cls.added) / "zarc-absent"),
@@ -178,8 +178,8 @@ class ReleaseSyncManifestTests(unittest.TestCase):
                 self.assertTrue(row["prerequisite"])
             self.assertNotIn(row["state"], ("BUILT", "PUBLISHED", "APPROVED"))
         producers = {row["artifact"]: row["producer"] for row in ARTIFACT_CLASSES}
-        self.assertIn("D09", producers["SBOM"])
-        self.assertIn("D09", producers["PROVENANCE_AND_SIGNATURE"])
+        self.assertIn("publication-infrastructure", producers["SBOM"])
+        self.assertIn("publication-infrastructure", producers["PROVENANCE_AND_SIGNATURE"])
         self.assertEqual(self.manifest["immutable_identity_scheme"],
                          dict(IMMUTABLE_IDENTITY_SCHEME))
         self.assertEqual(IMMUTABLE_IDENTITY_SCHEME["algorithm"], "sha256")
@@ -188,7 +188,7 @@ class ReleaseSyncManifestTests(unittest.TestCase):
 
     def test_prerequisites_and_known_limitations_are_recorded(self):
         joined = " ".join(PREREQUISITES)
-        self.assertIn("D09", joined)
+        self.assertIn("publication-infrastructure", joined)
         self.assertIn("#1347", joined)
         self.assertIn("#632", joined)
         self.assertIn("physical qualification", " ".join(BASE_LIMITATIONS).lower())
