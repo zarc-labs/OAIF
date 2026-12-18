@@ -93,7 +93,7 @@ class BundleContentTests(unittest.TestCase):
         self.assertIn("requirements/draft-increment-01/candidates.json", paths)
         self.assertIn("requirements/draft-increment-01/review-evidence-index.json", paths)
         self.assertTrue(any(p.startswith("test-vectors/d08-golden-") for p in paths))
-        self.assertTrue(any(p.startswith("conformance/d08_") for p in paths))
+        self.assertTrue(any(p.startswith("conformance/verification_") for p in paths))
 
     def test_verify_rejects_tampered_member(self):
         revision = head_revision()

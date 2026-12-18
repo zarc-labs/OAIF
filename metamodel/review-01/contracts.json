@@ -1982,7 +1982,7 @@
     {
       "id": "draft.oaif.d03-numeric-semantics/1",
       "revision": "1.0.0",
-      "specification": "specifications/draft-d03-numeric-semantics.md",
+      "specification": "specifications/draft-numeric-semantics.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "evidence_commit": "49e1ad44fd932029b7e88148795edaae45fa3c82",
       "status": "REVIEW_ONLY",
@@ -2130,7 +2130,7 @@
     {
       "id": "draft.oaif.observation-stream/1",
       "revision": "1.0.0",
-      "specification": "specifications/draft-d04-observation-stream.md",
+      "specification": "specifications/draft-observation-stream.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "evidence_commit": "49e1ad44fd932029b7e88148795edaae45fa3c82",
       "status": "REVIEW_ONLY",
@@ -2279,7 +2279,7 @@
     {
       "id": "draft.oaif.observation-envelope-extension/1",
       "revision": "1.0.0",
-      "specification": "specifications/draft-d04-observation-envelope-extension.md",
+      "specification": "specifications/draft-observation-envelope-extension.md",
       "source_commit": "a3ecd16e2a326f6c0c2ed5ca1c0f6b0f8ee3afac",
       "evidence_commit": "49e1ad44fd932029b7e88148795edaae45fa3c82",
       "status": "REVIEW_ONLY",

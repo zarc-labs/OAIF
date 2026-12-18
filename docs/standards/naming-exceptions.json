@@ -193,6 +193,12 @@
    "reason": "Numbered SRS review preview whose OAIF-SRS stem and -026 review number are cited by the D01 track records and the requirements review index",
    "owner": "OAIF maintainers",
    "requirement": "exact"
+  },
+  {
+   "path": "conformance/check-numeric-semantics-vectors.mjs",
+   "reason": "Hyphenated ES-module entry point invoked directly by the numeric-semantics vector gate and by .github/workflows; the conformance grammar refuses an underscored module name here",
+   "owner": "OAIF maintainers",
+   "requirement": "node-module-entrypoint"
   }
  ],
  "directories": [
@@ -219,6 +225,12 @@
    "reason": "Native SDK consumer example copied by conformance/check_sdk_install.py with shutil.copytree and configured by examples/native/sdk_consumer/CMakeLists.txt, so the directory name is the install-check contract",
    "owner": "OAIF maintainers",
    "requirement": "exact"
+  },
+  {
+   "path": "bindings/c/include/oaif/model_metadata",
+   "reason": "Header include root carrying the underscored C identifier stem that generated model_metadata.h resolves to; renaming it would change published include paths",
+   "owner": "OAIF maintainers",
+   "requirement": "c-include-root"
   }
  ]
 }

@@ -14,7 +14,7 @@ import subprocess
 import sys
 import unittest
 
-from conformance.check_service_d05 import NODE_PARTICIPANT, PYTHON_PARTICIPANT, ROOT, run_case
+from conformance.check_stateful_service import NODE_PARTICIPANT, PYTHON_PARTICIPANT, ROOT, run_case
 
 PY = sys.executable
 NODE = "node"
@@ -83,7 +83,7 @@ class D05InteropTests(unittest.TestCase):
         self.assertEqual(report["interop"]["frames"], 82)
 
     def test_python_conformance_gate_passes(self):
-        report = gate([PY, "-m", "conformance.check_service_d05"])
+        report = gate([PY, "-m", "conformance.check_stateful_service"])
         self.assertEqual(report["status"], "PASS")
         self.assertEqual(report["interop"]["phases"],
                          ["direct-node-host", "relay-python-host-to-node-peer"])

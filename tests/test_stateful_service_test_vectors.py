@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import unittest
 
-from conformance.check_service_d05 import TRACK_VECTORS, read, ROOT
+from conformance.check_stateful_service import TRACK_VECTORS, read, ROOT
 
 NODE_GATE = ROOT / "conformance/check_stateful_service.mjs"
 
