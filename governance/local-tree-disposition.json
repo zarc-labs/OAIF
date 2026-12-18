@@ -5204,6 +5204,14 @@
    "consumers": "CI unittest discovery; OAIF review job",
    "relevance": "OAIF-C09 verification",
    "steward": "OAIF maintainers"
+  },
+  {
+   "path": "governance/decision-records/2026-12-18-005-post-promotion-release-surface-evidence.md",
+   "disposition": "RETAIN",
+   "purpose": "Decision record 005: post-promotion release-surface EVIDENCE, re-measured on the remote at main == pre-main == 3f0c8b14 after Wave 2 — the fast-forward ancestry proof (ahead_by 22 / behind_by 0), the unmoved v1.0.0 tag object 3ddcf005 and its 7 sha256-digested Release assets, the six green jobs at the new tip including the required consolidated verdict and both gating OS legs (820 tests on Linux/macOS/Windows), the status-site republish and its live single-token revision read, the reproducible 650-file staging set at the new tip with staged_revision_named_in_authorization_records=false, the 80-path/13-normative candidate divergence (609 published files against 650 tracked), the corrected branch-protection API-shape reading (no required_pull_request key; enforce_admins and required_signatures both false), and the candidate-revision question left as an open owner decision with three measured options. Authorizes nothing; cuts no second tag.",
+   "consumers": "release reviewers, maintainers and the decision-record naming gate; indexed by governance/decision-records/index.md; continues governance/decision-records/2026-12-18-004-release-act-execution.md without superseding it",
+   "relevance": "measured candidate-to-main divergence, release-surface truthfulness and the gates that remain open after promotion",
+   "steward": "OAIF maintainers"
   }
  ]
 }
