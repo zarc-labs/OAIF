@@ -89,7 +89,7 @@
   "not_claimed": [
     "no admission decision is recorded, granted or implied by this record",
     "no security, privacy, safety, trade-legal, sustainability, commercial or service decision exists in this repository's admission register at all; their absence is itself unmeasured, not cleared",
-    "no tag, GitHub Release or release asset exists; this record creates none",
+    "no tag, GitHub Release or release asset of a release shape exists; this record creates none (re-measured 2026-12-18: the remote carries 11 non-release `archive/2026-12-18/**` work-in-progress rescue snapshot refs, 0 version tags and 0 GitHub Releases — see governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md)",
     "this record is not a publication act and authorizes none"
   ]
 }
@@ -124,8 +124,15 @@ The delegated authority was deliberately **not** used to:
    inventing one in a repo about to ship would be the worst possible
    artifact;
 2. create a tag, GitHub Release or release asset (measured 2026-12-18:
-   `git ls-remote --tags origin` is empty, `gh api repos/zarc-labs/OAIF/tags`
-   is empty, `gh release list` is empty — 0 tags, 0 releases);
+   `git ls-remote --tags origin` returned nothing and
+   `gh api repos/zarc-labs/OAIF/tags` was empty; `gh release list` is
+   empty — 0 version tags, 0 releases. Re-measured the same day at
+   `ec01cf3d` the tag list is no longer empty: 11
+   `archive/2026-12-18/**` rescue snapshot refs exist, and filtering for a
+   release shape (`git ls-remote --tags origin | grep -cE
+   'refs/tags/(v?[0-9]|pre-|release)'`) still yields 0. The operative claim —
+   no release tag and no GitHub Release — is unchanged, the absolute "no tags"
+   wording is not);
 3. flip `normative_admission`, `production_qualified`,
    `publication_authorized_for_specific_revision` or
    `release_approval` anywhere;
@@ -193,7 +200,10 @@ or production readiness:
 3. **README.md:6**: "Status: project direction approved; no normative
    specification or production release is approved." README.md:11:
    "no tag, GitHub Release or release asset exists, and publication
-   remains blocked." **Honest.**
+   remains blocked." **Honest in substance, absolute in wording**: re-measured
+   the same day the repository carries 11 non-release `archive/2026-12-18/**`
+   snapshot tags, so the README sentence needs a release-shape qualifier. The
+   README itself is outside this record's file set and is reported to the lead.
 4. **CHANGELOG.md:231 ff.** (`## [1.0.0] - 2026-12-18`): opens "First
    product release of the frozen interface baseline" — borderline
    wording — but immediately qualifies: it "declares the OAIF interface
@@ -201,18 +211,24 @@ or production readiness:
    states all eight decisions remain `NOT RECORDED`, "No certification,
    no production qualification and no publication authorization" and
    "No tag and no GitHub Release are created by this version
-   declaration." **Honest as qualified.** The header preamble restates
-   the same. No change needed.
+   declaration." (amended to "No version tag and no GitHub Release are created
+   by this version declaration" by decision record 002, which re-measured the
+   tag census) **Honest as qualified.** The header preamble restates
+   the same. Repaired by record 002 rather than left as-is.
 5. **governance/production-qualification.md:11**: "Existing tag
    `pre-1.0.0` points to `088d70c2e30953c09c46e988a8ce422d35174402`;
    GitHub lists it as a prerelease with no attached release assets.
    Preserve it." **Factually false against the live repository**:
-   measured 2026-12-18, OAIF has 0 tags and 0 releases; the commit
+   measured 2026-12-18, OAIF had no version tag and no release (the same-day
+   re-measurement found 11 non-release `archive/2026-12-18/**` rescue refs
+   alongside 0 version tags and 0 releases); the commit
    exists in history but no tag points at it. It overstates the release
    surface by asserting a prerelease tag exists. This file is owned by
    the concurrent specifications/governance agent this hour, so it is
    **reported, not edited**. Fix for the owner: delete or correct the
-   tag sentence (evidence: `git ls-remote --tags origin` empty).
+   tag sentence (evidence: `git ls-remote --tags origin | grep -cE
+   'refs/tags/(v?[0-9]|pre-|release)'` → 0). Repaired by decision record 002,
+   which also records the reviewed successor blob of this file's own pin chain.
 6. **specifications/README.md:3** ("Version: 1.0.0 · Status: DRAFT —
    registry of review proposals, not a normative admission") and the
    per-draft DRAFT banners (e.g. `specifications/draft-common-vocabulary.md:3`

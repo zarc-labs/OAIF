@@ -42,7 +42,8 @@ is not the `oaif/1.0.0` specification baseline in `idl/` and `registry/`.
   specification/schema/conformance tool and sanitized reproduction information
   (`SECURITY.md`).
 - **Contributions**: follow `CONTRIBUTING.md` — DCO sign-off (a convention; only
-  4 of the last 15 commits carry a `Signed-off-by:` trailer and no DCO bot or
+  4 of the last 15 commits carried a `Signed-off-by:` trailer at `ec01cf3d` on
+  2026-12-18, and no DCO bot or
   signature requirement is configured), focused pull requests targeting
   `pre-main`, and the standalone verification check. Branch protection asks for
   one approving review and a code-owner review, but **an independent approval is

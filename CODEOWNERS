@@ -14,7 +14,8 @@
 # 21239784, privacy closed, member NewtonRedRing) but holds no grant on this
 # repository: `gh api orgs/zarc-labs/teams/maintainers/repos` returns 0 repos
 # and `gh api repos/zarc-labs/OAIF/teams/maintainers` returns HTTP 404. The
-# org-slug/team-slug handle form is correct and all 19 referenced directories
+# org-slug/team-slug handle form is correct and all 20 referenced directories
+# (19 top-level plus .github/workflows/) and 6 referenced root files
 # exist in the tracked tree, so nothing in this file can fix that; closing it
 # is a repository-administrator
 # action (ADMIN_ACTION_REQUIRED), recorded with the exact command in

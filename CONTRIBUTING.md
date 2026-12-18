@@ -23,8 +23,9 @@ every contribution path:
   `PULL_REQUEST_TEMPLATE.md`, `dependabot.yml` and `workflows` and no `dco.yml`.
 - `required_signatures` reads `false` on both protected branches
   (`gh api repos/zarc-labs/OAIF/branches/main/protection/required_signatures`).
-- History disagrees with the rule: `git log -15 --format=%B | grep -ci
-  signed-off-by` → **4 of the last 15 commits** carry a sign-off trailer.
+- History disagreed with the rule when measured: `git log -15 --format=%B | grep
+  -ci signed-off-by` → **4 of the last 15 commits** at `ec01cf3d`
+  (2026-12-18). The count moves with every commit, so re-run it.
 
 So a command-line commit without `Signed-off-by:` can reach and merge into
 `pre-main` today. Do not describe the DCO here as automatically checked.

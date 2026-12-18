@@ -89,8 +89,10 @@ implying otherwise:
    `ISSUE_TEMPLATE PULL_REQUEST_TEMPLATE.md dependabot.yml workflows`; no
    `dco.yml`), branch-level `required_signatures` reads `false` on both branches
    (`gh api repos/zarc-labs/OAIF/branches/main/protection/required_signatures`),
-   and only 4 of the 15 most recent commits carry a `Signed-off-by:` trailer
-   (`git log -15 --format=%B | grep -ci signed-off-by` → 4, measured 2026-12-18).
+   and only 4 of the 15 most recent commits carried a `Signed-off-by:` trailer
+   (`git log -15 --format=%B | grep -ci signed-off-by` → 4, measured at
+   `ec01cf3d` on 2026-12-18; this count moves with every commit, so re-run the
+   command rather than trusting the number).
    Nothing in the pipeline rejects an unsigned-off commit pushed from a command line.
 
 The settings that would make each claim true are recorded as
@@ -162,7 +164,8 @@ successor chain is an owner decision requiring re-review, not a census result.
   measured cause is a **missing repository grant**, not the handle form and not
   the path form: `gh api orgs/zarc-labs/teams/maintainers/repos` returns `0`
   repositories and `gh api repos/zarc-labs/OAIF/teams/maintainers` returns HTTP
-  404. The 43-line file's 27 rules point at 19 real tracked directories, all of
+  404. The 43-line file's 27 rules point at 20 real tracked directories (19
+  top-level plus `.github/workflows/`) and 6 root files, all of
   which exist in the tree. Diagnosis, the exact administrator command and the
   honest statement that the errors would and would not clear are recorded in
   `governance/decision-records/2026-12-18-002-governance-reality-reconciliation.md`

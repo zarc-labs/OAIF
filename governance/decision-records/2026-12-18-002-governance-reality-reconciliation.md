@@ -66,7 +66,7 @@ fact blocks them today**. It closes nothing.
       "evidence": null,
       "actor_class": "legal review accepted by the org owner; enforcement by a repository administrator",
       "evidence_artifact_required": "final contributor-terms text (DCO 1.1 or a CLA) with the enforcement mechanism named and configured, plus per-artifact license conclusions closing the NOASSERTION rows.",
-      "measured_blocker": "the DCO is mandated by CONTRIBUTING.md but is unenforced on the command-line path: web_commit_signoff_required true covers web-authored commits, no dco.yml exists in .github/, required_signatures false on both branches, and only 4 of the last 15 commits carry a Signed-off-by trailer (git log -15 --format=%B | grep -ci signed-off-by)",
+      "measured_blocker": "the DCO is mandated by CONTRIBUTING.md but is unenforced on the command-line path: web_commit_signoff_required true covers web-authored commits, no dco.yml exists in .github/, required_signatures false on both branches, and only 4 of the last 15 commits carried a Signed-off-by trailer at ec01cf3d (git log -15 --format=%B | grep -ci signed-off-by; the count moves with every commit, so re-run it)",
       "achievable_today": false,
       "why_not": "Two different actors are needed: counsel/owner for the terms, administrator for the mechanism. The measurement above is the honest current state, not a partial pass."
     },
@@ -166,7 +166,7 @@ fact blocks them today**. It closes nothing.
   ],
   "not_claimed": [
     "no admission gate is closed, cleared, advanced or scheduled by this record; gates_closed is 0",
-    "no tag, GitHub Release or release asset exists; this record creates none",
+    "no tag, GitHub Release or release asset of a release shape exists or is created here; the only refs on the remote are 11 non-release archive/2026-12-18/** work-in-progress rescue snapshots (re-measured 2026-12-18: gh api repos/zarc-labs/OAIF/git/refs/tags -> 11, gh api repos/zarc-labs/OAIF/releases -> 0, git ls-remote --tags origin -> 11 archive refs, 0 version-shaped)",
     "no approval, clearance, reviewer identity, review date or satisfied gate is recorded here; every actor above is an actor class, not a person who acted",
     "no repository setting was changed by this record; every command in admin_action_required is unexecuted",
     "this record is not a publication act and authorizes none"
@@ -194,7 +194,7 @@ All between 2026-12-18T15:47Z and 15:57Z, against `ec01cf3d`, read-only.
 | Team exists | `gh api orgs/zarc-labs/teams` | `slug maintainers`, `id 21239784`, `privacy closed` |
 | Team has no repo grant | `gh api orgs/zarc-labs/teams/maintainers/repos --jq 'length'` | **0** |
 | Team absent from repo | `gh api repos/zarc-labs/OAIF/teams/maintainers` | **HTTP 404** |
-| Root cause | — | missing repository write grant, **not** handle form and **not** path form: the org-slug/team-slug handle is correct and all 19 referenced directories exist in the tracked tree |
+| Root cause | — | missing repository write grant, **not** handle form and **not** path form: the org-slug/team-slug handle is correct and all 20 referenced directories (19 top-level plus `.github/workflows/`) and 6 referenced root files exist in the tracked tree |
 | Would the errors clear without admin action | — | **No.** Nothing inside `CODEOWNERS` is genuinely wrong, so no edit to it can resolve 27 `Unknown owner` errors. The file was annotated, not rewritten. |
 | Org membership | `gh api orgs/zarc-labs/members --jq '[.[].login]'` | `["NewtonRedRing"]` — one human |
 | Team membership | `gh api orgs/zarc-labs/teams/maintainers/members --jq '[.[].login]'` | `["NewtonRedRing"]` — one member |
@@ -207,11 +207,11 @@ All between 2026-12-18T15:47Z and 15:57Z, against `ec01cf3d`, read-only.
 | Releases | `gh api repos/zarc-labs/OAIF/releases --jq 'length'` | 0 |
 | Web sign-off | `gh api repos/zarc-labs/OAIF --jq .web_commit_signoff_required` | **true** (changed since the review baseline, where it was false) |
 | DCO bot config | `ls .github` | `ISSUE_TEMPLATE PULL_REQUEST_TEMPLATE.md dependabot.yml workflows` — **no `dco.yml`** |
-| Sign-off in history | `git log -15 --format=%B \| grep -ci signed-off-by` | **4 of 15** |
+| Sign-off in history | `git log -15 --format=%B \| grep -ci signed-off-by` | **4 of 15** at `ec01cf3d`; the figure is revision-bound and re-counted by any later commit |
 | Real PR reviews | `gh api repos/zarc-labs/OAIF/pulls/{180,182,183}/reviews` | `[]` on all three; `author == merged_by == NewtonRedRing` on all three |
 | Private vuln reporting | `gh api repos/zarc-labs/OAIF/private-vulnerability-reporting` | `{"enabled": false}` |
 | Community health | `gh api repos/zarc-labs/OAIF/community/profile` | `health_percentage 87`, `issue_template null` |
-| GOVERNANCE.md length | `wc -l GOVERNANCE.md` | **136** at `ec01cf3d` before this wave (record 001-era text and `branch-protection-enforcement.json` both still say 119); **211** after this wave's corrections |
+| GOVERNANCE.md length | `wc -l GOVERNANCE.md` | **136** at `ec01cf3d` before this wave (record 001-era text and `branch-protection-enforcement.json` both still say 119); **214** after this wave's corrections |
 | Consumer pins | `gh api repos/zarc-labs/{ZARC,ZARC-Studio}/contents/docs/oaif-review-pin.json?ref=main` | both still pin OAIF `9040bd3f0000dbefe908f42ac562205a54b2f9c0` (line 4) |
 | Consumer tips | `gh api repos/zarc-labs/ZARC/commits/main --jq .sha` | ZARC `3892706850379f6778a637a692e417006647ab05`; Studio `80f7603705200dae1499c56911008b54a870ee57` |
 | Pin staleness | `git rev-list --count 9040bd3f..HEAD` | **508** OAIF commits behind |
@@ -234,7 +234,12 @@ observations), `governance/branch-protection-enforcement.json`
 (observation basis and remote re-verification),
 `governance/maintenance-review-model.json` (channel measurements),
 `docs/codename-rename-map.md` (106/17 → 104/19), `docs/README.md` (track-report
-informational status), `docs/standards/naming-exceptions.json` (owner field).
+informational status), `docs/standards/naming-exceptions.json` (owner field),
+and the absolute tag census in `governance/decision-records/2026-12-18-001-release-claim-scoping.md`
+(finding 1 item 2, findings 3/4/5 and its `not_claimed` row are restated as
+*no version tag / no GitHub Release*, with the 11 `archive/2026-12-18/**` refs
+recorded; record 001 stays `ACCEPTED` and in force — only its stale measurement
+wording is corrected, which is why it is not `SUPERSEDED`).
 
 Unchanged on purpose: `governance/admission-readiness.json` (see
 `stop_and_report`), `specifications/*`, `conformance/*`, `metamodel/*`, `idl/*`,
@@ -256,7 +261,10 @@ of fabricated disposition fields.
   that state.
 - Record 001's finding 4 judged the CHANGELOG lead sentence "honest as
   qualified"; this wave disagrees about the first five words and rewrote them.
-  No other conclusion of record 001 is revised, and record 001 stays `ACCEPTED`.
+  This wave also corrects record 001's tag census wording, which asserted an
+  empty tag list ("0 tags") that the `archive/2026-12-18/**` rescue
+  re-publication made false; its decision content, gate enumeration and status
+  are untouched and record 001 stays `ACCEPTED`.
 - `governance/build_consumption_pins.py` still shells into sibling checkouts and
   silently degrades to `NOT_VERIFIED_SIBLING_ABSENT`; that file belongs to another
   agent this wave, so the required change is reported in

@@ -228,7 +228,7 @@
         "gap": "require_code_owner_reviews is enforced against an owner set that does not resolve",
         "state": "ADMIN_ACTION_REQUIRED",
         "measured": "gh api repos/zarc-labs/OAIF/codeowners/errors -> 27 errors, kinds unique -> ['Unknown owner']; CODEOWNERS has exactly 27 rules and every one is unresolved",
-        "diagnosis": "The team exists (orgs/zarc-labs/teams -> slug maintainers, id 21239784, privacy closed, members ['NewtonRedRing']) but has no grant on this repository: orgs/zarc-labs/teams/maintainers/repos -> 0 repos and repos/zarc-labs/OAIF/teams/maintainers -> HTTP 404. Handle form and all 19 referenced directories are correct, so no edit to CODEOWNERS can clear the errors.",
+        "diagnosis": "The team exists (orgs/zarc-labs/teams -> slug maintainers, id 21239784, privacy closed, members ['NewtonRedRing']) but has no grant on this repository: orgs/zarc-labs/teams/maintainers/repos -> 0 repos and repos/zarc-labs/OAIF/teams/maintainers -> HTTP 404. Handle form and all 20 referenced directories (19 top-level plus .github/workflows/, 6 referenced root files) are correct, so no edit to CODEOWNERS can clear the errors.",
         "command_for_authorized_administrator": "gh api -X PUT orgs/zarc-labs/teams/maintainers/repos/zarc-labs/OAIF -f permission=maintain",
         "performed": false,
         "note": "Not executed by this record: granting team permissions is a shared-state administration action reserved to the lead/owner. See decision record 002 for the consequences."
