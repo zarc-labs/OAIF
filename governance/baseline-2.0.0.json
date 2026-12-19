@@ -1,9 +1,9 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "973c636247bad6496a2a4f6ebb03bef3ba20882b",
-  "prior_ci_run": 50424937942,
-  "prior_ci_tests": 83,
+  "source_revision": "932cdee7d47ff94adbf844ca27daca90bb932a30",
+  "prior_ci_run": 50426015758,
+  "prior_ci_tests": 87,
   "counts": {
     "catalog_entries": 103,
     "executable_slices": 48,
