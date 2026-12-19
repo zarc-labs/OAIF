@@ -44,6 +44,7 @@ PROFILES={
     "sae_j2735_bsm_uper_u32": "SAE J2735 BSM station identifier inside a CHOICE encoded by the pinned ASN.1 compiler",
     "j1939_tp_bam_u32": "SAE J1939-21 single-frame and broadcast multi-page transport between two in-process ECUs",
     "a2a_jsonrpc_u32": "A2A JSON-RPC agent-card discovery, message/send and tasks/get between the pinned client and server in one process",
+    "amqp1_message_u32": "AMQP 1.0 data and AmqpValue message sections encoded and dissected by the pinned codec",
 }
 
 def plan(contract,member,profile):
@@ -1486,4 +1487,60 @@ def a2a_jsonrpc_u32(contract,p,value):
     p=check_plan(contract,p,"a2a_jsonrpc_u32");n=checked_value(contract,p,value)
     import asyncio
     asyncio.run(_a2a_exchange(n))
+    return _result(contract,p,n)
+
+_UAMQP="1.6.11"
+
+def _amqp_bytes(message):
+    """Flatten the pinned codec's encoded output, which is returned in chunks."""
+    raw=message.encode_message()
+    if isinstance(raw,(bytes,bytearray)):return bytes(raw)
+    return b"".join(bytes(part) for part in raw)
+
+def _amqp_exchange(n):
+    """Encode one observation as an AMQP 1.0 message and dissect it again."""
+    import importlib.metadata as metadata
+    from uamqp import Message,MessageBodyType
+    if metadata.version("uamqp")!=_UAMQP:
+        fail("native",f"uamqp {_UAMQP} is the pinned AMQP 1.0 implementation, found {metadata.version('uamqp')}")
+    props={"oaif":"observation","profile":"amqp1_message_u32"}
+    data=_amqp_bytes(Message(body=[[b"observation",n]],application_properties=props))
+    if not data.startswith(b"\x00\x53\x74"):
+        fail("native","the encoded message does not open with the AMQP 1.0 Data section descriptor")
+    if _amqp_bytes(Message(body=[[b"observation",n]],application_properties=props))!=data:
+        fail("native","encoding the same message twice produced different bytes")
+    back=Message.decode_from_bytes(data)
+    if back.get_data()!=[[b"observation",n]]:
+        fail("native",f"the dissected message body is {back.get_data()!r}")
+    seen={k.decode("ascii"):v.decode("ascii") for k,v in back.application_properties.items()}
+    if seen!=props:
+        fail("native",f"the dissected application properties are {seen!r}")
+    value=_amqp_bytes(Message(body=n,body_type=MessageBodyType.Value))
+    if not value.startswith(b"\x00\x53\x77"):
+        fail("native","the value body did not produce an AMQP 1.0 AmqpValue section")
+    if Message.decode_from_bytes(value).get_data()!=n:
+        fail("native","the AmqpValue section did not carry the observation back")
+    sections=_amqp_bytes(Message(body=[[b"observation",n],[b"echo",n]]))
+    if Message.decode_from_bytes(sections).get_data()!=[[b"observation",n],[b"echo",n]]:
+        fail("native","a second data section was not carried through the codec")
+    widest=_amqp_bytes(Message(body=[[b"observation",4294967295]]))
+    narrowest=_amqp_bytes(Message(body=[[b"observation",0]]))
+    if len(widest)<=len(narrowest):
+        fail("native","the encoded size did not depend on the encoded integer")
+    for blob in (b"",b"\xff"*16):
+        try:
+            Message.decode_from_bytes(blob)
+            fail("native","an undecodable buffer was dissected without refusal")
+        except ValueError:
+            pass
+    try:
+        _amqp_bytes(Message(body=[[b"observation",n]],header={"ttl":60000}))
+        fail("native","the pinned codec accepted a plain dictionary header")
+    except AttributeError:
+        pass
+
+def amqp1_message_u32(contract,p,value):
+    """Encode and dissect one observation with the pinned AMQP 1.0 message codec."""
+    p=check_plan(contract,p,"amqp1_message_u32");n=checked_value(contract,p,value)
+    _amqp_exchange(n)
     return _result(contract,p,n)

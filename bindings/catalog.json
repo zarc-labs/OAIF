@@ -841,12 +841,12 @@
         "global"
       ],
       "reference": "https://www.amqp.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Link/session behavior and broker testing",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "amqp1_message_u32",
+      "profile_version": "2.0.0",
+      "scope": "One observation carried through the pinned uamqp 1.6.11 AMQP 1.0 message codec inside one process: the encoded Data section that holds it, the byte-for-byte dissection of that section and of its application properties, an AmqpValue section carrying the same observation as a bare integer, a two-section body, the dependence of the encoded length on the encoded integer, the reproducibility of the encoding, and the refusal of an empty buffer and of a buffer of undefined bytes; no TCP socket, broker, connection open, attach, flow, transfer framing, settlement, disposition, node topology, TLS or message session is exercised",
+      "qualification": "Qualify against independently implemented AMQP 1.0 nodes over a real transport with connection and session negotiation, link attach and flow control, multi-transfer fragmentation, settlement and disposition semantics, durable subscriptions, SASL and TLS identity, and broker-side routing and store-and-forward.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "COAP",

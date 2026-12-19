@@ -111,7 +111,8 @@
               "etsi_its_cam_uper_u32",
               "sae_j2735_bsm_uper_u32",
               "j1939_tp_bam_u32",
-              "a2a_jsonrpc_u32"
+              "a2a_jsonrpc_u32",
+              "amqp1_message_u32"
             ]
           },
           "profile_version": {
@@ -218,7 +219,8 @@
                     "etsi_its_cam_uper_u32",
                     "sae_j2735_bsm_uper_u32",
                     "j1939_tp_bam_u32",
-                    "a2a_jsonrpc_u32"
+                    "a2a_jsonrpc_u32",
+                    "amqp1_message_u32"
                   ]
                 },
                 "profile_version": {

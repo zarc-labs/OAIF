@@ -64,3 +64,4 @@ pyreqif==0.9
 asn1tools==0.169.0
 can-j1939==2.0.12
 a2a-sdk==1.4.1
+uamqp==1.6.11
