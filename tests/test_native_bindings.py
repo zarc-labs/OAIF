@@ -1,5 +1,5 @@
 """Actual native API reference exercises. Missing dependencies fail the campaign."""
-import asyncio,copy,ctypes,ctypes.util,hashlib,json,os,subprocess,sys,tempfile
+import ast,asyncio,copy,ctypes,ctypes.util,hashlib,json,os,subprocess,sys,tempfile
 from pathlib import Path
 import unittest
 from oaif.contract import ROOT,load,InvalidContract
@@ -74,3 +74,24 @@ class NativeBindings(unittest.TestCase):
             d=copy.deepcopy(self.doc);d["description"]="Changed"
             with self.assertRaises(InvalidContract):native.check_plan(d,p,profile)
             with self.assertRaises(InvalidContract):native.plan(self.doc,"observed",profile)
+
+    def test_native_refusal_reports_escape_their_own_guard(self):
+        """A report raised inside the guard that provokes it can never reach the campaign.
+
+        ``contract.fail`` raises ``InvalidContract``, which is a ``ValueError``, so a refusal
+        probe that calls it from within a ``try`` guarded by ``ValueError`` or ``Exception``
+        reports nothing: the guard swallows its own finding. Every such probe must call the
+        report after the guarded block, as the LIN and A2A slices already do.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        swallowed=[]
+        for node in ast.walk(tree):
+            if not isinstance(node,ast.Try):continue
+            catches=any(h.type is None for h in node.handlers) or any(
+                isinstance(h.type,ast.Name) and h.type.id in ("ValueError","Exception")
+                for h in node.handlers)
+            if not catches:continue
+            statements=[c for s in node.body for c in ast.walk(s)]
+            swallowed+=[c.lineno for c in statements if isinstance(c,ast.Call)
+                        and getattr(c.func,"id",None)=="fail"]
+        self.assertEqual(swallowed,[],f"refusal reports swallowable by their own guard at lines {swallowed}")

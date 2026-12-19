@@ -178,12 +178,12 @@
         "Europe"
       ],
       "reference": "https://www.autosar.org/standards/foundation/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Serialization, request correlation, SOME/IP-SD lifecycle and target-stack interop",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "someip_message_u32",
+      "profile_version": "2.0.0",
+      "scope": "One observation carried as the four big-endian bytes of the payload of a SOME/IP request built and dissected by the pinned scapy 2.8.0 automotive message model: the service and method identifier pair, the length field that covers the eight-byte tail plus the payload, the client and session identifiers, the protocol and interface versions, the message type and return code, the reproducibility of the encoding, the four-byte conditional offset block a non-zero message type adds, the sixteen-byte header-only message, one service-discovery entry, and the refusal of over-width header fields and of a buffer shorter than the header; no socket, service-offer, find, subscribe or event lifecycle, interface serialization, routing manager, transport binding or target ECU is exercised",
+      "qualification": "Qualify service discovery offer, find and subscribe lifetimes, event and field notification, RPC request-response correlation and timeouts, serialization of a complete interface, UDP and TCP transport bindings and SOME/IP-SD multicast against independently implemented AUTOSAR Adaptive and Classic stacks on authorized networks.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "IFEX",
@@ -779,12 +779,12 @@
         "Europe"
       ],
       "reference": "https://www.ethercat.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Process data objects, cycles, clocks and hardware",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "ethercat_dlpdu_u32",
+      "profile_version": "2.0.0",
+      "scope": "One observation carried as the four data bytes of an EtherCAT datagram built and dissected by the pinned scapy 2.8.0 model: the command byte for logical read, logical write and logical read-write and for a physical-addressed read through its node and offset pair, the datagram index, the little-endian 32-bit address, the length field that tracks the data count, the working counter, the Ethernet II frame carrying the datagram under ethertype 0x88A4 with a datagram list header covering sixteen bytes, two chained datagrams covered by a thirty-two-byte header, the dependence of the encoded size on the data count, the reproducibility of the encoding, and the refusal of an over-width address, data byte, index, interrupt request and working counter, of a datagram list header with no Ethernet layer, and of a datagram truncated inside its declared length; no network interface, master or slave, physical bus, process-data mapping, distributed clocks, FMMU or ESC configuration, cycle timing or hardware is exercised",
+      "qualification": "Qualify process-data objects over a running bus, floating and distributed clock synchronisation, FMMU and ESC configuration, CoE, FoE and EoE service channels, frame circulation and datagram chaining on the wire against real EtherCAT masters and slave devices on authorized cabling.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "PROFINET",
