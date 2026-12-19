@@ -56,8 +56,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "cacb9ffe34e2f87a35fcc5fee8ce6215353d474b39224cb5acb306828e93f546",
-      "size": 7305
+      "sha256": "106f57423fe06a5beae8b7ccfec89a46702d2907ba200c38263161807d9c7488",
+      "size": 7682
     },
     {
       "path": "SECURITY.md",
@@ -351,8 +351,8 @@
     },
     {
       "path": "oaif/interop.py",
-      "sha256": "79d605ac7e9f1464268469e8a1f7d3a5d538e954e975a10ed22509417a5cf969",
-      "size": 16795
+      "sha256": "ef609e7b6ef5d9795db4a07ca1da90cfa14027d1dbaa393d4e88fc0bfb672c75",
+      "size": 16722
     },
     {
       "path": "oaif/models.py",
@@ -521,8 +521,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "69ce6d43d281f1a7ccb2f32f0fb4d0e1c548f6437f9d4bc5bd47fbde429945eb",
-      "size": 29057
+      "sha256": "686c4790ba6d7f4b116bc7e45667072113cbdd97d45f54b1065e0ed2e0910443",
+      "size": 29062
     },
     {
       "path": "specification/review-values.md",
