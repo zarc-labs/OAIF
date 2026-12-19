@@ -1,9 +1,9 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "19bc8a52847cee428c30a2029c249f405f07a810",
-  "prior_ci_run": 50434999172,
-  "prior_ci_tests": 205,
+  "source_revision": "6980d10b724770068e756429de81e8151b167088",
+  "prior_ci_run": 50437171470,
+  "prior_ci_tests": 207,
   "counts": {
     "catalog_entries": 103,
     "executable_slices": 50,
@@ -18,6 +18,11 @@
       "path": ".github/workflows/publish.yml",
       "sha256": "46d0481c04f1e1f70db7ba8a5fa3a6c43c6f511033adc491a53db0cf6e261ef5",
       "size": 4323
+    },
+    {
+      "path": ".github/workflows/shared-free-quality-review.yml",
+      "sha256": "3d35bd347efc597e5a612c06b03b0ce1759458e180dd237acb59342ddaf8740c",
+      "size": 264
     },
     {
       "path": ".github/workflows/verify.yml",
@@ -296,8 +301,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "88564d96808cc95078a4886b336603666d40d953ba681e46e79ef89d5ce50e8b",
-      "size": 24932
+      "sha256": "8613c595a150d41e7f68950f8d79e70c555c54ef2a6488f93b3c47d3d7a43f37",
+      "size": 25553
     },
     {
       "path": "oaif/__init__.py",
