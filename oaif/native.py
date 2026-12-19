@@ -1157,12 +1157,7 @@ def lin_ldf_signal_u32(contract,p,value):
         if int.from_bytes(bytes(frame.decode(bytearray(encoded))["OAIFU32"]),"big")!=n:
             fail("native","LIN frame roundtrip differs from the observation")
         for outside in ([0,0,0,256],[0,0,0,-1],[1,2,3]):
-            refused=False
-            try:
-                frame.encode({"OAIFU32":outside})
-            except Exception:
-                refused=True
-            if not refused:
+            if not _refused(lambda outside=outside: frame.encode({"OAIFU32":outside})):
                 fail("native","LIN codec accepted the out-of-domain signal value %r"%(outside,))
     return _result(contract,p,n)
 
@@ -1257,17 +1252,25 @@ def _asn_compile(text,variant):
         fail("native","the pinned ASN.1 compiler release is not 0.169.0")
     return asn1tools.compile_string(text,variant)
 
+# Exception names that can only mean the probe never reached the pinned library: a vanished global,
+# a vanished dependency or malformed authored source. Counting one as "the library refused the input"
+# turns a broken runner into a passing review, so a refusal probe reports these instead of recording
+# them. TypeError and AttributeError are deliberately absent -- several pinned codecs refuse an
+# out-of-domain observation with exactly those names, so treating them as a broken probe would invent
+# findings the reviewed texts do not support.
+BROKEN_PROBE=(NameError,ImportError,SyntaxError)
+
 def _refused(action):
     """True when the pinned library itself rejected the probe.
 
-    A ``NameError`` means the probe never reached the library because a name it references no
-    longer exists, which is a broken slice rather than a refusal, so it is reported instead of
-    counted as evidence that an input was refused.
+    A name in ``BROKEN_PROBE`` means the probe never reached the library, which is a broken slice
+    rather than a refusal, so it is reported with its class name instead of counted as evidence that
+    an input was refused.
     """
     try:
         action()
-    except NameError as exc:
-        fail("native",f"a refusal probe raised {exc} before the pinned library answered")
+    except BROKEN_PROBE as exc:
+        fail("native",f"a refusal probe raised {type(exc).__name__}: {exc} before the pinned library answered")
     except Exception:
         return True
     return False
@@ -1573,6 +1576,8 @@ async def _a2a_exchange(n):
             await session.send_message(types.SendMessageRequest(
                 message=types.Message(message_id="oaif-empty",
                     role=types.Role.Value("ROLE_USER"),parts=[])))
+        except BROKEN_PROBE as exc:
+            fail("native",f"the empty-parts probe raised {type(exc).__name__}: {exc} before the pinned stack answered")
         except Exception:
             empty=True
         if not empty:
@@ -1692,9 +1697,17 @@ class _quiet_model_log:
         return False
 
 def _dissected_as_message(model,blob,field,value):
-    """True when a buffer still dissects into the reviewed message layer."""
+    """True when a buffer still dissects into the reviewed message layer.
+
+    Failing to build the layer is the answer the callers want, so an ordinary model error reads as
+    "not dissected". A name in ``BROKEN_PROBE`` does not: the model never saw the buffer, and reading
+    that as a refusal would turn a runner that cannot dissect anything into passing evidence that a
+    truncated buffer loses its fields.
+    """
     try:
         packet=model(blob)
+    except BROKEN_PROBE as exc:
+        fail("native",f"dissecting {len(blob)} octets raised {type(exc).__name__}: {exc} before the pinned model answered")
     except Exception:
         return False
     return packet.getfieldval(field)==value
@@ -1804,12 +1817,7 @@ def _ethercat_exchange(n):
             refused=True
         if not refused:
             fail("native",f"{label} was accepted by the pinned model rather than refused")
-    stranded=False
-    try:
-        bytes(EtherCat())
-    except Exception:
-        stranded=True
-    if not stranded:
+    if not _refused(lambda: bytes(EtherCat())):
         fail("native","a datagram list header with no Ethernet layer was encoded rather than refused")
     if _dissected_as_message(EtherCatLRD,b[:12],"data",data):fail("native","a datagram truncated inside its declared length was dissected with its data intact")
 
@@ -2074,14 +2082,24 @@ def _ble_att_exchange(n):
     got=bytes(drs[ATT_Read_Response].getfieldval("value"))
     if got!=le or int.from_bytes(got,"little")!=n:
         fail("native",f"the dissected response reports {got.hex()} rather than the observation {le.hex()}")
+    unusable=[]
+    dissected=0
     for cut in (9,10,11,12,13):
         with _quiet_model_log():
             try:
                 part=HCI_Hdr(rs[:cut])
-            except Exception:
+            except BROKEN_PROBE as exc:
+                fail("native",f"dissecting a {cut}-octet prefix raised {type(exc).__name__}: {exc} before the pinned model answered")
+            except Exception as exc:
+                unusable.append((cut,type(exc).__name__))
                 continue
+        dissected+=1
         if part.haslayer(ATT_Read_Response) and bytes(part[ATT_Read_Response].getfieldval("value"))==le:
             fail("native",f"a {cut}-octet prefix of the response already reports the whole observation")
+    # The loop is evidence only if the pinned model built anything from a prefix at all: a cut that
+    # never dissects turns every check inside it into a pass without the slice measuring anything.
+    if not dissected:
+        fail("native",f"no prefix of the response dissected, the refusals were {unusable}")
     wr=bytes(carrier(0x12,ATT_Write_Request(gatt_handle=0x0026,data=le)))
     if len(wr)!=16 or wr[9]!=0x12 or wr[10:12]!=bytes.fromhex("2600") or wr[12:]!=le:
         fail("native",f"a write request for the reviewed handle serialises to {wr.hex()} rather than a sixteen-octet frame with opcode 0x12, the handle little-endian at octets ten and eleven and the observation last")

@@ -260,6 +260,33 @@ class NativeBindings(unittest.TestCase):
             ("hip.hipEvent_t(2**80)","OverflowError: Python int too large to convert to C unsigned long"),
             ("hip.hipStream_t(2**64)","OverflowError: Python int too large to convert to C unsigned long")])
 
+    def test_native_broad_handlers_record_what_they_caught(self):
+        """A handler written against Exception either names the exception or is paired with a probe guard.
+
+        Discarding the exception object is what lets a renamed dependency read as the pinned library
+        refusing an input: the recorded outcome is a bare boolean, so an AttributeError from a changed
+        signature and a ValueError from a real domain refusal look identical in the campaign. Each
+        handler now binds the exception and puts its class name in what it records, or it sits behind a
+        BROKEN_PROBE handler that reports the names which can only mean the probe itself broke.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        silent=[]
+        for node in ast.walk(tree):
+            if not isinstance(node,ast.Try):continue
+            for handler in node.handlers:
+                if not (isinstance(handler.type,ast.Name) and handler.type.id=="Exception"):continue
+                used=handler.name is not None and any(
+                    isinstance(n,ast.Name) and n.id==handler.name
+                    for statement in handler.body for n in ast.walk(statement))
+                guarded=any(h.type is not None and "BROKEN_PROBE" in ast.unparse(h.type)
+                            for h in node.handlers if h is not handler)
+                if not (used or guarded):silent.append(handler.lineno)
+        self.assertEqual(silent,[],f"handlers discarding the exception they caught at lines {silent}")
+        # Positive control: broad handlers exist, so an empty list above is a statement about them.
+        self.assertTrue(any(isinstance(h,ast.ExceptHandler) and isinstance(h.type,ast.Name)
+                            and h.type.id=="Exception" for h in ast.walk(tree)),
+                        "no broad handler remains in the slices, so this guard measures nothing")
+
     def test_native_library_presence_is_recorded_never_a_verdict(self):
         """The binding-layer slices measure the loader but are decided by the reviewed library texts.
 
