@@ -1,0 +1,94 @@
+name: Publish OAIF candidate Pages surface
+# Publishes exactly three things, all of them derived from the repository at one exact
+# commit by oaif/status.py: the machine-readable schemas under schemas/ and under the
+# versioned path each schema's own $id addresses, so the declared canonical identities
+# such as https://zarc-labs.github.io/OAIF/schemas/2/interface.schema.json stop being a
+# 404; the candidate specification markdown, plus the repository files those documents
+# cite by relative path so the published docs carry no dead references; and status.json,
+# whose gate values are copied verbatim from governance/release-gates.json.
+#
+# Nothing here asserts approval of anything. The record publishes NOT_APPROVED,
+# NOT_GRANTED, NOT_RUN, NOT_RECORDED, NOT_AUTHORIZED and BLOCKED unchanged, records no
+# reviewer or decision date, and states that it confers nothing. The consolidated
+# verification verdict ("Required consolidated verification verdict" in
+# .github/workflows/verify.yml) is NOT evaluated by this workflow and a green verdict
+# would not admit anything normative either; that limitation is published in status.json.
+#
+# Residual gap, stated rather than hidden: this workflow is not itself a required check,
+# so a direct push to main publishes whatever main carries at that revision, and any
+# job-level gate would only be self-reported. Repository settings are not changed here.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: oaif-pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    name: Derive the published surface
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Resolve the published revision
+        id: revision
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Generate the surface from committed state
+        env:
+          OAIF_COMMIT: ${{ steps.revision.outputs.commit }}
+          OAIF_SITE: ${{ runner.temp }}/oaif-site
+        run: |
+          python -m oaif.status --commit "$OAIF_COMMIT" --site "$OAIF_SITE"
+          python -m oaif.status --commit "$OAIF_COMMIT" --check-site "$OAIF_SITE"
+      - name: Require byte-identical regeneration
+        env:
+          OAIF_COMMIT: ${{ steps.revision.outputs.commit }}
+          OAIF_SITE: ${{ runner.temp }}/oaif-site
+          OAIF_AGAIN: ${{ runner.temp }}/oaif-site-repro
+        run: |
+          python -m oaif.status --commit "$OAIF_COMMIT" --site "$OAIF_AGAIN"
+          diff -r "$OAIF_SITE" "$OAIF_AGAIN"
+      - name: Report the canonical identities being published
+        env:
+          OAIF_SITE: ${{ runner.temp }}/oaif-site
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          site = pathlib.Path(os.environ["OAIF_SITE"])
+          record = json.loads((site / "status.json").read_text(encoding="utf-8"))
+          print("candidate", record["candidate_version"], record["candidate_state"])
+          for artifact_id in record["published"]["canonical_schema_ids"]:
+              path = artifact_id.removeprefix(record["published"]["base_url"])
+              assert (site / path).is_file(), path
+              print("serves", artifact_id)
+          print("files", record["published"]["file_count"], "bytes", record["published"]["total_bytes"])
+          print("gates", json.dumps(record["gates"], sort_keys=True))
+          PY
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: ${{ runner.temp }}/oaif-site
+  deploy:
+    name: Deploy published surface to GitHub Pages
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
