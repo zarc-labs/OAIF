@@ -9,6 +9,9 @@ from typing import Any
 
 import yaml
 from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+from referencing.exceptions import Unresolvable
+from referencing.jsonschema import DRAFT202012
 from yaml.events import (AliasEvent, DocumentStartEvent, MappingStartEvent,
                          MappingEndEvent, SequenceStartEvent, SequenceEndEvent)
 from yaml.nodes import ScalarNode, MappingNode, SequenceNode
@@ -261,9 +264,93 @@ def read_local_schema(name: str) -> dict:
                        "against the repository's own schemas, so run it from a full checkout")
     return json.loads(text)
 
+# The committed schema set is one body of documents. Every file in schemas/ declares its published
+# ``$id`` under a single identity base, so a schema may name a sibling by its bare file name and
+# that reference addresses another member of the same set. Such a reference is resolved by the
+# resolver the validator is built on ("referencing", pinned in requirements.txt beside jsonschema
+# itself) over a registry holding the files of this checkout. Nothing is retrieved: no path here
+# opens a connection for a schema, which is what keeps the offline foundation of
+# specification/architecture.md true for a consumer that validates against this tree, and a sibling
+# the checkout lacks is refused as the incomplete read it is, naming the file, instead of a document
+# being silently validated against nothing. The registry is built once per tree because one
+# authoring run validates many documents.
+SCHEMA_SUFFIX = ".schema.json"
+_REGISTRIES: dict[str, Registry] = {}
+
+
+def _retriever_for(base: str):
+    """A retriever that answers a sibling of the set it was built for, and only from this tree.
+
+    The identity base is read off the committed files rather than restated here, so a reference that
+    merely shares a file name with one of them cannot be answered by a local document under a
+    foreign identity. Nothing is fetched either way: an out-of-set identity and an absent sibling
+    are both refusals naming the target, and an absent sibling keeps the incomplete-checkout wording
+    of the one reader every schema read goes through.
+    """
+    def retrieve(uri: str):
+        head, _, name = uri.rpartition("/")
+        if head != base or not name.endswith(SCHEMA_SUFFIX):
+            fail("schema", f"$ref {uri} is outside the schema set published at {base}; the checker "
+                           "resolves that set from this checkout and retrieves nothing")
+        return Resource.from_contents(read_local_schema(name), default_specification=DRAFT202012)
+    return retrieve
+
+
+def schema_registry() -> Registry:
+    """Every committed schema, registered under the identity the file itself declares.
+
+    A file's own ``$id`` is the key rather than a base restated here, so the identity scheme of the
+    set stays declared in the one place it is published, and a schema that forgot it is refused
+    instead of becoming addressable by a name nobody published. Two files claiming one identity, or
+    a set split across bases, would make a sibling reference mean more than one thing, so both are
+    refused here rather than resolved by whichever read won. The cache is keyed on the resolved root,
+    so a caller that points the checker at a second tree resolves that tree's schemas.
+    """
+    root = str(repo_root())
+    cached = _REGISTRIES.get(root)
+    if cached is not None:
+        return cached
+    resources = {}
+    for path in sorted(data_path("schemas").glob("*" + SCHEMA_SUFFIX)):
+        resource = Resource.from_contents(read_local_schema(path.name),
+                                          default_specification=DRAFT202012)
+        identity = resource.id()
+        if not isinstance(identity, str) or not identity:
+            # An unaddressable file is not a member of the published set: a sibling reference could
+            # never name it, so it would sit in the registry as a silent dead end.
+            fail("schema", f"{path.name} declares no $id, so no sibling reference can address it")
+        if identity in resources:
+            fail("schema", f"{identity} is declared by more than one committed schema file")
+        resources[identity] = resource
+    bases = sorted({identity.rpartition("/")[0] for identity in resources})
+    if len(bases) != 1:
+        fail("schema", "the committed schemas are published under more than one identity base: "
+                       + ", ".join(bases))
+    registry = Registry(retrieve=_retriever_for(bases[0]))
+    for identity, resource in resources.items():
+        registry = registry.with_resource(identity, resource)
+    _REGISTRIES[root] = registry
+    return registry
+
+
+def _refusal_for(exc: BaseException, schema: str) -> None:
+    """Report a reference the set could not satisfy, keeping the reader's own refusal when there is one."""
+    cause, depth = exc.__cause__, 0
+    while cause is not None and depth < 8:
+        if isinstance(cause, InvalidContract):
+            raise cause from None
+        cause, depth = cause.__cause__, depth + 1
+    fail("schema", f"{schema} carries a schema reference this checkout cannot resolve ({exc}); the "
+                   "schema set must be complete beside this package")
+
+
 def structural(doc: dict, schema: str) -> None:
-    validator = Draft202012Validator(read_local_schema(schema))
-    errors = sorted(validator.iter_errors(doc), key=lambda e: (tuple(str(p) for p in e.absolute_path), e.message))
+    validator = Draft202012Validator(read_local_schema(schema), registry=schema_registry())
+    try:
+        errors = sorted(validator.iter_errors(doc),
+                        key=lambda e: (tuple(str(p) for p in e.absolute_path), e.message))
+    except Unresolvable as exc:
+        _refusal_for(exc, schema)
     if errors:
         err = errors[0]
         if err.context:

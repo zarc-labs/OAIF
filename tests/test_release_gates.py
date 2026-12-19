@@ -79,6 +79,16 @@ REVIEW_TOOLS = {"pyyaml", "jsonschema", "attrs", "jsonschema-specifications",
 # protects against is third-party and vendor SDK imports on the authoring path, not stdlib modules.
 CORE_ALLOWED = {"__future__", "functools", "hashlib", "json", "math", "fractions", "pathlib", "re",
                 "typing", "yaml", "jsonschema"}
+# referencing is the resolver jsonschema itself is built on, is pinned as a direct line in
+# requirements.txt beside jsonschema, attrs and rpds-py, and names no vendor transport, model runtime
+# or cloud SDK. It is admitted to the single module that needs it: a committed schema may reference a
+# sibling by name, and oaif/contract.py resolves that reference from the files in this checkout so
+# the published schema set stays usable offline instead of being retrieved over a network. It is
+# admitted per module rather than to CORE_ALLOWED, so __init__.py or value.py importing it still
+# fails here and the ceiling on every other authoring module is unchanged.
+CONTRACT_ALLOWED = CORE_ALLOWED | {"referencing"}
+CORE_MODULES = {"__init__.py": CORE_ALLOWED, "contract.py": CONTRACT_ALLOWED,
+                "value.py": CORE_ALLOWED}
 
 
 def gates_doc():
@@ -165,9 +175,9 @@ class ReleaseGates(unittest.TestCase):
         for name in sorted(VENDOR_SDKS):
             self.assertNotIn(name, pins, f"{name} made the authoring path mandatory")
         for path in sorted((ROOT / "oaif").glob("*.py")):
-            if path.name in {"__init__.py", "contract.py", "value.py"}:
+            if path.name in CORE_MODULES:
                 with self.subTest(module=path.name):
-                    self.assertLessEqual(module_level_imports(path), CORE_ALLOWED)
+                    self.assertLessEqual(module_level_imports(path), CORE_MODULES[path.name])
             elif path.name != "dds_types.py":
                 with self.subTest(module=path.name):
                     self.assertEqual(module_level_imports(path) & VENDOR_SDKS, set(),
