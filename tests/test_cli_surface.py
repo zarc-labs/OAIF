@@ -35,6 +35,10 @@ EX = ROOT / "examples"
 VERIFY = ROOT / ".github" / "workflows" / "verify.yml"
 REPO = ROOT / ".github" / "workflows"
 DEPENDABOT = ROOT / ".github" / "dependabot.yml"
+WRAPPER = REPO / "shared-free-quality-review.yml"
+# The organisation-side advisory review this repository delegates to, measured 2026-12-19 as the
+# same target and revision carried by the ZARC and ZARC-Studio copies of the wrapper.
+CANONICAL_REVIEW = "zarc-labs/.github/.github/workflows/shared-free-quality-review.yml"
 # The two labels Dependabot itself applies here, measured from this repository's own Dependabot
 # pull requests (#260 for pip, #255 for github-actions), and the label naming the regeneration step
 # that a grouped proposal still needs from a person. `labels` replaces the defaults rather than
@@ -55,6 +59,25 @@ COMMAND_TOKEN = re.compile(r"`python -m oaif ([a-z][a-z0-9-]*)(?=[\s`])")
 
 def module_names():
     return sorted(path.stem for path in PKG.glob("*.py"))
+
+
+def site_secret_shapes():
+    """The refusal set of tests/test_status.py, read from that file instead of restated here.
+
+    Two measured reasons. Restating the literals would place credential-shaped byte sequences inside
+    this module, which the generated site publishes: README.md cites this file by path and
+    oaif/status.py publishes a cited committed file, so tests/test_status.py's own guard would refuse
+    the record this very assertion is meant to protect. Deriving also keeps the two sets from drifting:
+    an assertion that scans for a private copy of the shapes proves nothing about the shipped ones.
+    """
+    tree = ast.parse((ROOT / "tests" / "test_status.py").read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+                getattr(target, "id", "") == "SECRET_SHAPES" for target in node.targets):
+            shapes = [ast.literal_eval(element) for element in node.value.elts]
+            assert shapes, "the published-shape guard lost its set"
+            return shapes
+    raise AssertionError("tests/test_status.py no longer defines SECRET_SHAPES at module level")
 
 
 def module_tree(name):
@@ -429,13 +452,22 @@ class CliSurface(unittest.TestCase):
         self.assertEqual(len(campaign), 1, "the consolidated campaign left the required job")
         self.assertIn("tee", campaign[0]["run"],
                       "redirecting the campaign instead of teeing it loses the console record")
-        # Nothing credential-shaped may ride into the artifact, by the site's own standard.
+        # Nothing credential-shaped may ride into the artifact, by the site's own standard. The set
+        # is read out of the module that defines it; see site_secret_shapes for why it is not restated.
         raw = VERIFY.read_bytes()
-        for shape in (b"-----BEGIN", b"ghp_", b"github_pat_", b"gho_", b"xox",
-                      b"Authorization: Bearer"):
+        for shape in site_secret_shapes():
             self.assertNotIn(shape, raw)
-        for run in [step.get("run", "") for step in steps]:
-            self.assertNotIn("secrets.", run, "no workflow secret may be written to an artifact")
+        # A credential reaching the artifact has to be named by the job that writes it, and naming it
+        # in an env block is as effective as naming it in a run block. So every field of every step is
+        # scanned, and the checkout that could otherwise leave a token in .git must not persist one.
+        for step in steps:
+            surface = json.dumps(step, sort_keys=True)
+            self.assertNotIn("secrets.", surface, "no workflow secret may reach an evidence step")
+            self.assertNotIn("github.token", surface, "the installation token is the same credential")
+        checkout = [step for step in steps if step.get("uses", "").startswith("actions/checkout@")]
+        self.assertEqual(len(checkout), 1, "the required job needs exactly one checkout")
+        self.assertIs(checkout[0]["with"]["persist-credentials"], False,
+                      "a persisted credential sits in the working tree the evidence is collected from")
 
     def test_cli_ci_records_the_environment_and_refuses_pin_divergence(self):
         """Reproducibility inside the honest limit: record the resolution, refuse a drift.
@@ -553,6 +585,53 @@ class CliSurface(unittest.TestCase):
                 with self.subTest(workflow=workflow.name, action=pin.group("ref")):
                     self.assertRegex(pin.group("rev"), r"\A[0-9a-f]{40}\Z",
                                      "an action reference is not pinned to a commit SHA")
+
+    def test_cli_shared_review_wrapper_stays_a_pinned_read_only_delegation(self):
+        """Audit item F8 resolved to keep-and-pin, so the reason has to survive as an assertion.
+
+        The deletion case rested on "nothing references this workflow", which is a measurement
+        failure rather than a finding: the organisation code-search index returns one of the four
+        copies of this filename that exist, and the estate census (repository contents API,
+        2026-12-19) finds the same dispatch-only wrapper in ZARC, ZARC-Studio and OAIF, all pinned to
+        one canonical revision in zarc-labs/.github. That canonical job is advisory by construction,
+        so attaching it to a required trigger could not gate anything; the file's value is that an
+        operator can request the review against a chosen revision without editing the repository.
+        What is worth pinning is therefore the delegation's reach: dispatch-only, read-only, pinned by
+        commit, no inputs, no secrets, and still uncalled by any workflow here. Red cases are removal,
+        a widened trigger set, a write permission, a tag-pinned or path-moved delegation, an added
+        with or secrets block, and a new in-tree caller that would make the declaration stale.
+        """
+        self.assertTrue(WRAPPER.is_file(), "the declared advisory entry point was removed")
+        workflow = yaml.safe_load(WRAPPER.read_text(encoding="utf-8"))
+        self.assertEqual(workflow["name"], "Shared free quality review")
+        triggers = workflow["on"] if "on" in workflow else workflow[True]
+        self.assertEqual(list(triggers), ["workflow_dispatch"],
+                         "this wrapper is dispatch-only; a push or pull_request trigger would make it "
+                         "a run nobody asked for, and workflow_call would let another repository drive it")
+        self.assertEqual(workflow["permissions"], {"contents": "read"},
+                         "the delegation must keep the least privilege the header comment declares")
+        self.assertEqual(list(workflow["jobs"]), ["quality"])
+        job = workflow["jobs"]["quality"]
+        self.assertEqual(sorted(job), ["uses"],
+                         "a with or secrets block would widen what the organisation-side review can reach")
+        target, _, revision = job["uses"].partition("@")
+        self.assertEqual(target, CANONICAL_REVIEW, "the delegation no longer targets the canonical workflow")
+        self.assertRegex(revision, r"\A[0-9a-f]{40}\Z", "the delegation must be pinned to a commit")
+        # The estate pattern this file's justification rests on: the same delegation, byte-identical,
+        # is what the sibling repositories carry, so a divergence here is a fork of the pattern.
+        self.assertEqual(WRAPPER.read_text(encoding="utf-8").splitlines()[-1],
+                         f"    uses: {CANONICAL_REVIEW}@{revision}")
+        # Declared dormant, not orphaned: nothing in this repository calls it.
+        for other in sorted(REPO.glob("*.yml")):
+            if other == WRAPPER:
+                continue
+            doc = yaml.safe_load(other.read_text(encoding="utf-8"))
+            with self.subTest(workflow=other.name):
+                self.assertNotIn(WRAPPER.name, other.read_text(encoding="utf-8"),
+                                 "a caller would make the dispatch-only declaration in the wrapper stale")
+                other_triggers = doc["on"] if "on" in doc else doc[True]
+                self.assertNotIn("workflow_run", other_triggers,
+                                 "a workflow_run trigger would couple two verdicts and can self-cancel")
 
     def test_cli_qualification_template_and_assess_execute(self):
         """The qualification pair round-trips through the CLI for a real catalog target.
