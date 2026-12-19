@@ -139,6 +139,15 @@ def verify(report=None):
     paths = [entry["path"] for entry in report["files"]]
     if paths != sorted(set(paths)) or MANIFEST in paths:
         fail("baseline", "duplicate, unsorted or self-referential artifact inventory")
+    # Byte equality alone cannot see a row that was dropped or invented: a record missing a
+    # tracked file verifies clean while pinning less than the repository. The census is the same
+    # `git ls-files` walk the builder uses, so the record and the tree are compared as sets.
+    listed = set(paths)
+    tracked = set(tracked_paths()) - {MANIFEST}
+    if listed != tracked:
+        fail("baseline", "freeze inventory is not the tracked inventory: omitted "
+                         + (",".join(sorted(tracked - listed)) or "none") + ", untracked "
+                         + (",".join(sorted(listed - tracked)) or "none"))
     for entry in report["files"]:
         path = PurePosixPath(entry["path"])
         if path.is_absolute() or path.as_posix() != entry["path"] or any(
@@ -168,7 +177,16 @@ def verify(report=None):
 
 
 def _git(*args):
-    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True).stdout
+    try:
+        return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True).stdout
+    except FileNotFoundError:
+        fail("baseline", "git is required: the freeze inventory is the tracked inventory this "
+                         "repository reports, and only git can enumerate it")
+    except subprocess.CalledProcessError as exc:
+        # A non-zero git status usually means the working directory is not a repository at all
+        # (exit 128); name the command so the reader sees which census could not be taken.
+        fail("baseline", f"git {' '.join(args)} exited {exc.returncode}: "
+                         f"{exc.stderr.decode('utf-8', 'replace').strip()[:200]}")
 
 
 def tracked_paths() -> tuple[str, ...]:

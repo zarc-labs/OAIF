@@ -17,11 +17,13 @@ PROFILES={
 
 IDL_RESERVED = frozenset("""abstract annotation any attribute bitfield bitmask bitset boolean case char component connector const consumes context custom default double emits enum exception factory false finder fixed float getraises home import in inout interface local long manages map mirrorport module multiple native object octet oneway out port porttype primarykey private provides public publishes raises readonly sequence setraises short string struct supports switch true truncatable typedef typeid typeprefix unsigned union uses valuebase valuetype void wchar wstring observation oaifreview int8 uint8 int16 uint16 int32 uint32 int64 uint64 """.split())
 
-# Every profile whose declared technology is an interface definition language writes the
-# projected member name into that language as an identifier, so the reserved-word refusal
-# binds to the IDL family rather than to one profile. Derived from PROFILES, so a further
-# IDL family inherits the guard instead of needing a second hand-written condition.
-IDL_PROFILES = frozenset(p for p, (_, tech) in PROFILES.items() if "IDL" in tech)
+# Every profile whose projected syntax is an interface definition language writes the projected
+# member name into that language as an identifier, so the reserved-word refusal binds to the IDL
+# family rather than to one profile. This declaration is the guard's source of truth: deriving it
+# from the technology prose would let a reworded description silently drop a family, so
+# tests/test_model_projection.py requires the prose and this set to agree in both directions and
+# names any profile that joins one without the other.
+IDL_PROFILES = frozenset(("ifex_event_u32", "omg_idl_property_u32"))
 
 # Native-syntax families that assert_exact_projection dispatches on. A profile missing from
 # all three is refused rather than defaulted into the JSON reader, and export() dumps the
@@ -216,7 +218,7 @@ def assert_exact_projection(contract,p,text):
         if not isinstance(expected,dict):fail("artifact","unsupported structured native projection")
         try:
             actual_object=(parse_yaml(text) if profile in YAML_PROFILES
-                           else parse_json(text.encode("utf-8")))
+                           else parse_json(text.encode("utf-8"),"model"))
             check_tree(actual_object)
         except (ValueError,yaml.YAMLError,RecursionError) as exc:
             fail("artifact",f"invalid restricted model: {exc}")

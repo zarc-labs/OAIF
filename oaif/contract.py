@@ -75,11 +75,11 @@ def strict_int(token: str) -> int:
 def no_number(token: str) -> None:
     fail("source", f"non-integer or non-finite numeric token {token[:40]!r}; use a quoted exact value")
 
-def unique_dict(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+def unique_dict(pairs: list[tuple[str, Any]], where: str = "source") -> dict[str, Any]:
     result = {}
     for key, value in pairs:
         if key in result:
-            fail("source", f"duplicate key {key!r}")
+            fail(where, f"duplicate key {key!r}")
         result[key] = value
     return result
 
@@ -205,7 +205,15 @@ def load(path: str | Path) -> dict[str, Any]:
     return value
 
 def read_local_schema(name: str) -> dict:
-    return json.loads((ROOT / "schemas" / name).read_text(encoding="utf-8"))
+    path = ROOT / "schemas" / name
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as exc:
+        # A missing schema means the checkout is partial, which is not the same finding as an
+        # invalid document; say what is absent and why the checker cannot proceed without it.
+        fail("source", f"{name} is absent from schemas/ ({exc.strerror}); the checker validates "
+                       "against the repository's own schemas, so run it from a full checkout")
+    return json.loads(text)
 
 def structural(doc: dict, schema: str) -> None:
     validator = Draft202012Validator(read_local_schema(schema))
@@ -310,13 +318,13 @@ def licence_expression(value: str, where: str) -> str:
     if len(tokens) > 64:
         fail(where, "licence expression exceeds 64 tokens")
     pos = 0
-    def term() -> None:
+    def term(depth: int) -> None:
         nonlocal pos
         if pos >= len(tokens):
             fail(where, "licence expression ends with a dangling operator")
         if tokens[pos] == "(":
             pos += 1
-            expression(1)
+            expression(depth + 1)
             if pos >= len(tokens) or tokens[pos] != ")":
                 fail(where, "licence expression parentheses are unbalanced")
             pos += 1
@@ -336,10 +344,10 @@ def licence_expression(value: str, where: str) -> str:
         nonlocal pos
         if depth > 8:
             fail(where, "licence expression nesting exceeds 8 levels")
-        term()
+        term(depth)
         while pos < len(tokens) and tokens[pos] in ("AND", "OR"):
             pos += 1
-            term()
+            term(depth)
     expression(0)
     if pos != len(tokens):
         fail(where, "licence expression has unparsed trailing tokens")

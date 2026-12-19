@@ -46,7 +46,7 @@ def unpack(contract, payload):
         scan_json_depth(payload.decode("utf-8", errors="strict"))
     except UnicodeError:
         fail("payload", "invalid UTF-8")
-    envelope = parse_json(payload)
+    envelope = parse_json(payload,"payload")
     structural(envelope, "review-payload.schema.json")
     if envelope["contract"] != pin(contract) or not isinstance(envelope["document"], dict):
         fail("payload", "contract pin mismatch or invalid value shape")

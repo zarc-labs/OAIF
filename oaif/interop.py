@@ -39,13 +39,15 @@ from datetime import datetime, timezone
 from fractions import Fraction
 from typing import Any
 
-from .contract import (check_tree, digest, exact, fail, read_local_schema, structural,
-                       validate, validate_binding)
+from .contract import (InvalidContract, check_tree, digest, exact, fail,
+                       read_local_schema, structural, validate, validate_binding)
 from .payload import pin as contract_pin
 
 MAX_OFFERS = 128
 MAX_BINDINGS = 128
-# RFC 3339 allows any fractional precision and either a UTC designator or a numeric offset.
+# RFC 3339 permits any fractional precision; this gate caps it at six digits, which is the
+# microsecond resolution the interval comparison below retains, and requires either a UTC
+# designator or a numeric offset.
 # A local time with no designator is ambiguous and stays refused; an offset-bearing instant is
 # not, so it is normalized to the same UTC timeline the interval comparison uses.
 INSTANT_RX = re.compile(
@@ -353,16 +355,23 @@ def match_offers(requirement: dict, offers: list[dict], contract: dict,
         if record is None:
             reasons.append("BINDING_UNVERIFIED")
         else:
-            outcome = validate_binding(doc, record)
-            classes = {n: e["classification"] for n, e in record["members"].items()}
-            if outcome["disposition"] == "REQUIRED_MAPPING_BLOCKED":
-                reasons.append("MAPPING_BLOCKED")
-                detail["MAPPING_BLOCKED"] = outcome["blocked_required_members"]
-            blocked = sorted(n for n in needs["relied_members"] if classes[n] not in needs["mappings"])
-            if blocked:
-                reasons.append("MAPPING_INCOMPATIBLE")
-                detail["MAPPING_INCOMPATIBLE"] = blocked
-            unmet = sorted(set(unmet) | {c for c in facts["capabilities"] if classes[c] in DEGRADED})
+            # Binding records are only depth-checked before they enter the pool, so a malformed one
+            # reaches validate_binding. That refusal concerns this candidate's pin, not the whole
+            # report: the caller supplied many offers and expects a disposition for each.
+            try:
+                outcome = validate_binding(doc, record)
+            except InvalidContract:
+                reasons.append("BINDING_UNVERIFIED")
+            else:
+                classes = {n: e["classification"] for n, e in record["members"].items()}
+                if outcome["disposition"] == "REQUIRED_MAPPING_BLOCKED":
+                    reasons.append("MAPPING_BLOCKED")
+                    detail["MAPPING_BLOCKED"] = outcome["blocked_required_members"]
+                blocked = sorted(n for n in needs["relied_members"] if classes[n] not in needs["mappings"])
+                if blocked:
+                    reasons.append("MAPPING_INCOMPATIBLE")
+                    detail["MAPPING_INCOMPATIBLE"] = blocked
+                unmet = sorted(set(unmet) | {c for c in facts["capabilities"] if classes[c] in DEGRADED})
         if unmet:
             reasons.append("CAPABILITY_UNSUPPORTED")
             detail["CAPABILITY_UNSUPPORTED"] = unmet

@@ -38,7 +38,7 @@ IDENTITY_FIELDS = (
     "producer", "consumer", "platform", "compiler_build", "transport",
     "configuration", "test_version", "binding_hashes",
 )
-MAX_ARTIFACT_BYTES = 64 * 1024 * 1024
+MAX_EVIDENCE_BYTES = 64 * 1024 * 1024
 MAX_TOTAL_BYTES = 256 * 1024 * 1024
 REQUIREMENTS = ROOT / "specification" / "requirements.md"
 OBLIGATION_RX = re.compile(r"^\|\s*(OAIF2-[0-9]{3})\s*\|", re.M)
@@ -50,7 +50,7 @@ MONTH_DAYS = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 
 
 def stamp(value, where):
-    """True when a real RFC 3339 instant is recorded; absent evidence stays absent."""
+    """True when a calendar-valid RFC 3339 instant is recorded; absent evidence stays absent."""
     if value == NOT_RECORDED:
         return False
     match = STAMP_RX.match(value) if isinstance(value, str) else None
@@ -60,6 +60,18 @@ def stamp(value, where):
     leap = month == 2 and year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
     if day > MONTH_DAYS[month - 1] + (1 if leap else 0):
         fail(where, "timestamp calendar day is out of range")
+    if match[6] == "60":
+        # RFC 3339 §5.6 admits a second value of 60 only as the final second of a UTC day, so the
+        # recorded offset must be applied before the rule is read: 23:59:60+01:00 is 22:59:60 UTC
+        # and 00:59:60+01:00 is 23:59:60 UTC on the previous day. Which calendar days actually
+        # carried a leap second is a table this checker does not consult.
+        hour, minute, offset = int(match[4]), int(match[5]), 0
+        designator = match[7]
+        if designator not in ("Z", "z"):
+            sign = -1 if designator[0] == "-" else 1
+            offset = sign * (int(designator[1:3]) * 60 + int(designator[4:6]))
+        if divmod(hour * 60 + minute - offset, 1440)[1] != 23 * 60 + 59:
+            fail(where, "a leap second is only admissible as the final second of a UTC day")
     return True
 
 
@@ -201,13 +213,13 @@ def file_identity(path):
         fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
         with os.fdopen(fd, "rb") as stream:
             info = os.fstat(stream.fileno())
-            if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_ARTIFACT_BYTES:
+            if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_EVIDENCE_BYTES:
                 fail("qualification", "invalid artifact type or size")
             h = hashlib.sha256()
             count = 0
             while chunk := stream.read(1024 * 1024):
                 count += len(chunk)
-                if count > MAX_ARTIFACT_BYTES:
+                if count > MAX_EVIDENCE_BYTES:
                     fail("qualification", "artifact exceeds size limit")
                 h.update(chunk)
             after = os.fstat(stream.fileno())
@@ -428,7 +440,7 @@ def assess(report, supplied=None):
         "incomplete_campaigns": sorted(incomplete), "missing_identity_fields": identities,
         "missing_evidence_fields": unrecorded, "not_run_campaigns": sorted(skipped),
         "self_attested_identities": sorted(attested), "approver_basis": basis,
-        "contract_pin_state": pin_state, "unresolved_evidence": sorted(unresolved),
+        "contract_pin_state": pin_state, "unresolved_evidence": sorted(set(unresolved)),
         "not_applicable_fields": sorted(not_applicable),
         "authorised_not_applicable": sorted(authorised_not_applicable),
         "retention_state": retention, "trace_state": trace,
