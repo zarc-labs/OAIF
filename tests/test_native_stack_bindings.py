@@ -202,5 +202,13 @@ class NativeStackBindings(unittest.TestCase):
         with self.assertRaises(InvalidContract):
             native.odx_dop_u32(DOC, p, "4294967296")
 
+    def test_native_xcp_can(self):
+        p = self.p("xcp_can_u32")
+        for v in VALUES:
+            with self.subTest(v=v):
+                self.assertEqual(native.xcp_can_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.xcp_can_u32(DOC, p, "4294967296")
+
 if __name__ == "__main__":
     unittest.main()
