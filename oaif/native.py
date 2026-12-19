@@ -5498,9 +5498,9 @@ def _openscenario_exchange(n):
         fail("native",f"a 1.0 document now reports {gate[0][0]!r} rather than the reviewed refusal naming the revision that introduced the feature")
     if [gate[m][0] for m in (1,2,3)]!=["accepted 1.1","accepted 1.2","accepted 1.3"]:
         fail("native",f"the three supported revisions now report {[gate[m][0] for m in (1,2,3)]} rather than the reviewed accepted pair for one, two and three")
-    noisy="Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead."
-    if [noisy in gate[m][1] for m in (0,1,2,3)]!=[True,True,True,True]:
-        fail("native",f"the truthiness warning the model raises about itself is now missing from {[m for m in (0,1,2,3) if noisy not in gate[m][1]]}; the reviewed render carries it whatever the revision")
+    noisy=lambda m:"truth value" in m and "in future versions" in m and "'len(elem)'" in m
+    if [any(noisy(m) for m in gate[k][1]) for k in (0,1,2,3)]!=[True,True,True,True]:
+        fail("native",f"the truth-value deprecation the model raises about its own element handling is now missing from {[(k, gate[k][1]) for k in (0,1,2,3) if not any(noisy(m) for m in gate[k][1])]}; the reviewed render carries it whatever the revision, and the sentence itself is the interpreter's wording and drifts between patch levels (measured 'will raise an exception' on 3.12.3 and 'will always return True' on 3.14), so only the phrase common to both is pinned")
     deprecated="Priority.overwrite is not part of OpenSCENARIO V1.2, was deprecated in V1.1 and replaced with: override"
     if [deprecated in gate[m][1] for m in (0,1,2,3)]!=[False,False,True,False]:
         fail("native",f"the deprecated priority now warns for revisions {[m for m in (0,1,2,3) if deprecated in gate[m][1]]} rather than for revision two alone")
