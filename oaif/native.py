@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 import tempfile
 from .contract import validate,digest,canonical,fail,structural
-from .wire import VERSION,checked_value
+from .wire import PROFILE_VERSION,checked_value
 
 PROFILES={
     "c_abi_u32": "C ABI uint32_t pure observation transfer",
@@ -51,7 +51,7 @@ def plan(contract,member,profile):
         fail("member","native slice requires read-only uint32 property")
     if contract.get("profiles") or contract.get("facets") or contract.get("required_extensions"):
         fail("contract","specialized semantics require separate admission")
-    return {"format":"oaif.native-plan/2.0.0","profile":profile,"profile_version":VERSION,
+    return {"format":"oaif.native-plan/2.0.0","profile":profile,"profile_version":PROFILE_VERSION,
             "contract":{"id":contract["id"],"version":contract["version"],"sha256":digest(contract)},
             "member":member,"technology":PROFILES[profile],"scope":"ONE_MEMBER_NATIVE_REVIEW_ONLY"}
 
