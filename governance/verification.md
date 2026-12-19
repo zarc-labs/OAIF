@@ -429,6 +429,9 @@ it settles.
 | [50536929780](https://github.com/zarc-labs/OAIF/actions/runs/50536929780) | `40492e75846ef4f650565cff8275cbdeac9a1fd8` | push to `pre-main` (the merge commit of #269, the attested-landing record) | completed, conclusion `success`; the single gating job `155935822242` reports `Ran 508 tests in 131.129s` followed by `OK`, CPython 3.12.16 and Node `v22.23.5`, measured from that job's own log on 2026-12-19. |
 | [50536967491](https://github.com/zarc-labs/OAIF/actions/runs/50536967491) | `40492e75846ef4f650565cff8275cbdeac9a1fd8` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job `155935939007` reports `Ran 508 tests in 98.397s` followed by `OK`, CPython 3.12.16 and Node `v22.23.5`, measured from that job's own log on 2026-12-19. This is the settled verdict this branch's record cites as `last_settled_verdict_run`; the `pre-main` push of the same revision is the separate run in the row above; one run carries one trigger. |
 | [50536967705](https://github.com/zarc-labs/OAIF/actions/runs/50536967705) | `40492e75846ef4f650565cff8275cbdeac9a1fd8` | push to `main`, workflow `Publish OAIF candidate Pages surface` | completed, conclusion `success`; both its jobs (`155935939827` derive, `155936003350` deploy) settled `success`, and the published `status.json` was re-read from the live site on 2026-12-19 reporting `commit: 40492e75846ef4f650565cff8275cbdeac9a1fd8`, `candidate_state: FROZEN_REVIEW_CANDIDATE`, a published surface of `file_count: 115` over 1557406 bytes with `catalog_entries: 103`, `executable_slices: 73`, `planned_not_tested: 30`, `document_citations.published: 107`, `document_citations.not_published: 0` and `fully_qualified: 0`; this record publishes no approval of any kind |
+| [50538127478](https://github.com/zarc-labs/OAIF/actions/runs/50538127478) | `b3c08d5bb539807e5af48d8fc1fd7854a5eab4ee` | push to `pre-main` (the merge commit of #270, the dependency landing) | completed, conclusion `success`; the single gating job `155939566032` reports `Ran 508 tests in 138.804s` followed by `OK`, CPython 3.12.16 and Node `v22.23.5`, measured from that job's own log on 2026-12-19. |
+| [50538154206](https://github.com/zarc-labs/OAIF/actions/runs/50538154206) | `b3c08d5bb539807e5af48d8fc1fd7854a5eab4ee` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job `155939647000` reports `Ran 508 tests in 137.670s` followed by `OK`, CPython 3.12.16 and Node `v22.23.5`, measured from that job's own log on 2026-12-19. This is the settled verdict this branch's record cites as `last_settled_verdict_run`; the `pre-main` push of the same revision is the separate run in the row above; one run carries one trigger. |
+| [50538154250](https://github.com/zarc-labs/OAIF/actions/runs/50538154250) | `b3c08d5bb539807e5af48d8fc1fd7854a5eab4ee` | push to `main`, workflow `Publish OAIF candidate Pages surface` | completed, conclusion `success`; both its jobs (`155939647051` derive, `155939785175` deploy) settled `success`, and the published `status.json` was re-read from the live site on 2026-12-19 reporting `commit: b3c08d5bb539807e5af48d8fc1fd7854a5eab4ee`, `candidate_state: FROZEN_REVIEW_CANDIDATE`, a published surface of `published.file_count: 115` over `published.total_bytes: 1560859` with `bindings.catalog_entries: 103`, `bindings.executable_slices: 73`, `bindings.planned_not_tested: 30`, `bindings.fully_qualified: 0`, `document_citations.published: 107` and `document_citations.not_published: 0`; this record publishes no approval of any kind |
 
 The `main` and `pre-main` tips at the time these rows were written are `e817861d088f`
 (the merge of #247, promoted by fast-forward) and `da2ad0d93604974a5d5b` (the merge of
@@ -541,3 +544,26 @@ These are not covered by any run above and must not be inferred from a green ver
 
 The [binding program](../bindings/README.md) states the specific scope,
 tooling and acceptance requirements for future admission.
+Recorded 2026-12-19, as another dated sibling: #270 merged as
+`b3c08d5bb539807e5af48d8fc1fd7854a5eab4ee`, which carries all six open dependency
+updates (`numpy` 2.5.5, `pydantic` 2.14.4 with its `pydantic-core` 2.50.5 pair,
+`cryptography` 51.0.1, `uvicorn` 0.58.0, `PyYAML` 6.0.5 and `actions/setup-node` 7.2.0)
+plus the coupled `typing-inspection` move to 0.4.5, the two review residuals
+(the derived published identity base in `tests/test_artifact_classes.py` and the
+`artifactRef` line citation in `specification/engineering-guide.md`) and this record.
+The merge is content-neutral: the merge commit's tree and the PR head's tree are both
+`beb65a2271d9a0102a2b0be1f19481d30c2676d7`, so `git diff` between them is empty, and
+`main` was promoted to the same revision by fast-forward rather than by a second merge.
+The five Dependabot pull requests this landing supersedes (#255, #256, #258, #259, #260)
+were closed rather than merged because their pin values were already present at the landed
+tip, and `git rev-parse main^{tree}` equals `git rev-parse a565325^{tree}`, the tree of the
+head of #270 that carries them. Closing a Dependabot pull request deletes its head branch on
+the remote; the closed heads were re-read through the hosted `refs/pull/<n>/head` references
+afterwards and remain reachable there, and this repository has no open pull request and no
+remote branch other than `main` and `pre-main` at the time of writing. Two local branches are
+deliberately kept unmerged: `chore/oaif-200-deps-integration-2026-12-19`, whose pull request
+#271 was closed because every change it carries is superseded by this landing in an earlier
+form, and `feat/oaif-role-views-2026-12-19`, which carries unverified work with no hosted
+branch and is therefore preserved rather than merged. The superseded local rebase branches
+were archived as tags under `archive/2026-12-19/` before deletion, so no revision named here
+becomes unreachable through this record.
