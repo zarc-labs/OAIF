@@ -124,6 +124,13 @@ class NativeStackBindings(unittest.TestCase):
         with self.assertRaises(InvalidContract):
             native.sae_j2735_bsm_uper_u32(DOC, p, "-1")
 
+    def test_native_j1939_tp_bam(self):
+        p = self.p("j1939_tp_bam_u32")
+        for v in EXCHANGED:
+            self.assertEqual(native.j1939_tp_bam_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.j1939_tp_bam_u32(DOC, p, "4294967296")
+
 
 if __name__ == "__main__":
     unittest.main()

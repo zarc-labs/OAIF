@@ -486,12 +486,12 @@
         "North America"
       ],
       "reference": "https://www.sae.org/standards/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "PGN/SPN, addressing, transport, units, diagnostics and hardware",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "j1939_tp_bam_u32",
+      "profile_version": "2.0.0",
+      "scope": "One four-byte unsigned value carried as the leading payload bytes of a proprietary broadcast PDU between two in-process controller applications over the pinned J1939-21 data-link layer: the four-byte payload occupies exactly one 29-bit extended CAN frame, while nine- and forty-byte payloads are segmented into one TP.CM broadcast frame and two or six eight-byte TP.DT frames that the peer stack reassembles byte-for-byte, the exchange repeats identically three times, a subscriber registered with an unrelated destination filter still receives the broadcast, and a two-thousand-byte payload is refused before any frame reaches the network; no address claim, source-arbitration, TP.RTS/CTS handshake, SPN layout, diagnostic message, baud rate, cable, transceiver or electronic control unit hardware is exercised",
+      "qualification": "Qualify address claim and contention resolution, RTS/CTS and end-of-message acknowledgement, SPN layout and scaling, DM1 and DM2 diagnostics, transport capacity limits and J1939-84 network management against independent commercial ECUs on authorized cabling.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "FMS",
