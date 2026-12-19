@@ -92,7 +92,11 @@ def site_secret_shapes():
         if isinstance(node, ast.Assign) and any(
                 getattr(target, "id", "") == "SECRET_SHAPES" for target in node.targets):
             shapes = [ast.literal_eval(element) for element in node.value.elts]
-            assert shapes, "the published-shape guard lost its set"
+            # A bare ``assert`` is compiled away by ``python -O``, which would hand the caller an
+            # empty refusal set and turn every scan below it into a pass. Raise explicitly so the
+            # precondition holds whatever the optimisation level of the interpreter is.
+            if not shapes:
+                raise AssertionError("the published-shape guard lost its set")
             return shapes
     raise AssertionError("tests/test_status.py no longer defines SECRET_SHAPES at module level")
 
