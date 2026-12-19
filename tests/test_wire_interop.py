@@ -60,6 +60,10 @@ class WireInterop(unittest.TestCase):
     def test_pairwise_property_data_preservation(self):
         # Ordered cross-binding data projections, not transport/service equivalence.
         names=[name for name,(scope,_) in PROFILES.items() if scope!="event"]
+        # A deliberate change detector, not a stale constant: this projection runs over every
+        # ordered pair, so the cost is len(names)**2 * len(values) and a profile added to the
+        # registry multiplies the subtests silently. A disagreement here means the cross-product
+        # grew and the figure below must be raised on purpose, alongside the suite budget.
         self.assertEqual(len(names),13)
         plans={name:self.p(name) for name in names}
         for n in (0,127,256,0x12345678,4294967295):

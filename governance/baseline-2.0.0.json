@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "3cad00747c155772c8e135d1c8c87e940d82a9c9",
-  "last_settled_verdict_run": 50524537100,
+  "source_revision": "559310f0def0883da8d37830844b5b7f8f7f70a3",
+  "last_settled_verdict_run": 50530665227,
   "last_settled_verdict_tests": 508,
-  "last_settled_verdict_revision": "8fcb287e21dae3fbe30e9f6a0f45bc653fc6441c",
+  "last_settled_verdict_revision": "73f293296198088fc2fa6034ed0243cfb2b29f54",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -494,8 +494,8 @@
     },
     {
       "path": "governance/design-freeze.md",
-      "sha256": "4ee2cd3395e50f291dbc7c5b4e5b525a4b57bb6828c83513a40a93ca16be0665",
-      "size": 5057
+      "sha256": "3d24b61590103d98a5fa53460507baddb48181cada844209637a378e431b3840",
+      "size": 5163
     },
     {
       "path": "governance/release-gates.json",
@@ -504,8 +504,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "b8f580fd119af415fe5cb233a0da874bfcfd5c1fba4230249fc38e60568adcfe",
-      "size": 78752
+      "sha256": "49ac618f14cbe2931d2965fdcbe3cc52db822bdd48fedaf21a0430b361c722ff",
+      "size": 81398
     },
     {
       "path": "oaif/__init__.py",
@@ -514,8 +514,8 @@
     },
     {
       "path": "oaif/__main__.py",
-      "sha256": "49acf565621b7c5012dfed40eeb2e0a3666a6635da731e607b7b099036db4ca0",
-      "size": 14306
+      "sha256": "70016e2b84e0b01dc0e332645f08a10b5bd846c62e7cbdcd721257a17a0ef062",
+      "size": 14349
     },
     {
       "path": "oaif/artifacts.py",
@@ -564,8 +564,8 @@
     },
     {
       "path": "oaif/native.py",
-      "sha256": "9f11474e996522766563187940b710bc04d196b44d66f996e13ccc29ec4ee9ab",
-      "size": 408890
+      "sha256": "bcd77311437d8c91e44f96f2eb40e6ee708d468e158fae7b179b4a84873ee037",
+      "size": 410447
     },
     {
       "path": "oaif/outcome.py",
@@ -994,8 +994,8 @@
     },
     {
       "path": "tests/test_wire_interop.py",
-      "sha256": "c17c33c1a77b8e4a7557b31fe0190bf6b25420a772a82e3027ca373ef1a0621e",
-      "size": 15013
+      "sha256": "791feb695fec3bf37d35a580f50eafd32974aed8e1e679fae8b7816711e53160",
+      "size": 15389
     }
   ]
 }
