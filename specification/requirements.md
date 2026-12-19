@@ -4,14 +4,14 @@ Status values below describe evidence scope, never product acceptance. Every req
 
 | ID | Proposed obligation | Evidence/assessment |
 | --- | --- | --- |
-| OAIF2-001 | One implementation-independent contract model | Architecture/core/schema; inspect |
+| OAIF2-001 | One implementation-independent contract model | test_schemas; Architecture/core/schema; inspect |
 | OAIF2-002 | Human-readable controlled YAML and equivalent JSON | Reference check: test_yaml_json_equivalent |
 | OAIF2-003 | Deterministic canonical JSON and digest | test_canonical_sorting_and_utf8; independent cross-language reproduction pending |
 | OAIF2-004 | Reject ambiguous, duplicate, malformed and oversized inputs | test_bad_source, test_oversize |
-| OAIF2-005 | Stable domain identity and independent contract/version dialect | test_structural_errors |
+| OAIF2-005 | Stable domain identity and independent contract/version dialect | test_structural_errors, test_identity_newline_and_compare_type_distinction |
 | OAIF2-006 | Closed core type system, unresolved/cyclic reference refusal; external formats explicitly pinned | test_type_errors |
 | OAIF2-007 | Bounded structures, enum/union, nullable/optional distinction | test_all_examples, test_type_errors; independent payload implementation pending |
-| OAIF2-008 | Exact numeric limits and no silent precision loss | test_exact_ranges; wire tests pending |
+| OAIF2-008 | Exact numeric limits and no silent precision loss | test_exact_ranges, test_primitives, test_member_range; wire tests pending |
 | OAIF2-009 | Describe property, operation, action, event and stream | test_all_examples; behavioral trace pending |
 | OAIF2-010 | Async delivery, lifecycle and cancellation semantics | test_lifecycle_and_adapt, test_trust_and_effects; runtime cancellation campaign pending |
 | OAIF2-011 | Compose profiles and reject incompatible declarations | test_profile_registry_alignment_and_coverage, test_profile_conflict |
@@ -29,20 +29,20 @@ Status values below describe evidence scope, never product acceptance. Every req
 | OAIF2-023 | Clock-aware simulation and replay | test_lifecycle_and_adapt; simulation reproduction pending |
 | OAIF2-024 | Diagnostics correlation and privacy | test_all_examples; system tests pending |
 | OAIF2-025 | Optional binding with exact source reference and declared loss | test_binding_example, test_binding_errors; all actual adapter conformance pending |
-| OAIF2-026 | Explicit conservative change classification | test_comparison; stronger directional proof pending |
+| OAIF2-026 | Explicit conservative change classification | test_comparison, test_identity_newline_and_compare_type_distinction; stronger directional proof pending |
 | OAIF2-027 | Offline authoring and role-appropriate generated views | test_cli; customer usability tests pending |
-| OAIF2-028 | No mandatory runtime, cloud, vendor or AI | Architecture review; independent consumer implementations pending |
-| OAIF2-029 | External standards evaluation, licensing and provenance | references and governance; rights clearance pending |
-| OAIF2-030 | No silent release admission, certification or cutover | release-gates.json; exact independent approval required |
-| OAIF2-031 | Portable review-value validation without mandatory runtime encoding | test_value campaign; independent payload implementation pending |
+| OAIF2-028 | No mandatory runtime, cloud, vendor or AI | test_no_mandatory_runtime_dependencies; Architecture review; independent consumer implementations pending |
+| OAIF2-029 | External standards evaluation, licensing and provenance | test_catalog_exact_executable_coverage; references and governance; rights clearance pending |
+| OAIF2-030 | No silent release admission, certification or cutover | test_release_gates_schema, test_release_gates_candidate_version, test_release_gates_values_allowed, test_release_gates_non_approval_preserved, test_granted_gates_require_decision_records, test_all_defined_test_functions_are_cited, test_all_cited_tokens_are_defined, test_every_obligation_cites_at_least_one_test, test_obligation_ids_are_complete; release-gates.json requires exact independent approval |
+| OAIF2-031 | Portable review-value validation without mandatory runtime encoding | test_examples, test_primitives, test_member_range, test_records, test_tensor; independent payload implementation pending |
 | OAIF2-032 | Preserve exact external type artifact identity, media type and bounds; refuse unassessed content | test_external_schema, test_inspect_cli; external checker pending |
 | OAIF2-033 | Unknown mandatory semantic extensions fail closed; informational data preserved | test_required_extension; independent extension admission pending |
-| OAIF2-034 | Explicit member availability and blocked required mapping disposition | test_required_and_optional_mapping; provider capability enforcement pending |
+| OAIF2-034 | Explicit member availability and blocked required mapping disposition | test_required_and_optional_mapping, test_optional_transition_refused; provider capability enforcement pending |
 | OAIF2-035 | Offline exact-pinned composition with independent profiles, resolved required roles and explicit blocked state | test_composition_schema_and_example, test_composition_missing_and_wrong_connections, test_composition_exact_pin, test_composition_cli; system qualification pending |
 | OAIF2-036 | Maintain versioned worldwide technology evaluation catalog identifying implemented slices vs untested targets | test_catalog_exact_executable_coverage, test_completion_gate_and_schemas; world coverage open-ended |
 | OAIF2-037 | Pin exact single-member wire plan and reject unsupported profiles/types/semantics and identity drift | test_exact_pin_range_unsupported, test_cli_wire_plan_encode_decode; full type/interaction coverage pending |
 | OAIF2-038 | Demonstrate bit-exact and context-aware bounded wire slice interchange in both directions across separately implemented peers | test_all_profiles_bidirectional_independent_peer, test_published_format_known_vectors, test_refuse_malformed_and_noncanonical, test_cloudevents_context_mismatch; native SDK qualification pending |
-| OAIF2-039 | Demonstrate same-member cross-binding data projections and real local protocol exchanges within declared slice | test_pairwise_property_data_preservation, test_http_actual_loopback_openapi_peer, test_cloudevents_actual_loopback_http, test_modbus_actual_loopback_read_response; network/hardware and full behavior pending |
+| OAIF2-039 | Demonstrate same-member cross-binding data projections and real local protocol exchanges within declared slice | test_pairwise_property_data_preservation, test_http_actual_loopback_openapi_peer, test_cloudevents_actual_loopback_http, test_modbus_actual_loopback_read_response, test_native_parquet_column, test_native_mdf_channel, test_native_graphql_scalar, test_native_grpc_unary_loopback, test_native_zenoh_keyexpr_loopback, test_native_dds_sample_loopback, test_native_capnp_canonical, test_native_quic_datagram_loopback, test_native_ocpp_j_data_loopback, test_native_canopen_sdo_loopback, test_native_uds_isotp_loopback, test_native_doip_uds_tcp_loopback, test_native_opcua_variable_loopback; network/hardware and full behavior pending |
 | OAIF2-040 | Block complete binding admission where independent native conformance, rights and evidence are absent | test_completion_gate_and_schemas, global binding program, release gates; independent qualification not run |
 
 | OAIF2-041 | Verify native TCP framing, UDP datagram exchange, native WebSocket text message and fixed CoAP local request/response | test_tcp_actual_loopback_fragmented_frame, test_udp_actual_loopback_datagram, test_websocket_actual_native_stack_loopback, test_coap_actual_loopback_fixed_get; general-stack qualification pending |
