@@ -41,6 +41,11 @@ class BaselineChecks(unittest.TestCase):
         paths = [entry["path"] for entry in first["files"]]
         self.assertEqual(paths, sorted(set(paths)))
 
+    def test_manifest_bytes_are_lf_only(self):
+        raw = (ROOT / MANIFEST).read_bytes()
+        self.assertNotIn(b"\r", raw)
+        self.assertTrue(raw.endswith(b"\n"))
+
     def test_builder_refuses_unmeasured_ci_facts(self):
         for prior_run, prior_tests in ((0, 83), (None, 83), (50424937942, 0),
                                        (50424937942, None), (True, 83), (50424937942, True)):

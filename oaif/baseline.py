@@ -82,7 +82,7 @@ def write(prior_run, prior_tests, revision=None, out=None):
     manifest = build(prior_run, prior_tests, revision)
     verify(manifest)
     target = ROOT / PurePosixPath(out or MANIFEST)
-    target.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    target.write_bytes((json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
     return {"written": str(out or MANIFEST), "files_pinned": len(manifest["files"]),
             "source_revision": manifest["source_revision"],
             "prior_ci_run": prior_run, "prior_ci_tests": prior_tests}
