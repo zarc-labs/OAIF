@@ -1,19 +1,51 @@
 # Dependency update automation for the two surfaces this repository pins by hand.
 #
-# `verify.yml` installs `requirements.txt` and `requirements-verification.txt` and every
-# action in `.github/workflows` is pinned to a full commit SHA, so CI consumes pinned
+# verify.yml installs requirements.txt and requirements-verification.txt and every action
+# reference in .github/workflows is pinned to a full commit SHA, so CI consumes pinned
 # inputs but nothing proposes an update to them. This file makes the proposals only: an
 # open Dependabot pull request carries no review, approval or release authority, and the
-# consolidated `verify.yml` verdict on that pull request is what measures it.
+# consolidated verify.yml verdict on that pull request is what measures it.
 #
-# `pip` needs a single entry. Dependabot's Python file discovery is name-based, not
-# `-r`-based: it takes every file in the configured directory whose name matches
-# `requirements` and ends `.txt`/`.in`, so both root files are covered by
-# `directory: "/"` (measured 2026-12-19: `requirements.txt` 233 B and
-# `requirements-verification.txt` 20859 B, both under the 500000 B fetch ceiling).
+# Why a proposal is red as-authored, and what "bounded cost" can honestly mean here. Both
+# requirement files and every action ref are themselves rows of
+# governance/baseline-2.0.0.json, so a requirements bump or an action-SHA bump changes a
+# digest the freeze check compares and the run refuses. CONTRIBUTING.md records the landing
+# sequence: commit the dependency change, then regenerate the record from an earlier settled
+# run. Dependabot cannot perform that second step, and no automation in this repository may
+# either -- the generator derives its rows from the tree it is pointed at, so a bot that both
+# edited a pin and re-authored the inventory authenticating it would make the freeze
+# self-attesting. Grouping each ecosystem into a single pull request is therefore the whole
+# optimisation this file is able to offer: one grouped proposal per ecosystem per week is one
+# regeneration to review, and an unregenerated proposal stays red by design rather than being
+# exempted. No update-types restriction is set, because a group that excludes major bumps
+# would raise those as separate pull requests and reintroduce the per-pull-request regeneration
+# this grouping exists to avoid. Measured 2026-12-19 against this tree: 75 exact pins across
+# the two requirement files (6 in requirements.txt, 69 in requirements-verification.txt, whose
+# only non-pin line is -r requirements.txt), and 9 distinct SHA-pinned action references across
+# the three workflow files, with no tag-pinned reference left to bump.
 #
-# `target-branch` is `pre-main` because CONTRIBUTING.md directs changes there; promotion
-# to `main` stays a separate decision and is not automated by this file.
+# pip needs a single entry. Dependabot's Python file discovery is name-based, not -r-based: it
+# takes every file in the configured directory whose name matches requirements and ends
+# .txt/.in, so both root files are covered by directory: "/" (measured 2026-12-19:
+# requirements.txt 233 B and requirements-verification.txt 21498 B, both under the 500000 B
+# fetch ceiling).
+#
+# labels replaces Dependabot's defaults rather than adding to them, so the list restates what
+# this repository already carries: dependencies, plus python for pip and github_actions for
+# Actions, read from this repository's own Dependabot pull requests #260 and #255. The added
+# label names the regeneration step, and it appears on a pull request only once the label
+# exists -- an undefined label is ignored silently, per the Dependabot options reference -- so
+# until an owner creates it in the repository's label settings the group identifier in the pull
+# request title carries the same instruction, which is why the groups below are named after the
+# act they require instead of after the packages they touch.
+#
+# target-branch is pre-main because CONTRIBUTING.md directs changes there; promotion to main
+# stays a separate decision and is not automated by this file. One consequence of naming a
+# non-default branch is recorded rather than assumed away: security updates always use the
+# repository default branch, so on this configuration labels, commit-message and assignees
+# reach version updates only, and a security-only pull request arrives on main carrying
+# Dependabot's default labels. Nothing in this file changes that, and the same freeze argument
+# above applies to such a pull request.
 # SPDX-License-Identifier: Apache-2.0
 version: 2
 updates:
@@ -25,6 +57,15 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: deps
+    labels:
+      - dependencies
+      - python
+      - freeze-manifest-repin-required
+    groups:
+      re-pin-freeze-manifest:
+        applies-to: version-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -34,3 +75,12 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: deps
+    labels:
+      - dependencies
+      - github_actions
+      - freeze-manifest-repin-required
+    groups:
+      re-pin-freeze-manifest:
+        applies-to: version-updates
+        patterns:
+          - "*"
