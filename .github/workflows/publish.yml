@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 name: Publish OAIF candidate Pages surface
 # Publishes only things derived from the repository at one exact commit by oaif/status.py:
 # the machine-readable schemas under schemas/ and under the versioned path each schema's own
@@ -118,7 +119,7 @@ jobs:
           assert toolchain["python_version_banner"] == "Python " + platform.python_version()
           print("generator", toolchain["python_version_banner"])
           PY
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/oaif-site
   deploy:
@@ -137,4 +138,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
