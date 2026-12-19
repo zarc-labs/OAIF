@@ -13,6 +13,8 @@ The latest recorded expanded campaign ran **83 test methods with all passing**
 (in the Linux container reproducing the `ubuntu-24.04` runner image: Python 3.12.3
 and Node.js 22.23.5, pinned additional SDK inputs as described below; 212.821 seconds
 of measured test time, 217.047 seconds wall).
+GitHub Actions [run 50423821539](https://github.com/zarc-labs/OAIF/actions/runs/50423821539) on exact input revision `8fa0ffbf70929516c92861266d5f5f60a8729dfd` independently recorded a successful hosted CI run of **83 tests in 60.053 seconds**. The later dependency-update input revision `0ba23e3cd3ebc0c19d977a0f68136360b3fefd78` passed [run 50424937942](https://github.com/zarc-labs/OAIF/actions/runs/50424937942), **83 tests in 52.292 seconds**. These runs precede the freeze changes; CI must rerun on the freeze revision.
+
 The previous 81-method campaign predates the two diagnostic-stack native slices and is
 superseded by this record, as the 77-method and 70-method campaigns (the latter on
 Python 3.12.16 and Node.js 24.24.0 in 58.250 seconds) were by earlier ones.
@@ -49,9 +51,7 @@ exercises use actual available libraries within narrow scopes; neither is an
 independent organizational review or complete native protocol/vendor/hardware
 qualification. Real vehicle buses and accelerators were not tested. No catalog
 entry is fully qualified. The strict completion command exits 2 and reports
-BLOCKED, without claiming release readiness. The candidate CI configuration
-provisions native prereqs; actual CI execution and installation remain to be
-verified. Full native protocol, device, timing, behavior, safety/security,
+BLOCKED, without claiming release readiness. Hosted CI on the input revision successfully provisioned the configured native prerequisites and executed the suite. This does not satisfy target qualification. Full native protocol, device, timing, behavior, safety/security,
 rights and independent approvals remain NOT RUN.
 
 ### Observed local blockers for the remaining campaign

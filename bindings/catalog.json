@@ -12,7 +12,7 @@
       "reference": "https://www.rfc-editor.org/rfc/rfc8259",
       "state": "EXECUTABLE_SLICE",
       "profile": "json_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Canonical uint32 scalar only",
       "qualification": "Broaden types and interaction behavior; independent native-stack/vendor and applicable hardware campaign; verify applicable versions and rights.",
       "exercise_kind": "WIRE"
@@ -27,7 +27,7 @@
       "reference": "https://www.w3.org/TR/xml/",
       "state": "EXECUTABLE_SLICE",
       "profile": "xml_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Exact single uint32 value element; no namespaces, DTD, external entities or XSD import",
       "qualification": "Broaden types and interaction behavior; independent native-stack/vendor and applicable hardware campaign; verify applicable versions and rights.",
       "exercise_kind": "WIRE"
@@ -42,7 +42,7 @@
       "reference": "https://www.rfc-editor.org/rfc/rfc8949",
       "state": "EXECUTABLE_SLICE",
       "profile": "cbor_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Deterministic unsigned integer major type 0 to 32 bits",
       "qualification": "Broaden types and interaction behavior; independent native-stack/vendor and applicable hardware campaign; verify applicable versions and rights.",
       "exercise_kind": "WIRE"
@@ -57,7 +57,7 @@
       "reference": "https://protobuf.dev/programming-guides/encoding/",
       "state": "EXECUTABLE_SLICE",
       "profile": "protobuf_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Proto2 required field 1 uint32, canonical single varint; no unknown fields, RPC or generated SDK conformance",
       "qualification": "Broaden types and interaction behavior; independent native-stack/vendor and applicable hardware campaign; verify applicable versions and rights.",
       "exercise_kind": "WIRE"
@@ -72,7 +72,7 @@
       "reference": "https://github.com/msgpack/msgpack/blob/master/spec.md",
       "state": "EXECUTABLE_SLICE",
       "profile": "msgpack_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Minimal unsigned integer encoding only",
       "qualification": "Broaden types and interaction behavior; independent native-stack/vendor and applicable hardware campaign; verify applicable versions and rights.",
       "exercise_kind": "WIRE"
@@ -87,7 +87,7 @@
       "reference": "https://www.can-cia.org/can-knowledge/",
       "state": "EXECUTABLE_SLICE",
       "profile": "can_payload_u32_le",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Four-byte synthetic payload, unsigned start bit 0 little-endian; no arbitration ID, frame transfer or bus test",
       "qualification": "Broaden types and interaction behavior; independent native-stack/vendor and applicable hardware campaign; verify applicable versions and rights.",
       "exercise_kind": "WIRE"
@@ -102,7 +102,7 @@
       "reference": "https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf",
       "state": "EXECUTABLE_SLICE",
       "profile": "modbus_read_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Function 03 read response PDU, two unsigned 16-bit registers, explicitly high word first; fixed synthetic loopback TCP request/response; no production TCP/RTU routing, arbitrary requests or device",
       "qualification": "Broaden types and interaction behavior; independent native-stack/vendor and applicable hardware campaign; verify applicable versions and rights.",
       "exercise_kind": "WIRE"
@@ -117,7 +117,7 @@
       "reference": "https://spec.openapis.org/oas/v3.1.1.html",
       "state": "EXECUTABLE_SLICE",
       "profile": "http_openapi_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Read-only GET returning uint32 JSON and generated OpenAPI 3.1.1 schema; actual loopback exchange",
       "qualification": "Broaden types and interaction behavior; independent native-stack/vendor and applicable hardware campaign; verify applicable versions and rights.",
       "exercise_kind": "WIRE"
@@ -132,7 +132,7 @@
       "reference": "https://github.com/cloudevents/spec/tree/v1.0.2/cloudevents",
       "state": "EXECUTABLE_SLICE",
       "profile": "cloudevents_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Structured JSON 1.0 synthetic event context plus uint32 data and loopback HTTP structured-mode POST; not broker delivery, deduplication or native SDK conformance",
       "qualification": "Broaden types and interaction behavior; independent native-stack/vendor and applicable hardware campaign; verify applicable versions and rights.",
       "exercise_kind": "WIRE"
@@ -195,7 +195,7 @@
       "reference": "https://covesa.github.io/ifex/specification/",
       "state": "EXECUTABLE_SLICE",
       "profile": "ifex_event_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Exact restricted IFEX core event with one uint32 input; native YAML document projection/assessment; no IFEX compiler/native generator.",
       "qualification": "Independent IFEX model importer/exporter, namespaces/types/errors and generator",
       "exercise_kind": "MODEL"
@@ -210,7 +210,7 @@
       "reference": "https://covesa.github.io/vehicle_signal_specification/",
       "state": "EXECUTABLE_SLICE",
       "profile": "vss_sensor_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Exact restricted synthetic read-only uint32 vspec leaf/branch projection and round-trip assessment; no VSS toolchain, catalog import or full model qualification.",
       "qualification": "Versioned signal catalog mapping, units, typed values, metadata and access",
       "exercise_kind": "MODEL"
@@ -396,7 +396,7 @@
       "reference": "https://www.can-cia.org/can-knowledge/can-fd",
       "state": "EXECUTABLE_SLICE",
       "profile": "canfd_linux_abi_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Actual C/Linux CAN FD user-space struct and independent byte check. Offline synthetic payload only; no CAN socket, controller or bus timing.",
       "qualification": "FD payload/DLC, timing and physical network",
       "exercise_kind": "NATIVE"
@@ -411,7 +411,7 @@
       "reference": "https://www.can-cia.org/can-knowledge/can-xl",
       "state": "EXECUTABLE_SLICE",
       "profile": "canxl_linux_abi_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Actual C/Linux CAN XL user-space header and 64-byte synthetic data, independently checked. No bus, physical layer, security or timing.",
       "qualification": "XL frame format, payload, addressing and qualified hardware",
       "exercise_kind": "NATIVE"
@@ -426,7 +426,7 @@
       "reference": "https://www.vector.com/",
       "state": "EXECUTABLE_SLICE",
       "profile": "dbc_signal_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Original standalone DBC synthetic frame and unsigned little-endian 32-bit signal; exact restricted text/signal assessment, no bus or general DBC importer.",
       "qualification": "Rights-cleared parser, endianness/start-bit/multiplexing/scaling, bus integration",
       "exercise_kind": "MODEL"
@@ -472,7 +472,7 @@
       "reference": "https://www.can-cia.org/can-knowledge/canopen",
       "state": "EXECUTABLE_SLICE",
       "profile": "canopen_sdo_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One service data object uploaded and downloaded as unsigned32 between the pinned CANopen master and slave over an in-process virtual CAN bus; no PDO, EMCY, NMT heartbeat, CiA 402 or physical bus timing",
       "qualification": "Qualify PDO, EMCY and NMT state machines, electronic data store handling and physical bus timing on authorized hardware.",
       "exercise_kind": "NATIVE"
@@ -534,7 +534,7 @@
       "reference": "https://opensig.org/",
       "state": "EXECUTABLE_SLICE",
       "profile": "ethernet_local_abi_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Actual native Linux Ethernet header fixture with local experimental type and 60-byte offline buffer, independently checked. No frame transmission, automotive PHY, AVB or TSN.",
       "qualification": "Ethernet frame/PHY, VLAN and automotive target hardware",
       "exercise_kind": "NATIVE"
@@ -579,7 +579,7 @@
       "reference": "https://www.iso.org/",
       "state": "EXECUTABLE_SLICE",
       "profile": "uds_isotp_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One data identifier read and written as a four-byte unsigned value through the pinned UDS library over the pinned ISO-TP stack on an in-process virtual CAN bus, with the library's own negative-response and identifier-range refusals; no ECU, no authorized test bench, no real vehicle bus, no security access or session transition",
       "qualification": "Qualify against an authorized diagnostic test bench and real ECUs; cover sessions, security access, routines, transfer, timing parameters and every applicable transport option.",
       "exercise_kind": "NATIVE"
@@ -594,7 +594,7 @@
       "reference": "https://www.iso.org/",
       "state": "EXECUTABLE_SLICE",
       "profile": "doip_uds_tcp_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One UDS read and write carried in ISO 13400 DoIP diagnostic messages over loopback TCP with the pinned DoIP client, including routing activation and the diagnostic-message positive acknowledgement; the vehicle-side responder is authored for this review and there is no authorized test bench, real ECU, TLS secure onboarding or vehicle announcement",
       "qualification": "Qualify routing activation variants, secure authentication onboarding, timing parameter responses and multi-ECU addressing against independent DoIP stacks.",
       "exercise_kind": "NATIVE"
@@ -690,7 +690,7 @@
       "reference": "https://www.asam.net/standards/detail/mdf/",
       "state": "EXECUTABLE_SLICE",
       "profile": "mdf_channel_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One MDF 4.10 file with a single uint32 measurement channel written and read by the pinned implementation; no bus trace, attachments, header variables or generator semantics",
       "qualification": "Broaden channel types, source-info and attachments; qualify against a second implementation and ASAM conformance material; verify applicable versions and rights.",
       "exercise_kind": "NATIVE"
@@ -705,7 +705,7 @@
       "reference": "https://www.omg.org/spec/DDS/",
       "state": "EXECUTABLE_SLICE",
       "profile": "dds_rtps_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One typed uint32 sample published and taken by a CycloneDDS writer and reader on domain 0; no QoS policy, partition, discovery or RTPS wire-format inspection",
       "qualification": "Broaden QoS, topic and XTypes type coverage; inspect RTPS wire interoperability with a second vendor stack; verify applicable versions and rights.",
       "exercise_kind": "NATIVE"
@@ -720,7 +720,7 @@
       "reference": "https://www.omg.org/spec/IDL/",
       "state": "EXECUTABLE_SLICE",
       "profile": "omg_idl_property_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Restricted IDL readonly unsigned long attribute; exact text assessment, no IDL compiler, DDS or CORBA runtime.",
       "qualification": "IDL parsing, types, bounds, union discriminators and independent codegen",
       "exercise_kind": "MODEL"
@@ -735,7 +735,7 @@
       "reference": "https://zenoh.io/",
       "state": "EXECUTABLE_SLICE",
       "profile": "zenoh_keyexpr_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One key-expression put received by a local subscriber through the pinned Zenoh session; no clustering, query, attachment, QoS or interest semantics",
       "qualification": "Broaden key expressions, QoS and query/get interactions; qualify a multi-host router deployment; verify applicable versions and rights.",
       "exercise_kind": "NATIVE"
@@ -765,7 +765,7 @@
       "reference": "https://opcfoundation.org/",
       "state": "EXECUTABLE_SLICE",
       "profile": "opcua_variable_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One address-space variable written by a client and read back by the server over unsecured opc.tcp loopback; no companion models, subscriptions, methods or security policies",
       "qualification": "Add subscriptions, methods, nodeset and companion-profile coverage; qualify a second vendor stack with security policies enabled; verify applicable versions and rights.",
       "exercise_kind": "NATIVE"
@@ -828,7 +828,7 @@
       "reference": "https://mqtt.org/",
       "state": "EXECUTABLE_SLICE",
       "profile": "mqtt_publish_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "MQTT 3.1.1 one QoS 0 non-retained PUBLISH packet under fixed synthetic topic convention; no broker, CONNECT/session, subscriptions or QoS 1/2.",
       "qualification": "Independent broker/clients, topics, QoS, sessions, expiry and error behavior",
       "exercise_kind": "WIRE"
@@ -858,7 +858,7 @@
       "reference": "https://www.rfc-editor.org/rfc/rfc7252",
       "state": "EXECUTABLE_SLICE",
       "profile": "coap_read_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Fixed synthetic CON GET and piggybacked ACK 2.05 JSON response, actual loopback UDP; no general options, retransmission, Observe, security or native stack qualification.",
       "qualification": "Observe, blockwise exchange, errors and constrained device",
       "exercise_kind": "WIRE"
@@ -873,7 +873,7 @@
       "reference": "https://www.asyncapi.com/",
       "state": "EXECUTABLE_SLICE",
       "profile": "asyncapi_event_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "AsyncAPI 3.0 one send operation/channel/message with bounded scalar payload; exact model assessment, no native parser or broker.",
       "qualification": "Generated channels/operations/message bindings plus native brokers",
       "exercise_kind": "MODEL"
@@ -888,7 +888,7 @@
       "reference": "https://grpc.io/",
       "state": "EXECUTABLE_SLICE",
       "profile": "grpc_unary_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One generated unary uint32 request/response over IPv4 loopback with the pinned gRPC runtime; no TLS, streaming, deadlines, interceptors or status-code semantics",
       "qualification": "Add streaming, cancellation, deadline and status-code behavior; qualify TLS and a second language implementation; verify applicable versions and rights.",
       "exercise_kind": "NATIVE"
@@ -903,7 +903,7 @@
       "reference": "https://spec.graphql.org/",
       "state": "EXECUTABLE_SLICE",
       "profile": "graphql_scalar_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One query field executed against a schema carrying the uint32 domain as a canonical decimal scalar; GraphQL Int is signed 32-bit so it cannot carry the full domain",
       "qualification": "Broaden to mutations, introspection and error semantics; qualify a second server implementation; verify applicable versions and rights.",
       "exercise_kind": "NATIVE"
@@ -918,7 +918,7 @@
       "reference": "https://www.w3.org/TR/wot-thing-description11/",
       "state": "EXECUTABLE_SLICE",
       "profile": "wot_property_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "WoT TD 1.1 one read-only uint32 property with synthetic non-routable example URI, exact model assessment; no real discovery/authentication.",
       "qualification": "Thing descriptions, forms, interaction affordances and protocol bindings",
       "exercise_kind": "MODEL"
@@ -933,7 +933,7 @@
       "reference": "https://www.rfc-editor.org/rfc/rfc6455",
       "state": "EXECUTABLE_SLICE",
       "profile": "websocket_json_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One canonical uint32 JSON text message; actual Python websockets and Node WebSocket native peers on local fixture server.",
       "qualification": "Framing, close/error handling, actual peers and flow rules",
       "exercise_kind": "WIRE"
@@ -948,7 +948,7 @@
       "reference": "https://www.rfc-editor.org/rfc/rfc9000",
       "state": "EXECUTABLE_SLICE",
       "profile": "quic_datagram_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One DATAGRAM frame each way over IPv4 loopback with the pinned QUIC stack and a single-use self-signed certificate that the client validates against that same certificate as its only trust anchor; no HTTP/3, streams, connection migration or public certificate-chain trust",
       "qualification": "Qualify streams, HTTP/3 mapping, connection migration and transport integrity against independent implementations.",
       "exercise_kind": "NATIVE"
@@ -963,7 +963,7 @@
       "reference": "https://www.rfc-editor.org/rfc/rfc9293",
       "state": "EXECUTABLE_SLICE",
       "profile": "tcp_u32_be",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Four-byte OAIF big-endian observation frame; independently coded data peers and actual local fragmented TCP stream; no application session semantics.",
       "qualification": "Framing, session, timeout and reconnect; not implied by HTTP exercise",
       "exercise_kind": "WIRE"
@@ -978,7 +978,7 @@
       "reference": "https://www.rfc-editor.org/rfc/rfc768",
       "state": "EXECUTABLE_SLICE",
       "profile": "udp_u32_be",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Four-byte OAIF big-endian observation datagram; native loopback datagram exchange; no reliability or discovery guarantee.",
       "qualification": "Explicit datagram format, loss/size behavior and loopback/target tests",
       "exercise_kind": "WIRE"
@@ -1053,7 +1053,7 @@
       "reference": "https://www.rfc-editor.org/rfc/rfc7950",
       "state": "EXECUTABLE_SLICE",
       "profile": "yang_leaf_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "YANG 1.1 config false uint32 leaf with explicit range; exact restricted text assessment, no YANG validator/datastore/NETCONF/RESTCONF.",
       "qualification": "Model constraints, datastore operations and independent parsers",
       "exercise_kind": "MODEL"
@@ -1068,7 +1068,7 @@
       "reference": "https://avro.apache.org/docs/",
       "state": "EXECUTABLE_SLICE",
       "profile": "avro_long_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Avro zig-zag binary signed long limited to unsigned 32-bit domain; original .avsc and cross-language codec, not native Avro SDK or schema resolution.",
       "qualification": "Schema resolution, union/default evolution, native libraries",
       "exercise_kind": "WIRE"
@@ -1083,7 +1083,7 @@
       "reference": "https://flatbuffers.dev/",
       "state": "EXECUTABLE_SLICE",
       "profile": "flatbuffers_table_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Actual official FlatBuffers 25.2.10 Python SDK builder/table read and independent bounded table layout check. One uint32 field with file identifier; no flatc, arbitrary schemas or version compatibility.",
       "qualification": "Schema evolution, offsets/alignment, generated peer and buffer validation",
       "exercise_kind": "NATIVE"
@@ -1098,7 +1098,7 @@
       "reference": "https://capnproto.org/",
       "state": "EXECUTABLE_SLICE",
       "profile": "capnp_canonical_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One uint32 field written and read back by the pinned Cap'n Proto compiler in canonical and packed framing, with the compiler's own domain refusal; no capabilities, services or schema evolution",
       "qualification": "Exercise capability semantics, schema evolution and a second independent native peer; verify applicable versions and rights.",
       "exercise_kind": "NATIVE"
@@ -1113,7 +1113,7 @@
       "reference": "https://arrow.apache.org/docs/format/Columnar.html",
       "state": "EXECUTABLE_SLICE",
       "profile": "arrow_c_data_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Actual Arrow C Data Interface compiled native producer/Python consumer, one non-null uint32 with ownership/release checks. No Arrow IPC or independent analytics framework.",
       "qualification": "Columnar layouts, nullable arrays, IPC and independent implementations",
       "exercise_kind": "NATIVE"
@@ -1128,7 +1128,7 @@
       "reference": "https://parquet.apache.org/",
       "state": "EXECUTABLE_SLICE",
       "profile": "parquet_column_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One-row single uint32 column written and read by the pinned Parquet implementation; no nested types, encoding, compression, partition or statistics claims",
       "qualification": "Broaden types and row counts; qualify encodings, compression and statistics against a second independent implementation; verify applicable versions and rights.",
       "exercise_kind": "NATIVE"
@@ -1143,7 +1143,7 @@
       "reference": "https://www.hdfgroup.org/solutions/hdf5/",
       "state": "EXECUTABLE_SLICE",
       "profile": "hdf5_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Actual native HDF5 C library private dataset create/write/reopen/read with standard U32LE and checked rank/type; one local scalar dataset only.",
       "qualification": "Shape, type, metadata and independent library/target",
       "exercise_kind": "NATIVE"
@@ -1158,7 +1158,7 @@
       "reference": "https://onnx.ai/",
       "state": "EXECUTABLE_SLICE",
       "profile": "onnx_cpu_identity_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Actual ONNX Runtime 1.21 native C API CPU execution of fixed IR 8 opset 13 uint32 Identity graph; pinned header and shape/type checks. No generic model import, arbitrary operator, AI inference quality or accelerator qualification.",
       "qualification": "Graph/artifact version, tensors, model outputs and runtime backend",
       "exercise_kind": "NATIVE"
@@ -1173,7 +1173,7 @@
       "reference": "https://dmlc.github.io/dlpack/latest/",
       "state": "EXECUTABLE_SLICE",
       "profile": "dlpack_cpu_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Actual NumPy DLPack CPU one-element uint32 borrowed non-writeable view, shape/type/shared memory checked; no GPU or cross-framework qualification.",
       "qualification": "Device, lifetime, ownership and stream synchronization across libraries",
       "exercise_kind": "NATIVE"
@@ -1263,7 +1263,7 @@
       "reference": "https://www.mpi-forum.org/",
       "state": "EXECUTABLE_SLICE",
       "profile": "mpi_openmpi_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Actual native two-rank local Open MPI uint32 send/return via Open MPI C ABI; not a portable multi-vendor MPI adapter, cluster or collective qualification.",
       "qualification": "Independent MPI ranks, datatype mapping, ordering, collective and failure behavior",
       "exercise_kind": "NATIVE"
@@ -1278,7 +1278,7 @@
       "reference": "https://pubs.opengroup.org/onlinepubs/9799919799/",
       "state": "EXECUTABLE_SLICE",
       "profile": "c_abi_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Actual compiled C uint32_t pure fixture function called through Python ctypes; no full calling-convention matrix, raw shared-memory or target ABI proof.",
       "qualification": "Calling convention, layout/alignment, cross-process lifetime and synchronization",
       "exercise_kind": "NATIVE"
@@ -1308,7 +1308,7 @@
       "reference": "https://component-model.bytecodealliance.org/",
       "state": "EXECUTABLE_SLICE",
       "profile": "wit_property_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "WIT component-model uint32 read function and world export; exact restricted text assessment, no Wasm component runtime or WASI operation.",
       "qualification": "WIT types, resource ownership, independent component implementations",
       "exercise_kind": "MODEL"
@@ -1324,7 +1324,7 @@
       "reference": "https://fmi-standard.org/",
       "state": "EXECUTABLE_SLICE",
       "profile": "fmi3_cs_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Actual limited FMI 3.0 C ABI fixture lifecycle, UInt32 output, fixed stepping, invalid state/reference refusal; official v3.0.2 headers. Not a complete FMU, SSP or general simulator.",
       "qualification": "Co-simulation/model exchange, clocks, state and independent simulators",
       "exercise_kind": "NATIVE"
@@ -1386,7 +1386,7 @@
       "reference": "https://modelcontextprotocol.io/",
       "state": "EXECUTABLE_SLICE",
       "profile": "mcp_resource_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "Actual MCP SDK initialize/list/read resource over in-memory client/server, explicit URI with contract hash and no exposed tools; no remote transport, agent authority or vendor certification.",
       "qualification": "Typed tools, schema, user authorization, negative cases; no unrestricted actuation",
       "exercise_kind": "NATIVE"
@@ -1416,7 +1416,7 @@
       "reference": "https://openchargealliance.org/",
       "state": "EXECUTABLE_SLICE",
       "profile": "ocpp_j_data_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One OCPP 2.0.1 DataTransfer call and result over a local WebSocket, validated by the protocol schemas shipped by the pinned library; no charger or charge-point state machine, transactions or security profile",
       "qualification": "Qualify the transaction lifecycle and message set against independent charger and backend simulators; add transport security profile coverage.",
       "exercise_kind": "NATIVE"
