@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "917d22b4d0a4ab9444e18a701a047e34a67f0e66",
+  "source_revision": "aa2afc776e4d72154fe2e015dcf6d43030907599",
   "prior_ci_run": 50479745799,
   "prior_ci_tests": 426,
   "counts": {
@@ -51,8 +51,8 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "bdb531f6a6c2189d128cbe54a4ed456a8aae8661e02bd33d32ca885ba08eb9c6",
-      "size": 580
+      "sha256": "0e6a81b1ab0a348fccc385602bc35d4ccb59eb30fa0d8bcd1e18eceb55eca3b8",
+      "size": 2287
     },
     {
       "path": "LICENSE",
