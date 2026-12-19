@@ -1,6 +1,8 @@
 # OAIF — Open Automotive Interface Framework
 
-**Specification candidate 2.0.0 · Clean-sheet design · Review only**
+**OAIF 2.0.0 · Frozen clean-sheet design candidate · Review only**
+
+[Controlled baseline and remaining qualification](governance/design-freeze.md).
 
 > **As easy to understand as a datasheet, as easy to edit as a configuration file,
 > as precise as an engineering standard, and as portable as an open interface.**

@@ -2,7 +2,7 @@
 import json,re
 import yaml
 from .contract import validate,digest,fail,parse_yaml,canonical,check_tree,structural
-from .wire import MAX_U32,VERSION
+from .wire import MAX_U32,VERSION,parse_json
 
 PROFILES={
     "vss_sensor_u32":("property","COVESA VSS synthetic scalar sensor vspec"),
@@ -14,6 +14,8 @@ PROFILES={
     "yang_leaf_u32":("property","RFC 7950 YANG 1.1 config false unsigned leaf"),
     "wit_property_u32":("property","WIT component-model uint32 read function signature"),
 }
+
+IDL_RESERVED = frozenset("""abstract annotation any attribute bitfield bitmask bitset boolean case char component connector const consumes context custom default double emits enum exception factory false finder fixed float getraises home import in inout interface local long manages map mirrorport module multiple native object octet oneway out port porttype primarykey private provides public publishes raises readonly sequence setraises short string struct supports switch true truncatable typedef typeid typeprefix unsigned union uses valuebase valuetype void wchar wstring observation oaifreview int8 uint8 int16 uint16 int32 uint32 int64 uint64 """.split())
 
 def plan(contract,member,profile):
     validate(contract)
@@ -31,6 +33,8 @@ def plan(contract,member,profile):
     lo,hi=map(int,m.get("range",["0","4294967295"]))
     if profile in ("ifex_event_u32","omg_idl_property_u32","wit_property_u32") and (lo,hi)!=(0,MAX_U32):
         fail("member","restricted model projection cannot express narrower range")
+    if profile=="omg_idl_property_u32" and member.lower() in IDL_RESERVED:
+        fail("member","reserved or enclosing IDL identifier")
     if profile=="wit_property_u32" and not re.fullmatch(r"[a-z][a-z0-9]*(?:_[a-z][a-z0-9]*)*",member):
         fail("member","WIT projection requires lowercase name components")
     return {"format":"oaif.model-plan/2.0.0","profile":profile,"profile_version":VERSION,
@@ -74,6 +78,8 @@ def native_object(contract,p):
         return "module OaifReview {\n  interface Observation {\n    readonly attribute unsigned long "+name+";\n  };\n};\n"
     if profile=="yang_leaf_u32":
         return f'module oaif-observation {{\n  yang-version 1.1;\n  namespace "urn:oaif:review:observation";\n  prefix obs;\n  container observation {{\n    config false;\n    leaf {name} {{\n      type uint32 {{ range "{lo}..{hi}"; }}\n    }}\n  }}\n}}\n'
+    if profile=="omg_idl_property_u32" and member.lower() in IDL_RESERVED:
+        fail("member","reserved or enclosing IDL identifier")
     if profile=="wit_property_u32":
         return "package oaif:review@1.0.0;\ninterface observation {\n  read-"+name.replace("_","-")+": func() -> u32;\n}\nworld observation-provider {\n  export observation;\n}\n"
     if profile=="dbc_signal_u32":
@@ -105,7 +111,7 @@ def assert_exact_projection(contract,p,text):
             actual=p["member"]
     else:
         try:
-            actual_object=parse_yaml(text)
+            actual_object=(parse_yaml(text) if p["profile"] in ("vss_sensor_u32","ifex_event_u32") else parse_json(text.encode("utf-8")))
             check_tree(actual_object)
         except (ValueError,yaml.YAMLError,RecursionError) as exc:
             fail("artifact",f"invalid restricted model: {exc}")
