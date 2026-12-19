@@ -36,3 +36,8 @@ asyncua==2.2.0
 graphql-core==3.3.2
 asammdf==8.8.35
 cyclonedds==11.1.1
+pycapnp==2.3.0
+aioquic==1.9.3
+ocpp==2.2.0
+canopen==2.4.1
+python-can==4.6.1

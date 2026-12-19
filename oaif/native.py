@@ -32,6 +32,10 @@ PROFILES={
     "graphql_scalar_u32": "GraphQL execution of an OAIF canonical-decimal uint32 scalar",
     "mdf_channel_u32": "ASAM MDF 4 one-sample uint32 measurement channel roundtrip",
     "dds_rtps_u32": "OMG DDS writer/reader uint32 sample over local shared memory",
+    "capnp_canonical_u32": "Cap'n Proto canonical and packed framing of one uint32 field",
+    "quic_datagram_u32": "QUIC DATAGRAM frame echo over loopback with the pinned aioquic stack",
+    "ocpp_j_data_u32": "OCPP-J DataTransfer call/result over a local WebSocket with schema validation",
+    "canopen_sdo_u32": "CANopen SDO upload and download of one unsigned32 object over a local bus",
 }
 
 def plan(contract,member,profile):
@@ -553,3 +557,207 @@ def dds_rtps_u32(contract,p,value):
     if taken is None:fail("native","DDS delivery did not complete")
     if int(taken[0].count)!=n:fail("native","DDS sample differs from the observation")
     return _result(contract,p,int(taken[0].count))
+
+CAPNP_SCHEMA=("@0xde23b4eaaa4a1288;\n"
+              "struct Observation @0x8b3d6f42a1c9e057 {\n"
+              "  count @0 :UInt32;\n"
+              "}\n")
+_CAPNP=()
+
+def _capnp_observations():
+    """Compile the review schema once: Cap'n Proto registers file IDs process-globally."""
+    global _CAPNP
+    if not _CAPNP:
+        import capnp
+        directory=Path(tempfile.mkdtemp(prefix="oaif-capnp-"))
+        schema=directory/"observation.capnp"
+        schema.write_text(CAPNP_SCHEMA,encoding="utf-8")
+        _CAPNP=(capnp.load(str(schema)),directory)
+    return _CAPNP[0]
+
+def capnp_canonical_u32(contract,p,value):
+    """Compile a source-authored schema with the pinned Cap'n Proto toolchain."""
+    p=check_plan(contract,p,"capnp_canonical_u32");n=checked_value(contract,p,value)
+    import capnp
+    module=_capnp_observations()
+    message=module.Observation.new_message(count=n)
+    frame=message.to_bytes()
+    message.clear_write_flag()
+    packed=message.to_bytes_packed()
+    with module.Observation.from_bytes(frame) as forward:
+        a=int(forward.count)
+    b=int(module.Observation.from_bytes_packed(packed).count)
+    if a!=n or b!=n:fail("native","Cap'n Proto projection differs from the observation")
+    if len(packed)>=len(frame):fail("native","packed Cap'n Proto framing is not compact")
+    # The pinned schema compiler owns the uint32 domain, so the refusal is its own.
+    try:
+        module.Observation.new_message(count=0x100000000)
+        fail("native","Cap'n Proto admitted a value beyond uint32")
+    except capnp.KjException:
+        pass
+    return _result(contract,p,a)
+
+def _review_certificate(directory):
+    """Issue a single-use self-signed TLS pair so QUIC can run without shipped key material."""
+    import datetime
+    import ipaddress
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    from cryptography.x509.oid import NameOID
+    key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
+    subject=x509.Name([x509.NameAttribute(NameOID.COMMON_NAME,"oaif-review")])
+    now=datetime.datetime.now(datetime.timezone.utc)
+    certificate=(x509.CertificateBuilder().subject_name(subject).issuer_name(subject)
+                 .public_key(key.public_key()).serial_number(x509.random_serial_number())
+                 .not_valid_before(now-datetime.timedelta(days=1))
+                 .not_valid_after(now+datetime.timedelta(days=1))
+                 .add_extension(x509.SubjectAlternativeName(
+                     [x509.DNSName("localhost"),
+                      x509.IPAddress(ipaddress.IPv4Address("127.0.0.1"))]),False)
+                 .sign(key,hashes.SHA256()))
+    cert_path=directory/"review-cert.pem";key_path=directory/"review-key.pem"
+    cert_path.write_bytes(certificate.public_bytes(serialization.Encoding.PEM))
+    key_path.write_bytes(key.private_bytes(
+        serialization.Encoding.PEM,serialization.PrivateFormat.TraditionalOpenSSL,
+        serialization.NoEncryption()))
+    return cert_path,key_path
+
+def quic_datagram_u32(contract,p,value):
+    """Exchange one authenticated QUIC connection's DATAGRAM frames over loopback."""
+    p=check_plan(contract,p,"quic_datagram_u32");n=checked_value(contract,p,value)
+    import asyncio
+    import ssl
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        cert_path,key_path=_review_certificate(root)
+        async def exchange():
+            from aioquic.asyncio import connect,serve
+            from aioquic.asyncio.protocol import QuicConnectionProtocol
+            from aioquic.quic.configuration import QuicConfiguration
+            from aioquic.quic.events import (ConnectionTerminated,DatagramFrameReceived,
+                                             HandshakeCompleted)
+            from aioquic.quic.exceptions import DatagramFrameCapacityError
+            port=_loopback_port()
+            server_config=QuicConfiguration(is_client=False)
+            server_config.load_cert_chain(str(cert_path),str(key_path))
+            server_config.alpn_protocols=["oaif-review"]
+            server_config.max_datagram_frame_size=65536
+            class Echo(QuicConnectionProtocol):
+                def quic_event_received(self,event):
+                    if isinstance(event,DatagramFrameReceived):
+                        self.quic_connection.send_datagram_frame(b"oaif:"+event.data)
+                        self.transmit()
+            box={}
+            done=asyncio.Event()
+            class Probe(QuicConnectionProtocol):
+                def quic_event_received(self,event):
+                    if isinstance(event,HandshakeCompleted):
+                        try:
+                            capacity=self.quic_connection.get_datagram_frame_capacity()
+                            try:
+                                self.quic_connection.send_datagram_frame(b"x"*(1+capacity))
+                                box["error"]="the QUIC stack accepted an over-capacity datagram"
+                            except DatagramFrameCapacityError:
+                                pass
+                            self.quic_connection.send_datagram_frame(str(n).encode("ascii"))
+                            self.transmit()
+                        except Exception as exc:
+                            box["error"]="QUIC send failed: %s: %s"%(type(exc).__name__,exc)
+                            done.set()
+                    elif isinstance(event,DatagramFrameReceived):
+                        if event.data.startswith(b"oaif:"):
+                            box["value"]=event.data[5:].decode("ascii");done.set()
+                    elif isinstance(event,ConnectionTerminated):
+                        if "value" not in box and "error" not in box:
+                            box["error"]="QUIC closed before the echo (code %s)"%event.error_code
+                            done.set()
+            client_config=QuicConfiguration(is_client=True)
+            client_config.alpn_protocols=["oaif-review"]
+            client_config.max_datagram_frame_size=65536
+            client_config.cadata=cert_path.read_bytes()
+            client_config.verify_mode=ssl.CERT_REQUIRED
+            server=await serve("127.0.0.1",port,configuration=server_config,
+                              create_protocol=Echo)
+            try:
+                async with connect("127.0.0.1",port,configuration=client_config,
+                                   create_protocol=Probe):
+                    await asyncio.wait_for(done.wait(),timeout=20)
+            finally:
+                server.close()
+            if "error" in box:fail("native",box["error"])
+            return box.get("value")
+        got=asyncio.run(asyncio.wait_for(exchange(),timeout=60))
+        if got!=str(n):fail("native","QUIC datagram echo differs from the observation")
+        return _result(contract,p,n)
+
+def ocpp_j_data_u32(contract,p,value):
+    """Carry the observation in an OCPP 2.0.1 DataTransfer pair over a real WebSocket."""
+    p=check_plan(contract,p,"ocpp_j_data_u32");n=checked_value(contract,p,value)
+    import asyncio
+    async def exchange():
+        import websockets
+        from ocpp.exceptions import OCPPError
+        from ocpp.messages import Call,CallResult,unpack,validate_payload
+        port=_loopback_port()
+        async def responder(client):
+            frame=unpack(await client.recv())
+            await validate_payload(frame,"2.0.1")
+            if frame.action!="DataTransfer":fail("native","OCPP peer saw an unexpected action")
+            await client.send(CallResult(frame.unique_id,
+                {"status":"Accepted","data":frame.payload["data"]}).to_json())
+        async with websockets.serve(responder,"127.0.0.1",port):
+            call=Call("oaif-"+p["contract"]["sha256"][:12],"DataTransfer",
+                      {"vendorId":"org.oaif.review","messageId":"observation",
+                       "data":str(n)})
+            await validate_payload(call,"2.0.1")
+            async with websockets.connect("ws://127.0.0.1:%d/oaif"%port) as client:
+                await client.send(call.to_json())
+                reply=unpack(await client.recv())
+            if reply.unique_id!=call.unique_id:fail("native","OCPP response correlation differs")
+            if int(reply.payload["data"])!=n:
+                fail("native","OCPP response differs from the observation")
+        wrong=Call("oaif-wrong","DataTransfer",{"data":str(n)})
+        try:
+            await validate_payload(wrong,"2.0.1")
+            fail("native","OCPP schema validation admitted a missing vendorId")
+        except OCPPError:
+            pass
+        return n
+    return _result(contract,p,asyncio.run(asyncio.wait_for(exchange(),timeout=60)))
+
+def canopen_sdo_u32(contract,p,value):
+    """Upload and download one CiA 301 unsigned32 object through the pinned SDO stack."""
+    p=check_plan(contract,p,"canopen_sdo_u32");n=checked_value(contract,p,value)
+    import canopen
+    from canopen import objectdictionary as od
+    def dictionary():
+        entries=od.ObjectDictionary()
+        variable=od.Variable("ObservationCount",0x2000)
+        variable.data_type=od.UNSIGNED32
+        variable.access_type="rw"
+        variable.default=0
+        entries.add_object(variable)
+        return entries
+    channel="oaif-"+p["contract"]["sha256"][:12]
+    server=canopen.Network()
+    server.connect(channel=channel,interface="virtual",receive_own_messages=False)
+    node=canopen.LocalNode(0x0A,dictionary())
+    node.nmt.state="OPERATIONAL"
+    server.add_node(node)
+    client=canopen.Network()
+    client.connect(channel=channel,interface="virtual",receive_own_messages=False)
+    remote=canopen.RemoteNode(0x0A,dictionary())
+    client.add_node(remote)
+    try:
+        node.set_data(0x2000,0,n.to_bytes(4,"little"))
+        uploaded=int(remote.sdo[0x2000].raw)
+        if uploaded!=n:fail("native","CANopen SDO upload differs from the observation")
+        remote.sdo[0x2000].raw=(n^0x5A5A5A5A)
+        stored=node.get_data(0x2000,0)
+        if bytes(stored)!=(n^0x5A5A5A5A).to_bytes(4,"little"):
+            fail("native","CANopen SDO download did not reach the object store")
+        return _result(contract,p,uploaded)
+    finally:
+        client.disconnect()
+        server.disconnect()
