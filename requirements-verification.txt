@@ -30,7 +30,11 @@ python-multipart==0.0.32
 sse-starlette==3.4.8
 starlette==1.6.0
 typing-extensions==4.16.0
-typing-inspection==0.4.3
+# pydantic 2.14.4 declares typing-inspection>=0.4.4, so the previous 0.4.3 pin here could not
+# coexist with it: pip reports ResolutionImpossible naming this line, the pydantic line and
+# mcp 1.30.0 (which needs >=0.4.1 and is satisfied by either). 0.4.4 is the smallest release
+# meeting both, so this move is forced by the pydantic pair above, not chosen independently.
+typing-inspection==0.4.4
 uvicorn==0.58.0
 idna==3.18
 certifi==2026.10.19
