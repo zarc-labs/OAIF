@@ -355,6 +355,7 @@ it settles.
 | [50470699282](https://github.com/zarc-labs/OAIF/actions/runs/50470699282) | `e817861d088fba23cd3d225ad5cf9618acb44913` | push to `pre-main` and `main` (the merge commit of #247, then the fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job reports `Ran 387 tests in 80.700s` followed by `OK`, CPython 3.12.16. This is the settled run the preceding freeze record cites as `prior_ci_run`. |
 | [50471240697](https://github.com/zarc-labs/OAIF/actions/runs/50471240697) | `64e9b7819b2a2cf7cf626b20494d5f441a687d76` | pull request #249 (`feat/oaif-200-wire-final`, the exact single-member wire plan slice) | completed, conclusion `success`; the single gating job reports `Ran 408 tests in 101.927s` followed by `OK`, CPython 3.12.16 |
 | [50471597974](https://github.com/zarc-labs/OAIF/actions/runs/50471597974) | `da2ad0d93604974a5d5b91ff4778c59c48a008c7` | push to `pre-main` (the merge commit of #249) | completed, conclusion `success`; the single gating job reports `Ran 408 tests in 75.828s` followed by `OK`, CPython 3.12.16 |
+| [50479745799](https://github.com/zarc-labs/OAIF/actions/runs/50479745799) | `eb13d1b58255692efd59f9bc05216fd3713722ec` | push to `main` and `pre-main` (the merge commit of #253) | completed, conclusion `success`; job `155758999904` reports `Ran 426 tests in 87.451s` followed by `OK`. This is the settled run the freeze record cites as `prior_ci_run` after the Dependabot restoration, measured from that job's own log. |
 
 The `main` and `pre-main` tips at the time these rows were written are `e817861d088f`
 (the merge of #247, promoted by fast-forward) and `da2ad0d93604974a5d5b` (the merge of
@@ -362,6 +363,17 @@ The `main` and `pre-main` tips at the time these rows were written are `e817861d
 cites (`prior_ci_run` 50471597974, `prior_ci_tests` 408), measured from that run's own job
 log. The 408 methods are 387 plus the 21 `test_we_*` wire checks, and the suite has no
 skips, so all 21 execute.
+
+Recorded 2026-12-19, as a dated sibling of the paragraph above rather than a correction of
+it: both `main` and `pre-main` stood at `eb13d1b58255692efd59f9bc05216fd3713722ec`, and the
+freeze record then cited `prior_ci_run` 50479745799 with `prior_ci_tests` 426 after the
+restored `.github/dependabot.yml` forced a re-pin (`test_exact_frozen_inventory` requires
+one row per tracked file except the record itself). That citation is a measurement of run
+`50479745799`, which settled `success` on `eb13d1b58255692efd59f9bc05216fd3713722ec`; it is
+not a verdict on the Dependabot restoration itself, whose settled verdict is the
+`pull_request` run on its own head. A Dependabot configuration authorises pull requests
+only: it grants no review, approval, certification or release authority, and it does not
+change the `release_authorization: NOT_GRANTED` state of the release gates.
 
 The `test_we_*` checks are offline reference-side checks of this checker's own producer and
 consumer against one read-only `uint32` member per plan. They start no peer process, so
