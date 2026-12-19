@@ -596,8 +596,8 @@
     },
     {
       "path": "tests/test_composition_semantics.py",
-      "sha256": "3254df3017ef4141a07ad76ff12cb45bb728efad178ef8b27d139346fbb96edd",
-      "size": 33793
+      "sha256": "c88f35d34aa653cbef45647211b5589cf82ae2fdaee25db070ced5062020fc1c",
+      "size": 34003
     },
     {
       "path": "tests/test_contract.py",
@@ -616,8 +616,8 @@
     },
     {
       "path": "tests/test_digest_index.py",
-      "sha256": "26690fe4058e888c32a27755318f8f9bb4f896c49a8b09d358d135ae3e51ef4e",
-      "size": 19351
+      "sha256": "2a008455973748942fba417c773227f29a2083f9c4fcdbf172fd2b4555440514",
+      "size": 19605
     },
     {
       "path": "tests/test_freeze_integrity.py",
