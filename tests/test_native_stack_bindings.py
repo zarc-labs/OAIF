@@ -139,5 +139,12 @@ class NativeStackBindings(unittest.TestCase):
         with self.assertRaises(InvalidContract):
             native.a2a_jsonrpc_u32(DOC, p, "4294967296")
 
+    def test_native_amqp1_message(self):
+        p = self.p("amqp1_message_u32")
+        for v in EXCHANGED:
+            self.assertEqual(native.amqp1_message_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.amqp1_message_u32(DOC, p, "4294967296")
+
 if __name__ == "__main__":
     unittest.main()
