@@ -362,6 +362,20 @@ class CliSurface(unittest.TestCase):
         self.assertTrue(any("unittest discover -s tests" in run for run in runs),
                         "the consolidated test campaign left the required job")
         self.assertIsInstance(job["timeout-minutes"], int)
+        # The consolidated run is the only verdict this repository has, so a second push to the same
+        # head must queue behind it rather than cancel it, and the job needs no write scope.
+        self.assertEqual(workflow["permissions"], {"contents": "read"})
+        self.assertIs(workflow["concurrency"]["cancel-in-progress"], False,
+                      "a cancelled required-check run leaves the branch with no verdict to merge on")
+        self.assertIn("${{ github.ref }}", workflow["concurrency"]["group"],
+                      "the verdict group must be per head so a pull request and a branch coexist")
+        # A pipeline without pipefail reports only its last command, so a failing producer behind a
+        # pipe would pass the step; the implicit Linux shell is `bash -e`, without it.
+        self.assertEqual(job["defaults"]["run"]["shell"], "bash",
+                         "run steps must use the explicit -eo pipefail shell, not the implicit one")
+        for run in runs:
+            self.assertNotIn("| head", run,
+                             "head closes a pipe early and exits 141 under pipefail; drain with sed")
 
     def test_cli_new_commands_refuse_invalid_records_without_traceback(self):
         with tempfile.TemporaryDirectory() as directory:

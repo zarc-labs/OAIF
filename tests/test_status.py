@@ -477,7 +477,13 @@ class PublishWorkflowChecks(unittest.TestCase):
         events = self.triggers(self.workflow)
         self.assertEqual(sorted(str(key) for key in events), ["push", "workflow_dispatch"])
         self.assertEqual(events["push"]["branches"], ["main"])
-        self.assertEqual(self.workflow["permissions"],
+        # Least privilege, asserted per job rather than as one workflow-level grant: only the
+        # deployment step may write Pages or mint an OIDC token, and the job that derives and
+        # uploads the artifact must not be able to.
+        self.assertEqual(self.workflow["permissions"], {"contents": "read"})
+        self.assertEqual(self.workflow["jobs"]["build"].get("permissions"), None,
+                         "the derivation job should inherit read-only, not declare its own scope")
+        self.assertEqual(self.workflow["jobs"]["deploy"]["permissions"],
                          {"contents": "read", "id-token": "write", "pages": "write"})
         self.assertTrue(self.workflow["concurrency"]["group"].endswith("${{ github.ref }}"))
         self.assertIs(self.workflow["concurrency"]["cancel-in-progress"], False)

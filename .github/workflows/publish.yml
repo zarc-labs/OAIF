@@ -18,6 +18,9 @@ name: Publish OAIF candidate Pages surface
 # verification verdict ("Required consolidated verification verdict" in
 # .github/workflows/verify.yml) is NOT evaluated by this workflow and a green verdict
 # would not admit anything normative either; that limitation is published in status.json.
+# What this workflow does gate on is integrity: `python -m oaif baseline-verify` runs before
+# the surface is built, so a freeze manifest that no longer matches the bytes being published
+# stops the publication instead of being presented as this candidate's inventory.
 #
 # Residual gap, stated rather than hidden: this workflow is not itself a required check,
 # so a direct push to main publishes whatever main carries at that revision, and any
@@ -30,9 +33,9 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
+  # Least privilege, split by job: the derivation step needs only the repository, and the write
+  # scope lives on the single step that deploys. `jobs.build` inherits `contents: read`.
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: oaif-pages-${{ github.ref }}
   cancel-in-progress: false
@@ -43,10 +46,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           # Pinned to the same interpreter point release as .github/workflows/verify.yml so the
           # publisher and the verifier run identical code, and so the interpreter version the
@@ -55,6 +58,13 @@ jobs:
       - name: Report the publisher toolchain
         run: python -V
       - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
+      - name: Refuse to publish a drifted freeze inventory
+        # The published record presents governance/baseline-<version>.json verbatim as this
+        # candidate's integrity record and names its rows in `provenance`. If those bytes no longer
+        # match the tree being published, that presentation is false, so the surface is not built.
+        # This is an integrity check, not an approval: it authenticates nobody.
+        run: python -m oaif baseline-verify
       - name: Resolve the published revision
         id: revision
         run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -117,6 +127,10 @@ jobs:
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

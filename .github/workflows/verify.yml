@@ -7,13 +7,26 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  # `github.ref` is `refs/pull/N/merge` for a pull request and the branch name for a push, so one
+  # group per head already separates the two without keying on the event. Cancellation is off on
+  # purpose: this job is the required context branch protection reads, and cancelling an
+  # in-flight or queued verdict leaves that context with no success to merge on.
+  group: oaif-verify-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   verify:
     name: Required consolidated verification verdict
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    defaults:
+      run:
+        # GitHub's implicit Linux shell is `bash -e`, which has no pipefail: with a pipeline the
+        # step reports only the last command's status, so a failing producer behind a pipe would
+        # pass. `shell: bash` selects the documented `-eo pipefail` form for every run block here.
+        shell: bash
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           # The freeze record cites a settled run at an earlier revision and records how that
@@ -21,42 +34,49 @@ jobs:
           # objects, and the default shallow clone cannot see them, so the strongest integrity
           # assertion would degrade to an unreported gap instead of failing when it should.
           fetch-depth: 0
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12.16'
+          # Both requirement files are pinned inputs of this job, so the wheel cache is keyed on
+          # their contents and a change to either rebuilds it. Cache reuse changes no version the
+          # suite sees; the recorded toolchain identities below come from the installed environment.
+          cache: 'pip'
+          cache-dependency-path: |
+            requirements.txt
+            requirements-verification.txt
       - name: Provision pinned Node.js test peer
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '22.23.5'
       - name: Install native test tools (Ubuntu package repository)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential libhdf5-dev openmpi-bin libopenmpi-dev
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends build-essential libhdf5-dev openmpi-bin libopenmpi-dev
       - name: Record native toolchain identities
         run: |
           python -V
           node --version
-          cc --version | head -n 1
-          mpirun --version | head -n 1
+          cc --version | sed -n '1p'
+          mpirun --version | sed -n '1p'
           dpkg-query -W -f='${binary:Package} ${Version}\n' build-essential libhdf5-dev openmpi-bin libopenmpi-dev
       - run: python -m pip install -r requirements-verification.txt
       - name: Acquire pinned ONNX Runtime SDK test inputs
         run: |
           mkdir -p "$RUNNER_TEMP/oaif-ort"
-          curl --fail --silent --show-error --location --proto '=https' https://raw.githubusercontent.com/microsoft/onnxruntime/v1.21.0/include/onnxruntime/core/session/onnxruntime_c_api.h -o "$RUNNER_TEMP/oaif-ort/onnxruntime_c_api.h"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' https://raw.githubusercontent.com/microsoft/onnxruntime/v1.21.0/include/onnxruntime/core/session/onnxruntime_c_api.h -o "$RUNNER_TEMP/oaif-ort/onnxruntime_c_api.h"
           echo "7783e9664bdb0b1b36145b5c8587dd1bc9a399aa000edf2e3dd03003cafc6882  $RUNNER_TEMP/oaif-ort/onnxruntime_c_api.h" | sha256sum --check
           echo "OAIF_ORT_INCLUDE=$RUNNER_TEMP/oaif-ort" >> "$GITHUB_ENV"
           echo "OAIF_ORT_LIB=$(python -c 'from importlib.util import find_spec; from pathlib import Path; print(next((Path(find_spec("onnxruntime").origin).parent / "capi").glob("libonnxruntime.so.1.21*")))')" >> "$GITHUB_ENV"
       - name: Acquire pinned Arrow C and FMI 3 test headers
         run: |
           mkdir -p "$RUNNER_TEMP/oaif-arrow/arrow/c" "$RUNNER_TEMP/oaif-fmi"
-          curl --fail --silent --show-error --location --proto '=https' https://raw.githubusercontent.com/apache/arrow/apache-arrow-18.1.0/cpp/src/arrow/c/abi.h -o "$RUNNER_TEMP/oaif-arrow/arrow/c/abi.h"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' https://raw.githubusercontent.com/apache/arrow/apache-arrow-18.1.0/cpp/src/arrow/c/abi.h -o "$RUNNER_TEMP/oaif-arrow/arrow/c/abi.h"
           echo "66885692a1e84c178820662cda2bf654b2fc2381b994ff0c01681bb6958a2d53  $RUNNER_TEMP/oaif-arrow/arrow/c/abi.h" | sha256sum --check
-          curl --fail --silent --show-error --location --proto '=https' https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/headers/fmi3Functions.h -o "$RUNNER_TEMP/oaif-fmi/fmi3Functions.h"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/headers/fmi3Functions.h -o "$RUNNER_TEMP/oaif-fmi/fmi3Functions.h"
           echo "038358fb0209c3547fe8c6f03b80582960c93ce0a7d342b0d9348c8ce6137784  $RUNNER_TEMP/oaif-fmi/fmi3Functions.h" | sha256sum --check
-          curl --fail --silent --show-error --location --proto '=https' https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/headers/fmi3FunctionTypes.h -o "$RUNNER_TEMP/oaif-fmi/fmi3FunctionTypes.h"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/headers/fmi3FunctionTypes.h -o "$RUNNER_TEMP/oaif-fmi/fmi3FunctionTypes.h"
           echo "d247d1c5fbf58e32379f1d38e7f73990709e0501fc4a9b3901ce3f9638503a0f  $RUNNER_TEMP/oaif-fmi/fmi3FunctionTypes.h" | sha256sum --check
-          curl --fail --silent --show-error --location --proto '=https' https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/headers/fmi3PlatformTypes.h -o "$RUNNER_TEMP/oaif-fmi/fmi3PlatformTypes.h"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/headers/fmi3PlatformTypes.h -o "$RUNNER_TEMP/oaif-fmi/fmi3PlatformTypes.h"
           echo "1aa81efddeb84b0d9425f9226969525bd034cb63848c086b6696655179500616  $RUNNER_TEMP/oaif-fmi/fmi3PlatformTypes.h" | sha256sum --check
           echo "OAIF_ARROW_INCLUDE=$RUNNER_TEMP/oaif-arrow" >> "$GITHUB_ENV"
           echo "OAIF_FMI_INCLUDE=$RUNNER_TEMP/oaif-fmi" >> "$GITHUB_ENV"
