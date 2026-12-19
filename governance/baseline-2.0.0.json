@@ -1,9 +1,9 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "a63ce44188e9e042fa4e804f8f0d8fb573592d30",
-  "prior_ci_run": 50461615569,
-  "prior_ci_tests": 219,
+  "source_revision": "ad1c341323eaf854df4a1cf79b1de8c37c2505f1",
+  "prior_ci_run": 50462880575,
+  "prior_ci_tests": 220,
   "counts": {
     "catalog_entries": 103,
     "executable_slices": 62,
@@ -336,8 +336,8 @@
     },
     {
       "path": "oaif/contract.py",
-      "sha256": "794d9e33d439a960aa175b3b013da816e09e7724ea5239ceb9cdd6dfb2cee6bd",
-      "size": 21539
+      "sha256": "70efc78cd100a2ec13b931b6e05bac47b7af0c492842fa759a7e428169614987",
+      "size": 33418
     },
     {
       "path": "oaif/dds_types.py",
@@ -421,8 +421,8 @@
     },
     {
       "path": "schemas/binding.schema.json",
-      "sha256": "53d172a22f23d5d204d20e23abd6ff859d596665e9885a8d8b4ceb568ce8fd5e",
-      "size": 3670
+      "sha256": "414537b6bc0bf84d2d29f51a163793c62ccda18ab608e9a25d0f2c49c9b4e744",
+      "size": 4555
     },
     {
       "path": "schemas/composition.schema.json",
@@ -436,8 +436,8 @@
     },
     {
       "path": "schemas/interface.schema.json",
-      "sha256": "0c230df4d0b746ffd2e861c98da69bb8e6da6b3c050bc5caf86a692214c57df6",
-      "size": 39622
+      "sha256": "763235af07c5142883767dfe8814695b4233ca808a9074efd6aa1854178f2b45",
+      "size": 40401
     },
     {
       "path": "schemas/model-plan.schema.json",
@@ -481,8 +481,8 @@
     },
     {
       "path": "specification/architecture.md",
-      "sha256": "a4adaf1f0b07ff707717c92b0d568b219676aadc8287478fc5daa3c0754a1179",
-      "size": 6910
+      "sha256": "642f566203db15a9ab10a2f730a3fe27d3440ca3210da18def1dcd536f1c4f45",
+      "size": 7584
     },
     {
       "path": "specification/assurance.md",
@@ -516,13 +516,13 @@
     },
     {
       "path": "specification/references.md",
-      "sha256": "63a5f94dfd2cb84bf11ab7c7b5b3fed4c4f1764c92a3c541cfb7e983b03fd5d2",
-      "size": 5215
+      "sha256": "b29db081bc0d9673a10818b2a6b890bc63d9673c939e53e942772e85e5a11086",
+      "size": 5861
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "6169dbd73946c76d66a019c39fdf54a8028b58ed2bd2b74dc004d377e05acf45",
-      "size": 17516
+      "sha256": "582e4d76b4882d8b91075eaec8a22005ccc80d44bf3c3cab98c02e0198f9f113",
+      "size": 18779
     },
     {
       "path": "specification/review-values.md",
@@ -586,8 +586,13 @@
     },
     {
       "path": "tests/test_contract.py",
-      "sha256": "031007b2b412a9f9df669d85d33dd659cb7ae43f0b8db7212fd6a9374cea760a",
-      "size": 8877
+      "sha256": "73e5ad53546eb022918ba88f7ed5aadf560949a30aa372fbc25dfceb1aa62111",
+      "size": 16030
+    },
+    {
+      "path": "tests/test_contract_semantics.py",
+      "sha256": "6477a20fbe60384b0a9522d91220a34a649625fe5577208e3049a618b709c842",
+      "size": 20718
     },
     {
       "path": "tests/test_digest_index.py",
