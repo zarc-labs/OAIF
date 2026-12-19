@@ -11,7 +11,21 @@
 - One semantic contract, expressed in controlled YAML for people and deterministic JSON for machines; profiles and composition express specialized needs.
 - Specifications, all schemas and profile definitions, reference authoring checker, examples, binding catalog, requirements and verification trace, dependencies, tests, and governance.
 - Every tracked artifact is pinned by path, byte size and SHA-256 in [baseline-2.0.0.json](baseline-2.0.0.json). The manifest excludes itself; the exact Git commit/tree pins the manifest. The manifest is an integrity record, not a signature, and must be obtained from a trusted revision. CI verifies the full tracked file inventory and all hashes. Run `python -m oaif baseline-verify` to check the artifact bytes offline.
-- Prior hosted CI evidence: 87 passing tests on the freeze input revision `932cdee7d47ff94adbf844ca27daca90bb932a30` (run 50425732087 on the default branch, run 50426015758 on `pre-main`), 158 passing tests on the merged revision `50a202412b31791ecbf24b37971e425f9de465ce` (run 50428520058) 176 passing tests on the merged revision `a6baa63647535c7dfe6986216a8b746963253cad` (run 50432398814) 183 passing tests on the merged revision `711aa5efeac5fb12594b1fc7866410d7ef9a03da` (run 50433326353) 205 passing tests on the merged revision `19bc8a52847cee428c30a2029c249f405f07a810` (run 50434999172) 207 passing tests on the merged revision `beff1eed362a4e069cb304caf077cb6dc6f8745f` (run 50437848213) and 209 passing tests on the merged revision `91ee66a34aff93a8c37b2c6ec41d7387bf01b736` (run 50438604183) and 210 passing tests on the merged revision `6e72b8bace246a6a2699219bb60d5803a1641aa8` (run 50439560122) and 211 passing tests on the merged revision `9010e0daac51e5dde79b184f0f91e932f5c32476` (run 50443346924 on `pre-main`, run 50443649360 on `main`). Each later change requires its own CI result; a prior run cannot attest to later changes.
+- Prior hosted CI evidence, one row per settled run, each figure read from that run's own job log. Each later change requires its own CI result; a prior run cannot attest to later changes.
+
+| Merged revision | Settled run(s) | Test methods reported |
+| --- | --- | --- |
+| `932cdee7d47ff94adbf844ca27daca90bb932a30` | run 50425732087 (`main`), 50426015758 (`pre-main`) | 87 |
+| `50a202412b31791ecbf24b37971e425f9de465ce` | run 50428520058 | 158 |
+| `a6baa63647535c7dfe6986216a8b746963253cad` | run 50432398814 | 176 |
+| `711aa5efeac5fb12594b1fc7866410d7ef9a03da` | run 50433326353 | 183 |
+| `19bc8a52847cee428c30a2029c249f405f07a810` | run 50434999172 | 205 |
+| `beff1eed362a4e069cb304caf077cb6dc6f8745f` | run 50437848213 | 207 |
+| `91ee66a34aff93a8c37b2c6ec41d7387bf01b736` | run 50438604183 | 209 |
+| `6e72b8bace246a6a2699219bb60d5803a1641aa8` | run 50439560122 | 210 |
+| `9010e0daac51e5dde79b184f0f91e932f5c32476` | run 50443346924 (`pre-main`), 50443649360 (`main`) | 211 |
+| `eb13d1b58255692efd59f9bc05216fd3713722ec` | run 50479716678 (`pre-main`), 50479745799 (`main`) | 426 |
+| `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434` | run 50486234170 (`pre-main`), 50486247927 (`main`) | 426 |
 
 ## What is not frozen as qualified
 

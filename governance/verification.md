@@ -92,20 +92,25 @@ it installs it, and is the authority for reproducing the consolidated verdict.
 This section is the only present-tense coverage statement in this file. Every number in it is
 the value `oaif.catalog.summary()` derives from `bindings/catalog.json` on the tree it runs on,
 and `tests/test_spec_claims.py` fails when the prose and that derivation disagree; the section
-carries its own measurement date and revision because a merged slice moves these numbers and
-requires this snapshot plus its freeze row to be re-derived in the same change. Nothing here is
-an independent review, an admission, a qualification or a release decision.
+carries its own measurement date, and every hosted figure in it names the revision and run it
+measured, because a merged slice moves these numbers and requires this snapshot plus its freeze row
+to be re-derived in the same change. Nothing here is an independent review, an admission, a
+qualification or a release decision.
 
-As measured on 2026-12-19 at revision
-`9fedd057edb2d2a7e799dfa4d34f5c1c2d926434`: the candidate global catalog contains 103
+As derived on 2026-12-19 from the tree carrying this file: the candidate global catalog contains 103
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 30 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 426 test methods, and
-the hosted consolidated verdict for this revision on `main`,
+the completion gate stays BLOCKED. The consolidated suite in this tree is 441 test methods.
+
+The last settled hosted verdicts are the pair at the audited revision
+`9fedd057edb2d2a7e799dfa4d34f5c1c2d926434`: the `main` push,
 [run 50486247927](https://github.com/zarc-labs/OAIF/actions/runs/50486247927), reports
 `Ran 426 tests in 84.253s` followed by `OK`; the same-revision `pre-main` push,
 [run 50486234170](https://github.com/zarc-labs/OAIF/actions/runs/50486234170), reports
 `Ran 426 tests in 88.206s` followed by `OK`. Both settled `completed` with conclusion `success`.
+They measure their own revision, not this one, which is why the freeze record keeps pointing at a
+settled run rather than at a dispatched one: a run that has not concluded cannot verify the bytes
+being pinned, and the next settled verdict is what a later snapshot may cite.
 The remaining work splits in two: 30 targets in the implementation backlog (no executable slice
 yet) and 103 targets in the qualification backlog, because all 73 executable slices are
 themselves unqualified reference exercises.
@@ -248,10 +253,10 @@ or a vehicle link. `production_qualification`, `external_binding_qualification` 
 `global_binding_completion` are unchanged by this expansion and remain `NOT_RUN` or `BLOCKED`.
 
 The ASAM XCP command and CAN transport slice is the next expansion, and it is the second in this
-campaign to add a pin: `pyxcp==0.31.0`, the master-side XCP model whose PyPI metadata declares
-`License: LGPLv3` under the OSI classifier for the GNU Lesser General Public License v3 or later
-and whose wheel for the pinned Linux runner is an ABI-tagged `cp312-manylinux_2_28_x86_64` archive
-carrying five compiled extensions rather than a pure-python one, so it is held in
+campaign to add a pin: `pyxcp==0.31.0`, the master-side XCP model. Its PyPI metadata declares
+`License: LGPLv3` under the OSI classifier for the GNU Lesser General Public License v3 or later,
+and its wheel for the pinned Linux runner is an ABI-tagged `cp312-manylinux_2_28_x86_64` archive
+carrying five compiled extensions rather than a pure-python one. It is therefore held in
 `requirements-verification.txt` on the same test-only ground as the GPL-2.0 `scapy` entry above and
 ships in no distributed artifact. The slice exercises the pinned model over its own command and
 response tables: the ten reviewed command octets and the anomaly that `GET_VERSION` dissects as a
