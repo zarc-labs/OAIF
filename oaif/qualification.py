@@ -119,6 +119,8 @@ def template(target):
 def file_identity(path):
     # Explicit caller-supplied files only; never resolve paths from a report.
     # Reject pipes/devices and links before reading, and recheck the descriptor.
+    if not all(hasattr(os, flag) for flag in ("O_NONBLOCK", "O_NOFOLLOW")):
+        fail("qualification", "secure artifact intake requires platform no-follow support")
     try:
         if not stat.S_ISREG(os.lstat(path).st_mode):
             fail("qualification", "only non-symlink regular artifacts allowed")

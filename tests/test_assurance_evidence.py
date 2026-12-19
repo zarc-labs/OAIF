@@ -56,7 +56,7 @@ def full():
     report = template("CAN-FD")
     report.update(
         target_version="synthetic-edition",
-        contract={"id": "example", "version": "1", "sha256": "1" * 64},
+        contract={"id": "org.example.fixture", "version": "1.0.0", "sha256": "1" * 64},
         implementation={"name": "fixture", "version": "1", "source_sha256": "2" * 64},
         environment="synthetic local test",
         producer={"state": RECORDED, "name": "synthetic fixture producer", "kind": "TOOL", "self_attested": True},

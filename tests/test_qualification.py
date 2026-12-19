@@ -17,7 +17,7 @@ def record(report):
     """Fill every mandated evidence slot with explicitly synthetic fixture values."""
     report.update(
         target_version="synthetic-edition",
-        contract={"id": "example", "version": "1", "sha256": "1" * 64},
+        contract={"id": "org.example.fixture", "version": "1.0.0", "sha256": "1" * 64},
         implementation={"name": "fixture", "version": "1", "source_sha256": "2" * 64},
         environment="synthetic local test",
         producer={"state": "RECORDED", "name": "synthetic fixture producer", "kind": "TOOL", "self_attested": True},
@@ -97,6 +97,16 @@ class QualificationChecks(unittest.TestCase):
             p.write_bytes(b"tampered test")
             with self.assertRaises(InvalidContract):
                 assess(report, {"fixture":p})
+
+    def test_exact_contract_pin_and_hash(self):
+        base = template("CAN-FD")
+        base["contract"] = {"id":"org.example.fixture","version":"1.0.0","sha256":"1"*64}
+        self.assertEqual(assess(base)["status"], "BLOCKED")
+        for field, invalid in (("id","example"),("version","1"),("sha256","1"*64+"\n")):
+            changed = copy.deepcopy(base)
+            changed["contract"][field] = invalid
+            with self.assertRaises(InvalidContract):
+                assess(changed)
 
     def test_reject_stale_catalog_and_unsubstantiated_assertions(self):
         base = template("CAN-FD")

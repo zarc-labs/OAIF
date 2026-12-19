@@ -38,6 +38,18 @@ class ModelBindings(unittest.TestCase):
         with self.assertRaises(InvalidContract):models.plan(d,"count","vss_sensor_u32")
         d=copy.deepcopy(self.contract);d["members"]["observed"]["range"]=["1","5"]
         with self.assertRaises(InvalidContract):models.plan(d,"observed","ifex_event_u32")
+    def test_strict_native_names_and_json_syntax(self):
+        d=copy.deepcopy(self.contract)
+        d["members"]["interface"]=d["members"].pop("count")
+        with self.assertRaises(InvalidContract):
+            models.plan(d,"interface","omg_idl_property_u32")
+        import yaml
+        for profile,name in (("wot_property_u32","count"),("asyncapi_event_u32","observed")):
+            p=models.plan(self.contract,name,profile)
+            artifact=models.export(self.contract,p)
+            with self.assertRaises(InvalidContract):
+                models.assert_exact_projection(self.contract,p,yaml.safe_dump(json.loads(artifact)))
+
     def test_model_cli_vss_roundtrip(self):
         def run(*a):
             r=subprocess.run([sys.executable,"-m","oaif",*map(str,a)],cwd=ROOT,capture_output=True,check=True,text=True,timeout=10)

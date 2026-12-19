@@ -6,7 +6,7 @@
     },
     "catalog_sha256": {
       "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
+      "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
     },
     "target_id": {
       "type": "string",
@@ -33,16 +33,20 @@
             "id": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 4096
+              "maxLength": 240,
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){2,}(?![\\s\\S])"
             },
             "version": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 4096
+              "maxLength": 32,
+              "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})(?![\\s\\S])"
             },
             "sha256": {
               "type": "string",
-              "pattern": "^[a-f0-9]{64}$"
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
             }
           },
           "required": [
@@ -74,7 +78,7 @@
             },
             "source_sha256": {
               "type": "string",
-              "pattern": "^[a-f0-9]{64}$"
+              "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
             }
           },
           "required": [
@@ -184,14 +188,14 @@
       "maxProperties": 64,
       "propertyNames": {
         "type": "string",
-        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}(?![\\s\\S])"
       },
       "additionalProperties": {
         "type": "object",
         "properties": {
           "sha256": {
             "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
+            "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
           },
           "size": {
             "type": "integer",
@@ -446,7 +450,7 @@
     },
     "token": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}(?![\\s\\S])"
     },
     "campaign_name": {
       "enum": [
@@ -473,7 +477,7 @@
     },
     "recorded_stamp": {
       "type": "string",
-      "pattern": "^[0-9][0-9][0-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])[Tt]([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?([Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$"
+      "pattern": "^[0-9][0-9][0-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])[Tt]([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?([Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])(?![\\s\\S])"
     },
     "party": {
       "type": "object",
@@ -591,7 +595,7 @@
         },
         "sha256": {
           "type": "string",
-          "pattern": "^[a-f0-9]{64}$"
+          "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
         }
       },
       "required": [
@@ -699,7 +703,7 @@
               },
               "sha256": {
                 "type": "string",
-                "pattern": "^[a-f0-9]{64}$"
+                "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
               },
               "note": {
                 "$ref": "#/$defs/text"
@@ -863,7 +867,7 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}(?![\\s\\S])"
           }
         },
         "results": {

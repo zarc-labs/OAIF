@@ -11,6 +11,7 @@ class PayloadChecks(unittest.TestCase):
     def test_exact_extended_review_payloads(self):
         structured = load(ROOT/"examples/structured_data.yaml")
         value = load(ROOT/"examples/values/structured.json")
+        value["value"]["metadata"] = {"\ue000":"bmp","\U00010000":"supplementary","10":"ten","2":"two"}
         image = load(ROOT/"examples/ai_perception.yaml")
         image["types"]["Image"]["shape"] = [2,{"max":2}]
         cases = [(structured,value),
@@ -21,10 +22,14 @@ class PayloadChecks(unittest.TestCase):
         for contract, document in cases:
             with self.subTest(document=document):
                 blob = pack(contract,document)
-                # Independent JSON parser/serializer; compares the review document, not native runtime semantics.
-                peer = subprocess.run(["node","-e","const fs=require('node:fs');const x=JSON.parse(fs.readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(x.document));"],input=blob,stdout=subprocess.PIPE,check=True,timeout=10)
-                import json
-                self.assertEqual(json.loads(peer.stdout),document)
+                # Independent canonical JSON encoding, including scalar-order object keys.
+                script = """const fs=require('node:fs');
+const cmp=(a,b)=>{const x=Array.from(a,c=>c.codePointAt(0)), y=Array.from(b,c=>c.codePointAt(0));
+for(let i=0;i<Math.min(x.length,y.length);i++){if(x[i]!==y[i])return x[i]-y[i];}return x.length-y.length;};
+const enc=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(enc).join(',')+']':'{'+Object.keys(x).sort(cmp).map(k=>JSON.stringify(k)+':'+enc(x[k])).join(',')+'}';
+process.stdout.write(enc(JSON.parse(fs.readFileSync(0,'utf8'))));"""
+                peer = subprocess.run(["node","-e",script],input=blob,stdout=subprocess.PIPE,check=True,timeout=10)
+                self.assertEqual(peer.stdout,blob)
                 self.assertEqual(unpack(contract,blob),document)
 
     def test_payload_refusal(self):
