@@ -45,3 +45,7 @@ class ValueTests(unittest.TestCase):
         a=copy.deepcopy(d);b=copy.deepcopy(d)
         a["extensions"]={"org.example.note":True};b["extensions"]={"org.example.note":1}
         self.assertEqual(compare(a,b)["status"],"NOT_PROVEN")
+
+
+if __name__ == "__main__":
+    unittest.main()

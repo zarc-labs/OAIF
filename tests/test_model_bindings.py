@@ -60,3 +60,7 @@ class ModelBindings(unittest.TestCase):
             artifact=Path(td)/"observation.vspec";artifact.write_text(run("model-export",c,p))
             r=json.loads(run("model-assess",c,p,artifact))
             self.assertEqual(r["status"],"EXACT_RESTRICTED_PROJECTION")
+
+
+if __name__ == "__main__":
+    unittest.main()

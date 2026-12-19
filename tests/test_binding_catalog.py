@@ -438,3 +438,7 @@ class EvidenceBasis(unittest.TestCase):
                               e["scope"] + e["qualification"], re.I),
                     f"{e['id']} is labelled ABSENCE_REFUTED but neither its scope nor its next "
                     "action names the dependency whose absence the proof rests on")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -403,3 +403,7 @@ class VerdictAttestsOnlyItsOwnLineage(unittest.TestCase):
             self.assertEqual(recheck_verdict_relation(shipped)["relation"],
                              shipped["verdict_revision_relation"],
                              "the record's cited relation is not what this checkout derives")
+
+
+if __name__ == "__main__":
+    unittest.main()

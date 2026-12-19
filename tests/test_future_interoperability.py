@@ -103,3 +103,7 @@ class FutureInteroperability(unittest.TestCase):
                          cwd=ROOT,capture_output=True,text=True)
         self.assertEqual(r.returncode,0,r.stderr)
         self.assertEqual(json.loads(r.stdout)["external_semantics"],"NOT_ASSESSED")
+
+
+if __name__ == "__main__":
+    unittest.main()

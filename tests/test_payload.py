@@ -51,3 +51,7 @@ process.stdout.write(enc(JSON.parse(fs.readFileSync(0,'utf8'))));"""
                 with self.assertRaisesRegex(InvalidContract, r"^payload: ") as caught:
                     unpack(contract, raw)
                 self.assertIn(phrase, str(caught.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()
