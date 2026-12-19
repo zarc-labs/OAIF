@@ -34,7 +34,9 @@
         "uds_isotp_u32",
         "doip_uds_tcp_u32",
         "lin_ldf_signal_u32",
-        "reqif_attribute_u32"
+        "reqif_attribute_u32",
+        "etsi_its_cam_uper_u32",
+        "sae_j2735_bsm_uper_u32"
       ]
     },
     "profile_version": {
