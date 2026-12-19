@@ -95,14 +95,20 @@ version the CI job installs, both are named.
 The candidate global catalog contains 103 representative technology targets:
 57 executable reference slices (15 wire, 8 restricted model, 34 native API/ABI)
 and 46 planned/not-tested targets. It is not complete worldwide qualification.
-The latest recorded expanded campaign ran **211 test methods with all passing**
+The latest recorded expanded campaign ran **212 test methods with all passing**
 (hosted CI on the `ubuntu-24.04` runner image: Python 3.12.16 and Node.js 22.23.5,
-pinned additional SDK inputs as described below; 72.541 seconds of measured test time,
-[run 50443649360](https://github.com/zarc-labs/OAIF/actions/runs/50443649360) — the
-consolidated verdict for the push to `main` at `9010e0daac51e5dde79b184f0f91e932f5c32476`,
-whose same-revision `pre-main` verdict [run 50443346924](https://github.com/zarc-labs/OAIF/actions/runs/50443346924)
-and whose Pages republish [run 50443649357](https://github.com/zarc-labs/OAIF/actions/runs/50443649357)
+pinned additional SDK inputs as described below; 71.472 seconds of measured test time,
+[run 50445910085](https://github.com/zarc-labs/OAIF/actions/runs/50445910085) — the
+consolidated verdict for the push to `main` at `f580bfe86c128a6ed32ff7e4b8882227c4ff3ca1`,
+whose same-revision `pre-main` verdict [run 50445628816](https://github.com/zarc-labs/OAIF/actions/runs/50445628816)
+and whose Pages republish [run 50445910139](https://github.com/zarc-labs/OAIF/actions/runs/50445910139)
 also settled `success`). The campaign immediately before it ran **211 test methods with all
+passing** (72.541 seconds,
+[run 50443649360](https://github.com/zarc-labs/OAIF/actions/runs/50443649360) at
+`9010e0daac51e5dde79b184f0f91e932f5c32476`, whose same-revision `pre-main` verdict
+[run 50443346924](https://github.com/zarc-labs/OAIF/actions/runs/50443346924) and whose Pages
+republish [run 50443649357](https://github.com/zarc-labs/OAIF/actions/runs/50443649357) also
+settled `success`). An earlier campaign ran **211 test methods with all
 passing** (88.801 seconds,
 [run 50442324586](https://github.com/zarc-labs/OAIF/actions/runs/50442324586) on the
 pull-request merge ref of the derived-version repair, whose merge result is
@@ -115,9 +121,24 @@ base: it adds one test method, and the consolidated `pull_request` verdict for t
 revision `3fa70fac17f3445ad7f14cda05be66bdbbaa8cf5`, [run 50444940285](https://github.com/zarc-labs/OAIF/actions/runs/50444940285),
 settled `success` with **212 test methods** (`Ran 212 tests in 81.137s`, CPython 3.12.16,
 Node `v22.23.5`). The later commits on that branch change only this governance record and
-the freeze inventory entry for it, so the merged revision's own verdict is dispatched by the
-push to `pre-main` and is recorded in the table below once it settles; no run is cited here
-as attesting a revision it did not execute.
+the freeze inventory entry for it. The merged revision
+`f580bfe86c128a6ed32ff7e4b8882227c4ff3ca1` then settled its own verdicts, each `completed` with
+conclusion `success`: **212 test methods** on the `pre-main` push
+([run 50445628816](https://github.com/zarc-labs/OAIF/actions/runs/50445628816),
+`Ran 212 tests in 75.934s`) and the same **212 test methods** on the fast-forwarded `main` push
+([run 50445910085](https://github.com/zarc-labs/OAIF/actions/runs/50445910085),
+`Ran 212 tests in 71.472s`); its Pages republish
+[run 50445910139](https://github.com/zarc-labs/OAIF/actions/runs/50445910139) settled `success`
+and the published `status.json` was re-read there.
+
+The SOME/IP and EtherCAT message-model slices described below are the next expansion: they add
+two slice test methods and one source gate, and the consolidated `pull_request` verdict for the
+branch revision `b90527ef6637d1c42f688a2820fa33f9afa3e22a`,
+[run 50448573033](https://github.com/zarc-labs/OAIF/actions/runs/50448573033), settled `success`
+with **215 test methods** (`Ran 215 tests in 83.083s`, CPython 3.12.16, Node `v22.23.5`). That
+run also proves the new `scapy==2.8.0` pin installs from PyPI on the runner. The verdict for the
+merged revision is dispatched by the push to `pre-main` and is recorded in the table below once
+it settles; no run is cited here as attesting a revision it did not execute.
 GitHub Actions [run 50423821539](https://github.com/zarc-labs/OAIF/actions/runs/50423821539) on exact input revision `8fa0ffbf70929516c92861266d5f5f60a8729dfd` independently recorded a successful hosted CI run of **83 tests in 60.053 seconds**. The later dependency-update input revision `0ba23e3cd3ebc0c19d977a0f68136360b3fefd78` passed [run 50424937942](https://github.com/zarc-labs/OAIF/actions/runs/50424937942), **83 tests in 52.292 seconds**. The freeze revision `932cdee7d47ff94adbf844ca27daca90bb932a30` then passed [run 50425732087](https://github.com/zarc-labs/OAIF/actions/runs/50425732087) on the default branch with **87 tests in 60.707 seconds** and [run 50426015758](https://github.com/zarc-labs/OAIF/actions/runs/50426015758) on `pre-main` with **87 tests in 59.124 seconds**. The merged base of this change, `6e72b8bace246a6a2699219bb60d5803a1641aa8`, passed [run 50439560122](https://github.com/zarc-labs/OAIF/actions/runs/50439560122) with **210 tests in 79.541 seconds**. This one-slice change is made under the freeze change-control route and re-pins `governance/baseline-2.0.0.json`; CI must rerun on this revision. The new method takes the consolidated campaign to **211 test methods** (`tests/` contains 211 `def test_` methods at this revision). The consolidated verdict for the merged revision `7f8a8f6c1c0f5b8771669bcde989529844f79cf4` settled as `failure`: the version-authority gate `test_slice_module_constants_are_derived_not_redeclared` rejected the literal `"2.0.0"` that the review agent card re-declared instead of binding from the package authority. This repair derives that advertised version from `PROFILE_VERSION` instead; the failing runs are recorded below as evidence of the defect, not of the slice, and the verdict for this repair supersedes them. The derived-version repair was authored independently in PR #230, whose consolidated `pull_request` verdict [run 50442324586](https://github.com/zarc-labs/OAIF/actions/runs/50442324586) settled `success`, and it merged as `pre-main` at `604c79d0ffca368a842f62b24a5a1dd2f1d7d646`; the byte-identical `oaif/native.py` change prepared alongside this record was therefore dropped in favour of the landed one. The Pages `status.json` published from that revision records `verification_verdict: NOT_EVALUATED_BY_THIS_RECORD` and keeps `completion: BLOCKED` with `fully_qualified: 0`, so the merge did not advertise a passing verdict or any qualification.
 
 The previous 81-method campaign predates the two diagnostic-stack native slices and is
@@ -205,7 +226,11 @@ it settles.
 | [50443649360](https://github.com/zarc-labs/OAIF/actions/runs/50443649360) | `9010e0daac51e5dde79b184f0f91e932f5c32476` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; job log reports `Ran 211 tests in 72.541s`, `OK`, CPython 3.12.16, Node `v22.23.5` |
 | [50443649357](https://github.com/zarc-labs/OAIF/actions/runs/50443649357) | `9010e0daac51e5dde79b184f0f91e932f5c32476` | push to `main`, workflow `Publish OAIF candidate Pages surface` | completed, conclusion `success`; the published `status.json` was re-read at this revision and reports `verification_verdict: NOT_EVALUATED_BY_THIS_RECORD`, `completion: BLOCKED` and `fully_qualified: 0` |
 | [50444940285](https://github.com/zarc-labs/OAIF/actions/runs/50444940285) | `3fa70fac17f3445ad7f14cda05be66bdbbaa8cf5` | pull request #232 (the AMQP 1.0 native slice) | completed, conclusion `success`; the single gating job `Required consolidated verification verdict` reports `Ran 212 tests in 81.137s` followed by `OK`; CPython 3.12.16, Node `v22.23.5` |
-| (the consolidated verdict for the merged AMQP 1.0 revision is dispatched by the push to `pre-main` and is not evidence of anything until it settles) | | | |
+| [50445628816](https://github.com/zarc-labs/OAIF/actions/runs/50445628816) | `f580bfe86c128a6ed32ff7e4b8882227c4ff3ca1` | push to `pre-main` (merge of #232) | completed, conclusion `success`; job log reports `Ran 212 tests in 75.934s`, `OK`, CPython 3.12.16, Node `v22.23.5` |
+| [50445910085](https://github.com/zarc-labs/OAIF/actions/runs/50445910085) | `f580bfe86c128a6ed32ff7e4b8882227c4ff3ca1` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; job log reports `Ran 212 tests in 71.472s`, `OK`, CPython 3.12.16, Node `v22.23.5` |
+| [50445910139](https://github.com/zarc-labs/OAIF/actions/runs/50445910139) | `f580bfe86c128a6ed32ff7e4b8882227c4ff3ca1` | push to `main`, workflow `Publish OAIF candidate Pages surface` | completed, conclusion `success`; the published `status.json` was re-read at this revision and reports `executable_slices: 55`, `planned_not_tested: 48`, `verification_verdict: NOT_EVALUATED_BY_THIS_RECORD`, `completion: BLOCKED` and `fully_qualified: 0` |
+| [50448573033](https://github.com/zarc-labs/OAIF/actions/runs/50448573033) | `b90527ef6637d1c42f688a2820fa33f9afa3e22a` | pull request #233 (the SOME/IP and EtherCAT message-model native slices) | completed, conclusion `success`; the single gating job `Required consolidated verification verdict` reports `Ran 215 tests in 83.083s` followed by `OK`; CPython 3.12.16, Node `v22.23.5` |
+| (the consolidated verdict for the merged message-model revision is dispatched by the push to `pre-main` and is not evidence of anything until it settles) | | | |
 
 The toolchain identities that the `Record native toolchain identities` step prints are
 transcribed into this table from the run log when a run settles; they are the only
