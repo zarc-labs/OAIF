@@ -427,6 +427,46 @@ class CliSurface(unittest.TestCase):
         for run in [step.get("run", "") for step in steps]:
             self.assertNotIn("secrets.", run, "no workflow secret may be written to an artifact")
 
+    def test_cli_ci_records_the_environment_and_refuses_pin_divergence(self):
+        """Reproducibility inside the honest limit: record the resolution, refuse a drift.
+
+        The requirement files carry no hashes, so the run cannot verify digests it does not have,
+        and inventing them would be worse than omitting them. What this job does instead is assert
+        that every pin in both committed requirement files is an exact pin and that the installed
+        distributions match it, then carry the resolved environment and the digests of the pin files
+        into the evidence artifact so a later reader can tell which resolution produced a verdict.
+        The assertion here is that the refusal exists, runs after the install and before the
+        campaign, and that no fake-hash flag was introduced to stand in for it.
+        """
+        workflow = yaml.safe_load(VERIFY.read_text(encoding="utf-8"))
+        steps = workflow["jobs"]["verify"]["steps"]
+        order = [step.get("name") or step.get("run", "").strip() for step in steps]
+        index = {name: position for position, name in enumerate(order)}
+        install = next(position for position, step in enumerate(steps)
+                       if "pip install -r requirements-verification.txt" in step.get("run", ""))
+        guard = index["Require the installed set to match the pins"]
+        campaign = next(position for position, step in enumerate(steps)
+                        if "unittest discover -s tests" in step.get("run", ""))
+        self.assertTrue(install < guard < campaign,
+                        "the pin guard must run after the install it audits and before the campaign")
+        text = steps[guard]["run"]
+        self.assertIn("importlib.metadata", text)
+        for source in ("requirements.txt", "requirements-verification.txt"):
+            self.assertIn(f'"{source}"', text, f"{source} is not audited against the pins")
+        self.assertIn("sys.exit(1)", text, "a divergent resolution no longer fails the run")
+        self.assertIn("not an exact pin", text, "an unpinned requirement line must be refused")
+        assembled = [step for step in steps
+                     if step.get("name") == "Assemble the durable verification evidence"][0]["run"]
+        for record in ("pip-freeze.txt", "requirements-digests.txt"):
+            self.assertIn(record, assembled, f"the resolved-environment record {record} is missing")
+        for step in steps:
+            # Comment lines explain what the job declines to do; only a command can do it.
+            command = "\n".join(line for line in step.get("run", "").splitlines()
+                                if not line.strip().startswith("#"))
+            self.assertNotIn("--require-hashes", command,
+                             "hash enforcement needs hashes the pin files do not carry")
+            self.assertNotIn("--no-deps", command, "installing without dependencies would hide the drift")
+
     def test_cli_qualification_template_and_assess_execute(self):
         """The qualification pair round-trips through the CLI for a real catalog target.
 
