@@ -72,3 +72,12 @@ uamqp==1.6.11
 # repository, so it stays in this test-only file: no OAIF artifact is distributed with or
 # linked against it and no OAIF consumer is asked for it.
 scapy==2.8.0
+# odxtools 11.8.0: the ASAM ODX data-object-property slice. MIT-licensed, a single pure-python
+# wheel (py3-none-any), no compiled extension and no yanked files at this version. It declares
+# nine requirements: argparse_addons>=0.12, bincopy>=20.1, deprecation>=2.1, jinja2>=3.1.4,
+# markdownify>=0.11, packaging, python-can>=4.2, rich>=13.9 and typing_extensions>=4.12. Of these
+# python-can 4.6.1 and typing-extensions 4.16.0 are pinned above for other slices and packaging is
+# already present in the runner environment; the remaining direct requirements and their own
+# transitive closure are resolved by pip at install time and are NOT pinned here, as with the ONNX
+# Runtime wheel noted above. Imported only inside the slice functions and never at module scope.
+odxtools==11.8.0

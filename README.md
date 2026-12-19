@@ -39,7 +39,7 @@ optional standards-based bindings; no mandatory runtime, middleware, OS, program
 | [Review values](specification/review-values.md) | Portable, exact semantic test-value representation |
 | [Profiles](specification/profiles.md) | Required facets and specialized behavior |
 | [Interoperability](specification/interoperability.md) | Binding, discovery, compatibility, third-party standards and limitations |
-| [Global binding program](bindings/README.md) | 103 technology targets, 61 reference slices, qualification and completion gate |
+| [Global binding program](bindings/README.md) | 103 technology targets, 62 reference slices, qualification and completion gate |
 | [Existing and future technology coverage](specification/future-interoperability.md) | Crosswalk, extensibility, composition and qualification boundaries |
 | [Assurance](specification/assurance.md) | Timing, safety, zero trust, AI, privacy, lifecycle, evidence |
 | [Engineering guide](specification/engineering-guide.md) | Customer/supplier workflows, CLI, examples, acceptance and UX |
@@ -109,7 +109,7 @@ OAIF describes public contracts; ZARC is a candidate reference runtime and engin
 
 ## Status and scope
 
-Sixty-one deliberately narrow executable binding slices are included. They are tested as reference slices, not complete native protocol conformance. See the [global catalog](bindings/catalog.json).
+Sixty-two deliberately narrow executable binding slices are included. They are tested as reference slices, not complete native protocol conformance. See the [global catalog](bindings/catalog.json).
 
 This is a proposed OAIF 2.0.0 baseline developed as a fresh design. It does not provide historical API support, migration shims or old release artifacts. Past tags and Git history are not rewritten. No existing product pin is changed. Publication, normative admission, external licensing clearance, independent review, interoperability qualification, product acceptance, safety certification and production readiness are **not established**. See [release gates](governance/release-gates.json).
 

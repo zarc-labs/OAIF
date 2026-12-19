@@ -51,6 +51,7 @@ PROFILES={
     "enip_tcp_cip_u32": "EtherNet/IP Register Session, Unregister Session and Send Unit Data CIP items over TCP encoded and dissected by the pinned encapsulation model",
     "profinet_dcp_rtc_u32": "PROFINET IO real-time cyclic frames and DCP identify, set and network-parameter blocks encoded and dissected by the pinned message model",
     "ble_att_u32": "Bluetooth low-energy attribute-protocol read, write, notification, blob, MTU-exchange and error PDUs inside host-controller acl frames, plus the security-manager pairing request, encoded and dissected by the pinned message model",
+    "odx_dop_u32": "AUTOSAR ODX request parameters bound to a uint32 data object property, encoded and dissected by the pinned diagnostic object model through short-name and absolute references, positional layout, byte-order and width behaviour",
 }
 
 def plan(contract,member,profile):
@@ -2059,4 +2060,181 @@ def ble_att_u32(contract,p,value):
     """Encode and dissect one observation with the pinned Bluetooth attribute protocol model."""
     p=check_plan(contract,p,"ble_att_u32");n=checked_value(contract,p,value)
     _ble_att_exchange(n)
+    return _result(contract,p,n)
+
+_ODXTOOLS="11.8.0"
+
+def _odxtools_pinned():
+    """Refuse any odxtools other than the pinned diagnostic object model."""
+    import importlib.metadata as metadata
+    found=metadata.version("odxtools")
+    if found!=_ODXTOOLS:
+        fail("native",f"odxtools {_ODXTOOLS} is the pinned diagnostic object model, found {found}")
+
+def _odx_document(params,bitlen=32,order=""):
+    """A minimal ODX 2.2 document: one base variant, one request, one uint32 data object property."""
+    return ('<ODX MODEL-VERSION="2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+            '<DIAG-LAYER-CONTAINER ID="/oaif/CONT"><SHORT-NAME>CONT</SHORT-NAME>'
+            '<BASE-VARIANTS><BASE-VARIANT ID="/oaif/CONT/LAYER"><SHORT-NAME>LAYER</SHORT-NAME>'
+            '<REQUESTS><REQUEST ID="/oaif/CONT/LAYER/REQ"><SHORT-NAME>REQ</SHORT-NAME>'
+            '<PARAMS>'+params+'</PARAMS></REQUEST></REQUESTS>'
+            '<DIAG-DATA-DICTIONARY-SPEC><DATA-OBJECT-PROPS>'
+            '<DATA-OBJECT-PROP ID="/oaif/CONT/LAYER/PROP"><SHORT-NAME>PROP</SHORT-NAME>'
+            '<DIAG-CODED-TYPE xsi:type="STANDARD-LENGTH-TYPE" BASE-DATA-TYPE="A_UINT32"'+order+'>'
+            '<BIT-LENGTH>'+str(bitlen)+'</BIT-LENGTH></DIAG-CODED-TYPE>'
+            '<PHYSICAL-TYPE BASE-DATA-TYPE="A_UINT32"><CODING>IDENTICAL</CODING></PHYSICAL-TYPE>'
+            '<COMPU-METHOD><SHORT-NAME>CM</SHORT-NAME><CATEGORY>IDENTICAL</CATEGORY></COMPU-METHOD>'
+            '</DATA-OBJECT-PROP></DATA-OBJECT-PROPS></DIAG-DATA-DICTIONARY-SPEC>'
+            '</BASE-VARIANT></BASE-VARIANTS></DIAG-LAYER-CONTAINER></ODX>')
+
+def _odx_param(name,position,ref="<DOP-SNREF SHORT-NAME=\"PROP\"/>"):
+    """One request parameter bound to the reviewed data object property."""
+    return ('<PARAM xsi:type="VALUE" ID="/oaif/CONT/LAYER/REQ/'+name+'"><SHORT-NAME>'+name+'</SHORT-NAME>'
+            '<BYTE-POSITION>'+str(position)+'</BYTE-POSITION>'+ref+'</PARAM>')
+
+def _odx_request(xml,held,weak=None):
+    """Parse one ODX document into a live database and return its request.
+
+    The database has to stay referenced: the pinned model binds a parameter to its
+    data object property through a weak proxy, so a released database leaves the
+    request unable to encode anything.
+    """
+    import xml.etree.ElementTree as ElementTree
+    from odxtools.database import Database
+    db=Database()
+    db.add_odx_xml_tree(ElementTree.fromstring(xml))
+    db.refresh(use_weakrefs=weak)
+    held.append(db)
+    return list(list(db.diag_layer_containers)[0].base_variants)[0].requests["REQ"]
+
+def _odx_exchange(n):
+    """Carry one observation through the pinned ODX diagnostic object model."""
+    _odxtools_pinned()
+    import gc
+    from odxtools import exceptions as odxexceptions
+    from odxtools.exceptions import DecodeError, EncodeError, OdxError
+    held=[]
+    big=n.to_bytes(4,"big")
+    little=n.to_bytes(4,"little")
+    sole=_odx_param("obs",0)
+    req=_odx_request(_odx_document(sole),held)
+    if req.get_static_bit_length()!=32:
+        fail("native",f"the reviewed request reports a static width of {req.get_static_bit_length()} bits rather than 32")
+    if len(req.parameters)!=1 or req.parameters[0].dop.short_name!="PROP":
+        fail("native",f"the short-name reference binds to {req.parameters[0].dop.short_name!r} rather than the reviewed property")
+    coded=req.parameters[0].dop.diag_coded_type
+    if coded.bit_length!=32 or coded.base_data_type.name!="A_UINT32":
+        fail("native",f"the bound property reports a coded type of {coded.bit_length} bits and {coded.base_data_type!r}")
+    enc=bytes(req.encode(obs=n))
+    if enc!=big:
+        fail("native",f"the observation encodes to {enc.hex()} rather than the reviewed most-significant-byte-first {big.hex()}")
+    back=req.decode(enc)
+    if back!={"obs":n}:
+        fail("native",f"the encoded request dissects back as {back!r}")
+    padded=None
+    try:
+        padded=req.decode(enc+b"\x9a")
+    except (DecodeError,OdxError) as exc:
+        padded=f"refused as {type(exc).__name__}"
+    if padded!={"obs":n}:
+        fail("native",f"a request blob with one trailing octet now reports {padded!r}; the recorded silent discarding of the extra octet needs re-measurement")
+    for cut in (0,1,2,3):
+        short=None
+        try:
+            short=req.decode(big[:cut])
+        except (DecodeError,OdxError) as exc:
+            short=f"refused as {type(exc).__name__}"
+        if short!="refused as DecodeError":
+            fail("native",f"a {cut}-octet request blob now reports {short!r}; the recorded width refusal needs re-measurement")
+    hi=bytes(_odx_request(_odx_document(sole,order=' IS-HIGHLOW-BYTE-ORDER="true"'),held).encode(obs=n))
+    lo=bytes(_odx_request(_odx_document(sole,order=' IS-HIGHLOW-BYTE-ORDER="false"'),held).encode(obs=n))
+    if hi!=big or lo!=little:
+        fail("native",f"the byte-order attribute now yields {hi.hex()} for the high-byte-first setting and {lo.hex()} for the low-byte-first setting; the recorded default of most-significant-byte-first needs re-measurement")
+    for bitlen in (8,16,24,40,48,64):
+        wide=_odx_request(_odx_document(sole,bitlen=bitlen),held)
+        octets=bitlen//8
+        if n<2**bitlen:
+            want=n.to_bytes(octets,"big")
+            got=bytes(wide.encode(obs=n))
+            if got!=want:
+                fail("native",f"a {bitlen}-bit property encodes the observation as {got.hex()} rather than {want.hex()}")
+            if wide.decode(got)!={"obs":n}:
+                fail("native",f"a {bitlen}-bit property dissects back as {wide.decode(got)!r}")
+        else:
+            refused=None
+            try:
+                refused="accepted as "+bytes(wide.encode(obs=n)).hex()
+            except (EncodeError,OdxError) as exc:
+                refused=f"refused as {type(exc).__name__}"
+            if refused!="refused as EncodeError":
+                fail("native",f"a {bitlen}-bit property now reports {refused} for an observation that needs 32 bits")
+    pair=_odx_request(_odx_document(_odx_param("pre",0)+_odx_param("obs",4)),held)
+    pe=bytes(pair.encode(pre=0x11223344,obs=n))
+    if pe!=b"\x11\x22\x33\x44"+big:
+        fail("native",f"two properties at byte positions 0 and 4 now serialise to {pe.hex()} rather than the reviewed eight-octet layout")
+    if pair.decode(pe)!={"pre":0x11223344,"obs":n}:
+        fail("native",f"the two-property request dissects back as {pair.decode(pe)!r}")
+    absolute=_odx_param("obs",0,'<DOP-REF ID-REF="/oaif/CONT/LAYER/PROP"/>')
+    ref=_odx_request(_odx_document(absolute),held)
+    if bytes(ref.encode(obs=n))!=big or ref.decode(big)!={"obs":n}:
+        fail("native","an absolute data-object-property reference no longer binds and dissects like the short-name form")
+    weak=_odx_request(_odx_document(sole),held,weak=True)
+    if bytes(weak.encode(obs=n))!=big or weak.decode(big)!={"obs":n}:
+        fail("native","the pinned model no longer encodes a weak-reference-resolved document identically")
+    boolish=bytes(req.encode(obs=True))
+    if boolish!=b"\x00\x00\x00\x01":
+        fail("native",f"a boolean observation now encodes to {boolish.hex()}; the recorded acceptance of a boolean as the integer one needs re-measurement")
+    for label,act,want in (
+            ("an omitted observation",lambda:req.encode(),"EncodeError"),
+            ("an unknown parameter name",lambda:req.encode(nonesuch=n),"OdxError"),
+            ("a value one wider than the property",lambda:req.encode(obs=n+2**32),"EncodeError"),
+            ("a negative value",lambda:req.encode(obs=-1),"OdxError"),
+            ("a decimal string",lambda:req.encode(obs=str(n)),"EncodeError"),
+            ("a floating point value",lambda:req.encode(obs=float(n)),"EncodeError"),
+            ("an octet string",lambda:req.encode(obs=big),"EncodeError")):
+        outcome=None
+        try:
+            act()
+        except (EncodeError,OdxError) as exc:
+            outcome=type(exc).__name__
+        if outcome is None:
+            fail("native",f"{label} was accepted by the pinned model rather than refused")
+        if outcome!=want:
+            fail("native",f"{label} raised {outcome} rather than the reviewed {want}")
+    if odxexceptions.strict_mode is not True:
+        fail("native","the pinned model no longer defaults to its strict diagnostic mode")
+    if not issubclass(EncodeError,OdxError) or not issubclass(EncodeError,Warning):
+        fail("native","the pinned model's encode failure no longer derives from both OdxError and Warning")
+    lenient=None
+    previous=odxexceptions.strict_mode
+    quiet=odxexceptions.logger.disabled
+    odxexceptions.strict_mode=False
+    odxexceptions.logger.disabled=True
+    try:
+        try:
+            bytes(req.encode(obs=-1))
+            lenient="accepted"
+        except (EncodeError,OdxError):
+            lenient="refused"
+    finally:
+        odxexceptions.strict_mode=previous
+        odxexceptions.logger.disabled=quiet
+    if lenient!="accepted":
+        fail("native",f"with the pinned model's strict flag cleared a negative observation is {lenient}; the recorded advisory-only refusal needs re-measurement")
+    if odxexceptions.strict_mode is not True:
+        fail("native","the pinned model's strict flag was not restored")
+    orphan=_odx_request(_odx_document(sole),[])
+    gc.collect()
+    dangling=None
+    try:
+        dangling="accepted as "+bytes(orphan.encode(obs=n)).hex()
+    except ReferenceError:
+        dangling="refused as ReferenceError"
+    if dangling!="refused as ReferenceError":
+        fail("native",f"a request whose database was released now reports {dangling}; the recorded weak-proxy failure needs re-measurement")
+
+def odx_dop_u32(contract,p,value):
+    """Encode and dissect one observation with the pinned ODX diagnostic object model."""
+    p=check_plan(contract,p,"odx_dop_u32");n=checked_value(contract,p,value)
+    _odx_exchange(n)
     return _result(contract,p,n)

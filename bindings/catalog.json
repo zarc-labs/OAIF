@@ -608,12 +608,12 @@
         "Europe"
       ],
       "reference": "https://www.asam.net/standards/detail/odx/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "state": "EXECUTABLE_SLICE",
+      "profile": "odx_dop_u32",
+      "profile_version": "2.0.0",
+      "scope": "One observation carried through the diagnostic object model of the pinned odxtools 11.8.0 release: a minimal ODX 2.2 document is parsed in memory and refreshed, its request parameter binds to the uint32 data object property both through a short-name reference and through an absolute reference, and the encoded request is dissected back; the reviewed observation serialises to four octets in most-significant-byte-first order while the request reports a static width of 32 bits, the byte-order attribute is confirmed as the cause since the high-byte-first setting reproduces that default and the low-byte-first setting yields the reversed octet order; two parameters bound to the same property at byte positions 0 and 4 produce the eight-octet positional layout and dissect back into both named values; a property of 8, 16 or 24 bits refuses an observation that needs 32 bits with an encode failure naming the width, while a property of 40, 48 or 64 bits carries the same observation behind leading zero octets and round-trips it; an omitted observation, a decimal string, a floating point value, an octet string and a value one wider than the property are refused, and an unknown parameter name and a negative value are refused by the model's own error type; a request blob shorter than the property width is refused with a decode failure naming the missing octet count, while a correct blob followed by one further octet still dissects to the observation and discards the extra octet; the model's encode failure derives from both its base error and Python's Warning; a boolean observation is accepted and encodes as the integer one; clearing the model's module-level strict flag turns the same negative-value refusal into a logged warning rather than an error, so the width and type checks bind only while that flag is left enabled; and a loaded request encodes only while the database that produced it stays referenced, a released database leaving the parameter's weak proxy dead with a reference error. No ASAM ODX authoring tool, no vendor diagnostic database, no electronic control unit, no DoIP or CAN link, no conformance evaluation of a documented ODX file and no interpretation of service, security or addressing semantics beyond the reviewed parameter width is exercised",
       "qualification": "Rights-cleared diagnostic metadata and codec",
-      "exercise_kind": null
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "OTX",
