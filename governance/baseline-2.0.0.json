@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "7c757310482b97508f5238a215745083ab5650fb",
-  "last_settled_verdict_run": 50523527879,
+  "source_revision": "3cad00747c155772c8e135d1c8c87e940d82a9c9",
+  "last_settled_verdict_run": 50524537100,
   "last_settled_verdict_tests": 508,
-  "last_settled_verdict_revision": "7bbb1e49154ac7ad8de3b6b069b14d4da4d27aca",
+  "last_settled_verdict_revision": "8fcb287e21dae3fbe30e9f6a0f45bc653fc6441c",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -28,9 +28,14 @@
       "size": 1480
     },
     {
+      "path": ".github/pull_request_template.md",
+      "sha256": "da8652c493d324ab16ff5fd12d73f7ccaaa744234a51f58f8743a8125ec37a45",
+      "size": 1635
+    },
+    {
       "path": ".github/workflows/publish.yml",
-      "sha256": "7e08a3a76a697f6ad63976880bef552db952f81a562dd0ade9a73d03d26866a0",
-      "size": 7907
+      "sha256": "10a7ffb490c57b5370a49f47a56472dc40b41ec3fb5696c468acfb930796bf4d",
+      "size": 8287
     },
     {
       "path": ".github/workflows/shared-free-quality-review.yml",
@@ -39,13 +44,13 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "069192e55cca69d50edd99845b7cf64802f7cde49fdf35bdf265acda0610aac4",
-      "size": 6153
+      "sha256": "48aac467bf20ea57c86df38fe9d73af7f214cd8aece2a543426d0a8ff80b082f",
+      "size": 6191
     },
     {
       "path": ".gitignore",
-      "sha256": "afe492b7b829fff28a079c5931fd22dfd86cc53f28d3a8f13288d87ae01d5870",
-      "size": 453
+      "sha256": "a20f595203b53a6ac604416486aed6babca02dccba3998ea9f510659cc6233c8",
+      "size": 801
     },
     {
       "path": "CODEOWNERS",
@@ -59,8 +64,8 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "05072e18d8c61b8f609086eb7007a04e92de19f97e30a943bfe271d1fed494e8",
-      "size": 3125
+      "sha256": "409271700f2b584621cd471a8318792411b92d24cfa8ad9b6bf96dbc8f00cefc",
+      "size": 3659
     },
     {
       "path": "LICENSE",
@@ -69,8 +74,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "671f9dffb15729cb00b242e11835102625ad01ed3f43351d8459e203c3df4d91",
-      "size": 7978
+      "sha256": "51a47b3fad07d55b77362ea3a853bef7929bf307021277d3cbf99c76b32bdebf",
+      "size": 8387
     },
     {
       "path": "SECURITY.md",
@@ -489,8 +494,8 @@
     },
     {
       "path": "governance/design-freeze.md",
-      "sha256": "876ca6c48dc70c78375d126b9b6ae7bf99c5c02b50086a72c2d58f55cc9eec53",
-      "size": 4951
+      "sha256": "4ee2cd3395e50f291dbc7c5b4e5b525a4b57bb6828c83513a40a93ca16be0665",
+      "size": 5057
     },
     {
       "path": "governance/release-gates.json",
@@ -499,8 +504,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "3ba64b8d88cc7f796b55d20275002532461edf6b1db6f36518a34f5387ddb9bc",
-      "size": 75852
+      "sha256": "b8f580fd119af415fe5cb233a0da874bfcfd5c1fba4230249fc38e60568adcfe",
+      "size": 78752
     },
     {
       "path": "oaif/__init__.py",
