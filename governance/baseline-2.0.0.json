@@ -301,8 +301,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "e4bb6172b375218f0424303ee28373136f0c93f883df439114a5b1458f7698fb",
-      "size": 40251
+      "sha256": "4b5f878093cd10cfec7408caf969e5ccd102824a5874baa6e91e81df9c80a47c",
+      "size": 43273
     },
     {
       "path": "oaif/__init__.py",
