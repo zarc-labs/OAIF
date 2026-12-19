@@ -58,7 +58,7 @@ class DigestIndexChecks(unittest.TestCase):
         self.assertEqual(verify(first)["status"], "MATCH")
 
     def test_declared_set_covers_every_normative_artifact(self):
-        self.assertEqual(len(ARTIFACT_SET), 23)
+        self.assertEqual(len(ARTIFACT_SET), 25)
         self.assertEqual(len(set(ARTIFACT_SET)), len(ARTIFACT_SET))
         self.assertEqual(sorted(ARTIFACT_SET), list(discover(ROOT)))
         self.assertEqual(sorted(self.index["artifacts"]), sorted(ARTIFACT_SET))

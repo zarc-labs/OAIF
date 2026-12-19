@@ -30,8 +30,6 @@ from typing import Any
 from .contract import (check_tree, digest, exact, fail, read_local_schema, structural,
                        validate, validate_binding)
 
-OFFER_SCHEMA = "provider-offer.schema.json"
-REQUIREMENT_SCHEMA = "consumer-requirement.schema.json"
 MAX_OFFERS = 128
 MAX_BINDINGS = 128
 INSTANT_RX = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{6})?Z\Z")
@@ -146,7 +144,7 @@ def validate_offer(offer: dict, contract: dict, *, as_of: str | None = None) -> 
     """Check one provider offer against the exact contract it pins. No evidence is resolved."""
     doc = validate(contract)
     check_tree(offer)
-    structural(offer, OFFER_SCHEMA)
+    structural(offer, "provider-offer.schema.json")
     if offer["contract"] != _pin(doc):
         fail("offer.contract", "contract reference does not match exact source")
     facts = _offer_facts(offer, doc)
@@ -173,7 +171,7 @@ def validate_requirement(requirement: dict, contract: dict) -> dict:
     """Check one consumer requirement against the exact contract it expects."""
     doc = validate(contract)
     check_tree(requirement)
-    structural(requirement, REQUIREMENT_SCHEMA)
+    structural(requirement, "consumer-requirement.schema.json")
     facts = _requirement_facts(requirement, doc)
     return {
         "status": "VALID_REVIEW_RECORD",
@@ -194,7 +192,7 @@ def match_offers(requirement: dict, offers: list[dict], contract: dict,
     """Report which supplied offers satisfy a supplied requirement at an explicit instant."""
     doc = validate(contract)
     check_tree(requirement)
-    structural(requirement, REQUIREMENT_SCHEMA)
+    structural(requirement, "consumer-requirement.schema.json")
     needs = _requirement_facts(requirement, doc)
     if len(offers) > MAX_OFFERS:
         fail("offers", "too many supplied offers")
@@ -216,7 +214,7 @@ def match_offers(requirement: dict, offers: list[dict], contract: dict,
         check_tree(offer)
         if not isinstance(offer, dict):
             fail("offers", "offer record must be an object")
-        structural(offer, OFFER_SCHEMA)
+        structural(offer, "provider-offer.schema.json")
         if (offer["id"], offer["version"]) in seen:
             fail("offers", "one offer record per ID and version")
         seen.add((offer["id"], offer["version"]))
