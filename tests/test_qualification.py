@@ -7,8 +7,8 @@ import unittest
 from jsonschema import Draft202012Validator
 from oaif.catalog import entries
 from oaif.contract import InvalidContract, read_local_schema
-from oaif.qualification import (CAMPAIGNS, IDENTITY_FIELDS, NOT_RECORDED, assess,
-                                template)
+from oaif.qualification import (CAMPAIGNS, IDENTITY_FIELDS, NOT_RECORDED, UNCORROBORATED,
+                                assess, template)
 
 FIXED_STAMP = "2000-01-01T00:00:00Z"  # fixture instant; these tests claim no real observation
 
@@ -83,7 +83,11 @@ class QualificationChecks(unittest.TestCase):
             p = pathlib.Path(directory)/"artifact.txt"
             p.write_bytes(content)
             outcome = assess(report, {"fixture":p})
-            self.assertEqual(outcome["status"],"EVIDENCE_PRESENT_REVIEW_REQUIRED")
+            # record() pins the contract with a hex string no bytes produce, so verified
+            # artifact bytes cannot make this record review-ready: the pin stays unresolved.
+            # The corroborated path is proven by tests/test_assurance_evidence.py.
+            self.assertEqual(outcome["status"], "BLOCKED")
+            self.assertEqual(outcome["contract_pin_state"], UNCORROBORATED)
             self.assertEqual(outcome["release_eligibility"],"BLOCKED")
             self.assertEqual(outcome["approval"],"NOT_ASSESSED")
             self.assertEqual(outcome["approver_basis"], "INDEPENDENT_HUMAN")

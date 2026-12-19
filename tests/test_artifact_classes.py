@@ -9,12 +9,13 @@ import unittest
 
 from jsonschema import Draft202012Validator
 
-from oaif.artifacts import (REVIEW_PAYLOAD_FORMAT, REVIEW_PAYLOAD_SCHEMA,
-                            REVIEW_VALUE_FORMAT, REVIEW_VALUE_SCHEMA,
-                            validate_review_payload, validate_review_value)
-from oaif.contract import (MAX_BYTES, ROOT, InvalidContract, load,
-                           read_local_schema)
-from oaif.payload import pack
+from oaif.artifacts import (REVIEW_MEDIA_TYPE, REVIEW_PAYLOAD_FORMAT,
+                            REVIEW_PAYLOAD_SCHEMA, REVIEW_VALUE_FORMAT,
+                            REVIEW_VALUE_SCHEMA, validate_review_payload,
+                            validate_review_value)
+from oaif.contract import (MAX_BYTES, ROOT, InvalidContract, canonical, digest,
+                           load, read_local_schema)
+from oaif.payload import pack, pin
 
 SCHEMA_DIR = ROOT / "schemas"
 SPEC_DIR = ROOT / "specification"
@@ -195,6 +196,44 @@ class ArtifactClassChecks(unittest.TestCase):
         for path in sorted(SCHEMA_DIR.glob("*.schema.json")):
             with self.subTest(schema=path.name):
                 self.assertIn(path.name, text)
+
+    def test_ac_structural_call_sites_use_schema_name_literals(self):
+        source = (CODE_DIR / "artifacts.py").read_text(encoding="utf-8")
+        found = SCHEMA_ARG_RX.findall(source)
+        self.assertEqual(sorted(found), sorted([REVIEW_VALUE_SCHEMA, REVIEW_PAYLOAD_SCHEMA]),
+                         "an intake schema is not applied at a discoverable string-literal "
+                         f"call site; found {found}")
+        self.assertNotRegex(source, r"structural\([^()]*?,\s*REVIEW_[A-Z_]+_SCHEMA\s*\)",
+                            "a structural call site went back to a module constant, which the "
+                            "discovery regex above cannot follow")
+
+    def test_ac_review_value_canonical_byte_bound_is_enforced(self):
+        under = dict(VALUE, value="x" * (MAX_BYTES - 64))
+        self.assertEqual(validate_review_value(under)["byte_bound"], MAX_BYTES)
+        self.assertLess(validate_review_value(under)["canonical_bytes"], MAX_BYTES)
+        over = dict(VALUE, value="x" * (MAX_BYTES + 1))
+        self.assertTrue(accepts(read_local_schema(REVIEW_VALUE_SCHEMA), over),
+                        "the bound must be a checker rule, not something the schema already stops")
+        self.assertRaises(InvalidContract, validate_review_value, over)
+
+    def test_ac_intake_preserves_artifact_identity_media_type_and_bounds(self):
+        value = validate_review_value(copy.deepcopy(VALUE))
+        self.assertEqual(value["media_type"], REVIEW_MEDIA_TYPE)
+        self.assertEqual(value["byte_bound"], MAX_BYTES)
+        self.assertEqual(value["sha256"], digest(copy.deepcopy(VALUE)))
+        self.assertEqual(value["canonical_bytes"], len(canonical(copy.deepcopy(VALUE))))
+        contract = load(ROOT / "examples" / "temperature.yaml")
+        sealed = validate_review_payload(json.loads(pack(contract, load(
+            ROOT / "examples" / "values" / "temperature.json"))), contract)
+        self.assertEqual(sealed["media_type"], REVIEW_MEDIA_TYPE)
+        self.assertEqual(sealed["byte_bound"], MAX_BYTES)
+        self.assertEqual({"id": sealed["contract_id"], "version": sealed["contract_version"],
+                          "sha256": sealed["contract_sha256"]}, pin(contract),
+                         "intake lost part of the pinned contract identity")
+        self.assertEqual(sealed["envelope_sha256"], digest(json.loads(
+            pack(contract, load(ROOT / "examples" / "values" / "temperature.json")))))
+        self.assertEqual(sealed["document_sha256"],
+                         digest(load(ROOT / "examples" / "values" / "temperature.json")))
 
 
 if __name__ == "__main__":

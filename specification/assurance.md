@@ -11,10 +11,10 @@ OAIF is not an assurance certificate. Use the applicable engineering standards a
 | Semantically checked | exact model digest, rule results, unsupported cases |
 | Mapped | target standard/version, mapping assumptions and losses, independent review |
 | Implemented | source/binary identity, platform/configuration, test vectors and observed outcomes |
-| Qualified | applicable behavioral, timing, resource, safety and security campaigns; independent assessment and trace |
+| Qualified | applicable behavioral, timing, resource, safety and security campaigns; independent assessment, trace and retention disposition |
 | Released | exact immutable revision, authorized decision, rights review, provenance, scope and rollback |
 
-Evidence must identify producer, consumer, platform, compiler/build, transport, configuration, contract and binding hashes, test version, environment, measured results, failures, not-run checks, timestamps and approver. A self-attestation or unchecked reference is not independently verified evidence. A hash binds bytes, not identity. Separate signer trust, independent review and release authorization. No automatic PASS from skipped tests.
+Evidence must identify producer, consumer, platform, compiler/build, transport, configuration, contract and binding hashes, test version, environment, measured results, failures, not-run checks, timestamps, approver, trace and retention disposition. A declared contract or binding digest is evidence only once the bytes it names are enumerated as artifacts, supplied and re-derived in the same assessment; an unverifiable pin is reported as unresolved. Declaring a mandated identity not applicable exempts it only when an independent human authorised that exemption in cited, verified bytes; otherwise it is counted unrecorded. A self-attestation or unchecked reference is not independently verified evidence. A hash binds bytes, not identity. Separate signer trust, independent review and release authorization. No automatic PASS from skipped tests.
 
 ## Safety and real time
 
@@ -39,3 +39,30 @@ NIST AI RMF is a useful governance framework, not substitute certification. No u
 ## Performance and verification campaign plan
 
 Measure code/data/RAM footprint and worst-case/percentile timing (distinguish them), CPU and accelerator load, buffer lifetimes/copies, throughput, queue growth, boundary and invalid values, clock uncertainty, partition/reconnect behavior, interrupted actions, unsupported mappings, version mismatch, profile conflicts, policy rejection and graceful degradation. Include bare-metal or RTOS target, vehicle-HPC target, disconnected IoT, simulated robot and accelerator-backed analytics. Use reproducible synthetic inputs; physical qualification and independent implementations are separate work. Evidence must distinguish planned, measured, failed, and not run.
+
+## What the reference intake enforces, and what it does not
+
+The table above is a mandate on evidence, not a claim that this repository's checker judges all
+of it. `oaif qualification-assess` enforces what `schemas/qualification.schema.json` can
+represent: it refuses a recorded identity that contradicts itself, counts a not-applicable
+identity as unrecorded unless an independent human authorised the exemption in cited verified
+bytes, reports a contract or binding pin as unresolved until the bytes behind it are supplied and
+re-derived, refuses a binding hash that disagrees with the artifact it cites, refuses a trace that
+cites an obligation this specification does not define or an artifact it cannot verify, refuses a
+retention horizon preceding the evidence it retains, refuses a record asserted before its own
+evidence was collected, and enumerates every campaign that did not run.
+
+It does not judge the rest, and says so instead of implying it. The exact immutable revision, the
+authorized decision, the rights review, the provenance of each toolchain and the rollback path in
+the Released row belong to the releasing authority's record in `governance/release-gates.json` and
+`governance/baseline-2.0.0.json`, which this repository keeps BLOCKED; the intake records `scope`
+and refuses a stale catalog, and nothing more. Retention is stated as a rule rather than gated: an
+evidence record is append-only history pinned by digest, a superseded finding is corrected by a
+dated addition beside the original instead of a rewrite, and this repository asserts no retention
+expiry and enforces none. An unrecorded retention or trace disposition is reported as
+`NOT_RECORDED` in the assessment output and is never inferred from a record that otherwise looks
+complete.
+
+Re-deriving a pin proves that bytes and digest agree. It proves nothing about the contract's
+fitness, the binding's behavior, or the honesty of whoever produced the artifact, and no output of
+this tool is an approval, certification, independent review or release authorization.

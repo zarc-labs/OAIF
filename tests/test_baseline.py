@@ -1,9 +1,13 @@
 """Freeze integrity and full tracked inventory; no approval is inferred."""
 import copy
+import json
+import pathlib
 import subprocess
+import tempfile
 import unittest
+from unittest import mock
 from jsonschema import Draft202012Validator
-from oaif.baseline import MANIFEST, build, verify
+from oaif.baseline import MANIFEST, build, verify, write
 from oaif.contract import ROOT, InvalidContract, load, read_local_schema
 
 
@@ -51,3 +55,85 @@ class BaselineChecks(unittest.TestCase):
                                        (50424937942, None), (True, 83), (50424937942, True)):
             with self.assertRaises(InvalidContract):
                 build(prior_run, prior_tests)
+
+    def test_fbw_ci_facts_are_refused_before_any_git_call(self):
+        # The measured facts are checked first, so a refusal cannot touch the tree.
+        with mock.patch("oaif.baseline._git", return_value=b"") as probe:
+            for pair in ((0, 220), (-1, 220), (None, 220), ("50462631142", 220),
+                         (1.5, 220), (True, 220), (50462631142, 0), (50462631142, -3),
+                         (50462631142, None), (50462631142, "220"), (50462631142, 22.0),
+                         (50462631142, True)):
+                with self.subTest(prior_ci_run=pair[0], prior_ci_tests=pair[1]):
+                    with self.assertRaises(InvalidContract):
+                        build(pair[0], pair[1])
+            probe.assert_not_called()
+
+    def test_fbw_dirty_tracked_tree_is_refused_before_the_walk(self):
+        calls = []
+
+        def spy(*args):
+            calls.append(args)
+            return b" M oaif/baseline.py\n"
+
+        with mock.patch("oaif.baseline._git", side_effect=spy):
+            with self.assertRaises(InvalidContract):
+                build(50462631142, 220)
+        self.assertEqual(calls, [("status", "--porcelain", "--untracked-files=no")],
+                         "a dirty tree must be refused before the inventory is walked")
+
+    def test_fbw_short_revision_survives_the_builder_and_fails_the_record(self):
+        # Measured: build() performs no revision-shape validation; the 40-hex rule is
+        # enforced by the schema that verify() applies inside write().
+        report = load(ROOT / MANIFEST)
+        settled = build(report["prior_ci_run"], report["prior_ci_tests"])
+        for label, revision in (("short", report["source_revision"][:8]),
+                                ("uppercase", report["source_revision"].upper()),
+                                ("empty", ""), ("padded", report["source_revision"] + "0")):
+            candidate = copy.deepcopy(settled)
+            candidate["source_revision"] = revision
+            self.assertEqual(build(report["prior_ci_run"], report["prior_ci_tests"],
+                                   revision)["source_revision"], revision, label)
+            with self.subTest(revision=label):
+                with self.assertRaises(InvalidContract):
+                    verify(candidate)
+
+    def test_fbw_verify_runs_before_any_bytes_are_written(self):
+        # write() echoes the revision it pinned, so the stub must look like a real build().
+        manifest = {"format": "oaif.baseline/2.0.0",
+                    "source_revision": "a" * 40,
+                    "files": [{"path": "a", "sha256": "0" * 64, "size": 1}]}
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            target = root / "candidate.json"
+            seen = []
+
+            def record(report):
+                seen.append((report, target.exists()))
+                return {"status": "FROZEN_REVIEW_CANDIDATE"}
+
+            with mock.patch("oaif.baseline.ROOT", root), \
+                 mock.patch("oaif.baseline.build", return_value=manifest) as built, \
+                 mock.patch("oaif.baseline.verify", side_effect=record):
+                outcome = write(1, 1, "a" * 40, "candidate.json")
+            self.assertEqual(built.call_args.args, (1, 1, "a" * 40))
+            self.assertEqual([existed for _, existed in seen], [False],
+                             "the record was not verified before the bytes landed")
+            self.assertEqual(seen[0][0], manifest)
+            self.assertTrue(target.is_file())
+            self.assertEqual(target.read_bytes(),
+                             (json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
+            self.assertEqual(outcome["files_pinned"], len(manifest["files"]))
+
+    def test_fbw_refusal_leaves_an_existing_record_untouched(self):
+        original = (ROOT / MANIFEST).read_bytes()[:256]
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            target = root / "candidate.json"
+            target.write_bytes(original)
+            with mock.patch("oaif.baseline.ROOT", root), \
+                 mock.patch("oaif.baseline.build", return_value={"files": []}), \
+                 mock.patch("oaif.baseline.verify", side_effect=InvalidContract("refused")):
+                with self.assertRaises(InvalidContract):
+                    write(1, 1, "a" * 40, "candidate.json")
+            self.assertEqual(target.read_bytes(), original,
+                             "a refused write truncated the record it replaces")

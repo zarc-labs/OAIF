@@ -176,5 +176,31 @@ class ReleaseGates(unittest.TestCase):
                             "oaif.native must not import dds_types at module level")
 
 
+    def test_ps_published_gate_record_is_the_committed_file(self):
+        """The generated view serves this file byte for byte, so its verbatim claim is checkable.
+
+        A published status record states its gate values are copied verbatim from
+        governance/release-gates.json. This compares the served bytes with the committed bytes and
+        re-reads the gate values through the same loader this suite uses. It is a mechanical copy
+        check only: it approves, accepts or qualifies nothing, and it records no reviewer, actor or
+        decision date for any gate.
+        """
+        from oaif import status
+        record, files = status.build("0123456789abcdef0123456789abcdef01234567")
+        served = dict(files)[GATES_PATH.relative_to(ROOT).as_posix()]
+        self.assertEqual(served, GATES_PATH.read_bytes(), "the served gate file is not the committed bytes")
+        document = json.loads(served.decode("utf-8"))
+        self.assertEqual(document, gates_doc())
+        self.assertEqual(record["gates"], document["gates"])
+        self.assertEqual(record["candidate_version"], document["candidate_version"])
+        self.assertEqual(record["candidate_state"], document["status"])
+        self.assertEqual(record["format"], status.SITE_FORMAT)
+        paths = {item["path"] for item in record["published"]["files"]}
+        self.assertIn(status.provenance_files(document["candidate_version"])[1], paths,
+                      "the freeze manifest for this candidate version is not served")
+        for key in EXPECTED_GATES:
+            self.assertIn(key, document["gates"])
+
+
 if __name__ == "__main__":
     unittest.main()

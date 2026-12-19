@@ -47,6 +47,10 @@
               "minLength": 1,
               "maxLength": 64,
               "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+            },
+            "artifact": {
+              "description": "Artifact ID whose verified bytes are the pinned contract; without it the pin stays unresolved evidence (oaif/qualification.py).",
+              "$ref": "#/$defs/token"
             }
           },
           "required": [
@@ -225,6 +229,12 @@
         "record_asserted"
       ],
       "additionalProperties": false
+    },
+    "retention": {
+      "$ref": "#/$defs/retention"
+    },
+    "trace": {
+      "$ref": "#/$defs/trace"
     },
     "failures": {
       "type": "array",
@@ -425,6 +435,8 @@
     "campaigns",
     "artifacts",
     "timestamps",
+    "retention",
+    "trace",
     "failures",
     "not_run_checks",
     "approver"
@@ -433,7 +445,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://zarc-labs.github.io/OAIF/schemas/2/qualification.schema.json",
   "title": "OAIF offline qualification evidence intake",
-  "description": "Evidence intake only. No property of this record attests certification, accreditation, compliance, independent review, approval, acceptance, release eligibility or platform support; specification/assurance.md requires the identified evidence and the reference checker never infers a claim from it.",
+  "description": "Evidence intake only. No property of this record attests certification, accreditation, compliance, independent review, approval, acceptance, release eligibility or platform support; specification/assurance.md requires the identified evidence and the reference checker never infers a claim from it. A quoted contract or binding digest is unresolved evidence until the bytes it names are declared, supplied and re-derived in the same assessment.",
   "$defs": {
     "text": {
       "type": "string",
@@ -596,6 +608,10 @@
         "sha256": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
+        },
+        "waiver": {
+          "description": "Artifact ID carrying an independent human authorisation that this mandated identity does not apply; specification/assurance.md:17 makes non-applicability a claim about the evidence, so the intake counts it only with cited verified bytes.",
+          "$ref": "#/$defs/token"
         }
       },
       "required": [
@@ -618,7 +634,12 @@
             "required": [
               "name",
               "version"
-            ]
+            ],
+            "not": {
+              "required": [
+                "waiver"
+              ]
+            }
           }
         },
         {
@@ -671,6 +692,11 @@
                   "required": [
                     "sha256"
                   ]
+                },
+                {
+                  "required": [
+                    "waiver"
+                  ]
                 }
               ]
             }
@@ -704,6 +730,10 @@
               "sha256": {
                 "type": "string",
                 "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
+              },
+              "artifact": {
+                "description": "Artifact ID carrying the bytes this binding hash claims; the intake refuses a declared hash with no cited bytes.",
+                "$ref": "#/$defs/token"
               },
               "note": {
                 "$ref": "#/$defs/text"
@@ -759,6 +789,171 @@
           "then": {
             "properties": {
               "entries": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "retention": {
+      "description": "How long the cited evidence is kept and under what basis. This record states a disposition; it never attests that a retention policy was audited, and specification/assurance.md states that the reference tool records the disposition without gating on it.",
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "RECORDED",
+            "NOT_RECORDED"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/recorded_text"
+        },
+        "until": {
+          "$ref": "#/$defs/recorded_stamp"
+        },
+        "locator": {
+          "$ref": "#/$defs/recorded_text"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "RECORDED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "basis",
+              "until",
+              "locator"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "NOT_RECORDED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "basis"
+                  ]
+                },
+                {
+                  "required": [
+                    "until"
+                  ]
+                },
+                {
+                  "required": [
+                    "locator"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "trace": {
+      "description": "Which obligations this record claims to carry evidence for, and the artifact holding each trace. An obligation token this repository does not define is refused by oaif/qualification.py; a trace here is a pointer, never an independent assessment.",
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "RECORDED",
+            "NOT_RECORDED"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "obligation": {
+                "type": "string",
+                "pattern": "^OAIF2-[0-9]{3}(?![\\s\\S])"
+              },
+              "artifact": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/token"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "obligation",
+              "artifact"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "state",
+        "items"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "RECORDED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "NOT_RECORDED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
                 "maxItems": 0
               }
             }

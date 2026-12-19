@@ -1,6 +1,6 @@
 # Research and standards register — candidate evaluation sources
 
-These public entry points support the design rationale. No full-text licensed standard is reproduced and no conformance or legal clearance is asserted. Edition and license must be pinned in each admitted binding; public visibility is not permission to copy.
+These public entry points support the design rationale. No full-text licensed standard is reproduced and no conformance or legal clearance is asserted. Edition and license must be pinned in each admitted binding: a binding record whose `technology_version` names a concrete release (a version-bearing token) must carry a `rights` entry pinning the edition, an SPDX-shaped licence expression, where that licence was read and whether the claim is a declared expression or an unverified assertion, and the reference checker validates that expression's form mechanically. A record naming only a placeholder technology version may leave `rights` undeclared; the checker then reports `rights_pinned: NOT_PINNED` beside `licence_clearance: NOT_ASSESSED`. Neither field, and no value of either, is a rights clearance, a legal determination or permission to copy, and public visibility is not permission to copy.
 
 | Reference | Role |
 | --- | --- |
