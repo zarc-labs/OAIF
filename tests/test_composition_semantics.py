@@ -518,8 +518,11 @@ class OutcomeSet(unittest.TestCase):
         self.assertTrue(declaring and other, "the member variants no longer split into kinds that "
                                            "declare outcomes and kinds that do not")
         self.assertEqual(set(declaring) | set(other), set(composition.member_kinds()))
-        self.assertIsNone(composition.check_contract_outcomes("A", {"members": {
-            "note": {"kind": other[0]}}}))
+        # An empty mapping, not None: the function is documented and consumed as
+        # member -> declared categories, and a contract whose members cannot declare
+        # outcomes simply declares none.
+        self.assertEqual(composition.check_contract_outcomes("A", {"members": {
+            "note": {"kind": other[0]}}}), {})
 
     def test_oc_outcome_declaration_classes_get_distinct_reasons(self):
         cases = [
