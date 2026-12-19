@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "5b2c191bbfe36978fb9d859532bf41542b38aaf5",
-  "last_settled_verdict_run": 50535818018,
+  "source_revision": "bbdfb75d4588f997b87fba28bf685a2f8a07ce98",
+  "last_settled_verdict_run": 50536967491,
   "last_settled_verdict_tests": 508,
-  "last_settled_verdict_revision": "1635aede103b2c77c02c3c53629b531d5c26f610",
+  "last_settled_verdict_revision": "40492e75846ef4f650565cff8275cbdeac9a1fd8",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -44,7 +44,7 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "48aac467bf20ea57c86df38fe9d73af7f214cd8aece2a543426d0a8ff80b082f",
+      "sha256": "d5a20df0cfb36c2fbdbaec31703675860c81ca5505a740841a43501c9f4bbedf",
       "size": 6191
     },
     {
@@ -89,7 +89,7 @@
     },
     {
       "path": "bindings/README.md",
-      "sha256": "ea377bc5e487f5616412687bcd830fbe82f10d6d1ca13b654695865f2638f7d1",
+      "sha256": "039103188d0a6b0d4f20693a538607b0cbf33173d60815b9805886539b307b0b",
       "size": 41932
     },
     {
@@ -494,8 +494,8 @@
     },
     {
       "path": "governance/design-freeze.md",
-      "sha256": "eb9501b08adfa2360d19308a4c8bdfccbdedd76edf9de836c683637dffe4ec44",
-      "size": 5459
+      "sha256": "786d5e291f9902ab2c9827f2a6f3501b2b49722e16697281a12dabeaf6db58b8",
+      "size": 5565
     },
     {
       "path": "governance/release-gates.json",
@@ -504,8 +504,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "a2d5078518e9816d435542851fea6b7546bd0f38a5d7302525c763cb9ea2b551",
-      "size": 89486
+      "sha256": "750dffa0a6c65e6503780478d3cf7664cec94686821ff9d0f0eaba085abf6f48",
+      "size": 92300
     },
     {
       "path": "oaif/__init__.py",
@@ -599,8 +599,8 @@
     },
     {
       "path": "requirements-verification.txt",
-      "sha256": "eeaa00752811549df676e4e8c7a81c5bca9240495c00eedc1822b681c9ac2175",
-      "size": 20859
+      "sha256": "7dae4748f8db034a92fd2844dc7adf08e42414ac4f8245683dc0670c60baa4cf",
+      "size": 21498
     },
     {
       "path": "requirements.txt",
@@ -709,7 +709,7 @@
     },
     {
       "path": "specification/engineering-guide.md",
-      "sha256": "1a5bf29311b049c70182bf867a8b4857e4e4f2b64a9ee9502fec0b94d3b00d17",
+      "sha256": "f6de1ea44caeac119fa7b53f72ea98a588b46f1e01218ff5561760271119974d",
       "size": 14459
     },
     {
@@ -779,8 +779,8 @@
     },
     {
       "path": "tests/test_artifact_classes.py",
-      "sha256": "40d76196099a53ecaf6a13c23d975d073849ff34033b7237fb1634dcca9fe872",
-      "size": 14339
+      "sha256": "f52ad873a4fc59274f947ecdc154274730360f42d484a1266f8eae4b2f6db026",
+      "size": 14566
     },
     {
       "path": "tests/test_assurance_evidence.py",
