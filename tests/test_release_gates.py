@@ -1,0 +1,180 @@
+"""Executable backing for governance/release-gates.json and release-posture claims.
+
+This suite pins the truthful gate state: admission-shaped gates stay in their
+not-approved literals (NOT_APPROVED, NOT_RECORDED, NOT_RUN, NOT_GRANTED,
+NOT_AUTHORIZED, BLOCKED) and any positive admission additionally requires a
+decision record that exists in the tree. It never fabricates, infers or
+auto-satisfies an approval; passing here means the recorded state is intact, not
+that any gate is approved. It also checks the mechanical release-posture claim
+behind OAIF2-028: the authoring surface pulls in no cloud, vendor or AI runtime.
+"""
+import ast
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+GATES_PATH = ROOT / "governance" / "release-gates.json"
+FORMAT = "oaif.release-gates/2"
+STATUS = "FROZEN_REVIEW_CANDIDATE"
+EXPECTED_GATES = {
+    "owner_design_direction": {"RECORDED", "NOT_RECORDED"},
+    "normative_admission": {"APPROVED", "NOT_APPROVED"},
+    "rights_clearance": {"RECORDED", "NOT_RECORDED"},
+    "independent_review": {"COMPLETE", "NOT_RUN"},
+    "independent_implementations": {"COMPLETE", "NOT_RUN"},
+    "external_binding_qualification": {"COMPLETE", "NOT_RUN"},
+    "hardware_and_runtime_qualification": {"COMPLETE", "NOT_RUN"},
+    "production_qualification": {"COMPLETE", "NOT_RUN"},
+    "release_authorization": {"GRANTED", "NOT_GRANTED"},
+    "consumer_cutover": {"AUTHORIZED", "NOT_AUTHORIZED"},
+    "binding_reference_slice_campaign": {"LOCAL_PASS", "LOCAL_FAIL", "NOT_RUN"},
+    "global_binding_completion": {"COMPLETE", "BLOCKED", "NOT_RUN"},
+    "design_baseline_freeze": {"OWNER_DIRECTED_CANDIDATE_FREEZE"},
+}
+# Literal values that would assert an admission or qualification outcome. Each one is
+# only lawful together with a decision record under "decisions" in the same file.
+ADMISSION_POSITIVE = {
+    "normative_admission": "APPROVED",
+    "rights_clearance": "RECORDED",
+    "independent_review": "COMPLETE",
+    "independent_implementations": "COMPLETE",
+    "external_binding_qualification": "COMPLETE",
+    "hardware_and_runtime_qualification": "COMPLETE",
+    "production_qualification": "COMPLETE",
+    "release_authorization": "GRANTED",
+    "consumer_cutover": "AUTHORIZED",
+}
+# The truthful state measured at authoring time; a flip must be a deliberate,
+# human-recorded change, so it fails here until a decision record exists (see the
+# decision-record test) and this expectation is consciously rewritten.
+PRESERVED = {
+    "normative_admission": "NOT_APPROVED",
+    "rights_clearance": "NOT_RECORDED",
+    "independent_review": "NOT_RUN",
+    "independent_implementations": "NOT_RUN",
+    "external_binding_qualification": "NOT_RUN",
+    "hardware_and_runtime_qualification": "NOT_RUN",
+    "production_qualification": "NOT_RUN",
+    "release_authorization": "NOT_GRANTED",
+    "consumer_cutover": "NOT_AUTHORIZED",
+    "binding_reference_slice_campaign": "LOCAL_PASS",
+    "global_binding_completion": "BLOCKED",
+    "owner_design_direction": "RECORDED",
+    "design_baseline_freeze": "OWNER_DIRECTED_CANDIDATE_FREEZE",
+}
+# Packages the verification campaign uses through each technology's own SDK. None of
+# them may be required by the authoring install path or imported at module level by
+# the oaif package outside the explicitly test-only dds_types module.
+VENDOR_SDKS = {
+    "numpy", "websockets", "mcp", "grpc", "zenoh", "pyarrow", "asyncua", "graphql",
+    "asammdf", "cyclonedds", "capnp", "aioquic", "ocpp", "canopen", "can", "isotp",
+    "udsoncan", "doipclient", "flatbuffers", "onnxruntime",
+}
+REVIEW_TOOLS = {"pyyaml", "jsonschema", "attrs", "jsonschema-specifications",
+                "referencing", "rpds-py"}
+CORE_ALLOWED = {"__future__", "hashlib", "json", "math", "fractions", "pathlib", "re", "typing",
+                "yaml", "jsonschema"}
+
+
+def gates_doc():
+    return json.loads(GATES_PATH.read_text(encoding="utf-8"))
+
+
+def module_level_imports(path):
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    roots = set()
+    for node in tree.body:
+        if isinstance(node, ast.Import):
+            roots.update(alias.name.split(".")[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            roots.add(node.module.split(".")[0])
+    return roots
+
+
+class ReleaseGates(unittest.TestCase):
+    def test_release_gates_schema(self):
+        doc = gates_doc()
+        self.assertLessEqual({"format", "candidate_version", "status", "gates"}, set(doc),
+                             "required top-level keys missing")
+        self.assertLessEqual(set(doc), {"format", "candidate_version", "status", "gates", "decisions"},
+                             "unexpected top-level keys; decisions is only lawful with a real record")
+        if "decisions" in doc:
+            self.assertIsInstance(doc["decisions"], dict)
+        self.assertEqual(doc["format"], FORMAT)
+        self.assertEqual(doc["status"], STATUS, "status may change only by owner decision record")
+        self.assertRegex(doc["candidate_version"], r"^\d+\.\d+\.\d+$")
+        gates = doc["gates"]
+        self.assertEqual(set(gates), set(EXPECTED_GATES), "gate key set drifted from the 13 recorded gates")
+        for name, value in gates.items():
+            with self.subTest(gate=name):
+                self.assertIsInstance(value, str)
+                self.assertTrue(value)
+
+    def test_release_gates_candidate_version(self):
+        init = (ROOT / "oaif" / "__init__.py").read_text(encoding="utf-8")
+        declared = re.search(r'^__version__ = "([^"]+)"', init, re.M).group(1)
+        self.assertEqual(gates_doc()["candidate_version"], declared,
+                         "release gates must name the same candidate version the package declares")
+
+    def test_release_gates_values_allowed(self):
+        gates = gates_doc()["gates"]
+        for name, allowed in EXPECTED_GATES.items():
+            with self.subTest(gate=name):
+                self.assertIn(gates[name], allowed, "gate value is not one of the allowed literals")
+
+    def test_release_gates_non_approval_preserved(self):
+        gates = gates_doc()["gates"]
+        for name, truthful in PRESERVED.items():
+            with self.subTest(gate=name):
+                self.assertEqual(gates[name], truthful,
+                                 "truthful pending state flipped; an admission needs a decision record, "
+                                 "not a status edit")
+
+    def test_granted_gates_require_decision_records(self):
+        doc = gates_doc()
+        gates = doc["gates"]
+        decisions = doc.get("decisions", {})
+        for name, positive in ADMISSION_POSITIVE.items():
+            with self.subTest(gate=name):
+                if gates[name] != positive:
+                    continue
+                record = decisions.get(name)
+                self.assertIsInstance(record, dict, f"{name}={positive} without a decision record")
+                path = ROOT / record.get("record", "")
+                self.assertTrue(record.get("record") and path.is_file() and path.is_relative_to(ROOT),
+                                f"{name}: decision record path must exist in the tree")
+                for field in ("actor", "date"):
+                    self.assertIsInstance(record.get(field), str)
+                    self.assertTrue(record[field].strip(), f"{name}: decision record lacks {field}")
+                self.assertRegex(record["date"], r"^\d{4}-\d{2}-\d{2}$")
+                self.assertNotIn("agent", record["actor"].lower(),
+                                 "an agent-authored record is not an independent human approval")
+
+    def test_no_mandatory_runtime_dependencies(self):
+        pins = {line.split("==")[0].strip().lower()
+                for line in (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()
+                if "==" in line}
+        self.assertTrue(pins, "requirements.txt declares no pins")
+        self.assertLessEqual(pins, REVIEW_TOOLS,
+                             "authoring install path must stay limited to pinned review tools")
+        for name in sorted(VENDOR_SDKS):
+            self.assertNotIn(name, pins, f"{name} made the authoring path mandatory")
+        for path in sorted((ROOT / "oaif").glob("*.py")):
+            if path.name in {"__init__.py", "contract.py", "value.py"}:
+                with self.subTest(module=path.name):
+                    self.assertLessEqual(module_level_imports(path), CORE_ALLOWED)
+            elif path.name != "dds_types.py":
+                with self.subTest(module=path.name):
+                    self.assertEqual(module_level_imports(path) & VENDOR_SDKS, set(),
+                                     "vendor SDK imported at module level; authoring must not need it")
+        native = (ROOT / "oaif" / "native.py").read_text(encoding="utf-8")
+        self.assertIn("    from .dds_types import", native,
+                      "dds_types (module-level cyclonedds) must stay behind a function-local import")
+        self.assertNotRegex(native, r"(?m)^from \.dds_types import",
+                            "oaif.native must not import dds_types at module level")
+
+
+if __name__ == "__main__":
+    unittest.main()
