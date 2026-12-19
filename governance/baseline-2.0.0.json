@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "fd52fab3f9689010240a86899caeb95233098f9a",
+  "source_revision": "33244ba6a5bdaac6842b1d32b32087de627fde8b",
   "last_settled_verdict_run": 50530665227,
   "last_settled_verdict_tests": 508,
   "last_settled_verdict_revision": "73f293296198088fc2fa6034ed0243cfb2b29f54",
@@ -604,7 +604,7 @@
     },
     {
       "path": "requirements.txt",
-      "sha256": "8ea00db88bcde87df8f330e4fa13b196dd9983f8f328d7be7d86fb149fb03e34",
+      "sha256": "d4fb0f07ca304ba0c8eee5260b7eb011b35913f0f827830669a1de1f9f1dd0ad",
       "size": 233
     },
     {
