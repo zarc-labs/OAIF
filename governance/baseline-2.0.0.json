@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "0ba23e3cd3ebc0c19d977a0f68136360b3fefd78",
+  "source_revision": "19828a05fa40f761f9c5a7392e73e592a2baa73c",
   "prior_ci_run": 50424937942,
   "prior_ci_tests": 83,
   "counts": {
@@ -301,13 +301,13 @@
     },
     {
       "path": "oaif/__main__.py",
-      "sha256": "2722af8bc6f9f8278ab64edf89d0f26e8c18ddcdd505d95cc0b31e89d3f89134",
-      "size": 8447
+      "sha256": "c3da22b10d2bc51699fa78ab371b026e0ae342925137a0b11a76b9e5d4df33df",
+      "size": 8830
     },
     {
       "path": "oaif/baseline.py",
-      "sha256": "79614beb0cf465a5fadb716df960f768626980137ea7e6f53caf5a177650e11d",
-      "size": 2155
+      "sha256": "6c4d500c7c9c8488f4ab46871a9202a7a6c7c52c5c0dde9057a93a2982c24df4",
+      "size": 4264
     },
     {
       "path": "oaif/catalog.py",
@@ -521,8 +521,8 @@
     },
     {
       "path": "tests/test_baseline.py",
-      "sha256": "f5bdd095c8cb6de7caee064b3708419939e3105919a37904b2f43f3cfa815510",
-      "size": 1213
+      "sha256": "34c23b32ccf598e9e84e28494f54e3e668d09c126709cac68d27ba8bb78853c2",
+      "size": 2342
     },
     {
       "path": "tests/test_binding_catalog.py",
