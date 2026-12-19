@@ -233,3 +233,16 @@ rosbags==0.11.11
 # franca-idl itself, per the recorded install report. Imported only inside the slice function and
 # never at module scope.
 franca-idl==0.1.11
+# Protobuf runtime for the osi_sensor_view_u32 slice. Measured on the Python Package Index: protobuf
+# 7.37.1 declares the BSD-3-Clause licence and requires at least Python three point ten, and it
+# declares no requirements at all. It publishes a pure-python wheel, protobuf-7.37.1-py3-none-any.whl
+# at one hundred eighty-one thousand four hundred fifty-seven bytes, beside abi3 wheels for each
+# supported platform, so the runner takes the compiled upb wheel and the pure wheel remains available.
+# It is not a new dependency: it has always been the protobuf runtime of this suite, arriving as an
+# unpinned transitive requirement of the grpcio-tools and grpcio pins above, which are why the slice's
+# own guard could not state a version it could rely on. Pinning the release the slice was measured
+# against makes that guard deterministic rather than newly resolved, and it is the version the
+# verification container reports. grpcio-tools 1.86.1, grpcio 1.86.1 and protobuf 7.37.1 were measured
+# together in the consolidated container before this slice was accepted. Imported only inside the
+# slice function and never at module scope.
+protobuf==7.37.1
