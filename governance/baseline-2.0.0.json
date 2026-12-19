@@ -1,9 +1,9 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "a63ce44188e9e042fa4e804f8f0d8fb573592d30",
-  "prior_ci_run": 50461615569,
-  "prior_ci_tests": 219,
+  "source_revision": "ad1c341323eaf854df4a1cf79b1de8c37c2505f1",
+  "prior_ci_run": 50462880575,
+  "prior_ci_tests": 220,
   "counts": {
     "catalog_entries": 103,
     "executable_slices": 62,
@@ -386,8 +386,8 @@
     },
     {
       "path": "oaif/value.py",
-      "sha256": "90fbb819d94b750fdb351d8316378fbafb4eb0238ef5bb0fa22dc1dcccaf5071",
-      "size": 6255
+      "sha256": "10eaeeb821c01abc7cfec620eb6502618de28e828cba10e5313f1318947180c8",
+      "size": 7912
     },
     {
       "path": "oaif/wire.py",
@@ -471,8 +471,8 @@
     },
     {
       "path": "schemas/value.schema.json",
-      "sha256": "11d3bef41a096daf8b1a66dab3cd19cacf88f79e73182d0230ae662dc9b0d483",
-      "size": 795
+      "sha256": "35012a96b13ec3ded8b6819fc3ff752555402c29589c69b07962c0849096cec0",
+      "size": 2871
     },
     {
       "path": "schemas/wire-plan.schema.json",
@@ -491,8 +491,8 @@
     },
     {
       "path": "specification/core.md",
-      "sha256": "e322a83c6c6ca7da4f10f94f64160278b6b87a58cebf2a119484381db9acce9b",
-      "size": 13991
+      "sha256": "45130139ebb0b41f979480507f746efe6db1b6cfd871942c297e804e5921e1ab",
+      "size": 14491
     },
     {
       "path": "specification/engineering-guide.md",
@@ -521,13 +521,13 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "6169dbd73946c76d66a019c39fdf54a8028b58ed2bd2b74dc004d377e05acf45",
-      "size": 17516
+      "sha256": "9c972801db4110ef6883e5cda1c7b6cf186cd5cf4c8f8008cc481f0b7d69427b",
+      "size": 18121
     },
     {
       "path": "specification/review-values.md",
-      "sha256": "8d0f3fd6f974829d39422185edb413fa0786c48f4ca7119b47a9a16b195cfda4",
-      "size": 3977
+      "sha256": "86d02d5b924132cf306e985846baca25337c1ab4264a1520b6157fd0ad6a18d0",
+      "size": 7174
     },
     {
       "path": "tests/peers/arrow_observation.c",
@@ -663,6 +663,11 @@
       "path": "tests/test_value.py",
       "sha256": "2cdbfb953cd637ad78a651e56ab782da37abe0f4917ea541e26e386149d81883",
       "size": 3043
+    },
+    {
+      "path": "tests/test_value_bounds.py",
+      "sha256": "87b89cc15819441d34ee0e7525b189fa5506477f6400fc1ab0a9d45cf4c72656",
+      "size": 24074
     },
     {
       "path": "tests/test_version_authority.py",
