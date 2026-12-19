@@ -1,8 +1,8 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "9d3cd3a65a41a97d3b30a230ae3da8759fb5f116",
-  "prior_ci_run": 50469910805,
+  "source_revision": "7cdaa7b785b7b8ff7e99ba097cd44944e07a09b7",
+  "prior_ci_run": 50470699282,
   "prior_ci_tests": 387,
   "counts": {
     "catalog_entries": 103,
@@ -391,8 +391,8 @@
     },
     {
       "path": "oaif/wire.py",
-      "sha256": "82b4a69f6bccab14b6b3566442639a9e42c58737128f9b041746f00188e95b28",
-      "size": 11516
+      "sha256": "8385a552dca2b741d64f15a109db44c8666d0482138764f8399d0935e81741dd",
+      "size": 20054
     },
     {
       "path": "requirements-verification.txt",
@@ -476,8 +476,8 @@
     },
     {
       "path": "schemas/wire-plan.schema.json",
-      "sha256": "5b96b96124f223821cac4e9271a8a31cf840ecc27e5798af29e6d6ab5b067532",
-      "size": 1977
+      "sha256": "4966b0e0094e346d5cdcb5987c4cd44a61a3aacc18580b0f244bccae7213c0d1",
+      "size": 7004
     },
     {
       "path": "specification/architecture.md",
@@ -521,8 +521,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "024275275f517fc3bf8db7b6351a445a864a73eae0d1cbf4c0823a5d097cfa2d",
-      "size": 28661
+      "sha256": "af54b334cdce7dc818775e625a735e9cbe50e66004fd95d8fd33c8b316db4ece",
+      "size": 30060
     },
     {
       "path": "specification/review-values.md",
@@ -713,6 +713,11 @@
       "path": "tests/test_version_authority.py",
       "sha256": "5e12e06ab83b22e32e891318f6561d6b3e2d480a5f37a4cd57bef47b9f26b77a",
       "size": 12731
+    },
+    {
+      "path": "tests/test_wire_encoding.py",
+      "sha256": "fa94d5662f61c1d8a951df6bbe655f1af65846ff7dfb25bf93ccd12794b69a05",
+      "size": 54417
     },
     {
       "path": "tests/test_wire_interop.py",
