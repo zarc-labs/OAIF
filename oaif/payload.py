@@ -3,9 +3,29 @@ from .contract import MAX_BYTES, canonical, digest, fail, scan_json_depth, struc
 from .value import validate_value
 from .wire import parse_json
 
+# The three fields a contract pin carries; nothing else can be part of identity.
+PIN_FIELDS = ("id", "version", "sha256")
+
 
 def pin(contract):
-    return {"id": contract["id"], "version": contract["version"], "sha256": digest(contract)}
+    return {key: (digest(contract) if key == "sha256" else contract[key]) for key in PIN_FIELDS}
+
+
+def resolve(declared, document):
+    """Return the contract a declared pin names, refusing bytes that disagree with it.
+
+    specification/assurance.md:17 states that "A hash binds bytes, not identity", so a
+    pin quoted from a report is never evidence on its own: the checker validates the
+    document, re-derives its canonical digest and refuses the pair unless both the
+    identity fields and the digest agree. This proves agreement between bytes and a
+    pin, nothing more; it does not approve, assess or qualify the contract.
+    """
+    if not isinstance(declared, dict) or set(declared) != set(PIN_FIELDS):
+        fail("payload", "contract pin must carry exactly id, version and sha256")
+    observed = validate(document)
+    if declared != pin(observed):
+        fail("payload", "contract pin does not match the contract bytes it cites")
+    return observed
 
 
 def pack(contract, document):
