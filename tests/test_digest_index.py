@@ -275,6 +275,16 @@ class DigestIndexChecks(unittest.TestCase):
             self.assertEqual(missing["unreadable_artifact_paths"],
                              ["schemas/qualification.schema.json"])
 
+    def test_unindexed_normative_artifact_refuses_the_match_verdict(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = mirror(directory)
+            base = build(root=root)
+            (root / "specification" / "added.md").write_bytes(b"# Added profile notes\n")
+            result = verify(base, root=root)
+            self.assertEqual(result["status"], "MISMATCH")
+            self.assertEqual(result["unindexed_paths"], ["specification/added.md"])
+            self.assertEqual(result["record_problems"], ["unindexed_artifact"])
+
     def test_idc_write_emits_the_digested_record_verbatim(self):
         # The persistence path is the declared normalized form: canonical JSON plus one
         # final LF that the digest excludes. Nothing in oaif/ calls this yet; the test is

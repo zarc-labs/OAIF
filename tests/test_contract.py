@@ -7,8 +7,9 @@ import tempfile
 import unittest
 
 from jsonschema import Draft202012Validator
-from oaif.contract import (ROOT, InvalidContract, canonical, compare, digest, load,
-                           read_local_schema, validate, validate_binding)
+from oaif.contract import (MAX_DEPTH, ROOT, InvalidContract, canonical, check_tree, compare,
+                           digest, load, parse_yaml, read_local_schema, scan_json_depth,
+                           validate, validate_binding)
 
 EX = ROOT / "examples"
 def fixture(name="temperature"):
@@ -140,6 +141,27 @@ class Rejections(unittest.TestCase):
             elif mutation=="conditional":m.update(classification="conditional",target="target")
             elif mutation=="lossy":m.update(classification="lossy",target="target",losses=[])
             with self.subTest(mutation=mutation),self.assertRaises(InvalidContract):validate_binding(fixture(),b)
+
+    def test_source_nesting_bound_agrees_across_the_three_guards(self):
+        # The JSON scanner, the YAML event walk and the post-parse tree check count depth from
+        # different origins; 48 containers stay admissible and 49 are refused by all three.
+        for depth in (MAX_DEPTH, MAX_DEPTH + 1):
+            value = None
+            for _ in range(depth):
+                value = {"a": value}
+            flow = "[" * depth + "]" * depth
+            with self.subTest(containers=depth):
+                if depth == MAX_DEPTH:
+                    check_tree(value)
+                    scan_json_depth(flow)
+                    self.assertIsInstance(parse_yaml(flow), list)
+                else:
+                    with self.assertRaises(InvalidContract):
+                        check_tree(value)
+                    with self.assertRaises(InvalidContract):
+                        scan_json_depth(flow)
+                    with self.assertRaises(InvalidContract):
+                        parse_yaml(flow)
 
 TYPE_LIMIT = 64
 

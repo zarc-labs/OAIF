@@ -133,6 +133,8 @@ def check_tree(value: Any) -> None:
     while pending:
         node, depth = pending.pop()
         count += 1
+        # The parsers count a container's level from 0 and this walk counts the root node as
+        # depth 1, so the tree ceiling sits one above MAX_DEPTH to refuse the same documents.
         if count > MAX_NODES or depth > MAX_DEPTH + 1:
             fail("source", "parsed node or depth limit exceeded")
         if isinstance(node, dict):

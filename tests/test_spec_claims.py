@@ -19,6 +19,14 @@ here: the technology crosswalk is a design feasibility review (many named famili
 no catalog row and must not be asserted as implemented), the numbered decision procedure
 is normative guidance, and the "next qualification campaign should implement at least ..."
 sentence is a recommendation about future work.
+
+``DocumentationTrace`` extends the same reader to the three documents FREEZE-06 found
+drifting: the derived current snapshot in ``governance/verification.md``, the current
+numbers in ``bindings/README.md`` (including the profile tables, which listed forty of the
+fifty native profiles while the prose said forty) and the status counts in ``README.md``.
+A historical campaign ledger is allowed to state a different number, but only from a
+paragraph that names the date, revision or hosted run it measured, so a stale current
+claim and a preserved historical record cannot be confused for one another.
 """
 import ast
 import json
@@ -35,6 +43,13 @@ INTERFACE_SCHEMA = ROOT / "schemas" / "interface.schema.json"
 QUALIFICATION_SCHEMA = ROOT / "schemas" / "qualification.schema.json"
 WIRE_SUITE = ROOT / "tests" / "test_wire_interop.py"
 BASELINE = ROOT / "governance" / "baseline-2.0.0.json"
+VERIFICATION = ROOT / "governance" / "verification.md"
+BINDINGS_DOC = ROOT / "bindings" / "README.md"
+ROOT_DOC = ROOT / "README.md"
+SNAPSHOT_HEADING = "## Current derived snapshot"
+
+# A paragraph may state a superseded count only if it says when that count was true.
+DATED = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b[0-9a-f]{7,40}\b|\b\d{9,}\b")
 
 ONES = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
         "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13,
@@ -72,6 +87,61 @@ NEGATION = r"\b(no|not|never|without|until|cannot|can't|refus\w*|remain\w*|only|
 UNEXECUTED = "PLANNED_NOT_TESTED"
 
 
+def markdown_section(path, heading):
+    """Return (text, first line number) for one level-2 section of a markdown document.
+
+    Region matching matters: the same count tail appears in the derived snapshot and again in
+    the dated ledger below it, and only the snapshot may be compared with the live catalog.
+    """
+    text = path.read_text(encoding="utf-8")
+    at = text.index(heading)
+    end = text[at + len(heading):].find("\n## ")
+    if end < 0:
+        return text[at:], text.count("\n", 0, at) + 1
+    return text[:at + len(heading) + end], text.count("\n", 0, at) + 1
+
+
+def markdown_column(text, header_cell, column=0):
+    """Return one column of the markdown table whose header starts with ``header_cell``."""
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells and cells[0] == header_cell:
+            rows = []
+            for row in lines[index + 2:]:
+                if not row.startswith("|"):
+                    break
+                rows.append([c.strip() for c in row.strip().strip("|").split("|")][column])
+            return rows
+    return None
+
+
+def claim_units(text, first_line):
+    """Yield (line number, unit) for prose paragraphs, with a markdown table split row by row.
+
+    Row granularity matters for the verification ledger: it is one blank-line block whose rows
+    each carry their own revision and run, and a date in row three must not excuse row nine.
+    """
+    blocks = []
+    start = 0
+    for match in re.finditer(r"\n\s*\n", text):
+        blocks.append((start, text[start:match.start()]))
+        start = match.end()
+    if start < len(text):
+        blocks.append((start, text[start:]))
+    for offset, block in blocks:
+        base = first_line + text.count("\n", 0, offset)
+        lines = block.splitlines()
+        if any(line.startswith("|") for line in lines):
+            for index, line in enumerate(lines):
+                if line.startswith("|"):
+                    yield base + index, line
+        else:
+            yield base, block
+
+
 def planned_rows():
     """Catalog rows the reference checker declares but does not execute.
 
@@ -105,23 +175,30 @@ def derived_surface():
     planned = planned_rows()
     assert len(planned) == report["planned_not_tested"], "planned row count mismatch"
     assert report["catalog_entries"] == len(planned) + len(ALL_PROFILES), "catalog total mismatch"
+    partitions = summary(include_remaining=True)
+    for name in ("remaining", "implementation_backlog", "qualification_backlog"):
+        assert name in partitions, f"summary(include_remaining=True) no longer publishes {name}"
+    assert partitions["backlog_partition_counts"]["qualification_backlog"] == report["catalog_entries"], \
+        "the qualification backlog stopped covering every catalogued target"
     return {"groups": groups, "executable": len(ALL_PROFILES), "planned": len(planned),
             "catalog_entries": report["catalog_entries"], "completion": report["completion"],
-            "fully_qualified": report["fully_qualified"], "qualification": report["qualification"]}
+            "fully_qualified": report["fully_qualified"], "qualification": report["qualification"],
+            "implementation_backlog": len(partitions["implementation_backlog"]),
+            "qualification_backlog": len(partitions["qualification_backlog"]),
+            "unqualified_executable": partitions["backlog_partition_counts"]["executable_and_unqualified"]}
 
 
-class SpecClaims(unittest.TestCase):
-    """Prose claim gates for the interoperability review."""
+class ProseGates(unittest.TestCase):
+    """Number-claim readers bound to whichever document region a test names.
 
-    def setUp(self):
-        self.text = SPEC.read_text(encoding="utf-8")
-        self.lines = self.text.splitlines()
-        self.surface = derived_surface()
-        self.gates = json.loads(GATES.read_text(encoding="utf-8"))
+    ``SpecClaims`` reads the normative interoperability review; ``DocumentationTrace`` reads the
+    root README, the binding program README and the verification ledger. Passing the region
+    explicitly is the point: the same count tail appears in a dated historical ledger and in the
+    derived current snapshot, and only the snapshot may be compared with the live catalog.
+    """
 
-    def read_number(self, token, line_no, label, derived):
+    def parse_number(self, token, where, label, derived):
         """Return the integer a prose number token asserts."""
-        where = f"{SPEC.relative_to(ROOT)}:{line_no}"
         if re.fullmatch(r"\d{1,4}", token):
             return int(token)
         parts = [p for p in token.lower().split("-") if p]
@@ -134,6 +211,81 @@ class SpecClaims(unittest.TestCase):
             word = NUMBER_WORDS[part]
             value = value * word if word == 100 and value else value + word
         return value
+
+    def number_pattern(self, tail):
+        """Compile the ``<number> <tail>`` matcher; tails may wrap across source lines."""
+        return re.compile(r"(?<![A-Za-z0-9-])(" + NUMBER + r")\s+" + r"\s+".join(
+            re.escape(word) for word in tail.split()), re.IGNORECASE)
+
+    def region_claim(self, tail, derived, label, text, first_line, path, occurrences=1):
+        """Assert the number before ``tail`` in ``text`` equals ``derived``.
+
+        ``occurrences`` defaults to one so a count stated twice cannot drift apart; documents
+        that legitimately restate a current figure pass the number of places instead, and every
+        place is still required to equal the derived value.
+        """
+        where = lambda match: f"{path.relative_to(ROOT)}:" \
+                              f"{first_line + text.count(chr(10), 0, match.start())}"
+        hits = list(self.number_pattern(tail).finditer(text))
+        if not hits:
+            self.fail(f"{path.relative_to(ROOT)}: no {label} claim found before {tail!r}. The derived "
+                      f"value is {derived}; if the sentence was reworded, restore the claim with the "
+                      f"correct number rather than dropping this check.")
+        if len(hits) != occurrences:
+            self.fail(f"{path.relative_to(ROOT)}:{[where(m) for m in hits]}: the {label} claim appears "
+                      f"{len(hits)} times; keep exactly {occurrences} so a single edit cannot leave a "
+                      f"stale copy, or raise the expected count in tests/test_spec_claims.py if the "
+                      f"figure is deliberately restated (derived value {derived}).")
+        stated = None
+        for match in hits:
+            before = text[:match.start()].split()
+            if before and before[-1].lower() in NUMBER_WORDS:
+                self.fail(f"{where(match)}: the {label} claim {before[-1]} {match.group(1)} "
+                          f"is a multi-word number the parser cannot read; use digits or a hyphenated "
+                          f"form (expected {derived}).")
+            value = self.parse_number(match.group(1), where(match), label, derived)
+            if value != derived:
+                self.fail(f"{where(match)}: prose {label} claim is {value} ({match.group(1)!r}) "
+                          f"but the code derives {derived}. Fix the prose, not the registry, unless "
+                          "this change intended to move the count; a figure that records an earlier "
+                          "revision belongs in a paragraph naming that revision, date or run.")
+            stated = value
+        return stated
+
+    def stale_counts_are_labelled(self, path, claims):
+        """Every catalog count that disagrees with the catalog must name its date, revision or run."""
+        text = path.read_text(encoding="utf-8")
+        snapshot = ""
+        if path == VERIFICATION and SNAPSHOT_HEADING in text:
+            snapshot, _ = markdown_section(path, SNAPSHOT_HEADING)
+        for line_no, unit in claim_units(text, 1):
+            for tail, derived in claims:
+                for match in self.number_pattern(tail).finditer(unit):
+                    stated = self.parse_number(match.group(1), f"{path.relative_to(ROOT)}:{line_no}",
+                                               f"{tail} count", derived)
+                    if stated == derived:
+                        continue
+                    if DATED.search(unit):
+                        continue
+                    self.fail(f"{path.relative_to(ROOT)}:{line_no}: prose states {stated} {tail} but "
+                              f"the catalog derives {derived}, and the paragraph, table row or sentence "
+                              f"does not say which revision, date or hosted run it measured: "
+                              f"{unit[:200]!r}. Either bring the figure up to date or label it as a "
+                              "dated historical record.")
+
+
+class SpecClaims(ProseGates):
+    """Prose claim gates for the interoperability review."""
+
+    def setUp(self):
+        self.text = SPEC.read_text(encoding="utf-8")
+        self.lines = self.text.splitlines()
+        self.surface = derived_surface()
+        self.gates = json.loads(GATES.read_text(encoding="utf-8"))
+
+    def read_number(self, token, line_no, label, derived):
+        """Return the integer a prose number token asserts in the interoperability review."""
+        return self.parse_number(token, f"{SPEC.relative_to(ROOT)}:{line_no}", label, derived)
 
     def claim(self, tail, derived, label):
         """Return the number immediately preceding ``tail``, exactly once in the file."""

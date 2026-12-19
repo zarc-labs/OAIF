@@ -86,6 +86,16 @@ def _git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True).stdout
 
 
+def tracked_paths() -> tuple[str, ...]:
+    """Every repository-relative POSIX path the repository tracks, sorted.
+
+    This is the one census of repository content: the freeze walk and the published
+    surface both enumerate through it, so ``__pycache__`` and other host-created paths
+    are absent from each by construction rather than by an exclusion list.
+    """
+    return tuple(sorted(p for p in _git("ls-files", "-z").decode().split("\0") if p))
+
+
 def build(prior_run, prior_tests, revision=None):
     """Rebuild the freeze manifest for the checked-out bytes.
 
@@ -101,8 +111,7 @@ def build(prior_run, prior_tests, revision=None):
     if revision is None:
         revision = _git("rev-parse", "HEAD").decode().strip()
     files = []
-    for entry in sorted(p for p in _git("ls-files", "-z").decode().split("\0")
-                        if p and p != MANIFEST):
+    for entry in (p for p in tracked_paths() if p != MANIFEST):
         identity = file_identity(ROOT / PurePosixPath(entry), None, "baseline")
         files.append({"path": entry, "sha256": identity["sha256"],
                       "size": identity["size"]})
@@ -116,7 +125,15 @@ def build(prior_run, prior_tests, revision=None):
 def write(prior_run, prior_tests, revision=None, out=None):
     manifest = build(prior_run, prior_tests, revision)
     verify(manifest)
-    target = ROOT / PurePosixPath(out or MANIFEST)
+    declared = out or MANIFEST
+    if os.path.isabs(declared) or "\\" in declared:
+        fail("baseline", "the manifest target must be a repository-relative POSIX path")
+    parts = PurePosixPath(declared).parts
+    if not parts or any(part in ("", ".", "..") for part in parts):
+        fail("baseline", "the manifest target must be normalized and inside the repository")
+    target = ROOT.joinpath(*parts)
+    if not target.is_relative_to(ROOT):
+        fail("baseline", "the manifest target escapes the repository root")
     target.write_bytes((json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
     return {"written": str(out or MANIFEST), "files_pinned": len(manifest["files"]),
             "source_revision": manifest["source_revision"],
