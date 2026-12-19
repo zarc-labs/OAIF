@@ -23,6 +23,14 @@ provided. CI must report actual runs and failures. Hardware, external mappings, 
 behavior, safety certification, production readiness and consumer adoption are not
 assessed by the checker.
 
+A second workflow exists and gates nothing: `.github/workflows/shared-free-quality-review.yml`
+is a `workflow_dispatch`-only caller of the organization's shared read-only advisory review,
+pinned by commit to
+`zarc-labs/.github/.github/workflows/shared-free-quality-review.yml@c274b6b43efcc26043f8bc4026ad30e547c53c19`
+with `permissions: contents: read`. It writes a job summary and counts findings without failing, so
+it cannot influence the consolidated verdict above, and no release or protection requirement depends
+on it. It carries no claim of independent review, admission, qualification or release authorization.
+
 ## Consolidated CI verification environment as provisioned
 
 This section describes what `.github/workflows/verify.yml` actually installs, in the order
