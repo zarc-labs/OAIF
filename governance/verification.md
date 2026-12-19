@@ -1,10 +1,87 @@
 # Verification boundary
 
+Nothing in this file is an independent review, an approval, an accreditation, a
+certification, a compliance determination or a claim of verified platform support. The
+checker is authored by the same project it exercises. Statements about local campaigns
+below are historical author records; statements about CI are only true for the run IDs
+recorded here.
+
 The candidate reference checker was exercised locally on Python 3.12 with the versions specified in requirements.txt, including JSON Schema checks, every authored example, matching YAML/JSON digests, exact bounds, invalid sources, unresolved and cyclic types, profile conflicts, trust/effect rules, state and adaptation, buffer and frame constraints, binding record validation, comparison and CLI, exact semantic review-value representations and bounds across primitive, structured and tensor types. The previous expansion executed 34 test methods successfully, including external type identity and refusal of unassessed review values, unsupported required extensions, explicit member availability, mandatory state transition preservation and exact pinned composition graphs. The corresponding tests are kept in tests/test_contract.py, tests/test_value.py and tests/test_future_interoperability.py. This campaign is a self-review of a reference authoring checker, not independent review or validation of a runtime or external standard binding.
 
-The GitHub workflow has the consolidated verification job and a read-only token; repository protection, DCO, external license clearance, independent approval and exact release approval remain separate. Dependency versions and action commits are fixed for the candidate, but package hashes and independent supply-chain qualification are not provided. CI must report actual runs and failures. Hardware, external mappings, provider behavior, safety certification, production readiness and consumer adoption are not assessed by the checker.
+The GitHub workflow `.github/workflows/verify.yml` has the consolidated verification job
+(named `Required consolidated verification verdict`) and a read-only token
+(`permissions: contents: read`). Repository protection, DCO, external license clearance,
+independent approval and exact release approval are separate and are not established by
+this job. Direct Python dependency versions and the pinned action
+commits are fixed for the candidate. Package hashes are not provided. Neither are the
+transitive requirements that the ONNX Runtime wheel pulls in (measured as coloredlogs
+15.0.1, humanfriendly 10.1, mpmath 1.3.0 and sympy 1.14.0 in run 50424937942, on top of the
+packaging 26.4 and protobuf 7.37.1 the runner already had), nor the native libraries that
+apt installs;
+see the environment section below. Independent supply-chain qualification is not
+provided. CI must report actual runs and failures. Hardware, external mappings, provider
+behavior, safety certification, production readiness and consumer adoption are not
+assessed by the checker.
+
+## Consolidated CI verification environment as provisioned
+
+This section describes what `.github/workflows/verify.yml` actually installs, in the order
+it installs it, and is the authority for reproducing the consolidated verdict.
+
+- Runner: `ubuntu-24.04`, `timeout-minutes: 10`, checkout with
+  `persist-credentials: false`.
+- Python: `actions/setup-python` with `python-version: '3.12.16'`. Before this pin the
+  selector floated on `'3.12'` and CI resolved CPython 3.12.16 (recorded in run
+  50424937942); the pin fixes that measured identity rather than changing it. The local
+  campaign container separately reported Python 3.12.3, which is a different interpreter
+  build and is not what the CI verdict was produced on.
+- Node.js test peer: `actions/setup-node` with `node-version: '22.23.5'`, which is the
+  identity the unpinned runner image happened to provide in run 50424937942 (`v22.23.5`);
+  pinning it keeps the peer from drifting on an image update. The peer
+  `tests/peers/observation.mjs` uses the global `WebSocket`, so a Node 22-or-later runtime
+  is a hard prerequisite; the workflow also refuses the run if it is absent.
+- Native system tools: `apt-get install -y --no-install-recommends build-essential
+  libhdf5-dev openmpi-bin libopenmpi-dev`. These are the **distribution defaults** of the
+  Ubuntu 24.04 archive at install time. They are deliberately not `=`-pinned: Ubuntu
+  publishes new upload revisions (for example `1.10.10+repack-3.1ubuntu4` →
+  `…-3.1ubuntu5`) without changing the upstream version, so a hard apt pin rots and turns
+  the required verdict red on an unrelated archive movement. Instead the run records the
+  installed identities in the `Record native toolchain identities` step
+  (`python -V`, `node --version`, `cc --version`, `mpirun --version` and
+  `dpkg-query` versions for those four packages), so every verdict carries its own
+  measured toolchain instead of an assumed one. The versions actually installed in run
+  50424937942 were `build-essential 12.10ubuntu1`, `libhdf5-dev 1.10.10+repack-3.1ubuntu4`
+  and `openmpi-bin 4.1.6-7ubuntu2`, with `mpirun (Open MPI) 4.1.6` reported by the peer
+  requirement step. The `4.1.6` CI identity is therefore an Open MPI 4 series, not the
+  Open MPI 5.0.7 of the local campaign record below.
+- Python test SDKs: `pip install -r requirements-verification.txt` (pinned, no hashes).
+  `onnxruntime==1.21.0` is part of that file, so the documented install path and the CI
+  install path are the same path; the ONNX slice no longer depends on a step-only install.
+- Header inputs, downloaded for the run and never committed: the ONNX Runtime `v1.21.0`
+  public C API header, the Apache Arrow `apache-arrow-18.1.0` C Data Interface header and
+  the FMI `v3.0.2` public headers, each checked against a SHA-256 pin by the workflow and
+  re-checked by the tests through the `OAIF_ORT_INCLUDE`, `OAIF_ORT_LIB`,
+  `OAIF_ARROW_INCLUDE` and `OAIF_FMI_INCLUDE` environment variables.
+- Gates: `pip check`, then the independent-language peer requirements
+  (`node --version`, a global `WebSocket`, `cc --version`, `mpirun --version`), then
+  `python -m unittest discover -s tests -v`. The suite has no skips; a missing
+  prerequisite fails the run rather than passing it.
+- Freeze integrity: `governance/baseline-2.0.0.json` pins every tracked artifact except
+  itself by path, byte size and SHA-256, and `tests/test_baseline.py` fails the run when any
+  tracked file changes without its row being re-derived, or when the inventory stops matching
+  `git ls-files`. Editing any file in this repository, including this one, therefore requires
+  re-deriving its manifest row inside the same change; the suite reports the artifact count of
+  the tree it runs on. The manifest's `source_revision`, `prior_ci_run` and `prior_ci_tests`
+  fields carry the evidence of an earlier revision and are not a claim about the run that ships
+  with them.
 
 ## Binding reference exercise campaign (expanded)
+
+This subsection is a **local authoring-campaign record**. The timings, tool identities and
+pass counts below were measured by the checker author in their own container and are not
+re-measured by an edit to this file; the consolidated CI results are recorded separately in
+"Recorded consolidated verification runs". Where a local tool version differs from the
+version the CI job installs, both are named.
 
 The candidate global catalog contains 103 representative technology targets:
 48 executable reference slices (15 wire, 8 restricted model, 25 native API/ABI)
@@ -12,8 +89,10 @@ and 55 planned/not-tested targets. It is not complete worldwide qualification.
 The latest recorded expanded campaign ran **83 test methods with all passing**
 (in the Linux container reproducing the `ubuntu-24.04` runner image: Python 3.12.3
 and Node.js 22.23.5, pinned additional SDK inputs as described below; 212.821 seconds
-of measured test time, 217.047 seconds wall).
-GitHub Actions [run 50423821539](https://github.com/zarc-labs/OAIF/actions/runs/50423821539) on exact input revision `8fa0ffbf70929516c92861266d5f5f60a8729dfd` independently recorded a successful hosted CI run of **83 tests in 60.053 seconds**. The later dependency-update input revision `0ba23e3cd3ebc0c19d977a0f68136360b3fefd78` passed [run 50424937942](https://github.com/zarc-labs/OAIF/actions/runs/50424937942), **83 tests in 52.292 seconds**. These runs precede the freeze changes; CI must rerun on the freeze revision.
+of measured test time, 217.047 seconds wall). That count is a historical record of the
+campaign at its own revision; the suite grows as slices are added, and each consolidated run
+reports its own `Ran N tests` line, which is the authority for that run.
+GitHub Actions [run 50423821539](https://github.com/zarc-labs/OAIF/actions/runs/50423821539) on exact input revision `8fa0ffbf70929516c92861266d5f5f60a8729dfd` independently recorded a successful hosted CI run of **83 tests in 60.053 seconds**. The later dependency-update input revision `0ba23e3cd3ebc0c19d977a0f68136360b3fefd78` passed [run 50424937942](https://github.com/zarc-labs/OAIF/actions/runs/50424937942), **83 tests in 52.292 seconds**. These runs precede the freeze changes; CI must rerun on the freeze revision. At the freeze baseline merged into this branch, `tests/` contains 87 `def test_` methods, so a run of that tree must report 87 tests rather than 83.
 
 The previous 81-method campaign predates the two diagnostic-stack native slices and is
 superseded by this record, as the 77-method and 70-method campaigns (the latter on
@@ -29,12 +108,22 @@ Python 3.12.16 and Node.js 24.24.0 in 58.250 seconds) were by earlier ones.
   checked-in exact plans: VSS, IFEX, DBC, WoT, AsyncAPI, OMG IDL, YANG and WIT.
   No native model compiler qualification.
 - Six actual native API reference exercises: compiled C fixture; HDF5 native
-  write/reopen/read; NumPy DLPack CPU borrowed view; Open MPI 5.0.7 local
-  two-rank typed exchange; MCP 1.29.0 SDK memory transport resource reads;
-  ONNX Runtime 1.21 CPU C API running a fixed uint32 Identity graph.
-  The public v1.21.0 header was retrieved from the authoritative repository and
-  SHA-256 verified before compilation. It is not shipped with OAIF.
-- Six additional native API/ABI profiles: Linux CAN FD, CAN XL and Ethernet offline native structures; FlatBuffers 25.2.10 official Python SDK with independent table layout check; Arrow 18.1.0 C Data Interface compiled fixture and Python consumer with ownership release; FMI 3.0.2 compiled header ABI Co-Simulation lifecycle and invalid-state/reference refusal. These are four new test methods, each exercising boundary values; the FMI example is not a complete FMU or XSD-validated document and no external simulator was run. Arrow/FMI headers and FlatBuffers SDK source were retrieved from their authoritative pinned upstream versions and verified by Git blob identity; the C headers are also SHA-256 verified. Local FlatBuffers SDK was sourced in an isolated test path rather than installed from a wheel. External artifact sources are not added to the repository.
+  write/reopen/read, which binds the serial `libhdf5_serial` C symbols that the Ubuntu 24.04
+  `libhdf5-dev` package provides (HDF5 1.10.10 in that archive at the time of writing,
+  recorded per run); NumPy DLPack CPU borrowed view; Open MPI local two-rank typed
+  exchange; MCP SDK memory transport resource reads; ONNX Runtime 1.21.0 CPU C API
+  running a fixed uint32 Identity graph. Tool identities differ between the local
+  campaign and the CI job and both are stated: the local campaign container used
+  Open MPI 5.0.7, whereas the CI job uses the Ubuntu 24.04 `openmpi-bin` /
+  `libopenmpi-dev` distribution packages (the 4.1.6 series at the time of writing, with
+  the exact version recorded per run) — the exercise depends only on the Open MPI C ABI
+  symbols, not on a 5.x feature. Locally MCP 1.29.0 was exercised; the CI job installs the
+  `mcp==1.30.0` pin from `requirements-verification.txt`, raised for published advisories.
+  Locally ONNX Runtime was reached through an existing native 1.21 library; the CI job uses
+  the pinned `onnxruntime==1.21.0` wheel, which supplies the native library, and downloads
+  the public v1.21.0 header, which is SHA-256 verified before compilation and is not shipped
+  with OAIF.
+- Six additional native API/ABI profiles: Linux CAN FD, CAN XL and Ethernet offline native structures; FlatBuffers 25.2.10 official Python SDK with independent table layout check; Arrow 18.1.0 C Data Interface compiled fixture and Python consumer with ownership release; FMI 3.0.2 compiled header ABI Co-Simulation lifecycle and invalid-state/reference refusal. These are four new test methods, each exercising boundary values; the FMI example is not a complete FMU or XSD-validated document and no external simulator was run. Arrow and FMI headers are downloaded for the run from their authoritative pinned upstream tags and are SHA-256 verified by the workflow and again by the tests. The FlatBuffers exercise does **not** use a locally sourced SDK tree: `oaif/native.py` imports the installed `flatbuffers` distribution and refuses any version other than 25.2.10, so it requires the `flatbuffers==25.2.10` wheel that `requirements-verification.txt` pins and that the CI job installs. No FlatBuffers source download is recorded here; the earlier statement that the SDK was sourced in an isolated test path rather than installed from a wheel was inaccurate for this suite and is corrected by this revision. External artifact sources are not added to the repository.
 - Seven further native profiles now run through each technology's own pinned SDK rather than an OAIF-authored codec: Apache Parquet (pyarrow 26.0.1) one-row uint32 column written, reopened and read with logical-type, row-count and null refusal; ASAM MDF 4.10 (asammdf 8.8.35 with NumPy) one-sample uint32 channel appended, saved, reopened and read; GraphQL (graphql-core 3.3.2) execution of a document against a schema carrying an OAIF canonical-decimal uint32 scalar, refusing an out-of-domain variable — the core `Int` scalar is signed 32-bit and cannot carry the OAIF domain, which is why the profile needs a custom scalar; gRPC (grpcio and grpcio-tools 1.86.1) unary request/response through a service compiled at exercise time over an insecure loopback channel; Eclipse Zenoh (1.10.2) a single published key-expression sample taken by a declared subscriber with multicast scouting disabled; OMG DDS (CycloneDDS 11.1.1) one typed writer/reader sample on domain 0; OPC UA (asyncua 2.2.0) an in-process server and client over `opc.tcp` loopback writing and reading one namespaced variable in both directions. These are seven new test methods in tests/test_native_stack_bindings.py with no skips: the four loopback middleware slices exchange the boundary values 0 and 4294967295, the three file/scalar slices additionally exchange 1 and 305419896 and refuse out-of-domain input. None of them exercises a broker cluster, router, discovery across hosts, TLS or a security policy, QoS variation, subscriptions, schema registries, evolution, real vehicle buses or supplier implementations, and every endpoint is bound to `127.0.0.1` on an ephemeral port.
 - Four further native profiles now run through a second batch of pinned SDKs rather than an OAIF-authored codec: Cap'n Proto (pycapnp 2.3.0) compiling the review schema with the library's own bundled compiler and writing one uint32 field in both canonical and packed framing, read back through each path, with the library's own refusal of a value beyond uint32; QUIC (aioquic 1.9.3) one DATAGRAM frame each way over a real IPv4 loopback connection with ALPN `oaif-review`, the client validating the peer against a single-use self-signed review certificate issued for `127.0.0.1` at exercise time, plus the stack's own refusal of an over-capacity datagram; OCPP 2.0.1-J (ocpp 2.2.0) a `DataTransfer` call and result over a local WebSocket validated by the OCPP 2.0.1 JSON schemas shipped by that library, which refuses a call missing `vendorId`; CANopen (canopen 2.4.1 over a python-can 4.6.1 virtual bus) one unsigned32 object uploaded and downloaded between a master and a slave holding independent object dictionaries. These are four new test methods in tests/test_native_stack_bindings.py with no skips: the Cap'n Proto slice exchanges all four boundary values and refuses out-of-domain input, the three exchange slices use 0 and 4294967295. None of them exercises Cap'n Proto capabilities, services or schema evolution; QUIC streams, HTTP/3, connection migration or public certificate-chain trust; the OCPP charge-point state machine, transactions or transport security profiles; or CANopen PDO, EMCY, NMT heartbeats, electronic data store or physical bus timing. The review certificate and private key are generated for the exercise and discarded with it.
 - Two further native profiles now run through the pinned automotive-diagnostic stacks rather than an OAIF-authored codec: ISO 14229 UDS (udsoncan 1.26.1) reads and writes one data identifier as a four-byte big-endian record over the pinned can-isotp 2.0.7 transport layer on a python-can 4.6.1 virtual bus, and the same UDS services then travel inside ISO 13400 DoIP (doipclient 1.3.0) messages over loopback TCP after routing activation and the diagnostic-message positive acknowledgement. The pinned library builds and parses the request and response framing on both sides of every exchange, refuses an unimplemented service with negative response code 0x11 and refuses a data identifier beyond 16 bits. These are two new test methods in tests/test_native_stack_bindings.py with no skips, each exchanging the boundary values 0 and 4294967295. The vehicle-side responder is authored for this review and implements only those two services on one identifier, so no session transition, security access, routine control, data transfer, timing-parameter access, vehicle announcement, TLS secure onboarding, multi-ECU addressing, real ECU or authorized diagnostic test bench is exercised.
@@ -50,9 +139,45 @@ The separate-language peers are maintained in this same project. Native API
 exercises use actual available libraries within narrow scopes; neither is an
 independent organizational review or complete native protocol/vendor/hardware
 qualification. Real vehicle buses and accelerators were not tested. No catalog
-entry is fully qualified. The strict completion command exits 2 and reports
-BLOCKED, without claiming release readiness. Hosted CI on the input revision successfully provisioned the configured native prerequisites and executed the suite. This does not satisfy target qualification. Full native protocol, device, timing, behavior, safety/security,
-rights and independent approvals remain NOT RUN.
+entry is fully qualified. The strict completion command
+(`python -m oaif binding-catalog --require-complete`) exits 2 and reports
+`completion: BLOCKED`, without claiming release readiness. Hosted CI on the recorded input
+revisions successfully provisioned the configured native prerequisites and executed the
+suite; the runs are listed below and that statement covers those runs only. It does not
+satisfy target qualification for any catalog entry, and it is not a claim about a checkout
+that does not provision the same prerequisites. Full native protocol, device, timing,
+behavior, safety/security, rights and independent approvals remain NOT RUN.
+
+## Recorded consolidated verification runs
+
+Every row below is a GitHub Actions run of the job
+`Required consolidated verification verdict`; nothing in this section was produced by a
+local run. An in-flight run is recorded as dispatched and is not evidence of anything until
+it settles.
+
+| Run | Revision | Trigger | Outcome recorded here |
+| --- | --- | --- | --- |
+| [50423821539](https://github.com/zarc-labs/OAIF/actions/runs/50423821539) | `8fa0ffbf70929516c92861266d5f5f60a8729dfd` | push to `main` | completed, conclusion `success`; job log reports 83 tests |
+| [50424937942](https://github.com/zarc-labs/OAIF/actions/runs/50424937942) | `0ba23e3cd3ebc0c19d977a0f68136360b3fefd78` | push to `main` | completed, conclusion `success`; job log reports `Ran 83 tests in 52.292s`, `OK`, CPython 3.12.16, Node `v22.23.5`, `mpirun (Open MPI) 4.1.6` |
+| (this branch's runs are appended below once they settle) | | | |
+
+The toolchain identities that the `Record native toolchain identities` step prints are
+transcribed into this table from the run log when a run settles; they are the only
+authority for the exact apt-provided Open MPI, HDF5 and compiler versions in effect.
+
+### NOT RUN by the consolidated job
+
+These are not covered by any run above and must not be inferred from a green verdict:
+
+- Hardware-in-the-loop, real vehicle buses (CAN FD/CAN XL/LIN/FlexRay/Ethernet), ECU
+  addressing and authorized diagnostic test benches: NOT RUN, no hardware is provisioned.
+- Accelerators (CUDA, ROCm, OpenCL, NPU) and ONNX GPU inference: NOT RUN.
+- Multi-host clusters, brokers, routers, discovery, registries, TLS and security policies:
+  NOT RUN; every CI exchange is loopback, in-process or an offline fixture.
+- Reproducibility of the apt-provided native libraries across runner image updates:
+  NOT ESTABLISHED; those packages are distribution defaults, recorded per run, not pinned.
+- Release readiness, publication, external license clearance, independent review, product
+  acceptance, safety certification and adoption: NOT ESTABLISHED; see the release gates.
 
 ### Observed local blockers for the remaining campaign
 

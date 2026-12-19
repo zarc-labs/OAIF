@@ -16,8 +16,8 @@
   "files": [
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "0057d8587896d99d3a819fb2ba9b5aa8c5077417749172b053872a3ea3e11219",
-      "size": 3725
+      "sha256": "9806a9a1a355eaaf580af195835ec2547e0fc676a016811662e76c01f0f0c10d",
+      "size": 4145
     },
     {
       "path": ".gitignore",
@@ -46,8 +46,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "92f1c31da78f93522aae40959a4586ed0c31a45bb03db355b53a1f3d0947197c",
-      "size": 6462
+      "sha256": "7ea7df2ce8d91a5b267a8c7d4381be92c90e1505e9cc9263d63d2a98e5a0cacb",
+      "size": 7307
     },
     {
       "path": "SECURITY.md",
@@ -291,8 +291,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "a62a4a77b42a9138568b8360fdb5324279f2197bb131d8d5ee561a9c0d027536",
-      "size": 12504
+      "sha256": "eb1a530a64aa38958c86ba00cf8207746665b4c41b67f1fd34c05dbe3063af78",
+      "size": 21654
     },
     {
       "path": "oaif/__init__.py",
@@ -376,8 +376,8 @@
     },
     {
       "path": "requirements-verification.txt",
-      "sha256": "9e586481647865d0b3d1cc774dfb50b1c47073ae187206c650c6a9ee532877ac",
-      "size": 1337
+      "sha256": "c2afda77806ec6d3d2f148292220e2578aab0c3decb92165b0a06086e97d1219",
+      "size": 2068
     },
     {
       "path": "requirements.txt",
