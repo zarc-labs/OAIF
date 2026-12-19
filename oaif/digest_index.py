@@ -65,7 +65,8 @@ from typing import Any, Mapping, Sequence
 
 from . import __version__
 from .baseline import MANIFEST as BASELINE_MANIFEST, file_identity
-from .contract import MAX_BYTES, ROOT, InvalidContract, canonical, check_tree, digest, fail, load
+from .contract import (MAX_BYTES, InvalidContract, canonical, check_tree, digest, fail, load,
+                       repo_root)
 
 FORMAT = "oaif.digest-index/2.0.0"
 SPECIFICATION_VERSION = __version__
@@ -115,9 +116,36 @@ ARTIFACT_SET: tuple[str, ...] = (
 CATALOG_ARTIFACT = "bindings/catalog.json"
 
 
-def discover(root: Path | str = ROOT) -> tuple[str, ...]:
+def tree_root(root: Path | str | None = None) -> Path:
+    """The caller's tree, or the one repository root this tool is allowed to read.
+
+    ``None`` is the default every command uses, and it is answered by ``contract.repo_root``:
+    the resolver that names the data directories when they are absent instead of reading a path
+    nobody chose. A root handed in by a caller is taken as given, because comparing a record
+    against a copy under review is the whole point of those calls.
+    """
+    return repo_root() if root is None else Path(root)
+
+
+def artifact_file(rel_path: str, root: Path | str | None = None) -> Path:
+    """One artifact's path under ``root``, from a validated repository-relative POSIX path.
+
+    The shape rules are the ones ``read_artifact`` declared, moved to where the join happens:
+    an absolute path, a Windows separator or an unnormalized segment would read a file outside
+    the tree the index attests, so it is refused rather than joined and hashed.
+    """
+    where = f"digest-index: {rel_path}"
+    if not rel_path or os.path.isabs(rel_path) or "\\" in rel_path:
+        fail(where, "artifact must be a repository-relative POSIX path")
+    parts = rel_path.split("/")
+    if any(part in ("", ".", "..") for part in parts):
+        fail(where, "artifact path must be normalized and inside the repository")
+    return tree_root(root).joinpath(*parts)
+
+
+def discover(root: Path | str | None = None) -> tuple[str, ...]:
     """Every repository-relative POSIX path that the mandated set covers."""
-    base = Path(root)
+    base = tree_root(root)
     found = [os.path.relpath(path, base).replace(os.sep, "/")
              for directory, pattern in ((base / "specification", "*.md"), (base / "schemas", "*.json"))
              for path in directory.glob(pattern)]
@@ -133,9 +161,11 @@ def artifact_uri(rel_path: str) -> str:
     return ARTIFACT_URI_PREFIX + rel_path
 
 
-def read_artifact(rel_path: str, root: Path | str = ROOT) -> dict[str, int | str]:
+def read_artifact(rel_path: str, root: Path | str | None = None) -> dict[str, int | str]:
     """Exact-byte identity for one declared repository-relative artifact.
 
+    The path is built by ``artifact_file``, so the shape rules and the join are one statement
+    rather than a check here and a join below it.
     The measurement itself is ``baseline.file_identity``: the one byte-identity
     implementation shared with the freeze inventory, so an index entry and a
     freeze row for the same path are produced by the same code and cannot drift
@@ -147,15 +177,10 @@ def read_artifact(rel_path: str, root: Path | str = ROOT) -> dict[str, int | str
     claim of support.
     """
     where = f"digest-index: {rel_path}"
-    if not rel_path or os.path.isabs(rel_path) or "\\" in rel_path:
-        fail(where, "artifact must be a repository-relative POSIX path")
-    parts = rel_path.split("/")
-    if any(part in ("", ".", "..") for part in parts):
-        fail(where, "artifact path must be normalized and inside the repository")
-    return file_identity(Path(root).joinpath(*parts), MAX_BYTES, where)
+    return file_identity(artifact_file(rel_path, root), MAX_BYTES, where)
 
 
-def canonical_artifact_digest(rel_path: str, root: Path | str = ROOT) -> str:
+def canonical_artifact_digest(rel_path: str, root: Path | str | None = None) -> str:
     """OAIF canonical-JSON digest of a structured artifact (specification/core.md:26).
 
     Reuses the reference loader and the reference canonical/digest helpers, so a
@@ -166,10 +191,10 @@ def canonical_artifact_digest(rel_path: str, root: Path | str = ROOT) -> str:
     suffix = Path(rel_path).suffix.lower()
     if suffix not in CANONICAL_SUFFIXES:
         return NOT_CANONICAL
-    return digest(load(Path(root).joinpath(*rel_path.split("/"))))
+    return digest(load(artifact_file(rel_path, root)))
 
 
-def artifact_entry(rel_path: str, root: Path | str = ROOT) -> dict[str, Any]:
+def artifact_entry(rel_path: str, root: Path | str | None = None) -> dict[str, Any]:
     suffix = Path(rel_path).suffix.lower()
     media_type = MEDIA_TYPES.get(suffix)
     if media_type is None:
@@ -185,7 +210,8 @@ def artifact_entry(rel_path: str, root: Path | str = ROOT) -> dict[str, Any]:
     }
 
 
-def build(artifacts: Sequence[str] = ARTIFACT_SET, root: Path | str = ROOT) -> dict[str, Any]:
+def build(artifacts: Sequence[str] = ARTIFACT_SET,
+          root: Path | str | None = None) -> dict[str, Any]:
     """Deterministic canonical digest index of the declared artifact set."""
     declared = list(artifacts)
     if len(set(declared)) != len(declared):
@@ -229,7 +255,8 @@ def catalog_sha256(record: Mapping[str, Any]) -> str:
     return entry["canonical_sha256"]
 
 
-def baseline_agreement(record: Mapping[str, Any], root: Path | str = ROOT) -> dict[str, Any]:
+def baseline_agreement(record: Mapping[str, Any],
+                       root: Path | str | None = None) -> dict[str, Any]:
     """Cross-check this index against the repository freeze inventory.
 
     ``oaif/baseline.py`` (``OAIF2-052``, "Freeze exact candidate artifacts, detect
@@ -247,7 +274,7 @@ def baseline_agreement(record: Mapping[str, Any], root: Path | str = ROOT) -> di
     ``DIVERGENT`` (same path, different bytes claimed) and ``NOT_COMPARABLE``
     (no shared path). None of these is an approval.
     """
-    manifest = load(Path(root) / BASELINE_MANIFEST)
+    manifest = load(artifact_file(BASELINE_MANIFEST, root))
     frozen = {entry["path"]: entry for entry in manifest["files"]}
     indexed = set(record["artifacts"])
     compared = sorted(indexed & set(frozen))
@@ -302,7 +329,7 @@ def qualification_artifacts(record: Mapping[str, Any]) -> dict[str, dict[str, An
     return projected
 
 
-def verify(record: Mapping[str, Any], root: Path | str = ROOT,
+def verify(record: Mapping[str, Any], root: Path | str | None = None,
            declared: Sequence[str] = ARTIFACT_SET) -> dict[str, Any]:
     """Recompute every digest from disk and report differences; never raises on a mismatch."""
     problems: list[str] = []

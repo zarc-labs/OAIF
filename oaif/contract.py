@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 from fractions import Fraction
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 from typing import Any
 
@@ -14,6 +14,12 @@ from yaml.events import (AliasEvent, DocumentStartEvent, MappingStartEvent,
 from yaml.nodes import ScalarNode, MappingNode, SequenceNode
 
 ROOT = Path(__file__).resolve().parents[1]
+# Every top-level directory whose content a verdict reads: the schemas the documents are checked
+# against, the specification the claims cite, the governance records the status copies, the
+# conformance vectors the corpus counts and the binding catalog the summary walks. Declared here
+# because it is the resolver's own precondition, and tests/test_packaging.py asserts it equals the
+# set the shipped code actually opens, so a new data directory cannot join one side only.
+DATA_DIRS = ("bindings", "conformance", "governance", "schemas", "specification")
 MAX_BYTES = 1_048_576
 MAX_DEPTH = 48
 MAX_NODES = 50_000
@@ -63,6 +69,42 @@ class InvalidContract(ValueError):
 
 def fail(where: str, message: str) -> None:
     raise InvalidContract(f"{where}: {message}")
+
+def repo_root() -> Path:
+    """The one tree whose data this checker reads, or a refusal that names what is missing.
+
+    ``ROOT`` is the directory that holds the ``oaif`` package, which is where every reader has
+    always looked; routing a read through here returns the same path it returned before, so no
+    digest, no published byte and no CLI message moves in a repository tree. What the resolver
+    adds is the precondition stated once instead of inferred by whichever reader noticed first.
+    A directory that holds the package but not the data is not a partial read waiting to happen:
+    it is the repository absent, and this reference implementation is a checker over repository
+    content, so it says which content and stops. There is no search for an alternate root and no
+    fallback copy, so a resolved path cannot silently name the wrong tree.
+    """
+    absent = tuple(name for name in DATA_DIRS if not (ROOT / name).is_dir())
+    if absent:
+        fail("source", "the OAIF data directories are absent beside this package: "
+                       + ", ".join(absent)
+                       + " missing. The checker validates against the repository's own schemas, "
+                       "specification, governance records, conformance vectors and binding "
+                       "catalog, so run it from a full repository tree")
+    return ROOT
+
+
+def data_path(*parts: str) -> Path:
+    """One repository-relative data location resolved under ``repo_root``.
+
+    Each part must be a plain relative POSIX segment: an absolute part, a Windows separator or a
+    ``..`` escapes the root this tool attests, so it is refused rather than joined and read.
+    """
+    for part in parts:
+        probe = PurePosixPath(part) if isinstance(part, str) else None
+        if (probe is None or not part or probe.is_absolute() or "\\" in part
+                or any(seg == ".." for seg in probe.parts)):
+            fail("source", f"{part!r} is not a repository-relative data path")
+    return repo_root().joinpath(*parts)
+
 
 def strict_int(token: str) -> int:
     if token == "-0" or len(token) > 17 or not INT_RX.fullmatch(token):
@@ -205,7 +247,9 @@ def load(path: str | Path) -> dict[str, Any]:
     return value
 
 def read_local_schema(name: str) -> dict:
-    path = ROOT / "schemas" / name
+    # Through the resolver, not a joined literal: this is the one reader every schema consumer
+    # goes through, so it is where a name that escapes the tree has to be refused.
+    path = data_path("schemas", name)
     try:
         text = path.read_text(encoding="utf-8")
     except OSError as exc:
