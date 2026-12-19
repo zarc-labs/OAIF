@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "711aa5efeac5fb12594b1fc7866410d7ef9a03da",
+  "source_revision": "f74f44617a2ca8db19c9fbdbf7095740a4b8e74e",
   "prior_ci_run": 50433326353,
   "prior_ci_tests": 183,
   "counts": {
@@ -516,8 +516,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "a35d17a5ad9450e8e91b26eda2b9b67ad2ff16c201fe04aa73db72e68d99dd6c",
-      "size": 10458
+      "sha256": "6c4bf11bc3446250d5da918fbe43bff9baf471f908da62059add81d078fd6c7f",
+      "size": 16205
     },
     {
       "path": "specification/review-values.md",
@@ -635,6 +635,11 @@
       "size": 6855
     },
     {
+      "path": "tests/test_release_gates.py",
+      "sha256": "d431ef8f3251e2d3cdb6bc04e893dd20c1b0b1cc7eba24b1039db47c3e57f0cf",
+      "size": 9237
+    },
+    {
       "path": "tests/test_spec_claims.py",
       "sha256": "be3bc08f614a9852fc64f8ab772bac1323ba82445c3aada99d3e94dfe7168e6d",
       "size": 19831
@@ -643,6 +648,11 @@
       "path": "tests/test_status.py",
       "sha256": "c4379740be009a4d40459a456d89168659fe14f02716d0f9e099fc7b20a31bf8",
       "size": 16218
+    },
+    {
+      "path": "tests/test_traceability.py",
+      "sha256": "674354f8ac13e316727d06a6b7a66ab109bd648548499fd742809869d25fdcec",
+      "size": 4220
     },
     {
       "path": "tests/test_value.py",
