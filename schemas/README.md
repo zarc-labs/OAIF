@@ -4,6 +4,7 @@
 - profiles.json: profile-to-required-facet registry; semantic checker resolves it.
 - binding.schema.json: review-only mapping record, separate from the contract. No runtime binding generation is asserted.
 - composition.schema.json: review-only graph with exact identity/version/digest and component roles; not a runtime topology or deployment descriptor.
+- provider-offer.schema.json and consumer-requirement.schema.json: review-only engineering-input records naming an exact contract and binding pin, capability subset, bounded operating needs, identity, evidence reference and validity interval; not trusted advertisements, discovery entries or deployment authorizations.
 - wire-plan.schema.json: exact per-member versioned executable slice plan, cross-checked semantically against the source.
 - model-plan.schema.json and native-plan.schema.json: exact per-member restricted model or native API exercise plans. These plans cannot be interpreted as runtime admission.
 - binding-catalog.schema.json: global evaluation register, with planned and executable-slice states only; no qualified state asserted.
