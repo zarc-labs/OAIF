@@ -3868,15 +3868,20 @@ def _cuda_host_bindings_exchange(n):
     signed=dv.CUdevice(-1)
     if int(signed)!=-1 or repr(signed)!="<CUdevice -1>" or signed==dv.CUdevice(-1):
         fail("native","the signed device wrapper no longer accepts a negative value as itself; the reviewed layer takes a signed integer where every other handle refuses one")
-    for expr,answer in (("dv.CUdevice(2**64)","OverflowError: Python int too large to convert to C long"),
-                        ("dv.CUstream(-1)","OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
-                        ("dv.CUstream(2**64)","OverflowError: Python int too large to convert to C unsigned long"),
-                        ("dv.CUdeviceptr(-1)","OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
-                        ("dv.CUdevice(None)","TypeError: an integer is required"),
-                        ("dv.CUstream('x')","TypeError: an integer is required")):
-        got=_cuda_reported(lambda expr=expr:eval(expr,{"dv":dv}))
+    for label,action,answer in (
+            ("dv.CUdevice(2**64)",lambda:dv.CUdevice(2**64),
+            "OverflowError: Python int too large to convert to C long"),
+            ("dv.CUstream(-1)",lambda:dv.CUstream(-1),
+            "OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
+            ("dv.CUstream(2**64)",lambda:dv.CUstream(2**64),
+            "OverflowError: Python int too large to convert to C unsigned long"),
+            ("dv.CUdeviceptr(-1)",lambda:dv.CUdeviceptr(-1),
+            "OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
+            ("dv.CUdevice(None)",lambda:dv.CUdevice(None),"TypeError: an integer is required"),
+            ("dv.CUstream('x')",lambda:dv.CUstream('x'),"TypeError: an integer is required")):
+        got=_cuda_reported(action)
         if got!=answer:
-            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+            fail("native",f"{label} now reports {got!r} rather than the reviewed {answer!r}")
     for value,literal in ((dv.CUdevice(1.5),"CUdevice"),(dv.CUstream(1.5),"CUstream"),(dv.CUdeviceptr(1.5),"CUdeviceptr")):
         if int(value)!=1:
             fail("native",f"the {literal} wrapper no longer truncates a fractional value to one; it reports {int(value)}")
@@ -3898,16 +3903,16 @@ def _cuda_host_bindings_exchange(n):
         described=rt.cudaGetErrorString(code)
         if int(named[0])!=0 or named[1]!=name or int(described[0])!=0 or described[1]!=text:
             fail("native",f"error code {code} now names {named[1]!r} and describes {described[1]!r} rather than the reviewed {name!r} and {text!r}")
-    for expr,answer in (("rt.cudaGetErrorName(-1)","OverflowError: value too large to convert to enum cudaError"),
-                        ("rt.cudaGetErrorName('nope')","ValueError: invalid literal for int() with base 10: 'nope'"),
-                        ("dv.CUresult(35)","ValueError: 35 is not a valid CUresult"),
-                        ("dv.CUresult(-1)","ValueError: -1 is not a valid CUresult"),
-                        ("rt.cudaError_t(999999)","ValueError: 999999 is not a valid cudaError_t"),
-                        ("rt.cudaError_t('x')","ValueError: x is not a valid cudaError_t"),
-                        ("dv.CUmemorytype(9)","ValueError: 9 is not a valid CUmemorytype")):
-        got=_cuda_reported(lambda expr=expr:eval(expr,{"dv":dv,"rt":rt}))
+    for label,action,answer in (("rt.cudaGetErrorName(-1)",lambda:rt.cudaGetErrorName(-1),"OverflowError: value too large to convert to enum cudaError"),
+            ("rt.cudaGetErrorName('nope')",lambda:rt.cudaGetErrorName('nope'),"ValueError: invalid literal for int() with base 10: 'nope'"),
+            ("dv.CUresult(35)",lambda:dv.CUresult(35),"ValueError: 35 is not a valid CUresult"),
+            ("dv.CUresult(-1)",lambda:dv.CUresult(-1),"ValueError: -1 is not a valid CUresult"),
+            ("rt.cudaError_t(999999)",lambda:rt.cudaError_t(999999),"ValueError: 999999 is not a valid cudaError_t"),
+            ("rt.cudaError_t('x')",lambda:rt.cudaError_t('x'),"ValueError: x is not a valid cudaError_t"),
+            ("dv.CUmemorytype(9)",lambda:dv.CUmemorytype(9),"ValueError: 9 is not a valid CUmemorytype")):
+        got=_cuda_reported(action)
         if got!=answer:
-            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+            fail("native",f"{label} now reports {got!r} rather than the reviewed {answer!r}")
     if int(rt.cudaError_t(35))!=35 or rt.cudaError_t(35).name!="cudaErrorInsufficientDriver":
         fail("native","the runtime error table no longer resolves thirty-five to the insufficient-driver member")
     if dv.CUresult(400).name!="CUDA_ERROR_INVALID_HANDLE" or int(dv.CUresult(1))!=1:
@@ -3936,13 +3941,13 @@ def _cuda_host_bindings_exchange(n):
         fail("native","the two attribute tables no longer place the compute-capability major number at seventy-five under their own names")
     if cu.get_ptx_ver(".version 8.5")!="8.5" or cu.get_ptx_ver("// host comment\n.version 9.0\n.target sm_100\n")!="9.0":
         fail("native","the PTX header reader no longer returns the reviewed version pairs from a directive line and from a directive behind a comment")
-    for expr,answer in (("cu.get_ptx_ver(b'.version 8.5')","TypeError: cannot use a string pattern on a bytes-like object"),
-                        ("cu.get_ptx_ver('no directive')","ValueError: No .version directive found in PTX source. Is it a valid PTX?"),
-                        ("cu.get_minimal_required_cuda_ver_from_ptx_ver('99.9')","ValueError: Unknown or unsupported PTX ISA version: 99.9"),
-                        ("cu.get_minimal_required_cuda_ver_from_ptx_ver(b'8.5')","ValueError: Unknown or unsupported PTX ISA version: b'8.5'")):
-        got=_cuda_reported(lambda expr=expr:eval(expr,{"cu":cu}))
+    for label,action,answer in (("cu.get_ptx_ver(b'.version 8.5')",lambda:cu.get_ptx_ver(b'.version 8.5'),"TypeError: cannot use a string pattern on a bytes-like object"),
+            ("cu.get_ptx_ver('no directive')",lambda:cu.get_ptx_ver('no directive'),"ValueError: No .version directive found in PTX source. Is it a valid PTX?"),
+            ("cu.get_minimal_required_cuda_ver_from_ptx_ver('99.9')",lambda:cu.get_minimal_required_cuda_ver_from_ptx_ver('99.9'),"ValueError: Unknown or unsupported PTX ISA version: 99.9"),
+            ("cu.get_minimal_required_cuda_ver_from_ptx_ver(b'8.5')",lambda:cu.get_minimal_required_cuda_ver_from_ptx_ver(b'8.5'),"ValueError: Unknown or unsupported PTX ISA version: b'8.5'")):
+        got=_cuda_reported(action)
         if got!=answer:
-            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}, whose last case interpolates a byte literal into the message text")
+            fail("native",f"{label} now reports {got!r} rather than the reviewed {answer!r}, whose last case interpolates a byte literal into the message text")
     for ptx,want in (("1.0",1000),("4.2",7000),("7.0",11000),("8.5",12050),("9.0",13000)):
         got=cu.get_minimal_required_cuda_ver_from_ptx_ver(ptx)
         if got!=want:
@@ -4007,16 +4012,16 @@ def _rocm_host_bindings_exchange(n):
         named=hip.hipGetErrorName(hip.hipError_t(code))
         if int(named[0])!=0 or named[1] is not None:
             fail("native",f"error code {code} now answers {named!r}; the reviewed layer reports success with no text at all because the library holding the strings is absent")
-    for expr,answer in (("hip.hipGetErrorName(1)","TypeError: argument 'hip_error' must be of type '_hipError_t__Base'"),
-                        ("hip.hipGetErrorString('x')","TypeError: argument 'hipError' must be of type '_hipError_t__Base'"),
-                        ("hip.hipDeviceGetAttribute(0,0)","TypeError: argument 'attr' must be of type '_hipDeviceAttribute_t__Base'"),
-                        ("hip.hipStreamCreate(0)","TypeError: hipStreamCreate() takes no arguments (1 given)"),
-                        ("hip.hipError_t(4242)","ValueError: 4242 is not a valid hipError_t"),
-                        ("hip.hipError_t('x')","ValueError: 'x' is not a valid hipError_t"),
-                        ("hip.hipMemcpyKind(999)","ValueError: 999 is not a valid hipMemcpyKind")):
-        got=_rocm_reported(lambda expr=expr:eval(expr,{"hip":hip}))
+    for label,action,answer in (("hip.hipGetErrorName(1)",lambda:hip.hipGetErrorName(1),"TypeError: argument 'hip_error' must be of type '_hipError_t__Base'"),
+            ("hip.hipGetErrorString('x')",lambda:hip.hipGetErrorString('x'),"TypeError: argument 'hipError' must be of type '_hipError_t__Base'"),
+            ("hip.hipDeviceGetAttribute(0,0)",lambda:hip.hipDeviceGetAttribute(0,0),"TypeError: argument 'attr' must be of type '_hipDeviceAttribute_t__Base'"),
+            ("hip.hipStreamCreate(0)",lambda:hip.hipStreamCreate(0),"TypeError: hipStreamCreate() takes no arguments (1 given)"),
+            ("hip.hipError_t(4242)",lambda:hip.hipError_t(4242),"ValueError: 4242 is not a valid hipError_t"),
+            ("hip.hipError_t('x')",lambda:hip.hipError_t('x'),"ValueError: 'x' is not a valid hipError_t"),
+            ("hip.hipMemcpyKind(999)",lambda:hip.hipMemcpyKind(999),"ValueError: 999 is not a valid hipMemcpyKind")):
+        got=_rocm_reported(action)
         if got!=answer:
-            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+            fail("native",f"{label} now reports {got!r} rather than the reviewed {answer!r}")
     if len([a for a in dir(hip.hipError_t) if a.startswith("hip")])!=80:
         fail("native",f"the result table now holds {len([a for a in dir(hip.hipError_t) if a.startswith('hip')])} named members rather than the reviewed eighty")
     if len([a for a in dir(hip) if not a.startswith("_")])!=937:
@@ -4118,14 +4123,14 @@ def _rocm_host_bindings_exchange(n):
              f"{_rocm_reported(lambda:hip.hipDeviceptr_t(0).as_c_void_p().value)!r}")
     if address(pointer)!=n or address(stream)!=n:
         fail("native","a wrapper no longer reports the observation itself as its C address, which is how the reviewed layer carries a handle")
-    for expr,answer in (("hip.hipDeviceptr_t('x')","TypeError: unsupported input type: '<class 'str'>'"),
-                        ("hip.hipStream_t(1.5)","TypeError: unsupported input type: '<class 'float'>'"),
-                        ("hip.hipDeviceptr_t(2**64)","OverflowError: Python int too large to convert to C unsigned long"),
-                        ("hip.hipEvent_t(2**80)","OverflowError: Python int too large to convert to C unsigned long"),
-                        ("hip.hipStream_t(2**64)","OverflowError: Python int too large to convert to C unsigned long")):
-        got=_rocm_reported(lambda expr=expr:eval(expr,{"hip":hip}))
+    for label,action,answer in (("hip.hipDeviceptr_t('x')",lambda:hip.hipDeviceptr_t('x'),"TypeError: unsupported input type: '<class 'str'>'"),
+            ("hip.hipStream_t(1.5)",lambda:hip.hipStream_t(1.5),"TypeError: unsupported input type: '<class 'float'>'"),
+            ("hip.hipDeviceptr_t(2**64)",lambda:hip.hipDeviceptr_t(2**64),"OverflowError: Python int too large to convert to C unsigned long"),
+            ("hip.hipEvent_t(2**80)",lambda:hip.hipEvent_t(2**80),"OverflowError: Python int too large to convert to C unsigned long"),
+            ("hip.hipStream_t(2**64)",lambda:hip.hipStream_t(2**64),"OverflowError: Python int too large to convert to C unsigned long")):
+        got=_rocm_reported(action)
         if got!=answer:
-            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+            fail("native",f"{label} now reports {got!r} rather than the reviewed {answer!r}")
     wrapped=hip.hipDeviceptr_t(-1)
     if wrapped.as_c_void_p().value!=2**64-1 or repr(wrapped)!="<Pointer object, _ptr=18446744073709551615>":
         fail("native",f"a negative address now travels as {repr(wrapped)} rather than the reviewed ceiling minus one; the layer no longer accepts it in silence")

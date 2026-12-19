@@ -8,6 +8,44 @@ from oaif import native
 EX=ROOT/"examples/bindings/observation.yaml"
 VALUES=("0","1","305419896","4294967295")
 
+def refusal_rows(first_label):
+    """The (reported text, reviewed text) rows of one refusal table, proven to hold live calls.
+
+    Each table asks a pinned library to do something out of its domain and compares the reported
+    ``Type: message`` against the reviewed answer. The rows used to be expression strings handed to
+    ``eval``, so the label in the refusal and the expression measured were two objects that could
+    drift apart. A row is now (label, the call itself, answer); this reads the file back and refuses
+    a table where a row is not two string constants and a zero-argument lambda, or where the call is
+    not structurally the expression its own label names.
+    """
+    tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+    tables=[]
+    for node in ast.walk(tree):
+        if not isinstance(node,ast.For) or not isinstance(node.target,ast.Tuple):continue
+        if [getattr(t,"id",None) for t in node.target.elts]!=["label","action","answer"]:continue
+        if not isinstance(node.iter,ast.Tuple) or not node.iter.elts:continue
+        tables.append(node.iter.elts)
+    for rows in tables:
+        parsed=[]
+        for element in rows:
+            if not (isinstance(element,ast.Tuple) and len(element.elts)==3):break
+            label,action,answer=element.elts
+            if not (isinstance(label,ast.Constant) and isinstance(label.value,str)):break
+            if not isinstance(action,ast.Lambda) or action.args.args or action.args.posonlyargs \
+                    or action.args.vararg or action.args.kwarg or action.args.kwonlyargs:
+                raise AssertionError(f"row {label.value!r} is not a call taking no arguments")
+            if not (isinstance(answer,ast.Constant) and isinstance(answer.value,str)):break
+            parsed.append((label.value,action.body,answer.value))
+        if parsed and parsed[0][0]==first_label:
+            for label,body,answer in parsed:
+                # The label is what the refusal interpolates; the body is what runs. They must be one
+                # expression, compared structurally so spacing in either spelling stays acceptable.
+                want=ast.dump(ast.parse(label,mode="eval").body)
+                if want!=ast.dump(body):
+                    raise AssertionError(f"row labelled {label!r} runs {ast.unparse(body)!r}")
+            return [(label,answer) for label,_,answer in parsed]
+    raise AssertionError(f"no reviewed refusal table beginning {first_label!r}")
+
 class NativeBindings(unittest.TestCase):
     def setUp(self):
         self.doc=load(EX)
@@ -156,3 +194,68 @@ class NativeBindings(unittest.TestCase):
         self.assertTrue(any(isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)
                             and n.func.attr=="bind" for n in ast.walk(tree)),
                         "no socket bind remains in the slices, so this guard measures nothing")
+
+    def test_native_reports_no_pinned_expression_as_text(self):
+        """The slices never hand a string to the interpreter to find out what a call does.
+
+        Expression text evaluated at runtime is invisible to a reader and to a refactor: renaming
+        ``dv`` or ``cu`` leaves a string that no longer names anything, and the refusal it produces
+        then describes a call the file does not contain. Every reviewed out-of-domain case is now a
+        real expression in a table row, so this guard is what keeps the property global.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        dynamic=[]
+        for node in ast.walk(tree):
+            if not isinstance(node,ast.Call):continue
+            name=getattr(node.func,"id",None) or getattr(node.func,"attr",None)
+            if name in ("eval","exec","compile"):dynamic.append((node.lineno,name))
+        self.assertEqual(dynamic,[],f"expressions evaluated from text at {dynamic}")
+
+    def test_native_cuda_handle_wrapper_refusals_are_live_calls(self):
+        """The six wrapper-domain cases the CUDA host slice reports on."""
+        self.assertEqual(refusal_rows("dv.CUdevice(2**64)"),[
+            ("dv.CUdevice(2**64)","OverflowError: Python int too large to convert to C long"),
+            ("dv.CUstream(-1)","OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
+            ("dv.CUstream(2**64)","OverflowError: Python int too large to convert to C unsigned long"),
+            ("dv.CUdeviceptr(-1)","OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
+            ("dv.CUdevice(None)","TypeError: an integer is required"),
+            ("dv.CUstream('x')","TypeError: an integer is required")])
+
+    def test_native_cuda_error_code_refusals_are_live_calls(self):
+        """The seven error-table domain cases, which mix the runtime and driver enumerations."""
+        self.assertEqual(refusal_rows("rt.cudaGetErrorName(-1)"),[
+            ("rt.cudaGetErrorName(-1)","OverflowError: value too large to convert to enum cudaError"),
+            ("rt.cudaGetErrorName('nope')","ValueError: invalid literal for int() with base 10: 'nope'"),
+            ("dv.CUresult(35)","ValueError: 35 is not a valid CUresult"),
+            ("dv.CUresult(-1)","ValueError: -1 is not a valid CUresult"),
+            ("rt.cudaError_t(999999)","ValueError: 999999 is not a valid cudaError_t"),
+            ("rt.cudaError_t('x')","ValueError: x is not a valid cudaError_t"),
+            ("dv.CUmemorytype(9)","ValueError: 9 is not a valid CUmemorytype")])
+
+    def test_native_cuda_ptx_version_refusals_are_live_calls(self):
+        """The four PTX header cases, including the one whose answer interpolates a byte literal."""
+        self.assertEqual(refusal_rows("cu.get_ptx_ver(b'.version 8.5')"),[
+            ("cu.get_ptx_ver(b'.version 8.5')","TypeError: cannot use a string pattern on a bytes-like object"),
+            ("cu.get_ptx_ver('no directive')","ValueError: No .version directive found in PTX source. Is it a valid PTX?"),
+            ("cu.get_minimal_required_cuda_ver_from_ptx_ver('99.9')","ValueError: Unknown or unsupported PTX ISA version: 99.9"),
+            ("cu.get_minimal_required_cuda_ver_from_ptx_ver(b'8.5')","ValueError: Unknown or unsupported PTX ISA version: b'8.5'")])
+
+    def test_native_rocm_argument_type_refusals_are_live_calls(self):
+        """The seven HIP argument-domain cases the ROCm host slice reports on."""
+        self.assertEqual(refusal_rows("hip.hipGetErrorName(1)"),[
+            ("hip.hipGetErrorName(1)","TypeError: argument 'hip_error' must be of type '_hipError_t__Base'"),
+            ("hip.hipGetErrorString('x')","TypeError: argument 'hipError' must be of type '_hipError_t__Base'"),
+            ("hip.hipDeviceGetAttribute(0,0)","TypeError: argument 'attr' must be of type '_hipDeviceAttribute_t__Base'"),
+            ("hip.hipStreamCreate(0)","TypeError: hipStreamCreate() takes no arguments (1 given)"),
+            ("hip.hipError_t(4242)","ValueError: 4242 is not a valid hipError_t"),
+            ("hip.hipError_t('x')","ValueError: 'x' is not a valid hipError_t"),
+            ("hip.hipMemcpyKind(999)","ValueError: 999 is not a valid hipMemcpyKind")])
+
+    def test_native_rocm_pointer_wrapper_refusals_are_live_calls(self):
+        """The five pointer/event/stream wrapper cases, whose texts come from the vendored layer."""
+        self.assertEqual(refusal_rows("hip.hipDeviceptr_t('x')"),[
+            ("hip.hipDeviceptr_t('x')","TypeError: unsupported input type: '<class 'str'>'"),
+            ("hip.hipStream_t(1.5)","TypeError: unsupported input type: '<class 'float'>'"),
+            ("hip.hipDeviceptr_t(2**64)","OverflowError: Python int too large to convert to C unsigned long"),
+            ("hip.hipEvent_t(2**80)","OverflowError: Python int too large to convert to C unsigned long"),
+            ("hip.hipStream_t(2**64)","OverflowError: Python int too large to convert to C unsigned long")])
