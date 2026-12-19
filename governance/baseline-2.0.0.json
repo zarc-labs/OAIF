@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "50a202412b31791ecbf24b37971e425f9de465ce",
+  "source_revision": "a6baa63647535c7dfe6986216a8b746963253cad",
   "prior_ci_run": 50428520058,
   "prior_ci_tests": 158,
   "counts": {
@@ -341,13 +341,13 @@
     },
     {
       "path": "oaif/digest_index.py",
-      "sha256": "2d788ed025d8703f8f9bfffddac1974abae84347697fce682ce5faceafea3f39",
-      "size": 18554
+      "sha256": "e126e8b01977b3cf5a07cb02abb9e5049b506bde51eba4989441ac7f756d9d5c",
+      "size": 18644
     },
     {
       "path": "oaif/interop.py",
-      "sha256": "73924ed5fd6c40641d15835d0d697db3909c5c1013759aab2dc1e6e623721518",
-      "size": 13998
+      "sha256": "f72ff47bb042f4f849e3e328dac55a124aff1fba8520f9b838ff011fae51445e",
+      "size": 13962
     },
     {
       "path": "oaif/models.py",
@@ -586,7 +586,7 @@
     },
     {
       "path": "tests/test_digest_index.py",
-      "sha256": "10bc75db5ee02e015ab7da97e774db9ea4342240ec4068170631454c5f9e1f28",
+      "sha256": "261683477b65587a99976e81cc8808030a06da7d89f6828a973ec738b71a08c4",
       "size": 9471
     },
     {
