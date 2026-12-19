@@ -96,6 +96,20 @@ class NativeStackBindings(unittest.TestCase):
             with self.subTest(v=v):
                 self.assertEqual(native.opcua_variable_u32(DOC, p, v)["value"], v)
 
+    def test_native_lin_ldf_signal(self):
+        p = self.p("lin_ldf_signal_u32")
+        for v in VALUES:
+            self.assertEqual(native.lin_ldf_signal_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.lin_ldf_signal_u32(DOC, p, "4294967296")
+
+    def test_native_reqif_attribute(self):
+        p = self.p("reqif_attribute_u32")
+        for v in VALUES:
+            self.assertEqual(native.reqif_attribute_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.reqif_attribute_u32(DOC, p, "-1")
+
 
 if __name__ == "__main__":
     unittest.main()
