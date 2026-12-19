@@ -45,10 +45,12 @@ RANGE_TOKEN_RX = re.compile(
 # free of spaces, control and non-ASCII text, starts it on a term rather than an operator and ends it
 # on a term, an annotation or a closing group rather than on a dangling operator. An underscore is
 # admitted only inside a term, which is where a code set writes it (an annotation, a variant suffix);
-# no admitted code set makes it a leading or trailing character. Parenthesis and brace balance is
-# context-free, not lexical, and is deliberately not claimed here.
+# no admitted code set makes it a leading or trailing character. The hyphen is last in the interior
+# class on purpose: written as `+-_` it reads as the ASCII span U+002B..U+005F, which silently
+# admits ',', ':', ';', '<', '=', '>', '?', '@' and the backslash between two terms. Parenthesis and
+# brace balance is context-free, not lexical, and is deliberately not claimed here.
 UNIT_RX = re.compile(
-    r"^[A-Za-z0-9%{(\[](?:[A-Za-z0-9%{}()\[\]/.^*+-_]*[A-Za-z0-9%}\])])?(?![\s\S])")
+    r"^[A-Za-z0-9%{(\[](?:[A-Za-z0-9%{}()\[\]/.^*_+-]*[A-Za-z0-9%}\])])?(?![\s\S])")
 NUM_LIKE = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?\Z")
 PRIMITIVES = {"bool", "unit", "decimal", "rational", "float16", "float32",
               "float64", "bfloat16", *[f"{p}{n}" for p in ("int", "uint") for n in (8,16,32,64)]}

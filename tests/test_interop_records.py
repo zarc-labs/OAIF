@@ -467,6 +467,49 @@ class InteropRecords(unittest.TestCase):
                 for good in ("1", "-1", "1.5", "-1/2", "0"):
                     self.assertTrue(checker.is_valid({"unit": "m", "range": [good, "2"]}),
                                     f"{good} is a declared endpoint form")
+        # interface.schema.json carries the same $defs/unit block and is not one of the two records
+        # this loop walks, so pin it here instead of leaving it free to drift from the checker.
+        self.assertEqual(read_local_schema("interface.schema.json")["$defs"]["unit"]["pattern"],
+                         UNIT_RX.pattern,
+                         "the interface unit vocabulary diverged from oaif.contract.UNIT_RX")
+
+    def test_ir_unit_class_admits_no_ascii_range_span(self):
+        """``+-_`` inside a character class is the span U+002B..U+005F, not three literals.
+
+        Read as a span it admitted ',', ':', ';', '<', '=', '>', '?', '@' and the backslash as
+        interior characters of a unit code -- nine ASCII positions the specification never declares
+        -- which is fail-open intake at the vocabulary check rather than a style complaint. The
+        hyphen now sits last in all four copies of the pattern. Both directions are asserted so a
+        reorder that recreates the span cannot pass as cosmetic, and the schemas are checked
+        behaviourally as well as textually because a normative schema that disagrees with the
+        checker is a second authority.
+        """
+        from oaif.contract import UNIT_RX
+        range_only = (",", ":", ";", "<", "=", ">", "?", "@", chr(92))
+        intended = ("m", "m/s", "kg.m-2", "m.s-1", "m_2", "%", "rad/s2", "m^2", "(m/s)", "{custom}")
+        for character in range_only:
+            with self.subTest(character=character):
+                self.assertFalse(UNIT_RX.fullmatch("m" + character + "s"),
+                                 f"{character!r} is still admitted between two terms")
+        for form in intended:
+            with self.subTest(form=form):
+                self.assertTrue(UNIT_RX.fullmatch(form), f"{form!r} is a declared unit form")
+        patterns = {UNIT_RX.pattern,
+                    read_local_schema("interface.schema.json")["$defs"]["unit"]["pattern"],
+                    read_local_schema("provider-offer.schema.json")["$defs"]["unit"]["pattern"],
+                    read_local_schema("consumer-requirement.schema.json")["$defs"]["unit"]["pattern"]}
+        self.assertEqual(len(patterns), 1,
+                         f"the unit vocabulary is declared {len(patterns)} different ways")
+        for name in ("interface", "provider-offer", "consumer-requirement"):
+            schema = read_local_schema(f"{name}.schema.json")
+            checker = Draft202012Validator({"$defs": schema["$defs"], "$ref": "#/$defs/unit"})
+            for character in range_only:
+                with self.subTest(schema=name, character=character):
+                    self.assertFalse(checker.is_valid("m" + character + "s"),
+                                     f"{name} schema admits {character!r} as a unit code")
+            for form in ("m/s", "kg.m-2", "m_2"):
+                with self.subTest(schema=name, form=form):
+                    self.assertTrue(checker.is_valid(form), f"{name} schema refuses {form!r}")
 
 
 if __name__ == "__main__":
