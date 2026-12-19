@@ -121,6 +121,7 @@
               "ble_att_u32",
               "odx_dop_u32",
               "xcp_can_u32",
+              "matter_tlv_u32",
               "tsn_8021q_frame_u32",
               "ais140_packet_u32",
               "a2l_description_u32"
@@ -240,6 +241,7 @@
                     "ble_att_u32",
                     "odx_dop_u32",
                     "xcp_can_u32",
+                    "matter_tlv_u32",
                     "tsn_8021q_frame_u32",
                     "ais140_packet_u32",
                     "a2l_description_u32"

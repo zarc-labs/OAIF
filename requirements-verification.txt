@@ -139,3 +139,23 @@ a2lmodel==0.0.2
 # tables of the instance that widens them, so the slice builds a fresh parser per observation.
 # Imported only inside the slice function and never at module scope.
 ais140-parser==1.0.0
+# home-assistant-chip-clusters 2025.7.0: the MATTER slice. Its PyPI metadata declares License:
+# Apache with the OSI classifier Apache Software License and ships the LICENSE file, so it is
+# Apache-2.0 like this repository, and the two libraries it pulls in declare BSD License (aenum)
+# and MIT (dacite). It is test-only: no OAIF artifact is distributed with or linked against it and
+# no OAIF consumer is asked for it. For a Linux x86_64 Python 3.12 runner the only published
+# archive is the pure-python wheel home_assistant_chip_clusters-2025.7.0-py3-none-any.whl at
+# 176688 bytes, and it carries no compiled extension at all: the installed tree holds eighteen
+# files, none of them shared objects, the largest being the generated cluster model. Importing it
+# adds nothing to sys.path, which was measured before and after the import, and the top-level chip
+# package is a namespace package with no __init__.py, which is why the transport module of the same
+# name fails to import. Its metadata declares requires_python >=3.7 while its classifiers stop at
+# Python 3.9 and the wheel tag is the ABI-free py3-none-any, so neither the ceiling nor the tag
+# restricts the runner. It declares two requirements, dacite and aenum, both unbounded and neither
+# pinned above nor present in the resolved verification environment. Installing this release into
+# the pinned verification environment was measured to add exactly aenum 3.1.18 and dacite 1.9.3
+# beside it, and those two are resolved by pip at install time and are NOT pinned here, as with the
+# odxtools and pyxcp closures above. The 34179858-byte home-assistant-chip-core wheel, which carries
+# the compiled Matter stack, is deliberately not installed: the slice needs the cluster data model
+# and the TLV codec only. Imported only inside the slice function and never at module scope.
+home-assistant-chip-clusters==2025.7.0

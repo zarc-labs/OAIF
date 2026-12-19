@@ -56,6 +56,7 @@ PROFILES={
     "a2l_description_u32": "ASAM MCD-2 MC description parsed into measurement, characteristic, memory-segment and XCP protocol-layer tables by the pinned A2L model, re-serialised and parsed again",
     "ais140_packet_u32": "AIS-140 vehicle-tracking sentence framing, header tables, positional dissection and checksum helper carried by the pinned third-party parser",
     "tsn_8021q_frame_u32": "IEEE 802.1Q, 802.1ad and 802.1ah priority tags and the IEEE 802.1AB LLDP bridge TLVs, encoded and dissected by the pinned frame model",
+    "matter_tlv_u32": "Matter cluster attribute TLV encoding, dissection and tag-width behaviour and the pinned cluster data model tables read through the generated model",
 }
 
 def plan(contract,member,profile):
@@ -3428,4 +3429,235 @@ def tsn_8021q_frame_u32(contract,p,value):
     """Encode and dissect one observation as an IEEE 802.1Q priority tag, an 802.1ah backbone tag and an IEEE 802.1AB LLDP bridge TLV chain."""
     p=check_plan(contract,p,"tsn_8021q_frame_u32");n=checked_value(contract,p,value)
     _tsn_8021q_frame_exchange(n)
+    return _result(contract,p,n)
+
+
+_MATTER="2025.7.0"
+
+def _chip_clusters_pinned():
+    """Refuse any home-assistant-chip-clusters other than the pinned Matter cluster and TLV model."""
+    import importlib.metadata as metadata
+    found=metadata.version("home-assistant-chip-clusters")
+    if found!=_MATTER:
+        fail("native",f"home-assistant-chip-clusters {_MATTER} is the pinned Matter cluster and TLV model, found {found}")
+
+def _matter_measured(label,got,want):
+    """Pin one measured behaviour of the Matter model against the value observed for it."""
+    if got!=want:
+        fail("native",f"the pinned Matter model reports {label} as {got!r} rather than the measured {want!r}")
+
+def _matter_outcome(action):
+    """Return the refusal text of an action the pinned model was measured to reject."""
+    try:
+        return f"accepted as {action()!r}"
+    except Exception as err:
+        return f"{type(err).__name__}: {err}"
+
+def _matter_import(name):
+    """Import a module of the pinned distribution, refusing any that it does not ship."""
+    import importlib
+    return importlib.import_module(name)
+
+def _matter_top_list(value):
+    """Encode one anonymous array holding the value through the pinned codec."""
+    from chip import tlv as m
+    writer=m.TLVWriter();writer.put(None,[value]);return bytes(writer.encoding).hex()
+
+def _matter_nested():
+    """Encode a mapping under a context tag so the measured tag ordering is exercised."""
+    from chip import tlv as m
+    writer=m.TLVWriter();writer.startStructure(None);writer.put(5,{1:m.uint(2),9:m.uint(3)});writer.endContainer()
+    return bytes(writer.encoding).hex()
+
+def _matter_exchange(n):
+    """Carry one observation through the pinned Matter TLV codec, its generated cluster model and its command and struct framing."""
+    _chip_clusters_pinned()
+    from chip import tlv as m
+    from chip.clusters import Objects as O
+    from chip.clusters import ClusterObjects as CO
+    from chip.clusters.Types import NullValue
+    from chip.ChipUtility import ChipUtility as CU
+    def top(value):
+        writer=m.TLVWriter();writer.put(None,value);return bytes(writer.encoding)
+    def read(buf):
+        return m.TLVReader(bytes(buf)).get()["Any"]
+    def framed(tag,value):
+        writer=m.TLVWriter();writer.startStructure(None);writer.put(tag,value);writer.endContainer()
+        return bytes(writer.encoding)
+    def loose(tag,value):
+        writer=m.TLVWriter();writer.put(tag,value)
+        return bytes(writer.encoding)
+    def opened(tag,value):
+        writer=m.TLVWriter();writer.startStructure(None);writer.put(tag,value)
+        return bytes(writer.encoding)
+    def arrayed(tag,value):
+        writer=m.TLVWriter();writer.startArray(None);writer.put(tag,value)
+        return bytes(writer.encoding)
+    le=n.to_bytes(4,"little");big=n.to_bytes(4,"big")
+    width=1 if n<=m.UINT8_MAX else (2 if n<=m.UINT16_MAX else 4)
+    octets=le[:width]
+    utype=4+(0 if width==1 else (1 if width==2 else 2))
+    anon=bytes([utype])+octets
+    swidth=1 if n<=m.INT8_MAX else (2 if n<=m.INT16_MAX else (4 if n<=m.INT32_MAX else 8))
+    snibble={1:0,2:1,4:2,8:3}[swidth]
+    signed=bytes([snibble])+n.to_bytes(swidth,"little")
+    attr=O.GeneralCommissioning.Attributes.Breadcrumb
+    cmd_cls=O.GeneralCommissioning.Commands.ArmFailSafe
+    struct_cls=O.Descriptor.Structs.DeviceTypeStruct
+    list_attr=O.Descriptor.Attributes.DeviceTypeList
+    servers=O.Descriptor.Attributes.ServerList
+    enum=O.OnOff.Enums.StartUpOnOffEnum
+    nullable=O.OnOff.Attributes.StartUpOnOff
+    _matter_measured("element type table size",len(m.ElementTypes),25)
+    _matter_measured("tag control table size",len(m.TagControls),8)
+    _matter_measured("tag control names",[m.TagControls[c] for c in (0,32,64,96,128,160,192,224)],
+                     ["Anonymous","Context 1-byte","Common Profile 2-byte","Common Profile 4-byte",
+                      "Implicit Profile 2-byte","Implicit Profile 4-byte","Fully Qualified 6-byte","Fully Qualified 8-byte"])
+    _matter_measured("widest observation of the plan",m.UINT32_MAX,4294967295)
+    _matter_measured("end of collection element",m.TLVEndOfContainer,24)
+    _matter_measured("boolean element octets",(m.TLVBoolean_False,m.TLVBoolean_True),(8,9))
+    _matter_measured("breadcrumb identity",(attr.cluster_id,attr.attribute_id),(48,0))
+    buf=bytes(attr.ToTLV(None,m.uint(n)))
+    _matter_measured("breadcrumb wire form",(buf.hex(),len(buf)),(anon.hex(),1+width))
+    _matter_measured("breadcrumb control element",m.ElementTypes[buf[0]],f"Unsigned Integer {width}-byte value")
+    back=attr.FromTLV(buf)
+    _matter_measured("breadcrumb dissection",(int(back),type(back).__name__),(n,"uint"))
+    _matter_measured("breadcrumb plain integer form",bytes(attr.ToTLV(None,n)),buf)
+    _matter_measured("breadcrumb fractional input truncation",bytes(attr.ToTLV(None,float(n)+0.25)),buf)
+    _matter_measured("breadcrumb sixty-four bit form",bytes(attr.ToTLV(None,m.uint(2**63))),b"\x07"+(2**63).to_bytes(8,"little"))
+    _matter_measured("breadcrumb text refusal",_matter_outcome(lambda:attr.ToTLV(None,"OAIF")),
+                     "ValueError: Field . expected <class 'chip.tlv.uint'>, but got <class 'str'>")
+    _matter_measured("breadcrumb negative refusal",_matter_outcome(lambda:attr.ToTLV(None,-1)),
+                     "ValueError: Field . expected <class 'chip.tlv.uint'>, but got <class 'int'>")
+    _matter_measured("breadcrumb null refusal",_matter_outcome(lambda:attr.ToTLV(None,NullValue)),
+                     "ValueError: Field . was not nullable, but got a null")
+    _matter_measured("breadcrumb absent refusal",_matter_outcome(lambda:attr.ToTLV(None,None)),
+                     "ValueError: Field . was not optional, but encountered None")
+    _matter_measured("breadcrumb oversized refusal",_matter_outcome(lambda:attr.ToTLV(None,m.uint(2**64))),
+                     "ValueError: Integer value out of range")
+    _matter_measured("negative unsigned wrapper refusal",_matter_outcome(lambda:m.uint(-1)),
+                     "TypeError: expecting positive value, got negative value of -1 instead")
+    _matter_measured("signed wire form of the same observation",(signed.hex(),len(signed)),(f"{snibble:02x}"+n.to_bytes(swidth,"little").hex(),1+swidth))
+    _matter_measured("signed control element",m.ElementTypes[signed[0]],f"Signed Integer {swidth}-byte value")
+    _matter_measured("signed and unsigned framings differ",signed[0]!=buf[0],True)
+    struct=framed(1,m.uint(n))
+    _matter_measured("structure framing",(struct.hex(),len(struct)),("15"+f"{0x20+utype:02x}01"+octets.hex()+"18",4+width))
+    _matter_measured("structure dissection",read(struct),{1:n})
+    _matter_measured("structure control names",[m.TagControls[struct[1]&0xE0],m.ElementTypes[struct[1]&0x1F]],["Context 1-byte",f"Unsigned Integer {width}-byte value"])
+    _matter_measured("anonymous tag inside a structure",_matter_outcome(lambda:opened(None,m.uint(n))),
+                     "ValueError: Attempt to encode anonymous tag within TLV structure")
+    _matter_measured("array framing",_matter_top_list(m.uint(n)),"16"+anon.hex()+"18")
+    _matter_measured("array dissection",read(bytes.fromhex("16"+anon.hex()+"18")),[n])
+    _matter_measured("array length",len(bytes.fromhex("16"+anon.hex()+"18")),3+width)
+    _matter_measured("nested dictionary tag order",_matter_nested(),"1535052401022409031818")
+    _matter_measured("context tag outside a container",_matter_outcome(lambda:loose(1,m.uint(n))),
+                     "ValueError: Attempt to encode context-specific TLV tag at top level")
+    _matter_measured("context tag above one octet",_matter_outcome(lambda:opened(256,m.uint(n))),
+                     "ValueError: Context-specific TLV tag number out of range")
+    _matter_measured("negative context tag",_matter_outcome(lambda:opened(-1,m.uint(n))),
+                     "ValueError: Context-specific TLV tag number out of range")
+    _matter_measured("context tag inside an array",_matter_outcome(lambda:arrayed(1,m.uint(n))),
+                     "ValueError: Attempt to encode context-specific tag within TLV array")
+    _matter_measured("profile tag inside an array",_matter_outcome(lambda:arrayed((0,1),m.uint(n))),
+                     "ValueError: Attempt to encode profile-specific tag within TLV array")
+    _matter_measured("profile tag beyond one octet",_matter_outcome(lambda:opened((0,2**32),m.uint(n))),
+                     "ValueError: TLV tag number out of range")
+    _matter_measured("profile identifier beyond one octet",_matter_outcome(lambda:opened((2**32,1),m.uint(n))),
+                     "ValueError: TLV profile id value out of range")
+    _matter_measured("unsupported container type",_matter_outcome(lambda:m.TLVWriter().startContainer(None,0x04)),
+                     "ValueError: Invalid TLV container type")
+    _matter_measured("unsupported python value",_matter_outcome(lambda:m.TLVWriter().put(None,object())),
+                     "ValueError: Attempt to TLV encode unsupported value")
+    _matter_measured("truncated value octets",_matter_outcome(lambda:read(buf[:-1])),
+                     f"error: unpack requires a buffer of {width} bytes")
+    _matter_measured("empty reader",m.TLVReader(b"").get(),{})
+    _matter_measured("sort key of an anonymous tag",m.tlvTagToSortKey(None),-1)
+    _matter_measured("sort key of a context tag",m.tlvTagToSortKey(5),5)
+    _matter_measured("sort key of a profile pair",m.tlvTagToSortKey((0,5)),8589934597)
+    _matter_measured("sort key of an anonymous profile pair",m.tlvTagToSortKey((None,5)),4294967301)
+    _matter_measured("sort key of a fully qualified pair",m.tlvTagToSortKey((0x235A0000,5)),2547348547821371397)
+    _matter_measured("sort key of a text tag",_matter_outcome(lambda:m.tlvTagToSortKey("x")),"ValueError: Invalid TLV tag")
+    _matter_measured("text string framing",top("OAIF").hex(),"0c044f414946")
+    _matter_measured("byte string framing",top(b"\xde\xad").hex(),"1002dead")
+    _matter_measured("boolean framings",(top(True).hex(),top(False).hex()),("09","08"))
+    _matter_measured("null framing",top(None).hex(),"14")
+    _matter_measured("single precision loss on the wire",read(top(m.float32(2**24+1))),16777216.0)
+    _matter_measured("cluster registry size",len(CO.ALL_CLUSTERS),140)
+    _matter_measured("attribute registry size",len(CO.ALL_ATTRIBUTES),140)
+    _matter_measured("total qualified attributes",sum(len(a) for a in CO.ALL_ATTRIBUTES.values()),1854)
+    _matter_measured("clusters with accepted commands",len(CO.ALL_ACCEPTED_COMMANDS),90)
+    _matter_measured("total accepted commands",sum(len(c) for c in CO.ALL_ACCEPTED_COMMANDS.values()),380)
+    _matter_measured("total generated commands",sum(len(c) for c in CO.ALL_GENERATED_COMMANDS.values()),113)
+    _matter_measured("total events",sum(len(e) for e in CO.ALL_EVENTS.values()),126)
+    _matter_measured("reviewed cluster identifiers",{c.__name__:cid for cid,c in CO.ALL_CLUSTERS.items()
+                     if c.__name__ in ("OnOff","LevelControl","Descriptor","BasicInformation","GeneralCommissioning",
+                                        "NetworkCommissioning","AdministratorCommissioning","OperationalCredentials")},
+                     {"OnOff":6,"LevelControl":8,"Descriptor":29,"BasicInformation":40,"GeneralCommissioning":48,
+                      "NetworkCommissioning":49,"AdministratorCommissioning":60,"OperationalCredentials":62})
+    _matter_measured("general commissioning accepted commands",{i:c.__name__ for i,c in CO.ALL_ACCEPTED_COMMANDS[48].items()},
+                     {0:"ArmFailSafe",2:"SetRegulatoryConfig",4:"CommissioningComplete",6:"SetTCAcknowledgements"})
+    _matter_measured("general commissioning generated commands",{i:c.__name__ for i,c in CO.ALL_GENERATED_COMMANDS[48].items()},
+                     {1:"ArmFailSafeResponse",3:"SetRegulatoryConfigResponse",5:"CommissioningCompleteResponse",7:"SetTCAcknowledgementsResponse"})
+    _matter_measured("descriptor attribute identifiers",sorted(CO.ALL_ATTRIBUTES[29]),[0,1,2,3,4,5,65528,65529,65531,65532,65533])
+    _matter_measured("on off attribute identifiers",sorted(CO.ALL_ATTRIBUTES[6]),[0,16384,16385,16386,16387,65528,65529,65531,65532,65533])
+    cmd=cmd_cls(expiryLengthSeconds=m.uint(60),breadcrumb=m.uint(n))
+    cbuf=bytes(cmd.ToTLV())
+    _matter_measured("failsafe command framing",(cbuf.hex(),len(cbuf)),("1524003c"+f"{0x20+utype:02x}01"+octets.hex()+"18",7+width))
+    _matter_measured("failsafe command dissection",(int(cmd_cls.FromTLV(cbuf).breadcrumb),int(cmd_cls.FromTLV(cbuf).expiryLengthSeconds),
+                     cmd.response_type,cmd.cluster_id,cmd.command_id,cmd.is_client),(n,60,"ArmFailSafeResponse",48,0,True))
+    _matter_measured("failsafe command defaults",bytes(cmd_cls().ToTLV()),b"\x15\x24\x00\x00\x24\x01\x00\x18")
+    _matter_measured("failsafe command mapping",__import__("dataclasses").asdict(cmd),{"expiryLengthSeconds":60,"breadcrumb":n})
+    _matter_measured("failsafe command typed mapping",(lambda c:(int(c.breadcrumb),type(c.breadcrumb).__name__))(cmd_cls.FromDict({"expiryLengthSeconds":m.uint(1),"breadcrumb":m.uint(n)})),(n,"uint"))
+    _matter_measured("failsafe command plain mapping",_matter_outcome(lambda:cmd_cls.FromDict({"expiryLengthSeconds":1,"breadcrumb":1})),
+                     'WrongTypeError: wrong value type for field "expiryLengthSeconds" - should be "uint" instead of value "1" of type "int"')
+    _matter_measured("failsafe command unknown field",_matter_outcome(lambda:cmd_cls(nope=1)),
+                     "TypeError: GeneralCommissioning.Commands.ArmFailSafe.__init__() got an unexpected keyword argument 'nope'")
+    _matter_measured("timed invoke flag of an unsolicited command",cmd_cls.must_use_timed_invoke,False)
+    _matter_measured("timed invoke flag of a commissioning window",O.AdministratorCommissioning.Commands.OpenCommissioningWindow.must_use_timed_invoke,True)
+    sobj=struct_cls(deviceType=m.uint(n),revision=m.uint(2))
+    sbuf=bytes(sobj.ToTLV())
+    _matter_measured("device type struct framing",(sbuf.hex(),len(sbuf)),("15"+f"{0x20+utype:02x}00"+octets.hex()+"24010218",7+width))
+    _matter_measured("device type struct dissection",(int(struct_cls.FromTLV(sbuf).deviceType),int(struct_cls.FromTLV(sbuf).revision)),(n,2))
+    _matter_measured("device type struct field labels",[f.Label for f in struct_cls.descriptor.Fields],["deviceType","revision"])
+    _matter_measured("device type struct tag lookup",(struct_cls.descriptor.GetFieldByTag(0).Label,struct_cls.descriptor.GetFieldByTag(99),
+                     struct_cls.descriptor.GetFieldByLabel("revision").Tag),("deviceType",None,1))
+    _matter_measured("device type struct mapping",dict(struct_cls.descriptor.TLVToDict(sbuf)),{"deviceType":n,"revision":2})
+    _matter_measured("device type struct unknown field",_matter_outcome(lambda:struct_cls(deviceType=m.uint(1),revision=m.uint(1),nope=1)),
+                     "TypeError: Descriptor.Structs.DeviceTypeStruct.__init__() got an unexpected keyword argument 'nope'")
+    _matter_measured("device type struct plain mapping",_matter_outcome(lambda:struct_cls.FromDict({"deviceType":n,"revision":1})),
+                     f'WrongTypeError: wrong value type for field "deviceType" - should be "uint" instead of value "{n}" of type "int"')
+    lbuf=bytes(list_attr.ToTLV(None,[struct_cls(deviceType=m.uint(n),revision=m.uint(1))]))
+    _matter_measured("device type list framing",(lbuf.hex(),len(lbuf)),("1615"+f"{0x20+utype:02x}00"+octets.hex()+"2401011818",9+width))
+    _matter_measured("device type list dissection",int(list_attr.FromTLV(lbuf)[0].deviceType),n)
+    vbuf=bytes(servers.ToTLV(None,[m.uint(n)]))
+    _matter_measured("server list framing",(vbuf.hex(),len(vbuf)),("16"+anon.hex()+"18",3+width))
+    _matter_measured("server list dissection",[int(v) for v in servers.FromTLV(vbuf)],[n])
+    _matter_measured("start up on off members",{e.name:int(e) for e in enum},{"kOff":0,"kOn":1,"kToggle":2,"kUnknownEnumValue":3})
+    _matter_measured("start up on off base classes",[c.__name__ for c in enum.__mro__[:3]],["StartUpOnOffEnum","MatterIntEnum","IntEnum"])
+    _matter_measured("out of range enumeration remap",(enum(n).name,int(enum(n))),
+                     (({0:"kOff",1:"kOn",2:"kToggle"}.get(n,"kUnknownEnumValue")),{0:0,1:1,2:2}.get(n,3)))
+    _matter_measured("enumeration through a nullable attribute",(nullable.ToTLV(None,enum.kToggle).hex(),nullable.ToTLV(None,None).hex(),nullable.ToTLV(None,NullValue).hex()),
+                     ("0402","","14"))
+    _matter_measured("nullable null dissection",repr(nullable.FromTLV(b"\x14")),"Null")
+    _matter_measured("enumeration round trip",(nullable.FromTLV(b"\x04\x02").name,repr(nullable.FromTLV(b"\x04\x02"))),("kToggle","<StartUpOnOffEnum.kToggle: 2>"))
+    for cluster in (O.OnOff,O.Descriptor,O.GeneralCommissioning,O.LevelControl):
+        _matter_measured(f"whole cluster encoding for {cluster.__name__}",_matter_outcome(lambda c=cluster:c().ToTLV()),
+                         "ValueError: Context-specific TLV tag number out of range")
+    _matter_measured("widest field tag of a reviewed cluster",max(f.Tag for f in O.OnOff.descriptor.Fields),65533)
+    _matter_measured("little endian hex helper",CU.ByteArrayToHex(bytearray(le)),le.hex())
+    _matter_measured("big endian hex helper",CU.Hexlify(bytearray(big)),big.hex())
+    _matter_measured("all zero helper",(CU.IsByteArrayAllZeros(bytearray(4)),CU.IsByteArrayAllZeros(bytearray(le))),(True,n==0))
+    _matter_measured("transport cluster module absent",_matter_outcome(lambda:_matter_import("chip.clusters.CHIPClusters")),
+                     "ImportError: cannot import name 'exceptions' from 'chip' (unknown location)")
+    _matter_measured("model self test fixtures absent",_matter_outcome(lambda:_matter_import("chip.clusters.TestObjects")),
+                     "AttributeError: type object 'Off' has no attribute 'is_client'")
+    _matter_measured("attribute path module absent",_matter_outcome(lambda:_matter_import("chip.clusters.Attribute")),
+                     "ModuleNotFoundError: No module named 'chip.clusters.Attribute'")
+    _matter_measured("interaction module absent",_matter_outcome(lambda:_matter_import("chip.interaction_manager")),
+                     "ModuleNotFoundError: No module named 'chip.interaction_manager'")
+
+def matter_tlv_u32(contract,p,value):
+    """Encode and dissect one observation with the pinned Matter TLV codec and its generated cluster model."""
+    p=check_plan(contract,p,"matter_tlv_u32");n=checked_value(contract,p,value)
+    _matter_exchange(n)
     return _result(contract,p,n)
