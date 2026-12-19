@@ -20,7 +20,14 @@
         "flatbuffers_table_u32",
         "arrow_c_data_u32",
         "fmi3_cs_u32",
-        "onnx_cpu_identity_u32"
+        "onnx_cpu_identity_u32",
+        "parquet_column_u32",
+        "grpc_unary_u32",
+        "zenoh_keyexpr_u32",
+        "opcua_variable_u32",
+        "graphql_scalar_u32",
+        "mdf_channel_u32",
+        "dds_rtps_u32"
       ]
     },
     "profile_version": {

@@ -1,0 +1,63 @@
+"""Binding slices exercised through each technology's own SDK, not an OAIF codec.
+
+Missing SDKs fail the campaign; nothing here skips.
+"""
+import unittest
+from oaif import native
+from oaif.contract import ROOT, load, InvalidContract
+
+DOC = load(ROOT / "examples/bindings/observation.yaml")
+VALUES = ("0", "1", "305419896", "4294967295")
+EXCHANGED = ("0", "4294967295")
+
+
+class NativeStackBindings(unittest.TestCase):
+    def p(self, profile):
+        return native.plan(DOC, "count", profile)
+
+    def test_native_parquet_column(self):
+        p = self.p("parquet_column_u32")
+        for v in VALUES:
+            self.assertEqual(native.parquet_column_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.parquet_column_u32(DOC, p, "4294967296")
+
+    def test_native_mdf_channel(self):
+        p = self.p("mdf_channel_u32")
+        for v in VALUES:
+            self.assertEqual(native.mdf_channel_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.mdf_channel_u32(DOC, p, "-1")
+
+    def test_native_graphql_scalar(self):
+        p = self.p("graphql_scalar_u32")
+        for v in VALUES:
+            self.assertEqual(native.graphql_scalar_u32(DOC, p, v)["value"], v)
+
+    def test_native_grpc_unary_loopback(self):
+        p = self.p("grpc_unary_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.grpc_unary_u32(DOC, p, v)["value"], v)
+
+    def test_native_zenoh_keyexpr_loopback(self):
+        p = self.p("zenoh_keyexpr_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.zenoh_keyexpr_u32(DOC, p, v)["value"], v)
+
+    def test_native_dds_sample_loopback(self):
+        p = self.p("dds_rtps_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.dds_rtps_u32(DOC, p, v)["value"], v)
+
+    def test_native_opcua_variable_loopback(self):
+        p = self.p("opcua_variable_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.opcua_variable_u32(DOC, p, v)["value"], v)
+
+
+if __name__ == "__main__":
+    unittest.main()

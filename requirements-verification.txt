@@ -28,3 +28,11 @@ click==8.4.2
 cffi==2.1.1
 pycparser==3.0
 flatbuffers==25.2.10
+pyarrow==26.0.1
+grpcio==1.86.1
+grpcio-tools==1.86.1
+eclipse-zenoh==1.10.2
+asyncua==2.2.0
+graphql-core==3.3.2
+asammdf==8.8.35
+cyclonedds==11.1.1
