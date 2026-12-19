@@ -52,18 +52,19 @@ normative specification artifacts and adds the two things a freeze record does
 not express: the schema-defined ``artifactRef`` pin (``uri`` + ``version`` +
 byte digest) that ``required_extensions`` and external types require, and the
 canonical-JSON digest per artifact. ``baseline_agreement()`` ties the two together
-so they cannot silently disagree; it does not replace ``baseline.verify()``.
+so they cannot silently disagree; it does not replace ``baseline.verify()``. Both
+modules measure bytes through the one shared implementation
+``baseline.file_identity()``, so an index entry and a freeze row for the same path
+are the same measurement rather than two approximations of it.
 """
 from __future__ import annotations
 
-import hashlib
 import os
-import stat
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from . import __version__
-from .baseline import MANIFEST as BASELINE_MANIFEST
+from .baseline import MANIFEST as BASELINE_MANIFEST, file_identity
 from .contract import ROOT, InvalidContract, canonical, check_tree, digest, fail, load
 
 FORMAT = "oaif.digest-index/2.0.0"
@@ -136,12 +137,14 @@ def artifact_uri(rel_path: str) -> str:
 def read_artifact(rel_path: str, root: Path | str = ROOT) -> dict[str, int | str]:
     """Exact-byte identity for one declared repository-relative artifact.
 
-    Mirrors the policy of ``qualification.file_identity`` (regular file only,
-    bounded, re-checked after reading) using portable calls only, so the index
-    of checked-in text artifacts can be rebuilt on any platform the checker runs
-    on. Symlink refusal still relies on ``lstat`` classification, which is not
-    equivalent on every platform; that is a stated limit, not a claim of
-    support.
+    The measurement itself is ``baseline.file_identity``: the one byte-identity
+    implementation shared with the freeze inventory, so an index entry and a
+    freeze row for the same path are produced by the same code and cannot drift
+    apart in method. Only the policy declared here is added: the normalized
+    repository-relative path shape and this index's own ``MAX_ARTIFACT_BYTES``
+    authoring ceiling. Symlink refusal still relies on ``lstat`` classification,
+    which is not equivalent on every platform; that is a stated limit, not a
+    claim of support.
     """
     where = f"digest-index: {rel_path}"
     if not rel_path or os.path.isabs(rel_path) or "\\" in rel_path:
@@ -149,24 +152,7 @@ def read_artifact(rel_path: str, root: Path | str = ROOT) -> dict[str, int | str
     parts = rel_path.split("/")
     if any(part in ("", ".", "..") for part in parts):
         fail(where, "artifact path must be normalized and inside the repository")
-    base = Path(root)
-    path = base.joinpath(*parts)
-    try:
-        info = os.lstat(path)
-        if stat.S_ISLNK(info.st_mode) or not stat.S_ISREG(info.st_mode):
-            fail(where, "only regular non-symlink artifacts are indexable")
-        if info.st_size > MAX_ARTIFACT_BYTES:
-            fail(where, "artifact exceeds index size limit")
-        with open(path, "rb") as stream:
-            raw = stream.read(MAX_ARTIFACT_BYTES + 1)
-            after = os.fstat(stream.fileno())
-    except OSError as exc:
-        raise InvalidContract(f"{where}: artifact not readable: {exc.strerror}") from exc
-    if len(raw) > MAX_ARTIFACT_BYTES:
-        fail(where, "artifact exceeds index size limit")
-    if len(raw) != info.st_size or after.st_size != info.st_size or after.st_mtime_ns != info.st_mtime_ns:
-        fail(where, "artifact changed during reading")
-    return {"sha256": hashlib.sha256(raw).hexdigest(), "size": len(raw)}
+    return file_identity(Path(root).joinpath(*parts), MAX_ARTIFACT_BYTES, where)
 
 
 def canonical_artifact_digest(rel_path: str, root: Path | str = ROOT) -> str:

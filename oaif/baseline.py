@@ -1,14 +1,52 @@
 """Integrity check for the owner-directed, non-normative candidate freeze."""
 import hashlib
 import json
+import os
+import stat
 import subprocess
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from .catalog import summary
-from .contract import ROOT, fail, load, structural
+from .contract import ROOT, InvalidContract, fail, load, structural
 
 MANIFEST = "governance/baseline-2.0.0.json"
 COUNTS = ("catalog_entries", "executable_slices", "wire_slices", "model_slices",
           "native_slices", "planned_not_tested", "fully_qualified")
+
+
+def file_identity(path, limit=None, where="baseline"):
+    """One exact-byte identity (SHA-256 of the read bytes plus that byte count).
+
+    This is the single byte-identity implementation shared by the freeze walk
+    here and by the canonical digest index (``oaif/digest_index.py``), so a
+    recorded ``sha256``/``size`` pair means the same measurement wherever it
+    appears: ``lstat`` classification refusing a link or a non-regular file, an
+    optional declared read ceiling, one read of the bytes, then a re-check of the
+    same descriptor so a file that moved underneath the read is refused instead
+    of recorded. The ceiling is applied only where a caller declares one: the
+    index keeps its authoring bound, the freeze walk covers a set enumerated by
+    ``git ls-files`` and passes none. Symlink refusal relies on ``lstat``
+    classification, which is not equivalent on every platform; that is a stated
+    limit, not a claim of support. A digest binds bytes, it authenticates nobody
+    (specification/assurance.md: "A hash binds bytes, not identity").
+    """
+    target = path if isinstance(path, Path) else Path(path)
+    try:
+        info = os.lstat(target)
+        if stat.S_ISLNK(info.st_mode) or not stat.S_ISREG(info.st_mode):
+            fail(where, "only regular non-symlink files are readable")
+        if limit is not None and info.st_size > limit:
+            fail(where, "file exceeds the declared size limit")
+        with open(target, "rb") as stream:
+            raw = stream.read() if limit is None else stream.read(limit + 1)
+            after = os.fstat(stream.fileno())
+    except OSError as exc:
+        raise InvalidContract(f"{where}: not readable: {exc.strerror}") from exc
+    if limit is not None and len(raw) > limit:
+        fail(where, "file exceeds the declared size limit")
+    if (len(raw) != info.st_size or after.st_size != info.st_size
+            or after.st_mtime_ns != info.st_mtime_ns):
+        fail(where, "file changed during reading")
+    return {"sha256": hashlib.sha256(raw).hexdigest(), "size": len(raw)}
 
 
 def verify(report=None):
@@ -31,9 +69,8 @@ def verify(report=None):
                 fail("baseline", "symbolic link in frozen artifact path")
         if not current.is_file():
             fail("baseline", f"missing artifact {entry['path']}")
-        with current.open("rb") as stream:
-            actual = hashlib.file_digest(stream, "sha256").hexdigest()
-        if actual != entry["sha256"] or current.stat().st_size != entry["size"]:
+        identity = file_identity(current, None, "baseline")
+        if identity["sha256"] != entry["sha256"] or identity["size"] != entry["size"]:
             fail("baseline", f"artifact changed: {entry['path']}")
     counts = summary()
     if report["counts"] != {key: counts[key] for key in COUNTS}:
@@ -66,11 +103,9 @@ def build(prior_run, prior_tests, revision=None):
     files = []
     for entry in sorted(p for p in _git("ls-files", "-z").decode().split("\0")
                         if p and p != MANIFEST):
-        path = ROOT / PurePosixPath(entry)
-        with path.open("rb") as stream:
-            files.append({"path": entry,
-                          "sha256": hashlib.file_digest(stream, "sha256").hexdigest(),
-                          "size": path.stat().st_size})
+        identity = file_identity(ROOT / PurePosixPath(entry), None, "baseline")
+        files.append({"path": entry, "sha256": identity["sha256"],
+                      "size": identity["size"]})
     counts = summary()
     return {"format": "oaif.baseline/2.0.0", "status": "FROZEN_REVIEW_CANDIDATE",
             "source_revision": revision, "prior_ci_run": prior_run,
