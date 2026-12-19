@@ -42,6 +42,7 @@ PROFILES={
     "reqif_attribute_u32": "OMG ReqIF document written and re-parsed by the pinned library with one uint32 attribute",
     "etsi_its_cam_uper_u32": "ETSI ITS CAM station identifier encoded by the pinned ASN.1 compiler in UPER and BER",
     "sae_j2735_bsm_uper_u32": "SAE J2735 BSM station identifier inside a CHOICE encoded by the pinned ASN.1 compiler",
+    "j1939_tp_bam_u32": "SAE J1939-21 single-frame and broadcast multi-page transport between two in-process ECUs",
 }
 
 def plan(contract,member,profile):
@@ -1212,4 +1213,101 @@ def sae_j2735_bsm_uper_u32(contract,p,value):
         fail("native","SAE J2735 UPER decoder reproduced BER framing")
     if not _refused(lambda: uper.decode("DsrcMsg",frames[:-1])):
         fail("native","SAE J2735 UPER decoder accepted a truncated message")
+    return _result(contract,p,n)
+
+_J1939_SINGLE=0x18FE0010
+_J1939_TP_CM=0x18ECFF10
+_J1939_TP_DT=0x1CEBFF10
+_J1939_PGN=0xFE00
+
+def _j1939_node(address):
+    """Bring up one in-process ECU with a pinned-stack controller application."""
+    import j1939
+    ecu=j1939.ElectronicControlUnit()
+    ecu.connect(interface="virtual",receive_own_messages=True)
+    ca=j1939.ControllerApplication(j1939.Name(),device_address_preferred=address,
+                                   bypass_address_claim=True)
+    ecu.add_ca(controller_application=ca)
+    ca.start()
+    return (ecu,ca)
+
+def _j1939_settle(predicate,deadline=6.0):
+    import time
+    end=time.time()+deadline
+    while time.time()<end:
+        if predicate():
+            return True
+        time.sleep(0.02)
+    return False
+
+def j1939_tp_bam_u32(contract,p,value):
+    """Carry one observation between two in-process J1939 ECUs single-frame and multi-page."""
+    p=check_plan(contract,p,"j1939_tp_bam_u32");n=checked_value(contract,p,value)
+    import threading, time
+    import can, j1939
+    if j1939.__version__!="2.0.12":
+        fail("native","the J1939 slice needs the pinned can-j1939 2.0.12, found %s"%j1939.__version__)
+    head=[(n>>24)&255,(n>>16)&255,(n>>8)&255,n&255]
+    short=bytearray(head)
+    two=bytearray(head+[0xA5]*5)
+    six=bytearray(head+[0xA5]*36)
+    raw=[]
+    stop=threading.Event()
+    tap=can.Bus(interface="virtual",receive_own_messages=False)
+    def poll():
+        while not stop.is_set():
+            frame=tap.recv(0.05)
+            if frame is not None:
+                raw.append((frame.arbitration_id,len(frame.data),frame.is_extended_id))
+    thread=threading.Thread(target=poll,daemon=True)
+    thread.start()
+    nodes=[]
+    try:
+        for address in (0x10,0x11):
+            nodes.append(_j1939_node(address))
+        hits=[]
+        nodes[1][0].subscribe(lambda priority,pgn,src,stamp,data:
+                              hits.append((priority,pgn,src,bytes(data))))
+        def exchange(payload,frames):
+            hits.clear(); raw.clear()
+            if nodes[0][1].send_pgn(0,0xFE,0x00,6,bytearray(payload))is not True:
+                fail("native","the pinned stack refused to queue the review PDU")
+            if not _j1939_settle(lambda: len(hits)>=1 and len(raw)>=frames):
+                fail("native","the peer ECU and the passive tap never saw the whole review exchange")
+            return (list(hits),list(raw))
+        one=[(_J1939_SINGLE,4,True)]
+        got,frames=exchange(short,1)
+        if got!=[(6,_J1939_PGN,0x10,bytes(short))] or frames!=one:
+            fail("native","the single-frame exchange differs from the measured J1939-21 result")
+        cm_dt=[(_J1939_TP_CM,8,True)]
+        got,frames=exchange(two,3)
+        if got!=[(7,_J1939_PGN,0x10,bytes(two))] or frames!=cm_dt+[(_J1939_TP_DT,8,True)]*2:
+            fail("native","the nine-byte PDU did not use one TP.CM and two TP.DT frames")
+        got,frames=exchange(six,7)
+        if got!=[(7,_J1939_PGN,0x10,bytes(six))] or frames!=cm_dt+[(_J1939_TP_DT,8,True)]*6:
+            fail("native","the forty-byte PDU did not use one TP.CM and six TP.DT frames")
+        census=cm_dt+[(_J1939_TP_DT,8,True)]*6
+        for _ in range(3):
+            got,frames=exchange(six,7)
+            if got!=[(7,_J1939_PGN,0x10,bytes(six))] or frames!=census:
+                fail("native","the multi-page exchange is not repeatable for one observation")
+        filtered=[]
+        nodes[1][0].subscribe(lambda priority,pgn,src,stamp,data: filtered.append(pgn),
+                              device_address=0x99)
+        exchange(six,7)
+        if filtered!=[_J1939_PGN]:
+            fail("native","a destination-filtered subscriber did not receive the broadcast PDU")
+        raw.clear(); hits.clear()
+        if not _refused(lambda: nodes[0][1].send_pgn(0,0xFE,0x00,6,bytearray(2000))):
+            fail("native","the pinned stack accepted a payload beyond its transport capacity")
+        time.sleep(0.4)
+        if raw or hits:
+            fail("native","the refused oversized payload still reached the review network")
+    finally:
+        stop.set()
+        thread.join(timeout=2)
+        tap.shutdown()
+        for ecu,ca in nodes:
+            ca.stop()
+            ecu.disconnect()
     return _result(contract,p,n)

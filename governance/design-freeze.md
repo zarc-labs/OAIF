@@ -11,15 +11,15 @@
 - One semantic contract, expressed in controlled YAML for people and deterministic JSON for machines; profiles and composition express specialized needs.
 - Specifications, all schemas and profile definitions, reference authoring checker, examples, binding catalog, requirements and verification trace, dependencies, tests, and governance.
 - Every tracked artifact is pinned by path, byte size and SHA-256 in [baseline-2.0.0.json](baseline-2.0.0.json). The manifest excludes itself; the exact Git commit/tree pins the manifest. The manifest is an integrity record, not a signature, and must be obtained from a trusted revision. CI verifies the full tracked file inventory and all hashes. Run `python -m oaif baseline-verify` to check the artifact bytes offline.
-- Prior hosted CI evidence: 87 passing tests on the freeze input revision `932cdee7d47ff94adbf844ca27daca90bb932a30` (run 50425732087 on the default branch, run 50426015758 on `pre-main`), 158 passing tests on the merged revision `50a202412b31791ecbf24b37971e425f9de465ce` (run 50428520058) 176 passing tests on the merged revision `a6baa63647535c7dfe6986216a8b746963253cad` (run 50432398814) 183 passing tests on the merged revision `711aa5efeac5fb12594b1fc7866410d7ef9a03da` (run 50433326353) 205 passing tests on the merged revision `19bc8a52847cee428c30a2029c249f405f07a810` (run 50434999172) and 207 passing tests on the merged revision `beff1eed362a4e069cb304caf077cb6dc6f8745f` (run 50437848213). Each later change requires its own CI result; a prior run cannot attest to later changes.
+- Prior hosted CI evidence: 87 passing tests on the freeze input revision `932cdee7d47ff94adbf844ca27daca90bb932a30` (run 50425732087 on the default branch, run 50426015758 on `pre-main`), 158 passing tests on the merged revision `50a202412b31791ecbf24b37971e425f9de465ce` (run 50428520058) 176 passing tests on the merged revision `a6baa63647535c7dfe6986216a8b746963253cad` (run 50432398814) 183 passing tests on the merged revision `711aa5efeac5fb12594b1fc7866410d7ef9a03da` (run 50433326353) 205 passing tests on the merged revision `19bc8a52847cee428c30a2029c249f405f07a810` (run 50434999172) 207 passing tests on the merged revision `beff1eed362a4e069cb304caf077cb6dc6f8745f` (run 50437848213) and 209 passing tests on the merged revision `91ee66a34aff93a8c37b2c6ec41d7387bf01b736` (run 50438604183). Each later change requires its own CI result; a prior run cannot attest to later changes.
 
 ## What is not frozen as qualified
 
 | Scope | Status |
 | --- | --- |
 | Representative binding targets | 103 |
-| Reference slices | 52 (15 wire, 8 model, 29 native) |
-| Targets without executable reference slices | 51 |
+| Reference slices | 53 (15 wire, 8 model, 30 native) |
+| Targets without executable reference slices | 50 |
 | Independently fully qualified targets | 0 |
 | Normative admission, rights, independent implementation, external/hardware/production qualification | Blocked or not run |
 | Release and downstream consumer cutover | Not authorized |
