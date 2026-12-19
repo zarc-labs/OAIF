@@ -476,8 +476,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "a35d17a5ad9450e8e91b26eda2b9b67ad2ff16c201fe04aa73db72e68d99dd6c",
-      "size": 10458
+      "sha256": "53cfb5d06ff1cc349800cf5da291a6115cf7ca4ee147783bbce35c50a1280f41",
+      "size": 11129
     },
     {
       "path": "specification/review-values.md",
@@ -568,6 +568,16 @@
       "path": "tests/test_qualification.py",
       "sha256": "ba6daa003e2dc2f26a15e1eea5d6fb1b42554284831704c9553fead0516a8c3f",
       "size": 3624
+    },
+    {
+      "path": "tests/test_release_gates.py",
+      "sha256": "d431ef8f3251e2d3cdb6bc04e893dd20c1b0b1cc7eba24b1039db47c3e57f0cf",
+      "size": 9237
+    },
+    {
+      "path": "tests/test_traceability.py",
+      "sha256": "674354f8ac13e316727d06a6b7a66ab109bd648548499fd742809869d25fdcec",
+      "size": 4220
     },
     {
       "path": "tests/test_value.py",

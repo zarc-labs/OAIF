@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GATES_PATH = ROOT / "governance" / "release-gates.json"
 FORMAT = "oaif.release-gates/2"
-STATUS = "REVIEW_CANDIDATE"
+STATUS = "FROZEN_REVIEW_CANDIDATE"
 EXPECTED_GATES = {
     "owner_design_direction": {"RECORDED", "NOT_RECORDED"},
     "normative_admission": {"APPROVED", "NOT_APPROVED"},
@@ -31,6 +31,7 @@ EXPECTED_GATES = {
     "consumer_cutover": {"AUTHORIZED", "NOT_AUTHORIZED"},
     "binding_reference_slice_campaign": {"LOCAL_PASS", "LOCAL_FAIL", "NOT_RUN"},
     "global_binding_completion": {"COMPLETE", "BLOCKED", "NOT_RUN"},
+    "design_baseline_freeze": {"OWNER_DIRECTED_CANDIDATE_FREEZE"},
 }
 # Literal values that would assert an admission or qualification outcome. Each one is
 # only lawful together with a decision record under "decisions" in the same file.
@@ -61,6 +62,7 @@ PRESERVED = {
     "binding_reference_slice_campaign": "LOCAL_PASS",
     "global_binding_completion": "BLOCKED",
     "owner_design_direction": "RECORDED",
+    "design_baseline_freeze": "OWNER_DIRECTED_CANDIDATE_FREEZE",
 }
 # Packages the verification campaign uses through each technology's own SDK. None of
 # them may be required by the authoring install path or imported at module level by
@@ -104,7 +106,7 @@ class ReleaseGates(unittest.TestCase):
         self.assertEqual(doc["status"], STATUS, "status may change only by owner decision record")
         self.assertRegex(doc["candidate_version"], r"^\d+\.\d+\.\d+$")
         gates = doc["gates"]
-        self.assertEqual(set(gates), set(EXPECTED_GATES), "gate key set drifted from the 12 recorded gates")
+        self.assertEqual(set(gates), set(EXPECTED_GATES), "gate key set drifted from the 13 recorded gates")
         for name, value in gates.items():
             with self.subTest(gate=name):
                 self.assertIsInstance(value, str)
