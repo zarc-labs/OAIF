@@ -454,6 +454,17 @@ class SpecClaims(ProseGates):
                          "oaif.catalog.ALL_PROFILES, so the prose claims an executed profile the "
                          "reference checker does not have")
 
+    def test_verification_ledger_counts_are_dated_or_current(self):
+        # governance/verification.md states that this file fails when its snapshot prose and the
+        # catalog derivation disagree. That sentence was true of the helper and false of the suite
+        # until this call existed, so the check is now the one the document describes: a count in
+        # that file either equals the derived value or names the revision, date or run it measured.
+        claims = [("representative technology targets", self.surface["catalog_entries"]),
+                  ("executable reference slices", self.surface["executable"]),
+                  ("planned/not-tested targets", self.surface["planned"]),
+                  ("catalog entries are fully qualified", self.surface["fully_qualified"])]
+        self.stale_counts_are_labelled(VERIFICATION, claims)
+
     def numbered_sentences(self, sentences):
         """Yield (first line number, sentence) for prose sentences in the spec file."""
         cursor = 0

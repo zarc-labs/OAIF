@@ -399,7 +399,8 @@ it settles.
 | [50479716678](https://github.com/zarc-labs/OAIF/actions/runs/50479716678) | `eb13d1b58255692efd59f9bc05216fd3713722ec` | push to `pre-main` (the merge commit of #253) | completed, conclusion `success`; the single gating job reports `Ran 426 tests in 88.033s` followed by `OK`, measured from that run's own job log on 2026-12-19. |
 | [50479745799](https://github.com/zarc-labs/OAIF/actions/runs/50479745799) | `eb13d1b58255692efd59f9bc05216fd3713722ec` | push to `main` (the merge commit of #253) | completed, conclusion `success`; job `155758999904` reports `Ran 426 tests in 87.451s` followed by `OK`. This is the settled run the freeze record cites as `last_settled_verdict_run` after the Dependabot restoration, measured from that job's own log. The `pre-main` push of the same revision is the separate run in the row above; one run carries one trigger. |
 | [50486234170](https://github.com/zarc-labs/OAIF/actions/runs/50486234170) | `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434` | push to `pre-main` (the merge commit of #261, the freeze re-pin for the CONTRIBUTING procedure row) | completed, conclusion `success`; the single gating job reports `Ran 426 tests in 88.206s` followed by `OK`, measured from that run's own job log on 2026-12-19. |
-| [50486247927](https://github.com/zarc-labs/OAIF/actions/runs/50486247927) | `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job reports `Ran 426 tests in 84.253s` followed by `OK`, CPython 3.12.16, measured from that job's own log. This is the current pinned main verdict the "Current derived snapshot" section above cites. |
+| [50486247927](https://github.com/zarc-labs/OAIF/actions/runs/50486247927) | `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job reports `Ran 426 tests in 84.253s` followed by `OK`, CPython 3.12.16, measured from that job's own log. This was the pinned `main` verdict the "Current derived snapshot" section above cites at the revision it names, and that section is unchanged here. |
+| [50519126537](https://github.com/zarc-labs/OAIF/actions/runs/50519126537) | `ea7f1123dbc5cd55e59a1c56c21a2c737c4767a2` | pull request #263 (`fix/oaif-200-review-remediation-2026-12-19`, the review-remediation head) | completed, conclusion `success`; the single gating job `155880285971` reports `Ran 501 tests in 93.895s` followed by `OK` on CPython 3.12.16 with Node v22.23.5, measured from that job's own log. |
 
 The `main` and `pre-main` tips at the time these rows were written are `e817861d088f`
 (the merge of #247, promoted by fast-forward) and `da2ad0d93604974a5d5b` (the merge of
@@ -427,6 +428,20 @@ own job log. Those two run IDs are the only runs this file attributes to that re
 rows above keep the run IDs measured for their own revisions. Nothing here infers that a run on
 another branch or workflow was absent, and no run is cited as attesting a revision it did not
 execute.
+
+Recorded 2026-12-19, as another dated sibling: the freeze record now cites `last_settled_verdict_run`
+50519126537, `last_settled_verdict_tests` 501 on `ea7f1123dbc5cd55e59a1c56c21a2c737c4767a2`, which is
+the review-remediation head that a settled `success` verdict actually executed, and the relation to
+the frozen revision is recorded as `STRICT_ANCESTOR_OF_FROZEN_REVISION` rather than as a verdict on
+the commits that follow it. Six Code Scanning `py/polynomial-redos` alerts stand open on `main`
+against `oaif/value.py` and `oaif/contract.py`; measured on this tree the flagged patterns are
+near-linear (about 9ms for a 128k-character token, not the hundreds of milliseconds a quadratic
+match costs), and every documented intake path already capped an endpoint at 80 characters, so the
+defect was that two callers reached `exact()` without passing through that cap and the bound was a
+convention among callers instead of a rule of the checker. The cap now belongs to `exact()`. The
+alerts themselves are not closed by this file: dismissing a security alert is an owner disposition,
+and no penetration test, denial-of-service measurement or independent security audit is claimed or
+run here. Nothing in this paragraph is an approval, a qualification or a release decision.
 
 The `test_we_*` checks are offline reference-side checks of this checker's own producer and
 consumer against one read-only `uint32` member per plan. They start no peer process, so
