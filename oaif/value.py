@@ -3,7 +3,7 @@ from fractions import Fraction
 import math
 import re
 from .contract import (PRIMITIVES, NUMERIC, INT_RX, DEC_RX, exact, check_range,
-                       check_tree, fail, validate)
+                       check_tree, fail, structural, validate)
 
 HEX = re.compile(r"[0-9a-f]*\Z")
 FLOATS = {"float16": (5,10), "bfloat16": (8,7), "float32": (8,23), "float64": (11,52)}
@@ -44,9 +44,7 @@ def numeric_value(t, v, where):
 def validate_value(contract, document):
     validate(contract)
     check_tree(document)
-    if document.get("format") != "oaif.value/2.0.0" or set(document) not in (
-        {"format","type","value"}, {"format","member","value"}):
-        fail("$","value document needs format, value and exactly one of type/member")
+    structural(document, "value.schema.json")
     if "member" in document:
         member=document["member"]
         if not isinstance(member,str) or member not in contract["members"]:
