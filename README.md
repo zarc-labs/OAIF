@@ -78,7 +78,12 @@ subcommands, with what each one proves and what it refuses, is maintained in the
 list and the argument parser disagree, so a command cannot be added without documenting it.
 
 The full test suite needs more than `requirements.txt`: it fails rather than skips when a
-prerequisite is missing. The expanded verification suite additionally requires Node.js 22 or
+prerequisite is missing.
+The suite also runs against the repository as committed: the freeze inventory in
+`governance/baseline-2.0.0.json` is compared with the tracked file list and with the bytes on disk, so
+a dirty working tree, or a source export without Git history, fails those checks deliberately rather
+than accidentally. Regenerating that inventory after an intended change is described in
+[CONTRIBUTING.md](CONTRIBUTING.md). The expanded verification suite additionally requires Node.js 22 or
 later (the `tests/peers/observation.mjs` peer uses the global `WebSocket`), a C compiler, the
 HDF5 serial development library, an Open MPI runtime and the test-only native SDKs described
 in the [binding program](bindings/README.md). Install them the way the consolidated CI job

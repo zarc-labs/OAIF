@@ -443,12 +443,18 @@ rows above keep the run IDs measured for their own revisions. Nothing here infer
 another branch or workflow was absent, and no run is cited as attesting a revision it did not
 execute.
 
-Recorded 2026-12-19, as another dated sibling: the freeze record now cites `last_settled_verdict_run`
-50519126537, `last_settled_verdict_tests` 501 on `ea7f1123dbc5cd55e59a1c56c21a2c737c4767a2`, which is
-the review-remediation head that a settled `success` verdict actually executed, and the relation to
-the frozen revision is recorded as `STRICT_ANCESTOR_OF_FROZEN_REVISION` rather than as a verdict on
-the commits that follow it. Six Code Scanning `py/polynomial-redos` alerts stand open on `main`
-against `oaif/value.py` and `oaif/contract.py`; measured on this tree the flagged patterns are
+Recorded 2026-12-19, as another dated sibling: the freeze record then cited `last_settled_verdict_run`
+50519126537, `last_settled_verdict_tests` 501 on `ea7f1123dbc5cd55e59a1c56c21a2c737c4767a2`, which was
+the review-remediation head a settled `success` verdict had actually executed, and the relation to the
+frozen revision was recorded as `STRICT_ANCESTOR_OF_FROZEN_REVISION` rather than as a verdict on the
+commits that followed it. That citation is superseded rather than corrected: the record regenerated on
+this branch cites the settled run 50524537100 with 508 test methods on
+`8fcb287e21dae3fbe30e9f6a0f45bc653fc6441c`, whose own row is above, and keeps the same relation. Six
+Code Scanning alerts stood open on `main` when this was written. Re-measured with
+`gh api repos/zarc-labs/OAIF/code-scanning/alerts?state=open` on 2026-12-19 there are still six, all
+reported by CodeQL 2.27.7: five `py/polynomial-redos` against `oaif/value.py` and `oaif/contract.py`,
+and one `py/overly-large-range` against `oaif/contract.py` created after this paragraph was first
+written, so the count alone does not describe the rule mix; measured on this tree the flagged patterns are
 near-linear (about 9ms for a 128k-character token, not the hundreds of milliseconds a quadratic
 match costs), and every documented intake path already capped an endpoint at 80 characters, so the
 defect was that two callers reached `exact()` without passing through that cap and the bound was a
