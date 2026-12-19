@@ -159,3 +159,38 @@ ais140-parser==1.0.0
 # the compiled Matter stack, is deliberately not installed: the slice needs the cluster data model
 # and the TLV codec only. Imported only inside the slice function and never at module scope.
 home-assistant-chip-clusters==2025.7.0
+# NVIDIA CUDA binding layer for the cuda_host_bindings_u32 slice. Measured on the Python Package
+# Index: cuda-bindings 13.5.1 declares the Apache-2.0 licence, the same terms as this repository, and
+# requires at least Python three point eleven. It publishes twenty-eight archives and not one of them
+# is a pure-python wheel: every archive is interpreter and platform tagged, so for the Linux x86_64
+# Python three point twelve runner the only resolvable wheel is
+# cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl at eight million
+# three hundred seventy-one thousand five hundred twenty-five bytes, whose digest begins fb2dc7ec7576.
+# Unlike the pure-python slices above this archive carries compiled extensions, and the consolidated
+# job resolves the ABI wheel for it, as it does for pyxcp. Its only non-extra requirement is
+# cuda-pathfinder at version one point four point two or newer, which is Apache-2.0, requires nothing,
+# and publishes exactly one pure-python archive; installing this release therefore adds
+# cuda-pathfinder 1.10.1 beside it and that is resolved by pip at install time and is NOT pinned here,
+# as with the odxtools, pyxcp and chip closures above. Its cuda-toolkit and nvidia-cudla requirements
+# are extras and platform guards and are not pulled by a default install. No CUDA driver library is
+# present on the runner and none is installed here: the slice records the layer's own refusal naming
+# the driver library and libnvrtc rather than reading it as a compatible device, and no kernel launch,
+# device memory, stream, graph, peer or accelerator behaviour is claimed. Imported only inside the
+# slice function and never at module scope.
+cuda-bindings==13.5.1
+# AMD HIP binding layer for the rocm_host_bindings_u32 slice. Measured on the Python Package Index:
+# rocm-bindings-hip 10.0.0.0.1.2 declares the MIT licence and requires at least Python three point
+# nine. It publishes three archives, all of them compiled and platform tagged, and none is pure
+# python, so the Linux x86_64 runner resolves
+# rocm_bindings_hip-10.0.0.0.1.2-cp312-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+# at three million one hundred fifty-one thousand one hundred eighty bytes, digest beginning 9d31be6c1a4c.
+# Its single non-extra requirement is rocm-bindings-core constrained to the ten point zero line, which
+# is also MIT, requires nothing, publishes three compiled archives and resolves on the same runner to a
+# two hundred sixty-six thousand six byte abi3 wheel, digest beginning 5f6111926679. Both distributions
+# carry the identical release string, which is why the pin guard checks the two of them together. No
+# ROCm runtime is present on the runner and none is installed here: the slice records the binding
+# layer's own dlopen refusal naming libamdhip64 and libhiprtc rather than reading it as a compatible
+# device, and no kernel launch, device memory, stream, peer or accelerator behaviour is claimed.
+# Imported only inside the slice function and never at module scope.
+rocm-bindings-hip==10.0.0.0.1.2
+rocm-bindings-core==10.0.0.0.1.2

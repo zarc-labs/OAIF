@@ -57,6 +57,8 @@ PROFILES={
     "ais140_packet_u32": "AIS-140 vehicle-tracking sentence framing, header tables, positional dissection and checksum helper carried by the pinned third-party parser",
     "tsn_8021q_frame_u32": "IEEE 802.1Q, 802.1ad and 802.1ah priority tags and the IEEE 802.1AB LLDP bridge TLVs, encoded and dissected by the pinned frame model",
     "matter_tlv_u32": "Matter cluster attribute TLV encoding, dissection and tag-width behaviour and the pinned cluster data model tables read through the generated model",
+    "cuda_host_bindings_u32": "NVIDIA CUDA binding-layer copy descriptor, handle wrappers, error tables and PTX version map, encoded and dissected in-process with no CUDA library present",
+    "rocm_host_bindings_u32": "AMD HIP binding-layer copy descriptor, pointer wrappers, result and version tables encoded and dissected in-process with no ROCm runtime installed",
 }
 
 def plan(contract,member,profile):
@@ -3660,4 +3662,429 @@ def matter_tlv_u32(contract,p,value):
     """Encode and dissect one observation with the pinned Matter TLV codec and its generated cluster model."""
     p=check_plan(contract,p,"matter_tlv_u32");n=checked_value(contract,p,value)
     _matter_exchange(n)
+    return _result(contract,p,n)
+
+
+# Site 2/3/4 payload for the CUDA target (wave-4 agent a4).
+# slug: cuda_host_bindings_u32   pinned model: cuda-bindings 13.5.1 (+ cuda-pathfinder 1.10.1)
+# Site 1 PROFILES entry (append after the "xcp_can_u32" row):
+#   "cuda_host_bindings_u32": "NVIDIA CUDA binding-layer copy descriptor, handle wrappers, error tables and PTX version map, encoded and dissected in-process with no CUDA library present",
+
+_CUDA_BINDINGS="13.5.1"
+_CUDA_DRIVER_REFUSAL='DynamicLibNotFoundError: "cuda" is an NVIDIA driver library and can only be found via system search. Ensure the NVIDIA display driver is installed.'
+_CUDA_COMPILER_REFUSAL='DynamicLibNotFoundError: Failure finding "libnvrtc.so.13 or libnvrtc.so.12": No such file: libnvrtc.so.13 or libnvrtc.so.12, No such file: libnvrtc.so.13 or libnvrtc.so.12\n'
+
+def _cuda_bindings_pinned():
+    """Refuse any cuda-bindings other than the pinned NVIDIA CUDA binding layer."""
+    import importlib.metadata as metadata
+    found=metadata.version("cuda-bindings")
+    if found!=_CUDA_BINDINGS:
+        fail("native",f"cuda-bindings {_CUDA_BINDINGS} is the pinned NVIDIA CUDA binding layer, found {found}")
+
+def _cuda_reported(action):
+    """Record how the pinned layer answered; fail() is never called from inside this handler."""
+    try:
+        return f"accepted as {action()!r}"
+    except Exception as err:
+        return f"{type(err).__name__}: {err}"
+
+def _cuda_host_bindings_exchange(n):
+    """Carry one observation through the pinned CUDA binding layer's host-side descriptor, handle, error and version tables and record how every device-facing entry point refuses with no CUDA library loaded."""
+    _cuda_bindings_pinned()
+    import ctypes as C
+    import ctypes.util as CU
+    from cuda.bindings import driver as dv,nvrtc as nv,runtime as rt,utils as cu
+    eight=n.to_bytes(8,"little")
+    if CU.find_library("cudart") is not None or CU.find_library("cuda") is not None:
+        fail("native","a CUDA runtime or driver library is now discoverable in the runner, so the refusals pinned below are no longer the measured proof that no device was reached")
+    for label,action in (("cuInit",lambda:dv.cuInit(0)),("cuMemAlloc",lambda:dv.cuMemAlloc(16)),
+                         ("cuStreamSynchronize",lambda:dv.cuStreamSynchronize(dv.CUstream(n))),
+                         ("cuMemcpyHtoD",lambda:dv.cuMemcpyHtoD(dv.CUdeviceptr(n),0,4)),
+                         ("cuLaunchKernel",lambda:dv.cuLaunchKernel(dv.CUfunction(n),1,1,1,1,1,1,0,dv.CUstream(n),0,0)),
+                         ("cuGetErrorName",lambda:dv.cuGetErrorName(dv.CUresult.CUDA_ERROR_NO_DEVICE))):
+        got=_cuda_reported(action)
+        if got!=_CUDA_DRIVER_REFUSAL:
+            fail("native",f"the driver entry point {label} now reports {got!r} rather than the reviewed missing-driver refusal, so the measured evidence that no device was reached changed")
+    compiler=_cuda_reported(nv.nvrtcVersion)
+    if compiler!=_CUDA_COMPILER_REFUSAL:
+        fail("native",f"the compiler entry point now reports {compiler!r} rather than the reviewed soname search text, whose final clause repeats itself")
+    count=rt.cudaGetDeviceCount()
+    if int(count[0])!=35 or count[1] is not None:
+        fail("native",f"the runtime device count now reports {count!r} rather than error thirty-five with no value, so the layer no longer answers from its own table")
+    for label,action in (("cudaMalloc",lambda:rt.cudaMalloc(16)),
+                         ("cudaDeviceSynchronize",rt.cudaDeviceSynchronize),("cudaDeviceReset",rt.cudaDeviceReset),
+                         ("cudaGetLastError",rt.cudaGetLastError)):
+        err=action()[0]
+        if int(err)!=35 or err.name!="cudaErrorInsufficientDriver":
+            fail("native",f"the runtime entry point {label} now answers {err!r} rather than the reviewed insufficient-driver result")
+    if n<2**31:
+        ordinal=rt.cudaSetDevice(n)
+        if int(ordinal[0])!=35:
+            fail("native",f"selecting the observation as a device ordinal now answers {ordinal!r} rather than the reviewed insufficient-driver result")
+    else:
+        refused=_cuda_reported(lambda:rt.cudaSetDevice(n))
+        if refused!="OverflowError: value too large to convert to int":
+            fail("native",f"selecting an observation above the signed ceiling as a device ordinal now reports {refused!r}; the reviewed setter takes a signed integer, so it refuses by conversion rather than by table")
+    driver_version=rt.cudaDriverGetVersion()
+    if int(driver_version[0])!=0 or driver_version[1]!=0:
+        fail("native",f"the driver-version query now reports {driver_version!r}; the reviewed answer is success with version zero, which is what the layer gives when no CUDA runtime is present to answer it")
+    if int(rt.cudaGetLastError()[0])!=35 or int(rt.cudaGetLastError()[0])!=35:
+        fail("native","the last-error accessor no longer repeats the insufficient-driver result on a second read; a real runtime clears the sticky error, so the reviewed no-library behaviour changed")
+    m=dv.CUDA_MEMCPY2D()
+    ptr=m.getPtr()
+    if ptr==0 or ptr!=m.getPtr() or dv.CUDA_MEMCPY2D().getPtr()==ptr:
+        fail("native",f"the copy descriptor no longer owns a stable distinct buffer; the measured pointers are {ptr} and {m.getPtr()}")
+    if C.string_at(ptr,16)!=bytes(16):
+        fail("native",f"a freshly built copy descriptor starts as {C.string_at(ptr,16).hex()!r} rather than sixteen zero octets")
+    m.srcXInBytes=n
+    if m.srcXInBytes!=n or C.string_at(ptr,8)!=eight:
+        fail("native",f"the observation in the source-offset field reads back {m.srcXInBytes} and the first eight octets are {C.string_at(ptr,8).hex()!r}, not the observation as eight little-endian octets")
+    m.srcY=n
+    if C.string_at(ptr+8,8)!=eight:
+        fail("native",f"the observation in the source-line field is not at octets eight to sixteen but {C.string_at(ptr+8,8).hex()!r}")
+    fresh=_cuda_reported(lambda:dv.CUDA_MEMCPY2D().srcMemoryType)
+    if fresh!="ValueError: 0 is not a valid CUmemorytype":
+        fail("native",f"a freshly built descriptor's memory type now reports {fresh!r}; the reviewed model cannot name its own zero default because the enum has no zero member")
+    m.srcMemoryType=dv.CUmemorytype.CU_MEMORYTYPE_HOST
+    if int(m.srcMemoryType)!=1 or C.string_at(ptr+16,4)!=b"\x01\x00\x00\x00" or C.string_at(ptr+20,4)!=bytes(4):
+        fail("native",f"the host memory type is stored as {C.string_at(ptr+16,8).hex()!r} rather than a one value in four octets at sixteen followed by four reserved octets")
+    m.dstDevice=n
+    if int(m.dstDevice)!=n or repr(m.dstDevice)!=f"<CUdeviceptr {n}>" or C.string_at(ptr+88,8)!=eight:
+        fail("native",f"the observation in the destination device field is not at octets eighty-eight to ninety-six but {C.string_at(ptr+88,8).hex()!r}")
+    m.WidthInBytes=n
+    m.Height=n
+    if C.string_at(ptr+112,16)!=eight+eight:
+        fail("native",f"the width and height fields hold {C.string_at(ptr+112,16).hex()!r} rather than the observation twice as eight little-endian octets")
+    if m.WidthInBytes!=n or m.Height!=n:
+        fail("native","the width and height fields no longer read back the observation they were given")
+    for field,value,answer in (("WidthInBytes",-5,"OverflowError: can't convert negative value to size_t"),
+                               ("WidthInBytes","x","TypeError: an integer is required"),
+                               ("WidthInBytes",2**64,"OverflowError: Python int too large to convert to C unsigned long"),
+                               ("srcMemoryType","x","ValueError: invalid literal for int() with base 10: 'x'")):
+        got=_cuda_reported(lambda field=field,value=value:setattr(m,field,value))
+        if got!=answer:
+            fail("native",f"assigning {value!r} to the descriptor's {field} field now reports {got!r} rather than the reviewed {answer!r}")
+    stored=_cuda_reported(lambda:setattr(m,"srcMemoryType",99))
+    named=_cuda_reported(lambda:m.srcMemoryType)
+    if stored!="accepted as None" or named!="ValueError: 99 is not a valid CUmemorytype":
+        fail("native",f"an unlisted memory-type value is now caught at set time ({stored!r}) or not caught at all ({named!r}); the reviewed layer stores it silently and refuses only when the field is read")
+    m.srcMemoryType=dv.CUmemorytype.CU_MEMORYTYPE_HOST
+    m.WidthInBytes=2**63
+    if m.WidthInBytes!=2**63:
+        fail("native",f"a width of two to the sixty-third power is no longer stored as itself; it reads {m.WidthInBytes}")
+    stream=dv.CUstream(n)
+    context=dv.CUcontext(n)
+    pointer=dv.CUdeviceptr(n)
+    if n<2**31:
+        dev=dv.CUdevice(n)
+        if int(dev)!=n or repr(dev)!=f"<CUdevice {n}>":
+            fail("native",f"the device wrapper for the observation reports {repr(dev)} with value {int(dev)} rather than the decimal form of the observation")
+        if dev==dv.CUdevice(n) or len({dv.CUdevice(n),dv.CUdevice(n)})!=2:
+            fail("native","the device wrapper now compares by value; the reviewed layer gives it identity semantics, so two wrappers for the same observation stay distinct")
+    else:
+        over=_cuda_reported(lambda:dv.CUdevice(n))
+        if over!="OverflowError: value too large to convert to int":
+            fail("native",f"the signed device wrapper now answers an observation above the signed ceiling with {over!r}; the reviewed refusal is a conversion overflow naming int, not the C long wording the wider values draw")
+        dev=None
+    for handle,literal in ((stream,"CUstream"),(context,"CUcontext"),(dv.CUevent(n),"CUevent")):
+        if int(handle)!=n or repr(handle)!=f"<{literal} {n:#x}>":
+            fail("native",f"the {literal} wrapper for the observation reports {repr(handle)} rather than the hexadecimal form of the observation")
+        if not handle==getattr(dv,literal)(n) or len({handle,getattr(dv,literal)(n)})!=1:
+            fail("native",f"the {literal} wrapper no longer compares and hashes by value, so the reviewed handle value semantics changed")
+    if int(pointer)!=n or repr(pointer)!=f"<CUdeviceptr {n}>":
+        fail("native",f"the device-pointer wrapper reports {repr(pointer)} rather than the decimal form of the observation, which the reviewed layer keeps for this kind alone")
+    small=dv.CUdevice(1) if dev is None else dev
+    if stream==context or stream==pointer or stream==small or context==pointer:
+        fail("native","wrappers of different handle kinds for the same observation now compare equal; the reviewed layer keeps the kinds apart")
+    signed=dv.CUdevice(-1)
+    if int(signed)!=-1 or repr(signed)!="<CUdevice -1>" or signed==dv.CUdevice(-1):
+        fail("native","the signed device wrapper no longer accepts a negative value as itself; the reviewed layer takes a signed integer where every other handle refuses one")
+    for expr,answer in (("dv.CUdevice(2**64)","OverflowError: Python int too large to convert to C long"),
+                        ("dv.CUstream(-1)","OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
+                        ("dv.CUstream(2**64)","OverflowError: Python int too large to convert to C unsigned long"),
+                        ("dv.CUdeviceptr(-1)","OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
+                        ("dv.CUdevice(None)","TypeError: an integer is required"),
+                        ("dv.CUstream('x')","TypeError: an integer is required")):
+        got=_cuda_reported(lambda expr=expr:eval(expr,{"dv":dv}))
+        if got!=answer:
+            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+    for value,literal in ((dv.CUdevice(1.5),"CUdevice"),(dv.CUstream(1.5),"CUstream"),(dv.CUdeviceptr(1.5),"CUdeviceptr")):
+        if int(value)!=1:
+            fail("native",f"the {literal} wrapper no longer truncates a fractional value to one; it reports {int(value)}")
+    if cu.get_cuda_native_handle(stream)!=n or cu.get_cuda_native_handle(rt.cudaStream_t(n))!=n:
+        fail("native","the native-handle helper no longer returns the observation from a stream wrapper, so the reviewed unwrapping changed")
+    for refused in (small,pointer,n,None,b"x"):
+        got=_cuda_reported(lambda refused=refused:cu.get_cuda_native_handle(refused))
+        if not got.startswith("TypeError: Unknown type: <class '"):
+            fail("native",f"unwrapping {refused!r} now reports {got!r} rather than the reviewed unknown-type refusal")
+    if _cuda_reported(lambda:cu.get_cuda_native_handle(small))!="TypeError: Unknown type: <class 'cuda.bindings.driver.CUdevice'>":
+        fail("native","the helper no longer names the device wrapper class in its refusal, so the reviewed unknown-type text drifted")
+    for code,name,text in ((0,b"cudaSuccess",b"no error"),(1,b"cudaErrorInvalidValue",b"invalid argument"),
+                           (35,b"cudaErrorInsufficientDriver",b"CUDA driver version is insufficient for CUDA runtime version"),
+                           (100,b"cudaErrorNoDevice",b"no CUDA-capable device is detected"),
+                           (101,b"cudaErrorInvalidDevice",b"invalid device ordinal"),
+                           (4242,b"unrecognized error code",b"unrecognized error code"),
+                           (4294967295,b"unrecognized error code",b"unrecognized error code")):
+        named=rt.cudaGetErrorName(code)
+        described=rt.cudaGetErrorString(code)
+        if int(named[0])!=0 or named[1]!=name or int(described[0])!=0 or described[1]!=text:
+            fail("native",f"error code {code} now names {named[1]!r} and describes {described[1]!r} rather than the reviewed {name!r} and {text!r}")
+    for expr,answer in (("rt.cudaGetErrorName(-1)","OverflowError: value too large to convert to enum cudaError"),
+                        ("rt.cudaGetErrorName('nope')","ValueError: invalid literal for int() with base 10: 'nope'"),
+                        ("dv.CUresult(35)","ValueError: 35 is not a valid CUresult"),
+                        ("dv.CUresult(-1)","ValueError: -1 is not a valid CUresult"),
+                        ("rt.cudaError_t(999999)","ValueError: 999999 is not a valid cudaError_t"),
+                        ("rt.cudaError_t('x')","ValueError: x is not a valid cudaError_t"),
+                        ("dv.CUmemorytype(9)","ValueError: 9 is not a valid CUmemorytype")):
+        got=_cuda_reported(lambda expr=expr:eval(expr,{"dv":dv,"rt":rt}))
+        if got!=answer:
+            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+    if int(rt.cudaError_t(35))!=35 or rt.cudaError_t(35).name!="cudaErrorInsufficientDriver":
+        fail("native","the runtime error table no longer resolves thirty-five to the insufficient-driver member")
+    if dv.CUresult(400).name!="CUDA_ERROR_INVALID_HANDLE" or int(dv.CUresult(1))!=1:
+        fail("native","the driver result table no longer resolves one and four hundred to the reviewed members")
+    if len([a for a in dir(rt.cudaError_t) if a.startswith("cuda")])!=139:
+        fail("native",f"the runtime error table now holds {len([a for a in dir(rt.cudaError_t) if a.startswith('cuda')])} named members rather than the reviewed one hundred and thirty-nine")
+    if len([a for a in dir(dv.CUresult) if a.startswith("CUDA_")])!=106:
+        fail("native",f"the driver result table now holds {len([a for a in dir(dv.CUresult) if a.startswith('CUDA_')])} named members rather than the reviewed one hundred and six")
+    if len([a for a in dir(dv) if not a.startswith("_")])!=1078 or len([a for a in dir(rt) if not a.startswith("_")])!=698:
+        fail("native",f"the pinned modules now publish {len([a for a in dir(dv) if not a.startswith('_')])} and {len([a for a in dir(rt) if not a.startswith('_')])} public names rather than the reviewed one thousand and seventy-eight and six hundred and ninety-eight")
+    if dv.CUDA_VERSION!=13050:
+        fail("native",f"the driver module now reports its release as {dv.CUDA_VERSION} rather than the measured thirteen thousand and fifty")
+    if _cuda_reported(lambda:rt.CUDA_VERSION)!="AttributeError: module 'cuda.bindings.runtime' has no attribute 'CUDA_VERSION'":
+        fail("native","the runtime module now publishes a release constant; the reviewed layer leaves it to the driver module alone")
+    if (dv.CU_LAUNCH_PARAM_BUFFER_POINTER,dv.CU_LAUNCH_PARAM_BUFFER_SIZE,dv.CU_LAUNCH_PARAM_END)!=(1,2,0):
+        fail("native",f"the launch-parameter sentinels now read {(dv.CU_LAUNCH_PARAM_BUFFER_POINTER,dv.CU_LAUNCH_PARAM_BUFFER_SIZE,dv.CU_LAUNCH_PARAM_END)} rather than one, two and zero")
+    if (dv.CU_STREAM_LEGACY,dv.CU_STREAM_PER_THREAD)!=(1,2) or (rt.cudaStreamLegacy,rt.cudaStreamPerThread)!=(1,2):
+        fail("native","the two modules no longer agree on the reserved stream identifiers one and two")
+    if [int(getattr(rt.cudaMemcpyKind,a)) for a in ("cudaMemcpyHostToHost","cudaMemcpyHostToDevice","cudaMemcpyDeviceToHost","cudaMemcpyDeviceToDevice","cudaMemcpyDefault")]!=[0,1,2,3,4]:
+        fail("native","the copy-direction table no longer runs zero to four in the reviewed order")
+    if [int(getattr(rt.cudaMemoryType,a)) for a in ("cudaMemoryTypeUnregistered","cudaMemoryTypeHost","cudaMemoryTypeDevice","cudaMemoryTypeManaged")]!=[0,1,2,3]:
+        fail("native","the memory-type table no longer runs zero to three in the reviewed order")
+    if dv.CUmemorytype(2).name!="CU_MEMORYTYPE_DEVICE" or hasattr(dv.CUmemorytype,"CU_MEMORYTYPE_UNDEFINED"):
+        fail("native","the driver memory-type table no longer matches the reviewed members, which carry no zero-valued undefined entry")
+    if int(dv.CUdevice_attribute.CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MAJOR)!=75 or int(rt.cudaDeviceAttr(75))!=75 or rt.cudaDeviceAttr(75).name!="cudaDevAttrComputeCapabilityMajor":
+        fail("native","the two attribute tables no longer place the compute-capability major number at seventy-five under their own names")
+    if cu.get_ptx_ver(".version 8.5")!="8.5" or cu.get_ptx_ver("// host comment\n.version 9.0\n.target sm_100\n")!="9.0":
+        fail("native","the PTX header reader no longer returns the reviewed version pairs from a directive line and from a directive behind a comment")
+    for expr,answer in (("cu.get_ptx_ver(b'.version 8.5')","TypeError: cannot use a string pattern on a bytes-like object"),
+                        ("cu.get_ptx_ver('no directive')","ValueError: No .version directive found in PTX source. Is it a valid PTX?"),
+                        ("cu.get_minimal_required_cuda_ver_from_ptx_ver('99.9')","ValueError: Unknown or unsupported PTX ISA version: 99.9"),
+                        ("cu.get_minimal_required_cuda_ver_from_ptx_ver(b'8.5')","ValueError: Unknown or unsupported PTX ISA version: b'8.5'")):
+        got=_cuda_reported(lambda expr=expr:eval(expr,{"cu":cu}))
+        if got!=answer:
+            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}, whose last case interpolates a byte literal into the message text")
+    for ptx,want in (("1.0",1000),("4.2",7000),("7.0",11000),("8.5",12050),("9.0",13000)):
+        got=cu.get_minimal_required_cuda_ver_from_ptx_ver(ptx)
+        if got!=want:
+            fail("native",f"PTX {ptx} now maps to release {got} rather than the reviewed {want}, so the pinned version table changed")
+
+def cuda_host_bindings_u32(contract,p,value):
+    """Encode and dissect one observation in the pinned CUDA binding layer's host-side tables, which refuse every device-facing call."""
+    p=check_plan(contract,p,"cuda_host_bindings_u32");n=checked_value(contract,p,value)
+    _cuda_host_bindings_exchange(n)
+    return _result(contract,p,n)
+
+
+# Site 2/3/4 payload for the ROCM target (wave-4 agent a4).
+# slug: rocm_host_bindings_u32   pinned model: rocm-bindings-hip 10.0.0.0.1.2 (with rocm-bindings-core, same release)
+# Site 1 PROFILES entry (append after the "cuda_host_bindings_u32" row):
+#   "rocm_host_bindings_u32": "AMD HIP binding-layer copy descriptor, pointer wrappers, result and version tables encoded and dissected in-process with no ROCm runtime installed",
+
+_ROCM_BINDINGS="10.0.0.0.1.2"
+_ROCM_HIP_REFUSAL="RuntimeError: failed to dlopen 'b'libamdhip64.so'': b'libamdhip64.so: cannot open shared object file: No such file or directory'"
+_ROCM_HIPRTC_REFUSAL="RuntimeError: failed to dlopen 'b'libhiprtc.so'': b'libhiprtc.so: cannot open shared object file: No such file or directory'"
+
+def _rocm_bindings_pinned():
+    """Refuse any rocm-bindings other than the pinned AMD HIP binding layer, in either distribution."""
+    import importlib.metadata as metadata
+    for distribution in ("rocm-bindings-hip","rocm-bindings-core"):
+        found=metadata.version(distribution)
+        if found!=_ROCM_BINDINGS:
+            fail("native",f"{distribution} {_ROCM_BINDINGS} is the pinned AMD HIP binding layer, found {found}")
+
+def _rocm_reported(action):
+    """Record how the pinned layer answered; fail() is never called from inside this handler."""
+    try:
+        return f"accepted as {action()!r}"
+    except Exception as err:
+        return f"{type(err).__name__}: {err}"
+
+def _rocm_host_bindings_exchange(n):
+    """Carry one observation through the pinned HIP binding layer's host-side descriptor, wrapper, result and version tables and record how every runtime-facing entry point refuses with no ROCm installed."""
+    _rocm_bindings_pinned()
+    import ctypes as C
+    from rocm.bindings import hip
+    from rocm.bindings import hiprtc
+    from rocm import version as rv
+    eight=n.to_bytes(8,"little")
+    def address(obj):
+        """The reviewed wrappers report the null address as no value at all, so read each handle the same way."""
+        return obj.as_c_void_p().value or 0
+    for label,action in (("hipGetDeviceCount",hip.hipGetDeviceCount),("hipMalloc",lambda:hip.hipMalloc(16)),
+                         ("hipSetDevice",lambda:hip.hipSetDevice(0)),("hipFree",lambda:hip.hipFree(hip.hipDeviceptr_t(n))),
+                         ("hipDeviceSynchronize",hip.hipDeviceSynchronize),
+                         ("hipMemcpyAsync",lambda:hip.hipMemcpyAsync(n,n,4,hip.hipMemcpyKind.hipMemcpyHostToDevice,hip.hipStream_t(n))),
+                         ("hipStreamSynchronize",lambda:hip.hipStreamSynchronize(hip.hipStream_t(n))),
+                         ("hipDeviceGetName",lambda:hip.hipDeviceGetName(16,0)),
+                         ("hipDriverGetVersion",hip.hipDriverGetVersion)):
+        got=_rocm_reported(action)
+        if got!=_ROCM_HIP_REFUSAL:
+            fail("native",f"the runtime entry point {label} now reports {got!r} rather than the reviewed missing-runtime refusal, so the measured evidence that no accelerator was reached changed")
+    if _rocm_reported(hiprtc.hiprtcVersion)!=_ROCM_HIPRTC_REFUSAL:
+        fail("native","the compiler entry point no longer reports the refusal naming the second absent library, so the measured evidence that no kernel was compiled changed")
+    for code in (0,1,2,35,100,101):
+        named=hip.hipGetErrorName(hip.hipError_t(code))
+        if int(named[0])!=0 or named[1] is not None:
+            fail("native",f"error code {code} now answers {named!r}; the reviewed layer reports success with no text at all because the library holding the strings is absent")
+    for expr,answer in (("hip.hipGetErrorName(1)","TypeError: argument 'hip_error' must be of type '_hipError_t__Base'"),
+                        ("hip.hipGetErrorString('x')","TypeError: argument 'hipError' must be of type '_hipError_t__Base'"),
+                        ("hip.hipDeviceGetAttribute(0,0)","TypeError: argument 'attr' must be of type '_hipDeviceAttribute_t__Base'"),
+                        ("hip.hipStreamCreate(0)","TypeError: hipStreamCreate() takes no arguments (1 given)"),
+                        ("hip.hipError_t(4242)","ValueError: 4242 is not a valid hipError_t"),
+                        ("hip.hipError_t('x')","ValueError: 'x' is not a valid hipError_t"),
+                        ("hip.hipMemcpyKind(999)","ValueError: 999 is not a valid hipMemcpyKind")):
+        got=_rocm_reported(lambda expr=expr:eval(expr,{"hip":hip}))
+        if got!=answer:
+            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+    if len([a for a in dir(hip.hipError_t) if a.startswith("hip")])!=80:
+        fail("native",f"the result table now holds {len([a for a in dir(hip.hipError_t) if a.startswith('hip')])} named members rather than the reviewed eighty")
+    if len([a for a in dir(hip) if not a.startswith("_")])!=937:
+        fail("native",f"the pinned module now publishes {len([a for a in dir(hip) if not a.startswith('_')])} public names rather than the reviewed nine hundred and thirty-seven")
+    if hasattr(hip,"hipDeviceAttr"):
+        fail("native","the device-attribute enum is now published under the name the native header uses; the reviewed module leaves it out of the public namespace")
+    for name,want in (("hipSuccess",0),("hipErrorInvalidValue",1),("hipErrorOutOfMemory",2),
+                      ("hipErrorNotInitialized",3),("hipErrorInsufficientDriver",35),
+                      ("hipErrorNoDevice",100),("hipErrorInvalidDevice",101)):
+        member=getattr(hip.hipError_t,name)
+        if int(member)!=want or member.name!=name:
+            fail("native",f"the result table now places {name} at {int(member)} rather than {want}")
+    for constant,enum_name in (("HIP_ERROR_NOT_INITIALIZED","hipErrorNotInitialized"),("HIP_ERROR_LAUNCH_OUT_OF_RESOURCES","hipErrorOutOfMemory")):
+        if getattr(hip,constant)==int(getattr(hip.hipError_t,enum_name)):
+            fail("native",f"the module constant {constant} now agrees with the enum member {enum_name}; the reviewed layer carries two different numbers for the same condition")
+    if (hip.HIP_SUCCESS,hip.HIP_ERROR_INVALID_VALUE,hip.HIP_ERROR_NOT_INITIALIZED,hip.HIP_ERROR_LAUNCH_OUT_OF_RESOURCES,hip.HIP_IPC_HANDLE_SIZE)!=(0,1,2,3,64):
+        fail("native",f"the published module constants now read {(hip.HIP_SUCCESS,hip.HIP_ERROR_INVALID_VALUE,hip.HIP_ERROR_NOT_INITIALIZED,hip.HIP_ERROR_LAUNCH_OUT_OF_RESOURCES,hip.HIP_IPC_HANDLE_SIZE)} rather than zero, one, two, three and sixty-four")
+    if (hip.HIP_LAUNCH_PARAM_BUFFER_POINTER,hip.HIP_LAUNCH_PARAM_BUFFER_SIZE,hip.HIP_LAUNCH_PARAM_END)!=(1,2,3):
+        fail("native","the launch-parameter sentinels no longer read one, two and three")
+    if [(a,int(getattr(hip.hipMemcpyKind,a))) for a in ("hipMemcpyHostToHost","hipMemcpyHostToDevice","hipMemcpyDeviceToHost","hipMemcpyDeviceToDevice","hipMemcpyDefault","hipMemcpyDeviceToDeviceNoCU")]!=[("hipMemcpyHostToHost",0),("hipMemcpyHostToDevice",1),("hipMemcpyDeviceToHost",2),("hipMemcpyDeviceToDevice",3),("hipMemcpyDefault",4),("hipMemcpyDeviceToDeviceNoCU",1024)]:
+        fail("native","the copy-direction table no longer runs zero to four with one extra member at one thousand and twenty-four")
+    if [int(getattr(hip.hipMemoryType,a)) for a in ("hipMemoryTypeUnregistered","hipMemoryTypeHost","hipMemoryTypeDevice","hipMemoryTypeManaged","hipMemoryTypeArray","hipMemoryTypeUnified")]!=[0,1,2,3,10,11]:
+        fail("native","the memory-type table no longer runs zero to three then ten and eleven")
+    if hip.hipMemoryType(10).name!="hipMemoryTypeArray" or hip.hipError_t(35).name!="hipErrorInsufficientDriver":
+        fail("native","the enum tables no longer resolve ten and thirty-five to the reviewed members")
+    m=hip.HIP_MEMCPY3D()
+    if m.c_sizeof()!=184:
+        fail("native",f"the copy descriptor now measures {m.c_sizeof()} octets rather than the reviewed one hundred eighty-four")
+    if not isinstance(m.as_c_void_p(),C.c_void_p) or m.as_c_void_p().value in (None,0):
+        fail("native",f"the descriptor no longer exposes its own buffer as a non-null C void pointer; it reports {m.as_c_void_p()!r}")
+    where=m.as_c_void_p().value
+    if C.string_at(where,184)!=bytes(184):
+        fail("native",f"a freshly built descriptor starts as {C.string_at(where,32).hex()!r} rather than one hundred eighty-four zero octets")
+    if hip.HIP_MEMCPY3D().as_c_void_p().value==where or not isinstance(m.is_ptr_null,bool) or m.is_ptr_null:
+        fail("native","the descriptor no longer owns a distinct non-null buffer, or its null test stopped being a plain boolean property")
+    m.srcXInBytes=n
+    m.srcY=n
+    if C.string_at(where,16)!=eight+eight:
+        fail("native",f"the observation in the source offset and line fields reads back {C.string_at(where,16).hex()!r} rather than two little-endian copies of it")
+    m.srcPitch=n
+    m.dstDevice=n
+    m.WidthInBytes=n
+    m.Height=n
+    m.Depth=n
+    if C.string_at(where+64,8)!=eight or C.string_at(where+128,8)!=eight:
+        fail("native",f"the pitch and destination fields hold {C.string_at(where+64,8).hex()!r} and {C.string_at(where+128,8).hex()!r} rather than the observation")
+    if C.string_at(where+160,24)!=eight+eight+eight:
+        fail("native",f"the extent block holds {C.string_at(where+160,24).hex()!r} rather than the observation three times as eight little-endian octets")
+    if (m.WidthInBytes,m.Height,m.Depth,m.srcPitch,int(m.dstDevice))!=(n,n,n,n,n):
+        fail("native","the descriptor fields no longer read back the observation they were given")
+    m.srcLOD=3
+    m.srcMemoryType=hip.hipMemoryType.hipMemoryTypeHost
+    if C.string_at(where+24,16)!=b"\x03\x00\x00\x00"+bytes(4)+b"\x01\x00\x00\x00"+bytes(4):
+        fail("native",f"the narrow fields hold {C.string_at(where+24,16).hex()!r} rather than three and one each followed by four reserved octets")
+    if (m.srcLOD,int(m.srcMemoryType),int(hip.HIP_MEMCPY3D().srcMemoryType),hip.HIP_MEMCPY3D().dstMemoryType.name)!=(3,1,0,"hipMemoryTypeUnregistered"):
+        fail("native","the narrow fields no longer read back the reviewed values, or a fresh descriptor stopped naming its own zero memory type")
+    for field,value,answer in (("WidthInBytes",-5,"OverflowError: can't convert negative value to size_t"),
+                               ("WidthInBytes","x","TypeError: an integer is required"),
+                               ("Height",-5,"OverflowError: can't convert negative value to size_t"),
+                               ("WidthInBytes",2**64,"OverflowError: Python int too large to convert to C unsigned long"),
+                               ("srcMemoryType",1,"TypeError: 'value' must be of type 'hipMemoryType'")):
+        got=_rocm_reported(lambda field=field,value=value:setattr(m,field,value))
+        if got!=answer:
+            fail("native",f"assigning {value!r} to the descriptor's {field} field now reports {got!r} rather than the reviewed {answer!r}")
+    if C.string_at(where,16)!=eight+eight:
+        fail("native","the refused assignments disturbed the octets the observation already travelled in")
+    q=hip.HIP_MEMCPY3D()
+    q.srcXInBytes=1.5
+    if q.srcXInBytes!=1:
+        fail("native",f"a fractional offset now reads back {q.srcXInBytes!r}; the reviewed layer narrows it to the whole number in silence")
+    if dict((name,getattr(hip,name)().c_sizeof()) for name in ("hipDeviceProp_t","HIP_ARRAY_DESCRIPTOR","hipPitchedPtr","hipExtent","hipPos","hipChannelFormatDesc","hipMemcpyAttributes"))!={"hipDeviceProp_t":1472,"HIP_ARRAY_DESCRIPTOR":24,"hipPitchedPtr":32,"hipExtent":24,"hipPos":24,"hipChannelFormatDesc":20,"hipMemcpyAttributes":24}:
+        fail("native","the companion descriptor sizes no longer match the reviewed octet counts")
+    if _rocm_reported(lambda:hip.HIP_ARRAY_DESCRIPTOR().Format)!="ValueError: 0 is not a valid hipArray_Format":
+        fail("native","a fresh array descriptor no longer refuses to name its own zero format, which the copy descriptor can do")
+    e=hip.hipExtent(); e.width=n
+    pos=hip.hipPos(); pos.x=n
+    pitch=hip.hipPitchedPtr(); pitch.pitch=n
+    prop=hip.hipDeviceProp_t(); prop.sharedMemPerBlock=n
+    chan=hip.hipChannelFormatDesc(); chan.x=32; chan.w=8
+    if (e.width,e.height,e.depth,pos.x,pos.y,pitch.pitch,pitch.xsize,prop.sharedMemPerBlock,prop.name)!=(n,0,0,n,0,n,0,n,""):
+        fail("native",f"the narrow descriptors no longer carry the observation alone: {(e.width,e.height,e.depth,pos.x,pos.y,pitch.pitch,pitch.xsize,prop.sharedMemPerBlock,prop.name)}")
+    if (chan.x,chan.w,chan.y,chan.z,int(chan.f),chan.f.name)!=(32,8,0,0,0,"hipChannelFormatKindSigned"):
+        fail("native",f"the channel descriptor now reads {(chan.x,chan.w,chan.y,chan.z,int(chan.f))} rather than thirty-two, eight, zero, zero and the signed kind")
+    arr=hip.HIP_ARRAY_DESCRIPTOR(); arr.Width=n; arr.Height=2; arr.NumChannels=4
+    if (arr.Width,arr.Height,arr.NumChannels)!=(n,2,4):
+        fail("native",f"the array descriptor now reads back {(arr.Width,arr.Height,arr.NumChannels)} rather than the observation, two and four")
+    pointer=hip.hipDeviceptr_t(n)
+    stream=hip.hipStream_t(n)
+    if repr(pointer)!=f"<Pointer object, _ptr={n}>" or repr(stream)!=f"<ihipStream_t object, ptr: {n}>":
+        fail("native",f"the wrappers for the observation report {repr(pointer)} and {repr(stream)} rather than the reviewed decimal forms")
+    if pointer==hip.hipDeviceptr_t(n) or stream==hip.hipStream_t(n) or len({pointer,hip.hipDeviceptr_t(n)})!=2:
+        fail("native","the wrappers now compare by value; the reviewed layer gives two wrappers for one address distinct identities")
+    if pointer.is_ptr_null!=(n==0) or stream.is_ptr_null!=(n==0):
+        fail("native","the null test on the wrappers no longer answers for the observation alone")
+    if not hip.hipDeviceptr_t(0).is_ptr_null or not hip.hipDeviceptr_t(None).is_ptr_null or hip.hipDeviceptr_t(1).is_ptr_null:
+        fail("native","the null test no longer answers only for zero and none")
+    if _rocm_reported(lambda:hip.hipDeviceptr_t(0).as_c_void_p().value)!="accepted as None":
+        fail("native","the zero wrapper no longer reports no address at all; it now answers "
+             f"{_rocm_reported(lambda:hip.hipDeviceptr_t(0).as_c_void_p().value)!r}")
+    if address(pointer)!=n or address(stream)!=n:
+        fail("native","a wrapper no longer reports the observation itself as its C address, which is how the reviewed layer carries a handle")
+    for expr,answer in (("hip.hipDeviceptr_t('x')","TypeError: unsupported input type: '<class 'str'>'"),
+                        ("hip.hipStream_t(1.5)","TypeError: unsupported input type: '<class 'float'>'"),
+                        ("hip.hipDeviceptr_t(2**64)","OverflowError: Python int too large to convert to C unsigned long"),
+                        ("hip.hipEvent_t(2**80)","OverflowError: Python int too large to convert to C unsigned long"),
+                        ("hip.hipStream_t(2**64)","OverflowError: Python int too large to convert to C unsigned long")):
+        got=_rocm_reported(lambda expr=expr:eval(expr,{"hip":hip}))
+        if got!=answer:
+            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+    wrapped=hip.hipDeviceptr_t(-1)
+    if wrapped.as_c_void_p().value!=2**64-1 or repr(wrapped)!="<Pointer object, _ptr=18446744073709551615>":
+        fail("native",f"a negative address now travels as {repr(wrapped)} rather than the reviewed ceiling minus one; the layer no longer accepts it in silence")
+    for kind,shape in (("hipEvent_t","<ihipEvent_t object, ptr: {0}>"),("hipGraph_t","<ihipGraph object, ptr: {0}>"),("hipArray_t","<hipArray object, ptr: {0}>")):
+        obj=getattr(hip,kind)(n)
+        if repr(obj)!=shape.format(n) or obj==getattr(hip,kind)(n) or address(obj)!=n:
+            fail("native",f"the {kind} wrapper no longer combines identity comparison with the observation as its address; it reports {repr(obj)}")
+    if type(stream.createRef()).__name__!="Pointer" or type(hip.hipStream_t.fromObj(stream.createRef())).__name__!="ihipStream_t":
+        fail("native",f"the reference round trip now yields {type(stream.createRef()).__name__} and {type(hip.hipStream_t.fromObj(stream.createRef())).__name__} rather than the reviewed pointer and stream types")
+    if _rocm_reported(lambda:stream.is_ptr_null())!="TypeError: 'bool' object is not callable":
+        fail("native","the null test is now a method; the reviewed layer publishes it as a plain property")
+    if (rv.HIP_VERSION,rv.HIP_VERSION_TUPLE,rv.ROCM_VERSION,rv.ROCM_VERSION_TUPLE)!=(71526333,(7,15,26333,"0000000"),100000000,(10,0,0)):
+        fail("native",f"the pinned version tables now read {(rv.HIP_VERSION,rv.HIP_VERSION_TUPLE,rv.ROCM_VERSION,rv.ROCM_VERSION_TUPLE)} rather than the reviewed release stamps")
+    if (rv.HIP_VERSION_NAME,rv.HIP_FULL_VERSION,rv.HIP_COMMIT,rv.ROCM_VERSION_NAME,rv.BASE_REV,rv.BASE_VERSION,rv.BASE_BRANCH,rv.INTERFACEGEN_VERSION,rv.__version__)!=("7.15.26333-0000000","7.15.26333-0000000","0000000","10.0.0","183b6a80","0.1.2","amd-integration","0.5",_ROCM_BINDINGS):
+        fail("native",f"the pinned version strings now read {(rv.HIP_VERSION_NAME,rv.HIP_FULL_VERSION,rv.HIP_COMMIT,rv.ROCM_VERSION_NAME,rv.BASE_REV,rv.BASE_VERSION,rv.BASE_BRANCH,rv.INTERFACEGEN_VERSION,rv.__version__)} rather than the reviewed stamps")
+    if rv.HIP_VERSION==rv.HIP_VERSION_TUPLE[0]*1000000+rv.HIP_VERSION_TUPLE[1]*1000+rv.HIP_VERSION_TUPLE[2]:
+        fail("native","the packed release number now agrees with the five-digit arithmetic of its own tuple; the reviewed layer publishes two different numbers for one release")
+    if rv.HIP_VERSION!=rv.HIP_VERSION_TUPLE[0]*10**7+rv.HIP_VERSION_TUPLE[1]*10**5+rv.HIP_VERSION_TUPLE[2] or rv.ROCM_VERSION!=rv.ROCM_VERSION_TUPLE[0]*10**7+rv.ROCM_VERSION_TUPLE[1]*10**5+rv.ROCM_VERSION_TUPLE[2]:
+        fail("native","the packed release numbers no longer decompose through the seven-digit form the reviewed module uses")
+    if len([a for a in dir(rv) if not a.startswith("_")])!=18:
+        fail("native",f"the version module now publishes {len([a for a in dir(rv) if not a.startswith('_')])} names rather than the reviewed eighteen")
+    for name,answer in (("hip_version_name","TypeError: 'str' object is not callable"),
+                        ("rocm_version_tuple","TypeError: 'tuple' object is not callable")):
+        got=_rocm_reported(lambda name=name:getattr(rv,name)())
+        if got!=answer:
+            fail("native",f"the version accessor {name} now reports {got!r}; the reviewed name suggests a call and the module holds a plain value")
+
+def rocm_host_bindings_u32(contract,p,value):
+    """Encode and dissect one observation in the pinned HIP binding layer's host-side tables, which refuse every runtime-facing call."""
+    p=check_plan(contract,p,"rocm_host_bindings_u32");n=checked_value(contract,p,value)
+    _rocm_host_bindings_exchange(n)
     return _result(contract,p,n)
