@@ -15,6 +15,11 @@
   },
   "files": [
     {
+      "path": ".github/workflows/publish.yml",
+      "sha256": "46d0481c04f1e1f70db7ba8a5fa3a6c43c6f511033adc491a53db0cf6e261ef5",
+      "size": 4323
+    },
+    {
       "path": ".github/workflows/verify.yml",
       "sha256": "9806a9a1a355eaaf580af195835ec2547e0fc676a016811662e76c01f0f0c10d",
       "size": 4145
@@ -365,6 +370,11 @@
       "size": 4508
     },
     {
+      "path": "oaif/status.py",
+      "sha256": "e1a5541bf6d884b3f57c5379af4fa2c364ea10734f2a2fb2d508d4037ba93d41",
+      "size": 17870
+    },
+    {
       "path": "oaif/value.py",
       "sha256": "90fbb819d94b750fdb351d8316378fbafb4eb0238ef5bb0fa22dc1dcccaf5071",
       "size": 6255
@@ -598,6 +608,11 @@
       "path": "tests/test_qualification.py",
       "sha256": "ba6daa003e2dc2f26a15e1eea5d6fb1b42554284831704c9553fead0516a8c3f",
       "size": 3624
+    },
+    {
+      "path": "tests/test_status.py",
+      "sha256": "c4379740be009a4d40459a456d89168659fe14f02716d0f9e099fc7b20a31bf8",
+      "size": 16218
     },
     {
       "path": "tests/test_value.py",
