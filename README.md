@@ -64,6 +64,7 @@ python -m oaif compare examples/temperature.yaml examples/temperature.yaml
 python -m oaif inspect examples/external_observation.yaml
 python -m oaif composition examples/compositions/mixed_system.json examples/embedded_speed.yaml examples/ai_perception.yaml examples/fleet_events.yaml examples/external_observation.yaml
 python -m oaif binding-catalog
+python -m oaif baseline-verify
 python -m oaif wire-plan examples/bindings/observation.yaml count protobuf_u32
 python -m oaif binding-catalog --remaining
 python -m oaif qualification-template CAN-FD > qualification.json
