@@ -36,6 +36,8 @@ PROFILES={
     "quic_datagram_u32": "QUIC DATAGRAM frame echo over loopback with the pinned aioquic stack",
     "ocpp_j_data_u32": "OCPP-J DataTransfer call/result over a local WebSocket with schema validation",
     "canopen_sdo_u32": "CANopen SDO upload and download of one unsigned32 object over a local bus",
+    "uds_isotp_u32": "ISO 14229 UDS read/write of one data identifier over the pinned can-isotp stack",
+    "doip_uds_tcp_u32": "ISO 13400 DoIP diagnostic messages carrying one UDS read/write over loopback TCP",
 }
 
 def plan(contract,member,profile):
@@ -761,3 +763,220 @@ def canopen_sdo_u32(contract,p,value):
     finally:
         client.disconnect()
         server.disconnect()
+
+_UDS_DID=0x0F00
+
+def _uds_codec():
+    """ISO 14229 leaves data records opaque, so the four-byte big-endian codec is authored."""
+    import struct
+    from udsoncan.common.DidCodec import DidCodec
+    class Codec(DidCodec):
+        def encode(self,value):return struct.pack(">I",value)
+        def decode(self,payload):return struct.unpack(">I",payload)[0]
+        def __len__(self):return 4
+    return Codec()
+
+def _isotp_layer(bus,txid,rxid):
+    """Bridge the pinned ISO-TP stack frame type to python-can frames."""
+    import can,isotp
+    def receive(timeout):
+        frame=bus.recv(timeout)
+        if frame is None:return None
+        return isotp.CanMessage(arbitration_id=frame.arbitration_id,dlc=len(frame.data),
+                                data=bytes(frame.data),extended_id=bool(frame.is_extended_id))
+    def transmit(message):
+        return bus.send(can.Message(arbitration_id=message.arbitration_id,
+                                    data=bytearray(message.data),
+                                    is_extended_id=bool(message.is_extended_id)))
+    return isotp.TransportLayer(rxfn=receive,txfn=transmit,
+                                address=isotp.Address(txid=txid,rxid=rxid))
+
+def _uds_reply(payload,codec,state):
+    """Answer one UDS request with the pinned library's own request and response framing."""
+    from udsoncan import services
+    from udsoncan.Request import Request
+    from udsoncan.Response import Response
+    from udsoncan.ResponseCode import ResponseCode
+    request=Request.from_payload(bytes(payload))
+    service=request.service
+    if service is None:return None
+    did=int.from_bytes((request.data or b"")[0:2],"big")
+    if service is services.ReadDataByIdentifier:
+        if did!=_UDS_DID:
+            return Response(service=service,code=ResponseCode.RequestOutOfRange).get_payload()
+        return Response(service=service,code=ResponseCode.PositiveResponse,
+                        data=did.to_bytes(2,"big")+codec.encode(state["value"])).get_payload()
+    if service is services.WriteDataByIdentifier:
+        if did!=_UDS_DID:
+            return Response(service=service,code=ResponseCode.RequestOutOfRange).get_payload()
+        state["value"]=codec.decode(request.data[2:6])
+        return Response(service=service,code=ResponseCode.PositiveResponse,
+                        data=did.to_bytes(2,"big")).get_payload()
+    return Response(service=service,code=ResponseCode.ServiceNotSupported).get_payload()
+
+def uds_isotp_u32(contract,p,value):
+    """Read and write one data identifier through ISO 14229 UDS over a real ISO-TP stack."""
+    p=check_plan(contract,p,"uds_isotp_u32");n=checked_value(contract,p,value)
+    import can
+    import threading
+    import time
+    from udsoncan.client import Client
+    from udsoncan.connections import PythonIsoTpConnection
+    from udsoncan.exceptions import NegativeResponseException
+    from udsoncan.ResponseCode import ResponseCode
+    codec=_uds_codec()
+    state={"value":0,"stop":False,"error":None}
+    channel="oaif-uds-"+p["contract"]["sha256"][:12]
+    server=can.Bus(interface="virtual",channel=channel,receive_own_messages=False)
+    server_layer=_isotp_layer(server,0x7E8,0x7E0)
+    server_layer.start()
+    def serve():
+        try:
+            while not state["stop"]:
+                if not server_layer.available():
+                    time.sleep(0.002);continue
+                reply=_uds_reply(server_layer.recv(),codec,state)
+                if reply is not None:server_layer.send(reply)
+        except BaseException as exc:
+            state["error"]="%s: %s"%(type(exc).__name__,exc)
+    peer=threading.Thread(target=serve,daemon=True)
+    peer.start()
+    client_bus=can.Bus(interface="virtual",channel=channel,receive_own_messages=False)
+    conn=PythonIsoTpConnection(_isotp_layer(client_bus,0x7E0,0x7E8))
+    try:
+        conn.open()
+        client=Client(conn,config={"data_identifiers":{_UDS_DID:codec},
+                                   "exception_on_negative_response":True,
+                                   "p2_timeout":2,"request_timeout":5})
+        state["value"]=n
+        if int(client.read_data_by_identifier(_UDS_DID).service_data.values[_UDS_DID])!=n:
+            fail("native","UDS read differs from the observation")
+        state["value"]=0
+        if int(client.write_data_by_identifier(_UDS_DID,n).service_data.did_echo)!=_UDS_DID:
+            fail("native","UDS write did not echo the data identifier")
+        if state["value"]!=n:
+            fail("native","UDS write did not reach the review responder")
+        try:
+            client.ecu_reset(0x01)
+            fail("native","UDS answered a service the review responder does not implement")
+        except NegativeResponseException as exc:
+            if exc.response.code!=ResponseCode.ServiceNotSupported:
+                fail("native","UDS refused with an unexpected negative response code")
+        try:
+            client.read_data_by_identifier(0x10000)
+            fail("native","UDS admitted a data identifier beyond 16 bits")
+        except ValueError:
+            pass
+        client.close()
+        if state["error"]:fail("native","review UDS responder failed: "+state["error"])
+    finally:
+        state["stop"]=True
+        peer.join(timeout=5)
+        conn.close()
+        client_bus.shutdown()
+        server_layer.stop()
+        server.shutdown()
+    return _result(contract,p,n)
+
+_DOIP_VEHICLE=0x0F00
+_DOIP_TESTER=0x0E80
+
+def doip_uds_tcp_u32(contract,p,value):
+    """Carry one UDS read and write inside ISO 13400 DoIP messages over loopback TCP."""
+    p=check_plan(contract,p,"doip_uds_tcp_u32");n=checked_value(contract,p,value)
+    import socket
+    import struct
+    import threading
+    from doipclient import DoIPClient
+    from doipclient import messages
+    from doipclient.client import Parser
+    from doipclient.connectors import DoIPClientUDSConnector
+    from udsoncan.client import Client
+    from udsoncan.exceptions import NegativeResponseException
+    from udsoncan.ResponseCode import ResponseCode
+    codec=_uds_codec()
+    state={"value":0,"stop":False,"error":None,"seen":0,"activation":None}
+    def frame(message):
+        payload=bytes(message.pack())
+        return struct.pack("!BBHI",2,0xFD,message.payload_type,len(payload))+payload
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1",0))
+        port=probe.getsockname()[1]
+    listener=socket.socket()
+    listener.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+    listener.bind(("127.0.0.1",port))
+    listener.listen(1)
+    def answer(link,message):
+        if isinstance(message,messages.RoutingActivationRequest):
+            state["activation"]=int(message.activation_type)
+            link.sendall(frame(messages.RoutingActivationResponse(
+                client_logical_address=message.source_address,logical_address=_DOIP_VEHICLE,
+                response_code=messages.RoutingActivationResponse.ResponseCode.Success)))
+        elif isinstance(message,messages.DiagnosticMessage):
+            state["seen"]+=1
+            link.sendall(frame(messages.DiagnosticMessagePositiveAcknowledgement(
+                source_address=_DOIP_VEHICLE,target_address=message.source_address,ack_code=0)))
+            reply=_uds_reply(message.user_data,codec,state)
+            if reply is not None:
+                link.sendall(frame(messages.DiagnosticMessage(
+                    source_address=_DOIP_VEHICLE,target_address=message.source_address,
+                    user_data=bytearray(reply))))
+    def serve():
+        try:
+            link,_=listener.accept()
+        except OSError as exc:
+            state["error"]="review DoIP peer never accepted: %s"%exc
+            return
+        parser=Parser()
+        link.settimeout(0.5)
+        try:
+            while not state["stop"]:
+                try:
+                    data=link.recv(4096)
+                except socket.timeout:
+                    continue
+                if not data:break
+                parser.push_bytes(data)
+                message=parser.read_message(b"")
+                while message is not None:
+                    answer(link,message)
+                    message=parser.read_message(b"")
+        except BaseException as exc:
+            state["error"]="%s: %s"%(type(exc).__name__,exc)
+        finally:
+            link.close()
+    peer=threading.Thread(target=serve,daemon=True)
+    peer.start()
+    tester=DoIPClient("127.0.0.1",_DOIP_VEHICLE,tcp_port=port,
+                      client_logical_address=_DOIP_TESTER)
+    conn=DoIPClientUDSConnector(tester)
+    try:
+        conn.open()
+        client=Client(conn,config={"data_identifiers":{_UDS_DID:codec},
+                                   "exception_on_negative_response":True,
+                                   "p2_timeout":3,"request_timeout":5})
+        state["value"]=n
+        if int(client.read_data_by_identifier(_UDS_DID).service_data.values[_UDS_DID])!=n:
+            fail("native","DoIP-carried UDS read differs from the observation")
+        state["value"]=0
+        if int(client.write_data_by_identifier(_UDS_DID,n).service_data.did_echo)!=_UDS_DID:
+            fail("native","DoIP-carried UDS write did not echo the data identifier")
+        if state["value"]!=n:
+            fail("native","DoIP-carried UDS write did not reach the review responder")
+        try:
+            client.ecu_reset(0x01)
+            fail("native","DoIP-carried UDS answered a service the responder does not implement")
+        except NegativeResponseException as exc:
+            if exc.response.code!=ResponseCode.ServiceNotSupported:
+                fail("native","DoIP-carried UDS refused with an unexpected response code")
+        client.close()
+        if state["activation"] is None:fail("native","DoIP routing activation never reached the peer")
+        if state["seen"]<3:fail("native","DoIP peer saw fewer diagnostic messages than were sent")
+        if state["error"]:fail("native","review DoIP responder failed: "+state["error"])
+    finally:
+        state["stop"]=True
+        conn.close()
+        tester.close()
+        listener.close()
+        peer.join(timeout=5)
+    return _result(contract,p,n)
