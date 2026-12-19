@@ -11,15 +11,15 @@
 - One semantic contract, expressed in controlled YAML for people and deterministic JSON for machines; profiles and composition express specialized needs.
 - Specifications, all schemas and profile definitions, reference authoring checker, examples, binding catalog, requirements and verification trace, dependencies, tests, and governance.
 - Every tracked artifact is pinned by path, byte size and SHA-256 in [baseline-2.0.0.json](baseline-2.0.0.json). The manifest excludes itself; the exact Git commit/tree pins the manifest. The manifest is an integrity record, not a signature, and must be obtained from a trusted revision. CI verifies the full tracked file inventory and all hashes. Run `python -m oaif baseline-verify` to check the artifact bytes offline.
-- Prior hosted CI evidence: 83 passing tests on input revision `0ba23e3cd3ebc0c19d977a0f68136360b3fefd78`. The freeze revision requires its own CI result; the prior run cannot attest to later changes.
+- Prior hosted CI evidence: 87 passing tests on the freeze input revision `932cdee7d47ff94adbf844ca27daca90bb932a30` (run 50425732087 on the default branch, run 50426015758 on `pre-main`), 158 passing tests on the merged revision `50a202412b31791ecbf24b37971e425f9de465ce` (run 50428520058) and 176 passing tests on the merged revision `a6baa63647535c7dfe6986216a8b746963253cad` (run 50432398814). Each later change requires its own CI result; a prior run cannot attest to later changes.
 
 ## What is not frozen as qualified
 
 | Scope | Status |
 | --- | --- |
 | Representative binding targets | 103 |
-| Reference slices | 48 (15 wire, 8 model, 25 native) |
-| Targets without executable reference slices | 55 |
+| Reference slices | 50 (15 wire, 8 model, 27 native) |
+| Targets without executable reference slices | 53 |
 | Independently fully qualified targets | 0 |
 | Normative admission, rights, independent implementation, external/hardware/production qualification | Blocked or not run |
 | Release and downstream consumer cutover | Not authorized |
