@@ -94,7 +94,7 @@ class SpecClaims(unittest.TestCase):
 
     def claim(self, tail, derived, label):
         """Return the number immediately preceding ``tail``, exactly once in the file."""
-        pattern = re.compile(f"(?<![A-Za-z0-9-])({NUMBER})\\s+{re.escape(tail)}")
+        pattern = re.compile(f"(?<![A-Za-z0-9-])({NUMBER})\\s+{re.escape(tail)}", re.IGNORECASE)
         hits = []
         for index, line in enumerate(self.lines, 1):
             for match in pattern.finditer(line):
