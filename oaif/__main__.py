@@ -44,6 +44,9 @@ def main():
             p.add_argument("value"); p.add_argument("--event-id")
         elif cmd == "wire-decode": p.add_argument("hex")
     sub.add_parser("baseline-verify")
+    p = sub.add_parser("baseline-build")
+    p.add_argument("--prior-run",type=int,required=True); p.add_argument("--prior-tests",type=int,required=True)
+    p.add_argument("--revision"); p.add_argument("--out")
     p = sub.add_parser("binding-catalog")
     p.add_argument("--require-complete",action="store_true")
     p.add_argument("--remaining",action="store_true")
@@ -60,6 +63,8 @@ def main():
     try:
         if args.command == "baseline-verify":
             print(json.dumps(baseline.verify(), sort_keys=True));return 0
+        if args.command == "baseline-build":
+            print(json.dumps(baseline.write(args.prior_run,args.prior_tests,args.revision,args.out),sort_keys=True));return 0
         if args.command.startswith("payload-"):
             doc=validate(load(args.contract))
             if args.command=="payload-pack":
