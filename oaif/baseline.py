@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 import stat
 import subprocess
 from pathlib import Path, PurePosixPath
@@ -11,6 +12,15 @@ from .contract import ROOT, InvalidContract, fail, load, structural
 MANIFEST = "governance/baseline-2.0.0.json"
 COUNTS = ("catalog_entries", "executable_slices", "wire_slices", "model_slices",
           "native_slices", "planned_not_tested", "fully_qualified")
+# The manifest excludes itself, so it is necessarily written after the run that settles the tree it
+# describes. The keys below are named for what they are: the last verdict that settled and can be
+# measured, not a verdict about the revision this manifest freezes.
+RELATION_EQUAL = "EQUAL_TO_FROZEN_REVISION"
+RELATION_ANCESTOR = "STRICT_ANCESTOR_OF_FROZEN_REVISION"
+RELATION_DIVERGENT = "DIVERGENT_FROM_FROZEN_REVISION"
+RELATION_UNDETERMINED = "UNDETERMINED_HISTORY_ABSENT"
+VERDICT_RELATIONS = (RELATION_EQUAL, RELATION_ANCESTOR, RELATION_DIVERGENT, RELATION_UNDETERMINED)
+_HEX40 = re.compile(r"[0-9a-f]{40}")
 
 
 def file_identity(path, limit=None, where="baseline"):
@@ -49,10 +59,83 @@ def file_identity(path, limit=None, where="baseline"):
     return {"sha256": hashlib.sha256(raw).hexdigest(), "size": len(raw)}
 
 
+def _git_rc(*args):
+    """Exit status of a read-only git plumbing call; a missing object is a status, never a crash."""
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True).returncode
+
+
+def _commit_exists(revision):
+    """True when this checkout can read the commit object, without concluding anything if not."""
+    if not isinstance(revision, str) or not _HEX40.fullmatch(revision):
+        return False
+    return _git_rc("cat-file", "-e", revision + "^{commit}") == 0
+
+
+def _is_ancestor(earlier, later):
+    """``None`` unless both commits are readable; otherwise git's own ancestor verdict."""
+    if not _commit_exists(earlier) or not _commit_exists(later):
+        return None
+    return _git_rc("merge-base", "--is-ancestor", earlier, later) == 0
+
+
+def verdict_relation(verdict_revision, source_revision):
+    """Derive what the cited run can legitimately attest, from the two revisions alone or from git.
+
+    The equality is computable in any checkout; the ancestor and divergent readings need both commit
+    objects, and a shallow clone that lacks them reports ``UNDETERMINED_HISTORY_ABSENT`` instead of
+    reaching for a conclusion it cannot support.
+    """
+    if not isinstance(verdict_revision, str) or not _HEX40.fullmatch(verdict_revision) \
+            or not isinstance(source_revision, str) or not _HEX40.fullmatch(source_revision):
+        return RELATION_UNDETERMINED
+    if verdict_revision == source_revision:
+        return RELATION_EQUAL
+    ancestor = _is_ancestor(verdict_revision, source_revision)
+    if ancestor is None:
+        return RELATION_UNDETERMINED
+    return RELATION_ANCESTOR if ancestor else RELATION_DIVERGENT
+
+
+def _refuse_unattesting_relation(relation, verdict_revision, source_revision):
+    """A run outside this lineage attests nothing about the frozen tree, so it cannot be cited."""
+    if relation == RELATION_DIVERGENT:
+        fail("baseline", f"cited verdict run settled on {verdict_revision}, which neither is nor "
+                         "descends from the frozen revision, so no CI result at this lineage attests "
+                         "it")
+
+
+def recheck_verdict_relation(report):
+    """Check the cited run's relationship to the frozen revision, and refuse what cannot attest it.
+
+    Two readings are always available and are checked unconditionally: the equality the record
+    publishes must be the equality the two recorded revisions give, and a record may not cite a run
+    that sits outside this lineage. The ancestor reading needs both commit objects, so a shallow
+    checkout reports ``history_present: False`` instead of inventing a verdict.
+    """
+    verdict = report["last_settled_verdict_revision"]
+    source = report["source_revision"]
+    recorded_flag = report["verdict_at_source_revision"]
+    recorded_relation = report["verdict_revision_relation"]
+    if recorded_relation not in VERDICT_RELATIONS:
+        fail("baseline", f"verdict relation {recorded_relation!r} is outside the closed set")
+    if not isinstance(recorded_flag, bool):
+        fail("baseline", "verdict_at_source_revision must be the derived boolean, not a stated token")
+    if recorded_flag is not (verdict == source):
+        fail("baseline", "the record claims the cited run settled at the frozen revision it does not "
+                         f"name: {verdict} against {source}")
+    relation = verdict_relation(verdict, source)
+    _refuse_unattesting_relation(recorded_relation, verdict, source)
+    if relation != RELATION_UNDETERMINED and relation != recorded_relation:
+        fail("baseline", f"this checkout derives {relation} between the cited run and the frozen "
+                         f"revision, not the recorded {recorded_relation}")
+    return {"relation": relation, "history_present": relation != RELATION_UNDETERMINED}
+
+
 def verify(report=None):
     if report is None:
         report = load(ROOT / MANIFEST)
     structural(report, "baseline.schema.json")
+    derived = recheck_verdict_relation(report)
     paths = [entry["path"] for entry in report["files"]]
     if paths != sorted(set(paths)) or MANIFEST in paths:
         fail("baseline", "duplicate, unsorted or self-referential artifact inventory")
@@ -79,45 +162,79 @@ def verify(report=None):
     if gates["status"] != report["status"] or gates["gates"]["release_authorization"] != "NOT_GRANTED":
         fail("baseline", "unexpected release gate status")
     return {"status": "FROZEN_REVIEW_CANDIDATE", "files_verified": len(paths),
-            "counts": report["counts"], "release_eligibility": "BLOCKED"}
+            "counts": report["counts"], "release_eligibility": "BLOCKED",
+            "verdict_revision_relation": report["verdict_revision_relation"],
+            "verdict_relation_rechecked": derived["history_present"]}
 
 
 def _git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True).stdout
 
 
-def build(prior_run, prior_tests, revision=None):
+def tracked_paths() -> tuple[str, ...]:
+    """Every repository-relative POSIX path the repository tracks, sorted.
+
+    This is the one census of repository content: the freeze walk and the published
+    surface both enumerate through it, so ``__pycache__`` and other host-created paths
+    are absent from each by construction rather than by an exclusion list.
+    """
+    return tuple(sorted(p for p in _git("ls-files", "-z").decode().split("\0") if p))
+
+
+def build(verdict_run, verdict_tests, verdict_revision, revision=None):
     """Rebuild the freeze manifest for the checked-out bytes.
 
-    The prior CI facts describe a settled run, so they must be supplied from a
-    measurement; a manifest that invents them would attest to a verification
-    that never happened.
+    The cited verdict facts describe one settled hosted run, so all three must arrive from a
+    measurement: the run identifier, the test count read from that run's own job log, and the commit
+    that run checked out. The manifest excludes itself and is necessarily written after the run it
+    can cite, so ``verdict_at_source_revision`` and ``verdict_revision_relation`` are derived here
+    from the two revisions rather than supplied: the record states plainly whether the cited run
+    settled at the revision it freezes, and a run outside this lineage is refused outright.
     """
-    for name, value in (("prior_ci_run", prior_run), ("prior_ci_tests", prior_tests)):
+    for name, value in (("last_settled_verdict_run", verdict_run),
+                        ("last_settled_verdict_tests", verdict_tests)):
         if not isinstance(value, int) or isinstance(value, bool) or value < 1:
             fail("baseline", f"{name} must be a measured positive integer")
+    if not isinstance(verdict_revision, str) or not _HEX40.fullmatch(verdict_revision):
+        fail("baseline", "last_settled_verdict_revision must be the 40-hex commit the cited run "
+                         "settled on, read from that run's own head_sha")
     if _git("status", "--porcelain", "--untracked-files=no").strip():
         fail("baseline", "refusing to pin uncommitted bytes in a tracked file")
     if revision is None:
         revision = _git("rev-parse", "HEAD").decode().strip()
+    relation = verdict_relation(verdict_revision, revision)
+    _refuse_unattesting_relation(relation, verdict_revision, revision)
     files = []
-    for entry in sorted(p for p in _git("ls-files", "-z").decode().split("\0")
-                        if p and p != MANIFEST):
+    for entry in (p for p in tracked_paths() if p != MANIFEST):
         identity = file_identity(ROOT / PurePosixPath(entry), None, "baseline")
         files.append({"path": entry, "sha256": identity["sha256"],
                       "size": identity["size"]})
     counts = summary()
     return {"format": "oaif.baseline/2.0.0", "status": "FROZEN_REVIEW_CANDIDATE",
-            "source_revision": revision, "prior_ci_run": prior_run,
-            "prior_ci_tests": prior_tests,
+            "source_revision": revision, "last_settled_verdict_run": verdict_run,
+            "last_settled_verdict_tests": verdict_tests,
+            "last_settled_verdict_revision": verdict_revision,
+            "verdict_at_source_revision": verdict_revision == revision,
+            "verdict_revision_relation": relation,
             "counts": {key: counts[key] for key in COUNTS}, "files": files}
 
 
-def write(prior_run, prior_tests, revision=None, out=None):
-    manifest = build(prior_run, prior_tests, revision)
+def write(verdict_run, verdict_tests, verdict_revision, revision=None, out=None):
+    manifest = build(verdict_run, verdict_tests, verdict_revision, revision)
     verify(manifest)
-    target = ROOT / PurePosixPath(out or MANIFEST)
+    declared = out or MANIFEST
+    if os.path.isabs(declared) or "\\" in declared:
+        fail("baseline", "the manifest target must be a repository-relative POSIX path")
+    parts = PurePosixPath(declared).parts
+    if not parts or any(part in ("", ".", "..") for part in parts):
+        fail("baseline", "the manifest target must be normalized and inside the repository")
+    target = ROOT.joinpath(*parts)
+    if not target.is_relative_to(ROOT):
+        fail("baseline", "the manifest target escapes the repository root")
     target.write_bytes((json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
     return {"written": str(out or MANIFEST), "files_pinned": len(manifest["files"]),
             "source_revision": manifest["source_revision"],
-            "prior_ci_run": prior_run, "prior_ci_tests": prior_tests}
+            "last_settled_verdict_run": verdict_run,
+            "last_settled_verdict_tests": verdict_tests,
+            "last_settled_verdict_revision": verdict_revision,
+            "verdict_revision_relation": manifest["verdict_revision_relation"]}

@@ -1,9 +1,20 @@
-"""Global binding catalogue summary: no unqualified entries become eligible."""
+"""Global binding catalogue summary: qualification and evidence basis are read off every row."""
 from .contract import ROOT,load,structural,fail
 from . import wire,models,native
 
 PROFILE_GROUPS={"WIRE":wire.PROFILES,"MODEL":models.PROFILES,"NATIVE":native.PROFILES}
 ALL_PROFILES={name:kind for kind,group in PROFILE_GROUPS.items() for name in group}
+
+# The two closed vocabularies a register row carries beside its state. They are restated here only
+# as the reading rules for ``bindings/catalog.json``; ``schemas/binding-catalog.schema.json`` is the
+# authority on which values a row may hold, and a value outside it fails ``structural`` in entries().
+NOT_ASSESSED="NOT_ASSESSED_BY_REFERENCE_TOOL"
+QUALIFIED_BY_DECISION="QUALIFIED_BY_DECISION_RECORD"
+EVIDENCE_BASES=frozenset(("DEVICE_EXERCISED","HOST_BINDING_ONLY","ABSENCE_REFUTED","NO_SLICE_RECORDED"))
+# A row whose recorded proof is the refusal of a dependency the runner does not have refutes that a
+# device was reached; it exercises no device capability, so it cannot be promoted by its own result.
+ABSENCE_REFUTED="ABSENCE_REFUTED"
+DEVICE_BASES=frozenset(("DEVICE_EXERCISED",))
 
 def entries():
     catalog=load(ROOT/"bindings/catalog.json")
@@ -16,19 +27,90 @@ def entries():
         fail("catalog","executable profile registry mismatch")
     if any(e["profile_version"]!=wire.PROFILE_VERSION or e["exercise_kind"]!=ALL_PROFILES[e["profile"]] for e in implemented):
         fail("catalog","executable version or exercise category mismatch")
+    # Every row declares an evidence basis from the closed set, and a basis may not claim more than
+    # the row's state allows: only an executed slice can claim any exercise, and a planned target
+    # records none. The schema bounds the values; this bounds the pairing with ``state``.
+    if any(e["evidence_basis"] not in EVIDENCE_BASES for e in entries):
+        fail("catalog","evidence basis outside the declared closed set")
+    if any(e["evidence_basis"]=="NO_SLICE_RECORDED" for e in implemented):
+        fail("catalog","executable slice records no evidence basis")
+    if any(e["evidence_basis"]!="NO_SLICE_RECORDED" for e in entries if e["state"]=="PLANNED_NOT_TESTED"):
+        fail("catalog","planned target claims an exercised evidence basis")
     return entries
+
+QUALIFIED_STATES=frozenset((QUALIFIED_BY_DECISION,))
+# ``QUALIFIED_STATES`` is no longer empty, so the census below is a measurement of the register and
+# not a restatement of a constant: a row that records a real qualification with its decision
+# identifier moves ``fully_qualified``, and the schema refuses such a row without that identifier.
+
+def qualification_counts(catalog):
+    """Derive the qualification census from each row's own recorded state.
+
+    ``fully_qualified`` counts the rows whose ``qualification_state`` is a state the schema admits
+    only beside a decision record. ``completion`` is a floor rather than an opinion: it rises to
+    COMPLETE only when every catalogued target carries one, which is why no amount of executable
+    evidence alone can lift the gate.
+    """
+    qualified=[e for e in catalog if e["qualification_state"] in QUALIFIED_STATES]
+    return {"fully_qualified":len(qualified),
+            "qualified_ids":sorted(e["id"] for e in qualified),
+            "completion":"COMPLETE" if catalog and len(qualified)==len(catalog) else "BLOCKED"}
+
+def evidence_counts(catalog):
+    """Partition the register by the evidence basis each row declares for itself."""
+    bases={}
+    for name in sorted(EVIDENCE_BASES):
+        bases[name]=len([e for e in catalog if e["evidence_basis"]==name])
+    return {"evidence_basis_counts":bases,
+            "absence_refuted_slices":bases[ABSENCE_REFUTED],
+            "device_exercised_slices":len([e for e in catalog if e["evidence_basis"] in DEVICE_BASES]),
+            "absence_refuted_ids":sorted(e["id"] for e in catalog if e["evidence_basis"]==ABSENCE_REFUTED),
+            "device_exercised_ids":sorted(e["id"] for e in catalog if e["evidence_basis"] in DEVICE_BASES)}
+
+def unqualified_entries(catalog):
+    """Entries whose qualification is still outstanding.
+
+    A row is qualified only when it carries ``QUALIFIED_BY_DECISION_RECORD`` beside the decision
+    identifier its state demands; an executable slice proves a reference exercise ran, not that an
+    independent party approved it, so the register's authored rows stay on this list.
+    """
+    return [e for e in catalog if e["qualification_state"] not in QUALIFIED_STATES
+            or not e.get("qualification_decision","").strip()]
+
+def backlog_row(e):
+    return {"id":e["id"],"name":e["name"],"layer":e["layer"],"state":e["state"],
+            "exercise_kind":e["exercise_kind"],"executable_slice":e["state"]=="EXECUTABLE_SLICE",
+            "evidence_basis":e["evidence_basis"],
+            "qualification_state":e["qualification_state"],
+            "next_qualification_action":e["qualification"],"publisher":e["reference"]}
 
 def summary(include_remaining=False):
     catalog=entries()
     implemented=[e for e in catalog if e["state"]=="EXECUTABLE_SLICE"]
+    planned=[e for e in catalog if e["state"]=="PLANNED_NOT_TESTED"]
+    unqualified=unqualified_entries(catalog)
+    qualification=qualification_counts(catalog)
+    evidence=evidence_counts(catalog)
+    # The two backlogs are different populations: the implementation backlog is the targets with
+    # no slice yet, the qualification backlog is every target whose evidence still needs approval,
+    # which includes the executable-but-unqualified slices a planned-only list silently drops.
     r={"catalog_entries":len(catalog),"executable_slices":len(implemented),
         "wire_slices":len(wire.PROFILES),"model_slices":len(models.PROFILES),"native_slices":len(native.PROFILES),
-        "planned_not_tested":len(catalog)-len(implemented),
-        "fully_qualified":0,"completion":"BLOCKED",
-        "qualification":"NOT_ASSESSED_BY_REFERENCE_TOOL",
-        "unqualified_ids":sorted(e["id"] for e in catalog)}
+        "planned_not_tested":len(planned),
+        "fully_qualified":qualification["fully_qualified"],"completion":qualification["completion"],
+        "qualification":NOT_ASSESSED if all(e["qualification_state"]==NOT_ASSESSED for e in catalog)
+                        else "MIXED_REGISTER_STATES",
+        "unqualified_ids":sorted(e["id"] for e in unqualified)}
+    r.update(evidence)
     if include_remaining:
-        r["remaining"]=[{"id":e["id"],"name":e["name"],"layer":e["layer"],
-                         "next_qualification_action":e["qualification"],"publisher":e["reference"]}
-                        for e in catalog if e["state"]=="PLANNED_NOT_TESTED"]
+        # ``remaining`` keeps its published meaning (planned targets only) because the CLI
+        # dispatch prints this payload as-is; the explicit partitions below are the honest
+        # split and must be used whenever "what is left" is enumerated.
+        r["remaining"]=[backlog_row(e) for e in planned]
+        r["implementation_backlog"]=[backlog_row(e) for e in planned]
+        r["qualification_backlog"]=[backlog_row(e) for e in unqualified]
+        r["backlog_partition_counts"]={"remaining":len(r["remaining"]),
+            "implementation_backlog":len(r["implementation_backlog"]),
+            "qualification_backlog":len(r["qualification_backlog"]),
+            "executable_and_unqualified":len([e for e in unqualified if e["state"]=="EXECUTABLE_SLICE"])}
     return r

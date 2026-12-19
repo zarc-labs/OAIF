@@ -1,4 +1,11 @@
-"""Freeze integrity and full tracked inventory; no approval is inferred."""
+"""Freeze integrity and full tracked inventory; no approval is inferred.
+
+The manifest names its cited hosted run ``last_settled_verdict_*`` because that is all it can be:
+the record excludes itself, so it is written after the last run that settled and no CI result exists
+at the revision it freezes. ``verdict_at_source_revision`` and ``verdict_revision_relation`` are
+derived by the writer from the two recorded revisions, so the relationship is stated and checked
+instead of being inferred from a field name.
+"""
 import copy
 import json
 import pathlib
@@ -7,8 +14,26 @@ import tempfile
 import unittest
 from unittest import mock
 from jsonschema import Draft202012Validator
-from oaif.baseline import MANIFEST, build, verify, write
-from oaif.contract import ROOT, InvalidContract, load, read_local_schema
+from oaif.baseline import (COUNTS, MANIFEST, RELATION_ANCESTOR, RELATION_DIVERGENT, RELATION_EQUAL,
+                           RELATION_UNDETERMINED, VERDICT_RELATIONS, build, recheck_verdict_relation,
+                           verify, verdict_relation, write)
+from oaif.contract import ROOT, InvalidContract, load, read_local_schema, structural
+
+VERDICT_RUN = 50479745799
+VERDICT_TESTS = 426
+VERDICT_REVISION = "eb13d1b58255692efd59f9bc05216fd3713722ec"
+RETIRED_KEYS = ("prior_ci_run", "prior_ci_tests")
+
+
+def git_sha(*args):
+    """One commit identifier this checkout can name, for a revision-pairing assertion."""
+    return subprocess.check_output(["git", *args], cwd=ROOT).decode().strip()
+
+
+def git_status_text(*args):
+    """Exit status and stdout of a read-only git call, for a shallow-clone honest branch."""
+    done = subprocess.run(["git", *args], cwd=ROOT, capture_output=True)
+    return done.returncode, done.stdout.decode().strip()
 
 
 class BaselineChecks(unittest.TestCase):
@@ -18,6 +43,8 @@ class BaselineChecks(unittest.TestCase):
         outcome = verify(report)
         self.assertEqual(outcome["status"], "FROZEN_REVIEW_CANDIDATE")
         self.assertEqual(outcome["release_eligibility"], "BLOCKED")
+        self.assertIn(outcome["verdict_revision_relation"], VERDICT_RELATIONS)
+        self.assertIs(type(outcome["verdict_relation_rechecked"]), bool)
         tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
         self.assertEqual(set(tracked) - {"", MANIFEST}, {e["path"] for e in report["files"]})
 
@@ -31,7 +58,8 @@ class BaselineChecks(unittest.TestCase):
 
     def test_builder_reproduces_the_recorded_inventory(self):
         report = load(ROOT / MANIFEST)
-        built = build(report["prior_ci_run"], report["prior_ci_tests"])
+        built = build(report["last_settled_verdict_run"], report["last_settled_verdict_tests"],
+                      report["last_settled_verdict_revision"])
         self.assertEqual(built["files"], report["files"])
         self.assertEqual(built["counts"], report["counts"])
         self.assertEqual(built["format"], report["format"])
@@ -39,8 +67,10 @@ class BaselineChecks(unittest.TestCase):
 
     def test_builder_is_deterministic(self):
         report = load(ROOT / MANIFEST)
-        first = build(report["prior_ci_run"], report["prior_ci_tests"])
-        second = build(report["prior_ci_run"], report["prior_ci_tests"])
+        first = build(report["last_settled_verdict_run"], report["last_settled_verdict_tests"],
+                      report["last_settled_verdict_revision"])
+        second = build(report["last_settled_verdict_run"], report["last_settled_verdict_tests"],
+                       report["last_settled_verdict_revision"])
         self.assertEqual(first, second)
         paths = [entry["path"] for entry in first["files"]]
         self.assertEqual(paths, sorted(set(paths)))
@@ -54,7 +84,12 @@ class BaselineChecks(unittest.TestCase):
         for prior_run, prior_tests in ((0, 83), (None, 83), (50424937942, 0),
                                        (50424937942, None), (True, 83), (50424937942, True)):
             with self.assertRaises(InvalidContract):
-                build(prior_run, prior_tests)
+                build(prior_run, prior_tests, VERDICT_REVISION)
+        for revision in (None, "", "eb13d1b5", VERDICT_REVISION.upper(), VERDICT_REVISION + "0",
+                         50479745799, True):
+            with self.subTest(verdict_revision=revision):
+                with self.assertRaises(InvalidContract):
+                    build(50424937942, 83, revision)
 
     def test_fbw_ci_facts_are_refused_before_any_git_call(self):
         # The measured facts are checked first, so a refusal cannot touch the tree.
@@ -63,9 +98,14 @@ class BaselineChecks(unittest.TestCase):
                          (1.5, 220), (True, 220), (50462631142, 0), (50462631142, -3),
                          (50462631142, None), (50462631142, "220"), (50462631142, 22.0),
                          (50462631142, True)):
-                with self.subTest(prior_ci_run=pair[0], prior_ci_tests=pair[1]):
+                with self.subTest(last_settled_verdict_run=pair[0],
+                                  last_settled_verdict_tests=pair[1]):
                     with self.assertRaises(InvalidContract):
-                        build(pair[0], pair[1])
+                        build(pair[0], pair[1], VERDICT_REVISION)
+            for revision in ("", "not-a-sha", VERDICT_REVISION.upper(), None, 50479745799):
+                with self.subTest(last_settled_verdict_revision=revision):
+                    with self.assertRaises(InvalidContract):
+                        build(50462631142, 220, revision)
             probe.assert_not_called()
 
     def test_fbw_dirty_tracked_tree_is_refused_before_the_walk(self):
@@ -77,30 +117,39 @@ class BaselineChecks(unittest.TestCase):
 
         with mock.patch("oaif.baseline._git", side_effect=spy):
             with self.assertRaises(InvalidContract):
-                build(50462631142, 220)
+                build(50462631142, 220, VERDICT_REVISION)
         self.assertEqual(calls, [("status", "--porcelain", "--untracked-files=no")],
                          "a dirty tree must be refused before the inventory is walked")
 
     def test_fbw_short_revision_survives_the_builder_and_fails_the_record(self):
-        # Measured: build() performs no revision-shape validation; the 40-hex rule is
-        # enforced by the schema that verify() applies inside write().
+        # Measured: build() performs no source-revision shape validation; the 40-hex rule is
+        # enforced by the schema that verify() applies inside write(). The cited verdict revision
+        # is a measured fact and is shape-checked in the builder itself.
         report = load(ROOT / MANIFEST)
-        settled = build(report["prior_ci_run"], report["prior_ci_tests"])
+        settled = build(report["last_settled_verdict_run"], report["last_settled_verdict_tests"],
+                        report["last_settled_verdict_revision"])
         for label, revision in (("short", report["source_revision"][:8]),
                                 ("uppercase", report["source_revision"].upper()),
                                 ("empty", ""), ("padded", report["source_revision"] + "0")):
             candidate = copy.deepcopy(settled)
             candidate["source_revision"] = revision
-            self.assertEqual(build(report["prior_ci_run"], report["prior_ci_tests"],
+            self.assertEqual(build(report["last_settled_verdict_run"],
+                                   report["last_settled_verdict_tests"],
+                                   report["last_settled_verdict_revision"],
                                    revision)["source_revision"], revision, label)
             with self.subTest(revision=label):
                 with self.assertRaises(InvalidContract):
                     verify(candidate)
 
     def test_fbw_verify_runs_before_any_bytes_are_written(self):
-        # write() echoes the revision it pinned, so the stub must look like a real build().
+        # write() echoes the revision it pinned and the relation it derived, so the stub must
+        # look like a real build() result.
         manifest = {"format": "oaif.baseline/2.0.0",
                     "source_revision": "a" * 40,
+                    "last_settled_verdict_run": 1, "last_settled_verdict_tests": 1,
+                    "last_settled_verdict_revision": "b" * 40,
+                    "verdict_at_source_revision": False,
+                    "verdict_revision_relation": RELATION_ANCESTOR,
                     "files": [{"path": "a", "sha256": "0" * 64, "size": 1}]}
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
@@ -114,8 +163,9 @@ class BaselineChecks(unittest.TestCase):
             with mock.patch("oaif.baseline.ROOT", root), \
                  mock.patch("oaif.baseline.build", return_value=manifest) as built, \
                  mock.patch("oaif.baseline.verify", side_effect=record):
-                outcome = write(1, 1, "a" * 40, "candidate.json")
-            self.assertEqual(built.call_args.args, (1, 1, "a" * 40))
+                outcome = write(1, 1, "b" * 40, "a" * 40, "candidate.json")
+            self.assertEqual(built.call_args.args, (1, 1, "b" * 40, "a" * 40),
+                             "the cited verdict revision and the pinned revision are not separate inputs")
             self.assertEqual([existed for _, existed in seen], [False],
                              "the record was not verified before the bytes landed")
             self.assertEqual(seen[0][0], manifest)
@@ -123,6 +173,10 @@ class BaselineChecks(unittest.TestCase):
             self.assertEqual(target.read_bytes(),
                              (json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
             self.assertEqual(outcome["files_pinned"], len(manifest["files"]))
+            self.assertEqual(outcome["last_settled_verdict_revision"], "b" * 40,
+                             "the writer echoes something other than the revision it was given")
+            self.assertEqual(outcome["verdict_revision_relation"], RELATION_ANCESTOR,
+                             "the writer did not report the relation the build derived")
 
     def test_fbw_refusal_leaves_an_existing_record_untouched(self):
         original = (ROOT / MANIFEST).read_bytes()[:256]
@@ -134,6 +188,165 @@ class BaselineChecks(unittest.TestCase):
                  mock.patch("oaif.baseline.build", return_value={"files": []}), \
                  mock.patch("oaif.baseline.verify", side_effect=InvalidContract("refused")):
                 with self.assertRaises(InvalidContract):
-                    write(1, 1, "a" * 40, "candidate.json")
+                    write(1, 1, "b" * 40, "a" * 40, "candidate.json")
             self.assertEqual(target.read_bytes(), original,
                              "a refused write truncated the record it replaces")
+
+    def test_fbw_out_target_outside_the_repository_is_refused(self):
+        # The freeze record is a repository artifact; a caller-supplied target must not
+        # be able to land it elsewhere, and no platform path syntax may bypass that.
+        manifest = {"format": "oaif.baseline/2.0.0", "source_revision": "a" * 40, "files": []}
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            for declared in ("../outside.json", "/tmp/outside.json", "sub/../../escape.json",
+                             "sub\\..\\escape.json"):
+                with self.subTest(target=declared), \
+                     mock.patch("oaif.baseline.ROOT", root), \
+                     mock.patch("oaif.baseline.build", return_value=manifest), \
+                     mock.patch("oaif.baseline.verify", return_value={}):
+                    with self.assertRaises(InvalidContract):
+                        write(1, 1, "b" * 40, "a" * 40, declared)
+            self.assertEqual(list(root.iterdir()), [],
+                             "a refused target still received manifest bytes")
+
+
+class VerdictAttestsOnlyItsOwnLineage(unittest.TestCase):
+    """A cited settled run is evidence for the lineage it settled on, and the record must say which.
+
+    The manifest excludes itself, so the run it cites necessarily settled at an earlier commit.
+    These checks keep that statement derived from the two recorded revisions rather than from a
+    field name, and refuse a record that cites a run sitting outside the pinned lineage.
+    """
+
+    def record(self, verdict, source, relation, flag, **overrides):
+        """A record shape carrying the supplied revisions, for a refusal or a derivation."""
+        manifest = {"format": "oaif.baseline/2.0.0", "status": "FROZEN_REVIEW_CANDIDATE",
+                    "source_revision": source, "last_settled_verdict_run": VERDICT_RUN,
+                    "last_settled_verdict_tests": VERDICT_TESTS,
+                    "last_settled_verdict_revision": verdict,
+                    "verdict_at_source_revision": flag, "verdict_revision_relation": relation,
+                    "counts": {key: 0 for key in COUNTS},
+                    "files": [{"path": "README.md", "sha256": "0" * 64, "size": 1}]}
+        manifest.update(overrides)
+        return manifest
+
+    def test_fbw_relation_follows_the_recorded_pair_and_its_direction(self):
+        self.assertEqual(len(set(VERDICT_RELATIONS)), 4, VERDICT_RELATIONS)
+        self.assertEqual(sorted(read_local_schema("baseline.schema.json")
+                                ["properties"]["verdict_revision_relation"]["enum"]),
+                         sorted(VERDICT_RELATIONS),
+                         "the derived set and the admitted set are not the same set")
+        head = git_sha("rev-parse", "HEAD")
+        self.assertEqual(verdict_relation(head, head), RELATION_EQUAL,
+                         "the pinned revision read against itself is equality, and that needs no git")
+        for unreadable in ("", "a" * 39, "A" * 40, head[:7], None, VERDICT_RUN, True):
+            with self.subTest(last_settled_verdict_revision=unreadable):
+                self.assertEqual(verdict_relation(unreadable, head), RELATION_UNDETERMINED,
+                                 "an unreadable revision may not yield a conclusion")
+        self.assertEqual(verdict_relation("a" * 40, head), RELATION_UNDETERMINED,
+                         "a commit this checkout cannot name must not be read as related")
+        code, shallow = git_status_text("rev-parse", "--is-shallow-repository")
+        self.assertEqual((code, shallow in ("true", "false")), (0, True))
+        parent = git_sha("rev-parse", "HEAD^")
+        if verdict_relation(parent, head) is RELATION_UNDETERMINED:
+            # A shallow CI clone cannot read the parent object; the reading above is the
+            # honest report, and nothing here concludes the two revisions are unrelated.
+            self.assertEqual(shallow, "true",
+                             "an ancestor pair was unreadable in a clone that is not shallow")
+        else:
+            self.assertEqual(verdict_relation(parent, head), RELATION_ANCESTOR,
+                             "the parent commit does not read as an ancestor of its own child")
+            self.assertEqual(verdict_relation(head, parent), RELATION_DIVERGENT,
+                             "a child does not sit in its own parent's past: direction is read, "
+                             "not assumed")
+
+    def test_fbw_derived_fields_follow_the_inputs_and_carry_no_retired_spelling(self):
+        with mock.patch("oaif.baseline._git", return_value=b""), \
+             mock.patch("oaif.baseline._git_rc", return_value=0):
+            behind = build(VERDICT_RUN, VERDICT_TESTS, "b" * 40, "a" * 40)
+            settled = build(VERDICT_RUN, VERDICT_TESTS, "a" * 40, "a" * 40)
+        for name in RETIRED_KEYS:
+            self.assertNotIn(name, behind, "the writer still emits a retired key")
+        self.assertEqual(behind["last_settled_verdict_revision"], "b" * 40)
+        self.assertEqual(behind["source_revision"], "a" * 40)
+        self.assertIs(behind["verdict_at_source_revision"], False,
+                      "the derived equality must follow the two revisions it was given")
+        self.assertEqual(behind["verdict_revision_relation"], RELATION_ANCESTOR)
+        self.assertIs(settled["verdict_at_source_revision"], True)
+        self.assertEqual(settled["verdict_revision_relation"], RELATION_EQUAL,
+                         "the same revision on both sides cannot read as anything but equal")
+
+    def test_fbw_record_that_overstates_what_the_cited_run_attests_is_refused(self):
+        # Each case states one overreach and nothing more, so the refusal names the overreach.
+        overreach = (
+            ("b" * 40, "a" * 40, RELATION_ANCESTOR, True, "claims the run settled at the frozen revision"),
+            ("a" * 40, "a" * 40, RELATION_EQUAL, False, "denies an equality the record itself shows"),
+            ("a" * 40, "a" * 40, "QUALIFIED_BY_PRIOR_RUN", True, "relation outside the closed set"),
+            ("a" * 40, "a" * 40, RELATION_EQUAL, "true", "relation stated as a token, not a reading"),
+        )
+        for verdict, source, relation, flag, why in overreach:
+            with self.subTest(claim=why):
+                with self.assertRaises(InvalidContract):
+                    recheck_verdict_relation(self.record(verdict, source, relation, flag))
+        # a divergent citation is refused from the recorded value alone, with no history to consult
+        with mock.patch("oaif.baseline.verdict_relation", return_value=RELATION_UNDETERMINED):
+            with self.assertRaises(InvalidContract):
+                recheck_verdict_relation(self.record("b" * 40, "a" * 40, RELATION_DIVERGENT, False))
+            # and an absent history degrades to a report, not to a conclusion or a pass-by-silence
+            degraded = recheck_verdict_relation(
+                self.record("b" * 40, "a" * 40, RELATION_ANCESTOR, False))
+            self.assertEqual(degraded, {"relation": RELATION_UNDETERMINED,
+                                        "history_present": False})
+        with mock.patch("oaif.baseline.verdict_relation", return_value=RELATION_ANCESTOR):
+            with self.assertRaises(InvalidContract):
+                recheck_verdict_relation(self.record("a" * 40, "a" * 40, RELATION_EQUAL, True))
+
+    def test_fbw_builder_refuses_a_cited_run_outside_the_pinned_lineage(self):
+        def git_rc(*args):
+            return 0 if args[0] == "cat-file" else 1
+
+        with mock.patch("oaif.baseline._git_rc", side_effect=git_rc), \
+             mock.patch("oaif.baseline._git", return_value=b""), \
+             mock.patch("oaif.baseline.tracked_paths") as walked:
+            with self.assertRaises(InvalidContract):
+                build(VERDICT_RUN, VERDICT_TESTS, "b" * 40, "a" * 40)
+        walked.assert_not_called()
+
+    def test_fbw_retired_prior_ci_spelling_is_not_a_valid_record(self):
+        good = self.record("a" * 40, "a" * 40, RELATION_EQUAL, True)
+        structural(good, "baseline.schema.json")
+        renamed = copy.deepcopy(good)
+        for retired, current in zip(RETIRED_KEYS, ("last_settled_verdict_run",
+                                                   "last_settled_verdict_tests")):
+            renamed[retired] = renamed.pop(current)
+        with self.assertRaises(InvalidContract):
+            structural(renamed, "baseline.schema.json")
+        both = copy.deepcopy(good)
+        both["prior_ci_run"] = both["last_settled_verdict_run"]
+        with self.assertRaises(InvalidContract):
+            structural(both, "baseline.schema.json")
+        for dropped in ("last_settled_verdict_revision", "verdict_at_source_revision",
+                        "verdict_revision_relation", "last_settled_verdict_tests"):
+            partial = copy.deepcopy(good)
+            del partial[dropped]
+            with self.subTest(absent=dropped):
+                with self.assertRaises(InvalidContract):
+                    structural(partial, "baseline.schema.json")
+
+    def test_fbw_shipped_record_cannot_be_valid_while_it_names_a_retired_key(self):
+        # Interim state, stated rather than hidden: the freeze record is re-pinned by the
+        # orchestrator as the final commit of the programme, so the record on disk still uses the
+        # retired spelling and is refused by the renamed authority. Once it is re-pinned, the
+        # same case asserts the current spelling is present instead.
+        shipped = load(ROOT / MANIFEST)
+        if set(shipped) & set(RETIRED_KEYS):
+            with self.assertRaises(InvalidContract):
+                structural(shipped, "baseline.schema.json")
+        else:
+            for name in ("last_settled_verdict_run", "last_settled_verdict_tests",
+                         "last_settled_verdict_revision", "verdict_at_source_revision",
+                         "verdict_revision_relation"):
+                self.assertIn(name, shipped, f"the re-pinned record does not publish {name}")
+            self.assertEqual(recheck_verdict_relation(shipped)["relation"],
+                             shipped["verdict_revision_relation"],
+                             "the record's cited relation is not what this checkout derives")

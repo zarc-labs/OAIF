@@ -74,8 +74,11 @@ VENDOR_SDKS = {
 }
 REVIEW_TOOLS = {"pyyaml", "jsonschema", "attrs", "jsonschema-specifications",
                 "referencing", "rpds-py"}
-CORE_ALLOWED = {"__future__", "hashlib", "json", "math", "fractions", "pathlib", "re", "typing",
-                "yaml", "jsonschema"}
+# functools is standard library, of the same class as the math/re/fractions already admitted here, and
+# the value module needs it only for a bounded cache over float-grid arithmetic. The set this gate
+# protects against is third-party and vendor SDK imports on the authoring path, not stdlib modules.
+CORE_ALLOWED = {"__future__", "functools", "hashlib", "json", "math", "fractions", "pathlib", "re",
+                "typing", "yaml", "jsonschema"}
 
 
 def gates_doc():

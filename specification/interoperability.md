@@ -67,8 +67,12 @@ matching result this candidate can produce.
 A consumer requirement's `security` block is a policy that constrains which offers may be reported
 as matched, not only an input coherence-checked against the contract. A declared profile is
 *trust-bearing* when `schemas/profiles.json` gives it the `trust` required facet, and the checker
-derives that set from the registry instead of restating it. When a requirement declares at least one
-trust-bearing profile, the offer's `qualification` evidence becomes a mandatory matching condition:
+derives that set from the registry instead of restating it. The set that imposes the condition is the
+union of the profiles declared by the pinned contract and the profiles declared by the requirement, so
+a requirement cannot defeat its own contract's trust posture by staying silent about profiles the
+contract already selects. When that union holds at least one trust-bearing profile, the offer's
+`qualification` evidence becomes a mandatory matching condition, and only a positive
+`security.trust_posture` of `WAIVED` suspends it:
 
 - `qualification.state` = `NOT_RECORDED`: the candidate is `REFUSED` for reason
   `QUALIFICATION_UNRECORDED`, and `detail` names the trust-bearing profiles that imposed the
@@ -79,14 +83,38 @@ trust-bearing profile, the offer's `qualification` evidence becomes a mandatory 
   a separately authorized review to resolve. A match is still not evidence: the checker resolves
   nothing, reports `qualification_evidence` as `NOT_VERIFIED`, and returns the result status
   `MATCH_REVIEW_REQUIRED` for any match. Nothing here claims the referenced report was reviewed.
-- The policy names no trust-bearing profile: no qualification condition is imposed, so a
-  `NOT_RECORDED` offer can still be `MATCHED`. That is the consumer's declared posture rather than a
-  silent exemption, and it is the residual this check does not close.
+- The derived set names no trust-bearing profile, or the requirement positively declares
+  `security.trust_posture` = `WAIVED`: no qualification condition is imposed, so a
+  `NOT_RECORDED` offer can still be `MATCHED`. Omitting `security` is not that opt-out; only the
+  stated value waives, so a silent requirement stays under its contract's posture. A waiver is the
+  consumer's declared posture rather than a silent exemption, and the result records
+  `trust_policy_posture` and `trust_policy_declared` so the disposition is attributable to a
+  decision instead of to an absence. The residual this leaves open is that the exemption is
+  unreviewed: a `WAIVED` requirement matched against a `NOT_RECORDED` offer is a recorded consumer
+  choice, not evidence about the offer.
 
 Checks run in one fixed order and a contract identity mismatch short-circuits the remaining checks
 for that candidate: `CONTRACT_*` then `VALIDITY_*`, `IDENTITY_MISMATCH`, `QUALIFICATION_UNRECORDED`,
 `BINDING_UNVERIFIED`, `MAPPING_BLOCKED`, `MAPPING_INCOMPATIBLE`, `CAPABILITY_UNSUPPORTED`,
 `OPERATING_BOUNDS_EXCEEDED`, `BOUND_UNIT_MISMATCH`.
+
+### Declared matching vocabularies
+
+Two record fields carry a closed vocabulary each, so a bound and a trust posture state their meaning
+instead of leaving it to a reader's assumption about which interval is the need. A value outside the
+set is a refusal of the record, not a matching result.
+
+| Field | Declared on | Values | Default and meaning |
+| --- | --- | --- | --- |
+| `bounds.<key>.relation` | consumer requirement only | `covers`, `within`, `equal` | `covers`: the offer's interval must contain the requested interval, so the consumer states a need it may exceed. `within`: the offer's interval must sit inside the requested one, for a bound that is an envelope rather than a floor. `equal`: identical endpoints |
+| `security.trust_posture` | consumer requirement only | `DERIVED`, `WAIVED` | `DERIVED`: the qualification condition follows the contract-union set above. `WAIVED`: the consumer positively records that it is suspending that condition, and the waiver appears in the result |
+
+A provider offer declares no direction: `offer.bounds` states only the interval the provider has, and
+the schema refuses a `relation` key there. This keeps the asymmetry normative — a provider cannot
+relabel what it offers as what the consumer needed.
+
+`tests/test_interop_matching_semantics.py` asserts that these two sets are one set across this
+document, the constants in `oaif/interop.py` and the `$defs` enums of both record schemas.
 
 ### Result statuses and candidate dispositions
 
@@ -105,7 +133,7 @@ for that candidate: `CONTRACT_*` then `VALIDITY_*`, `IDENTITY_MISMATCH`, `QUALIF
 | `CONTRACT_VERSION_MISMATCH` | `offer.contract.version` against the pinned version | `REFUSED` | none; the compared pin is in the candidate's own `contract` field |
 | `CONTRACT_DIGEST_MISMATCH` | `offer.contract.sha256` against the digest of the exact source contract | `REFUSED` | none; the compared pin is in the candidate's own `contract` field |
 | `CAPABILITY_UNSUPPORTED` | `requirement.capabilities` against `offer.capabilities` and degraded mapping classifications | `REFUSED` | the member names that are unadvertised or classified `unsupported`/`lossy` |
-| `OPERATING_BOUNDS_EXCEEDED` | each `requirement.bounds` key against `offer.bounds` | `REFUSED` | the bound keys the offer omits or extends outside the requested range |
+| `OPERATING_BOUNDS_EXCEEDED` | each `requirement.bounds` key against `offer.bounds`, in the direction that key's `relation` declares | `REFUSED` | the bound keys the offer omits or that fail the declared direction (`covers`, `within` or `equal`) |
 | `BOUND_UNIT_MISMATCH` | the `unit` string of each requested bound key | `REFUSED` | the bound keys whose declared unit differs |
 | `VALIDITY_PENDING` | `offer.valid_from` against the supplied evaluation instant | `REFUSED` | none; the interval is in the offer record |
 | `VALIDITY_EXPIRED` | `offer.valid_to` against the supplied evaluation instant | `REFUSED` | none; the interval is in the offer record |
@@ -113,7 +141,7 @@ for that candidate: `CONTRACT_*` then `VALIDITY_*`, `IDENTITY_MISMATCH`, `QUALIF
 | `BINDING_UNVERIFIED` | the `offer.binding` pin against the supplied binding review records | `REFUSED` | none; the compared pin is in the candidate's own `binding` field |
 | `MAPPING_BLOCKED` | the binding record's classification of required contract members | `REFUSED` | the required members that are `unsupported` or `lossy` |
 | `MAPPING_INCOMPATIBLE` | each relied member's classification against `requirement.mappings` | `REFUSED` | the members whose classification the requirement does not accept |
-| `QUALIFICATION_UNRECORDED` | `offer.qualification.state` against the trust-bearing profiles in `requirement.security.profiles` | `REFUSED` | the trust-bearing profile names that made qualification evidence mandatory |
+| `QUALIFICATION_UNRECORDED` | `offer.qualification.state` against the trust-bearing profiles of the pinned contract unioned with `requirement.security.profiles`, absent a positive `WAIVED` posture | `REFUSED` | the trust-bearing profile names that made qualification evidence mandatory |
 
 The three sets above are declared as `$defs` enums (`match_reason`, `match_disposition`,
 `match_status`) in both `schemas/provider-offer.schema.json` and

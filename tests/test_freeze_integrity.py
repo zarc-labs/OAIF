@@ -12,10 +12,15 @@ fake a right one, and the record is compared with the revision that carries it.
 Limits, stated rather than implied: a digest binds bytes and authenticates nobody
 (``specification/assurance.md``: "A hash binds bytes, not identity"), so nothing
 here is an approval, an independent review, a certification or a release
-decision. ``source_revision``, ``prior_ci_run`` and ``prior_ci_tests`` describe an
-earlier settled run by design and are expected to lag the tree they pin; that lag
-is documented in ``governance/verification.md`` and is neither asserted away nor
-treated as drift here. The suite has no skips, so where an assertion needs commit
+decision. ``source_revision``, ``last_settled_verdict_run``,
+``last_settled_verdict_tests`` and ``last_settled_verdict_revision`` describe an
+earlier settled run by design and are expected to lag the tree they pin: the
+record excludes itself, so it is written after the last run that can settle it.
+The derived ``verdict_at_source_revision`` and ``verdict_revision_relation``
+state that lag instead of leaving it to be inferred, and the checks here
+recompute the cited run's place in the pinned lineage from commit objects. That
+lag is documented in ``governance/verification.md`` and is neither asserted away
+nor treated as drift here. The suite has no skips, so where an assertion needs commit
 history a shallow CI clone does not have, both branches of that condition assert
 something concrete about the checkout instead of passing silently.
 """
@@ -30,7 +35,7 @@ from unittest import mock
 
 import oaif
 from oaif import baseline, digest_index
-from oaif.baseline import COUNTS, MANIFEST, file_identity
+from oaif.baseline import COUNTS, MANIFEST, VERDICT_RELATIONS, file_identity
 from oaif.contract import ROOT, InvalidContract, load, read_local_schema
 from oaif.digest_index import ARTIFACT_SET, MAX_ARTIFACT_BYTES, read_artifact
 
@@ -38,6 +43,22 @@ HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 ROW_FIELDS = {"path", "sha256", "size"}
 FORBIDDEN_PARTS = {"", ".", "..", ".git"}
+VERIFICATION_LEDGER = ROOT / "governance" / "verification.md"
+RUN_LINK = re.compile(r"actions/runs/(\d+)")
+HEX40_CELL = re.compile(r"`([0-9a-f]{40})`")
+BRANCH_CELL = re.compile(r"`(pre-main|main)`")
+
+
+def ledger_rows():
+    """One entry per hosted-run ledger row in ``governance/verification.md``.
+
+    A ledger row is a markdown table line whose first cell links one Actions run. Only that
+    first-cell link defines a row: evidence cells may name a neighbouring run, and those
+    cross-references are checked against the rows they name rather than counted as rows.
+    """
+    text = VERIFICATION_LEDGER.read_text(encoding="utf-8")
+    return [line for line in text.splitlines()
+            if line.startswith("| [") and RUN_LINK.search(line)]
 
 
 def git(*args):
@@ -178,18 +199,102 @@ class FreezeIntegrity(unittest.TestCase):
                              "true", "the pinned revision is absent from a clone that is not shallow")
 
     def test_fi_evidence_fields_are_measured_values_not_placeholders(self):
-        for name in ("prior_ci_run", "prior_ci_tests"):
+        schema = read_local_schema("baseline.schema.json")
+        # The retired spellings must not survive in the authority that admits a record: the old
+        # names read as a verdict about the pinned revision, which no run at that revision gave.
+        for retired in ("prior_ci_run", "prior_ci_tests"):
+            self.assertNotIn(retired, schema["properties"], f"{retired} is still a schema field")
+            self.assertNotIn(retired, schema["required"], f"{retired} is still required")
+        current = ("last_settled_verdict_run", "last_settled_verdict_tests")
+        for name in current:
+            self.assertEqual(schema["properties"][name]["type"], "integer", name)
+            self.assertGreaterEqual(schema["properties"][name]["minimum"], 1, name)
+        # the cited run's revision is bound to the same 40-hex identity as the pinned revision
+        self.assertEqual(schema["properties"]["last_settled_verdict_revision"]["pattern"],
+                         schema["properties"]["source_revision"]["pattern"])
+        self.assertEqual(schema["properties"]["verdict_at_source_revision"]["type"], "boolean")
+        self.assertEqual(sorted(schema["properties"]["verdict_revision_relation"]["enum"]),
+                         sorted(VERDICT_RELATIONS),
+                         "the relation field is not the closed derived set")
+        self.assertRegex(self.record["source_revision"], HEX40)
+        # whichever spelling this record carries, its cited facts are measurements, not tokens
+        cited = [n for n in current + ("prior_ci_run", "prior_ci_tests") if n in self.record]
+        present_current = [n for n in current if n in self.record]
+        present_retired = [n for n in ("prior_ci_run", "prior_ci_tests") if n in self.record]
+        self.assertEqual(bool(present_current), len(present_current) == 2,
+                         "the record carries one half of the current cited-run pair")
+        self.assertEqual(bool(present_retired), len(present_retired) == 2,
+                         "the record carries one half of the retired cited-run pair")
+        self.assertFalse(present_current and present_retired,
+                         "the record carries both the retired and the current spelling")
+        self.assertTrue(cited, "the freeze record cites no settled verdict at all")
+        for name in cited:
             value = self.record[name]
             with self.subTest(field=name):
                 self.assertIs(type(value), int, f"{name} is not a plain integer")
                 self.assertGreater(value, 0, f"{name} is not a positive measurement")
-        self.assertRegex(self.record["source_revision"], HEX40)
-        self.assertNotIn("NOT_", json.dumps([self.record["prior_ci_run"],
-                                            self.record["prior_ci_tests"],
-                                            self.record["source_revision"]]))
-        schema = read_local_schema("baseline.schema.json")
-        for name in ("prior_ci_run", "prior_ci_tests"):
-            self.assertEqual(schema["properties"][name]["minimum"], 1, name)
+        self.assertNotIn("NOT_", json.dumps([self.record[n] for n in cited] +
+                                           [self.record["source_revision"]]))
+
+    def test_fi_ledger_rows_carry_one_run_one_revision_and_one_trigger(self):
+        # The hosted-run ledger is prose, but it is the prose a reader cites as evidence. One row
+        # must name exactly one run, one checked-out revision and one trigger, so a merged row can
+        # never read as one run attesting two branches.
+        rows = ledger_rows()
+        self.assertGreater(len(rows), 1, "the verification ledger has no rows to read")
+        seen = {}
+        for raw in rows:
+            cells = [c.strip() for c in raw.strip().strip("|").split("|")]
+            with self.subTest(row=cells[0]):
+                self.assertEqual(len(cells), 4, "a ledger row is not run, revision, trigger, evidence")
+                runs = RUN_LINK.findall(cells[0])
+                self.assertEqual(len(runs), 1, "a ledger row links more than one hosted run")
+                revisions = HEX40_CELL.findall(cells[1])
+                self.assertEqual(len(revisions), 1, "a ledger row does not name one 40-hex revision")
+                branches = set(BRANCH_CELL.findall(cells[2]))
+                self.assertLessEqual(len(branches), 1,
+                                     f"one run ID is attributed to several branches: {sorted(branches)}")
+                run_id = int(runs[0])
+                self.assertNotIn(run_id, seen, "a run ID is recorded in two ledger rows")
+                seen[run_id] = revisions[0]
+
+    def test_fi_cited_verdict_is_one_ledger_row_in_the_pinned_lineage(self):
+        # The manifest's cited run must be a row in the ledger, and that row's own recorded
+        # revision must be the revision the manifest cites. Neither reading is a restatement of
+        # the other: the ledger is prose, the manifest is data.
+        rows = ledger_rows()
+        by_run = {}
+        for raw in rows:
+            cells = [c.strip() for c in raw.strip().strip("|").split("|")]
+            by_run[int(RUN_LINK.search(cells[0]).group(1))] = (
+                HEX40_CELL.search(cells[1]).group(1), cells[2])
+        cited = self.record.get("last_settled_verdict_run", self.record.get("prior_ci_run"))
+        self.assertIsNotNone(cited, "the freeze record cites no settled verdict")
+        matches = [run for run in by_run if run == cited]
+        self.assertEqual(len(matches), 1, f"the cited run {cited} is not exactly one ledger row")
+        ledger_revision, trigger = by_run[matches[0]]
+        pinned = self.record["source_revision"]
+        if "last_settled_verdict_revision" in self.record:
+            self.assertEqual(ledger_revision, self.record["last_settled_verdict_revision"],
+                             "the record cites a revision its own ledger row did not record")
+            self.assertIs(self.record["verdict_at_source_revision"],
+                          ledger_revision == pinned,
+                          "the derived equality does not follow from the two recorded revisions")
+        else:
+            # Interim only, until the orchestrator re-pins: this record predates the rename and
+            # publishes no cited revision, so the pairing it can support is stated here plainly.
+            self.assertIn("prior_ci_run", self.record, "a record without the current keys is not retired")
+            self.assertNotIn("verdict_at_source_revision", self.record)
+        if git_rc("cat-file", "-e", ledger_revision + "^{commit}") == 0 \
+                and git_rc("cat-file", "-e", pinned + "^{commit}") == 0:
+            attests = ledger_revision == pinned or \
+                git_rc("merge-base", "--is-ancestor", ledger_revision, pinned) == 0
+            self.assertTrue(attests,
+                            "the cited run settled outside the lineage the record pins, so it "
+                            "attests nothing about it")
+        else:
+            self.assertEqual(git("rev-parse", "--is-shallow-repository").decode().strip(), "true",
+                             "a cited revision absent from a clone that is not shallow")
 
     def test_fi_freeze_record_identity_is_the_declared_dialect(self):
         schema = read_local_schema("baseline.schema.json")

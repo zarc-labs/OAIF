@@ -40,18 +40,25 @@
       "additionalProperties": false
     },
     "exact": {
+      "description": "One quoted exact range endpoint in the lexical grammar of core.md section 3: a canonical decimal integer (never negative zero), a decimal with no redundant trailing fractional zero, or a rational written over a denominator greater than one. oaif/contract.py additionally refuses a rational that is not reduced, which is arithmetic and not expressible as a pattern, and it requires the two endpoints of a range to be ordered.",
       "type": "string",
       "minLength": 1,
       "maxLength": 80,
-      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?(?![\\s\\S])"
+      "pattern": "^(?:0|-?[1-9][0-9]*|-?(?:0|[1-9][0-9]*)\\.[0-9]*[1-9]|-?[1-9][0-9]*/(?:[2-9]|[1-9][0-9]+))(?![\\s\\S])"
+    },
+    "unit": {
+      "description": "A unit code in the lexical form core.md section 3 declares, not prose. The pattern is the same text as oaif.contract.UNIT_RX, and tests/test_interop_records.py fails if the two diverge. The check is lexical: it asserts no registry, no dimensional equivalence and no conversion.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9%{(\\[](?:[A-Za-z0-9%{}()\\[\\]/.^*+-_]*[A-Za-z0-9%}\\])])?(?![\\s\\S])"
     },
     "bound": {
+      "description": "One bound the consumer needs, with the direction of the need. The comparison runs against the provider offer's offered interval for the same key and unit.",
       "type": "object",
       "properties": {
         "unit": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 80
+          "$ref": "#/$defs/unit"
         },
         "range": {
           "type": "array",
@@ -61,6 +68,10 @@
           "minItems": 2,
           "maxItems": 2,
           "uniqueItems": false
+        },
+        "relation": {
+          "$ref": "#/$defs/bound_relation",
+          "default": "covers"
         }
       },
       "required": [
@@ -69,8 +80,23 @@
       ],
       "additionalProperties": false
     },
+    "bound_relation": {
+      "description": "Closed direction vocabulary for one consumer bound, asserted equal to the BOUND_RELATIONS constant in oaif/interop.py. covers means the offered interval must contain the requested one, within means the offered interval must sit inside it, equal means both endpoints must be identical. A record that omits the field means covers, so no conformant requirement written before this field existed changes meaning; a failed comparison is refused as OPERATING_BOUNDS_EXCEEDED.",
+      "enum": [
+        "covers",
+        "within",
+        "equal"
+      ]
+    },
+    "trust_posture": {
+      "description": "Closed vocabulary for how the qualification-evidence policy was arrived at, asserted equal to the TRUST_POSTURES constant in oaif/interop.py. DERIVED is the default and means the imposing profiles are the pinned contract's declared profiles combined with this requirement's security.profiles, read by trust facet from schemas/profiles.json; WAIVED is a positive consumer declaration that no qualification condition is imposed for this match, and it is reported as trust_policy_posture. Absence of the field is DERIVED: omitting security.profiles cannot lift a condition the pinned contract imposes.",
+      "enum": [
+        "DERIVED",
+        "WAIVED"
+      ]
+    },
     "match_reason": {
-      "description": "Closed refusal-reason vocabulary that oaif/interop.py may record against a provider offer candidate under this requirement's policy; QUALIFICATION_UNRECORDED fires only when security.profiles declares a profile the registry gives the trust facet. Every member is listed in specification/interoperability.md and asserted equal to the code constant. It is declared here because no offer or requirement record field carries a match verdict and the candidate publishes no separate match-result schema; a value outside this set is not a reason this candidate produces.",
+      "description": "Closed refusal-reason vocabulary that oaif/interop.py may record against a provider offer candidate under this requirement's policy; QUALIFICATION_UNRECORDED fires when the pinned contract or this requirement declares a profile the registry gives the trust facet and the offer's qualification state is not REFERENCED, unless security.trust_posture positively waives it; OPERATING_BOUNDS_EXCEEDED fires when the offered interval fails the direction this record's bound relation declares. Every member is listed in specification/interoperability.md and asserted equal to the code constant. It is declared here because no offer or requirement record field carries a match verdict and the candidate publishes no separate match-result schema; a value outside this set is not a reason this candidate produces.",
       "enum": [
         "CONTRACT_ID_MISMATCH",
         "CONTRACT_VERSION_MISMATCH",
@@ -181,6 +207,10 @@
           "minItems": 1,
           "maxItems": 3,
           "uniqueItems": true
+        },
+        "trust_posture": {
+          "$ref": "#/$defs/trust_posture",
+          "default": "DERIVED"
         }
       },
       "required": [

@@ -18,9 +18,31 @@ MAX_BYTES = 1_048_576
 MAX_DEPTH = 48
 MAX_NODES = 50_000
 SAFE_INT = (1 << 53) - 1
+# One length bound for every exact lexical token this profile admits: a review value, a range
+# endpoint, a unit code. schemas/interface.schema.json declares the same 80 through maxLength.
+MAX_TOKEN = 80
 INT_RX = re.compile(r"-?(?:0|[1-9][0-9]*)\Z")
 DEC_RX = re.compile(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?\Z")
 RAT_RX = re.compile(r"(-?(?:0|[1-9][0-9]*))/([1-9][0-9]*)\Z")
+# The published lexical vocabulary of an exact range endpoint, mirrored verbatim by
+# schemas/interface.schema.json $defs/exactEndpoint: a canonical decimal integer (never "-0"),
+# a decimal whose final fractional digit is significant (so no redundant trailing zero), or a
+# rational with a non-zero numerator and a denominator greater than one. Whether such a rational
+# is reduced is arithmetic, not lexical, so exact() additionally refuses an unreduced one.
+RANGE_TOKEN_RX = re.compile(
+    r"^(?:0|-?[1-9][0-9]*|-?(?:0|[1-9][0-9]*)\.[0-9]*[1-9]"
+    r"|-?[1-9][0-9]*/(?:[2-9]|[1-9][0-9]+))(?![\s\S])")
+# The published lexical vocabulary of a unit code, mirrored verbatim by
+# schemas/interface.schema.json $defs/unit. core.md section 3 states the validator "checks lexical
+# unit presence ... not UCUM dimensional equivalence" and leaves the UCUM "edition and code set ...
+# not pinned here", so this bounds the token to the characters a unit code is written with, keeps it
+# free of spaces, control and non-ASCII text, starts it on a term rather than an operator and ends it
+# on a term, an annotation or a closing group rather than on a dangling operator. An underscore is
+# admitted only inside a term, which is where a code set writes it (an annotation, a variant suffix);
+# no admitted code set makes it a leading or trailing character. Parenthesis and brace balance is
+# context-free, not lexical, and is deliberately not claimed here.
+UNIT_RX = re.compile(
+    r"^[A-Za-z0-9%{(\[](?:[A-Za-z0-9%{}()\[\]/.^*+-_]*[A-Za-z0-9%}\])])?(?![\s\S])")
 NUM_LIKE = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?\Z")
 PRIMITIVES = {"bool", "unit", "decimal", "rational", "float16", "float32",
               "float64", "bfloat16", *[f"{p}{n}" for p in ("int", "uint") for n in (8,16,32,64)]}
@@ -133,6 +155,8 @@ def check_tree(value: Any) -> None:
     while pending:
         node, depth = pending.pop()
         count += 1
+        # The parsers count a container's level from 0 and this walk counts the root node as
+        # depth 1, so the tree ceiling sits one above MAX_DEPTH to refuse the same documents.
         if count > MAX_NODES or depth > MAX_DEPTH + 1:
             fail("source", "parsed node or depth limit exceeded")
         if isinstance(node, dict):
@@ -204,19 +228,45 @@ def digest(doc: dict) -> str:
     return hashlib.sha256(canonical(doc)).hexdigest()
 
 def exact(value: str, where: str) -> Fraction:
+    # The bound belongs here, not in each caller: two call sites reach this function without
+    # passing through a length guard of their own, and the published `$defs/exact` maxLength is
+    # the same 80. Both regexes and the Fraction parse below are near-linear, so this is a
+    # ceiling on the work an unvalidated record can request, not a fix for a blowup.
+    if not isinstance(value, str):
+        fail(where, "exact endpoint must be a quoted string")
+    if len(value) > MAX_TOKEN:
+        fail(where, f"exact endpoint exceeds {MAX_TOKEN} characters")
+    if not RANGE_TOKEN_RX.fullmatch(value):
+        fail(where, "expected canonical exact decimal or reduced rational string")
     m = RAT_RX.fullmatch(value)
     if m:
         f = Fraction(int(m[1]), int(m[2]))
         if f.denominator <= 1 or str(f) != value:
             fail(where, "rational must be reduced, with denominator greater than one")
         return f
-    if not DEC_RX.fullmatch(value) or value == "-0" or ("." in value and value.endswith("0")):
-        fail(where, "expected canonical exact decimal or reduced rational string")
     return Fraction(value)
+
+def check_unit(value: str, where: str) -> str:
+    """core.md section 3: a declared unit is a lexical code, not a description. Presence, the
+    character vocabulary and the length bound are checked here; dimensional equivalence and any
+    conversion remain outside this checker and need a mapping with a rounding proof."""
+    if not isinstance(value, str):
+        fail(where, "unit must be a lexical code string")
+    if len(value) > MAX_TOKEN:
+        fail(where, f"unit code exceeds {MAX_TOKEN} characters")
+    if not UNIT_RX.fullmatch(value):
+        fail(where, "unit code is not a lexical UCUM-shaped token: no spaces, no non-ASCII text"
+                    " and no leading or trailing operator")
+    return value
 
 def check_range(rng: list[str], base: str, where: str) -> tuple[Fraction,Fraction]:
     if base not in NUMERIC:
         fail(where, "range requires numeric scalar")
+    for v in rng:
+        if not isinstance(v, str):
+            fail(where, "range endpoints must be quoted exact strings")
+        if len(v) > MAX_TOKEN:
+            fail(where, f"range endpoint exceeds {MAX_TOKEN} characters")
     lo, hi = [exact(v, where) for v in rng]
     if lo > hi:
         fail(where, "range endpoints reversed")
@@ -334,8 +384,11 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
         visit(name, f"types.{name}")
         if spec["kind"] == "enum" and len(set(spec["values"].values())) != len(spec["values"]):
             fail(f"types.{name}", "duplicate enum code")
-        if spec["kind"] == "scalar" and "range" in spec:
-            check_range(spec["range"], spec["base"], f"types.{name}.range")
+        if spec["kind"] == "scalar":
+            if "unit" in spec:
+                check_unit(spec["unit"], f"types.{name}.unit")
+            if "range" in spec:
+                check_range(spec["range"], spec["base"], f"types.{name}.range")
     def effect(m: dict) -> str:
         return m.get("effect", "read_only")
     for n, m in members.items():
@@ -351,6 +404,8 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
             base = ali["base"] if ali.get("kind") == "scalar" else name
             if base not in NUMERIC:
                 fail(where, "unit/range requires numeric scalar")
+            if "unit" in m:
+                check_unit(m["unit"], where + ".unit")
             if "unit" in m and "unit" in ali and m["unit"] != ali["unit"]:
                 fail(where, "member unit conflicts with named type")
             if "range" in m:

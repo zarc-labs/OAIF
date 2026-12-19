@@ -1,0 +1,4 @@
+# Every tracked text file is stored and checked out with LF. The freeze manifest digests
+# the bytes as read, so a host whose core.autocrlf rewrites text at checkout would change
+# every recorded digest without changing any content.
+* text=auto eol=lf

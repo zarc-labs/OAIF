@@ -7,8 +7,10 @@ import tempfile
 import unittest
 
 from jsonschema import Draft202012Validator
-from oaif.contract import (ROOT, InvalidContract, canonical, compare, digest, load,
-                           read_local_schema, validate, validate_binding)
+from oaif.contract import (MAX_DEPTH, MAX_TOKEN, RANGE_TOKEN_RX, ROOT, UNIT_RX, InvalidContract,
+                           canonical, check_range, check_tree, check_unit, compare, digest, exact,
+                           load, parse_yaml, read_local_schema, scan_json_depth, validate,
+                           validate_binding)
 
 EX = ROOT / "examples"
 def fixture(name="temperature"):
@@ -141,6 +143,27 @@ class Rejections(unittest.TestCase):
             elif mutation=="lossy":m.update(classification="lossy",target="target",losses=[])
             with self.subTest(mutation=mutation),self.assertRaises(InvalidContract):validate_binding(fixture(),b)
 
+    def test_source_nesting_bound_agrees_across_the_three_guards(self):
+        # The JSON scanner, the YAML event walk and the post-parse tree check count depth from
+        # different origins; 48 containers stay admissible and 49 are refused by all three.
+        for depth in (MAX_DEPTH, MAX_DEPTH + 1):
+            value = None
+            for _ in range(depth):
+                value = {"a": value}
+            flow = "[" * depth + "]" * depth
+            with self.subTest(containers=depth):
+                if depth == MAX_DEPTH:
+                    check_tree(value)
+                    scan_json_depth(flow)
+                    self.assertIsInstance(parse_yaml(flow), list)
+                else:
+                    with self.assertRaises(InvalidContract):
+                        check_tree(value)
+                    with self.assertRaises(InvalidContract):
+                        scan_json_depth(flow)
+                    with self.assertRaises(InvalidContract):
+                        parse_yaml(flow)
+
 TYPE_LIMIT = 64
 
 def type_chain(length):
@@ -262,6 +285,208 @@ class ReferenceIntegrity(unittest.TestCase):
             d = copy.deepcopy(base); mutate(d["types"]["ExternalObservation"])
             with self.subTest(pinned_field=name):
                 self.refuse(d, phrase)
+
+
+class PublishedGrammarAgreement(unittest.TestCase):
+    """The published lexical grammar and the reference checker must decide every token form alike.
+
+    A schema looser than the checker advertises an acceptance it never grants, which is how a
+    `1.0` range endpoint reached `oaif/contract.py` only to be refused there; a schema tighter than
+    the checker refuses a contract the reference implementation admits. Both directions are asserted
+    over one table per grammar, and the schema side is read from the published file rather than
+    restated here, so either surface drifting fails this gate.
+    """
+
+    # Endpoint forms core.md section 3 describes: "canonical decimal integer/decimal string (no
+    # plus, leading zeros, negative zero or redundant trailing fractional zeros) or reduced rational
+    # string numerator/positive denominator greater than one".
+    ENDPOINTS = (
+        ["0", "1", "-1", "127", "-128", "0.5", "-0.5", "0.1", "-0.1", "3.14159", "0.000001",
+         "100000000000000000000000", "-99999999999999999999999999999", "0.100000000000000000000001",
+         "1" * MAX_TOKEN, "9" * MAX_TOKEN, "-40", "85",
+         "1/2", "-1/2", "3/4", "-3/7", "10/3", "1/1000000", "13421773/134217728",
+         "-2147483648/3"],
+        ["", "-", "/", ".", "one", "null", "true", "-0", "0.10", "1.0", "-1.0", "1.50", "-1.500",
+         ".5", "5.", "+1", "+0.5", "007", "-007", "1e3", "1E3", "1e0", "0x10", "0b1", "1_000",
+         "1/1", "1/0", "0/3", "-0/1", "1/2/3", "-1/-2", "01/2", "1,5", "1.2.3", "--1", "- -1", "1-",
+         " 1", "1 ", "\n1", "1\n", "1\t", "m", "1 m", "١٢٣", "1٢", "(1)", "[1]", "{1}", '"1"',
+         "1" * (MAX_TOKEN + 1), "9" * (MAX_TOKEN + 1), "-" * 2, "0" * 2])
+
+    # Unit forms: core.md section 3 pins no registry, so this vocabulary bounds a token to what a
+    # unit code is written with and refuses prose, whitespace, non-ASCII text and dangling operators.
+    UNITS = (
+        ["m", "Cel", "K", "s", "1", "0", "100", "%", "kg", "km/h", "m/s", "1/s", "m2", "m^2", "m.s",
+         "kg.m/s2", "mol/m3", "s-1", "10*6", "[in]", "[lb_av]", "ft_us", "m_2", "deg", "Ohm",
+         "{tab}", "kg/(m.s2)", "a/b/c", "x" * MAX_TOKEN, "%/s", "2*Pi*r"],
+        ["", " ", "  ", " m", "m ", "deg C", "degrees Celsius", "°C", "µm", "cél",
+         "m/", "/m", "*m", "m*", "-m", "m-", "+m", "m+", ".m", "m.", "m\t", "m\n",
+         "\nm", "m/s\n", "Cel ", "cel*", "m/s*", ")", "]", "}", "*", "/", "-", "+", ".",
+         "x" * (MAX_TOKEN + 1), "m/s/kg-", "100 [ft]\"", "m'"])
+
+    def interface(self):
+        return read_local_schema("interface.schema.json")
+
+    def schema_admits(self, node, value):
+        """Validate through the $defs as published, so a change to the file changes the verdict."""
+        root = {"$defs": self.interface()["$defs"]}
+        return not list(Draft202012Validator({**root, **node}).iter_errors(value))
+
+    def checker_admits(self, probe, token):
+        """The reference checker's own verdict, read from whether it raises InvalidContract."""
+        try:
+            probe(token)
+        except InvalidContract:
+            return False
+        return True
+
+    def scalar_document(self, endpoints, unit="Cel"):
+        d = fixture()
+        d["types"] = {"Temp": {"kind": "scalar", "base": "float32", "unit": unit,
+                               "range": list(endpoints)}}
+        d["members"]["temperature"] = dict(d["members"]["temperature"], type="Temp")
+        d["members"]["temperature"].pop("range", None)
+        d["members"]["temperature"].pop("unit", None)
+        return d
+
+    def test_tc_endpoint_grammar_and_schema_agree(self):
+        accepted, refused = self.ENDPOINTS
+        self.assertGreaterEqual(len(accepted), 20)
+        self.assertGreaterEqual(len(refused), 40)
+        node = self.interface()["$defs"]["exactEndpoint"]
+        # One length bound and one pattern text, asserted rather than assumed by both surfaces.
+        self.assertEqual(node["maxLength"], MAX_TOKEN)
+        self.assertEqual(node["minLength"], 1)
+        self.assertEqual(node["pattern"], RANGE_TOKEN_RX.pattern)
+        forms = accepted + refused + [0, 1.5, True, None, [], {}, ["1"]]
+        for token in forms:
+            with self.subTest(token=repr(token)):
+                schema_verdict = self.schema_admits(node, token)
+                checker_verdict = self.checker_admits(
+                    lambda v: check_range([v, v], "decimal", "$.range"), token)
+                self.assertEqual(schema_verdict, checker_verdict,
+                                 "schema and checker must decide an endpoint form identically")
+        # The table is not accidental: every clause of the core.md section 3 sentence is sampled in
+        # both directions, so a grammar that stops covering one of them fails here.
+        self.assertEqual(sum(1 for t in accepted if "/" in t), 8, "rational forms must be sampled")
+        self.assertEqual(sum(1 for t in refused if t.startswith("-0")), 3)
+        self.assertEqual(sum(1 for t in refused if "." in t), 10)
+
+    def test_tc_exact_bounds_the_token_before_the_grammar_scans_it(self):
+        # The ceiling belongs to exact(), not to each caller. check_range and numeric_value guard
+        # their own sites, but range_endpoints and the interop bound reader reach exact() directly,
+        # so a bound kept only in the callers is a convention rather than a rule. A non-string is
+        # refused the same way, keeping the failure an InvalidContract instead of a TypeError
+        # escaping the checker's error discipline.
+        for token in ("1" * (MAX_TOKEN + 1), "-" + "9" * (MAX_TOKEN + 1),
+                      "1/" + "3" * (MAX_TOKEN + 1)):
+            with self.subTest(token=token[:10] + "…"):
+                with self.assertRaises(InvalidContract) as caught:
+                    exact(token, "$.range")
+                self.assertIn(f"exact endpoint exceeds {MAX_TOKEN} characters", str(caught.exception))
+        for value in (0, 1.5, True, None, [], {}, ["1"], b"1"):
+            with self.subTest(value=repr(value)):
+                with self.assertRaises(InvalidContract) as caught:
+                    exact(value, "$.range")
+                self.assertIn("exact endpoint must be a quoted string", str(caught.exception))
+        self.assertEqual(exact("1" * MAX_TOKEN, "$.range"), int("1" * MAX_TOKEN))
+        self.assertEqual(float(exact("1/2", "$.range")), 0.5)
+
+    def test_tc_unit_grammar_and_schema_agree(self):
+        accepted, refused = self.UNITS
+        self.assertGreaterEqual(len(accepted), 25)
+        self.assertGreaterEqual(len(refused), 30)
+        node = self.interface()["$defs"]["unit"]
+        self.assertEqual(node["maxLength"], MAX_TOKEN)
+        self.assertEqual(node["pattern"], UNIT_RX.pattern)
+        forms = accepted + refused + [0, 1.5, True, None, [], {}]
+        for token in forms:
+            with self.subTest(unit=repr(token)):
+                self.assertEqual(self.schema_admits(node, token),
+                                 self.checker_admits(lambda v: check_unit(v, "$.unit"), token),
+                                 "schema and checker must decide a unit form identically")
+        # core.md section 3 pins no unit registry and asks only for lexical presence, so this
+        # vocabulary is not a UCUM parser and not a name blacklist: the tokens below pass both
+        # surfaces, which is a stated limit rather than an oversight. Refusing a single-word name
+        # such as "Celsius" would need a code set, which is exactly what section 3 declines to pin.
+        for token in ("m..s", "m//s", "(m", "m)", "m}", "{m", "[m", "Celsius", "metre"):
+            with self.subTest(looseness=token):
+                self.assertTrue(self.schema_admits(node, token))
+                self.assertTrue(self.checker_admits(lambda v: check_unit(v, "$.unit"), token))
+
+    def test_tc_published_document_agrees_on_endpoint_and_unit_forms(self):
+        # The $def above is the unit of reuse; this proves the same verdicts through the published
+        # document shape, which is what a contract author validates a real file against.
+        schema = self.interface()
+        cases = ((["0", "85"], "Cel", True), (["-40", "85"], "Cel", True),
+                 (["0", "0.1"], "Cel", True), (["0", "1/2"], "Cel", True),
+                 (["0", "1.0"], "Cel", False), (["0", "-0"], "Cel", False),
+                 (["0", "1.50"], "Cel", False), (["0", "01"], "Cel", False),
+                 (["0", "1e2"], "Cel", False), (["0", "1/1"], "Cel", False),
+                 (["0", "0" * 81], "Cel", False), (["0", "85"], "x" * 81, False),
+                 (["0", "85"], "m/s", True), (["0", "85"], "deg C", False),
+                 (["0", "85"], "µm", False), (["0", "85"], "m/", False))
+        for endpoints, unit, admitted in cases:
+            d = self.scalar_document(endpoints, unit)
+            structural = not list(Draft202012Validator(schema).iter_errors(d))
+            try:
+                validate(d)
+                semantic = True
+            except InvalidContract:
+                semantic = False
+            with self.subTest(endpoints=endpoints, unit=unit):
+                self.assertEqual(structural, semantic,
+                                 f"{endpoints} {unit!r}: schema {structural}, checker {semantic}")
+                self.assertEqual(structural, admitted, "the sampled verdict itself moved")
+
+    def test_tc_schema_routes_every_range_and_unit_slot_through_one_def(self):
+        schema = self.interface()
+        slots = {"range": [], "unit": []}
+
+        def walk(node, path):
+            if isinstance(node, dict):
+                for key, value in node.items():
+                    if key in slots and isinstance(value, dict) and path != "/$defs":
+                        slots[key].append((path, value))
+                    walk(value, path + "/" + key)
+            elif isinstance(node, list):
+                for index, value in enumerate(node):
+                    walk(value, f"{path}/{index}")
+
+        walk(schema, "")
+        self.assertTrue(slots["range"] and slots["unit"])
+        for path, node in slots["range"]:
+            with self.subTest(range=path):
+                self.assertEqual(node["type"], "array")
+                self.assertEqual(node["items"], {"$ref": "#/$defs/exactEndpoint"})
+                self.assertEqual((node["minItems"], node["maxItems"]), (2, 2))
+                self.assertIs(node["uniqueItems"], False)
+        for path, node in slots["unit"]:
+            with self.subTest(unit=path):
+                self.assertEqual(node, {"$ref": "#/$defs/unit"})
+        self.assertEqual({p for p, _ in slots["range"]}, {p for p, _ in slots["unit"]},
+                         "every declaration site that takes a range also takes its unit")
+
+    def test_tc_the_two_irreducible_gaps_stay_named_and_one_directional(self):
+        schema = self.interface()
+        # (1) Fraction reduction is arithmetic, not lexical: no regular pattern can decide it, so
+        # the schema admits `2/4` and only the checker refuses it. (2) JSON Schema 2020-12 cannot
+        # compare two array items, so it admits reversed endpoints and only the checker refuses.
+        # Both gaps point the same way: the schema is the looser surface, never the stricter one.
+        for value in ([["2/4", "2/4"], ["6/3", "6/3"], ["2", "1"], ["85", "-40"]]):
+            d = self.scalar_document(value)
+            with self.subTest(endpoints=value):
+                self.assertTrue(not list(Draft202012Validator(schema).iter_errors(d)))
+                self.assertRaises(InvalidContract, validate, d)
+        # uniqueItems: false is correct, not a looseness: identical endpoints name one admissible
+        # value, which core.md section 3 states as an inclusive pair. Both surfaces admit it.
+        d = self.scalar_document(["5", "5"])
+        self.assertTrue(not list(Draft202012Validator(schema).iter_errors(d)))
+        self.assertEqual(len(validate(d)["types"]["Temp"]["range"]), 2)
+        # A float domain rounds its own endpoints outward, so the checker is the looser surface
+        # there and the schema still only bounds the lexical form of what the author wrote.
+        d = self.scalar_document(["0", "0.1"])
+        self.assertTrue(not list(Draft202012Validator(schema).iter_errors(d)))
+        self.assertEqual(len(validate(d)["types"]["Temp"]["range"]), 2)
 
 
 if __name__ == "__main__":

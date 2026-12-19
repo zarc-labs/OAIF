@@ -79,9 +79,41 @@ it installs it, and is the authority for reproducing the consolidated verdict.
   tracked file changes without its row being re-derived, or when the inventory stops matching
   `git ls-files`. Editing any file in this repository, including this one, therefore requires
   re-deriving its manifest row inside the same change; the suite reports the artifact count of
-  the tree it runs on. The manifest's `source_revision`, `prior_ci_run` and `prior_ci_tests`
-  fields carry the evidence of an earlier revision and are not a claim about the run that ships
-  with them.
+  the tree it runs on. The manifest's `source_revision`, `last_settled_verdict_run`,
+  `last_settled_verdict_tests` and `last_settled_verdict_revision` fields, together with the
+  derived `verdict_at_source_revision` and `verdict_revision_relation`, carry the evidence of an
+  earlier settled run and are not a claim about the run that ships with them: the record excludes
+  itself, so it is necessarily written after the last run that can settle it, and the derived
+  relation states where that run's revision sits relative to the revision the record pins instead
+  of leaving the reader to infer an attestation that no run made.
+
+## Current derived snapshot
+
+This section is the only present-tense coverage statement in this file. Every number in it is
+the value `oaif.catalog.summary()` derives from `bindings/catalog.json` on the tree it runs on,
+and `tests/test_spec_claims.py` fails when the prose and that derivation disagree; the section
+carries its own measurement date and revision because a merged slice moves these numbers and
+requires this snapshot plus its freeze row to be re-derived in the same change. Nothing here is
+an independent review, an admission, a qualification or a release decision.
+
+As measured on 2026-12-19 at revision
+`9fedd057edb2d2a7e799dfa4d34f5c1c2d926434`: the candidate global catalog contains 103
+representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
+50 native API/ABI) and 30 planned/not-tested targets. 0 catalog entries are fully qualified and
+the completion gate stays BLOCKED. The consolidated suite in this tree is 426 test methods, and
+the hosted consolidated verdict for this revision on `main`,
+[run 50486247927](https://github.com/zarc-labs/OAIF/actions/runs/50486247927), reports
+`Ran 426 tests in 84.253s` followed by `OK`; the same-revision `pre-main` push,
+[run 50486234170](https://github.com/zarc-labs/OAIF/actions/runs/50486234170), reports
+`Ran 426 tests in 88.206s` followed by `OK`. Both settled `completed` with conclusion `success`.
+The remaining work splits in two: 30 targets in the implementation backlog (no executable slice
+yet) and 103 targets in the qualification backlog, because all 73 executable slices are
+themselves unqualified reference exercises.
+
+Every section below this one is a **dated historical campaign ledger**. Its figures are the
+measurements taken at the revision and run named in each paragraph or table row; they are kept
+as dated siblings of the snapshot above rather than rewritten, and a superseded count in one of
+them is not an error in that record.
 
 ## Binding reference exercise campaign (expanded)
 
@@ -92,10 +124,13 @@ re-measured by an edit to this file, and the consolidated CI results are recorde
 in "Recorded consolidated verification runs". Where a local tool version differs from the
 version the CI job installs, both are named.
 
-The candidate global catalog contains 103 representative technology targets:
-62 executable reference slices (15 wire, 8 restricted model, 39 native API/ABI)
-and 41 planned/not-tested targets. It is not complete worldwide qualification.
-The latest recorded expanded campaign ran **212 test methods with all passing**
+**Historical campaign record, dated 2026-12-19 at revision
+`ad1c341323eaf854df4a1cf79b1de8c37c2505f1`** (whose settled `pre-main` and `main` verdicts are
+runs 50462631142 and 50462880575 below, and whose published `status.json` in run 50462880557
+recorded the same slice counts): the catalog then contained 103 representative technology
+targets: 62 executable reference slices (15 wire, 8 restricted model, 39 native API/ABI)
+and 41 planned/not-tested targets. It was not complete worldwide qualification.
+The then-latest recorded expanded campaign ran **212 test methods with all passing**
 (hosted CI on the `ubuntu-24.04` runner image: Python 3.12.16 and Node.js 22.23.5,
 pinned additional SDK inputs as described below; 71.472 seconds of measured test time,
 [run 50445910085](https://github.com/zarc-labs/OAIF/actions/runs/50445910085) — the
@@ -243,7 +278,9 @@ link, so it evidences no XCP slave or electronic control unit, no ASAM A2L descr
 measurement or calibration session, no acquisition or stimulation timing, no TCP, UDP or CAN link
 and no interoperability. `production_qualification`, `external_binding_qualification` and
 `global_binding_completion` are unchanged by this expansion and remain `NOT_RUN` or `BLOCKED`.
-GitHub Actions [run 50423821539](https://github.com/zarc-labs/OAIF/actions/runs/50423821539) on exact input revision `8fa0ffbf70929516c92861266d5f5f60a8729dfd` independently recorded a successful hosted CI run of **83 tests in 60.053 seconds**. The later dependency-update input revision `0ba23e3cd3ebc0c19d977a0f68136360b3fefd78` passed [run 50424937942](https://github.com/zarc-labs/OAIF/actions/runs/50424937942), **83 tests in 52.292 seconds**. The freeze revision `932cdee7d47ff94adbf844ca27daca90bb932a30` then passed [run 50425732087](https://github.com/zarc-labs/OAIF/actions/runs/50425732087) on the default branch with **87 tests in 60.707 seconds** and [run 50426015758](https://github.com/zarc-labs/OAIF/actions/runs/50426015758) on `pre-main` with **87 tests in 59.124 seconds**. The merged base of this change, `6e72b8bace246a6a2699219bb60d5803a1641aa8`, passed [run 50439560122](https://github.com/zarc-labs/OAIF/actions/runs/50439560122) with **210 tests in 79.541 seconds**. This one-slice change is made under the freeze change-control route and re-pins `governance/baseline-2.0.0.json`; CI must rerun on this revision. The new method takes the consolidated campaign to **211 test methods** (`tests/` contains 211 `def test_` methods at this revision). The consolidated verdict for the merged revision `7f8a8f6c1c0f5b8771669bcde989529844f79cf4` settled as `failure`: the version-authority gate `test_slice_module_constants_are_derived_not_redeclared` rejected the literal `"2.0.0"` that the review agent card re-declared instead of binding from the package authority. This repair derives that advertised version from `PROFILE_VERSION` instead; the failing runs are recorded below as evidence of the defect, not of the slice, and the verdict for this repair supersedes them. The derived-version repair was authored independently in PR #230, whose consolidated `pull_request` verdict [run 50442324586](https://github.com/zarc-labs/OAIF/actions/runs/50442324586) settled `success`, and it merged as `pre-main` at `604c79d0ffca368a842f62b24a5a1dd2f1d7d646`; the byte-identical `oaif/native.py` change prepared alongside this record was therefore dropped in favour of the landed one. The Pages `status.json` published from that revision records `verification_verdict: NOT_EVALUATED_BY_THIS_RECORD` and keeps `completion: BLOCKED` with `fully_qualified: 0`, so the merge did not advertise a passing verdict or any qualification.
+GitHub Actions [run 50423821539](https://github.com/zarc-labs/OAIF/actions/runs/50423821539) on exact input revision `8fa0ffbf70929516c92861266d5f5f60a8729dfd` independently recorded a successful hosted CI run of **83 tests in 60.053 seconds**. The later dependency-update input revision `0ba23e3cd3ebc0c19d977a0f68136360b3fefd78` passed [run 50424937942](https://github.com/zarc-labs/OAIF/actions/runs/50424937942), **83 tests in 52.292 seconds**. The freeze revision `932cdee7d47ff94adbf844ca27daca90bb932a30` then passed [run 50425732087](https://github.com/zarc-labs/OAIF/actions/runs/50425732087) on the default branch with **87 tests in 60.707 seconds** and [run 50426015758](https://github.com/zarc-labs/OAIF/actions/runs/50426015758) on `pre-main` with **87 tests in 59.124 seconds**. The merged base of this change, `6e72b8bace246a6a2699219bb60d5803a1641aa8`, passed [run 50439560122](https://github.com/zarc-labs/OAIF/actions/runs/50439560122) with **210 tests in 79.541 seconds**. This one-slice change is made under the freeze change-control route and re-pins `governance/baseline-2.0.0.json`; CI must rerun on this revision. The new method took the consolidated campaign to **211 test methods** at the revision then under
+review (the suite directory contained 211 `def test_` methods there, and that revision's `pre-main` run
+50441309045 recorded in the table below reports `Ran 211 tests in 81.232s`). The consolidated verdict for the merged revision `7f8a8f6c1c0f5b8771669bcde989529844f79cf4` settled as `failure`: the version-authority gate `test_slice_module_constants_are_derived_not_redeclared` rejected the literal `"2.0.0"` that the review agent card re-declared instead of binding from the package authority. This repair derives that advertised version from `PROFILE_VERSION` instead; the failing runs are recorded below as evidence of the defect, not of the slice, and the verdict for this repair supersedes them. The derived-version repair was authored independently in PR #230, whose consolidated `pull_request` verdict [run 50442324586](https://github.com/zarc-labs/OAIF/actions/runs/50442324586) settled `success`, and it merged as `pre-main` at `604c79d0ffca368a842f62b24a5a1dd2f1d7d646`; the byte-identical `oaif/native.py` change prepared alongside this record was therefore dropped in favour of the landed one. The Pages `status.json` published from that revision records `verification_verdict: NOT_EVALUATED_BY_THIS_RECORD` and keeps `completion: BLOCKED` with `fully_qualified: 0`, so the merge did not advertise a passing verdict or any qualification.
 
 The previous 81-method campaign predates the two diagnostic-stack native slices and is
 superseded by this record, as the 77-method and 70-method campaigns (the latter on
@@ -292,7 +329,10 @@ the 158-method campaign predates the assurance evidence package the 176-method c
   bidirectional sample exchanges using the same uint32 scope; this optional
   oracle is not a mandatory CI dependency and was not counted in any campaign.
 - All entries' status, evidence category and executable registry match. The
-  remaining target-specific actions are available with binding-catalog --remaining.
+  target-specific residual work is available in two explicit partitions from
+  binding-catalog --remaining: `implementation_backlog` for the planned targets and
+  `qualification_backlog` for every catalog entry still awaiting qualification, which includes
+  each executable slice.
 
 The separate-language peers are maintained in this same project. Native API
 exercises use actual available libraries within narrow scopes; neither is an
@@ -352,21 +392,26 @@ it settles.
 | [50469899095](https://github.com/zarc-labs/OAIF/actions/runs/50469899095) | `e75da773d34d5202db4287450a7535d0ed1d04c2` | pull request #248 (`feat/oaif-200-central-repairs`: the `interop` pin deduplication, the README CLI-inventory pointer and the `requirements.md` end-of-line normalization) | completed, conclusion `success`; the single gating job reports `Ran 386 tests in 78.078s` followed by `OK`, CPython 3.12.16 |
 | [50469910805](https://github.com/zarc-labs/OAIF/actions/runs/50469910805) | `3638f2521bcd6cca6064359138c20a99efd5fb7e` | pull request #247 (`feat/oaif-2-0-0-wave3i`, the ASAM XCP measurement and calibration slice) | completed, conclusion `success`; the single gating job reports `Ran 387 tests in 80.819s` followed by `OK`, CPython 3.12.16 |
 | [50470221713](https://github.com/zarc-labs/OAIF/actions/runs/50470221713) | `56b6e8618005fdf382a11776f64a28d3faa6b291` | push to `pre-main` (the merge commit of #248) | completed, conclusion `success`; the single gating job reports `Ran 386 tests in 106.037s` followed by `OK`, CPython 3.12.16 |
-| [50470699282](https://github.com/zarc-labs/OAIF/actions/runs/50470699282) | `e817861d088fba23cd3d225ad5cf9618acb44913` | push to `pre-main` and `main` (the merge commit of #247, then the fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job reports `Ran 387 tests in 80.700s` followed by `OK`, CPython 3.12.16. This is the settled run the preceding freeze record cites as `prior_ci_run`. |
+| [50470699282](https://github.com/zarc-labs/OAIF/actions/runs/50470699282) | `e817861d088fba23cd3d225ad5cf9618acb44913` | push to `pre-main` (the merge commit of #247) | completed, conclusion `success`; the single gating job reports `Ran 387 tests in 80.700s` followed by `OK`, CPython 3.12.16. This is the settled run the preceding freeze record cites as `last_settled_verdict_run`. The fast-forward promotion of the same revision to `main` is a separate run, [50470963357](https://github.com/zarc-labs/OAIF/actions/runs/50470963357), recorded in the next row; one run carries one trigger. |
+| [50470963357](https://github.com/zarc-labs/OAIF/actions/runs/50470963357) | `e817861d088fba23cd3d225ad5cf9618acb44913` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job reports `Ran 387 tests in 90.259s` followed by `OK`, measured from that run's own job log on 2026-12-19. |
 | [50471240697](https://github.com/zarc-labs/OAIF/actions/runs/50471240697) | `64e9b7819b2a2cf7cf626b20494d5f441a687d76` | pull request #249 (`feat/oaif-200-wire-final`, the exact single-member wire plan slice) | completed, conclusion `success`; the single gating job reports `Ran 408 tests in 101.927s` followed by `OK`, CPython 3.12.16 |
 | [50471597974](https://github.com/zarc-labs/OAIF/actions/runs/50471597974) | `da2ad0d93604974a5d5b91ff4778c59c48a008c7` | push to `pre-main` (the merge commit of #249) | completed, conclusion `success`; the single gating job reports `Ran 408 tests in 75.828s` followed by `OK`, CPython 3.12.16 |
-| [50479745799](https://github.com/zarc-labs/OAIF/actions/runs/50479745799) | `eb13d1b58255692efd59f9bc05216fd3713722ec` | push to `main` and `pre-main` (the merge commit of #253) | completed, conclusion `success`; job `155758999904` reports `Ran 426 tests in 87.451s` followed by `OK`. This is the settled run the freeze record cites as `prior_ci_run` after the Dependabot restoration, measured from that job's own log. |
+| [50479716678](https://github.com/zarc-labs/OAIF/actions/runs/50479716678) | `eb13d1b58255692efd59f9bc05216fd3713722ec` | push to `pre-main` (the merge commit of #253) | completed, conclusion `success`; the single gating job reports `Ran 426 tests in 88.033s` followed by `OK`, measured from that run's own job log on 2026-12-19. |
+| [50479745799](https://github.com/zarc-labs/OAIF/actions/runs/50479745799) | `eb13d1b58255692efd59f9bc05216fd3713722ec` | push to `main` (the merge commit of #253) | completed, conclusion `success`; job `155758999904` reports `Ran 426 tests in 87.451s` followed by `OK`. This is the settled run the freeze record cites as `last_settled_verdict_run` after the Dependabot restoration, measured from that job's own log. The `pre-main` push of the same revision is the separate run in the row above; one run carries one trigger. |
+| [50486234170](https://github.com/zarc-labs/OAIF/actions/runs/50486234170) | `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434` | push to `pre-main` (the merge commit of #261, the freeze re-pin for the CONTRIBUTING procedure row) | completed, conclusion `success`; the single gating job reports `Ran 426 tests in 88.206s` followed by `OK`, measured from that run's own job log on 2026-12-19. |
+| [50486247927](https://github.com/zarc-labs/OAIF/actions/runs/50486247927) | `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job reports `Ran 426 tests in 84.253s` followed by `OK`, CPython 3.12.16, measured from that job's own log. This was the pinned `main` verdict the "Current derived snapshot" section above cites at the revision it names, and that section is unchanged here. |
+| [50519126537](https://github.com/zarc-labs/OAIF/actions/runs/50519126537) | `ea7f1123dbc5cd55e59a1c56c21a2c737c4767a2` | pull request #263 (`fix/oaif-200-review-remediation-2026-12-19`, the review-remediation head) | completed, conclusion `success`; the single gating job `155880285971` reports `Ran 501 tests in 93.895s` followed by `OK` on CPython 3.12.16 with Node v22.23.5, measured from that job's own log. |
 
 The `main` and `pre-main` tips at the time these rows were written are `e817861d088f`
 (the merge of #247, promoted by fast-forward) and `da2ad0d93604974a5d5b` (the merge of
 #249) respectively; `da2ad0d93604974a5d5b` is the settled premise the freeze record below
-cites (`prior_ci_run` 50471597974, `prior_ci_tests` 408), measured from that run's own job
+cites (`last_settled_verdict_run` 50471597974, `last_settled_verdict_tests` 408), measured from that run's own job
 log. The 408 methods are 387 plus the 21 `test_we_*` wire checks, and the suite has no
 skips, so all 21 execute.
 
 Recorded 2026-12-19, as a dated sibling of the paragraph above rather than a correction of
 it: both `main` and `pre-main` stood at `eb13d1b58255692efd59f9bc05216fd3713722ec`, and the
-freeze record then cited `prior_ci_run` 50479745799 with `prior_ci_tests` 426 after the
+freeze record then cited `last_settled_verdict_run` 50479745799 with `last_settled_verdict_tests` 426 after the
 restored `.github/dependabot.yml` forced a re-pin (`test_exact_frozen_inventory` requires
 one row per tracked file except the record itself). That citation is a measurement of run
 `50479745799`, which settled `success` on `eb13d1b58255692efd59f9bc05216fd3713722ec`; it is
@@ -374,6 +419,29 @@ not a verdict on the Dependabot restoration itself, whose settled verdict is the
 `pull_request` run on its own head. A Dependabot configuration authorises pull requests
 only: it grants no review, approval, certification or release authority, and it does not
 change the `release_authorization: NOT_GRANTED` state of the release gates.
+
+Recorded 2026-12-19, as a further dated sibling rather than a correction of either paragraph
+above: on the audited revision `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434` the consolidated
+verification workflow ran once per branch push, `pre-main` as run 50486234170 and `main` as run
+50486247927, each `completed` with conclusion `success` and each reporting 426 methods from its
+own job log. Those two run IDs are the only runs this file attributes to that revision, and the
+rows above keep the run IDs measured for their own revisions. Nothing here infers that a run on
+another branch or workflow was absent, and no run is cited as attesting a revision it did not
+execute.
+
+Recorded 2026-12-19, as another dated sibling: the freeze record now cites `last_settled_verdict_run`
+50519126537, `last_settled_verdict_tests` 501 on `ea7f1123dbc5cd55e59a1c56c21a2c737c4767a2`, which is
+the review-remediation head that a settled `success` verdict actually executed, and the relation to
+the frozen revision is recorded as `STRICT_ANCESTOR_OF_FROZEN_REVISION` rather than as a verdict on
+the commits that follow it. Six Code Scanning `py/polynomial-redos` alerts stand open on `main`
+against `oaif/value.py` and `oaif/contract.py`; measured on this tree the flagged patterns are
+near-linear (about 9ms for a 128k-character token, not the hundreds of milliseconds a quadratic
+match costs), and every documented intake path already capped an endpoint at 80 characters, so the
+defect was that two callers reached `exact()` without passing through that cap and the bound was a
+convention among callers instead of a rule of the checker. The cap now belongs to `exact()`. The
+alerts themselves are not closed by this file: dismissing a security alert is an owner disposition,
+and no penetration test, denial-of-service measurement or independent security audit is claimed or
+run here. Nothing in this paragraph is an approval, a qualification or a release decision.
 
 The `test_we_*` checks are offline reference-side checks of this checker's own producer and
 consumer against one read-only `uint32` member per plan. They start no peer process, so

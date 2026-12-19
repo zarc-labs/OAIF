@@ -16,6 +16,20 @@
       "maxLength": 80,
       "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
     },
+    "exactEndpoint": {
+      "description": "One quoted exact range endpoint in the lexical grammar of core.md section 3: a canonical decimal integer (never negative zero), a decimal with no redundant trailing fractional zero, or a rational written over a denominator greater than one. oaif/contract.py additionally refuses a rational that is not reduced, which is arithmetic and not expressible as a pattern, and it requires the two endpoints of a range to be ordered.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^(?:0|-?[1-9][0-9]*|-?(?:0|[1-9][0-9]*)\\.[0-9]*[1-9]|-?[1-9][0-9]*/(?:[2-9]|[1-9][0-9]+))(?![\\s\\S])"
+    },
+    "unit": {
+      "description": "A UCUM-shaped unit code, not prose: the ASCII characters a unit code is written with, no spaces, no non-ASCII text, starting on a term rather than an operator and ending on a term, an annotation or a closing group rather than a dangling operator. An underscore is admitted only inside a term. core.md section 3 pins no registry and makes this a lexical check only, so parenthesis and brace balance, dimensional equivalence and conversion are not claimed here: those need a mapping and a proof of rounding and overflow behaviour, which no structural validator can supply. The pattern below is the same text as oaif.contract.UNIT_RX and tests/test_contract.py fails if the two diverge.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9%{(\\[](?:[A-Za-z0-9%{}()\\[\\]/.^*+-_]*[A-Za-z0-9%}\\])])?(?![\\s\\S])"
+    },
     "namedType": {
       "oneOf": [
         {
@@ -43,17 +57,13 @@
               ]
             },
             "unit": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 80
+              "$ref": "#/$defs/unit"
             },
             "range": {
+              "description": "Two inclusive endpoints in the declared unit, each an exact token from $defs/exactEndpoint. Two identical endpoints are admitted and mean one admissible value, so uniqueItems stays false; the endpoints must be ordered and a float-domain range is rounded outward to that domain's representable grid, both of which only oaif/contract.py and oaif/value.py can decide.",
               "type": "array",
               "items": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 80,
-                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?(?![\\s\\S])"
+                "$ref": "#/$defs/exactEndpoint"
               },
               "minItems": 2,
               "maxItems": 2,
@@ -422,17 +432,13 @@
               "$ref": "#/$defs/typeRef"
             },
             "unit": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 80
+              "$ref": "#/$defs/unit"
             },
             "range": {
+              "description": "Two inclusive endpoints in the declared unit, each an exact token from $defs/exactEndpoint. Two identical endpoints are admitted and mean one admissible value, so uniqueItems stays false; the endpoints must be ordered and a float-domain range is rounded outward to that domain's representable grid, both of which only oaif/contract.py and oaif/value.py can decide.",
               "type": "array",
               "items": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 80,
-                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?(?![\\s\\S])"
+                "$ref": "#/$defs/exactEndpoint"
               },
               "minItems": 2,
               "maxItems": 2,
@@ -621,17 +627,13 @@
               "$ref": "#/$defs/typeRef"
             },
             "unit": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 80
+              "$ref": "#/$defs/unit"
             },
             "range": {
+              "description": "Two inclusive endpoints in the declared unit, each an exact token from $defs/exactEndpoint. Two identical endpoints are admitted and mean one admissible value, so uniqueItems stays false; the endpoints must be ordered and a float-domain range is rounded outward to that domain's representable grid, both of which only oaif/contract.py and oaif/value.py can decide.",
               "type": "array",
               "items": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 80,
-                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?(?![\\s\\S])"
+                "$ref": "#/$defs/exactEndpoint"
               },
               "minItems": 2,
               "maxItems": 2,
@@ -665,17 +667,13 @@
               "$ref": "#/$defs/typeRef"
             },
             "unit": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 80
+              "$ref": "#/$defs/unit"
             },
             "range": {
+              "description": "Two inclusive endpoints in the declared unit, each an exact token from $defs/exactEndpoint. Two identical endpoints are admitted and mean one admissible value, so uniqueItems stays false; the endpoints must be ordered and a float-domain range is rounded outward to that domain's representable grid, both of which only oaif/contract.py and oaif/value.py can decide.",
               "type": "array",
               "items": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 80,
-                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?(?![\\s\\S])"
+                "$ref": "#/$defs/exactEndpoint"
               },
               "minItems": 2,
               "maxItems": 2,

@@ -56,6 +56,27 @@
               "PLANNED_NOT_TESTED"
             ]
           },
+          "evidence_basis": {
+            "enum": [
+              "DEVICE_EXERCISED",
+              "HOST_BINDING_ONLY",
+              "ABSENCE_REFUTED",
+              "NO_SLICE_RECORDED"
+            ],
+            "description": "What the recorded proof of this row actually establishes, and the environment precondition it depends on. DEVICE_EXERCISED: the proof reaches the target's own device, accelerator, adapter or bus, so it can only settle on qualified hardware. HOST_BINDING_ONLY: the proof drives the host-side binding, codec, fixture, loopback or in-process exchange; it reaches no target device and its outcome does not depend on any target runtime being present or absent in the runner. ABSENCE_REFUTED: the proof's runtime-facing claim is the recorded refusal of a dependency the runner does NOT have, so the slice turns red exactly where that runtime or library IS installed; it refutes that a device was reached and exercises no device capability. NO_SLICE_RECORDED: no proof of any kind is recorded for this row."
+          },
+          "qualification_state": {
+            "enum": [
+              "NOT_ASSESSED_BY_REFERENCE_TOOL",
+              "QUALIFIED_BY_DECISION_RECORD"
+            ],
+            "description": "The register's own qualification record for this row. NOT_ASSESSED_BY_REFERENCE_TOOL is the only state an authored row may hold without a decision record: this repository's reference tool exercises slices and never adjudicates them. QUALIFIED_BY_DECISION_RECORD asserts that an independent qualification was approved outside this repository, and it is admissible only together with a non-empty qualification_decision naming that record and only on a state EXECUTABLE_SLICE row."
+          },
+          "qualification_decision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
           "profile": {
             "enum": [
               null,
@@ -165,10 +186,12 @@
           "regions",
           "reference",
           "state",
+          "evidence_basis",
           "profile",
           "profile_version",
           "scope",
           "qualification",
+          "qualification_state",
           "exercise_kind"
         ],
         "additionalProperties": false,
@@ -268,6 +291,13 @@
                     "MODEL",
                     "NATIVE"
                   ]
+                },
+                "evidence_basis": {
+                  "enum": [
+                    "DEVICE_EXERCISED",
+                    "HOST_BINDING_ONLY",
+                    "ABSENCE_REFUTED"
+                  ]
                 }
               }
             },
@@ -281,7 +311,34 @@
                 },
                 "exercise_kind": {
                   "type": "null"
+                },
+                "evidence_basis": {
+                  "const": "NO_SLICE_RECORDED"
+                },
+                "qualification_state": {
+                  "const": "NOT_ASSESSED_BY_REFERENCE_TOOL"
                 }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "qualification_state": {
+                  "const": "QUALIFIED_BY_DECISION_RECORD"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "qualification_decision"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "qualification_decision"
+                ]
               }
             }
           }

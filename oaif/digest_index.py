@@ -331,6 +331,11 @@ def verify(record: Mapping[str, Any], root: Path | str = ROOT,
         problems.append("artifact_count")
     if listed != declared_sorted:
         problems.append("declared_set")
+    # An artifact on disk that this index never recorded is drift, not information:
+    # a normative file added without re-indexing must not certify as a clean tree.
+    unindexed = [p for p in discover(root) if p not in artifacts]
+    if unindexed:
+        problems.append("unindexed_artifact")
     recorded = record.get("index_sha256", "")
     recomputed = index_sha256(record)
     if recorded != recomputed:

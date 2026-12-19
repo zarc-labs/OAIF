@@ -318,6 +318,14 @@ class AssuranceEvidence(unittest.TestCase):
         self.assertIn("failures.data_semantics.observed_at",
                       measured(report)["missing_evidence_fields"])
 
+    def test_passing_campaign_without_results_is_refused(self):
+        # schemas/qualification.schema.json conditions both artifacts and results on the executed
+        # states, so an empty PASS is refused structurally before any artifact intake happens.
+        report = full()
+        report["campaigns"]["trust_and_safety"]["results"] = []
+        with self.assertRaisesRegex(InvalidContract, "should be non-empty"):
+            assess(report)
+
     def test_measurement_value_cannot_be_a_placeholder(self):
         report = full()
         report["campaigns"]["data_semantics"]["results"] = [
