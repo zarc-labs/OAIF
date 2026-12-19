@@ -6,8 +6,10 @@ checked them: the same sentence read "twelve", then "nineteen", then "twenty-fiv
 native API/ABI slices across three revisions, each hand-updated and none gated.
 
 This suite parses the prose at test time and compares each derivable claim with
-``oaif.catalog.PROFILE_GROUPS`` / ``ALL_PROFILES`` and the binding catalog. On failure it
-names the file, the line and both values. Measurement trap that the parser guards
+``oaif.catalog.PROFILE_GROUPS`` / ``ALL_PROFILES`` and the binding catalog, and requires the
+freeze record in ``governance/baseline-2.0.0.json`` to state the same numbers, so prose, code
+and the owner's freeze cannot each be true on their own. On failure it names the file, the line
+and both values. Measurement trap that the parser guards
 against: a pattern like ``[a-z]+ native API/ABI slices`` matches "five" inside
 "twenty-five", so number tokens are read with the hyphenated form first and a number
 word preceding the token is rejected instead of silently mis-read.
@@ -23,7 +25,7 @@ import json
 import re
 import unittest
 
-from oaif.catalog import ALL_PROFILES, PLANNED, PROFILE_GROUPS, claim_surface, planned_entries, summary
+from oaif.catalog import ALL_PROFILES, PROFILE_GROUPS, entries, summary
 from oaif.contract import ROOT
 from oaif.qualification import CAMPAIGNS
 
@@ -32,6 +34,7 @@ GATES = ROOT / "governance" / "release-gates.json"
 INTERFACE_SCHEMA = ROOT / "schemas" / "interface.schema.json"
 QUALIFICATION_SCHEMA = ROOT / "schemas" / "qualification.schema.json"
 WIRE_SUITE = ROOT / "tests" / "test_wire_interop.py"
+BASELINE = ROOT / "governance" / "baseline-2.0.0.json"
 
 ONES = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
         "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13,
@@ -66,6 +69,46 @@ COMPLETION_LANGUAGE = r"\b(complete|completed|finishe\w*|done|passed|approv\w*|g
                       r"|satisfie\w*|achieve\w*|verifie\w*|qualifie\w*|closed)\b"
 NEGATION = r"\b(no|not|never|without|until|cannot|can't|refus\w*|remain\w*|only|non|lack\w*)\b"
 
+UNEXECUTED = "PLANNED_NOT_TESTED"
+
+
+def planned_rows():
+    """Catalog rows the reference checker declares but does not execute.
+
+    ``oaif.catalog.entries`` cross-checks only the executable subset, so the planned half is
+    checked here: such a row must carry no executable registry field, must not shadow an
+    executable technology and must state its own scope, next action and public reference.
+    """
+    rows = entries()
+    executable = [e for e in rows if e["state"] == "EXECUTABLE_SLICE"]
+    executable_ids = {e["id"] for e in executable}
+    planned = [e for e in rows if e["state"] == UNEXECUTED]
+    assert len(executable) + len(planned) == len(rows), "catalog state partition mismatch"
+    for e in planned:
+        assert not (e["profile"] or e["profile_version"] or e["exercise_kind"]), \
+            f"{e['id']} is {UNEXECUTED} but carries executable registry fields"
+        assert e["id"] not in executable_ids, f"{e['id']} appears as both planned and executable"
+        assert e["scope"] and e["qualification"] and e["reference"].startswith("https://"), \
+            f"{e['id']} is missing scope, next qualification action or reference"
+    return planned
+
+
+def derived_surface():
+    """Every count the specification prose is allowed to state, computed from the code."""
+    report = summary()
+    groups = {kind: len(members) for kind, members in PROFILE_GROUPS.items()}
+    for kind, count in groups.items():
+        assert report.get(kind.lower() + "_slices") == count, \
+            f"summary() omits or misstates the {kind} group ({count})"
+    assert sum(groups.values()) == len(ALL_PROFILES), "profile groups overlap or omit entries"
+    assert report["executable_slices"] == len(ALL_PROFILES), "executable count disagrees with registry"
+    planned = planned_rows()
+    assert len(planned) == report["planned_not_tested"], "planned row count mismatch"
+    assert report["catalog_entries"] == len(planned) + len(ALL_PROFILES), "catalog total mismatch"
+    return {"groups": groups, "executable": len(ALL_PROFILES), "planned": len(planned),
+            "catalog_entries": report["catalog_entries"], "completion": report["completion"],
+            "fully_qualified": report["fully_qualified"], "qualification": report["qualification"]}
+
 
 class SpecClaims(unittest.TestCase):
     """Prose claim gates for the interoperability review."""
@@ -73,7 +116,7 @@ class SpecClaims(unittest.TestCase):
     def setUp(self):
         self.text = SPEC.read_text(encoding="utf-8")
         self.lines = self.text.splitlines()
-        self.surface = claim_surface()
+        self.surface = derived_surface()
         self.gates = json.loads(GATES.read_text(encoding="utf-8"))
 
     def read_number(self, token, line_no, label, derived):
@@ -154,6 +197,20 @@ class SpecClaims(unittest.TestCase):
                          self.surface["catalog_entries"],
                          f"{self.surface['executable']} executable + {self.surface['planned']} planned "
                          f"must equal {self.surface['catalog_entries']} catalog entries")
+        # Three-way agreement: prose, catalog code and the freeze record must state one number.
+        if BASELINE.exists():
+            frozen = json.loads(BASELINE.read_text(encoding="utf-8"))["counts"]
+            self.assertEqual(frozen["catalog_entries"], self.surface["catalog_entries"],
+                             f"governance/baseline-2.0.0.json records {frozen['catalog_entries']} catalog "
+                             f"entries, the prose claims {self.surface['catalog_entries']} and the "
+                             f"catalog derives {self.surface['catalog_entries']}")
+            self.assertEqual(frozen["executable_slices"], self.surface["executable"])
+            self.assertEqual(frozen["planned_not_tested"], self.surface["planned"])
+            for kind, count in self.surface["groups"].items():
+                self.assertEqual(frozen[kind.lower() + "_slices"], count,
+                                 f"the freeze record and PROFILE_GROUPS disagree on {kind}: "
+                                 f"{frozen[kind.lower() + '_slices']} vs {count}; the prose cannot be true "
+                                 "against both")
         # The planned rows must stay described as not executable, and must stay unmeasured.
         self.assertIn("planned and not yet executable", self.text,
                       f"{SPEC.relative_to(ROOT)}: {self.surface['planned']} catalog rows are "
@@ -161,15 +218,15 @@ class SpecClaims(unittest.TestCase):
         self.assertEqual(self.surface["fully_qualified"], 0,
                          "the catalog reports qualified bindings; the prose hedges must be revisited")
         self.assertEqual(self.surface["qualification"], "NOT_ASSESSED_BY_REFERENCE_TOOL")
-        for entry in planned_entries():
+        for entry in planned_rows():
             with self.subTest(entry=entry["id"]):
                 self.assertIsNone(entry["profile"],
                                   f"{entry['id']} is PLANNED_NOT_TESTED yet names executable profile "
                                   f"{entry['profile']!r}; the prose cannot call it a planned target")
                 self.assertIsNone(entry["profile_version"])
                 self.assertIsNone(entry["exercise_kind"])
-                self.assertEqual(entry["state"], PLANNED)
-        self.assertEqual(len(planned_entries()), self.surface["planned"])
+                self.assertEqual(entry["state"], UNEXECUTED)
+        self.assertEqual(len(planned_rows()), self.surface["planned"])
 
     def test_core_kind_and_campaign_claims(self):
         schema = json.loads(INTERFACE_SCHEMA.read_text(encoding="utf-8"))
