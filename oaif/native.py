@@ -1324,7 +1324,7 @@ def _a2a_card(binding):
     from a2a.utils.constants import PROTOCOL_VERSION_1_0
     return types.AgentCard(name=_A2A_CARD_NAME,
         description="Returns one uint32 observation as an artifact through the A2A task lifecycle",
-        version="2.0.0",
+        version=PROFILE_VERSION,
         supported_interfaces=[types.AgentInterface(url="http://"+_A2A_HOST,
             protocol_binding=binding,protocol_version=PROTOCOL_VERSION_1_0)],
         capabilities=types.AgentCapabilities(streaming=True),
@@ -1440,7 +1440,7 @@ async def _a2a_exchange(n):
         discovery=await client.get(_A2A_CARD_PATH)
         published=discovery.json()
         if discovery.status_code!=200 or published.get("name")!=_A2A_CARD_NAME \
-                or published.get("version")!="2.0.0":
+                or published.get("version")!=PROFILE_VERSION:
             fail("native","the pinned server does not publish the agent card its client used")
         interfaces=published.get("supportedInterfaces",[])
         if [i.get("protocolBinding") for i in interfaces]!=[TransportProtocol.JSONRPC.value] \
