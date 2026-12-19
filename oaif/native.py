@@ -389,8 +389,15 @@ def fmi3_cs(contract,p,value,lib):
     finally:free(instance)
 
 def _loopback_port():
-    # The number is released the moment the probe closes, so a server that cannot bind port 0 and
-    # read back its own assignment (the OPC UA, QUIC and OCPP slices below) can still lose it.
+    """Reserve an unused loopback port by asking the kernel for one and releasing it again.
+
+    The number is released the moment the probe closes, so a caller can lose it to another process
+    before it binds. The gRPC and DoIP legs avoid this entirely -- they bind port 0 themselves and
+    report the assignment -- and the OCPP leg reads the assignment back off the listening socket the
+    transport hands it. The QUIC and OPC UA legs still probe because neither pinned release exposes
+    the port its own listener ended up on through a public attribute; a probe lost to a race shows
+    there as a bind or connect refusal, not as a passing exchange.
+    """
     import socket
     with socket.socket() as probe:
         probe.bind(("127.0.0.1",0))
@@ -471,9 +478,14 @@ def zenoh_keyexpr_u32(contract,p,value):
     p=check_plan(contract,p,"zenoh_keyexpr_u32");n=checked_value(contract,p,value)
     import struct
     import zenoh
+    # One port for both directions. The measured configuration probed a number, released it, then
+    # listened on an unrelated ephemeral port, so the endpoint the session connected to was never
+    # the one it held; naming the same probed port for listen and connect turns a number another
+    # process claimed into a listen failure the slice reports rather than a silent mismatch.
+    port=_loopback_port()
     config=zenoh.Config()
-    config.insert_json5("connect/endpoints",'["tcp/127.0.0.1:%d"]'%_loopback_port())
-    config.insert_json5("listen/endpoints","[\"tcp/127.0.0.1:0\"]")
+    config.insert_json5("connect/endpoints",'["tcp/127.0.0.1:%d"]'%port)
+    config.insert_json5("listen/endpoints",'["tcp/127.0.0.1:%d"]'%port)
     config.insert_json5("scouting/multicast/enabled","false")
     session=zenoh.open(config)
     received=[]
@@ -762,14 +774,16 @@ def ocpp_j_data_u32(contract,p,value):
         import websockets
         from ocpp.exceptions import OCPPError
         from ocpp.messages import Call,CallResult,unpack,validate_payload
-        port=_loopback_port()
         async def responder(client):
             frame=unpack(await client.recv())
             await validate_payload(frame,"2.0.1")
             if frame.action!="DataTransfer":fail("native","OCPP peer saw an unexpected action")
             await client.send(CallResult(frame.unique_id,
                 {"status":"Accepted","data":frame.payload["data"]}).to_json())
-        async with websockets.serve(responder,"127.0.0.1",port):
+        # Ask the transport to reserve its own port and read the assignment back off the listening
+        # socket, so the number the client connects to is the number actually listening.
+        async with websockets.serve(responder,"127.0.0.1",0) as server:
+            port=server.sockets[0].getsockname()[1]
             call=Call("oaif-"+p["contract"]["sha256"][:12],"DataTransfer",
                       {"vendorId":"org.oaif.review","messageId":"observation",
                        "data":str(n)})
@@ -962,12 +976,12 @@ def doip_uds_tcp_u32(contract,p,value):
     def frame(message):
         payload=bytes(message.pack())
         return struct.pack("!BBHI",2,0xFD,message.payload_type,len(payload))+payload
-    with socket.socket() as probe:
-        probe.bind(("127.0.0.1",0))
-        port=probe.getsockname()[1]
+    # The listener reserves its own port and keeps it: probing a number on a socket that is then
+    # closed releases it, so another process can claim that number before the real bind happens.
     listener=socket.socket()
     listener.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
-    listener.bind(("127.0.0.1",port))
+    listener.bind(("127.0.0.1",0))
+    port=listener.getsockname()[1]
     listener.listen(1)
     # Bounded so a peer that never connects becomes the recorded refusal below rather than a thread
     # parked in accept() until the process exits.

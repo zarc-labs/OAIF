@@ -96,3 +96,44 @@ class NativeBindings(unittest.TestCase):
             swallowed+=[c.lineno for c in statements if isinstance(c,ast.Call)
                         and getattr(c.func,"id",None)=="fail"]
         self.assertEqual(swallowed,[],f"refusal reports swallowable by their own guard at lines {swallowed}")
+
+    def test_native_socket_binds_only_take_the_kernel_assigned_port(self):
+        """Every raw socket the slices bind asks for a port instead of claiming one it probed.
+
+        A number learned from a socket that is then closed is available to any other process for
+        the whole interval before the real listener binds it, so the reported port and the port
+        actually listening can differ. Binding 0 removes the window: the kernel assigns a port that
+        this socket already holds. ``_loopback_port`` remains the one place a number is probed for a
+        middleware that offers no public way to read its own assignment back, and this guard is
+        what stops a new leg from re-introducing the probe-then-rebind shape.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        # Names the file assigns from some socket's own getsockname(), e.g. ``port=probe.getsockname()[1]``.
+        borrowed=set()
+        for node in ast.walk(tree):
+            if not isinstance(node,ast.Assign) or len(node.targets)!=1:continue
+            target=node.targets[0]
+            if not isinstance(target,ast.Name):continue
+            walk=node.value
+            while isinstance(walk,ast.Subscript):walk=walk.value
+            if isinstance(walk,ast.Call) and isinstance(walk.func,ast.Attribute) \
+                    and walk.func.attr=="getsockname":
+                borrowed.add(target.id)
+        probed=[]
+        for node in ast.walk(tree):
+            if not isinstance(node,ast.Call) or not isinstance(node.func,ast.Attribute) \
+                    or node.func.attr!="bind" or not node.args:continue
+            port=node.args[0]
+            if not isinstance(port,ast.Tuple) or len(port.elts)<2:continue
+            slot=port.elts[1]
+            if isinstance(slot,ast.Constant) and slot.value==0:continue
+            if isinstance(slot,ast.Name) and slot.id in borrowed:
+                probed.append((node.lineno,slot.id))
+                continue
+            probed.append((node.lineno,ast.dump(slot)))
+        self.assertEqual(probed,[],f"sockets bound to a port they did not reserve at {probed}")
+        # The positive control: the guard reads real binds, so an unguarded ``bind(("127.0.0.1", 0))``
+        # must be present for the empty list above to mean anything.
+        self.assertTrue(any(isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)
+                            and n.func.attr=="bind" for n in ast.walk(tree)),
+                        "no socket bind remains in the slices, so this guard measures nothing")
