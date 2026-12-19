@@ -97,6 +97,25 @@ class NativeBindings(unittest.TestCase):
                         and getattr(c.func,"id",None)=="fail"]
         self.assertEqual(swallowed,[],f"refusal reports swallowable by their own guard at lines {swallowed}")
 
+    def test_native_handlers_never_catch_interpreter_signals(self):
+        """No slice may swallow the exceptions that end a process.
+
+        ``KeyboardInterrupt`` and ``SystemExit`` inherit from ``BaseException``, not ``Exception``,
+        so a handler written against ``BaseException`` turns an operator's interrupt or a library's
+        shutdown request into a recorded responder error and lets the exchange continue as if
+        nothing happened. The two review threads that used to do this report ordinary errors and let
+        the signal end the thread, which the slice then sees as a wedged or absent responder.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        broad=[]
+        for node in ast.walk(tree):
+            if not isinstance(node,ast.ExceptHandler) or node.type is None:continue
+            named=[node.type] if isinstance(node.type,ast.Name) else (
+                list(node.type.elts) if isinstance(node.type,ast.Tuple) else [])
+            if any(isinstance(n,ast.Name) and n.id=="BaseException" for n in named):
+                broad.append(node.lineno)
+        self.assertEqual(broad,[],f"handlers catching BaseException at lines {broad}")
+
     def test_native_socket_binds_only_take_the_kernel_assigned_port(self):
         """Every raw socket the slices bind asks for a port instead of claiming one it probed.
 

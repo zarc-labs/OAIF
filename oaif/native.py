@@ -912,7 +912,9 @@ def uds_isotp_u32(contract,p,value):
                     time.sleep(0.002);continue
                 reply=_uds_reply(server_layer.recv(),codec,state)
                 if reply is not None:server_layer.send(reply)
-        except BaseException as exc:
+        # Only an ordinary error is a recorded responder failure. A BaseException here would swallow
+        # the interpreter's own shutdown signals and leave the wedge invisible.
+        except Exception as exc:
             state["error"]="%s: %s"%(type(exc).__name__,exc)
     peer=threading.Thread(target=serve,daemon=True)
     peer.start()
@@ -953,6 +955,9 @@ def uds_isotp_u32(contract,p,value):
         client_bus.shutdown()
         server_layer.stop()
         server.shutdown()
+    # After the guard so an in-flight refusal keeps its own reason, and matching the DoIP leg: a
+    # responder thread that outlives its own shutdown flag means the review loop is wedged.
+    if peer.is_alive():fail("native","the review UDS responder thread never exited")
     return _result(contract,p,n)
 
 _DOIP_VEHICLE=0x0F00
@@ -1021,7 +1026,7 @@ def doip_uds_tcp_u32(contract,p,value):
                 while message is not None:
                     answer(link,message)
                     message=parser.read_message(b"")
-        except BaseException as exc:
+        except Exception as exc:
             state["error"]="%s: %s"%(type(exc).__name__,exc)
         finally:
             link.close()
