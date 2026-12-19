@@ -7,7 +7,11 @@ already apply both schemas while resolving a contract; these entry points check 
 record on its own, for tools that hold a document but not its contract.
 
 They resolve no type reference, apply no range rule, retrieve nothing, and never
-express runtime authentication, command authority, delivery, timing or approval.
+express runtime authentication, command authority, delivery, timing or approval. What
+they do preserve is the artifact half of the obligation: the exact identity digest of
+the record, the canonical UTF-8 JSON media type of its class, and the 1 MiB canonical
+byte bound, reported on every accepted record so a consumer can re-identify the bytes
+it was handed without re-deriving them.
 """
 from __future__ import annotations
 from typing import Any
@@ -18,18 +22,33 @@ from .payload import pin
 
 REVIEW_VALUE_FORMAT = "oaif.value/2.0.0"
 REVIEW_PAYLOAD_FORMAT = "oaif.review-payload/2.0.0"
+# Names the structural schemas these entry points apply. The schema argument at each
+# structural() call site below is written as a string literal on purpose: tests/
+# test_artifact_classes.py discovers wiring with a regex over that literal and does not
+# follow a module constant, so a constant-valued call site would read as unapplied.
+# test_ac_structural_call_sites_use_schema_name_literals keeps these bindings and the
+# literals from drifting apart.
 REVIEW_VALUE_SCHEMA = "value.schema.json"
 REVIEW_PAYLOAD_SCHEMA = "review-payload.schema.json"
+# Both review artifact classes are canonical UTF-8 JSON documents, so their media type is
+# a property of the class and not of a caller's file name.
+REVIEW_MEDIA_TYPE = "application/json"
 
 
 def validate_review_value(document: dict[str, Any]) -> dict[str, Any]:
     """Structure of an oaif.value/2.0.0 document; not a value or type check."""
     check_tree(document)
-    structural(document, REVIEW_VALUE_SCHEMA)
+    structural(document, "value.schema.json")
+    encoded = canonical(document)
+    if len(encoded) > MAX_BYTES:
+        fail("value", "review value document exceeds 1 MiB")
     return {"status": "VALID_REVIEW_VALUE_STRUCTURE",
             "format": document["format"],
+            "media_type": REVIEW_MEDIA_TYPE,
             "selects": "member" if "member" in document else "type",
             "sha256": digest(document),
+            "canonical_bytes": len(encoded),
+            "byte_bound": MAX_BYTES,
             "type_resolution": "NOT_ASSESSED",
             "value_semantics": "NOT_ASSESSED",
             "runtime_conformance": "NOT_ASSESSED"}
@@ -41,10 +60,12 @@ def validate_review_payload(envelope: dict[str, Any],
 
     When a candidate contract document is supplied its exact identity pin is
     compared and a mismatch is refused; validating that contract is the semantic
-    checker's job, not this one's.
+    checker's job, not this one's. The pinned identity is carried out of intake in
+    full — id, version and digest — so a preserved artifact can still be named, and
+    the media type and canonical byte bound of the class are reported with it.
     """
     check_tree(envelope)
-    structural(envelope, REVIEW_PAYLOAD_SCHEMA)
+    structural(envelope, "review-payload.schema.json")
     if contract is not None and (not isinstance(contract, dict)
                                  or not {"id", "version"} <= contract.keys()):
         fail("contract", "supply the candidate contract document the envelope pins")
@@ -57,11 +78,16 @@ def validate_review_payload(envelope: dict[str, Any],
         fail("payload", "contract pin mismatch")
     return {"status": "VALID_REVIEW_ENVELOPE_STRUCTURE",
             "format": envelope["format"],
+            "media_type": REVIEW_MEDIA_TYPE,
             "contract_pin": "CHECKED" if contract is not None else "NOT_SUPPLIED",
+            "contract_id": envelope["contract"]["id"],
+            "contract_version": envelope["contract"]["version"],
+            "contract_sha256": envelope["contract"]["sha256"],
             "envelope_sha256": digest(envelope),
             "document_sha256": value["sha256"],
             "selects": value["selects"],
             "canonical_bytes": len(encoded),
+            "byte_bound": MAX_BYTES,
             "type_resolution": "NOT_ASSESSED",
             "value_semantics": "NOT_ASSESSED",
             "delivery_semantics": "NOT_EXPRESSED",
