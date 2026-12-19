@@ -40,10 +40,18 @@
       "additionalProperties": false
     },
     "exact": {
+      "description": "One quoted exact endpoint in the lexical grammar of core.md section 3: a canonical decimal integer (never negative zero), a decimal with no redundant trailing fractional zero, or a rational written over a denominator greater than one. oaif/contract.py additionally refuses a rational that is not reduced, which is arithmetic and not expressible as a pattern, and it requires the two endpoints of a range to be ordered.",
       "type": "string",
       "minLength": 1,
       "maxLength": 80,
-      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+|/[1-9][0-9]*)?(?![\\s\\S])"
+      "pattern": "^(?:0|-?[1-9][0-9]*|-?(?:0|[1-9][0-9]*)\\.[0-9]*[1-9]|-?[1-9][0-9]*/(?:[2-9]|[1-9][0-9]+))(?![\\s\\S])"
+    },
+    "unit": {
+      "description": "A unit code in the lexical form core.md section 3 declares, not prose. The pattern is the same text as oaif.contract.UNIT_RX, and tests/test_interop_records.py fails if the two diverge. The check is lexical: it asserts no registry, no dimensional equivalence and no conversion.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9%{(\\[](?:[A-Za-z0-9%{}()\\[\\]/.^*+-_]*[A-Za-z0-9%}\\])])?(?![\\s\\S])"
     },
     "instant": {
       "type": "string",
@@ -52,12 +60,11 @@
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt]([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]|60)(\\.[0-9]{1,6})?([Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])(?![\\s\\S])"
     },
     "bound": {
+      "description": "One operating bound the provider states it has: a unit and the exact closed interval it offers. An offer declares no direction; the direction of a comparison belongs to the consumer requirement's bound relation, and a relation field here is refused by additionalProperties because an offer cannot decide how its own range is measured against a need.",
       "type": "object",
       "properties": {
         "unit": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 80
+          "$ref": "#/$defs/unit"
         },
         "range": {
           "type": "array",
@@ -76,7 +83,7 @@
       "additionalProperties": false
     },
     "match_reason": {
-      "description": "Closed refusal-reason vocabulary that oaif/interop.py may record against a provider offer candidate. Every member is listed in specification/interoperability.md and asserted equal to the code constant. It is declared here because no offer or requirement record field carries a match verdict and the candidate publishes no separate match-result schema; a value outside this set is not a reason this candidate produces.",
+      "description": "Closed refusal-reason vocabulary that oaif/interop.py may record against a provider offer candidate. Every member is listed in specification/interoperability.md and asserted equal to the code constant. It is declared here because no offer or requirement record field carries a match verdict and the candidate publishes no separate match-result schema; a value outside this set is not a reason this candidate produces. OPERATING_BOUNDS_EXCEEDED compares this record's offered interval against the consumer bound in the direction that bound declares; QUALIFICATION_UNRECORDED fires when the pinned contract or the requirement declares a profile the registry gives the trust facet and this offer's qualification state is not REFERENCED, unless the requirement positively waives that posture.",
       "enum": [
         "CONTRACT_ID_MISMATCH",
         "CONTRACT_VERSION_MISMATCH",

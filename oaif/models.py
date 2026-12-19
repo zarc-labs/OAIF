@@ -158,7 +158,14 @@ def export(contract,p):
     if isinstance(artifact,str):return artifact
     if p["profile"] in YAML_PROFILES:
         return yaml.safe_dump(artifact,sort_keys=False,allow_unicode=True)
-    return json.dumps(artifact,indent=2,ensure_ascii=False)+"\n"
+    # Byte identity of a checked-in projection must not rest on dictionary insertion order. That
+    # order is a property of this module's construction sequence under CPython, not a normative
+    # guarantee a second implementation inherits, so an independent checker building the same
+    # artifact in a different order would produce different bytes for the same model. Sorting the
+    # keys makes the projection a function of the artifact alone. The indent, the non-ASCII
+    # stance, the refusal of out-of-band number tokens and the single terminating LF are all
+    # stated rather than left to defaults, because the claim being made is exact byte equality.
+    return json.dumps(artifact,indent=2,sort_keys=True,ensure_ascii=False,allow_nan=False)+"\n"
 
 def refuse_non_json(profile,text):
     """Name the refused input class for a JSON-native projection before the strict reader runs.

@@ -47,7 +47,9 @@ def build_parser():
         elif cmd == "wire-decode": p.add_argument("hex")
     sub.add_parser("baseline-verify")
     p = sub.add_parser("baseline-build")
-    p.add_argument("--prior-run",type=int,required=True); p.add_argument("--prior-tests",type=int,required=True)
+    p.add_argument("--verdict-run",type=int,required=True,help="hosted run id of the last settled consolidated verdict")
+    p.add_argument("--verdict-tests",type=int,required=True,help="test count read from that run's own job log")
+    p.add_argument("--verdict-revision",required=True,help="40-hex commit that run checked out (its head_sha)")
     p.add_argument("--revision"); p.add_argument("--out")
     p = sub.add_parser("binding-catalog")
     p.add_argument("--require-complete",action="store_true")
@@ -93,7 +95,7 @@ def main():
         if args.command == "baseline-verify":
             print(json.dumps(baseline.verify(), sort_keys=True));return 0
         if args.command == "baseline-build":
-            print(json.dumps(baseline.write(args.prior_run,args.prior_tests,args.revision,args.out),sort_keys=True));return 0
+            print(json.dumps(baseline.write(args.verdict_run,args.verdict_tests,args.verdict_revision,args.revision,args.out),sort_keys=True));return 0
         if args.command in ("offer","requirement","match"):
             doc=validate(load(args.contract))
             if args.command=="offer":

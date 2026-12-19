@@ -9,12 +9,16 @@ offer with no qualification evidence recorded could reach ``MATCHED`` under a se
 that makes evidence mandatory, and no disposition or reason name appeared anywhere in
 ``specification/`` or in a schema.
 
-Every set asserted here is derived: the constants in ``oaif.interop`` are the only producer,
-the tables in ``specification/interoperability.md`` and the ``$defs`` enums in both record
-schemas are compared against them, and no member count is restated as a literal. The trust
-trigger is read out of ``schemas/profiles.json`` by facet, never by profile name. A pass is a
-consistency result about this repository; it is not an independent review, an authorization or
-a qualification outcome.
+Every set asserted here is derived: the constants in ``oaif.interop`` are the only producer, the
+three match vocabularies are compared against the tables in ``specification/interoperability.md``
+and the ``$defs`` enums in both record schemas, and the two vocabularies a bound direction and a
+trust posture add are compared against the consumer schema and asserted absent from the offer
+schema, where a provider could otherwise decide how its own interval is measured. No member count
+is restated as a literal. The trust trigger is read out of ``schemas/profiles.json`` by facet,
+never by profile name, and it is imposed by the pinned contract's declared profiles combined with
+the requirement's own, so an opt-out has to be a positive ``trust_posture`` declaration rather than
+an omitted field. A pass is a consistency result about this repository; it is not an independent
+review, an authorization or a qualification outcome.
 """
 import re
 import unittest
@@ -22,9 +26,10 @@ import unittest
 from jsonschema import Draft202012Validator, ValidationError
 
 from oaif.contract import ROOT, digest, load, read_local_schema
-from oaif.interop import (CANDIDATE_DISPOSITIONS, MATCHED, MATCH_REVIEW_REQUIRED, MATCHING_STATES,
-                          MATCH_STATUSES, NO_OFFER_MATCHED, REASONS, REFUSED, match_offers,
-                          validate_requirement)
+from oaif.interop import (BOUND_DEFAULT_RELATION, BOUND_RELATIONS, CANDIDATE_DISPOSITIONS,
+                          MATCHED, MATCH_REVIEW_REQUIRED, MATCHING_STATES, MATCH_STATUSES,
+                          NO_OFFER_MATCHED, REASONS, REFUSED, TRUST_DEFAULT_POSTURE, TRUST_POSTURES,
+                          match_offers, validate_requirement)
 
 SPEC_DOC = ROOT / "specification" / "interoperability.md"
 REGISTER = ROOT / "bindings" / "catalog.json"
@@ -57,6 +62,18 @@ FACETS = {
                      "partition": "reject"},
     "delivery": {"reliability": "reliable", "ordering": "per_source", "queue_depth": 8,
                  "history": 1, "overflow": "drop_oldest", "deduplication": "none"},
+    # The remaining facets exist so a contract can declare every registry profile that carries the
+    # trust facet, including the names this file never lists as literals.
+    "agent": {"exposed_members": [MEMBER], "approval": "read_only",
+              "policy_ref": "example-policy:agent-review-only"},
+    "adaptation": {"mode": "approved_only", "allowed_changes": ["mode"],
+                   "fallback": "synthetic: last approved configuration", "evidence_ref": "synthetic:review",
+                   "state_transfer": "none", "interruption": "pause_resume", "isolation": "process",
+                   "revalidation": "on_change"},
+    "safety": {"context": "synthetic closed course", "assumptions": ["synthetic assumption"],
+               "failure_response": "hold last safe value", "evidence_ref": "synthetic:review"},
+    "timing": {"class": "soft", "clock": {"id": "synthetic_mono", "kind": "monotonic"},
+               "deadline_ns": "1000", "freshness_ns": "100", "jitter_ns": "10", "on_miss": "degrade"},
 }
 
 VOCABULARY = re.compile(r"`([A-Z][A-Z0-9_]*)`")
@@ -74,12 +91,21 @@ def registry_trust_profiles():
     return {name for name, entry in profile_registry().items() if TRUST_FACET in entry["required_facets"]}
 
 
+def contract_declaring(profiles):
+    """A contract declaring exactly ``profiles`` and only the facets the registry requires for them."""
+    wanted = sorted({facet for name in profiles for facet in profile_registry()[name]["required_facets"]})
+    unsupported = sorted(set(wanted) - set(FACETS))
+    if unsupported:
+        raise AssertionError(f"the fixture facet block carries no definition for {unsupported}")
+    doc = load(ROOT / "examples" / "external_observation.yaml")
+    doc["profiles"] = sorted(profiles)
+    doc["facets"] = {facet: FACETS[facet] for facet in wanted}
+    return doc
+
+
 def trusted_contract():
     """The pinned example contract, extended so the security policy can name real profiles."""
-    doc = load(ROOT / "examples" / "external_observation.yaml")
-    doc["profiles"] = sorted(TRUST_PROFILES | OTHER_PROFILES)
-    doc["facets"] = FACETS
-    return doc
+    return contract_declaring(TRUST_PROFILES | OTHER_PROFILES)
 
 
 def contract_pin(doc):
@@ -113,7 +139,9 @@ def provider_offer(doc, bind, **changes):
         "contract": contract_pin(doc),
         "binding": {"id": bind["id"], "version": bind["version"], "sha256": digest(bind)},
         "capabilities": [OPTIONAL],
-        "bounds": {"freshness": {"unit": "ms", "range": ["0", "100"]}},
+        # The offered interval covers the default requirement interval, so the qualification rule
+        # under test is the only variable in every disposition asserted here.
+        "bounds": {"freshness": {"unit": "ms", "range": ["0", "400"]}},
         "identity": {"provider": "org.example.provider",
                      "implementation": {"name": "synthetic", "version": "0", "source_sha256": "1" * 64}},
         "qualification": dict(UNRECORDED),
@@ -124,7 +152,10 @@ def provider_offer(doc, bind, **changes):
     return record
 
 
-def consumer_requirement(doc, profiles=(), **changes):
+def consumer_requirement(doc, profiles=(), posture=None, **changes):
+    security = {"profiles": sorted(profiles), "effects": ["read_only"]}
+    if posture is not None:
+        security["trust_posture"] = posture
     record = {
         "format": "oaif.consumer-requirement/2.0.0",
         "id": "org.example.consumer.requirement",
@@ -134,7 +165,7 @@ def consumer_requirement(doc, profiles=(), **changes):
         "capabilities": [OPTIONAL],
         "mappings": ["exact"],
         "bounds": {"freshness": {"unit": "ms", "range": ["0", "200"]}},
-        "security": {"profiles": sorted(profiles), "effects": ["read_only"]},
+        "security": security,
         "providers": ["org.example.provider"],
     }
     record.update(changes)
@@ -181,8 +212,9 @@ class InteropMatchingSemantics(unittest.TestCase):
         self.unrecorded = provider_offer(self.doc, self.bind)
         self.referenced = provider_offer(self.doc, self.bind, qualification=dict(REFERENCED))
 
-    def review(self, need, offers):
-        result = match_offers(need, offers, self.doc, [self.bind], AS_OF)
+    def review(self, need, offers, doc=None):
+        subject = self.doc if doc is None else doc
+        result = match_offers(need, offers, subject, [binding_record(subject)], AS_OF)
         self.assertEqual(len(result["candidates"]), len(offers))
         return result
 
@@ -197,7 +229,10 @@ class InteropMatchingSemantics(unittest.TestCase):
         candidate = self.candidate(result, self.unrecorded["id"])
         self.assertEqual(candidate["disposition"], REFUSED)
         self.assertEqual(candidate["reasons"], ["QUALIFICATION_UNRECORDED"])
-        self.assertEqual(candidate["detail"]["QUALIFICATION_UNRECORDED"], [SECURE_PROFILE])
+        # The requirement names one profile and the pinned contract declares the others: every
+        # trust-bearing declaration on either side imposes the condition.
+        self.assertEqual(candidate["detail"]["QUALIFICATION_UNRECORDED"], sorted(TRUST_PROFILES))
+        self.assertEqual(result["trust_policy_posture"], TRUST_DEFAULT_POSTURE)
         self.assertEqual(result["matched"], [])
         self.assertEqual(result["refused"], [self.unrecorded["id"]])
         self.assertEqual(result["status"], NO_OFFER_MATCHED)
@@ -216,14 +251,62 @@ class InteropMatchingSemantics(unittest.TestCase):
         self.assertEqual(result["qualification_evidence"], "NOT_VERIFIED")
 
     def test_im_qualification_policy_applies_only_to_declared_trust_profiles(self):
-        """No trust-bearing profile in the policy imposes no qualification condition."""
+        """Nothing imposes a qualification condition when neither side declares a trust profile."""
+        plain = contract_declaring(sorted(OTHER_PROFILES))
+        offered = provider_offer(plain, binding_record(plain))
+        for profiles in ([], sorted(OTHER_PROFILES)):
+            with self.subTest(profiles=profiles):
+                need = consumer_requirement(plain, profiles=profiles)
+                result = self.review(need, [offered], doc=plain)
+                candidate = self.candidate(result, offered["id"])
+                self.assertEqual(candidate["reasons"], [])
+                self.assertEqual(candidate["disposition"], MATCHED)
+                reported = validate_requirement(need, plain)
+                self.assertEqual(reported["trust_policy_profiles"], [])
+                self.assertEqual(reported["trust_policy_declared"], [])
+                self.assertEqual(reported["trust_policy_posture"], TRUST_DEFAULT_POSTURE)
+
+    def test_im_requirement_omission_does_not_defeat_the_contract_trust_policy(self):
+        """The second hole: leaving security.profiles out used to disarm a trust-declaring contract."""
+        self.assertTrue(set(self.doc["profiles"]) & registry_trust_profiles(),
+                        "the fixture contract stopped declaring a trust-bearing profile")
         for profiles in ([], sorted(OTHER_PROFILES)):
             with self.subTest(profiles=profiles):
                 need = consumer_requirement(self.doc, profiles=profiles)
+                reported = validate_requirement(need, self.doc)
+                self.assertEqual(reported["security_profiles"], sorted(profiles))
+                self.assertEqual(reported["trust_policy_profiles"], sorted(TRUST_PROFILES))
+                self.assertEqual(reported["trust_policy_posture"], TRUST_DEFAULT_POSTURE)
                 result = self.review(need, [self.unrecorded])
-                self.assertEqual(self.candidate(result, self.unrecorded["id"])["reasons"], [])
-                self.assertEqual(self.candidate(result, self.unrecorded["id"])["disposition"], MATCHED)
-                self.assertEqual(validate_requirement(need, self.doc)["trust_policy_profiles"], [])
+                candidate = self.candidate(result, self.unrecorded["id"])
+                self.assertEqual(candidate["disposition"], REFUSED)
+                self.assertEqual(candidate["reasons"], ["QUALIFICATION_UNRECORDED"])
+                self.assertEqual(candidate["detail"]["QUALIFICATION_UNRECORDED"], sorted(TRUST_PROFILES))
+                self.assertEqual(result["status"], NO_OFFER_MATCHED)
+                self.assertEqual(result["matched"], [])
+
+    def test_im_explicit_waived_posture_is_the_only_opt_out(self):
+        """A waiver is admissible only as a positive declaration, and it still records what it set aside."""
+        waived = consumer_requirement(self.doc, profiles=[SECURE_PROFILE], posture="WAIVED")
+        reported = validate_requirement(waived, self.doc)
+        self.assertEqual(reported["trust_policy_posture"], "WAIVED")
+        self.assertEqual(reported["trust_policy_profiles"], [])
+        self.assertEqual(reported["trust_policy_declared"], sorted(TRUST_PROFILES))
+        result = self.review(waived, [self.unrecorded])
+        candidate = self.candidate(result, self.unrecorded["id"])
+        self.assertEqual(candidate["disposition"], MATCHED)
+        self.assertEqual(candidate["reasons"], [])
+        self.assertEqual(result["trust_policy_posture"], "WAIVED")
+        self.assertEqual(result["trust_policy_declared"], sorted(TRUST_PROFILES))
+        self.assertEqual(result["status"], MATCH_REVIEW_REQUIRED)
+        # The waiver lifts the qualification condition only: no other check is relaxed by it.
+        stranger = provider_offer(self.doc, self.bind,
+                                  identity={"provider": "org.example.unlisted",
+                                            "implementation": {"name": "synthetic", "version": "0",
+                                                               "source_sha256": "1" * 64}})
+        scoped = self.candidate(self.review(waived, [stranger]), stranger["id"])
+        self.assertEqual(scoped["disposition"], REFUSED)
+        self.assertEqual(scoped["reasons"], ["IDENTITY_MISMATCH"])
 
     def test_im_refusal_detail_names_every_imposing_profile(self):
         """The detail is field-level: it names exactly the declared trust-bearing profiles."""
@@ -237,20 +320,58 @@ class InteropMatchingSemantics(unittest.TestCase):
         self.assertEqual(candidate["detail"]["QUALIFICATION_UNRECORDED"], sorted(TRUST_PROFILES))
         self.assertEqual(validate_requirement(need, self.doc)["trust_policy_profiles"], sorted(TRUST_PROFILES))
 
+    def test_im_bounds_and_qualification_refusals_stack_in_the_documented_order(self):
+        """One candidate can fail both gates: the reasons stay ordered and each names its field set."""
+        short = provider_offer(self.doc, self.bind, bounds={"freshness": {"unit": "ms",
+                                                                         "range": ["0", "100"]}})
+        result = self.review(self.need, [short])
+        candidate = self.candidate(result, short["id"])
+        self.assertEqual(candidate["disposition"], REFUSED)
+        self.assertEqual(candidate["reasons"], ["QUALIFICATION_UNRECORDED", "OPERATING_BOUNDS_EXCEEDED"])
+        self.assertEqual(candidate["detail"], {"QUALIFICATION_UNRECORDED": sorted(TRUST_PROFILES),
+                                              "OPERATING_BOUNDS_EXCEEDED": ["freshness"]})
+        # The old containment reading refused exactly this offer and matched the one below; both
+        # directions are pinned here so the flip cannot silently revert under the trust policy.
+        covering = provider_offer(self.doc, self.bind, qualification=dict(REFERENCED),
+                                 bounds={"freshness": {"unit": "ms", "range": ["0", "400"]}})
+        matched = self.candidate(self.review(self.need, [covering]), covering["id"])
+        self.assertEqual(matched["disposition"], MATCHED)
+        self.assertEqual(matched["reasons"], [])
+        boundary = provider_offer(self.doc, self.bind, qualification=dict(REFERENCED),
+                                 bounds={"freshness": {"unit": "ms", "range": ["0", "200"]}})
+        self.assertEqual(self.candidate(self.review(self.need, [boundary]), boundary["id"])["disposition"],
+                         MATCHED)
+
     def test_im_trust_profiles_are_derived_from_the_profile_registry(self):
-        """The trigger is the trust facet, so any registry profile carrying it behaves identically."""
-        self.assertTrue(registry_trust_profiles(), "no registry profile carries the trust facet")
-        for name in sorted(set(TRUST_PROFILES) & registry_trust_profiles()):
+        """Every registry profile carrying the trust facet imposes, including names no fixture lists."""
+        derived = sorted(registry_trust_profiles())
+        self.assertTrue(derived, "no registry profile carries the trust facet")
+        self.assertTrue(set(derived) - set(TRUST_PROFILES),
+                        "the fixture's trust literals now cover the whole registry, so a hardcoded "
+                        "name list in the matcher could no longer be told apart from the registry")
+        for name in derived:
             with self.subTest(profile=name):
-                need = consumer_requirement(self.doc, profiles=[name])
-                reported = validate_requirement(need, self.doc)
+                doc = contract_declaring([name])
+                offered = provider_offer(doc, binding_record(doc))
+                need = consumer_requirement(doc, profiles=[name])
+                reported = validate_requirement(need, doc)
                 self.assertEqual(reported["trust_policy_profiles"], [name])
                 self.assertEqual(reported["security_profiles"], [name])
-                candidate = self.candidate(self.review(need, [self.unrecorded]), self.unrecorded["id"])
+                candidate = self.candidate(self.review(need, [offered], doc=doc), offered["id"])
                 self.assertEqual(candidate["disposition"], REFUSED)
+                self.assertEqual(candidate["reasons"], ["QUALIFICATION_UNRECORDED"])
+        wide = contract_declaring(set(derived) | set(OTHER_PROFILES))
+        self.assertEqual(validate_requirement(consumer_requirement(wide, profiles=[]), wide)
+                         ["trust_policy_profiles"], derived)
         for name in sorted(OTHER_PROFILES):
             with self.subTest(profile=name):
                 self.assertNotIn(name, registry_trust_profiles())
+                doc = contract_declaring([name])
+                offered = provider_offer(doc, binding_record(doc))
+                inert = consumer_requirement(doc, profiles=[name])
+                self.assertEqual(validate_requirement(inert, doc)["trust_policy_profiles"], [])
+                self.assertEqual(self.candidate(self.review(inert, [offered], doc=doc),
+                                                offered["id"])["disposition"], MATCHED)
         declared_set = set(TRUST_PROFILES) | set(OTHER_PROFILES)
         self.assertEqual(declared_set - registry_trust_profiles(), set(OTHER_PROFILES),
                          "the fixture's non-imposing profiles are not outside the registry trust set")
@@ -261,7 +382,9 @@ class InteropMatchingSemantics(unittest.TestCase):
         self.assertEqual(result["qualification_evidence"], "NOT_VERIFIED")
         self.assertEqual(result["runtime_conformance"], "NOT_ASSESSED")
         self.assertEqual(result["deployment_eligibility"], "NOT_ASSESSED")
-        self.assertEqual(result["trust_policy_profiles"], [SECURE_PROFILE])
+        self.assertEqual(result["trust_policy_profiles"], sorted(TRUST_PROFILES))
+        self.assertEqual(result["trust_policy_posture"], TRUST_DEFAULT_POSTURE)
+        self.assertEqual(result["trust_policy_declared"], sorted(TRUST_PROFILES))
         reviewed = validate_requirement(self.need, self.doc)
         self.assertEqual(reviewed["authorization"], "NOT_IMPLIED")
         self.assertEqual(reviewed["deployment_eligibility"], "NOT_ASSESSED")
@@ -287,6 +410,37 @@ class InteropMatchingSemantics(unittest.TestCase):
                 self.assertEqual(len(schema["$defs"]["match_reason"]["enum"]),
                                  len(set(schema["$defs"]["match_reason"]["enum"])),
                                  f"{name} repeats a reason member")
+
+    def test_im_bound_and_trust_posture_vocabularies_are_one_set_across_code_and_schemas(self):
+        """The two closed sets this fix adds: code constants and consumer schema agree, the offer
+        side admits neither, and no member repeats."""
+        need = read_local_schema("consumer-requirement.schema.json")
+        offered = read_local_schema("provider-offer.schema.json")
+        self.assertEqual(set(need["$defs"]["bound_relation"]["enum"]), set(BOUND_RELATIONS))
+        self.assertEqual(len(need["$defs"]["bound_relation"]["enum"]), len(BOUND_RELATIONS),
+                         "the bound relation enum repeats a member")
+        self.assertEqual(set(need["$defs"]["trust_posture"]["enum"]), set(TRUST_POSTURES))
+        self.assertEqual(len(need["$defs"]["trust_posture"]["enum"]), len(TRUST_POSTURES),
+                         "the trust posture enum repeats a member")
+        self.assertIn(BOUND_DEFAULT_RELATION, BOUND_RELATIONS)
+        self.assertIn(TRUST_DEFAULT_POSTURE, TRUST_POSTURES)
+        self.assertEqual(need["$defs"]["bound"]["properties"]["relation"]["default"],
+                         BOUND_DEFAULT_RELATION)
+        self.assertEqual(need["properties"]["security"]["properties"]["trust_posture"]["default"],
+                         TRUST_DEFAULT_POSTURE)
+        self.assertNotIn("relation", offered["$defs"]["bound"]["properties"],
+                         "an offer must not decide the direction its own interval is measured in")
+        self.assertNotIn("trust_posture", offered["properties"],
+                         "a provider cannot state the consumer's trust posture")
+        for name in ("bound_relation", "trust_posture"):
+            self.assertNotIn(name, offered["$defs"], f"{name} is a consumer-side vocabulary only")
+
+    def test_im_the_matcher_derives_the_trust_set_instead_of_naming_it(self):
+        """No registry profile name may appear as a string literal in the matcher source."""
+        source = INTEROP_SOURCE.read_text(encoding="utf-8")
+        restated = sorted(name for name in profile_registry() if f'"{name}"' in source)
+        self.assertEqual(restated, [], "oaif/interop.py names registry profiles; the imposing set "
+                                       "must stay derived from schemas/profiles.json by facet")
 
     def test_im_schemas_refuse_a_fabricated_reason_or_state(self):
         fabrications = {"match_reason": "EVIDENCE_MISSING", "match_disposition": "CONDITIONALLY_ACCEPTED",

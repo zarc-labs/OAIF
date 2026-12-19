@@ -30,9 +30,12 @@ def mirror(root):
 
 # A second canonicaliser, written to the rule rather than to the reference tool.
 #
-# It implements specification/core.md section 2 directly -- "Normalized JSON output is
-# UTF-8, sorted object keys by code point, compact separators, no extra whitespace, no
-# ASCII escaping except required JSON escaping" -- with its own recursive encoder. It
+# It implements specification/core.md section 2 directly -- "Normalized JSON output is UTF-8 with
+# object keys sorted by Unicode code point, the separators `:` and `,` with no surrounding
+# whitespace, and an escape set closed exhaustively" -- with its own recursive encoder. Section 2
+# closes that set: QUOTATION MARK and REVERSE SOLIDUS, U+0000..U+001F as the defined short form or
+# lower-case \u00XX, and nothing else, so U+007F, U+2028, U+2029 and the HTML-significant characters
+# stay raw UTF-8. It
 # imports nothing from oaif and calls no json serializer, so a mistake shared with the
 # shipped encoder cannot be reproduced here by accident. Agreement proves the shipped
 # encoder follows the declared rule as this repository reads it. It does NOT claim a

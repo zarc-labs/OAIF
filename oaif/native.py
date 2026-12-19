@@ -2893,16 +2893,11 @@ def a2l_description_u32(contract, p, value):
     return _result(contract, p, n)
 
 
-"""OAIF 2.0.0 wave-4 slice payload — INDIA-AIS140 through the pinned ais140-parser model.
-
-Site 1 (PROFILES dict, oaif/native.py):
-
-    "ais140_packet_u32": "AIS-140 vehicle-tracking sentence framing, header tables, positional dissection and checksum helper carried by the pinned third-party parser",
-
-Sites 2, 3 and 4 are the executable code below. Everything asserted here was printed
-against ais140-parser 1.0.0 in the pinned oaif-ci-w4 container. The exchange is in-process
-only: no device, no SIM, no server, no short message, no uplink and no file is touched.
-"""
+# The AIS-140 slice carries one observation through the pinned parser's sentence framing, header
+# tables, positional dissection and checksum helper. Nothing outside this process is involved: no
+# device, SIM, server, short message, uplink or file is touched. A passing slice is therefore
+# evidence about the parser's framing rules as pinned here, and is not evidence about any
+# telematics unit, network path or regulatory conformance.
 
 _AIS140="1.0.0"
 
@@ -3245,16 +3240,12 @@ def ais140_packet_u32(contract,p,value):
     return _result(contract,p,n)
 
 
-# Site 2: no new pinned-version constant is needed. oaif/native.py already holds _SCAPY="2.8.0"
-# and _scapy_pinned() (added for the SOME/IP, EtherCAT, PTPv2, EtherNet/IP, PROFINET and Bluetooth LE
-# slices), and requirements-verification.txt already pins scapy==2.8.0. The TSN slice reuses both and
-# therefore adds NO pin block. The existing guard docstring and refusal sentence name the other models;
-# see NOTES.md for the proposed wording widening.
-#
-# Site 1, PROFILES entry:
-#    "tsn_8021q_frame_u32": "IEEE 802.1Q, 802.1ad and 802.1ah priority tags and the IEEE 802.1AB LLDP bridge TLVs, encoded and dissected by the pinned frame model",
-#
-# Site 3 and Site 4 follow.
+# The TSN slice adds no pin block of its own. It reuses the _SCAPY constant and the
+# _scapy_pinned() guard already shared by the SOME/IP, EtherCAT, PTPv2, EtherNet/IP, PROFINET and
+# Bluetooth LE slices, and requirements-verification.txt carries the matching scapy pin. One guard
+# for every scapy-backed slice keeps a single version authority instead of letting each slice
+# restate, and drift, the same bound. The cost is that the guard's own refusal sentence names only
+# SOME/IP and EtherCAT, so a scapy version drift found here is reported in those words.
 
 def _tsn_8021q_frame_exchange(n):
     """Carry one observation through the pinned IEEE 802.1Q priority-tagged frame model, its 802.1ad and 802.1ah tag variants and the IEEE 802.1AB LLDP bridge TLVs."""
@@ -3673,10 +3664,12 @@ def matter_tlv_u32(contract,p,value):
     return _result(contract,p,n)
 
 
-# Site 2/3/4 payload for the CUDA target (wave-4 agent a4).
-# slug: cuda_host_bindings_u32   pinned model: cuda-bindings 13.5.1 (+ cuda-pathfinder 1.10.1)
-# Site 1 PROFILES entry (append after the "xcp_can_u32" row):
-#   "cuda_host_bindings_u32": "NVIDIA CUDA binding-layer copy descriptor, handle wrappers, error tables and PTX version map, encoded and dissected in-process with no CUDA library present",
+# The CUDA host-binding slice below pins only cuda-bindings, through _CUDA_BINDINGS and the guard
+# that follows. cuda-pathfinder is deliberately left unpinned by requirements-verification.txt, which
+# records that resolution is deferred to pip, so this slice asserts no version bound for it either.
+# What the slice does hold are the exact refusal texts below: they are measured driver-absence
+# messages, and they are what proves the exchange stays inside the binding layer with no CUDA
+# library loaded.
 
 _CUDA_BINDINGS="13.5.1"
 _CUDA_DRIVER_REFUSAL='DynamicLibNotFoundError: "cuda" is an NVIDIA driver library and can only be found via system search. Ensure the NVIDIA display driver is installed.'
@@ -3894,10 +3887,11 @@ def cuda_host_bindings_u32(contract,p,value):
     return _result(contract,p,n)
 
 
-# Site 2/3/4 payload for the ROCM target (wave-4 agent a4).
-# slug: rocm_host_bindings_u32   pinned model: rocm-bindings-hip 10.0.0.0.1.2 (with rocm-bindings-core, same release)
-# Site 1 PROFILES entry (append after the "cuda_host_bindings_u32" row):
-#   "rocm_host_bindings_u32": "AMD HIP binding-layer copy descriptor, pointer wrappers, result and version tables encoded and dissected in-process with no ROCm runtime installed",
+# The ROCm host-binding slice pins both distributions of the same release: _ROCM_BINDINGS is checked
+# against rocm-bindings-hip and rocm-bindings-core in the guard below, because the core package is
+# constrained to the HIP package's own release and either one can drift on its own. The two refusal
+# texts that follow are measured dlopen failures; they are what shows the exchange stays in the
+# binding layer with no ROCm runtime installed.
 
 _ROCM_BINDINGS="10.0.0.0.1.2"
 _ROCM_HIP_REFUSAL="RuntimeError: failed to dlopen 'b'libamdhip64.so'': b'libamdhip64.so: cannot open shared object file: No such file or directory'"
@@ -4098,16 +4092,11 @@ def rocm_host_bindings_u32(contract,p,value):
     return _result(contract,p,n)
 
 
-"""OAIF 2.0.0 wave-4 slice payload — ROS 2 interfaces through the pinned rosbags model.
-
-Site 1 (PROFILES dict, oaif/native.py):
-    "ros2_cdr_u32": "ROS 2 interface definition parsed, CDR-encapsulated and dissected by the pinned rosbags typestore, with its sequences, alignment, conversions and RIHS-01 type hashes",
-
-Sites 2, 3 and 4 are the executable code below. Everything happens in one process: rosbags
-parses a message definition, generates the Python dataclass, encodes a value into a CDR
-encapsulation buffer and dissects it again. No node, topic, service, action server, daemon,
-executor, discovery, transport or network endpoint is created or contacted.
-"""
+# The ROS 2 slice drives rosbags alone: one interface definition is parsed, its generated Python
+# dataclass is populated, a value is encoded into a CDR encapsulation buffer and dissected again. No
+# node, topic, service, action server, daemon, executor, discovery, transport or network endpoint is
+# created or contacted, so what follows says nothing about DDS wire compatibility or a running
+# ROS 2 system.
 
 _ROS2 = "0.11.11"
 
@@ -4486,14 +4475,9 @@ def ros2_cdr_u32(contract, p, value):
     return _result(contract, p, n)
 
 
-"""Site 1 line (append to the PROFILES dict in oaif/native.py, after the xcp_can_u32 row):
-
-    "franca_idl_u32": "Franca IDL interface, type collection and literal model parsed by the pinned franca-idl parser",
-
-Sites 2, 3 and 4 follow as the exact text to paste into oaif/native.py. The code
-assumes only the helpers native.py already provides: fail, _refused, check_plan,
-checked_value and _result.
-"""
+# The Franca IDL slice depends on nothing this module does not already provide: fail, _refused,
+# check_plan, checked_value and _result. It is therefore exercised through the same refusal and
+# value-checking path as every other native slice, rather than through a parser-specific harness.
 
 _FRANCA="0.1.11"
 
@@ -4821,16 +4805,11 @@ def franca_idl_u32(contract, p, value):
     return _result(contract,p,n)
 
 
-"""OAIF 2.0.0 wave-4 slice payload — ASAM OSI shaped data through the pinned protobuf model.
-
-Site 1 (PROFILES dict, oaif/native.py):
-    "osi_sensor_view_u32": "Open Simulation Interface style sensor view, ground-truth extensions, headers and detection records encoded, dissected and re-rendered by the pinned protobuf model",
-
-Sites 2, 3 and 4 are the executable code below. No new dependency is introduced: the
-slice uses the pinned grpcio-tools compiler and protobuf runtime that already sit in
-requirements-verification.txt. The schema text is repository-authored and is NOT the
-published ASAM OSI schema. Everything is in-process: no socket, no peer, no simulator.
-"""
+# The OSI slice introduces no new dependency: it uses the pinned grpcio-tools compiler and protobuf
+# runtime that requirements-verification.txt already carries. The schema text below is
+# repository-authored and is NOT the published ASAM OSI schema, so these checks show shaped data
+# being encoded, dissected and re-rendered through a pinned protobuf model, and they are not evidence
+# of ASAM OSI conformance. Everything is in-process: no socket, peer or simulator is contacted.
 
 _OSI_TOOLS = "1.86.1"
 _OSI_PROTOBUF = "7.37.1"

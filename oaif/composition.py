@@ -32,6 +32,14 @@ _TIMING = "timing"
 # Every facet this reviewer compares. They are looked up in the facet schema before use, so a
 # rename is refused by checked_facets() rather than silently reading an absent key.
 COMPARED_FACETS = (_TIMING, _RESOURCE, _DELIVERY, _STATE, _DISTRIBUTION)
+# A facet in this set states its obligations about the data crossing the seam, so a declaration
+# that reaches the outgoing pin absent is a dropped obligation and the seam is refused.
+CARRIED_FACETS = (_DELIVERY,)
+# A facet in this set states an obligation the pinning contract takes on for itself. One side
+# naming it while the other stays silent adds a constraint or declines one; neither is the
+# contradiction the seam rule looks for, so the presence asymmetry is reported by the accumulation
+# instead of refused. See check_seam_declarations for the per-facet reasoning.
+NEUTRAL_OMISSION_FACETS = (_TIMING, _RESOURCE, _STATE, _DISTRIBUTION)
 
 
 def checked_facets() -> tuple[str, ...]:
@@ -41,6 +49,10 @@ def checked_facets() -> tuple[str, ...]:
     if absent:
         fail("facets", "this reviewer compares facet(s) the schema no longer declares: "
              + ", ".join(absent))
+    if set(CARRIED_FACETS) & set(NEUTRAL_OMISSION_FACETS) or \
+            set(CARRIED_FACETS) | set(NEUTRAL_OMISSION_FACETS) != set(COMPARED_FACETS):
+        fail("facets", "the seam omission policy does not place every compared facet in exactly "
+                        "one carried-or-neutral class")
     return COMPARED_FACETS
 
 
@@ -101,6 +113,12 @@ def pinned_contract_limit() -> int:
 
 
 def _facet(document: dict, name: str) -> dict:
+    """One facet group of a declaration, or an empty mapping when the group is absent.
+
+    The empty mapping is what makes every rule below presence-guarded: it cannot tell a facet the
+    contract abstains from from one whose obligation the seam must carry. check_seam_declarations
+    owns that decision; a monotonicity rule reads a value only where both sides state one.
+    """
     facets = document.get("facets")
     value = facets.get(name) if isinstance(facets, dict) else None
     return value if isinstance(value, dict) else {}
@@ -210,10 +228,63 @@ def check_clock_domains(pinned: dict[str, dict]) -> None:
 
 def facet_field(facet: str, field: str) -> str:
     """Confirm a field this reviewer reads is still declared by the facet schema."""
-    properties = _facet_properties()
-    if facet not in properties or field not in properties[facet].get("properties", {}):
-        fail(f"facets.{facet}.{field}", "this reviewer reads a field the schema no longer declares")
+    facet_field_spec(facet, field)
     return field
+
+
+def _facet_spec(facet: str) -> dict:
+    properties = _facet_properties()
+    if facet not in properties:
+        fail(f"facets.{facet}", "this reviewer reads a facet the schema no longer declares")
+    return properties[facet]
+
+
+def facet_required_fields(facet: str) -> tuple[str, ...]:
+    """The fields a declared facet group must carry, read from the facet schema.
+
+    The seam presence checks take their field list from here rather than from a list written in
+    this module, so a facet field that becomes optional in the schema stops being an invisible
+    omission: it is still refused at a seam that carries it. A group written as variants -- the
+    state facet's stateless/stateful pair -- has no single ``required`` list, so the comparable
+    fields are the ones every variant requires, which for state is exactly ``mode``.
+    """
+    spec = _facet_spec(facet)
+    if "required" in spec:
+        return tuple(field for field in spec["required"] if field in spec.get("properties", {}))
+    variants = spec["oneOf"]
+    shared = set(variants[0]["required"])
+    for variant in variants[1:]:
+        shared &= set(variant["required"])
+    return tuple(sorted(shared))
+
+
+def facet_field_spec(facet: str, field: str) -> dict:
+    """The schema declaration of one facet field, across a plain group or a variant group."""
+    spec = _facet_spec(facet)
+    if "properties" in spec:
+        if field not in spec["properties"]:
+            fail(f"facets.{facet}.{field}", "this reviewer reads a field the schema no longer declares")
+        return spec["properties"][field]
+    for variant in spec["oneOf"]:
+        if field in variant.get("properties", {}):
+            return variant["properties"][field]
+    fail(f"facets.{facet}.{field}", "this reviewer reads a field the schema no longer declares")
+
+
+def merge_shape(facet: str, field: str) -> str:
+    """How the accumulation may treat a facet field: a quantity, a policy, a flag or a reference."""
+    spec = facet_field_spec(facet, field)
+    if spec.get("type") == "integer":
+        return "integer"
+    if spec.get("type") == "string" and field.endswith("_ns"):
+        return "nanoseconds"
+    if spec.get("type") == "object":
+        return "identifier"
+    if "enum" in spec:
+        return "policy"
+    if spec.get("type") == "boolean":
+        return "flag"
+    return "reference"
 
 
 def enum_values(facet: str, field: str, anchored: tuple[str, ...]) -> tuple[str, ...]:
@@ -231,14 +302,100 @@ def enum_values(facet: str, field: str, anchored: tuple[str, ...]) -> tuple[str,
     return tuple(anchored)
 
 
+def check_seam_declarations(seam: str, in_alias: str, in_document: dict, out_alias: str,
+                            out_document: dict, claimed_facets: tuple[str, ...],
+                            required_fields: dict[str, tuple[str, ...]]) -> None:
+    """Refuse a seam whose declarations drop an obligation the other side states.
+
+    Every monotonicity rule in ``check_seam`` is presence-guarded, because a facet the reviewer
+    cannot see cannot be compared; ``_facet`` answers an absent facet with an empty mapping. That
+    is safe only while absence means "no claim was made", so this pass decides, facet by facet,
+    which asymmetry is a relaxation and refuses that one instead of skipping the comparison in
+    silence. The field lists come from ``facet_required_fields``, which reads the facet schema.
+
+    * ``delivery`` is carried (CARRIED_FACETS): the facet states the queue, ordering, history and
+      reliability policy for the data crossing the seam, and specification/architecture.md:32 says
+      accumulated obligations never weaken. A policy declared at the input that reaches no output
+      is a dropped obligation, so the outgoing omission is refused. The reverse direction is
+      neutral: an output that states a delivery policy its input never stated adds a constraint,
+      and examples/compositions/mixed_system.json pins exactly that shape (Gateway consumes
+      external_observation, which declares no facet at all, and offers fleet_events with a full
+      delivery facet) as a review that passes.
+    * ``timing``, ``resource``, ``state`` and ``distribution`` are neutral at the group level
+      (NEUTRAL_OMISSION_FACETS): profiles.md binds a facet to the entity that selects the profile
+      that requires it, so a pin that declares nothing has not contradicted the pin that does. The
+      checked-in examples depend on both directions -- Compute consumes embedded_speed (which
+      declares timing) and offers ai_perception (which declares no timing facet), and the same
+      review's Gateway consumes ai_perception's resource facet while fleet_events states none --
+      so refusing a whole-facet omission here would refuse the shipped example rather than a
+      contradiction. A component also owns the timing of the samples it produces: deadline and
+      freshness are measured from its own production origin (profiles.md), which is why deleting
+      the outgoing timing facet abstains rather than widens. What the reviewer cannot see is
+      nevertheless reported: the accumulation names these omissions in ``omitted_by``.
+    * A facet the composition claims for itself is not neutral in either direction. A profile named
+      in the composition is the review's own claim, so on a seam that carries the data every side
+      must state the facets that claim requires; either side's omission leaves the claimed
+      obligation unstated on the path the composition said it accumulates.
+
+    A field-level pass runs where both sides declare the group: an asymmetry there relaxes the
+    seam in exactly the same way a whole-group omission does, for the fields the schema requires.
+    """
+    facets_in = in_document.get("facets")
+    facets_out = out_document.get("facets")
+    facets_in = facets_in if isinstance(facets_in, dict) else {}
+    facets_out = facets_out if isinstance(facets_out, dict) else {}
+    for facet in COMPARED_FACETS:
+        in_here, out_here = facet in facets_in, facet in facets_out
+        where = f"{seam}.facets.{facet}"
+        if in_here != out_here:
+            silent = out_alias if in_here else in_alias
+            stating = in_alias if in_here else out_alias
+            if facet in CARRIED_FACETS and in_here:
+                fail(where, f"{out_alias} carries data taken from {in_alias}, whose contract "
+                           f"declares the {facet} facet, without declaring {facet} itself; "
+                           f"profiles.md:3 accumulates obligations that never weaken, so the "
+                           f"{facet} policy stated at the input does not reach the output")
+            if facet in claimed_facets:
+                fail(where, f"{stating} declares the {facet} facet while {silent} omits it on a "
+                           f"seam of a composition that claims the obligation for itself; a facet "
+                           f"the composition names must be stated on both sides of a path that "
+                           f"carries it, not dropped where the two contracts meet")
+            continue
+        if not in_here:
+            continue
+        in_facet, out_facet = facets_in[facet], facets_out[facet]
+        if not isinstance(in_facet, dict) or not isinstance(out_facet, dict):
+            continue
+        for field in required_fields[facet]:
+            in_field, out_field = field in in_facet, field in out_facet
+            if in_field == out_field:
+                continue
+            path = f"{seam}.facets.{facet}.{field}"
+            silent = out_alias if in_field else in_alias
+            stating = in_alias if in_field else out_alias
+            if facet in CARRIED_FACETS and in_field:
+                fail(path, f"{out_alias} carries data taken from {in_alias}, whose {facet} facet "
+                           f"declares {field}, without declaring {field} itself; the seam cannot "
+                           f"compare a {facet} obligation one side has stopped stating")
+            if facet in claimed_facets:
+                fail(path, f"{stating} declares {facet}.{field} while {silent} omits it on a seam "
+                           f"of a composition that claims the {facet} obligation for itself; the "
+                           f"comparison the claim requires is not decidable with one side silent")
+
+
 def check_seam(name: str, requires: list[str], provides: list[str], pinned: dict[str, dict],
-               classes: tuple[str, ...], freshness: str) -> None:
+               classes: tuple[str, ...], freshness: str,
+               claimed_facets: tuple[str, ...] = ()) -> None:
     """Compare what a component consumes with what it offers on the same declarations.
 
     A component is the only place two pinned contracts are declared to exchange data, so the
     directional obligations are checked there: a component cannot offer a timing or resource
     obligation its own inputs do not support. Review-wide profile contradictions are not left to
-    the seams; ``check_accumulated_profiles`` refuses those even when no component joins the pins.
+    the seams; ``check_accumulated_profiles`` refuses those even when no component joins the pins,
+    and ``accumulate_obligations`` reports the facet values the accumulated set carries.
+
+    ``claimed_facets`` is the facet set the composition claims for itself through its own profile
+    list; check_seam_declarations holds a seam to it on both sides.
     """
     incoming = [(alias, pinned[alias]) for alias in sorted(requires)]
     outgoing = [(alias, pinned[alias]) for alias in sorted(provides)]
@@ -253,6 +410,9 @@ def check_seam(name: str, requires: list[str], provides: list[str], pinned: dict
     hard = enum_values(_TIMING, "class", ("hard",))[0]
     fallback = enum_values(_DISTRIBUTION, "partition", ("local_fallback",))[0]
     unconstrained = classes[-1]
+    # Read once per component: the facet schema is the only owner of which fields a declared group
+    # must carry, and the presence pass below compares against that list rather than a copied one.
+    required_fields = {facet: facet_required_fields(facet) for facet in COMPARED_FACETS}
     for out_alias, out_document in outgoing:
         out_timing = _facet(out_document, _TIMING)
         out_resource = _facet(out_document, _RESOURCE)
@@ -324,6 +484,10 @@ def check_seam(name: str, requires: list[str], provides: list[str], pinned: dict
                      f"{connectivity!r} and whose partition response is "
                      f"{in_distribution.get('partition')!r}; profiles.md:37 requires the provider to "
                      f"refuse or enter an approved {fallback}")
+            # Last, so a seam that already contradicts itself on a value reports the specific value
+            # rather than the shape of the declaration that hid it.
+            check_seam_declarations(seam, in_alias, in_document, out_alias, out_document,
+                                    claimed_facets, required_fields)
 
 
 def check_contract_outcomes(alias: str, document: dict) -> dict[str, tuple[str, ...]]:
@@ -359,9 +523,145 @@ def kind_named_by(profile: str, kinds: tuple[str, ...]) -> str | None:
     return matches[0] if len(matches) == 1 else None
 
 
+# Numeric facet fields the accumulation merges, with the basis for each. The names are anchored
+# against the facet schema by facet_field(), so a rename stops the review instead of silently
+# merging nothing. A ceiling merges to the strictest declared value and a requirement to the
+# largest; neither row claims that two pins bound one subject, because a composition joins
+# contracts and never members, so no pair of declared bounds is jointly unsatisfiable and an empty
+# numeric intersection is not reachable from these declarations.
+CEILING_FIELDS = ((_TIMING, "freshness_ns"), (_TIMING, "deadline_ns"), (_TIMING, "jitter_ns"),
+                  (_DELIVERY, "queue_depth"))
+REQUIREMENT_FIELDS = ((_RESOURCE, "max_payload_bytes"), (_RESOURCE, "max_memory_bytes"),
+                      (_RESOURCE, "max_concurrency"), (_DELIVERY, "history"))
+CEILING_BASIS = "strictest declared ceiling across the pinned contracts"
+REQUIREMENT_BASIS = "largest declared requirement across the pinned contracts"
+# Why a field cannot be merged, keyed by the shape merge_shape() reads from the schema. A field
+# with no entry here is a shape the reviewer does not recognise, which fails the accumulation
+# rather than reporting an empty reason.
+_NO_MERGE = {
+    "policy": "the facet schema gives {facet}.{field} a closed list and no composition-level rule "
+              "for two contracts' choices, so profiles.md binds it to the contract that selects "
+              "the profile requiring it",
+    "identifier": "{facet}.{field} is an identifier, not a bound; one identifier naming one clock "
+                  "domain is refused by check_clock_domains and nothing else merges across pins",
+    "flag": "two pins can each state {facet}.{field} without either value determining what the "
+            "composition must do, so no merge is decidable",
+    "reference": "{facet}.{field} names an artifact the review cannot resolve, so two declarations "
+                 "cannot be compared as values",
+    "integer": "the schema declares {facet}.{field} a count whose role at the composition level "
+               "is not stated, so it is reported rather than merged",
+    "nanoseconds": "the schema declares {facet}.{field} a duration whose role at the composition "
+                   "level is not stated, so it is reported rather than merged",
+}
+
+
+def _quantity(facet: str, field: str, value, where: str) -> int:
+    """A declared facet number, held to the exactness its own schema form declares."""
+    shape = merge_shape(facet, field)
+    if shape == "nanoseconds":
+        return _ns(value, where)
+    if shape == "integer":
+        if facet_field_spec(facet, field).get("minimum", 1) == 0:
+            if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+                fail(where, "a declared facet count must be a nonnegative integer")
+            return value
+        return _count(value, where)
+    fail(where, f"the accumulation cannot merge {facet}.{field}, which the schema declares as "
+                f"{shape}")
+
+
+def accumulate_obligations(pinned: dict[str, dict], classes: tuple[str, ...],
+                           freshness: str) -> dict:
+    """Merge the pinned facet declarations into the obligations the composition carries.
+
+    specification/architecture.md:32 says profile obligations "accumulate and never weaken", which
+    a set union of profile names cannot state: the union carries no facet value, so two pins that
+    bound the same kind of quantity were never read together. This is the minimal algebra the
+    declarations support, and it keeps the three dispositions distinct instead of unioning them:
+
+      * a numeric ceiling or requirement merges to one reported value, and every pin that declares
+        nothing is named in ``omitted_by`` rather than counted as agreement -- this is where the
+        seam's presence-guarded omissions become visible even when refusing them is not licensed;
+      * a state mode has mutually exclusive values, so two pins that declare different modes
+        contradict and the review refuses, reusing the same ``state_modes()`` vocabulary and the
+        seam rule's disposition;
+      * every other field is reported ``NOT_ASSESSED`` with the reason the schema's own shape gives
+        for it (a closed policy list, a clock identifier, a reference). No merge is invented.
+
+    Nothing here measures a target: an accumulated bound is the strictest thing the pins *declared*,
+    which stays a requirement and not a conformance result.
+    """
+    modes: dict[str, str] = {}
+    for alias, document in sorted(pinned.items()):
+        mode = _facet(document, _STATE).get(facet_field(_STATE, "mode"))
+        if mode is not None:
+            modes[alias] = mode
+    declared = set(modes.values())
+    unknown = sorted(declared - set(state_modes()))
+    if unknown:
+        fail("facets.state.mode", "the pins declare state mode(s) " + ", ".join(unknown)
+             + "; this reviewer reads the modes from the facet schema")
+    distinct = sorted(declared)
+    if len(distinct) > 1:
+        fail("facets.state.mode", "the pinned contracts declare the state modes "
+             + ", ".join(repr(mode) for mode in distinct)
+             + "; profiles.md:48 rejects a state-mode contradiction rather than resolving it by "
+               "precedence, and no pin pair has to meet at a component for the accumulated set to "
+               "carry both")
+
+    declared_classes = {alias: value for alias, document in sorted(pinned.items())
+                        if (value := _facet(document, _TIMING).get(facet_field(_TIMING, "class")))
+                        is not None}
+    rows = []
+    merged = [(freshness, facet_field(freshness, "freshness_ns"), CEILING_BASIS)]
+    merged += [(facet, field, CEILING_BASIS) for facet, field in CEILING_FIELDS
+               if field != "freshness_ns"]
+    merged += [(facet, field, REQUIREMENT_BASIS) for facet, field in REQUIREMENT_FIELDS]
+    for facet, field, basis in merged:
+        values: dict[str, int] = {}
+        silent: list[str] = []
+        for alias, document in sorted(pinned.items()):
+            value = _facet(document, facet).get(field)
+            if value is None:
+                silent.append(alias)
+                continue
+            where = f"contracts.{alias}.facets.{facet}.{field}"
+            values[alias] = _quantity(facet, field, value, where)
+        rows.append({"facet": facet, "field": field, "basis": basis, "declared_by": values,
+                     "omitted_by": silent,
+                     "accumulated": (min if basis == CEILING_BASIS else max)(values.values())
+                     if values else None})
+
+    # ``state.mode`` and ``timing.class`` keep their own rows above; every other field the compared
+    # facets require is listed as not assessed, with the reason the schema's own shape gives.
+    merged_pairs = {(facet, field) for facet, field, _ in merged} | {(_STATE, "mode")}
+    others = []
+    for facet in COMPARED_FACETS:
+        for field in facet_required_fields(facet):
+            if (facet, field) in merged_pairs:
+                continue
+            others.append({"facet": facet, "field": field, "status": "NOT_ASSESSED",
+                           "reason": _NO_MERGE[merge_shape(facet, field)].format(facet=facet,
+                                                                                 field=field)})
+    return {"state_modes": {"declared_by": modes, "declared": distinct},
+            "timing_classes": {"declared_by": declared_classes,
+                               "strictest": min(declared_classes.values(), key=classes.index)
+                               if declared_classes else None,
+                               "least_obligation": classes[-1],
+                               "status": "NOT_ASSESSED",
+                               "reason": "the class order is only compared where two contracts meet "
+                                         "at a component; profiles.md attaches a timing obligation "
+                                         "to the contract that selects the profile requiring it, so "
+                                         "no class is imposed on a pin that declares none, and the "
+                                         "composition's own claim is enforced by "
+                                         "check_accumulated_profiles"},
+            "bounds": rows,
+            "not_assessed": others}
+
+
 def check_accumulated_profiles(claimed: list[str], derived: set[str], registry: dict,
                                pinned: dict[str, dict], outcomes: dict[str, dict],
-                               kinds: tuple[str, ...]) -> None:
+                               kinds: tuple[str, ...], classes: tuple[str, ...]) -> None:
     """Refuse a contradiction the pins accumulate, and a claim they cannot substantiate.
 
     Two scopes are deliberate, because the specification attaches the two kinds of obligation
@@ -376,6 +676,10 @@ def check_accumulated_profiles(claimed: list[str], derived: set[str], registry: 
     semantics a delivery claim needs) is what ``specification/profiles.md:12-13`` attaches to the
     entity that selects the profile, so those are checked against what the composition itself
     claims; ``oaif.contract.validate`` already holds each pin to them for its own selection.
+
+    The name union this function makes is not the whole accumulation: ``accumulate_obligations``
+    merges the facet values behind those names, because a set of profile names cannot show that the
+    obligations they select reach the far side of the graph.
     """
     for profile in sorted(set(claimed) - set(registry)):
         fail(f"profiles.{profile}", f"{profile!r} is not in the profile registry; no unknown "
@@ -397,6 +701,19 @@ def check_accumulated_profiles(claimed: list[str], derived: set[str], registry: 
                              for document in pinned.values()):
             fail(f"profiles.{profile}", f"asserts the {named} interaction kind; no pinned contract "
                                         f"declares a {named} member")
+    # A profile the composition claims for itself binds the review, so a timing claim needs a pin
+    # whose declaration can carry it. profiles.md's cross-facet invariants refuse the least
+    # obligation class under a real-time profile, and each pin stays valid on its own while every
+    # class it names is that one; the accumulated set is where the claim becomes the review's. The
+    # claims are read from the registry's required-facet sets, so no profile name is written here.
+    timing_claims = sorted(p for p in set(claimed) if _TIMING in registry[p]["required_facets"])
+    declared_classes = {value for document in pinned.values()
+                        if (value := _facet(document, _TIMING).get(facet_field(_TIMING, "class")))}
+    if timing_claims and declared_classes == {classes[-1]}:
+        fail("profiles", "claims " + ", ".join(timing_claims) + ", which requires the timing facet, "
+             "but every pinned contract that declares a timing class declares only "
+             + classes[-1] + "; the review cannot accumulate a timing obligation no pinned contract "
+               "states more strongly than the class the specification refuses under it")
     delivery_claims = sorted(p for p in set(claimed) if _DELIVERY in registry[p]["required_facets"])
     if delivery_claims:
         reported = {category for per_member in outcomes.values() for declared in per_member.values()
@@ -476,13 +793,23 @@ def validate_composition(composition: dict, contracts: list[dict]) -> dict:
     check_registry_membership(pinned, registry)
     check_clock_domains(pinned)
     outcomes = {alias: check_contract_outcomes(alias, document) for alias, document in sorted(pinned.items())}
-    check_accumulated_profiles(claimed, derived, registry, pinned, outcomes, member_kinds())
+    check_accumulated_profiles(claimed, derived, registry, pinned, outcomes, member_kinds(), classes)
+    # The facets the composition claims for itself bind every seam it draws: check_accumulated_profiles
+    # has already refused a claimed profile outside the registry, so the lookup below is total.
+    claimed_facets = tuple(sorted({facet for profile in set(claimed)
+                                   for facet in registry[profile]["required_facets"]}
+                                  & set(COMPARED_FACETS)))
     for name, component in sorted(components.items()):
-        check_seam(name, component["requires"], component["provides"], pinned, classes, freshness)
+        check_seam(name, component["requires"], component["provides"], pinned, classes, freshness,
+                   claimed_facets)
+    # After the seams, so a pair of pins that meet at a component reports the specific directional
+    # refusal there rather than a review-wide one here.
+    accumulation = accumulate_obligations(pinned, classes, freshness)
     missing = [{"consumer": c, "contract": a} for c, a in sorted(required - resolved)]
     return {"status": "REQUIRED_CONNECTION_BLOCKED" if missing else "VALID_REVIEW_GRAPH",
             "unresolved": missing, "sha256": digest(composition),
             "dialect": dialect, "profile_registry": registry_format,
             "profiles": sorted(set(claimed) | derived),
+            "accumulation": accumulation,
             "runtime_conformance": "NOT_ASSESSED",
             "deployment_eligibility": "NOT_ASSESSED"}

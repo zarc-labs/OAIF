@@ -349,13 +349,24 @@ def decode(contract,p,blob:bytes) -> dict:
         expected=event_header(p,occurrence)
         if set(obj)!=set(expected)|{"data"} or any(obj[k]!=v for k,v in expected.items()):
             fail("wire","event metadata or contract pin mismatch")
+        # Declared-representation gate. Object member order is not part of the JSON data model and
+        # the independent peer emits the CloudEvents metadata order, so order stays non-semantic for
+        # this profile. Framing is a different property: the slice declares compact separators and no
+        # insignificant whitespace, so an indented or space-padded event is a format this declaration
+        # does not name. Re-serialising the parsed object in the order it arrived reproduces exactly
+        # the text this profile accepts, which refuses padded and escaped-form framing while leaving
+        # order free. Duplicate names and trailing content are refused earlier, by the reader.
+        if json.dumps(obj,separators=(",",":"),ensure_ascii=False).encode("utf-8")!=blob:
+            fail("wire","noncanonical representation or trailing content")
         n=obj["data"]
     else: fail("profile","unsupported")
     if type(n) is not int or not 0<=n<=MAX_U32:
         fail("wire","uint32 out of range")
     v=str(n); checked_value(contract,p,v)
-    # Strict deterministic subset for binary and text profiles. CloudEvents object
-    # order/whitespace are not semantic and need not match canonical producer order.
+    # Strict deterministic subset for the binary and text profiles: the received bytes must be what
+    # this slice would itself emit. cloudevents_u32 is exempt from byte equality with the canonical
+    # producer form because its member order is declared non-semantic; it carries its own framing
+    # gate above instead, so the exemption covers ordering and nothing else.
     if profile!="cloudevents_u32" and encode(contract,p,v)!=blob:
         fail("wire","noncanonical representation or trailing content")
     r={"format":"oaif.value/2.0.0","member":p["member"],"value":v}

@@ -22,7 +22,8 @@ CATALOG = ROOT / "bindings" / "catalog.json"
 CONTRACT_EXAMPLE = ROOT / "examples" / "bindings" / "observation.yaml"
 PLAN_FIELDS = {"format", "profile", "profile_version", "contract", "member", "technology", "scope"}
 CATALOG_FIELDS = {"id", "name", "layer", "regions", "reference", "state", "profile",
-                  "profile_version", "scope", "qualification", "exercise_kind"}
+                  "profile_version", "scope", "qualification", "qualification_state",
+                  "exercise_kind", "evidence_basis"}
 MQTT_TOPIC_PREFIX = "oaif/synthetic/"
 # The edges of the one primitive the slice carries, plus every width at which a declared
 # integer representation changes form. All of them are computed from the derived type bound,
@@ -625,13 +626,24 @@ class WireEncoding(unittest.TestCase):
         shuffled = json.dumps({k: obj[k] for k in sorted(obj, key=lambda x: x[::-1])},
                               separators=(",", ":")).encode()
         self.assertNotEqual(shuffled, produced)
+        # Member order is not part of the JSON data model and this profile declares it
+        # non-semantic, so every permutation of the compact form is the same event.
         for blob, label in ((reversed_order, "reversed"), (shuffled, "shuffled"),
-                            (canonical(obj), "canonical"),
-                            (json.dumps(obj, indent=1).encode(), "whitespace")):
+                            (canonical(obj), "canonical")):
             with self.subTest(order=label):
                 result = wire.decode(self.doc, ce, blob)
                 self.assertEqual(result["document"]["value"], "305419896")
                 self.assertEqual(result["event_id"], "we-occurrence-1")
+        # Framing is a separate property and is not declared free: the representation this slice
+        # names is compact and carries no insignificant whitespace, so a consumer that read an
+        # indented or padded event would be accepting a format the declaration does not name.
+        for blob, label in ((json.dumps(obj, indent=1).encode(), "indented"),
+                            (json.dumps(obj).encode(), "spaced separators"),
+                            (b" " + canonical(obj), "leading space"),
+                            (canonical(obj) + b" ", "trailing space")):
+            with self.subTest(framing=label):
+                self.refused(wire.decode, self.doc, ce, blob, where="wire",
+                             phrase="noncanonical representation")
         pin = ce["contract"]
         duplicate = (b'{"data":1,"data":1,"datacontenttype":"application/json","dataschema":"'
                      b'urn:oaif:sha256:' + pin["sha256"].encode() + b'","id":"i","id":"j","source":"urn:oaif:'

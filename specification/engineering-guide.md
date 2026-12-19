@@ -39,7 +39,12 @@ registers nothing, connects nowhere and approves nothing.
 These are the offline review inputs `specification/interoperability.md:5` describes. They are engineering inputs, never trusted advertisements, discovery entries or connection permission.
 - `python -m oaif offer OFFER CONTRACT [--as-of INSTANT]`: checks one offer against the exact contract it pins: contract identity, advertised capabilities restricted to optional members, ordered operating bounds, provider identity, qualification evidence reference and validity interval; `--as-of` requires that instant to be covered inside the interval. Qualification evidence stays `NOT_VERIFIED` and deployment eligibility `NOT_ASSESSED`.
 - `python -m oaif requirement REQUIREMENT CONTRACT`: checks one consumer requirement against the contract it expects: exact pin, mandatory capabilities restricted to optional members, compatible mappings, security profiles declared by the pinned contract, effects covering every relied-upon member and an optional provider identity constraint. `authorization` is `NOT_IMPLIED`.
-- `python -m oaif match REQUIREMENT CONTRACT OFFER... [--binding BINDING...] --as-of INSTANT [--require-match]`: policy-constrained matching over exactly the supplied records at one explicit instant. Every candidate is `MATCHED` or `REFUSED` with reason codes for contract identity, validity, provider identity, unverified binding, blocked or incompatible mapping, unsupported capability and operating-bound or unit mismatch, each with the offending fields. `selection` stays `NOT_PERFORMED`: no candidate is chosen, nothing is proven redundant or failover-ready, and no binding outside the supplied records is consulted. Exit 2 only when `--require-match` is set and nothing matched.
+- `python -m oaif match REQUIREMENT CONTRACT OFFER... [--binding BINDING...] --as-of INSTANT [--require-match]`: policy-constrained matching over exactly the supplied records at one explicit instant. Every candidate is `MATCHED` or `REFUSED` with reason codes for contract identity, validity, provider identity, unverified binding, blocked or incompatible mapping, unsupported capability and operating-bound or unit mismatch, each with the offending fields. An
+operating bound is compared in the direction that requirement bound's `relation` declares (`covers`,
+`within` or `equal`), and the qualification condition follows the trust-bearing profiles of the pinned
+contract unioned with the requirement's own unless the requirement positively declares
+`security.trust_posture` `WAIVED`; the reported `trust_policy_posture` and `trust_policy_declared`
+make which of those imposed the condition attributable. `selection` stays `NOT_PERFORMED`: no candidate is chosen, nothing is proven redundant or failover-ready, and no binding outside the supplied records is consulted. Exit 2 only when `--require-match` is set and nothing matched.
 
 ### Execute a bounded reference slice
 - `python -m oaif wire-plan CONTRACT MEMBER PROFILE`: exact pinned single-member wire plan; see [binding program](../bindings/README.md) for the admitted profiles, no remote connection capability.
@@ -48,7 +53,7 @@ These are the offline review inputs `specification/interoperability.md:5` descri
 - `python -m oaif wire-openapi CONTRACT PLAN`: restricted OpenAPI view of one HTTP plan, not a deployed service description.
 - `python -m oaif model-plan CONTRACT MEMBER PROFILE`: exact restricted native-syntax model plan.
 - `python -m oaif model-export CONTRACT PLAN`: emits the projection the plan pins; unrepresentable semantics are refused, never dropped.
-- `python -m oaif model-assess CONTRACT PLAN ARTIFACT`: proves a checked artifact is byte-identical to that projection.
+- `python -m oaif model-assess CONTRACT PLAN ARTIFACT`: proves an artifact carries exactly the projection the plan pins. For the native text families that comparison is byte-for-byte; for the structured YAML and JSON families the artifact is re-parsed and compared by canonical content, so a reordered document still matches while non-JSON input, unsupported fields and added content are refused. `model-export` serialises a structured projection with sorted keys, a stated indent, no non-ASCII escaping beyond JSON's own and one final LF, so a checked-in artifact is reproducible without depending on the order the checker happened to build it in.
 - `python -m oaif native-plan CONTRACT MEMBER PROFILE`: exact native review-slice plan; exercise adapters through the test campaign.
 
 ### Exchange a review value offline

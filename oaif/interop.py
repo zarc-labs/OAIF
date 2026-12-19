@@ -15,10 +15,14 @@ no URI, registers nothing and selects nothing: the caller supplies every documen
 the evaluation instant. It is not a discovery wire protocol or runtime matchmaking
 (specification/interoperability.md:5, specification/future-interoperability.md:14).
 Requirement security is a matching policy here, not only a contract-coherence input
-(specification/interoperability.md:67): when a requirement declares a profile the
-registry gives the trust facet, an offer with no qualification evidence recorded cannot
+(specification/interoperability.md:67): when the pinned contract or the requirement declares a
+profile the registry gives the trust facet, an offer with no qualification evidence recorded cannot
 match at all and is REFUSED for QUALIFICATION_UNRECORDED
-(specification/interoperability.md:73). Every state and reason this module can emit is
+(specification/interoperability.md:73). Omitting security.profiles does not lift that condition;
+only an explicit WAIVED trust posture in the requirement does, and the posture is reported.
+Each requirement bound also declares a direction (covers, within or equal, defaulting to covers) so
+an offer that falls short of the asked-for range cannot match, per
+specification/interoperability.md:42. Every state and reason this module can emit is
 a member of the closed vocabularies below, recorded in
 specification/interoperability.md:91 and :100 and mirrored as $defs enums in both
 record schemas.
@@ -51,9 +55,25 @@ DEGRADED = ("unsupported", "lossy")
 # The trust facet is what makes a declared profile a qualification policy: an offer under such a
 # policy must carry qualification evidence. Derived from the registry, never restated here.
 TRUST_FACET = "trust"
-# Closed vocabularies. Every member is named in specification/interoperability.md:91 and :100 and
-# in the $defs enums of both record schemas; tests/test_interop_matching_semantics.py fails if the
-# three sources stop being one set. These constants are the only source of the emitted strings.
+# A requirement bound declares the DIRECTION of its need; an offer bound states only the interval
+# the provider has. "covers" is the default because it is the only reading under which the
+# consumer's range is a need rather than an envelope, and it is the reading every existing
+# conformant requirement already meant: the consumer needs at least what it asks for.
+BOUND_RELATIONS = ("covers", "within", "equal")
+BOUND_COVERS, BOUND_WITHIN, BOUND_EQUAL = BOUND_RELATIONS
+BOUND_DEFAULT_RELATION = BOUND_COVERS
+# How the qualification policy was arrived at. DERIVED is the default: the condition follows the
+# pinned contract's declared profiles combined with the requirement's own. WAIVED is admissible only
+# as a positive declaration in the requirement, never as an absence, so leaving security.profiles
+# out cannot defeat the contract's own trust posture.
+TRUST_POSTURES = ("DERIVED", "WAIVED")
+TRUST_DERIVED, TRUST_WAIVED = TRUST_POSTURES
+TRUST_DEFAULT_POSTURE = TRUST_DERIVED
+# Closed vocabularies. Every member is named in specification/interoperability.md, under "Declared
+# matching vocabularies" and "Refusal reason codes", and in the $defs enums of both record schemas;
+# tests/test_interop_matching_semantics.py fails if the three sources stop being one set. Section
+# titles are cited rather than line numbers because the document grows. These constants are the only
+# source of the emitted strings.
 MATCHED = "MATCHED"
 REFUSED = "REFUSED"
 MATCH_REVIEW_REQUIRED = "MATCH_REVIEW_REQUIRED"
@@ -89,15 +109,42 @@ def _instant(value: str, where: str) -> datetime:
     return moment.astimezone(timezone.utc)
 
 
+def _interval(declared: dict, where: str) -> tuple[str, Fraction, Fraction]:
+    """One bound's unit and ordered exact endpoints, shared by both record kinds."""
+    low, high = (exact(v, f"{where}.range") for v in declared["range"])
+    if low > high:
+        fail(f"{where}.range", "bound endpoints reversed")
+    return declared["unit"], low, high
+
+
 def _bounds(bounds: dict[str, Any], where: str) -> dict[str, tuple[str, Fraction, Fraction]]:
+    """Provider-side offered intervals: an offer states what it has and declares no direction."""
+    return {key: _interval(bounds[key], f"{where}.{key}") for key in sorted(bounds)}
+
+
+def _requirement_bounds(bounds: dict[str, Any],
+                        where: str) -> dict[str, tuple[str, str, Fraction, Fraction]]:
+    """Consumer-side needs as (relation, unit, low, high); relation defaults to covers."""
     result = {}
     for key in sorted(bounds):
         declared = bounds[key]
-        low, high = (exact(v, f"{where}.{key}.range") for v in declared["range"])
-        if low > high:
-            fail(f"{where}.{key}.range", "bound endpoints reversed")
-        result[key] = (declared["unit"], low, high)
+        unit, low, high = _interval(declared, f"{where}.{key}")
+        relation = declared.get("relation", BOUND_DEFAULT_RELATION)
+        if relation not in BOUND_RELATIONS:
+            fail(f"{where}.{key}.relation", "bound relation must be one of "
+                 + ", ".join(BOUND_RELATIONS))
+        result[key] = (relation, unit, low, high)
     return result
+
+
+def _bound_met(relation: str, offered: tuple[str, Fraction, Fraction],
+               needed_low: Fraction, needed_high: Fraction) -> bool:
+    """Measure the offered interval against the required interval in the required direction."""
+    if relation == BOUND_WITHIN:
+        return needed_low <= offered[1] and offered[2] <= needed_high
+    if relation == BOUND_EQUAL:
+        return offered[1] == needed_low and offered[2] == needed_high
+    return offered[1] <= needed_low and needed_high <= offered[2]
 
 
 def _offer_facts(offer: dict, contract: dict) -> dict:
@@ -156,19 +203,33 @@ def _requirement_facts(requirement: dict, contract: dict) -> dict:
     if outside:
         fail("requirement.security.effects", "pinned contract declares effects outside the security policy: "
              + ", ".join(outside))
-    # specification/interoperability.md:67: a declared profile carrying the registry's trust facet
-    # turns the offer's qualification evidence into a mandatory matching condition.
-    trust_profiles = sorted(p for p in security["profiles"]
-                            if TRUST_FACET in registry[p]["required_facets"])
+    # specification/interoperability.md:67: a profile the registry gives the trust facet turns the
+    # offer's qualification evidence into a mandatory matching condition. The imposing set is the
+    # pinned contract's declared profiles combined with the requirement's own, so a consumer cannot
+    # defeat the contract's trust posture by omitting security.profiles; only a positive WAIVED
+    # declaration in the requirement lifts the condition, and that waiver is reported, not inferred.
+    posture = security.get("trust_posture", TRUST_DEFAULT_POSTURE)
+    if posture not in TRUST_POSTURES:
+        fail("requirement.security.trust_posture", "trust posture must be one of "
+             + ", ".join(TRUST_POSTURES))
+    imposing = sorted(declared | set(security["profiles"]))
+    unregistered = [p for p in imposing if p not in registry]
+    if unregistered:
+        fail("contract.profiles", "pinned contract declares profile(s) the registry does not know: "
+             + ", ".join(unregistered))
+    trust_imposing = [p for p in imposing if TRUST_FACET in registry[p]["required_facets"]]
+    trust_profiles = [] if posture == TRUST_WAIVED else trust_imposing
     return {
         "sha256": digest(requirement),
         "pin": pin,
         "capabilities": sorted(mandatory),
         "relied_members": relied,
         "mappings": set(requirement["mappings"]),
-        "bounds": _bounds(requirement["bounds"], "requirement.bounds"),
+        "bounds": _requirement_bounds(requirement["bounds"], "requirement.bounds"),
         "providers": set(requirement["providers"]),
         "trust_profiles": trust_profiles,
+        "trust_declared": trust_imposing,
+        "trust_posture": posture,
     }
 
 
@@ -214,6 +275,8 @@ def validate_requirement(requirement: dict, contract: dict) -> dict:
         "bounds": sorted(facts["bounds"]),
         "security_profiles": sorted(requirement["security"]["profiles"]),
         "trust_policy_profiles": facts["trust_profiles"],
+        "trust_policy_posture": facts["trust_posture"],
+        "trust_policy_declared": facts["trust_declared"],
         "identity_policy": "CONSTRAINED" if facts["providers"] else "NOT_RECORDED",
         "authorization": "NOT_IMPLIED",
         "deployment_eligibility": "NOT_ASSESSED",
@@ -274,8 +337,10 @@ def match_offers(requirement: dict, offers: list[dict], contract: dict,
         if needs["providers"] and offer["identity"]["provider"] not in needs["providers"]:
             reasons.append("IDENTITY_MISMATCH")
             detail["IDENTITY_MISMATCH"] = [offer["identity"]["provider"]]
-        # specification/interoperability.md:73: under a trust-bearing security policy an offer with
-        # no qualification evidence recorded has an unmet mandatory condition. It is REFUSED rather
+        # specification/interoperability.md:73: under a trust-bearing policy an offer with no
+        # qualification evidence recorded has an unmet mandatory condition. The imposing profiles are
+        # the pinned contract's declarations combined with the requirement's own, so an offer cannot
+        # clear the gate because the requirement left security.profiles out. It is REFUSED rather
         # than reported as review-pending because there is no report digest and no reference for a
         # review to resolve, so a review-pending disposition would advertise a promotion path the
         # record does not have. A REFERENCED offer may still match: the identifiers exist, while this
@@ -303,13 +368,15 @@ def match_offers(requirement: dict, offers: list[dict], contract: dict,
             detail["CAPABILITY_UNSUPPORTED"] = unmet
         exceeded = []
         units = []
-        for key, (unit, low, high) in sorted(needs["bounds"].items()):
+        # The requirement states the direction of the need, so the offer is measured against it:
+        # an offer that falls short of a covers request is a refusal, never a match.
+        for key, (relation, unit, low, high) in sorted(needs["bounds"].items()):
             offered = facts["bounds"].get(key)
             if offered is None:
                 exceeded.append(key)
             elif offered[0] != unit:
                 units.append(key)
-            elif offered[1] < low or offered[2] > high:
+            elif not _bound_met(relation, offered, low, high):
                 exceeded.append(key)
         if exceeded:
             reasons.append("OPERATING_BOUNDS_EXCEEDED")
@@ -331,6 +398,8 @@ def match_offers(requirement: dict, offers: list[dict], contract: dict,
         "refused": refused,
         "identity_policy": "CONSTRAINED" if needs["providers"] else "NOT_RECORDED",
         "trust_policy_profiles": needs["trust_profiles"],
+        "trust_policy_posture": needs["trust_posture"],
+        "trust_policy_declared": needs["trust_declared"],
         "qualification_evidence": "NOT_VERIFIED",
         "selection": "NOT_PERFORMED",
         "runtime_conformance": "NOT_ASSESSED",

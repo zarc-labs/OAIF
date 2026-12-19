@@ -1,24 +1,24 @@
 {
   "asyncapi": "3.0.0",
-  "info": {
-    "title": "org.example.wire_observation",
-    "version": "1.0.0"
-  },
   "channels": {
     "observed": {
       "address": "observed",
       "messages": {
         "observation": {
-          "name": "observation",
           "contentType": "application/json",
+          "name": "observation",
           "payload": {
-            "type": "integer",
+            "maximum": 4294967295,
             "minimum": 0,
-            "maximum": 4294967295
+            "type": "integer"
           }
         }
       }
     }
+  },
+  "info": {
+    "title": "org.example.wire_observation",
+    "version": "1.0.0"
   },
   "operations": {
     "sendObservation": {

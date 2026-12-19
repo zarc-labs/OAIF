@@ -12,8 +12,9 @@ from fractions import Fraction
 from jsonschema import Draft202012Validator
 
 from oaif.artifacts import validate_review_value
-from oaif.contract import ROOT, InvalidContract, load, read_local_schema
-from oaif.value import numeric_value, validate_value
+from oaif.contract import MAX_TOKEN, ROOT, InvalidContract, check_range, load, read_local_schema
+from oaif.value import (FLOATS, float_at, float_ceil, float_floor, float_last, float_span,
+                        numeric_value, range_endpoints, validate_value)
 
 EX = ROOT / "examples"
 
@@ -172,6 +173,225 @@ class NumericBounds(unittest.TestCase):
                                                   "member": "temperature", "value": inside}))
         self.assertEqual(numeric_value("float32", "c2200000", "$.value"), Fraction(-40))
         self.assertEqual(numeric_value("float32", "42aa0000", "$.value"), Fraction(85))
+
+    def bound_contract(self, kind, endpoints):
+        """Declare `endpoints` on the float domain `kind` three ways: on a scalar alias, on a
+        property whose type is the primitive and on a property whose type is that alias, so every
+        range comparison in oaif/value.py has to resolve the same width."""
+        contract = copy.deepcopy(self.temperature)
+        alias = "Bound" + kind.replace("bfloat", "Bf").replace("float", "F")
+        contract["types"] = {alias: {"kind": "scalar", "base": kind, "range": list(endpoints)}}
+        contract["members"]["direct"] = {"kind": "property", "type": kind, "access": "read",
+                                         "range": list(endpoints)}
+        contract["members"]["aliased"] = {"kind": "property", "type": alias, "access": "read",
+                                          "range": list(endpoints)}
+        return contract, alias
+
+    def admit(self, contract, alias, token):
+        """Every one of the three declarations must accept the same review value."""
+        self.assertIsNone(validate_value(contract, select(alias, token)))
+        for member in ("direct", "aliased"):
+            self.assertIsNone(validate_value(contract, {"format": "oaif.value/2.0.0",
+                                                        "member": member, "value": token}))
+
+    def reject(self, contract, alias, token):
+        for document in (select(alias, token),
+                         {"format": "oaif.value/2.0.0", "member": "direct", "value": token},
+                         {"format": "oaif.value/2.0.0", "member": "aliased", "value": token}):
+            refuse(lambda: validate_value(contract, document),
+                   where="$.value: numeric value outside declared range")
+
+    def test_vb_float_range_endpoints_round_outward_to_the_grid(self):
+        # specification/core.md:63 declares endpoints as "two quoted exact endpoints ... inclusive"
+        # and leaves "float representability/rounding at the boundary" to the binding, which for
+        # this reference checker must be a stated rule rather than silence. The rule is: an
+        # endpoint on a float domain admits the representable values that straddle it at that
+        # width, and no others.
+        #
+        # Without it a declared bound refuses its own nearest value: the nearest float32 to 0.1 is
+        # bits 3dcccccd, the exact rational 13421773/134217728, which is strictly greater than
+        # 1/10, so range ["0","0.1"] refused the value a float32 encoder lands on. The float32 and
+        # float64 rows were cross-checked against the platform encoder struct.pack(">f"/">d", 0.1);
+        # 0.1 is not representable at any admitted width, so every row has straddling values.
+        # Rows are (kind, below, above, one step further above, neg above, neg below,
+        # one step further below).
+        rows = {"float16": ("2e66", "2e67", "2e68", "ae66", "ae67", "ae68"),
+                "bfloat16": ("3dcc", "3dcd", "3dce", "bdcc", "bdcd", "bdce"),
+                "float32": ("3dcccccc", "3dcccccd", "3dccccce",
+                            "bdcccccc", "bdcccccd", "bdccccce"),
+                "float64": ("3fb9999999999999", "3fb999999999999a", "3fb999999999999b",
+                            "bfb9999999999999", "bfb999999999999a", "bfb999999999999b")}
+        self.assertEqual(set(rows), set(FLOATS), "every declared float width must be covered")
+        for kind, (below, above, past, neg_above, neg_below, neg_past) in rows.items():
+            tenth = numeric_value(kind, above, "$.value")
+            with self.subTest(kind=kind, side="upper"):
+                # The straddling pair is admitted and the next representable value is not.
+                contract, alias = self.bound_contract(kind, ["0", "0.1"])
+                self.admit(contract, alias, below)
+                self.admit(contract, alias, above)
+                self.reject(contract, alias, past)
+                # The admitted upper bound is exactly one grid step past the declared limit.
+                lo, hi = range_endpoints(kind, ["0", "0.1"], "$.value")
+                self.assertEqual((lo, hi), (Fraction(0), tenth))
+                self.assertGreater(tenth, Fraction(1, 10))
+                self.assertLess(numeric_value(kind, below, "$.value"), Fraction(1, 10))
+                self.assertGreater(numeric_value(kind, past, "$.value"), tenth)
+            with self.subTest(kind=kind, side="lower"):
+                floor_step = numeric_value(kind, neg_below, "$.value")
+                contract, alias = self.bound_contract(kind, ["-0.1", "0"])
+                self.admit(contract, alias, neg_above)
+                self.admit(contract, alias, neg_below)
+                self.reject(contract, alias, neg_past)
+                lo, hi = range_endpoints(kind, ["-0.1", "0"], "$.value")
+                self.assertEqual((lo, hi), (floor_step, Fraction(0)))
+                self.assertLess(floor_step, Fraction(-1, 10))
+                self.assertGreater(numeric_value(kind, neg_above, "$.value"), Fraction(-1, 10))
+                self.assertLess(numeric_value(kind, neg_past, "$.value"), floor_step)
+        self.assertEqual(numeric_value("float32", "3dcccccd", "$.value"), Fraction(13421773, 134217728))
+
+    def test_vb_outward_rounding_moves_at_most_one_representable_step(self):
+        # The widening is bounded by the grid, not by an epsilon: a representable endpoint is a
+        # fixed point in both directions and the midpoint of a step widens to exactly that step's
+        # two endpoints. Indices are drawn from the subnormal range, around zero and from the top
+        # of the finite domain, where the step size changes.
+        for kind in FLOATS:
+            last = float_last(kind)
+            self.assertGreater(last, 0, kind + " must have a non-empty finite domain")
+            for index in sorted({0, 1, 2, 3, -1, -2, 1023, 1024, 1025, 4096, last // 2,
+                                 last - 1, last, -last, -last + 1}):
+                value = float_at(kind, index)
+                with self.subTest(kind=kind, index=index):
+                    self.assertEqual((float_floor(kind, value), float_ceil(kind, value)),
+                                     (value, value),
+                                     "a representable endpoint must not move at all")
+                    self.assertEqual(float_span(kind, value, value), (value, value))
+                    if index >= last:
+                        continue
+                    step = float_at(kind, index + 1)
+                    self.assertGreater(step, value)
+                    midpoint = (value + step) / 2
+                    self.assertEqual((float_floor(kind, midpoint), float_ceil(kind, midpoint)),
+                                     (value, step),
+                                     "the widening may reach no value beyond the adjacent step")
+                    self.assertEqual(range_endpoints(kind, [str(midpoint), str(midpoint)], "$"),
+                                     (value, step))
+
+    def test_vb_outward_rounding_stops_at_the_finite_domain_edges(self):
+        # The all-ones exponent is nonfinite, so the domain ends at the largest finite magnitude:
+        # an endpoint beyond it has no outward value and stays the exact limit it was declared as.
+        beyond = {"float16": ("65505", "7bff", "65504"), "bfloat16": ("338953138925153547590470800371487866881",
+                            "7f7f", "338953138925153547590470800371487866880"),
+                  "float32": ("340282346638528859811704183484516925441", "7f7fffff",
+                              "340282346638528859811704183484516925440")}
+        self.assertEqual(set(beyond), set(FLOATS) - {"float64"},
+                         "binary64 is handled separately below, not skipped")
+        for kind, (token, largest, decimal_value) in beyond.items():
+            with self.subTest(kind=kind, edge="above the finite domain"):
+                self.assertEqual(float_ceil(kind, Fraction(token)), None,
+                                 "no representable value may be invented past the finite domain")
+                self.assertEqual(float_floor(kind, -Fraction(token)), None)
+                self.assertEqual(float_span(kind, Fraction(0), Fraction(token))[1], Fraction(token))
+                contract, alias = self.bound_contract(kind, ["0", token])
+                self.admit(contract, alias, largest)
+                self.assertEqual(numeric_value(kind, largest, "$.value"), Fraction(decimal_value))
+        # Below the smallest subnormal the outward step is that subnormal itself, so a bound
+        # thousands of times smaller than the grid admits it and nothing above it.
+        for kind in FLOATS:
+            half = float_at(kind, 1) / 2
+            token = str(half)
+            with self.subTest(kind=kind, edge="below the subnormal floor"):
+                self.assertLess(half, float_at(kind, 1))
+                self.assertEqual(float_ceil(kind, half), float_at(kind, 1))
+                self.assertEqual(float_floor(kind, -half), -float_at(kind, 1))
+                if len(token) > MAX_TOKEN:
+                    # This width's half-subnormal needs more characters than an endpoint may occupy:
+                    # the length bound, not the grid, is what refuses that declaration on both sides.
+                    refuse(lambda: check_range(["0", token], kind, "$"),
+                           where="$: range endpoint exceeds %d characters" % MAX_TOKEN)
+                    continue
+                self.assertLessEqual(len(token), MAX_TOKEN)
+                contract, alias = self.bound_contract(kind, ["0", token])
+                self.admit(contract, alias, self.hexbits(kind, 1))
+                self.reject(contract, alias, self.hexbits(kind, 2))
+                self.assertGreater(float_at(kind, 2), float_at(kind, 1))
+        # binary64's largest finite value is about 1.8e308, so every exact endpoint past it needs
+        # more characters than the grammar allows: that domain edge is unreachable from the lexical
+        # side, and the ceiling rule still invents nothing when asked for a value above it.
+        edge = float_at("float64", float_last("float64"))
+        self.assertGreater(len(str(edge + 1)), MAX_TOKEN)
+        self.assertEqual(float_ceil("float64", edge + 1), None)
+        self.assertEqual(float_span("float64", Fraction(0), edge + 1)[1], edge + 1)
+        self.assertEqual(float_span("float64", Fraction(0), edge), (Fraction(0), edge))
+
+    def width_of(self, kind):
+        exponent, fraction = FLOATS[kind]
+        return (exponent + fraction + 1) // 4
+
+    def hexbits(self, kind, index):
+        """The review-value token of grid position `index`, which is a float pattern, not a decimal."""
+        return format(index, "0%dx" % self.width_of(kind))
+
+    def test_vb_widened_bounds_never_admit_negative_zero_or_a_nonfinite_pattern(self):
+        nonfinite = {"float16": ("7c00", "fc00", "7e00"), "bfloat16": ("7f80", "ff80", "7fc0"),
+                     "float32": ("7f800000", "ff800000", "7fc00000"),
+                     "float64": ("7ff0000000000000", "fff0000000000000", "7ff8000000000000")}
+        for kind in FLOATS:
+            contract, alias = self.bound_contract(kind, ["-0.1", "0.1"])
+            with self.subTest(kind=kind, widening="negative zero"):
+                refuse(lambda: validate_value(contract, select(alias,
+                                                              "8" + "0" * (self.width_of(kind) - 1))),
+                       where="$.value: negative zero is not admitted in this review representation")
+            for token in nonfinite[kind]:
+                with self.subTest(kind=kind, widening="nonfinite", token=token):
+                    refuse(lambda: validate_value(contract, select(alias, token)),
+                           where="$.value: nonfinite float")
+            # An outward-rounded upper bound cannot reach the nonfinite patterns either.
+            enormous, alias = self.bound_contract(kind, ["0", "9" * 20])
+            for token in nonfinite[kind]:
+                with self.subTest(kind=kind, bound="enlarged", token=token):
+                    refuse(lambda: validate_value(enormous, select(alias, token)),
+                           where="$.value: nonfinite float")
+
+    def test_vb_only_a_float_domain_takes_the_outward_rounding_path(self):
+        # Widening is a property of a domain that has a representable grid. The identical lexical
+        # bounds stay exact mathematical limits on decimal, rational and every integer width, which
+        # is also what test_vb_decimal_and_rational_never_take_a_float_path needs to stay true.
+        contract = copy.deepcopy(self.structured)
+        contract["types"] = dict(contract["types"])
+        for name, base in (("DecimalBound", "decimal"), ("RationalBound", "rational")):
+            contract["types"][name] = {"kind": "scalar", "base": base, "range": ["0", "0.1"]}
+            contract["types"][name + "R"] = {"kind": "scalar", "base": base, "range": ["0", "1/10"]}
+        for width in (8, 16, 32, 64):
+            contract["types"]["Int" + str(width)] = {"kind": "scalar", "base": "int" + str(width),
+                                                     "range": ["0", "10"]}
+        # 0.100000001 sits between the declared limit and the float32 value the widening admits, so
+        # admitting it on a non-float domain would mean the grid had leaked into the lexical domains.
+        between = ("0.100000001", "100000001/1000000000")
+        for name in ("DecimalBound", "RationalBound", "DecimalBoundR", "RationalBoundR"):
+            for token in between:
+                if ("/" in token) != (name.endswith("BoundR")):
+                    continue
+                with self.subTest(type=name, token=token):
+                    refuse(lambda: validate_value(contract, select(name, token)))
+        self.assertIsNone(validate_value(contract, select("DecimalBound", "0.1")))
+        self.assertIsNone(validate_value(contract, select("RationalBoundR", "1/10")))
+        for width in (8, 16, 32, 64):
+            with self.subTest(int_width=width):
+                self.assertIsNone(validate_value(contract, select("Int" + str(width), "10")))
+                refuse(lambda: validate_value(contract, select("Int" + str(width), "11")))
+        # Derived statement of the same rule: the endpoints of a non-float range are returned
+        # exactly as declared, while the float domains are the only ones that move.
+        for base in ("decimal", "rational", "int8", "int16", "int32", "int64",
+                     "uint8", "uint16", "uint32", "uint64"):
+            self.assertEqual(range_endpoints(base, ["0", "0.1"], "$.value"),
+                             (Fraction(0), Fraction(1, 10)), base + " must keep exact endpoints")
+        self.assertEqual(range_endpoints("float32", ["0", "0.1"], "$.value"),
+                         (Fraction(0), Fraction(13421773, 134217728)))
+        for kind in FLOATS:
+            self.assertEqual(float_span(kind, Fraction(0), Fraction(1, 3))[1],
+                             float_ceil(kind, Fraction(1, 3)))
+            self.assertGreater(float_ceil(kind, Fraction(1, 3)), Fraction(1, 3))
+            self.assertLess(float_floor(kind, Fraction(1, 3)), Fraction(1, 3))
 
 
 class StructuralBounds(unittest.TestCase):

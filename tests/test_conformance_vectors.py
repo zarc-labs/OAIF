@@ -1,0 +1,235 @@
+"""Keep the standalone conformance corpus honest against this implementation.
+
+The corpus under ``conformance/`` is meant to be read by an independent
+implementation of the declared canonical representation, so this suite has three
+jobs. It proves the shipped expected bytes are what the repository's own
+canonicaliser produces, so no vector was hand-computed or left stale. It proves
+the manifest identifies the corpus by digest, so the corpus itself is
+byte-identifiable. And it proves a consumer needs nothing from this repository to
+*read* the corpus: the vector files are plain JSON, and the checker is only ever
+needed to regenerate a value.
+
+Matching every vector says an implementation reproduces this canonicalisation. It
+does not qualify, certify, approve or admit anything.
+"""
+import hashlib
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from oaif.contract import ROOT, InvalidContract, canonical, load
+
+CORPUS = ROOT / "conformance"
+VECTORS = CORPUS / "vectors"
+MANIFEST = CORPUS / "manifest.json"
+
+# Code points whose escaping a second implementation is most likely to differ on.
+# Go's encoding/json escapes all three of the HTML-significant characters by
+# default; this canonicaliser does not, so the corpus pins the raw form.
+HTML_SIGNIFICANT = ("<", ">", "&")
+
+
+def _sha(blob):
+    return hashlib.sha256(blob).hexdigest()
+
+
+def _vector_files():
+    return sorted(VECTORS.glob("*.json"))
+
+
+def _read(path):
+    return json.loads(path.read_bytes().decode("utf-8"))
+
+
+def _regenerate(vector):
+    """Rebuild the canonical bytes for an ACCEPT vector with the reference reader."""
+    source = vector["input"]
+    if source["mode"] == "inline_text":
+        payload = source["text"].encode("utf-8")
+    elif source["mode"] == "inline_hex":
+        payload = bytes.fromhex(source["hex"])
+    elif source["mode"] == "tracked_file":
+        payload = None
+    else:
+        raise AssertionError(f"unknown input mode {source['mode']!r}")
+    if payload is not None:
+        with tempfile.TemporaryDirectory() as td:
+            handle = pathlib.Path(td) / "document.json"
+            handle.write_bytes(payload)
+            return canonical(load(handle))
+    return canonical(load(ROOT / source["path"]))
+
+
+class ConformanceVectors(unittest.TestCase):
+    def test_conformance_corpus_ships_only_plain_json_documents(self):
+        """No Python-only encoding, no binary blob: any language can read these files."""
+        files = _vector_files() + [MANIFEST]
+        self.assertGreaterEqual(len(_vector_files()), 20,
+                                "the corpus is too small to exercise the stated rules")
+        for path in files:
+            with self.subTest(path=path.name):
+                raw = path.read_bytes()
+                self.assertNotIn(b"\r\n", raw, "corpus files carry LF endings")
+                document = json.loads(raw.decode("utf-8"))
+                self.assertIsInstance(document, dict)
+                for key in ("vector", "profile", "outcome", "input", "expected"):
+                    if path != MANIFEST:
+                        self.assertIn(key, document)
+                if path != MANIFEST:
+                    self.assertIn(document["outcome"], ("ACCEPT", "REFUSE"))
+                    if document["outcome"] == "ACCEPT":
+                        for field in ("canonical_hex", "sha256"):
+                            value = document["expected"][field]
+                            self.assertRegex(value, r"^[0-9a-f]+$")
+                        self.assertEqual(len(document["expected"]["sha256"]), 64)
+                        self.assertEqual(bytes.fromhex(document["expected"]["canonical_hex"]).decode("utf-8"),
+                                         document["expected"]["canonical_text"],
+                                         "hex and text forms of the expected bytes disagree")
+        for path in CORPUS.rglob("*.py"):
+            self.fail(f"the corpus must not ship Python: {path}")
+
+    def test_every_accept_vector_regenerates_to_its_pinned_digest(self):
+        """The shipped expected bytes are what this implementation actually produces."""
+        checked = 0
+        for path in _vector_files():
+            vector = _read(path)
+            if vector["outcome"] != "ACCEPT":
+                continue
+            checked += 1
+            with self.subTest(vector=vector["vector"]):
+                blob = _regenerate(vector)
+                expected = vector["expected"]
+                self.assertEqual(blob.hex(), expected["canonical_hex"])
+                self.assertEqual(_sha(blob), expected["sha256"])
+                self.assertEqual(len(blob), expected["octets"])
+                self.assertNotEqual(blob[-1:], b"\n",
+                                    "the digest input must carry no trailing newline")
+                self.assertEqual(canonical(json.loads(blob.decode("utf-8"))), blob,
+                                 "canonicalising the canonical bytes must be idempotent")
+        self.assertEqual(checked, sum(1 for p in _vector_files()
+                                      if _read(p)["outcome"] == "ACCEPT"))
+
+    def test_every_refuse_vector_still_refuses(self):
+        """A vector that records a refusal must keep refusing, not silently start passing."""
+        for path in _vector_files():
+            vector = _read(path)
+            if vector["outcome"] != "REFUSE":
+                continue
+            with self.subTest(vector=vector["vector"]):
+                with self.assertRaises(InvalidContract) as caught:
+                    _regenerate(vector)
+                self.assertIn(vector["expected"]["refusal"]["message_contains"],
+                              str(caught.exception),
+                              "the refusal fired, but not the guard this vector records")
+
+    def test_corpus_manifest_digests_are_self_consistent(self):
+        """The manifest names every shipped vector and its digest, and covers nothing else."""
+        manifest = _read(MANIFEST)
+        entries = manifest["vectors"]
+        self.assertEqual({e["vector"] for e in entries},
+                         {p.stem for p in _vector_files()},
+                         "the manifest and the vectors on disk are not the same set")
+        for entry in entries:
+            with self.subTest(vector=entry["vector"]):
+                raw = (CORPUS / entry["path"]).read_bytes()
+                self.assertEqual(_sha(raw), entry["sha256"])
+                self.assertEqual(len(raw), entry["octets"])
+        self.assertEqual(manifest["counts"]["total"], len(entries))
+        self.assertEqual(manifest["counts"]["accept"],
+                         sum(1 for e in entries if e["outcome"] == "ACCEPT"))
+        self.assertEqual(manifest["counts"]["refuse"],
+                         sum(1 for e in entries if e["outcome"] == "REFUSE"))
+        self.assertEqual(manifest["counts"]["refuse"] + manifest["counts"]["accept"],
+                         manifest["counts"]["total"])
+        self.assertEqual(MANIFEST.read_bytes(), canonical(manifest) + b"\n",
+                         "the manifest is not its own canonical bytes plus one final LF")
+
+    def test_tracked_vector_inputs_match_their_pinned_source_digests(self):
+        """Vectors that cite a file in this repository must still describe that file."""
+        for path in _vector_files():
+            vector = _read(path)
+            source = vector["input"]
+            if source["mode"] != "tracked_file":
+                continue
+            with self.subTest(vector=vector["vector"]):
+                target = ROOT / source["path"]
+                self.assertTrue(target.exists(), f"{source['path']} is no longer in the tree")
+                raw = target.read_bytes()
+                self.assertEqual(_sha(raw), source["source_sha256"],
+                                 "the referenced file moved without regenerating this vector")
+                self.assertEqual(len(raw), source["source_octets"])
+
+    def test_escape_vectors_pin_the_declared_escaping_stance(self):
+        """The corpus records, byte for byte, what this profile does NOT escape."""
+        by_id = {p.stem: _read(p) for p in _vector_files()}
+        for char in HTML_SIGNIFICANT:
+            vector = next(v for k, v in by_id.items()
+                          if k in ("OAIF-CAN-005", "OAIF-CAN-006", "OAIF-CAN-007")
+                          and char in v["expected"]["canonical_text"])
+            with self.subTest(char=char):
+                self.assertIn(char, vector["expected"]["canonical_text"],
+                              "an HTML-significant character was escaped; the corpus no longer pins the stance")
+                self.assertNotIn(("\\u00%s" % format(ord(char), "x")).lower(),
+                                 vector["expected"]["canonical_text"].lower())
+        for name, code in (("OAIF-CAN-008", 0x7F), ("OAIF-CAN-009", 0x2028), ("OAIF-CAN-009", 0x2029)):
+            with self.subTest(vector=name):
+                self.assertIn(chr(code), by_id[name]["expected"]["canonical_text"],
+                              "a code point the profile leaves raw was escaped in the corpus")
+        for name in ("OAIF-CAN-004", "OAIF-CAN-013"):
+            with self.subTest(vector=name):
+                self.assertNotIn("\\u", by_id[name]["expected"]["canonical_text"],
+                                 "non-ASCII text was escaped to u-forms; this profile emits raw UTF-8")
+
+    def test_corpus_is_consumable_without_importing_the_checker(self):
+        """A reader of the corpus needs no part of this repository's package.
+
+        A separate interpreter is started with the ``oaif`` package blocked, then it
+        reads and verifies the whole corpus using nothing but a JSON reader and a
+        SHA-256 implementation. That is the supplier's actual position: they score
+        their own implementation against these bytes without adopting this tree.
+        """
+        reader = """
+import hashlib, json, pathlib, sys
+
+class Blocker:
+    def find_module(self, name, path=None):
+        return self if name.split(".")[0] == "oaif" else None
+    def find_spec(self, name, path=None, target=None):
+        if name.split(".")[0] == "oaif":
+            raise ImportError("the conformance corpus must not need the checker at read time")
+        return None
+    def load_module(self, name):
+        raise ImportError(name)
+
+sys.meta_path.insert(0, Blocker())
+root = pathlib.Path(sys.argv[1])
+manifest = json.loads((root / "conformance" / "manifest.json").read_bytes().decode("utf-8"))
+checked = 0
+for entry in manifest["vectors"]:
+    raw = (root / "conformance" / entry["path"]).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == entry["sha256"], entry["vector"]
+    vector = json.loads(raw.decode("utf-8"))
+    if vector["outcome"] == "ACCEPT":
+        blob = vector["expected"]["canonical_hex"]
+        assert bytes.fromhex(blob).decode("utf-8") == vector["expected"]["canonical_text"]
+        assert hashlib.sha256(bytes.fromhex(blob)).hexdigest() == vector["expected"]["sha256"]
+    checked += 1
+assert checked == manifest["counts"]["total"]
+try:
+    import oaif
+    raise SystemExit("oaif was importable inside the blocked reader")
+except ImportError:
+    pass
+print(checked)
+"""
+        result = subprocess.run([sys.executable, "-c", reader, str(ROOT)],
+                                capture_output=True, text=True, cwd=ROOT, timeout=120)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), str(_read(MANIFEST)["counts"]["total"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,11 +1,15 @@
 """Portable, bounded review-value representation. Not a runtime wire encoding."""
 from fractions import Fraction
+from functools import lru_cache
 import math
 import re
-from .contract import (PRIMITIVES, NUMERIC, INT_RX, DEC_RX, exact, check_range,
+from .contract import (PRIMITIVES, NUMERIC, INT_RX, DEC_RX, MAX_TOKEN, exact, check_range,
                        check_tree, fail, structural, validate)
 
 HEX = re.compile(r"[0-9a-f]*\Z")
+# Every float domain this profile admits, as (exponent bits, significand bits). The pair fixes
+# both the width of the stored bit pattern and, with the implicit-bias rule below, the exact
+# set of rational numbers the domain can name.
 FLOATS = {"float16": (5,10), "bfloat16": (8,7), "float32": (8,23), "float64": (11,52)}
 # Exact pin of the binding document that defines a layout, mirroring the reverse-domain
 # identifier, three-part version and SHA-256 vocabularies used by every other OAIF pin.
@@ -13,6 +17,97 @@ PIN_FIELDS = ("id", "version", "sha256")
 PIN_ID = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){2,}\Z")
 PIN_VERSION = re.compile(r"(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})\Z")
 PIN_SHA = re.compile(r"[0-9a-f]{64}\Z")
+
+def float_magnitude(e, m, bits):
+    """Exact value of the finite magnitude `bits` at width (e, m), ignoring any sign bit.
+
+    This is the one decode path for a float domain: a review value and a range boundary are
+    read on the same grid, so an endpoint can never be compared against values using a
+    representability rule the values themselves do not follow. A pattern whose exponent field
+    is all ones is nonfinite and has no value here; the callers of this function stop below it."""
+    exponent = (bits >> m) & ((1 << e) - 1)
+    fraction = bits & ((1 << m) - 1)
+    bias = (1 << (e - 1)) - 1
+    mantissa = fraction if exponent == 0 else (1 << m) + fraction
+    power = (1 - bias if exponent == 0 else exponent - bias) - m
+    return Fraction(mantissa) * (Fraction(2) ** power)
+
+def float_last(kind):
+    """Largest finite magnitude pattern at `kind`: the last exponent field that is not all ones,
+    with every significand bit set. The all-ones exponent is nonfinite and outside this review
+    profile, so the domain ends below it and no boundary search may step onto such a pattern."""
+    e, m = FLOATS[kind]
+    return (1 << (e + m)) - (1 << m) - 1
+
+def float_at(kind, index):
+    """The admitted value at ordered grid position `index` of `kind`.
+
+    Position 0 is positive zero and each step away from zero names the next representable
+    magnitude in that direction, so positions -N .. N enumerate every admitted value of the
+    domain in increasing order. Negative zero names no position because the profile refuses it."""
+    if index == 0:
+        return Fraction(0)
+    e, m = FLOATS[kind]
+    magnitude = float_magnitude(e, m, abs(index))
+    return magnitude if index > 0 else -magnitude
+
+def float_floor(kind, bound):
+    """Greatest value representable at `kind` that is <= `bound`, or None when the finite domain
+    ends below it. This is roundTowardNegative onto the domain's own grid."""
+    last = float_last(kind)
+    if float_at(kind, -last) > bound:
+        return None
+    low, high = -last, last
+    while low < high:
+        middle = (low + high + 1) // 2
+        if float_at(kind, middle) <= bound:
+            low = middle
+        else:
+            high = middle - 1
+    return float_at(kind, low)
+
+def float_ceil(kind, bound):
+    """Least value representable at `kind` that is >= `bound`, or None when the finite domain
+    ends above it. This is roundTowardPositive onto the domain's own grid."""
+    last = float_last(kind)
+    if float_at(kind, last) < bound:
+        return None
+    low, high = -last, last
+    while low < high:
+        middle = (low + high) // 2
+        if float_at(kind, middle) >= bound:
+            high = middle
+        else:
+            low = middle + 1
+    return float_at(kind, low)
+
+@lru_cache(maxsize=256)
+def float_span(kind, lo, hi):
+    """Outward rounding of the inclusive endpoints of a range declared on the float domain
+    `kind`: the lower endpoint moves to the nearest representable value at or below it and the
+    upper endpoint to the nearest representable value at or above it. Each side therefore
+    admits at most the one representable value that straddles the declared limit, never an
+    epsilon, and an endpoint that is already representable does not move."""
+    below = float_floor(kind, lo)
+    above = float_ceil(kind, hi)
+    return (lo if below is None else below, hi if above is None else above)
+
+def range_endpoints(kind, rng, where):
+    """Exact inclusive endpoints of a declared range, rounded outward to the representable grid
+    of a float domain and left as exact mathematical limits for every other domain."""
+    lo, hi = [exact(x, where) for x in rng]
+    return float_span(kind, lo, hi) if kind in FLOATS else (lo, hi)
+
+def numeric_domain(typ, named):
+    """The numeric primitive a declared type resolves to, or None when it resolves to no numeric
+    domain. Only a float primitive supplies a range with a representable-value grid."""
+    if typ in NUMERIC:
+        return typ
+    declaration = named.get(typ)
+    if isinstance(declaration, dict) and declaration.get("kind") == "scalar":
+        base = declaration.get("base")
+        return base if base in NUMERIC else None
+    return None
 
 def check_binding_reference(document):
     """core.md section 3 makes an opaque tensor layout conditional on a binding-defined
@@ -41,11 +136,9 @@ def numeric_value(t, v, where):
             fail(where, "nonfinite float is outside this review profile")
         if sign and exponent == 0 and fraction == 0:
             fail(where, "negative zero is not admitted in this review representation")
-        bias=(1<<(e-1))-1
-        mant=fraction if exponent==0 else (1<<m)+fraction
-        power=(1-bias if exponent==0 else exponent-bias)-m
-        return (-1 if sign else 1)*Fraction(mant)*(Fraction(2)**power)
-    if len(v)>80:
+        magnitude=float_magnitude(e,m,bits & ((1<<(e+m))-1))
+        return -magnitude if sign else magnitude
+    if len(v)>MAX_TOKEN:
         fail(where, "numeric value string too long")
     f=exact(v,where)
     if t == "decimal" and not DEC_RX.fullmatch(v):
@@ -77,8 +170,8 @@ def validate_value(contract, document):
     named=contract.get("types",{})
     if not isinstance(typ,str) or (typ not in PRIMITIVES and typ not in named):
         fail("$.type","unknown type")
-    def check_range_value(v, rng, loc):
-        lo,hi=[exact(x,loc) for x in rng]
+    def check_range_value(v, rng, loc, kind):
+        lo,hi=range_endpoints(kind,rng,loc)
         if not lo<=v<=hi:
             fail(loc,"numeric value outside declared range")
     def visit(t,v,loc):
@@ -93,7 +186,7 @@ def validate_value(contract, document):
         d=named[t];k=d["kind"]
         if k=="scalar":
             n=visit(d["base"],v,loc)
-            if "range" in d:check_range_value(n,d["range"],loc)
+            if "range" in d:check_range_value(n,d["range"],loc,d["base"])
             return n
         if k=="text":
             if not isinstance(v,str) or len(v.encode("utf-8"))>d["max_bytes"]:
@@ -148,4 +241,4 @@ def validate_value(contract, document):
     if "binding" in document:
         fail("$.binding","a binding reference is only meaningful for an opaque tensor layout")
     if "range" in spec:
-        check_range_value(n,spec["range"],"$.value")
+        check_range_value(n,spec["range"],"$.value",numeric_domain(typ,named))

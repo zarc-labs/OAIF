@@ -1,9 +1,16 @@
-"""Provider offer and consumer requirement records and offline policy-constrained matching."""
+"""Provider offer and consumer requirement records and offline policy-constrained matching.
+
+A requirement bound carries a direction (``covers``, ``within`` or ``equal``, defaulting to
+``covers``), so the matcher measures the offered interval against the needed one; an offer bound
+carries no direction at all. The qualification condition likewise follows a positive
+``security.trust_posture`` declaration rather than an omitted field.
+"""
 import unittest
 
 from jsonschema import Draft202012Validator
 from oaif.contract import ROOT, InvalidContract, digest, load, read_local_schema
-from oaif.interop import REASONS, match_offers, validate_offer, validate_requirement
+from oaif.interop import (BOUND_DEFAULT_RELATION, BOUND_RELATIONS, REASONS, TRUST_DEFAULT_POSTURE,
+                          TRUST_POSTURES, match_offers, validate_offer, validate_requirement)
 
 EX = ROOT / "examples"
 AS_OF = "2026-06-01T00:00:00Z"
@@ -47,7 +54,10 @@ def offer(doc, bind, **changes):
         "contract": {"id": doc["id"], "version": doc["version"], "sha256": digest(doc)},
         "binding": {"id": bind["id"], "version": bind["version"], "sha256": digest(bind)},
         "capabilities": [OPTIONAL],
-        "bounds": {"freshness": {"unit": "ms", "range": ["0", "100"]}},
+        # The default offer covers the default requirement interval: under the declared bound
+        # relation an offer that falls short of what the consumer needs cannot match, so the
+        # fixture a positive match is asserted against has to be an adequate provider.
+        "bounds": {"freshness": {"unit": "ms", "range": ["0", "400"]}},
         "identity": {"provider": "org.example.provider",
                      "implementation": {"name": "synthetic", "version": "0", "source_sha256": "1" * 64}},
         "qualification": {"state": "NOT_RECORDED", "report_sha256": None, "refs": []},
@@ -162,6 +172,87 @@ class InteropRecords(unittest.TestCase):
         with self.assertRaises(InvalidContract):
             validate_requirement(broken, self.doc)
 
+    def bounds_case(self, need_bounds, offer_bounds):
+        """One candidate disposition for one required interval against one offered interval."""
+        need = requirement(self.doc, bounds=need_bounds)
+        offered = offer(self.doc, self.bind, bounds=offer_bounds)
+        return self.reasons([offered], [self.bind], need)
+
+    def test_bound_relation_default_requires_the_offer_to_cover(self):
+        """The measured defect: a required range is a need, not an envelope the offer sits in."""
+        required = {"temperature": {"unit": "degC", "range": ["-40", "85"]}}
+        short = {"temperature": {"unit": "degC", "range": ["0", "85"]}}
+        covering = {"temperature": {"unit": "degC", "range": ["-40", "125"]}}
+        exact_fit = {"temperature": {"unit": "degC", "range": ["-40", "85"]}}
+        refused = self.bounds_case(required, short)
+        self.assertEqual(refused["disposition"], "REFUSED")
+        self.assertEqual(refused["reasons"], ["OPERATING_BOUNDS_EXCEEDED"])
+        self.assertEqual(refused["detail"]["OPERATING_BOUNDS_EXCEEDED"], ["temperature"])
+        for adequate in (covering, exact_fit):
+            with self.subTest(offered=adequate["temperature"]["range"]):
+                matched = self.bounds_case(required, adequate)
+                self.assertEqual(matched["disposition"], "MATCHED")
+                self.assertEqual(matched["reasons"], [])
+                self.assertEqual(matched["detail"], {})
+
+    def test_bound_relation_within_accepts_an_inner_offered_interval(self):
+        required = {"freshness": {"unit": "ms", "range": ["0", "200"], "relation": "within"}}
+        for accepted in ({"freshness": {"unit": "ms", "range": ["10", "50"]}},
+                         {"freshness": {"unit": "ms", "range": ["0", "200"]}}):
+            with self.subTest(offered=accepted["freshness"]["range"]):
+                self.assertEqual(self.bounds_case(required, accepted)["disposition"], "MATCHED")
+        for refused in ({"freshness": {"unit": "ms", "range": ["0", "400"]}},
+                        {"freshness": {"unit": "ms", "range": ["-10", "100"]}}):
+            with self.subTest(offered=refused["freshness"]["range"]):
+                candidate = self.bounds_case(required, refused)
+                self.assertEqual(candidate["disposition"], "REFUSED")
+                self.assertEqual(candidate["reasons"], ["OPERATING_BOUNDS_EXCEEDED"])
+
+    def test_bound_relation_equal_requires_identical_endpoints(self):
+        required = {"freshness": {"unit": "ms", "range": ["0", "200"], "relation": "equal"}}
+        self.assertEqual(self.bounds_case(
+            required, {"freshness": {"unit": "ms", "range": ["0", "200"]}})["disposition"], "MATCHED")
+        for wider in ({"freshness": {"unit": "ms", "range": ["0", "201"]}},
+                      {"freshness": {"unit": "ms", "range": ["-1", "200"]}},
+                      {"freshness": {"unit": "ms", "range": ["10", "50"]}}):
+            with self.subTest(offered=wider["freshness"]["range"]):
+                candidate = self.bounds_case(required, wider)
+                self.assertEqual(candidate["disposition"], "REFUSED")
+                self.assertEqual(candidate["reasons"], ["OPERATING_BOUNDS_EXCEEDED"])
+                self.assertEqual(candidate["detail"]["OPERATING_BOUNDS_EXCEEDED"], ["freshness"])
+
+    def test_bound_relation_unit_mismatch_stays_a_distinct_reason(self):
+        """A differing unit is reported as a unit problem, never folded into a range failure."""
+        required = {"freshness": {"unit": "ms", "range": ["0", "200"], "relation": "covers"}}
+        candidate = self.bounds_case(required, {"freshness": {"unit": "s", "range": ["0", "1"]}})
+        self.assertEqual(candidate["reasons"], ["BOUND_UNIT_MISMATCH"])
+        self.assertEqual(candidate["detail"], {"BOUND_UNIT_MISMATCH": ["freshness"]})
+        self.assertNotIn("OPERATING_BOUNDS_EXCEEDED", candidate["detail"])
+
+    def test_requirement_bound_relation_vocabulary_is_closed(self):
+        schema = read_local_schema("consumer-requirement.schema.json")
+        declared = schema["$defs"]["bound"]["properties"]["relation"]
+        self.assertEqual(declared["$ref"], "#/$defs/bound_relation")
+        self.assertEqual(declared["default"], BOUND_DEFAULT_RELATION)
+        self.assertEqual(set(schema["$defs"]["bound_relation"]["enum"]), set(BOUND_RELATIONS))
+        self.assertEqual(len(schema["$defs"]["bound_relation"]["enum"]), len(BOUND_RELATIONS),
+                         "the schema enum and the code tuple are not the same size")
+        for invented in ("approximately", "Covers", "contains", ""):
+            broken = requirement(self.doc, bounds={"freshness": {"unit": "ms", "range": ["0", "200"],
+                                                                "relation": invented}})
+            with self.subTest(relation=invented), self.assertRaises(InvalidContract):
+                validate_requirement(broken, self.doc)
+
+    def test_offer_bound_declares_no_relation(self):
+        """A provider cannot decide the direction its own interval is measured in."""
+        broken = offer(self.doc, self.bind,
+                       bounds={"freshness": {"unit": "ms", "range": ["0", "400"], "relation": "covers"}})
+        with self.assertRaises(InvalidContract):
+            validate_offer(broken, self.doc)
+        schema = read_local_schema("provider-offer.schema.json")
+        self.assertNotIn("relation", schema["$defs"]["bound"]["properties"])
+        self.assertFalse(schema["$defs"]["bound"]["additionalProperties"])
+
     def test_validity_interval_is_ordered_and_covers_the_instant(self):
         for interval in ((END, START), (START, START), ("2026-06-01T00:00:00Z", "2026-06-01T00:00:00.000000Z")):
             broken = offer(self.doc, self.bind, valid_from=interval[0], valid_to=interval[1])
@@ -203,6 +294,32 @@ class InteropRecords(unittest.TestCase):
             with self.subTest(evidence=evidence), self.assertRaises(InvalidContract):
                 validate_offer(broken, self.doc)
 
+    def test_requirement_trust_posture_must_be_positively_declared(self):
+        """Absence is the enforced posture; only an explicit WAIVED declaration is an opt-out."""
+        schema = read_local_schema("consumer-requirement.schema.json")
+        security = schema["properties"]["security"]
+        posture = security["properties"]["trust_posture"]
+        self.assertEqual(posture["$ref"], "#/$defs/trust_posture")
+        self.assertEqual(set(schema["$defs"]["trust_posture"]["enum"]), set(TRUST_POSTURES))
+        self.assertEqual(len(schema["$defs"]["trust_posture"]["enum"]), len(TRUST_POSTURES),
+                         "the posture enum and the code tuple are not the same size")
+        self.assertNotIn("trust_posture", security["required"],
+                         "an optional posture field keeps every pre-existing requirement conformant")
+        self.assertEqual(posture["default"], TRUST_DEFAULT_POSTURE)
+        derived = validate_requirement(self.need, self.doc)
+        self.assertEqual(derived["trust_policy_posture"], TRUST_DEFAULT_POSTURE)
+        self.assertEqual(derived["trust_policy_profiles"], [])
+        waived = requirement(self.doc, security={"profiles": [], "effects": ["read_only"],
+                                                 "trust_posture": "WAIVED"})
+        reported = validate_requirement(waived, self.doc)
+        self.assertEqual(reported["trust_policy_posture"], "WAIVED")
+        self.assertEqual(reported["trust_policy_profiles"], [])
+        for invented in ("MAYBE", "waived", "", None, True):
+            broken = requirement(self.doc, security={"profiles": [], "effects": ["read_only"],
+                                                     "trust_posture": invented})
+            with self.subTest(posture=invented), self.assertRaises(InvalidContract):
+                validate_requirement(broken, self.doc)
+
     def reasons(self, offers, bindings, need=None, as_of=AS_OF):
         result = match_offers(need or self.need, offers, self.doc, bindings, as_of)
         self.assertEqual(len(result["candidates"]), 1)
@@ -232,7 +349,10 @@ class InteropRecords(unittest.TestCase):
         id_changed = offer(self.doc, self.bind, contract={"id": "org.example.other", "version": self.doc["version"],
                                                           "sha256": digest(self.doc)})
         silent = offer(self.doc, self.bind, capabilities=[])
-        wider = offer(self.doc, self.bind, bounds={"freshness": {"unit": "ms", "range": ["0", "1000"]}})
+        short = offer(self.doc, self.bind, id="org.example.short_offer",
+                      bounds={"freshness": {"unit": "ms", "range": ["0", "100"]}})
+        raised = offer(self.doc, self.bind, id="org.example.raised_floor_offer",
+                       bounds={"freshness": {"unit": "ms", "range": ["50", "400"]}})
         undeclared = offer(self.doc, self.bind, bounds={})
         other_unit = offer(self.doc, self.bind, bounds={"freshness": {"unit": "s", "range": ["0", "1"]}})
         stranger = offer(self.doc, self.bind, identity={"provider": "org.example.unlisted",
@@ -246,7 +366,8 @@ class InteropRecords(unittest.TestCase):
                  (stale, ["VALIDITY_EXPIRED"]),
                  (pending, ["VALIDITY_PENDING"]),
                  (silent, ["CAPABILITY_UNSUPPORTED"]),
-                 (wider, ["OPERATING_BOUNDS_EXCEEDED"]),
+                 (short, ["OPERATING_BOUNDS_EXCEEDED"]),
+                 (raised, ["OPERATING_BOUNDS_EXCEEDED"]),
                  (undeclared, ["OPERATING_BOUNDS_EXCEEDED"]),
                  (other_unit, ["BOUND_UNIT_MISMATCH"]),
                  (stranger, ["IDENTITY_MISMATCH"]),
@@ -300,6 +421,39 @@ class InteropRecords(unittest.TestCase):
             match_offers(requirement(self.doc, contract={"id": "org.example.other", "version": "1.0.0",
                                                         "sha256": "3" * 64}), [self.offer], self.doc,
                          [self.bind], AS_OF)
+
+
+    def test_ir_interop_records_use_the_core_endpoint_and_unit_grammars(self):
+        """A record must not pass its own schema and then be refused as invalid.
+
+        The endpoint and unit forms are decided once, in core.md section 3 and in oaif.contract.
+        Both interop record schemas route their bound slots through defs carrying those exact
+        patterns, so the looser shapes an unvalidated schema would admit -- a redundant trailing
+        fractional zero, negative zero, and a rational over a denominator of one -- are refused at
+        the structural layer too.
+        """
+        from oaif.contract import RANGE_TOKEN_RX, UNIT_RX
+        for name in ("provider-offer", "consumer-requirement"):
+            schema = read_local_schema(f"{name}.schema.json")
+            with self.subTest(schema=name):
+                self.assertEqual(schema["$defs"]["exact"]["pattern"], RANGE_TOKEN_RX.pattern)
+                self.assertEqual(schema["$defs"]["unit"]["pattern"], UNIT_RX.pattern)
+                self.assertEqual(schema["$defs"]["bound"]["properties"]["unit"]["$ref"],
+                                 "#/$defs/unit")
+                self.assertEqual(schema["$defs"]["bound"]["properties"]["range"]["items"]["$ref"],
+                                 "#/$defs/exact")
+                # Bound as the root, with the document's $defs supplied, so the relative
+                # pointers inside it resolve the way they do in a whole-record instance.
+                checker = Draft202012Validator({"$defs": schema["$defs"], "$ref": "#/$defs/bound"})
+                for bad in ("1.0", "1.50", "-0", "3/1"):
+                    self.assertFalse(checker.is_valid({"unit": "m", "range": [bad, "2"]}),
+                                     f"{bad} passes the schema but oaif.contract refuses it")
+                for spaced in ("m /s", "m ", "é", "m/s/"):
+                    self.assertFalse(checker.is_valid({"unit": spaced, "range": ["1", "2"]}),
+                                     f"{spaced!r} is admitted as a unit code")
+                for good in ("1", "-1", "1.5", "-1/2", "0"):
+                    self.assertTrue(checker.is_valid({"unit": "m", "range": [good, "2"]}),
+                                    f"{good} is a declared endpoint form")
 
 
 if __name__ == "__main__":

@@ -79,9 +79,13 @@ it installs it, and is the authority for reproducing the consolidated verdict.
   tracked file changes without its row being re-derived, or when the inventory stops matching
   `git ls-files`. Editing any file in this repository, including this one, therefore requires
   re-deriving its manifest row inside the same change; the suite reports the artifact count of
-  the tree it runs on. The manifest's `source_revision`, `prior_ci_run` and `prior_ci_tests`
-  fields carry the evidence of an earlier revision and are not a claim about the run that ships
-  with them.
+  the tree it runs on. The manifest's `source_revision`, `last_settled_verdict_run`,
+  `last_settled_verdict_tests` and `last_settled_verdict_revision` fields, together with the
+  derived `verdict_at_source_revision` and `verdict_revision_relation`, carry the evidence of an
+  earlier settled run and are not a claim about the run that ships with them: the record excludes
+  itself, so it is necessarily written after the last run that can settle it, and the derived
+  relation states where that run's revision sits relative to the revision the record pins instead
+  of leaving the reader to infer an attestation that no run made.
 
 ## Current derived snapshot
 
@@ -388,25 +392,25 @@ it settles.
 | [50469899095](https://github.com/zarc-labs/OAIF/actions/runs/50469899095) | `e75da773d34d5202db4287450a7535d0ed1d04c2` | pull request #248 (`feat/oaif-200-central-repairs`: the `interop` pin deduplication, the README CLI-inventory pointer and the `requirements.md` end-of-line normalization) | completed, conclusion `success`; the single gating job reports `Ran 386 tests in 78.078s` followed by `OK`, CPython 3.12.16 |
 | [50469910805](https://github.com/zarc-labs/OAIF/actions/runs/50469910805) | `3638f2521bcd6cca6064359138c20a99efd5fb7e` | pull request #247 (`feat/oaif-2-0-0-wave3i`, the ASAM XCP measurement and calibration slice) | completed, conclusion `success`; the single gating job reports `Ran 387 tests in 80.819s` followed by `OK`, CPython 3.12.16 |
 | [50470221713](https://github.com/zarc-labs/OAIF/actions/runs/50470221713) | `56b6e8618005fdf382a11776f64a28d3faa6b291` | push to `pre-main` (the merge commit of #248) | completed, conclusion `success`; the single gating job reports `Ran 386 tests in 106.037s` followed by `OK`, CPython 3.12.16 |
-| [50470699282](https://github.com/zarc-labs/OAIF/actions/runs/50470699282) | `e817861d088fba23cd3d225ad5cf9618acb44913` | push to `pre-main` (the merge commit of #247) | completed, conclusion `success`; the single gating job reports `Ran 387 tests in 80.700s` followed by `OK`, CPython 3.12.16. This is the settled run the preceding freeze record cites as `prior_ci_run`. The fast-forward promotion of the same revision to `main` is a separate run, [50470963357](https://github.com/zarc-labs/OAIF/actions/runs/50470963357), recorded in the next row; one run carries one trigger. |
+| [50470699282](https://github.com/zarc-labs/OAIF/actions/runs/50470699282) | `e817861d088fba23cd3d225ad5cf9618acb44913` | push to `pre-main` (the merge commit of #247) | completed, conclusion `success`; the single gating job reports `Ran 387 tests in 80.700s` followed by `OK`, CPython 3.12.16. This is the settled run the preceding freeze record cites as `last_settled_verdict_run`. The fast-forward promotion of the same revision to `main` is a separate run, [50470963357](https://github.com/zarc-labs/OAIF/actions/runs/50470963357), recorded in the next row; one run carries one trigger. |
 | [50470963357](https://github.com/zarc-labs/OAIF/actions/runs/50470963357) | `e817861d088fba23cd3d225ad5cf9618acb44913` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job reports `Ran 387 tests in 90.259s` followed by `OK`, measured from that run's own job log on 2026-12-19. |
 | [50471240697](https://github.com/zarc-labs/OAIF/actions/runs/50471240697) | `64e9b7819b2a2cf7cf626b20494d5f441a687d76` | pull request #249 (`feat/oaif-200-wire-final`, the exact single-member wire plan slice) | completed, conclusion `success`; the single gating job reports `Ran 408 tests in 101.927s` followed by `OK`, CPython 3.12.16 |
 | [50471597974](https://github.com/zarc-labs/OAIF/actions/runs/50471597974) | `da2ad0d93604974a5d5b91ff4778c59c48a008c7` | push to `pre-main` (the merge commit of #249) | completed, conclusion `success`; the single gating job reports `Ran 408 tests in 75.828s` followed by `OK`, CPython 3.12.16 |
 | [50479716678](https://github.com/zarc-labs/OAIF/actions/runs/50479716678) | `eb13d1b58255692efd59f9bc05216fd3713722ec` | push to `pre-main` (the merge commit of #253) | completed, conclusion `success`; the single gating job reports `Ran 426 tests in 88.033s` followed by `OK`, measured from that run's own job log on 2026-12-19. |
-| [50479745799](https://github.com/zarc-labs/OAIF/actions/runs/50479745799) | `eb13d1b58255692efd59f9bc05216fd3713722ec` | push to `main` (the merge commit of #253) | completed, conclusion `success`; job `155758999904` reports `Ran 426 tests in 87.451s` followed by `OK`. This is the settled run the freeze record cites as `prior_ci_run` after the Dependabot restoration, measured from that job's own log. The `pre-main` push of the same revision is the separate run in the row above; one run carries one trigger. |
+| [50479745799](https://github.com/zarc-labs/OAIF/actions/runs/50479745799) | `eb13d1b58255692efd59f9bc05216fd3713722ec` | push to `main` (the merge commit of #253) | completed, conclusion `success`; job `155758999904` reports `Ran 426 tests in 87.451s` followed by `OK`. This is the settled run the freeze record cites as `last_settled_verdict_run` after the Dependabot restoration, measured from that job's own log. The `pre-main` push of the same revision is the separate run in the row above; one run carries one trigger. |
 | [50486234170](https://github.com/zarc-labs/OAIF/actions/runs/50486234170) | `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434` | push to `pre-main` (the merge commit of #261, the freeze re-pin for the CONTRIBUTING procedure row) | completed, conclusion `success`; the single gating job reports `Ran 426 tests in 88.206s` followed by `OK`, measured from that run's own job log on 2026-12-19. |
 | [50486247927](https://github.com/zarc-labs/OAIF/actions/runs/50486247927) | `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job reports `Ran 426 tests in 84.253s` followed by `OK`, CPython 3.12.16, measured from that job's own log. This is the current pinned main verdict the "Current derived snapshot" section above cites. |
 
 The `main` and `pre-main` tips at the time these rows were written are `e817861d088f`
 (the merge of #247, promoted by fast-forward) and `da2ad0d93604974a5d5b` (the merge of
 #249) respectively; `da2ad0d93604974a5d5b` is the settled premise the freeze record below
-cites (`prior_ci_run` 50471597974, `prior_ci_tests` 408), measured from that run's own job
+cites (`last_settled_verdict_run` 50471597974, `last_settled_verdict_tests` 408), measured from that run's own job
 log. The 408 methods are 387 plus the 21 `test_we_*` wire checks, and the suite has no
 skips, so all 21 execute.
 
 Recorded 2026-12-19, as a dated sibling of the paragraph above rather than a correction of
 it: both `main` and `pre-main` stood at `eb13d1b58255692efd59f9bc05216fd3713722ec`, and the
-freeze record then cited `prior_ci_run` 50479745799 with `prior_ci_tests` 426 after the
+freeze record then cited `last_settled_verdict_run` 50479745799 with `last_settled_verdict_tests` 426 after the
 restored `.github/dependabot.yml` forced a re-pin (`test_exact_frozen_inventory` requires
 one row per tracked file except the record itself). That citation is a measurement of run
 `50479745799`, which settled `success` on `eb13d1b58255692efd59f9bc05216fd3713722ec`; it is

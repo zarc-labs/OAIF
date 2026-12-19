@@ -13,10 +13,12 @@ import json
 import unittest
 
 from oaif import composition, outcome
-from oaif.composition import (check_accumulated_profiles, check_contract_outcomes, check_dialect,
-                              check_registry_membership, check_seam, enum_values, facet_field,
-                              freshness_facet, kind_named_by, member_kinds, pinned_contract_limit,
-                              profile_registry, state_modes, timing_class_order, validate_composition)
+from oaif.composition import (accumulate_obligations, check_accumulated_profiles,
+                              check_contract_outcomes, check_dialect, check_registry_membership,
+                              check_seam, enum_values, facet_field, facet_required_fields,
+                              freshness_facet, kind_named_by, member_kinds, merge_shape,
+                              pinned_contract_limit, profile_registry, state_modes,
+                              timing_class_order, validate_composition)
 from oaif.contract import ROOT, InvalidContract, digest, load, read_local_schema, validate
 
 EX = ROOT / "examples"
@@ -64,6 +66,20 @@ def declaring_outcomes(name, member, categories):
     """A copy of an example contract with one member outcome declaration added."""
     document = contract(name)
     document["members"][member]["outcomes"] = list(categories)
+    return document
+
+
+def without_facet(name, facet, profiles):
+    """A copy of an example contract with one facet group deleted and its profile list replaced.
+
+    The profile list has to change with the facet: oaif.contract.validate refuses a contract whose
+    selected profile requires the group that was deleted, so the deletion only reaches a review as
+    a contract that never claimed the group.
+    """
+    document = contract(name)
+    del document["facets"][facet]
+    document["version"] = "1.0.1"
+    document["profiles"] = profiles
     return document
 
 
@@ -156,6 +172,21 @@ class GraphIncompatibilities(unittest.TestCase):
         self.assertTrue(derived <= set(registry))
         self.assertEqual(result["runtime_conformance"], "NOT_ASSESSED")
         self.assertEqual(result["deployment_eligibility"], "NOT_ASSESSED")
+        # The accumulated set is more than those names: the review merges the facet values the
+        # profiles select and reports which pins stated them, which is what makes "accumulate and
+        # never weaken" a mechanism instead of a union of labels.
+        accumulation = result["accumulation"]
+        pinned_by_alias = {alias: next(doc for doc in docs if doc["id"] == pin["id"])
+                           for alias, pin in graph["contracts"].items()}
+        self.assertEqual({(row["facet"], row["field"]) for row in accumulation["bounds"]}
+                         | {(row["facet"], row["field"]) for row in accumulation["not_assessed"]}
+                         | {("state", "mode")},
+                         {(facet, field) for facet in composition.COMPARED_FACETS
+                          for field in facet_required_fields(facet)})
+        self.assertEqual(accumulation["state_modes"]["declared_by"], {})
+        self.assertEqual(sorted(accumulation["timing_classes"]["declared_by"]),
+                         sorted(alias for alias, doc in sorted(pinned_by_alias.items())
+                                if "timing" in (doc.get("facets") or {})))
 
 
 class Derivation(unittest.TestCase):
@@ -182,6 +213,31 @@ class Derivation(unittest.TestCase):
             facet_field("resource", "max_bytes_that_was_never_declared")
         with self.assertRaises(InvalidContract):
             enum_values("distribution", "partition", ("replay_later",))
+        # The seam presence pass and the accumulation both take their field lists from the schema,
+        # so a facet field that gains or loses requiredness changes the review instead of silently
+        # narrowing it. The two omission classes cover every compared facet exactly once.
+        self.assertEqual(set(composition.CARRIED_FACETS) | set(composition.NEUTRAL_OMISSION_FACETS),
+                         set(composition.COMPARED_FACETS))
+        self.assertEqual(set(composition.CARRIED_FACETS) & set(composition.NEUTRAL_OMISSION_FACETS),
+                         set())
+        for facet in composition.COMPARED_FACETS:
+            with self.subTest(facet=facet):
+                declared = facets[facet]
+                if "properties" in declared:
+                    expected = [field for field in declared["required"]
+                                if field in declared["properties"]]
+                else:
+                    shared = set(declared["oneOf"][0]["required"])
+                    for variant in declared["oneOf"][1:]:
+                        shared &= set(variant["required"])
+                    expected = sorted(shared)
+                self.assertTrue(expected, facet + " declares no required field to compare")
+                self.assertEqual(list(facet_required_fields(facet)), expected)
+        # The merged numeric fields exist in the schema and are the kinds the merge can read.
+        for facet, field in list(composition.CEILING_FIELDS) + list(composition.REQUIREMENT_FIELDS):
+            with self.subTest(field=facet + "." + field):
+                self.assertEqual(facet_field(facet, field), field)
+                self.assertIn(merge_shape(facet, field), ("integer", "nanoseconds"))
 
     def test_cp_state_modes_and_member_kinds_are_derived(self):
         facets = interface()["$defs"]["facets"]["properties"]
@@ -234,7 +290,8 @@ class ProfileComposition(unittest.TestCase):
             validate_composition(graph, docs)
         registry, _ = profile_registry()
         with self.assertRaises(InvalidContract):
-            check_accumulated_profiles(["stateless"], {"stateful"}, registry, {}, {}, member_kinds())
+            check_accumulated_profiles(["stateless"], {"stateful"}, registry, {}, {}, member_kinds(),
+                                       timing_class_order())
 
     def test_cp_composed_state_profiles_conflict_without_a_claim(self):
         # The pin that contradicts itself is never the same document: stateful_config selects
@@ -467,6 +524,236 @@ class TimingAndResource(unittest.TestCase):
         del omitted["Out"]["facets"]["timing"]["freshness_ns"]
         with self.assertRaisesRegex(InvalidContract, r"facets\.timing\.freshness_ns"):
             check_seam("Bridge", ["In"], ["Out"], dict(incoming, **omitted), classes, freshness)
+
+
+class SeamDeclarations(unittest.TestCase):
+    """Which one-sided facet declarations a seam may not hide behind.
+
+    Every monotonicity rule in check_seam is presence-guarded, so these cases decide which omissions
+    are refusals and which are accepted, and the accepted ones are pinned here as assertions rather
+    than left implicit: an omission this reviewer does not refuse must still reach the report (see
+    AccumulatedObligations), and a refusal must not become a blanket rejection of unequal facets.
+    """
+
+    def test_cp_seam_may_not_drop_the_carried_delivery_facet(self):
+        silent = without_facet("embedded_speed", "delivery", ["embedded", "realtime"])
+        graph, docs = chain("Speed", "Slow", contract("embedded_speed"), silent)
+        with self.assertRaisesRegex(InvalidContract,
+                                    r"facets\.delivery: .*does not reach the output") as caught:
+            validate_composition(graph, docs)
+        self.assertIn("components.Bridge.Speed>Slow", str(caught.exception))
+        # The same deletion one field at a time is refused for the same reason: the seam cannot
+        # compare an obligation one side has stopped stating, and the field list is the schema's.
+        classes, freshness = timing_class_order(), freshness_facet()
+        carried = contract("fleet_events")["facets"]["delivery"]
+        self.assertTrue(set(carried) >= set(facet_required_fields("delivery")))
+        partial = dict(carried)
+        del partial["reliability"]
+        seam_docs = {"In": {"facets": {"delivery": dict(carried)}},
+                     "Out": {"facets": {"delivery": partial}}}
+        with self.assertRaisesRegex(InvalidContract,
+                                    r"facets\.delivery\.reliability: .*stopped stating"):
+            check_seam("Bridge", ["In"], ["Out"], seam_docs, classes, freshness)
+
+    def test_cp_outgoing_facet_addition_over_a_silent_input_is_accepted(self):
+        # Adding an obligation downstream is not a weakening: profiles.md binds a facet to the
+        # contract that selects the profile requiring it. This is the shape the checked-in
+        # mixed_system review pins at Gateway, which consumes a contract declaring no facet at all.
+        silent = without_facet("embedded_speed", "delivery", ["embedded", "realtime"])
+        graph, docs = chain("Slow", "Speed", silent, contract("embedded_speed"))
+        self.assertEqual(validate_composition(graph, docs)["status"], "VALID_REVIEW_GRAPH")
+
+    def test_cp_claimed_facet_must_be_stated_on_both_sides_of_a_seam(self):
+        no_timing = without_facet("embedded_speed", "timing", ["embedded"])
+        graph, docs = chain("Speed", "Slow", contract("embedded_speed"), no_timing,
+                            profiles=["realtime"])
+        with self.assertRaisesRegex(InvalidContract,
+                                    r"facets\.timing: .*stated on both sides of a path"):
+            validate_composition(graph, docs)
+        graph, docs = chain("Slow", "Speed", no_timing, contract("embedded_speed"),
+                            profiles=["realtime"])
+        with self.assertRaisesRegex(InvalidContract,
+                                    r"facets\.timing: .*stated on both sides of a path"):
+            validate_composition(graph, docs)
+        # A field the claim requires, dropped inside a facet both sides declare, is refused too.
+        classes, freshness = timing_class_order(), freshness_facet()
+        narrow = {"max_payload_bytes": 16, "max_memory_bytes": 4096, "allocation": "static"}
+        wide = dict(narrow, max_concurrency=1)
+        with self.assertRaisesRegex(InvalidContract, r"facets\.resource\.max_concurrency: "
+                                                     r".*claims the resource obligation"):
+            check_seam("Bridge", ["In"], ["Out"],
+                       {"In": {"facets": {"resource": narrow}}, "Out": {"facets": {"resource": wide}}},
+                       classes, freshness, claimed_facets=("resource",))
+
+    def test_cp_whole_facet_omission_without_a_claim_is_reported_not_refused(self):
+        # Measured and deliberately accepted: an outgoing pin may drop a facet the incoming pin
+        # declares when the composition claims nothing for itself. Refusing this shape would refuse
+        # examples/compositions/mixed_system.json, whose Compute seam consumes embedded_speed's
+        # timing facet and offers ai_perception with no timing facet at all, and which
+        # tests/test_future_interoperability.py and the CLI case in README.md assert as a review
+        # that passes. The specification sentence this rests on is profiles.md's composition-level
+        # rule that an obligation a profile adds binds the entity that selects it; the orchestrator
+        # must decide whether the neutral direction is normative or the example set is wrong.
+        no_timing = without_facet("embedded_speed", "timing", ["embedded"])
+        graph, docs = chain("Speed", "Slow", contract("embedded_speed"), no_timing)
+        result = validate_composition(graph, docs)
+        self.assertEqual(result["status"], "VALID_REVIEW_GRAPH")
+        rows = {(row["facet"], row["field"]): row for row in result["accumulation"]["bounds"]}
+        self.assertEqual(sorted(rows[("timing", "freshness_ns")]["omitted_by"]), ["Slow"])
+
+    def test_cp_identical_facet_declarations_still_pass_the_seam(self):
+        # Positive control: the presence checks above cannot be a blanket rejection of unequal or
+        # absent facets, because a pair that declares the same groups and values still reviews.
+        twin = contract("embedded_speed")
+        twin["version"] = "1.0.1"
+        self.assertEqual(digest(twin) != digest(contract("embedded_speed")), True)
+        graph, docs = chain("Speed", "Twin", contract("embedded_speed"), twin)
+        result = validate_composition(graph, docs)
+        self.assertEqual(result["status"], "VALID_REVIEW_GRAPH")
+        classes, freshness = timing_class_order(), freshness_facet()
+        same = {"In": {"facets": {"delivery": dict(contract("fleet_events")["facets"]["delivery"])}},
+                "Out": {"facets": {"delivery": dict(contract("fleet_events")["facets"]["delivery"])}}}
+        self.assertIsNone(check_seam("Bridge", ["In"], ["Out"], same, classes, freshness,
+                                    claimed_facets=("delivery",)))
+
+    def test_cp_accumulated_state_modes_conflict_without_a_joining_component(self):
+        # external_observation selects no profile, so no profile name conflicts here: the two pins
+        # declare mutually exclusive state modes and no component joins them, which is exactly the
+        # pair the seam rule cannot see and the bare profile-name union never compared.
+        stateless = contract("external_observation")
+        self.assertNotIn("profiles", stateless)
+        stateless["facets"] = {"state": {"mode": "stateless"}}
+        graph, docs = pinned({"Cfg": contract("stateful_config"), "Null": stateless})
+        with self.assertRaisesRegex(InvalidContract, "state-mode contradiction") as caught:
+            validate_composition(graph, docs)
+        self.assertEqual(str(caught.exception).split(":", 1)[0], "facets.state.mode")
+        # One declared mode across the pins accumulates without a contradiction, and the checked-in
+        # stateful pair (stateful_config, simulator) states the same mode twice.
+        agreed = pinned({"Cfg": contract("stateful_config"), "Sim": contract("simulator")})
+        self.assertEqual(validate_composition(*agreed)["status"], "VALID_REVIEW_GRAPH")
+        self.assertEqual(validate_composition(*agreed)["accumulation"]["state_modes"]["declared"],
+                         ["stateful"])
+
+
+class AccumulatedObligations(unittest.TestCase):
+    """The facet algebra behind the accumulated profile names, and what it refuses to claim."""
+
+    def mixed(self):
+        graph = load(EX / "compositions" / "mixed_system.json")
+        names = ("embedded_speed", "ai_perception", "fleet_events", "external_observation")
+        return graph, [contract(name) for name in names]
+
+    def by_alias(self, graph, docs):
+        """alias -> the pinned document, resolved through the pin's own id rather than by order."""
+        return {alias: next(doc for doc in docs if doc["id"] == pin["id"])
+                for alias, pin in graph["contracts"].items()}
+
+    def test_cp_accumulation_reports_merged_bounds_and_omissions(self):
+        graph, docs = self.mixed()
+        rows = {(row["facet"], row["field"]): row
+                for row in validate_composition(graph, docs)["accumulation"]["bounds"]}
+        self.assertEqual(set(rows), set(composition.CEILING_FIELDS) | set(composition.REQUIREMENT_FIELDS))
+        pinned_by_alias = self.by_alias(graph, docs)
+        for facet, field in composition.CEILING_FIELDS:
+            row = rows[(facet, field)]
+            declared = {alias: int(doc["facets"][facet][field])
+                        for alias, doc in sorted(pinned_by_alias.items())
+                        if facet in (doc.get("facets") or {}) and field in doc["facets"][facet]}
+            self.assertEqual(row["declared_by"], declared, field)
+            self.assertEqual(row["omitted_by"], sorted(set(pinned_by_alias) - set(declared)), field)
+            self.assertEqual(row["basis"], composition.CEILING_BASIS, field)
+            # The accumulated ceiling is the strictest declared one, and it is stated as a
+            # declaration: nothing here measures a target or grants conformance.
+            self.assertEqual(row["accumulated"], min(declared.values()) if declared else None, field)
+        for facet, field in composition.REQUIREMENT_FIELDS:
+            row = rows[(facet, field)]
+            self.assertEqual(row["basis"], composition.REQUIREMENT_BASIS, field)
+            declared = list(row["declared_by"].values())
+            self.assertEqual(row["accumulated"], max(declared) if declared else None, field)
+        # A pin that declares no timing facet is named as an omission rather than counted as
+        # agreement, which is how the presence-guarded seam rules stop being invisible.
+        self.assertIn("Perception", rows[("timing", "freshness_ns")]["omitted_by"])
+
+    def test_cp_unmergeable_facet_fields_are_recorded_not_assessed(self):
+        graph, docs = self.mixed()
+        accumulation = validate_composition(graph, docs)["accumulation"]
+        merged = {(row["facet"], row["field"]) for row in accumulation["bounds"]}
+        others = {(row["facet"], row["field"]): row for row in accumulation["not_assessed"]}
+        schema_covered = {(facet, field) for facet in composition.COMPARED_FACETS
+                          for field in facet_required_fields(facet)}
+        self.assertEqual(merged | set(others) | {("state", "mode")}, schema_covered,
+                         "the accumulation does not account for every facet field a seam could read")
+        self.assertFalse(merged & set(others))
+        for row in accumulation["not_assessed"]:
+            with self.subTest(field=row["facet"] + "." + row["field"]):
+                # NOT_ASSESSED is the module's existing disposition token: no new state word and no
+                # claim stronger than the declaration supports.
+                self.assertEqual(row["status"], "NOT_ASSESSED")
+                self.assertTrue(row["reason"])
+        for field in ("reliability", "ordering", "overflow", "deduplication"):
+            self.assertIn(("delivery", field), others)
+        self.assertIn(("resource", "allocation"), others)
+        self.assertIn(("timing", "class"), others)
+        self.assertEqual(accumulation["timing_classes"]["status"], "NOT_ASSESSED")
+        self.assertEqual(merge_shape("timing", "clock"), "identifier")
+        self.assertEqual(merge_shape("delivery", "reliability"), "policy")
+        self.assertEqual(merge_shape("resource", "max_payload_bytes"), "integer")
+        self.assertEqual(merge_shape("timing", "freshness_ns"), "nanoseconds")
+
+    def test_cp_accumulation_invents_no_shared_numeric_subject(self):
+        # Two pins may bound different queues: a composition joins contracts, never members, so no
+        # pair of declared bounds is jointly unsatisfiable and the review must not refuse one. The
+        # rows report both values instead of claiming the pair can be met.
+        wide = contract("embedded_speed")
+        wide["version"] = "1.0.1"
+        wide["facets"]["delivery"]["history"] = wide["facets"]["delivery"]["queue_depth"]
+        narrow = contract("fleet_events")
+        narrow["version"] = "1.0.1"
+        narrow["facets"]["delivery"]["queue_depth"] = 1
+        narrow["facets"]["delivery"]["history"] = 1
+        graph, docs = pinned({"Fast": wide, "Slow": narrow})
+        result = validate_composition(graph, docs)
+        self.assertEqual(result["status"], "VALID_REVIEW_GRAPH")
+        rows = {(row["facet"], row["field"]): row for row in result["accumulation"]["bounds"]}
+        self.assertGreater(rows[("delivery", "history")]["accumulated"],
+                           rows[("delivery", "queue_depth")]["accumulated"])
+        self.assertEqual(validate(docs[0])["id"], wide["id"])
+        self.assertEqual(validate(docs[1])["id"], narrow["id"])
+
+    def test_cp_claimed_timing_profile_needs_a_substantiated_class(self):
+        # Each pin below is valid alone: the simulation profile requires the timing facet but is not
+        # a critical path, so oaif.contract.validate accepts the least-obligation class on it. Only
+        # the composition's own claim turns that declaration into an obligation the review has to be
+        # able to substantiate.
+        droppable = contract("simulator")
+        droppable["version"] = "1.0.1"
+        droppable["facets"]["timing"]["class"] = timing_class_order()[-1]
+        self.assertEqual(validate(droppable)["id"], droppable["id"])
+        graph, docs = pinned({"Sim": droppable}, profiles=["simulation"])
+        with self.assertRaisesRegex(InvalidContract,
+                                    "cannot accumulate a timing obligation"):
+            validate_composition(graph, docs)
+        supported = contract("simulator")
+        supported["version"] = "1.0.2"
+        self.assertNotEqual(supported["facets"]["timing"]["class"], timing_class_order()[-1])
+        self.assertEqual(validate_composition(*pinned({"Sim": supported},
+                                                      profiles=["simulation"]))["status"],
+                         "VALID_REVIEW_GRAPH")
+
+    def test_cp_accumulate_obligations_is_callable_on_the_pins_alone(self):
+        graph, docs = self.mixed()
+        pinned_by_alias = self.by_alias(graph, docs)
+        accumulation = accumulate_obligations(pinned_by_alias, timing_class_order(),
+                                             freshness_facet())
+        self.assertEqual(accumulation["state_modes"]["declared_by"], {})
+        classes = timing_class_order()
+        self.assertEqual(accumulation["timing_classes"]["least_obligation"], classes[-1])
+        self.assertEqual(accumulation["timing_classes"]["strictest"],
+                         min(pinned_by_alias[a]["facets"]["timing"]["class"]
+                             for a in accumulation["timing_classes"]["declared_by"]))
+        with self.assertRaisesRegex(InvalidContract, "state-mode contradiction"):
+            accumulate_obligations({"A": {"facets": {"state": {"mode": "stateless"}}},
+                                    "B": contract("stateful_config")}, classes, "timing")
 
 
 class OutcomeSet(unittest.TestCase):

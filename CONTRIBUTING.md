@@ -3,6 +3,8 @@
 Follow the usability-first design principle in README and the governance guide.
 Use clear English, meaningful names, an example and a traceable acceptance test for every new rule. Keep changes focused, preserve license notices and comply with the Developer Certificate of Origin and repository review policy. Submit to pre-main, verify with the documented commands and request review. No bypass of branch protections or unapproved production claims. Do not include real vehicle data, secrets, restricted OEM interfaces or unsupported certification claims.
 
+Sign-off is enforced, not advisory: this repository sets `web_commit_signoff_required`, so every commit in a pull request must carry a `Signed-off-by:` trailer naming its author, and a branch whose commits omit it cannot merge even with a green verdict. Create it with `git commit -s`. To repair a branch that already landed without one, use `git rebase --signoff <base>`, which only adds trailers, and prove that by an empty `git diff --stat` against the pre-rebase tip before pushing. Commit signing is a different question and stays NOT RUN here: `required_signatures` is disabled on both protected branches, so a `Signing: NOT RUN.` trailer in a commit body is an accurate record, not an omission to be papered over.
+
 ## Dependency updates
 
 `.github/dependabot.yml` opens weekly `pip` and `github-actions` pull requests against
@@ -14,11 +16,12 @@ or an action-SHA bump changes a pinned row, so the record is stale the moment th
 dependency changes.
 
 Land the updater change together with a regenerated record: commit the dependency change,
-then run `python -m oaif baseline-build --prior-run <run id> --prior-tests <test count>` and
-commit the record. The writer refuses uncommitted tracked bytes, so the dependency change
-must be committed first. Both arguments describe an earlier settled run and must be read
-from that run's own job log — `prior_ci_run` and `prior_ci_tests` are measurements, and a
-queued or in-flight run is not one. This sequence was reproduced on the head of PR #258 on
+then run `python -m oaif baseline-build --verdict-run <run id> --verdict-tests <test count>
+--verdict-revision <that run's head_sha>` and commit the record. The writer refuses uncommitted
+tracked bytes, so the dependency change must be committed first. All three arguments describe an
+earlier settled run and must be read from that run's own log and metadata —
+`last_settled_verdict_run`, `last_settled_verdict_tests` and `last_settled_verdict_revision` are
+measurements, and a queued or in-flight run is not one. This sequence was reproduced on the head of PR #258 on
 2026-12-19: the unmodified head failed `tests.test_baseline` and `tests.test_freeze_integrity`
 (3 failures, 1 error, including "rows disagree with the blob bytes at the commit that carries
 them"), and the same head with a regenerated record passed all 22 tests.

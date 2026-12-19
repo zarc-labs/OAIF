@@ -14,13 +14,33 @@
       "type": "string",
       "pattern": "^[0-9a-f]{40}(?![\\s\\S])"
     },
-    "prior_ci_run": {
+    "last_settled_verdict_run": {
       "type": "integer",
-      "minimum": 1
+      "minimum": 1,
+      "description": "Hosted Actions run identifier of the most recent consolidated verdict that settled before this manifest was written. It is not a verdict about source_revision: this manifest excludes itself, so it is necessarily the commit after the run it can cite."
     },
-    "prior_ci_tests": {
+    "last_settled_verdict_tests": {
       "type": "integer",
-      "minimum": 1
+      "minimum": 1,
+      "description": "Test-method count read from that run's own job log."
+    },
+    "last_settled_verdict_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}(?![\\s\\S])",
+      "description": "The commit that run checked out, read from the run's own head_sha. Measured, never inferred from a later revision."
+    },
+    "verdict_at_source_revision": {
+      "type": "boolean",
+      "description": "Derived, never authored: true only when last_settled_verdict_revision equals source_revision, i.e. the cited run really settled at the revision this manifest freezes."
+    },
+    "verdict_revision_relation": {
+      "enum": [
+        "EQUAL_TO_FROZEN_REVISION",
+        "STRICT_ANCESTOR_OF_FROZEN_REVISION",
+        "DIVERGENT_FROM_FROZEN_REVISION",
+        "UNDETERMINED_HISTORY_ABSENT"
+      ],
+      "description": "Derived from the two revisions and, where both commit objects are readable, from git's own ancestor test. DIVERGENT_FROM_FROZEN_REVISION is refused by the writer: a run outside this lineage attests nothing. UNDETERMINED_HISTORY_ABSENT states that the checkout could not read the pair rather than concluding it was unrelated."
     },
     "counts": {
       "type": "object",
@@ -106,8 +126,11 @@
     "format",
     "status",
     "source_revision",
-    "prior_ci_run",
-    "prior_ci_tests",
+    "last_settled_verdict_run",
+    "last_settled_verdict_tests",
+    "last_settled_verdict_revision",
+    "verdict_at_source_revision",
+    "verdict_revision_relation",
     "counts",
     "files"
   ],
