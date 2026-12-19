@@ -101,3 +101,178 @@ odxtools==11.8.0
 # beside pyxcp itself, and those five are resolved by pip at install time and are NOT pinned here, as with
 # the odxtools closure above. Imported only inside the slice function and never at module scope.
 pyxcp==0.31.0
+# ASAM A2L description model for the a2l_description_u32 slice. Measured on the Python
+# Package Index: a2lmodel 0.0.2 publishes a pure-python wheel, a2lmodel-0.0.2-py3-none-any.whl
+# at sixteen thousand seven hundred eighty-four bytes, beside a twenty thousand eight hundred
+# thirteen byte source archive, so no compiled extension and no platform wheel is resolved and
+# the same archive serves every runner architecture. It requires at least Python three point
+# eight and declares no install requirements at all: its only declared dependencies are the six
+# development extras, pytest, pytest-cov, black, isort, flake8 and mypy, none of which the
+# import needs, so installing it into the pinned verification environment adds exactly one
+# distribution and no transitive closure, unlike pyxcp and odxtools above. Its metadata declares
+# no licence, so the upstream terms are NOT_RECORDED here and the global rights-clearance gate
+# stays blocked rather than inferred from availability. Imported only inside the slice function
+# and never at module scope.
+a2lmodel==0.0.2
+# ais140-parser 1.0.0: the INDIA-AIS140 slice. Its PyPI metadata declares License: MIT together with
+# the OSI classifier License :: OSI Approved :: MIT License and no license_expression, while the
+# published wheel ships no license file at all: its namelist is nine entries, three modules, two
+# test modules and four dist-info records, so the declaration is the only license text available.
+# MIT is permissive and this repository is Apache-2.0, so unlike the scapy, pyxcp and odxtools
+# entries this pin raises no copyleft question, and it stays test-only like every other row here:
+# no OAIF artifact is distributed with or linked against it and no OAIF consumer is asked for it.
+# It is pure python: for a linux x86_64 cp312 runner the only file pip selects is
+# ais140_parser-1.0.0-py3-none-any.whl at 6582 bytes, whose WHEEL record says Root-Is-Purelib: true
+# and Tag: py3-none-any, and that archive contains no compiled extension, so no ABI wheel is
+# resolved and nothing is loaded beyond python source. Its metadata declares requires_python >=3.6,
+# wider than the single py3-none-any wheel it publishes. It declares no requirements at all: the
+# Requires-Dist field is absent, yet importing ais140.parser brings pandas into the process, which
+# was measured in a fresh interpreter as absent before the import and present after it. That
+# import resolves inside this environment because asammdf 8.8.35 is pinned above and declares
+# pandas>=2.2.2, and the resolved verification environment carries pandas 3.1.2, so the slice adds
+# no dataframe dependency of its own. Installing this release into the pinned verification
+# environment was measured with --dry-run --ignore-installed to say Would install
+# ais140-parser-1.0.0 and with --report to resolve exactly one install entry, so the added-package
+# delta is zero beside the library itself and nothing further needs pinning. Two caveats: the
+# wheel also installs a top-level tests package, which the repository's own tests directory
+# shadows only because the suite runs from the repository root, and the parser mutates the header
+# tables of the instance that widens them, so the slice builds a fresh parser per observation.
+# Imported only inside the slice function and never at module scope.
+ais140-parser==1.0.0
+# home-assistant-chip-clusters 2025.7.0: the MATTER slice. Its PyPI metadata declares License:
+# Apache with the OSI classifier Apache Software License and ships the LICENSE file, so it is
+# Apache-2.0 like this repository, and the two libraries it pulls in declare BSD License (aenum)
+# and MIT (dacite). It is test-only: no OAIF artifact is distributed with or linked against it and
+# no OAIF consumer is asked for it. For a Linux x86_64 Python 3.12 runner the only published
+# archive is the pure-python wheel home_assistant_chip_clusters-2025.7.0-py3-none-any.whl at
+# 176688 bytes, and it carries no compiled extension at all: the installed tree holds eighteen
+# files, none of them shared objects, the largest being the generated cluster model. Importing it
+# adds nothing to sys.path, which was measured before and after the import, and the top-level chip
+# package is a namespace package with no __init__.py, which is why the transport module of the same
+# name fails to import. Its metadata declares requires_python >=3.7 while its classifiers stop at
+# Python 3.9 and the wheel tag is the ABI-free py3-none-any, so neither the ceiling nor the tag
+# restricts the runner. It declares two requirements, dacite and aenum, both unbounded and neither
+# pinned above nor present in the resolved verification environment. Installing this release into
+# the pinned verification environment was measured to add exactly aenum 3.1.18 and dacite 1.9.3
+# beside it, and those two are resolved by pip at install time and are NOT pinned here, as with the
+# odxtools and pyxcp closures above. The 34179858-byte home-assistant-chip-core wheel, which carries
+# the compiled Matter stack, is deliberately not installed: the slice needs the cluster data model
+# and the TLV codec only. Imported only inside the slice function and never at module scope.
+home-assistant-chip-clusters==2025.7.0
+# NVIDIA CUDA binding layer for the cuda_host_bindings_u32 slice. Measured on the Python Package
+# Index: cuda-bindings 13.5.1 declares the Apache-2.0 licence, the same terms as this repository, and
+# requires at least Python three point eleven. It publishes twenty-eight archives and not one of them
+# is a pure-python wheel: every archive is interpreter and platform tagged, so for the Linux x86_64
+# Python three point twelve runner the only resolvable wheel is
+# cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl at eight million
+# three hundred seventy-one thousand five hundred twenty-five bytes, whose digest begins fb2dc7ec7576.
+# Unlike the pure-python slices above this archive carries compiled extensions, and the consolidated
+# job resolves the ABI wheel for it, as it does for pyxcp. Its only non-extra requirement is
+# cuda-pathfinder at version one point four point two or newer, which is Apache-2.0, requires nothing,
+# and publishes exactly one pure-python archive; installing this release therefore adds
+# cuda-pathfinder 1.10.1 beside it and that is resolved by pip at install time and is NOT pinned here,
+# as with the odxtools, pyxcp and chip closures above. Its cuda-toolkit and nvidia-cudla requirements
+# are extras and platform guards and are not pulled by a default install. No CUDA driver library is
+# present on the runner and none is installed here: the slice records the layer's own refusal naming
+# the driver library and libnvrtc rather than reading it as a compatible device, and no kernel launch,
+# device memory, stream, graph, peer or accelerator behaviour is claimed. Imported only inside the
+# slice function and never at module scope.
+cuda-bindings==13.5.1
+# AMD HIP binding layer for the rocm_host_bindings_u32 slice. Measured on the Python Package Index:
+# rocm-bindings-hip 10.0.0.0.1.2 declares the MIT licence and requires at least Python three point
+# nine. It publishes three archives, all of them compiled and platform tagged, and none is pure
+# python, so the Linux x86_64 runner resolves
+# rocm_bindings_hip-10.0.0.0.1.2-cp312-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+# at three million one hundred fifty-one thousand one hundred eighty bytes, digest beginning 9d31be6c1a4c.
+# Its single non-extra requirement is rocm-bindings-core constrained to the ten point zero line, which
+# is also MIT, requires nothing, publishes three compiled archives and resolves on the same runner to a
+# two hundred sixty-six thousand six byte abi3 wheel, digest beginning 5f6111926679. Both distributions
+# carry the identical release string, which is why the pin guard checks the two of them together. No
+# ROCm runtime is present on the runner and none is installed here: the slice records the binding
+# layer's own dlopen refusal naming libamdhip64 and libhiprtc rather than reading it as a compatible
+# device, and no kernel launch, device memory, stream, peer or accelerator behaviour is claimed.
+# Imported only inside the slice function and never at module scope.
+rocm-bindings-hip==10.0.0.0.1.2
+rocm-bindings-core==10.0.0.0.1.2
+# ROS 2 bag reader and CDR codec for the ros2_cdr_u32 slice. Measured on the Python Package Index:
+# rosbags 0.11.11 declares the Apache-2.0 licence, the same terms as this repository, and requires at
+# least Python three point ten. It publishes a pure-python wheel, rosbags-0.11.11-py3-none-any.whl at
+# one hundred fifty-one thousand five hundred sixty-one bytes, digest beginning 16963a7ebac4, beside a
+# three hundred fifty-one thousand seven hundred twenty-eight byte source archive, so no compiled
+# extension of its own is resolved and the same archive serves every runner architecture. Its
+# unconditional requirements are apsw, lz4, numpy and ruamel.yaml, with backports.zstd only below
+# Python three point fourteen and typing-extensions only below three point twelve; numpy is already
+# pinned above for other slices. Installing this release into the pinned verification environment was
+# measured to add exactly apsw 3.55.0.0, backports.zstd 1.9.0 and ruamel.yaml 0.19.1 beside rosbags
+# itself, and those are resolved by pip at install time and are NOT pinned here, as with the odxtools,
+# pyxcp and chip closures above, even though apsw and backports.zstd publish ABI-tagged wheels that the
+# runner resolves. The slice reads only the CDR serialiser, the interface definition parser and the
+# type hash, none of which needs a bag file, so no file is read from or written to disk and no ROS 2
+# daemon, discovery service, participant, publisher or subscriber is contacted. Imported only inside
+# the slice function and never at module scope.
+rosbags==0.11.11
+# franca-idl 0.1.11: the Franca IDL slice. Its PyPI metadata declares License: MIT with no
+# license classifier at all, and neither the wheel nor the sdist ships a LICENSE or COPYING file:
+# the wheel holds only franca_idl/__init__.py, franca_idl/__init__.pyi, franca_idl/py.typed,
+# franca_idl/franca_idl.abi3.so and the dist-info, and the sdist holds Cargo.lock, Cargo.toml,
+# PKG-INFO, README.md, pyproject.toml and the five source directories. The declaration is
+# therefore the only license artifact, which is recorded here rather than resolved. It is a
+# third-party Rust implementation of a Franca FIDL subset (the published Project-URL repository is
+# github.com/TimMeiwald/minimal-fidl, not the Franca project itself) and it states in its own
+# description that it is not complete, so it stays test-only: no OAIF artifact is distributed with
+# or linked against it and no OAIF consumer is asked for it. Unlike the pure-python slices above it
+# publishes no py3-none-any wheel at all; for a Linux x86_64 Python 3.12 runner the selected file is
+# franca_idl-0.1.11-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl at 312672 bytes, one of
+# twenty-seven published wheels spanning cp38-abi3 and cp313-cp313t tags while the metadata declares
+# requires_python >=3.8, so the declared floor is below the abi3 tag and no wheel names 3.12. That
+# archive carries exactly one compiled extension, franca_idl/franca_idl.abi3.so at 710776 bytes
+# unpacked, and the package init is the single line from .franca_idl import * among four others, so
+# importing the package loads that extension. It declares no requirement at all: requires_dist is
+# absent from the metadata, so nothing here is reused and nothing new is pulled. Installing this
+# release into the pinned verification environment was measured to add exactly one package,
+# franca-idl itself, per the recorded install report. Imported only inside the slice function and
+# never at module scope.
+franca-idl==0.1.11
+# Protobuf runtime for the osi_sensor_view_u32 slice. Measured on the Python Package Index: protobuf
+# 7.37.1 declares the BSD-3-Clause licence and requires at least Python three point ten, and it
+# declares no requirements at all. It publishes a pure-python wheel, protobuf-7.37.1-py3-none-any.whl
+# at one hundred eighty-one thousand four hundred fifty-seven bytes, beside abi3 wheels for each
+# supported platform, so the runner takes the compiled upb wheel and the pure wheel remains available.
+# It is not a new dependency: it has always been the protobuf runtime of this suite, arriving as an
+# unpinned transitive requirement of the grpcio-tools and grpcio pins above, which are why the slice's
+# own guard could not state a version it could rely on. Pinning the release the slice was measured
+# against makes that guard deterministic rather than newly resolved, and it is the version the
+# verification container reports. grpcio-tools 1.86.1, grpcio 1.86.1 and protobuf 7.37.1 were measured
+# together in the consolidated container before this slice was accepted. Imported only inside the
+# slice function and never at module scope.
+protobuf==7.37.1
+# ASAM OpenSCENARIO authoring model for the openscenario_u32 slice. Measured on the Python Package
+# Index: scenariogeneration 0.16.7 publishes a pure-python wheel, scenariogeneration-0.16.7-py3-none-any.whl
+# at two hundred eighty thousand six hundred fifty-two bytes, beside a three hundred twenty-one thousand
+# seven hundred two byte source archive, declares the Mozilla Public License Version 2.0 and requires at
+# least Python three point nine. Unlike the single-distribution slices above it declares five requirements,
+# which is why this block is seven lines rather than one: numpy is already pinned at 2.3.5 and satisfies
+# the scipy bound, while scipy 1.18.1 (a thirty-five million three hundred forty-four thousand one hundred
+# ninety-nine byte cp312-cp312-manylinux_2_17_x86_64 wheel, requiring numpy above two point zero and below
+# two point eight, and at least Python three point twelve, which the verdict job's pinned 3.12.16 on
+# ubuntu-24.04 meets), lxml 6.2.1 (BSD-3-Clause, at least Python three point eight, cp312 manylinux wheels
+# and no non-extra requirement), xmlschema 4.3.2 (a pure wheel, at least Python three point ten, requiring
+# elementpath above five point one point three and below six), elementpath 5.1.4 (a pure wheel, at least
+# Python three point ten, no non-extra requirement), pyclothoids 0.2.0 (a three million seven hundred six
+# thousand two hundred thirty-three byte cp312-cp312-manylinux_2_17_x86_64 wheel declaring pybind11 above
+# two point four as a runtime requirement) and pybind11 3.1.0 (a pure header-only wheel at three hundred
+# nineteen thousand four hundred two bytes, at least Python three point nine, no non-extra requirement) are
+# absent from the environment today. Each is recorded here rather than left to resolve at install time, so
+# the slice's version guard measures against a closed set. scipy is the only scientific-computing entry and
+# it arrives through the pinned OpenSCENARIO model rather than as a direct dependency of this suite. The
+# licence field is empty for xmlschema, elementpath and pyclothoids, so the upstream terms are NOT_RECORDED
+# here and the global rights-clearance gate stays blocked rather than inferred from availability; the scenario
+# and road documents this slice writes are synthetic and no ASAM specification text is redistributed. Imported
+# only inside the slice function and never at module scope.
+scenariogeneration==0.16.7
+scipy==1.18.1
+lxml==6.2.1
+xmlschema==4.3.2
+elementpath==5.1.4
+pyclothoids==0.2.0
+pybind11==3.1.0

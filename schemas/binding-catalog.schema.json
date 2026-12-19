@@ -120,7 +120,17 @@
               "profinet_dcp_rtc_u32",
               "ble_att_u32",
               "odx_dop_u32",
-              "xcp_can_u32"
+              "xcp_can_u32",
+              "openscenario_u32",
+              "osi_sensor_view_u32",
+              "franca_idl_u32",
+              "ros2_cdr_u32",
+              "rocm_host_bindings_u32",
+              "cuda_host_bindings_u32",
+              "matter_tlv_u32",
+              "tsn_8021q_frame_u32",
+              "ais140_packet_u32",
+              "a2l_description_u32"
             ]
           },
           "profile_version": {
@@ -236,7 +246,17 @@
                     "profinet_dcp_rtc_u32",
                     "ble_att_u32",
                     "odx_dop_u32",
-                    "xcp_can_u32"
+                    "xcp_can_u32",
+                    "openscenario_u32",
+                    "osi_sensor_view_u32",
+                    "franca_idl_u32",
+                    "ros2_cdr_u32",
+                    "rocm_host_bindings_u32",
+                    "cuda_host_bindings_u32",
+                    "matter_tlv_u32",
+                    "tsn_8021q_frame_u32",
+                    "ais140_packet_u32",
+                    "a2l_description_u32"
                   ]
                 },
                 "profile_version": {

@@ -4,7 +4,7 @@
 
 ## Single global register
 
-[Catalog](catalog.json) is a versioned, machine-readable evaluation backlog. Its 103 entries (63 executable reference slices, 40 planned/not-tested) cover global standards, regional automotive initiatives and deployment domains. It is intentionally open-ended. Region tags describe evaluation scope, not market share, legal applicability or an exhaustive map of countries. Links are publisher/evaluation entry points; confirm exact current editions, native implementations, licenses and rights before a qualification campaign. No proprietary mappings are asserted.
+[Catalog](catalog.json) is a versioned, machine-readable evaluation backlog. Its 103 entries (73 executable reference slices, 30 planned/not-tested) cover global standards, regional automotive initiatives and deployment domains. It is intentionally open-ended. Region tags describe evaluation scope, not market share, legal applicability or an exhaustive map of countries. Links are publisher/evaluation entry points; confirm exact current editions, native implementations, licenses and rights before a qualification campaign. No proprietary mappings are asserted.
 
 States:
 

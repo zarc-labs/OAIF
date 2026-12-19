@@ -53,6 +53,16 @@ PROFILES={
     "ble_att_u32": "Bluetooth low-energy attribute-protocol read, write, notification, blob, MTU-exchange and error PDUs inside host-controller acl frames, plus the security-manager pairing request, encoded and dissected by the pinned message model",
     "odx_dop_u32": "AUTOSAR ODX request parameters bound to a uint32 data object property, encoded and dissected by the pinned diagnostic object model through short-name and absolute references, positional layout, byte-order and width behaviour",
     "xcp_can_u32": "ASAM XCP measurement and download request framing, the checksum algorithm table, response dissection and the CAN transport identifier and filtering model, encoded and dissected by the pinned master model",
+    "a2l_description_u32": "ASAM MCD-2 MC description parsed into measurement, characteristic, memory-segment and XCP protocol-layer tables by the pinned A2L model, re-serialised and parsed again",
+    "ais140_packet_u32": "AIS-140 vehicle-tracking sentence framing, header tables, positional dissection and checksum helper carried by the pinned third-party parser",
+    "tsn_8021q_frame_u32": "IEEE 802.1Q, 802.1ad and 802.1ah priority tags and the IEEE 802.1AB LLDP bridge TLVs, encoded and dissected by the pinned frame model",
+    "matter_tlv_u32": "Matter cluster attribute TLV encoding, dissection and tag-width behaviour and the pinned cluster data model tables read through the generated model",
+    "cuda_host_bindings_u32": "NVIDIA CUDA binding-layer copy descriptor, handle wrappers, error tables and PTX version map, encoded and dissected in-process with no CUDA library present",
+    "rocm_host_bindings_u32": "AMD HIP binding-layer copy descriptor, pointer wrappers, result and version tables encoded and dissected in-process with no ROCm runtime installed",
+    "ros2_cdr_u32": "ROS 2 interface definition parsed, CDR-encapsulated and dissected by the pinned rosbags typestore, with its sequences, alignment, conversions and RIHS-01 type hashes",
+    "franca_idl_u32": "Franca IDL interface, type collection, enumeration and version-block model parsed by the pinned franca-idl parser",
+    "osi_sensor_view_u32": "Open Simulation Interface shaped sensor view, ground-truth extensions, headers and detection records encoded, dissected and re-rendered by the pinned protobuf model",
+    "openscenario_u32": "ASAM OpenSCENARIO 1.x scenario and its paired OpenDRIVE road authored through the pinned model, schema-validated and re-parsed with the observation carried as a document parameter",
 }
 
 def plan(contract,member,profile):
@@ -2470,4 +2480,3125 @@ def xcp_can_u32(contract,p,value):
     """Encode and dissect one observation with the pinned XCP model and its CAN transport framing."""
     p=check_plan(contract,p,"xcp_can_u32");n=checked_value(contract,p,value)
     _xcp_exchange(n)
+    return _result(contract,p,n)
+
+_A2LMODEL = "0.0.2"
+
+
+def _a2lmodel_pinned():
+    """Refuse any a2lmodel other than the pinned A2L description model."""
+    import importlib.metadata as metadata
+    found = metadata.version("a2lmodel")
+    if found != _A2LMODEL:
+        fail("native", f"a2lmodel {_A2LMODEL} is the pinned A2L description model, found {found}")
+
+
+_A2L_ELEMENT_NAMES = ["A2LBlock", "A2LModel", "A2LParser", "AxisPts", "BlockBuilder",
+                      "Characteristic", "CompuMethod", "CompuVTab", "DaqConfig", "DaqEvent",
+                      "Function", "Group", "Measurement", "MemorySegment", "PageInfo",
+                      "ProtocolLayer", "RecordLayout", "SegmentInfo", "XcpOnCanConfig",
+                      "XcpOnCanFdConfig"]
+
+_A2L_DICT_KEYS = ["axis_pts", "characteristics", "compu_methods", "compu_vtabs", "daq",
+                  "daq_events", "functions", "groups", "measurements", "memory_segments",
+                  "module_name", "project_name", "protocol_layer", "raw_blocks",
+                  "record_layouts", "xcp_on_can"]
+
+
+def _a2l_description_text(n):
+    """One repository-authored description carrying the observation in every address slot."""
+    hx = "0x" + format(n, "x")
+    return "\n".join([
+        "ASAP2_VERSION 1 61",
+        "/begin PROJECT OaifMinimum \"OAIF minimum description\"",
+        "/begin HEADER \"0001.00.00\"",
+        "/end HEADER",
+        "/begin MODULE OaifEcu \"minimum module\"",
+        "/begin IF_DATA XCPplus",
+        "/begin PROTOCOL_LAYER",
+        "1000 1 2 3 4 5 6 7 240 255",
+        "BYTE_ORDER_MSBL_FIRST ADDRESS_GRANULARITY_DWORD",
+        "OPTIONAL_CMD GET_VERSION",
+        "OPTIONAL_CMD SET_MTA",
+        "COMMUNICATION_MODE_SUPPORTED MASTER 4 1",
+        "/end PROTOCOL_LAYER",
+        "/end IF_DATA",
+        "/begin IF_DATA XCPplus",
+        "/begin DAQ",
+        "DYNAMIC 64 32 1",
+        "IDENTIFICATION_FIELD_TYPE_2",
+        "GRANULARITY_ODT_ENTRY_SIZE_DAQ 1 2",
+        "BIT_STIM_SUPPORTED",
+        "/begin EVENT",
+        "1",
+        "\"OaifEvent\"",
+        "\"OE\"",
+        "DAQ",
+        "8 1000 1 0",
+        "/end EVENT",
+        "/end DAQ",
+        "/end IF_DATA",
+        "/begin IF_DATA XCPplus",
+        "/begin XCP_ON_CAN",
+        "100",
+        "CAN_ID_BROADCAST 0x457",
+        "CAN_ID_MASTER 0x456",
+        "CAN_ID_SLAVE 0x455",
+        "BAUDRATE 500000",
+        "SAMPLE_POINT 87",
+        "SAMPLE_RATE_3",
+        "BTL_CYCLES 9",
+        "SJW 1",
+        "SYNC_EDGE_PASSIVE",
+        "/begin CAN_FD",
+        "MAX_DLC_REQUIRED",
+        "MAX_DLC 64",
+        "CAN_FD_DATA_TRANSFER_BAUDRATE 2000000",
+        "SECONDARY_SAMPLE_POINT 80",
+        "TRANSCEIVER_DELAY_COMPENSATION 4",
+        "/end CAN_FD",
+        "/end XCP_ON_CAN",
+        "/end IF_DATA",
+        "/begin MOD_PAR",
+        "/begin MOD_COMMON \"common\"",
+        "BYTE_ORDER_MSBL_FIRST",
+        "DEPOSIT ABSOLUTE",
+        "/end MOD_COMMON",
+        "/begin MEMORY_SEGMENT OaifCode \"code segment\"",
+        "CODE FLASH",
+        "INTERN " + hx + " 0x1000 -1 -1 -1 -1 -1",
+        "/begin IF_DATA",
+        "/begin XCPplus",
+        "/begin SEGMENT",
+        "0 2 0 0 0",
+        "/begin CHECKSUM",
+        "XCP_CRC_16",
+        "/end CHECKSUM",
+        "/begin PAGE",
+        "0 ECU_ACCESS_READ XCP_READ_ACCESS_ALLOWED XCP_WRITE_ACCESS_DENIED",
+        "/end PAGE",
+        "/begin PAGE",
+        "1 ECU_ACCESS_READ_WRITE XCP_READ_ACCESS_ALLOWED XCP_WRITE_ACCESS_ALLOWED",
+        "/end PAGE",
+        "/end SEGMENT",
+        "/end XCPplus",
+        "/end IF_DATA",
+        "/end MEMORY_SEGMENT",
+        "/end MOD_PAR",
+        "/begin RECORD_LAYOUT RL_Oaif",
+        "FNC_VALUE 1",
+        "NOP 3",
+        "REC_LAYOUT_VERSION_4 254",
+        "/end RECORD_LAYOUT",
+        "/begin COMPU_METHOD CM_IDENT",
+        "\"identity\"",
+        "IDENTICAL",
+        "\"%6.1\"",
+        "\"unitless\"",
+        "COEFFS 0 1 0 0 0 0",
+        "/end COMPU_METHOD",
+        "/begin COMPU_VTAB CV_STATE",
+        "\"state\"",
+        "TAB_VERB",
+        "2",
+        "0 \"idle\"",
+        "1 \"live\"",
+        "/end COMPU_VTAB",
+        "/begin MEASUREMENT OaifMeas",
+        "\"observation value\"",
+        "UBYTE",
+        "CM_IDENT",
+        "1 65535",
+        "ECU_ADDRESS " + hx,
+        "SYMBOL_LINK \"OaifSymbol\" 2",
+        "/end MEASUREMENT",
+        "/begin CHARACTERISTIC OaifChar",
+        "\"observation parameter\"",
+        "VALUE",
+        hx,
+        "RL_Oaif",
+        "0",
+        "CM_IDENT",
+        "0",
+        "4294967295",
+        "SYMBOL_LINK \"OaifParam\" 0",
+        "/end CHARACTERISTIC",
+        "/begin AXIS_PTS OaifAxis",
+        "\"observation axis\"",
+        hx,
+        "OaifMeas",
+        "RL_Oaif",
+        "4",
+        "CM_IDENT",
+        "3",
+        "0",
+        "10",
+        "BYTE_ORDER_MSB_FIRST",
+        "FORMAT \"%8.2\"",
+        "/end AXIS_PTS",
+        "/begin GROUP OaifGroup",
+        "\"observation group\"",
+        "/begin REF_MEASUREMENT",
+        "OaifMeas",
+        "/end REF_MEASUREMENT",
+        "/end GROUP",
+        "/begin FUNCTION OaifFunction",
+        "\"observation function\"",
+        "/begin LOC_MEASUREMENT",
+        "OaifMeas",
+        "OaifChar",
+        "/end LOC_MEASUREMENT",
+        "/end FUNCTION",
+        "/end MODULE",
+        "/end PROJECT",
+    ])
+
+
+def _a2l_description_exchange(n):
+    """Carry one observation through the pinned A2L parser, its element tables and its writer."""
+    _a2lmodel_pinned()
+    from a2lmodel import a2l_model as am
+    import json
+    hx = "0x" + format(n, "x")
+    counted = "305419896"
+    text = _a2l_description_text(n)
+    parser = am.A2LParser()
+    model = parser.parse_text(text)
+    if (model.project_name, model.module_name) != ("OaifMinimum", "OaifEcu"):
+        fail("native", f"the description header block reports {(model.project_name, model.module_name)} rather than the reviewed project and module names")
+    if text.count("\n") + 1 != 142:
+        fail("native", f"the authored description is {text.count(chr(10)) + 1} lines rather than the reviewed one hundred forty-two that carry every element")
+    if sorted(name for name in _A2L_ELEMENT_NAMES if not hasattr(am, name)):
+        fail("native", f"the pinned model no longer publishes {sorted(name for name in _A2L_ELEMENT_NAMES if not hasattr(am, name))} of the reviewed element classes")
+    root = model.raw_blocks[0]
+    if root.name != "ROOT" or [c.name for c in root.children] != ["PROJECT"] or root.lines != ["ASAP2_VERSION 1 61"]:
+        fail("native", f"the block tree root is {root.name} holding {[c.name for c in root.children]} with loose lines {root.lines}; the reviewed tree keeps the version line outside the project block")
+    proj = root.get_first_child("PROJECT")
+    if proj.args != ["OaifMinimum", "OAIF minimum description"]:
+        fail("native", f"the project block arguments are {proj.args!r}; the reviewed tokenizer folds the quoted long identifier into one argument")
+    if root.get_first_child("project") is not proj or proj.get_children("NOPE") != [] or proj.get_first_child("NOPE") is not None:
+        fail("native", "the reviewed case-insensitive child lookup or the empty answer for an unknown block name changed")
+    module = proj.get_first_child("MODULE")
+    if [c.name for c in module.children] != ["IF_DATA", "IF_DATA", "IF_DATA", "MOD_PAR",
+                                             "RECORD_LAYOUT", "COMPU_METHOD", "COMPU_VTAB",
+                                             "MEASUREMENT", "CHARACTERISTIC", "AXIS_PTS",
+                                             "GROUP", "FUNCTION"]:
+        fail("native", f"the module holds {[c.name for c in module.children]} rather than the twelve reviewed child blocks")
+    if proj.get_first_child("HEADER").lines != []:
+        fail("native", f"the header block retains {proj.get_first_child('HEADER').lines!r}; the reviewed parser records quoted header text only in the block arguments")
+    pl = model.protocol_layer
+    if pl is None:
+        fail("native", "the pinned parser reports no protocol layer for a description that carries one, so the reviewed XCP configuration is not being read")
+    if (pl.version, pl.byte_order, pl.address_granularity) != (1000, "BYTE_ORDER_MSBL_FIRST", "ADDRESS_GRANULARITY_DWORD"):
+        fail("native", f"the protocol layer reports {(pl.version, pl.byte_order, pl.address_granularity)} rather than the reviewed version, byte order and address granularity")
+    if pl.timing_values != [1, 2, 3, 4, 5, 6, 7, 240, 255]:
+        fail("native", f"the timing run reads {pl.timing_values} rather than the nine reviewed integers up to the byte-order keyword")
+    if (pl.max_cto, pl.max_dto) != (7, 240):
+        fail("native", f"the pinned parser reports the command and data maxima as {(pl.max_cto, pl.max_dto)}; the reviewed reading takes the third and second integers from the end of the run, so the description's final integer 255 is never reported as a maximum")
+    if pl.optional_cmds != ["GET_VERSION", "SET_MTA"] or pl.communication_mode != "MASTER" or (pl.master_max_bs, pl.master_min_st) != (4, 1):
+        fail("native", f"the optional-command list, communication mode and master pair read {(pl.optional_cmds, pl.communication_mode, pl.master_max_bs, pl.master_min_st)} rather than the reviewed values; the pinned model stores the token following COMMUNICATION_MODE_SUPPORTED, which is the MASTER keyword and not its mode value")
+    if len(pl.raw) != 5:
+        fail("native", f"the protocol layer keeps {len(pl.raw)} raw lines rather than the reviewed five")
+    dq = model.daq
+    if dq is None or (dq.mode, dq.max_daq, dq.max_event_channel, dq.min_daq) != ("DYNAMIC", 64, 32, 1):
+        fail("native", f"the acquisition configuration reads {None if dq is None else (dq.mode, dq.max_daq, dq.max_event_channel, dq.min_daq)} rather than the reviewed dynamic mode with sixty-four lists, thirty-two channels and one minimum")
+    if (dq.identification_field_type, dq.odt_entry_granularity_daq, dq.max_odt_entry_size_daq, dq.max_odt_entry_size_stim, dq.bit_stim_supported) != ("IDENTIFICATION_FIELD_TYPE_2", "GRANULARITY_ODT_ENTRY_SIZE_DAQ", 1, None, True):
+        fail("native", f"the acquisition granularity fields read {(dq.identification_field_type, dq.odt_entry_granularity_daq, dq.max_odt_entry_size_daq, dq.max_odt_entry_size_stim, dq.bit_stim_supported)}; the pinned model stores the granularity keyword without its suffix and reads only the DAQ-side entry size")
+    if len(model.daq_events) != 1 or model.daq_events is model.daq.events:
+        fail("native", f"the event list holds {len(model.daq_events)} entries and is {'the same object' if model.daq_events is model.daq.events else 'a copy'}; the reviewed model copies the acquisition events")
+    ev = dq.events[0]
+    if (ev.name, ev.short_name, ev.event_channel_number, ev.type, ev.max_daq_list, ev.cycle, ev.time_unit, ev.priority) != ("", None, 1, "DAQ", 8, 1000, 1, 0):
+        fail("native", f"the event reads {(ev.name, ev.short_name, ev.event_channel_number, ev.type, ev.max_daq_list, ev.cycle, ev.time_unit, ev.priority)}; the pinned model only accepts a name from a token that still carries its quotes, and the tokenizer removes them first, so an event name is never recorded")
+    xc = model.xcp_on_can
+    if (xc.version, xc.can_id_broadcast, xc.can_id_master, xc.can_id_slave, xc.baudrate, xc.sample_point, xc.btl_cycles, xc.sjw) != (100, 1111, 1110, 1109, 500000, 87, 9, 1):
+        fail("native", f"the CAN layer reads {(xc.version, xc.can_id_broadcast, xc.can_id_master, xc.can_id_slave, xc.baudrate, xc.sample_point, xc.btl_cycles, xc.sjw)} rather than the reviewed identifiers and bit timing")
+    if (xc.sample_rate, xc.sync_edge, xc.max_dlc_required, xc.max_bus_load, xc.can_id_get_daq_clock_multicast) != (None, None, False, None, None):
+        fail("native", f"the CAN layer reports {(xc.sample_rate, xc.sync_edge, xc.max_dlc_required, xc.max_bus_load, xc.can_id_get_daq_clock_multicast)}; the pinned reader needs a key and a value on one line, so the single-token ASAM keywords SAMPLE_RATE_3, SYNC_EDGE_PASSIVE and MAX_DLC_REQUIRED are not carried")
+    fd = xc.can_fd
+    if (fd.max_dlc, fd.data_transfer_baudrate, fd.secondary_sample_point, fd.tdc, fd.max_dlc_required, fd.sample_point) != (64, 2000000, 80, "4", False, None):
+        fail("native", f"the flexible-data-rate layer reads {(fd.max_dlc, fd.data_transfer_baudrate, fd.secondary_sample_point, fd.tdc, fd.max_dlc_required, fd.sample_point)}; the transceiver delay value is kept as text rather than as a number")
+    ms = model.memory_segments[0]
+    if (ms.name, ms.long_identifier, ms.class_type, ms.memory_type, ms.size, ms.address) != ("OaifCode", "code segment", "CODE", "FLASH", 4096, n):
+        fail("native", f"the memory segment reports {(ms.name, ms.long_identifier, ms.class_type, ms.memory_type, ms.size, ms.address)} rather than the reviewed class, type, size and the observation as its address")
+    if ms.attributes != ["-1", "-1", "-1", "-1", "-1"] or not isinstance(ms.address, int):
+        fail("native", f"the segment carries {ms.attributes!r} of type {type(ms.address).__name__}; the reviewed surplus reserved tokens stay text")
+    si = ms.segment_info
+    if si is None:
+        fail("native", "the segment reports no nested interface data, so the reviewed page model is not being read")
+    if (si.segment_number, si.num_pages, si.address_extension, si.compression_method, si.encryption_method, si.checksum_type) != (0, 2, 0, 0, 0, "XCP_CRC_16"):
+        fail("native", f"the segment information reads {(si.segment_number, si.num_pages, si.address_extension, si.compression_method, si.encryption_method, si.checksum_type)} rather than the reviewed five integers and checksum name")
+    if len(si.pages) != 2 or (si.pages[0].page_number, si.pages[0].ecu_access, si.pages[0].xcp_read_access, si.pages[0].xcp_write_access) != (0, "ECU_ACCESS_READ", "XCP_READ_ACCESS_ALLOWED", "XCP_WRITE_ACCESS_DENIED"):
+        fail("native", f"the page table reads {[(p.page_number, p.ecu_access, p.xcp_read_access, p.xcp_write_access) for p in si.pages]} rather than the reviewed two pages with their three access tokens")
+    rl = model.record_layouts[0]
+    if rl.entries != ["FNC_VALUE 1", "NOP 3", "REC_LAYOUT_VERSION_4 254"]:
+        fail("native", f"the record layout entries are {rl.entries!r}; the reviewed model keeps each whole line as one entry without tokenising it")
+    cm = model.compu_methods[0]
+    if (cm.name, cm.description, cm.method_type, cm.format_str, cm.unit, cm.coeffs) != ("CM_IDENT", "identity", "IDENTICAL", "%6.1", "unitless", [0.0, 1.0, 0.0, 0.0, 0.0, 0.0]):
+        fail("native", f"the computation method reads {(cm.name, cm.description, cm.method_type, cm.format_str, cm.unit, cm.coeffs)} rather than the reviewed identity method with six floating-point coefficients")
+    cv = model.compu_vtabs[0]
+    if (cv.tab_type, cv.entries) != ("TAB_VERB", [(0, "idle"), (1, "live")]):
+        fail("native", f"the verbal table reads {(cv.tab_type, cv.entries)} rather than the reviewed two counted pairs")
+    me = model.measurements[0]
+    if (me.name, me.description, me.datatype, me.compu_method, me.params, me.address, me.symbol_link) != ("OaifMeas", "observation value", "UBYTE", "CM_IDENT", [], None, ("OaifSymbol", 2)):
+        fail("native", f"the measurement reads {(me.name, me.description, me.datatype, me.compu_method, me.params, me.address, me.symbol_link)} rather than the reviewed typed measurement with its symbol link")
+    if me.ecu_address != n or (me.lower_limit, me.upper_limit) != (1.0, 65535.0):
+        fail("native", f"the measurement carries {me.ecu_address} with limits {(me.lower_limit, me.upper_limit)} rather than the observation at an ECU address and the reviewed floating-point limit pair")
+    ch = model.characteristics[0]
+    if (ch.name, ch.char_type, ch.address, ch.record_layout, ch.compu_method, ch.max_diff, ch.symbol_link) != ("OaifChar", "VALUE", n, "RL_Oaif", "CM_IDENT", 0.0, ("OaifParam", 0)):
+        fail("native", f"the characteristic reads {(ch.name, ch.char_type, ch.address, ch.record_layout, ch.compu_method, ch.max_diff, ch.symbol_link)} rather than the reviewed value characteristic at the observation address")
+    if (ch.lower_limit, ch.upper_limit) != (0.0, 4294967295.0):
+        fail("native", f"the characteristic limits read {(ch.lower_limit, ch.upper_limit)}; the reviewed parser takes one value per line for a characteristic, unlike the measurement pair on a single line")
+    ax = model.axis_pts[0]
+    if (ax.address, ax.input_quantity, ax.record_layout, ax.deposit, ax.compu_method, ax.max_axis_points, ax.format_str) != (n, "OaifMeas", "RL_Oaif", 4, "CM_IDENT", 3, "%8.2"):
+        fail("native", f"the axis reads {(ax.address, ax.input_quantity, ax.record_layout, ax.deposit, ax.compu_method, ax.max_axis_points, ax.format_str)} rather than the reviewed axis at the observation address")
+    if (ax.lower_limit, ax.upper_limit, ax.byte_order) != (0.0, 10.0, None):
+        fail("native", f"the axis reports {(ax.lower_limit, ax.upper_limit, ax.byte_order)}; the reviewed byte-order keyword on its own is not read because the model needs the ASAM form written as a key and a value")
+    if model.groups[0].ref_measurements != ["OaifMeas"] or model.functions[0].loc_measurements != ["OaifMeas", "OaifChar"]:
+        fail("native", f"the reference lists read {(model.groups[0].ref_measurements, model.functions[0].loc_measurements)} rather than the reviewed references")
+    if [len(model.measurements), len(model.characteristics), len(model.compu_methods), len(model.compu_vtabs), len(model.record_layouts), len(model.groups), len(model.functions), len(model.axis_pts), len(model.memory_segments), len(model.raw_blocks)] != [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]:
+        fail("native", f"the element counts are {[len(model.measurements), len(model.characteristics), len(model.compu_methods), len(model.compu_vtabs), len(model.record_layouts), len(model.groups), len(model.functions), len(model.axis_pts), len(model.memory_segments), len(model.raw_blocks)]} rather than one of each reviewed element")
+    written = model.to_a2l()
+    if "\n" in written or written.count("\r") < 100:
+        fail("native", f"the writer joins its lines with {written.count(chr(13))} carriage returns and {written.count(chr(10))} newlines rather than the reviewed bare carriage returns")
+    head = written.split("\r")
+    if head[0] != "ASAP2_VERSION 1 70" or head[2] != "/begin PROJECT OaifMinimum\"\"":
+        fail("native", f"the re-serialised description opens with {head[0]!r} and {head[2]!r}; the reviewed writer always states version 1 70 whatever the input declares and leaves no space before the project long identifier")
+    if "\t/begin A2ML" not in written or "\t/begin IF_DATA XCPplus" not in written:
+        fail("native", "the writer no longer emits the reviewed empty interface-description block or the XCPplus interface tag it writes for the protocol layer")
+    if [line.strip() for line in head if "0x" in line] != ["INTERN " + hx + " 0x1000", hx, "ECU_ADDRESS " + hx, hx]:
+        fail("native", f"the observation is written to {sorted(line.strip() for line in head if '0x' in line)} rather than the four reviewed address positions")
+    again = parser.parse_text(written)
+    if (again.measurements[0].ecu_address, again.characteristics[0].address, again.memory_segments[0].address, again.axis_pts[0].address) != (n, n, n, n):
+        fail("native", f"the observation survives re-serialisation in {(again.measurements[0].ecu_address, again.characteristics[0].address, again.memory_segments[0].address, again.axis_pts[0].address)} rather than in all four address positions")
+    if again.xcp_on_can is not None or again.daq is None or again.daq.max_odt_entry_size_daq is not None or again.daq.identification_field_type is not None:
+        fail("native", f"the re-read description reports the CAN layer as {again.xcp_on_can is not None} and the acquisition detail as {(None if again.daq is None else again.daq.identification_field_type, None if again.daq is None else again.daq.max_odt_entry_size_daq)}; the reviewed writer emits no CAN layer and drops the acquisition granularity tokens")
+    if again.memory_segments[0].segment_info is not None or again.memory_segments[0].long_identifier is not None or again.memory_segments[0].attributes != []:
+        fail("native", "the re-read segment keeps the reviewed page detail, long identifier or reserved attributes that the writer does not emit")
+    if again.measurements[0].symbol_link is not None or again.characteristics[0].symbol_link is not None:
+        fail("native", "the re-read description keeps a symbol link; the reviewed writer never emits one")
+    if again.characteristics[0].upper_limit is not None:
+        fail("native", f"the re-read characteristic upper limit is {again.characteristics[0].upper_limit}; the writer puts both limits on one line, which the characteristic reader consumes as its single lower value")
+    if (again.protocol_layer.max_cto, again.protocol_layer.max_dto, again.protocol_layer.optional_cmds, again.protocol_layer.communication_mode) != (255, 7, [], None):
+        fail("native", f"the re-read protocol layer reports {(again.protocol_layer.max_cto, again.protocol_layer.max_dto, again.protocol_layer.optional_cmds, again.protocol_layer.communication_mode)} rather than the reviewed drift: the writer appends the two maxima to the timing run and emits neither the optional commands nor the communication mode")
+    third = parser.parse_text(again.to_a2l())
+    if (third.protocol_layer.max_cto, third.protocol_layer.max_dto) != (240, 255):
+        fail("native", f"a third pass reports the maxima as {(third.protocol_layer.max_cto, third.protocol_layer.max_dto)}; the reviewed reading drifts back to the description's own pair rather than settling")
+    payload = model.to_dict()
+    if sorted(payload) != _A2L_DICT_KEYS:
+        fail("native", f"the mapping exposes {sorted(payload)} rather than the sixteen reviewed keys")
+    if json.loads(json.dumps(payload))["project_name"] != "OaifMinimum" or payload["measurements"][0]["ecu_address"] != n or len(payload["raw_blocks"]) != 1:
+        fail("native", "the model no longer survives a JSON round trip with the observation at the measurement address")
+    if payload["measurements"][0]["symbol_link"] != ("OaifSymbol", 2):
+        fail("native", f"the exported symbol link is {payload['measurements'][0]['symbol_link']!r}; the reviewed mapping keeps the stored pair as a tuple and only the JSON encoding turns it into a list")
+    if json.loads(json.dumps(payload))["measurements"][0]["symbol_link"] != ["OaifSymbol", 2]:
+        fail("native", f"the re-encoded symbol link is {json.loads(json.dumps(payload))['measurements'][0]['symbol_link']!r} rather than a two-element list")
+    if am.to_int("0x12345678") != 305419896 or am.to_int(counted) != 305419896 or am.to_int("0XABC") != 2748 or am.to_int("+7") != 7 or am.to_int("1_0") != 10:
+        fail("native", f"the integer reader now treats {(am.to_int('0x12345678'), am.to_int(counted), am.to_int('0XABC'), am.to_int('+7'), am.to_int('1_0'))} rather than three hundred and five million four hundred nineteen thousand eight hundred and ninety-six twice, 2748, seven and ten; hexadecimal, upper-case prefix, signed and underscore forms are all accepted")
+    if am.to_int(hx) != n:
+        fail("native", f"the observation read back from its own hexadecimal spelling is {am.to_int(hx)} rather than {n}")
+    if (am.to_int("1.5"), am.to_int("abc"), am.to_int("")) != (None, None, None):
+        fail("native", f"the integer reader reports {(am.to_int('1.5'), am.to_int('abc'), am.to_int(''))} rather than nothing for a fractional, a lettered and an empty token")
+    if am.to_float("2.5") != 2.5 or am.to_float("0x10") is not None or am.to_float("inf") != float("inf") or am.to_float("x") is not None:
+        fail("native", f"the decimal reader now treats a hexadecimal token as {am.to_float('0x10')!r} and an infinity as {am.to_float('inf')!r}; the reviewed reader never reads a hexadecimal as a decimal")
+    if am.strip_block_comments("a /* b\nc */ d") != "a  d" or am.strip_block_comments("a /* b") != "a /* b":
+        fail("native", f"the comment stripper reports {am.strip_block_comments('a /* b')!r} for an unterminated comment and {am.strip_block_comments('a /* b c */ d')!r} for a terminated one; the reviewed rule spans lines, removes the comment and leaves both surrounding spaces")
+    if am.tokenize_line('NAME "Long Description" VALUE') != ["NAME", "Long Description", "VALUE"]:
+        fail("native", f"the tokenizer returns {am.tokenize_line('NAME ' + chr(34) + 'Long Description' + chr(34) + ' VALUE')!r} rather than grouping a quoted long name into one token")
+    if am.unquote('"x"') != "x" or am.unquote("'x'") != "x" or am.unquote("x") != "x" or am.unquote('"') != '"':
+        fail("native", f"the quote remover reports {(am.unquote(chr(34) + 'x' + chr(34)), am.unquote(chr(39) + 'x' + chr(39)), am.unquote(chr(34)))} rather than the reviewed behaviour of leaving a lone quote in place")
+    unbalanced = "accepted"
+    try:
+        unbalanced = f"accepted as {am.tokenize_line('NAME \"unclosed')!r}"
+    except ValueError as err:
+        unbalanced = str(err)
+    if unbalanced != "No closing quotation":
+        fail("native", f"a line with an unterminated quote now reports {unbalanced!r}; the reviewed tokenizer raises the standard library's own message")
+    builder = am.BlockBuilder()
+    for line in ("/begin ALPHA", "text", "/end BETA", "/end", "loose"):
+        builder.feed_line(line)
+    closed = builder.get_root()
+    if [c.name for c in closed.children] != ["ALPHA"] or closed.lines != ["loose"]:
+        fail("native", f"the builder that was fed a closing directive naming a different block yields {[(c.name, c.lines) for c in closed.children]} with loose lines {closed.lines!r}; the reviewed builder closes whatever block is open without checking its name")
+    nested = am.BlockBuilder()
+    for line in ("/begin NESTED", "/begin INNER", "deep", "/end INNER", "shallow", "/end NESTED"):
+        nested.feed_line(line)
+    if nested.get_root().children[0].lines != ["shallow"] or nested.get_root().children[0].children[0].lines != ["deep"]:
+        fail("native", f"the nested builder reports {[c.lines for c in nested.get_root().children]} with children {[c.lines for c in nested.get_root().children[0].children]}; the reviewed parent keeps only its own lines even though the field is documented as including children")
+    upper = am.BlockBuilder()
+    for line in ("/BEGIN GAMMA", "content", "/END GAMMA"):
+        upper.feed_line(line)
+    if [c.name for c in upper.get_root().children] != ["GAMMA"]:
+        fail("native", f"uppercase directives yield {[c.name for c in upper.get_root().children]}; the reviewed directives are matched case-insensitively while the block name is kept as written")
+    at_root = am.BlockBuilder()
+    at_root.feed_line("/end")
+    at_root.feed_line("/begin")
+    if len(at_root.stack) != 1 or at_root.get_root().lines != ["/begin"]:
+        fail("native", f"a closing directive at the root leaves a stack of {len(at_root.stack)} and loose lines {at_root.get_root().lines!r}; the reviewed builder never empties the root and records a bare opening directive as content")
+    empty = parser.parse_text("")
+    if (empty.project_name, empty.module_name, empty.protocol_layer, empty.daq, empty.xcp_on_can, empty.memory_segments, len(empty.raw_blocks)) != (None, None, None, None, None, [], 1):
+        fail("native", f"an empty description parses to {(empty.project_name, empty.module_name, empty.protocol_layer, empty.daq, empty.xcp_on_can, empty.memory_segments, len(empty.raw_blocks))}; the reviewed model reports nothing but still keeps a root block")
+    inline = parser.parse_text("/begin PROJECT P \"\"\n/begin MODULE M \"\"\n/begin MEASUREMENT X \"long name\" UBYTE CM 0 1\nECU_ADDRESS 0x10\n/end MEASUREMENT\n/end MODULE\n/end PROJECT")
+    if (inline.measurements[0].description, inline.measurements[0].datatype, inline.measurements[0].compu_method, inline.measurements[0].ecu_address) != ("ECU_ADDRESS 0x10", "", "", None):
+        fail("native", f"a measurement written with its attributes on the opening line reads {(inline.measurements[0].description, inline.measurements[0].datatype, inline.measurements[0].compu_method, inline.measurements[0].ecu_address)}; the reviewed element readers take their fields from the lines after the opening directive, so attributes written on that line shift every field")
+    tagged = parser.parse_text("/begin PROJECT P \"\"\n/begin MODULE M \"\"\n/begin IF_DATA XCP\n/begin PROTOCOL_LAYER\n1 2 3\n/end PROTOCOL_LAYER\n/end IF_DATA\n/end MODULE\n/end PROJECT")
+    if tagged.protocol_layer is not None:
+        fail("native", "an interface-data block tagged with the ASAM keyword XCP reports a protocol layer; the reviewed parser reads only the tag spelled XCPplus, so the standard keyword is not recognised at all")
+    lower = parser.parse_text("/begin PROJECT P \"\"\n/begin MODULE M \"\"\n/begin IF_DATA xcpplus\n/begin PROTOCOL_LAYER\n1 2 3\n/end PROTOCOL_LAYER\n/end IF_DATA\n/end MODULE\n/end PROJECT")
+    if lower.protocol_layer is not None:
+        fail("native", "an interface-data tag in lower case is read; the reviewed tag comparison is exact while block names are matched case-insensitively")
+    stray = parser.parse_text("/begin PROJECT P \"\"\n/begin MODULE M \"\"\n/end NOTHING\n/begin MEASUREMENT X\n\"d\"\nUBYTE\ncm\n0 1\n/end MEASUREMENT\n/end MODULE\n/end PROJECT")
+    if len(stray.measurements) != 0 or stray.module_name != "M":
+        fail("native", f"a closing directive naming nothing leaves {len(stray.measurements)} measurements with module {stray.module_name!r}; the reviewed builder let that stray directive close the module and detached the following element from it")
+    misplaced = parser.parse_text("/begin PROJECT P \"\"\n/begin MODULE M \"\"\n/begin MEMORY_SEGMENT S \"d\"\nCODE FLASH\nINTERN 0x1 0x2\n/end MEMORY_SEGMENT\n/end MODULE\n/end PROJECT")
+    if len(misplaced.memory_segments) != 0:
+        fail("native", f"a segment written outside the module parameters is read {len(misplaced.memory_segments)} times; the reviewed parser looks only inside the module-parameters block")
+    apostrophe = "\n".join(["/begin PROJECT P \"\"", "/begin MODULE M \"\"", "/begin MEASUREMENT X",
+                            "\"won't end\"", "UBYTE", "cm", "0 1", "/end MEASUREMENT",
+                            "/end MODULE", "/end PROJECT"])
+    if parser.parse_text(apostrophe).measurements[0].description != "won't end":
+        fail("native", f"a quoted long name holding an apostrophe reads back as {parser.parse_text(apostrophe).measurements[0].description!r} rather than the reviewed spelling with its apostrophe kept")
+    unterminated = "\n".join(["/begin PROJECT P \"\"", "/begin MODULE M \"\"", "/begin MEASUREMENT X",
+                              "\"unterminated name", "UBYTE", "cm", "0 1", "/end MEASUREMENT",
+                              "/end MODULE", "/end PROJECT"])
+    escaped = "accepted"
+    try:
+        escaped = f"accepted as {parser.parse_text(unterminated).measurements[0].description!r}"
+    except ValueError as err:
+        escaped = f"refused as {err}"
+    if escaped != "refused as No closing quotation":
+        fail("native", f"a long name whose closing quote is missing now reports {escaped!r}; the reviewed tokenizer aborts the whole parse with the standard library's own message")
+    upper_text = text.replace(hx, "0x" + format(n, "X"))
+    upper = parser.parse_text(upper_text)
+    if (upper.measurements[0].ecu_address, upper.characteristics[0].address, upper.memory_segments[0].address) != (n, n, n):
+        fail("native", f"the observation written with capital hexadecimal digits reads back as {(upper.measurements[0].ecu_address, upper.characteristics[0].address, upper.memory_segments[0].address)} rather than {n} in each address; the reviewed reader lowercases the hexadecimal prefix before converting")
+    if "0X" in upper.to_a2l() or ("0x" + format(n, "x")) not in upper.to_a2l():
+        fail("native", "the writer no longer normalises an address to the lower-case hexadecimal spelling Python prints, so a round trip changes how the observation is written")
+    missing = "accepted"
+    try:
+        missing = f"accepted as {parser.parse_file('/nonexistent/oaif.a2l')}"
+    except FileNotFoundError as err:
+        missing = str(err)
+    if not missing.startswith("[Errno 2] No such file or directory"):
+        fail("native", f"a missing description file now reports {missing!r} rather than the operating system's own message")
+
+
+def a2l_description_u32(contract, p, value):
+    """Parse, write and re-parse one A2L description carrying the observation in its addresses."""
+    p = check_plan(contract, p, "a2l_description_u32"); n = checked_value(contract, p, value)
+    _a2l_description_exchange(n)
+    return _result(contract, p, n)
+
+
+"""OAIF 2.0.0 wave-4 slice payload — INDIA-AIS140 through the pinned ais140-parser model.
+
+Site 1 (PROFILES dict, oaif/native.py):
+
+    "ais140_packet_u32": "AIS-140 vehicle-tracking sentence framing, header tables, positional dissection and checksum helper carried by the pinned third-party parser",
+
+Sites 2, 3 and 4 are the executable code below. Everything asserted here was printed
+against ais140-parser 1.0.0 in the pinned oaif-ci-w4 container. The exchange is in-process
+only: no device, no SIM, no server, no short message, no uplink and no file is touched.
+"""
+
+_AIS140="1.0.0"
+
+def _ais140_pinned():
+    """Refuse any ais140-parser other than the pinned AIS-140 sentence parser."""
+    import importlib.metadata as metadata
+    found=metadata.version("ais140-parser")
+    if found!=_AIS140:
+        fail("native",f"ais140-parser {_AIS140} is the pinned AIS-140 sentence parser, found {found}")
+
+# The reviewed thirty-five field tracking sentence. Position 33 is the cell-identity field,
+# which carries the observation as decimal text; the pinned model checks no width and no range.
+_AIS140_FIELDS=("$PKT","VID1234","FW1.2.3","OA","1","N","123456789012345","KA01AB1234","100","22","0",
+                "06042025","143015","12.971598","N","77.594566","E","48.5","270.0","10","920.0","1.8",
+                "0.9","Airtel","1","1","12.6","0","0","000123","404","45","5678","OBS","25")
+_AIS140_LABELS=("Header","vendor_id","firmware_version","Packet type","gps_fix","vehicle_mode","imei",
+                "vehicle_registration_number","alert_id","gps_signal_strength","packet_status","date",
+                "time","latitude","lat_direction","longitude","long_direction","speed","heading",
+                "satellites","altitude","pdop","hdop","network_operator","ignition","main_power_status",
+                "battery_voltage","emergency_status","tamper_alert","frame_number","mcc","mnc","lac",
+                "cell_id","signal_strength")
+_AIS140_HEALTH=("$PKT","VID","FW","HL","123456789012345","KA01AB1234","06042025","143015","12.5","12.6",
+                "30.2","1","1","90")
+_AIS140_LOGGING=("$PKT","VID","FW","LG","123456789012345","KA01AB1234","06042025143015")
+_AIS140_LOGGING_LABELS=("Header","vendor_id","firmware_version","imei","vehicle_registration_number",
+                        "log_timestamp","log_data")
+# The first example sentence of the parser's own shipped test module, measured verbatim.
+_AIS140_EXAMPLE=("$Header,VendorId,VC4.40,OA,12,L,123456789012345,MH01AB1234,1,06042025,120100,28.6139,N,"
+                 "77.2090,E,45.0,303,12,194.0,0.00,1.38,airtel,0,0,0.0,3.7,0,C,24,404,10,93e,96d640b,186,"
+                 "ffff,137,174,ffff,84,0,0,0,0,0,0,000000,1111,002958,0.0,0.0,0.0,0,(domain.com:12345,115,1)")
+_AIS140_LENGTHS={0:175,1:175,305419896:183,4294967295:184}
+_AIS140_CHECKSUMS={0:"7C",1:"7D",305419896:"71",4294967295:"41"}
+
+def _ais140_sentence(n):
+    """The reviewed tracking sentence with the observation as the cell-identity field."""
+    return ",".join(_AIS140_FIELDS[:33]+(str(n),)+_AIS140_FIELDS[34:])
+
+def _ais140_exchange(n):
+    """Carry one observation through the pinned AIS-140 parser, its header tables, positional dissection and checksum helper."""
+    _ais140_pinned()
+    from ais140 import parser as m
+    from ais140 import kpi as km
+    import functools, math, operator, warnings
+    parser=m.AIS140Parser(); twin=m.AIS140Parser()
+    if len(parser.tracking_headers)!=35 or tuple(parser.tracking_headers)!=_AIS140_LABELS:
+        fail("native",f"the pinned tracking table now holds {len(parser.tracking_headers)} labels beginning {list(parser.tracking_headers)[:4]} rather than the reviewed thirty-five in order")
+    if len(parser.health_headers)!=14:
+        fail("native",f"the pinned health table now holds {len(parser.health_headers)} labels rather than fourteen")
+    if tuple(parser.logging_headers)!=_AIS140_LOGGING_LABELS:
+        fail("native",f"the pinned logging table now reports {list(parser.logging_headers)} rather than the reviewed seven labels")
+    if parser.tracking_headers is twin.tracking_headers:
+        fail("native","two freshly built parsers now share one tracking list, so the reviewed widening would leak between observations")
+    if not issubclass(m.AIS140ParserError,Exception):
+        fail("native",f"the pinned error type now derives from {m.AIS140ParserError.__bases__} rather than Exception, which changes what the batch call catches")
+    body=_ais140_sentence(n)
+    if len(body)!=174+len(str(n)):
+        fail("native",f"the tracking sentence carrying the observation is {len(body)} characters rather than {174+len(str(n))}")
+    if n in _AIS140_LENGTHS and len(body)!=_AIS140_LENGTHS[n]:
+        fail("native",f"the sentence for this observation is {len(body)} characters rather than the measured {_AIS140_LENGTHS[n]}")
+    if len(body.encode("ascii"))!=len(body):
+        fail("native","the reviewed sentence is no longer pure ASCII, so its character count and its octet count diverge")
+    xor="%02X"%functools.reduce(operator.xor,(ord(c) for c in body),0)
+    cs=parser.calculate_checksum(body)
+    if cs!=xor:
+        fail("native",f"the checksum helper reports {cs} rather than the exclusive-or of the sentence character codes, {xor}")
+    if n in _AIS140_CHECKSUMS and cs!=_AIS140_CHECKSUMS[n]:
+        fail("native",f"the checksum helper reports {cs} for this sentence rather than the measured {_AIS140_CHECKSUMS[n]}")
+    if len(cs)!=2 or cs!=cs.upper():
+        fail("native",f"the checksum helper now renders {cs} outside the reviewed two uppercase hexadecimal characters")
+    if (parser.calculate_checksum(""),parser.calculate_checksum("A"),parser.calculate_checksum("AB"))!=("00","41","03"):
+        fail("native",f"the helper now reports {(parser.calculate_checksum(''),parser.calculate_checksum('A'),parser.calculate_checksum('AB'))} for no character, one character and the two characters AB rather than the reviewed 00, 41 and 03")
+    if "%02X"%(sum(ord(c) for c in "AB")%256)!="83" or parser.calculate_checksum("AB")=="83":
+        fail("native","the helper no longer differs from a running adder on the two characters AB, so the reviewed exclusive-or semantics changed")
+    seen=[]
+    for code,packet,reviewed in (("OA",body,"tracking"),
+                                ("NR",",".join(_AIS140_FIELDS[:3]+("NR",)+_AIS140_FIELDS[4:]),"tracking"),
+                                ("HL",",".join(_AIS140_HEALTH),"health"),
+                                ("LG",",".join(_AIS140_LOGGING),"logging")):
+        _,kind=parser.parse_packet(packet)
+        seen.append(kind)
+        if kind!=reviewed:
+            fail("native",f"a packet whose fourth field is {code} now dissects as {kind} rather than the reviewed {reviewed}")
+    if seen!=["tracking","tracking","health","logging"]:
+        fail("native",f"the four reviewed packet types now categorise as {seen}")
+    observation,_=parser.parse_packet(body)
+    if observation["cell_id"]!=str(n) or int(observation["cell_id"])!=n:
+        fail("native",f"the cell-identity field no longer yields the observation; it reports {observation['cell_id']!r}")
+    if len(observation)!=35 or list(observation)!=list(_AIS140_LABELS):
+        fail("native",f"the dissected tracking packet now labels {len(observation)} fields beginning {list(observation)[:4]} rather than the reviewed thirty-five in table order")
+    if {type(v).__name__ for v in observation.values()}!={"str"}:
+        fail("native",f"the pinned parser now coerces at least one field out of text: {sorted({type(v).__name__ for v in observation.values()})}")
+    if observation["Packet type"]!="OA" or observation["imei"]!="123456789012345":
+        fail("native",f"the reviewed labels no longer land on the packet-type and device-identity fields: {observation['Packet type']!r} and {observation['imei']!r}")
+    if observation["date"]!="06042025" or observation["speed"]!="48.5" or observation["mcc"]!="404":
+        fail("native","the reviewed date, speed and mobile-country labels no longer hold the fields the sentence places under them")
+    if parser.parse_packet(_ais140_sentence(10**20))[0]["cell_id"]!=str(10**20):
+        fail("native","the parser no longer carries a cell identity wider than any numeric field verbatim")
+    if parser.parse_packet(_ais140_sentence(-5))[0]["cell_id"]!="-5":
+        fail("native",f"a negative cell identity now dissects as {parser.parse_packet(_ais140_sentence(-5))[0]['cell_id']!r} rather than being carried verbatim")
+    starred=parser.parse_packet(body+"*00")[0]
+    wrong=parser.parse_packet(body+"*FF")[0]
+    unsigned=parser.parse_packet(body)[0]
+    if starred!=wrong or starred!=unsigned:
+        fail("native","the pinned parser now discriminates on the trailing checksum, which the measured release never reads")
+    if list(starred.values())[-1]!="25" or cs in starred.values():
+        fail("native",f"the dissected fields now end with {list(starred.values())[-1]!r} rather than the reviewed signal strength, so the checksum split changed")
+    clipped=body.replace("12.6","1*2.6",1)
+    if len(clipped.split("*")[0].split(","))!=27:
+        fail("native",f"an asterisk inside a field now leaves {len(clipped.split('*')[0].split(','))} fields rather than the reviewed twenty-seven")
+    clipped_outcome=None
+    try:
+        clipped_outcome=f"accepted as {len(parser.parse_packet(clipped+'*68')[0])} fields"
+    except m.AIS140ParserError as err:
+        clipped_outcome=str(err)
+    if clipped_outcome!="Invalid tracking packet format":
+        fail("native",f"a sentence truncated by an asterisk inside a field now reports {clipped_outcome!r} rather than the reviewed refusal")
+    health,health_kind=parser.parse_packet(",".join(_AIS140_HEALTH))
+    if health_kind!="health" or len(health)!=14 or health["imei"]!="HL":
+        fail("native",f"the fourteen-field health packet now dissects as {health_kind} with {len(health)} labels and the device identity {health['imei']!r}; the measured table has no packet-type column, so the fourth field lands on the device identity")
+    if health["vehicle_registration_number"]!="123456789012345" or health["date"]!="KA01AB1234":
+        fail("native",f"the reviewed health labels no longer sit one position behind the sentence fields: {health['vehicle_registration_number']!r} and {health['date']!r}")
+    logged,logging_kind=parser.parse_packet(",".join(_AIS140_LOGGING))
+    if logging_kind!="logging" or len(logged)!=7 or logged["imei"]!="LG":
+        fail("native",f"the seven-field logging packet now dissects as {logging_kind} with {len(logged)} labels and the device identity {logged['imei']!r}")
+    if logged["log_data"]!="06042025143015" or logged["log_timestamp"]!="KA01AB1234":
+        fail("native",f"the logging payload labels now hold {logged['log_data']!r} and {logged['log_timestamp']!r} rather than the reviewed timestamp text and registration number")
+    health_short=None
+    try:
+        health_short=f"accepted as {len(parser.parse_packet(','.join(_AIS140_HEALTH[:13]))[0])} fields"
+    except m.AIS140ParserError as err:
+        health_short=str(err)
+    if health_short!="Invalid health packet format":
+        fail("native",f"a thirteen-field health packet now reports {health_short!r} rather than the reviewed refusal")
+    logging_short=None
+    try:
+        logging_short=f"accepted as {len(parser.parse_packet(','.join(_AIS140_LOGGING[:6]))[0])} fields"
+    except m.AIS140ParserError as err:
+        logging_short=str(err)
+    if logging_short!="Invalid logging packet format":
+        fail("native",f"a six-field logging packet now reports {logging_short!r} rather than the reviewed refusal")
+    tracking_short=None
+    try:
+        tracking_short=f"accepted as {len(parser.parse_packet(','.join(_AIS140_FIELDS[:34]))[0])} fields"
+    except m.AIS140ParserError as err:
+        tracking_short=str(err)
+    if tracking_short!="Invalid tracking packet format":
+        fail("native",f"a thirty-four-field tracking packet now reports {tracking_short!r} rather than the reviewed refusal")
+    lowered=None
+    try:
+        lowered=f"accepted as {parser.parse_packet(body.replace(',OA,',',oa,',1))[1]}"
+    except m.AIS140ParserError as err:
+        lowered=str(err)
+    if lowered!="Unknown packet type: oa":
+        fail("native",f"a lower-case packet type now reports {lowered!r} rather than the reviewed case-sensitive refusal")
+    unmapped=None
+    try:
+        unmapped=f"accepted as {parser.parse_packet(body.replace(',OA,',',XX,',1))[1]}"
+    except m.AIS140ParserError as err:
+        unmapped=str(err)
+    if unmapped!="Unknown packet type: XX":
+        fail("native",f"an unlisted packet type now reports {unmapped!r} rather than the reviewed refusal naming it")
+    blank=None
+    try:
+        blank=f"accepted as {parser.parse_packet(body.replace(',OA,',',,',1))[1]}"
+    except m.AIS140ParserError as err:
+        blank=str(err)
+    if blank!="Unknown packet type: ":
+        fail("native",f"an empty packet type now reports {blank!r} rather than the reviewed refusal with its trailing space")
+    unprefixed=None
+    try:
+        unprefixed=f"accepted as {parser.parse_packet(body[1:])[1]}"
+    except m.AIS140ParserError as err:
+        unprefixed=str(err)
+    if unprefixed!="Invalid AIS-140 message format":
+        fail("native",f"a sentence without the leading dollar sign now reports {unprefixed!r} rather than the reviewed refusal")
+    nothing=None
+    try:
+        nothing=f"accepted as {parser.parse_packet('')[1]}"
+    except m.AIS140ParserError as err:
+        nothing=str(err)
+    if nothing!="Invalid AIS-140 message format":
+        fail("native",f"an empty message now reports {nothing!r} rather than the reviewed refusal")
+    thin=None
+    try:
+        thin=f"accepted as {parser.parse_packet('$OA')[1]}"
+    except Exception as err:
+        thin=f"{type(err).__name__}: {err}"
+    if thin!="IndexError: list index out of range":
+        fail("native",f"a one-field sentence now reports {thin!r}; the measured release reads the fourth field blindly and lets the index error escape its own error type")
+    dollar=None
+    try:
+        dollar=f"accepted as {parser.parse_packet('$')[1]}"
+    except Exception as err:
+        dollar=f"{type(err).__name__}: {err}"
+    if dollar!="IndexError: list index out of range":
+        fail("native",f"a bare dollar sign now reports {dollar!r} rather than the reviewed escaping index error")
+    typed=None
+    try:
+        typed=f"accepted as {parser.parse_packet(body.encode('ascii'))[1]}"
+    except Exception as err:
+        typed=f"{type(err).__name__}: {err}"
+    if typed!="TypeError: startswith first arg must be bytes or a tuple of bytes, not str":
+        fail("native",f"a byte string message now reports {typed!r} rather than the reviewed type error from the text comparison")
+    absent=None
+    try:
+        absent=f"accepted as {parser.parse_packet(None)[1]}"
+    except Exception as err:
+        absent=f"{type(err).__name__}: {err}"
+    if absent!="AttributeError: 'NoneType' object has no attribute 'startswith'":
+        fail("native",f"a missing message now reports {absent!r} rather than the reviewed attribute error")
+    widened=m.AIS140Parser()
+    wide,_=widened.parse_packet(body+",EXTRA1,EXTRA2")
+    if [x for x in wide if x.startswith("unknown")]!=["unknown1","unknown2"]:
+        fail("native",f"two surplus fields now label as {[x for x in wide if x.startswith('unknown')]} rather than unknown1 and unknown2")
+    if len(widened.tracking_headers)!=37 or len(twin.tracking_headers)!=35:
+        fail("native",f"the widened parser now carries {len(widened.tracking_headers)} tracking labels while the untouched instance carries {len(twin.tracking_headers)}")
+    narrower=None
+    try:
+        narrower=f"accepted as {len(widened.parse_packet(body)[0])} fields"
+    except m.AIS140ParserError as err:
+        narrower=str(err)
+    if narrower!="Invalid tracking packet format":
+        fail("native",f"the sentence that dissected before the wide packet now reports {narrower!r}; the measured instance keeps the widened table and refuses the ordinary packet afterwards")
+    if len(m.AIS140Parser().tracking_headers)!=35:
+        fail("native",f"a newly constructed parser now starts from {len(m.AIS140Parser().tracking_headers)} tracking labels rather than the reviewed thirty-five")
+    batch=parser.parse_packets([body+"*00","$PKT,VID,FW,XX,1",",".join(_AIS140_HEALTH)+"*00",",".join(_AIS140_LOGGING)+"*00"])
+    if len(batch)!=4 or [type(f).__name__ for f in batch]!=["DataFrame","DataFrame","DataFrame","DataFrame"]:
+        fail("native",f"the batch call now returns {len(batch)} results of kinds {[type(f).__name__ for f in batch]} rather than four data frames")
+    if [tuple(f.shape) for f in batch]!=[(1,35),(1,14),(1,7),(1,1)]:
+        fail("native",f"the four reviewed frames now have shapes {[tuple(f.shape) for f in batch]}")
+    if list(batch[3].columns)!=["raw_packet"] or batch[3]["raw_packet"].tolist()!=["$PKT,VID,FW,XX,1"]:
+        fail("native",f"the unknown bucket now holds {batch[3]['raw_packet'].tolist()} under {list(batch[3].columns)} rather than the refused sentence under raw_packet")
+    if batch[0]["cell_id"].tolist()!=["%s"%n]:
+        fail("native",f"the frame column under the cell-identity label holds {batch[0]['cell_id'].tolist()} rather than the observation text")
+    idle=parser.parse_packets([])
+    if [tuple(f.shape) for f in idle]!=[(0,35),(0,14),(0,7),(0,1)]:
+        fail("native",f"an empty batch now yields shapes {[tuple(f.shape) for f in idle]} rather than four labelled but empty frames")
+    escaped=None
+    try:
+        escaped=f"accepted as {len(parser.parse_packets(['$OA'])[0])} rows"
+    except Exception as err:
+        escaped=f"{type(err).__name__}: {err}"
+    if escaped!="IndexError: list index out of range":
+        fail("native",f"the batch call now reports {escaped!r} for a one-field sentence; the measured release catches only its own error type, so the index error aborts the whole batch")
+    held=parser.parse_packets(["nope"])
+    if held[3]["raw_packet"].tolist()!=["nope"] or tuple(held[0].shape)!=(0,35):
+        fail("native",f"a sentence without the leading dollar sign now batches to {held[3]['raw_packet'].tolist()} and shape {tuple(held[0].shape)}")
+    unpacked=None
+    try:
+        first,second=parser.parse_packets([body+"*00"])
+        unpacked=f"accepted as {type(first).__name__}"
+    except ValueError as err:
+        unpacked=str(err)
+    if unpacked!="too many values to unpack (expected 2)":
+        fail("native",f"unpacking the batch result into two names now reports {unpacked!r} rather than the measured error that shows the shipped test is out of sync with the four frames")
+    example=m.AIS140Parser()
+    example_row,example_kind=example.parse_packet(_AIS140_EXAMPLE+"*68")
+    if example_kind!="tracking" or len(example_row)!=55:
+        fail("native",f"the shipped fifty-five field example now dissects as {example_kind} with {len(example_row)} labels")
+    if list(example_row)[-1]!="unknown20" or example_row["cell_id"]!="186" or example_row["date"]!="28.6139":
+        fail("native",f"the reviewed example labels now run to {list(example_row)[-1]!r} with cell identity {example_row['cell_id']!r} and date {example_row['date']!r}")
+    if len(example.tracking_headers)!=55 or len(m.AIS140Parser().tracking_headers)!=35:
+        fail("native",f"the example widened its parser to {len(example.tracking_headers)} labels and a new parser starts at {len(m.AIS140Parser().tracking_headers)}")
+    if example.calculate_checksum(_AIS140_EXAMPLE)!="22":
+        fail("native",f"the helper now derives {example.calculate_checksum(_AIS140_EXAMPLE)} for the parser's own example sentence rather than the measured 22, which the 68 the example carries already contradicts")
+    frames=parser.parse_packets([body+"*"+cs])
+    kpi=km.AIS140KPI(frames[0])
+    if kpi.total_devices()!=1:
+        fail("native",f"the device count for the observation packet is {kpi.total_devices()} rather than one")
+    if float(kpi.average_speed())!=48.5:
+        fail("native",f"the average speed over the reviewed sentence is {float(kpi.average_speed())} rather than 48.5")
+    if kpi.overspeeding_devices(speed_limit=60)!=0 or kpi.overspeeding_devices(speed_limit=10)!=1:
+        fail("native",f"the over-speed count now reports {kpi.overspeeding_devices(speed_limit=60)} at a limit of 60 and {kpi.overspeeding_devices(speed_limit=10)} at a limit of 10 rather than zero and one")
+    boundary=km.AIS140KPI(parser.parse_packets([",".join(_AIS140_FIELDS[:17]+("60.0",)+_AIS140_FIELDS[18:])+"*00"])[0])
+    if boundary.overspeeding_devices(speed_limit=60)!=0 or boundary.overspeeding_devices(speed_limit=59)!=1:
+        fail("native",f"a sentence whose speed equals the limit now counts {boundary.overspeeding_devices(speed_limit=60)} at that limit and {boundary.overspeeding_devices(speed_limit=59)} one below, so the comparison is no longer strict")
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        online=kpi.online_devices(threshold_minutes=5)
+    offline=kpi.offline_devices(threshold_minutes=5)
+    if (online,offline)!=(0,1):
+        fail("native",f"the reviewed device counts now report {online} online and {offline} offline against a five minute threshold rather than zero and one")
+    if [w.category.__name__ for w in caught]!=["DeprecationWarning"]:
+        fail("native",f"the online-device count now raises {[w.category.__name__ for w in caught]} rather than the single deprecation warning the measured release emits from its naive universal-time call")
+    places=kpi.current_locations()
+    if tuple(places.shape)!=(1,3) or list(places.columns)!=["imei","latitude","longitude"]:
+        fail("native",f"the location frame now has shape {tuple(places.shape)} and columns {list(places.columns)} rather than one row under the device identity, latitude and longitude")
+    if places["latitude"].tolist()!=["12.971598"] or places["longitude"].tolist()!=["77.594566"]:
+        fail("native",f"the reviewed latitude and longitude no longer reach the location frame: {places['latitude'].tolist()} and {places['longitude'].tolist()}")
+    if str(kpi.tracking_df["timestamp"].dtype)!="datetime64[us]":
+        fail("native",f"the derived timestamp column now has dtype {kpi.tracking_df['timestamp'].dtype} rather than the measured microsecond datetime")
+    if str(kpi.tracking_df["timestamp"].iloc[0])!="2025-04-06 14:30:15":
+        fail("native",f"the reviewed date and time fields now combine to {str(kpi.tracking_df['timestamp'].iloc[0])!r} rather than the measured instant, so the day-first reading changed")
+    if len(kpi.tracking_df.columns)!=36:
+        fail("native",f"the device-figures frame now carries {len(kpi.tracking_df.columns)} columns rather than the reviewed thirty-five labels plus the derived timestamp")
+    if str(kpi.tracking_df["speed"].dtype)!="float64" or str(kpi.tracking_df["imei"].dtype)!="str":
+        fail("native",f"the coerced columns now report {kpi.tracking_df['speed'].dtype} and {kpi.tracking_df['imei'].dtype} rather than the measured float64 and string dtypes")
+    if sorted(kpi.get_all_kpis())!=["Average Speed","Current Locations","Health Status Summary","Logging Events Summary",
+                                    "Offline Devices","Online Devices","Over-speeding Devices","Total Devices"]:
+        fail("native",f"the figures summary now reports the keys {sorted(kpi.get_all_kpis())}")
+    if kpi.get_health_status_summary()!="No health data available" or kpi.get_logging_events_summary()!="No logging data available":
+        fail("native",f"the empty-frame summaries now return {kpi.get_health_status_summary()!r} and {kpi.get_logging_events_summary()!r} rather than the reviewed sentences")
+    figures=km.AIS140KPI(frames[0],parser.parse_packets([",".join(_AIS140_HEALTH)+"*00"])[1],
+                          parser.parse_packets([",".join(_AIS140_LOGGING)+"*00"])[2])
+    health_summary=None
+    try:
+        health_summary=f"accepted as {figures.get_health_status_summary()}"
+    except KeyError as err:
+        health_summary=f"KeyError: {err}"
+    if health_summary!="KeyError: 'engine_status'":
+        fail("native",f"a populated health frame now reports {health_summary!r} rather than the measured missing column that the reviewed header table never produces")
+    logging_summary=None
+    try:
+        logging_summary=f"accepted as {figures.get_logging_events_summary()}"
+    except KeyError as err:
+        logging_summary=f"KeyError: {err}"
+    if logging_summary!="KeyError: 'event'":
+        fail("native",f"a populated logging frame now reports {logging_summary!r} rather than the measured missing event column")
+    coerced=km.AIS140KPI(parser.parse_packets([",".join(_AIS140_FIELDS[:17]+("fast",)+_AIS140_FIELDS[18:])+"*00"])[0])
+    if not math.isnan(float(coerced.average_speed())):
+        fail("native",f"a non-numeric speed now averages to {float(coerced.average_speed())} rather than the measured not-a-number")
+    if coerced.overspeeding_devices(speed_limit=10)!=0:
+        fail("native",f"a non-numeric speed now counts {coerced.overspeeding_devices(speed_limit=10)} devices over a limit of 10")
+    stale=km.AIS140KPI(parser.parse_packets([",".join(_AIS140_FIELDS[:11]+("32042025",)+_AIS140_FIELDS[12:])+"*00"])[0])
+    if int(stale.tracking_df["timestamp"].isna().sum())!=1:
+        fail("native",f"an impossible day of the month now yields {int(stale.tracking_df['timestamp'].isna().sum())} missing timestamps rather than the measured one")
+    if stale.total_devices()!=1 or stale.online_devices(threshold_minutes=5)!=0:
+        fail("native",f"a packet with a missing timestamp now counts {stale.total_devices()} devices and {stale.online_devices(threshold_minutes=5)} online rather than one and zero")
+    pair=parser.parse_packets([body+"*00",",".join(_AIS140_FIELDS[:6]+("999999999999999",)+_AIS140_FIELDS[7:])+"*00"])[0]
+    if tuple(pair.shape)!=(2,35) or km.AIS140KPI(pair).total_devices()!=2:
+        fail("native",f"two sentences from two device identities now yield shape {tuple(pair.shape)} and the count {km.AIS140KPI(pair).total_devices()}")
+    repeat=parser.parse_packets([body+"*00",body.replace(",100,",",101,",1)+"*00"])[0]
+    if tuple(repeat.shape)!=(2,35) or km.AIS140KPI(repeat).total_devices()!=1:
+        fail("native",f"two sentences from one device identity now yield shape {tuple(repeat.shape)} and the count {km.AIS140KPI(repeat).total_devices()}")
+
+def ais140_packet_u32(contract,p,value):
+    """Encode and dissect one observation as the cell identity of an AIS-140 tracking sentence through the pinned parser."""
+    p=check_plan(contract,p,"ais140_packet_u32");n=checked_value(contract,p,value)
+    _ais140_exchange(n)
+    return _result(contract,p,n)
+
+
+# Site 2: no new pinned-version constant is needed. oaif/native.py already holds _SCAPY="2.8.0"
+# and _scapy_pinned() (added for the SOME/IP, EtherCAT, PTPv2, EtherNet/IP, PROFINET and Bluetooth LE
+# slices), and requirements-verification.txt already pins scapy==2.8.0. The TSN slice reuses both and
+# therefore adds NO pin block. The existing guard docstring and refusal sentence name the other models;
+# see NOTES.md for the proposed wording widening.
+#
+# Site 1, PROFILES entry:
+#    "tsn_8021q_frame_u32": "IEEE 802.1Q, 802.1ad and 802.1ah priority tags and the IEEE 802.1AB LLDP bridge TLVs, encoded and dissected by the pinned frame model",
+#
+# Site 3 and Site 4 follow.
+
+def _tsn_8021q_frame_exchange(n):
+    """Carry one observation through the pinned IEEE 802.1Q priority-tagged frame model, its 802.1ad and 802.1ah tag variants and the IEEE 802.1AB LLDP bridge TLVs."""
+    _scapy_pinned()
+    from scapy.config import conf
+    from scapy.layers.l2 import Ether,Dot1Q,Dot1AD,Dot1AH
+    from scapy.contrib import lldp
+    from scapy.contrib.lldp import LLDPDU,LLDPDUChassisID,LLDPDUPortID,LLDPDUTimeToLive,LLDPDUSystemName,LLDPDUEndOfLLDPDU
+    NEAREST="01:80:c2:00:00:0e";CUSTOMER="01:80:c2:00:00:00";NON_TPMR="01:80:c2:00:00:03";SRC="aa:bb:cc:dd:ee:ff"
+    tag=n&0xFFFF;prio=(n>>13)&7;dei=(n>>12)&1;vid=n&0xFFF
+    isid=n&0xFFFFFF;bprio=(n>>27)&7;bdei=(n>>26)&1;bnca=(n>>25)&1;ttl=n&0xFFFF
+    if (conf.ethertypes[0x8100],conf.ethertypes[0x88A8],conf.ethertypes[0x88E7],conf.ethertypes[0x88CC])!=("n_802_1Q","802_1AD","802_1AH","LLDP"):
+        fail("native","the pinned ethertype table no longer names the three 802.1 tag ethertypes and the LLDP ethertype as measured, so the frames below are not the reviewed frames")
+    if [getattr(f,"sz",None) for f in Dot1Q.fields_desc[:3]]!=[0.375,0.125,1.5]:
+        fail("native",f"the priority-code-point, drop-preferred and identifier fields now report {[getattr(f,'sz',None) for f in Dot1Q.fields_desc[:3]]} octet widths rather than three, one and twelve bits")
+    if len(bytes(Dot1Q()))!=4 or int(Dot1Q().type)!=0:
+        fail("native",f"a bare tag is {len(bytes(Dot1Q()))} octets with its own ethertype field reading {int(Dot1Q().type):#06x}; the measured tag is four octets whose type field stays zero until Ethernet supplies it")
+    if (Dot1Q().prio,Dot1Q().dei,Dot1Q().vlan)!=(0,0,1):
+        fail("native",f"the tag defaults now report {(Dot1Q().prio,Dot1Q().dei,Dot1Q().vlan)} rather than priority zero, drop-preferred zero and identifier one")
+    frame=Ether(dst=NEAREST,src=SRC)/Dot1Q(prio=prio,dei=dei,vlan=vid)
+    blob=bytes(frame)
+    if len(blob)!=18:
+        fail("native",f"the priority-tagged frame is {len(blob)} octets rather than the eighteen octets the reviewed tag adds to an fourteen-octet Ethernet header")
+    if blob[12:14]!=b"\x81\x00":
+        fail("native",f"the tagged frame carries ethertype {blob[12:14].hex()} rather than the 802.1Q tag ethertype 8100")
+    if blob[14:16]!=tag.to_bytes(2,"big"):
+        fail("native",f"the tag control information encodes to {blob[14:16].hex()} rather than the observation reduced to sixteen big-endian bits")
+    if int(frame.type)!=0x8100:
+        fail("native",f"the Ethernet header under the tag reports {int(frame.type):#06x}; the measured binding sets it to the 802.1Q ethertype")
+    cut=Ether(blob)
+    if (cut[Dot1Q].prio,cut[Dot1Q].dei,cut[Dot1Q].vlan)!=(prio,dei,vid):
+        fail("native",f"the dissected tag reports {(cut[Dot1Q].prio,cut[Dot1Q].dei,cut[Dot1Q].vlan)} rather than the reviewed split of the observation into three, one and twelve bits")
+    if bytes(cut)!=blob:
+        fail("native","the dissected priority-tagged frame does not re-serialise byte-for-byte")
+    if (cut.dst,cut.src)!=(NEAREST,SRC):
+        fail("native","the IEEE 802.1 bridge-group destination address does not survive dissection")
+    for label,kw,shown in (("the reserved identifier zero",{"vlan":0},b"\x00\x00"),
+                           ("the highest identifier",{"vlan":4095},b"\x0f\xff"),
+                           ("one past the identifier field",{"vlan":4096},b"\x00\x00"),
+                           ("twice past the identifier field",{"vlan":8192},b"\x00\x00")):
+        wide=bytes(Ether(dst=NEAREST,src=SRC)/Dot1Q(**kw))
+        if wide[14:16]!=shown:
+            fail("native",f"{label} encodes to {wide[14:16].hex()} rather than {shown.hex()}; the measured twelve-bit field masks silently and offers no reservation check")
+    if bytes(Ether(dst=NEAREST,src=SRC)/Dot1Q(prio=8))[14:16]!=b"\x00\x01":
+        fail("native",f"priority eight encodes to {bytes(Ether(dst=NEAREST,src=SRC)/Dot1Q(prio=8))[14:16].hex()}; the measured three-bit field masks it to the lowest class rather than refusing it")
+    if bytes(Ether(dst=NEAREST,src=SRC)/Dot1Q(prio=-1))[14:16]!=b"\xe0\x01":
+        fail("native",f"a negative priority encodes to {bytes(Ether(dst=NEAREST,src=SRC)/Dot1Q(prio=-1))[14:16].hex()}; the measured three-bit field masks minus one to the highest class seven")
+    if int(Ether(bytes(Ether(dst=NEAREST,src=SRC)/Dot1Q(dei=2)))[Dot1Q].dei)!=0:
+        fail("native","the one-bit drop-preferred field no longer masks a value of two down to zero; the reviewed tagging offers no range refusal")
+    service=Ether(dst=NEAREST,src=SRC)/Dot1AD(prio=prio,vlan=vid)
+    sbin=bytes(service)
+    if sbin[12:14]!=b"\x88\xa8" or len(sbin)!=18:
+        fail("native",f"the service tag carries ethertype {sbin[12:14].hex()} in {len(sbin)} octets rather than 88a8 in eighteen")
+    qin=Ether(dst=NEAREST,src=SRC)/Dot1AD(prio=1,vlan=7)/Dot1Q(prio=6,vlan=9)
+    qbin=bytes(qin)
+    if (len(qbin),qbin[12:20].hex())!=(22,"88a820078100c009"):
+        fail("native",f"the stacked provider and customer tags encode to {qbin.hex()} in {len(qbin)} octets rather than the reviewed twenty-two octets opening 88a8 2007 8100 c009")
+    if (qin[Dot1AD].type,qin[Dot1Q].type)!=(0x8100,0):
+        fail("native",f"the stacked tags report inner ethertypes {(hex(qin[Dot1AD].type),hex(qin[Dot1Q].type))}; the measured binding points the service tag at the customer tag and leaves the innermost type zero")
+    dq=Ether(qbin)
+    if (dq[Dot1AD].vlan,dq[Dot1Q].vlan,dq[Dot1AD].prio,dq[Dot1Q].prio)!=(7,9,1,6) or bytes(dq)!=qbin:
+        fail("native","the stacked tags do not dissect back to the reviewed identifiers and priorities")
+    back=Ether(dst=NEAREST,src=SRC)/Dot1AH(prio=bprio,dei=bdei,nca=bnca,isid=isid)
+    bbin=bytes(back)
+    if bbin[12:14]!=b"\x88\xe7" or len(bbin)!=18:
+        fail("native",f"the backbone tag carries ethertype {bbin[12:14].hex()} in {len(bbin)} octets rather than 88e7 in eighteen")
+    if bbin[14:18]!=bytes([((bprio<<5)|(bdei<<4)|(bnca<<3))])+isid.to_bytes(3,"big"):
+        fail("native",f"the backbone tag control information encodes to {bbin[14:18].hex()} rather than the reviewed priority, drop-preferred and not-capable bits followed by the twenty-four-bit service identifier")
+    da=Ether(bbin)
+    if (da[Dot1AH].prio,da[Dot1AH].dei,da[Dot1AH].nca,da[Dot1AH].isid)!=(bprio,bdei,bnca,isid) or bytes(da)!=bbin:
+        fail("native","the dissected backbone tag does not report the reviewed bit split of the observation")
+    if bytes(Dot1AH(isid=0x1000000))!=bytes(4):
+        fail("native",f"a service identifier one bit too wide encodes to {bytes(Dot1AH(isid=0x1000000)).hex()}; the measured twenty-four-bit field masks it to zero rather than refusing it")
+    if int(Ether(bytes(Ether(dst=NEAREST,src=SRC)/Dot1AH(nca=2)))[Dot1AH].nca)!=0:
+        fail("native","the one-bit not-capable-of-being-forwarded field no longer masks a value of two to zero")
+    if (lldp.LLDP_ETHER_TYPE,lldp.LLDP_NEAREST_BRIDGE_MAC,lldp.LLDP_NEAREST_CUSTOMER_BRIDGE_MAC,lldp.LLDP_NEAREST_NON_TPMR_BRIDGE_MAC)!=(0x88CC,NEAREST,CUSTOMER,NON_TPMR):
+        fail("native",f"the pinned model no longer publishes the reviewed bridge-group addresses and LLDP ethertype, reporting {hex(lldp.LLDP_ETHER_TYPE)} with {lldp.LLDP_NEAREST_BRIDGE_MAC}, {lldp.LLDP_NEAREST_CUSTOMER_BRIDGE_MAC} and {lldp.LLDP_NEAREST_NON_TPMR_BRIDGE_MAC}")
+    if len(LLDPDU.TYPES)!=10 or sorted(LLDPDU.TYPES)!=[0,1,2,3,4,5,6,7,8,127]:
+        fail("native",f"the TLV type table now offers {sorted(LLDPDU.TYPES)} rather than the reviewed ten type numbers")
+    if [LLDPDU.TYPES[k] for k in (0,1,2,3,5,127)]!=["end of LLDPDU","chassis id","port id",
+                                                     "time to live","system name","organisation specific TLV"]:
+        fail("native",f"the TLV type table now names the reviewed identifiers {[LLDPDU.TYPES[k] for k in (0,1,2,3,5,127)]}")
+    if conf.contribs["LLDP"].strict_mode() is not True:
+        fail("native","the pinned LLDP configuration no longer defaults to strict mode, so the reviewed refusals below would not fire")
+    def _du(dst,ttl_value):
+        pkt=Ether(dst=dst,src=SRC)/LLDPDUChassisID(subtype=4,id="00:11:22:33:44:55")
+        pkt=pkt/LLDPDUPortID(subtype=6,id="eth0")
+        pkt=pkt/LLDPDUTimeToLive(ttl=ttl_value)
+        pkt=pkt/LLDPDUSystemName(system_name="tsn-bridge")
+        return pkt/LLDPDUEndOfLLDPDU()
+    pdu=_du(NEAREST,ttl)
+    pbin=bytes(pdu)
+    if len(pbin)!=60:
+        fail("native",f"the discovery frame is {len(pbin)} octets rather than the sixty octets the pinned model pads it to")
+    if pbin[14:16]!=b"\x02\x07" or pbin[23:26]!=b"\x04\x05\x06":
+        fail("native",f"the chassis and port TLV headers encode to {pbin[14:16].hex()} and {pbin[23:26].hex()} rather than the reviewed type-one length-seven opening and type-two length-five port with subtype six")
+    if pbin[30:34]!=b"\x06\x02"+ttl.to_bytes(2,"big"):
+        fail("native",f"the time-to-live TLV encodes to {pbin[30:34].hex()} rather than type three, length two and the observation as sixteen big-endian bits")
+    if pbin[34:36]!=b"\x0a\x0a" or pbin[46:48]!=b"\x00\x00":
+        fail("native",f"the system-name and terminal TLV headers read {pbin[34:36].hex()} and {pbin[46:48].hex()} rather than type five with a ten-octet length and the two zero octets")
+    dp=Ether(pbin)
+    if dp[LLDPDUTimeToLive].ttl!=ttl or bytes(dp)!=pbin:
+        fail("native","the dissected time-to-live does not report the observation or re-serialise byte-for-byte")
+    if dp[LLDPDUChassisID].id!="00:11:22:33:44:55" or dp[LLDPDUPortID].id!=b"eth0":
+        fail("native","the dissected chassis and port identifiers do not report the reviewed values")
+    if dp[LLDPDUSystemName].system_name!=b"tsn-bridge":
+        fail("native",f"the dissected system name reports {dp[LLDPDUSystemName].system_name!r} rather than the reviewed bridge name")
+    if int(dp.type)!=0x88CC:
+        fail("native",f"the Ethernet header under the TLV chain reports {int(dp.type):#06x}; the measured binding sets the LLDP ethertype")
+    if len(bytes(_du(CUSTOMER,ttl)))!=60 or len(bytes(_du(NON_TPMR,ttl)))!=60:
+        fail("native",f"the customer and non-TPMR bridge-group frames are {len(bytes(_du(CUSTOMER,ttl)))} and {len(bytes(_du(NON_TPMR,ttl)))} octets rather than both padded to sixty")
+    if int(LLDPDUTimeToLive().ttl)!=20:
+        fail("native",f"the time-to-live field now defaults to {int(LLDPDUTimeToLive().ttl)} rather than the reviewed twenty seconds")
+    if bytes(Ether(dst=NEAREST,src=SRC)/LLDPDUEndOfLLDPDU())[14:16]!=b"\x00\x00":
+        fail("native","the terminal TLV no longer encodes as two zero octets")
+    swapped=bytes(Ether(dst=NEAREST,src=SRC)/LLDPDUChassisID(subtype=4,id="00:11:22:33:44:55")/LLDPDUPortID(subtype=6,id="eth0")/LLDPDUSystemName(system_name="tsn-bridge")/LLDPDUTimeToLive(ttl=ttl)/LLDPDUEndOfLLDPDU())
+    ordered=None
+    try:
+        ordered=f"accepted as {Ether(swapped)[LLDPDUTimeToLive].ttl}"
+    except lldp.LLDPInvalidFrameStructure as err:
+        ordered=str(err)
+    if ordered!="Invalid frame structure.\ngot: LLDPDUChassisID LLDPDUPortID LLDPDUSystemName LLDPDUTimeToLive LLDPDUEndOfLLDPDU\nexpected: LLDPDUChassisID LLDPDUPortID LLDPDUTimeToLive <...>":
+        fail("native",f"a discovery frame with the system name before the time-to-live now reports {ordered!r}; the reviewed refusal names the received and expected sequences")
+    missing=None
+    try:
+        missing=f"accepted as {Ether(bytes(Ether(dst=NEAREST,src=SRC)/LLDPDUChassisID(subtype=4,id='00:11:22:33:44:55')/LLDPDUPortID(subtype=6,id='eth0')/LLDPDUEndOfLLDPDU()))[LLDPDUChassisID].id}"
+    except lldp.LLDPInvalidFrameStructure as err:
+        missing=str(err)
+    if "LLDPDUTimeToLive <...>" not in missing:
+        fail("native",f"a frame with no time-to-live TLV now reports {missing!r} rather than the reviewed expectation")
+    lonely=None
+    try:
+        lonely=f"accepted as {bytes(LLDPDUTimeToLive(ttl=7)).hex()}"
+    except lldp.LLDPMissingLowerLayer as err:
+        lonely=str(err)
+    if lonely!="No lower layer (Ethernet or Dot1Q) provided.":
+        fail("native",f"a TLV built outside a frame now reports {lonely!r}; the reviewed refusal names the two acceptable lower layers")
+    def _three(ttl_value):
+        return bytes(Ether(dst=NEAREST,src=SRC)/LLDPDUChassisID(subtype=4,id="00:11:22:33:44:55")
+                     /LLDPDUPortID(subtype=6,id="eth0")/LLDPDUTimeToLive(ttl=ttl_value))
+    clipped=_three(ttl)[:30]
+    short=None
+    try:
+        short=f"accepted as {Ether(clipped)[LLDPDUTimeToLive].ttl}"
+    except lldp.LLDPInvalidFrameStructure as err:
+        short=str(err)
+    if short!="Invalid frame structure.\ngot: LLDPDUChassisID LLDPDUPortID\nexpected: LLDPDUChassisID LLDPDUPortID LLDPDUTimeToLive <...>":
+        fail("native",f"a discovery frame cut before the time-to-live header now reports {short!r}; the reviewed refusal names the received pair and the expected sequence")
+    three=_three(ttl)
+    if len(three)!=60:
+        fail("native",f"a three-TLV discovery frame is {len(three)} octets rather than the sixty the pinned model pads it to")
+    keeper=Ether(three)
+    if keeper[LLDPDUTimeToLive].ttl!=ttl:
+        fail("native","a discovery frame with no system-name or terminal TLV no longer carries the observation")
+    if list(LLDPDU.LAYER_STACK)!=["LLDPDUChassisID","LLDPDUPortID","LLDPDUTimeToLive","LLDPDUEndOfLLDPDU"]:
+        fail("native",f"the pinned model reports the accepted TLV sequence as {list(LLDPDU.LAYER_STACK)}; the measured class attribute is rewritten by every dissection to hold only the classes of the most recent frame, including the terminal TLV the zero padding supplies, rather than the five-step order its refusal message quotes")
+    empty=bytes(Ether(dst=NEAREST,src=SRC))
+    if len(empty)!=14 or Ether(empty).haslayer(LLDPDUTimeToLive):
+        fail("native",f"a frame carrying no TLV is {len(empty)} octets and reports a time-to-live layer as {Ether(empty).haslayer(LLDPDUTimeToLive)}; the measured frame is fourteen octets with no TLV dissected")
+    for label,bad in (("a negative time-to-live",-1),("a seventeen-bit time-to-live",0x10000)):
+        refused=None
+        try:
+            refused=f"accepted as {bytes(_du(NEAREST,bad))[29:33].hex()}"
+        except ValueError as err:
+            refused=str(err)
+        if "'H' format requires 0 <= number <= 65535" not in refused:
+            fail("native",f"{label} now reports {refused!r}; the measured sixteen-bit field refuses with a struct range error rather than masking, unlike the three-bit priority field")
+
+    if [f.name for f in Dot1Q.fields_desc]!=["prio","dei","vlan","type"] or len(Dot1AH.fields_desc)!=6:
+        fail("native",f"the tag layers now expose {[f.name for f in Dot1Q.fields_desc]} and {len(Dot1AH.fields_desc)} fields; the measured model carries no queue, selection, gating or reservation field, which is what bounds this slice to the tagging layer")
+    if not hasattr(lldp,"LLDPDUGenericOrganisationSpecific") or hasattr(lldp,"LLDPDU8021Qci"):
+        fail("native","the pinned LLDP model no longer offers only the generic organisation-specific TLV container; a first-class per-stream-filtering TLV would change what this slice is able to exercise")
+    if [f.name for f in LLDPDUTimeToLive.fields_desc]!=["_type","_length","ttl"]:
+        fail("native",f"the time-to-live TLV now exposes {[f.name for f in LLDPDUTimeToLive.fields_desc]} rather than the reviewed packed type, length and seconds triple")
+    header=bytes(Ether(dst=NEAREST,src=SRC))
+    if header.hex()!="0180c200000eaabbccddeeff9000" or len(header)!=14:
+        fail("native",f"the bare Ethernet header serialises to {len(header)} octets as {header.hex()}; the measured frame is fourteen octets whose unfilled type field keeps the default 9000, and only the TLV chain pads it out")
+    if len(blob)!=18 or blob[:12].hex()!="0180c200000eaabbccddeeff":
+        fail("native",f"the priority-tagged frame is {len(blob)} octets opening {blob[:12].hex()} rather than eighteen octets behind the reviewed twelve address octets")
+
+def tsn_8021q_frame_u32(contract,p,value):
+    """Encode and dissect one observation as an IEEE 802.1Q priority tag, an 802.1ah backbone tag and an IEEE 802.1AB LLDP bridge TLV chain."""
+    p=check_plan(contract,p,"tsn_8021q_frame_u32");n=checked_value(contract,p,value)
+    _tsn_8021q_frame_exchange(n)
+    return _result(contract,p,n)
+
+
+_MATTER="2025.7.0"
+
+def _chip_clusters_pinned():
+    """Refuse any home-assistant-chip-clusters other than the pinned Matter cluster and TLV model."""
+    import importlib.metadata as metadata
+    found=metadata.version("home-assistant-chip-clusters")
+    if found!=_MATTER:
+        fail("native",f"home-assistant-chip-clusters {_MATTER} is the pinned Matter cluster and TLV model, found {found}")
+
+def _matter_measured(label,got,want):
+    """Pin one measured behaviour of the Matter model against the value observed for it."""
+    if got!=want:
+        fail("native",f"the pinned Matter model reports {label} as {got!r} rather than the measured {want!r}")
+
+def _matter_outcome(action):
+    """Return the refusal text of an action the pinned model was measured to reject."""
+    try:
+        return f"accepted as {action()!r}"
+    except Exception as err:
+        return f"{type(err).__name__}: {err}"
+
+def _matter_import(name):
+    """Import a module of the pinned distribution, refusing any that it does not ship."""
+    import importlib
+    return importlib.import_module(name)
+
+def _matter_top_list(value):
+    """Encode one anonymous array holding the value through the pinned codec."""
+    from chip import tlv as m
+    writer=m.TLVWriter();writer.put(None,[value]);return bytes(writer.encoding).hex()
+
+def _matter_nested():
+    """Encode a mapping under a context tag so the measured tag ordering is exercised."""
+    from chip import tlv as m
+    writer=m.TLVWriter();writer.startStructure(None);writer.put(5,{1:m.uint(2),9:m.uint(3)});writer.endContainer()
+    return bytes(writer.encoding).hex()
+
+def _matter_exchange(n):
+    """Carry one observation through the pinned Matter TLV codec, its generated cluster model and its command and struct framing."""
+    _chip_clusters_pinned()
+    from chip import tlv as m
+    from chip.clusters import Objects as O
+    from chip.clusters import ClusterObjects as CO
+    from chip.clusters.Types import NullValue
+    from chip.ChipUtility import ChipUtility as CU
+    def top(value):
+        writer=m.TLVWriter();writer.put(None,value);return bytes(writer.encoding)
+    def read(buf):
+        return m.TLVReader(bytes(buf)).get()["Any"]
+    def framed(tag,value):
+        writer=m.TLVWriter();writer.startStructure(None);writer.put(tag,value);writer.endContainer()
+        return bytes(writer.encoding)
+    def loose(tag,value):
+        writer=m.TLVWriter();writer.put(tag,value)
+        return bytes(writer.encoding)
+    def opened(tag,value):
+        writer=m.TLVWriter();writer.startStructure(None);writer.put(tag,value)
+        return bytes(writer.encoding)
+    def arrayed(tag,value):
+        writer=m.TLVWriter();writer.startArray(None);writer.put(tag,value)
+        return bytes(writer.encoding)
+    le=n.to_bytes(4,"little");big=n.to_bytes(4,"big")
+    width=1 if n<=m.UINT8_MAX else (2 if n<=m.UINT16_MAX else 4)
+    octets=le[:width]
+    utype=4+(0 if width==1 else (1 if width==2 else 2))
+    anon=bytes([utype])+octets
+    swidth=1 if n<=m.INT8_MAX else (2 if n<=m.INT16_MAX else (4 if n<=m.INT32_MAX else 8))
+    snibble={1:0,2:1,4:2,8:3}[swidth]
+    signed=bytes([snibble])+n.to_bytes(swidth,"little")
+    attr=O.GeneralCommissioning.Attributes.Breadcrumb
+    cmd_cls=O.GeneralCommissioning.Commands.ArmFailSafe
+    struct_cls=O.Descriptor.Structs.DeviceTypeStruct
+    list_attr=O.Descriptor.Attributes.DeviceTypeList
+    servers=O.Descriptor.Attributes.ServerList
+    enum=O.OnOff.Enums.StartUpOnOffEnum
+    nullable=O.OnOff.Attributes.StartUpOnOff
+    _matter_measured("element type table size",len(m.ElementTypes),25)
+    _matter_measured("tag control table size",len(m.TagControls),8)
+    _matter_measured("tag control names",[m.TagControls[c] for c in (0,32,64,96,128,160,192,224)],
+                     ["Anonymous","Context 1-byte","Common Profile 2-byte","Common Profile 4-byte",
+                      "Implicit Profile 2-byte","Implicit Profile 4-byte","Fully Qualified 6-byte","Fully Qualified 8-byte"])
+    _matter_measured("widest observation of the plan",m.UINT32_MAX,4294967295)
+    _matter_measured("end of collection element",m.TLVEndOfContainer,24)
+    _matter_measured("boolean element octets",(m.TLVBoolean_False,m.TLVBoolean_True),(8,9))
+    _matter_measured("breadcrumb identity",(attr.cluster_id,attr.attribute_id),(48,0))
+    buf=bytes(attr.ToTLV(None,m.uint(n)))
+    _matter_measured("breadcrumb wire form",(buf.hex(),len(buf)),(anon.hex(),1+width))
+    _matter_measured("breadcrumb control element",m.ElementTypes[buf[0]],f"Unsigned Integer {width}-byte value")
+    back=attr.FromTLV(buf)
+    _matter_measured("breadcrumb dissection",(int(back),type(back).__name__),(n,"uint"))
+    _matter_measured("breadcrumb plain integer form",bytes(attr.ToTLV(None,n)),buf)
+    _matter_measured("breadcrumb fractional input truncation",bytes(attr.ToTLV(None,float(n)+0.25)),buf)
+    _matter_measured("breadcrumb sixty-four bit form",bytes(attr.ToTLV(None,m.uint(2**63))),b"\x07"+(2**63).to_bytes(8,"little"))
+    _matter_measured("breadcrumb text refusal",_matter_outcome(lambda:attr.ToTLV(None,"OAIF")),
+                     "ValueError: Field . expected <class 'chip.tlv.uint'>, but got <class 'str'>")
+    _matter_measured("breadcrumb negative refusal",_matter_outcome(lambda:attr.ToTLV(None,-1)),
+                     "ValueError: Field . expected <class 'chip.tlv.uint'>, but got <class 'int'>")
+    _matter_measured("breadcrumb null refusal",_matter_outcome(lambda:attr.ToTLV(None,NullValue)),
+                     "ValueError: Field . was not nullable, but got a null")
+    _matter_measured("breadcrumb absent refusal",_matter_outcome(lambda:attr.ToTLV(None,None)),
+                     "ValueError: Field . was not optional, but encountered None")
+    _matter_measured("breadcrumb oversized refusal",_matter_outcome(lambda:attr.ToTLV(None,m.uint(2**64))),
+                     "ValueError: Integer value out of range")
+    _matter_measured("negative unsigned wrapper refusal",_matter_outcome(lambda:m.uint(-1)),
+                     "TypeError: expecting positive value, got negative value of -1 instead")
+    _matter_measured("signed wire form of the same observation",(signed.hex(),len(signed)),(f"{snibble:02x}"+n.to_bytes(swidth,"little").hex(),1+swidth))
+    _matter_measured("signed control element",m.ElementTypes[signed[0]],f"Signed Integer {swidth}-byte value")
+    _matter_measured("signed and unsigned framings differ",signed[0]!=buf[0],True)
+    struct=framed(1,m.uint(n))
+    _matter_measured("structure framing",(struct.hex(),len(struct)),("15"+f"{0x20+utype:02x}01"+octets.hex()+"18",4+width))
+    _matter_measured("structure dissection",read(struct),{1:n})
+    _matter_measured("structure control names",[m.TagControls[struct[1]&0xE0],m.ElementTypes[struct[1]&0x1F]],["Context 1-byte",f"Unsigned Integer {width}-byte value"])
+    _matter_measured("anonymous tag inside a structure",_matter_outcome(lambda:opened(None,m.uint(n))),
+                     "ValueError: Attempt to encode anonymous tag within TLV structure")
+    _matter_measured("array framing",_matter_top_list(m.uint(n)),"16"+anon.hex()+"18")
+    _matter_measured("array dissection",read(bytes.fromhex("16"+anon.hex()+"18")),[n])
+    _matter_measured("array length",len(bytes.fromhex("16"+anon.hex()+"18")),3+width)
+    _matter_measured("nested dictionary tag order",_matter_nested(),"1535052401022409031818")
+    _matter_measured("context tag outside a container",_matter_outcome(lambda:loose(1,m.uint(n))),
+                     "ValueError: Attempt to encode context-specific TLV tag at top level")
+    _matter_measured("context tag above one octet",_matter_outcome(lambda:opened(256,m.uint(n))),
+                     "ValueError: Context-specific TLV tag number out of range")
+    _matter_measured("negative context tag",_matter_outcome(lambda:opened(-1,m.uint(n))),
+                     "ValueError: Context-specific TLV tag number out of range")
+    _matter_measured("context tag inside an array",_matter_outcome(lambda:arrayed(1,m.uint(n))),
+                     "ValueError: Attempt to encode context-specific tag within TLV array")
+    _matter_measured("profile tag inside an array",_matter_outcome(lambda:arrayed((0,1),m.uint(n))),
+                     "ValueError: Attempt to encode profile-specific tag within TLV array")
+    _matter_measured("profile tag beyond one octet",_matter_outcome(lambda:opened((0,2**32),m.uint(n))),
+                     "ValueError: TLV tag number out of range")
+    _matter_measured("profile identifier beyond one octet",_matter_outcome(lambda:opened((2**32,1),m.uint(n))),
+                     "ValueError: TLV profile id value out of range")
+    _matter_measured("unsupported container type",_matter_outcome(lambda:m.TLVWriter().startContainer(None,0x04)),
+                     "ValueError: Invalid TLV container type")
+    _matter_measured("unsupported python value",_matter_outcome(lambda:m.TLVWriter().put(None,object())),
+                     "ValueError: Attempt to TLV encode unsupported value")
+    _matter_measured("truncated value octets",_matter_outcome(lambda:read(buf[:-1])),
+                     f"error: unpack requires a buffer of {width} bytes")
+    _matter_measured("empty reader",m.TLVReader(b"").get(),{})
+    _matter_measured("sort key of an anonymous tag",m.tlvTagToSortKey(None),-1)
+    _matter_measured("sort key of a context tag",m.tlvTagToSortKey(5),5)
+    _matter_measured("sort key of a profile pair",m.tlvTagToSortKey((0,5)),8589934597)
+    _matter_measured("sort key of an anonymous profile pair",m.tlvTagToSortKey((None,5)),4294967301)
+    _matter_measured("sort key of a fully qualified pair",m.tlvTagToSortKey((0x235A0000,5)),2547348547821371397)
+    _matter_measured("sort key of a text tag",_matter_outcome(lambda:m.tlvTagToSortKey("x")),"ValueError: Invalid TLV tag")
+    _matter_measured("text string framing",top("OAIF").hex(),"0c044f414946")
+    _matter_measured("byte string framing",top(b"\xde\xad").hex(),"1002dead")
+    _matter_measured("boolean framings",(top(True).hex(),top(False).hex()),("09","08"))
+    _matter_measured("null framing",top(None).hex(),"14")
+    _matter_measured("single precision loss on the wire",read(top(m.float32(2**24+1))),16777216.0)
+    _matter_measured("cluster registry size",len(CO.ALL_CLUSTERS),140)
+    _matter_measured("attribute registry size",len(CO.ALL_ATTRIBUTES),140)
+    _matter_measured("total qualified attributes",sum(len(a) for a in CO.ALL_ATTRIBUTES.values()),1854)
+    _matter_measured("clusters with accepted commands",len(CO.ALL_ACCEPTED_COMMANDS),90)
+    _matter_measured("total accepted commands",sum(len(c) for c in CO.ALL_ACCEPTED_COMMANDS.values()),380)
+    _matter_measured("total generated commands",sum(len(c) for c in CO.ALL_GENERATED_COMMANDS.values()),113)
+    _matter_measured("total events",sum(len(e) for e in CO.ALL_EVENTS.values()),126)
+    _matter_measured("reviewed cluster identifiers",{c.__name__:cid for cid,c in CO.ALL_CLUSTERS.items()
+                     if c.__name__ in ("OnOff","LevelControl","Descriptor","BasicInformation","GeneralCommissioning",
+                                        "NetworkCommissioning","AdministratorCommissioning","OperationalCredentials")},
+                     {"OnOff":6,"LevelControl":8,"Descriptor":29,"BasicInformation":40,"GeneralCommissioning":48,
+                      "NetworkCommissioning":49,"AdministratorCommissioning":60,"OperationalCredentials":62})
+    _matter_measured("general commissioning accepted commands",{i:c.__name__ for i,c in CO.ALL_ACCEPTED_COMMANDS[48].items()},
+                     {0:"ArmFailSafe",2:"SetRegulatoryConfig",4:"CommissioningComplete",6:"SetTCAcknowledgements"})
+    _matter_measured("general commissioning generated commands",{i:c.__name__ for i,c in CO.ALL_GENERATED_COMMANDS[48].items()},
+                     {1:"ArmFailSafeResponse",3:"SetRegulatoryConfigResponse",5:"CommissioningCompleteResponse",7:"SetTCAcknowledgementsResponse"})
+    _matter_measured("descriptor attribute identifiers",sorted(CO.ALL_ATTRIBUTES[29]),[0,1,2,3,4,5,65528,65529,65531,65532,65533])
+    _matter_measured("on off attribute identifiers",sorted(CO.ALL_ATTRIBUTES[6]),[0,16384,16385,16386,16387,65528,65529,65531,65532,65533])
+    cmd=cmd_cls(expiryLengthSeconds=m.uint(60),breadcrumb=m.uint(n))
+    cbuf=bytes(cmd.ToTLV())
+    _matter_measured("failsafe command framing",(cbuf.hex(),len(cbuf)),("1524003c"+f"{0x20+utype:02x}01"+octets.hex()+"18",7+width))
+    _matter_measured("failsafe command dissection",(int(cmd_cls.FromTLV(cbuf).breadcrumb),int(cmd_cls.FromTLV(cbuf).expiryLengthSeconds),
+                     cmd.response_type,cmd.cluster_id,cmd.command_id,cmd.is_client),(n,60,"ArmFailSafeResponse",48,0,True))
+    _matter_measured("failsafe command defaults",bytes(cmd_cls().ToTLV()),b"\x15\x24\x00\x00\x24\x01\x00\x18")
+    _matter_measured("failsafe command mapping",__import__("dataclasses").asdict(cmd),{"expiryLengthSeconds":60,"breadcrumb":n})
+    _matter_measured("failsafe command typed mapping",(lambda c:(int(c.breadcrumb),type(c.breadcrumb).__name__))(cmd_cls.FromDict({"expiryLengthSeconds":m.uint(1),"breadcrumb":m.uint(n)})),(n,"uint"))
+    _matter_measured("failsafe command plain mapping",_matter_outcome(lambda:cmd_cls.FromDict({"expiryLengthSeconds":1,"breadcrumb":1})),
+                     'WrongTypeError: wrong value type for field "expiryLengthSeconds" - should be "uint" instead of value "1" of type "int"')
+    _matter_measured("failsafe command unknown field",_matter_outcome(lambda:cmd_cls(nope=1)),
+                     "TypeError: GeneralCommissioning.Commands.ArmFailSafe.__init__() got an unexpected keyword argument 'nope'")
+    _matter_measured("timed invoke flag of an unsolicited command",cmd_cls.must_use_timed_invoke,False)
+    _matter_measured("timed invoke flag of a commissioning window",O.AdministratorCommissioning.Commands.OpenCommissioningWindow.must_use_timed_invoke,True)
+    sobj=struct_cls(deviceType=m.uint(n),revision=m.uint(2))
+    sbuf=bytes(sobj.ToTLV())
+    _matter_measured("device type struct framing",(sbuf.hex(),len(sbuf)),("15"+f"{0x20+utype:02x}00"+octets.hex()+"24010218",7+width))
+    _matter_measured("device type struct dissection",(int(struct_cls.FromTLV(sbuf).deviceType),int(struct_cls.FromTLV(sbuf).revision)),(n,2))
+    _matter_measured("device type struct field labels",[f.Label for f in struct_cls.descriptor.Fields],["deviceType","revision"])
+    _matter_measured("device type struct tag lookup",(struct_cls.descriptor.GetFieldByTag(0).Label,struct_cls.descriptor.GetFieldByTag(99),
+                     struct_cls.descriptor.GetFieldByLabel("revision").Tag),("deviceType",None,1))
+    _matter_measured("device type struct mapping",dict(struct_cls.descriptor.TLVToDict(sbuf)),{"deviceType":n,"revision":2})
+    _matter_measured("device type struct unknown field",_matter_outcome(lambda:struct_cls(deviceType=m.uint(1),revision=m.uint(1),nope=1)),
+                     "TypeError: Descriptor.Structs.DeviceTypeStruct.__init__() got an unexpected keyword argument 'nope'")
+    _matter_measured("device type struct plain mapping",_matter_outcome(lambda:struct_cls.FromDict({"deviceType":n,"revision":1})),
+                     f'WrongTypeError: wrong value type for field "deviceType" - should be "uint" instead of value "{n}" of type "int"')
+    lbuf=bytes(list_attr.ToTLV(None,[struct_cls(deviceType=m.uint(n),revision=m.uint(1))]))
+    _matter_measured("device type list framing",(lbuf.hex(),len(lbuf)),("1615"+f"{0x20+utype:02x}00"+octets.hex()+"2401011818",9+width))
+    _matter_measured("device type list dissection",int(list_attr.FromTLV(lbuf)[0].deviceType),n)
+    vbuf=bytes(servers.ToTLV(None,[m.uint(n)]))
+    _matter_measured("server list framing",(vbuf.hex(),len(vbuf)),("16"+anon.hex()+"18",3+width))
+    _matter_measured("server list dissection",[int(v) for v in servers.FromTLV(vbuf)],[n])
+    _matter_measured("start up on off members",{e.name:int(e) for e in enum},{"kOff":0,"kOn":1,"kToggle":2,"kUnknownEnumValue":3})
+    _matter_measured("start up on off base classes",[c.__name__ for c in enum.__mro__[:3]],["StartUpOnOffEnum","MatterIntEnum","IntEnum"])
+    _matter_measured("out of range enumeration remap",(enum(n).name,int(enum(n))),
+                     (({0:"kOff",1:"kOn",2:"kToggle"}.get(n,"kUnknownEnumValue")),{0:0,1:1,2:2}.get(n,3)))
+    _matter_measured("enumeration through a nullable attribute",(nullable.ToTLV(None,enum.kToggle).hex(),nullable.ToTLV(None,None).hex(),nullable.ToTLV(None,NullValue).hex()),
+                     ("0402","","14"))
+    _matter_measured("nullable null dissection",repr(nullable.FromTLV(b"\x14")),"Null")
+    _matter_measured("enumeration round trip",(nullable.FromTLV(b"\x04\x02").name,repr(nullable.FromTLV(b"\x04\x02"))),("kToggle","<StartUpOnOffEnum.kToggle: 2>"))
+    for cluster in (O.OnOff,O.Descriptor,O.GeneralCommissioning,O.LevelControl):
+        _matter_measured(f"whole cluster encoding for {cluster.__name__}",_matter_outcome(lambda c=cluster:c().ToTLV()),
+                         "ValueError: Context-specific TLV tag number out of range")
+    _matter_measured("widest field tag of a reviewed cluster",max(f.Tag for f in O.OnOff.descriptor.Fields),65533)
+    _matter_measured("little endian hex helper",CU.ByteArrayToHex(bytearray(le)),le.hex())
+    _matter_measured("big endian hex helper",CU.Hexlify(bytearray(big)),big.hex())
+    _matter_measured("all zero helper",(CU.IsByteArrayAllZeros(bytearray(4)),CU.IsByteArrayAllZeros(bytearray(le))),(True,n==0))
+    _matter_measured("transport cluster module absent",_matter_outcome(lambda:_matter_import("chip.clusters.CHIPClusters")),
+                     "ImportError: cannot import name 'exceptions' from 'chip' (unknown location)")
+    _matter_measured("model self test fixtures absent",_matter_outcome(lambda:_matter_import("chip.clusters.TestObjects")),
+                     "AttributeError: type object 'Off' has no attribute 'is_client'")
+    _matter_measured("attribute path module absent",_matter_outcome(lambda:_matter_import("chip.clusters.Attribute")),
+                     "ModuleNotFoundError: No module named 'chip.clusters.Attribute'")
+    _matter_measured("interaction module absent",_matter_outcome(lambda:_matter_import("chip.interaction_manager")),
+                     "ModuleNotFoundError: No module named 'chip.interaction_manager'")
+
+def matter_tlv_u32(contract,p,value):
+    """Encode and dissect one observation with the pinned Matter TLV codec and its generated cluster model."""
+    p=check_plan(contract,p,"matter_tlv_u32");n=checked_value(contract,p,value)
+    _matter_exchange(n)
+    return _result(contract,p,n)
+
+
+# Site 2/3/4 payload for the CUDA target (wave-4 agent a4).
+# slug: cuda_host_bindings_u32   pinned model: cuda-bindings 13.5.1 (+ cuda-pathfinder 1.10.1)
+# Site 1 PROFILES entry (append after the "xcp_can_u32" row):
+#   "cuda_host_bindings_u32": "NVIDIA CUDA binding-layer copy descriptor, handle wrappers, error tables and PTX version map, encoded and dissected in-process with no CUDA library present",
+
+_CUDA_BINDINGS="13.5.1"
+_CUDA_DRIVER_REFUSAL='DynamicLibNotFoundError: "cuda" is an NVIDIA driver library and can only be found via system search. Ensure the NVIDIA display driver is installed.'
+_CUDA_COMPILER_REFUSAL='DynamicLibNotFoundError: Failure finding "libnvrtc.so.13 or libnvrtc.so.12": No such file: libnvrtc.so.13 or libnvrtc.so.12, No such file: libnvrtc.so.13 or libnvrtc.so.12\n'
+
+def _cuda_bindings_pinned():
+    """Refuse any cuda-bindings other than the pinned NVIDIA CUDA binding layer."""
+    import importlib.metadata as metadata
+    found=metadata.version("cuda-bindings")
+    if found!=_CUDA_BINDINGS:
+        fail("native",f"cuda-bindings {_CUDA_BINDINGS} is the pinned NVIDIA CUDA binding layer, found {found}")
+
+def _cuda_reported(action):
+    """Record how the pinned layer answered; fail() is never called from inside this handler."""
+    try:
+        return f"accepted as {action()!r}"
+    except Exception as err:
+        return f"{type(err).__name__}: {err}"
+
+def _cuda_host_bindings_exchange(n):
+    """Carry one observation through the pinned CUDA binding layer's host-side descriptor, handle, error and version tables and record how every device-facing entry point refuses with no CUDA library loaded."""
+    _cuda_bindings_pinned()
+    import ctypes as C
+    import ctypes.util as CU
+    from cuda.bindings import driver as dv,nvrtc as nv,runtime as rt,utils as cu
+    eight=n.to_bytes(8,"little")
+    if CU.find_library("cudart") is not None or CU.find_library("cuda") is not None:
+        fail("native","a CUDA runtime or driver library is now discoverable in the runner, so the refusals pinned below are no longer the measured proof that no device was reached")
+    for label,action in (("cuInit",lambda:dv.cuInit(0)),("cuMemAlloc",lambda:dv.cuMemAlloc(16)),
+                         ("cuStreamSynchronize",lambda:dv.cuStreamSynchronize(dv.CUstream(n))),
+                         ("cuMemcpyHtoD",lambda:dv.cuMemcpyHtoD(dv.CUdeviceptr(n),0,4)),
+                         ("cuLaunchKernel",lambda:dv.cuLaunchKernel(dv.CUfunction(n),1,1,1,1,1,1,0,dv.CUstream(n),0,0)),
+                         ("cuGetErrorName",lambda:dv.cuGetErrorName(dv.CUresult.CUDA_ERROR_NO_DEVICE))):
+        got=_cuda_reported(action)
+        if got!=_CUDA_DRIVER_REFUSAL:
+            fail("native",f"the driver entry point {label} now reports {got!r} rather than the reviewed missing-driver refusal, so the measured evidence that no device was reached changed")
+    compiler=_cuda_reported(nv.nvrtcVersion)
+    if compiler!=_CUDA_COMPILER_REFUSAL:
+        fail("native",f"the compiler entry point now reports {compiler!r} rather than the reviewed soname search text, whose final clause repeats itself")
+    count=rt.cudaGetDeviceCount()
+    if int(count[0])!=35 or count[1] is not None:
+        fail("native",f"the runtime device count now reports {count!r} rather than error thirty-five with no value, so the layer no longer answers from its own table")
+    for label,action in (("cudaMalloc",lambda:rt.cudaMalloc(16)),
+                         ("cudaDeviceSynchronize",rt.cudaDeviceSynchronize),("cudaDeviceReset",rt.cudaDeviceReset),
+                         ("cudaGetLastError",rt.cudaGetLastError)):
+        err=action()[0]
+        if int(err)!=35 or err.name!="cudaErrorInsufficientDriver":
+            fail("native",f"the runtime entry point {label} now answers {err!r} rather than the reviewed insufficient-driver result")
+    if n<2**31:
+        ordinal=rt.cudaSetDevice(n)
+        if int(ordinal[0])!=35:
+            fail("native",f"selecting the observation as a device ordinal now answers {ordinal!r} rather than the reviewed insufficient-driver result")
+    else:
+        refused=_cuda_reported(lambda:rt.cudaSetDevice(n))
+        if refused!="OverflowError: value too large to convert to int":
+            fail("native",f"selecting an observation above the signed ceiling as a device ordinal now reports {refused!r}; the reviewed setter takes a signed integer, so it refuses by conversion rather than by table")
+    driver_version=rt.cudaDriverGetVersion()
+    if int(driver_version[0])!=0 or driver_version[1]!=0:
+        fail("native",f"the driver-version query now reports {driver_version!r}; the reviewed answer is success with version zero, which is what the layer gives when no CUDA runtime is present to answer it")
+    if int(rt.cudaGetLastError()[0])!=35 or int(rt.cudaGetLastError()[0])!=35:
+        fail("native","the last-error accessor no longer repeats the insufficient-driver result on a second read; a real runtime clears the sticky error, so the reviewed no-library behaviour changed")
+    m=dv.CUDA_MEMCPY2D()
+    ptr=m.getPtr()
+    if ptr==0 or ptr!=m.getPtr() or dv.CUDA_MEMCPY2D().getPtr()==ptr:
+        fail("native",f"the copy descriptor no longer owns a stable distinct buffer; the measured pointers are {ptr} and {m.getPtr()}")
+    if C.string_at(ptr,16)!=bytes(16):
+        fail("native",f"a freshly built copy descriptor starts as {C.string_at(ptr,16).hex()!r} rather than sixteen zero octets")
+    m.srcXInBytes=n
+    if m.srcXInBytes!=n or C.string_at(ptr,8)!=eight:
+        fail("native",f"the observation in the source-offset field reads back {m.srcXInBytes} and the first eight octets are {C.string_at(ptr,8).hex()!r}, not the observation as eight little-endian octets")
+    m.srcY=n
+    if C.string_at(ptr+8,8)!=eight:
+        fail("native",f"the observation in the source-line field is not at octets eight to sixteen but {C.string_at(ptr+8,8).hex()!r}")
+    fresh=_cuda_reported(lambda:dv.CUDA_MEMCPY2D().srcMemoryType)
+    if fresh!="ValueError: 0 is not a valid CUmemorytype":
+        fail("native",f"a freshly built descriptor's memory type now reports {fresh!r}; the reviewed model cannot name its own zero default because the enum has no zero member")
+    m.srcMemoryType=dv.CUmemorytype.CU_MEMORYTYPE_HOST
+    if int(m.srcMemoryType)!=1 or C.string_at(ptr+16,4)!=b"\x01\x00\x00\x00" or C.string_at(ptr+20,4)!=bytes(4):
+        fail("native",f"the host memory type is stored as {C.string_at(ptr+16,8).hex()!r} rather than a one value in four octets at sixteen followed by four reserved octets")
+    m.dstDevice=n
+    if int(m.dstDevice)!=n or repr(m.dstDevice)!=f"<CUdeviceptr {n}>" or C.string_at(ptr+88,8)!=eight:
+        fail("native",f"the observation in the destination device field is not at octets eighty-eight to ninety-six but {C.string_at(ptr+88,8).hex()!r}")
+    m.WidthInBytes=n
+    m.Height=n
+    if C.string_at(ptr+112,16)!=eight+eight:
+        fail("native",f"the width and height fields hold {C.string_at(ptr+112,16).hex()!r} rather than the observation twice as eight little-endian octets")
+    if m.WidthInBytes!=n or m.Height!=n:
+        fail("native","the width and height fields no longer read back the observation they were given")
+    for field,value,answer in (("WidthInBytes",-5,"OverflowError: can't convert negative value to size_t"),
+                               ("WidthInBytes","x","TypeError: an integer is required"),
+                               ("WidthInBytes",2**64,"OverflowError: Python int too large to convert to C unsigned long"),
+                               ("srcMemoryType","x","ValueError: invalid literal for int() with base 10: 'x'")):
+        got=_cuda_reported(lambda field=field,value=value:setattr(m,field,value))
+        if got!=answer:
+            fail("native",f"assigning {value!r} to the descriptor's {field} field now reports {got!r} rather than the reviewed {answer!r}")
+    stored=_cuda_reported(lambda:setattr(m,"srcMemoryType",99))
+    named=_cuda_reported(lambda:m.srcMemoryType)
+    if stored!="accepted as None" or named!="ValueError: 99 is not a valid CUmemorytype":
+        fail("native",f"an unlisted memory-type value is now caught at set time ({stored!r}) or not caught at all ({named!r}); the reviewed layer stores it silently and refuses only when the field is read")
+    m.srcMemoryType=dv.CUmemorytype.CU_MEMORYTYPE_HOST
+    m.WidthInBytes=2**63
+    if m.WidthInBytes!=2**63:
+        fail("native",f"a width of two to the sixty-third power is no longer stored as itself; it reads {m.WidthInBytes}")
+    stream=dv.CUstream(n)
+    context=dv.CUcontext(n)
+    pointer=dv.CUdeviceptr(n)
+    if n<2**31:
+        dev=dv.CUdevice(n)
+        if int(dev)!=n or repr(dev)!=f"<CUdevice {n}>":
+            fail("native",f"the device wrapper for the observation reports {repr(dev)} with value {int(dev)} rather than the decimal form of the observation")
+        if dev==dv.CUdevice(n) or len({dv.CUdevice(n),dv.CUdevice(n)})!=2:
+            fail("native","the device wrapper now compares by value; the reviewed layer gives it identity semantics, so two wrappers for the same observation stay distinct")
+    else:
+        over=_cuda_reported(lambda:dv.CUdevice(n))
+        if over!="OverflowError: value too large to convert to int":
+            fail("native",f"the signed device wrapper now answers an observation above the signed ceiling with {over!r}; the reviewed refusal is a conversion overflow naming int, not the C long wording the wider values draw")
+        dev=None
+    for handle,literal in ((stream,"CUstream"),(context,"CUcontext"),(dv.CUevent(n),"CUevent")):
+        if int(handle)!=n or repr(handle)!=f"<{literal} {n:#x}>":
+            fail("native",f"the {literal} wrapper for the observation reports {repr(handle)} rather than the hexadecimal form of the observation")
+        if not handle==getattr(dv,literal)(n) or len({handle,getattr(dv,literal)(n)})!=1:
+            fail("native",f"the {literal} wrapper no longer compares and hashes by value, so the reviewed handle value semantics changed")
+    if int(pointer)!=n or repr(pointer)!=f"<CUdeviceptr {n}>":
+        fail("native",f"the device-pointer wrapper reports {repr(pointer)} rather than the decimal form of the observation, which the reviewed layer keeps for this kind alone")
+    small=dv.CUdevice(1) if dev is None else dev
+    if stream==context or stream==pointer or stream==small or context==pointer:
+        fail("native","wrappers of different handle kinds for the same observation now compare equal; the reviewed layer keeps the kinds apart")
+    signed=dv.CUdevice(-1)
+    if int(signed)!=-1 or repr(signed)!="<CUdevice -1>" or signed==dv.CUdevice(-1):
+        fail("native","the signed device wrapper no longer accepts a negative value as itself; the reviewed layer takes a signed integer where every other handle refuses one")
+    for expr,answer in (("dv.CUdevice(2**64)","OverflowError: Python int too large to convert to C long"),
+                        ("dv.CUstream(-1)","OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
+                        ("dv.CUstream(2**64)","OverflowError: Python int too large to convert to C unsigned long"),
+                        ("dv.CUdeviceptr(-1)","OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
+                        ("dv.CUdevice(None)","TypeError: an integer is required"),
+                        ("dv.CUstream('x')","TypeError: an integer is required")):
+        got=_cuda_reported(lambda expr=expr:eval(expr,{"dv":dv}))
+        if got!=answer:
+            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+    for value,literal in ((dv.CUdevice(1.5),"CUdevice"),(dv.CUstream(1.5),"CUstream"),(dv.CUdeviceptr(1.5),"CUdeviceptr")):
+        if int(value)!=1:
+            fail("native",f"the {literal} wrapper no longer truncates a fractional value to one; it reports {int(value)}")
+    if cu.get_cuda_native_handle(stream)!=n or cu.get_cuda_native_handle(rt.cudaStream_t(n))!=n:
+        fail("native","the native-handle helper no longer returns the observation from a stream wrapper, so the reviewed unwrapping changed")
+    for refused in (small,pointer,n,None,b"x"):
+        got=_cuda_reported(lambda refused=refused:cu.get_cuda_native_handle(refused))
+        if not got.startswith("TypeError: Unknown type: <class '"):
+            fail("native",f"unwrapping {refused!r} now reports {got!r} rather than the reviewed unknown-type refusal")
+    if _cuda_reported(lambda:cu.get_cuda_native_handle(small))!="TypeError: Unknown type: <class 'cuda.bindings.driver.CUdevice'>":
+        fail("native","the helper no longer names the device wrapper class in its refusal, so the reviewed unknown-type text drifted")
+    for code,name,text in ((0,b"cudaSuccess",b"no error"),(1,b"cudaErrorInvalidValue",b"invalid argument"),
+                           (35,b"cudaErrorInsufficientDriver",b"CUDA driver version is insufficient for CUDA runtime version"),
+                           (100,b"cudaErrorNoDevice",b"no CUDA-capable device is detected"),
+                           (101,b"cudaErrorInvalidDevice",b"invalid device ordinal"),
+                           (4242,b"unrecognized error code",b"unrecognized error code"),
+                           (4294967295,b"unrecognized error code",b"unrecognized error code")):
+        named=rt.cudaGetErrorName(code)
+        described=rt.cudaGetErrorString(code)
+        if int(named[0])!=0 or named[1]!=name or int(described[0])!=0 or described[1]!=text:
+            fail("native",f"error code {code} now names {named[1]!r} and describes {described[1]!r} rather than the reviewed {name!r} and {text!r}")
+    for expr,answer in (("rt.cudaGetErrorName(-1)","OverflowError: value too large to convert to enum cudaError"),
+                        ("rt.cudaGetErrorName('nope')","ValueError: invalid literal for int() with base 10: 'nope'"),
+                        ("dv.CUresult(35)","ValueError: 35 is not a valid CUresult"),
+                        ("dv.CUresult(-1)","ValueError: -1 is not a valid CUresult"),
+                        ("rt.cudaError_t(999999)","ValueError: 999999 is not a valid cudaError_t"),
+                        ("rt.cudaError_t('x')","ValueError: x is not a valid cudaError_t"),
+                        ("dv.CUmemorytype(9)","ValueError: 9 is not a valid CUmemorytype")):
+        got=_cuda_reported(lambda expr=expr:eval(expr,{"dv":dv,"rt":rt}))
+        if got!=answer:
+            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+    if int(rt.cudaError_t(35))!=35 or rt.cudaError_t(35).name!="cudaErrorInsufficientDriver":
+        fail("native","the runtime error table no longer resolves thirty-five to the insufficient-driver member")
+    if dv.CUresult(400).name!="CUDA_ERROR_INVALID_HANDLE" or int(dv.CUresult(1))!=1:
+        fail("native","the driver result table no longer resolves one and four hundred to the reviewed members")
+    if len([a for a in dir(rt.cudaError_t) if a.startswith("cuda")])!=139:
+        fail("native",f"the runtime error table now holds {len([a for a in dir(rt.cudaError_t) if a.startswith('cuda')])} named members rather than the reviewed one hundred and thirty-nine")
+    if len([a for a in dir(dv.CUresult) if a.startswith("CUDA_")])!=106:
+        fail("native",f"the driver result table now holds {len([a for a in dir(dv.CUresult) if a.startswith('CUDA_')])} named members rather than the reviewed one hundred and six")
+    if len([a for a in dir(dv) if not a.startswith("_")])!=1078 or len([a for a in dir(rt) if not a.startswith("_")])!=698:
+        fail("native",f"the pinned modules now publish {len([a for a in dir(dv) if not a.startswith('_')])} and {len([a for a in dir(rt) if not a.startswith('_')])} public names rather than the reviewed one thousand and seventy-eight and six hundred and ninety-eight")
+    if dv.CUDA_VERSION!=13050:
+        fail("native",f"the driver module now reports its release as {dv.CUDA_VERSION} rather than the measured thirteen thousand and fifty")
+    if _cuda_reported(lambda:rt.CUDA_VERSION)!="AttributeError: module 'cuda.bindings.runtime' has no attribute 'CUDA_VERSION'":
+        fail("native","the runtime module now publishes a release constant; the reviewed layer leaves it to the driver module alone")
+    if (dv.CU_LAUNCH_PARAM_BUFFER_POINTER,dv.CU_LAUNCH_PARAM_BUFFER_SIZE,dv.CU_LAUNCH_PARAM_END)!=(1,2,0):
+        fail("native",f"the launch-parameter sentinels now read {(dv.CU_LAUNCH_PARAM_BUFFER_POINTER,dv.CU_LAUNCH_PARAM_BUFFER_SIZE,dv.CU_LAUNCH_PARAM_END)} rather than one, two and zero")
+    if (dv.CU_STREAM_LEGACY,dv.CU_STREAM_PER_THREAD)!=(1,2) or (rt.cudaStreamLegacy,rt.cudaStreamPerThread)!=(1,2):
+        fail("native","the two modules no longer agree on the reserved stream identifiers one and two")
+    if [int(getattr(rt.cudaMemcpyKind,a)) for a in ("cudaMemcpyHostToHost","cudaMemcpyHostToDevice","cudaMemcpyDeviceToHost","cudaMemcpyDeviceToDevice","cudaMemcpyDefault")]!=[0,1,2,3,4]:
+        fail("native","the copy-direction table no longer runs zero to four in the reviewed order")
+    if [int(getattr(rt.cudaMemoryType,a)) for a in ("cudaMemoryTypeUnregistered","cudaMemoryTypeHost","cudaMemoryTypeDevice","cudaMemoryTypeManaged")]!=[0,1,2,3]:
+        fail("native","the memory-type table no longer runs zero to three in the reviewed order")
+    if dv.CUmemorytype(2).name!="CU_MEMORYTYPE_DEVICE" or hasattr(dv.CUmemorytype,"CU_MEMORYTYPE_UNDEFINED"):
+        fail("native","the driver memory-type table no longer matches the reviewed members, which carry no zero-valued undefined entry")
+    if int(dv.CUdevice_attribute.CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MAJOR)!=75 or int(rt.cudaDeviceAttr(75))!=75 or rt.cudaDeviceAttr(75).name!="cudaDevAttrComputeCapabilityMajor":
+        fail("native","the two attribute tables no longer place the compute-capability major number at seventy-five under their own names")
+    if cu.get_ptx_ver(".version 8.5")!="8.5" or cu.get_ptx_ver("// host comment\n.version 9.0\n.target sm_100\n")!="9.0":
+        fail("native","the PTX header reader no longer returns the reviewed version pairs from a directive line and from a directive behind a comment")
+    for expr,answer in (("cu.get_ptx_ver(b'.version 8.5')","TypeError: cannot use a string pattern on a bytes-like object"),
+                        ("cu.get_ptx_ver('no directive')","ValueError: No .version directive found in PTX source. Is it a valid PTX?"),
+                        ("cu.get_minimal_required_cuda_ver_from_ptx_ver('99.9')","ValueError: Unknown or unsupported PTX ISA version: 99.9"),
+                        ("cu.get_minimal_required_cuda_ver_from_ptx_ver(b'8.5')","ValueError: Unknown or unsupported PTX ISA version: b'8.5'")):
+        got=_cuda_reported(lambda expr=expr:eval(expr,{"cu":cu}))
+        if got!=answer:
+            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}, whose last case interpolates a byte literal into the message text")
+    for ptx,want in (("1.0",1000),("4.2",7000),("7.0",11000),("8.5",12050),("9.0",13000)):
+        got=cu.get_minimal_required_cuda_ver_from_ptx_ver(ptx)
+        if got!=want:
+            fail("native",f"PTX {ptx} now maps to release {got} rather than the reviewed {want}, so the pinned version table changed")
+
+def cuda_host_bindings_u32(contract,p,value):
+    """Encode and dissect one observation in the pinned CUDA binding layer's host-side tables, which refuse every device-facing call."""
+    p=check_plan(contract,p,"cuda_host_bindings_u32");n=checked_value(contract,p,value)
+    _cuda_host_bindings_exchange(n)
+    return _result(contract,p,n)
+
+
+# Site 2/3/4 payload for the ROCM target (wave-4 agent a4).
+# slug: rocm_host_bindings_u32   pinned model: rocm-bindings-hip 10.0.0.0.1.2 (with rocm-bindings-core, same release)
+# Site 1 PROFILES entry (append after the "cuda_host_bindings_u32" row):
+#   "rocm_host_bindings_u32": "AMD HIP binding-layer copy descriptor, pointer wrappers, result and version tables encoded and dissected in-process with no ROCm runtime installed",
+
+_ROCM_BINDINGS="10.0.0.0.1.2"
+_ROCM_HIP_REFUSAL="RuntimeError: failed to dlopen 'b'libamdhip64.so'': b'libamdhip64.so: cannot open shared object file: No such file or directory'"
+_ROCM_HIPRTC_REFUSAL="RuntimeError: failed to dlopen 'b'libhiprtc.so'': b'libhiprtc.so: cannot open shared object file: No such file or directory'"
+
+def _rocm_bindings_pinned():
+    """Refuse any rocm-bindings other than the pinned AMD HIP binding layer, in either distribution."""
+    import importlib.metadata as metadata
+    for distribution in ("rocm-bindings-hip","rocm-bindings-core"):
+        found=metadata.version(distribution)
+        if found!=_ROCM_BINDINGS:
+            fail("native",f"{distribution} {_ROCM_BINDINGS} is the pinned AMD HIP binding layer, found {found}")
+
+def _rocm_reported(action):
+    """Record how the pinned layer answered; fail() is never called from inside this handler."""
+    try:
+        return f"accepted as {action()!r}"
+    except Exception as err:
+        return f"{type(err).__name__}: {err}"
+
+def _rocm_host_bindings_exchange(n):
+    """Carry one observation through the pinned HIP binding layer's host-side descriptor, wrapper, result and version tables and record how every runtime-facing entry point refuses with no ROCm installed."""
+    _rocm_bindings_pinned()
+    import ctypes as C
+    from rocm.bindings import hip
+    from rocm.bindings import hiprtc
+    from rocm import version as rv
+    eight=n.to_bytes(8,"little")
+    def address(obj):
+        """The reviewed wrappers report the null address as no value at all, so read each handle the same way."""
+        return obj.as_c_void_p().value or 0
+    for label,action in (("hipGetDeviceCount",hip.hipGetDeviceCount),("hipMalloc",lambda:hip.hipMalloc(16)),
+                         ("hipSetDevice",lambda:hip.hipSetDevice(0)),("hipFree",lambda:hip.hipFree(hip.hipDeviceptr_t(n))),
+                         ("hipDeviceSynchronize",hip.hipDeviceSynchronize),
+                         ("hipMemcpyAsync",lambda:hip.hipMemcpyAsync(n,n,4,hip.hipMemcpyKind.hipMemcpyHostToDevice,hip.hipStream_t(n))),
+                         ("hipStreamSynchronize",lambda:hip.hipStreamSynchronize(hip.hipStream_t(n))),
+                         ("hipDeviceGetName",lambda:hip.hipDeviceGetName(16,0)),
+                         ("hipDriverGetVersion",hip.hipDriverGetVersion)):
+        got=_rocm_reported(action)
+        if got!=_ROCM_HIP_REFUSAL:
+            fail("native",f"the runtime entry point {label} now reports {got!r} rather than the reviewed missing-runtime refusal, so the measured evidence that no accelerator was reached changed")
+    if _rocm_reported(hiprtc.hiprtcVersion)!=_ROCM_HIPRTC_REFUSAL:
+        fail("native","the compiler entry point no longer reports the refusal naming the second absent library, so the measured evidence that no kernel was compiled changed")
+    for code in (0,1,2,35,100,101):
+        named=hip.hipGetErrorName(hip.hipError_t(code))
+        if int(named[0])!=0 or named[1] is not None:
+            fail("native",f"error code {code} now answers {named!r}; the reviewed layer reports success with no text at all because the library holding the strings is absent")
+    for expr,answer in (("hip.hipGetErrorName(1)","TypeError: argument 'hip_error' must be of type '_hipError_t__Base'"),
+                        ("hip.hipGetErrorString('x')","TypeError: argument 'hipError' must be of type '_hipError_t__Base'"),
+                        ("hip.hipDeviceGetAttribute(0,0)","TypeError: argument 'attr' must be of type '_hipDeviceAttribute_t__Base'"),
+                        ("hip.hipStreamCreate(0)","TypeError: hipStreamCreate() takes no arguments (1 given)"),
+                        ("hip.hipError_t(4242)","ValueError: 4242 is not a valid hipError_t"),
+                        ("hip.hipError_t('x')","ValueError: 'x' is not a valid hipError_t"),
+                        ("hip.hipMemcpyKind(999)","ValueError: 999 is not a valid hipMemcpyKind")):
+        got=_rocm_reported(lambda expr=expr:eval(expr,{"hip":hip}))
+        if got!=answer:
+            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+    if len([a for a in dir(hip.hipError_t) if a.startswith("hip")])!=80:
+        fail("native",f"the result table now holds {len([a for a in dir(hip.hipError_t) if a.startswith('hip')])} named members rather than the reviewed eighty")
+    if len([a for a in dir(hip) if not a.startswith("_")])!=937:
+        fail("native",f"the pinned module now publishes {len([a for a in dir(hip) if not a.startswith('_')])} public names rather than the reviewed nine hundred and thirty-seven")
+    if hasattr(hip,"hipDeviceAttr"):
+        fail("native","the device-attribute enum is now published under the name the native header uses; the reviewed module leaves it out of the public namespace")
+    for name,want in (("hipSuccess",0),("hipErrorInvalidValue",1),("hipErrorOutOfMemory",2),
+                      ("hipErrorNotInitialized",3),("hipErrorInsufficientDriver",35),
+                      ("hipErrorNoDevice",100),("hipErrorInvalidDevice",101)):
+        member=getattr(hip.hipError_t,name)
+        if int(member)!=want or member.name!=name:
+            fail("native",f"the result table now places {name} at {int(member)} rather than {want}")
+    for constant,enum_name in (("HIP_ERROR_NOT_INITIALIZED","hipErrorNotInitialized"),("HIP_ERROR_LAUNCH_OUT_OF_RESOURCES","hipErrorOutOfMemory")):
+        if getattr(hip,constant)==int(getattr(hip.hipError_t,enum_name)):
+            fail("native",f"the module constant {constant} now agrees with the enum member {enum_name}; the reviewed layer carries two different numbers for the same condition")
+    if (hip.HIP_SUCCESS,hip.HIP_ERROR_INVALID_VALUE,hip.HIP_ERROR_NOT_INITIALIZED,hip.HIP_ERROR_LAUNCH_OUT_OF_RESOURCES,hip.HIP_IPC_HANDLE_SIZE)!=(0,1,2,3,64):
+        fail("native",f"the published module constants now read {(hip.HIP_SUCCESS,hip.HIP_ERROR_INVALID_VALUE,hip.HIP_ERROR_NOT_INITIALIZED,hip.HIP_ERROR_LAUNCH_OUT_OF_RESOURCES,hip.HIP_IPC_HANDLE_SIZE)} rather than zero, one, two, three and sixty-four")
+    if (hip.HIP_LAUNCH_PARAM_BUFFER_POINTER,hip.HIP_LAUNCH_PARAM_BUFFER_SIZE,hip.HIP_LAUNCH_PARAM_END)!=(1,2,3):
+        fail("native","the launch-parameter sentinels no longer read one, two and three")
+    if [(a,int(getattr(hip.hipMemcpyKind,a))) for a in ("hipMemcpyHostToHost","hipMemcpyHostToDevice","hipMemcpyDeviceToHost","hipMemcpyDeviceToDevice","hipMemcpyDefault","hipMemcpyDeviceToDeviceNoCU")]!=[("hipMemcpyHostToHost",0),("hipMemcpyHostToDevice",1),("hipMemcpyDeviceToHost",2),("hipMemcpyDeviceToDevice",3),("hipMemcpyDefault",4),("hipMemcpyDeviceToDeviceNoCU",1024)]:
+        fail("native","the copy-direction table no longer runs zero to four with one extra member at one thousand and twenty-four")
+    if [int(getattr(hip.hipMemoryType,a)) for a in ("hipMemoryTypeUnregistered","hipMemoryTypeHost","hipMemoryTypeDevice","hipMemoryTypeManaged","hipMemoryTypeArray","hipMemoryTypeUnified")]!=[0,1,2,3,10,11]:
+        fail("native","the memory-type table no longer runs zero to three then ten and eleven")
+    if hip.hipMemoryType(10).name!="hipMemoryTypeArray" or hip.hipError_t(35).name!="hipErrorInsufficientDriver":
+        fail("native","the enum tables no longer resolve ten and thirty-five to the reviewed members")
+    m=hip.HIP_MEMCPY3D()
+    if m.c_sizeof()!=184:
+        fail("native",f"the copy descriptor now measures {m.c_sizeof()} octets rather than the reviewed one hundred eighty-four")
+    if not isinstance(m.as_c_void_p(),C.c_void_p) or m.as_c_void_p().value in (None,0):
+        fail("native",f"the descriptor no longer exposes its own buffer as a non-null C void pointer; it reports {m.as_c_void_p()!r}")
+    where=m.as_c_void_p().value
+    if C.string_at(where,184)!=bytes(184):
+        fail("native",f"a freshly built descriptor starts as {C.string_at(where,32).hex()!r} rather than one hundred eighty-four zero octets")
+    if hip.HIP_MEMCPY3D().as_c_void_p().value==where or not isinstance(m.is_ptr_null,bool) or m.is_ptr_null:
+        fail("native","the descriptor no longer owns a distinct non-null buffer, or its null test stopped being a plain boolean property")
+    m.srcXInBytes=n
+    m.srcY=n
+    if C.string_at(where,16)!=eight+eight:
+        fail("native",f"the observation in the source offset and line fields reads back {C.string_at(where,16).hex()!r} rather than two little-endian copies of it")
+    m.srcPitch=n
+    m.dstDevice=n
+    m.WidthInBytes=n
+    m.Height=n
+    m.Depth=n
+    if C.string_at(where+64,8)!=eight or C.string_at(where+128,8)!=eight:
+        fail("native",f"the pitch and destination fields hold {C.string_at(where+64,8).hex()!r} and {C.string_at(where+128,8).hex()!r} rather than the observation")
+    if C.string_at(where+160,24)!=eight+eight+eight:
+        fail("native",f"the extent block holds {C.string_at(where+160,24).hex()!r} rather than the observation three times as eight little-endian octets")
+    if (m.WidthInBytes,m.Height,m.Depth,m.srcPitch,int(m.dstDevice))!=(n,n,n,n,n):
+        fail("native","the descriptor fields no longer read back the observation they were given")
+    m.srcLOD=3
+    m.srcMemoryType=hip.hipMemoryType.hipMemoryTypeHost
+    if C.string_at(where+24,16)!=b"\x03\x00\x00\x00"+bytes(4)+b"\x01\x00\x00\x00"+bytes(4):
+        fail("native",f"the narrow fields hold {C.string_at(where+24,16).hex()!r} rather than three and one each followed by four reserved octets")
+    if (m.srcLOD,int(m.srcMemoryType),int(hip.HIP_MEMCPY3D().srcMemoryType),hip.HIP_MEMCPY3D().dstMemoryType.name)!=(3,1,0,"hipMemoryTypeUnregistered"):
+        fail("native","the narrow fields no longer read back the reviewed values, or a fresh descriptor stopped naming its own zero memory type")
+    for field,value,answer in (("WidthInBytes",-5,"OverflowError: can't convert negative value to size_t"),
+                               ("WidthInBytes","x","TypeError: an integer is required"),
+                               ("Height",-5,"OverflowError: can't convert negative value to size_t"),
+                               ("WidthInBytes",2**64,"OverflowError: Python int too large to convert to C unsigned long"),
+                               ("srcMemoryType",1,"TypeError: 'value' must be of type 'hipMemoryType'")):
+        got=_rocm_reported(lambda field=field,value=value:setattr(m,field,value))
+        if got!=answer:
+            fail("native",f"assigning {value!r} to the descriptor's {field} field now reports {got!r} rather than the reviewed {answer!r}")
+    if C.string_at(where,16)!=eight+eight:
+        fail("native","the refused assignments disturbed the octets the observation already travelled in")
+    q=hip.HIP_MEMCPY3D()
+    q.srcXInBytes=1.5
+    if q.srcXInBytes!=1:
+        fail("native",f"a fractional offset now reads back {q.srcXInBytes!r}; the reviewed layer narrows it to the whole number in silence")
+    if dict((name,getattr(hip,name)().c_sizeof()) for name in ("hipDeviceProp_t","HIP_ARRAY_DESCRIPTOR","hipPitchedPtr","hipExtent","hipPos","hipChannelFormatDesc","hipMemcpyAttributes"))!={"hipDeviceProp_t":1472,"HIP_ARRAY_DESCRIPTOR":24,"hipPitchedPtr":32,"hipExtent":24,"hipPos":24,"hipChannelFormatDesc":20,"hipMemcpyAttributes":24}:
+        fail("native","the companion descriptor sizes no longer match the reviewed octet counts")
+    if _rocm_reported(lambda:hip.HIP_ARRAY_DESCRIPTOR().Format)!="ValueError: 0 is not a valid hipArray_Format":
+        fail("native","a fresh array descriptor no longer refuses to name its own zero format, which the copy descriptor can do")
+    e=hip.hipExtent(); e.width=n
+    pos=hip.hipPos(); pos.x=n
+    pitch=hip.hipPitchedPtr(); pitch.pitch=n
+    prop=hip.hipDeviceProp_t(); prop.sharedMemPerBlock=n
+    chan=hip.hipChannelFormatDesc(); chan.x=32; chan.w=8
+    if (e.width,e.height,e.depth,pos.x,pos.y,pitch.pitch,pitch.xsize,prop.sharedMemPerBlock,prop.name)!=(n,0,0,n,0,n,0,n,""):
+        fail("native",f"the narrow descriptors no longer carry the observation alone: {(e.width,e.height,e.depth,pos.x,pos.y,pitch.pitch,pitch.xsize,prop.sharedMemPerBlock,prop.name)}")
+    if (chan.x,chan.w,chan.y,chan.z,int(chan.f),chan.f.name)!=(32,8,0,0,0,"hipChannelFormatKindSigned"):
+        fail("native",f"the channel descriptor now reads {(chan.x,chan.w,chan.y,chan.z,int(chan.f))} rather than thirty-two, eight, zero, zero and the signed kind")
+    arr=hip.HIP_ARRAY_DESCRIPTOR(); arr.Width=n; arr.Height=2; arr.NumChannels=4
+    if (arr.Width,arr.Height,arr.NumChannels)!=(n,2,4):
+        fail("native",f"the array descriptor now reads back {(arr.Width,arr.Height,arr.NumChannels)} rather than the observation, two and four")
+    pointer=hip.hipDeviceptr_t(n)
+    stream=hip.hipStream_t(n)
+    if repr(pointer)!=f"<Pointer object, _ptr={n}>" or repr(stream)!=f"<ihipStream_t object, ptr: {n}>":
+        fail("native",f"the wrappers for the observation report {repr(pointer)} and {repr(stream)} rather than the reviewed decimal forms")
+    if pointer==hip.hipDeviceptr_t(n) or stream==hip.hipStream_t(n) or len({pointer,hip.hipDeviceptr_t(n)})!=2:
+        fail("native","the wrappers now compare by value; the reviewed layer gives two wrappers for one address distinct identities")
+    if pointer.is_ptr_null!=(n==0) or stream.is_ptr_null!=(n==0):
+        fail("native","the null test on the wrappers no longer answers for the observation alone")
+    if not hip.hipDeviceptr_t(0).is_ptr_null or not hip.hipDeviceptr_t(None).is_ptr_null or hip.hipDeviceptr_t(1).is_ptr_null:
+        fail("native","the null test no longer answers only for zero and none")
+    if _rocm_reported(lambda:hip.hipDeviceptr_t(0).as_c_void_p().value)!="accepted as None":
+        fail("native","the zero wrapper no longer reports no address at all; it now answers "
+             f"{_rocm_reported(lambda:hip.hipDeviceptr_t(0).as_c_void_p().value)!r}")
+    if address(pointer)!=n or address(stream)!=n:
+        fail("native","a wrapper no longer reports the observation itself as its C address, which is how the reviewed layer carries a handle")
+    for expr,answer in (("hip.hipDeviceptr_t('x')","TypeError: unsupported input type: '<class 'str'>'"),
+                        ("hip.hipStream_t(1.5)","TypeError: unsupported input type: '<class 'float'>'"),
+                        ("hip.hipDeviceptr_t(2**64)","OverflowError: Python int too large to convert to C unsigned long"),
+                        ("hip.hipEvent_t(2**80)","OverflowError: Python int too large to convert to C unsigned long"),
+                        ("hip.hipStream_t(2**64)","OverflowError: Python int too large to convert to C unsigned long")):
+        got=_rocm_reported(lambda expr=expr:eval(expr,{"hip":hip}))
+        if got!=answer:
+            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+    wrapped=hip.hipDeviceptr_t(-1)
+    if wrapped.as_c_void_p().value!=2**64-1 or repr(wrapped)!="<Pointer object, _ptr=18446744073709551615>":
+        fail("native",f"a negative address now travels as {repr(wrapped)} rather than the reviewed ceiling minus one; the layer no longer accepts it in silence")
+    for kind,shape in (("hipEvent_t","<ihipEvent_t object, ptr: {0}>"),("hipGraph_t","<ihipGraph object, ptr: {0}>"),("hipArray_t","<hipArray object, ptr: {0}>")):
+        obj=getattr(hip,kind)(n)
+        if repr(obj)!=shape.format(n) or obj==getattr(hip,kind)(n) or address(obj)!=n:
+            fail("native",f"the {kind} wrapper no longer combines identity comparison with the observation as its address; it reports {repr(obj)}")
+    if type(stream.createRef()).__name__!="Pointer" or type(hip.hipStream_t.fromObj(stream.createRef())).__name__!="ihipStream_t":
+        fail("native",f"the reference round trip now yields {type(stream.createRef()).__name__} and {type(hip.hipStream_t.fromObj(stream.createRef())).__name__} rather than the reviewed pointer and stream types")
+    if _rocm_reported(lambda:stream.is_ptr_null())!="TypeError: 'bool' object is not callable":
+        fail("native","the null test is now a method; the reviewed layer publishes it as a plain property")
+    if (rv.HIP_VERSION,rv.HIP_VERSION_TUPLE,rv.ROCM_VERSION,rv.ROCM_VERSION_TUPLE)!=(71526333,(7,15,26333,"0000000"),100000000,(10,0,0)):
+        fail("native",f"the pinned version tables now read {(rv.HIP_VERSION,rv.HIP_VERSION_TUPLE,rv.ROCM_VERSION,rv.ROCM_VERSION_TUPLE)} rather than the reviewed release stamps")
+    if (rv.HIP_VERSION_NAME,rv.HIP_FULL_VERSION,rv.HIP_COMMIT,rv.ROCM_VERSION_NAME,rv.BASE_REV,rv.BASE_VERSION,rv.BASE_BRANCH,rv.INTERFACEGEN_VERSION,rv.__version__)!=("7.15.26333-0000000","7.15.26333-0000000","0000000","10.0.0","183b6a80","0.1.2","amd-integration","0.5",_ROCM_BINDINGS):
+        fail("native",f"the pinned version strings now read {(rv.HIP_VERSION_NAME,rv.HIP_FULL_VERSION,rv.HIP_COMMIT,rv.ROCM_VERSION_NAME,rv.BASE_REV,rv.BASE_VERSION,rv.BASE_BRANCH,rv.INTERFACEGEN_VERSION,rv.__version__)} rather than the reviewed stamps")
+    if rv.HIP_VERSION==rv.HIP_VERSION_TUPLE[0]*1000000+rv.HIP_VERSION_TUPLE[1]*1000+rv.HIP_VERSION_TUPLE[2]:
+        fail("native","the packed release number now agrees with the five-digit arithmetic of its own tuple; the reviewed layer publishes two different numbers for one release")
+    if rv.HIP_VERSION!=rv.HIP_VERSION_TUPLE[0]*10**7+rv.HIP_VERSION_TUPLE[1]*10**5+rv.HIP_VERSION_TUPLE[2] or rv.ROCM_VERSION!=rv.ROCM_VERSION_TUPLE[0]*10**7+rv.ROCM_VERSION_TUPLE[1]*10**5+rv.ROCM_VERSION_TUPLE[2]:
+        fail("native","the packed release numbers no longer decompose through the seven-digit form the reviewed module uses")
+    if len([a for a in dir(rv) if not a.startswith("_")])!=18:
+        fail("native",f"the version module now publishes {len([a for a in dir(rv) if not a.startswith('_')])} names rather than the reviewed eighteen")
+    for name,answer in (("hip_version_name","TypeError: 'str' object is not callable"),
+                        ("rocm_version_tuple","TypeError: 'tuple' object is not callable")):
+        got=_rocm_reported(lambda name=name:getattr(rv,name)())
+        if got!=answer:
+            fail("native",f"the version accessor {name} now reports {got!r}; the reviewed name suggests a call and the module holds a plain value")
+
+def rocm_host_bindings_u32(contract,p,value):
+    """Encode and dissect one observation in the pinned HIP binding layer's host-side tables, which refuse every runtime-facing call."""
+    p=check_plan(contract,p,"rocm_host_bindings_u32");n=checked_value(contract,p,value)
+    _rocm_host_bindings_exchange(n)
+    return _result(contract,p,n)
+
+
+"""OAIF 2.0.0 wave-4 slice payload — ROS 2 interfaces through the pinned rosbags model.
+
+Site 1 (PROFILES dict, oaif/native.py):
+    "ros2_cdr_u32": "ROS 2 interface definition parsed, CDR-encapsulated and dissected by the pinned rosbags typestore, with its sequences, alignment, conversions and RIHS-01 type hashes",
+
+Sites 2, 3 and 4 are the executable code below. Everything happens in one process: rosbags
+parses a message definition, generates the Python dataclass, encodes a value into a CDR
+encapsulation buffer and dissects it again. No node, topic, service, action server, daemon,
+executor, discovery, transport or network endpoint is created or contacted.
+"""
+
+_ROS2 = "0.11.11"
+
+_ROS2_OBSERVATION = "oaif/msg/Observation"
+
+_ROS2_DEFINITIONS = {
+    "oaif/msg/Leaf": "uint32 data\n",
+    "oaif/msg/Nested": "oaif/msg/Leaf leaf\nuint32 data\n",
+    "oaif/msg/Padded": "uint8 head\nuint32 data\n",
+    "oaif/msg/Tail": "uint32 data\nuint8 tail\n",
+    "oaif/msg/Mixed": "uint32 data\nuint8 gap\nuint16 after\n",
+    "oaif/msg/Labeled": "uint32 data\nstring label\n",
+    "oaif/msg/Vectored": "uint32[] values\nuint32 data\n",
+    "oaif/msg/Fixed": "uint32[3] triple\nuint32 data\n",
+    "oaif/msg/Bounded": "uint32[<=3] few\nuint32 data\n",
+    "oaif/msg/Nothing": "",
+    "oaif/msg/Flagged": "uint32 FIXED=7\nuint32 data\n",
+    "oaif/msg/Chartered": "char ch\nuint32 data\n",
+    "oaif/msg/Octet": "byte bp\nuint32 data\n",
+    "oaif/msg/Wide": "wchar ch\nuint32 data\n",
+}
+
+_ROS2_WIDTHS = (("int8", -129, 128, 127, "7f000000"), ("uint8", -1, 256, 255, "ff000000"),
+                ("int16", -32769, 32768, 32767, "ff7f0000"), ("uint16", -1, 65536, 65535, "ffff0000"),
+                ("int32", -2147483649, 2147483648, 2147483647, "ffffff7f"),
+                ("uint32", -1, 4294967296, 4294967295, "ffffffff"),
+                ("uint64", -1, 18446744073709551616, 18446744073709551615, "ffffffffffffffff"))
+
+_ROS2_LIMITS = {
+    "int8": "error: 'b' format requires -128 <= number <= 127",
+    "uint8": "error: 'B' format requires 0 <= number <= 255",
+    "int16": "error: 'h' format requires -32768 <= number <= 32767",
+    "uint16": "error: 'H' format requires 0 <= number <= 65535",
+    "int32": "error: 'i' format requires -2147483648 <= number <= 2147483647",
+    "uint32": "error: 'I' format requires 0 <= number <= 4294967295",
+    "uint64": "error: 'Q' format requires 0 <= number <= 18446744073709551615",
+}
+
+_ROS2_STORE_COUNTS = (("EMPTY", 2), ("LATEST", 163), ("ROS1_NOETIC", 164), ("ROS2_DASHING", 141),
+                      ("ROS2_ELOQUENT", 141), ("ROS2_FOXY", 147), ("ROS2_GALACTIC", 147),
+                      ("ROS2_HUMBLE", 150), ("ROS2_IRON", 159), ("ROS2_JAZZY", 162),
+                      ("ROS2_KILTED", 163), ("ROS2_LYRICAL", 171))
+
+_ROS2_TIME_HASH = "RIHS01_b106235e25a4c5ed35098aa0a61a3ee9c9b18d197f398b0e4206cea9acf9c197"
+
+_ROS2_MARKER = bytes([0, 1, 0, 0])
+_ROS2_MARKER_BE = bytes([0, 0, 0, 0])
+
+
+def _rosbags_pinned():
+    """Refuse any rosbags other than the pinned ROS 2 interface model."""
+    import importlib.metadata as metadata
+    found = metadata.version("rosbags")
+    if found != _ROS2:
+        fail("native", f"rosbags {_ROS2} is the pinned ROS 2 interface model, found {found}")
+
+
+def _ros2_outcome(action):
+    """Record how the pinned model answered: the value it accepted or the refusal it reported."""
+    try:
+        return f"accepted as {action()!r}"
+    except Exception as err:  # noqa: BLE001 - the reported type and text are the observation here
+        return f"{type(err).__name__}: {err}"
+
+
+def _ros2_cdr_exchange(n):
+    """Carry one observation through the pinned ROS 2 typestore: definitions, CDR framing, dissection."""
+    _rosbags_pinned()
+    import numpy as np
+    from rosbags.typesys import Stores, get_typestore, get_types_from_msg, get_types_from_idl
+    le = n.to_bytes(4, "little")
+    big = n.to_bytes(4, "big")
+    flipped = int.from_bytes(le, "big")
+    store = get_typestore(Stores.LATEST)
+    if len(store.types) != 163 or "std_msgs/msg/UInt32" not in store.types:
+        fail("native", f"the pinned ROS 2 type store now holds {len(store.types)} interfaces without std_msgs/msg/UInt32, so the reviewed interface set is not the one measured")
+    for name in ("builtin_interfaces/msg/Time", "std_msgs/msg/Header", "action_msgs/msg/GoalStatus", "geometry_msgs/msg/Accel"):
+        if name not in store.types:
+            fail("native", f"the pinned ROS 2 type store no longer holds {name}, so the reviewed time, header, action-status and geometry interfaces are not all present")
+    if len(get_typestore(Stores.EMPTY).types) != 2:
+        fail("native", f"the pinned empty type store now holds {len(get_typestore(Stores.EMPTY).types)} interfaces rather than the reviewed two")
+    counts = tuple((entry.name, len(get_typestore(entry).types)) for entry in Stores)
+    if counts != _ROS2_STORE_COUNTS:
+        fail("native", f"the pinned per-distribution interface counts now report {counts} rather than the reviewed {_ROS2_STORE_COUNTS}; the reviewed store contents need re-measurement")
+    store.register(get_types_from_msg("uint32 data\n", _ROS2_OBSERVATION))
+    for name in _ROS2_DEFINITIONS:
+        store.register(get_types_from_msg(_ROS2_DEFINITIONS[name], name))
+    if len(store.types) != 178:
+        fail("native", f"registering the reviewed definitions now yields {len(store.types)} interfaces rather than the reviewed one hundred seventy-eight")
+    if store.register(get_types_from_msg("uint32 data\n", _ROS2_OBSERVATION)) is not None:
+        fail("native", "re-registering an identical definition no longer returns nothing; the measured store treats it as a silent no-op")
+    if len(store.types) != 178:
+        fail("native", f"an identical re-registration changed the interface count to {len(store.types)}")
+    again = _ros2_outcome(lambda: store.register(get_types_from_msg("uint8 data\n", _ROS2_OBSERVATION)))
+    if again != f"TypesysError: Type '{_ROS2_OBSERVATION}' is already present with different definition.":
+        fail("native", f"a second definition of one interface name now reports {again} rather than the reviewed refusal, so a stale review could be accepted silently")
+    if len(get_typestore(Stores.LATEST).types) != 163 or _ROS2_OBSERVATION in get_typestore(Stores.LATEST).types:
+        fail("native", "registering a reviewed interface leaked into a freshly requested type store; the measured stores are independent")
+    if _ROS2_OBSERVATION in get_typestore(Stores.ROS2_LYRICAL).types:
+        fail("native", "a reviewed interface reached another distribution store; the measured stores are separate")
+    bare = get_typestore(Stores.EMPTY)
+    bare.register(get_types_from_msg("uint32 data\n", _ROS2_OBSERVATION))
+    if bytes(bare.serialize_cdr(bare.types[_ROS2_OBSERVATION](data=n), _ROS2_OBSERVATION)) != _ROS2_MARKER + le:
+        fail("native", "the empty store no longer encodes the reviewed definition identically to the full one, so the interface set is not what frames the observation")
+    names = [list(get_types_from_msg("uint32 data\n", given)) for given in ("std_msgs/UInt32", "x", "oaif/msg")]
+    if names != [["std_msgs/msg/UInt32"], ["msg/x"], ["oaif/msg/msg"]]:
+        fail("native", f"the pinned parser now normalises interface names to {names} rather than the reviewed ROS 2 three-part form")
+    plain = get_types_from_msg("uint32 data\n", "oaif/msg/Plain")["oaif/msg/Plain"]
+    commented = get_types_from_msg("# lead\nuint32 data # trail\n", "oaif/msg/Commented")["oaif/msg/Commented"]
+    if commented != plain:
+        fail("native", f"a commented definition parses to {commented} rather than the reviewed single unsigned thirty-two-bit field {plain}")
+    bogus = get_types_from_msg("notatype x\n", "oaif/msg/Bogus")
+    if list(bogus) != ["oaif/msg/Bogus"] or "oaif/msg/notatype" not in str(bogus):
+        fail("native", f"an unlisted field type now reports {bogus}; the measured parser defers it as a scoped interface name and only the later lookup can fail")
+    optional = _ros2_outcome(lambda: get_types_from_msg("uint32? none\nuint32 data\n", "oaif/msg/Optional"))
+    if not optional.startswith("TypesysError: Could not parse:"):
+        fail("native", f"an optional field now reports {optional}; the measured parser refuses it before any type exists")
+    spaced = _ros2_outcome(lambda: get_types_from_msg("uint32 data\n", "bad name"))
+    if not spaced.startswith("TypesysError: Could not parse:"):
+        fail("native", f"an interface name holding a space is no longer refused by the parser; it reports {spaced}")
+    blob = bytes(store.serialize_cdr(store.types[_ROS2_OBSERVATION](data=n), _ROS2_OBSERVATION))
+    if len(blob) != 8 or blob[:4] != _ROS2_MARKER or blob[4:] != le:
+        fail("native", f"the observation encodes to {blob.hex()} rather than eight octets with the little-endian encapsulation marker 0x00010000 first and the observation last")
+    wide = bytes(store.serialize_cdr(store.types[_ROS2_OBSERVATION](data=n), _ROS2_OBSERVATION, little_endian=False))
+    if len(wide) != 8 or wide[:4] != _ROS2_MARKER_BE or wide[4:] != big:
+        fail("native", f"the big-endian encoding reports {wide.hex()} rather than the marker 0x00000000 followed by the observation in reverse octet order; the measured model marks the byte order in the second encapsulation octet")
+    if int(store.deserialize_cdr(blob, _ROS2_OBSERVATION).data) != n:
+        fail("native", "the dissected little-endian buffer does not report the observation")
+    if int(store.deserialize_cdr(wide, _ROS2_OBSERVATION).data) != n:
+        fail("native", "the dissected big-endian buffer does not report the observation")
+    if store.deserialize_cdr(blob, _ROS2_OBSERVATION).__msgtype__ != _ROS2_OBSERVATION:
+        fail("native", "the dissected value no longer names the interface it was defined in")
+    if type(store.serialize_cdr(store.types[_ROS2_OBSERVATION](data=n), _ROS2_OBSERVATION)).__name__ != "memoryview":
+        fail("native", f"the encoder now returns a {type(store.serialize_cdr(store.types[_ROS2_OBSERVATION](data=n), _ROS2_OBSERVATION)).__name__} rather than the reviewed buffer view")
+    if len(store.serialize_cdr(store.types[_ROS2_OBSERVATION](data=n), _ROS2_OBSERVATION)) != 8:
+        fail("native", "the buffer view no longer spans the whole frame; the measured payload width is that span minus the marker")
+    if bytes(store.serialize_cdr(store.types[_ROS2_OBSERVATION](data=n), _ROS2_OBSERVATION)) != blob:
+        fail("native", "two encodings of one value no longer agree octet for octet")
+    if store.get_msgdef(_ROS2_OBSERVATION).size_cdr != 4 or store.get_msgdef(_ROS2_OBSERVATION).size_ros1 != 4:
+        fail("native", "the reviewed interface no longer reports a four-octet payload in both encodings; the measured marker is separate from that size")
+    if store.deserialize_cdr(blob + b"\x00", _ROS2_OBSERVATION).data != n:
+        fail("native", "a buffer with one spare trailing octet no longer dissects to the observation; the measured decoder ignores octets past the definition")
+    if store.deserialize_cdr(b"\x00" * 8, _ROS2_OBSERVATION).data != 0:
+        fail("native", "an all-zero buffer no longer dissects to zero; the measured model reads the marker 0x00000000 as big-endian and finds nothing")
+    reversed_le = store.deserialize_cdr(_ROS2_MARKER_BE + le, _ROS2_OBSERVATION).data
+    fourth = store.deserialize_cdr(bytes([0, 1, 0, 1]) + big, _ROS2_OBSERVATION).data
+    if reversed_le != flipped or fourth != flipped:
+        fail("native", f"the encoder and decoder no longer disagree in the reviewed way: a big-endian marker carrying a little-endian payload reports {reversed_le} and a marker whose fourth octet is one reports {fourth}, both measured as the observation read in the opposite order, so the fourth encapsulation octet is ignored")
+    if store.deserialize_cdr(bytes([0, 1, 0, 1]) + le, _ROS2_OBSERVATION).data != n:
+        fail("native", "a marker whose fourth octet is one no longer reads a little-endian payload as little-endian")
+    for short in (b"", b"\x00", b"\x00\x01\x00"):
+        brief = _ros2_outcome(lambda s=short: store.deserialize_cdr(s, _ROS2_OBSERVATION))
+        if brief != "SerdeError: Invalid or unsupported CDR encapsulation.":
+            fail("native", f"a buffer of {len(short)} octets reports {brief} rather than the reviewed refusal of the encapsulation marker")
+    for forged in (_ROS2_MARKER[:1] + b"\x02\x00\x00" + le, b"\x09\x01\x00\x00" + le,
+                   b"\x01\x00\x00\x00" + le, b"\xff\xff\x00\x00" + le, b"\x12\x34\x56\x78" + le):
+        lying = _ros2_outcome(lambda f=forged: store.deserialize_cdr(f, _ROS2_OBSERVATION))
+        if lying != "SerdeError: Invalid or unsupported CDR encapsulation.":
+            fail("native", f"the forged encapsulation {forged[:4].hex()} reports {lying} rather than the reviewed refusal")
+    for cut, size in ((4, 0), (5, 1), (7, 3)):
+        text = (f"SerdeError: Could not deserialize '{_ROS2_OBSERVATION}': unpack_from requires a buffer of at least "
+                f"4 bytes for unpacking 4 bytes at offset 0 (actual buffer size is {size})")
+        truncated = _ros2_outcome(lambda c=cut: store.deserialize_cdr(blob[:c], _ROS2_OBSERVATION))
+        if truncated != text:
+            fail("native", f"a payload truncated to {cut} octets reports {truncated} rather than the reviewed buffer-size refusal")
+    mapping = _ros2_outcome(lambda: store.serialize_cdr({"data": n}, _ROS2_OBSERVATION))
+    if mapping != "AttributeError: 'dict' object has no attribute 'data'":
+        fail("native", f"a plain mapping in place of the generated class reports {mapping}; the measured encoder only touches the field name, so it never validates the object type")
+    stranger = _ros2_outcome(lambda: store.serialize_cdr(object(), _ROS2_OBSERVATION))
+    if stranger != "AttributeError: 'object' object has no attribute 'data'":
+        fail("native", f"an unrelated object reports {stranger} rather than the reviewed attribute error on the field")
+    for label, action in (("serialising", lambda: store.serialize_cdr(store.types[_ROS2_OBSERVATION](data=n), "oaif/msg/Nope")),
+                          ("dissecting", lambda: store.deserialize_cdr(blob, "oaif/msg/Nope")),
+                          ("hashing", lambda: store.hash_rihs01("oaif/msg/Nope"))):
+        absent = _ros2_outcome(action)
+        if absent != "KeyError: 'oaif/msg/Nope'":
+            fail("native", f"{label} an interface the store does not hold now reports {absent} rather than the reviewed lookup failure")
+    extra = _ros2_outcome(lambda: store.types[_ROS2_OBSERVATION](data=n, extra=1))
+    if extra != f"TypeError: oaif__msg__Observation.__init__() got an unexpected keyword argument 'extra'":
+        fail("native", f"a field the definition does not declare now reports {extra}; the generated class no longer refuses it")
+    text_value = _ros2_outcome(lambda: bytes(store.serialize_cdr(store.types[_ROS2_OBSERVATION](data="x"), _ROS2_OBSERVATION)))
+    if text_value != "error: required argument is not an integer":
+        fail("native", f"a text value in the observation field reports {text_value} rather than the reviewed format refusal")
+    real = _ros2_outcome(lambda: bytes(store.serialize_cdr(store.types[_ROS2_OBSERVATION](data=1.5), _ROS2_OBSERVATION)))
+    if real != "error: required argument is not an integer":
+        fail("native", f"a real value in the observation field reports {real} rather than the reviewed format refusal")
+    for bad in (-1, 4294967296):
+        outside = _ros2_outcome(lambda v=bad: bytes(store.serialize_cdr(store.types[_ROS2_OBSERVATION](data=v), _ROS2_OBSERVATION)))
+        if outside != "error: 'I' format requires 0 <= number <= 4294967295":
+            fail("native", f"the observation field no longer bounds {bad} to the unsigned thirty-two-bit range; it reports {outside}")
+    if bytes(store.serialize_cdr(store.types[_ROS2_OBSERVATION](data=np.uint32(n)), _ROS2_OBSERVATION)) != blob:
+        fail("native", "an unsigned thirty-two-bit array scalar no longer encodes as the same buffer; the measured model accepts it in place of a plain integer")
+    if store.types[_ROS2_OBSERVATION](data=n) != store.types[_ROS2_OBSERVATION](data=n):
+        fail("native", "two generated values carrying the same observation are no longer equal; the reviewed round trips compare them")
+    positional = _ros2_outcome(lambda: store.serialize_cdr(store.types[_ROS2_OBSERVATION](data=n), _ROS2_OBSERVATION, True))
+    if positional != "TypeError: Typestore.serialize_cdr() takes 3 positional arguments but 4 were given":
+        fail("native", f"the encoder now accepts a positional byte order and reports {positional}; the measured signature keeps it keyword-only")
+    if bytes(store.serialize_cdr(store.types["oaif/msg/Padded"](head=1, data=n), "oaif/msg/Padded")) != _ROS2_MARKER + b"\x01\x00\x00\x00" + le:
+        fail("native", f"an eight-bit field ahead of the observation no longer forces three reserved octets of alignment; the buffer is {bytes(store.serialize_cdr(store.types['oaif/msg/Padded'](head=1, data=n), 'oaif/msg/Padded')).hex()}")
+    if bytes(store.serialize_cdr(store.types["oaif/msg/Tail"](data=n, tail=1), "oaif/msg/Tail")) != _ROS2_MARKER + le + b"\x01":
+        fail("native", "an observation ahead of an eight-bit field is no longer nine octets; the measured model adds no trailing alignment octet")
+    if bytes(store.serialize_cdr(store.types["oaif/msg/Mixed"](data=n, gap=1, after=2), "oaif/msg/Mixed")) != _ROS2_MARKER + le + b"\x01\x00\x02\x00":
+        fail("native", f"the sixteen-bit field behind an eight-bit gap no longer sits after one reserved octet; the buffer is {bytes(store.serialize_cdr(store.types['oaif/msg/Mixed'](data=n, gap=1, after=2), 'oaif/msg/Mixed')).hex()}")
+    if bytes(store.serialize_cdr(store.types["oaif/msg/Mixed"](data=n, gap=1, after=2), "oaif/msg/Mixed", little_endian=False)) != _ROS2_MARKER_BE + big + b"\x01\x00\x00\x02":
+        fail("native", "the big-endian layout no longer reverses only the multi-octet fields; the measured model leaves the reserved octet in place")
+    if [store.get_msgdef(x).size_cdr for x in ("oaif/msg/Tail", "oaif/msg/Padded", "oaif/msg/Mixed")] != [5, 0, 0]:
+        fail("native", "the reviewed fixed-size reports changed: the measured model gives five octets to the trailing eight-bit case and zero, meaning no fixed size, to the two aligned cases")
+    if bytes(store.serialize_cdr(store.types["oaif/msg/Labeled"](data=n, label="count"), "oaif/msg/Labeled")) != _ROS2_MARKER + le + (6).to_bytes(4, "little") + b"count\x00":
+        fail("native", f"a five-character label no longer encodes as six octets including the terminator; the buffer is {bytes(store.serialize_cdr(store.types['oaif/msg/Labeled'](data=n, label='count'), 'oaif/msg/Labeled')).hex()}")
+    if len(bytes(store.serialize_cdr(store.types["oaif/msg/Labeled"](data=n, label=""), "oaif/msg/Labeled"))) != 13:
+        fail("native", "an empty label no longer costs a four-octet length and the terminator octet alone; the measured model adds no trailing alignment")
+    accent = bytes(store.serialize_cdr(store.types["oaif/msg/Labeled"](data=n, label="é"), "oaif/msg/Labeled"))
+    if accent != _ROS2_MARKER + le + (3).to_bytes(4, "little") + b"\xc3\xa9\x00" or len(accent) != 15:
+        fail("native", f"a two-octet non-ascii character no longer encodes in utf-8 with its terminator and no trailing pad; the buffer is {accent.hex()} of {len(accent)} octets")
+    nul = bytes(store.serialize_cdr(store.types["oaif/msg/Labeled"](data=n, label="a\x00b"), "oaif/msg/Labeled"))
+    if store.deserialize_cdr(nul, "oaif/msg/Labeled").label != "a\x00b":
+        fail("native", f"an embedded terminator no longer survives the round trip; the dissected label is {store.deserialize_cdr(nul, 'oaif/msg/Labeled').label!r}")
+    if store.get_msgdef("oaif/msg/Labeled").size_cdr != 0:
+        fail("native", "a string-bearing interface is now reported as fixed-size; the measured model gives it no fixed size")
+    seq = bytes(store.serialize_cdr(store.types["oaif/msg/Vectored"](values=np.array([n, 1, 2], dtype=np.uint32), data=n), "oaif/msg/Vectored"))
+    if seq != _ROS2_MARKER + (3).to_bytes(4, "little") + le + (1).to_bytes(4, "little") + (2).to_bytes(4, "little") + le:
+        fail("native", f"a three-element sequence no longer prefixes its element count; the buffer is {seq.hex()}")
+    if len(bytes(store.serialize_cdr(store.types["oaif/msg/Vectored"](values=np.array([], dtype=np.uint32), data=n), "oaif/msg/Vectored"))) != 12:
+        fail("native", "an empty sequence no longer costs its four-octet count before the observation")
+    dissected = store.deserialize_cdr(seq, "oaif/msg/Vectored")
+    if list(dissected.values) != [n, 1, 2] or int(dissected.data) != n:
+        fail("native", "the dissected sequence does not report the observation in its first element and in its field")
+    if type(dissected.values).__name__ != "ndarray":
+        fail("native", f"the dissected sequence is now a {type(dissected.values).__name__}; the measured decoder hands back an array of the declared width")
+    wide_element = _ros2_outcome(lambda: bytes(store.serialize_cdr(store.types["oaif/msg/Vectored"](values=np.array([n], dtype=np.int64), data=n), "oaif/msg/Vectored")))
+    if wide_element != "ValueError: memoryview assignment: lvalue and rvalue have different structures":
+        fail("native", f"a sixty-four-bit sequence element now reports {wide_element} rather than the reviewed structure mismatch")
+    wrong_width = bytes(store.serialize_cdr(store.types["oaif/msg/Vectored"](values=np.array([1.5], dtype=np.float32), data=n), "oaif/msg/Vectored"))
+    if wrong_width != _ROS2_MARKER + (1).to_bytes(4, "little") + b"\x00\x00\xc0\x3f" + le:
+        fail("native", f"a thirty-two-bit float in an unsigned thirty-two-bit sequence is no longer copied bit for bit; the buffer is {wrong_width.hex()} and the measured model neither converts the value nor refuses it")
+    for shape in ([n, 1], (n,)):
+        refused = _ros2_outcome(lambda g=shape: bytes(store.serialize_cdr(store.types["oaif/msg/Vectored"](values=g, data=n), "oaif/msg/Vectored")))
+        if refused != f"AttributeError: '{type(shape).__name__}' object has no attribute 'view'":
+            fail("native", f"a plain {type(shape).__name__} in a sequence field now reports {refused}; the measured encoder only accepts an object that can expose a buffer view")
+    arr = bytes(store.serialize_cdr(store.types["oaif/msg/Fixed"](triple=np.array([1, 2, 3], dtype=np.uint32), data=n), "oaif/msg/Fixed"))
+    if arr != _ROS2_MARKER + (1).to_bytes(4, "little") + (2).to_bytes(4, "little") + (3).to_bytes(4, "little") + le or len(arr) != 20:
+        fail("native", f"a three-element fixed array no longer encodes without a length prefix; the buffer is {arr.hex()} of {len(arr)} octets")
+    if store.get_msgdef("oaif/msg/Fixed").size_cdr != 16:
+        fail("native", f"the fixed-array interface no longer reports a sixteen-octet payload; it reports {store.get_msgdef('oaif/msg/Fixed').size_cdr}")
+    for wrong, count in ((np.array([1], dtype=np.uint32), "one"), (np.array([1, 2, 3, 4], dtype=np.uint32), "four")):
+        misaligned = _ros2_outcome(lambda w=wrong: bytes(store.serialize_cdr(store.types["oaif/msg/Fixed"](triple=w, data=n), "oaif/msg/Fixed")))
+        if misaligned != "SerdeError: Unexpected array length":
+            fail("native", f"a fixed array given {count} elements reports {misaligned} rather than the reviewed refusal")
+    bounded = bytes(store.serialize_cdr(store.types["oaif/msg/Bounded"](few=np.array([1, 2, 3, 4], dtype=np.uint32), data=n), "oaif/msg/Bounded"))
+    if len(bounded) != 28 or bounded[4:8] != (4).to_bytes(4, "little"):
+        fail("native", f"a sequence declared with an upper bound of three now encodes {bounded.hex()}; the measured model keeps accepting four elements, so the bound is documentary only")
+    if store.get_msgdef("oaif/msg/Bounded").size_cdr != 0:
+        fail("native", "a bounded sequence is now reported as fixed-size; the measured model gives it no fixed size")
+    if store.fielddefs["oaif/msg/Bounded"][1][0][1][1][1] != 3:
+        fail("native", f"the declared bound is no longer kept in the field description; it reports {store.fielddefs['oaif/msg/Bounded'][1][0][1][1][1]}")
+    empty_blob = bytes(store.serialize_cdr(store.types["oaif/msg/Nothing"](), "oaif/msg/Nothing"))
+    if empty_blob != _ROS2_MARKER + b"\x00" or store.get_msgdef("oaif/msg/Nothing").size_cdr != 1:
+        fail("native", f"an interface with no declared field no longer encodes to five octets with one filler payload octet; it reports {empty_blob.hex()} with size {store.get_msgdef('oaif/msg/Nothing').size_cdr}")
+    if "structure_needs_at_least_one_member" not in repr(store.deserialize_cdr(empty_blob, "oaif/msg/Nothing")):
+        fail("native", "the generated class for a fieldless interface no longer carries the reviewed filler member that keeps the encoding non-empty")
+    alone = _ros2_outcome(lambda: store.deserialize_cdr(_ROS2_MARKER, "oaif/msg/Nothing"))
+    if alone != ("SerdeError: Could not deserialize 'oaif/msg/Nothing': unpack_from requires a buffer of at least 1 bytes "
+                 "for unpacking 1 bytes at offset 0 (actual buffer size is 0)"):
+        fail("native", f"the marker alone for a fieldless interface now reports {alone} rather than the reviewed refusal of the missing filler octet")
+    const = bytes(store.serialize_cdr(store.types["oaif/msg/Flagged"](data=n), "oaif/msg/Flagged"))
+    if const != blob or getattr(store.types["oaif/msg/Flagged"], "FIXED", None) != 7:
+        fail("native", f"a declared constant is no longer kept off the wire; the buffer is {const.hex()} and the attribute reports {getattr(store.types['oaif/msg/Flagged'], 'FIXED', None)!r}")
+    if "FIXED" not in list(store.types["oaif/msg/Flagged"].__dataclass_fields__):
+        fail("native", "the generated class no longer exposes the constant as a class member")
+    if bytes(store.serialize_cdr(store.types["oaif/msg/Chartered"](ch=65, data=n), "oaif/msg/Chartered")) != _ROS2_MARKER + b"A\x00\x00\x00" + le:
+        fail("native", "a character given as a code point no longer occupies one payload octet followed by three reserved ones")
+    chared = _ros2_outcome(lambda: bytes(store.serialize_cdr(store.types["oaif/msg/Chartered"](ch="A", data=n), "oaif/msg/Chartered")))
+    if chared != "error: required argument is not an integer":
+        fail("native", f"a one-character text in a character field now reports {chared}; the measured encoder wants a code point, not a string")
+    if bytes(store.serialize_cdr(store.types["oaif/msg/Octet"](bp=-1, data=n), "oaif/msg/Octet")) != _ROS2_MARKER + b"\xff\x00\x00\x00" + le:
+        fail("native", "an eight-bit field given minus one no longer encodes as the single octet 0xff")
+    top = _ros2_outcome(lambda: bytes(store.serialize_cdr(store.types["oaif/msg/Octet"](bp=255, data=n), "oaif/msg/Octet")))
+    if top != "error: 'b' format requires -128 <= number <= 127":
+        fail("native", f"the unsigned eight-bit maximum now reports {top}; the measured model encodes the ROS 2 byte type with a signed format code, so the top half of its range is unreachable")
+    wid = _ros2_outcome(lambda: bytes(store.serialize_cdr(store.types["oaif/msg/Wide"](ch="A", data=n), "oaif/msg/Wide")))
+    if wid != "KeyError: 'oaif/msg/wchar'":
+        fail("native", f"a wide character now reports {wid}; the measured parser scopes it as an interface type name the store does not hold, so it cannot be encoded at all")
+    if store.fielddefs["oaif/msg/Wide"][1][0][1][1] != "oaif/msg/wchar":
+        fail("native", f"the wide character no longer becomes the scoped name oaif/msg/wchar in the field description; it reports {store.fielddefs['oaif/msg/Wide'][1][0][1][1]}")
+    for width, low, high, top_value, top_hex in _ROS2_WIDTHS:
+        name = f"oaif/msg/Width_{width}"
+        store.register(get_types_from_msg(f"{width} x\nuint32 data\n", name))
+        for bad in (low, high):
+            outside = _ros2_outcome(lambda k=name, v=bad: bytes(store.serialize_cdr(store.types[k](x=v, data=n), k)))
+            if outside != _ROS2_LIMITS[width]:
+                fail("native", f"{width} no longer bounds {bad} with the reviewed format refusal; it reports {outside}")
+        if bytes(store.serialize_cdr(store.types[name](x=top_value, data=n), name)) != _ROS2_MARKER + bytes.fromhex(top_hex) + le:
+            fail("native", f"{width} at its maximum no longer occupies its reviewed payload width inside the aligned buffer")
+    nested = bytes(store.serialize_cdr(store.types["oaif/msg/Nested"](leaf=store.types["oaif/msg/Leaf"](data=n), data=n), "oaif/msg/Nested"))
+    if nested != _ROS2_MARKER + le + le:
+        fail("native", f"a nested interface no longer carries the observation twice inline without a length or a second marker; the buffer is {nested.hex()}")
+    if store.deserialize_cdr(nested, "oaif/msg/Nested").leaf.data != n:
+        fail("native", "the dissected nested value does not report the observation in its member")
+    member = _ros2_outcome(lambda: bytes(store.serialize_cdr(store.types["oaif/msg/Nested"](leaf=n, data=n), "oaif/msg/Nested")))
+    if member != "AttributeError: 'int' object has no attribute 'data'":
+        fail("native", f"an integer in place of the member interface now reports {member}; the measured encoder only touches the member's field")
+    if store.hash_rihs01(_ROS2_OBSERVATION) != "RIHS01_39b8ec9afa19b57de7098da6aa827ff83bef31fc86f24fa81e966ba0b27dcfce":
+        fail("native", f"the reviewed type hash for the observation interface is now {store.hash_rihs01(_ROS2_OBSERVATION)}, so the definition text or the hashing rule changed and every recorded hash needs re-measurement")
+    if store.hash_rihs01("oaif/msg/Leaf") == store.hash_rihs01(_ROS2_OBSERVATION):
+        fail("native", "two identically defined interfaces with different names now share one hash; the measured hash covers the interface name")
+    time_hash = store.hash_rihs01("builtin_interfaces/msg/Time")
+    if time_hash[:7] != "RIHS01_" or len(time_hash) != 71:
+        fail("native", f"the reviewed hash is no longer the RIHS01 prefix with sixty-four hexadecimal characters; it reports {time_hash!r} of {len(time_hash)}")
+    if [get_typestore(getattr(Stores, s)).hash_rihs01("builtin_interfaces/msg/Time") for s in ("ROS2_DASHING", "ROS2_HUMBLE", "ROS2_LYRICAL")] != [_ROS2_TIME_HASH] * 3:
+        fail("native", "the time interface no longer hashes identically across the reviewed distributions, so its definition text changed in one of them")
+    goal = store.hash_rihs01("action_msgs/msg/GoalStatus")
+    if goal != "RIHS01_32f4cfd717735d17657e1178f24431c1ce996c878c515230f6c5b3476819dbb9" or [f[0] for f in store.fielddefs["action_msgs/msg/GoalStatus"][1]] != ["goal_info", "status"]:
+        fail("native", f"the reviewed action-status interface now reports {goal} and {[f[0] for f in store.fielddefs['action_msgs/msg/GoalStatus'][1]]}, so the action type the observation was compared against is not the measured one")
+    if store.get_msgdef("action_msgs/msg/GoalStatus").size_cdr != 0:
+        fail("native", "the action-status interface is now reported as fixed-size; the measured model gives it no fixed size")
+    if [f[0] for f in store.fielddefs["builtin_interfaces/msg/Time"][1]] != ["sec", "nanosec"] or store.get_msgdef("builtin_interfaces/msg/Time").size_cdr != 8:
+        fail("native", "the reviewed time interface no longer holds seconds and nanoseconds in eight payload octets")
+    if [f[0] for f in store.fielddefs["std_msgs/msg/Header"][1]] != ["stamp", "frame_id"]:
+        fail("native", f"the reviewed header now declares {[f[0] for f in store.fielddefs['std_msgs/msg/Header'][1]]}; the measured ROS 2 header has no sequence member")
+    seq_member = _ros2_outcome(lambda: store.types["std_msgs/msg/Header"](seq=1))
+    if seq_member != "TypeError: std_msgs__msg__Header.__init__() got an unexpected keyword argument 'seq'":
+        fail("native", f"a sequence member in the header now reports {seq_member}; the measured class refuses the ROS 1 shape")
+    stamped = store.types["builtin_interfaces/msg/Time"](sec=0, nanosec=n)
+    header = bytes(store.serialize_cdr(store.types["std_msgs/msg/Header"](stamp=stamped, frame_id="count"), "std_msgs/msg/Header"))
+    if len(header) != 22 or header[8:12] != le:
+        fail("native", f"the observation in a real ROS 2 header timestamp no longer sits at payload octets eight to twelve of a twenty-two octet buffer; it is {header.hex()} of {len(header)}")
+    if store.deserialize_cdr(header, "std_msgs/msg/Header").stamp.nanosec != n:
+        fail("native", "the dissected header timestamp does not report the observation")
+    over = _ros2_outcome(lambda: bytes(store.serialize_cdr(
+        store.types["builtin_interfaces/msg/Time"](sec=2147483648, nanosec=0), "builtin_interfaces/msg/Time")))
+    if over != "error: 'i' format requires -2147483648 <= number <= 2147483647":
+        fail("native", f"a stamp beyond the signed thirty-two-bit second range now reports {over}; the measured ROS 2 timestamp keeps signed seconds, so an unsigned observation belongs in its nanosecond member")
+    if bytes(store.cdr_to_ros1(blob, _ROS2_OBSERVATION)) != le:
+        fail("native", "the encapsulation-stripping conversion no longer returns the payload alone")
+    if bytes(store.ros1_to_cdr(le, _ROS2_OBSERVATION)) != blob:
+        fail("native", "the conversion back no longer restores the reviewed encapsulation marker")
+    direct = _ros2_outcome(lambda: bytes(store.cdr_to_ros1(wide, _ROS2_OBSERVATION)))
+    if direct != "SerdeError: Direct CDR conversion requires little-endian CDR encapsulation.":
+        fail("native", f"a big-endian buffer now reports {direct} rather than the reviewed refusal of the direct conversion")
+    brief_conversion = _ros2_outcome(lambda: bytes(store.cdr_to_ros1(b"\x00\x00", _ROS2_OBSERVATION)))
+    if brief_conversion != "SerdeError: Direct CDR conversion requires little-endian CDR encapsulation.":
+        fail("native", f"a two-octet buffer now reports {brief_conversion}; the measured converter inspects the marker before the length, so a short buffer is described by its byte order")
+    label = bytes(store.serialize_cdr(store.types["oaif/msg/Labeled"](data=n, label="count"), "oaif/msg/Labeled"))
+    if bytes(store.cdr_to_ros1(label, "oaif/msg/Labeled")) != le + (5).to_bytes(4, "little") + b"count":
+        fail("native", f"the converted string no longer drops the terminator from its length; it reports {bytes(store.cdr_to_ros1(label, 'oaif/msg/Labeled')).hex()}")
+    if store.max_sequence_length != 4294967295 or store.max_ros1_zero_size_elements != 65536:
+        fail("native", f"the reviewed element limits are now {store.max_sequence_length} and {store.max_ros1_zero_size_elements}; the sequence prefix is unsigned thirty-two-bit and the fieldless-message limit is a separate constant")
+    defined = store.gendefhash(_ROS2_OBSERVATION, 2)
+    if defined != ("uint32 data\n", "304a39449588c7f8ce2df6e8001c5fce"):
+        fail("native", f"the regenerated definition and its digest now report {defined}; the measured round trip yields the reviewed text and the classic digest")
+    if [store.gendefhash(_ROS2_OBSERVATION, v) for v in (1, 2, 3)] != [defined] * 3:
+        fail("native", "the regenerated definition now depends on the requested ROS version; the measured model ignores the argument for this interface")
+    if store.generate_msgdef("oaif/msg/Padded", 2) != ("uint8 head\nuint32 data\n", "080a98905f1f779913a2cc5743be81ad"):
+        fail("native", f"the padded interface regenerates to {store.generate_msgdef('oaif/msg/Padded', 2)} rather than the reviewed text and digest")
+    idl = get_types_from_idl("module oaif {\n struct Observation {\n unsigned long data;\n };\n};\n")
+    if list(idl) != ["oaif/Observation"] or "unsigned long" in str(idl):
+        fail("native", f"the pinned IDL reader now reports {idl}; the measured model maps unsigned long onto the thirty-two-bit unsigned base type")
+    if idl["oaif/Observation"][1][0][1][1][0] != "uint32":
+        fail("native", f"the IDL field no longer resolves to uint32; it reports {idl['oaif/Observation'][1][0][1]}")
+    store.register(idl)
+    if bytes(store.serialize_cdr(store.types["oaif/Observation"](data=n), "oaif/Observation")) != blob:
+        fail("native", f"the interface parsed from IDL now encodes to {bytes(store.serialize_cdr(store.types['oaif/Observation'](data=n), 'oaif/Observation')).hex()} rather than the same buffer as the interface parsed from the message definition; the measured models agree")
+    if store.hash_rihs01("oaif/Observation") != "RIHS01_3a27516a7fd62ab03af1af033f92f221fb64a183125c4f78f422c9355ae9d857":
+        fail("native", f"the IDL-defined interface now hashes to {store.hash_rihs01('oaif/Observation')}; the reviewed value differs from the message-definition form of the same structure, so the name is part of the hash")
+    if list(get_types_from_idl("struct T {\n unsigned long data;\n};\n")) != ["T"]:
+        fail("native", "an IDL struct with no enclosing module no longer resolves to the bare name the measured parser reports")
+    lonely = _ros2_outcome(lambda: get_types_from_idl("module oaif;\n"))
+    if not lonely.startswith("TypesysError: Could not parse:"):
+        fail("native", f"a module declaration with no body now reports {lonely}; the measured parser refuses it")
+
+
+def ros2_cdr_u32(contract, p, value):
+    """Encode and dissect one observation with the pinned ROS 2 typestore and its CDR framing."""
+    p = check_plan(contract, p, "ros2_cdr_u32"); n = checked_value(contract, p, value)
+    _ros2_cdr_exchange(n)
+    return _result(contract, p, n)
+
+
+"""Site 1 line (append to the PROFILES dict in oaif/native.py, after the xcp_can_u32 row):
+
+    "franca_idl_u32": "Franca IDL interface, type collection and literal model parsed by the pinned franca-idl parser",
+
+Sites 2, 3 and 4 follow as the exact text to paste into oaif/native.py. The code
+assumes only the helpers native.py already provides: fail, _refused, check_plan,
+checked_value and _result.
+"""
+
+_FRANCA="0.1.11"
+
+def _franca_idl_pinned():
+    """Refuse any franca-idl other than the pinned Franca IDL parser."""
+    import importlib.metadata as metadata
+    found=metadata.version("franca-idl")
+    if found!=_FRANCA:
+        fail("native",f"franca-idl {_FRANCA} is the pinned Franca IDL parser, found {found}")
+
+def _franca_text(n):
+    """One review interface and one support type collection carrying the observation in their literals."""
+    dec=str(n)
+    return ("package oaif.review\n"
+            "<** @description: one synthetic uint32 observation **>\n"
+            "interface Observation\n"
+            "{\n"
+            "    version\n"
+            "    {\n"
+            "        major "+dec+"\n"
+            "        minor "+dec+"\n"
+            "    }\n"
+            "    attribute UInt32 value\n"
+            "    attribute UInt32[] values\n"
+            "    attribute oaif.review.Observation nested\n"
+            "    typedef counterType is UInt32\n"
+            "    typedef counterArray is UInt32[]\n"
+            "    struct sample\n"
+            "    {\n"
+            "        UInt32 counter\n"
+            "        Boolean available\n"
+            "    }\n"
+            "    method read\n"
+            "    {\n"
+            "        in\n"
+            "        {\n"
+            "            UInt32 request\n"
+            "        }\n"
+            "        out\n"
+            "        {\n"
+            "            UInt32 value\n"
+            "            availability state\n"
+            "        }\n"
+            "    }\n"
+            "    enumeration availability\n"
+            "    {\n"
+            "        DECIMAL = "+dec+"\n"
+            "        HEXIMAL = 0x"+format(n,"X")+"\n"
+            "        BINARY = 0b"+format(n,"b")+"\n"
+            "        UNSPECIFIED\n"
+            "    }\n"
+            "}\n"
+            "typeCollection support\n"
+            "{\n"
+            "    version { major "+dec+" minor "+dec+" }\n"
+            "    typedef label is String\n"
+            "}\n")
+
+def _franca_read(text):
+    """Parse a source string, answering with the file or with the exact refusal the pinned parser gave."""
+    from franca_idl import FidlFile
+    try:
+        return FidlFile.new_from_string(text)
+    except Exception as err:
+        return f"refused as {type(err).__name__}: {err}"
+
+def _franca_open(path):
+    """Parse a path, answering with the file or with the exact refusal the pinned parser gave."""
+    from franca_idl import FidlFile
+    try:
+        return FidlFile(str(path))
+    except Exception as err:
+        return f"refused as {type(err).__name__}: {err}"
+
+def _franca_first(outcome):
+    """The refusal text the pinned parser gave, or the marker that the source was accepted."""
+    return outcome if isinstance(outcome,str) else "accepted"
+
+def _franca_idl_exchange(n):
+    """Carry one observation through the pinned Franca IDL model: package, version, members, literals and refusals."""
+    _franca_idl_pinned()
+    import franca_idl
+    from franca_idl import FidlFile, load_fidl_project
+    import tempfile
+    from pathlib import Path
+    dec=str(n)
+    f=_franca_read(_franca_text(n))
+    if isinstance(f,str):
+        fail("native",f"the pinned parser refused the review interface, so the observation never reached the model: {f}")
+    if sorted(franca_idl.__all__)!=sorted(("_respond_42","load_fidl_project","FidlFile","FidlTypeCollection",
+                                            "FidlInterface","FidlVersion","FidlAnnotation","FidlAttribute","FidlStructure",
+                                            "FidlVariableDeclaration","FidlTypeDef","FidlMethod","FidlEnumeration",
+                                            "FidlEnumValue","FidlImportModel","FidlImportNamespace","FidlPackage")):
+        fail("native",f"the pinned module now exports {sorted(franca_idl.__all__)} rather than the reviewed seventeen names")
+    if int(franca_idl._respond_42())!=42:
+        fail("native","the self-test helper the pinned module still exports no longer answers forty-two")
+    if len(f.interfaces)!=1 or f.interfaces[0].name!="Observation":
+        fail("native",f"the reviewed interface no longer arrives alone and named Observation; the file reports {[x.name for x in f.interfaces]}")
+    if f.package.path!=["oaif","review"]:
+        fail("native",f"the dotted package name now splits into {f.package.path} rather than the two segments oaif and review")
+    if f.namespaces or f.import_models:
+        fail("native",f"a source that declares no imports now reports {len(f.namespaces)} namespaces and {len(f.import_models)} imported models")
+    if f.file_path is not None:
+        fail("native",f"a source read from text still records a file path: {f.file_path!r}")
+    iface=f.interfaces[0]
+    if [(a.name,a.contents) for a in iface.annotations]!=[("description"," one synthetic uint32 observation ")]:
+        fail("native",f"the annotation block now reads {[(a.name,a.contents) for a in iface.annotations]}; the measured model keeps the spaces around the content text")
+    ver=iface.version
+    if ver is None or ver.major!=n or ver.minor!=n:
+        fail("native",f"the observation does not round-trip through the version block, which reports {None if ver is None else (ver.major,ver.minor)}")
+    if type(ver.major) is not int or type(ver.minor) is not int:
+        fail("native",f"the version fields now answer {type(ver.major).__name__} and {type(ver.minor).__name__} rather than integers")
+    if [a.name for a in iface.attributes]!=["value","values","nested"]:
+        fail("native",f"the attribute names now read {[a.name for a in iface.attributes]}")
+    if [a.type_name for a in iface.attributes]!=["UInt32","UInt32[]","oaif.review.Observation"]:
+        fail("native",f"the attribute types now read {[a.type_name for a in iface.attributes]}")
+    if hasattr(iface.attributes[1],"is_array"):
+        fail("native","an attribute now carries an array flag; the measured model keeps inline brackets inside the attribute type-name text alone")
+    if [(t.name,t.type_name,t.is_array) for t in iface.typedefs]!=[("counterType","UInt32",False),("counterArray","UInt32",True)]:
+        fail("native",f"the typedefs now read {[(t.name,t.type_name,t.is_array) for t in iface.typedefs]}; the measured model moves the inline brackets into the flag and keeps the bare type name")
+    if [s.name for s in iface.structures]!=["sample"]:
+        fail("native",f"the interface now holds the structures {[s.name for s in iface.structures]}")
+    if [(c.name,c.type_name,c.is_array) for c in iface.structures[0].contents]!=[("counter","UInt32",False),("available","Boolean",False)]:
+        fail("native",f"the structure members now read {[(c.name,c.type_name,c.is_array) for c in iface.structures[0].contents]}")
+    if len(iface.methods)!=1 or iface.methods[0].name!="read":
+        fail("native",f"the reviewed method no longer arrives alone and named read; the interface reports {[m.name for m in iface.methods]}")
+    method=iface.methods[0]
+    if [(p.name,p.type_name,p.is_array) for p in method.input_parameters]!=[("request","UInt32",False)]:
+        fail("native",f"the input parameters now read {[(p.name,p.type_name,p.is_array) for p in method.input_parameters]}")
+    if [(p.name,p.type_name,p.is_array) for p in method.output_parameters]!=[("value","UInt32",False),("state","availability",False)]:
+        fail("native",f"the output parameters now read {[(p.name,p.type_name,p.is_array) for p in method.output_parameters]}")
+    if [e.name for e in iface.enumerations]!=["availability"]:
+        fail("native",f"the enumeration names now read {[e.name for e in iface.enumerations]}")
+    values={v.name:v.value for v in iface.enumerations[0].values}
+    if list(values)!=["DECIMAL","HEXIMAL","BINARY","UNSPECIFIED"]:
+        fail("native",f"the enumeration members now read {list(values)} rather than the four reviewed names")
+    if values["DECIMAL"]!=n or values["HEXIMAL"]!=n or values["BINARY"]!=n:
+        fail("native",f"the three literal spellings of the observation no longer agree: {values}")
+    if values["UNSPECIFIED"] is not None:
+        fail("native",f"an enumeration member written without a value now reports {values['UNSPECIFIED']}; the measured model leaves it unset rather than counting from the member before it")
+    if type(values["DECIMAL"]) is not int:
+        fail("native",f"an enumeration literal now answers {type(values['DECIMAL']).__name__} rather than an integer")
+    if len(f.type_collections)!=1:
+        fail("native",f"the file now holds {len(f.type_collections)} type collections")
+    coll=f.type_collections[0]
+    if coll.name!="support" or coll.version is None or coll.version.major!=n or coll.version.minor!=n:
+        fail("native",f"the support type collection no longer carries the observation in its version block: {coll.name}, {None if coll.version is None else (coll.version.major,coll.version.minor)}")
+    if [(t.name,t.type_name) for t in coll.typedefs]!=[("label","String")]:
+        fail("native",f"the type collection typedefs now read {[(t.name,t.type_name) for t in coll.typedefs]}")
+    rendered=str(iface)
+    if 'name: "Observation"' not in rendered or 'type_name: "UInt32[]"' not in rendered:
+        fail("native","the debug text of the parsed interface no longer names it or no longer spells the inline-array attribute type it carries")
+    if [a for a in dir(iface) if not a.startswith("_")]!=["annotations","attributes","enumerations","methods","name","structures","typedefs","version"]:
+        fail("native",f"the parsed interface now exposes {[a for a in dir(iface) if not a.startswith('_')]} rather than the eight reviewed readers")
+    if not _refused(lambda: setattr(iface,"name","altered")):
+        fail("native","a parsed interface accepted a rewritten name; the measured model hands out read-only views of the parse")
+    frozen=None
+    try:
+        setattr(iface,"name","altered")
+    except AttributeError as err:
+        frozen=str(err)
+    if frozen!="attribute 'name' of 'franca_idl.FidlInterface' objects is not writable":
+        fail("native",f"writing through a parsed interface now reports {frozen!r} rather than the reviewed refusal")
+    wrong=None
+    try:
+        FidlFile.new_from_string(5)
+    except TypeError as err:
+        wrong=str(err)
+    if wrong!="argument 'file_string': 'int' object cannot be converted to 'PyString'":
+        fail("native",f"a source handed over as a number now reports {wrong!r} rather than the reviewed conversion refusal")
+    if _franca_first(_franca_read(""))!='refused as ValueError: Could not parse source string: ""':
+        fail("native",f"an empty source is now answered with {_franca_first(_franca_read(''))!r}")
+    for label,src in (("a version block holding only a major","interface V { version { major "+dec+" } }"),
+                      ("a version block holding only a minor","interface V { version { minor "+dec+" } }"),
+                      ("a version block written minor first","interface V { version { minor 1 major 2 } }"),
+                      ("an empty version block","interface V { version { } }"),
+                      ("a version written in hexadecimal","interface V { version { major 0x10 minor 0 } }"),
+                      ("a version written with a leading plus","interface V { version { major +7 minor 1 } }"),
+                      ("the lower-case type collection keyword","typecollection T { }"),
+                      ("a broadcast member","interface A { broadcast B { out UInt32 x } }"),
+                      ("a field member","interface A { field UInt32 x }"),
+                      ("a delegate member","interface A { delegate UInt32 x }"),
+                      ("an interface extension","interface A { } interface B extends A { }"),
+                      ("a fire-and-forget method","interface A { method m { fireandforget { UInt32 x } } }"),
+                      ("a version block inside a structure","interface A { struct S { version { major 1 minor 0 } UInt32 x } }"),
+                      ("a semicolon after a block","interface A { };"),
+                      ("an unclosed block","interface A { "),
+                      ("a name starting with a digit","interface 1A { }"),
+                      ("an attribute without a name","interface A { attribute UInt32 }"),
+                      ("an output block written before the input block","interface A { method m { out { UInt32 b } in { UInt32 a } } }"),
+                      ("an import written after an interface",'interface A { }\nimport model "x.fidl"'),
+                      ("an import list separated by commas",'import T,U from "x/y.fidl"\ninterface A { }'),
+                      ("an unquoted imported model","import model x.fidl\ninterface A { }"),
+                      ("an annotation block without a colon","<** @desc **>\ninterface A { }"),
+                      ("a marker-style annotation","@md\nhello\ninterface A { }")):
+        if not isinstance(_franca_read("package p\n"+src),str):
+            fail("native",f"the pinned parser now accepts {label}, which was measured as outside the reviewed subset")
+    if not isinstance(_franca_read("interface NoPackage { }"),str):
+        fail("native","a source with no package declaration now parses; the measured grammar requires the package line before any block")
+    lower=_franca_read("package p\ntypeCollection T { version { major "+dec+" minor "+dec+" } }")
+    if isinstance(lower,str) or lower.type_collections[0].name!="T":
+        fail("native",f"the camel-cased type collection spelling no longer parses to a named collection: {_franca_first(lower)}")
+    noname=_franca_first(_franca_read("package p\ntypeCollection { }"))
+    if noname.splitlines()[0]!="refused as ValueError: The Type collection requires a name":
+        fail("native",f"a nameless type collection now reports {noname.splitlines()[0]!r} rather than the reviewed refusal")
+    if noname.splitlines()[1:3]!=["package p","typeCollection { }"]:
+        fail("native",f"the nameless-collection refusal no longer goes on to echo the offending source: {noname.splitlines()[1:3]!r}")
+    echoed=_franca_first(_franca_read("package p\ninterface A { };"))
+    if echoed!='refused as ValueError: Could not parse source string: "package p\\ninterface A { };"':
+        fail("native",f"the grammar refusal no longer quotes the whole source on a single line with the newlines escaped: {echoed!r}")
+    for label,major,expected in (("one past the uint32 ceiling",str(2**32),0),
+                                 ("six past the uint32 ceiling",str(2**32+6),6),
+                                 ("the widest unsigned sixty-four-bit value",str(2**64-1),2**32-1)):
+        over=_franca_read("package p\ninterface V { version { major "+major+" minor 0 } }")
+        if isinstance(over,str):
+            fail("native",f"a version written as {label} is now refused ({over}) rather than narrowed to the stored width")
+        if over.interfaces[0].version.major!=expected:
+            fail("native",f"a version written as {label} now reads back as {over.interfaces[0].version.major} rather than the measured {expected}")
+    overflow=None
+    try:
+        FidlFile.new_from_string("package p\ninterface V { version { major "+str(2**64)+" minor 0 } }")
+    except Exception as err:
+        overflow=f"{type(err).__name__}: {err}"
+    if overflow!=f"ValueError: Could not convert '{2**64}' to an Integer.":
+        fail("native",f"a version wider than sixty-four bits now reports {overflow!r} rather than the reviewed conversion refusal")
+    padded=_franca_read("package p\ninterface V { version { major 0000012 minor 0000034 } }")
+    if isinstance(padded,str) or (padded.interfaces[0].version.major,padded.interfaces[0].version.minor)!=(12,34):
+        fail("native",f"zero-padded version digits now read {_franca_first(padded)} rather than twelve and thirty-four")
+    widest=_franca_read("package p\ninterface E { enumeration S { A = 0xFFFFFFFFFFFFFFFF } }")
+    if isinstance(widest,str) or widest.interfaces[0].enumerations[0].values[0].value!=2**64-1:
+        fail("native",f"the widest enumeration literal now reads {_franca_first(widest)} rather than the full unsigned sixty-four-bit maximum the measured field holds")
+    for lit in (str(2**64),"1.5","1e3","-1","0x1FFFFFFFFFFFFFFFF",
+                "0b10000000000000000000000000000000000000000000000000000000000000000"):
+        refused=_franca_first(_franca_read("package p\ninterface E { enumeration S { A = "+lit+" } }"))
+        if refused!="refused as ValueError: Could not convert '"+lit+"' to an Integer.":
+            fail("native",f"an enumeration written {lit} now reports {refused!r} rather than the reviewed conversion refusal")
+    oddcase=_franca_read("package p\ninterface E { enumeration S { A = 0XFF } }")
+    if isinstance(oddcase,str):
+        fail("native",f"an enumeration written with a capital hexadecimal marker is now refused ({oddcase}); the measured parser accepts it and loses the value")
+    split=[(v.name,v.value) for v in oddcase.interfaces[0].enumerations[0].values]
+    if split!=[("A",0),("XFF",None)]:
+        fail("native",f"the capital hexadecimal marker now reads back as {split} rather than the measured zero plus a phantom member named XFF holding nothing")
+    badhex=_franca_read("package p\ninterface E { enumeration S { A = 0xZZ } }")
+    if isinstance(badhex,str) or [(v.name,v.value) for v in badhex.interfaces[0].enumerations[0].values]!=[("A",0),("xZZ",None)]:
+        fail("native",f"an unreadable hexadecimal literal now reads {_franca_first(badhex)} rather than the measured zero plus a phantom member holding nothing")
+    dotted=_franca_read("package p\ninterface A { attribute NoSuchType x }")
+    if isinstance(dotted,str) or dotted.interfaces[0].attributes[0].type_name!="NoSuchType":
+        fail("native","an attribute whose type is declared nowhere is now refused; the measured parser records the name without resolving it")
+    commented=_franca_read("package p\ninterface A { // line\n/* block */ attribute UInt32 x }")
+    if isinstance(commented,str) or [(a.name,a.type_name) for a in commented.interfaces[0].attributes]!=[("x","UInt32")]:
+        fail("native",f"the comment forms the reviewed parser skipped now read {_franca_first(commented)}")
+    named=_franca_read("package p\ninterface A1_b { }")
+    if isinstance(named,str) or named.interfaces[0].name!="A1_b":
+        fail("native",f"a name holding digits and an underscore now reads {_franca_first(named)}")
+    bare=_franca_read("package p\ninterface A { method m { } }")
+    if isinstance(bare,str) or (len(bare.interfaces[0].methods[0].input_parameters),len(bare.interfaces[0].methods[0].output_parameters))!=(0,0):
+        fail("native",f"a method with no parameter blocks now reads {_franca_first(bare)} rather than two empty lists")
+    half=_franca_read("package p\ninterface A { method m { in { UInt32[] a } } }")
+    if isinstance(half,str):
+        fail("native",f"an input-only method holding an inline array is now refused: {half}")
+    param=half.interfaces[0].methods[0]
+    if [(p.name,p.type_name,p.is_array) for p in param.input_parameters]!=[("a","UInt32",True)] or param.output_parameters!=[]:
+        fail("native",f"the input-only method now reads {[(p.name,p.type_name,p.is_array) for p in param.input_parameters]} and {param.output_parameters}")
+    modelled=_franca_read('package p\nimport model "x/y.fidl"\ninterface A { }')
+    if isinstance(modelled,str) or [str(m.file_path) for m in modelled.import_models]!=["x/y.fidl"]:
+        fail("native",f"the imported model path now reads {_franca_first(modelled)} rather than the quoted path the source gave")
+    scoped=_franca_read('package p\nimport T.* from "x/y.fidl"\ninterface A { }')
+    if isinstance(scoped,str) or [(str(ns.from_),ns.imports,ns.wildcard) for ns in scoped.namespaces]!=[("x/y.fidl",["T"],True)]:
+        fail("native",f"the wildcard import now reads {_franca_first(scoped)} rather than the measured source path, one name and the wildcard flag")
+    for label,src,first in (("two interfaces of one name","interface A { }\ninterface A { }","refused as ValueError: The Interface: 'TODO' already exists!"),
+                            ("two attributes of one name","interface A { attribute UInt32 x\nattribute UInt32 x }","refused as ValueError: The attribute: 'TODO' already exists."),
+                            ("two typedefs of one name","interface A { typedef T is UInt32\ntypedef T is UInt16 }","refused as ValueError: The typedef: 'TODO' already exists."),
+                            ("two enumerations of one name","interface A { enumeration E { A }\nenumeration E { B } }","refused as ValueError: The Enumeration: 'TODO' already exists."),
+                            ("two members of one name in one enumeration","interface A { enumeration E { A = 1\nA = 2 } }","refused as ValueError: The Enum Value: 'TODO' already exists."),
+                            ("two methods of one name","interface A { method m { }\nmethod m { } }","refused as ValueError: The Method: 'TODO' already exists.")):
+        outcome=_franca_first(_franca_read("package p\n"+src))
+        if not outcome.startswith(first):
+            fail("native",f"{label} now reports {outcome.splitlines()[0]!r} rather than the reviewed placeholder text {first!r}")
+    method_dump=_franca_first(_franca_read("package p\ninterface A { method m { }\nmethod m { } }"))
+    if method_dump.splitlines()[1:2]!=["First Struct"]:
+        fail("native",f"the duplicate-method refusal now opens its dump with {method_dump.splitlines()[1:2]}; the measured text labels the method dumps as structures")
+    attribute_dump=_franca_first(_franca_read("package p\ninterface A { attribute UInt32 x\nattribute UInt32 x }"))
+    if "type_n:" not in attribute_dump:
+        fail("native","the duplicate-attribute dump no longer spells the attribute type field by its internal name, which the parsed reader does not use")
+    with tempfile.TemporaryDirectory() as td:
+        hold=Path(td)
+        written=hold/"observation.fidl"
+        written.write_text(_franca_text(n),encoding="utf-8")
+        (hold/"loose.txt").write_text("package loose\ninterface NotFranca { }",encoding="utf-8")
+        bypath=_franca_open(written)
+        if isinstance(bypath,str):
+            fail("native",f"the review file written for this observation no longer parses by path: {bypath}")
+        if bypath.file_path!=str(written):
+            fail("native",f"the file parsed by path reports {bypath.file_path!r} rather than the path it was given")
+        if bypath.interfaces[0].version.major!=n or bypath.import_models:
+            fail("native","the parse by path and the parse from text no longer carry the same observation")
+        if [Path(x.file_path).name for x in load_fidl_project(str(hold))]!=["observation.fidl"]:
+            fail("native",f"the project scan of the review directory now returns {[Path(x.file_path).name for x in load_fidl_project(str(hold))]} rather than the single Franca source in it")
+        loose=_franca_open(hold/"loose.txt")
+        if isinstance(loose,str) or [x.name for x in loose.interfaces]!=["NotFranca"]:
+            fail("native",f"a source named outside the extension the project scan filters on now reads {_franca_first(loose)}")
+        missing=_franca_first(_franca_open(hold/"missing.fidl"))
+        if 'Could not read file: Os { code: 2, kind: NotFound' not in missing:
+            fail("native",f"a missing source file now reports {missing!r} rather than the operating-system not-found text the measured parser carries")
+        directory=_franca_first(_franca_open(hold))
+        if 'Could not read file: Os { code: 21, kind: IsADirectory' not in directory:
+            fail("native",f"a directory handed to the file constructor now reports {directory!r} rather than the measured is-a-directory refusal")
+        broken=hold/"broken.fidl"
+        broken.write_text("this is not franca",encoding="utf-8")
+        scan=None
+        try:
+            scan=f"accepted as {len(load_fidl_project(str(hold)))} files"
+        except Exception as err:
+            scan=f"refused as {type(err).__name__}: {err}"
+        if scan!=f'refused as ValueError: Could not parse file: "{broken}"':
+            fail("native",f"a project holding one unparseable source now answers {scan!r}; the measured scan abandons the whole directory")
+        absent=load_fidl_project(str(hold/"nowhere"))
+        if absent!=[]:
+            fail("native",f"scanning a directory that does not exist now returns {len(absent)} files; the measured scan answers with an empty list rather than a refusal")
+
+def franca_idl_u32(contract, p, value):
+    """Carry one observation through the pinned Franca IDL parser: version block, members, literals and refusals."""
+    p=check_plan(contract,p,"franca_idl_u32");n=checked_value(contract,p,value)
+    _franca_idl_exchange(n)
+    return _result(contract,p,n)
+
+
+"""OAIF 2.0.0 wave-4 slice payload — ASAM OSI shaped data through the pinned protobuf model.
+
+Site 1 (PROFILES dict, oaif/native.py):
+    "osi_sensor_view_u32": "Open Simulation Interface style sensor view, ground-truth extensions, headers and detection records encoded, dissected and re-rendered by the pinned protobuf model",
+
+Sites 2, 3 and 4 are the executable code below. No new dependency is introduced: the
+slice uses the pinned grpcio-tools compiler and protobuf runtime that already sit in
+requirements-verification.txt. The schema text is repository-authored and is NOT the
+published ASAM OSI schema. Everything is in-process: no socket, no peer, no simulator.
+"""
+
+_OSI_TOOLS = "1.86.1"
+_OSI_PROTOBUF = "7.37.1"
+
+OSI_MINIMUM_PROTO = (
+    'syntax = "proto2";\n'
+    "package oaif.osi.minimum;\n"
+    "\n"
+    "message Timestamp { optional int64 sec = 1; optional uint32 nanosec = 2; }\n"
+    "\n"
+    "message Header {\n"
+    "  optional Timestamp timestamp = 1;\n"
+    '  optional string version = 2;\n'
+    "  optional int32 revision = 3;\n"
+    "}\n"
+    "\n"
+    "message Identifier { optional string name = 1; optional uint32 value = 2; }\n"
+    "\n"
+    "message Vector3d { optional double x = 1; optional double y = 2; optional double z = 3; }\n"
+    "\n"
+    "message MountingPosition { optional Vector3d position = 1; optional Vector3d orientation = 2; }\n"
+    "\n"
+    "message TrafficParticipantVirtual {\n"
+    "  optional Identifier id = 1;\n"
+    "  optional Vector3d position = 2;\n"
+    "  optional double linear_velocity = 3;\n"
+    "  extensions 1000 to 1999;\n"
+    "}\n"
+    "\n"
+    "message LaneBoundary { repeated Vector3d position = 1; }\n"
+    "\n"
+    "message StationaryObject { optional Identifier id = 1; optional Vector3d position = 2; }\n"
+    "\n"
+    "message GroundTruth {\n"
+    "  optional Header header = 1;\n"
+    "  repeated TrafficParticipantVirtual traffic_participant = 2;\n"
+    "  extensions 1000 to 1999;\n"
+    "}\n"
+    "\n"
+    "extend GroundTruth { repeated LaneBoundary lane_boundary = 1001; }\n"
+    "\n"
+    "extend TrafficParticipantVirtual { optional StationaryObject host_reference = 1002; }\n"
+    "\n"
+    "message Detection {\n"
+    "  optional Identifier id = 1;\n"
+    "  optional Vector3d position = 2;\n"
+    "  optional double range = 3;\n"
+    "  oneof classification { uint32 moving_object = 4; string generic_object = 5; }\n"
+    "}\n"
+    "\n"
+    "message SensorView {\n"
+    "  optional Header header = 1;\n"
+    "  optional Identifier id = 2;\n"
+    "  optional MountingPosition mounting_position = 3;\n"
+    "  repeated TrafficParticipantVirtual traffic_participant = 4;\n"
+    "  optional uint64 cycle_count = 5;\n"
+    "  extensions 1000 to 1999;\n"
+    "}\n"
+    "\n"
+    "message SensorData {\n"
+    "  optional Header header = 1;\n"
+    "  optional uint64 cycle_count = 2;\n"
+    "  optional Identifier sensor_id = 3;\n"
+    "  repeated Detection detection = 4;\n"
+    "  required string sensor_type = 5;\n"
+    "  extensions 1000 to 1999;\n"
+    "}\n"
+)
+
+
+def _osi_models_pinned():
+    """Refuse any compiler or runtime other than the pinned protobuf pair."""
+    import importlib.metadata as metadata
+    tools = metadata.version("grpcio-tools")
+    if tools != _OSI_TOOLS:
+        fail("native", f"grpcio-tools {_OSI_TOOLS} is the pinned schema compiler, found {tools}")
+    runtime = metadata.version("protobuf")
+    if runtime != _OSI_PROTOBUF:
+        fail("native", f"protobuf {_OSI_PROTOBUF} is the pinned message runtime, found {runtime}")
+    from google.protobuf.internal import api_implementation
+    if api_implementation.Type() != "upb":
+        fail("native", f"the pinned runtime reports the {api_implementation.Type()} implementation rather than the measured upb one")
+
+
+def _osi_sensor_view_exchange(n):
+    """Carry one observation through the pinned protobuf compiler, message model and JSON and text renderers."""
+    import sys
+    import tempfile
+    from pathlib import Path
+    _osi_models_pinned()
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        (root / "osi_minimum.proto").write_text(OSI_MINIMUM_PROTO, encoding="utf-8")
+        from grpc_tools import protoc
+        if protoc.main(["oaif", "-I", str(root), "--python_out=" + str(root),
+                        str(root / "osi_minimum.proto")]) != 0:
+            fail("native", "the pinned compiler refused the repository-authored simulation-interface description")
+        if sorted(p.name for p in root.iterdir()) != ["osi_minimum.proto", "osi_minimum_pb2.py"]:
+            fail("native", f"the compiler left {sorted(p.name for p in root.iterdir())} in the working directory rather than the description and one generated module")
+        sys.path.insert(0, str(root))
+        try:
+            import osi_minimum_pb2 as osi
+            file = osi.DESCRIPTOR
+            if file.package != "oaif.osi.minimum" or file.name != "osi_minimum.proto":
+                fail("native", f"the compiled description reports package {file.package!r} and file name {file.name!r} rather than the reviewed ones")
+            if sorted(file.message_types_by_name) != ["Detection", "GroundTruth", "Header", "Identifier",
+                                                     "LaneBoundary", "MountingPosition", "SensorData",
+                                                     "SensorView", "StationaryObject",
+                                                     "Timestamp", "TrafficParticipantVirtual", "Vector3d"]:
+                fail("native", f"the description compiles to {sorted(file.message_types_by_name)} rather than the twelve reviewed messages")
+            if sorted(file.extensions_by_name) != ["host_reference", "lane_boundary"]:
+                fail("native", f"the description publishes {sorted(file.extensions_by_name)} rather than the two reviewed extensions")
+            if len(file.services_by_name) != 0 or len(file.dependencies) != 0 or len(file.serialized_pb) != 1685:
+                fail("native", f"the compiled description carries {len(file.services_by_name)} services, {len(file.dependencies)} imports and {len(file.serialized_pb)} descriptor bytes rather than none, none and sixteen hundred eighty-five")
+            if [x.name for x in osi.SensorData.DESCRIPTOR.fields] != ["header", "cycle_count", "sensor_id", "detection", "sensor_type"]:
+                fail("native", f"the sensor-data message exposes {[x.name for x in osi.SensorData.DESCRIPTOR.fields]} rather than the reviewed five fields in declaration order")
+            if [(x.name, x.number) for x in osi.SensorView.DESCRIPTOR.fields] != [("header", 1), ("id", 2), ("mounting_position", 3), ("traffic_participant", 4), ("cycle_count", 5)]:
+                fail("native", f"the sensor view exposes {[(x.name, x.number) for x in osi.SensorView.DESCRIPTOR.fields]} rather than the reviewed numbers")
+            cycle = osi.SensorData.DESCRIPTOR.fields_by_name["cycle_count"]
+            if (cycle.full_name, cycle.json_name, cycle.number, cycle.type, cycle.cpp_type) != ("oaif.osi.minimum.SensorData.cycle_count", "cycleCount", 2, cycle.TYPE_UINT64, cycle.CPPTYPE_UINT64):
+                fail("native", f"the cycle field descriptor reads {(cycle.full_name, cycle.json_name, cycle.number, cycle.type, cycle.cpp_type)} rather than the reviewed sixty-four-bit unsigned number rendered in camel case")
+            if (cycle.has_default_value, cycle.default_value, cycle.is_repeated, cycle.is_required, cycle.message_type, cycle.enum_type) != (False, 0, False, False, None, None):
+                fail("native", f"the cycle field reports default {(cycle.has_default_value, cycle.default_value)} and repetition {cycle.is_repeated}; a proto2 optional scalar carries no declared default yet answers zero")
+            required = osi.SensorData.DESCRIPTOR.fields_by_name["sensor_type"]
+            if (required.type, required.is_required, required.has_presence) != (required.TYPE_STRING, True, True):
+                fail("native", f"the sensor-type field reads {(required.type, required.is_required, required.has_presence)} rather than a required string with presence")
+            if hasattr(required, "label"):
+                fail("native", "the pinned descriptor regained a label attribute; the measured runtime dropped it and keeps is_required and is_repeated instead")
+            if osi.SensorData.DESCRIPTOR.fields_by_name["detection"].message_type.name != "Detection":
+                fail("native", "the detection field no longer names its message type")
+            if hasattr(file, "extension_ranges"):
+                fail("native", "the pinned file descriptor regained an extension_ranges attribute; the measured runtime publishes the open number blocks only on the message descriptors")
+            if [tuple(r) for r in osi.SensorData.DESCRIPTOR.extension_ranges] != [(1000, 2000)]:
+                fail("native", f"the sensor-data extension range reads {[tuple(r) for r in osi.SensorData.DESCRIPTOR.extension_ranges]} rather than the reviewed open number block reported with an exclusive upper bound")
+            if hasattr(osi.SensorData.DESCRIPTOR.extension_ranges[0], "start"):
+                fail("native", "the extension range regained named bounds; the measured runtime yields plain integer pairs")
+            if [tuple(r) for r in osi.GroundTruth.DESCRIPTOR.extension_ranges] != [(1000, 2000)]:
+                fail("native", f"the ground-truth extension range reads {[tuple(r) for r in osi.GroundTruth.DESCRIPTOR.extension_ranges]}")
+            if hasattr(osi.SensorData, "ByteSizeLong") or not hasattr(osi.SensorData(), "ByteSize"):
+                fail("native", "the pinned message class no longer offers only the ByteSize helper; the measured runtime removed ByteSizeLong")
+            payload = osi.SensorData()
+            payload.sensor_type = "oaif.minimum.radar"
+            payload.cycle_count = n
+            if payload.ByteSize() != len(payload.SerializeToString()):
+                fail("native", f"the size helper says {payload.ByteSize()} while the encoding is {len(payload.SerializeToString())} octets long")
+            if payload.IsInitialized() is not True or payload.FindInitializationErrors() != []:
+                fail("native", "a sensor record with its required field set is not reported as initialised")
+            blob = payload.SerializeToString()
+            width = 1 + (1 if n >= 128 else 0) + (1 if n >= 16384 else 0) + (1 if n >= 2097152 else 0) + (1 if n >= 268435456 else 0)
+            if len(blob) != 1 + width + 2 + 18:
+                fail("native", f"the record encodes to {len(blob)} octets rather than one tag, {width} continuation octets, a two-octet string header and eighteen name octets")
+            if blob[0] != 16 or blob[1 + width] != 42 or blob[2 + width] != 18 or blob[3 + width:] != b"oaif.minimum.radar":
+                fail("native", f"the record is {blob.hex()}; the reviewed layout is tag sixteen for field two, the observation as a base-one-twenty-eight varint, tag forty-two and length eighteen for the sensor type")
+            if osi.SensorData.FromString(blob).cycle_count != n:
+                fail("native", "the observation does not come back from the encoding the model produced")
+            if osi.SensorData.FromString(blob) != payload:
+                fail("native", "the dissected record does not compare equal to the record that was encoded")
+            bare = osi.SensorData()
+            refused = "accepted"
+            try:
+                refused = f"accepted as {bare.SerializeToString().hex()}"
+            except Exception as err:
+                refused = f"{type(err).__name__}: {err}"
+            if refused != "EncodeError: Message oaif.osi.minimum.SensorData is missing required fields: sensor_type":
+                fail("native", f"a record without its required field now reports {refused!r}; the reviewed runtime raises its own error naming the message and the field")
+            if bare.FindInitializationErrors() != ["sensor_type"] or bare.IsInitialized() is not False:
+                fail("native", f"an empty record reports {(bare.FindInitializationErrors(), bare.IsInitialized())} rather than the missing field and an uninitialised state")
+            zeroed = osi.SensorData(sensor_type="x", cycle_count=0)
+            if zeroed.SerializeToString() != b"\x10\x00\x2a\x01x":
+                fail("native", f"a cycle count set to zero encodes to {zeroed.SerializeToString().hex()}; the reviewed description keeps an explicitly present zero rather than eliding it")
+            if not zeroed.HasField("cycle_count"):
+                fail("native", "an explicitly zero cycle count lost its presence")
+            absent = osi.SensorData()
+            if absent.HasField("cycle_count") or absent.cycle_count != 0 or absent.sensor_type != "":
+                fail("native", f"an unset field answers {(absent.HasField('cycle_count'), absent.cycle_count, absent.sensor_type)} rather than absence, zero and an empty string")
+            if osi.Detection().range != 0.0 or osi.Timestamp().nanosec != 0:
+                fail("native", "an unset double or unsigned scalar no longer answers zero")
+            wide = osi.SensorData(sensor_type="x", cycle_count=2 ** 64 - 1)
+            if len(wide.SerializeToString()) != 1 + 10 + 2 + 1:
+                fail("native", f"a full-width unsigned value encodes to {len(wide.SerializeToString())} octets rather than the reviewed eleven plus three")
+            over = "accepted"
+            try:
+                over = f"accepted as {osi.SensorData(sensor_type='x', cycle_count=2 ** 64).cycle_count}"
+            except ValueError as err:
+                over = f"refused as {err}"
+            if over != "refused as Value out of range: 18446744073709551616":
+                fail("native", f"a value one past the unsigned ceiling now reports {over!r}")
+            negative = "accepted"
+            try:
+                negative = f"accepted as {osi.Identifier(value=-1).value}"
+            except ValueError as err:
+                negative = f"refused as {err}"
+            if negative != "refused as Value out of range: -1":
+                fail("native", f"a negative unsigned value now reports {negative!r}")
+            textual = "accepted"
+            try:
+                textual = f"accepted as {osi.Timestamp(sec='abc').sec!r}"
+            except TypeError as err:
+                textual = f"refused as {err}"
+            if textual != "refused as 'str' object cannot be interpreted as an integer":
+                fail("native", f"a string in an integer field now reports {textual!r}")
+            unknown_kw = "accepted"
+            try:
+                unknown_kw = f"accepted as {osi.SensorData(sensor_type='x', nope=1)!r}"
+            except ValueError as err:
+                unknown_kw = f"refused as {err}"
+            if unknown_kw != 'refused as Protocol message SensorData has no "nope" field.':
+                fail("native", f"an unknown constructor keyword now reports {unknown_kw!r}")
+            ragged = b"\x10" + b"\xff\xff"
+            corrupt = "accepted"
+            try:
+                corrupt = f"accepted as {osi.SensorData.FromString(ragged).cycle_count}"
+            except Exception as err:
+                corrupt = f"refused as {type(err).__name__}: {err}"
+            if corrupt != "refused as DecodeError: Error parsing message with type 'oaif.osi.minimum.SensorData': Wire format was corrupt":
+                fail("native", f"a truncated varint now reports {corrupt!r}")
+            truncated = osi.SensorData()
+            truncated.ParseFromString(b"\x08" + b"\xff\xff\xff\xff\x0f")
+            if (truncated.cycle_count, truncated.IsInitialized()) != (0, False):
+                fail("native", f"field one, which the record does not declare, parsed to {(truncated.cycle_count, truncated.IsInitialized())}; the reviewed model ignores the stray tag and stays uninitialised")
+            host = osi.SensorData(sensor_type="x", cycle_count=n)
+            host.MergeFromString(b"\xf0\x07\x2a")
+            kept = host.SerializeToString()
+            plain = osi.SensorData(sensor_type="x", cycle_count=n).SerializeToString()
+            if kept == plain or not kept.endswith(b"\xf0\x07\x2a"):
+                fail("native", f"the record with the stray tag pair is {kept.hex()} rather than the reviewed encoding {plain.hex()} carrying the undeclared octets through")
+            if host.cycle_count != n:
+                fail("native", "carrying an undeclared tag discarded the observation")
+            accessor = "accepted"
+            try:
+                accessor = f"accepted as {bytes(host.UnknownFields()).hex()}"
+            except NotImplementedError as err:
+                accessor = f"refused as {err}"
+            if accessor != "refused as unknown field accessor":
+                fail("native", f"the unknown-field accessor now reports {accessor!r}; the measured runtime keeps the octets but refuses to show them")
+            if host.DiscardUnknownFields() is not None:
+                fail("native", f"discarding the undeclared octets now returns {host.DiscardUnknownFields()!r}")
+            if host.SerializeToString() != plain:
+                fail("native", f"after the discard the record is {host.SerializeToString().hex()} rather than {plain.hex()}")
+            view = osi.SensorView()
+            view.id.name = "oaif-sensor"
+            view.id.value = 7
+            view.cycle_count = n
+            view.mounting_position.position.x = 1.5
+            view.mounting_position.position.y = float(n)
+            first = view.traffic_participant.add()
+            first.id.value = 1
+            first.position.z = 2.25
+            second = view.traffic_participant.add()
+            second.id.value = 2
+            if len(view.traffic_participant) != 2 or [p.id.value for p in view.traffic_participant] != [1, 2]:
+                fail("native", f"the participant list holds {[p.id.value for p in view.traffic_participant]} rather than the two reviewed entries in order")
+            if not view.mounting_position.HasField("position") or not view.HasField("mounting_position"):
+                fail("native", "a nested position set through a dotted path did not mark its parents present")
+            if view.mounting_position.position.y != float(n) or int(view.mounting_position.position.y) != n:
+                fail("native", f"the observation did not survive the sixty-four-bit float path ({view.mounting_position.position.y!r})")
+            copy = osi.SensorView()
+            copy.CopyFrom(view)
+            if copy != view or copy.SerializeToString() != view.SerializeToString():
+                fail("native", "the copied view neither compares equal nor re-encodes to the same octets")
+            copy.ClearField("mounting_position")
+            if copy.HasField("mounting_position") or not copy.HasField("id") or copy.cycle_count != n:
+                fail("native", f"clearing the mounting position left {copy.HasField('mounting_position')}, {copy.HasField('id')} and {copy.cycle_count}")
+            view.traffic_participant.remove(second)
+            if len(view.traffic_participant) != 1:
+                fail("native", f"removing the last participant left {len(view.traffic_participant)}")
+            view.traffic_participant[0].SetInParent()
+            assignment = "accepted"
+            try:
+                view.traffic_participant = [osi.TrafficParticipantVirtual()]
+            except AttributeError as err:
+                assignment = f"refused as {err}"
+            if assignment != 'refused as Assignment not allowed to map, or repeated field "traffic_participant" in protocol message object.':
+                fail("native", f"assigning a list to a repeated field now reports {assignment!r}")
+            duplicating = osi.SensorData(sensor_type="x", cycle_count=n)
+            if duplicating.SerializeToString(deterministic=True) != duplicating.SerializeToString():
+                fail("native", "the deterministic flag changed the encoding of a single-scalar record")
+            merged = osi.SensorData.FromString(blob)
+            merged.MergeFrom(osi.SensorData(sensor_type="y", cycle_count=127))
+            if (merged.cycle_count, merged.sensor_type) != (127, "y"):
+                fail("native", f"merging a second record produced {(merged.cycle_count, merged.sensor_type)} rather than overwriting both scalars")
+            if merged.MergeFromString(b"") != 0 or merged.cycle_count != 127:
+                fail("native", "an empty merge no longer reports zero octets consumed and leaves the record alone")
+            one = osi.Detection()
+            one.range = 12.5
+            one.moving_object = 3
+            if one.WhichOneof("classification") != "moving_object":
+                fail("native", f"the choice reports {one.WhichOneof('classification')}")
+            one.generic_object = "g"
+            if one.WhichOneof("classification") != "generic_object" or one.HasField("moving_object"):
+                fail("native", f"setting the alternative member left {(one.WhichOneof('classification'), one.HasField('moving_object'))} rather than clearing the first")
+            if osi.Detection().WhichOneof("classification") is not None:
+                fail("native", "an untouched choice reports a member")
+            if hasattr(one, "ClearOneof"):
+                fail("native", "the message regained a ClearOneof helper that the measured runtime does not publish")
+            if [o.name for o in osi.Detection.DESCRIPTOR.oneofs] != ["classification"] or [x.name for x in osi.Detection.DESCRIPTOR.oneofs[0].fields] != ["moving_object", "generic_object"]:
+                fail("native", f"the choice group reports {[o.name for o in osi.Detection.DESCRIPTOR.oneofs]} with {[x.name for x in osi.Detection.DESCRIPTOR.oneofs[0].fields]}")
+            truth = osi.GroundTruth()
+            truth.header.timestamp.sec = 1700000000
+            truth.header.timestamp.nanosec = 500
+            lane = truth.Extensions[osi.lane_boundary].add()
+            lane.position.add().x = 4.5
+            if len(truth.Extensions[osi.lane_boundary]) != 1 or truth.Extensions[osi.lane_boundary][0].position[0].x != 4.5:
+                fail("native", "the reviewed repeated extension did not accept and hold a boundary")
+            read_back = osi.GroundTruth.FromString(truth.SerializeToString())
+            if len(read_back.Extensions[osi.lane_boundary]) != 1 or read_back.Extensions[osi.lane_boundary][0].position[0].x != 4.5:
+                fail("native", "the extension vanished on the wire; the measured runtime carries it through the declared open number block")
+            if (osi.lane_boundary.number, osi.lane_boundary.containing_type.name, osi.lane_boundary.full_name, osi.lane_boundary.is_extension) != (1001, "GroundTruth", "oaif.osi.minimum.lane_boundary", True):
+                fail("native", f"the extension handle reads {(osi.lane_boundary.number, osi.lane_boundary.containing_type.name, osi.lane_boundary.full_name, osi.lane_boundary.is_extension)}")
+            inner = truth.traffic_participant.add()
+            inner.Extensions[osi.host_reference].id.name = "host"
+            if osi.GroundTruth.FromString(truth.SerializeToString()).traffic_participant[0].Extensions[osi.host_reference].id.name != "host":
+                fail("native", "an extension nested inside a repeated participant did not survive the encoding")
+            mismatch = "accepted"
+            try:
+                osi.SensorData().Extensions[osi.lane_boundary].add()
+            except KeyError as err:
+                mismatch = f"refused as {err}"
+            if mismatch != 'refused as "Extension doesn\'t match (oaif.osi.minimum.SensorData vs oaif.osi.minimum.lane_boundary)"':
+                fail("native", f"an extension applied to the wrong message now reports {mismatch!r}")
+            from google.protobuf import json_format, text_format
+            if json_format.MessageToJson(osi.SensorView()) != "{}":
+                fail("native", f"an empty view renders as {json_format.MessageToJson(osi.SensorView())!r}")
+            rendered = json_format.MessageToDict(view, preserving_proto_field_name=True)
+            if rendered.get("cycle_count") != str(n) or rendered.get("id") != {"name": "oaif-sensor", "value": 7}:
+                fail("native", f"the snake-case rendering reports {rendered.get('cycle_count')!r} and {rendered.get('id')!r}; the reviewed renderer writes a sixty-four-bit number as text")
+            if json_format.MessageToDict(osi.Timestamp(sec=5, nanosec=7)) != {"sec": "5", "nanosec": 7}:
+                fail("native", f"a signed and an unsigned counter render as {json_format.MessageToDict(osi.Timestamp(sec=5, nanosec=7))!r}; the reviewed renderer writes the signed sixty-four-bit value as text and the unsigned thirty-two-bit one as a number")
+            canonical = json_format.MessageToJson(payload)
+            if canonical != '{\n  "cycleCount": "' + str(n) + '",\n  "sensorType": "oaif.minimum.radar"\n}':
+                fail("native", f"the canonical rendering is {canonical!r} rather than the reviewed camel-case names with the sixty-four-bit observation as text")
+            if json_format.Parse(canonical, osi.SensorData()) != payload:
+                fail("native", "the canonical rendering does not parse back into an equal record")
+            ignoring = json_format.Parse('{"nope":1}', osi.SensorView(), ignore_unknown_fields=True)
+            if ignoring.SerializeToString() != b"":
+                fail("native", "ignoring an unknown member produced content")
+            if json_format.Parse('{"cycle_count": 5}', osi.SensorView()).cycle_count != 5:
+                fail("native", "the parser no longer accepts the snake-case spelling as well as the camel-case one")
+            rejected = "accepted"
+            try:
+                json_format.Parse('{"nope":1}', osi.SensorView())
+            except Exception as err:
+                rejected = f"refused as {type(err).__name__}: {err}"
+            wanted = ('refused as ParseError: Message type "oaif.osi.minimum.SensorView" has no field named '
+                      '"nope" at "SensorView".\n Available Fields(except extensions): '
+                      '"[\'header\', \'id\', \'mountingPosition\', \'trafficParticipant\', \'cycleCount\']"')
+            if rejected != wanted:
+                fail("native", f"an unknown JSON member now reports {rejected!r} rather than {wanted!r}; the reviewed refusal quotes the message and lists the camel-case names")
+            as_text = text_format.MessageToString(truth)
+            if as_text.splitlines()[:4] != ["header {", "  timestamp {", "    sec: 1700000000", "    nanosec: 500"]:
+                fail("native", f"the text rendering opens with {as_text.splitlines()[:4]}")
+            if text_format.Parse(as_text, osi.GroundTruth()) != truth:
+                fail("native", "the text rendering does not parse back into an equal description")
+            if text_format.MessageToString(payload, as_one_line=True) != 'cycle_count: ' + str(n) + ' sensor_type: "oaif.minimum.radar"':
+                fail("native", f"the single-line rendering is {text_format.MessageToString(payload, as_one_line=True)!r}")
+            refused_text = "accepted"
+            try:
+                text_format.Parse("not a field: 1\n", osi.SensorView())
+            except Exception as err:
+                refused_text = f"refused as {type(err).__name__}: {str(err).splitlines()[0]}"
+            if refused_text != 'refused as ParseError: 1:1 : Message type "oaif.osi.minimum.SensorView" has no field named "not".':
+                fail("native", f"an unknown text member now reports {refused_text!r}; the reviewed refusal quotes the position and the first token")
+            signed = osi.Timestamp(sec=-1)
+            if len(signed.SerializeToString()) != 11 or osi.Timestamp.FromString(signed.SerializeToString()).sec != -1:
+                fail("native", f"a negative second count encodes to {len(signed.SerializeToString())} octets rather than the reviewed eleven")
+            ceiling = osi.Timestamp(sec=2 ** 63 - 1)
+            if len(ceiling.SerializeToString()) != 10:
+                fail("native", f"the signed ceiling encodes to {len(ceiling.SerializeToString())} octets")
+            pool = file.pool
+            if pool.FindFileByName("osi_minimum.proto").name != "osi_minimum.proto":
+                fail("native", "the default pool no longer resolves the compiled description by name")
+            lookup = "accepted"
+            try:
+                pool.FindFileByName("nope.proto")
+            except KeyError as err:
+                lookup = f"refused as {err}"
+            if lookup != "refused as \"Couldn't find file nope.proto\"":
+                fail("native", f"an unknown description file now reports {lookup!r}")
+            fraction = osi.Vector3d(x=0.1 + 0.2)
+            if osi.Vector3d.FromString(fraction.SerializeToString()).x != 0.30000000000000004:
+                fail("native", f"a double round trip reports {osi.Vector3d.FromString(fraction.SerializeToString()).x!r}")
+            if osi.Vector3d.FromString(osi.Vector3d(x=1.0).SerializeToString()).SerializeToString()[0] != 9:
+                fail("native", "a double is no longer written as field one with the sixty-four-bit wire type")
+        finally:
+            sys.path.remove(str(root))
+            sys.modules.pop("osi_minimum_pb2", None)
+
+
+def osi_sensor_view_u32(contract, p, value):
+    """Encode, dissect and re-render one observation through the pinned simulation-interface message model."""
+    p = check_plan(contract, p, "osi_sensor_view_u32"); n = checked_value(contract, p, value)
+    _osi_sensor_view_exchange(n)
+    return _result(contract, p, n)
+
+
+_SCENARIOGEN="0.16.7"
+
+def _scenariogeneration_pinned():
+    """Refuse any scenariogeneration other than the pinned OpenSCENARIO model."""
+    import importlib.metadata as metadata
+    found=metadata.version("scenariogeneration")
+    if found!=_SCENARIOGEN:
+        fail("native",f"scenariogeneration {_SCENARIOGEN} is the pinned OpenSCENARIO model, found {found}")
+
+def _openscenario_exchange(n):
+    """Carry one observation through the pinned OpenSCENARIO authoring model, its bundled schemas and its OpenDRIVE road model."""
+    _scenariogeneration_pinned()
+    import os
+    import tempfile
+    import warnings
+    import xml.etree.ElementTree as ET
+    from scenariogeneration import xosc,xodr
+    from scenariogeneration.xodr import geometry as geom,lane as ln
+
+    # --- the pinned enumeration tables the reviewed document is written from ---
+    if (xosc.XMLNS,xosc.XSI)!=("http://www.w3.org/2001/XMLSchema-instance","OpenScenario.xsd"):
+        fail("native",f"the pinned namespace pair is now {(xosc.XMLNS,xosc.XSI)} rather than the reviewed instance namespace and the OpenScenario.xsd hint")
+    for name,count in (("VehicleCategory",10),("Rule",6),("ConditionEdge",4),("MiscObjectCategory",17),
+                       ("ParameterType",8),("DynamicsShapes",4),("PrecipitationType",3),("Priority",4),
+                       ("PedestrianCategory",3),("ReferenceContext",2),("CoordinateSystem",5),("Role",8)):
+        table=[m for m in getattr(xosc,name) if not m.startswith("_")] if False else [m for m in dir(getattr(xosc,name)) if not m.startswith("_")]
+        if len(table)!=count:
+            fail("native",f"the pinned {name} table now holds {len(table)} members {sorted(table)} rather than the reviewed {count}")
+    if "grafficIsland" not in dir(xosc.MiscObjectCategory):
+        fail("native",f"the misc-object table now reports {sorted(m for m in dir(xosc.MiscObjectCategory) if not m.startswith('_'))}; the reviewed table carries the upstream misspelling grafficIsland where the standard says trafficIsland and the slice text quotes it")
+    if xosc.convert_bool(True) is not True:
+        fail("native",f"the reviewed boolean helper now reports {xosc.convert_bool(True)!r} for True; it was measured to hand back the python bool rather than the lowercase string its name promises")
+    if xosc.convert_float(3.5)!=3.5 or xosc.convert_int(7)!=7:
+        fail("native","the reviewed numeric coercion helpers no longer return the value they were given")
+
+    # --- the OpenDRIVE road the scenario is placed on ---
+    pv=geom.PlanView();pv.add_geometry(geom.Line(50));pv.add_geometry(geom.Arc(0.01,40))
+    section=ln.LaneSection(0,ln.Lane(lane_type=ln.LaneType.none))
+    for side,width in (("left",3.6),("right",3.6)):
+        rec=ln.Lane(lane_type=ln.LaneType.driving);rec.add_lane_width(width)
+        getattr(section,"add_"+side+"_lane")(rec)
+    lanes=ln.Lanes();lanes.add_lanesection(section)
+    road=xodr.Road(0,pv,lanes,name="oaifroad")
+    doc=xodr.OpenDrive("oaifroad");doc.add_road(road)
+    bare=doc.get_element()
+    if len(list(bare.find("road").find("planView")))!=0:
+        fail("native",f"an unadjusted plan view now serialises {len(list(bare.find('road').find('planView')))} geometry records; the reviewed model emits none because the geometries are only stitched by adjust_roads_and_lanes")
+    doc.adjust_roads_and_lanes()
+    root=doc.get_element()
+    geoms=list(root.find("road").find("planView"))
+    if [g.tag for g in geoms]!=["geometry","geometry"]:
+        fail("native",f"the adjusted plan view now yields {[g.tag for g in geoms]} rather than the reviewed two geometry records")
+    if [dict(g.attrib) for g in geoms]!=[{"s":"0","x":"0","y":"0","hdg":"0","length":"50"},{"s":"50","x":"50.0","y":"0.0","hdg":"0","length":"40.0"}]:
+        fail("native",f"the stitched geometry records now read {[dict(g.attrib) for g in geoms]}; the reviewed pair starts the arc at the line end with the integer line length kept bare and the arc coordinates widened")
+    if root.find("road").attrib.get("length")!="90.0":
+        fail("native",f"the road length attribute now reports {root.find('road').attrib.get('length')!r} rather than the reviewed 90.0 summed from the two geometries")
+    if len(list(root.find("road").find("lanes").iter("width")))!=4:
+        fail("native",f"two lanes given one width each now serialise {len(list(root.find('road').find('lanes').iter('width')))} width records; the reviewed model emits a zero polynomial for the constructor defaults beside the requested one, so the count is four")
+    if ET.tostring(root.find("road").find("lanes").find("laneSection").find("center"),encoding="unicode")!="<center><lane id=\"0\" type=\"none\" level=\"false\" /></center>":
+        fail("native","the centre lane no longer dissects to the reviewed id, none type and false level attributes")
+    if [c.tag for c in root]!=["header","road"]:
+        fail("native",f"the road document root now carries {[c.tag for c in root]} rather than the reviewed header and road children")
+    unitless=xodr.Signal(20,-3,"DE","1000001",value=60)
+    signal_refusal=None
+    try:
+        signal_refusal=f"accepted as {ET.tostring(unitless.get_element(),encoding='utf-8')!r}"
+    except Exception as err:
+        signal_refusal=str(err)
+    if signal_refusal!="If value is set for a signal, unit has to be added aswell":
+        fail("native",f"a signal value without a unit now reports {signal_refusal!r}; the reviewed refusal text is pinned upstream spelling and needs re-measurement")
+    road.add_signal(xodr.Signal(20,-3,"DE","1000001",value=60,unit="km/h"))
+    if len(list(doc.get_element().find("road").find("signals")))!=1:
+        fail("native","the accepted signal with its unit no longer lands as one signal record under the road")
+
+    # --- the scenario document carrying the observation ---
+    def build(minor=2):
+        params=xosc.ParameterDeclarations()
+        params.add_parameter(xosc.Parameter("oaif_observation",xosc.ParameterType.double,str(n)))
+        box=xosc.BoundingBox(1.8,4.5,1.5,1.0,0.0,0.75)
+        axle=xosc.Axle(0.5,0.68,1.6,2.9,0.4)
+        ego=xosc.Vehicle("ego_vehicle",xosc.VehicleCategory.car,box,axle,axle,50.0,9.8,19.6,mass=1200.0)
+        ego.add_property("object_id","ego")
+        tgt=xosc.Vehicle("target_vehicle",xosc.VehicleCategory.truck,box,axle,axle,50.0,9.8,19.6)
+        ents=xosc.Entities()
+        ents.add_scenario_object("ego_vehicle",ego)
+        ents.add_scenario_object("target_vehicle",tgt)
+        init=xosc.Init()
+        init.add_init_action("ego_vehicle",xosc.TeleportAction(xosc.WorldPosition(x=n,y=0,z=0,h=0)))
+        start=xosc.ValueTrigger("startt",0,xosc.ConditionEdge.rising,xosc.SimulationTimeCondition(0.0,xosc.Rule.greaterThan))
+        stop=xosc.ValueTrigger("stopt",0,xosc.ConditionEdge.falling,xosc.SimulationTimeCondition(float(n),xosc.Rule.greaterThan),"stop")
+        act=xosc.Act("mainact",start,stop)
+        group=xosc.ManeuverGroup("mg",1,False);group.add_actor("ego_vehicle")
+        maneuver=xosc.Maneuver("man1")
+        event=xosc.Event("ev1",xosc.Priority.overwrite,1)
+        event.add_trigger(start)
+        event.add_action("keepdist",xosc.LongitudinalDistanceAction("target_vehicle",True,True,None,None,None,float(n)))
+        maneuver.add_event(event);group.add_maneuver(maneuver);act.add_maneuver_group(group)
+        board=xosc.StoryBoard(init);board.add_act(act)
+        network=xosc.RoadNetwork("oaif.xodr","oaif.db")
+        network.add_used_area_position(xosc.WorldPosition(0,0,0))
+        network.add_used_area_position(xosc.WorldPosition(n,10,0))
+        return xosc.Scenario("oaif scenario","OAIF",params,ents,board,network,xosc.Catalog(),osc_minor_version=minor)
+
+    scene=build()
+    head=scene.get_element()
+    if head.tag!="OpenSCENARIO":
+        fail("native",f"the document root is now tagged {head.tag!r} rather than the reviewed OpenSCENARIO")
+    if [c.tag for c in head]!=["FileHeader","ParameterDeclarations","CatalogLocations","RoadNetwork","Entities","Storyboard"]:
+        fail("native",f"the document now opens with {[c.tag for c in head]} rather than the reviewed six sections in order")
+    header=dict(head.find("FileHeader").attrib);header.pop("date",None)
+    if header!={"description":"oaif scenario","author":"OAIF","revMajor":"1","revMinor":"2"}:
+        fail("native",f"the file header now reads {header} rather than the reviewed description, author and 1.2 revision pair")
+    declaration=head.find("ParameterDeclarations").find("ParameterDeclaration").attrib
+    if dict(declaration)!={"name":"oaif_observation","parameterType":"double","value":str(n)}:
+        fail("native",f"the observation is declared as {dict(declaration)} rather than a double carrying {n} verbatim")
+    if len(list(head.iter()))!=70:
+        fail("native",f"the document now holds {len(list(head.iter()))} elements rather than the reviewed seventy")
+    encoded=ET.tostring(head,encoding="utf-8")
+    if not encoded.startswith(b"<OpenSCENARIO ") or b'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' not in encoded:
+        fail("native",f"the serialised root now starts {encoded[:78]!r}; the reviewed element writer emits no XML declaration and carries the instance namespace as a literal xmlns:xsi attribute on the root")
+    if b"oaif.xodr" not in encoded:
+        fail("native","the serialised document no longer names the road file it was built on")
+    position=head.find("Storyboard").find("Init").find("Actions").find("Private").find("PrivateAction").find("TeleportAction").find("Position").find("WorldPosition").attrib
+    if position["x"]!=f"{float(n)}":
+        fail("native",f"the observation is placed at x={position['x']!r}; the reviewed model widens the integer to a float rather than keeping the decimal text")
+    if head.find("Entities").find("ScenarioObject").attrib!={"name":"ego_vehicle"}:
+        fail("native",f"the first scenario object now carries {head.find('Entities').find('ScenarioObject').attrib} rather than the reviewed entity name")
+    vehicle=head.find("Entities").find("ScenarioObject").find("Vehicle")
+    if dict(vehicle.attrib)!={"name":"ego_vehicle","vehicleCategory":"car","mass":"1200.0"}:
+        fail("native",f"the vehicle now serialises {dict(vehicle.attrib)} rather than the reviewed name, car category and mass")
+    if [c.tag for c in vehicle]!=["BoundingBox","Performance","Axles","Properties"]:
+        fail("native",f"the vehicle children are now {[c.tag for c in vehicle]} rather than the reviewed four sections in that order, since a vehicle carrying no parameter still emits no declaration record")
+    if [c.tag for c in vehicle.find("Axles")]!=["FrontAxle","RearAxle"]:
+        fail("native",f"the axle pair now serialises {[c.tag for c in vehicle.find('Axles')]} rather than the reviewed front and rear tags")
+    standalone=xosc.Axle(0.5,0.68,1.6,2.9,0.4).get_element()
+    if standalone.tag!="AdditionalAxle":
+        fail("native",f"an axle serialised outside a vehicle now takes the tag {standalone.tag!r}; the reviewed model emits AdditionalAxle and only the vehicle wrapper renames it to front and rear")
+    if dict(vehicle.find("Performance").attrib)!={"maxSpeed":"50.0","maxDeceleration":"19.6","maxAcceleration":"9.8"}:
+        fail("native",f"the performance record now reads {dict(vehicle.find('Performance').attrib)}; the reviewed attribute order is speed, deceleration, acceleration although the constructor takes them in another order")
+    if ET.tostring(xosc.AbsoluteSpeed(n).get_element(),encoding="unicode")!="<FinalSpeed><AbsoluteSpeed value=\"%d\" /></FinalSpeed>"%n:
+        fail("native",f"the absolute speed element now serialises {ET.tostring(xosc.AbsoluteSpeed(n).get_element(),encoding='unicode')} rather than the reviewed wrapper keeping the observation as integer text")
+    sped=xosc.AbsoluteSpeedAction(n,xosc.TransitionDynamics(xosc.DynamicsShapes.step,xosc.DynamicsDimension.time,1.0)).get_element()
+    if sped.find("LongitudinalAction").find("SpeedAction").find("SpeedActionTarget").find("AbsoluteTargetSpeed").attrib["value"]!=f"{float(n)}":
+        fail("native",f"the speed action target now reads {sped.find('LongitudinalAction').find('SpeedAction').find('SpeedActionTarget').find('AbsoluteTargetSpeed').attrib} where the reviewed action widens the same value the bare element keeps whole")
+    env=xosc.Environment("oaifenv",timeofday=xosc.TimeOfDay(False,2024,6,1,10,30,0),
+                         weather=xosc.Weather(cloudstate=xosc.FractionalCloudCover.zeroOktas,
+                                               sun=xosc.Sun(0.9,1.2,0.7),fog=xosc.Fog(50),
+                                               precipitation=xosc.Precipitation(xosc.PrecipitationType.rain,0.3),
+                                               wind=xosc.Wind(90.0,4.0)),
+                         roadcondition=xosc.RoadCondition(0.8))
+    environ=env.get_element()
+    if [e.tag for e in head.iter() if e.tag=="Environment"]:
+        fail("native","the scenario writer now emits an Environment record; the reviewed model builds the element on its own but Scenario has no environment argument and serialises none of it, so the six-section shape above is what a written scenario holds")
+    if [c.tag for c in environ]!=["TimeOfDay","Weather","RoadCondition"]:
+        fail("native",f"the environment now serialises {[c.tag for c in environ]} rather than the reviewed time of day, weather and road condition")
+    if environ.find("TimeOfDay").attrib["dateTime"]!="2024-06-01T10:30:00":
+        fail("native",f"the date-time is now {environ.find('TimeOfDay').attrib.get('dateTime')!r} rather than the reviewed assembled instant")
+    if dict(environ.find("Weather").find("Sun").attrib)!={"azimuth":"1.2","illuminance":"0.9","elevation":"0.7"}:
+        fail("native",f"the sun record now reads {dict(environ.find('Weather').find('Sun').attrib)}; the reviewed attribute order is azimuth, illuminance, elevation while the constructor is called intensity, azimuth, elevation")
+    if environ.find("Weather").find("Fog").attrib["visualRange"]!="50":
+        fail("native",f"the fog range is now {environ.find('Weather').find('Fog').attrib['visualRange']!r}; the reviewed model keeps the integer it was handed")
+    if dict(environ.find("Weather").find("Precipitation").attrib)!={"precipitationType":"rain","precipitationIntensity":"0.3"}:
+        fail("native",f"the precipitation record now reads {dict(environ.find('Weather').find('Precipitation').attrib)} rather than the reviewed type and intensity pair")
+    network=head.find("RoadNetwork")
+    if [c.tag for c in network]!=["LogicFile","SceneGraphFile","UsedArea"]:
+        fail("native",f"the road network now serialises {[c.tag for c in network]} rather than the reviewed logic file, scene graph and used area")
+    if len(list(network.find("UsedArea")))!=2:
+        fail("native",f"the used area now holds {len(list(network.find('UsedArea')))} positions rather than the reviewed pair")
+    trigger=[e for e in head.iter() if e.tag=="StartTrigger"][0]
+    if trigger.find("ConditionGroup").find("Condition").attrib["conditionEdge"]!="rising":
+        fail("native","the start trigger no longer dissects to the rising edge it was built with")
+    if [e.tag for e in head.iter() if e.tag=="StopTrigger"]:
+        if len([e for e in head.iter() if e.tag=="StopTrigger"])!=2:
+            fail("native",f"the document now carries {len([e for e in head.iter() if e.tag=='StopTrigger'])} stop triggers rather than the reviewed pair")
+    event_el=[e for e in head.iter() if e.tag=="Event"][0]
+    if dict(event_el.attrib)!={"name":"ev1","priority":"overwrite","maximumExecutionCount":"1"}:
+        fail("native",f"the event now serialises {dict(event_el.attrib)} rather than the reviewed name, overwrite priority and execution count")
+    action_el=[e for e in head.iter() if e.tag=="LongitudinalDistanceAction"][0]
+    if dict(action_el.attrib)!={"entityRef":"target_vehicle","freespace":"true","continuous":"true","distance":f"{float(n)}","coordinateSystem":"entity","displacement":"any"}:
+        fail("native",f"the distance action now reads {dict(action_el.attrib)} rather than the reviewed defaults with the observation as its distance")
+
+    # --- the bundled ASAM schemas ---
+    sdir=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(xosc.__file__)))),"schemas")
+    if not os.path.isdir(sdir):
+        fail("native",f"the pinned model no longer ships its schema directory at {sdir}; the reviewed wheel carries the ASAM schemas beside the package")
+    sizes={f:os.path.getsize(os.path.join(sdir,f)) for f in os.listdir(sdir)}
+    if sizes.get("OpenSCENARIO_1_2.xsd")!=102004 or sizes.get("OpenSCENARIO_1_3_1.xsd")!=106215:
+        fail("native",f"the bundled OpenSCENARIO schemas now measure {sizes.get('OpenSCENARIO_1_2.xsd')} and {sizes.get('OpenSCENARIO_1_3_1.xsd')} octets rather than the reviewed 102004 and 106215")
+    if sorted(f for f in sizes if f.startswith("opendrive_"))!=["opendrive_17_core.xsd","opendrive_17_junction.xsd","opendrive_17_lane.xsd","opendrive_17_object.xsd","opendrive_17_railroad.xsd","opendrive_17_road.xsd","opendrive_17_signal.xsd"]:
+        fail("native",f"the bundled OpenDRIVE schema set is now {sorted(f for f in sizes if f.startswith('opendrive_'))} rather than the reviewed seven core, junction, lane, object, railroad, road and signal files")
+    if xosc.validate_schema(ET.ElementTree(ET.fromstring(encoded))) is not True:
+        fail("native","the pinned validator no longer accepts the document the reviewed model just serialised")
+    tampered=ET.fromstring(encoded.decode().replace('rule="greaterThan"','rule="nope"'))
+    if xosc.validate_schema(ET.ElementTree(tampered)) is not False:
+        fail("native","the pinned validator accepts a condition rule name the schema does not declare")
+    stripped=ET.fromstring(encoded.decode())
+    stripped.remove(stripped.find("Entities"))
+    if xosc.validate_schema(ET.ElementTree(stripped)) is not False:
+        fail("native","the pinned validator accepts a document with the entity section removed")
+    later=ET.fromstring(encoded.decode().replace('revMinor="2"','revMinor="4"'))
+    gate=None
+    try:
+        gate=f"accepted as {xosc.validate_schema(ET.ElementTree(later))}"
+    except ValueError as err:
+        gate=str(err)
+    if gate!="OpenSCENARIO version 1.4 does not exist in the schema files provided.":
+        fail("native",f"an unlisted revision now reports {gate!r} rather than the reviewed refusal naming the schema files")
+
+    # --- file round trip ---
+    work=tempfile.mkdtemp()
+    path=os.path.join(work,"oaif.xosc")
+    scene.write_xml(path)
+    raw=open(path,"rb").read()
+    if not raw.startswith(b"<?xml version='1.0' encoding='utf-8'?>\n"):
+        fail("native",f"the written document now starts {raw[:38]!r} rather than the reviewed declaration line the file writer adds")
+    if len(raw)<=len(encoded):
+        fail("native",f"the written file is {len(raw)} octets against {len(encoded)} in memory; the reviewed pretty-printed file is larger than the compact tree")
+    again=ET.parse(path).getroot()
+    if len(list(again.iter()))!=len(list(head.iter())):
+        fail("native",f"the re-parsed document holds {len(list(again.iter()))} elements against the {len(list(head.iter()))} that were written")
+    if again.find("ParameterDeclarations").find("ParameterDeclaration").attrib["value"]!=str(n):
+        fail("native","the observation read back from the written file is not the value that was put in")
+    roundtrip=xosc.Scenario.parse(again)
+    rear=ET.tostring(roundtrip.get_element(),encoding="utf-8")
+    if len(rear)!=len(encoded):
+        fail("native",f"the dissected scenario re-serialises to {len(rear)} octets against the {len(encoded)} it was parsed from")
+    if (roundtrip.version_major,roundtrip.version_minor)!=(1,2):
+        fail("native",f"the dissected scenario reports version {roundtrip.version_major}.{roundtrip.version_minor} rather than the reviewed 1.2")
+    if len(list(roundtrip.entities.get_element().iter("ScenarioObject")))!=2:
+        fail("native","the dissected scenario no longer reports the reviewed pair of scenario objects")
+    if (scene.version_major,scene.version_minor)!=(1,2) or not scene.isVersion(1,2) or not scene.isVersionEqLarger(1,2) or not scene.isVersionEqLess(1,2):
+        fail("native","the reviewed version predicates no longer agree about the 1.2 document")
+    from_file=xosc.ParseOpenScenario(path)
+    if type(from_file).__name__!="Scenario" or hasattr(from_file,"name"):
+        fail("native",f"reading the written file now yields {type(from_file).__name__} carrying {sorted(vars(from_file))}; the reviewed reader returns a Scenario holding no name attribute at all, since the scenario name survives only as the file-header description")
+    if (from_file.version_major,from_file.version_minor)!=(1,2):
+        fail("native",f"the file reader reports version {from_file.version_major}.{from_file.version_minor} rather than the reviewed 1.2")
+    if from_file.parameters.get_element().find("ParameterDeclaration").attrib.get("value")!=str(n):
+        fail("native",f"the observation read back through the file reader is {from_file.parameters.get_element().find('ParameterDeclaration').attrib.get('value')!r} rather than {n}")
+    stamps=[scene.get_element().find("FileHeader").attrib.get("date") for _ in range(2)]
+    if stamps[0]==stamps[1]:
+        fail("native",f"the file header date is now stable at {stamps[0]!r}; the reviewed writer regenerates it on every serialisation, which is why no byte-equality claim is made across two renders of the same scenario")
+    header_after={k:v for k,v in from_file.get_element().find("FileHeader").attrib.items() if k!="date"}
+    if header_after!={"description":"oaif scenario","author":"OAIF","revMajor":"1","revMinor":"2"}:
+        fail("native",f"the re-read header now carries {header_after} rather than the reviewed description, author and 1.2 revision pair")
+    absent=None
+    try:
+        absent=f"accepted as {xosc.ParseOpenScenario(os.path.join(work,'nope.xosc'))}"
+    except FileNotFoundError as err:
+        absent=str(err)
+    if not absent.endswith("nope.xosc'") or "No such file" not in absent:
+        fail("native",f"a missing scenario file now reports {absent!r} rather than the reviewed operating-system refusal")
+    warped=None
+    try:
+        warped=f"accepted as {xosc.Scenario.parse(ET.fromstring('<Wrong/>'))}"
+    except Exception as err:
+        warped=f"{type(err).__name__}: {err}"
+    if warped!="XMLStructureError: Mandatory field FileHeader not found in Wrong":
+        fail("native",f"a foreign root element now reports {warped!r} rather than the reviewed structural refusal naming the missing field")
+
+    # --- version gating and refusals ---
+    gate={}
+    for minor in (0,1,2,3):
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            try:
+                built=build(minor=minor)
+                ET.tostring(built.get_element(),encoding="utf-8")
+                outcome=f"accepted {built.version_major}.{built.version_minor}"
+            except Exception as err:
+                outcome=f"{type(err).__name__}: {err}"
+            gate[minor]=(outcome,[str(w.message) for w in caught])
+    if gate[0][0]!="OpenSCENARIOVersionError: UsedArea is not supported in OpenSCENARIO V1.0, was introduced in OpenSCENARIO V1.1":
+        fail("native",f"a 1.0 document now reports {gate[0][0]!r} rather than the reviewed refusal naming the revision that introduced the feature")
+    if [gate[m][0] for m in (1,2,3)]!=["accepted 1.1","accepted 1.2","accepted 1.3"]:
+        fail("native",f"the three supported revisions now report {[gate[m][0] for m in (1,2,3)]} rather than the reviewed accepted pair for one, two and three")
+    noisy=lambda m:"truth value" in m and "in future versions" in m and "'len(elem)'" in m
+    if [any(noisy(m) for m in gate[k][1]) for k in (0,1,2,3)]!=[True,True,True,True]:
+        fail("native",f"the truth-value deprecation the model raises about its own element handling is now missing from {[(k, gate[k][1]) for k in (0,1,2,3) if not any(noisy(m) for m in gate[k][1])]}; the reviewed render carries it whatever the revision, and the sentence itself is the interpreter's wording and drifts between patch levels (measured 'will raise an exception' on 3.12.3 and 'will always return True' on 3.14), so only the phrase common to both is pinned")
+    deprecated="Priority.overwrite is not part of OpenSCENARIO V1.2, was deprecated in V1.1 and replaced with: override"
+    if [deprecated in gate[m][1] for m in (0,1,2,3)]!=[False,False,True,False]:
+        fail("native",f"the deprecated priority now warns for revisions {[m for m in (0,1,2,3) if deprecated in gate[m][1]]} rather than for revision two alone")
+    if [w for w in gate[3][1] if "Priority.overwrite" in w]!=["Priority.overwrite is not part of OpenSCENARIO V1.3, was deprecated in V1.1 and replaced with: override"]:
+        fail("native",f"a 1.3 render now reports {[w for w in gate[3][1] if 'Priority.overwrite' in w]} rather than the reviewed deprecation naming the revision it is rendered against")
+    beyond=[]
+    for minor in (4,5):
+        try:
+            build(minor=minor);beyond.append(f"{minor} accepted")
+        except Exception as err:
+            beyond.append(f"{minor} {err}")
+    if beyond!=["4 OpenSCENARIO V1.4 is not supported. Max supported version is V1.3.","5 OpenSCENARIO V1.5 is not supported. Max supported version is V1.3."]:
+        fail("native",f"the two unlisted revisions now report {beyond} rather than the reviewed ceiling refusal naming each requested revision")
+    if (xosc.VersionBase.version_major,xosc.VersionBase.version_minor)!=(1,3):
+        fail("native",f"the refused builds now leave the model at {xosc.VersionBase.version_major}.{xosc.VersionBase.version_minor}; the reviewed model keeps the revision of the last document it accepted")
+    xosc.VersionBase.setVersion(1,1)
+    if (xosc.VersionBase.version_major,xosc.VersionBase.version_minor)!=(1,3):
+        fail("native",f"the class level revision setter now reports {xosc.VersionBase.version_major}.{xosc.VersionBase.version_minor}; the reviewed call is a plain instance method, so its first argument is consumed as self and the revision does not move")
+    xosc.VersionBase.setVersion(None,1,2)
+    if (xosc.VersionBase.version_major,xosc.VersionBase.version_minor)!=(1,2):
+        fail("native",f"the revision setter called with an explicit self now reports {xosc.VersionBase.version_major}.{xosc.VersionBase.version_minor} rather than the reviewed 1.2")
+    legacy=None
+    try:
+        legacy=ET.tostring(xosc.Weather(cloudstate=xosc.CloudState.free).get_element(),encoding="unicode")
+    except Exception as err:
+        legacy=f"{type(err).__name__}: {err}"
+    if legacy!="OpenSCENARIOVersionError: Cloudstate is replaced with FractionalCloudCover for OSC versions > 1.1":
+        fail("native",f"the retired cloud record now reports {legacy!r} rather than the reviewed replacement named for revisions above 1.1")
+    xosc.VersionBase.setVersion(None,1,1)
+    kept=None
+    newer=None
+    try:
+        kept=ET.tostring(xosc.Weather(cloudstate=xosc.CloudState.free).get_element(),encoding="unicode")
+    except Exception as err:
+        kept=f"{type(err).__name__}: {err}"
+    try:
+        newer=ET.tostring(xosc.Weather(cloudstate=xosc.FractionalCloudCover.zeroOktas).get_element(),encoding="unicode")
+    except Exception as err:
+        newer=f"{type(err).__name__}: {err}"
+    if kept!='<Weather cloudState="free" />':
+        fail("native",f"the retired cloud record at 1.1 now renders {kept!r} rather than the reviewed attribute spelling with a capital second letter")
+    if newer!="OpenSCENARIOVersionError: FractionalCloudCover.zeroOktas is not part of OpenSCENARIO V1.1, was introduced in V1.2":
+        fail("native",f"a later cloud member offered at 1.1 now reports {newer!r} rather than the reviewed refusal naming the revision that introduced it")
+    build(minor=2)
+    if (xosc.VersionBase.version_major,xosc.VersionBase.version_minor)!=(1,2):
+        fail("native",f"the model rests at {xosc.VersionBase.version_major}.{xosc.VersionBase.version_minor} after the reviewed document is rebuilt rather than at the reviewed 1.2")
+    wrapped=None
+    try:
+        xosc.Entities().add_scenario_object("x",xosc.ScenarioObject("y",xosc.Vehicle("v",xosc.VehicleCategory.car,xosc.BoundingBox(1,1,1,0,0,0),xosc.Axle(0,1,1,1,0),xosc.Axle(0,1,1,1,0),10,10,10)))
+        wrapped="accepted"
+    except TypeError as err:
+        wrapped=str(err)
+    if not wrapped.startswith("entityobject is not of type CatalogReference, Vehicle"):
+        fail("native",f"an entity registration handed an already wrapped object now reports {wrapped!r} rather than the reviewed type refusal")
+    single=xosc.RoadNetwork("only.xodr")
+    single.add_used_area_position(xosc.WorldPosition(0,0,0))
+    narrow=None
+    try:
+        single.get_element();narrow="accepted"
+    except Exception as err:
+        narrow=str(err)
+    if narrow!='To use "usedArea" more than 1 used_area_position is needed.':
+        fail("native",f"a road network with one used-area corner now reports {narrow!r} rather than the reviewed pair requirement")
+    if [c.tag for c in xosc.RoadNetwork("only.xodr").get_element()]!=["LogicFile"]:
+        fail("native","a road network without a scene graph no longer omits that record")
+    loose=None
+    try:
+        xosc.Parameter("p","nonsense","1");loose="accepted"
+    except ValueError as err:
+        loose=str(err)
+    if loose!="nonsense is not a valid string input for Enumeration type <class 'scenariogeneration.xosc.enumerations.ParameterType'>":
+        fail("native",f"an unlisted parameter type now reports {loose!r} rather than the reviewed enumeration refusal naming the class")
+    crossed=None
+    try:
+        xosc.Act("a",xosc.ValueTrigger("t",0,xosc.ConditionEdge.rising,xosc.SimulationTimeCondition(0.0,xosc.Rule.greaterThan)),xosc.ValueTrigger("s",0,xosc.ConditionEdge.falling,xosc.SimulationTimeCondition(1.0,xosc.Rule.greaterThan)))
+        crossed="accepted"
+    except ValueError as err:
+        crossed=str(err)
+    if crossed!="the stoptrigger provided is not of type StopTrigger":
+        fail("native",f"a start-point trigger used as the act stop now reports {crossed!r} rather than the reviewed refusal")
+    forced=None
+    try:
+        xosc.Init().add_init_action("e",xosc.UserDefinedAction(xosc.CustomCommandAction("x","y")))
+        forced="accepted"
+    except TypeError as err:
+        forced=str(err)
+    if forced!="the action provided is a global action, please use add_global_action instead":
+        fail("native",f"a global action offered to the init section now reports {forced!r} rather than the reviewed redirection")
+    stray=None
+    try:
+        xosc.Act("a","not a trigger");stray="accepted"
+    except TypeError as err:
+        stray=str(err)
+    if stray!="starttrigger is not a valid TriggerType":
+        fail("native",f"a plain string offered as the act start now reports {stray!r} rather than the reviewed type refusal")
+
+def openscenario_u32(contract,p,value):
+    """Author, validate and re-parse one OpenSCENARIO document carrying one observation through the pinned model."""
+    p=check_plan(contract,p,"openscenario_u32");n=checked_value(contract,p,value)
+    _openscenario_exchange(n)
     return _result(contract,p,n)
