@@ -344,7 +344,9 @@ class ProfileComposition(unittest.TestCase):
 
     def test_cp_profile_dialect_mismatch_is_refused(self):
         registry, registry_format = profile_registry()
-        major = registry_format.rsplit("/", 1)[-1]
+        # The registry label carries a full version, so the major is its first segment; the
+        # construction below must agree with it on major while differing in the rest.
+        major = registry_format.rsplit("/", 1)[-1].split(".")[0]
         self.assertEqual(check_dialect(registry_format, "oaif.composition/" + major + ".0.0",
                                       {"A": "oaif/" + major + ".0.0"}, "2.0.0"), major)
         with self.assertRaisesRegex(InvalidContract, "composition dialect"):

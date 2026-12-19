@@ -1,6 +1,32 @@
 # SPDX-License-Identifier: Apache-2.0
 name: Shared free quality review
 
+# OAIF-DISPATCH-ONLY: deliberate on-demand advisory entry point. Nothing in this repository calls
+# this file and no trigger in it fires automatically. Its single job delegates to the organisation's
+# reusable advisory review, pinned by commit to
+# zarc-labs/.github/.github/workflows/shared-free-quality-review.yml@c274b6b43efcc26043f8bc4026ad30e547c53c19,
+# and the delegation grants permissions: contents: read with no with block and no secrets block, so
+# the wrapper hands the organisation-side review neither an input nor a credential surface.
+#
+# Kept on a measured census rather than a keyword search, dated 2026-12-19 and taken from the
+# repository contents API because that is authoritative where the code-search index is not: an
+# organisation search for this filename returned one of the four copies that exist. All three code
+# repositories of the organisation -- zarc-labs/ZARC, zarc-labs/ZARC-Studio and this one -- carry
+# this same dispatch-only wrapper at this same pinned revision, and the implementation lives once,
+# in zarc-labs/.github. Within OAIF the only in-tree references are this file's own uses line, one
+# digest row in governance/baseline-2.0.0.json and the record in governance/verification.md that
+# the workflow gates nothing, which is a declared dormant entry point, not an orphan.
+#
+# Wiring it to a trigger would buy runner minutes and no gating, and that is measured at the
+# canonical revision rather than assumed: its job's advisory block catches every finding it derives
+# (the single raise in its 103 lines is on the line before the except that swallows it), counts the
+# findings into GITHUB_STEP_SUMMARY and prints its own disposition that this is not a test,
+# acceptance or release decision. So a finding cannot turn it red and it cannot decide anything a
+# verdict depends on. The estate ledger finding L-13 objects to a dormant workflow left undeclared,
+# not to one declared, which is why the sibling repository documents the same wrapper instead of
+# deleting it. Deleting this file would remove no verification and would break an estate-wide
+# pattern for no measured gain, so tests/test_cli_surface.py pins its shape: removal, a widened
+# trigger set, a write permission, a tag-pinned delegation or an inherited secret each turn red.
 on:
   workflow_dispatch:
 

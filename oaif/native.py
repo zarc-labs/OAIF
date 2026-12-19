@@ -65,6 +65,25 @@ PROFILES={
     "openscenario_u32": "ASAM OpenSCENARIO 1.x scenario and its paired OpenDRIVE road authored through the pinned model, schema-validated and re-parsed with the observation carried as a document parameter",
 }
 
+# What the runner offered a slice, recorded while the slice ran. A frozen candidate has to answer the
+# same contract the same way whether or not the machine happens to hold a GPU runtime, so an
+# environment fact is never a verdict of its own: the verdict comes from the reviewed library texts,
+# and this record is what makes a drift found on an unusual runner attributable to that runner.
+ENVIRONMENT={}
+
+def _loader_observation(profile,names):
+    """Record which of ``names`` this runner's platform loader resolves, and phrase it for a report.
+
+    A binding-layer slice is evidence that a device was never reached, and that evidence is the
+    refusal text the pinned layer itself produces. A loader that happens to resolve a runtime library
+    does not by itself reach a device, and a layer that searches its own way can find nothing while
+    the loader finds the library, so the probe result is recorded per profile and carried into the
+    drift message it would explain rather than deciding an outcome of its own.
+    """
+    visible=tuple(name for name in names if C.util.find_library(name) is not None)
+    ENVIRONMENT[profile]=visible
+    return "the platform loader resolves "+(", ".join(visible) if visible else "none of "+" ".join(names))
+
 def plan(contract,member,profile):
     validate(contract)
     if not isinstance(profile,str) or profile not in PROFILES:
@@ -389,8 +408,15 @@ def fmi3_cs(contract,p,value,lib):
     finally:free(instance)
 
 def _loopback_port():
-    # The number is released the moment the probe closes, so a server that cannot bind port 0 and
-    # read back its own assignment (the OPC UA, QUIC and OCPP slices below) can still lose it.
+    """Reserve an unused loopback port by asking the kernel for one and releasing it again.
+
+    The number is released the moment the probe closes, so a caller can lose it to another process
+    before it binds. The gRPC and DoIP legs avoid this entirely -- they bind port 0 themselves and
+    report the assignment -- and the OCPP leg reads the assignment back off the listening socket the
+    transport hands it. The QUIC and OPC UA legs still probe because neither pinned release exposes
+    the port its own listener ended up on through a public attribute; a probe lost to a race shows
+    there as a bind or connect refusal, not as a passing exchange.
+    """
     import socket
     with socket.socket() as probe:
         probe.bind(("127.0.0.1",0))
@@ -471,9 +497,14 @@ def zenoh_keyexpr_u32(contract,p,value):
     p=check_plan(contract,p,"zenoh_keyexpr_u32");n=checked_value(contract,p,value)
     import struct
     import zenoh
+    # One port for both directions. The measured configuration probed a number, released it, then
+    # listened on an unrelated ephemeral port, so the endpoint the session connected to was never
+    # the one it held; naming the same probed port for listen and connect turns a number another
+    # process claimed into a listen failure the slice reports rather than a silent mismatch.
+    port=_loopback_port()
     config=zenoh.Config()
-    config.insert_json5("connect/endpoints",'["tcp/127.0.0.1:%d"]'%_loopback_port())
-    config.insert_json5("listen/endpoints","[\"tcp/127.0.0.1:0\"]")
+    config.insert_json5("connect/endpoints",'["tcp/127.0.0.1:%d"]'%port)
+    config.insert_json5("listen/endpoints",'["tcp/127.0.0.1:%d"]'%port)
     config.insert_json5("scouting/multicast/enabled","false")
     session=zenoh.open(config)
     received=[]
@@ -762,14 +793,16 @@ def ocpp_j_data_u32(contract,p,value):
         import websockets
         from ocpp.exceptions import OCPPError
         from ocpp.messages import Call,CallResult,unpack,validate_payload
-        port=_loopback_port()
         async def responder(client):
             frame=unpack(await client.recv())
             await validate_payload(frame,"2.0.1")
             if frame.action!="DataTransfer":fail("native","OCPP peer saw an unexpected action")
             await client.send(CallResult(frame.unique_id,
                 {"status":"Accepted","data":frame.payload["data"]}).to_json())
-        async with websockets.serve(responder,"127.0.0.1",port):
+        # Ask the transport to reserve its own port and read the assignment back off the listening
+        # socket, so the number the client connects to is the number actually listening.
+        async with websockets.serve(responder,"127.0.0.1",0) as server:
+            port=server.sockets[0].getsockname()[1]
             call=Call("oaif-"+p["contract"]["sha256"][:12],"DataTransfer",
                       {"vendorId":"org.oaif.review","messageId":"observation",
                        "data":str(n)})
@@ -898,7 +931,9 @@ def uds_isotp_u32(contract,p,value):
                     time.sleep(0.002);continue
                 reply=_uds_reply(server_layer.recv(),codec,state)
                 if reply is not None:server_layer.send(reply)
-        except BaseException as exc:
+        # Only an ordinary error is a recorded responder failure. A BaseException here would swallow
+        # the interpreter's own shutdown signals and leave the wedge invisible.
+        except Exception as exc:
             state["error"]="%s: %s"%(type(exc).__name__,exc)
     peer=threading.Thread(target=serve,daemon=True)
     peer.start()
@@ -939,6 +974,9 @@ def uds_isotp_u32(contract,p,value):
         client_bus.shutdown()
         server_layer.stop()
         server.shutdown()
+    # After the guard so an in-flight refusal keeps its own reason, and matching the DoIP leg: a
+    # responder thread that outlives its own shutdown flag means the review loop is wedged.
+    if peer.is_alive():fail("native","the review UDS responder thread never exited")
     return _result(contract,p,n)
 
 _DOIP_VEHICLE=0x0F00
@@ -962,12 +1000,12 @@ def doip_uds_tcp_u32(contract,p,value):
     def frame(message):
         payload=bytes(message.pack())
         return struct.pack("!BBHI",2,0xFD,message.payload_type,len(payload))+payload
-    with socket.socket() as probe:
-        probe.bind(("127.0.0.1",0))
-        port=probe.getsockname()[1]
+    # The listener reserves its own port and keeps it: probing a number on a socket that is then
+    # closed releases it, so another process can claim that number before the real bind happens.
     listener=socket.socket()
     listener.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
-    listener.bind(("127.0.0.1",port))
+    listener.bind(("127.0.0.1",0))
+    port=listener.getsockname()[1]
     listener.listen(1)
     # Bounded so a peer that never connects becomes the recorded refusal below rather than a thread
     # parked in accept() until the process exits.
@@ -1007,7 +1045,7 @@ def doip_uds_tcp_u32(contract,p,value):
                 while message is not None:
                     answer(link,message)
                     message=parser.read_message(b"")
-        except BaseException as exc:
+        except Exception as exc:
             state["error"]="%s: %s"%(type(exc).__name__,exc)
         finally:
             link.close()
@@ -1119,12 +1157,7 @@ def lin_ldf_signal_u32(contract,p,value):
         if int.from_bytes(bytes(frame.decode(bytearray(encoded))["OAIFU32"]),"big")!=n:
             fail("native","LIN frame roundtrip differs from the observation")
         for outside in ([0,0,0,256],[0,0,0,-1],[1,2,3]):
-            refused=False
-            try:
-                frame.encode({"OAIFU32":outside})
-            except Exception:
-                refused=True
-            if not refused:
+            if not _refused(lambda outside=outside: frame.encode({"OAIFU32":outside})):
                 fail("native","LIN codec accepted the out-of-domain signal value %r"%(outside,))
     return _result(contract,p,n)
 
@@ -1219,17 +1252,25 @@ def _asn_compile(text,variant):
         fail("native","the pinned ASN.1 compiler release is not 0.169.0")
     return asn1tools.compile_string(text,variant)
 
+# Exception names that can only mean the probe never reached the pinned library: a vanished global,
+# a vanished dependency or malformed authored source. Counting one as "the library refused the input"
+# turns a broken runner into a passing review, so a refusal probe reports these instead of recording
+# them. TypeError and AttributeError are deliberately absent -- several pinned codecs refuse an
+# out-of-domain observation with exactly those names, so treating them as a broken probe would invent
+# findings the reviewed texts do not support.
+BROKEN_PROBE=(NameError,ImportError,SyntaxError)
+
 def _refused(action):
     """True when the pinned library itself rejected the probe.
 
-    A ``NameError`` means the probe never reached the library because a name it references no
-    longer exists, which is a broken slice rather than a refusal, so it is reported instead of
-    counted as evidence that an input was refused.
+    A name in ``BROKEN_PROBE`` means the probe never reached the library, which is a broken slice
+    rather than a refusal, so it is reported with its class name instead of counted as evidence that
+    an input was refused.
     """
     try:
         action()
-    except NameError as exc:
-        fail("native",f"a refusal probe raised {exc} before the pinned library answered")
+    except BROKEN_PROBE as exc:
+        fail("native",f"a refusal probe raised {type(exc).__name__}: {exc} before the pinned library answered")
     except Exception:
         return True
     return False
@@ -1535,6 +1576,8 @@ async def _a2a_exchange(n):
             await session.send_message(types.SendMessageRequest(
                 message=types.Message(message_id="oaif-empty",
                     role=types.Role.Value("ROLE_USER"),parts=[])))
+        except BROKEN_PROBE as exc:
+            fail("native",f"the empty-parts probe raised {type(exc).__name__}: {exc} before the pinned stack answered")
         except Exception:
             empty=True
         if not empty:
@@ -1654,9 +1697,17 @@ class _quiet_model_log:
         return False
 
 def _dissected_as_message(model,blob,field,value):
-    """True when a buffer still dissects into the reviewed message layer."""
+    """True when a buffer still dissects into the reviewed message layer.
+
+    Failing to build the layer is the answer the callers want, so an ordinary model error reads as
+    "not dissected". A name in ``BROKEN_PROBE`` does not: the model never saw the buffer, and reading
+    that as a refusal would turn a runner that cannot dissect anything into passing evidence that a
+    truncated buffer loses its fields.
+    """
     try:
         packet=model(blob)
+    except BROKEN_PROBE as exc:
+        fail("native",f"dissecting {len(blob)} octets raised {type(exc).__name__}: {exc} before the pinned model answered")
     except Exception:
         return False
     return packet.getfieldval(field)==value
@@ -1766,12 +1817,7 @@ def _ethercat_exchange(n):
             refused=True
         if not refused:
             fail("native",f"{label} was accepted by the pinned model rather than refused")
-    stranded=False
-    try:
-        bytes(EtherCat())
-    except Exception:
-        stranded=True
-    if not stranded:
+    if not _refused(lambda: bytes(EtherCat())):
         fail("native","a datagram list header with no Ethernet layer was encoded rather than refused")
     if _dissected_as_message(EtherCatLRD,b[:12],"data",data):fail("native","a datagram truncated inside its declared length was dissected with its data intact")
 
@@ -2036,14 +2082,24 @@ def _ble_att_exchange(n):
     got=bytes(drs[ATT_Read_Response].getfieldval("value"))
     if got!=le or int.from_bytes(got,"little")!=n:
         fail("native",f"the dissected response reports {got.hex()} rather than the observation {le.hex()}")
+    unusable=[]
+    dissected=0
     for cut in (9,10,11,12,13):
         with _quiet_model_log():
             try:
                 part=HCI_Hdr(rs[:cut])
-            except Exception:
+            except BROKEN_PROBE as exc:
+                fail("native",f"dissecting a {cut}-octet prefix raised {type(exc).__name__}: {exc} before the pinned model answered")
+            except Exception as exc:
+                unusable.append((cut,type(exc).__name__))
                 continue
+        dissected+=1
         if part.haslayer(ATT_Read_Response) and bytes(part[ATT_Read_Response].getfieldval("value"))==le:
             fail("native",f"a {cut}-octet prefix of the response already reports the whole observation")
+    # The loop is evidence only if the pinned model built anything from a prefix at all: a cut that
+    # never dissects turns every check inside it into a pass without the slice measuring anything.
+    if not dissected:
+        fail("native",f"no prefix of the response dissected, the refusals were {unusable}")
     wr=bytes(carrier(0x12,ATT_Write_Request(gatt_handle=0x0026,data=le)))
     if len(wr)!=16 or wr[9]!=0x12 or wr[10:12]!=bytes.fromhex("2600") or wr[12:]!=le:
         fail("native",f"a write request for the reviewed handle serialises to {wr.hex()} rather than a sixteen-octet frame with opcode 0x12, the handle little-endian at octets ten and eleven and the observation last")
@@ -3742,11 +3798,9 @@ def _cuda_host_bindings_exchange(n):
     """Carry one observation through the pinned CUDA binding layer's host-side descriptor, handle, error and version tables and record how every device-facing entry point refuses with no CUDA library loaded."""
     _cuda_bindings_pinned()
     import ctypes as C
-    import ctypes.util as CU
     from cuda.bindings import driver as dv,nvrtc as nv,runtime as rt,utils as cu
     eight=n.to_bytes(8,"little")
-    if CU.find_library("cudart") is not None or CU.find_library("cuda") is not None:
-        fail("native","a CUDA runtime or driver library is now discoverable in the runner, so the refusals pinned below are no longer the measured proof that no device was reached")
+    loader=_loader_observation("cuda_host_bindings_u32",("cudart","cuda"))
     for label,action in (("cuInit",lambda:dv.cuInit(0)),("cuMemAlloc",lambda:dv.cuMemAlloc(16)),
                          ("cuStreamSynchronize",lambda:dv.cuStreamSynchronize(dv.CUstream(n))),
                          ("cuMemcpyHtoD",lambda:dv.cuMemcpyHtoD(dv.CUdeviceptr(n),0,4)),
@@ -3754,7 +3808,7 @@ def _cuda_host_bindings_exchange(n):
                          ("cuGetErrorName",lambda:dv.cuGetErrorName(dv.CUresult.CUDA_ERROR_NO_DEVICE))):
         got=_cuda_reported(action)
         if got!=_CUDA_DRIVER_REFUSAL:
-            fail("native",f"the driver entry point {label} now reports {got!r} rather than the reviewed missing-driver refusal, so the measured evidence that no device was reached changed")
+            fail("native",f"the driver entry point {label} now reports {got!r} rather than the reviewed missing-driver refusal, so the measured evidence that no device was reached changed; {loader}")
     compiler=_cuda_reported(nv.nvrtcVersion)
     if compiler!=_CUDA_COMPILER_REFUSAL:
         fail("native",f"the compiler entry point now reports {compiler!r} rather than the reviewed soname search text, whose final clause repeats itself")
@@ -3849,15 +3903,20 @@ def _cuda_host_bindings_exchange(n):
     signed=dv.CUdevice(-1)
     if int(signed)!=-1 or repr(signed)!="<CUdevice -1>" or signed==dv.CUdevice(-1):
         fail("native","the signed device wrapper no longer accepts a negative value as itself; the reviewed layer takes a signed integer where every other handle refuses one")
-    for expr,answer in (("dv.CUdevice(2**64)","OverflowError: Python int too large to convert to C long"),
-                        ("dv.CUstream(-1)","OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
-                        ("dv.CUstream(2**64)","OverflowError: Python int too large to convert to C unsigned long"),
-                        ("dv.CUdeviceptr(-1)","OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
-                        ("dv.CUdevice(None)","TypeError: an integer is required"),
-                        ("dv.CUstream('x')","TypeError: an integer is required")):
-        got=_cuda_reported(lambda expr=expr:eval(expr,{"dv":dv}))
+    for label,action,answer in (
+            ("dv.CUdevice(2**64)",lambda:dv.CUdevice(2**64),
+            "OverflowError: Python int too large to convert to C long"),
+            ("dv.CUstream(-1)",lambda:dv.CUstream(-1),
+            "OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
+            ("dv.CUstream(2**64)",lambda:dv.CUstream(2**64),
+            "OverflowError: Python int too large to convert to C unsigned long"),
+            ("dv.CUdeviceptr(-1)",lambda:dv.CUdeviceptr(-1),
+            "OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
+            ("dv.CUdevice(None)",lambda:dv.CUdevice(None),"TypeError: an integer is required"),
+            ("dv.CUstream('x')",lambda:dv.CUstream('x'),"TypeError: an integer is required")):
+        got=_cuda_reported(action)
         if got!=answer:
-            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+            fail("native",f"{label} now reports {got!r} rather than the reviewed {answer!r}")
     for value,literal in ((dv.CUdevice(1.5),"CUdevice"),(dv.CUstream(1.5),"CUstream"),(dv.CUdeviceptr(1.5),"CUdeviceptr")):
         if int(value)!=1:
             fail("native",f"the {literal} wrapper no longer truncates a fractional value to one; it reports {int(value)}")
@@ -3879,16 +3938,16 @@ def _cuda_host_bindings_exchange(n):
         described=rt.cudaGetErrorString(code)
         if int(named[0])!=0 or named[1]!=name or int(described[0])!=0 or described[1]!=text:
             fail("native",f"error code {code} now names {named[1]!r} and describes {described[1]!r} rather than the reviewed {name!r} and {text!r}")
-    for expr,answer in (("rt.cudaGetErrorName(-1)","OverflowError: value too large to convert to enum cudaError"),
-                        ("rt.cudaGetErrorName('nope')","ValueError: invalid literal for int() with base 10: 'nope'"),
-                        ("dv.CUresult(35)","ValueError: 35 is not a valid CUresult"),
-                        ("dv.CUresult(-1)","ValueError: -1 is not a valid CUresult"),
-                        ("rt.cudaError_t(999999)","ValueError: 999999 is not a valid cudaError_t"),
-                        ("rt.cudaError_t('x')","ValueError: x is not a valid cudaError_t"),
-                        ("dv.CUmemorytype(9)","ValueError: 9 is not a valid CUmemorytype")):
-        got=_cuda_reported(lambda expr=expr:eval(expr,{"dv":dv,"rt":rt}))
+    for label,action,answer in (("rt.cudaGetErrorName(-1)",lambda:rt.cudaGetErrorName(-1),"OverflowError: value too large to convert to enum cudaError"),
+            ("rt.cudaGetErrorName('nope')",lambda:rt.cudaGetErrorName('nope'),"ValueError: invalid literal for int() with base 10: 'nope'"),
+            ("dv.CUresult(35)",lambda:dv.CUresult(35),"ValueError: 35 is not a valid CUresult"),
+            ("dv.CUresult(-1)",lambda:dv.CUresult(-1),"ValueError: -1 is not a valid CUresult"),
+            ("rt.cudaError_t(999999)",lambda:rt.cudaError_t(999999),"ValueError: 999999 is not a valid cudaError_t"),
+            ("rt.cudaError_t('x')",lambda:rt.cudaError_t('x'),"ValueError: x is not a valid cudaError_t"),
+            ("dv.CUmemorytype(9)",lambda:dv.CUmemorytype(9),"ValueError: 9 is not a valid CUmemorytype")):
+        got=_cuda_reported(action)
         if got!=answer:
-            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+            fail("native",f"{label} now reports {got!r} rather than the reviewed {answer!r}")
     if int(rt.cudaError_t(35))!=35 or rt.cudaError_t(35).name!="cudaErrorInsufficientDriver":
         fail("native","the runtime error table no longer resolves thirty-five to the insufficient-driver member")
     if dv.CUresult(400).name!="CUDA_ERROR_INVALID_HANDLE" or int(dv.CUresult(1))!=1:
@@ -3917,13 +3976,13 @@ def _cuda_host_bindings_exchange(n):
         fail("native","the two attribute tables no longer place the compute-capability major number at seventy-five under their own names")
     if cu.get_ptx_ver(".version 8.5")!="8.5" or cu.get_ptx_ver("// host comment\n.version 9.0\n.target sm_100\n")!="9.0":
         fail("native","the PTX header reader no longer returns the reviewed version pairs from a directive line and from a directive behind a comment")
-    for expr,answer in (("cu.get_ptx_ver(b'.version 8.5')","TypeError: cannot use a string pattern on a bytes-like object"),
-                        ("cu.get_ptx_ver('no directive')","ValueError: No .version directive found in PTX source. Is it a valid PTX?"),
-                        ("cu.get_minimal_required_cuda_ver_from_ptx_ver('99.9')","ValueError: Unknown or unsupported PTX ISA version: 99.9"),
-                        ("cu.get_minimal_required_cuda_ver_from_ptx_ver(b'8.5')","ValueError: Unknown or unsupported PTX ISA version: b'8.5'")):
-        got=_cuda_reported(lambda expr=expr:eval(expr,{"cu":cu}))
+    for label,action,answer in (("cu.get_ptx_ver(b'.version 8.5')",lambda:cu.get_ptx_ver(b'.version 8.5'),"TypeError: cannot use a string pattern on a bytes-like object"),
+            ("cu.get_ptx_ver('no directive')",lambda:cu.get_ptx_ver('no directive'),"ValueError: No .version directive found in PTX source. Is it a valid PTX?"),
+            ("cu.get_minimal_required_cuda_ver_from_ptx_ver('99.9')",lambda:cu.get_minimal_required_cuda_ver_from_ptx_ver('99.9'),"ValueError: Unknown or unsupported PTX ISA version: 99.9"),
+            ("cu.get_minimal_required_cuda_ver_from_ptx_ver(b'8.5')",lambda:cu.get_minimal_required_cuda_ver_from_ptx_ver(b'8.5'),"ValueError: Unknown or unsupported PTX ISA version: b'8.5'")):
+        got=_cuda_reported(action)
         if got!=answer:
-            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}, whose last case interpolates a byte literal into the message text")
+            fail("native",f"{label} now reports {got!r} rather than the reviewed {answer!r}, whose last case interpolates a byte literal into the message text")
     for ptx,want in (("1.0",1000),("4.2",7000),("7.0",11000),("8.5",12050),("9.0",13000)):
         got=cu.get_minimal_required_cuda_ver_from_ptx_ver(ptx)
         if got!=want:
@@ -3969,6 +4028,7 @@ def _rocm_host_bindings_exchange(n):
     from rocm.bindings import hiprtc
     from rocm import version as rv
     eight=n.to_bytes(8,"little")
+    loader=_loader_observation("rocm_host_bindings_u32",("amdhip64","hip"))
     def address(obj):
         """The reviewed wrappers report the null address as no value at all, so read each handle the same way."""
         return obj.as_c_void_p().value or 0
@@ -3981,23 +4041,23 @@ def _rocm_host_bindings_exchange(n):
                          ("hipDriverGetVersion",hip.hipDriverGetVersion)):
         got=_rocm_reported(action)
         if got!=_ROCM_HIP_REFUSAL:
-            fail("native",f"the runtime entry point {label} now reports {got!r} rather than the reviewed missing-runtime refusal, so the measured evidence that no accelerator was reached changed")
+            fail("native",f"the runtime entry point {label} now reports {got!r} rather than the reviewed missing-runtime refusal, so the measured evidence that no accelerator was reached changed; {loader}")
     if _rocm_reported(hiprtc.hiprtcVersion)!=_ROCM_HIPRTC_REFUSAL:
         fail("native","the compiler entry point no longer reports the refusal naming the second absent library, so the measured evidence that no kernel was compiled changed")
     for code in (0,1,2,35,100,101):
         named=hip.hipGetErrorName(hip.hipError_t(code))
         if int(named[0])!=0 or named[1] is not None:
             fail("native",f"error code {code} now answers {named!r}; the reviewed layer reports success with no text at all because the library holding the strings is absent")
-    for expr,answer in (("hip.hipGetErrorName(1)","TypeError: argument 'hip_error' must be of type '_hipError_t__Base'"),
-                        ("hip.hipGetErrorString('x')","TypeError: argument 'hipError' must be of type '_hipError_t__Base'"),
-                        ("hip.hipDeviceGetAttribute(0,0)","TypeError: argument 'attr' must be of type '_hipDeviceAttribute_t__Base'"),
-                        ("hip.hipStreamCreate(0)","TypeError: hipStreamCreate() takes no arguments (1 given)"),
-                        ("hip.hipError_t(4242)","ValueError: 4242 is not a valid hipError_t"),
-                        ("hip.hipError_t('x')","ValueError: 'x' is not a valid hipError_t"),
-                        ("hip.hipMemcpyKind(999)","ValueError: 999 is not a valid hipMemcpyKind")):
-        got=_rocm_reported(lambda expr=expr:eval(expr,{"hip":hip}))
+    for label,action,answer in (("hip.hipGetErrorName(1)",lambda:hip.hipGetErrorName(1),"TypeError: argument 'hip_error' must be of type '_hipError_t__Base'"),
+            ("hip.hipGetErrorString('x')",lambda:hip.hipGetErrorString('x'),"TypeError: argument 'hipError' must be of type '_hipError_t__Base'"),
+            ("hip.hipDeviceGetAttribute(0,0)",lambda:hip.hipDeviceGetAttribute(0,0),"TypeError: argument 'attr' must be of type '_hipDeviceAttribute_t__Base'"),
+            ("hip.hipStreamCreate(0)",lambda:hip.hipStreamCreate(0),"TypeError: hipStreamCreate() takes no arguments (1 given)"),
+            ("hip.hipError_t(4242)",lambda:hip.hipError_t(4242),"ValueError: 4242 is not a valid hipError_t"),
+            ("hip.hipError_t('x')",lambda:hip.hipError_t('x'),"ValueError: 'x' is not a valid hipError_t"),
+            ("hip.hipMemcpyKind(999)",lambda:hip.hipMemcpyKind(999),"ValueError: 999 is not a valid hipMemcpyKind")):
+        got=_rocm_reported(action)
         if got!=answer:
-            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+            fail("native",f"{label} now reports {got!r} rather than the reviewed {answer!r}")
     if len([a for a in dir(hip.hipError_t) if a.startswith("hip")])!=80:
         fail("native",f"the result table now holds {len([a for a in dir(hip.hipError_t) if a.startswith('hip')])} named members rather than the reviewed eighty")
     if len([a for a in dir(hip) if not a.startswith("_")])!=937:
@@ -4099,14 +4159,14 @@ def _rocm_host_bindings_exchange(n):
              f"{_rocm_reported(lambda:hip.hipDeviceptr_t(0).as_c_void_p().value)!r}")
     if address(pointer)!=n or address(stream)!=n:
         fail("native","a wrapper no longer reports the observation itself as its C address, which is how the reviewed layer carries a handle")
-    for expr,answer in (("hip.hipDeviceptr_t('x')","TypeError: unsupported input type: '<class 'str'>'"),
-                        ("hip.hipStream_t(1.5)","TypeError: unsupported input type: '<class 'float'>'"),
-                        ("hip.hipDeviceptr_t(2**64)","OverflowError: Python int too large to convert to C unsigned long"),
-                        ("hip.hipEvent_t(2**80)","OverflowError: Python int too large to convert to C unsigned long"),
-                        ("hip.hipStream_t(2**64)","OverflowError: Python int too large to convert to C unsigned long")):
-        got=_rocm_reported(lambda expr=expr:eval(expr,{"hip":hip}))
+    for label,action,answer in (("hip.hipDeviceptr_t('x')",lambda:hip.hipDeviceptr_t('x'),"TypeError: unsupported input type: '<class 'str'>'"),
+            ("hip.hipStream_t(1.5)",lambda:hip.hipStream_t(1.5),"TypeError: unsupported input type: '<class 'float'>'"),
+            ("hip.hipDeviceptr_t(2**64)",lambda:hip.hipDeviceptr_t(2**64),"OverflowError: Python int too large to convert to C unsigned long"),
+            ("hip.hipEvent_t(2**80)",lambda:hip.hipEvent_t(2**80),"OverflowError: Python int too large to convert to C unsigned long"),
+            ("hip.hipStream_t(2**64)",lambda:hip.hipStream_t(2**64),"OverflowError: Python int too large to convert to C unsigned long")):
+        got=_rocm_reported(action)
         if got!=answer:
-            fail("native",f"{expr} now reports {got!r} rather than the reviewed {answer!r}")
+            fail("native",f"{label} now reports {got!r} rather than the reviewed {answer!r}")
     wrapped=hip.hipDeviceptr_t(-1)
     if wrapped.as_c_void_p().value!=2**64-1 or repr(wrapped)!="<Pointer object, _ptr=18446744073709551615>":
         fail("native",f"a negative address now travels as {repr(wrapped)} rather than the reviewed ceiling minus one; the layer no longer accepts it in silence")

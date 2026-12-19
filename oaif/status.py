@@ -77,7 +77,8 @@ from typing import Any
 from . import __version__
 from .baseline import tracked_paths
 from .catalog import ALL_PROFILES, PROFILE_GROUPS, summary as catalog_summary
-from .contract import InvalidContract, MAX_BYTES, ROOT, canonical, fail, load, read_local_schema
+from .contract import (InvalidContract, MAX_BYTES, canonical, data_path, fail, load,
+                       read_local_schema, repo_root)
 
 PAGES_BASE_URL = "https://zarc-labs.github.io/OAIF"
 SITE_FORMAT = "oaif.site-status/2"
@@ -140,7 +141,7 @@ def require_commit(commit: str) -> str:
 
 def gate_record() -> dict[str, Any]:
     """Read the committed candidate gate record with the repository's bounded parser."""
-    path = ROOT / GATES_FILE
+    path = data_path(GATES_FILE)
     if not path.exists():
         fail("status", f"{GATES_FILE} is missing")
     record = load(path)
@@ -241,7 +242,7 @@ def gate_value_counts(gates: dict[str, Any]) -> dict[str, int]:
 
 def conformance_corpus() -> dict[str, Any]:
     """The published derivation corpus, with the counts it claims checked against its vectors."""
-    record = load(ROOT / "conformance" / "manifest.json")
+    record = load(data_path("conformance", "manifest.json"))
     counts = record.get("counts")
     vectors = record.get("vectors")
     if not isinstance(counts, dict) or not isinstance(vectors, list) or not vectors:
@@ -266,7 +267,7 @@ def conformance_corpus() -> dict[str, Any]:
 
 def binding_catalog() -> dict[str, Any]:
     """The committed binding catalog, with its declared scope and every entry checked for an id."""
-    record = load(ROOT / "bindings" / "catalog.json")
+    record = load(data_path("bindings", "catalog.json"))
     entries = record.get("entries")
     if not isinstance(entries, list) or not entries:
         fail("status", "bindings/catalog.json carries no entries")
@@ -278,9 +279,28 @@ def binding_catalog() -> dict[str, Any]:
     return record
 
 
+def repository_file(rel: str) -> Path | None:
+    """The path of a repository-relative POSIX path, or ``None`` when it names something else.
+
+    Every byte the published surface reads is addressed here rather than by joining the root at
+    the call site, so the one resolver that names the tree also rejects the parts that would read
+    outside it. An escaping path is answered with ``None`` instead of a refusal because a citation
+    is classified by its caller -- recorded as absent, not raised -- while the surface that names
+    it stays intact. A path this accepts is the same joined path the call sites built by hand.
+    """
+    path = PurePosixPath(rel)
+    if path.is_absolute() or "\\" in rel or not path.parts:
+        return None
+    if any(part in ("", ".", "..") for part in path.parts):
+        return None
+    return data_path(*path.parts)
+
+
 def read_published(rel: str) -> bytes:
     """Exact bytes of one committed regular file, bounded and never through a link."""
-    source = ROOT / rel
+    source = repository_file(rel)
+    if source is None:
+        fail("status", f"{rel}: not readable (outside the repository root)")
     try:
         info = os.lstat(source)
     except OSError as exc:
@@ -311,7 +331,7 @@ def site_path_for_identity(artifact_id: str, file_name: str) -> str:
 def declared_identities() -> list[tuple[str, str, str]]:
     """(repository path, site path, identity) for every schema that declares an ``$id``."""
     found = []
-    for name in sorted(os.listdir(ROOT / SCHEMA_DIR)):
+    for name in sorted(os.listdir(data_path(SCHEMA_DIR))):
         if not name.endswith(".json"):
             continue
         artifact_id = read_local_schema(name).get("$id")
@@ -375,8 +395,8 @@ def directory_members(rel: str) -> tuple[list[str], list[dict[str, str]]]:
     files: list[str] = []
     skipped: list[dict[str, str]] = []
     for child in (p for p in tracked_paths() if p.startswith(prefix)):
-        source = ROOT / PurePosixPath(child)
-        if source.is_symlink():
+        source = repository_file(child)
+        if source is None or source.is_symlink():  # git reports relative paths; None is unreachable
             skipped.append({"citation": child, "reason": "SYMLINK_NOT_PUBLISHED"})
         elif not source.is_file():
             skipped.append({"citation": child, "reason": "NOT_A_PLAIN_FILE"})
@@ -419,9 +439,10 @@ def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, byt
         return True
 
     for directory in (SCHEMA_DIR, SPEC_DIR):
-        for name in sorted(os.listdir(ROOT / directory)):
+        for name in sorted(os.listdir(data_path(directory))):
             rel = f"{directory}/{name}"
-            if not (ROOT / rel).is_file() or (ROOT / rel).is_symlink():
+            listed = repository_file(rel)
+            if listed is None or not listed.is_file() or listed.is_symlink():
                 fail("status", f"{rel}: only plain files in {directory}/ are publishable")
             publish(rel, rel, read_published(rel))
 
@@ -451,7 +472,7 @@ def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, byt
         for rel, strict in targets:
             if (doc_rel, rel) in seen_pairs:
                 continue
-            source = ROOT / rel
+            source = repository_file(rel)
             if strict and (rel.startswith("..") or rel.split("/")[0].startswith(".")):
                 seen_pairs.add((doc_rel, rel))
                 reason = "OUTSIDE_REPOSITORY" if rel.startswith("..") else "HIDDEN_PATH"
@@ -463,7 +484,7 @@ def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, byt
                 citations["published"].append({"cited_from": doc_rel, "citation": rel,
                                                "sha256": entries[rel]["sha256"]})
                 continue
-            if source.is_dir():
+            if source is not None and source.is_dir():
                 # A cited directory is served file by file, at every depth. The recorded exception
                 # disappears only because every tracked member is published, never because the
                 # exception was suppressed.
@@ -484,7 +505,7 @@ def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, byt
                                                    "via_directory": rel,
                                                    "sha256": entries[child]["sha256"]})
                 continue
-            if not os.path.isfile(source):
+            if source is None or not os.path.isfile(source):
                 if strict:
                     seen_pairs.add((doc_rel, rel))
                     citations["not_published"].append(
@@ -979,7 +1000,7 @@ def out_dir(dest: str | Path) -> Path:
     # tree outside the directory the caller named. The refusal is about the named path itself.
     if given.is_symlink():
         fail("status", f"{dest}: the output directory must not be a symbolic link")
-    root, target = ROOT.resolve(), given.resolve()
+    root, target = repo_root().resolve(), given.resolve()
     if target == root or root in target.parents:
         fail("status", f"{dest}: the repository working tree is not a publication target")
     return target

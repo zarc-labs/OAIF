@@ -61,6 +61,60 @@ jobs:
           mpirun --version | sed -n '1p'
           dpkg-query -W -f='${binary:Package} ${Version}\n' build-essential libhdf5-dev openmpi-bin libopenmpi-dev
       - run: python -m pip install -r requirements-verification.txt
+      - name: Require the installed set to match the pins
+        run: |
+          # The pins carry no hashes, and `--require-hashes` cannot be demanded of a resolution
+          # whose platform-specific wheels are chosen at install time, so this job records the
+          # resolved environment instead of pretending to authenticate it. What it can refuse is a
+          # drift between the two committed pin files and what the interpreter actually loaded:
+          # a cache, a preinstalled runner wheel or a resolver substitution that quietly changes
+          # a version would otherwise be measured as though the declared pins were in force.
+          python - <<'PY'
+          import re
+          import sys
+          from importlib.metadata import distributions
+
+          NORMALIZE = re.compile(r"[-_.]+")
+          PIN = re.compile(r"\A(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)"
+                           r"(?:\s*\[[^]]*\])?\s*==\s*(?P<version>[^;\s]+)(?:\s*;.*)?\Z")
+
+
+          def key(name):
+              return NORMALIZE.sub("-", name).lower()
+
+
+          wanted = {}
+          for source in ("requirements.txt", "requirements-verification.txt"):
+              for line in open(source, encoding="utf-8"):
+                  line = line.split("#", 1)[0].strip()
+                  if not line or line.startswith("-"):
+                      continue
+                  match = PIN.match(line)
+                  if match is None:
+                      print(f"{source}: not an exact pin: {line}", file=sys.stderr)
+                      sys.exit(1)
+                  wanted[key(match.group("name"))] = (source, match.group("version"))
+
+          installed = {}
+          for dist in distributions():
+              name = dist.metadata["Name"]
+              if name:
+                  installed[key(name)] = dist.version
+
+          drift = []
+          for name, (source, pinned) in sorted(wanted.items()):
+              found = installed.get(name)
+              if found is None:
+                  drift.append(f"{name}: pinned {pinned} in {source}, not installed")
+              elif found != pinned:
+                  drift.append(f"{name}: pinned {pinned} in {source}, installed {found}")
+          if drift:
+              print("OAIF resolved environment diverges from the pins:", file=sys.stderr)
+              print("\n".join(drift), file=sys.stderr)
+              sys.exit(1)
+          print(f"OAIF pins agree: {len(wanted)} pins across both requirement files "
+                f"match the installed distributions")
+          PY
       - name: Acquire pinned ONNX Runtime SDK test inputs
         run: |
           mkdir -p "$RUNNER_TEMP/oaif-ort"
@@ -89,5 +143,95 @@ jobs:
           cc --version
           mpirun --version
       - name: Verify the frozen inventory through the CLI
-        run: python -m oaif baseline-verify
-      - run: python -m unittest discover -s tests -v
+        env:
+          # Evidence is written outside the working tree on purpose: oaif/baseline.py refuses to
+          # pin uncommitted bytes, so a report written inside the repository would make this
+          # same run's freeze check fail on its own output.
+          OAIF_EVIDENCE: ${{ runner.temp }}/oaif-evidence
+        run: |
+          mkdir -p "$OAIF_EVIDENCE"
+          python -m oaif baseline-verify | tee "$OAIF_EVIDENCE/baseline-verify.json"
+      - name: Run the consolidated campaign and retain its record
+        env:
+          OAIF_EVIDENCE: ${{ runner.temp }}/oaif-evidence
+        run: |
+          mkdir -p "$OAIF_EVIDENCE"
+          # Tee, not redirect: the campaign's console record is what a reader needs after the
+          # retention window of the log itself, and pipefail keeps the step red when unittest is.
+          python -m unittest discover -s tests -v 2>&1 | tee "$OAIF_EVIDENCE/unittest-discover.log.raw"
+      - name: Assemble the durable verification evidence
+        if: always()
+        env:
+          OAIF_EVIDENCE: ${{ runner.temp }}/oaif-evidence
+        run: |
+          mkdir -p "$OAIF_EVIDENCE"
+          python -m oaif digest-index --out "$OAIF_EVIDENCE/digest-index.json"
+          python -m oaif.status --commit "$(git rev-parse HEAD)" > "$OAIF_EVIDENCE/site-record.json"
+          # The resolved environment is the reproducible half of a hashless pin set: the exact
+          # versions the run installed, plus the digests of the two files that declared them.
+          python -m pip freeze --all --disable-pip-version-check > "$OAIF_EVIDENCE/pip-freeze.txt"
+          sha256sum requirements.txt requirements-verification.txt > "$OAIF_EVIDENCE/requirements-digests.txt"
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          evidence = Path(os.environ["OAIF_EVIDENCE"])
+          root = Path.cwd()
+          # The same rule tests/test_spec_claims.py applies to the figure this suite publishes.
+          test_def = re.compile(r"^\s*def\s+(test_[A-Za-z0-9_]+)\s*\(", re.M)
+          sources = sorted((root / "tests").glob("test_*.py"))
+          census = {"format": "oaif.suite-census/1",
+                    "derived_from": "def test_ methods in tests/test_*.py; discovery collects one "
+                                    "method per definition and tests/peers is not a package",
+                    "test_files": len(sources),
+                    "test_methods": sum(len(test_def.findall(p.read_text(encoding="utf-8")))
+                                        for p in sources)}
+          (evidence / "suite-census.json").write_text(
+              json.dumps(census, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+
+          raw = evidence / "unittest-discover.log.raw"
+          if raw.is_file():
+              text = raw.read_text(encoding="utf-8", errors="replace")
+              # Absolute runner paths are host state, not evidence: a reader cannot reproduce them
+              # and they carry the worker's layout. Each recorded finding survives intact.
+              for token in (os.environ.get("RUNNER_TEMP"), os.environ.get("GITHUB_WORKSPACE"),
+                            os.environ.get("HOME")):
+                  if token:
+                      text = text.replace(token, "<RUNNER-PATH>")
+              (evidence / "unittest-discover.log").write_text(text, encoding="utf-8")
+
+          required = ["baseline-verify.json", "digest-index.json", "site-record.json",
+                      "suite-census.json", "unittest-discover.log", "pip-freeze.txt",
+                      "requirements-digests.txt"]
+          missing = [name for name in required
+                     if not (evidence / name).is_file() or (evidence / name).stat().st_size == 0]
+          manifest = {"format": "oaif.verification-evidence/1",
+                      "commit": os.environ["GITHUB_SHA"],
+                      "run_id": os.environ["GITHUB_RUN_ID"],
+                      "files": {name: hashlib.sha256((evidence / name).read_bytes()).hexdigest()
+                                for name in required if (evidence / name).is_file()},
+                      "required": required,
+                      "missing": missing,
+                      "authority": "NO_APPROVAL_RECORDED",
+                      "records_no": ["APPROVAL", "REVIEW", "RELEASE_AUTHORIZATION", "QUALIFICATION"]}
+          (evidence / "evidence-manifest.json").write_text(
+              json.dumps(manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+          if missing:
+              print(f"OAIF evidence set is incomplete: {' '.join(missing)}", file=sys.stderr)
+              sys.exit(1)
+          print("OAIF evidence set assembled:", " ".join(required))
+          PY
+      - name: Publish the durable verification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          # Only derived reports: no token, no checkout credential, no runner path. The empty-set
+          # case is an error so a run cannot report an evidence success it did not produce.
+          name: oaif-verification-evidence
+          path: ${{ runner.temp }}/oaif-evidence/
+          retention-days: 90
+          if-no-files-found: error

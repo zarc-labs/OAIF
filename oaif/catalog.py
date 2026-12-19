@@ -1,5 +1,5 @@
 """Global binding catalogue summary: qualification and evidence basis are read off every row."""
-from .contract import ROOT,load,structural,fail
+from .contract import data_path,load,structural,fail
 from . import wire,models,native
 
 PROFILE_GROUPS={"WIRE":wire.PROFILES,"MODEL":models.PROFILES,"NATIVE":native.PROFILES}
@@ -17,7 +17,7 @@ ABSENCE_REFUTED="ABSENCE_REFUTED"
 DEVICE_BASES=frozenset(("DEVICE_EXERCISED",))
 
 def entries():
-    catalog=load(ROOT/"bindings/catalog.json")
+    catalog=load(data_path("bindings/catalog.json"))
     structural(catalog,"binding-catalog.schema.json")
     entries=catalog["entries"]
     ids=[e["id"] for e in entries]

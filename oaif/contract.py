@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 from fractions import Fraction
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 from typing import Any
 
@@ -14,6 +14,12 @@ from yaml.events import (AliasEvent, DocumentStartEvent, MappingStartEvent,
 from yaml.nodes import ScalarNode, MappingNode, SequenceNode
 
 ROOT = Path(__file__).resolve().parents[1]
+# Every top-level directory whose content a verdict reads: the schemas the documents are checked
+# against, the specification the claims cite, the governance records the status copies, the
+# conformance vectors the corpus counts and the binding catalog the summary walks. Declared here
+# because it is the resolver's own precondition, and tests/test_packaging.py asserts it equals the
+# set the shipped code actually opens, so a new data directory cannot join one side only.
+DATA_DIRS = ("bindings", "conformance", "governance", "schemas", "specification")
 MAX_BYTES = 1_048_576
 MAX_DEPTH = 48
 MAX_NODES = 50_000
@@ -39,10 +45,12 @@ RANGE_TOKEN_RX = re.compile(
 # free of spaces, control and non-ASCII text, starts it on a term rather than an operator and ends it
 # on a term, an annotation or a closing group rather than on a dangling operator. An underscore is
 # admitted only inside a term, which is where a code set writes it (an annotation, a variant suffix);
-# no admitted code set makes it a leading or trailing character. Parenthesis and brace balance is
-# context-free, not lexical, and is deliberately not claimed here.
+# no admitted code set makes it a leading or trailing character. The hyphen is last in the interior
+# class on purpose: written as `+-_` it reads as the ASCII span U+002B..U+005F, which silently
+# admits ',', ':', ';', '<', '=', '>', '?', '@' and the backslash between two terms. Parenthesis and
+# brace balance is context-free, not lexical, and is deliberately not claimed here.
 UNIT_RX = re.compile(
-    r"^[A-Za-z0-9%{(\[](?:[A-Za-z0-9%{}()\[\]/.^*+-_]*[A-Za-z0-9%}\])])?(?![\s\S])")
+    r"^[A-Za-z0-9%{(\[](?:[A-Za-z0-9%{}()\[\]/.^*_+-]*[A-Za-z0-9%}\])])?(?![\s\S])")
 NUM_LIKE = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?\Z")
 PRIMITIVES = {"bool", "unit", "decimal", "rational", "float16", "float32",
               "float64", "bfloat16", *[f"{p}{n}" for p in ("int", "uint") for n in (8,16,32,64)]}
@@ -63,6 +71,42 @@ class InvalidContract(ValueError):
 
 def fail(where: str, message: str) -> None:
     raise InvalidContract(f"{where}: {message}")
+
+def repo_root() -> Path:
+    """The one tree whose data this checker reads, or a refusal that names what is missing.
+
+    ``ROOT`` is the directory that holds the ``oaif`` package, which is where every reader has
+    always looked; routing a read through here returns the same path it returned before, so no
+    digest, no published byte and no CLI message moves in a repository tree. What the resolver
+    adds is the precondition stated once instead of inferred by whichever reader noticed first.
+    A directory that holds the package but not the data is not a partial read waiting to happen:
+    it is the repository absent, and this reference implementation is a checker over repository
+    content, so it says which content and stops. There is no search for an alternate root and no
+    fallback copy, so a resolved path cannot silently name the wrong tree.
+    """
+    absent = tuple(name for name in DATA_DIRS if not (ROOT / name).is_dir())
+    if absent:
+        fail("source", "the OAIF data directories are absent beside this package: "
+                       + ", ".join(absent)
+                       + " missing. The checker validates against the repository's own schemas, "
+                       "specification, governance records, conformance vectors and binding "
+                       "catalog, so run it from a full repository tree")
+    return ROOT
+
+
+def data_path(*parts: str) -> Path:
+    """One repository-relative data location resolved under ``repo_root``.
+
+    Each part must be a plain relative POSIX segment: an absolute part, a Windows separator or a
+    ``..`` escapes the root this tool attests, so it is refused rather than joined and read.
+    """
+    for part in parts:
+        probe = PurePosixPath(part) if isinstance(part, str) else None
+        if (probe is None or not part or probe.is_absolute() or "\\" in part
+                or any(seg == ".." for seg in probe.parts)):
+            fail("source", f"{part!r} is not a repository-relative data path")
+    return repo_root().joinpath(*parts)
+
 
 def strict_int(token: str) -> int:
     if token == "-0" or len(token) > 17 or not INT_RX.fullmatch(token):
@@ -205,7 +249,9 @@ def load(path: str | Path) -> dict[str, Any]:
     return value
 
 def read_local_schema(name: str) -> dict:
-    path = ROOT / "schemas" / name
+    # Through the resolver, not a joined literal: this is the one reader every schema consumer
+    # goes through, so it is where a name that escapes the tree has to be refused.
+    path = data_path("schemas", name)
     try:
         text = path.read_text(encoding="utf-8")
     except OSError as exc:
@@ -227,6 +273,78 @@ def structural(doc: dict, schema: str) -> None:
             err = max(candidates, key=lambda e: len(e.absolute_path))
         loc = ".".join(str(p) for p in err.absolute_path) or "$"
         fail(loc, err.message[:400])
+
+# The contract-profile vocabulary has exactly one declaration: schemas/profiles.json. The
+# interface schema repeats those names as an enum and oaif/vocabulary.py regenerates that
+# repetition (with its matching maxItems bound) from this registry, so adding a profile is one
+# registry edit plus a regeneration rather than a lockstep change in five places. The closed-world
+# meaning is unchanged: specification/profiles.md declares a fixed candidate list, a contract
+# naming a profile this registry does not carry is still refused, and nothing here opens the
+# vocabulary to a name no release declares. The document is read and validated once, at import,
+# which is the idiom oaif/wire.py already uses for the bounds its own schema declares.
+PROFILE_REGISTRY_FILE = "profiles.json"
+
+def load_profile_registry() -> dict:
+    """Read the profile registry and refuse a document its schema or these rules reject.
+
+    The shape half of the gate lives in schemas/profiles.schema.json. The cross-entry half cannot
+    live there: JSON Schema has no way to compare one property name with the value of a property
+    in another entry, so a conflict that names no profile, a conflict stated in one direction
+    only, a state mode that mislabels its own profile and a required facet or member kind the
+    interface schema no longer declares are all refused here.
+    """
+    document = read_local_schema(PROFILE_REGISTRY_FILE)
+    check_tree(document)
+    # A string literal on purpose: tests/test_artifact_classes.py discovers the applied schemas
+    # from the literal at each structural() call site and cannot follow a module constant.
+    structural(document, "profiles.schema.json")
+    profiles = document["profiles"]
+    facets = read_local_schema("interface.schema.json")["$defs"]["facets"]["properties"]
+    kinds = {branch["properties"]["kind"]["const"]
+             for branch in read_local_schema("interface.schema.json")["$defs"]["member"]["oneOf"]}
+    for name, entry in profiles.items():
+        outside = sorted(set(entry["required_facets"]) - set(facets))
+        if outside:
+            fail(PROFILE_REGISTRY_FILE, f"profile {name!r} requires facet(s) the interface schema "
+                                        "does not declare: " + ", ".join(outside))
+        required_kind = entry.get("requires_member_kind")
+        if required_kind is not None and required_kind not in kinds:
+            fail(PROFILE_REGISTRY_FILE, f"profile {name!r} requires a member kind the interface "
+                                        f"schema does not declare: {required_kind!r}")
+        state_mode = entry.get("state_mode")
+        if state_mode is not None and state_mode != name:
+            fail(PROFILE_REGISTRY_FILE, f"profile {name!r} declares state_mode {state_mode!r}; a "
+                                        "state-mode profile names the mode it pins")
+        for other in entry.get("conflicts_with", ()):
+            if other not in profiles:
+                fail(PROFILE_REGISTRY_FILE, f"profile {name!r} conflicts with {other!r}, which this "
+                                            "registry does not declare")
+            if name not in profiles[other].get("conflicts_with", ()):
+                fail(PROFILE_REGISTRY_FILE, f"profile {name!r} conflicts with {other!r}, which does "
+                                            "not declare the conflict back")
+            if (state_mode is None) != (profiles[other].get("state_mode") is None):
+                fail(PROFILE_REGISTRY_FILE, f"profiles {name!r} and {other!r} conflict but only one "
+                                            "of them pins a state mode")
+    return document
+
+PROFILE_DOCUMENT = load_profile_registry()
+# The registry rows, and the four obligation sets the validator derives from them. Each set is a
+# reading of a declared column, never a second list of names: schemas/profiles.json states which
+# profile requires which facets, pins a state mode, conflicts with a peer, requires a member kind
+# and sits on a critical path, and every consumer below reads that statement out of the rows.
+PROFILE_REGISTRY = PROFILE_DOCUMENT["profiles"]
+PROFILE_DIALECT = PROFILE_DOCUMENT["format"]
+CONTRACT_PROFILES = tuple(PROFILE_REGISTRY)
+CRITICAL_PATH_PROFILES = frozenset(name for name, entry in PROFILE_REGISTRY.items()
+                                   if entry["critical_path"])
+STATE_PINNING_PROFILES = frozenset(name for name, entry in PROFILE_REGISTRY.items()
+                                   if "state_mode" in entry)
+PROFILE_STATE_MODES = {name: entry["state_mode"] for name, entry in PROFILE_REGISTRY.items()
+                       if "state_mode" in entry}
+PROFILE_CONFLICTS = {name: tuple(entry["conflicts_with"]) for name, entry in PROFILE_REGISTRY.items()
+                     if "conflicts_with" in entry}
+PROFILE_MEMBER_KINDS = {name: entry["requires_member_kind"] for name, entry in PROFILE_REGISTRY.items()
+                        if "requires_member_kind" in entry}
 
 def canonical(doc: dict) -> bytes:
     check_tree(doc)
@@ -434,17 +552,24 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
         if (m["kind"] == "action" or m.get("execution") == "async") and "delivery" not in facets:
             fail(where, "asynchronous member requires delivery facet")
         check_member(m, where)
-    registry = read_local_schema("profiles.json")["profiles"]
+    registry = PROFILE_REGISTRY
     for p in sorted(profiles):
         missing = set(registry[p]["required_facets"]) - facets.keys()
         if missing:
             fail(f"profiles.{p}", "missing facet(s): "+", ".join(sorted(missing)))
-    if {"stateful", "stateless"} <= profiles:
-        fail("profiles", "stateful and stateless conflict")
-    for p in ("stateful","stateless"):
-        if p in profiles and facets["state"]["mode"] != p:
-            fail("facets.state.mode", f"must be {p}")
-    for p, expected in (("streaming","stream"),):
+    # Every rule below reads a declared column of the registry row instead of naming profiles:
+    # a conflict, a pinned state mode, a required member kind and the critical-path qualifier are
+    # properties of a profile, and schemas/profiles.json is where they are stated. The failure
+    # locations and messages stay the published ones, so deriving them changes the source of the
+    # names and not what a rejected contract is told.
+    for p in sorted(profiles):
+        for other in PROFILE_CONFLICTS.get(p, ()):
+            if other in profiles:
+                fail("profiles", f"{p} and {other} conflict")
+    for p in sorted(profiles & STATE_PINNING_PROFILES):
+        if facets["state"]["mode"] != PROFILE_STATE_MODES[p]:
+            fail("facets.state.mode", f"must be {PROFILE_STATE_MODES[p]}")
+    for p, expected in sorted(PROFILE_MEMBER_KINDS.items()):
         if p in profiles and not any(m["kind"] == expected for m in members.values()):
             fail("profiles."+p, f"requires a {expected} member")
     f = facets
@@ -453,8 +578,9 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
     # specification/architecture.md:44 - "Critical paths must not depend on AI, remote
     # discovery or unrestricted live reconfiguration to remain safe." The contract model
     # has no critical-path object, so the critical qualifier is derived from what a
-    # declaration commits the runtime to: a safety or real-time profile, or a physical effect.
-    critical = "safety" in profiles or "realtime" in profiles or physical
+    # declaration commits the runtime to: a profile the registry marks critical-path, or a
+    # physical effect.
+    critical = bool(profiles & CRITICAL_PATH_PROFILES) or physical
     if "embedded" in profiles and f["resource"]["allocation"] == "dynamic":
         fail("facets.resource.allocation", "embedded requires static or bounded allocation")
     t = f.get("timing")

@@ -89,9 +89,9 @@
           "additionalProperties": false,
           "required": [
             "json_u32",
-            "xml_u32",
             "http_openapi_u32",
             "websocket_json_u32",
+            "xml_u32",
             "coap_read_u32",
             "cloudevents_u32"
           ],

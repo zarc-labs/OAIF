@@ -8,6 +8,44 @@ from oaif import native
 EX=ROOT/"examples/bindings/observation.yaml"
 VALUES=("0","1","305419896","4294967295")
 
+def refusal_rows(first_label):
+    """The (reported text, reviewed text) rows of one refusal table, proven to hold live calls.
+
+    Each table asks a pinned library to do something out of its domain and compares the reported
+    ``Type: message`` against the reviewed answer. The rows used to be expression strings handed to
+    ``eval``, so the label in the refusal and the expression measured were two objects that could
+    drift apart. A row is now (label, the call itself, answer); this reads the file back and refuses
+    a table where a row is not two string constants and a zero-argument lambda, or where the call is
+    not structurally the expression its own label names.
+    """
+    tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+    tables=[]
+    for node in ast.walk(tree):
+        if not isinstance(node,ast.For) or not isinstance(node.target,ast.Tuple):continue
+        if [getattr(t,"id",None) for t in node.target.elts]!=["label","action","answer"]:continue
+        if not isinstance(node.iter,ast.Tuple) or not node.iter.elts:continue
+        tables.append(node.iter.elts)
+    for rows in tables:
+        parsed=[]
+        for element in rows:
+            if not (isinstance(element,ast.Tuple) and len(element.elts)==3):break
+            label,action,answer=element.elts
+            if not (isinstance(label,ast.Constant) and isinstance(label.value,str)):break
+            if not isinstance(action,ast.Lambda) or action.args.args or action.args.posonlyargs \
+                    or action.args.vararg or action.args.kwarg or action.args.kwonlyargs:
+                raise AssertionError(f"row {label.value!r} is not a call taking no arguments")
+            if not (isinstance(answer,ast.Constant) and isinstance(answer.value,str)):break
+            parsed.append((label.value,action.body,answer.value))
+        if parsed and parsed[0][0]==first_label:
+            for label,body,answer in parsed:
+                # The label is what the refusal interpolates; the body is what runs. They must be one
+                # expression, compared structurally so spacing in either spelling stays acceptable.
+                want=ast.dump(ast.parse(label,mode="eval").body)
+                if want!=ast.dump(body):
+                    raise AssertionError(f"row labelled {label!r} runs {ast.unparse(body)!r}")
+            return [(label,answer) for label,_,answer in parsed]
+    raise AssertionError(f"no reviewed refusal table beginning {first_label!r}")
+
 class NativeBindings(unittest.TestCase):
     def setUp(self):
         self.doc=load(EX)
@@ -96,3 +134,191 @@ class NativeBindings(unittest.TestCase):
             swallowed+=[c.lineno for c in statements if isinstance(c,ast.Call)
                         and getattr(c.func,"id",None)=="fail"]
         self.assertEqual(swallowed,[],f"refusal reports swallowable by their own guard at lines {swallowed}")
+
+    def test_native_handlers_never_catch_interpreter_signals(self):
+        """No slice may swallow the exceptions that end a process.
+
+        ``KeyboardInterrupt`` and ``SystemExit`` inherit from ``BaseException``, not ``Exception``,
+        so a handler written against ``BaseException`` turns an operator's interrupt or a library's
+        shutdown request into a recorded responder error and lets the exchange continue as if
+        nothing happened. The two review threads that used to do this report ordinary errors and let
+        the signal end the thread, which the slice then sees as a wedged or absent responder.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        broad=[]
+        for node in ast.walk(tree):
+            if not isinstance(node,ast.ExceptHandler) or node.type is None:continue
+            named=[node.type] if isinstance(node.type,ast.Name) else (
+                list(node.type.elts) if isinstance(node.type,ast.Tuple) else [])
+            if any(isinstance(n,ast.Name) and n.id=="BaseException" for n in named):
+                broad.append(node.lineno)
+        self.assertEqual(broad,[],f"handlers catching BaseException at lines {broad}")
+
+    def test_native_socket_binds_only_take_the_kernel_assigned_port(self):
+        """Every raw socket the slices bind asks for a port instead of claiming one it probed.
+
+        A number learned from a socket that is then closed is available to any other process for
+        the whole interval before the real listener binds it, so the reported port and the port
+        actually listening can differ. Binding 0 removes the window: the kernel assigns a port that
+        this socket already holds. ``_loopback_port`` remains the one place a number is probed for a
+        middleware that offers no public way to read its own assignment back, and this guard is
+        what stops a new leg from re-introducing the probe-then-rebind shape.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        # Names the file assigns from some socket's own getsockname(), e.g. ``port=probe.getsockname()[1]``.
+        borrowed=set()
+        for node in ast.walk(tree):
+            if not isinstance(node,ast.Assign) or len(node.targets)!=1:continue
+            target=node.targets[0]
+            if not isinstance(target,ast.Name):continue
+            walk=node.value
+            while isinstance(walk,ast.Subscript):walk=walk.value
+            if isinstance(walk,ast.Call) and isinstance(walk.func,ast.Attribute) \
+                    and walk.func.attr=="getsockname":
+                borrowed.add(target.id)
+        probed=[]
+        for node in ast.walk(tree):
+            if not isinstance(node,ast.Call) or not isinstance(node.func,ast.Attribute) \
+                    or node.func.attr!="bind" or not node.args:continue
+            port=node.args[0]
+            if not isinstance(port,ast.Tuple) or len(port.elts)<2:continue
+            slot=port.elts[1]
+            if isinstance(slot,ast.Constant) and slot.value==0:continue
+            if isinstance(slot,ast.Name) and slot.id in borrowed:
+                probed.append((node.lineno,slot.id))
+                continue
+            probed.append((node.lineno,ast.dump(slot)))
+        self.assertEqual(probed,[],f"sockets bound to a port they did not reserve at {probed}")
+        # The positive control: the guard reads real binds, so an unguarded ``bind(("127.0.0.1", 0))``
+        # must be present for the empty list above to mean anything.
+        self.assertTrue(any(isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)
+                            and n.func.attr=="bind" for n in ast.walk(tree)),
+                        "no socket bind remains in the slices, so this guard measures nothing")
+
+    def test_native_reports_no_pinned_expression_as_text(self):
+        """The slices never hand a string to the interpreter to find out what a call does.
+
+        Expression text evaluated at runtime is invisible to a reader and to a refactor: renaming
+        ``dv`` or ``cu`` leaves a string that no longer names anything, and the refusal it produces
+        then describes a call the file does not contain. Every reviewed out-of-domain case is now a
+        real expression in a table row, so this guard is what keeps the property global.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        dynamic=[]
+        for node in ast.walk(tree):
+            if not isinstance(node,ast.Call):continue
+            name=getattr(node.func,"id",None) or getattr(node.func,"attr",None)
+            if name in ("eval","exec","compile"):dynamic.append((node.lineno,name))
+        self.assertEqual(dynamic,[],f"expressions evaluated from text at {dynamic}")
+
+    def test_native_cuda_handle_wrapper_refusals_are_live_calls(self):
+        """The six wrapper-domain cases the CUDA host slice reports on."""
+        self.assertEqual(refusal_rows("dv.CUdevice(2**64)"),[
+            ("dv.CUdevice(2**64)","OverflowError: Python int too large to convert to C long"),
+            ("dv.CUstream(-1)","OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
+            ("dv.CUstream(2**64)","OverflowError: Python int too large to convert to C unsigned long"),
+            ("dv.CUdeviceptr(-1)","OverflowError: can't convert negative value to unsigned PY_LONG_LONG"),
+            ("dv.CUdevice(None)","TypeError: an integer is required"),
+            ("dv.CUstream('x')","TypeError: an integer is required")])
+
+    def test_native_cuda_error_code_refusals_are_live_calls(self):
+        """The seven error-table domain cases, which mix the runtime and driver enumerations."""
+        self.assertEqual(refusal_rows("rt.cudaGetErrorName(-1)"),[
+            ("rt.cudaGetErrorName(-1)","OverflowError: value too large to convert to enum cudaError"),
+            ("rt.cudaGetErrorName('nope')","ValueError: invalid literal for int() with base 10: 'nope'"),
+            ("dv.CUresult(35)","ValueError: 35 is not a valid CUresult"),
+            ("dv.CUresult(-1)","ValueError: -1 is not a valid CUresult"),
+            ("rt.cudaError_t(999999)","ValueError: 999999 is not a valid cudaError_t"),
+            ("rt.cudaError_t('x')","ValueError: x is not a valid cudaError_t"),
+            ("dv.CUmemorytype(9)","ValueError: 9 is not a valid CUmemorytype")])
+
+    def test_native_cuda_ptx_version_refusals_are_live_calls(self):
+        """The four PTX header cases, including the one whose answer interpolates a byte literal."""
+        self.assertEqual(refusal_rows("cu.get_ptx_ver(b'.version 8.5')"),[
+            ("cu.get_ptx_ver(b'.version 8.5')","TypeError: cannot use a string pattern on a bytes-like object"),
+            ("cu.get_ptx_ver('no directive')","ValueError: No .version directive found in PTX source. Is it a valid PTX?"),
+            ("cu.get_minimal_required_cuda_ver_from_ptx_ver('99.9')","ValueError: Unknown or unsupported PTX ISA version: 99.9"),
+            ("cu.get_minimal_required_cuda_ver_from_ptx_ver(b'8.5')","ValueError: Unknown or unsupported PTX ISA version: b'8.5'")])
+
+    def test_native_rocm_argument_type_refusals_are_live_calls(self):
+        """The seven HIP argument-domain cases the ROCm host slice reports on."""
+        self.assertEqual(refusal_rows("hip.hipGetErrorName(1)"),[
+            ("hip.hipGetErrorName(1)","TypeError: argument 'hip_error' must be of type '_hipError_t__Base'"),
+            ("hip.hipGetErrorString('x')","TypeError: argument 'hipError' must be of type '_hipError_t__Base'"),
+            ("hip.hipDeviceGetAttribute(0,0)","TypeError: argument 'attr' must be of type '_hipDeviceAttribute_t__Base'"),
+            ("hip.hipStreamCreate(0)","TypeError: hipStreamCreate() takes no arguments (1 given)"),
+            ("hip.hipError_t(4242)","ValueError: 4242 is not a valid hipError_t"),
+            ("hip.hipError_t('x')","ValueError: 'x' is not a valid hipError_t"),
+            ("hip.hipMemcpyKind(999)","ValueError: 999 is not a valid hipMemcpyKind")])
+
+    def test_native_rocm_pointer_wrapper_refusals_are_live_calls(self):
+        """The five pointer/event/stream wrapper cases, whose texts come from the vendored layer."""
+        self.assertEqual(refusal_rows("hip.hipDeviceptr_t('x')"),[
+            ("hip.hipDeviceptr_t('x')","TypeError: unsupported input type: '<class 'str'>'"),
+            ("hip.hipStream_t(1.5)","TypeError: unsupported input type: '<class 'float'>'"),
+            ("hip.hipDeviceptr_t(2**64)","OverflowError: Python int too large to convert to C unsigned long"),
+            ("hip.hipEvent_t(2**80)","OverflowError: Python int too large to convert to C unsigned long"),
+            ("hip.hipStream_t(2**64)","OverflowError: Python int too large to convert to C unsigned long")])
+
+    def test_native_broad_handlers_record_what_they_caught(self):
+        """A handler written against Exception either names the exception or is paired with a probe guard.
+
+        Discarding the exception object is what lets a renamed dependency read as the pinned library
+        refusing an input: the recorded outcome is a bare boolean, so an AttributeError from a changed
+        signature and a ValueError from a real domain refusal look identical in the campaign. Each
+        handler now binds the exception and puts its class name in what it records, or it sits behind a
+        BROKEN_PROBE handler that reports the names which can only mean the probe itself broke.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        silent=[]
+        for node in ast.walk(tree):
+            if not isinstance(node,ast.Try):continue
+            for handler in node.handlers:
+                if not (isinstance(handler.type,ast.Name) and handler.type.id=="Exception"):continue
+                used=handler.name is not None and any(
+                    isinstance(n,ast.Name) and n.id==handler.name
+                    for statement in handler.body for n in ast.walk(statement))
+                guarded=any(h.type is not None and "BROKEN_PROBE" in ast.unparse(h.type)
+                            for h in node.handlers if h is not handler)
+                if not (used or guarded):silent.append(handler.lineno)
+        self.assertEqual(silent,[],f"handlers discarding the exception they caught at lines {silent}")
+        # Positive control: broad handlers exist, so an empty list above is a statement about them.
+        self.assertTrue(any(isinstance(h,ast.ExceptHandler) and isinstance(h.type,ast.Name)
+                            and h.type.id=="Exception" for h in ast.walk(tree)),
+                        "no broad handler remains in the slices, so this guard measures nothing")
+
+    def test_native_library_presence_is_recorded_never_a_verdict(self):
+        """The binding-layer slices measure the loader but are decided by the reviewed library texts.
+
+        The CUDA leg used to refuse the moment ctypes.util found cudart or cuda, before measuring
+        anything. That made the recorded outcome of a frozen candidate depend on a package the
+        contract never mentions, and it was wrong twice over: a runtime library present on a machine
+        with no accelerator still reaches no device, and the pinned layer searches for its own soname
+        spellings, so the loader can resolve a library the layer then refuses to open. Presence is now
+        recorded per profile under ENVIRONMENT and written into the drift message it would explain.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        functions={n.name:n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)}
+        recorded=[]
+        for name in ("_cuda_host_bindings_exchange","_rocm_host_bindings_exchange"):
+            leg=functions[name]
+            called=[c for c in ast.walk(leg) if isinstance(c,ast.Call)
+                    and getattr(c.func,"id",None)=="_loader_observation"]
+            self.assertEqual(len(called),1,f"{name} records {len(called)} loader observations")
+            # Positive control: these legs are full of conditionals, so refusing to branch on this
+            # particular one is a statement about the loader probe rather than an empty scan.
+            self.assertTrue(any(isinstance(s,ast.If) for s in ast.walk(leg)),f"{name} has no branch")
+            for node in ast.walk(leg):
+                if isinstance(node,ast.If) and any(getattr(c.func,"attr",None)=="find_library"
+                        for c in ast.walk(node.test) if isinstance(c,ast.Call)):
+                    recorded.append((name,node.lineno))
+        self.assertEqual(recorded,[],f"library presence still decides an outcome at {recorded}")
+        helper=functions["_loader_observation"]
+        self.assertTrue(any(isinstance(c,ast.Call) and getattr(c.func,"attr",None)=="find_library"
+                            for c in ast.walk(helper)),"the loader probe no longer asks the loader")
+        written=[t for n in ast.walk(helper) if isinstance(n,ast.Assign)
+                 for t in n.targets if isinstance(t,ast.Subscript)
+                 and getattr(t.value,"id",None)=="ENVIRONMENT"]
+        self.assertEqual(len(written),1,"the observation is not recorded under ENVIRONMENT")
+        self.assertIn("ENVIRONMENT",{getattr(t,"id",None) for n in ast.walk(tree)
+                                    if isinstance(n,ast.Assign) for t in n.targets})

@@ -34,6 +34,20 @@ GUIDE = ROOT / "specification" / "engineering-guide.md"
 EX = ROOT / "examples"
 VERIFY = ROOT / ".github" / "workflows" / "verify.yml"
 REPO = ROOT / ".github" / "workflows"
+DEPENDABOT = ROOT / ".github" / "dependabot.yml"
+WRAPPER = REPO / "shared-free-quality-review.yml"
+# The organisation-side advisory review this repository delegates to, measured 2026-12-19 as the
+# same target and revision carried by the ZARC and ZARC-Studio copies of the wrapper.
+CANONICAL_REVIEW = "zarc-labs/.github/.github/workflows/shared-free-quality-review.yml"
+# The two labels Dependabot itself applies here, measured from this repository's own Dependabot
+# pull requests (#260 for pip, #255 for github-actions), and the label naming the regeneration step
+# that a grouped proposal still needs from a person. `labels` replaces the defaults rather than
+# adding to them, so the pins below exist to keep the defaults.
+ECOSYSTEM_LABELS = {"pip": "python", "github-actions": "github_actions"}
+REGEN_LABEL = "freeze-manifest-repin-required"
+REGEN_LABEL_PREFIX = "freeze-manifest-"
+EXACT_PIN = re.compile(r"\A(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)"
+                       r"(?:\s*\[[^]]*\])?\s*==\s*(?P<version>[^;\s]+)(?:\s*;.*)?\Z")
 START, END, AS_OF = "2026-01-01T00:00:00Z", "2026-12-31T00:00:00Z", "2026-06-01T00:00:00Z"
 # Modules whose undispatched public functions are deliberate: they need a live target
 # environment and the guide routes the engineer to the test campaign instead of a subcommand.
@@ -45,6 +59,25 @@ COMMAND_TOKEN = re.compile(r"`python -m oaif ([a-z][a-z0-9-]*)(?=[\s`])")
 
 def module_names():
     return sorted(path.stem for path in PKG.glob("*.py"))
+
+
+def site_secret_shapes():
+    """The refusal set of tests/test_status.py, read from that file instead of restated here.
+
+    Two measured reasons. Restating the literals would place credential-shaped byte sequences inside
+    this module, which the generated site publishes: README.md cites this file by path and
+    oaif/status.py publishes a cited committed file, so tests/test_status.py's own guard would refuse
+    the record this very assertion is meant to protect. Deriving also keeps the two sets from drifting:
+    an assertion that scans for a private copy of the shapes proves nothing about the shipped ones.
+    """
+    tree = ast.parse((ROOT / "tests" / "test_status.py").read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+                getattr(target, "id", "") == "SECRET_SHAPES" for target in node.targets):
+            shapes = [ast.literal_eval(element) for element in node.value.elts]
+            assert shapes, "the published-shape guard lost its set"
+            return shapes
+    raise AssertionError("tests/test_status.py no longer defines SECRET_SHAPES at module level")
 
 
 def module_tree(name):
@@ -376,6 +409,229 @@ class CliSurface(unittest.TestCase):
         for run in runs:
             self.assertNotIn("| head", run,
                              "head closes a pipe early and exits 141 under pipefail; drain with sed")
+
+    def test_cli_ci_publishes_a_self_checking_evidence_set(self):
+        """The consolidated verdict must outlive its own job log, and an empty set must be red.
+
+        Audit item F14 was that the freeze evidence existed only in retention-limited logs. These
+        are the shape assertions that keep that from being quietly undone: one artifact, pinned
+        action, explicit retention, a refusal on an empty file set, an always() guard so a red
+        campaign still publishes the evidence that explains it, and an evidence root outside the
+        working tree (oaif/baseline.py refuses to pin uncommitted bytes, so evidence written inside
+        the repository would fail the very freeze check it records).
+        """
+        workflow = yaml.safe_load(VERIFY.read_text(encoding="utf-8"))
+        steps = workflow["jobs"]["verify"]["steps"]
+        uploads = [step for step in steps
+                   if step.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual(len(uploads), 1, "the evidence route must be one upload, not several")
+        upload = uploads[0]
+        sha = upload["uses"].split("@", 1)[1]
+        self.assertRegex(sha, r"\A[0-9a-f]{40}\Z", "the upload action must be pinned to a commit")
+        options = upload["with"]
+        self.assertEqual(options["if-no-files-found"], "error",
+                         "an empty evidence set has to fail the run, not warn")
+        self.assertIsInstance(options["retention-days"], int)
+        self.assertTrue(1 <= options["retention-days"] <= 90,
+                        "retention must be explicit and inside the documented ceiling")
+        self.assertEqual(upload["if"], "always()",
+                         "a red campaign is exactly when the evidence is needed")
+        self.assertNotIn("GITHUB_WORKSPACE", options["path"])
+        self.assertIn("runner.temp", options["path"],
+                      "evidence must not be written into the tracked working tree")
+        named = [step for step in steps if step.get("name") == "Assemble the durable verification evidence"]
+        self.assertEqual(len(named), 1, "the evidence assembly step is a named contract")
+        assemble = named[0]
+        self.assertEqual(assemble["if"], "always()")
+        for artifact in ("baseline-verify.json", "digest-index.json", "site-record.json",
+                         "suite-census.json", "unittest-discover.log", "evidence-manifest.json"):
+            self.assertIn(artifact, assemble["run"], f"{artifact} left the evidence set")
+        self.assertIn("sys.exit(1)", assemble["run"],
+                      "the assembler no longer refuses an incomplete evidence set")
+        campaign = [step for step in steps if "unittest discover -s tests" in step.get("run", "")]
+        self.assertEqual(len(campaign), 1, "the consolidated campaign left the required job")
+        self.assertIn("tee", campaign[0]["run"],
+                      "redirecting the campaign instead of teeing it loses the console record")
+        # Nothing credential-shaped may ride into the artifact, by the site's own standard. The set
+        # is read out of the module that defines it; see site_secret_shapes for why it is not restated.
+        raw = VERIFY.read_bytes()
+        for shape in site_secret_shapes():
+            self.assertNotIn(shape, raw)
+        # A credential reaching the artifact has to be named by the job that writes it, and naming it
+        # in an env block is as effective as naming it in a run block. So every field of every step is
+        # scanned, and the checkout that could otherwise leave a token in .git must not persist one.
+        for step in steps:
+            surface = json.dumps(step, sort_keys=True)
+            self.assertNotIn("secrets.", surface, "no workflow secret may reach an evidence step")
+            self.assertNotIn("github.token", surface, "the installation token is the same credential")
+        checkout = [step for step in steps if step.get("uses", "").startswith("actions/checkout@")]
+        self.assertEqual(len(checkout), 1, "the required job needs exactly one checkout")
+        self.assertIs(checkout[0]["with"]["persist-credentials"], False,
+                      "a persisted credential sits in the working tree the evidence is collected from")
+
+    def test_cli_ci_records_the_environment_and_refuses_pin_divergence(self):
+        """Reproducibility inside the honest limit: record the resolution, refuse a drift.
+
+        The requirement files carry no hashes, so the run cannot verify digests it does not have,
+        and inventing them would be worse than omitting them. What this job does instead is assert
+        that every pin in both committed requirement files is an exact pin and that the installed
+        distributions match it, then carry the resolved environment and the digests of the pin files
+        into the evidence artifact so a later reader can tell which resolution produced a verdict.
+        The assertion here is that the refusal exists, runs after the install and before the
+        campaign, and that no fake-hash flag was introduced to stand in for it.
+        """
+        workflow = yaml.safe_load(VERIFY.read_text(encoding="utf-8"))
+        steps = workflow["jobs"]["verify"]["steps"]
+        order = [step.get("name") or step.get("run", "").strip() for step in steps]
+        index = {name: position for position, name in enumerate(order)}
+        install = next(position for position, step in enumerate(steps)
+                       if "pip install -r requirements-verification.txt" in step.get("run", ""))
+        guard = index["Require the installed set to match the pins"]
+        campaign = next(position for position, step in enumerate(steps)
+                        if "unittest discover -s tests" in step.get("run", ""))
+        self.assertTrue(install < guard < campaign,
+                        "the pin guard must run after the install it audits and before the campaign")
+        text = steps[guard]["run"]
+        self.assertIn("importlib.metadata", text)
+        for source in ("requirements.txt", "requirements-verification.txt"):
+            self.assertIn(f'"{source}"', text, f"{source} is not audited against the pins")
+        self.assertIn("sys.exit(1)", text, "a divergent resolution no longer fails the run")
+        self.assertIn("not an exact pin", text, "an unpinned requirement line must be refused")
+        assembled = [step for step in steps
+                     if step.get("name") == "Assemble the durable verification evidence"][0]["run"]
+        for record in ("pip-freeze.txt", "requirements-digests.txt"):
+            self.assertIn(record, assembled, f"the resolved-environment record {record} is missing")
+        for step in steps:
+            # Comment lines explain what the job declines to do; only a command can do it.
+            command = "\n".join(line for line in step.get("run", "").splitlines()
+                                if not line.strip().startswith("#"))
+            self.assertNotIn("--require-hashes", command,
+                             "hash enforcement needs hashes the pin files do not carry")
+            self.assertNotIn("--no-deps", command, "installing without dependencies would hide the drift")
+
+    def test_cli_dependabot_groups_updates_and_names_the_regeneration(self):
+        """Dependabot proposals must arrive bounded, and only with keys the schema documents.
+
+        Audit item F3 was that every update proposal was red by construction here: both requirement
+        files and every action ref are rows of the freeze inventory, so a bump changes a digest the
+        required check compares, and the regeneration that fixes it is a human commit in the same
+        pull request (CONTRIBUTING.md). Grouping one ecosystem into one pull request bounds that
+        cost; it cannot remove it, and nothing here pretends otherwise. The allowlist below is the
+        load-bearing part of this test: an invented option key is silently ignored by the platform,
+        so a config that "worked" in review could be doing nothing, and each listed key is taken
+        from the Dependabot options reference rather than from memory.
+        """
+        config = yaml.safe_load(DEPENDABOT.read_text(encoding="utf-8"))
+        self.assertEqual(list(config), ["version", "updates"],
+                          "only the documented top-level keys may appear")
+        self.assertEqual(config["version"], 2)
+        entry_keys = {"package-ecosystem", "directory", "target-branch", "schedule",
+                      "open-pull-requests-limit", "commit-message", "labels", "groups"}
+        group_keys = {"applies-to", "patterns"}
+        entries = {e["package-ecosystem"]: e for e in config["updates"]}
+        self.assertEqual(list(entries), ["pip", "github-actions"])
+        for ecosystem, entry in entries.items():
+            with self.subTest(ecosystem=ecosystem):
+                self.assertFalse(set(entry) - entry_keys,
+                                 f"{ecosystem} uses an option the Dependabot schema does not define")
+                self.assertEqual(entry["directory"], "/")
+                self.assertEqual(entry["target-branch"], "pre-main",
+                                 "CONTRIBUTING.md directs changes to pre-main, not to main")
+                self.assertEqual(entry["schedule"], {"interval": "weekly"})
+                self.assertIsInstance(entry["open-pull-requests-limit"], int)
+                self.assertTrue(0 < entry["open-pull-requests-limit"] <= 5,
+                                "a zero limit disables updates and a large one removes the bound")
+                self.assertEqual(entry["commit-message"], {"prefix": "deps"})
+                groups = entry["groups"]
+                self.assertEqual(len(groups), 1, "one grouped pull request per ecosystem per week")
+                identifier, group = next(iter(groups.items()))
+                self.assertRegex(identifier, r"\A[A-Za-z](?:[A-Za-z|_-]*[A-Za-z])?\Z",
+                                 "a group identifier must start and end with a letter")
+                self.assertFalse(set(group) - group_keys,
+                                 f"the {ecosystem} group uses an undocumented criterion")
+                self.assertEqual(group["applies-to"], "version-updates",
+                                 "grouping security updates would delay one fix behind another review")
+                self.assertEqual(group["patterns"], ["*"],
+                                 "a pattern narrower than * leaves ungrouped pull requests behind")
+                # labels replaces the defaults, so a list that drops one is a silent regression.
+                labels = entry["labels"]
+                self.assertIsInstance(labels, list)
+                self.assertIn("dependencies", labels, "labels replace defaults, so retain this one")
+                self.assertIn(ECOSYSTEM_LABELS[ecosystem], labels,
+                              "the measured ecosystem label of this repository must stay")
+                self.assertEqual([label for label in labels if label.startswith(REGEN_LABEL_PREFIX)],
+                                 [REGEN_LABEL], "exactly one label must name the regeneration step")
+                for label in labels:
+                    self.assertIsInstance(label, str)
+                    self.assertTrue(label.strip(), "an empty label is dropped by the platform")
+        # The premise the grouping answers must stay measurable, not remembered: the freeze record
+        # carries a row for each pinned surface, so a bump really does stale it.
+        manifest = json.loads((ROOT / "governance" / "baseline-2.0.0.json").read_text(encoding="utf-8"))
+        rows = {row["path"] for row in manifest["files"]}
+        for surface in ("requirements.txt", "requirements-verification.txt"):
+            self.assertIn(surface, rows, f"{surface} left the freeze inventory, so F3's premise is stale")
+        # And the surfaces that config claims to cover really are the surfaces CI installs: every
+        # requirement line is an exact pin or a single -r reference, and no action ref is left
+        # tag-pinned, since an unpinned ref would be an update with no SHA row for anyone to bump.
+        for surface in ("requirements.txt", "requirements-verification.txt"):
+            lines = [line.split("#", 1)[0].strip()
+                     for line in (ROOT / surface).read_text(encoding="utf-8").splitlines()]
+            for line in [line for line in lines if line]:
+                self.assertTrue(EXACT_PIN.match(line) or line == "-r requirements.txt",
+                                f"{surface}: neither an exact pin nor the -r line: {line}")
+        uses = re.compile(r"uses:\s*(?P<ref>[^\s#]+)@(?P<rev>\S+)")
+        for workflow in sorted(REPO.glob("*.yml")):
+            for pin in uses.finditer(workflow.read_text(encoding="utf-8")):
+                with self.subTest(workflow=workflow.name, action=pin.group("ref")):
+                    self.assertRegex(pin.group("rev"), r"\A[0-9a-f]{40}\Z",
+                                     "an action reference is not pinned to a commit SHA")
+
+    def test_cli_shared_review_wrapper_stays_a_pinned_read_only_delegation(self):
+        """Audit item F8 resolved to keep-and-pin, so the reason has to survive as an assertion.
+
+        The deletion case rested on "nothing references this workflow", which is a measurement
+        failure rather than a finding: the organisation code-search index returns one of the four
+        copies of this filename that exist, and the estate census (repository contents API,
+        2026-12-19) finds the same dispatch-only wrapper in ZARC, ZARC-Studio and OAIF, all pinned to
+        one canonical revision in zarc-labs/.github. That canonical job is advisory by construction,
+        so attaching it to a required trigger could not gate anything; the file's value is that an
+        operator can request the review against a chosen revision without editing the repository.
+        What is worth pinning is therefore the delegation's reach: dispatch-only, read-only, pinned by
+        commit, no inputs, no secrets, and still uncalled by any workflow here. Red cases are removal,
+        a widened trigger set, a write permission, a tag-pinned or path-moved delegation, an added
+        with or secrets block, and a new in-tree caller that would make the declaration stale.
+        """
+        self.assertTrue(WRAPPER.is_file(), "the declared advisory entry point was removed")
+        workflow = yaml.safe_load(WRAPPER.read_text(encoding="utf-8"))
+        self.assertEqual(workflow["name"], "Shared free quality review")
+        triggers = workflow["on"] if "on" in workflow else workflow[True]
+        self.assertEqual(list(triggers), ["workflow_dispatch"],
+                         "this wrapper is dispatch-only; a push or pull_request trigger would make it "
+                         "a run nobody asked for, and workflow_call would let another repository drive it")
+        self.assertEqual(workflow["permissions"], {"contents": "read"},
+                         "the delegation must keep the least privilege the header comment declares")
+        self.assertEqual(list(workflow["jobs"]), ["quality"])
+        job = workflow["jobs"]["quality"]
+        self.assertEqual(sorted(job), ["uses"],
+                         "a with or secrets block would widen what the organisation-side review can reach")
+        target, _, revision = job["uses"].partition("@")
+        self.assertEqual(target, CANONICAL_REVIEW, "the delegation no longer targets the canonical workflow")
+        self.assertRegex(revision, r"\A[0-9a-f]{40}\Z", "the delegation must be pinned to a commit")
+        # The estate pattern this file's justification rests on: the same delegation, byte-identical,
+        # is what the sibling repositories carry, so a divergence here is a fork of the pattern.
+        self.assertEqual(WRAPPER.read_text(encoding="utf-8").splitlines()[-1],
+                         f"    uses: {CANONICAL_REVIEW}@{revision}")
+        # Declared dormant, not orphaned: nothing in this repository calls it.
+        for other in sorted(REPO.glob("*.yml")):
+            if other == WRAPPER:
+                continue
+            doc = yaml.safe_load(other.read_text(encoding="utf-8"))
+            with self.subTest(workflow=other.name):
+                self.assertNotIn(WRAPPER.name, other.read_text(encoding="utf-8"),
+                                 "a caller would make the dispatch-only declaration in the wrapper stale")
+                other_triggers = doc["on"] if "on" in doc else doc[True]
+                self.assertNotIn("workflow_run", other_triggers,
+                                 "a workflow_run trigger would couple two verdicts and can self-cancel")
 
     def test_cli_qualification_template_and_assess_execute(self):
         """The qualification pair round-trips through the CLI for a real catalog target.

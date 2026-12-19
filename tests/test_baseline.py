@@ -17,8 +17,21 @@ from jsonschema import Draft202012Validator
 from oaif.baseline import (COUNTS, MANIFEST, RELATION_ANCESTOR, RELATION_DIVERGENT, RELATION_EQUAL,
                            RELATION_UNDETERMINED, VERDICT_RELATIONS, build, recheck_verdict_relation,
                            verify, verdict_relation, write)
-from oaif.contract import ROOT, InvalidContract, load, read_local_schema, structural
+from oaif.contract import DATA_DIRS, ROOT, InvalidContract, load, read_local_schema, structural
 
+
+def resolver_root(directory):
+    """A root the resource resolver accepts, for a write whose target must not touch this tree.
+
+    ``write`` resolves its target through the same resolver every reader uses, which reads
+    ``oaif.contract.ROOT``; patching ``oaif.baseline.ROOT`` no longer moves it. A stub on that
+    dead name would leave the manifest landing in the real checkout while the assertion checked
+    an unrelated temporary directory.
+    """
+    root = pathlib.Path(directory)
+    for name in DATA_DIRS:
+        (root / name).mkdir()
+    return root
 VERDICT_RUN = 50479745799
 VERDICT_TESTS = 426
 VERDICT_REVISION = "eb13d1b58255692efd59f9bc05216fd3713722ec"
@@ -175,7 +188,7 @@ class BaselineChecks(unittest.TestCase):
                     "verdict_revision_relation": RELATION_ANCESTOR,
                     "files": [{"path": "a", "sha256": "0" * 64, "size": 1}]}
         with tempfile.TemporaryDirectory() as directory:
-            root = pathlib.Path(directory)
+            root = resolver_root(directory)
             target = root / "candidate.json"
             seen = []
 
@@ -183,7 +196,7 @@ class BaselineChecks(unittest.TestCase):
                 seen.append((report, target.exists()))
                 return {"status": "FROZEN_REVIEW_CANDIDATE"}
 
-            with mock.patch("oaif.baseline.ROOT", root), \
+            with mock.patch("oaif.contract.ROOT", root), \
                  mock.patch("oaif.baseline.build", return_value=manifest) as built, \
                  mock.patch("oaif.baseline.verify", side_effect=record):
                 outcome = write(1, 1, "b" * 40, "a" * 40, "candidate.json")
@@ -193,6 +206,8 @@ class BaselineChecks(unittest.TestCase):
                              "the record was not verified before the bytes landed")
             self.assertEqual(seen[0][0], manifest)
             self.assertTrue(target.is_file())
+            self.assertFalse((ROOT / "candidate.json").exists(),
+                             "the record target resolved against a root other than the one under test")
             self.assertEqual(target.read_bytes(),
                              (json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
             self.assertEqual(outcome["files_pinned"], len(manifest["files"]))
@@ -204,10 +219,10 @@ class BaselineChecks(unittest.TestCase):
     def test_fbw_refusal_leaves_an_existing_record_untouched(self):
         original = (ROOT / MANIFEST).read_bytes()[:256]
         with tempfile.TemporaryDirectory() as directory:
-            root = pathlib.Path(directory)
+            root = resolver_root(directory)
             target = root / "candidate.json"
             target.write_bytes(original)
-            with mock.patch("oaif.baseline.ROOT", root), \
+            with mock.patch("oaif.contract.ROOT", root), \
                  mock.patch("oaif.baseline.build", return_value={"files": []}), \
                  mock.patch("oaif.baseline.verify", side_effect=InvalidContract("refused")):
                 with self.assertRaises(InvalidContract):
@@ -220,17 +235,20 @@ class BaselineChecks(unittest.TestCase):
         # be able to land it elsewhere, and no platform path syntax may bypass that.
         manifest = {"format": "oaif.baseline/2.0.0", "source_revision": "a" * 40, "files": []}
         with tempfile.TemporaryDirectory() as directory:
-            root = pathlib.Path(directory)
+            root = resolver_root(directory)
             for declared in ("../outside.json", "/tmp/outside.json", "sub/../../escape.json",
                              "sub\\..\\escape.json"):
                 with self.subTest(target=declared), \
-                     mock.patch("oaif.baseline.ROOT", root), \
+                     mock.patch("oaif.contract.ROOT", root), \
                      mock.patch("oaif.baseline.build", return_value=manifest), \
                      mock.patch("oaif.baseline.verify", return_value={}):
                     with self.assertRaises(InvalidContract):
                         write(1, 1, "b" * 40, "a" * 40, declared)
-            self.assertEqual(list(root.iterdir()), [],
+            self.assertEqual([item.name for item in root.iterdir() if not item.is_dir()], [],
                              "a refused target still received manifest bytes")
+            for name in ("outside.json", "escape.json"):
+                self.assertFalse((ROOT / name).exists(),
+                                 f"a refused target landed in the checkout instead: {name}")
 
 
 class VerdictAttestsOnlyItsOwnLineage(unittest.TestCase):
@@ -284,7 +302,13 @@ class VerdictAttestsOnlyItsOwnLineage(unittest.TestCase):
                              "not assumed")
 
     def test_fbw_derived_fields_follow_the_inputs_and_carry_no_retired_spelling(self):
-        with mock.patch("oaif.baseline._git", return_value=b""), \
+        def stub(*args):
+            # The census refuses an empty inventory, so the stub answers ls-files with the one
+            # path the walk excludes anyway. An empty reply here would fire that guard rather than
+            # reach the derived fields this case measures.
+            return (MANIFEST + "\0").encode("utf-8") if args[0] == "ls-files" else b""
+
+        with mock.patch("oaif.baseline._git", side_effect=stub), \
              mock.patch("oaif.baseline._git_rc", return_value=0):
             behind = build(VERDICT_RUN, VERDICT_TESTS, "b" * 40, "a" * 40)
             settled = build(VERDICT_RUN, VERDICT_TESTS, "a" * 40, "a" * 40)
