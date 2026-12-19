@@ -89,6 +89,30 @@
         }
       ]
     },
+    "producer": {
+      "$ref": "#/$defs/party"
+    },
+    "consumer": {
+      "$ref": "#/$defs/party"
+    },
+    "platform": {
+      "$ref": "#/$defs/attribute"
+    },
+    "compiler_build": {
+      "$ref": "#/$defs/attribute"
+    },
+    "transport": {
+      "$ref": "#/$defs/attribute"
+    },
+    "configuration": {
+      "$ref": "#/$defs/attribute"
+    },
+    "test_version": {
+      "$ref": "#/$defs/attribute"
+    },
+    "binding_hashes": {
+      "$ref": "#/$defs/binding_set"
+    },
     "scope": {
       "type": "string",
       "minLength": 1,
@@ -181,6 +205,199 @@
         ],
         "additionalProperties": false
       }
+    },
+    "timestamps": {
+      "type": "object",
+      "properties": {
+        "evidence_collected": {
+          "$ref": "#/$defs/stamp"
+        },
+        "record_asserted": {
+          "$ref": "#/$defs/stamp"
+        }
+      },
+      "required": [
+        "evidence_collected",
+        "record_asserted"
+      ],
+      "additionalProperties": false
+    },
+    "failures": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/failure"
+      }
+    },
+    "not_run_checks": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/not_run_check"
+      }
+    },
+    "approver": {
+      "type": "object",
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "$ref": "#/$defs/text"
+        },
+        "basis": {
+          "enum": [
+            "NOT_RECORDED",
+            "SELF_ATTESTED",
+            "AI_AUTHORED",
+            "INDEPENDENT_HUMAN"
+          ]
+        },
+        "authorization": {
+          "enum": [
+            "NOT_GRANTED",
+            "INDEPENDENT_REVIEW",
+            "RELEASE_AUTHORIZATION"
+          ]
+        },
+        "timestamp": {
+          "$ref": "#/$defs/stamp"
+        },
+        "statement_artifact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/token"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "identity",
+        "role",
+        "basis",
+        "authorization",
+        "timestamp",
+        "statement_artifact"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "NOT_RECORDED"
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          },
+          "then": {
+            "properties": {
+              "identity": {
+                "const": "NOT_RECORDED"
+              },
+              "role": {
+                "const": "NOT_RECORDED"
+              },
+              "authorization": {
+                "const": "NOT_GRANTED"
+              },
+              "timestamp": {
+                "const": "NOT_RECORDED"
+              },
+              "statement_artifact": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "identity": {
+                "$ref": "#/$defs/recorded_text"
+              },
+              "role": {
+                "$ref": "#/$defs/recorded_text"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "enum": [
+                  "SELF_ATTESTED",
+                  "AI_AUTHORED"
+                ]
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          },
+          "then": {
+            "properties": {
+              "authorization": {
+                "const": "NOT_GRANTED"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "authorization": {
+                "enum": [
+                  "INDEPENDENT_REVIEW",
+                  "RELEASE_AUTHORIZATION"
+                ]
+              }
+            },
+            "required": [
+              "authorization"
+            ]
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "const": "INDEPENDENT_HUMAN"
+              },
+              "timestamp": {
+                "$ref": "#/$defs/recorded_stamp"
+              },
+              "statement_artifact": {
+                "$ref": "#/$defs/token"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "INDEPENDENT_HUMAN"
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          },
+          "then": {
+            "properties": {
+              "timestamp": {
+                "$ref": "#/$defs/recorded_stamp"
+              },
+              "statement_artifact": {
+                "$ref": "#/$defs/token"
+              }
+            }
+          }
+        }
+      ]
     }
   },
   "required": [
@@ -190,16 +407,440 @@
     "target_version",
     "contract",
     "implementation",
+    "producer",
+    "consumer",
+    "platform",
+    "compiler_build",
+    "transport",
+    "configuration",
+    "test_version",
+    "binding_hashes",
     "scope",
     "environment",
     "next_action",
     "campaigns",
-    "artifacts"
+    "artifacts",
+    "timestamps",
+    "failures",
+    "not_run_checks",
+    "approver"
   ],
   "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/2/qualification.schema.json",
   "title": "OAIF offline qualification evidence intake",
+  "description": "Evidence intake only. No property of this record attests certification, accreditation, compliance, independent review, approval, acceptance, release eligibility or platform support; specification/assurance.md requires the identified evidence and the reference checker never infers a claim from it.",
   "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "recorded_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "not": {
+        "const": "NOT_RECORDED"
+      }
+    },
+    "token": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "campaign_name": {
+      "enum": [
+        "edition_and_rights",
+        "native_implementations",
+        "data_semantics",
+        "interaction_behavior",
+        "negative_and_evolution",
+        "timing_and_resources",
+        "trust_and_safety",
+        "deployment_and_devices",
+        "independent_review"
+      ]
+    },
+    "stamp": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/recorded_stamp"
+        },
+        {
+          "const": "NOT_RECORDED"
+        }
+      ]
+    },
+    "recorded_stamp": {
+      "type": "string",
+      "pattern": "^[0-9][0-9][0-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])[Tt]([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?([Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$"
+    },
+    "party": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "RECORDED",
+            "NOT_RECORDED"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/recorded_text"
+        },
+        "kind": {
+          "enum": [
+            "HUMAN",
+            "ORGANIZATION",
+            "TOOL",
+            "AI_AGENT",
+            "NOT_RECORDED"
+          ]
+        },
+        "self_attested": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "state",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "RECORDED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "name",
+              "kind",
+              "self_attested"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "HUMAN",
+                  "ORGANIZATION",
+                  "TOOL",
+                  "AI_AGENT"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "NOT_RECORDED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "NOT_RECORDED"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "name"
+                  ]
+                },
+                {
+                  "required": [
+                    "self_attested"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "attribute": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "RECORDED",
+            "NOT_RECORDED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/recorded_text"
+        },
+        "version": {
+          "$ref": "#/$defs/recorded_text"
+        },
+        "detail": {
+          "$ref": "#/$defs/text"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "RECORDED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "name",
+              "version"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "NOT_APPLICABLE"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "detail"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "NOT_RECORDED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "name"
+                  ]
+                },
+                {
+                  "required": [
+                    "version"
+                  ]
+                },
+                {
+                  "required": [
+                    "detail"
+                  ]
+                },
+                {
+                  "required": [
+                    "sha256"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "binding_set": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "RECORDED",
+            "NONE_DECLARED",
+            "NOT_RECORDED"
+          ]
+        },
+        "entries": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "binding_id": {
+                "$ref": "#/$defs/text"
+              },
+              "target": {
+                "$ref": "#/$defs/text"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "note": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "required": [
+              "binding_id",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "state",
+        "entries"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "RECORDED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entries": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "NONE_DECLARED",
+                  "NOT_RECORDED"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entries": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "measurement": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "$ref": "#/$defs/token"
+        },
+        "value": {
+          "$ref": "#/$defs/text"
+        },
+        "unit": {
+          "$ref": "#/$defs/text"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/stamp"
+        }
+      },
+      "required": [
+        "metric",
+        "value",
+        "unit",
+        "observed_at"
+      ],
+      "additionalProperties": false
+    },
+    "failure": {
+      "type": "object",
+      "properties": {
+        "campaign": {
+          "$ref": "#/$defs/campaign_name"
+        },
+        "check": {
+          "$ref": "#/$defs/token"
+        },
+        "detail": {
+          "$ref": "#/$defs/text"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/stamp"
+        },
+        "artifact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/token"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "campaign",
+        "check",
+        "detail",
+        "observed_at",
+        "artifact"
+      ],
+      "additionalProperties": false
+    },
+    "not_run_check": {
+      "type": "object",
+      "properties": {
+        "campaign": {
+          "$ref": "#/$defs/campaign_name"
+        },
+        "check": {
+          "$ref": "#/$defs/token"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "campaign",
+        "check",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
     "campaign": {
       "type": "object",
       "properties": {
@@ -207,7 +848,8 @@
           "enum": [
             "PASS",
             "FAIL",
-            "NOT_RUN"
+            "NOT_RUN",
+            "PLANNED"
           ]
         },
         "description": {
@@ -223,12 +865,21 @@
             "type": "string",
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
           }
+        },
+        "results": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
         }
       },
       "required": [
         "state",
         "description",
-        "artifacts"
+        "artifacts",
+        "results"
       ],
       "additionalProperties": false,
       "allOf": [
@@ -247,6 +898,31 @@
             "properties": {
               "artifacts": {
                 "minItems": 1
+              },
+              "results": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "NOT_RUN",
+                  "PLANNED"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "results": {
+                "maxItems": 0
               }
             }
           }
