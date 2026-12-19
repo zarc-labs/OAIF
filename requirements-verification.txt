@@ -11,7 +11,7 @@
 # GHSA-w4fh-qvv9-3v23, GHSA-qx49-fqc8-xw99). Their 2.x rows need 2.2.0 and do not
 # apply to a 1.x pin. 1.30.0 declares exactly the same requires_dist as 1.29.0.
 -r requirements.txt
-numpy==2.3.5
+numpy==2.5.5
 websockets==16.0
 mcp==1.30.0
 anyio==4.14.2
