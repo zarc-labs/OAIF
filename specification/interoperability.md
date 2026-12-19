@@ -17,14 +17,14 @@ A real binding specification defines representation for primitive values, overfl
 | Domain | Existing approach | OAIF role |
 | --- | --- | --- |
 | Automotive services | AUTOSAR Classic/Adaptive ARXML, SOME/IP, Franca, CommonAPI, COVESA IFEX/uServices, Eclipse uProtocol, Eclipse S-CORE | Import/export and binding research |
-| Vehicle data | COVESA VSS/VISS, Android Automotive VHAL/VSIDL/AIDL | Semantic vocabulary and mapping |
+| Vehicle data | COVESA VSS/VISS, Android Automotive VHAL, Android AIDL | Semantic vocabulary and mapping |
 | Embedded networks | CAN/CAN FD/CAN XL, LIN, FlexRay, DBC, LDF, FIBEX | Explicit encoding/network mapping |
 | Real-time distributed | OMG IDL, DDS/XTypes/RTPS, Zenoh, TSN | QoS, data and transport bindings |
 | Diagnostics | ASAM ODX/OTX/SOVD, UDS/DoIP, XCP/A2L/MDF | Existing domain contracts and data exchange |
 | Cloud/IoT | OpenAPI, AsyncAPI, MQTT, CoAP, CloudEvents, W3C WoT | Remote/event discovery and payload mappings |
-| Industrial and robotics | ROS 2, OPC UA companion models, ISO 23150, ASAM OSI | Action, stream, frame, sensor semantics |
+| Industrial and robotics | ROS 2, OPC UA companion models, ASAM OSI | Action, stream, frame, sensor semantics |
 | Data/AI | ONNX, DLPack, Apache Arrow | Artifact/tensor/buffer and data mappings |
-| Acceleration | SYCL, OpenCL, vendor APIs | Compute/device bindings, no mandatory backend |
+| Acceleration | SYCL, OpenCL, NVIDIA CUDA, AMD ROCm | Compute/device bindings, no mandatory backend |
 | Components | C ABI, POSIX where applicable, Rust, WIT/WASI | Native or portable component bindings |
 | Simulation | FMI, SSP, ASAM OpenSCENARIO/OpenDRIVE | Virtual time, replay, model interfaces |
 | Requirements | OMG ReqIF | Trace and requirement exchange |
