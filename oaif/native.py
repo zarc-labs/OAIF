@@ -40,6 +40,8 @@ PROFILES={
     "doip_uds_tcp_u32": "ISO 13400 DoIP diagnostic messages carrying one UDS read/write over loopback TCP",
     "lin_ldf_signal_u32": "LIN 32-bit array signal inside a review LDF parsed and coded by the pinned library",
     "reqif_attribute_u32": "OMG ReqIF document written and re-parsed by the pinned library with one uint32 attribute",
+    "etsi_its_cam_uper_u32": "ETSI ITS CAM station identifier encoded by the pinned ASN.1 compiler in UPER and BER",
+    "sae_j2735_bsm_uper_u32": "SAE J2735 BSM station identifier inside a CHOICE encoded by the pinned ASN.1 compiler",
 }
 
 def plan(contract,member,profile):
@@ -1105,4 +1107,109 @@ def reqif_attribute_u32(contract,p,value):
         recovered[candidate]="".join(etree.fromstring(item["content"]).itertext())
     if recovered!={candidate:str(candidate) for candidate in observations}:
         fail("native","ReqIF attribute values differ from the observations")
+    return _result(contract,p,n)
+
+_ETSITS_ASN="""ItsPduHeader DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+StationID ::= INTEGER (0..4294967295)
+CauseCode ::= INTEGER { unknown(0) } (0..255)
+SubCauseCode ::= INTEGER (0..255)
+Longitude ::= INTEGER (-1800000000..1800000001)
+Latitude ::= INTEGER (-900000000..900000000)
+PathPoint ::= SEQUENCE { lon Longitude, lat Latitude }
+Traces ::= SEQUENCE (SIZE (1..2)) OF PathPoint
+HighWayVehicleCollision ::= SEQUENCE { cause CauseCode, sub SubCauseCode OPTIONAL, path Traces }
+Cam ::= SEQUENCE { stationID StationID, collision HighWayVehicleCollision }
+ItsPdu ::= SEQUENCE { messageId INTEGER (0..255), cam Cam }
+END
+"""
+
+_ETSITS_VECTORS={0:"020000000003dad26ef49ad276e935a4e902b5a4e906",
+                 1:"020000000103dad26ef49ad276e935a4e902b5a4e906",
+                 305419896:"021234567803dad26ef49ad276e935a4e902b5a4e906",
+                 4294967295:"02ffffffff03dad26ef49ad276e935a4e902b5a4e906"}
+
+_J2735_ASN="""DsrcMsg DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+MsgCount ::= INTEGER (0..127)
+RouteId ::= INTEGER (0..4194303)
+StationID ::= INTEGER (0..4294967295)
+PathPoint ::= SEQUENCE { lon INTEGER (-131072..131071), lat INTEGER (-131072..131071) }
+Inputs ::= SEQUENCE (SIZE (1..3)) OF PathPoint
+Bsm ::= SEQUENCE { cnt MsgCount, id StationID, route RouteId, pts Inputs }
+DsrcMsg ::= CHOICE { bsm Bsm, unknown NULL }
+END
+"""
+
+_J2735_VECTORS={0:"6000000000fffffd00003ffff800020001",
+                1:"6000000001fffffd00003ffff800020001",
+                305419896:"6012345678fffffd00003ffff800020001",
+                4294967295:"60fffffffffffffd00003ffff800020001"}
+
+def _asn_compile(text,variant):
+    """Use only the pinned compiler release the byte vectors were measured against."""
+    import asn1tools
+    if getattr(asn1tools,"__version__",None)!="0.169.0":
+        fail("native","the pinned ASN.1 compiler release is not 0.169.0")
+    return asn1tools.compile_string(text,variant)
+
+def _refused(action):
+    try:
+        action()
+    except Exception:
+        return True
+    return False
+
+def etsi_its_cam_uper_u32(contract,p,value):
+    """Carry one observation as an ETSI ITS CAM station identifier in UPER and BER framing."""
+    p=check_plan(contract,p,"etsi_its_cam_uper_u32");n=checked_value(contract,p,value)
+    uper=_asn_compile(_ETSITS_ASN,"uper");ber=_asn_compile(_ETSITS_ASN,"ber")
+    def message(station,sub=None):
+        collision={"cause":7,"path":[{"lon":-5678,"lat":1234},{"lon":5,"lat":6}]}
+        if sub is not None:
+            collision["sub"]=sub
+        return {"messageId":2,"cam":{"stationID":station,"collision":collision}}
+    observation=message(n)
+    frames=uper.encode("ItsPdu",observation)
+    if n in _ETSITS_VECTORS and frames.hex()!=_ETSITS_VECTORS[n]:
+        fail("native","ETSI ITS UPER framing differs from the pinned byte vector")
+    if uper.decode("ItsPdu",frames)!=observation:
+        fail("native","ETSI ITS UPER roundtrip differs from the observation")
+    explicit=message(n,3)
+    explicit_frames=uper.encode("ItsPdu",explicit)
+    if explicit_frames==frames or uper.decode("ItsPdu",explicit_frames)!=explicit:
+        fail("native","ETSI ITS optional sub-cause member is not carried distinctly")
+    ber_frames=ber.encode("ItsPdu",observation)
+    if ber.decode("ItsPdu",ber_frames)!=observation or ber_frames==frames:
+        fail("native","ETSI ITS BER roundtrip differs from the observation or from UPER framing")
+    if not _refused(lambda: ber.decode("ItsPdu",frames)):
+        fail("native","ETSI ITS BER decoder accepted UPER framing")
+    if not _refused(lambda: uper.decode("ItsPdu",frames[:-1])):
+        fail("native","ETSI ITS UPER decoder accepted a truncated message")
+    if not _refused(lambda: uper.encode("ItsPdu",message(-1))):
+        fail("native","ETSI ITS compiler accepted a negative station identifier")
+    return _result(contract,p,n)
+
+def sae_j2735_bsm_uper_u32(contract,p,value):
+    """Carry one observation as a J2735 station identifier inside a BSM choice alternative."""
+    p=check_plan(contract,p,"sae_j2735_bsm_uper_u32");n=checked_value(contract,p,value)
+    uper=_asn_compile(_J2735_ASN,"uper");ber=_asn_compile(_J2735_ASN,"ber")
+    def message(station):
+        return ("bsm",{"cnt":96,"id":station,"route":4194303,
+                       "pts":[{"lon":-131072,"lat":131071},{"lon":0,"lat":1}]})
+    observation=message(n)
+    frames=uper.encode("DsrcMsg",observation)
+    if n in _J2735_VECTORS and frames.hex()!=_J2735_VECTORS[n]:
+        fail("native","SAE J2735 UPER framing differs from the pinned byte vector")
+    if uper.decode("DsrcMsg",frames)!=observation:
+        fail("native","SAE J2735 UPER roundtrip differs from the observation")
+    if uper.decode("DsrcMsg",uper.encode("DsrcMsg",("unknown",None)))!=("unknown",None):
+        fail("native","SAE J2735 unfavoured choice alternative does not survive the codec")
+    ber_frames=ber.encode("DsrcMsg",observation)
+    if ber.decode("DsrcMsg",ber_frames)!=observation or ber_frames==frames:
+        fail("native","SAE J2735 BER roundtrip differs from the observation or from UPER framing")
+    if not _refused(lambda: ber.decode("DsrcMsg",frames)):
+        fail("native","SAE J2735 BER decoder accepted UPER framing")
+    if uper.decode("DsrcMsg",ber_frames)==observation:
+        fail("native","SAE J2735 UPER decoder reproduced BER framing")
+    if not _refused(lambda: uper.decode("DsrcMsg",frames[:-1])):
+        fail("native","SAE J2735 UPER decoder accepted a truncated message")
     return _result(contract,p,n)
