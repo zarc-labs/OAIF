@@ -33,6 +33,7 @@ import json
 import re
 import unittest
 
+from oaif.baseline import MANIFEST
 from oaif.catalog import ALL_PROFILES, PROFILE_GROUPS, entries, summary
 from oaif.contract import ROOT
 from oaif.qualification import CAMPAIGNS
@@ -42,7 +43,7 @@ GATES = ROOT / "governance" / "release-gates.json"
 INTERFACE_SCHEMA = ROOT / "schemas" / "interface.schema.json"
 QUALIFICATION_SCHEMA = ROOT / "schemas" / "qualification.schema.json"
 WIRE_SUITE = ROOT / "tests" / "test_wire_interop.py"
-BASELINE = ROOT / "governance" / "baseline-2.0.0.json"
+BASELINE = ROOT / MANIFEST
 VERIFICATION = ROOT / "governance" / "verification.md"
 BINDINGS_DOC = ROOT / "bindings" / "README.md"
 ROOT_DOC = ROOT / "README.md"
@@ -386,7 +387,7 @@ class SpecClaims(ProseGates):
         if BASELINE.exists():
             frozen = json.loads(BASELINE.read_text(encoding="utf-8"))["counts"]
             self.assertEqual(frozen["catalog_entries"], self.surface["catalog_entries"],
-                             f"governance/baseline-2.0.0.json records {frozen['catalog_entries']} catalog "
+                             f"{MANIFEST} records {frozen['catalog_entries']} catalog "
                              f"entries, the prose claims {self.surface['catalog_entries']} and the "
                              f"catalog derives {self.surface['catalog_entries']}")
             self.assertEqual(frozen["executable_slices"], self.surface["executable"])

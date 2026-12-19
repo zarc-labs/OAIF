@@ -38,6 +38,12 @@ VERDICT_REVISION = "eb13d1b58255692efd59f9bc05216fd3713722ec"
 RETIRED_KEYS = ("prior_ci_run", "prior_ci_tests")
 
 
+# The freeze record declares its own identity once, as the ``format`` const of
+# schemas/baseline.schema.json, which tests/test_version_authority.py binds to the package version.
+# Constructed records read it back rather than carrying a copy that a release would leave stale.
+BASELINE_FORMAT = read_local_schema("baseline.schema.json")["properties"]["format"]["const"]
+
+
 def git_sha(*args):
     """One commit identifier this checkout can name, for a revision-pairing assertion."""
     return subprocess.check_output(["git", *args], cwd=ROOT).decode().strip()
@@ -180,7 +186,7 @@ class BaselineChecks(unittest.TestCase):
     def test_fbw_verify_runs_before_any_bytes_are_written(self):
         # write() echoes the revision it pinned and the relation it derived, so the stub must
         # look like a real build() result.
-        manifest = {"format": "oaif.baseline/2.0.0",
+        manifest = {"format": BASELINE_FORMAT,
                     "source_revision": "a" * 40,
                     "last_settled_verdict_run": 1, "last_settled_verdict_tests": 1,
                     "last_settled_verdict_revision": "b" * 40,
@@ -233,7 +239,7 @@ class BaselineChecks(unittest.TestCase):
     def test_fbw_out_target_outside_the_repository_is_refused(self):
         # The freeze record is a repository artifact; a caller-supplied target must not
         # be able to land it elsewhere, and no platform path syntax may bypass that.
-        manifest = {"format": "oaif.baseline/2.0.0", "source_revision": "a" * 40, "files": []}
+        manifest = {"format": BASELINE_FORMAT, "source_revision": "a" * 40, "files": []}
         with tempfile.TemporaryDirectory() as directory:
             root = resolver_root(directory)
             for declared in ("../outside.json", "/tmp/outside.json", "sub/../../escape.json",
@@ -261,7 +267,7 @@ class VerdictAttestsOnlyItsOwnLineage(unittest.TestCase):
 
     def record(self, verdict, source, relation, flag, **overrides):
         """A record shape carrying the supplied revisions, for a refusal or a derivation."""
-        manifest = {"format": "oaif.baseline/2.0.0", "status": "FROZEN_REVIEW_CANDIDATE",
+        manifest = {"format": BASELINE_FORMAT, "status": "FROZEN_REVIEW_CANDIDATE",
                     "source_revision": source, "last_settled_verdict_run": VERDICT_RUN,
                     "last_settled_verdict_tests": VERDICT_TESTS,
                     "last_settled_verdict_revision": verdict,

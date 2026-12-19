@@ -9,6 +9,7 @@ version literal is duplicated here, so the gate reports drift instead of restati
 This is an internal consistency check only. A pass is not a release approval, an
 independent review or a qualification result.
 """
+import ast
 import re
 import unittest
 
@@ -31,10 +32,55 @@ LEGACY_WIT_PACKAGE = re.compile(r"package\s+oaif:[A-Za-z0-9_-]+@1(?![0-9])")
 
 SCHEMA_DIR = ROOT / "schemas"
 CONTRACT_EXAMPLE = ROOT / "examples" / "bindings" / "observation.yaml"
+TESTS_DIR = ROOT / "tests"
 # Trees whose contents are produced or declared by this candidate. tests/ is deliberately
 # absent: tests/test_contract.py must keep a legacy "oaif/1.0.0" format value to prove that
 # such input is refused, and rewriting that probe would remove the guard it exists to test.
 IDENTITY_TREES = ("oaif", "schemas", "bindings", "examples", "governance")
+
+# Audit item T1. A test that needs an identity reads it from the surface that declares it -- a
+# schema ``format`` const, a module constant such as oaif.artifacts.REVIEW_VALUE_FORMAT, or a value
+# composed from AUTHORITY -- so the suite holds no second place a release must remember. The
+# remainder below is a census of the quoted strings that still spell the full version, and the only
+# permitted entries are deliberate negative probes: literals chosen to be WRONG, which must not be
+# derived from the authority or they would stop refusing anything.
+VERSION_LITERAL = re.compile(re.escape(AUTHORITY))
+VERSION_PROBES = {
+    # Four malformed identities (a lookalike prefix, a hyphen, a wrong case, an empty kind) the
+    # checker must refuse, so none of them may be composed from the identity it is refusing.
+    "test_composition_semantics.py": 4,
+    # Two contract versions picked to DISAGREE with the fixture's own declared version. They are
+    # arbitrary tokens, not the candidate: the example contract they refuse says 1.0.0.
+    "test_interop_records.py": 2,
+}
+
+
+def version_literals(path):
+    """Quoted strings in a test module that spell the full candidate version, docstrings excluded.
+
+    Prose may name a release; a string constant that a checker compares against is a second
+    authority, so only value positions are censused.
+    """
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    documentation = set()
+    for node in ast.walk(tree):
+        body = getattr(node, "body", None)
+        if isinstance(body, list) and body and isinstance(body[0], ast.Expr) \
+                and isinstance(body[0].value, ast.Constant) \
+                and isinstance(body[0].value.value, str):
+            documentation.add(id(body[0].value))
+    found = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) \
+                and id(node) not in documentation and VERSION_LITERAL.search(node.value):
+            found.append(node.value)
+    return found
+
+
+def restatements():
+    """file -> the quoted version spellings it holds, for every module under tests/."""
+    return {path.name: tuple(version_literals(path)) for path in sorted(TESTS_DIR.glob("*.py"))}
+
 
 
 def identity_strings(document):
@@ -241,6 +287,32 @@ class VersionAuthority(unittest.TestCase):
                         % (path.relative_to(ROOT).as_posix(), text[: match.start()].count("\n") + 1, match.group(0))
                     )
         self.assertEqual(offenders, [], "legacy OAIF 1.x identity found:\n" + "\n".join(offenders))
+
+    def test_the_suite_carries_no_second_version_authority(self):
+        """No test module spells the candidate version in a compared string except as a probe.
+
+        This is the ratchet the audit item asks for. The ceiling is deliberately a hand-kept
+        allowlist rather than a value measured from the same files it bounds: a limit derived from
+        the census it is meant to constrain can never be exceeded, so it would report a clean
+        suite however many restatements arrived.
+        """
+        # Positive control: the reader is proven to see a spelling before its absence is reported,
+        # so an inert AST walk cannot be mistaken for a clean census.
+        control = 'x = "oaif/' + AUTHORITY + '"\n'
+        self.assertEqual(len([n for n in ast.walk(ast.parse(control))
+                              if isinstance(n, ast.Constant) and isinstance(n.value, str)
+                              and VERSION_LITERAL.search(n.value)]), 1,
+                         "the version-literal reader finds nothing, so the census below is vacuous")
+        found = {name: values for name, values in restatements().items() if values}
+        stray = {name: values for name, values in found.items() if name not in VERSION_PROBES}
+        self.assertEqual(stray, {}, "test modules restate the candidate version instead of reading "
+                                    "it from the surface that declares it: "
+                                    + "; ".join(f"{n}: {v}" for n, v in sorted(stray.items())))
+        for name, probes in VERSION_PROBES.items():
+            with self.subTest(module=name):
+                self.assertEqual(len(found.get(name, ())), probes,
+                                 f"{name} no longer holds exactly {probes} allowlisted negative "
+                                 "probes; drop the allowlist entry in the change that drops a probe")
 
     def test_legacy_refusal_probe_is_still_present(self):
         """The contract suite must keep refusing a legacy format; do not let it be dropped."""
