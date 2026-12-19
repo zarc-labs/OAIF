@@ -39,7 +39,9 @@
         "sae_j2735_bsm_uper_u32",
         "j1939_tp_bam_u32",
         "a2a_jsonrpc_u32",
-        "amqp1_message_u32"
+        "amqp1_message_u32",
+        "someip_message_u32",
+        "ethercat_dlpdu_u32"
       ]
     },
     "profile_version": {

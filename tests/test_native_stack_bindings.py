@@ -146,5 +146,21 @@ class NativeStackBindings(unittest.TestCase):
         with self.assertRaises(InvalidContract):
             native.amqp1_message_u32(DOC, p, "4294967296")
 
+    def test_native_someip_message(self):
+        p = self.p("someip_message_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.someip_message_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.someip_message_u32(DOC, p, "4294967296")
+
+    def test_native_ethercat_dlpdu(self):
+        p = self.p("ethercat_dlpdu_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.ethercat_dlpdu_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.ethercat_dlpdu_u32(DOC, p, "4294967296")
+
 if __name__ == "__main__":
     unittest.main()

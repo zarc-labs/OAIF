@@ -45,6 +45,8 @@ PROFILES={
     "j1939_tp_bam_u32": "SAE J1939-21 single-frame and broadcast multi-page transport between two in-process ECUs",
     "a2a_jsonrpc_u32": "A2A JSON-RPC agent-card discovery, message/send and tasks/get between the pinned client and server in one process",
     "amqp1_message_u32": "AMQP 1.0 data and AmqpValue message sections encoded and dissected by the pinned codec",
+    "someip_message_u32": "AUTOSAR SOME/IP request header and payload encoded and dissected by the pinned message model",
+    "ethercat_dlpdu_u32": "EtherCAT logical and physical addressing datagrams and their Ethernet frame encoded and dissected by the pinned message model",
 }
 
 def plan(contract,member,profile):
@@ -869,11 +871,13 @@ def uds_isotp_u32(contract,p,value):
         except NegativeResponseException as exc:
             if exc.response.code!=ResponseCode.ServiceNotSupported:
                 fail("native","UDS refused with an unexpected negative response code")
+        refused=False
         try:
             client.read_data_by_identifier(0x10000)
-            fail("native","UDS admitted a data identifier beyond 16 bits")
         except ValueError:
-            pass
+            refused=True
+        if not refused:
+            fail("native","UDS admitted a data identifier beyond 16 bits")
         client.close()
         if state["error"]:fail("native","review UDS responder failed: "+state["error"])
     finally:
@@ -1528,11 +1532,13 @@ def _amqp_exchange(n):
     if len(widest)<=len(narrowest):
         fail("native","the encoded size did not depend on the encoded integer")
     for blob in (b"",b"\xff"*16):
+        refused=False
         try:
             Message.decode_from_bytes(blob)
-            fail("native","an undecodable buffer was dissected without refusal")
         except ValueError:
-            pass
+            refused=True
+        if not refused:
+            fail("native","an undecodable buffer was dissected without refusal")
     try:
         _amqp_bytes(Message(body=[[b"observation",n]],header={"ttl":60000}))
         fail("native","the pinned codec accepted a plain dictionary header")
@@ -1543,4 +1549,165 @@ def amqp1_message_u32(contract,p,value):
     """Encode and dissect one observation with the pinned AMQP 1.0 message codec."""
     p=check_plan(contract,p,"amqp1_message_u32");n=checked_value(contract,p,value)
     _amqp_exchange(n)
+    return _result(contract,p,n)
+
+
+_SCAPY="2.8.0"
+
+def _scapy_pinned():
+    """Refuse any scapy other than the pinned automotive message model."""
+    import importlib.metadata as metadata
+    found=metadata.version("scapy")
+    if found!=_SCAPY:
+        fail("native",f"scapy {_SCAPY} is the pinned SOME/IP and EtherCAT message model, found {found}")
+
+def _someip_message(**over):
+    """The reviewed SOME/IP request header with one field replaced."""
+    from scapy.contrib.automotive.someip import SOMEIP
+    fields=dict(srv_id=0x1234,sub_id=0x5678,client_id=0x0003,session_id=0x0004,
+                proto_ver=1,iface_ver=1,msg_type=0,retcode=0)
+    fields.update(over)
+    return SOMEIP(**fields)
+
+class _quiet_model_log:
+    """Silence the pinned model's own log line for a datagram that carries no next layer."""
+
+    def __enter__(self):
+        import logging
+        from scapy.config import conf
+        self.previous = conf.logLevel
+        conf.logLevel = logging.CRITICAL
+        return self
+
+    def __exit__(self, *exc):
+        from scapy.config import conf
+        conf.logLevel = self.previous
+        return False
+
+def _dissected_as_message(model,blob,field,value):
+    """True when a buffer still dissects into the reviewed message layer."""
+    try:
+        packet=model(blob)
+    except Exception:
+        return False
+    return packet.getfieldval(field)==value
+
+def _someip_exchange(n):
+    """Carry one observation through the pinned SOME/IP model and dissect it again."""
+    from scapy.contrib.automotive.someip import SOMEIP,SDEntry_Service
+    _scapy_pinned()
+    payload=n.to_bytes(4,"big")
+    b=bytes(_someip_message()/payload)
+    if len(b)!=20:fail("native",f"the encoded message is {len(b)} bytes rather than a sixteen-byte header plus four payload bytes")
+    if b[:4]!=bytes.fromhex("12345678"):fail("native",f"the message opens with {b[:4].hex()} rather than the reviewed service and method identifiers")
+    if int.from_bytes(b[4:8],"big")!=12:fail("native",f"the length field reads {int.from_bytes(b[4:8],'big')} rather than the eight-byte tail plus four payload bytes")
+    if b[16:]!=payload:fail("native","the observation is not carried in the last four bytes of the message")
+    if bytes(_someip_message()/payload)!=b:fail("native","encoding the same message twice produced different bytes")
+    back=SOMEIP(b)
+    if back.name!="SOME/IP":fail("native",f"the dissected layer is {back.name!r} rather than a SOME/IP message")
+    if bytes(back)!=b:fail("native","the dissected message does not re-serialise byte-for-byte")
+    head=(back.getfieldval("srv_id"),back.getfieldval("sub_id"),back.getfieldval("client_id"),
+          back.getfieldval("session_id"),back.getfieldval("proto_ver"),back.getfieldval("iface_ver"),
+          back.getfieldval("msg_type"),back.getfieldval("retcode"))
+    if head!=(0x1234,0x5678,0x0003,0x0004,1,1,0,0):fail("native",f"the dissected header is {head!r}")
+    carried=back.getfieldval("data")
+    if len(carried)!=1 or bytes(carried[0])!=payload:fail("native",f"the dissected message carries {carried!r}")
+    empty=bytes(_someip_message(srv_id=0,sub_id=0,client_id=0,session_id=1))
+    if empty!=bytes.fromhex("00000000000000080000000101010000"):fail("native",f"a header-only message encodes to {empty.hex()} rather than the pinned sixteen-byte vector")
+    if SOMEIP(empty).getfieldval("data")!=[]:fail("native","a header-only message was dissected with a payload")
+    wide=bytes(_someip_message(msg_type=255)/payload)
+    if len(wide)!=24 or int.from_bytes(wide[4:8],"big")!=16:fail("native",f"the message with the conditional block is {len(wide)} bytes with length field {int.from_bytes(wide[4:8],'big')}")
+    w=SOMEIP(wide)
+    if (w.getfieldval("offset"),w.getfieldval("res"),w.getfieldval("more_seg"))!=(0,0,0):fail("native","the conditional offset, result and segment fields are not recovered")
+    entry=bytes(SDEntry_Service(type=1,srv_id=0x1234,inst_id=1,major_ver=1,minor_ver=0,ttl=0xFFFFFF))
+    if entry!=bytes.fromhex("010000001234000101ffffff00000000"):fail("native",f"a service-discovery entry encodes to {entry.hex()} rather than the pinned sixteen-byte vector")
+    if bytes(SDEntry_Service(entry))!=entry:fail("native","the dissected service-discovery entry does not re-serialise byte-for-byte")
+    for key,value in (("srv_id",0x10000),("sub_id",4294967295),("session_id",0x10000),
+                      ("proto_ver",256),("iface_ver",256),("msg_type",256),("retcode",256)):
+        refused=False
+        try:
+            bytes(_someip_message(**{key:value})/payload)
+        except ValueError:
+            refused=True
+        if not refused:
+            fail("native",f"a {key} of {value} was accepted by the pinned model rather than refused")
+    for cut in (6,12):
+        if _dissected_as_message(SOMEIP,b[:cut],"srv_id",0x1234):fail("native",f"a {cut}-byte buffer was dissected as a SOME/IP message with its service identifier intact")
+
+def someip_message_u32(contract,p,value):
+    """Encode and dissect one observation with the pinned AUTOSAR SOME/IP message model."""
+    p=check_plan(contract,p,"someip_message_u32");n=checked_value(contract,p,value)
+    _someip_exchange(n)
+    return _result(contract,p,n)
+
+def _ethercat_exchange(n):
+    """Carry one observation through the pinned EtherCAT datagram model and dissect it again."""
+    from scapy.contrib.ethercat import EtherCat,EtherCatLRD,EtherCatLWR,EtherCatLRW,EtherCatFPRD
+    from scapy.layers.l2 import Ether
+    _scapy_pinned()
+    data=list(n.to_bytes(4,"big"))
+    b=bytes(EtherCatLRD(adr=0x00010002,idx=2,data=data))
+    if len(b)!=16:fail("native",f"the encoded datagram is {len(b)} bytes rather than a ten-byte header plus four data bytes plus a working counter")
+    if (b[0],b[1])!=(0x0a,2):fail("native",f"the datagram opens with {b[:2].hex()} rather than the logical-read command and the reviewed index")
+    if b[2:6]!=(0x00010002).to_bytes(4,"little"):fail("native",f"the logical address is encoded {b[2:6].hex()} rather than little-endian")
+    if int.from_bytes(b[6:8],"little")&0x7FF!=4:fail("native","the datagram length field does not carry the four data bytes")
+    if b[10:14]!=bytes(data):fail("native","the observation is not carried in the data region of the datagram")
+    if b[14:16]!=bytes(2):fail("native","the working counter is not the zero written by the pinned model")
+    if bytes(EtherCatLRD(adr=0x00010002,idx=2,data=data))!=b:fail("native","encoding the same datagram twice produced different bytes")
+    q=EtherCatLRD(b)
+    if bytes(q)!=b:fail("native","the dissected datagram does not re-serialise byte-for-byte")
+    fields=tuple(q.getfieldval(f.name) for f in EtherCatLRD.fields_desc)
+    if fields!=(0x0a,2,0x00010002,4,0,0,0,0,data,0):fail("native",f"the dissected datagram fields are {fields!r}")
+    for cls,cmd in ((EtherCatLWR,0x0b),(EtherCatLRW,0x0c)):
+        bb=bytes(cls(adr=0x00010002,idx=2,data=data))
+        if bb[0]!=cmd:fail("native",f"{cls.__name__} serialises command {bb[0]:#06x} rather than {cmd:#06x}")
+        if bb[10:14]!=bytes(data):fail("native",f"{cls.__name__} does not carry the observation")
+        if bytes(cls(bb))!=bb:fail("native",f"{cls.__name__} does not re-serialise byte-for-byte")
+    fp=bytes(EtherCatFPRD(adp=1,ado=0x0120,idx=2,data=data))
+    if fp[:2]!=bytes.fromhex("0402"):fail("native",f"a physical-read datagram opens with {fp[:2].hex()} rather than command 0x04 and the reviewed index")
+    if fp[2:6]!=bytes.fromhex("01002001"):fail("native",f"the physical address encodes as {fp[2:6].hex()} rather than the little-endian node and offset pair")
+    if fp[10:14]!=bytes(data):fail("native","the physical-read datagram does not carry the observation")
+    if bytes(EtherCatFPRD(fp))!=fp:fail("native","the dissected physical-read datagram does not re-serialise byte-for-byte")
+    frame=bytes(Ether(dst="ff:ff:ff:ff:ff:ff",src="02:02:03:04:05:06",type=0x88A4)/EtherCat()/EtherCatLRD(adr=0x00010002,idx=2,data=data))
+    if len(frame)!=60:fail("native",f"the Ethernet frame carrying the datagram is {len(frame)} bytes rather than 60")
+    if frame[12:14]!=bytes.fromhex("88a4"):fail("native","the frame does not carry the EtherCAT ethertype")
+    with _quiet_model_log():
+        carried=Ether(frame)
+        if carried[EtherCat].length!=16:fail("native",f"the datagram list header reports length {carried[EtherCat].length}")
+        if bytes(carried)!=frame:fail("native","the dissected frame does not re-serialise byte-for-byte")
+        if carried[EtherCatLRD].getfieldval("data")!=data:fail("native","the dissected frame does not carry the observation")
+        chained=bytes(Ether(dst="ff:ff:ff:ff:ff:ff",src="02:02:03:04:05:06",type=0x88A4)/EtherCat()/
+                      (EtherCatLRD(adr=1,idx=1,data=[1,2,3,4])/EtherCatLWR(adr=2,idx=2,data=[5,6,7,8])))
+        if Ether(chained)[EtherCat].length!=32:fail("native","two chained datagrams are not covered by one thirty-two-byte datagram list header")
+        if bytes(Ether(chained))!=chained:fail("native","the dissected chained frame does not re-serialise byte-for-byte")
+    narrow=len(bytes(EtherCatLRD(adr=0,idx=0,data=[])))
+    widest=len(bytes(EtherCatLRD(adr=0xFFFFFFFF,idx=255,data=[255]*16)))
+    if (narrow,widest)!=(12,28):fail("native",f"an empty datagram is {narrow} bytes and a full one {widest} bytes")
+    for label,build in (
+        ("a 33-bit logical address",lambda:bytes(EtherCatLRD(adr=0x100000000,idx=1,data=[1]))),
+        ("a data byte beyond 255",lambda:bytes(EtherCatLRD(adr=1,idx=1,data=[256]))),
+        ("an interrupt request beyond 16 bits",lambda:bytes(EtherCatLRD(adr=1,idx=1,irq=65536,data=[1]))),
+        ("a negative working counter",lambda:bytes(EtherCatLRD(adr=1,idx=1,wkc=-1,data=[1]))),
+        ("a command byte beyond 255",lambda:bytes(EtherCatLRD(adr=1,idx=1,_cmd=256,data=[1]))),
+        ("an index beyond 255",lambda:bytes(EtherCatLRD(adr=1,idx=256,data=[1])))):
+        refused=False
+        try:
+            build()
+        except ValueError:
+            refused=True
+        if not refused:
+            fail("native",f"{label} was accepted by the pinned model rather than refused")
+    stranded=False
+    try:
+        bytes(EtherCat())
+    except Exception:
+        stranded=True
+    if not stranded:
+        fail("native","a datagram list header with no Ethernet layer was encoded rather than refused")
+    if _dissected_as_message(EtherCatLRD,b[:12],"data",data):fail("native","a datagram truncated inside its declared length was dissected with its data intact")
+
+def ethercat_dlpdu_u32(contract,p,value):
+    """Encode and dissect one observation with the pinned EtherCAT datagram model."""
+    p=check_plan(contract,p,"ethercat_dlpdu_u32");n=checked_value(contract,p,value)
+    _ethercat_exchange(n)
     return _result(contract,p,n)
