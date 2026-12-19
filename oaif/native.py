@@ -1028,7 +1028,7 @@ def lin_ldf_signal_u32(contract,p,value):
         source=Path(directory)/"oaif.ldf"
         source.write_text(_LIN_LDF,encoding="utf-8")
         network=ldfparser.parse_ldf(str(source))
-        if network.get_protocol_version()!="2.2" or network.get_baudrate()!=19200:
+        if str(network.get_protocol_version())!="2.2" or network.get_baudrate()!=19200:
             fail("native","review LDF did not describe the pinned LIN 2.2 network")
         frame=network.get_unconditional_frame("OAIFFrame")
         signal=network.get_signal("OAIFU32")
