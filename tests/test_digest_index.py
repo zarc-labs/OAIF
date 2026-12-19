@@ -309,7 +309,10 @@ class DigestIndexChecks(unittest.TestCase):
         for rel, entry in sorted(canonicalised.items()):
             with self.subTest(artifact=rel):
                 self.assertEqual(independent_canonical(entry), canonical(entry))
-                self.assertEqual(independent_digest(entry), entry["canonical_sha256"])
+                # ``canonical_sha256`` records the digest of the artifact document, not of the
+                # index row that describes it, so the cross-check must encode the artifact.
+                document = load(ROOT.joinpath(*rel.split("/")))
+                self.assertEqual(independent_digest(document), entry["canonical_sha256"])
         body = {key: value for key, value in self.index.items() if key != "index_sha256"}
         self.assertEqual(independent_canonical(body), canonical(body))
         self.assertEqual(independent_digest(body), self.index["index_sha256"])
