@@ -87,20 +87,20 @@ version the CI job installs, both are named.
 The candidate global catalog contains 103 representative technology targets:
 50 executable reference slices (15 wire, 8 restricted model, 27 native API/ABI)
 and 53 planned/not-tested targets. It is not complete worldwide qualification.
-The latest recorded expanded campaign ran **176 test methods with all passing**
+The latest recorded expanded campaign ran **183 test methods with all passing**
 (hosted CI on the `ubuntu-24.04` runner image: Python 3.12.16 and Node.js 22.23.5,
-pinned additional SDK inputs as described below; 69.030 seconds of measured test time,
-[run 50432398814](https://github.com/zarc-labs/OAIF/actions/runs/50432398814)). That count is
+pinned additional SDK inputs as described below; 61.455 seconds of measured test time,
+[run 50433326353](https://github.com/zarc-labs/OAIF/actions/runs/50433326353)). That count is
 a historical record of the campaign at its own revision; the suite grows as slices are added,
 and each consolidated run reports its own `Ran N tests` line, which is the authority for that
 run.
-GitHub Actions [run 50423821539](https://github.com/zarc-labs/OAIF/actions/runs/50423821539) on exact input revision `8fa0ffbf70929516c92861266d5f5f60a8729dfd` independently recorded a successful hosted CI run of **83 tests in 60.053 seconds**. The later dependency-update input revision `0ba23e3cd3ebc0c19d977a0f68136360b3fefd78` passed [run 50424937942](https://github.com/zarc-labs/OAIF/actions/runs/50424937942), **83 tests in 52.292 seconds**. The freeze revision `932cdee7d47ff94adbf844ca27daca90bb932a30` then passed [run 50425732087](https://github.com/zarc-labs/OAIF/actions/runs/50425732087) on the default branch with **87 tests in 60.707 seconds** and [run 50426015758](https://github.com/zarc-labs/OAIF/actions/runs/50426015758) on `pre-main` with **87 tests in 59.124 seconds**. The merged base of this change, `a6baa63647535c7dfe6986216a8b746963253cad`, passed [run 50432398814](https://github.com/zarc-labs/OAIF/actions/runs/50432398814) with **176 tests in 69.030 seconds**. This two-slice change is made under the freeze change-control route and re-pins `governance/baseline-2.0.0.json`; CI must rerun on this revision. The two new methods take the consolidated campaign to **178 test methods**, as [run 50432718582](https://github.com/zarc-labs/OAIF/actions/runs/50432718582) measured at the pre-manifest revision of this branch (**178 tests in 66.820 seconds**, whose only failures were the stale freeze inventory and digest comparison that the final commit of this branch re-derives).
+GitHub Actions [run 50423821539](https://github.com/zarc-labs/OAIF/actions/runs/50423821539) on exact input revision `8fa0ffbf70929516c92861266d5f5f60a8729dfd` independently recorded a successful hosted CI run of **83 tests in 60.053 seconds**. The later dependency-update input revision `0ba23e3cd3ebc0c19d977a0f68136360b3fefd78` passed [run 50424937942](https://github.com/zarc-labs/OAIF/actions/runs/50424937942), **83 tests in 52.292 seconds**. The freeze revision `932cdee7d47ff94adbf844ca27daca90bb932a30` then passed [run 50425732087](https://github.com/zarc-labs/OAIF/actions/runs/50425732087) on the default branch with **87 tests in 60.707 seconds** and [run 50426015758](https://github.com/zarc-labs/OAIF/actions/runs/50426015758) on `pre-main` with **87 tests in 59.124 seconds**. The merged base of this change, `711aa5efeac5fb12594b1fc7866410d7ef9a03da`, passed [run 50433326353](https://github.com/zarc-labs/OAIF/actions/runs/50433326353) with **183 tests in 61.455 seconds**. This two-slice change is made under the freeze change-control route and re-pins `governance/baseline-2.0.0.json`; CI must rerun on this revision. The two new methods take the consolidated campaign to **185 test methods** (`tests/` contains 185 `def test_` methods at this revision); the consolidated verdict for this revision is dispatched by its push and is recorded below only once it settles.
 
 The previous 81-method campaign predates the two diagnostic-stack native slices and is
 superseded by this record, as the 77-method and 70-method campaigns (the latter on
 Python 3.12.16 and Node.js 24.24.0 in 58.250 seconds) were by earlier ones. The 83- and
 87-method campaigns above predate the LIN descriptor and ReqIF document native slices,
-and the 158-method campaign predates the assurance evidence package.
+the 158-method campaign predates the assurance evidence package and the 176-method campaign predates the derived spec-claims prose gate.
 
 - 750 bidirectional Python/Node data exchanges, 845 ordered same-member
   cross-binding value projections, known byte vectors, malformed inputs,
@@ -165,7 +165,7 @@ it settles.
 | [50423821539](https://github.com/zarc-labs/OAIF/actions/runs/50423821539) | `8fa0ffbf70929516c92861266d5f5f60a8729dfd` | push to `main` | completed, conclusion `success`; job log reports 83 tests |
 | [50424937942](https://github.com/zarc-labs/OAIF/actions/runs/50424937942) | `0ba23e3cd3ebc0c19d977a0f68136360b3fefd78` | push to `main` | completed, conclusion `success`; job log reports `Ran 83 tests in 52.292s`, `OK`, CPython 3.12.16, Node `v22.23.5`, `mpirun (Open MPI) 4.1.6` |
 | [50432398814](https://github.com/zarc-labs/OAIF/actions/runs/50432398814) | `a6baa63647535c7dfe6986216a8b746963253cad` | push to `pre-main` | completed, conclusion `success`; job log reports `Ran 176 tests in 69.030s`, `OK`, CPython 3.12.16, Node `v22.23.5` |
-| [50432718582](https://github.com/zarc-labs/OAIF/actions/runs/50432718582) | `9b5b8155414ccf12731c7e899115bd5caaf2828d` | pull request | completed, conclusion `failure`; job log reports `Ran 178 tests in 66.820s`, `FAILED (failures=2, errors=1)`, all three in the freeze-inventory and digest-agreement assertions that the final commit of this branch re-derives; no slice, catalog, contract, digest-content or outcome assertion failed |
+| [50433326353](https://github.com/zarc-labs/OAIF/actions/runs/50433326353) | `711aa5efeac5fb12594b1fc7866410d7ef9a03da` | push to `pre-main` | completed, conclusion `success`; job log reports `Ran 183 tests in 61.455s`, `OK`, CPython 3.12.16, Node `v22.23.5` |
 | (the consolidated verdict for the final revision of this branch is dispatched by its push and is not evidence of anything until it settles) | | | |
 
 The toolchain identities that the `Record native toolchain identities` step prints are
