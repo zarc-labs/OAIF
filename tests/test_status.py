@@ -379,6 +379,130 @@ class StatusRecordChecks(unittest.TestCase):
         self.assertFalse((ROOT / "_site").exists())
 
 
+    def test_role_views_are_generated_and_declared(self):
+        """Every audience page is generated surface, declared once, and pinned like any artifact.
+
+        A role view is a derived reading, so it carries ``generated`` and no repository source, and
+        adding one must not change the declared shape of the record.
+        """
+        declared = {f"{status.VIEWS_DIR}/{name}" for name in status.ROLE_VIEWS}
+        views = {item["path"]: item for item in self.record["published"]["files"]
+                 if item["path"] in declared}
+        self.assertEqual(set(views), declared, "a declared role view is not published")
+        blobs = dict(self.files)
+        for path, item in views.items():
+            with self.subTest(view=path):
+                self.assertEqual(item["generated"], "oaif/status.py")
+                self.assertNotIn("source", item, "a role view is not a committed repository file")
+                self.assertEqual(item["sha256"], hashlib.sha256(blobs[path]).hexdigest())
+                self.assertEqual(item["bytes"], len(blobs[path]))
+                self.assertTrue(blobs[path].startswith(b"<!DOCTYPE html>"))
+                self.assertTrue(blobs[path].endswith(b"</html>\n"))
+        self.assertEqual(tuple(sorted(self.record)), RECORD_SHAPE,
+                         "a role view changed the declared record shape")
+        self.assertEqual(sorted(self.record["published"]),
+                         ["base_url", "canonical_schema_ids", "file_count", "files", "index_path",
+                          "status_path", "total_bytes"])
+
+    def test_role_views_carry_the_records_own_limits(self):
+        """No audience page can be read as an approval: each carries the record's limits verbatim."""
+        this = self.record["this_record"]
+        blobs = dict(self.files)
+        for name in status.ROLE_VIEWS:
+            page = blobs[f"{status.VIEWS_DIR}/{name}"].decode("utf-8")
+            with self.subTest(view=name):
+                self.assertIn(this["human_decision"], page)
+                self.assertIn(this["verification_verdict"], page)
+                self.assertIn(this["generated_by"], page)
+                self.assertIn(self.record["commit"], page)
+                self.assertIn("What this record does not assert", page)
+                for statement in this["records_no"]:
+                    self.assertIn(statement, page, f"the view drops the limit {statement!r}")
+
+    def test_role_views_agree_with_their_committed_sources(self):
+        """Every measured number on an audience page is the number its source file carries."""
+        blobs = dict(self.files)
+        rows = status.obligation_rows()
+        text = (ROOT / "specification" / "requirements.md").read_text(encoding="utf-8")
+        self.assertEqual(sum(1 for line in text.splitlines()
+                             if line.startswith(status.OBLIGATION_ROW_PREFIX)), len(rows),
+                         "the parser did not read the whole committed register")
+        register = blobs[f"{status.VIEWS_DIR}/register.html"].decode("utf-8")
+        self.assertEqual(register.count("<tr id='OAIF2-"), len(rows))
+        for row in rows:
+            self.assertIn(f"<tr id='{row['id']}'>", register)
+        managers = blobs[f"{status.VIEWS_DIR}/managers.html"].decode("utf-8")
+        distribution = status.gate_value_counts(self.record["gates"])
+        self.assertEqual(sum(distribution.values()), len(self.record["gates"]))
+        for value, count in distribution.items():
+            self.assertIn(f"<td><code>{value}</code></td><td>{count}</td>", managers)
+        architects = blobs[f"{status.VIEWS_DIR}/architects.html"].decode("utf-8")
+        self.assertEqual(architects.count("<tr><td><a href='/views/register.html#OAIF2-"), len(rows))
+        engineers = blobs[f"{status.VIEWS_DIR}/engineers.html"].decode("utf-8")
+        self.assertEqual(engineers.count("<td><code>OAIF-"),
+                         status.conformance_corpus()["counts"]["total"])
+        suppliers = blobs[f"{status.VIEWS_DIR}/suppliers.html"].decode("utf-8")
+        self.assertEqual(suppliers.count("<tr><td><code>"), len(status.binding_catalog()["entries"]))
+
+    def test_role_view_links_resolve_to_published_paths(self):
+        """An audience page that links somewhere the surface does not serve is a dead reference."""
+        # status.json is served beside the manifest rather than listed in it, so it is a target
+        # the record does not name and the surface still serves.
+        published = {item["path"] for item in self.record["published"]["files"]} | {status.STATUS_FILE}
+        blobs = dict(self.files)
+        for name in status.ROLE_VIEWS:
+            page = blobs[f"{status.VIEWS_DIR}/{name}"].decode("utf-8")
+            for target in status.VIEW_LINK_RX.findall(page):
+                with self.subTest(view=name, link=target):
+                    self.assertTrue(target.startswith("/") or "://" in target,
+                                    "a relative link in a role view does not resolve from the root")
+                    if target.startswith("/"):
+                        path = target[1:].split("#", 1)[0].split("?", 1)[0]
+                        self.assertIn(path, published,
+                                      f"{name} links to /{path}, which the surface does not serve")
+
+    def test_role_views_publish_each_fact_once(self):
+        """No fact is rendered on two pages: each has exactly one home in the generated surface.
+
+        The gate table, the obligation prose, the binding catalog rows and the derivation vectors
+        each belong to one page. A second page restating one is a redundancy this gate refuses.
+        """
+        blobs = dict(self.files)
+        pages = {name: blobs[f"{status.VIEWS_DIR}/{name}"].decode("utf-8")
+                 for name in status.ROLE_VIEWS}
+        index = blobs["index.html"].decode("utf-8")
+        owned = {
+            "One implementation-independent contract model": "register.html",
+            "<td><code>RFC-8259</code></td><td>JSON</td>": "suppliers.html",
+            "<td><a href='/conformance/vectors/OAIF-CAN-001.json'>ACCEPT</a></td>": "engineers.html",
+            "<td><code>normative_admission</code></td><td>NOT_APPROVED</td>": None,
+        }
+        for marker, owner in owned.items():
+            with self.subTest(marker=marker[:48]):
+                if owner is None:
+                    self.assertIn(marker, index, "the surface page no longer tables the gate record")
+                    for name, page in pages.items():
+                        self.assertNotIn(marker, page,
+                                         f"{name} restates the verbatim gate table")
+                else:
+                    self.assertIn(marker, pages[owner], f"{owner} no longer carries its fact")
+                    for name, page in pages.items():
+                        if name != owner:
+                            self.assertNotIn(marker, page,
+                                             f"{name} restates a fact owned by {owner}")
+
+    def test_landing_page_navigates_to_every_role_view(self):
+        """The entry point reaches every audience page and lists each with its digest."""
+        index = dict(self.files)["index.html"].decode("utf-8")
+        self.assertIn("<nav>", index)
+        for path, label in status.VIEW_NAV:
+            with self.subTest(link=path):
+                self.assertIn(f"href='/{path}'>{label}</a>", index)
+        for name in status.ROLE_VIEWS:
+            path = f"{status.VIEWS_DIR}/{name}"
+            with self.subTest(view=name):
+                self.assertIn(f"href='/{path}'", index)
+                self.assertIn(self.paths[path]["sha256"], index)
 class StatusCliChecks(unittest.TestCase):
     """The workflow calls this module directly; the CLI form is the published mechanism."""
 
@@ -512,7 +636,6 @@ class PublishWorkflowChecks(unittest.TestCase):
         self.assertEqual(len(uploads), 1)
         self.assertNotIn(uploads[0], (".", "./", "", "schemas", "specification"))
         self.assertIn("SITE", uploads[0].upper())
-
 
 if __name__ == "__main__":
     unittest.main()
