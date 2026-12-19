@@ -1,5 +1,5 @@
 # Direct and transitive review-tool dependencies; pinned versions, not a production supply-chain qualification.
-PyYAML==6.0.3
+PyYAML==6.0.5
 jsonschema==4.26.0
 attrs==26.1.0
 jsonschema-specifications==2025.9.1
