@@ -481,8 +481,8 @@
     },
     {
       "path": "specification/future-interoperability.md",
-      "sha256": "256143d1bc7863241aa59e6fcc1a7caed4383a7e8c27e4b5f981ea494209d158",
-      "size": 10980
+      "sha256": "928bef27af260015ac05990c04675943f091129f7f7a80766530b021018aca82",
+      "size": 10545
     },
     {
       "path": "specification/interoperability.md",
@@ -613,11 +613,6 @@
       "path": "tests/test_qualification.py",
       "sha256": "34159d42a3324003690ca0eb0ff7e0efabb383f830de8fbdac96a601c39e41f3",
       "size": 6855
-    },
-    {
-      "path": "tests/test_spec_claims.py",
-      "sha256": "be3bc08f614a9852fc64f8ab772bac1323ba82445c3aada99d3e94dfe7168e6d",
-      "size": 19831
     },
     {
       "path": "tests/test_status.py",
