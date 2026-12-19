@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "df9447a6bd28b1065ddb8605d6bf28fa923c112d",
-  "last_settled_verdict_run": 50486247927,
-  "last_settled_verdict_tests": 426,
-  "last_settled_verdict_revision": "9fedd057edb2d2a7e799dfa4d34f5c1c2d926434",
+  "source_revision": "b80cdfac974c59d67aa08292b0f8c0005cc2362d",
+  "last_settled_verdict_run": 50519126537,
+  "last_settled_verdict_tests": 501,
+  "last_settled_verdict_revision": "ea7f1123dbc5cd55e59a1c56c21a2c737c4767a2",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -499,8 +499,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "ff36cf236f8d0babcd51d146466c3e5a3565c354042fc481f906be134e438934",
-      "size": 68528
+      "sha256": "bdc7c12b8d787e60605e7bf06a7b59673966961711b7da85e19546894f1431b2",
+      "size": 70277
     },
     {
       "path": "oaif/__init__.py",
@@ -534,8 +534,8 @@
     },
     {
       "path": "oaif/contract.py",
-      "sha256": "0244839156bcc8944e1e7f401c543eafde6d8d3dfdd26abb312f8e67aedc04fd",
-      "size": 36460
+      "sha256": "1aaac5eb6a4f82fbf51fc153e67ea8be491cbe3e72c2b0c69df10c6bd62f8717",
+      "size": 37023
     },
     {
       "path": "oaif/dds_types.py",
@@ -729,8 +729,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "bc70f0d3f13c100ad30467f0e8dc7b2b710648a5ca47cba1d961473ce52bf25f",
-      "size": 41137
+      "sha256": "3807b2542b9fc758abe84e30c911f01b6bc4e3d2074e40104e354a2a9ac8e634",
+      "size": 41251
     },
     {
       "path": "specification/review-values.md",
@@ -814,8 +814,8 @@
     },
     {
       "path": "tests/test_contract.py",
-      "sha256": "485c4750939644043d8be102af0ad7a36dc9b933ac1cd3f059eb481f08f7007b",
-      "size": 28197
+      "sha256": "a7c5a273ef103cb26dd3fa61ccdc2b7224d746427d3729ba39c8e77e61bbfb55",
+      "size": 29609
     },
     {
       "path": "tests/test_contract_semantics.py",
@@ -954,8 +954,8 @@
     },
     {
       "path": "tests/test_spec_claims.py",
-      "sha256": "9933c113e0735d4c231d557364dacb44e0b5e03db5e7302c2d49c8333945b2b3",
-      "size": 28253
+      "sha256": "b5d8e38fd6ef0293c94609f4431969cc12b0f37f60f7a08580074052d45b29ca",
+      "size": 29113
     },
     {
       "path": "tests/test_status.py",
@@ -974,8 +974,8 @@
     },
     {
       "path": "tests/test_value_bounds.py",
-      "sha256": "59228e52ed806a966d6ff00ddb892f57afb6a049fd592a694ead416ca7d8356f",
-      "size": 39490
+      "sha256": "51d1656c1360becab258f51f7b8bdacf7340437def2003ec18fa8168ce86cfe9",
+      "size": 40159
     },
     {
       "path": "tests/test_version_authority.py",
