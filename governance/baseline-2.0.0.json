@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "bbdfb75d4588f997b87fba28bf685a2f8a07ce98",
-  "last_settled_verdict_run": 50536967491,
+  "source_revision": "f64ad955e50e42681725e15a4cdf780e73faa837",
+  "last_settled_verdict_run": 50538154206,
   "last_settled_verdict_tests": 508,
-  "last_settled_verdict_revision": "40492e75846ef4f650565cff8275cbdeac9a1fd8",
+  "last_settled_verdict_revision": "b3c08d5bb539807e5af48d8fc1fd7854a5eab4ee",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -494,8 +494,8 @@
     },
     {
       "path": "governance/design-freeze.md",
-      "sha256": "786d5e291f9902ab2c9827f2a6f3501b2b49722e16697281a12dabeaf6db58b8",
-      "size": 5565
+      "sha256": "f3adaaadd88bd8476cde1f9b578236553b74593f3ad5d4a86c9678742106d414",
+      "size": 5671
     },
     {
       "path": "governance/release-gates.json",
@@ -504,8 +504,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "750dffa0a6c65e6503780478d3cf7664cec94686821ff9d0f0eaba085abf6f48",
-      "size": 92300
+      "sha256": "d71c5e3efc512bbdf972fa21ce67dc033447dd60162ae15bffb14f7672d959b7",
+      "size": 96094
     },
     {
       "path": "oaif/__init__.py",
