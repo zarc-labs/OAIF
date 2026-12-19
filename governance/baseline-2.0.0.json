@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "05fbe3ef03161a1d88b038b5d8c96ac671184404",
+  "source_revision": "d369f7f996e5ae804f46b0bcd358cb21a8494d99",
   "last_settled_verdict_run": 50534265292,
   "last_settled_verdict_tests": 508,
   "last_settled_verdict_revision": "a09fe9ba376b57b2313222155b1f0226d590c833",
@@ -44,7 +44,7 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "48aac467bf20ea57c86df38fe9d73af7f214cd8aece2a543426d0a8ff80b082f",
+      "sha256": "d5a20df0cfb36c2fbdbaec31703675860c81ca5505a740841a43501c9f4bbedf",
       "size": 6191
     },
     {
@@ -89,7 +89,7 @@
     },
     {
       "path": "bindings/README.md",
-      "sha256": "ea377bc5e487f5616412687bcd830fbe82f10d6d1ca13b654695865f2638f7d1",
+      "sha256": "039103188d0a6b0d4f20693a538607b0cbf33173d60815b9805886539b307b0b",
       "size": 41932
     },
     {
@@ -599,12 +599,12 @@
     },
     {
       "path": "requirements-verification.txt",
-      "sha256": "eeaa00752811549df676e4e8c7a81c5bca9240495c00eedc1822b681c9ac2175",
-      "size": 20859
+      "sha256": "122e3b25cb2f18a0affca9324ac6c4b57c9f71c13d2ad380d9eb44f3e0ec2576",
+      "size": 21096
     },
     {
       "path": "requirements.txt",
-      "sha256": "8ea00db88bcde87df8f330e4fa13b196dd9983f8f328d7be7d86fb149fb03e34",
+      "sha256": "d4fb0f07ca304ba0c8eee5260b7eb011b35913f0f827830669a1de1f9f1dd0ad",
       "size": 233
     },
     {
