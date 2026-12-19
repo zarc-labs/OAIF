@@ -246,3 +246,33 @@ franca-idl==0.1.11
 # together in the consolidated container before this slice was accepted. Imported only inside the
 # slice function and never at module scope.
 protobuf==7.37.1
+# ASAM OpenSCENARIO authoring model for the openscenario_u32 slice. Measured on the Python Package
+# Index: scenariogeneration 0.16.7 publishes a pure-python wheel, scenariogeneration-0.16.7-py3-none-any.whl
+# at two hundred eighty thousand six hundred fifty-two bytes, beside a three hundred twenty-one thousand
+# seven hundred two byte source archive, declares the Mozilla Public License Version 2.0 and requires at
+# least Python three point nine. Unlike the single-distribution slices above it declares five requirements,
+# which is why this block is seven lines rather than one: numpy is already pinned at 2.3.5 and satisfies
+# the scipy bound, while scipy 1.18.1 (a thirty-five million three hundred forty-four thousand one hundred
+# ninety-nine byte cp312-cp312-manylinux_2_17_x86_64 wheel, requiring numpy above two point zero and below
+# two point eight, and at least Python three point twelve, which the verdict job's pinned 3.12.16 on
+# ubuntu-24.04 meets), lxml 6.2.1 (BSD-3-Clause, at least Python three point eight, cp312 manylinux wheels
+# and no non-extra requirement), xmlschema 4.3.2 (a pure wheel, at least Python three point ten, requiring
+# elementpath above five point one point three and below six), elementpath 5.1.4 (a pure wheel, at least
+# Python three point ten, no non-extra requirement), pyclothoids 0.2.0 (a three million seven hundred six
+# thousand two hundred thirty-three byte cp312-cp312-manylinux_2_17_x86_64 wheel declaring pybind11 above
+# two point four as a runtime requirement) and pybind11 3.1.0 (a pure header-only wheel at three hundred
+# nineteen thousand four hundred two bytes, at least Python three point nine, no non-extra requirement) are
+# absent from the environment today. Each is recorded here rather than left to resolve at install time, so
+# the slice's version guard measures against a closed set. scipy is the only scientific-computing entry and
+# it arrives through the pinned OpenSCENARIO model rather than as a direct dependency of this suite. The
+# licence field is empty for xmlschema, elementpath and pyclothoids, so the upstream terms are NOT_RECORDED
+# here and the global rights-clearance gate stays blocked rather than inferred from availability; the scenario
+# and road documents this slice writes are synthetic and no ASAM specification text is redistributed. Imported
+# only inside the slice function and never at module scope.
+scenariogeneration==0.16.7
+scipy==1.18.1
+lxml==6.2.1
+xmlschema==4.3.2
+elementpath==5.1.4
+pyclothoids==0.2.0
+pybind11==3.1.0

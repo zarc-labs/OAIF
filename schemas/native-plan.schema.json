@@ -48,6 +48,7 @@
         "ble_att_u32",
         "odx_dop_u32",
         "xcp_can_u32",
+        "openscenario_u32",
         "osi_sensor_view_u32",
         "franca_idl_u32",
         "ros2_cdr_u32",
