@@ -6,17 +6,28 @@ representation is authoring evidence, not a wire format, so no case below assert
 sequence, an endianness or a binding mapping.
 """
 import copy
+import re
 import unittest
 from fractions import Fraction
 
 from jsonschema import Draft202012Validator
 
-from oaif.artifacts import validate_review_value
+from oaif.artifacts import REVIEW_VALUE_FORMAT, validate_review_value
 from oaif.contract import MAX_TOKEN, ROOT, InvalidContract, check_range, load, read_local_schema
 from oaif.value import (FLOATS, float_at, float_ceil, float_floor, float_last, float_span,
                         numeric_value, range_endpoints, validate_value)
 
 EX = ROOT / "examples"
+
+# The numeric primitive domain is declared once, by the interface schema, and is read back here
+# rather than restated as a count: a base added to the normative domain must arrive with an edge
+# case instead of passing untested, and a base removed must take its case with it. The bounds each
+# case asserts stay literals, because the schema declares the domain's MEMBERSHIP and only this
+# suite states the arithmetic edge of a width.
+SCALAR_BASES = (read_local_schema("interface.schema.json")["$defs"]["namedType"]["oneOf"][0]
+                ["properties"]["base"]["enum"])
+INTEGER_BASES = sorted(b for b in SCALAR_BASES if re.fullmatch(r"u?int(?:8|16|32|64)", b))
+FLOAT_BASES = sorted(b for b in SCALAR_BASES if b in FLOATS)
 
 
 def fixture(name):
@@ -24,7 +35,7 @@ def fixture(name):
 
 
 def select(kind, value):
-    return {"format": "oaif.value/2.0.0", "type": kind, "value": value}
+    return {"format": REVIEW_VALUE_FORMAT, "type": kind, "value": value}
 
 
 def refuse(fn, *, where=None):
@@ -49,7 +60,8 @@ class NumericBounds(unittest.TestCase):
                    "int64": (-9223372036854775808, 9223372036854775807),
                    "uint8": (0, 255), "uint16": (0, 65535), "uint32": (0, 4294967295),
                    "uint64": (0, 18446744073709551615)}
-        self.assertEqual(len(domains), 8, "every signed and unsigned width must be covered")
+        self.assertEqual(sorted(domains), INTEGER_BASES,
+                         "the integer edge cases and the schema-declared integer domain diverged")
         for kind, (low, high) in domains.items():
             for token in (str(low), str(high)):
                 with self.subTest(kind=kind, edge=token):
@@ -67,6 +79,12 @@ class NumericBounds(unittest.TestCase):
         nonfinite = {"float16": ("7c00", "fc00", "7e00"), "bfloat16": ("7f80", "ff80", "7fc0"),
                      "float32": ("7f800000", "ff800000", "7fc00000"),
                      "float64": ("7ff0000000000000", "fff0000000000000", "7ff8000000000000")}
+        # Membership is derived from the schema-declared domain on both maps: an unlisted width
+        # would otherwise be accepted or refused without any case here ever naming it.
+        self.assertEqual(sorted(finite), FLOAT_BASES,
+                         "the finite-pattern map no longer covers the declared float domain")
+        self.assertEqual(sorted(nonfinite), FLOAT_BASES,
+                         "the nonfinite map no longer covers the declared float domain")
         for kind, patterns in finite.items():
             for token in patterns:
                 with self.subTest(kind=kind, finite=token):
@@ -88,10 +106,30 @@ class NumericBounds(unittest.TestCase):
                    ("bfloat16", "7f7f"): Fraction(255, 128) * Fraction(2) ** 127,
                    ("bfloat16", "3f80"): Fraction(1),
                    ("float32", "41a00000"): Fraction(20),
+                   # float32 carried a single row while the gate's own message claimed a subnormal,
+                   # a boundary and a negative case per width. The derived per-width floor found it;
+                   # these three rows make the stated rule true instead of the count merely equal.
+                   ("float32", "00000001"): Fraction(2) ** -149,
+                   ("float32", "3f800000"): Fraction(1),
+                   ("float32", "ff7fffff"): -Fraction(2 ** 24 - 1, 2 ** 23) * Fraction(2) ** 127,
                    ("float64", "4330000000000001"): Fraction(2 ** 52 + 1),
                    ("float64", "3ff0000000000000"): Fraction(1),
                    ("float64", "4340000000000001"): Fraction(2 ** 53 + 2)}
-        self.assertEqual(len(vectors), 10, "each declared width needs a subnormal, boundary and negative case")
+        # Three gates, because one number could not say all three things. The kind set is bound
+        # exactly to the schema-declared domain, so a width cannot be dropped from the decode
+        # evidence; the per-width floor says what the old message claimed but did not measure, that
+        # each declared width carries more than one case; the absolute floor keeps the historic
+        # volume as a floor rather than an exact figure, so adding a case for a new width no longer
+        # breaks the suite. None of the three is derived from ``vectors`` itself, so none can be
+        # satisfied by editing this map alone.
+        self.assertEqual(sorted({kind for kind, _ in vectors}), FLOAT_BASES,
+                         "a declared float width carries no decode vector at all")
+        for kind in FLOAT_BASES:
+            with self.subTest(width=kind):
+                self.assertGreaterEqual(sum(1 for k, _ in vectors if k == kind), 2,
+                                        f"{kind} needs a subnormal plus a boundary or negative case")
+        self.assertGreaterEqual(len(vectors), 10,
+                                "the decode evidence may not thin below the recorded volume")
         for (kind, token), expected in vectors.items():
             with self.subTest(kind=kind, token=token):
                 got = numeric_value(kind, token, "$.value")
@@ -157,19 +195,19 @@ class NumericBounds(unittest.TestCase):
         for bound, token in edges.items():
             with self.subTest(endpoint=bound):
                 self.assertIsNone(validate_value(self.temperature,
-                                                 {"format": "oaif.value/2.0.0",
+                                                 {"format": REVIEW_VALUE_FORMAT,
                                                   "member": "temperature", "value": token}))
         # One binary32 quantum outside each inclusive endpoint refuses; one quantum inside passes.
         for past in ("c2200001", "42aa0001"):
             with self.subTest(past_endpoint=past):
                 refuse(lambda: validate_value(self.temperature,
-                                              {"format": "oaif.value/2.0.0",
+                                              {"format": REVIEW_VALUE_FORMAT,
                                                "member": "temperature", "value": past}),
                        where="$.value: numeric value outside declared range")
         for inside in ("c21fffff", "42a9ffff"):
             with self.subTest(inside_endpoint=inside):
                 self.assertIsNone(validate_value(self.temperature,
-                                                 {"format": "oaif.value/2.0.0",
+                                                 {"format": REVIEW_VALUE_FORMAT,
                                                   "member": "temperature", "value": inside}))
         self.assertEqual(numeric_value("float32", "c2200000", "$.value"), Fraction(-40))
         self.assertEqual(numeric_value("float32", "42aa0000", "$.value"), Fraction(85))
@@ -191,13 +229,13 @@ class NumericBounds(unittest.TestCase):
         """Every one of the three declarations must accept the same review value."""
         self.assertIsNone(validate_value(contract, select(alias, token)))
         for member in ("direct", "aliased"):
-            self.assertIsNone(validate_value(contract, {"format": "oaif.value/2.0.0",
+            self.assertIsNone(validate_value(contract, {"format": REVIEW_VALUE_FORMAT,
                                                         "member": member, "value": token}))
 
     def reject(self, contract, alias, token):
         for document in (select(alias, token),
-                         {"format": "oaif.value/2.0.0", "member": "direct", "value": token},
-                         {"format": "oaif.value/2.0.0", "member": "aliased", "value": token}):
+                         {"format": REVIEW_VALUE_FORMAT, "member": "direct", "value": token},
+                         {"format": REVIEW_VALUE_FORMAT, "member": "aliased", "value": token}):
             refuse(lambda: validate_value(contract, document),
                    where="$.value: numeric value outside declared range")
 
@@ -465,11 +503,11 @@ class StructuralBounds(unittest.TestCase):
         for member in ("nope", "uint8", "temperature", ""):
             with self.subTest(member=member):
                 refuse(lambda: validate_value(self.fleet,
-                                              {"format": "oaif.value/2.0.0", "member": member,
+                                              {"format": REVIEW_VALUE_FORMAT, "member": member,
                                                "value": "ok"}))
         # Operations and actions are not review-value selections; their declared types are.
         refuse(lambda: validate_value(fixture("stateful_config"),
-                                      {"format": "oaif.value/2.0.0", "member": "set_mode",
+                                      {"format": REVIEW_VALUE_FORMAT, "member": "set_mode",
                                        "value": "standard"}))
 
     def test_vb_declared_size_bounds_are_inclusive(self):
@@ -588,13 +626,13 @@ class ReviewValueContract(unittest.TestCase):
     def test_vb_value_schema_refuses_unquoted_structural_numbers(self):
         validator = Draft202012Validator(self.schema)
         for value in (1, 1.5, -0, 0):
-            document = {"format": "oaif.value/2.0.0", "type": "uint8", "value": value}
+            document = {"format": REVIEW_VALUE_FORMAT, "type": "uint8", "value": value}
             with self.subTest(number=value):
                 self.assertFalse(validator.is_valid(document),
                                  "a review value must be a quoted exact string, not a JSON number")
                 refuse(lambda: validate_review_value(document))
         for value in ("1", True, None, "3c00", {}, [], "0x1f"):
-            document = {"format": "oaif.value/2.0.0", "type": "uint8", "value": value}
+            document = {"format": REVIEW_VALUE_FORMAT, "type": "uint8", "value": value}
             with self.subTest(allowed=value):
                 self.assertTrue(validator.is_valid(document))
         for key in ({"member": "temperature "}, {"type": "uint8", "member": "temperature"},
@@ -602,7 +640,7 @@ class ReviewValueContract(unittest.TestCase):
                     {"type": "uint8 "}, {"type": "1uint"}, {"type": "u" * 81},
                     {"binding": {"id": "org.example.b", "version": "1.0", "sha256": "a" * 64}},
                     {"unknown": 1}):
-            document = {"format": "oaif.value/2.0.0", "value": "1"}
+            document = {"format": REVIEW_VALUE_FORMAT, "value": "1"}
             document.update(key)
             with self.subTest(refused=key):
                 self.assertFalse(validator.is_valid(document))
