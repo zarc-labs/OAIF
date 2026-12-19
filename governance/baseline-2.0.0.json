@@ -1,9 +1,9 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "a63ce44188e9e042fa4e804f8f0d8fb573592d30",
-  "prior_ci_run": 50461615569,
-  "prior_ci_tests": 219,
+  "source_revision": "ad1c341323eaf854df4a1cf79b1de8c37c2505f1",
+  "prior_ci_run": 50462880575,
+  "prior_ci_tests": 220,
   "counts": {
     "catalog_entries": 103,
     "executable_slices": 62,
@@ -351,8 +351,8 @@
     },
     {
       "path": "oaif/interop.py",
-      "sha256": "f72ff47bb042f4f849e3e328dac55a124aff1fba8520f9b838ff011fae51445e",
-      "size": 13962
+      "sha256": "79d605ac7e9f1464268469e8a1f7d3a5d538e954e975a10ed22509417a5cf969",
+      "size": 16795
     },
     {
       "path": "oaif/models.py",
@@ -431,8 +431,8 @@
     },
     {
       "path": "schemas/consumer-requirement.schema.json",
-      "sha256": "74ba9ce114e6eaeddd24003f9ce27d920707cbba23b0a199a63bafd6366393f9",
-      "size": 4413
+      "sha256": "a20e47a91370b7353641a3b1f1c4e593da9558decbe1ec0374586f807c3c7b6f",
+      "size": 6174
     },
     {
       "path": "schemas/interface.schema.json",
@@ -456,8 +456,8 @@
     },
     {
       "path": "schemas/provider-offer.schema.json",
-      "sha256": "a8eb6668a39807144d73da422eeeef08f40dc1798da013c7f75efeb4e12a6743",
-      "size": 5579
+      "sha256": "16e9a76e1dd35fc9b2a2fcf202ddd8f374cd28efd7aad96531b63e2beee4f3ae",
+      "size": 7194
     },
     {
       "path": "schemas/qualification.schema.json",
@@ -506,8 +506,8 @@
     },
     {
       "path": "specification/interoperability.md",
-      "sha256": "fd9d55e190e3857e5c0527dd259f2eb60b88ab86fdcb6aad1f8f3fd68af7f868",
-      "size": 9396
+      "sha256": "ea9db3f93ab00c4d89b85ec0e69ed5a9a0d6298261e6087d9a96d7c74216e7cb",
+      "size": 16019
     },
     {
       "path": "specification/profiles.md",
@@ -521,8 +521,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "6169dbd73946c76d66a019c39fdf54a8028b58ed2bd2b74dc004d377e05acf45",
-      "size": 17516
+      "sha256": "7f092e8228be10942dec4d29a09954088799445c56bb0aa5f83551f58fa5c582",
+      "size": 18207
     },
     {
       "path": "specification/review-values.md",
@@ -598,6 +598,11 @@
       "path": "tests/test_future_interoperability.py",
       "sha256": "6a51379e57aa92a12f90af02c8f98a2b82f4258987fa058db8852c4fad559c4f",
       "size": 5799
+    },
+    {
+      "path": "tests/test_interop_matching_semantics.py",
+      "sha256": "4011bff21b1df72d40b111034823b1e840e8bef288998d98b0515e0e77557006",
+      "size": 19779
     },
     {
       "path": "tests/test_interop_records.py",
