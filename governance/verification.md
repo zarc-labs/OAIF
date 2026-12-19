@@ -581,12 +581,10 @@ than by a second merge. Both merges add no content, measured as the merge commit
 head sharing a tree with an empty `git diff --stat` between the pair: `1345f5e10b9b2fdac4727cedcecd750405204113`
 for #272 against its head `e1442a423368f1dbb372589d8d3e80446df480d7`, and
 `08bba78e3d9dac6e7cfa33f512e1077841be9325` for #273 against its head
-`bb08008f446119187e44a5d8b20109c77ca70da3`. #273 lands the role-shaped Pages views: `oaif/status.py`
-grows from 32,995 to 60,075 bytes and renders six derived audience pages under `views/` — the
+`bb08008f446119187e44a5d8b20109c77ca70da3`. #273 lands the role-shaped Pages views: oaif/status.py grows from 32,995 to 60,075 bytes and renders six derived audience pages under `views/` — the
 obligation register, the gate-value distribution, the obligation-to-clause join, the derivation
 corpus, the binding catalog as delivered and one suggestion lane — from the same derived state as
-`index.html`, refusing the build if any internal link names a path the surface does not serve. Six
-new methods in `tests/test_status.py` carry the derived suite from 508 to 514, and each is cited in
+`index.html`, refusing the build if any internal link names a path the surface does not serve. Six new methods in tests/test_status.py carry the derived suite from 508 to 514, and each is cited in
 the OAIF2-027 evidence column of `specification/requirements.md`, which is the mechanism that
 traceability gate requires rather than a convention this record assumes.
 
@@ -596,7 +594,7 @@ unverified work is superseded by this landing and stands corrected: the work was
 #273. Its pre-rebase tip `b2d30153cc8ec34bb7ab785172bec62766fd16aa` left the local namespace only
 after measuring that the tag `archive/2026-12-19/oaif-role-views-local` at
 `d9efcd7f0c9a859d9662187a9433d048e74c7a8b` has an empty `git diff --stat` against it and carries
-`oaif/status.py`, `tests/test_status.py` and `specification/requirements.md` blobs byte-identical to
+the oaif/status.py, tests/test_status.py and `specification/requirements.md` blobs byte-identical to
 the landed tip. A scratch merge `1708db1c7b9056e3313354d14189d3d85294cb62`, which differed from the
 landed head only in the generated manifest, was archived as
 `archive/2026-12-19/oaif-role-views-my-resolved-merge` before its branch was deleted, and the head
