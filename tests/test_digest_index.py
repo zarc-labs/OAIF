@@ -9,8 +9,9 @@ from jsonschema import Draft202012Validator
 from oaif.catalog import entries
 from oaif.contract import ROOT, InvalidContract, digest, load, structural
 from oaif.digest_index import (ARTIFACT_SET, CATALOG_ARTIFACT, FORMAT, NOT_CANONICAL,
-                               artifact_id, artifact_pins, build, canonical_bytes, catalog_sha256,
-                               discover, index_sha256, qualification_artifacts, summary, verify)
+                               artifact_id, artifact_pins, baseline_agreement, build,
+                               canonical_bytes, catalog_sha256, discover, index_sha256,
+                               qualification_artifacts, summary, verify)
 from oaif.qualification import template
 
 
@@ -28,6 +29,26 @@ class DigestIndexChecks(unittest.TestCase):
     def setUp(self):
         self.index = build()
 
+    def test_discovery_is_repository_relative(self):
+        found = list(discover(ROOT))
+        self.assertEqual(found, sorted(found))
+        self.assertEqual(len(found), len(ARTIFACT_SET))
+        for path in found:
+            with self.subTest(artifact=path):
+                self.assertNotIn(":", path)
+                self.assertNotIn("\\", path)
+                self.assertFalse(path.startswith("/"))
+                self.assertNotIn("..", path.split("/"))
+                self.assertTrue(path.startswith(("specification/", "schemas/", "bindings/")))
+
+    def test_agrees_with_the_frozen_repository_inventory(self):
+        outcome = baseline_agreement(self.index)
+        self.assertEqual(outcome["status"], "AGREE")
+        self.assertEqual(outcome["compared"], len(ARTIFACT_SET))
+        self.assertEqual(outcome["diverged_paths"], [])
+        self.assertEqual(outcome["unfrozen_paths"], [])
+        self.assertEqual(outcome["approval"], "NOT_ASSESSED")
+
     def test_index_is_deterministic_across_two_builds(self):
         first, second = build(), build()
         self.assertEqual(canonical_bytes(first), canonical_bytes(second))
@@ -37,7 +58,7 @@ class DigestIndexChecks(unittest.TestCase):
         self.assertEqual(verify(first)["status"], "MATCH")
 
     def test_declared_set_covers_every_normative_artifact(self):
-        self.assertEqual(len(ARTIFACT_SET), 20)
+        self.assertEqual(len(ARTIFACT_SET), 23)
         self.assertEqual(len(set(ARTIFACT_SET)), len(ARTIFACT_SET))
         self.assertEqual(sorted(ARTIFACT_SET), list(discover(ROOT)))
         self.assertEqual(sorted(self.index["artifacts"]), sorted(ARTIFACT_SET))
@@ -47,7 +68,7 @@ class DigestIndexChecks(unittest.TestCase):
             with self.subTest(artifact=rel):
                 self.assertTrue(ROOT.joinpath(*rel.split("/")).is_file())
         self.assertEqual(summary(self.index)["groups"],
-                         {"bindings": 1, "schemas": 9, "specification": 10})
+                         {"bindings": 1, "schemas": 12, "specification": 10})
 
     def test_tampered_artifact_changes_the_digest(self):
         with tempfile.TemporaryDirectory() as directory:

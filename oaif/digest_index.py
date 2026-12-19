@@ -44,6 +44,15 @@ caller-supplied evidence as ``{"sha256", "size"}`` records produced by
 the superset that contains the same catalog digest (``catalog_sha256()``) and
 emits byte-compatible entries (``qualification_artifacts()``) so an index entry
 can be declared as a qualification artifact identity verbatim.
+
+Relationship to the freeze inventory (``oaif/baseline.py``, ``OAIF2-052``): that
+module is the whole-repository drift gate over ``governance/baseline-2.0.0.json``
+and stays the authority for which bytes are frozen. This index covers only the
+normative specification artifacts and adds the two things a freeze record does
+not express: the schema-defined ``artifactRef`` pin (``uri`` + ``version`` +
+byte digest) that ``required_extensions`` and external types require, and the
+canonical-JSON digest per artifact. ``baseline_agreement()`` ties the two together
+so they cannot silently disagree; it does not replace ``baseline.verify()``.
 """
 from __future__ import annotations
 
@@ -54,6 +63,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from . import __version__
+from .baseline import MANIFEST as BASELINE_MANIFEST
 from .contract import ROOT, InvalidContract, canonical, check_tree, digest, fail, load
 
 FORMAT = "oaif.digest-index/2.0.0"
@@ -76,6 +86,7 @@ MEDIA_TYPES = {".md": "text/markdown", ".json": "application/json",
 # schema, not the schema.
 ARTIFACT_SET: tuple[str, ...] = (
     "bindings/catalog.json",
+    "schemas/baseline.schema.json",
     "schemas/binding-catalog.schema.json",
     "schemas/binding.schema.json",
     "schemas/composition.schema.json",
@@ -84,6 +95,8 @@ ARTIFACT_SET: tuple[str, ...] = (
     "schemas/native-plan.schema.json",
     "schemas/profiles.json",
     "schemas/qualification.schema.json",
+    "schemas/review-payload.schema.json",
+    "schemas/value.schema.json",
     "schemas/wire-plan.schema.json",
     "specification/architecture.md",
     "specification/assurance.md",
@@ -103,8 +116,9 @@ CATALOG_ARTIFACT = "bindings/catalog.json"
 def discover(root: Path | str = ROOT) -> tuple[str, ...]:
     """Every repository-relative POSIX path that the mandated set covers."""
     base = Path(root)
-    found = [p.as_posix() for p in (base / "specification").glob("*.md")]
-    found += [p.as_posix() for p in (base / "schemas").glob("*.json")]
+    found = [os.path.relpath(path, base).replace(os.sep, "/")
+             for directory, pattern in ((base / "specification", "*.md"), (base / "schemas", "*.json"))
+             for path in directory.glob(pattern)]
     if (base / CATALOG_ARTIFACT).is_file():
         found.append(CATALOG_ARTIFACT)
     return tuple(sorted(found))
@@ -225,6 +239,39 @@ def catalog_sha256(record: Mapping[str, Any]) -> str:
     if entry is None or entry["canonical_sha256"] == NOT_CANONICAL:
         fail("digest-index", "index has no canonical digest for the binding catalog")
     return entry["canonical_sha256"]
+
+
+def baseline_agreement(record: Mapping[str, Any], root: Path | str = ROOT) -> dict[str, Any]:
+    """Cross-check this index against the repository freeze inventory.
+
+    ``oaif/baseline.py`` (``OAIF2-052``, "Freeze exact candidate artifacts, detect
+    file drift and preserve release blocks") already hashes every tracked file in
+    ``governance/baseline-2.0.0.json``. This index is not a second authority over
+    those bytes: it is the specification-artifact view that adds what the freeze
+    record cannot carry — the ``{uri, version, sha256}`` pin shape of
+    ``schemas/interface.schema.json`` ``$defs.artifactRef`` and the canonical-JSON
+    digest of ``specification/core.md:26``. Any path the two share must agree on
+    the exact-byte digest and size, so this function reports staleness on either
+    side instead of letting two records drift apart unnoticed.
+
+    Statuses: ``AGREE`` (every indexed artifact is frozen and identical),
+    ``STALE_FREEZE`` (the freeze record predates an indexed artifact),
+    ``DIVERGENT`` (same path, different bytes claimed) and ``NOT_COMPARABLE``
+    (no shared path). None of these is an approval.
+    """
+    manifest = load(Path(root) / BASELINE_MANIFEST)
+    frozen = {entry["path"]: entry for entry in manifest["files"]}
+    indexed = set(record["artifacts"])
+    compared = sorted(indexed & set(frozen))
+    diverged = sorted(path for path in compared
+                      if record["artifacts"][path]["sha256"] != frozen[path]["sha256"]
+                      or record["artifacts"][path]["size"] != frozen[path]["size"])
+    absent = sorted(indexed - set(frozen))
+    status = ("NOT_COMPARABLE" if not compared else
+              "DIVERGENT" if diverged else
+              "STALE_FREEZE" if absent else "AGREE")
+    return {"status": status, "compared": len(compared), "diverged_paths": diverged,
+            "unfrozen_paths": absent, "approval": NOT_ASSESSED}
 
 
 def artifact_id(rel_path: str) -> str:
