@@ -534,7 +534,12 @@ def build(commit: str) -> tuple[dict[str, Any], list[tuple[str, bytes]]]:
 
 def out_dir(dest: str | Path) -> Path:
     """Resolve the output directory and refuse to publish into the repository itself."""
-    root, target = ROOT.resolve(), Path(dest).resolve()
+    given = Path(dest)
+    # `Path.resolve()` follows links, so a symlinked target would silently verify or overwrite a
+    # tree outside the directory the caller named. The refusal is about the named path itself.
+    if given.is_symlink():
+        fail("status", f"{dest}: the output directory must not be a symbolic link")
+    root, target = ROOT.resolve(), given.resolve()
     if target == root or root in target.parents:
         fail("status", f"{dest}: the repository working tree is not a publication target")
     return target
@@ -566,10 +571,12 @@ def verify_site(dest: str | Path, record: dict[str, Any], files: list[tuple[str,
     present: dict[str, str] = {}
     for path in sorted(out.rglob("*")):
         rel = path.relative_to(out).as_posix()
-        if path.is_dir():
-            continue
+        # Before any is_dir() test: a link is refused whatever it points at, so a symlinked
+        # directory cannot hide its contents from the census the record claims to prove.
         if os.path.islink(path):
             fail("status", f"{rel}: only regular files may be published")
+        if path.is_dir():
+            continue
         present[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
     missing, extra = sorted(set(expected) - set(present)), sorted(set(present) - set(expected))
     if missing or extra:

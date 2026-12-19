@@ -31,7 +31,7 @@ PROFILES={
     "opcua_variable_u32": "OPC UA variable read/write over opc.tcp local loopback",
     "graphql_scalar_u32": "GraphQL execution of an OAIF canonical-decimal uint32 scalar",
     "mdf_channel_u32": "ASAM MDF 4 one-sample uint32 measurement channel roundtrip",
-    "dds_rtps_u32": "OMG DDS writer/reader uint32 sample over local shared memory",
+    "dds_rtps_u32": "OMG DDS writer/reader uint32 sample over CycloneDDS local RTPS loopback",
     "capnp_canonical_u32": "Cap'n Proto canonical and packed framing of one uint32 field",
     "quic_datagram_u32": "QUIC DATAGRAM frame echo over loopback with the pinned aioquic stack",
     "ocpp_j_data_u32": "OCPP-J DataTransfer call/result over a local WebSocket with schema validation",
@@ -383,6 +383,8 @@ def fmi3_cs(contract,p,value,lib):
     finally:free(instance)
 
 def _loopback_port():
+    # The number is released the moment the probe closes, so a server that cannot bind port 0 and
+    # read back its own assignment (the OPC UA, QUIC and OCPP slices below) can still lose it.
     import socket
     with socket.socket() as probe:
         probe.bind(("127.0.0.1",0))
@@ -436,13 +438,15 @@ def grpc_unary_u32(contract,p,value):
             class Service(pb2g.ObservationServicer):
                 def Read(self,request,context):
                     return pb2.ObservationReply(value=request.value)
-            port=_loopback_port()
             server=grpc.server(_executor())
             pb2g.add_ObservationServicer_to_server(Service(),server)
-            server.add_insecure_port("127.0.0.1:%d"%port)
+            # Bind whatever port the transport reserves instead of probing one: a probed number is
+            # released the moment the probe closes, so another process can claim it before here.
+            bound=server.add_insecure_port("127.0.0.1:0")
+            if not bound:fail("native","gRPC refused a loopback bind")
             server.start()
             try:
-                with grpc.insecure_channel("127.0.0.1:%d"%port) as channel:
+                with grpc.insecure_channel("127.0.0.1:%d"%bound) as channel:
                     grpc.channel_ready_future(channel).result(timeout=10)
                     reply=pb2g.ObservationStub(channel).Read(
                         pb2.ObservationRequest(value=n),timeout=10)
@@ -580,12 +584,14 @@ def dds_rtps_u32(contract,p,value):
     writer=DataWriter(participant,topic)
     reader=DataReader(participant,topic)
     writer.write(Observation(count=n))
-    taken=None
+    taken=[]
     for _ in range(250):
+        # take() answers with a list, empty while the write is still in flight, so only a non-empty
+        # result ends the wait; `is not None` would break on the first poll and index nothing.
         taken=reader.take()
-        if taken is not None:break
+        if taken:break
         time.sleep(0.02)
-    if taken is None:fail("native","DDS delivery did not complete")
+    if not taken:fail("native","DDS delivery did not complete")
     if int(taken[0].count)!=n:fail("native","DDS sample differs from the observation")
     return _result(contract,p,int(taken[0].count))
 
@@ -937,6 +943,9 @@ def doip_uds_tcp_u32(contract,p,value):
     listener.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
     listener.bind(("127.0.0.1",port))
     listener.listen(1)
+    # Bounded so a peer that never connects becomes the recorded refusal below rather than a thread
+    # parked in accept() until the process exits.
+    listener.settimeout(5)
     def answer(link,message):
         if isinstance(message,messages.RoutingActivationRequest):
             state["activation"]=int(message.activation_type)
@@ -978,10 +987,13 @@ def doip_uds_tcp_u32(contract,p,value):
             link.close()
     peer=threading.Thread(target=serve,daemon=True)
     peer.start()
-    tester=DoIPClient("127.0.0.1",_DOIP_VEHICLE,tcp_port=port,
-                      client_logical_address=_DOIP_TESTER)
-    conn=DoIPClientUDSConnector(tester)
+    tester=conn=None
     try:
+        # Inside the guard: a client that cannot be built or opened still has to release the
+        # listener and the responder thread instead of leaving them for the process exit.
+        tester=DoIPClient("127.0.0.1",_DOIP_VEHICLE,tcp_port=port,
+                          client_logical_address=_DOIP_TESTER)
+        conn=DoIPClientUDSConnector(tester)
         conn.open()
         client=Client(conn,config={"data_identifiers":{_UDS_DID:codec},
                                    "exception_on_negative_response":True,
@@ -1006,10 +1018,13 @@ def doip_uds_tcp_u32(contract,p,value):
         if state["error"]:fail("native","review DoIP responder failed: "+state["error"])
     finally:
         state["stop"]=True
-        conn.close()
-        tester.close()
+        if conn is not None:conn.close()
+        if tester is not None:tester.close()
         listener.close()
         peer.join(timeout=5)
+    # After the guard so an in-flight refusal keeps its own reason; a responder thread that still
+    # has not exited means the review peer loop is wedged, which is a finding, not a detail.
+    if peer.is_alive():fail("native","the review DoIP responder thread never exited")
     return _result(contract,p,n)
 
 _LIN_LDF="""LIN_description_file;
@@ -1179,8 +1194,16 @@ def _asn_compile(text,variant):
     return asn1tools.compile_string(text,variant)
 
 def _refused(action):
+    """True when the pinned library itself rejected the probe.
+
+    A ``NameError`` means the probe never reached the library because a name it references no
+    longer exists, which is a broken slice rather than a refusal, so it is reported instead of
+    counted as evidence that an input was refused.
+    """
     try:
         action()
+    except NameError as exc:
+        fail("native",f"a refusal probe raised {exc} before the pinned library answered")
     except Exception:
         return True
     return False

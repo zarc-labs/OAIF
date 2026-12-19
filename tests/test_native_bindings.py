@@ -54,6 +54,7 @@ class NativeBindings(unittest.TestCase):
         asyncio.run(run())
     def test_native_onnx_cpu_identity(self):
         p=self.p("onnx_cpu_identity_u32")
+        self.assertIn("OAIF_ORT_INCLUDE", os.environ, "verify.yml exports the pinned ONNX Runtime header root")
         include=Path(os.environ["OAIF_ORT_INCLUDE"])
         header=include/"onnxruntime_c_api.h"
         self.assertEqual(hashlib.sha256(header.read_bytes()).hexdigest(),"7783e9664bdb0b1b36145b5c8587dd1bc9a399aa000edf2e3dd03003cafc6882")

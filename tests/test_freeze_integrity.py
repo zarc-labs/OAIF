@@ -36,8 +36,8 @@ from unittest import mock
 import oaif
 from oaif import baseline, digest_index
 from oaif.baseline import COUNTS, MANIFEST, VERDICT_RELATIONS, file_identity
-from oaif.contract import ROOT, InvalidContract, load, read_local_schema
-from oaif.digest_index import ARTIFACT_SET, MAX_ARTIFACT_BYTES, read_artifact
+from oaif.contract import MAX_BYTES, ROOT, InvalidContract, load, read_local_schema
+from oaif.digest_index import ARTIFACT_SET, read_artifact
 
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
@@ -342,7 +342,7 @@ class FreezeIntegrity(unittest.TestCase):
                     read_artifact(rel)
                     called = probe.call_args.args
                     self.assertEqual(Path(called[0]), Path(ROOT).joinpath(*rel.split("/")))
-                    self.assertEqual(called[1], MAX_ARTIFACT_BYTES)
+                    self.assertEqual(called[1], MAX_BYTES)
                     self.assertEqual(called[2], f"digest-index: {rel}")
 
         entries = committed_entries()
@@ -356,7 +356,7 @@ class FreezeIntegrity(unittest.TestCase):
         for rel in sorted(ARTIFACT_SET):
             with self.subTest(artifact=rel):
                 self.assertEqual(read_artifact(rel), file_identity(
-                    Path(ROOT).joinpath(*rel.split("/")), MAX_ARTIFACT_BYTES, "probe"))
+                    Path(ROOT).joinpath(*rel.split("/")), MAX_BYTES, "probe"))
 
     def test_fi_byte_identity_refuses_a_non_regular_file_and_an_over_limit_read(self):
         with tempfile.TemporaryDirectory() as directory:

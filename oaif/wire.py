@@ -275,14 +275,21 @@ def encode(contract,p,value,*,event_id=None) -> bytes:
         fail("wire",f"{p['profile']} exceeds its declared {cap}-octet representation width")
     return blob
 
-def parse_json(blob):
-    # Bounded by decode(); refuse duplicate keys and non-integer numbers.
-    def refuse(_): fail("wire","non-integer JSON number")
+def parse_json(blob, where="wire"):
+    # Bounded by decode(); refuse duplicate keys and non-integer numbers. `where` names the
+    # module reading the blob, which is not always this one.
+    def refuse(_): fail(where,"non-integer JSON number")
+    def hook(pairs): return unique_dict(pairs,where)
     try:
-        return json.loads(blob.decode("utf-8"), object_pairs_hook=unique_dict,
+        return json.loads(blob.decode("utf-8"), object_pairs_hook=hook,
                           parse_float=refuse,parse_constant=refuse)
+    except InvalidContract:
+        # The hooks above raise a refusal that already names its guard. Because InvalidContract
+        # is a ValueError, the handler below would otherwise flatten every one of them into
+        # "invalid JSON" and the caller would lose which rule fired.
+        raise
     except (ValueError,UnicodeError,RecursionError) as exc:
-        raise InvalidContract("wire: invalid JSON") from exc
+        raise InvalidContract(f"{where}: invalid JSON") from exc
 
 def decode(contract,p,blob:bytes) -> dict:
     p=check_plan(contract,p)

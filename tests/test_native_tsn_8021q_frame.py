@@ -1,7 +1,8 @@
-"""Site 7 test module for the TSN 802.1 priority-tag / 802.1AB discovery-frame slice.
+"""The IEEE 802.1 priority-tag / 802.1AB discovery-frame slice on the pinned scapy models.
 
-Modelled on tests/test_native_stack_bindings.py (same DOC, VALUES, self.p(...) shape).
-Add to that file or keep as its own module: new test files need no registration.
+Every claim lives in the exchange itself: tag control information is split into priority,
+drop-preferred and identifier and reassembled field for field, and no switch, queue, gating,
+preemption or time-synchronisation behaviour is asserted.
 """
 import unittest
 
@@ -21,8 +22,10 @@ class TestNativeTsn(unittest.TestCase):
         for v in VALUES:
             with self.subTest(v=v):
                 self.assertEqual(native.tsn_8021q_frame_u32(DOC, p, v)["value"], v)
-        with self.assertRaises(InvalidContract):
-            native.tsn_8021q_frame_u32(DOC, p, "4294967296")
+        for bad in ("4294967296", "-1"):
+            with self.subTest(v=bad):
+                with self.assertRaises(InvalidContract):
+                    native.tsn_8021q_frame_u32(DOC, p, bad)
 
 
 if __name__ == "__main__":

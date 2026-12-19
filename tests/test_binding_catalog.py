@@ -12,7 +12,7 @@ from oaif.catalog import (ABSENCE_REFUTED, ALL_PROFILES, DEVICE_BASES, EVIDENCE_
                           unqualified_entries)
 from oaif.contract import read_local_schema
 from oaif.contract import ROOT,load
-from oaif.wire import PROFILES,PROFILE_VERSION
+from oaif.wire import PROFILE_VERSION
 
 # A qualification entry is a next action, not a technology description. These three patterns are
 # the failure modes the register actually showed: one generic sentence copied across the wire

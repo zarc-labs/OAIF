@@ -32,8 +32,8 @@ def refuse(fn, *, where=None):
     try:
         fn()
     except InvalidContract as exc:
-        if where is not None:
-            assert str(exc).startswith(where), f"{where} expected in {exc!s}"
+        if where is not None and not str(exc).startswith(where):
+            raise AssertionError(f"{where} expected in {exc!s}")
         return str(exc)
     raise AssertionError("expected InvalidContract")
 

@@ -37,8 +37,9 @@ def declared_identifiers():
         typename = keyword.value
     elif isinstance(keyword, ast.Name):
         typename = constants.get(keyword.id)
-        assert typename is not None, (
-            f"typename binds {keyword.id!r}, which the module never assigns a string to")
+        if typename is None:
+            raise AssertionError(
+                f"typename binds {keyword.id!r}, which the module never assigns a string to")
     else:
         raise AssertionError("the Observation typename is not a resolvable string")
     fields = [statement.target.id for statement in klass.body

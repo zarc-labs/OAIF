@@ -168,8 +168,10 @@ def main():
                     print(models.export(doc,p),end="")
                     return 0
                 try:
-                    with open(args.artifact,"rb") as f:raw=f.read(65537)
-                    if len(raw)>65536:raise InvalidContract("artifact exceeds size limit")
+                    with open(args.artifact,"rb") as f:
+                        raw=f.read(models.MAX_PROJECTION_BYTES+1)
+                    if len(raw)>models.MAX_PROJECTION_BYTES:
+                        raise InvalidContract("artifact exceeds the native projection bound")
                     result=models.assert_exact_projection(doc,p,raw.decode("utf-8"))
                 except (OSError,UnicodeError) as exc:raise InvalidContract("artifact unreadable") from exc
             print(json.dumps(result,sort_keys=True));return 0
@@ -223,6 +225,12 @@ def main():
         return 0
     except InvalidContract as exc:
         print(f"OAIF validation refused: {exc}",file=sys.stderr)
+        return 2
+    except OSError as exc:
+        # Every path the CLI touches is caller-supplied, so a missing input, an unwritable --out
+        # and a closed stdout (a pipe ending in `head`) are all reachable here. They are refusals,
+        # not defects: a traceback would bury the reason under interpreter frames.
+        print(f"OAIF I/O refused: {exc}",file=sys.stderr)
         return 2
 
 if __name__ == "__main__":

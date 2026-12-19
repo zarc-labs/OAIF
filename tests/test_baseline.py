@@ -55,6 +55,29 @@ class BaselineChecks(unittest.TestCase):
             changed["files"][0][field] = value
             with self.assertRaises(InvalidContract):
                 verify(changed)
+        # Byte equality is per row, so a record that drops a tracked file or names one the
+        # repository does not track has nothing left to disagree about. The CLI must still refuse it:
+        # the inventory itself is compared with the tracked census, as sorted rows. These cases run
+        # against a record built from this tree, not the committed one, so the refusal below is
+        # caused by the mutation and not by the freeze record lagging the working revision.
+        settled = build(report["last_settled_verdict_run"], report["last_settled_verdict_tests"],
+                        report["last_settled_verdict_revision"])
+        self.assertEqual(verify(settled)["status"], "FROZEN_REVIEW_CANDIDATE",
+                         "the positive control does not verify, so the cases below prove nothing")
+        for label, mutate in (
+            ("omitted", lambda files: files.pop(40)),
+            ("invented", lambda files: files.insert(
+                next(i for i, e in enumerate(files) if e["path"] > "specification/zz-untracked.md"),
+                {"path": "specification/zz-untracked.md", "sha256": "0" * 64, "size": 1})),
+        ):
+            candidate = copy.deepcopy(settled)
+            mutate(candidate["files"])
+            paths = [entry["path"] for entry in candidate["files"]]
+            self.assertEqual(paths, sorted(paths), label)
+            with self.subTest(inventory=label):
+                with self.assertRaisesRegex(InvalidContract,
+                                            "freeze inventory is not the tracked inventory"):
+                    verify(candidate)
 
     def test_builder_reproduces_the_recorded_inventory(self):
         report = load(ROOT / MANIFEST)

@@ -362,6 +362,46 @@ class CliSurface(unittest.TestCase):
         self.assertTrue(any("unittest discover -s tests" in run for run in runs),
                         "the consolidated test campaign left the required job")
         self.assertIsInstance(job["timeout-minutes"], int)
+        # The consolidated run is the only verdict this repository has, so a second push to the same
+        # head must queue behind it rather than cancel it, and the job needs no write scope.
+        self.assertEqual(workflow["permissions"], {"contents": "read"})
+        self.assertIs(workflow["concurrency"]["cancel-in-progress"], False,
+                      "a cancelled required-check run leaves the branch with no verdict to merge on")
+        self.assertIn("${{ github.ref }}", workflow["concurrency"]["group"],
+                      "the verdict group must be per head so a pull request and a branch coexist")
+        # A pipeline without pipefail reports only its last command, so a failing producer behind a
+        # pipe would pass the step; the implicit Linux shell is `bash -e`, without it.
+        self.assertEqual(job["defaults"]["run"]["shell"], "bash",
+                         "run steps must use the explicit -eo pipefail shell, not the implicit one")
+        for run in runs:
+            self.assertNotIn("| head", run,
+                             "head closes a pipe early and exits 141 under pipefail; drain with sed")
+
+    def test_cli_qualification_template_and_assess_execute(self):
+        """The qualification pair round-trips through the CLI for a real catalog target.
+
+        A template emitted for a catalog entry is a report the assessor parses, and an unfiled
+        report ends at `BLOCKED` with exit 2, which is the behaviour
+        ``specification/engineering-guide.md:60`` documents. Nothing here invokes a native
+        toolchain, so the result is not qualification evidence for any technology.
+        """
+        catalog = json.loads((ROOT / "bindings" / "catalog.json").read_text(encoding="utf-8"))
+        target = sorted(entry["id"] for entry in catalog["entries"])[0]
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / "report.json"
+            made = run_cli("qualification-template", target)
+            self.assertEqual(made.returncode, 0, made.stderr)
+            template = json.loads(made.stdout)
+            self.assertEqual(template["target_id"], target)
+            self.assertEqual(template["format"], "oaif.qualification-report/2.0.0")
+            report.write_text(made.stdout, encoding="utf-8")
+            assessed = run_cli("qualification-assess", report)
+            self.assertEqual(assessed.returncode, 2, assessed.stdout)
+            self.assertNotIn("Traceback", assessed.stderr)
+            result = json.loads(assessed.stdout)
+            self.assertEqual(result["status"], "BLOCKED")
+            self.assertEqual(result["approval"], "NOT_ASSESSED")
+            self.assertTrue(result["incomplete_campaigns"])
 
     def test_cli_new_commands_refuse_invalid_records_without_traceback(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -371,7 +411,9 @@ class CliSurface(unittest.TestCase):
                      ("match", empty, contract, empty, "--as-of", AS_OF),
                      ("review-value", empty),
                      ("review-payload", empty), ("digest-index-verify", empty),
-                     ("digest-index-pins", empty)]
+                     ("digest-index-pins", empty),
+                     ("qualification-template", "org.example.no_such_target"),
+                     ("qualification-assess", empty)]
             for case in cases:
                 with self.subTest(command=case[0]):
                     refused = run_cli(*case)
@@ -379,6 +421,44 @@ class CliSurface(unittest.TestCase):
                     self.assertIn("OAIF validation refused:", refused.stderr)
                     self.assertNotIn("Traceback", refused.stderr)
                     self.assertEqual(refused.stdout, "")
+            # The manifest writer's two fact guards, each named so a case cannot pass on an
+            # unrelated refusal: an invented CI integer and a revision that is not the commit the
+            # cited run checked out are both refusals the recorded ledger depends on.
+            facts = [(("--verdict-run", "0", "--verdict-tests", "1",
+                       "--verdict-revision", "a" * 40), "must be a measured positive integer"),
+                     (("--verdict-run", "1", "--verdict-tests", "1",
+                       "--verdict-revision", "not-a-commit"),
+                      "must be the 40-hex commit the cited run")]
+            for args, reason in facts:
+                with self.subTest(guard=reason):
+                    refused = run_cli("baseline-build", *args)
+                    self.assertEqual(refused.returncode, 2, refused.stdout)
+                    self.assertIn("OAIF validation refused:", refused.stderr)
+                    self.assertIn(reason, refused.stderr)
+                    self.assertNotIn("Traceback", refused.stderr)
+                    self.assertEqual(refused.stdout, "")
+            # The write side is unwrapped (load() turns a missing *input* into a validation refusal
+            # first): an unopenable --out and a closed stdout must state a reason, not a traceback.
+            unwritable = run_cli("digest-index", "--out",
+                                 str(Path(directory) / "absent-dir" / "index.json"))
+            self.assertEqual(unwritable.returncode, 2, unwritable.stderr)
+            self.assertIn("OAIF I/O refused:", unwritable.stderr)
+            self.assertNotIn("Traceback", unwritable.stderr)
+            self.assertEqual(unwritable.stdout, "")
+            class ClosedStdout:
+                def write(self, _text):
+                    raise BrokenPipeError(32, "Broken pipe")
+
+                def flush(self):
+                    pass
+
+            argv, stream = sys.argv, sys.stdout
+            sys.argv = ["oaif", "inspect", str(EX / "external_observation.yaml")]
+            sys.stdout = ClosedStdout()
+            try:
+                self.assertEqual(cli.main(), 2, "a closed stdout was not reported as a refusal")
+            finally:
+                sys.argv, sys.stdout = argv, stream
 
 
 if __name__ == "__main__":

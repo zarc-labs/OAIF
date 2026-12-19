@@ -65,14 +65,13 @@ from typing import Any, Mapping, Sequence
 
 from . import __version__
 from .baseline import MANIFEST as BASELINE_MANIFEST, file_identity
-from .contract import ROOT, InvalidContract, canonical, check_tree, digest, fail, load
+from .contract import MAX_BYTES, ROOT, InvalidContract, canonical, check_tree, digest, fail, load
 
 FORMAT = "oaif.digest-index/2.0.0"
 SPECIFICATION_VERSION = __version__
 NOT_CANONICAL = "NOT_CANONICAL"
 NOT_RECORDED = "NOT_RECORDED"
 NOT_ASSESSED = "NOT_ASSESSED"
-MAX_ARTIFACT_BYTES = 1_048_576
 ARTIFACT_URI_PREFIX = "oaif:artifact/"
 CANONICAL_SUFFIXES = (".json", ".yaml", ".yml")
 MEDIA_TYPES = {".md": "text/markdown", ".json": "application/json",
@@ -141,8 +140,9 @@ def read_artifact(rel_path: str, root: Path | str = ROOT) -> dict[str, int | str
     implementation shared with the freeze inventory, so an index entry and a
     freeze row for the same path are produced by the same code and cannot drift
     apart in method. Only the policy declared here is added: the normalized
-    repository-relative path shape and this index's own ``MAX_ARTIFACT_BYTES``
-    authoring ceiling. Symlink refusal still relies on ``lstat`` classification,
+    repository-relative path shape and ``contract.MAX_BYTES``, the repository's
+    own document ceiling, so an index cannot out-size the loader that reads the
+    artifact it names. Symlink refusal still relies on ``lstat`` classification,
     which is not equivalent on every platform; that is a stated limit, not a
     claim of support.
     """
@@ -152,7 +152,7 @@ def read_artifact(rel_path: str, root: Path | str = ROOT) -> dict[str, int | str
     parts = rel_path.split("/")
     if any(part in ("", ".", "..") for part in parts):
         fail(where, "artifact path must be normalized and inside the repository")
-    return file_identity(Path(root).joinpath(*parts), MAX_ARTIFACT_BYTES, where)
+    return file_identity(Path(root).joinpath(*parts), MAX_BYTES, where)
 
 
 def canonical_artifact_digest(rel_path: str, root: Path | str = ROOT) -> str:
@@ -315,8 +315,12 @@ def verify(record: Mapping[str, Any], root: Path | str = ROOT,
         fail("digest-index", "index has no artifacts map")
     changed: list[str] = []
     unreadable: list[str] = []
-    for rel in sorted(artifacts):
+    for rel in sorted(artifacts, key=str):
         expected = artifacts[rel]
+        # The record is caller-supplied bytes, and a projected field read off a scalar entry is an
+        # AttributeError, not the refusal this command documents. Shape is checked before use.
+        if not isinstance(rel, str) or not isinstance(expected, dict):
+            fail("digest-index", f"index entry {rel!r} is not a named object")
         try:
             actual = artifact_entry(rel, root)
         except InvalidContract:

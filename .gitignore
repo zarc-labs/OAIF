@@ -4,3 +4,19 @@ __pycache__/
 build/
 dist/
 *.egg-info/
+
+# Test and analysis caches a contributor generates locally. None of these can affect the freeze
+# record: the inventory walk enumerates `git ls-files`, so untracked paths never enter it. This is
+# a `git status` readability rule, not an integrity rule.
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Editor and operating-system residue.
+*.swp
+*.log
+.DS_Store
+Thumbs.db
