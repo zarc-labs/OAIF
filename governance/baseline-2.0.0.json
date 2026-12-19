@@ -1,8 +1,8 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "a38a9ea48019baae4d5409e263460feb66cdd151",
-  "prior_ci_run": 50478715798,
+  "source_revision": "917d22b4d0a4ab9444e18a701a047e34a67f0e66",
+  "prior_ci_run": 50479745799,
   "prior_ci_tests": 426,
   "counts": {
     "catalog_entries": 103,
@@ -14,6 +14,11 @@
     "fully_qualified": 0
   },
   "files": [
+    {
+      "path": ".github/dependabot.yml",
+      "sha256": "ea1190e0aa6971edf90cfddd093ea895909547ff39f48124444def153c472ead",
+      "size": 1480
+    },
     {
       "path": ".github/workflows/publish.yml",
       "sha256": "f65c60fb1620a640dfb920a18d7561e312d48bbeb46bdd8f82a68538eae2b351",
@@ -301,8 +306,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "045f444f9a6ebab4daa4b6a9c1dca744dd3487c4bfe154eb6a128426af32054e",
-      "size": 61741
+      "sha256": "1315182750aa334ab8abc9b7c1f40f7f001bf7b394c77eb90e9820814be8dbf0",
+      "size": 63042
     },
     {
       "path": "oaif/__init__.py",

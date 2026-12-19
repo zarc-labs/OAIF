@@ -1,0 +1,35 @@
+# Dependency update automation for the two surfaces this repository pins by hand.
+#
+# `verify.yml` installs `requirements.txt` and `requirements-verification.txt` and every
+# action in `.github/workflows` is pinned to a full commit SHA, so CI consumes pinned
+# inputs but nothing proposes an update to them. This file makes the proposals only: an
+# open Dependabot pull request carries no review, approval or release authority, and the
+# consolidated `verify.yml` verdict on that pull request is what measures it.
+#
+# `pip` needs a single entry. Dependabot's Python file discovery is name-based, not
+# `-r`-based: it takes every file in the configured directory whose name matches
+# `requirements` and ends `.txt`/`.in`, so both root files are covered by
+# `directory: "/"` (measured 2026-12-19: `requirements.txt` 233 B and
+# `requirements-verification.txt` 20859 B, both under the 500000 B fetch ceiling).
+#
+# `target-branch` is `pre-main` because CONTRIBUTING.md directs changes there; promotion
+# to `main` stays a separate decision and is not automated by this file.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    target-branch: "pre-main"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "pre-main"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
