@@ -1,5 +1,7 @@
 """Integrity check for the owner-directed, non-normative candidate freeze."""
 import hashlib
+import json
+import subprocess
 from pathlib import PurePosixPath
 from .catalog import summary
 from .contract import ROOT, fail, load, structural
@@ -41,3 +43,46 @@ def verify(report=None):
         fail("baseline", "unexpected release gate status")
     return {"status": "FROZEN_REVIEW_CANDIDATE", "files_verified": len(paths),
             "counts": report["counts"], "release_eligibility": "BLOCKED"}
+
+
+def _git(*args):
+    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True).stdout
+
+
+def build(prior_run, prior_tests, revision=None):
+    """Rebuild the freeze manifest for the checked-out bytes.
+
+    The prior CI facts describe a settled run, so they must be supplied from a
+    measurement; a manifest that invents them would attest to a verification
+    that never happened.
+    """
+    for name, value in (("prior_ci_run", prior_run), ("prior_ci_tests", prior_tests)):
+        if not isinstance(value, int) or isinstance(value, bool) or value < 1:
+            fail("baseline", f"{name} must be a measured positive integer")
+    if _git("status", "--porcelain", "--untracked-files=no").strip():
+        fail("baseline", "refusing to pin uncommitted bytes in a tracked file")
+    if revision is None:
+        revision = _git("rev-parse", "HEAD").decode().strip()
+    files = []
+    for entry in sorted(p for p in _git("ls-files", "-z").decode().split("\0")
+                        if p and p != MANIFEST):
+        path = ROOT / PurePosixPath(entry)
+        with path.open("rb") as stream:
+            files.append({"path": entry,
+                          "sha256": hashlib.file_digest(stream, "sha256").hexdigest(),
+                          "size": path.stat().st_size})
+    counts = summary()
+    return {"format": "oaif.baseline/2.0.0", "status": "FROZEN_REVIEW_CANDIDATE",
+            "source_revision": revision, "prior_ci_run": prior_run,
+            "prior_ci_tests": prior_tests,
+            "counts": {key: counts[key] for key in COUNTS}, "files": files}
+
+
+def write(prior_run, prior_tests, revision=None, out=None):
+    manifest = build(prior_run, prior_tests, revision)
+    verify(manifest)
+    target = ROOT / PurePosixPath(out or MANIFEST)
+    target.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return {"written": str(out or MANIFEST), "files_pinned": len(manifest["files"]),
+            "source_revision": manifest["source_revision"],
+            "prior_ci_run": prior_run, "prior_ci_tests": prior_tests}
