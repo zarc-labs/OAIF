@@ -37,6 +37,7 @@ from typing import Any
 
 from .contract import (check_tree, digest, exact, fail, read_local_schema, structural,
                        validate, validate_binding)
+from .payload import pin as contract_pin
 
 MAX_OFFERS = 128
 MAX_BINDINGS = 128
@@ -61,10 +62,6 @@ REASONS = (
     "VALIDITY_PENDING", "VALIDITY_EXPIRED", "IDENTITY_MISMATCH", "BINDING_UNVERIFIED",
     "MAPPING_BLOCKED", "MAPPING_INCOMPATIBLE", "QUALIFICATION_UNRECORDED",
 )
-
-
-def _pin(contract: dict) -> dict:
-    return {"id": contract["id"], "version": contract["version"], "sha256": digest(contract)}
 
 
 def _effect(member: dict) -> str:
@@ -126,7 +123,7 @@ def _offer_facts(offer: dict, contract: dict) -> dict:
 
 def _requirement_facts(requirement: dict, contract: dict) -> dict:
     """Coherence of one structurally valid requirement against its exact pinned contract."""
-    pin = _pin(contract)
+    pin = contract_pin(contract)
     if requirement["contract"] != pin:
         fail("requirement.contract", "contract reference does not match exact source")
     optional = {n for n in contract["members"] if _availability(contract, n) == "optional"}
@@ -172,7 +169,7 @@ def validate_offer(offer: dict, contract: dict, *, as_of: str | None = None) -> 
     doc = validate(contract)
     check_tree(offer)
     structural(offer, "provider-offer.schema.json")
-    if offer["contract"] != _pin(doc):
+    if offer["contract"] != contract_pin(doc):
         fail("offer.contract", "contract reference does not match exact source")
     facts = _offer_facts(offer, doc)
     if as_of is not None:
