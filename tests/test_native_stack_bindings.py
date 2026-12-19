@@ -52,6 +52,32 @@ class NativeStackBindings(unittest.TestCase):
             with self.subTest(v=v):
                 self.assertEqual(native.dds_rtps_u32(DOC, p, v)["value"], v)
 
+    def test_native_capnp_canonical(self):
+        p = self.p("capnp_canonical_u32")
+        for v in VALUES:
+            with self.subTest(v=v):
+                self.assertEqual(native.capnp_canonical_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.capnp_canonical_u32(DOC, p, "4294967296")
+
+    def test_native_quic_datagram_loopback(self):
+        p = self.p("quic_datagram_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.quic_datagram_u32(DOC, p, v)["value"], v)
+
+    def test_native_ocpp_j_data_loopback(self):
+        p = self.p("ocpp_j_data_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.ocpp_j_data_u32(DOC, p, v)["value"], v)
+
+    def test_native_canopen_sdo_loopback(self):
+        p = self.p("canopen_sdo_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.canopen_sdo_u32(DOC, p, v)["value"], v)
+
     def test_native_opcua_variable_loopback(self):
         p = self.p("opcua_variable_u32")
         for v in EXCHANGED:

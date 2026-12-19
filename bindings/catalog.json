@@ -470,12 +470,12 @@
         "Europe"
       ],
       "reference": "https://www.can-cia.org/can-knowledge/canopen",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Object dictionary, PDO/SDO, state machines and physical bus",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "canopen_sdo_u32",
+      "profile_version": "1.0.0",
+      "scope": "One service data object uploaded and downloaded as unsigned32 between the pinned CANopen master and slave over an in-process virtual CAN bus; no PDO, EMCY, NMT heartbeat, CiA 402 or physical bus timing",
+      "qualification": "Qualify PDO, EMCY and NMT state machines, electronic data store handling and physical bus timing on authorized hardware.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "J1939",
@@ -946,12 +946,12 @@
         "global"
       ],
       "reference": "https://www.rfc-editor.org/rfc/rfc9000",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Streams, transport integrity and interoperability with independent libraries",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "quic_datagram_u32",
+      "profile_version": "1.0.0",
+      "scope": "One DATAGRAM frame each way over IPv4 loopback with the pinned QUIC stack and a single-use self-signed certificate that the client validates against that same certificate as its only trust anchor; no HTTP/3, streams, connection migration or public certificate-chain trust",
+      "qualification": "Qualify streams, HTTP/3 mapping, connection migration and transport integrity against independent implementations.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "TCP",
@@ -1096,12 +1096,12 @@
         "global"
       ],
       "reference": "https://capnproto.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Schema evolution, capability semantics and native peers",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "capnp_canonical_u32",
+      "profile_version": "1.0.0",
+      "scope": "One uint32 field written and read back by the pinned Cap'n Proto compiler in canonical and packed framing, with the compiler's own domain refusal; no capabilities, services or schema evolution",
+      "qualification": "Exercise capability semantics, schema evolution and a second independent native peer; verify applicable versions and rights.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "ARROW",
@@ -1414,12 +1414,12 @@
         "global"
       ],
       "reference": "https://openchargealliance.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Independent charger/backend simulators, transaction lifecycle and schema",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "ocpp_j_data_u32",
+      "profile_version": "1.0.0",
+      "scope": "One OCPP 2.0.1 DataTransfer call and result over a local WebSocket, validated by the protocol schemas shipped by the pinned library; no charger or charge-point state machine, transactions or security profile",
+      "qualification": "Qualify the transaction lifecycle and message set against independent charger and backend simulators; add transport security profile coverage.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "ISO15118",
