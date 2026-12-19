@@ -7,6 +7,24 @@ from .contract import (PRIMITIVES, NUMERIC, INT_RX, DEC_RX, exact, check_range,
 
 HEX = re.compile(r"[0-9a-f]*\Z")
 FLOATS = {"float16": (5,10), "bfloat16": (8,7), "float32": (8,23), "float64": (11,52)}
+# Exact pin of the binding document that defines a layout, mirroring the reverse-domain
+# identifier, three-part version and SHA-256 vocabularies used by every other OAIF pin.
+PIN_FIELDS = ("id", "version", "sha256")
+PIN_ID = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){2,}\Z")
+PIN_VERSION = re.compile(r"(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})\Z")
+PIN_SHA = re.compile(r"[0-9a-f]{64}\Z")
+
+def check_binding_reference(document):
+    """core.md section 3 makes an opaque tensor layout conditional on a binding-defined
+    layout, so a review value document that selects one must name the exact binding that
+    defines it. Naming a binding never makes the value evaluable by this checker."""
+    ref = document.get("binding")
+    if not isinstance(ref, dict) or set(ref) != set(PIN_FIELDS) \
+            or not all(isinstance(ref[k], str) for k in PIN_FIELDS):
+        fail("$.binding", "opaque tensor layout requires an exact binding reference carrying id, version and sha256")
+    if not (PIN_ID.fullmatch(ref["id"]) and PIN_VERSION.fullmatch(ref["version"])
+            and PIN_SHA.fullmatch(ref["sha256"])):
+        fail("$.binding", "binding reference is not a canonical reverse-domain identifier, three-part version and lowercase SHA-256 pin")
 
 def numeric_value(t, v, where):
     if not isinstance(v,str):
@@ -110,7 +128,9 @@ def validate_value(contract, document):
         elif k=="external":
             fail(loc,"external schema requires an independently admitted value checker")
         elif k=="tensor":
-            if d["layout"]=="opaque":fail(loc,"opaque layout needs a binding-specific value checker")
+            if d["layout"]=="opaque":
+                check_binding_reference(document)
+                fail(loc,"opaque layout needs a binding-specific value checker")
             if not isinstance(v,dict) or set(v)!={"shape","data"} or not isinstance(v["shape"],list) or not isinstance(v["data"],list):
                 fail(loc,"tensor requires shape and flat data arrays")
             shape=v["shape"]
@@ -123,5 +143,9 @@ def validate_value(contract, document):
         else:fail(loc,"unsupported type")
         return None
     n=visit(typ,document["value"],"$.value")
+    # An opaque selection always refuses above, so a reference surviving to here names no
+    # layout obligation and would advertise a binding authority the document does not need.
+    if "binding" in document:
+        fail("$.binding","a binding reference is only meaningful for an opaque tensor layout")
     if "range" in spec:
         check_range_value(n,spec["range"],"$.value")
