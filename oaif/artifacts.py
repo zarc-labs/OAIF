@@ -1,11 +1,13 @@
-"""Structural intake of the two spec-named review artifacts.
+"""Contract-free structural intake of the spec-named review artifact classes.
 
-`specification/review-values.md` names exactly two format dialects besides the
-contract itself: the `oaif.value/2.0.0` review value document and the
-contract-pinned `oaif.review-payload/2.0.0` offline envelope. These checks
-verify document structure and the canonical-size bound only. They resolve no
-type reference, apply no range rule, retrieve nothing, and never express
-runtime authentication, command authority, delivery or timing.
+`specification/review-values.md` names two record dialects besides the contract
+itself: the `oaif.value/2.0.0` review value document and the contract-pinned
+`oaif.review-payload/2.0.0` offline envelope. `oaif/value.py` and `oaif/payload.py`
+already apply both schemas while resolving a contract; these entry points check a
+record on its own, for tools that hold a document but not its contract.
+
+They resolve no type reference, apply no range rule, retrieve nothing, and never
+express runtime authentication, command authority, delivery, timing or approval.
 """
 from __future__ import annotations
 from typing import Any
@@ -16,12 +18,12 @@ from .payload import pin
 
 REVIEW_VALUE_FORMAT = "oaif.value/2.0.0"
 REVIEW_PAYLOAD_FORMAT = "oaif.review-payload/2.0.0"
-REVIEW_VALUE_SCHEMA = "review-value.schema.json"
+REVIEW_VALUE_SCHEMA = "value.schema.json"
 REVIEW_PAYLOAD_SCHEMA = "review-payload.schema.json"
 
 
 def validate_review_value(document: dict[str, Any]) -> dict[str, Any]:
-    """Structure of an oaif.value/2.0.0 document; not a value check."""
+    """Structure of an oaif.value/2.0.0 document; not a value or type check."""
     check_tree(document)
     structural(document, REVIEW_VALUE_SCHEMA)
     return {"status": "VALID_REVIEW_VALUE_STRUCTURE",
@@ -37,9 +39,9 @@ def validate_review_payload(envelope: dict[str, Any],
                             contract: dict[str, Any] | None = None) -> dict[str, Any]:
     """Structure of the offline review envelope and its canonical size bound.
 
-    When a candidate contract document is supplied, its exact identity pin is
-    compared and a mismatch is refused; the contract itself is validated by the
-    semantic checker, not here.
+    When a candidate contract document is supplied its exact identity pin is
+    compared and a mismatch is refused; validating that contract is the semantic
+    checker's job, not this one's.
     """
     check_tree(envelope)
     structural(envelope, REVIEW_PAYLOAD_SCHEMA)

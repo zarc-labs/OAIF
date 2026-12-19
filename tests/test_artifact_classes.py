@@ -1,4 +1,4 @@
-"""Spec-named review artifact classes: schemas, records and the anti-drift census.
+"""Spec-named review artifact classes: structural records and the census gate.
 
 Every check here is offline: no schema $id is retrieved and no peer process runs.
 """
@@ -18,13 +18,17 @@ from oaif.payload import pack
 
 SCHEMA_DIR = ROOT / "schemas"
 SPEC_DIR = ROOT / "specification"
+CODE_DIR = ROOT / "oaif"
 VALUE_DIR = ROOT / "examples" / "values"
 DIALECT_RX = re.compile(r"oaif(?:\.[A-Za-z0-9_-]+)?/[0-9]+\.[0-9]+\.[0-9]+")
+SCHEMA_ARG_RX = re.compile(r'structural\([^()]*?,\s*"([a-z0-9-]+\.schema\.json)"\)')
 ID_BASE = "https://zarc-labs.github.io/OAIF/schemas/2/"
-NEW_SCHEMAS = {REVIEW_VALUE_SCHEMA: REVIEW_VALUE_FORMAT, REVIEW_PAYLOAD_SCHEMA: REVIEW_PAYLOAD_FORMAT}
-# Structural schemas still missing their canonical $id on the base revision.
-# Each is owned by another 2.0.0 work package, so this stays a one-way record:
-# the check passes whether or not that $id has landed by the time this runs.
+# The review artifact classes this package owns: the two dialects specification/
+# review-values.md names and no earlier schema described.
+REVIEW_SCHEMAS = {REVIEW_VALUE_SCHEMA: REVIEW_VALUE_FORMAT,
+                  REVIEW_PAYLOAD_SCHEMA: REVIEW_PAYLOAD_FORMAT}
+# Structural schemas still missing their canonical $id; each is owned by another
+# 2.0.0 work package, so this stays a one-way record and passes either way.
 ID_PENDING = ("qualification.schema.json",)
 
 VALUE = {"format": REVIEW_VALUE_FORMAT, "type": "Reading", "value": "0"}
@@ -55,6 +59,14 @@ def spec_dialects():
     return found
 
 
+def wired_schemas():
+    """Schema files the reference checker actually applies."""
+    found = set()
+    for path in sorted(CODE_DIR.glob("*.py")):
+        found.update(SCHEMA_ARG_RX.findall(path.read_text(encoding="utf-8")))
+    return found
+
+
 def object_nodes(node, trail):
     """Yield (path, properties, required) for each object schema in a document."""
     if isinstance(node, dict):
@@ -66,8 +78,8 @@ def object_nodes(node, trail):
 
 
 class ArtifactClassChecks(unittest.TestCase):
-    def test_new_schemas_are_valid_and_self_consistent(self):
-        for name, dialect in NEW_SCHEMAS.items():
+    def test_review_schemas_are_valid_and_self_consistent(self):
+        for name, dialect in REVIEW_SCHEMAS.items():
             with self.subTest(schema=name):
                 doc = read_local_schema(name)
                 Draft202012Validator.check_schema(doc)
@@ -110,7 +122,7 @@ class ArtifactClassChecks(unittest.TestCase):
             with self.subTest(example=path.name):
                 self.assertEqual(validate_review_value(load(path))["format"], REVIEW_VALUE_FORMAT)
 
-    def test_schema_agrees_with_the_reference_envelope_writer(self):
+    def test_structural_intake_agrees_with_the_reference_checker(self):
         contract = load(ROOT / "examples" / "temperature.yaml")
         document = load(ROOT / "examples" / "values" / "temperature.json")
         blob = pack(contract, document)
@@ -166,10 +178,12 @@ class ArtifactClassChecks(unittest.TestCase):
         self.assertTrue(accepts(read_local_schema(REVIEW_PAYLOAD_SCHEMA), oversized))
         self.assertRaises(InvalidContract, validate_review_payload, oversized)
 
-    def test_spec_named_dialects_all_have_a_schema(self):
+    def test_spec_named_dialects_have_a_schema_and_a_validator(self):
         pairs = schema_dialects()
         declared = dict(pairs)
         self.assertEqual(len(pairs), len(declared), "two schemas declare one format dialect")
+        unwired = sorted(set(declared.values()) - wired_schemas())
+        self.assertEqual(unwired, [], "a structural schema is not applied by the checker")
         missing = sorted(spec_dialects() - declared.keys())
         self.assertEqual(missing, [],
                          "specification names a format dialect with no structural schema")
