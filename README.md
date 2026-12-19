@@ -72,6 +72,11 @@ python -m oaif payload-pack examples/temperature.yaml examples/values/temperatur
 python -m oaif payload-unpack examples/temperature.yaml payload.json
 ```
 
+The commands above are a working sample, not the inventory. The complete list of `python -m oaif`
+subcommands, with what each one proves and what it refuses, is maintained in the
+[engineering guide](specification/engineering-guide.md), and `tests/test_cli_surface.py` fails when that
+list and the argument parser disagree, so a command cannot be added without documenting it.
+
 The full test suite needs more than `requirements.txt`: it fails rather than skips when a
 prerequisite is missing. The expanded verification suite additionally requires Node.js 22 or
 later (the `tests/peers/observation.mjs` peer uses the global `WebSocket`), a C compiler, the
