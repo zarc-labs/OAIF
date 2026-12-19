@@ -2,7 +2,7 @@
 import json,re
 import yaml
 from .contract import validate,digest,fail,parse_yaml,canonical,check_tree,structural
-from .wire import MAX_U32,VERSION
+from .wire import MAX_U32,PROFILE_VERSION
 
 PROFILES={
     "vss_sensor_u32":("property","COVESA VSS synthetic scalar sensor vspec"),
@@ -33,7 +33,7 @@ def plan(contract,member,profile):
         fail("member","restricted model projection cannot express narrower range")
     if profile=="wit_property_u32" and not re.fullmatch(r"[a-z][a-z0-9]*(?:_[a-z][a-z0-9]*)*",member):
         fail("member","WIT projection requires lowercase name components")
-    return {"format":"oaif.model-plan/2.0.0","profile":profile,"profile_version":VERSION,
+    return {"format":"oaif.model-plan/2.0.0","profile":profile,"profile_version":PROFILE_VERSION,
             "contract":{"id":contract["id"],"version":contract["version"],"sha256":digest(contract)},
             "member":member,"technology":technology,"scope":"ONE_MEMBER_MODEL_REVIEW_ONLY"}
 
@@ -75,7 +75,7 @@ def native_object(contract,p):
     if profile=="yang_leaf_u32":
         return f'module oaif-observation {{\n  yang-version 1.1;\n  namespace "urn:oaif:review:observation";\n  prefix obs;\n  container observation {{\n    config false;\n    leaf {name} {{\n      type uint32 {{ range "{lo}..{hi}"; }}\n    }}\n  }}\n}}\n'
     if profile=="wit_property_u32":
-        return "package oaif:review@1.0.0;\ninterface observation {\n  read-"+name.replace("_","-")+": func() -> u32;\n}\nworld observation-provider {\n  export observation;\n}\n"
+        return "package oaif:review@"+PROFILE_VERSION+";\ninterface observation {\n  read-"+name.replace("_","-")+": func() -> u32;\n}\nworld observation-provider {\n  export observation;\n}\n"
     if profile=="dbc_signal_u32":
         # Standalone synthetic frame definition; no real vehicle CAN identifier.
         return f'VERSION "OAIF review"\n\nNS_ :\n\nBS_:\n\nBU_: OaifSource OaifSink\n\nBO_ 100 OaifObservation: 4 OaifSource\n SG_ {name} : 0|32@1+ (1,0) [{lo}|{hi}] "" OaifSink\n'
