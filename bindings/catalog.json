@@ -688,12 +688,12 @@
         "Europe"
       ],
       "reference": "https://www.asam.net/standards/detail/mdf/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Files, channel metadata, timestamp domains and independent libraries",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "mdf_channel_u32",
+      "profile_version": "1.0.0",
+      "scope": "One MDF 4.10 file with a single uint32 measurement channel written and read by the pinned implementation; no bus trace, attachments, header variables or generator semantics",
+      "qualification": "Broaden channel types, source-info and attachments; qualify against a second implementation and ASAM conformance material; verify applicable versions and rights.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "DDS",
@@ -703,12 +703,12 @@
         "global"
       ],
       "reference": "https://www.omg.org/spec/DDS/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Independent vendors, IDL, assignability, QoS and transport",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "dds_rtps_u32",
+      "profile_version": "1.0.0",
+      "scope": "One typed uint32 sample published and taken by a CycloneDDS writer and reader on domain 0; no QoS policy, partition, discovery or RTPS wire-format inspection",
+      "qualification": "Broaden QoS, topic and XTypes type coverage; inspect RTPS wire interoperability with a second vendor stack; verify applicable versions and rights.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "OMG-IDL",
@@ -733,12 +733,12 @@
         "global"
       ],
       "reference": "https://zenoh.io/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Native peer/router, query/pub/sub, encoding and QoS",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "zenoh_keyexpr_u32",
+      "profile_version": "1.0.0",
+      "scope": "One key-expression put received by a local subscriber through the pinned Zenoh session; no clustering, query, attachment, QoS or interest semantics",
+      "qualification": "Broaden key expressions, QoS and query/get interactions; qualify a multi-host router deployment; verify applicable versions and rights.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "ROS2",
@@ -763,12 +763,12 @@
         "global"
       ],
       "reference": "https://opcfoundation.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Nodes, namespaces/types, methods, subscriptions, security and independent stacks",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "opcua_variable_u32",
+      "profile_version": "1.0.0",
+      "scope": "One address-space variable written by a client and read back by the server over unsecured opc.tcp loopback; no companion models, subscriptions, methods or security policies",
+      "qualification": "Add subscriptions, methods, nodeset and companion-profile coverage; qualify a second vendor stack with security policies enabled; verify applicable versions and rights.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "ETHERCAT",
@@ -886,12 +886,12 @@
         "global"
       ],
       "reference": "https://grpc.io/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Independent RPC and streaming; status, cancellation, deadlines and metadata",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "grpc_unary_u32",
+      "profile_version": "1.0.0",
+      "scope": "One generated unary uint32 request/response over IPv4 loopback with the pinned gRPC runtime; no TLS, streaming, deadlines, interceptors or status-code semantics",
+      "qualification": "Add streaming, cancellation, deadline and status-code behavior; qualify TLS and a second language implementation; verify applicable versions and rights.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "GRAPHQL",
@@ -901,12 +901,12 @@
         "global"
       ],
       "reference": "https://spec.graphql.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Type schema, query/subscription, null/error semantics",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "graphql_scalar_u32",
+      "profile_version": "1.0.0",
+      "scope": "One query field executed against a schema carrying the uint32 domain as a canonical decimal scalar; GraphQL Int is signed 32-bit so it cannot carry the full domain",
+      "qualification": "Broaden to mutations, introspection and error semantics; qualify a second server implementation; verify applicable versions and rights.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "WOT",
@@ -1126,12 +1126,12 @@
         "global"
       ],
       "reference": "https://parquet.apache.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Schema/logical types, compression and file round-trip",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "parquet_column_u32",
+      "profile_version": "1.0.0",
+      "scope": "One-row single uint32 column written and read by the pinned Parquet implementation; no nested types, encoding, compression, partition or statistics claims",
+      "qualification": "Broaden types and row counts; qualify encodings, compression and statistics against a second independent implementation; verify applicable versions and rights.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "HDF5",

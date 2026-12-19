@@ -6,6 +6,7 @@ framework. Optional SDKs are imported only for the corresponding exercise.
 from __future__ import annotations
 import ctypes as C
 import ctypes.util
+import re
 from pathlib import Path
 import tempfile
 from .contract import validate,digest,canonical,fail,structural
@@ -24,6 +25,13 @@ PROFILES={
     "arrow_c_data_u32": "Arrow C data interface one-element non-null uint32",
     "fmi3_cs_u32": "FMI 3.0.2 limited Co-Simulation C ABI lifecycle fixture",
     "onnx_cpu_identity_u32": "ONNX Runtime 1.21 CPU Identity opset 13 uint32 tensor",
+    "parquet_column_u32": "Apache Parquet one-row uint32 column file roundtrip",
+    "grpc_unary_u32": "gRPC unary request/response uint32 over local loopback",
+    "zenoh_keyexpr_u32": "Eclipse Zenoh key-expression put with local loopback",
+    "opcua_variable_u32": "OPC UA variable read/write over opc.tcp local loopback",
+    "graphql_scalar_u32": "GraphQL execution of an OAIF canonical-decimal uint32 scalar",
+    "mdf_channel_u32": "ASAM MDF 4 one-sample uint32 measurement channel roundtrip",
+    "dds_rtps_u32": "OMG DDS writer/reader uint32 sample over local shared memory",
 }
 
 def plan(contract,member,profile):
@@ -338,3 +346,210 @@ def fmi3_cs(contract,p,value,lib):
         if get(instance,C.byref(ref),1,C.byref(out),1)!=3:fail("native","FMI fixture admitted post-terminate read")
         return _result(contract,p,out.value)
     finally:free(instance)
+
+def _loopback_port():
+    import socket
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1",0))
+        return probe.getsockname()[1]
+
+def parquet_column_u32(contract,p,value):
+    """Write and read one uint32 column with the pinned Apache Parquet implementation."""
+    p=check_plan(contract,p,"parquet_column_u32");n=checked_value(contract,p,value)
+    import pyarrow as pa,pyarrow.parquet as pq
+    with tempfile.TemporaryDirectory() as td:
+        path=str(Path(td)/"observation.parquet")
+        pq.write_table(pa.table({"observation":pa.array([n],type=pa.uint32())}),path)
+        table=pq.read_table(path)
+        if table.schema.field("observation").type!=pa.uint32():
+            fail("native","unexpected Parquet logical type")
+        column=table.column("observation")
+        if table.num_rows!=1 or column.null_count:
+            fail("native","unexpected Parquet row count or null")
+        return _result(contract,p,column[0].as_py())
+
+GRPC_PROTO=(
+    'syntax = "proto3";\n'
+    "package oaif.review;\n"
+    "message ObservationRequest { uint32 value = 1; }\n"
+    "message ObservationReply { uint32 value = 1; }\n"
+    "service Observation { rpc Read (ObservationRequest) returns (ObservationReply); }\n")
+
+def _executor():
+    from concurrent.futures import ThreadPoolExecutor
+    return ThreadPoolExecutor(max_workers=1)
+
+def grpc_unary_u32(contract,p,value):
+    """Compile the source-authored service, serve it on loopback and call it once.
+
+    Stubs are generated at exercise time so the exchange runs through the pinned
+    gRPC transport and protobuf runtime, not an OAIF-authored frame.
+    """
+    import sys
+    p=check_plan(contract,p,"grpc_unary_u32");n=checked_value(contract,p,value)
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        (root/"observation.proto").write_text(GRPC_PROTO,encoding="utf-8")
+        from grpc_tools import protoc
+        if protoc.main(["oaif","-I",str(root),"--python_out="+str(root),
+                        "--grpc_python_out="+str(root),str(root/"observation.proto")])!=0:
+            fail("native","gRPC service code generation failed")
+        import grpc
+        sys.path.insert(0,str(root))
+        try:
+            import observation_pb2 as pb2,observation_pb2_grpc as pb2g
+            class Service(pb2g.ObservationServicer):
+                def Read(self,request,context):
+                    return pb2.ObservationReply(value=request.value)
+            port=_loopback_port()
+            server=grpc.server(_executor())
+            pb2g.add_ObservationServicer_to_server(Service(),server)
+            server.add_insecure_port("127.0.0.1:%d"%port)
+            server.start()
+            try:
+                with grpc.insecure_channel("127.0.0.1:%d"%port) as channel:
+                    grpc.channel_ready_future(channel).result(timeout=10)
+                    reply=pb2g.ObservationStub(channel).Read(
+                        pb2.ObservationRequest(value=n),timeout=10)
+                    if reply.value!=n:fail("native","gRPC reply differs")
+                    return _result(contract,p,reply.value)
+            finally:
+                server.stop(0)
+        finally:
+            sys.path.remove(str(root))
+            for name in ("observation_pb2","observation_pb2_grpc"):
+                sys.modules.pop(name,None)
+
+def zenoh_keyexpr_u32(contract,p,value):
+    """One put through a real Zenoh session on the local host, taken by a subscriber."""
+    import time
+    p=check_plan(contract,p,"zenoh_keyexpr_u32");n=checked_value(contract,p,value)
+    import struct
+    import zenoh
+    config=zenoh.Config()
+    config.insert_json5("connect/endpoints",'["tcp/127.0.0.1:%d"]'%_loopback_port())
+    config.insert_json5("listen/endpoints","[\"tcp/127.0.0.1:0\"]")
+    config.insert_json5("scouting/multicast/enabled","false")
+    session=zenoh.open(config)
+    received=[]
+    key="oaif/review/"+p["contract"]["sha256"]+"/"+p["member"]
+    try:
+        subscriber=session.declare_subscriber(
+            key,lambda sample:received.append(
+                int.from_bytes(bytes(sample.payload),"little")))
+        publisher=session.declare_publisher(key)
+        try:
+            publisher.put(struct.pack("<I",n))
+            deadline=time.time()+10
+            while not received and time.time()<deadline:time.sleep(0.02)
+        finally:
+            publisher.undeclare();subscriber.undeclare()
+    finally:
+        session.close()
+    if len(received)!=1:fail("native","Zenoh delivery did not complete exactly once")
+    return _result(contract,p,received[0])
+
+def opcua_variable_u32(contract,p,value):
+    """Read and write one UA variable through a real opc.tcp stack on loopback."""
+    p=check_plan(contract,p,"opcua_variable_u32");n=checked_value(contract,p,value)
+    import asyncio
+    from asyncua import Client,Server
+    async def exchange():
+        port=_loopback_port()
+        server=Server();await server.init()
+        url="opc.tcp://127.0.0.1:%d"%port
+        server.set_endpoint(url);server.set_server_name("OAIF synthetic review")
+        index=await server.register_namespace("urn:oaif:review")
+        object_node=await server.nodes.objects.add_object(index,"Observation")
+        local=await object_node.add_variable(index,"count",0)
+        await local.set_writable()
+        async with server:
+            await asyncio.sleep(0.2)
+            async with Client(url) as client:
+                remote=await client.nodes.objects.get_child(
+                    ["%d:Observation"%index,"%d:count"%index])
+                await remote.write_value(n)
+                forward=int(await local.read_value())
+                await local.write_value(n)
+                backward=int(await remote.read_value())
+        return forward,backward
+    forward,backward=asyncio.run(asyncio.wait_for(exchange(),timeout=60))
+    if (forward,backward)!=(n,n):
+        fail("native","OPC UA client/server exchange differs from the observation")
+    return _result(contract,p,forward)
+
+def _canonical_decimal_scalar():
+    from graphql import GraphQLScalarType
+    def serialize(value):
+        if type(value) is not int or not 0<=value<=0xffffffff:
+            raise TypeError("value outside the OAIF uint32 domain")
+        return str(value)
+    def parse_value(value):
+        if not isinstance(value,str) or not re.fullmatch(r"0|[1-9][0-9]{0,9}",value):
+            raise TypeError("expected a canonical unsigned decimal token")
+        number=int(value)
+        if number>0xffffffff:raise TypeError("value outside the OAIF uint32 domain")
+        return number
+    def parse_literal(node,_visited=None):
+        return parse_value(node.value)
+    return GraphQLScalarType("OaifUint32",description="OAIF uint32 as canonical decimal",
+                             serialize=serialize,parse_value=parse_value,
+                             parse_literal=parse_literal)
+
+def graphql_scalar_u32(contract,p,value):
+    """Execute a real GraphQL document against a schema carrying the uint32 domain."""
+    p=check_plan(contract,p,"graphql_scalar_u32");n=checked_value(contract,p,value)
+    from graphql import GraphQLField,GraphQLObjectType,GraphQLSchema,graphql_sync
+    scalar=_canonical_decimal_scalar()
+    observation=GraphQLObjectType("Observation",lambda:{"count":GraphQLField(scalar)})
+    query=GraphQLObjectType("Query",lambda:{"observation":GraphQLField(observation)})
+    schema=GraphQLSchema(query,types=[observation,scalar])
+    result=graphql_sync(schema,"{ observation { count } }",root_value={"observation":{"count":n}})
+    if result.errors:fail("native","GraphQL execution error: %s"%result.errors[0].message)
+    returned=result.data["observation"]["count"]
+    if returned!=str(n):fail("native","GraphQL projection differs from the observation")
+    invalid=graphql_sync(schema,"query($v:OaifUint32!){ observation { count } }",
+                         variable_values={"v":"4294967296"},root_value={"observation":{"count":n}})
+    if not invalid.errors:fail("native","GraphQL scalar admitted an out-of-domain value")
+    return _result(contract,p,int(returned))
+
+def mdf_channel_u32(contract,p,value):
+    """Write and read one ASAM MDF measurement file through the pinned implementation."""
+    p=check_plan(contract,p,"mdf_channel_u32");n=checked_value(contract,p,value)
+    import numpy as np
+    from asammdf import MDF,Signal
+    with tempfile.TemporaryDirectory() as td:
+        path=str(Path(td)/"observation.mf4")
+        signal=Signal(np.array([n],dtype=np.uint32),np.array([0.0]),name="count")
+        with MDF(version="4.10") as document:
+            document.append([signal],comment="OAIF synthetic observation")
+            document.save(path,overwrite=True)
+        with MDF(path) as stored:
+            channel=stored.get("count")
+        if np.dtype(channel.samples.dtype).name not in ("uint32","uint64"):
+            fail("native","unexpected MDF channel data type")
+        if len(channel.samples)!=1:fail("native","unexpected MDF sample count")
+        return _result(contract,p,int(channel.samples[0]))
+
+def dds_rtps_u32(contract,p,value):
+    """Publish and take one typed sample with a real DDS middleware on the host."""
+    import time
+    p=check_plan(contract,p,"dds_rtps_u32");n=checked_value(contract,p,value)
+    from cyclonedds.domain import DomainParticipant
+    from cyclonedds.pub import DataWriter
+    from cyclonedds.sub import DataReader
+    from cyclonedds.topic import Topic
+    from .dds_types import Observation
+    participant=DomainParticipant(0)
+    topic=Topic(participant,"OAIFObservation",Observation)
+    writer=DataWriter(participant,topic)
+    reader=DataReader(participant,topic)
+    writer.write(Observation(count=n))
+    taken=None
+    for _ in range(250):
+        taken=reader.take()
+        if taken is not None:break
+        time.sleep(0.02)
+    if taken is None:fail("native","DDS delivery did not complete")
+    if int(taken[0].count)!=n:fail("native","DDS sample differs from the observation")
+    return _result(contract,p,int(taken[0].count))

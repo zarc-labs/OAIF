@@ -4,7 +4,7 @@
 
 ## Single global register
 
-[Catalog](catalog.json) is a versioned, machine-readable evaluation backlog. Its 103 entries (35 executable reference slices, 68 planned/not-tested) cover global standards, regional automotive initiatives and deployment domains. It is intentionally open-ended. Region tags describe evaluation scope, not market share, legal applicability or an exhaustive map of countries. Links are publisher/evaluation entry points; confirm exact current editions, native implementations, licenses and rights before a qualification campaign. No proprietary mappings are asserted.
+[Catalog](catalog.json) is a versioned, machine-readable evaluation backlog. Its 103 entries (42 executable reference slices, 61 planned/not-tested) cover global standards, regional automotive initiatives and deployment domains. It is intentionally open-ended. Region tags describe evaluation scope, not market share, legal applicability or an exhaustive map of countries. Links are publisher/evaluation entry points; confirm exact current editions, native implementations, licenses and rights before a qualification campaign. No proprietary mappings are asserted.
 
 States:
 
@@ -12,7 +12,7 @@ States:
 - **PLANNED_NOT_TESTED** — a technology target still needs an implementation and test campaign; no executable compatibility is claimed.
 - Full qualification is separate evidence and approval. The candidate does not admit a fully qualified binding yet. The gate refuses unsupported future catalog states rather than trusting a label.
 
-`python -m oaif binding-catalog` returns the coverage summary. `python -m oaif binding-catalog --require-complete` intentionally exits 2 while any entry lacks independently approved qualification. This is a release-readiness gate, not a way to bypass normal candidate CI. Use `python -m oaif binding-catalog --remaining` to retrieve each of the 68 specific outstanding target actions, not a generic placeholder. The offline evidence intake below verifies artifact identities and completeness, but independent approval must still verify claims, signatures, applicable editions, exact target stacks and rights. Changing a status string is not approval.
+`python -m oaif binding-catalog` returns the coverage summary. `python -m oaif binding-catalog --require-complete` intentionally exits 2 while any entry lacks independently approved qualification. This is a release-readiness gate, not a way to bypass normal candidate CI. Use `python -m oaif binding-catalog --remaining` to retrieve each of the 61 specific outstanding target actions, not a generic placeholder. The offline evidence intake below verifies artifact identities and completeness, but independent approval must still verify claims, signatures, applicable editions, exact target stacks and rights. Changing a status string is not approval.
 
 ## Executable wire slices (version 1.0.0)
 
@@ -71,6 +71,13 @@ The original native model files and matching pinned plans are in [examples/bindi
 | flatbuffers_table_u32 | Pinned FlatBuffers Python SDK, table builder and view, with independent bounded layout check |
 | arrow_c_data_u32 | Compiled upstream Arrow C Data Interface 18.1 header with C producer and Python consumer; release ownership checked |
 | fmi3_cs_u32 | FMI 3.0.2 upstream header, compiled synthetic Co-Simulation lifecycle; no packaged FMU or external simulator |
+| parquet_column_u32 | pyarrow 26.0.1 Parquet writer/reader, one-row uint32 column with logical type, row count and null refusal |
+| mdf_channel_u32 | asammdf 8.8.35 MDF 4.10 file, one-sample uint32 channel appended, saved, reopened and read back |
+| graphql_scalar_u32 | graphql-core 3.3.2 execution against a schema carrying an OAIF canonical-decimal uint32 scalar, with out-of-domain variable refusal |
+| grpc_unary_u32 | grpcio 1.86.1 protoc-generated stub, unary call over an insecure loopback channel through the real transport |
+| zenoh_keyexpr_u32 | eclipse-zenoh 1.10.2 session, declared publisher/subscriber on a key expression, single local delivery |
+| dds_rtps_u32 | CycloneDDS 11.1.1 DomainParticipant, Topic, DataWriter and DataReader typed sample on the local host |
+| opcua_variable_u32 | asyncua 2.2.0 server and client over `opc.tcp` loopback, namespaced variable written by the client and read by the server and reverse |
 
 These test-only components have no mandatory role in authoring or consumer runtime. Real technology implementations are used for their specified local API calls, not for generalized OEM, accelerator, distributed or hardware interoperability.
 
@@ -102,7 +109,7 @@ Required repository campaign (Python 3.12 and Node.js including native WebSocket
 - Known byte vectors, canonical parsing, malformed/trailing data, overflow, coverage, contract pin, range, context and unsupported-member refusal.
 - Seven actual synthetic localhost exchanges: HTTP GET, CloudEvents structured HTTP POST, Modbus TCP fixed read, TCP fragmented frame, UDP datagram, native WebSocket, and fixed CoAP GET.
 - Eight model projections including checked-in native-syntax artifacts; exact model plan and refusal cases.
-- Twelve native API/ABI profiles listed above; four additional test methods exercise six new profiles over boundary values.
+- Nineteen native API/ABI profiles listed above; four additional test methods exercise the six compiled/structure profiles over boundary values and seven exercise the pinned SDK-stack profiles.
 - Exact portable review-payload preservation across the Python validator and Node JSON parser for structured, tensor and exact numeric data. This is not a native transport binding.
 - All 103 qualification templates, artifact digest and size checks, stale-catalog and tampered-artifact refusal; no approval inferred.
 - Catalog/profile/schema alignment and intentionally blocked complete-qualification gate.
@@ -127,7 +134,7 @@ A new report returns BLOCKED (exit 2). All supplied artifact bytes and declarati
 
 ## Verification environment and prerequisites
 
-The core CLI requires only `requirements.txt`; the expanded campaign requires `requirements-verification.txt`, C compiler, Node.js with native WebSocket, Open MPI runtime, HDF5 serial C library, ONNX Runtime 1.21 CPU native library, and its exact public header, pinned FlatBuffers 25.2.10, Linux CAN FD/XL and Ethernet UAPI headers, the Arrow C Data Interface 18.1.0 header, and the FMI 3.0.2 public headers. Linux Ubuntu CI installs native tools and verifies the downloaded headers against SHA-256 pins. No requirement for these packages is imposed on an OAIF consumer.
+The core CLI requires only `requirements.txt`; the expanded campaign requires `requirements-verification.txt`, C compiler, Node.js with native WebSocket, Open MPI runtime, HDF5 serial C library, ONNX Runtime 1.21 CPU native library, and its exact public header, pinned FlatBuffers 25.2.10, Linux CAN FD/XL and Ethernet UAPI headers, the Arrow C Data Interface 18.1.0 header, and the FMI 3.0.2 public headers. The seven SDK-stack profiles use only pip-delivered native wheels: pyarrow 26.0.1, asammdf 8.8.35 with NumPy, grpcio and grpcio-tools 1.86.1, graphql-core 3.3.2, eclipse-zenoh 1.10.2, CycloneDDS 11.1.1 and asyncua 2.2.0; none of them needs a system service, broker, directory or hardware, and every exchange is bound to `127.0.0.1` on an ephemeral port. Linux Ubuntu CI installs native tools and verifies the downloaded headers against SHA-256 pins. No requirement for these packages is imposed on an OAIF consumer.
 
 Install local test prerequisites on a supported Linux test machine using the repository workflow as the reference. For ONNX, provide an existing native runtime 1.21 (or the pinned `onnxruntime==1.21.0` wheel containing its native library), set `OAIF_ORT_INCLUDE` to the verified header directory, and optionally `OAIF_ORT_LIB` to the exact native library path. The test verifies SHA-256 `7783e9664bdb0b1b36145b5c8587dd1bc9a399aa000edf2e3dd03003cafc6882` of the upstream [MIT-licensed v1.21.0 header](https://github.com/microsoft/onnxruntime/blob/v1.21.0/include/onnxruntime/core/session/onnxruntime_c_api.h) (Git blob b2f3d95e00a88a348b4590fb16ff153cdfa10a29). It is downloaded for the test environment, not incorporated into OAIF. The source-authored fixed graph is constructed offline and never loads an arbitrary external model in this test. The complete CI's external package installation and runtime availability need actual CI confirmation.
 

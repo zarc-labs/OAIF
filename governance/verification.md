@@ -7,10 +7,13 @@ The GitHub workflow has the consolidated verification job and a read-only token;
 ## Binding reference exercise campaign (expanded)
 
 The candidate global catalog contains 103 representative technology targets:
-35 executable reference slices (15 wire, 8 restricted model, 12 native API/ABI)
-and 68 planned/not-tested targets. It is not complete worldwide qualification.
-The latest local expanded campaign ran **70 test methods with all passing**
-(Python 3.12.16 and Node.js 24.24.0, pinned additional SDK inputs as described below; 58.250 seconds).
+42 executable reference slices (15 wire, 8 restricted model, 19 native API/ABI)
+and 61 planned/not-tested targets. It is not complete worldwide qualification.
+The latest recorded expanded campaign ran **77 test methods with all passing**
+(in the Linux container reproducing the `ubuntu-24.04` runner image: Python 3.12.3
+and Node.js 22.23.5, pinned additional SDK inputs as described below; 297.273 seconds).
+The previous 70-method campaign (Python 3.12.16 and Node.js 24.24.0, 58.250 seconds)
+predates the seven SDK-stack native slices and is superseded by this record.
 
 - 750 bidirectional Python/Node data exchanges, 845 ordered same-member
   cross-binding value projections, known byte vectors, malformed inputs,
@@ -28,11 +31,12 @@ The latest local expanded campaign ran **70 test methods with all passing**
   The public v1.21.0 header was retrieved from the authoritative repository and
   SHA-256 verified before compilation. It is not shipped with OAIF.
 - Six additional native API/ABI profiles: Linux CAN FD, CAN XL and Ethernet offline native structures; FlatBuffers 25.2.10 official Python SDK with independent table layout check; Arrow 18.1.0 C Data Interface compiled fixture and Python consumer with ownership release; FMI 3.0.2 compiled header ABI Co-Simulation lifecycle and invalid-state/reference refusal. These are four new test methods, each exercising boundary values; the FMI example is not a complete FMU or XSD-validated document and no external simulator was run. Arrow/FMI headers and FlatBuffers SDK source were retrieved from their authoritative pinned upstream versions and verified by Git blob identity; the C headers are also SHA-256 verified. Local FlatBuffers SDK was sourced in an isolated test path rather than installed from a wheel. External artifact sources are not added to the repository.
+- Seven further native profiles now run through each technology's own pinned SDK rather than an OAIF-authored codec: Apache Parquet (pyarrow 26.0.1) one-row uint32 column written, reopened and read with logical-type, row-count and null refusal; ASAM MDF 4.10 (asammdf 8.8.35 with NumPy) one-sample uint32 channel appended, saved, reopened and read; GraphQL (graphql-core 3.3.2) execution of a document against a schema carrying an OAIF canonical-decimal uint32 scalar, refusing an out-of-domain variable — the core `Int` scalar is signed 32-bit and cannot carry the OAIF domain, which is why the profile needs a custom scalar; gRPC (grpcio and grpcio-tools 1.86.1) unary request/response through a service compiled at exercise time over an insecure loopback channel; Eclipse Zenoh (1.10.2) a single published key-expression sample taken by a declared subscriber with multicast scouting disabled; OMG DDS (CycloneDDS 11.1.1) one typed writer/reader sample on domain 0; OPC UA (asyncua 2.2.0) an in-process server and client over `opc.tcp` loopback writing and reading one namespaced variable in both directions. These are seven new test methods in tests/test_native_stack_bindings.py with no skips: the four loopback middleware slices exchange the boundary values 0 and 4294967295, the three file/scalar slices additionally exchange 1 and 305419896 and refuse out-of-domain input. None of them exercises a broker cluster, router, discovery across hosts, TLS or a security policy, QoS variation, subscriptions, schema registries, evolution, real vehicle buses or supplier implementations, and every endpoint is bound to `127.0.0.1` on an ephemeral port.
 - Three evidence-intake tests generate and assess blocked templates for all 103 targets, verify actual local synthetic files by hash and size, refuse stale catalog and tampered files, and preserve the independent approval gate even for a fully populated report.
 - Two portable review-payload tests verify structured values, small tensors and precision-sensitive numeric values via Python/Node JSON parsing, exact contract pin, canonical bytes and malformed input refusal. These do not imply native transport, device or application-level conformance.
 - The previous local supplemental MessagePack 1.2.4 library check passed 50
   bidirectional sample exchanges using the same uint32 scope; this optional
-  oracle is not a mandatory CI dependency and was not counted in the 70-test campaign.
+  oracle is not a mandatory CI dependency and was not counted in any campaign.
 - All entries' status, evidence category and executable registry match. The
   remaining target-specific actions are available with binding-catalog --remaining.
 
