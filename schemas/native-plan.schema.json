@@ -30,7 +30,9 @@
         "capnp_canonical_u32",
         "quic_datagram_u32",
         "ocpp_j_data_u32",
-        "canopen_sdo_u32"
+        "canopen_sdo_u32",
+        "uds_isotp_u32",
+        "doip_uds_tcp_u32"
       ]
     },
     "profile_version": {

@@ -577,12 +577,12 @@
         "global"
       ],
       "reference": "https://www.iso.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Authorized diagnostic test bench, sessions, results/errors and transport",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "uds_isotp_u32",
+      "profile_version": "1.0.0",
+      "scope": "One data identifier read and written as a four-byte unsigned value through the pinned UDS library over the pinned ISO-TP stack on an in-process virtual CAN bus, with the library's own negative-response and identifier-range refusals; no ECU, no authorized test bench, no real vehicle bus, no security access or session transition",
+      "qualification": "Qualify against an authorized diagnostic test bench and real ECUs; cover sessions, security access, routines, transfer, timing parameters and every applicable transport option.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "DOIP",
@@ -592,12 +592,12 @@
         "global"
       ],
       "reference": "https://www.iso.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Authorized synthetic diagnostics, routing activation and protocol conformance",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "doip_uds_tcp_u32",
+      "profile_version": "1.0.0",
+      "scope": "One UDS read and write carried in ISO 13400 DoIP diagnostic messages over loopback TCP with the pinned DoIP client, including routing activation and the diagnostic-message positive acknowledgement; the vehicle-side responder is authored for this review and there is no authorized test bench, real ECU, TLS secure onboarding or vehicle announcement",
+      "qualification": "Qualify routing activation variants, secure authentication onboarding, timing parameter responses and multi-ECU addressing against independent DoIP stacks.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "ODX",

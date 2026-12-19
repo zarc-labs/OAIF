@@ -78,6 +78,18 @@ class NativeStackBindings(unittest.TestCase):
             with self.subTest(v=v):
                 self.assertEqual(native.canopen_sdo_u32(DOC, p, v)["value"], v)
 
+    def test_native_uds_isotp_loopback(self):
+        p = self.p("uds_isotp_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.uds_isotp_u32(DOC, p, v)["value"], v)
+
+    def test_native_doip_uds_tcp_loopback(self):
+        p = self.p("doip_uds_tcp_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.doip_uds_tcp_u32(DOC, p, v)["value"], v)
+
     def test_native_opcua_variable_loopback(self):
         p = self.p("opcua_variable_u32")
         for v in EXCHANGED:
