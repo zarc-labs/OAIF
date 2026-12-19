@@ -1,9 +1,9 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "a63ce44188e9e042fa4e804f8f0d8fb573592d30",
-  "prior_ci_run": 50461615569,
-  "prior_ci_tests": 219,
+  "source_revision": "ad1c341323eaf854df4a1cf79b1de8c37c2505f1",
+  "prior_ci_run": 50462880575,
+  "prior_ci_tests": 220,
   "counts": {
     "catalog_entries": 103,
     "executable_slices": 62,
@@ -321,8 +321,8 @@
     },
     {
       "path": "oaif/baseline.py",
-      "sha256": "a95ed942b053f9f9735f80eef03048d7cc92a45887169c991b899c7822ee7023",
-      "size": 4265
+      "sha256": "76e134005571d21d7325657053e06bd363374dd111382daf538e43a746e3cf38",
+      "size": 6264
     },
     {
       "path": "oaif/catalog.py",
@@ -346,8 +346,8 @@
     },
     {
       "path": "oaif/digest_index.py",
-      "sha256": "e126e8b01977b3cf5a07cb02abb9e5049b506bde51eba4989441ac7f756d9d5c",
-      "size": 18644
+      "sha256": "18e2249c4aef01137cfb8fe11001e6b9e24214328335ddc58d429edb128a3538",
+      "size": 18155
     },
     {
       "path": "oaif/interop.py",
@@ -521,8 +521,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "6169dbd73946c76d66a019c39fdf54a8028b58ed2bd2b74dc004d377e05acf45",
-      "size": 17516
+      "sha256": "4f0128d197c16985183b778c19fa4f91780413965c7ff6239a10376e7ffda13a",
+      "size": 18986
     },
     {
       "path": "specification/review-values.md",
@@ -576,8 +576,8 @@
     },
     {
       "path": "tests/test_baseline.py",
-      "sha256": "5828c4a943c6211db2b1e391bbbec3714f7da453751232082f5d0581a85b1fc6",
-      "size": 2517
+      "sha256": "90ce0b2434f8e3dc563c563884c6de2492fa61cfcd127648b9366ed9cf7958d0",
+      "size": 7015
     },
     {
       "path": "tests/test_binding_catalog.py",
@@ -591,8 +591,13 @@
     },
     {
       "path": "tests/test_digest_index.py",
-      "sha256": "22ec0d0a82205932bbd4d5ee079aa706982c87ae5e90aacfb03223d7ed4888d9",
-      "size": 9471
+      "sha256": "26690fe4058e888c32a27755318f8f9bb4f896c49a8b09d358d135ae3e51ef4e",
+      "size": 19351
+    },
+    {
+      "path": "tests/test_freeze_integrity.py",
+      "sha256": "7a88d1a268dcb6e958bbe5a8baec7de0f372dfc1537a76c58bba962c4d1df588",
+      "size": 15020
     },
     {
       "path": "tests/test_future_interoperability.py",
