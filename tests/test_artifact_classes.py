@@ -28,9 +28,9 @@ ID_BASE = "https://zarc-labs.github.io/OAIF/schemas/2/"
 # review-values.md names and no earlier schema described.
 REVIEW_SCHEMAS = {REVIEW_VALUE_SCHEMA: REVIEW_VALUE_FORMAT,
                   REVIEW_PAYLOAD_SCHEMA: REVIEW_PAYLOAD_FORMAT}
-# Structural schemas still missing their canonical $id; each is owned by another
-# 2.0.0 work package, so this stays a one-way record and passes either way.
-ID_PENDING = ("qualification.schema.json",)
+# Every committed structural schema declares its canonical $id, and oaif/status.py publishes each
+# one at the site path that identity addresses, so a schema added without an $id would silently
+# leave the published surface rather than this gate.
 
 VALUE = {"format": REVIEW_VALUE_FORMAT, "type": "Reading", "value": "0"}
 PIN = {"id": "com.example.observation", "version": "1.0.0", "sha256": "a" * 64}
@@ -78,6 +78,11 @@ def object_nodes(node, trail):
             yield from object_nodes(child, trail + "/" + str(key))
 
 
+def without_prose(node):
+    """A subschema with only its constraints, so two files may explain the same rule differently."""
+    return {key: value for key, value in node.items() if key != "description"}
+
+
 class ArtifactClassChecks(unittest.TestCase):
     def test_review_schemas_are_valid_and_self_consistent(self):
         for name, dialect in REVIEW_SCHEMAS.items():
@@ -92,6 +97,28 @@ class ArtifactClassChecks(unittest.TestCase):
                 for path, props, req in object_nodes(doc, "$"):
                     for field in req:
                         self.assertIn(field, props, f"{name}{path} requires undeclared {field!r}")
+        # The envelope restates the review value it wraps, so the two definitions must stay one set.
+        # A binding pin is the field an opaque layout must carry, and an envelope that refuses it
+        # while the value schema admits it would reject a document the checker accepted.
+        value = read_local_schema(REVIEW_VALUE_SCHEMA)
+        envelope = read_local_schema(REVIEW_PAYLOAD_SCHEMA)["properties"]["document"]
+        self.assertEqual(set(envelope["properties"]), set(value["properties"]))
+        for field in ("format", "type", "member", "binding"):
+            with self.subTest(field=field):
+                self.assertEqual(without_prose(envelope["properties"][field]),
+                                 without_prose(value["properties"][field]))
+        self.assertEqual(envelope["required"], value["required"])
+        self.assertEqual(envelope["oneOf"], value["oneOf"])
+        self.assertEqual(envelope["additionalProperties"], value["additionalProperties"])
+        # Hollow by design: the value's shape follows the selected type, which oaif/value.py enforces.
+        self.assertEqual(envelope["properties"]["value"], {})
+        document = {"format": REVIEW_VALUE_FORMAT, "type": "Image", "value": [[1, 2], [3, 4]],
+                    "binding": copy.deepcopy(PIN)}
+        wrapped = {"format": REVIEW_PAYLOAD_FORMAT, "contract": copy.deepcopy(PIN),
+                   "document": document}
+        with self.subTest(document="opaque layout carrying its binding pin"):
+            Draft202012Validator(value).validate(document)
+            Draft202012Validator(read_local_schema(REVIEW_PAYLOAD_SCHEMA)).validate(wrapped)
 
     def test_every_committed_schema_stays_self_consistent(self):
         for path in sorted(SCHEMA_DIR.glob("*.schema.json")):
@@ -102,8 +129,7 @@ class ArtifactClassChecks(unittest.TestCase):
                 self.assertFalse(doc["additionalProperties"])
                 const = doc["properties"]["format"]["const"]
                 self.assertTrue(DIALECT_RX.fullmatch(const), f"{path.name} format const {const!r}")
-                if path.name not in ID_PENDING:
-                    self.assertEqual(doc.get("$id"), ID_BASE + path.name)
+                self.assertEqual(doc.get("$id"), ID_BASE + path.name)
                 for _, props, req in object_nodes(doc, "$"):
                     for field in req:
                         self.assertIn(field, props)

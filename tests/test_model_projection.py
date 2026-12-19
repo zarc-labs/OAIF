@@ -172,11 +172,16 @@ class ModelProjectionClauses(unittest.TestCase):
                              f"{outer} and {inner} families overlap")
         idl = models.IDL_PROFILES
         self.assertTrue(idl, "no profile is recognised as an IDL family")
-        for profile in idl:
-            with self.subTest(profile=profile):
-                self.assertIn("IDL", models.PROFILES[profile][1])
-        for profile in sorted(set(models.PROFILES) - idl):
-            self.assertNotIn("IDL", models.PROFILES[profile][1])
+        self.assertTrue(idl <= set(models.PROFILES),
+                        "the IDL family names a profile the registry does not declare")
+        # The prose is not how the guard selects its family, so this compares them rather than
+        # re-deriving one from the other: a reworded technology string that drops the word "IDL"
+        # must not silently narrow which projections refuse a reserved identifier.
+        named = {profile for profile, (_, technology) in models.PROFILES.items() if "IDL" in technology}
+        self.assertEqual(idl, named,
+                         f"the IDL family declares {sorted(idl)} but the technology prose names "
+                         f"{sorted(named)}; a profile added to one must be added to the other, and "
+                         "a reworded description must keep naming the family it belongs to")
 
     def test_mp_reserved_idl_names_are_refused_for_every_idl_projection(self):
         self.assertGreater(len(models.IDL_RESERVED), 80,

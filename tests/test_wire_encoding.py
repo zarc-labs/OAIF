@@ -454,8 +454,8 @@ class WireEncoding(unittest.TestCase):
         obj = json.loads(wire.encode(self.doc, ce, "7", event_id="we-1"))
         for data, phrase in ((wire.MAX_U32 + 1, "uint32 out of range"), (-1, "uint32 out of range"),
                              (None, "uint32 out of range"), (True, "uint32 out of range"),
-                             ("7", "uint32 out of range"), (1.5, "invalid JSON"),
-                             (7.0, "invalid JSON")):
+                             ("7", "uint32 out of range"), (1.5, "non-integer JSON number"),
+                             (7.0, "non-integer JSON number")):
             tampered = json.dumps(dict(obj, data=data), separators=(",", ":")).encode()
             with self.subTest(data=repr(data)):
                 self.refused(wire.decode, self.doc, ce, tampered, where="wire", phrase=phrase)
@@ -649,7 +649,12 @@ class WireEncoding(unittest.TestCase):
                      b'urn:oaif:sha256:' + pin["sha256"].encode() + b'","id":"i","id":"j","source":"urn:oaif:'
                      + self.doc["id"].encode() + b'","specversion":"1.0","type":"'
                      + (pin["id"] + "." + ce["member"]).encode() + b'"}')
-        self.refused(wire.decode, self.doc, ce, duplicate, where="wire", phrase="invalid JSON")
+        self.refused(wire.decode, self.doc, ce, duplicate, where="wire", phrase="duplicate key")
+        # Both precise refusals above survive as themselves, so the general syntax guard is shown
+        # here to stay reachable beside them rather than to swallow them.
+        self.refused(wire.decode, self.doc, ce, b'{"data":1', where="wire", phrase="invalid JSON")
+        self.refused(wire.decode, self.doc, ce, b'{"data":1e0}', where="wire",
+                     phrase="non-integer JSON number")
         self.refused(wire.decode, self.doc, ce, b"[" + produced + b"]", where="wire",
                      phrase="event must be object")
 

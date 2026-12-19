@@ -25,6 +25,9 @@ class NativeAdditional(unittest.TestCase):
         for v in VALUES:self.assertEqual(native.flatbuffers_u32(DOC,p,v)["value"],v)
         with self.assertRaises(InvalidContract):native.flatbuffers_u32(DOC,p,"4294967296")
     def test_native_arrow_c_data(self):
+        # An unset variable is a runner-setup finding, not a slice failure; the four pinned roots
+        # are named in governance/verification.md.
+        self.assertIn("OAIF_ARROW_INCLUDE", os.environ, "verify.yml exports the pinned Arrow header root")
         root=Path(os.environ["OAIF_ARROW_INCLUDE"])
         self.assertEqual(hashlib.sha256((root/"arrow/c/abi.h").read_bytes()).hexdigest(),"66885692a1e84c178820662cda2bf654b2fc2381b994ff0c01681bb6958a2d53")
         with tempfile.TemporaryDirectory() as td:
@@ -32,6 +35,7 @@ class NativeAdditional(unittest.TestCase):
             p=native.plan(DOC,"count","arrow_c_data_u32")
             for v in VALUES:self.assertEqual(native.arrow_c_data(DOC,p,v,lib.oaif_arrow_observation)["value"],v)
     def test_native_fmi_co_simulation_abi(self):
+        self.assertIn("OAIF_FMI_INCLUDE", os.environ, "verify.yml exports the pinned FMI header root")
         root=Path(os.environ["OAIF_FMI_INCLUDE"])
         pins={"fmi3Functions.h":"038358fb0209c3547fe8c6f03b80582960c93ce0a7d342b0d9348c8ce6137784",
               "fmi3FunctionTypes.h":"d247d1c5fbf58e32379f1d38e7f73990709e0501fc4a9b3901ce3f9638503a0f",

@@ -16,7 +16,8 @@ import unittest
 
 from oaif.contract import InvalidContract, ROOT, load, read_local_schema
 from oaif.qualification import (CAMPAIGNS, CAMPAIGN_STATES, IDENTITY_FIELDS, NOT_APPLICABLE,
-                                NOT_RECORDED, RECORDED, RESOLVED, UNCORROBORATED, assess, template)
+                                NOT_RECORDED, RECORDED, RESOLVED, UNCORROBORATED, assess, stamp,
+                                template)
 from oaif.payload import pack, pin, resolve
 
 FIXED_STAMP = "2000-01-01T00:00:00Z"  # fixture instant; these tests claim no real observation
@@ -348,6 +349,22 @@ class AssuranceEvidence(unittest.TestCase):
             with self.subTest(stamp=impossible):
                 with self.assertRaisesRegex(InvalidContract, "calendar day is out of range"):
                     assess(report)
+        # RFC 3339 admits a second value of 60 only as the final second of a UTC day, so the recorded
+        # offset decides whether an instant is that second. Which days actually carried a leap second
+        # is a published table this checker does not consult.
+        for admissible in ("2026-06-30T23:59:60Z", "2026-07-01T00:59:60+01:00",
+                           "2026-06-30T22:59:60-01:00"):
+            with self.subTest(leap_second=admissible):
+                self.assertTrue(stamp(admissible, "timestamps.evidence_collected"))
+        for refused in ("2026-06-30T23:59:60+01:00", "2026-07-01T00:59:60-01:00",
+                        "2026-06-30T12:00:60Z"):
+            report = full()
+            report["timestamps"]["evidence_collected"] = refused
+            with self.subTest(leap_second=refused):
+                with self.assertRaisesRegex(InvalidContract, "final second of a UTC day"):
+                    assess(report)
+        # Last, because the artifact intake behind `measured` needs platform no-follow support and
+        # is therefore the only claim in this test a Windows host cannot reach.
         report = full()
         report["timestamps"] = {"evidence_collected": "2024-02-29T00:00:00Z",
                                 "record_asserted": "2024-02-29T00:00:00Z"}

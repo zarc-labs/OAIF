@@ -91,14 +91,15 @@ def markdown_section(path, heading):
     """Return (text, first line number) for one level-2 section of a markdown document.
 
     Region matching matters: the same count tail appears in the derived snapshot and again in
-    the dated ledger below it, and only the snapshot may be compared with the live catalog.
+    the dated ledger below it, and only the snapshot may be compared with the live catalog. The
+    returned text is the section alone, so a caller cannot mistake a figure in an earlier
+    paragraph for one the section states.
     """
     text = path.read_text(encoding="utf-8")
     at = text.index(heading)
     end = text[at + len(heading):].find("\n## ")
-    if end < 0:
-        return text[at:], text.count("\n", 0, at) + 1
-    return text[:at + len(heading) + end], text.count("\n", 0, at) + 1
+    body = text[at:] if end < 0 else text[at:at + len(heading) + end]
+    return body, text.count("\n", 0, at) + 1
 
 
 def markdown_column(text, header_cell, column=0):
@@ -142,6 +143,17 @@ def claim_units(text, first_line):
             yield base, block
 
 
+def invariant(condition, message):
+    """Check a derivation precondition in a way ``python -O`` cannot compile away.
+
+    These helpers compute the numbers the prose gates compare against. A bare ``assert`` vanishes
+    under ``-O`` (or ``PYTHONOPTIMIZE``), and a silently unchecked derivation would let a gate read
+    a value that no longer means what its name says — a green run over a broken measurement.
+    """
+    if not condition:
+        raise AssertionError(message)
+
+
 def planned_rows():
     """Catalog rows the reference checker declares but does not execute.
 
@@ -153,13 +165,14 @@ def planned_rows():
     executable = [e for e in rows if e["state"] == "EXECUTABLE_SLICE"]
     executable_ids = {e["id"] for e in executable}
     planned = [e for e in rows if e["state"] == UNEXECUTED]
-    assert len(executable) + len(planned) == len(rows), "catalog state partition mismatch"
+    invariant(len(executable) + len(planned) == len(rows), "catalog state partition mismatch")
     for e in planned:
-        assert not (e["profile"] or e["profile_version"] or e["exercise_kind"]), \
-            f"{e['id']} is {UNEXECUTED} but carries executable registry fields"
-        assert e["id"] not in executable_ids, f"{e['id']} appears as both planned and executable"
-        assert e["scope"] and e["qualification"] and e["reference"].startswith("https://"), \
-            f"{e['id']} is missing scope, next qualification action or reference"
+        invariant(not (e["profile"] or e["profile_version"] or e["exercise_kind"]),
+                  f"{e['id']} is {UNEXECUTED} but carries executable registry fields")
+        invariant(e["id"] not in executable_ids,
+                  f"{e['id']} appears as both planned and executable")
+        invariant(e["scope"] and e["qualification"] and e["reference"].startswith("https://"),
+                  f"{e['id']} is missing scope, next qualification action or reference")
     return planned
 
 
@@ -168,24 +181,44 @@ def derived_surface():
     report = summary()
     groups = {kind: len(members) for kind, members in PROFILE_GROUPS.items()}
     for kind, count in groups.items():
-        assert report.get(kind.lower() + "_slices") == count, \
-            f"summary() omits or misstates the {kind} group ({count})"
-    assert sum(groups.values()) == len(ALL_PROFILES), "profile groups overlap or omit entries"
-    assert report["executable_slices"] == len(ALL_PROFILES), "executable count disagrees with registry"
+        invariant(report.get(kind.lower() + "_slices") == count,
+                  f"summary() omits or misstates the {kind} group ({count})")
+    invariant(sum(groups.values()) == len(ALL_PROFILES),
+              "profile groups overlap or omit entries")
+    invariant(report["executable_slices"] == len(ALL_PROFILES),
+              "executable count disagrees with registry")
     planned = planned_rows()
-    assert len(planned) == report["planned_not_tested"], "planned row count mismatch"
-    assert report["catalog_entries"] == len(planned) + len(ALL_PROFILES), "catalog total mismatch"
+    invariant(len(planned) == report["planned_not_tested"], "planned row count mismatch")
+    invariant(report["catalog_entries"] == len(planned) + len(ALL_PROFILES),
+              "catalog total mismatch")
     partitions = summary(include_remaining=True)
     for name in ("remaining", "implementation_backlog", "qualification_backlog"):
-        assert name in partitions, f"summary(include_remaining=True) no longer publishes {name}"
-    assert partitions["backlog_partition_counts"]["qualification_backlog"] == report["catalog_entries"], \
-        "the qualification backlog stopped covering every catalogued target"
+        invariant(name in partitions,
+                  f"summary(include_remaining=True) no longer publishes {name}")
+    invariant(partitions["backlog_partition_counts"]["qualification_backlog"]
+              == report["catalog_entries"],
+              "the qualification backlog stopped covering every catalogued target")
     return {"groups": groups, "executable": len(ALL_PROFILES), "planned": len(planned),
             "catalog_entries": report["catalog_entries"], "completion": report["completion"],
             "fully_qualified": report["fully_qualified"], "qualification": report["qualification"],
             "implementation_backlog": len(partitions["implementation_backlog"]),
             "qualification_backlog": len(partitions["qualification_backlog"]),
             "unqualified_executable": partitions["backlog_partition_counts"]["executable_and_unqualified"]}
+
+
+TEST_DEF = re.compile(r"^\s*def\s+(test_[A-Za-z0-9_]+)\s*\(", re.M)
+
+
+def suite_method_count() -> int:
+    """The number of test methods ``python -m unittest discover -s tests`` collects.
+
+    The suite publishes this figure in ``governance/verification.md`` and in
+    ``governance/baseline-2.0.0.json``, so it is derived here rather than hand-kept: discovery
+    collects one method per ``def test_``, subtests do not add to it, and ``tests/peers`` is not a
+    package, so its helper modules are never collected.
+    """
+    return sum(len(TEST_DEF.findall(path.read_text(encoding="utf-8")))
+               for path in sorted((ROOT / "tests").glob("test_*.py")))
 
 
 class ProseGates(unittest.TestCase):
@@ -472,6 +505,92 @@ class SpecClaims(ProseGates):
             start = self.text.index(sentence, cursor)
             cursor = start + len(sentence)
             yield self.text.count("\n", 0, start) + 1, sentence
+
+
+class DocumentationTrace(ProseGates):
+    """Current-state summaries in the three documents FREEZE-06 found drifting.
+
+    Each claims the live catalog, so each is compared with the same derivation the CLI prints. A
+    dated historical ledger may keep the figure it measured; a present-tense section may not.
+    """
+
+    def setUp(self):
+        self.surface = derived_surface()
+        self.methods = suite_method_count()
+
+    def number_pattern(self, tail):
+        """Digits only: a current-state summary states a measured count, never a number word.
+
+        The looser pattern the normative review uses reads the "oaif" in "oaif wire" as a number
+        token, which these documents say nothing about.
+        """
+        return re.compile(r"(?<![A-Za-z0-9._-])(\d{1,4})\s+" + r"\s+".join(
+            re.escape(word) for word in tail.split()))
+
+    def test_verification_snapshot_states_the_derived_counts(self):
+        text, first = markdown_section(VERIFICATION, SNAPSHOT_HEADING)
+        claims = [("representative technology targets", self.surface["catalog_entries"],
+                   "catalog total"),
+                  ("executable reference slices", self.surface["executable"], "executable total"),
+                  ("wire", self.surface["groups"]["WIRE"], "wire group"),
+                  ("restricted model", self.surface["groups"]["MODEL"], "model group"),
+                  ("native API/ABI", self.surface["groups"]["NATIVE"], "native group"),
+                  ("planned/not-tested targets", self.surface["planned"], "planned total"),
+                  ("catalog entries are fully qualified", self.surface["fully_qualified"],
+                   "fully qualified"),
+                  ("test methods", self.methods, "consolidated suite"),
+                  ("targets in the implementation backlog", self.surface["implementation_backlog"],
+                   "implementation backlog"),
+                  ("targets in the qualification backlog", self.surface["qualification_backlog"],
+                   "qualification backlog")]
+        for tail, derived, label in claims:
+            with self.subTest(claim=label):
+                self.region_claim(tail, derived, label, text, first, VERIFICATION)
+        stated = re.findall(r"completion gate stays\s+([A-Z][A-Z_]*)", text)
+        self.assertEqual(stated, [self.surface["completion"]],
+                         f"{VERIFICATION.relative_to(ROOT)}:{first}: the snapshot must state the completion "
+                         f"gate exactly once as the derived {self.surface['completion']}")
+
+    def test_root_readme_states_the_derived_counts(self):
+        text = ROOT_DOC.read_text(encoding="utf-8")
+        claims = [("technology targets", self.surface["catalog_entries"], "catalog total", 2),
+                  ("executable reference slices", self.surface["executable"], "executable total", 2),
+                  ("wire", self.surface["groups"]["WIRE"], "wire group", 1),
+                  ("restricted model", self.surface["groups"]["MODEL"], "model group", 1),
+                  ("native API/ABI", self.surface["groups"]["NATIVE"], "native group", 1)]
+        for tail, derived, label, times in claims:
+            with self.subTest(claim=label):
+                self.region_claim(tail, derived, label, text, 1, ROOT_DOC, occurrences=times)
+
+    def test_binding_program_readme_states_the_derived_counts(self):
+        text = BINDINGS_DOC.read_text(encoding="utf-8")
+        claims = [("technology targets", self.surface["catalog_entries"], "catalog total"),
+                  ("executable reference slices", self.surface["executable"], "executable total"),
+                  ("planned/not-tested targets", self.surface["planned"], "planned total")]
+        for tail, derived, label in claims:
+            with self.subTest(claim=label):
+                self.region_claim(tail, derived, label, text, 1, BINDINGS_DOC)
+        for tail, derived, label, times in (
+                ("planned targets that have no executable slice yet", self.surface["implementation_backlog"],
+                 "implementation backlog", 1),
+                ("catalogued targets whose evidence still needs approval",
+                 self.surface["qualification_backlog"], "qualification backlog", 1),
+                ("executable slices", self.surface["executable"], "executable total", 1)):
+            with self.subTest(claim=label):
+                self.region_claim(tail, derived, label, text, 1, BINDINGS_DOC, occurrences=times)
+
+    def test_binding_program_register_lists_every_profile(self):
+        """The three profile tables are the published surface of the registry, row by row."""
+        text = BINDINGS_DOC.read_text(encoding="utf-8")
+        for header, kind in (("Profile ID", "WIRE"), ("Model profile", "MODEL"),
+                             ("Native profile", "NATIVE")):
+            with self.subTest(kind=kind):
+                listed = markdown_column(text, header)
+                self.assertIsNotNone(listed, f"no table headed {header!r} in the binding register")
+                self.assertEqual(sorted(listed), sorted(PROFILE_GROUPS[kind]),
+                                 f"the {kind} table lists {len(listed)} profiles but the registry "
+                                 f"derives {len(PROFILE_GROUPS[kind])}")
+                self.assertEqual(len(listed), len(set(listed)), f"the {kind} table repeats a profile")
 
 
 if __name__ == "__main__":

@@ -409,6 +409,19 @@ class InteropRecords(unittest.TestCase):
         self.assertEqual(candidate["detail"]["CAPABILITY_UNSUPPORTED"], [OPTIONAL])
         unused = binding(self.doc, id="org.example.other_binding")
         self.assertEqual(self.reasons([self.offer], [unused])["reasons"], ["BINDING_UNVERIFIED"])
+        # A supplied record is only depth-checked before use, so one validate_binding refuses pins
+        # the candidate that references it. It must not abort the report for every other offer.
+        broken = binding(self.doc)
+        broken["members"][REQUIRED]["classification"] = "not a classification"
+        candidate = self.reasons([offer(self.doc, broken)], [broken])
+        self.assertEqual(candidate["reasons"], ["BINDING_UNVERIFIED"])
+        self.assertEqual(candidate["disposition"], "REFUSED")
+        report = match_offers(self.need, [offer(self.doc, broken),
+                                         offer(self.doc, self.bind, id="org.example.provider.healthy")],
+                             self.doc, [self.bind, broken], AS_OF)
+        self.assertEqual([(c["offer_id"], c["reasons"]) for c in report["candidates"]],
+                         [("org.example.provider.healthy", []), ("org.example.provider.offer",
+                                                                  ["BINDING_UNVERIFIED"])])
 
     def test_supplied_records_are_bounded_and_unique(self):
         with self.assertRaisesRegex(InvalidContract, "one offer record per ID and version"):

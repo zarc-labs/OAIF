@@ -3,7 +3,7 @@ import copy
 import subprocess
 import unittest
 
-from oaif.contract import ROOT, InvalidContract, canonical, load
+from oaif.contract import ROOT, InvalidContract, load
 from oaif.payload import pack, unpack
 
 
@@ -42,3 +42,11 @@ process.stdout.write(enc(JSON.parse(fs.readFileSync(0,'utf8'))));"""
                            (contract,b"x"*1048577),(contract,b"\xff"),(contract,b"["*500)):
             with self.assertRaises(InvalidContract):
                 unpack(other,raw)
+        # The shared parser reports through this module, not through its own home prefix, and it
+        # keeps the guard that fired instead of collapsing every refusal into one syntax complaint.
+        for raw, phrase in ((b'{"format":1,"format":2}', "duplicate key 'format'"),
+                            (b'{"format"1}', "invalid JSON")):
+            with self.subTest(blob=raw):
+                with self.assertRaisesRegex(InvalidContract, r"^payload: ") as caught:
+                    unpack(contract, raw)
+                self.assertIn(phrase, str(caught.exception))

@@ -159,6 +159,9 @@ class DigestIndexChecks(unittest.TestCase):
         self.assertEqual(verify(first)["status"], "MATCH")
 
     def test_declared_set_covers_every_normative_artifact(self):
+        # The counts are not redundant with the discovery equality below: a change that deletes a
+        # normative artifact and drops its declaration in the same edit keeps both agreeing. These
+        # two literals are the only tripwire for that coordinated shrink.
         self.assertEqual(len(ARTIFACT_SET), 25)
         self.assertEqual(len(set(ARTIFACT_SET)), len(ARTIFACT_SET))
         self.assertEqual(sorted(ARTIFACT_SET), list(discover(ROOT)))
@@ -277,6 +280,27 @@ class DigestIndexChecks(unittest.TestCase):
             self.assertEqual(missing["status"], "MISMATCH")
             self.assertEqual(missing["unreadable_artifact_paths"],
                              ["schemas/qualification.schema.json"])
+            # A record is caller-supplied bytes. An entry that is not an object, or a key that is
+            # not a path string, must be a refusal rather than the AttributeError or TypeError that
+            # reading a projected field off a scalar produces. These are shape refusals, so they run
+            # against the real tree and cannot be confused with the unlink above.
+            settled = build()
+            for shape in ("a string", 5, None, ["specification/core.md"]):
+                broken = json.loads(json.dumps(settled))
+                broken["artifacts"]["specification/core.md"] = shape
+                with self.subTest(entry=repr(shape)):
+                    with self.assertRaises(InvalidContract):
+                        verify(broken)
+            # An object with no projected fields is not malformed, it simply does not agree with
+            # disk, so it reports drift instead of refusing.
+            hollow = json.loads(json.dumps(settled))
+            hollow["artifacts"]["specification/core.md"] = {}
+            self.assertEqual(verify(hollow)["changed_artifact_paths"],
+                             ["specification/core.md"])
+            invented = json.loads(json.dumps(settled))
+            invented["artifacts"][7] = {"sha256": "0" * 64}
+            with self.assertRaises(InvalidContract):
+                verify(invented)
 
     def test_unindexed_normative_artifact_refuses_the_match_verdict(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -290,8 +314,7 @@ class DigestIndexChecks(unittest.TestCase):
 
     def test_idc_write_emits_the_digested_record_verbatim(self):
         # The persistence path is the declared normalized form: canonical JSON plus one
-        # final LF that the digest excludes. Nothing in oaif/ calls this yet; the test is
-        # what keeps the writer honest until a command surface is wired to it.
+        # final LF that the digest excludes.
         with tempfile.TemporaryDirectory() as directory:
             target = pathlib.Path(directory) / "index.json"
             written = write(self.index, target)
