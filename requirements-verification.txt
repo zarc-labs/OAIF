@@ -63,3 +63,4 @@ ldfparser==0.26.0
 pyreqif==0.9
 asn1tools==0.169.0
 can-j1939==2.0.12
+a2a-sdk==1.4.1

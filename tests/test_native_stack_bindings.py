@@ -132,5 +132,12 @@ class NativeStackBindings(unittest.TestCase):
             native.j1939_tp_bam_u32(DOC, p, "4294967296")
 
 
+    def test_native_a2a_jsonrpc(self):
+        p = self.p("a2a_jsonrpc_u32")
+        for v in EXCHANGED:
+            self.assertEqual(native.a2a_jsonrpc_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.a2a_jsonrpc_u32(DOC, p, "4294967296")
+
 if __name__ == "__main__":
     unittest.main()
