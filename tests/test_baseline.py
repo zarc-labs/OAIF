@@ -98,7 +98,9 @@ class BaselineChecks(unittest.TestCase):
                     verify(candidate)
 
     def test_fbw_verify_runs_before_any_bytes_are_written(self):
+        # write() echoes the revision it pinned, so the stub must look like a real build().
         manifest = {"format": "oaif.baseline/2.0.0",
+                    "source_revision": "a" * 40,
                     "files": [{"path": "a", "sha256": "0" * 64, "size": 1}]}
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)

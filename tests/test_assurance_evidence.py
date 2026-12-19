@@ -237,6 +237,9 @@ class AssuranceEvidence(unittest.TestCase):
                 InvalidContract, "independent review cannot pass without a named independent human approver"):
             assess(report)
         # The same record is representable once the independent campaign is honestly pending.
+        # A trace may stay "recorded" only while an independent human backs it, so this
+        # AI-authored record has to declare the trace unrecorded too.
+        report["trace"] = {"state": NOT_RECORDED, "items": []}
         report["campaigns"]["independent_review"] = {
             "state": "NOT_RUN", "description": "fixture only", "artifacts": [], "results": []}
         report["not_run_checks"] = [{"campaign": "independent_review",
@@ -244,6 +247,7 @@ class AssuranceEvidence(unittest.TestCase):
         outcome = assess(report)
         self.assertEqual(outcome["status"], "BLOCKED")
         self.assertEqual(outcome["approver_basis"], "AI_AUTHORED")
+        self.assertEqual(outcome["trace_state"], NOT_RECORDED)
         self.assertEqual(outcome["approval"], "NOT_ASSESSED")
         self.assertIn("independent_review", outcome["incomplete_campaigns"])
 
@@ -296,9 +300,12 @@ class AssuranceEvidence(unittest.TestCase):
         outcome = assess(report)
         self.assertEqual(outcome["status"], "BLOCKED")
         self.assertIn("trust_and_safety", outcome["incomplete_campaigns"])
-        # With no bytes supplied in this run the contract pin is the only unresolved item,
-        # and it is enumerated rather than silently accepted.
-        self.assertEqual(outcome["missing_evidence_fields"], ["contract.sha256"])
+        # With no bytes supplied in this run nothing the report cites is corroborated: both
+        # the contract pin and the trace that cites the unsupplied artifact are enumerated
+        # rather than silently accepted. unresolved_evidence stays pin-only because a trace
+        # gap is a missing citation, not an unresolved identity.
+        self.assertEqual(outcome["missing_evidence_fields"],
+                         ["contract.sha256", "trace.OAIF2-047"])
         self.assertEqual(outcome["unresolved_evidence"], ["contract.sha256"])
         report["failures"][0]["campaign"] = "data_semantics"
         with self.assertRaisesRegex(InvalidContract, "a recorded failure requires a failed campaign"):

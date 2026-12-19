@@ -227,7 +227,10 @@ class FreezeIntegrity(unittest.TestCase):
         def delegate(path, limit=None, where="baseline"):
             return {"sha256": "delegated", "size": 0}
 
-        with mock.patch.object(digest_index, "file_identity", delegate) as probe:
+        with mock.patch.object(digest_index, "file_identity") as probe:
+            # patch.object yields the mock only when no replacement is passed; passing
+            # delegate as ``new`` would bind the plain function and hide call_args.
+            probe.side_effect = delegate
             self.assertEqual(read_artifact(ARTIFACT_SET[0]), {"sha256": "delegated", "size": 0})
             for rel in sorted(ARTIFACT_SET):
                 with self.subTest(artifact=rel):
