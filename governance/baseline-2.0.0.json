@@ -1,9 +1,9 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "640e54fd5df93809be47c2c44ac97785c9e19101",
-  "prior_ci_run": 50472434457,
-  "prior_ci_tests": 408,
+  "source_revision": "a38a9ea48019baae4d5409e263460feb66cdd151",
+  "prior_ci_run": 50478715798,
+  "prior_ci_tests": 426,
   "counts": {
     "catalog_entries": 103,
     "executable_slices": 73,
@@ -403,6 +403,16 @@
       "path": "requirements.txt",
       "sha256": "8ea00db88bcde87df8f330e4fa13b196dd9983f8f328d7be7d86fb149fb03e34",
       "size": 233
+    },
+    {
+      "path": "research/global-sdv-coverage-2026-12-18/README.md",
+      "sha256": "7bb45a2f1ede610d6a10464cb61c209209091e631b392dc9373c54c002061c1f",
+      "size": 21847
+    },
+    {
+      "path": "research/global-sdv-coverage-2026-12-18/coverage-obligations.csv",
+      "sha256": "5a793083cbfd5d284faaf676a21f13a48ab3ec93e5eff2f1240398534e2be62e",
+      "size": 26958
     },
     {
       "path": "schemas/README.md",
