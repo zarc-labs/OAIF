@@ -141,5 +141,128 @@ class Rejections(unittest.TestCase):
             elif mutation=="lossy":m.update(classification="lossy",target="target",losses=[])
             with self.subTest(mutation=mutation),self.assertRaises(InvalidContract):validate_binding(fixture(),b)
 
-if __name__=="__main__":
+TYPE_LIMIT = 64
+
+def type_chain(length):
+    """A record chain whose deepest path from the first node is exactly `length` levels."""
+    return {"T%d" % i: {"kind": "record",
+                        "fields": {"x": {"type": "T%d" % (i+1) if i+1 < length else "uint8",
+                                         "required": True}}}
+            for i in range(length)}
+
+
+class ReferenceIntegrity(unittest.TestCase):
+    """Closed type system and reference integrity (OAIF2-006).
+
+    test_type_errors drives one unresolved name and one self-referential type. These cases
+    walk every reference slot contract.references reads, both cycle lengths the depth-first
+    walk can meet, and the declared path bound as a boundary (one path at the limit passes,
+    one beyond it is refused) rather than an accidental rejection.
+    """
+    def refuse(self, d, phrase):
+        with self.assertRaisesRegex(InvalidContract, phrase):
+            validate(d)
+
+    def test_cs_unresolved_reference_vectors(self):
+        for name, spec in (("record field", {"A": {"kind": "record", "fields": {"x": {"type": "Gone", "required": True}}}}),
+                           ("sequence item", {"A": {"kind": "sequence", "items": "Gone", "max_items": 4}}),
+                           ("map value", {"A": {"kind": "map", "values": "Gone", "max_items": 4, "max_key_bytes": 8}}),
+                           ("union variant", {"A": {"kind": "union", "variants": {"a": "Gone"}}}),
+                           ("nullable inner", {"A": {"kind": "nullable", "value": "Gone"}})):
+            with self.subTest(slot=name):
+                d = fixture(); d["types"] = spec
+                self.refuse(d, "unresolved type Gone")
+
+    def test_cs_member_type_slots_resolve(self):
+        for slot in ("input", "output", "feedback"):
+            d = fixture("simulator"); d["members"]["run"][slot] = "Gone"
+            with self.subTest(slot=slot):
+                self.refuse(d, "unresolved type Gone")
+        d = fixture("simulator"); d["members"]["run"]["errors"] = {"bad": "Gone"}
+        self.refuse(d, "unresolved type Gone")
+        d = fixture("simulator")
+        d["types"] = dict(d.get("types", {}),
+                          Outcome={"kind": "record", "fields": {"code": {"type": "uint8", "required": True}}})
+        d["members"]["run"]["output"] = "Outcome"
+        self.assertEqual(len(digest(validate(d))), 64)
+
+    def test_cs_self_reference_refused(self):
+        for name, spec in (("record", {"A": {"kind": "record", "fields": {"x": {"type": "A", "required": True}}}}),
+                           ("union", {"A": {"kind": "union", "variants": {"a": "A", "b": "uint8"}}}),
+                           ("nullable", {"A": {"kind": "nullable", "value": "A"}}),
+                           ("map", {"A": {"kind": "map", "values": "A", "max_items": 2, "max_key_bytes": 4}})):
+            with self.subTest(kind=name):
+                d = fixture(); d["types"] = spec
+                self.refuse(d, "recursive type A")
+
+    def test_cs_two_node_cycle_refused(self):
+        d = fixture()
+        d["types"] = {"A": {"kind": "record", "fields": {"x": {"type": "B", "required": True}}},
+                      "B": {"kind": "record", "fields": {"y": {"type": "A", "required": True}}}}
+        self.refuse(d, "recursive type")
+        d = fixture()
+        d["types"] = {"A": {"kind": "array", "items": "B", "length": 2},
+                      "B": {"kind": "map", "values": "A", "max_items": 2, "max_key_bytes": 4}}
+        self.refuse(d, "recursive type")
+
+    def test_cs_three_node_cycle_refused(self):
+        d = fixture()
+        d["types"] = {"A": {"kind": "nullable", "value": "B"},
+                      "B": {"kind": "array", "items": "C", "length": 1},
+                      "C": {"kind": "record", "fields": {"a": {"type": "A", "required": True}}}}
+        self.refuse(d, "recursive type")
+        # A shared acyclic subgraph must pass, so the refusal above detects a cycle and not
+        # merely a node visited more than once.
+        d = fixture()
+        d["types"] = {"A": {"kind": "record", "fields": {"x": {"type": "T", "required": True},
+                                                          "y": {"type": "T", "required": True}}},
+                      "T": {"kind": "scalar", "base": "uint8"}}
+        self.assertEqual(len(digest(validate(d))), 64)
+
+    def test_cs_type_path_limit_boundary(self):
+        d = fixture(); d["types"] = type_chain(TYPE_LIMIT)
+        self.assertEqual(len(digest(validate(d))), 64, "a path of exactly the limit must pass")
+        for over in (1, 8):
+            d = fixture(); d["types"] = type_chain(TYPE_LIMIT + over)
+            with self.subTest(length=TYPE_LIMIT + over):
+                self.refuse(d, "type graph depth exceeds")
+
+    def test_cs_primitive_name_shadowing_refused(self):
+        for name in ("uint8", "bool", "float32", "decimal", "bfloat16"):
+            with self.subTest(name=name):
+                d = fixture(); d["types"] = {name: {"kind": "scalar", "base": "uint8"}}
+                self.refuse(d, "primitive name reserved")
+
+    def test_cs_closed_type_vocabulary(self):
+        # The named-type variant list is closed: an unknown kind, a field no variant declares
+        # and a scalar base outside the primitive enum are each refused at the type node.
+        for name, spec in (("unknown kind", {"A": {"kind": "nope"}}),
+                           ("undeclared field", {"A": {"kind": "record", "extra": 1,
+                                                       "fields": {"x": {"type": "uint8", "required": True}}}}),
+                           ("primitive base", {"A": {"kind": "scalar", "base": "Gone"}}),
+                           ("empty variant set", {"A": {"kind": "union", "variants": {}}}),
+                           ("zero-length array", {"A": {"kind": "array", "items": "uint8", "length": 0}})):
+            with self.subTest(case=name):
+                d = fixture(); d["types"] = spec
+                self.refuse(d, r"types\.A")
+        d = fixture(); d["types"] = {"A": {"kind": "record",
+                                           "fields": {"x": {"type": "uint8", "required": True}}}}
+        self.assertEqual(len(digest(validate(d))), 64)
+
+    def test_cs_external_format_pin_required(self):
+        base = fixture("external_observation")
+        self.assertEqual(len(digest(validate(base))), 64)
+        cases = (("digest", "does not match", lambda a: a["artifact"].__setitem__("sha256", "z" * 64)),
+                 ("uri", "artifact.uri", lambda a: a["artifact"].__setitem__("uri", "not a uri")),
+                 ("version", "ExternalObservation", lambda a: a["artifact"].pop("version")),
+                 ("selector", "ExternalObservation", lambda a: a.pop("selector")),
+                 ("media_type", "ExternalObservation", lambda a: a.__setitem__("media_type", "")),
+                 ("max_bytes", "ExternalObservation", lambda a: a.pop("max_bytes")))
+        for name, phrase, mutate in cases:
+            d = copy.deepcopy(base); mutate(d["types"]["ExternalObservation"])
+            with self.subTest(pinned_field=name):
+                self.refuse(d, phrase)
+
+
+if __name__ == "__main__":
     unittest.main()

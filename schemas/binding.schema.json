@@ -69,6 +69,42 @@
       "minLength": 1,
       "maxLength": 4096
     },
+    "rights": {
+      "type": "object",
+      "properties": {
+        "edition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+(?![\\s\\S])"
+        },
+        "licence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+(?![\\s\\S])"
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+(?![\\s\\S])"
+        },
+        "basis": {
+          "enum": [
+            "declared_expression",
+            "unverified_assertion"
+          ]
+        }
+      },
+      "required": [
+        "edition",
+        "licence",
+        "source_ref",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
     "members": {
       "type": "object",
       "additionalProperties": {
