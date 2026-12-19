@@ -14,6 +14,7 @@
 #
 # `target-branch` is `pre-main` because CONTRIBUTING.md directs changes there; promotion
 # to `main` stays a separate decision and is not automated by this file.
+# SPDX-License-Identifier: Apache-2.0
 version: 2
 updates:
   - package-ecosystem: "pip"

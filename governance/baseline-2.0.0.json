@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "559310f0def0883da8d37830844b5b7f8f7f70a3",
+  "source_revision": "fd52fab3f9689010240a86899caeb95233098f9a",
   "last_settled_verdict_run": 50530665227,
   "last_settled_verdict_tests": 508,
   "last_settled_verdict_revision": "73f293296198088fc2fa6034ed0243cfb2b29f54",
@@ -24,8 +24,8 @@
     },
     {
       "path": ".github/dependabot.yml",
-      "sha256": "ea1190e0aa6971edf90cfddd093ea895909547ff39f48124444def153c472ead",
-      "size": 1480
+      "sha256": "c92b838113d9135feaccf67c0207865f1924fbf953964b4d7b40561c1ba0afba",
+      "size": 1518
     },
     {
       "path": ".github/pull_request_template.md",
