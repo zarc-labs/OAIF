@@ -1,9 +1,9 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "6e72b8bace246a6a2699219bb60d5803a1641aa8",
-  "prior_ci_run": 50439560122,
-  "prior_ci_tests": 210,
+  "source_revision": "604c79d0ffca368a842f62b24a5a1dd2f1d7d646",
+  "prior_ci_run": 50442324586,
+  "prior_ci_tests": 211,
   "counts": {
     "catalog_entries": 103,
     "executable_slices": 54,
@@ -301,8 +301,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "e264a52b8805c6f6cb2db12a68d4c0427fc89dcf7a0921767917db4033ee4c76",
-      "size": 31423
+      "sha256": "9e6b20a8605c902563f187551500b9150e518fda88447f85adb0fbe86fa15e64",
+      "size": 33691
     },
     {
       "path": "oaif/__init__.py",
