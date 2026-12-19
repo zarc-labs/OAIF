@@ -1476,12 +1476,12 @@
         "global"
       ],
       "reference": "https://www.etsi.org/technologies/automotive-intelligent-transport",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Message schema, timestamps, location/units, independent V2X stack",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "etsi_its_cam_uper_u32",
+      "profile_version": "2.0.0",
+      "scope": "One four-byte unsigned value carried as the station identifier of a cooperative-awareness message whose cause code, optional sub-cause member and two-point path are authored for this review, encoded and decoded by the pinned ASN.1 compiler under unpacked and basic encoding rules against an abbreviated ETSI ITS grammar, with the pinned UPER byte vectors, the optional-member distinction, the cross-framing refusal, the truncated-buffer refusal and the negative identifier refusal checked; the rights-held standard modules, the facility application, position and time containers, its security envelope, DENM and the remaining payload messages are not exercised and the codec does not enforce the upper bound of a constrained integer",
+      "qualification": "Qualify against the rights-held ETSI EN 302 637 and TS 102 894-2 modules with an independent V2X stack, covering DENM and the remaining payloads, position and time containers, its security envelope and regional profiles.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "SAE-J2735",
@@ -1492,12 +1492,12 @@
         "global"
       ],
       "reference": "https://www.sae.org/standards/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Rights-cleared ASN.1 data dictionary, message encoding and native stack",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "sae_j2735_bsm_uper_u32",
+      "profile_version": "2.0.0",
+      "scope": "One four-byte unsigned value carried as the station identifier of a basic safety message selected through a message CHOICE, encoded and decoded by the same pinned ASN.1 compiler under unpacked and basic encoding rules against an abbreviated J2735-style grammar whose route identifier spans 22 bits, with the pinned UPER byte vectors, the alternative choice identity, the cross-framing refusal and the truncated-buffer refusal checked; the rights-held data dictionary, the full message frame, the part II content of every message, path-history limits, region and lane identifiers and security wrappers are not exercised and the codec does not enforce the upper bound of a constrained integer",
+      "qualification": "Qualify against the rights-held SAE J2735 data dictionary with an independent DSRC stack, covering the full message frame, the part II content of every message, path history, regional templates and security wrappers.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "3GPP-V2X",

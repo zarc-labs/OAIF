@@ -61,3 +61,4 @@ can-isotp==2.0.7
 doipclient==1.3.0
 ldfparser==0.26.0
 pyreqif==0.9
+asn1tools==0.169.0
