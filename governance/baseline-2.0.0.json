@@ -331,8 +331,8 @@
     },
     {
       "path": "oaif/composition.py",
-      "sha256": "e79746cda7892e89adb25010751f09130f2e40988e5af751e51e720acd92f490",
-      "size": 2516
+      "sha256": "3d9925a6c99286232a5b6ac9e62a38f5e7cf83c412e13fe6e6721a9ac3dc4097",
+      "size": 27288
     },
     {
       "path": "oaif/contract.py",
@@ -366,8 +366,8 @@
     },
     {
       "path": "oaif/outcome.py",
-      "sha256": "6864f7252cb5a649aa5c63ac0a9f72369e0986ae238dc2975020280067c04524",
-      "size": 5852
+      "sha256": "a86ce5f5ec2a83799c8eddb20654141de926768de9fd1032a8652121a33af1ed",
+      "size": 8518
     },
     {
       "path": "oaif/payload.py",
@@ -426,8 +426,8 @@
     },
     {
       "path": "schemas/composition.schema.json",
-      "sha256": "29e3229c6ad79635dfcd9b516cca764ef35716d34a36c358a658e35eb622a26e",
-      "size": 3406
+      "sha256": "fe53b6f822a418f412f66cbe050d54bc5531f7b561f54cfefc72613d1bdfd506",
+      "size": 3558
     },
     {
       "path": "schemas/consumer-requirement.schema.json",
@@ -511,8 +511,8 @@
     },
     {
       "path": "specification/profiles.md",
-      "sha256": "793a97b808af1d598f4113ede877a687827af79e090ac50b994a401ced908917",
-      "size": 8890
+      "sha256": "ecd207285337f8e8c66273b99189bec510698add6855c5679e4a1c51955603ea",
+      "size": 12145
     },
     {
       "path": "specification/references.md",
@@ -521,8 +521,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "a931c920ac2631f05764e57a355211d66cfd75b803a21b35162e3346bc159398",
-      "size": 27356
+      "sha256": "89ab0a50e571899fdc7c27b44d9a3c62371cfc3c6b7ca7c9852f85981a1113dd",
+      "size": 29294
     },
     {
       "path": "specification/review-values.md",
@@ -593,6 +593,11 @@
       "path": "tests/test_cli_surface.py",
       "sha256": "968c087122e7bac09021a572d63a706ab8bdfd34f7beafb54f563107341956be",
       "size": 21166
+    },
+    {
+      "path": "tests/test_composition_semantics.py",
+      "sha256": "3254df3017ef4141a07ad76ff12cb45bb728efad178ef8b27d139346fbb96edd",
+      "size": 33793
     },
     {
       "path": "tests/test_contract.py",
