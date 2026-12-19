@@ -10,25 +10,32 @@
 # 1.30.0 (GHSA-84m7-p3x7-pcfv, GHSA-rwrf-2pqf-9j8j, GHSA-5h93-6whr-6q8j,
 # GHSA-w4fh-qvv9-3v23, GHSA-qx49-fqc8-xw99). Their 2.x rows need 2.2.0 and do not
 # apply to a 1.x pin. 1.30.0 declares exactly the same requires_dist as 1.29.0.
+# Declined rows from the 2026-12-20 grouped update, each measured against this tree rather than
+# assumed: mcp 2.3.0 turns mcp/server/fastmcp.py into a module that raises ModuleNotFoundError on
+# import, and oaif/native.py:205 plus tests/test_native_bindings.py:80 import through it, so the
+# MCP slice cannot run until it is ported to mcp.server.mcpserver.MCPServer. flatbuffers 26.12.11
+# collides with the equality pin at oaif/native.py:324, which refuses any SDK other than 25.2.10.
+# onnxruntime 1.32.0 collides with the v1.21.0 header and the libonnxruntime.so.1.21* glob in
+# .github/workflows/verify.yml:121-124. Each is a migration, not a bump, and is tracked as one.
 -r requirements.txt
 numpy==2.5.5
-websockets==16.0
+websockets==17.4
 mcp==1.30.0
-anyio==4.14.2
-httpx==0.28.1
+anyio==4.16.0
+httpx==0.29.0
 httpcore==1.0.9
 httpx-sse==0.4.3
-pydantic-settings==2.15.0
+pydantic-settings==2.16.4
 # pydantic and pydantic-core are one release pair, not two independent choices: 2.14.4 is the
 # pydantic release whose own requirement is pydantic-core==2.50.5, so moving the core pin alone
 # would leave an environment pip cannot build.
 pydantic==2.14.4
 pydantic-core==2.50.5
-PyJWT==2.15.0
+PyJWT==2.15.1
 cryptography==51.0.1
-python-multipart==0.0.32
-sse-starlette==3.4.8
-starlette==1.6.0
+python-multipart==0.0.34
+sse-starlette==4.0.1
+starlette==1.10.0
 typing-extensions==4.16.0
 # typing-inspection moves with the pydantic pair above rather than independently: pydantic 2.14.4
 # declares typing-inspection>=0.4.4, so the 0.4.3 row left by the 2.13.4 set makes pip report
@@ -37,14 +44,14 @@ typing-extensions==4.16.0
 # pydantic-settings >=0.4.0).
 typing-inspection==0.4.5
 uvicorn==0.58.0
-idna==3.18
-certifi==2026.10.19
+idna==3.22
+certifi==2026.11.20
 h11==0.16.0
 annotated-types==0.8.0
-python-dotenv==1.2.2
-click==8.4.2
+python-dotenv==1.2.4
+click==8.5.1
 cffi==2.1.1
-pycparser==3.0
+pycparser==3.12
 flatbuffers==25.2.10
 # onnxruntime 1.21.0: this is the version the consolidated CI job needs for the
 # ONNX Runtime C API slice (the pinned public header is v1.21.0 and the native
