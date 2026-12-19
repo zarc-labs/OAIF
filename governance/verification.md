@@ -14,8 +14,10 @@ The GitHub workflow `.github/workflows/verify.yml` has the consolidated verifica
 independent approval and exact release approval are separate and are not established by
 this job. Direct Python dependency versions and the pinned action
 commits are fixed for the candidate. Package hashes are not provided. Neither are the
-transitive requirements that the ONNX Runtime wheel pulls in (coloredlogs, packaging,
-protobuf, sympy and their sub-dependencies), nor the native libraries that apt installs;
+transitive requirements that the ONNX Runtime wheel pulls in (measured as coloredlogs
+15.0.1, humanfriendly 10.1, mpmath 1.3.0 and sympy 1.14.0 in run 50424937942, on top of the
+packaging 26.4 and protobuf 7.37.1 the runner already had), nor the native libraries that
+apt installs;
 see the environment section below. Independent supply-chain qualification is not
 provided. CI must report actual runs and failures. Hardware, external mappings, provider
 behavior, safety certification, production readiness and consumer adoption are not
@@ -28,8 +30,14 @@ it installs it, and is the authority for reproducing the consolidated verdict.
 
 - Runner: `ubuntu-24.04`, `timeout-minutes: 10`, checkout with
   `persist-credentials: false`.
-- Python: `actions/setup-python` with `python-version: '3.12.3'` (exact patch release).
-- Node.js test peer: `actions/setup-node` with `node-version: '22.23.5'`. The peer
+- Python: `actions/setup-python` with `python-version: '3.12.16'`. Before this pin the
+  selector floated on `'3.12'` and CI resolved CPython 3.12.16 (recorded in run
+  50424937942); the pin fixes that measured identity rather than changing it. The local
+  campaign container separately reported Python 3.12.3, which is a different interpreter
+  build and is not what the CI verdict was produced on.
+- Node.js test peer: `actions/setup-node` with `node-version: '22.23.5'`, which is the
+  identity the unpinned runner image happened to provide in run 50424937942 (`v22.23.5`);
+  pinning it keeps the peer from drifting on an image update. The peer
   `tests/peers/observation.mjs` uses the global `WebSocket`, so a Node 22-or-later runtime
   is a hard prerequisite; the workflow also refuses the run if it is absent.
 - Native system tools: `apt-get install -y --no-install-recommends build-essential
@@ -41,7 +49,11 @@ it installs it, and is the authority for reproducing the consolidated verdict.
   installed identities in the `Record native toolchain identities` step
   (`python -V`, `node --version`, `cc --version`, `mpirun --version` and
   `dpkg-query` versions for those four packages), so every verdict carries its own
-  measured toolchain instead of an assumed one.
+  measured toolchain instead of an assumed one. The versions actually installed in run
+  50424937942 were `build-essential 12.10ubuntu1`, `libhdf5-dev 1.10.10+repack-3.1ubuntu4`
+  and `openmpi-bin 4.1.6-7ubuntu2`, with `mpirun (Open MPI) 4.1.6` reported by the peer
+  requirement step. The `4.1.6` CI identity is therefore an Open MPI 4 series, not the
+  Open MPI 5.0.7 of the local campaign record below.
 - Python test SDKs: `pip install -r requirements-verification.txt` (pinned, no hashes).
   `onnxruntime==1.21.0` is part of that file, so the documented install path and the CI
   install path are the same path; the ONNX slice no longer depends on a step-only install.
@@ -134,7 +146,9 @@ it settles.
 
 | Run | Revision | Trigger | Outcome recorded here |
 | --- | --- | --- | --- |
-| NOT YET RECORDED | not applicable | not applicable | no settled run is transcribed yet |
+| [50423821539](https://github.com/zarc-labs/OAIF/actions/runs/50423821539) | `8fa0ffbf70929516c92861266d5f5f60a8729dfd` | push to `main` | completed, conclusion `success`; job log reports 83 tests |
+| [50424937942](https://github.com/zarc-labs/OAIF/actions/runs/50424937942) | `0ba23e3cd3ebc0c19d977a0f68136360b3fefd78` | push to `main` | completed, conclusion `success`; job log reports `Ran 83 tests in 52.292s`, `OK`, CPython 3.12.16, Node `v22.23.5`, `mpirun (Open MPI) 4.1.6` |
+| (this branch's runs are appended below once they settle) | | | |
 
 The toolchain identities that the `Record native toolchain identities` step prints are
 transcribed into this table from the run log when a run settles; they are the only
