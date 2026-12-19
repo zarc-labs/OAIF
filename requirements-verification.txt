@@ -1,9 +1,14 @@
 # Test-only native SDKs and local verification dependencies. OAIF authoring does
-# not require these. Versions match the local Python 3.12 campaign; no hashes.
+# not require these. Versions match the local Python 3.12 campaign except where a
+# security advisory moves a pin above the version that campaign recorded; no hashes.
+# mcp 1.30.0: all five open advisories on this package publish a 1.x row fixed by
+# 1.30.0 (GHSA-84m7-p3x7-pcfv, GHSA-rwrf-2pqf-9j8j, GHSA-5h93-6whr-6q8j,
+# GHSA-w4fh-qvv9-3v23, GHSA-qx49-fqc8-xw99). Their 2.x rows need 2.2.0 and do not
+# apply to a 1.x pin. 1.30.0 declares exactly the same requires_dist as 1.29.0.
 -r requirements.txt
 numpy==2.3.5
 websockets==16.0
-mcp==1.29.0
+mcp==1.30.0
 anyio==4.14.2
 httpx==0.28.1
 httpcore==1.0.9
