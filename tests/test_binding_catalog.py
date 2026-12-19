@@ -6,7 +6,7 @@ from jsonschema import Draft202012Validator
 from oaif.catalog import summary,ALL_PROFILES
 from oaif.contract import read_local_schema
 from oaif.contract import ROOT,load
-from oaif.wire import PROFILES,VERSION
+from oaif.wire import PROFILES,PROFILE_VERSION
 
 class CatalogChecks(unittest.TestCase):
     def test_catalog_exact_executable_coverage(self):
@@ -19,7 +19,7 @@ class CatalogChecks(unittest.TestCase):
                 self.assertTrue(e["reference"].startswith("https://"))
                 self.assertTrue(e["regions"] and e["scope"] and e["qualification"])
                 if e["state"]=="EXECUTABLE_SLICE":
-                    self.assertEqual(e["profile_version"],VERSION)
+                    self.assertEqual(e["profile_version"],PROFILE_VERSION)
                     self.assertEqual(e["exercise_kind"],ALL_PROFILES[e["profile"]])
                 else:
                     self.assertIsNone(e["exercise_kind"])
