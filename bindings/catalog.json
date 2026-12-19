@@ -748,12 +748,12 @@
         "global"
       ],
       "reference": "https://docs.ros.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "state": "EXECUTABLE_SLICE",
+      "profile": "ros2_cdr_u32",
+      "profile_version": "2.0.0",
+      "scope": "One observation through the pinned rosbags 0.11.11 CDR codec and ROS 2 interface model: the encapsulation marker is read from the first four octets, a buffer of one, two or three octets and an all-zero buffer have no usable marker, a little-endian payload and a big-endian marker with a little-endian payload both read, a big-endian buffer cannot be converted directly, a marker with the fourth octet set still reads little-endian, the buffer is described by its byte order rather than its length, a spare trailing octet is ignored and a payload truncated to four, five or seven octets is refused; sequences prefix their element count, an empty sequence still costs its count, a bound of three still encodes four elements in full and leaves the sequence without a fixed size, a sixty-four-bit sequence element and a thirty-two-bit float placed in an unsigned sequence are refused or copied bit for bit, and a plain list or a plain tuple in a sequence field is refused; strings terminate with a null octet, a non-ascii label encodes in utf-8 with its terminator, an empty label costs its length plus one terminator octet, an embedded terminator survives the round trip, a trailing string is not padded out to a word and a one-character text in a character field is refused; fixed arrays carry no length prefix and a short or a long fixed array is refused while an unsigned thirty-two-bit array scalar encodes identically; the generated class refuses an undeclared member, treats a mapping or an unrelated object as not the class, and a fieldless interface encodes to five octets and reports a one-octet payload while a nested interface is inlined without an extra marker; the interface definition language parser turns a commented definition into one unsigned thirty-two-bit field, maps unsigned long onto uint32, keeps the bare name for a struct with no module, defers an unlisted field type as a scoped name, and refuses a module declaration with no body, a name holding a space, a second definition of one name and an optional field; an IDL-defined interface encodes identically to the message-definition form yet hashes apart from it under the RIHS-01 type hash, the store keeps its own interface count and a reviewed interface does not leak into another distribution's store, and the ROS 2 header carries the observation in its nanoseconds while a sequence member on the header and a float in the observation field are refused; boundary frames for the smallest and largest observation and for the reviewed sample are pinned in both byte orders and dissect back to the value they carry. No ROS 2 daemon, discovery service, DDS participant, publisher, subscriber, service, action, topic, quality-of-service policy, shared-memory or network transport, robot or message lifecycle is exercised, and no interoperability with a ROS graph or conformance to the DDS specification beyond the reviewed octets is claimed",
       "qualification": "Native ROS 2 actions/topics/services, QoS, frame/timing and cancellation",
-      "exercise_kind": null
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "OPCUA",

@@ -194,3 +194,20 @@ cuda-bindings==13.5.1
 # Imported only inside the slice function and never at module scope.
 rocm-bindings-hip==10.0.0.0.1.2
 rocm-bindings-core==10.0.0.0.1.2
+# ROS 2 bag reader and CDR codec for the ros2_cdr_u32 slice. Measured on the Python Package Index:
+# rosbags 0.11.11 declares the Apache-2.0 licence, the same terms as this repository, and requires at
+# least Python three point ten. It publishes a pure-python wheel, rosbags-0.11.11-py3-none-any.whl at
+# one hundred fifty-one thousand five hundred sixty-one bytes, digest beginning 16963a7ebac4, beside a
+# three hundred fifty-one thousand seven hundred twenty-eight byte source archive, so no compiled
+# extension of its own is resolved and the same archive serves every runner architecture. Its
+# unconditional requirements are apsw, lz4, numpy and ruamel.yaml, with backports.zstd only below
+# Python three point fourteen and typing-extensions only below three point twelve; numpy is already
+# pinned above for other slices. Installing this release into the pinned verification environment was
+# measured to add exactly apsw 3.55.0.0, backports.zstd 1.9.0 and ruamel.yaml 0.19.1 beside rosbags
+# itself, and those are resolved by pip at install time and are NOT pinned here, as with the odxtools,
+# pyxcp and chip closures above, even though apsw and backports.zstd publish ABI-tagged wheels that the
+# runner resolves. The slice reads only the CDR serialiser, the interface definition parser and the
+# type hash, none of which needs a bag file, so no file is read from or written to disk and no ROS 2
+# daemon, discovery service, participant, publisher or subscriber is contacted. Imported only inside
+# the slice function and never at module scope.
+rosbags==0.11.11
