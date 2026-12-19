@@ -1,16 +1,16 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "f74f44617a2ca8db19c9fbdbf7095740a4b8e74e",
-  "prior_ci_run": 50433326353,
-  "prior_ci_tests": 183,
+  "source_revision": "19bc8a52847cee428c30a2029c249f405f07a810",
+  "prior_ci_run": 50434999172,
+  "prior_ci_tests": 205,
   "counts": {
     "catalog_entries": 103,
-    "executable_slices": 48,
+    "executable_slices": 50,
     "wire_slices": 15,
     "model_slices": 8,
-    "native_slices": 25,
-    "planned_not_tested": 55,
+    "native_slices": 27,
+    "planned_not_tested": 53,
     "fully_qualified": 0
   },
   "files": [
@@ -51,8 +51,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "7ea7df2ce8d91a5b267a8c7d4381be92c90e1505e9cc9263d63d2a98e5a0cacb",
-      "size": 7307
+      "sha256": "6c63f6089ab8bd39abeed6bab7c0273451483024f0d6d383f2904861c2114bd2",
+      "size": 7301
     },
     {
       "path": "SECURITY.md",
@@ -66,13 +66,13 @@
     },
     {
       "path": "bindings/README.md",
-      "sha256": "90328e09084eaa844d4cbb75bd6b7b5174c4e3783783c1b597925b248a699f3e",
-      "size": 24525
+      "sha256": "992f6a197d54125e05aa5c82a6df53b40d18a87380a4ac73187992fe0976f703",
+      "size": 25346
     },
     {
       "path": "bindings/catalog.json",
-      "sha256": "f2a676d2b71639b798be17383809ea076f013e7dfc01c032f196fbec1d63ae3f",
-      "size": 58600
+      "sha256": "88191d52ed1df19cef7cda9be5549526bfe07b2218b2a2b4d1d8bf6f19ac8172",
+      "size": 59650
     },
     {
       "path": "examples/README.md",
@@ -286,8 +286,8 @@
     },
     {
       "path": "governance/design-freeze.md",
-      "sha256": "dcffa9c92429bbc81622f302b6cb45614d1706d95704ba2ef8a3627e4644bed7",
-      "size": 3749
+      "sha256": "782e58b2a6e2b5b1d1b5ee825a8fc2c96e17de4b6a4680356ffa543baec9bdfd",
+      "size": 4240
     },
     {
       "path": "governance/release-gates.json",
@@ -296,8 +296,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "eb1a530a64aa38958c86ba00cf8207746665b4c41b67f1fd34c05dbe3063af78",
-      "size": 21654
+      "sha256": "88564d96808cc95078a4886b336603666d40d953ba681e46e79ef89d5ce50e8b",
+      "size": 24932
     },
     {
       "path": "oaif/__init__.py",
@@ -356,8 +356,8 @@
     },
     {
       "path": "oaif/native.py",
-      "sha256": "30d13f32bb4308c7365eeb1c6f78f0e80f7f4c8350432338ef4e4f19f1d369b9",
-      "size": 50298
+      "sha256": "ed7de3480af579c86e01e39cb49c560396fb044dbccfc8329a013a4f6e754031",
+      "size": 56375
     },
     {
       "path": "oaif/outcome.py",
@@ -391,8 +391,8 @@
     },
     {
       "path": "requirements-verification.txt",
-      "sha256": "c2afda77806ec6d3d2f148292220e2578aab0c3decb92165b0a06086e97d1219",
-      "size": 2068
+      "sha256": "e90ebc053370a2f0347b1276839ca38012c291117e2116e517f9c94666e05099",
+      "size": 2099
     },
     {
       "path": "requirements.txt",
@@ -411,8 +411,8 @@
     },
     {
       "path": "schemas/binding-catalog.schema.json",
-      "sha256": "042c1bfb3ddd60b68f6ad4b3d8209eb040754d3e2a2cf53d92795bbd45c00ba7",
-      "size": 7005
+      "sha256": "c367a78ddf1240419c80f7e890edf13a349a42469a24f8d359989aa8c0519a13",
+      "size": 7163
     },
     {
       "path": "schemas/binding.schema.json",
@@ -441,8 +441,8 @@
     },
     {
       "path": "schemas/native-plan.schema.json",
-      "sha256": "a40337c11ced390dd837cb763e98c3e61f5d49eecf7c848a8c14361a29d840b7",
-      "size": 2317
+      "sha256": "ae9b9c05ad9a6bbe093f92b054ea1ab53c2952cfee864f3217a9684a72dbf6b6",
+      "size": 2378
     },
     {
       "path": "schemas/profiles.json",
@@ -496,8 +496,8 @@
     },
     {
       "path": "specification/future-interoperability.md",
-      "sha256": "256143d1bc7863241aa59e6fcc1a7caed4383a7e8c27e4b5f981ea494209d158",
-      "size": 10980
+      "sha256": "6bff4fffcd5dd858f24fa0189e291e8de75af4b5e853cf34ab96ad2618a97683",
+      "size": 10981
     },
     {
       "path": "specification/interoperability.md",
@@ -616,8 +616,8 @@
     },
     {
       "path": "tests/test_native_stack_bindings.py",
-      "sha256": "6f6bb8557731912b9dff53cb8963c13388b95bafdaee69777ef11cae1bf54132",
-      "size": 3732
+      "sha256": "26f761f067a7ea81efbc778ced586b8eebb003167598c4ae27636280db890093",
+      "size": 4322
     },
     {
       "path": "tests/test_outcome.py",
