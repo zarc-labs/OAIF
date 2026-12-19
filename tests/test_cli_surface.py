@@ -1,0 +1,385 @@
+"""The checker CLI must reach the package's public capability surface and match its guide.
+
+Every expectation here is derived at run time, never pinned to a recorded count: the module list
+comes from the package directory, the registered commands come from the parser the CLI itself
+builds, the handled commands come from the dispatch source, and the documented commands come from
+``specification/engineering-guide.md``. Red cases are: a capability module no CLI command imports
+(which is how ``specification/interoperability.md:5`` provider offers were unreachable), a public
+entry point no branch dispatches, a registered command with no dispatch branch, a dispatch branch
+or guide entry naming a command the parser never registered, a documented command that no longer
+exists, and the frozen inventory check no longer running through the CLI that
+``governance/design-freeze.md:13`` mandates.
+
+Reachability and documentation only. Nothing here qualifies a binding, approves a release or
+assesses runtime conformance; ``specification/interoperability.md:11`` keeps a match an
+engineering disposition and this suite reports refusals, never permissions.
+"""
+import ast
+import inspect
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import yaml
+
+from oaif import __main__ as cli
+from oaif.contract import ROOT, digest, load, validate
+
+PKG = ROOT / "oaif"
+GUIDE = ROOT / "specification" / "engineering-guide.md"
+EX = ROOT / "examples"
+VERIFY = ROOT / ".github" / "workflows" / "verify.yml"
+REPO = ROOT / ".github" / "workflows"
+START, END, AS_OF = "2026-01-01T00:00:00Z", "2026-12-31T00:00:00Z", "2026-06-01T00:00:00Z"
+# Modules whose undispatched public functions are deliberate: they need a live target
+# environment and the guide routes the engineer to the test campaign instead of a subcommand.
+# The anchor sentence is asserted by test_cli_native_campaign_exemption_stays_documented, so an
+# exemption cannot outlive the documentation that justifies it.
+CAMPAIGN_MODULES = {"native"}
+COMMAND_TOKEN = re.compile(r"`python -m oaif ([a-z][a-z0-9-]*)(?=[\s`])")
+
+
+def module_names():
+    return sorted(path.stem for path in PKG.glob("*.py"))
+
+
+def module_tree(name):
+    return ast.parse((PKG / f"{name}.py").read_text(encoding="utf-8"))
+
+
+def referenced(tree):
+    """Every identifier a source unit mentions, as a bare name or an attribute."""
+    out = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name):
+            out.add(node.id)
+        elif isinstance(node, ast.Attribute):
+            out.add(node.attr)
+    return out
+
+
+def relative_imports(tree):
+    """local name -> (package module, original name) for ``from .x import y`` / ``from . import x``."""
+    out = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.level == 1:
+            for alias in node.names:
+                out[alias.asname or alias.name] = (node.module or "", alias.name)
+    return out
+
+
+def public_functions(tree):
+    return [node.name for node in tree.body
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and not node.name.startswith("_")]
+
+
+def cli_closure():
+    """Modules reachable from the CLI entry point through the package's own imports."""
+    reached, queue = {"__main__"}, ["__main__"]
+    while queue:
+        for local, (source, original) in relative_imports(module_tree(queue.pop())).items():
+            for candidate in ({source} if source else {original}):
+                if candidate in module_names() and candidate not in reached:
+                    reached.add(candidate)
+                    queue.append(candidate)
+    return reached
+
+
+def production_usage():
+    """(module, symbol) pairs that production code resolves, including aliased imports."""
+    trees = {name: module_tree(name) for name in module_names()}
+    usage = set()
+    for name, tree in trees.items():
+        mentions = referenced(tree)
+        usage.update((name, symbol) for symbol in mentions)
+        for local, (source, original) in relative_imports(tree).items():
+            if source and local in mentions:
+                usage.add((source, original))
+            elif not source:
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) \
+                            and node.value.id == local:
+                        usage.add((local, node.attr))
+    return usage
+
+
+def registered_commands():
+    return set(cli.build_parser()[1].choices)
+
+
+def handled_commands(registered):
+    """Commands the dispatch source actually branches on, from its own comparisons."""
+    literals, prefixes = set(), set()
+    for node in ast.walk(ast.parse(inspect.getsource(cli.main))):
+        if isinstance(node, ast.Compare) and isinstance(node.left, ast.Attribute) \
+                and node.left.attr == "command" and isinstance(node.left.value, ast.Name) \
+                and node.left.value.id == "args":
+            right = node.comparators[0]
+            if isinstance(node.ops[0], ast.Eq) and isinstance(right, ast.Constant) \
+                    and isinstance(right.value, str):
+                literals.add(right.value)
+            elif isinstance(node.ops[0], ast.In) and isinstance(right, (ast.Tuple, ast.Set)):
+                literals.update(e.value for e in right.elts
+                                if isinstance(e, ast.Constant) and isinstance(e.value, str))
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) \
+                and node.func.attr == "startswith" and isinstance(node.func.value, ast.Attribute) \
+                and node.func.value.attr == "command" and len(node.args) == 1 \
+                and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+            prefixes.add(node.args[0].value)
+    handled = {name for name in registered if name in literals}
+    handled |= {name for name in registered if any(name.startswith(p) for p in prefixes)}
+    return handled, literals, prefixes
+
+
+def run_cli(*args, binary=False):
+    return subprocess.run([sys.executable, "-m", "oaif", *map(str, args)], cwd=ROOT,
+                          capture_output=True, text=not binary, timeout=60)
+
+
+def review_records():
+    """Schema-shaped offer, requirement and binding records derived from a checked-in contract.
+
+    The optional/required member names are read from the contract instead of repeated here, so the
+    records stay valid when the example evolves. They are synthetic review inputs, not provider
+    evidence: ``specification/interoperability.md:5`` calls them "engineering inputs, not
+    automatically trusted advertisements".
+    """
+    doc = validate(load(EX / "external_observation.yaml"))
+    optional = sorted(name for name, member in doc["members"].items()
+                      if member.get("availability") == "optional")
+    effects = sorted({member.get("effect", "read_only") for member in doc["members"].values()})
+    pin = {"id": doc["id"], "version": doc["version"], "sha256": digest(doc)}
+    binding = {"format": "oaif.binding/2.0.0", "id": "org.example.cli_surface_binding",
+               "version": "1.0.0", "status": "review_only", "contract": pin,
+               "technology": "synthetic unverified target", "technology_version": "synthetic",
+               "members": {name: {"target": f"synthetic:{name}", "classification": "exact",
+                                  "assumptions": [], "losses": [], "evidence_refs": ["synthetic:review"]}
+                           for name in doc["members"]}}
+    offer = {"format": "oaif.provider-offer/2.0.0", "id": "org.example.cli_surface_offer",
+             "version": "1.0.0", "status": "review_only", "contract": pin,
+             "binding": {"id": binding["id"], "version": binding["version"],
+                         "sha256": digest(binding)},
+             "capabilities": optional,
+             "bounds": {"freshness": {"unit": "ms", "range": ["0", "200"]}},
+             "identity": {"provider": "org.example.cli_surface_provider", "implementation":
+                          {"name": "synthetic", "version": "0", "source_sha256": "1" * 64}},
+             "qualification": {"state": "NOT_RECORDED", "report_sha256": None, "refs": []},
+             "valid_from": START, "valid_to": END}
+    need = {"format": "oaif.consumer-requirement/2.0.0", "id": "org.example.cli_surface_requirement",
+            "version": "1.0.0", "status": "review_only", "contract": pin, "capabilities": optional,
+            "mappings": ["exact"], "bounds": {"freshness": {"unit": "ms", "range": ["0", "200"]}},
+            "security": {"profiles": [], "effects": effects},
+            "providers": ["org.example.cli_surface_provider"]}
+    return doc, binding, offer, need
+
+
+def write_json(directory, name, document):
+    path = Path(directory) / name
+    path.write_text(json.dumps(document), encoding="utf-8")
+    return path
+
+
+class CliSurface(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.registered = registered_commands()
+        cls.closure = cli_closure()
+        cls.usage = production_usage()
+
+    def test_cli_parser_and_dispatch_agree(self):
+        self.assertTrue(self.registered, "the CLI registered no subcommand")
+        handled, literals, prefixes = handled_commands(self.registered)
+        self.assertEqual(sorted(self.registered - handled), [],
+                         "registered subcommands with no dispatch branch in oaif/__main__.py")
+        self.assertEqual(sorted(literals - self.registered), [],
+                         "dispatch branches naming a command the parser never registers")
+        self.assertEqual(sorted(p for p in prefixes
+                                if not any(name.startswith(p) for name in self.registered)), [],
+                         "prefix dispatch group with no registered command to handle")
+
+    def test_cli_package_modules_reach_the_checker(self):
+        unwired, standalone = [], []
+        for name in module_names():
+            if name in self.closure:
+                continue
+            tree = module_tree(name)
+            source = (PKG / f"{name}.py").read_text(encoding="utf-8")
+            guarded = f"python -m oaif.{name}" in source and "__name__" in source
+            if public_functions(tree) and not guarded:
+                unwired.append(name)
+            elif public_functions(tree):
+                standalone.append(name)
+        self.assertEqual(unwired, [],
+                         f"capability modules no CLI path reaches: {unwired}")
+        for name in standalone:
+            documented = any(f"python -m oaif.{name}" in (path.read_text(encoding="utf-8"))
+                             for path in list(REPO.glob("*.yml")) + list(ROOT.glob("*.md"))
+                             + list((ROOT / "specification").glob("*.md")))
+            self.assertTrue(documented, f"{name} claims a module entry point nothing invokes")
+
+    def test_cli_public_entry_points_are_dispatched(self):
+        for name in sorted(self.closure & set(module_names()) - CAMPAIGN_MODULES):
+            for function in public_functions(module_tree(name)):
+                with self.subTest(module=name, entry_point=function):
+                    self.assertIn((name, function), self.usage,
+                                  f"oaif.{name}.{function} is defined but no CLI dispatch or "
+                                  "production caller resolves it")
+
+    def test_cli_native_campaign_exemption_stays_documented(self):
+        guide = GUIDE.read_text(encoding="utf-8")
+        self.assertTrue(CAMPAIGN_MODULES <= self.closure,
+                        "an exempted campaign module is not part of the CLI closure")
+        for name in sorted(CAMPAIGN_MODULES):
+            self.assertTrue(public_functions(module_tree(name)),
+                            f"{name} is exempted but declares no public entry point to exempt")
+        self.assertIn("exercise adapters through the test campaign", guide,
+                      "the sentence justifying the campaign exemption left the guide")
+
+    def test_cli_guide_documents_the_parser_surface(self):
+        guide = GUIDE.read_text(encoding="utf-8")
+        documented = COMMAND_TOKEN.findall(guide)
+        self.assertTrue(documented, "the guide documents no command")
+        self.assertEqual(sorted(set(documented)), sorted(self.registered),
+                         "the guide's command list and the parser's command list differ")
+        self.assertEqual(sorted(name for name in set(documented) if documented.count(name) > 1), [],
+                         "a command is documented more than once, so the list cannot be read once")
+
+    def test_cli_offer_requirement_and_match_execute(self):
+        doc, binding, offer, need = review_records()
+        self.assertTrue(doc["members"] and offer["capabilities"], "no optional member to advertise")
+        with tempfile.TemporaryDirectory() as directory:
+            contract = EX / "external_observation.yaml"
+            bind = write_json(directory, "binding.json", binding)
+            sealed = write_json(directory, "offer.json", offer)
+            wanted = write_json(directory, "requirement.json", need)
+            reviewed = run_cli("offer", sealed, contract, "--as-of", AS_OF)
+            self.assertEqual(reviewed.returncode, 0, reviewed.stderr)
+            reported = json.loads(reviewed.stdout)
+            self.assertEqual(reported["status"], "VALID_REVIEW_RECORD")
+            self.assertEqual(reported["sha256"], digest(offer))
+            self.assertEqual(reported["qualification_evidence"], "NOT_VERIFIED")
+            self.assertEqual(reported["runtime_conformance"], "NOT_ASSESSED")
+            demanded = run_cli("requirement", wanted, contract)
+            self.assertEqual(demanded.returncode, 0, demanded.stderr)
+            self.assertEqual(json.loads(demanded.stdout)["identity_policy"], "CONSTRAINED")
+            matched = run_cli("match", wanted, contract, sealed, "--binding", bind,
+                              "--as-of", AS_OF, "--require-match")
+            self.assertEqual(matched.returncode, 0, matched.stderr)
+            report = json.loads(matched.stdout)
+            self.assertEqual(report["status"], "MATCH_REVIEW_REQUIRED")
+            self.assertEqual(report["selection"], "NOT_PERFORMED")
+            self.assertEqual([entry["disposition"] for entry in report["candidates"]], ["MATCHED"])
+            blocked = dict(need, providers=["org.example.cli_surface_other"])
+            other = write_json(directory, "other.json", blocked)
+            refused = run_cli("match", other, contract, sealed, "--binding", bind, "--as-of", AS_OF)
+            self.assertEqual(json.loads(refused.stdout)["status"], "NO_OFFER_MATCHED")
+            self.assertEqual(refused.returncode, 0, refused.stderr)
+            gated = run_cli("match", other, contract, sealed, "--binding", bind, "--as-of", AS_OF,
+                            "--require-match")
+            self.assertEqual(gated.returncode, 2, gated.stdout)
+
+    def test_cli_review_value_and_payload_intake_execute(self):
+        value = EX / "values" / "temperature.json"
+        checked = run_cli("review-value", value)
+        self.assertEqual(checked.returncode, 0, checked.stderr)
+        reported = json.loads(checked.stdout)
+        self.assertEqual(reported["status"], "VALID_REVIEW_VALUE_STRUCTURE")
+        self.assertEqual(reported["value_semantics"], "NOT_ASSESSED")
+        packed = subprocess.run([sys.executable, "-m", "oaif", "payload-pack",
+                                 str(EX / "temperature.yaml"), str(value)],
+                                cwd=ROOT, capture_output=True, timeout=60)
+        self.assertEqual(packed.returncode, 0, packed.stderr.decode())
+        with tempfile.TemporaryDirectory() as directory:
+            envelope = Path(directory) / "envelope.json"
+            envelope.write_bytes(packed.stdout)
+            sealed = run_cli("review-payload", envelope)
+            self.assertEqual(sealed.returncode, 0, sealed.stderr)
+            self.assertEqual(json.loads(sealed.stdout)["contract_pin"], "NOT_SUPPLIED")
+            pinned = run_cli("review-payload", envelope, EX / "temperature.yaml")
+            self.assertEqual(pinned.returncode, 0, pinned.stderr)
+            reported = json.loads(pinned.stdout)
+            self.assertEqual(reported["status"], "VALID_REVIEW_ENVELOPE_STRUCTURE")
+            self.assertEqual(reported["contract_pin"], "CHECKED")
+            self.assertEqual(reported["approval"], "NOT_ASSESSED")
+
+    def test_cli_digest_index_build_verify_and_pins_execute(self):
+        with tempfile.TemporaryDirectory() as directory:
+            record = Path(directory) / "index.json"
+            written = run_cli("digest-index", "--out", record)
+            self.assertEqual(written.returncode, 0, written.stderr)
+            report = json.loads(written.stdout)
+            self.assertEqual(report["status"], "INDEX_WRITTEN")
+            self.assertEqual(report["bytes"], record.stat().st_size)
+            self.assertTrue(report["coverage"]["artifact_count"] > 1)
+            emitted = run_cli("digest-index")
+            self.assertEqual(emitted.returncode, 0, emitted.stderr)
+            index = json.loads(emitted.stdout)
+            self.assertEqual(index["format"], "oaif.digest-index/2.0.0")
+            self.assertEqual(index["approval"], "NOT_ASSESSED")
+            self.assertEqual(index["index_sha256"], report["index_sha256"],
+                             "two builds of the same working tree produced different indices")
+            verified = run_cli("digest-index-verify", record)
+            self.assertEqual(verified.returncode, 0, verified.stderr)
+            checked = json.loads(verified.stdout)
+            self.assertEqual(checked["status"], "MATCH")
+            self.assertEqual(checked["approval"], "NOT_ASSESSED")
+            self.assertEqual(checked["freeze_agreement"]["status"], "AGREE",
+                             "the digest index and the freeze inventory disagree")
+            projected = run_cli("digest-index-pins", record)
+            self.assertEqual(projected.returncode, 0, projected.stderr)
+            pins = json.loads(projected.stdout)
+            self.assertEqual(len(pins["pins"]), index["artifact_count"])
+            for rel, pin in pins["pins"].items():
+                with self.subTest(artifact=rel):
+                    self.assertEqual(sorted(pin), ["sha256", "uri", "version"])
+                    self.assertEqual(len(pin["sha256"]), 64)
+            self.assertEqual(len(pins["catalog_sha256"]), 64)
+            self.assertTrue(pins["qualification_artifacts"])
+            self.assertTrue(all(len(key) <= 64 for key in pins["qualification_artifacts"]))
+
+    def test_cli_baseline_verify_runs_through_the_cli(self):
+        outcome = run_cli("baseline-verify")
+        self.assertEqual(outcome.returncode, 0, outcome.stderr)
+        report = json.loads(outcome.stdout)
+        self.assertEqual(report["status"], "FROZEN_REVIEW_CANDIDATE")
+        self.assertEqual(report["release_eligibility"], "BLOCKED")
+        self.assertGreater(report["files_verified"], 0)
+
+    def test_cli_ci_step_runs_the_frozen_inventory_check(self):
+        workflow = yaml.safe_load(VERIFY.read_text(encoding="utf-8"))
+        jobs = workflow["jobs"]
+        self.assertEqual(list(jobs), ["verify"], "the required verdict job id must stay 'verify'")
+        job = jobs["verify"]
+        self.assertEqual(job["name"], "Required consolidated verification verdict",
+                         "branch protection requires this exact job name on pre-main and main")
+        runs = [step.get("run", "") for step in job["steps"]]
+        self.assertTrue(any("python -m oaif baseline-verify" in run for run in runs),
+                        "the frozen inventory is not verified through the CLI in CI")
+        self.assertTrue(any("unittest discover -s tests" in run for run in runs),
+                        "the consolidated test campaign left the required job")
+        self.assertIsInstance(job["timeout-minutes"], int)
+
+    def test_cli_new_commands_refuse_invalid_records_without_traceback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            empty = write_json(directory, "empty.json", {})
+            contract = EX / "external_observation.yaml"
+            cases = [("offer", empty, contract), ("requirement", empty, contract),
+                     ("match", empty, contract, empty, "--as-of", AS_OF),
+                     ("review-value", empty),
+                     ("review-payload", empty), ("digest-index-verify", empty),
+                     ("digest-index-pins", empty)]
+            for case in cases:
+                with self.subTest(command=case[0]):
+                    refused = run_cli(*case)
+                    self.assertEqual(refused.returncode, 2, refused.stdout)
+                    self.assertIn("OAIF validation refused:", refused.stderr)
+                    self.assertNotIn("Traceback", refused.stderr)
+                    self.assertEqual(refused.stdout, "")
+
+
+if __name__ == "__main__":
+    unittest.main()
