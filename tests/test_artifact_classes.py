@@ -9,6 +9,7 @@ import unittest
 
 from jsonschema import Draft202012Validator
 
+from oaif import __version__
 from oaif.artifacts import (REVIEW_MEDIA_TYPE, REVIEW_PAYLOAD_FORMAT,
                             REVIEW_PAYLOAD_SCHEMA, REVIEW_VALUE_FORMAT,
                             REVIEW_VALUE_SCHEMA, validate_review_payload,
@@ -23,7 +24,9 @@ CODE_DIR = ROOT / "oaif"
 VALUE_DIR = ROOT / "examples" / "values"
 DIALECT_RX = re.compile(r"oaif(?:\.[A-Za-z0-9_-]+)?/[0-9]+\.[0-9]+\.[0-9]+")
 SCHEMA_ARG_RX = re.compile(r'structural\([^()]*?,\s*"([a-z0-9-]+\.schema\.json)"\)')
-ID_BASE = "https://zarc-labs.github.io/OAIF/schemas/2/"
+# The published identity base carries the artifact major, so restating it as a literal here
+# would let this check pass against a schema tree pinned to a different major.
+ID_BASE = f"https://zarc-labs.github.io/OAIF/schemas/{__version__.split('.')[0]}/"
 # The review artifact classes this package owns: the two dialects specification/
 # review-values.md names and no earlier schema described.
 REVIEW_SCHEMAS = {REVIEW_VALUE_SCHEMA: REVIEW_VALUE_FORMAT,
