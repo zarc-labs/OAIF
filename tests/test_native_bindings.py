@@ -259,3 +259,39 @@ class NativeBindings(unittest.TestCase):
             ("hip.hipDeviceptr_t(2**64)","OverflowError: Python int too large to convert to C unsigned long"),
             ("hip.hipEvent_t(2**80)","OverflowError: Python int too large to convert to C unsigned long"),
             ("hip.hipStream_t(2**64)","OverflowError: Python int too large to convert to C unsigned long")])
+
+    def test_native_library_presence_is_recorded_never_a_verdict(self):
+        """The binding-layer slices measure the loader but are decided by the reviewed library texts.
+
+        The CUDA leg used to refuse the moment ctypes.util found cudart or cuda, before measuring
+        anything. That made the recorded outcome of a frozen candidate depend on a package the
+        contract never mentions, and it was wrong twice over: a runtime library present on a machine
+        with no accelerator still reaches no device, and the pinned layer searches for its own soname
+        spellings, so the loader can resolve a library the layer then refuses to open. Presence is now
+        recorded per profile under ENVIRONMENT and written into the drift message it would explain.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        functions={n.name:n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)}
+        recorded=[]
+        for name in ("_cuda_host_bindings_exchange","_rocm_host_bindings_exchange"):
+            leg=functions[name]
+            called=[c for c in ast.walk(leg) if isinstance(c,ast.Call)
+                    and getattr(c.func,"id",None)=="_loader_observation"]
+            self.assertEqual(len(called),1,f"{name} records {len(called)} loader observations")
+            # Positive control: these legs are full of conditionals, so refusing to branch on this
+            # particular one is a statement about the loader probe rather than an empty scan.
+            self.assertTrue(any(isinstance(s,ast.If) for s in ast.walk(leg)),f"{name} has no branch")
+            for node in ast.walk(leg):
+                if isinstance(node,ast.If) and any(getattr(c.func,"attr",None)=="find_library"
+                        for c in ast.walk(node.test) if isinstance(c,ast.Call)):
+                    recorded.append((name,node.lineno))
+        self.assertEqual(recorded,[],f"library presence still decides an outcome at {recorded}")
+        helper=functions["_loader_observation"]
+        self.assertTrue(any(isinstance(c,ast.Call) and getattr(c.func,"attr",None)=="find_library"
+                            for c in ast.walk(helper)),"the loader probe no longer asks the loader")
+        written=[t for n in ast.walk(helper) if isinstance(n,ast.Assign)
+                 for t in n.targets if isinstance(t,ast.Subscript)
+                 and getattr(t.value,"id",None)=="ENVIRONMENT"]
+        self.assertEqual(len(written),1,"the observation is not recorded under ENVIRONMENT")
+        self.assertIn("ENVIRONMENT",{getattr(t,"id",None) for n in ast.walk(tree)
+                                    if isinstance(n,ast.Assign) for t in n.targets})

@@ -65,6 +65,25 @@ PROFILES={
     "openscenario_u32": "ASAM OpenSCENARIO 1.x scenario and its paired OpenDRIVE road authored through the pinned model, schema-validated and re-parsed with the observation carried as a document parameter",
 }
 
+# What the runner offered a slice, recorded while the slice ran. A frozen candidate has to answer the
+# same contract the same way whether or not the machine happens to hold a GPU runtime, so an
+# environment fact is never a verdict of its own: the verdict comes from the reviewed library texts,
+# and this record is what makes a drift found on an unusual runner attributable to that runner.
+ENVIRONMENT={}
+
+def _loader_observation(profile,names):
+    """Record which of ``names`` this runner's platform loader resolves, and phrase it for a report.
+
+    A binding-layer slice is evidence that a device was never reached, and that evidence is the
+    refusal text the pinned layer itself produces. A loader that happens to resolve a runtime library
+    does not by itself reach a device, and a layer that searches its own way can find nothing while
+    the loader finds the library, so the probe result is recorded per profile and carried into the
+    drift message it would explain rather than deciding an outcome of its own.
+    """
+    visible=tuple(name for name in names if C.util.find_library(name) is not None)
+    ENVIRONMENT[profile]=visible
+    return "the platform loader resolves "+(", ".join(visible) if visible else "none of "+" ".join(names))
+
 def plan(contract,member,profile):
     validate(contract)
     if not isinstance(profile,str) or profile not in PROFILES:
@@ -3761,11 +3780,9 @@ def _cuda_host_bindings_exchange(n):
     """Carry one observation through the pinned CUDA binding layer's host-side descriptor, handle, error and version tables and record how every device-facing entry point refuses with no CUDA library loaded."""
     _cuda_bindings_pinned()
     import ctypes as C
-    import ctypes.util as CU
     from cuda.bindings import driver as dv,nvrtc as nv,runtime as rt,utils as cu
     eight=n.to_bytes(8,"little")
-    if CU.find_library("cudart") is not None or CU.find_library("cuda") is not None:
-        fail("native","a CUDA runtime or driver library is now discoverable in the runner, so the refusals pinned below are no longer the measured proof that no device was reached")
+    loader=_loader_observation("cuda_host_bindings_u32",("cudart","cuda"))
     for label,action in (("cuInit",lambda:dv.cuInit(0)),("cuMemAlloc",lambda:dv.cuMemAlloc(16)),
                          ("cuStreamSynchronize",lambda:dv.cuStreamSynchronize(dv.CUstream(n))),
                          ("cuMemcpyHtoD",lambda:dv.cuMemcpyHtoD(dv.CUdeviceptr(n),0,4)),
@@ -3773,7 +3790,7 @@ def _cuda_host_bindings_exchange(n):
                          ("cuGetErrorName",lambda:dv.cuGetErrorName(dv.CUresult.CUDA_ERROR_NO_DEVICE))):
         got=_cuda_reported(action)
         if got!=_CUDA_DRIVER_REFUSAL:
-            fail("native",f"the driver entry point {label} now reports {got!r} rather than the reviewed missing-driver refusal, so the measured evidence that no device was reached changed")
+            fail("native",f"the driver entry point {label} now reports {got!r} rather than the reviewed missing-driver refusal, so the measured evidence that no device was reached changed; {loader}")
     compiler=_cuda_reported(nv.nvrtcVersion)
     if compiler!=_CUDA_COMPILER_REFUSAL:
         fail("native",f"the compiler entry point now reports {compiler!r} rather than the reviewed soname search text, whose final clause repeats itself")
@@ -3993,6 +4010,7 @@ def _rocm_host_bindings_exchange(n):
     from rocm.bindings import hiprtc
     from rocm import version as rv
     eight=n.to_bytes(8,"little")
+    loader=_loader_observation("rocm_host_bindings_u32",("amdhip64","hip"))
     def address(obj):
         """The reviewed wrappers report the null address as no value at all, so read each handle the same way."""
         return obj.as_c_void_p().value or 0
@@ -4005,7 +4023,7 @@ def _rocm_host_bindings_exchange(n):
                          ("hipDriverGetVersion",hip.hipDriverGetVersion)):
         got=_rocm_reported(action)
         if got!=_ROCM_HIP_REFUSAL:
-            fail("native",f"the runtime entry point {label} now reports {got!r} rather than the reviewed missing-runtime refusal, so the measured evidence that no accelerator was reached changed")
+            fail("native",f"the runtime entry point {label} now reports {got!r} rather than the reviewed missing-runtime refusal, so the measured evidence that no accelerator was reached changed; {loader}")
     if _rocm_reported(hiprtc.hiprtcVersion)!=_ROCM_HIPRTC_REFUSAL:
         fail("native","the compiler entry point no longer reports the refusal naming the second absent library, so the measured evidence that no kernel was compiled changed")
     for code in (0,1,2,35,100,101):
