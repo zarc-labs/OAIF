@@ -1,9 +1,9 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "f1287d35694d62561b8b283e32252bae87388558",
-  "prior_ci_run": 50432398814,
-  "prior_ci_tests": 176,
+  "source_revision": "711aa5efeac5fb12594b1fc7866410d7ef9a03da",
+  "prior_ci_run": 50433326353,
+  "prior_ci_tests": 183,
   "counts": {
     "catalog_entries": 103,
     "executable_slices": 48,
@@ -341,8 +341,13 @@
     },
     {
       "path": "oaif/digest_index.py",
-      "sha256": "2d788ed025d8703f8f9bfffddac1974abae84347697fce682ce5faceafea3f39",
-      "size": 18554
+      "sha256": "e126e8b01977b3cf5a07cb02abb9e5049b506bde51eba4989441ac7f756d9d5c",
+      "size": 18644
+    },
+    {
+      "path": "oaif/interop.py",
+      "sha256": "f72ff47bb042f4f849e3e328dac55a124aff1fba8520f9b838ff011fae51445e",
+      "size": 13962
     },
     {
       "path": "oaif/models.py",
@@ -396,8 +401,8 @@
     },
     {
       "path": "schemas/README.md",
-      "sha256": "57b0c94996240e5bd894d51f92514d2fc8b8dd54c82a730898c0d4e612000a9b",
-      "size": 1866
+      "sha256": "c7cd67d810eede7c05c25bce007ea50e020fafbc1663e3a01983d0e36342ff05",
+      "size": 2185
     },
     {
       "path": "schemas/baseline.schema.json",
@@ -420,6 +425,11 @@
       "size": 3406
     },
     {
+      "path": "schemas/consumer-requirement.schema.json",
+      "sha256": "74ba9ce114e6eaeddd24003f9ce27d920707cbba23b0a199a63bafd6366393f9",
+      "size": 4413
+    },
+    {
       "path": "schemas/interface.schema.json",
       "sha256": "0c230df4d0b746ffd2e861c98da69bb8e6da6b3c050bc5caf86a692214c57df6",
       "size": 39622
@@ -438,6 +448,11 @@
       "path": "schemas/profiles.json",
       "sha256": "4ef1977d9e456655863d94625ed0f4411188cfe87e0352ef289a68a60301c984",
       "size": 1886
+    },
+    {
+      "path": "schemas/provider-offer.schema.json",
+      "sha256": "a8eb6668a39807144d73da422eeeef08f40dc1798da013c7f75efeb4e12a6743",
+      "size": 5579
     },
     {
       "path": "schemas/qualification.schema.json",
@@ -571,13 +586,18 @@
     },
     {
       "path": "tests/test_digest_index.py",
-      "sha256": "10bc75db5ee02e015ab7da97e774db9ea4342240ec4068170631454c5f9e1f28",
+      "sha256": "261683477b65587a99976e81cc8808030a06da7d89f6828a973ec738b71a08c4",
       "size": 9471
     },
     {
       "path": "tests/test_future_interoperability.py",
       "sha256": "6a51379e57aa92a12f90af02c8f98a2b82f4258987fa058db8852c4fad559c4f",
       "size": 5799
+    },
+    {
+      "path": "tests/test_interop_records.py",
+      "sha256": "0b1248b9d84253c6b0667356083b01d19efba91d180c54e8106e8af2c84dc482",
+      "size": 16998
     },
     {
       "path": "tests/test_model_bindings.py",
