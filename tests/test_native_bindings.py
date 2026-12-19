@@ -59,13 +59,15 @@ class NativeBindings(unittest.TestCase):
         self.assertEqual(hashlib.sha256(header.read_bytes()).hexdigest(),"7783e9664bdb0b1b36145b5c8587dd1bc9a399aa000edf2e3dd03003cafc6882")
         library=os.environ.get("OAIF_ORT_LIB") or ctypes.util.find_library("onnxruntime")
         self.assertTrue(library,"ONNX Runtime native library is required")
+        candidate=Path(library)
+        library=str(candidate.resolve()) if candidate.is_file() else library
         with tempfile.TemporaryDirectory() as td:
             peer=Path(td)/"onnx-peer"
-            if Path(library).is_absolute():
-                link=[library,"-Wl,-rpath,"+str(Path(library).parent)]
-            else:link=["-l:"+library]
-            subprocess.run(["cc","-Wall","-Wextra","-Werror","-I",str(include),str(ROOT/"tests/peers/onnx_observation.c"),"-o",str(peer),*link],check=True,timeout=30)
-            for v in VALUES:self.assertEqual(native.onnx_cpu(self.doc,p,v,peer)["value"],v)
+            command=["cc","-Wall","-Wextra","-Werror","-I",str(include),
+                     str(ROOT/"tests/peers/onnx_observation.c"),"-o",str(peer)]
+            if os.name!="nt":command.append("-ldl")
+            subprocess.run(command,check=True,timeout=30)
+            for v in VALUES:self.assertEqual(native.onnx_cpu(self.doc,p,v,peer,library)["value"],v)
     def test_native_pin_and_scope_refusal(self):
         for profile in native.PROFILES:
             p=self.p(profile)

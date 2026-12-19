@@ -207,14 +207,20 @@ def onnx_identity_model():
     graph=b(1,node)+b(2,"OaifObservation")+b(11,value_info("input"))+b(12,value_info("output"))
     return i(1,8)+b(2,"OAIF synthetic review")+b(7,graph)+b(8,i(2,13))
 
-def onnx_cpu(contract,p,value,runner):
-    """Run only the source-authored fixed graph using an already built trusted local peer."""
+def onnx_cpu(contract,p,value,runner,library):
+    """Run only the source-authored fixed graph using an already built trusted local peer.
+    The peer resolves the C API from the exact library path, which is the only
+    identity the verification environment pins for the native runtime."""
     import subprocess
     p=check_plan(contract,p,"onnx_cpu_identity_u32");n=checked_value(contract,p,value)
     with tempfile.TemporaryDirectory() as td:
         artifact=Path(td)/"observation.onnx"
         artifact.write_bytes(onnx_identity_model())
-        r=subprocess.run([str(runner),str(artifact),str(n)],check=True,capture_output=True,text=True,timeout=10)
+        r=subprocess.run([str(runner),str(artifact),str(n),str(library)],
+                         check=False,capture_output=True,text=True,timeout=10)
+        if r.returncode:
+            reason=(r.stderr or "").strip().splitlines()
+            fail("native","ONNX peer exit %d%s"%(r.returncode,": "+reason[-1] if reason else ""))
         try: d=int(r.stdout.strip())
         except ValueError:fail("native","invalid ONNX peer observation")
         return _result(contract,p,d)
