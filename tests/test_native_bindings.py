@@ -1,5 +1,5 @@
 """Actual native API reference exercises. Missing dependencies fail the campaign."""
-import asyncio,copy,ctypes,ctypes.util,hashlib,json,os,re,subprocess,sys,tempfile
+import asyncio,copy,ctypes,ctypes.util,hashlib,json,os,struct,subprocess,sys,tempfile
 from pathlib import Path
 import unittest
 from oaif.contract import ROOT,load,InvalidContract
@@ -52,17 +52,37 @@ class NativeBindings(unittest.TestCase):
                     self.assertEqual(json.loads(response.contents[0].text)["value"],v)
                     tools=await client.list_tools();self.assertEqual(tools.tools,[])
         asyncio.run(run())
+    def soname(self,library):
+        """Read DT_SONAME from the shared object's own dynamic table. Binutils option spelling
+        varies between distributions and a rejected flag is indistinguishable from a library
+        without a SONAME, so the loader-time name is parsed rather than asked for."""
+        raw=Path(library).read_bytes()
+        if raw[:4]!=b"\x7fELF" or raw[4] not in (1,2) or raw[5] not in (1,2):return None
+        fmt="<" if raw[5]==1 else ">"
+        wide=raw[4]==2
+        head=struct.unpack_from(fmt+("HHIQQQIHHHHHH" if wide else "HHIIIIIHHHHHH"),raw,16)
+        shoff,shentsize,shnum=head[5],head[10],head[11]
+        sec=fmt+("IIQQQQIIQQ" if wide else "IIIIIIIIII")
+        entries=[struct.unpack_from(sec,raw,shoff+index*shentsize) for index in range(shnum)]
+        for sh_type,sh_offset,sh_size,sh_link in ((e[1],e[4],e[5],e[6]) for e in entries):
+            if sh_type!=6 or sh_link>=len(entries):continue  # SHT_DYNAMIC, its strtab must exist
+            pair=fmt+("QQ" if wide else "II")
+            strings=entries[sh_link][4]
+            for pos in range(sh_offset,sh_offset+sh_size,struct.calcsize(pair)):
+                tag,val=struct.unpack_from(pair,raw,pos)
+                if tag==0:return None  # DT_NULL ends the table
+                if tag==14:
+                    end=raw.index(b"\0",strings+val)
+                    return raw[strings+val:end].decode()
+        return None
     def stage_soname(self,library,directory):
         """A link-time path is not a loader-time name. The pinned wheel ships
         `libonnxruntime.so.1.21.0` whose `DT_SONAME` is `libonnxruntime.so.1`, so the peer's
         `DT_NEEDED` entry names a file that does not exist next to it and the loader exits 127.
         Stage the alias the loader actually asks for rather than trusting the distribution to
         carry one. Returns None when no alias is needed."""
-        probe=subprocess.run(["readelf","-d","--width=0",str(library)],capture_output=True,text=True,timeout=10)
-        self.assertEqual(0,probe.returncode,"readelf must inspect the pinned ONNX Runtime library")
-        found=re.search(r"\(?SONAME\)?[^\[]*\[([^]]+)\]",probe.stdout)
-        self.assertTrue(found,"the ONNX Runtime library must declare a SONAME")
-        soname=found.group(1)
+        soname=self.soname(library)
+        self.assertTrue(soname,"the pinned ONNX Runtime library must declare a DT_SONAME")
         if soname==library.name or (library.parent/soname).exists():return None
         alias=directory/soname
         os.symlink(str(library),str(alias))
