@@ -101,3 +101,16 @@ odxtools==11.8.0
 # beside pyxcp itself, and those five are resolved by pip at install time and are NOT pinned here, as with
 # the odxtools closure above. Imported only inside the slice function and never at module scope.
 pyxcp==0.31.0
+# ASAM A2L description model for the a2l_description_u32 slice. Measured on the Python
+# Package Index: a2lmodel 0.0.2 publishes a pure-python wheel, a2lmodel-0.0.2-py3-none-any.whl
+# at sixteen thousand seven hundred eighty-four bytes, beside a twenty thousand eight hundred
+# thirteen byte source archive, so no compiled extension and no platform wheel is resolved and
+# the same archive serves every runner architecture. It requires at least Python three point
+# eight and declares no install requirements at all: its only declared dependencies are the six
+# development extras, pytest, pytest-cov, black, isort, flake8 and mypy, none of which the
+# import needs, so installing it into the pinned verification environment adds exactly one
+# distribution and no transitive closure, unlike pyxcp and odxtools above. Its metadata declares
+# no licence, so the upstream terms are NOT_RECORDED here and the global rights-clearance gate
+# stays blocked rather than inferred from availability. Imported only inside the slice function
+# and never at module scope.
+a2lmodel==0.0.2
