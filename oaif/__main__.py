@@ -5,7 +5,7 @@ import sys
 from .contract import InvalidContract, canonical, compare, digest, inspect, load, validate, validate_binding
 from .value import validate_value
 from .composition import pinned_contract_limit, validate_composition
-from .wire import plan, encode, decode, openapi
+from .wire import plan, encode, decode, openapi, PAYLOAD_MAX_OCTETS
 from .catalog import summary as binding_summary
 from . import models,native,qualification,payload,baseline,interop,artifacts,digest_index
 
@@ -189,7 +189,10 @@ def main():
                     print(encode(doc,p,args.value,event_id=args.event_id).hex())
                     return 0
                 if args.command == "wire-decode":
-                    if len(args.hex)>4096 or len(args.hex)%2 or any(c not in "0123456789abcdefABCDEF" for c in args.hex):
+                    # The accepted length is twice the payload bound the wire plan reads from
+                    # wire-plan.schema.json, because each octet arrives as two hexadecimal
+                    # characters. Restating the figure here would drift from the schema it bounds.
+                    if len(args.hex)>2*PAYLOAD_MAX_OCTETS or len(args.hex)%2 or any(c not in "0123456789abcdefABCDEF" for c in args.hex):
                         raise InvalidContract("wire: expected bounded hexadecimal octets")
                     result = decode(doc,p,bytes.fromhex(args.hex))
                 else: result = openapi(doc,p)
