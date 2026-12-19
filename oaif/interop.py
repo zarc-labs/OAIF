@@ -1,0 +1,293 @@
+"""Offline provider offer and consumer requirement review records.
+
+specification/interoperability.md:5 requires that "A provider offer identifies the
+exact contract digest/version, binding, supported optional capability subset,
+operating bounds, identity, qualification evidence and validity interval. A consumer
+requirement identifies the expected contract, compatible mappings, mandatory
+capabilities, security policy and target-specific performance/availability needs",
+and states these "are engineering inputs, not automatically trusted advertisements".
+specification/interoperability.md:7 adds that "For discovery, a separately authorized
+implementation uses policy-constrained matching; it refuses unavailable or
+incompatible mandatory capabilities."
+
+This module is the offline review half of that sentence. It reads no clock, resolves
+no URI, registers nothing and selects nothing: the caller supplies every document and
+the evaluation instant. It is not a discovery wire protocol or runtime matchmaking
+(specification/interoperability.md:5, specification/future-interoperability.md:14).
+Refusals are conservative because "a conservative false negative is preferable to a
+false positive" (specification/interoperability.md:42). A match is an engineering
+disposition, never connection permission (specification/interoperability.md:11) and
+never proof that multiple candidates are redundant or failover-ready
+(specification/interoperability.md:50).
+"""
+from __future__ import annotations
+
+import re
+from datetime import datetime
+from fractions import Fraction
+from typing import Any
+
+from .contract import (check_tree, digest, exact, fail, read_local_schema, structural,
+                       validate, validate_binding)
+
+MAX_OFFERS = 128
+MAX_BINDINGS = 128
+INSTANT_RX = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{6})?Z\Z")
+DEGRADED = ("unsupported", "lossy")
+REASONS = (
+    "CONTRACT_ID_MISMATCH", "CONTRACT_VERSION_MISMATCH", "CONTRACT_DIGEST_MISMATCH",
+    "CAPABILITY_UNSUPPORTED", "OPERATING_BOUNDS_EXCEEDED", "BOUND_UNIT_MISMATCH",
+    "VALIDITY_PENDING", "VALIDITY_EXPIRED", "IDENTITY_MISMATCH", "BINDING_UNVERIFIED",
+    "MAPPING_BLOCKED", "MAPPING_INCOMPATIBLE",
+)
+
+
+def _pin(contract: dict) -> dict:
+    return {"id": contract["id"], "version": contract["version"], "sha256": digest(contract)}
+
+
+def _effect(member: dict) -> str:
+    return member.get("effect", "read_only")
+
+
+def _availability(contract: dict, name: str) -> str:
+    return contract["members"][name].get("availability", "required")
+
+
+def _instant(value: str, where: str) -> datetime:
+    if not isinstance(value, str) or not INSTANT_RX.fullmatch(value):
+        fail(where, "expected a UTC instant of the form YYYY-MM-DDThh:mm:ss[.ffffff]Z")
+    try:
+        return datetime.fromisoformat(value[:-1] + "+00:00")
+    except ValueError:
+        fail(where, "not a real UTC instant")
+
+
+def _bounds(bounds: dict[str, Any], where: str) -> dict[str, tuple[str, Fraction, Fraction]]:
+    result = {}
+    for key in sorted(bounds):
+        declared = bounds[key]
+        low, high = (exact(v, f"{where}.{key}.range") for v in declared["range"])
+        if low > high:
+            fail(f"{where}.{key}.range", "bound endpoints reversed")
+        result[key] = (declared["unit"], low, high)
+    return result
+
+
+def _offer_facts(offer: dict, contract: dict) -> dict:
+    """Coherence of one structurally valid offer against its exact pinned contract."""
+    optional = {n for n in contract["members"] if _availability(contract, n) == "optional"}
+    advertised = set(offer["capabilities"])
+    if not advertised <= optional:
+        fail("offer.capabilities",
+             "only an optional contract member can be advertised as a supported capability: "
+             + ", ".join(sorted(advertised - optional)))
+    bounds = _bounds(offer["bounds"], "offer.bounds")
+    start = _instant(offer["valid_from"], "offer.valid_from")
+    end = _instant(offer["valid_to"], "offer.valid_to")
+    if end <= start:
+        fail("offer.valid_to", "validity interval is empty or reversed")
+    evidence = offer["qualification"]
+    if evidence["state"] == "NOT_RECORDED":
+        if evidence["report_sha256"] is not None or evidence["refs"]:
+            fail("offer.qualification", "unrecorded evidence must not carry identifiers")
+    elif evidence["report_sha256"] is None or not evidence["refs"]:
+        fail("offer.qualification", "referenced evidence needs a report digest and at least one reference")
+    return {
+        "sha256": digest(offer),
+        "capabilities": sorted(advertised),
+        "advertised_unavailable": sorted(optional - advertised),
+        "bounds": bounds,
+        "start": start,
+        "end": end,
+    }
+
+
+def _requirement_facts(requirement: dict, contract: dict) -> dict:
+    """Coherence of one structurally valid requirement against its exact pinned contract."""
+    pin = _pin(contract)
+    if requirement["contract"] != pin:
+        fail("requirement.contract", "contract reference does not match exact source")
+    optional = {n for n in contract["members"] if _availability(contract, n) == "optional"}
+    mandatory = set(requirement["capabilities"])
+    if not mandatory <= optional:
+        fail("requirement.capabilities",
+             "mandatory capability must be an optional contract member; required members are already "
+             "binding obligations: " + ", ".join(sorted(mandatory - optional)))
+    registry = set(read_local_schema("profiles.json")["profiles"])
+    declared = set(contract.get("profiles", []))
+    security = requirement["security"]
+    unknown = sorted(set(security["profiles"]) - registry)
+    if unknown:
+        fail("requirement.security.profiles", "unknown profile(s): " + ", ".join(unknown))
+    absent = sorted(set(security["profiles"]) - declared)
+    if absent:
+        fail("requirement.security.profiles", "pinned contract does not declare profile(s): " + ", ".join(absent))
+    permitted = set(security["effects"])
+    relied = sorted(set(n for n in contract["members"] if _availability(contract, n) == "required") | mandatory)
+    outside = sorted(n for n in relied if _effect(contract["members"][n]) not in permitted)
+    if outside:
+        fail("requirement.security.effects", "pinned contract declares effects outside the security policy: "
+             + ", ".join(outside))
+    return {
+        "sha256": digest(requirement),
+        "pin": pin,
+        "capabilities": sorted(mandatory),
+        "relied_members": relied,
+        "mappings": set(requirement["mappings"]),
+        "bounds": _bounds(requirement["bounds"], "requirement.bounds"),
+        "providers": set(requirement["providers"]),
+    }
+
+
+def validate_offer(offer: dict, contract: dict, *, as_of: str | None = None) -> dict:
+    """Check one provider offer against the exact contract it pins. No evidence is resolved."""
+    doc = validate(contract)
+    check_tree(offer)
+    structural(offer, "provider-offer.schema.json")
+    if offer["contract"] != _pin(doc):
+        fail("offer.contract", "contract reference does not match exact source")
+    facts = _offer_facts(offer, doc)
+    if as_of is not None:
+        moment = _instant(as_of, "as_of")
+        if not facts["start"] <= moment <= facts["end"]:
+            fail("offer", "validity interval does not cover the supplied evaluation instant")
+    return {
+        "status": "VALID_REVIEW_RECORD",
+        "sha256": facts["sha256"],
+        "contract": offer["contract"],
+        "binding": offer["binding"],
+        "advertised_capabilities": facts["capabilities"],
+        "advertised_unavailable": facts["advertised_unavailable"],
+        "bounds": sorted(facts["bounds"]),
+        "provider": offer["identity"]["provider"],
+        "qualification_evidence": "NOT_VERIFIED",
+        "runtime_conformance": "NOT_ASSESSED",
+        "deployment_eligibility": "NOT_ASSESSED",
+    }
+
+
+def validate_requirement(requirement: dict, contract: dict) -> dict:
+    """Check one consumer requirement against the exact contract it expects."""
+    doc = validate(contract)
+    check_tree(requirement)
+    structural(requirement, "consumer-requirement.schema.json")
+    facts = _requirement_facts(requirement, doc)
+    return {
+        "status": "VALID_REVIEW_RECORD",
+        "sha256": facts["sha256"],
+        "contract": requirement["contract"],
+        "mandatory_capabilities": facts["capabilities"],
+        "compatible_mappings": sorted(facts["mappings"]),
+        "bounds": sorted(facts["bounds"]),
+        "security_profiles": sorted(requirement["security"]["profiles"]),
+        "identity_policy": "CONSTRAINED" if facts["providers"] else "NOT_RECORDED",
+        "authorization": "NOT_IMPLIED",
+        "deployment_eligibility": "NOT_ASSESSED",
+    }
+
+
+def match_offers(requirement: dict, offers: list[dict], contract: dict,
+                 bindings: list[dict], as_of: str) -> dict:
+    """Report which supplied offers satisfy a supplied requirement at an explicit instant."""
+    doc = validate(contract)
+    check_tree(requirement)
+    structural(requirement, "consumer-requirement.schema.json")
+    needs = _requirement_facts(requirement, doc)
+    if len(offers) > MAX_OFFERS:
+        fail("offers", "too many supplied offers")
+    if len(bindings) > MAX_BINDINGS:
+        fail("bindings", "too many supplied binding records")
+    moment = _instant(as_of, "as_of")
+    pool: dict[tuple[Any, Any, Any], dict] = {}
+    for record in bindings:
+        check_tree(record)
+        if not isinstance(record, dict):
+            fail("bindings", "binding record must be an object")
+        key = (record.get("id"), record.get("version"), digest(record))
+        if key in pool:
+            fail("bindings", "duplicate supplied binding record")
+        pool[key] = record
+    checked: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    for offer in offers:
+        check_tree(offer)
+        if not isinstance(offer, dict):
+            fail("offers", "offer record must be an object")
+        structural(offer, "provider-offer.schema.json")
+        if (offer["id"], offer["version"]) in seen:
+            fail("offers", "one offer record per ID and version")
+        seen.add((offer["id"], offer["version"]))
+        checked.append(offer)
+    candidates = []
+    for offer in sorted(checked, key=lambda o: (o["id"], o["version"], digest(o))):
+        reasons: list[str] = []
+        detail: dict[str, list[str]] = {}
+        pin = offer["contract"]
+        for reason, field in (("CONTRACT_ID_MISMATCH", "id"), ("CONTRACT_VERSION_MISMATCH", "version"),
+                              ("CONTRACT_DIGEST_MISMATCH", "sha256")):
+            if pin[field] != needs["pin"][field]:
+                reasons.append(reason)
+        entry = {"offer_id": offer["id"], "offer_version": offer["version"], "offer_sha256": digest(offer),
+                 "contract": pin, "binding": offer["binding"]}
+        if reasons:
+            candidates.append({**entry, "disposition": "REFUSED", "reasons": reasons, "detail": {}})
+            continue
+        facts = _offer_facts(offer, doc)
+        if moment < facts["start"]:
+            reasons.append("VALIDITY_PENDING")
+        if moment > facts["end"]:
+            reasons.append("VALIDITY_EXPIRED")
+        if needs["providers"] and offer["identity"]["provider"] not in needs["providers"]:
+            reasons.append("IDENTITY_MISMATCH")
+            detail["IDENTITY_MISMATCH"] = [offer["identity"]["provider"]]
+        unmet = sorted(set(needs["capabilities"]) - set(facts["capabilities"]))
+        record = pool.get((offer["binding"]["id"], offer["binding"]["version"], offer["binding"]["sha256"]))
+        if record is None:
+            reasons.append("BINDING_UNVERIFIED")
+        else:
+            outcome = validate_binding(doc, record)
+            classes = {n: e["classification"] for n, e in record["members"].items()}
+            if outcome["disposition"] == "REQUIRED_MAPPING_BLOCKED":
+                reasons.append("MAPPING_BLOCKED")
+                detail["MAPPING_BLOCKED"] = outcome["blocked_required_members"]
+            blocked = sorted(n for n in needs["relied_members"] if classes[n] not in needs["mappings"])
+            if blocked:
+                reasons.append("MAPPING_INCOMPATIBLE")
+                detail["MAPPING_INCOMPATIBLE"] = blocked
+            unmet = sorted(set(unmet) | {c for c in facts["capabilities"] if classes[c] in DEGRADED})
+        if unmet:
+            reasons.append("CAPABILITY_UNSUPPORTED")
+            detail["CAPABILITY_UNSUPPORTED"] = unmet
+        exceeded = []
+        units = []
+        for key, (unit, low, high) in sorted(needs["bounds"].items()):
+            offered = facts["bounds"].get(key)
+            if offered is None:
+                exceeded.append(key)
+            elif offered[0] != unit:
+                units.append(key)
+            elif offered[1] < low or offered[2] > high:
+                exceeded.append(key)
+        if exceeded:
+            reasons.append("OPERATING_BOUNDS_EXCEEDED")
+            detail["OPERATING_BOUNDS_EXCEEDED"] = exceeded
+        if units:
+            reasons.append("BOUND_UNIT_MISMATCH")
+            detail["BOUND_UNIT_MISMATCH"] = units
+        candidates.append({**entry, "disposition": "MATCHED" if not reasons else "REFUSED",
+                           "reasons": reasons, "detail": detail})
+    matched = sorted(c["offer_id"] for c in candidates if c["disposition"] == "MATCHED")
+    return {
+        "status": "MATCH_REVIEW_REQUIRED" if matched else "NO_OFFER_MATCHED",
+        "as_of": as_of,
+        "requirement_sha256": needs["sha256"],
+        "contract": needs["pin"],
+        "candidates": candidates,
+        "matched": matched,
+        "identity_policy": "CONSTRAINED" if needs["providers"] else "NOT_RECORDED",
+        "qualification_evidence": "NOT_VERIFIED",
+        "selection": "NOT_PERFORMED",
+        "runtime_conformance": "NOT_ASSESSED",
+        "deployment_eligibility": "NOT_ASSESSED",
+    }

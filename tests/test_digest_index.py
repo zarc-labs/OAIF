@@ -58,7 +58,7 @@ class DigestIndexChecks(unittest.TestCase):
         self.assertEqual(verify(first)["status"], "MATCH")
 
     def test_declared_set_covers_every_normative_artifact(self):
-        self.assertEqual(len(ARTIFACT_SET), 23)
+        self.assertEqual(len(ARTIFACT_SET), 25)
         self.assertEqual(len(set(ARTIFACT_SET)), len(ARTIFACT_SET))
         self.assertEqual(sorted(ARTIFACT_SET), list(discover(ROOT)))
         self.assertEqual(sorted(self.index["artifacts"]), sorted(ARTIFACT_SET))
@@ -68,7 +68,7 @@ class DigestIndexChecks(unittest.TestCase):
             with self.subTest(artifact=rel):
                 self.assertTrue(ROOT.joinpath(*rel.split("/")).is_file())
         self.assertEqual(summary(self.index)["groups"],
-                         {"bindings": 1, "schemas": 12, "specification": 10})
+                         {"bindings": 1, "schemas": 14, "specification": 10})
 
     def test_tampered_artifact_changes_the_digest(self):
         with tempfile.TemporaryDirectory() as directory:
