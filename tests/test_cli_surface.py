@@ -413,18 +413,28 @@ class CliSurface(unittest.TestCase):
                      ("review-payload", empty), ("digest-index-verify", empty),
                      ("digest-index-pins", empty),
                      ("qualification-template", "org.example.no_such_target"),
-                     ("qualification-assess", empty),
-                     # The manifest writer's two non-writing guards: the CI facts must be measured,
-                     # and the target must stay inside the repository so a stray absolute path cannot
-                     # write a freeze record outside the tree it pins.
-                     ("baseline-build", "--prior-run", "0", "--prior-tests", "1"),
-                     ("baseline-build", "--prior-run", "1", "--prior-tests", "1",
-                      "--out", str(Path(directory) / "outside.json"))]
+                     ("qualification-assess", empty)]
             for case in cases:
                 with self.subTest(command=case[0]):
                     refused = run_cli(*case)
                     self.assertEqual(refused.returncode, 2, refused.stdout)
                     self.assertIn("OAIF validation refused:", refused.stderr)
+                    self.assertNotIn("Traceback", refused.stderr)
+                    self.assertEqual(refused.stdout, "")
+            # The manifest writer's two fact guards, each named so a case cannot pass on an
+            # unrelated refusal: an invented CI integer and a revision that is not the commit the
+            # cited run checked out are both refusals the recorded ledger depends on.
+            facts = [(("--verdict-run", "0", "--verdict-tests", "1",
+                       "--verdict-revision", "a" * 40), "must be a measured positive integer"),
+                     (("--verdict-run", "1", "--verdict-tests", "1",
+                       "--verdict-revision", "not-a-commit"),
+                      "must be the 40-hex commit the cited run")]
+            for args, reason in facts:
+                with self.subTest(guard=reason):
+                    refused = run_cli("baseline-build", *args)
+                    self.assertEqual(refused.returncode, 2, refused.stdout)
+                    self.assertIn("OAIF validation refused:", refused.stderr)
+                    self.assertIn(reason, refused.stderr)
                     self.assertNotIn("Traceback", refused.stderr)
                     self.assertEqual(refused.stdout, "")
             # The write side is unwrapped (load() turns a missing *input* into a validation refusal

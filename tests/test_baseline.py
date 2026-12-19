@@ -60,7 +60,8 @@ class BaselineChecks(unittest.TestCase):
         # the inventory itself is compared with the tracked census, as sorted rows. These cases run
         # against a record built from this tree, not the committed one, so the refusal below is
         # caused by the mutation and not by the freeze record lagging the working revision.
-        settled = build(report["prior_ci_run"], report["prior_ci_tests"])
+        settled = build(report["last_settled_verdict_run"], report["last_settled_verdict_tests"],
+                        report["last_settled_verdict_revision"])
         self.assertEqual(verify(settled)["status"], "FROZEN_REVIEW_CANDIDATE",
                          "the positive control does not verify, so the cases below prove nothing")
         for label, mutate in (
