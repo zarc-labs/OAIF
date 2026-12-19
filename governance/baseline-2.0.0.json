@@ -305,6 +305,11 @@
       "size": 8830
     },
     {
+      "path": "oaif/artifacts.py",
+      "sha256": "5c24ecfdf65aec532b7a6bf8356708f09d8e4bd1f82988765fe05afc4a768b62",
+      "size": 3192
+    },
+    {
       "path": "oaif/baseline.py",
       "sha256": "a95ed942b053f9f9735f80eef03048d7cc92a45887169c991b899c7822ee7023",
       "size": 4265
@@ -528,6 +533,11 @@
       "path": "tests/peers/onnx_observation.c",
       "sha256": "ea8b74ca0c04eaadafa830bf50d5a08b653acb2874b8f03605377ef9a38ab204",
       "size": 3960
+    },
+    {
+      "path": "tests/test_artifact_classes.py",
+      "sha256": "50056fc9d0281170d21da3004732930637efe87b36cad73a602b0d4ffa615770",
+      "size": 9821
     },
     {
       "path": "tests/test_baseline.py",
