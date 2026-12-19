@@ -52,3 +52,77 @@ Keep contracts focused on independently verifiable guarantees. Compose an embedd
 `oaif composition` verifies an exact offline set of supplied contract documents against the graph, never fetches a URI or runs a connector. Missing required connections report `REQUIRED_CONNECTION_BLOCKED`; ambiguous routing, instance cardinality, cycle feasibility, multi-provider selection, interface equivalence across IDs, latency budgets, resources, state interactions and end-to-end safety remain engineering evidence obligations. The topology can contain cycles: actual scheduling/deadlock analysis is separate. The check is not a bundle deployment or proof of interoperability. Use separately qualified mappings for distinct source and target contracts.
 
 Read the [existing/future coverage review](future-interoperability.md) for a crosswalk and admission process.
+
+## Provider offer matching review and its closed vocabulary
+
+`oaif.interop.match_offers` is the offline review half of the discovery sentence above. The caller
+supplies the requirement, the candidate offers, the pinned contract, the binding review records and
+the evaluation instant; the checker reads no clock, resolves no URI, registers nothing and selects
+nothing. Every value it emits is an engineering disposition, never connection permission, an
+authorization or a qualification result. The vocabulary below is closed: a value outside it is not a
+matching result this candidate can produce.
+
+### Security and qualification policy
+
+A consumer requirement's `security` block is a policy that constrains which offers may be reported
+as matched, not only an input coherence-checked against the contract. A declared profile is
+*trust-bearing* when `schemas/profiles.json` gives it the `trust` required facet, and the checker
+derives that set from the registry instead of restating it. When a requirement declares at least one
+trust-bearing profile, the offer's `qualification` evidence becomes a mandatory matching condition:
+
+- `qualification.state` = `NOT_RECORDED`: the candidate is `REFUSED` for reason
+  `QUALIFICATION_UNRECORDED`, and `detail` names the trust-bearing profiles that imposed the
+  condition. `REFUSED` is the deliberate choice over `MATCH_REVIEW_REQUIRED`: such an offer carries
+  no report digest and no reference, so there is nothing for a reviewer to resolve, and a
+  review-pending disposition would advertise a promotion path the record does not have.
+- `qualification.state` = `REFERENCED`: the candidate may be `MATCHED`, because identifiers exist for
+  a separately authorized review to resolve. A match is still not evidence: the checker resolves
+  nothing, reports `qualification_evidence` as `NOT_VERIFIED`, and returns the result status
+  `MATCH_REVIEW_REQUIRED` for any match. Nothing here claims the referenced report was reviewed.
+- The policy names no trust-bearing profile: no qualification condition is imposed, so a
+  `NOT_RECORDED` offer can still be `MATCHED`. That is the consumer's declared posture rather than a
+  silent exemption, and it is the residual this check does not close.
+
+Checks run in one fixed order and a contract identity mismatch short-circuits the remaining checks
+for that candidate: `CONTRACT_*` then `VALIDITY_*`, `IDENTITY_MISMATCH`, `QUALIFICATION_UNRECORDED`,
+`BINDING_UNVERIFIED`, `MAPPING_BLOCKED`, `MAPPING_INCOMPATIBLE`, `CAPABILITY_UNSUPPORTED`,
+`OPERATING_BOUNDS_EXCEEDED`, `BOUND_UNIT_MISMATCH`.
+
+### Result statuses and candidate dispositions
+
+| State | Where it appears | Meaning and limit |
+| --- | --- | --- |
+| `MATCHED` | candidate `disposition` | This offer met every declared condition at the supplied instant; never connection permission, never proof of redundancy or failover readiness |
+| `REFUSED` | candidate `disposition` | A mandatory condition is unmet; every reason in `reasons` is a refusal and the candidate is absent from `matched` |
+| `MATCH_REVIEW_REQUIRED` | result `status` | At least one candidate matched and the review obligations (evidence resolution, runtime conformance, deployment eligibility) remain open |
+| `NO_OFFER_MATCHED` | result `status` | No supplied candidate matched, counting only refusals and review-pending exclusions; proves nothing about offers that were not supplied |
+
+### Refusal reason codes
+
+| Reason code | Fields compared | Candidate disposition | Field-level explanation recorded in `detail` |
+| --- | --- | --- | --- |
+| `CONTRACT_ID_MISMATCH` | `offer.contract.id` against the requirement's pinned contract | `REFUSED` | none; the compared pin is in the candidate's own `contract` field |
+| `CONTRACT_VERSION_MISMATCH` | `offer.contract.version` against the pinned version | `REFUSED` | none; the compared pin is in the candidate's own `contract` field |
+| `CONTRACT_DIGEST_MISMATCH` | `offer.contract.sha256` against the digest of the exact source contract | `REFUSED` | none; the compared pin is in the candidate's own `contract` field |
+| `CAPABILITY_UNSUPPORTED` | `requirement.capabilities` against `offer.capabilities` and degraded mapping classifications | `REFUSED` | the member names that are unadvertised or classified `unsupported`/`lossy` |
+| `OPERATING_BOUNDS_EXCEEDED` | each `requirement.bounds` key against `offer.bounds` | `REFUSED` | the bound keys the offer omits or extends outside the requested range |
+| `BOUND_UNIT_MISMATCH` | the `unit` string of each requested bound key | `REFUSED` | the bound keys whose declared unit differs |
+| `VALIDITY_PENDING` | `offer.valid_from` against the supplied evaluation instant | `REFUSED` | none; the interval is in the offer record |
+| `VALIDITY_EXPIRED` | `offer.valid_to` against the supplied evaluation instant | `REFUSED` | none; the interval is in the offer record |
+| `IDENTITY_MISMATCH` | `offer.identity.provider` against `requirement.providers` | `REFUSED` | the offered provider name that the policy does not list |
+| `BINDING_UNVERIFIED` | the `offer.binding` pin against the supplied binding review records | `REFUSED` | none; the compared pin is in the candidate's own `binding` field |
+| `MAPPING_BLOCKED` | the binding record's classification of required contract members | `REFUSED` | the required members that are `unsupported` or `lossy` |
+| `MAPPING_INCOMPATIBLE` | each relied member's classification against `requirement.mappings` | `REFUSED` | the members whose classification the requirement does not accept |
+| `QUALIFICATION_UNRECORDED` | `offer.qualification.state` against the trust-bearing profiles in `requirement.security.profiles` | `REFUSED` | the trust-bearing profile names that made qualification evidence mandatory |
+
+The three sets above are declared as `$defs` enums (`match_reason`, `match_disposition`,
+`match_status`) in both `schemas/provider-offer.schema.json` and
+`schemas/consumer-requirement.schema.json`, and `tests/test_interop_matching_semantics.py` asserts
+that each schema enum, the tables above and the constants in `oaif/interop.py` are one and the same
+set. No offer or requirement record carries a match result field, so the enums are vocabulary
+declarations inside the two record schemas rather than constraints on a record's own properties: the
+candidate publishes no separate match-result schema, and that gap is recorded here instead of being
+papered over by inventing a record field. Structural validation of a verdict against these enums is
+therefore possible from the published schema, while an offer or requirement document remains
+validated exactly as before.
+

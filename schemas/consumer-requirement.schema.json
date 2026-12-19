@@ -68,6 +68,38 @@
         "range"
       ],
       "additionalProperties": false
+    },
+    "match_reason": {
+      "description": "Closed refusal-reason vocabulary that oaif/interop.py may record against a provider offer candidate under this requirement's policy; QUALIFICATION_UNRECORDED fires only when security.profiles declares a profile the registry gives the trust facet. Every member is listed in specification/interoperability.md and asserted equal to the code constant. It is declared here because no offer or requirement record field carries a match verdict and the candidate publishes no separate match-result schema; a value outside this set is not a reason this candidate produces.",
+      "enum": [
+        "CONTRACT_ID_MISMATCH",
+        "CONTRACT_VERSION_MISMATCH",
+        "CONTRACT_DIGEST_MISMATCH",
+        "CAPABILITY_UNSUPPORTED",
+        "OPERATING_BOUNDS_EXCEEDED",
+        "BOUND_UNIT_MISMATCH",
+        "VALIDITY_PENDING",
+        "VALIDITY_EXPIRED",
+        "IDENTITY_MISMATCH",
+        "BINDING_UNVERIFIED",
+        "MAPPING_BLOCKED",
+        "MAPPING_INCOMPATIBLE",
+        "QUALIFICATION_UNRECORDED"
+      ]
+    },
+    "match_disposition": {
+      "description": "Closed per-candidate disposition vocabulary emitted by oaif/interop.py for one provider offer; specification/interoperability.md records each meaning. MATCHED is an engineering disposition, never connection permission or an authorization.",
+      "enum": [
+        "MATCHED",
+        "REFUSED"
+      ]
+    },
+    "match_status": {
+      "description": "Closed result-status vocabulary emitted by oaif/interop.py for a whole supplied candidate set; specification/interoperability.md records each meaning. Neither member selects, authorizes or qualifies anything.",
+      "enum": [
+        "MATCH_REVIEW_REQUIRED",
+        "NO_OFFER_MATCHED"
+      ]
     }
   },
   "type": "object",
