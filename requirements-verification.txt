@@ -1,6 +1,11 @@
 # Test-only native SDKs and local verification dependencies. OAIF authoring does
 # not require these. Versions match the local Python 3.12 campaign except where a
 # security advisory moves a pin above the version that campaign recorded; no hashes.
+# Only the packages named here are pinned. The ONNX Runtime wheel pulls its own
+# transitive requirements, which pip resolves at install time and which are NOT pinned
+# here; the resolved set recorded in CI run 50424937942 was coloredlogs 15.0.1,
+# humanfriendly 10.1, mpmath 1.3.0, sympy 1.14.0, together with the packaging 26.4 and
+# protobuf 7.37.1 already present in the runner environment.
 # mcp 1.30.0: all five open advisories on this package publish a 1.x row fixed by
 # 1.30.0 (GHSA-84m7-p3x7-pcfv, GHSA-rwrf-2pqf-9j8j, GHSA-5h93-6whr-6q8j,
 # GHSA-w4fh-qvv9-3v23, GHSA-qx49-fqc8-xw99). Their 2.x rows need 2.2.0 and do not
@@ -33,6 +38,11 @@ click==8.4.2
 cffi==2.1.1
 pycparser==3.0
 flatbuffers==25.2.10
+# onnxruntime 1.21.0: this is the version the consolidated CI job needs for the
+# ONNX Runtime C API slice (the pinned public header is v1.21.0 and the native
+# library glob is libonnxruntime.so.1.21*). It was previously an inline step-only
+# install, which left the documented install path unable to run that test.
+onnxruntime==1.21.0
 pyarrow==26.0.1
 grpcio==1.86.1
 grpcio-tools==1.86.1

@@ -230,6 +230,7 @@ def references(t: dict) -> list[str]:
     return []
 
 def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
+    from .outcome import check_member  # local import: outcome depends on contract.fail
     check_tree(doc)
     structural(doc, "interface.schema.json")
     required = doc.get("required_extensions", {})
@@ -303,6 +304,7 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
             fail(where, "physical effect requires safety and timing facets")
         if (m["kind"] == "action" or m.get("execution") == "async") and "delivery" not in facets:
             fail(where, "asynchronous member requires delivery facet")
+        check_member(m, where)
     registry = read_local_schema("profiles.json")["profiles"]
     for p in sorted(profiles):
         missing = set(registry[p]["required_facets"]) - facets.keys()

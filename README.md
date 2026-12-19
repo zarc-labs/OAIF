@@ -49,7 +49,8 @@ optional standards-based bindings; no mandatory runtime, middleware, OS, program
 
 ## Use locally
 
-Python 3.12 for authoring; the expanded verification suite additionally requires Node.js and test-only native SDKs described in the [binding program](bindings/README.md); install the declared verification dependencies in a dedicated environment (a pre-provisioned wheelhouse can be used without internet). No OAIF runtime dependency is imposed on a consumer. The Python tool is an authoring/reference checker, not a production runtime.
+Python 3.12 for authoring. No OAIF runtime dependency is imposed on a consumer. The Python
+tool is an authoring/reference checker, not a production runtime.
 
 ```sh
 python -m venv .venv
@@ -63,16 +64,33 @@ python -m oaif compare examples/temperature.yaml examples/temperature.yaml
 python -m oaif inspect examples/external_observation.yaml
 python -m oaif composition examples/compositions/mixed_system.json examples/embedded_speed.yaml examples/ai_perception.yaml examples/fleet_events.yaml examples/external_observation.yaml
 python -m oaif binding-catalog
+python -m oaif baseline-verify
 python -m oaif wire-plan examples/bindings/observation.yaml count protobuf_u32
 python -m oaif binding-catalog --remaining
 python -m oaif qualification-template CAN-FD > qualification.json
 python -m oaif payload-pack examples/temperature.yaml examples/values/temperature.json > payload.json
 python -m oaif payload-unpack examples/temperature.yaml payload.json
-# Full tests require the native prerequisites and verified SDK headers.
+```
+
+The full test suite needs more than `requirements.txt`: it fails rather than skips when a
+prerequisite is missing. The expanded verification suite additionally requires Node.js 22 or
+later (the `tests/peers/observation.mjs` peer uses the global `WebSocket`), a C compiler, the
+HDF5 serial development library, an Open MPI runtime and the test-only native SDKs described
+in the [binding program](bindings/README.md). Install them the way the consolidated CI job
+does — that workflow is the reference procedure, and a wheelhouse can be used offline for the
+Python part:
+
+```sh
+python -m pip install -r requirements-verification.txt   # pinned versions, no hashes
+# Debian/Ubuntu native prerequisites (distribution-default versions)
+sudo apt-get install -y --no-install-recommends build-essential libhdf5-dev openmpi-bin libopenmpi-dev
+# Then point the suite at the checksum-verified upstream headers exactly as
+# .github/workflows/verify.yml downloads and exports them: OAIF_ORT_INCLUDE,
+# OAIF_ORT_LIB, OAIF_ARROW_INCLUDE, OAIF_FMI_INCLUDE.
 python -m unittest discover -s tests -v
 ```
 
-See [examples](examples/README.md) and [machine-readable schemas](schemas/README.md). JSON Schema checks document structure; the separate semantic checker checks references, bounds, profile completeness and selected cross-field invariants. The review-value checker verifies sample values against candidate types; this does **not** prove runtime payload, protocol, hardware, real-time, security or system conformance.
+See [examples](examples/README.md) and [machine-readable schemas](schemas/README.md). JSON Schema checks document structure; the separate semantic checker checks references, bounds, profile completeness and selected cross-field invariants. The review-value checker verifies sample values against candidate types; this does **not** prove runtime payload, protocol, hardware, real-time, security or system conformance. See [verification boundary](governance/verification.md) for what the consolidated CI job does and does not establish.
 
 ## Ecosystem
 

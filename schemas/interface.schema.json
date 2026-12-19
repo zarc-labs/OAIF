@@ -389,6 +389,22 @@
         }
       ]
     },
+    "outcome": {
+      "enum": [
+        "accepted",
+        "succeeded",
+        "rejected",
+        "failed",
+        "cancelled",
+        "timeout",
+        "unavailable",
+        "invalid",
+        "unauthorized",
+        "stale",
+        "unsupported",
+        "conflict"
+      ]
+    },
     "member": {
       "oneOf": [
         {
@@ -435,6 +451,15 @@
                 "logical_write",
                 "physical"
               ]
+            },
+            "outcomes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/outcome"
+              },
+              "minItems": 1,
+              "maxItems": 12,
+              "uniqueItems": true
             },
             "availability": {
               "enum": [
@@ -491,6 +516,15 @@
               "minProperties": 0,
               "maxProperties": 128
             },
+            "outcomes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/outcome"
+              },
+              "minItems": 1,
+              "maxItems": 12,
+              "uniqueItems": true
+            },
             "availability": {
               "enum": [
                 "required",
@@ -545,6 +579,15 @@
               },
               "minProperties": 0,
               "maxProperties": 128
+            },
+            "outcomes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/outcome"
+              },
+              "minItems": 1,
+              "maxItems": 12,
+              "uniqueItems": true
             },
             "availability": {
               "enum": [

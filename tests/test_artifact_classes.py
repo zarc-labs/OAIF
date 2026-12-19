@@ -1,0 +1,201 @@
+"""Spec-named review artifact classes: structural records and the census gate.
+
+Every check here is offline: no schema $id is retrieved and no peer process runs.
+"""
+import copy
+import json
+import re
+import unittest
+
+from jsonschema import Draft202012Validator
+
+from oaif.artifacts import (REVIEW_PAYLOAD_FORMAT, REVIEW_PAYLOAD_SCHEMA,
+                            REVIEW_VALUE_FORMAT, REVIEW_VALUE_SCHEMA,
+                            validate_review_payload, validate_review_value)
+from oaif.contract import (MAX_BYTES, ROOT, InvalidContract, load,
+                           read_local_schema)
+from oaif.payload import pack
+
+SCHEMA_DIR = ROOT / "schemas"
+SPEC_DIR = ROOT / "specification"
+CODE_DIR = ROOT / "oaif"
+VALUE_DIR = ROOT / "examples" / "values"
+DIALECT_RX = re.compile(r"oaif(?:\.[A-Za-z0-9_-]+)?/[0-9]+\.[0-9]+\.[0-9]+")
+SCHEMA_ARG_RX = re.compile(r'structural\([^()]*?,\s*"([a-z0-9-]+\.schema\.json)"\)')
+ID_BASE = "https://zarc-labs.github.io/OAIF/schemas/2/"
+# The review artifact classes this package owns: the two dialects specification/
+# review-values.md names and no earlier schema described.
+REVIEW_SCHEMAS = {REVIEW_VALUE_SCHEMA: REVIEW_VALUE_FORMAT,
+                  REVIEW_PAYLOAD_SCHEMA: REVIEW_PAYLOAD_FORMAT}
+# Structural schemas still missing their canonical $id; each is owned by another
+# 2.0.0 work package, so this stays a one-way record and passes either way.
+ID_PENDING = ("qualification.schema.json",)
+
+VALUE = {"format": REVIEW_VALUE_FORMAT, "type": "Reading", "value": "0"}
+PIN = {"id": "com.example.observation", "version": "1.0.0", "sha256": "a" * 64}
+ENVELOPE = {"format": REVIEW_PAYLOAD_FORMAT, "contract": copy.deepcopy(PIN),
+            "document": copy.deepcopy(VALUE)}
+
+
+def accepts(schema: dict, instance) -> bool:
+    return Draft202012Validator(schema).is_valid(instance)
+
+
+def schema_dialects():
+    """(format dialect, schema file) for every committed structural schema."""
+    pairs = []
+    for path in sorted(SCHEMA_DIR.glob("*.schema.json")):
+        const = read_local_schema(path.name).get("properties", {}).get("format", {}).get("const")
+        if isinstance(const, str):
+            pairs.append((const, path.name))
+    return pairs
+
+
+def spec_dialects():
+    """Format dialects the specification text itself names."""
+    found = set()
+    for path in sorted(SPEC_DIR.glob("*.md")):
+        found.update(DIALECT_RX.findall(path.read_text(encoding="utf-8")))
+    return found
+
+
+def wired_schemas():
+    """Schema files the reference checker actually applies."""
+    found = set()
+    for path in sorted(CODE_DIR.glob("*.py")):
+        found.update(SCHEMA_ARG_RX.findall(path.read_text(encoding="utf-8")))
+    return found
+
+
+def object_nodes(node, trail):
+    """Yield (path, properties, required) for each object schema in a document."""
+    if isinstance(node, dict):
+        props, req = node.get("properties"), node.get("required")
+        if isinstance(props, dict) and isinstance(req, list) and all(isinstance(x, str) for x in req):
+            yield trail, props, req
+        for key, child in node.items():
+            yield from object_nodes(child, trail + "/" + str(key))
+
+
+class ArtifactClassChecks(unittest.TestCase):
+    def test_review_schemas_are_valid_and_self_consistent(self):
+        for name, dialect in REVIEW_SCHEMAS.items():
+            with self.subTest(schema=name):
+                doc = read_local_schema(name)
+                Draft202012Validator.check_schema(doc)
+                self.assertEqual(doc["$schema"], "https://json-schema.org/draft/2020-12/schema")
+                self.assertEqual(doc["$id"], ID_BASE + name)
+                self.assertEqual(doc["type"], "object")
+                self.assertFalse(doc["additionalProperties"])
+                self.assertEqual(doc["properties"]["format"]["const"], dialect)
+                for path, props, req in object_nodes(doc, "$"):
+                    for field in req:
+                        self.assertIn(field, props, f"{name}{path} requires undeclared {field!r}")
+
+    def test_every_committed_schema_stays_self_consistent(self):
+        for path in sorted(SCHEMA_DIR.glob("*.schema.json")):
+            with self.subTest(schema=path.name):
+                doc = json.loads(path.read_text(encoding="utf-8"))
+                Draft202012Validator.check_schema(doc)
+                self.assertEqual(doc["type"], "object")
+                self.assertFalse(doc["additionalProperties"])
+                const = doc["properties"]["format"]["const"]
+                self.assertTrue(DIALECT_RX.fullmatch(const), f"{path.name} format const {const!r}")
+                if path.name not in ID_PENDING:
+                    self.assertEqual(doc.get("$id"), ID_BASE + path.name)
+                for _, props, req in object_nodes(doc, "$"):
+                    for field in req:
+                        self.assertIn(field, props)
+
+    def test_minimal_records_pass(self):
+        result = validate_review_value(copy.deepcopy(VALUE))
+        self.assertEqual(result["status"], "VALID_REVIEW_VALUE_STRUCTURE")
+        self.assertEqual(result["selects"], "type")
+        sealed = validate_review_payload(copy.deepcopy(ENVELOPE))
+        self.assertEqual(sealed["status"], "VALID_REVIEW_ENVELOPE_STRUCTURE")
+        self.assertEqual(sealed["contract_pin"], "NOT_SUPPLIED")
+        self.assertEqual(sealed["delivery_semantics"], "NOT_EXPRESSED")
+        self.assertEqual(sealed["approval"], "NOT_ASSESSED")
+
+    def test_checkedin_review_values_are_conformant(self):
+        for path in sorted(VALUE_DIR.glob("*.json")):
+            with self.subTest(example=path.name):
+                self.assertEqual(validate_review_value(load(path))["format"], REVIEW_VALUE_FORMAT)
+
+    def test_structural_intake_agrees_with_the_reference_checker(self):
+        contract = load(ROOT / "examples" / "temperature.yaml")
+        document = load(ROOT / "examples" / "values" / "temperature.json")
+        blob = pack(contract, document)
+        self.assertFalse(blob.endswith(b"\n"))
+        result = validate_review_payload(json.loads(blob), contract)
+        self.assertEqual(result["contract_pin"], "CHECKED")
+        self.assertEqual(result["canonical_bytes"], len(blob))
+        self.assertEqual(result["selects"], "member")
+        tampered = json.loads(blob)
+        tampered["contract"]["sha256"] = "b" * 64
+        self.assertRaises(InvalidContract, validate_review_payload, tampered, contract)
+
+    def test_mandated_fields_missing_fails(self):
+        value_schema = read_local_schema(REVIEW_VALUE_SCHEMA)
+        payload_schema = read_local_schema(REVIEW_PAYLOAD_SCHEMA)
+        for field in ("format", "value", "type"):
+            with self.subTest(review_value=field):
+                doc = copy.deepcopy(VALUE)
+                del doc[field]
+                self.assertFalse(accepts(value_schema, doc))
+                self.assertRaises(InvalidContract, validate_review_value, doc)
+        for field in ("format", "contract", "document"):
+            with self.subTest(review_payload=field):
+                doc = copy.deepcopy(ENVELOPE)
+                del doc[field]
+                self.assertFalse(accepts(payload_schema, doc))
+                self.assertRaises(InvalidContract, validate_review_payload, doc)
+        for field in ("id", "version", "sha256"):
+            with self.subTest(review_payload_contract=field):
+                doc = copy.deepcopy(ENVELOPE)
+                del doc["contract"][field]
+                self.assertFalse(accepts(payload_schema, doc))
+                self.assertRaises(InvalidContract, validate_review_payload, doc)
+
+    def test_closed_shapes_and_member_selection_are_refused(self):
+        value_schema = read_local_schema(REVIEW_VALUE_SCHEMA)
+        payload_schema = read_local_schema(REVIEW_PAYLOAD_SCHEMA)
+        both = dict(VALUE, member="count")
+        neither = {"format": REVIEW_VALUE_FORMAT, "value": "0"}
+        drifted = dict(copy.deepcopy(ENVELOPE), approval="granted")
+        forged = copy.deepcopy(ENVELOPE)
+        forged["contract"]["sha256"] = "abc"
+        for instance in (both, neither):
+            self.assertFalse(accepts(value_schema, instance))
+            self.assertRaises(InvalidContract, validate_review_value, instance)
+        for instance in (drifted, forged):
+            self.assertFalse(accepts(payload_schema, instance))
+            self.assertRaises(InvalidContract, validate_review_payload, instance)
+
+    def test_envelope_byte_bound_is_enforced(self):
+        oversized = copy.deepcopy(ENVELOPE)
+        oversized["document"]["value"] = "x" * (MAX_BYTES + 1)
+        self.assertTrue(accepts(read_local_schema(REVIEW_PAYLOAD_SCHEMA), oversized))
+        self.assertRaises(InvalidContract, validate_review_payload, oversized)
+
+    def test_spec_named_dialects_have_a_schema_and_a_validator(self):
+        pairs = schema_dialects()
+        declared = dict(pairs)
+        self.assertEqual(len(pairs), len(declared), "two schemas declare one format dialect")
+        unwired = sorted(set(declared.values()) - wired_schemas())
+        self.assertEqual(unwired, [], "a structural schema is not applied by the checker")
+        missing = sorted(spec_dialects() - declared.keys())
+        self.assertEqual(missing, [],
+                         "specification names a format dialect with no structural schema")
+        self.assertEqual(declared[REVIEW_VALUE_FORMAT], REVIEW_VALUE_SCHEMA)
+        self.assertEqual(declared[REVIEW_PAYLOAD_FORMAT], REVIEW_PAYLOAD_SCHEMA)
+
+    def test_committed_schemas_are_documented_in_the_inventory(self):
+        text = (SCHEMA_DIR / "README.md").read_text(encoding="utf-8")
+        for path in sorted(SCHEMA_DIR.glob("*.schema.json")):
+            with self.subTest(schema=path.name):
+                self.assertIn(path.name, text)
+
+
+if __name__ == "__main__":
+    unittest.main()
