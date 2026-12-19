@@ -8,6 +8,8 @@
 - model-plan.schema.json and native-plan.schema.json: exact per-member restricted model or native API exercise plans. These plans cannot be interpreted as runtime admission.
 - binding-catalog.schema.json: global evaluation register, with planned and executable-slice states only; no qualified state asserted.
 - qualification.schema.json: offline evidence-intake report with exact catalog identity, implementation/contract pins, campaign status and artifact identities; no automatic qualification.
+- review-value.schema.json: structural definition of an oaif.value/2.0.0 review value document (format, value and exactly one of type or member). Type resolution, exact ranges and value semantics remain with the semantic checker; this schema is not a runtime payload encoding.
+- review-payload.schema.json: structural definition of the contract-pinned oaif.review-payload/2.0.0 offline envelope (format, exact id/version/canonical SHA-256 pin, one review value document). Canonical byte encoding, pin equality and value rules are checked separately; the envelope expresses no authentication, command authority, delivery or timing.
 - Semantic rules in specification/core.md and profiles.md are additional to these schemas. A schema pass is not semantic or runtime conformance.
 
 The specifications and schemas are versioned together. Reconcile contradictions before admission.
