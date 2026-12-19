@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import platform
 import re
 import subprocess
 import sys
@@ -121,7 +122,11 @@ class StatusRecordChecks(unittest.TestCase):
                          [], "every canonical identity path must be generated, not copied from the tree")
 
     def test_surface_publishes_the_specification_and_nothing_secret_shaped(self):
-        self.assertTrue(all((ROOT / item["source"]).is_file() for item in self.record["published"]["files"]))
+        for item in self.record["published"]["files"]:
+            if "source" in item:
+                self.assertTrue((ROOT / item["source"]).is_file())
+            else:
+                self.assertEqual(item["generated"], "oaif/status.py")
         blobs = dict(self.files)
         for item in self.record["published"]["files"]:
             parts = item["path"].split("/")
@@ -133,36 +138,69 @@ class StatusRecordChecks(unittest.TestCase):
             for shape in SECRET_SHAPES:
                 self.assertNotIn(shape, raw)
         spec = {item["source"] for item in self.record["published"]["files"]
-                if item["source"].startswith("specification/")}
+                if item.get("source", "").startswith("specification/")}
         self.assertEqual(spec, {f"specification/{n}" for n in sorted(os.listdir(ROOT / "specification"))})
 
     def test_every_published_document_citation_is_published_or_recorded(self):
-        sources = {item["source"] for item in self.record["published"]["files"]}
+        """Both citation forms must resolve, so no published document carries a dead reference.
+
+        The shipped truth is: a Markdown link is resolved against the citing document and is
+        either published or listed under ``document_citations``; an inline code span names a
+        repository path from the root, and when it matches a committed file it is published. A
+        path-shaped code span that matches no committed file is prose, so it is neither published
+        nor recorded as a gap.
+        """
+        paths = {item["path"] for item in self.record["published"]["files"]}
         recorded = {(c["cited_from"], c["citation"]) for c in self.record["document_citations"]["not_published"]}
-        for item in self.record["published"]["files"]:
-            if not item["source"].endswith(".md"):
-                continue
-            text = (ROOT / item["source"]).read_text(encoding="utf-8")
+        docs = [item["path"] for item in self.record["published"]["files"]
+                if item.get("source", "").endswith(".md")]
+        self.assertTrue(docs)
+        for doc_rel in docs:
+            text = (ROOT / doc_rel).read_text(encoding="utf-8")
             for target in LINK_RX.findall(text):
                 if "://" in target or target.startswith(("#", "/", "mailto:", "data:")):
                     continue
                 bare = target.split("#", 1)[0].split("?", 1)[0]
                 if not bare:
                     continue
-                rel = normpath(join(dirname(item["path"]), bare))
+                rel = normpath(join(dirname(doc_rel), bare))
                 if rel.startswith(".."):
                     continue
-                if (item["path"], rel) in recorded:
+                if (doc_rel, rel) in recorded:
                     continue
-                self.assertIn(rel, sources, f"{item['source']}: cited {rel} is neither published nor recorded")
+                if rel in paths:
+                    continue
+                if (ROOT / rel).is_dir():
+                    # A cited directory is satisfied file by file, which is the only reason its
+                    # former recorded gap is gone; an unpublished member would keep the gap open.
+                    members, skipped = status.directory_members(rel)
+                    self.assertEqual(skipped, [], f"{doc_rel}: {rel} still has unpublished members")
+                    self.assertTrue(members, f"{doc_rel}: {rel} published nothing")
+                    self.assertEqual([m for m in members if m not in paths], [],
+                                     f"{doc_rel}: cited directory {rel} is not fully served")
+                    continue
+                self.fail(f"{doc_rel}: cited {rel} is neither published nor recorded")
+            for rel in status.inline_code_citations(text.encode("utf-8")):
+                if not (ROOT / rel).is_file():
+                    self.assertNotIn((doc_rel, rel), recorded,
+                                     f"{doc_rel}: prose {rel} must not be recorded as a citation gap")
+                    continue
+                self.assertIn(rel, paths, f"{doc_rel}: inline code path {rel} is unpublished")
 
     def test_record_shape_and_serialisation_are_stable(self):
         self.assertEqual(tuple(sorted(self.record)), RECORD_SHAPE)
         self.assertEqual(sorted(self.record["published"]),
-                         ["base_url", "canonical_schema_ids", "file_count", "files", "status_path", "total_bytes"])
+                         ["base_url", "canonical_schema_ids", "file_count", "files", "index_path",
+                          "status_path", "total_bytes"])
+        self.assertEqual(self.record["published"]["index_path"], "index.html")
         for item in self.record["published"]["files"]:
-            self.assertTrue({"bytes", "path", "sha256", "source"} <= set(item))
-            self.assertEqual(set(item) - {"canonical_id"}, {"bytes", "path", "sha256", "source"})
+            self.assertTrue({"bytes", "path", "sha256"} <= set(item))
+            self.assertEqual(
+                set(item) - {"bytes", "path", "sha256", "canonical_id", "source", "generated"},
+                set(), "a published entry carries a field the record does not declare")
+            named = {"source", "generated"} & set(item)
+            self.assertIn(named, ({"source"}, {"generated"}),
+                          "a published file is either a committed repository file or generated")
         self.assertEqual(self.record["published"]["file_count"], len(self.record["published"]["files"]))
         self.assertEqual(self.record["published"]["status_path"], "status.json")
         again, files = status.build(COMMIT)
@@ -173,6 +211,126 @@ class StatusRecordChecks(unittest.TestCase):
         self.assertTrue(payload.endswith(b"\n") and not payload.endswith(b"\n\n"))
         self.assertEqual(json.loads(payload.decode("utf-8")), self.record)
         self.assertEqual(payload, canonical(self.record) + b"\n")
+
+    def test_ps_gate_provenance_records_are_published(self):
+        """The record cites governance files, so the site must serve them for a reader to check.
+
+        A published statement says the gate values are copied verbatim from
+        governance/release-gates.json. That claim is only checkable if the file itself is served;
+        this compares the served bytes with the committed bytes. It approves nothing and records no
+        decision about any gate.
+        """
+        provenance = status.provenance_files(self.record["candidate_version"])
+        self.assertEqual(provenance[0], "governance/release-gates.json")
+        self.assertIn("governance/", provenance[1])
+        self.assertTrue(any(provenance[0] in line for line in self.record["statements"]),
+                        "the record makes a verbatim claim about a file it does not name")
+        blobs = dict(self.files)
+        for rel in provenance:
+            with self.subTest(provenance=rel):
+                item = self.paths[rel]
+                self.assertEqual(item["source"], rel)
+                raw = (ROOT / rel).read_bytes()
+                self.assertEqual(item["sha256"], hashlib.sha256(raw).hexdigest())
+                self.assertEqual(blobs[rel], raw, "the served bytes differ from the committed file")
+        served = json.loads(blobs[provenance[0]].decode("utf-8"))
+        self.assertEqual(self.record["gates"], served["gates"], "the published gates are not the file verbatim")
+        self.assertEqual(self.record["candidate_version"], served["candidate_version"])
+        self.assertEqual(self.record["candidate_state"], served["status"])
+        named = [p for p in self.record["this_record"]["derived_from"]
+                 if not p.startswith("oaif/") and not p.endswith("/")]
+        self.assertTrue(named, "the record names no committed provenance file")
+        for rel in named:
+            self.assertIn(rel, self.paths, f"{rel} is cited as provenance but not served")
+
+    def test_ps_cited_example_model_files_are_served_individually(self):
+        """A cited directory is served file by file, and the recorded gap clears only because of that."""
+        cited = "examples/bindings/models"
+        members, skipped = status.directory_members(cited)
+        self.assertTrue(members, "the cited example-model directory yielded nothing publishable")
+        self.assertEqual(skipped, [], "a cited directory member was left unpublished without a record")
+        on_disk = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / cited).iterdir() if p.is_file())
+        self.assertEqual(members, on_disk, "the published set is not the whole cited directory")
+        blobs = dict(self.files)
+        for rel in members:
+            with self.subTest(model=rel):
+                raw = (ROOT / rel).read_bytes()
+                self.assertEqual(self.paths[rel]["sha256"], hashlib.sha256(raw).hexdigest())
+                self.assertEqual(blobs[rel], raw)
+        gaps = [c for c in self.record["document_citations"]["not_published"]
+                if c["citation"].startswith(cited)]
+        self.assertEqual(gaps, [], "the directory gap was recorded while its files are now served")
+        rows = [c for c in self.record["document_citations"]["published"]
+                if c.get("via_directory") == cited]
+        self.assertEqual(sorted(c["citation"] for c in rows), members)
+        self.assertTrue(any(c["cited_from"] == "bindings/README.md" for c in rows))
+
+    def test_ps_landing_page_is_generated_from_derived_state(self):
+        """The site has one entry point, and every number on it is measured, never written by hand."""
+        entry = self.paths["index.html"]
+        self.assertEqual(entry["generated"], "oaif/status.py")
+        self.assertNotIn("source", entry)
+        raw = dict(self.files)["index.html"]
+        self.assertEqual(entry["sha256"], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(entry["bytes"], len(raw))
+        page = raw.decode("utf-8")
+        self.assertTrue(page.startswith("<!DOCTYPE html>") and page.endswith("</html>\n"))
+        self.assertIn(self.record["commit"], page)
+        self.assertIn(self.record["candidate_state"], page)
+        self.assertIn(f"({len(self.record['gates'])} gates", page)
+        self.assertIn(f"({self.record['profiles']['total']} declared profiles)", page)
+        self.assertIn(f"({len(self.record['published']['canonical_schema_ids'])})", page)
+        for key, value in self.record["gates"].items():
+            self.assertIn(f"<td><code>{key}</code></td><td>{value}</td>", page,
+                          f"gate {key} is not served on the page")
+        for item in self.record["published"]["files"]:
+            if item["path"] == "index.html":
+                continue
+            self.assertIn(f"href='/{item['path']}'", page, f"{item['path']} is not listed on the page")
+            self.assertIn(item["sha256"], page)
+        for artifact_id in self.record["published"]["canonical_schema_ids"]:
+            self.assertIn(artifact_id, page)
+        self.assertIn(self.record["this_record"]["human_decision"], page)
+        self.assertIn(self.record["this_record"]["verification_verdict"], page)
+        again, files = status.build(COMMIT)
+        self.assertEqual(dict(files)["index.html"], raw, "the landing page is not byte-identical on rebuild")
+
+    def test_ps_inline_code_path_citations_are_published(self):
+        """Backtick-quoted repository paths are citations the Markdown scanner could not see."""
+        for doc, rel in (("bindings/README.md", "requirements.txt"),
+                         ("bindings/README.md", "requirements-verification.txt"),
+                         ("specification/future-interoperability.md", "tests/test_spec_claims.py")):
+            with self.subTest(citation=rel):
+                self.assertIn(rel, self.paths, f"{rel} cited in {doc} is not served")
+                rows = [c for c in self.record["document_citations"]["published"]
+                        if c["cited_from"] == doc and c["citation"] == rel]
+                self.assertTrue(rows, f"{rel} is served but not recorded as a citation of {doc}")
+        # An inline code path is a repository path, so a document-relative reading is wrong here.
+        self.assertNotIn("bindings/requirements.txt", self.paths)
+        self.assertNotIn("specification/tests/test_spec_claims.py", self.paths)
+        # Prose that merely looks like a path publishes nothing and is not logged as a gap.
+        for shape in ("opc.tcp", "127.0.0.1", "message/send", "onnxruntime==1.21.0", "artifact.sha256"):
+            self.assertNotIn(shape, self.paths, f"{shape} is prose, not a citation")
+        self.assertEqual(self.record["document_citations"]["not_published"], [],
+                         "every citation in the published surface now resolves")
+
+    def test_ps_published_surface_reports_catalog_slice_counts(self):
+        """The served record and page carry the derived slice counts of the binding catalog.
+
+        These are counts of what the reference implementation exercises against what the catalog
+        still lists as planned. Recording them publishes no qualification result and admits nothing.
+        """
+        summary = catalog_summary()
+        for key in ("executable_slices", "planned_not_tested", "fully_qualified"):
+            self.assertEqual(self.record["bindings"][key], summary[key])
+        self.assertNotEqual(self.record["bindings"]["executable_slices"],
+                            self.record["bindings"]["planned_not_tested"])
+        self.assertEqual(self.record["bindings"]["qualification"], "NOT_ASSESSED_BY_REFERENCE_TOOL")
+        page = dict(self.files)["index.html"].decode("utf-8")
+        for key in ("executable_slices", "planned_not_tested", "catalog_entries"):
+            self.assertIn(f"<td><code>{key}</code></td><td>{self.record['bindings'][key]}</td>", page)
+        for kind, names in self.record["profiles"]["groups"].items():
+            self.assertIn(f"<td><code>{kind}</code></td><td>{len(names)}</td>", page)
 
     def test_refuses_a_revision_that_is_not_an_object_id(self):
         for bad in ("", "abc123", COMMIT.upper(), COMMIT[:-1], "g" * 40, None, 12):
@@ -221,6 +379,12 @@ class StatusCliChecks(unittest.TestCase):
             self.assertIn("OAIF surface verified", checked.stdout)
             self.assertTrue(Path(site, "status.json").is_file())
             self.assertTrue(Path(site, "schemas", "2", "interface.schema.json").is_file())
+            version = json.loads((ROOT / "governance" / "release-gates.json").read_text(
+                encoding="utf-8"))["candidate_version"]
+            for served in ("index.html", "requirements.txt",
+                           "examples/bindings/models/wot_property_u32.json",
+                           *status.provenance_files(version)):
+                self.assertTrue(Path(site, served).is_file(), f"{served} was not written to the surface")
             (Path(site) / "status.json").write_text("{}", encoding="utf-8")
             drifted = self.run_cli("--commit", COMMIT, "--check-site", site)
             self.assertEqual(drifted.returncode, 2)
@@ -244,11 +408,48 @@ class PublishWorkflowChecks(unittest.TestCase):
     def setUpClass(cls):
         cls.workflow = yaml.safe_load((ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8"))
         cls.verify = yaml.safe_load((ROOT / ".github" / "workflows" / "verify.yml").read_text(encoding="utf-8"))
+        cls.record, cls.files = status.build(COMMIT)
 
     @staticmethod
     def triggers(workflow):
         # YAML 1.1 resolves the bare key `on` to boolean True; both spellings are accepted.
         return workflow["on"] if "on" in workflow else workflow[True]
+
+    @staticmethod
+    def python_pins(workflow):
+        return [step["with"]["python-version"] for job in workflow["jobs"].values()
+                for step in job["steps"]
+                if isinstance(step.get("with"), dict) and "python-version" in step["with"]]
+
+    def test_ps_publisher_toolchain_is_pinned_and_recorded(self):
+        """The publisher runs the same interpreter as the verifier and says so in the record.
+
+        The record embeds the interpreter that generated it so a reader can tell which toolchain
+        produced the bytes. That is a generator identity, not an attestation: nothing here signs or
+        qualifies the artifact, and no approval is recorded.
+        """
+        published = self.python_pins(self.workflow)
+        verifier = self.python_pins(self.verify)
+        self.assertEqual(len(published), 1, "the publisher declares more than one interpreter")
+        self.assertEqual(published, verifier, "publisher and verifier run different interpreters")
+        for pin in published:
+            self.assertRegex(pin, r"\A\d+\.\d+\.\d+\Z", "pin a point release, not a floating minor")
+        toolchain = self.record["this_record"]["toolchain"]
+        self.assertEqual(toolchain["python_version"], platform.python_version())
+        self.assertEqual(toolchain["python_version_banner"], f"Python {platform.python_version()}")
+        self.assertEqual(toolchain["implementation"], platform.python_implementation())
+        self.assertTrue({"measured_by", "not_a"} <= set(toolchain),
+                        "the toolchain identity must state how it was measured and what it is not")
+        page = dict(self.files)["index.html"].decode("utf-8")
+        self.assertIn(toolchain["python_version_banner"], page)
+        # No job or step that another file cites may be renamed.
+        self.assertEqual(sorted(self.workflow["jobs"]), ["build", "deploy"])
+        names = [step.get("name") for job in self.workflow["jobs"].values() for step in job["steps"]]
+        for required in ("Resolve the published revision", "Generate the surface from committed state",
+                         "Require byte-identical regeneration",
+                         "Report the canonical identities being published",
+                         "Deploy to GitHub Pages"):
+            self.assertIn(required, names)
 
     def test_required_verdict_job_is_untouched(self):
         self.assertEqual([job["name"] for job in self.verify["jobs"].values()],
