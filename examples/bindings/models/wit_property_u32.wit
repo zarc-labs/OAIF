@@ -1,4 +1,4 @@
-package oaif:review@1.0.0;
+package oaif:review@2.0.0;
 interface observation {
   read-count: func() -> u32;
 }
