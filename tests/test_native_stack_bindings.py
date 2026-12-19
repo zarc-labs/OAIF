@@ -162,5 +162,29 @@ class NativeStackBindings(unittest.TestCase):
         with self.assertRaises(InvalidContract):
             native.ethercat_dlpdu_u32(DOC, p, "4294967296")
 
+    def test_native_ptp_v2_timing(self):
+        p = self.p("ptp_v2_timing_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.ptp_v2_timing_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.ptp_v2_timing_u32(DOC, p, "4294967296")
+
+    def test_native_enip_tcp_cip(self):
+        p = self.p("enip_tcp_cip_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.enip_tcp_cip_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.enip_tcp_cip_u32(DOC, p, "4294967296")
+
+    def test_native_profinet_dcp_rtc(self):
+        p = self.p("profinet_dcp_rtc_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.profinet_dcp_rtc_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.profinet_dcp_rtc_u32(DOC, p, "4294967296")
+
 if __name__ == "__main__":
     unittest.main()

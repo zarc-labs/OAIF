@@ -562,12 +562,12 @@
         "global"
       ],
       "reference": "https://standards.ieee.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Clock domain, synchronization error and hardware timestamping",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "ptp_v2_timing_u32",
+      "profile_version": "2.0.0",
+      "scope": "One observation carried as a timestamp field of an IEEE 1588 PTPv2 message built and dissected by the pinned scapy 2.8.0 model: the forty-four-octet Sync message whose header opens with transportSpecific, the Sync type, version two and an auto-filled message length, with the reviewed clock identity, port number and sequence identifier and the origin timestamp split into forty-eight-bit seconds and the observation nanoseconds; the Follow Up message of the same width carrying the observation in its precise origin timestamp; the sixty-four-octet Announce message carrying a current UTC offset and grandmaster identity; carriage over the event port 319 through the pinned binding, where the observation survives the UDP envelope; the refusal of a 33-bit nanosecond field, a 65-bit clock identity, a 17-bit sequence identifier and a negative domain number; the fact that a message truncated to twenty, thirty-four or forty octets never reports the observation; and the recorded divergence that an out-of-range four-bit message type is masked into the first octet rather than refused. No clock domain, grandmaster election, servo behaviour, hardware or software timestamping on a real interface, peer delay or follow-up mechanism, 802.1AS profile, gPTP neighbourhood or boundary and transparent clock forwarding is exercised",
+      "qualification": "Qualify synchronisation accuracy, clock domain behaviour and hardware timestamping over a running 802.1AS or IEEE 1588 network; cover Announce, Sync, Follow Up, Delay Request and Response and Pdelay exchange sequences, and boundary, transparent and management clocks against independent stacks on authorized cabling.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "UDS",
@@ -795,12 +795,12 @@
         "Europe"
       ],
       "reference": "https://www.profibus.com/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Device model, cyclic IO, alarms and timing on hardware",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "profinet_dcp_rtc_u32",
+      "profile_version": "2.0.0",
+      "scope": "One observation carried through the PROFINET IO models of the pinned scapy 2.8.0 library: a real-time class 3 cyclic frame of twenty-four octets built as an Ethernet II frame under ethertype 0x8892 with frame identifier 0x082E, the observation as the four cyclic data octets recovered through a per-host data layout registered for the review and removed afterwards, the cycle counter, the data status flags that dissect as primary, validData, run and no_problem, the transfer status and an empty padding field; the naming of frame identifiers so that 0xFEFE, 0xFEFF and 0xFEFD report the discovery request, response and Set services and 0x082E reports real-time class 3, while an identifier of 0x1234 outside every class range receives no cyclic payload; a DCP Identify request that the pinned model pads to its forty-four-octet minimum inside a sixty-octet frame and whose service identifier, transaction identifier and all-option selection dissect back; a DCP Identify response whose block list dissects into the station-name block followed by a raw tail, which is the recorded behaviour of the pinned response parser; a Set request for a station name that keeps its block qualifier and name but records a zero data length on the bare request path, which is the recorded behaviour of the pinned request path; an IP-parameter Set whose address, mask and gateway dissect back while the media access address is not recovered, and a full network Suite Set whose four name-server entries round-trip; the refusal of an over-width or negative frame identifier, a 9-bit service identifier, a 33-bit transaction identifier and a 17-bit cycle counter; and the recorded divergence that a forty-octet station name is accepted rather than trimmed. No controller, device, GSDML model, shared device, alarm or RPC channel, IRT, frame circulation on a wire, DCP server state machine or cycle timing is exercised",
+      "qualification": "Qualify cyclic user-data exchange, device alarm and RPC channels, IRT communication and DCP name and IP assignment against a real PROFINET controller and IO devices on authorized cabling.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "ETHERNET-IP",
@@ -811,12 +811,12 @@
         "North America"
       ],
       "reference": "https://www.odva.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Object model, implicit/explicit messaging and target devices",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "enip_tcp_cip_u32",
+      "profile_version": "2.0.0",
+      "scope": "One observation carried through the EtherNet/IP encapsulation of the pinned scapy 2.8.0 model: a twenty-eight-octet Register Session request whose header declares command 0x0065 with an auto-filled four-octet command payload and whose protocol version dissects back as one; a twenty-four-octet Unregister Session request that declares a zero command length; a forty-eight-octet Send Unit Data frame whose twenty-four-octet header carries the reviewed session handle and sender context, whose item count is derived from the two chained items, and whose connected address item 0x00A1 and connected data item 0x00B1 place the observation on the wire as its little-endian octet order through the pinned item field that reverses the octets it is handed; carriage over TCP port 44818 where the encapsulation is recovered from the segment; the refusal of a 17-bit command identifier, a 33-bit session handle and a 33-bit status; the fact that a frame truncated to four or twenty octets never reports its command length; and the recorded divergence that an item may declare a length longer than the payload it is given. No CIP object model, class, instance or attribute service, GetProperty or SendMessage request, implicit or explicit messaging to an adapter, safety connection, ListIdentity or ListServices discovery exchange or real controller is exercised",
+      "qualification": "Qualify the CIP object model, implicit and explicit messaging and connection management against independent ODVA-certified adapters and scanners on authorized networks.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "MQTT",

@@ -65,8 +65,9 @@ asn1tools==0.169.0
 can-j1939==2.0.12
 a2a-sdk==1.4.1
 uamqp==1.6.11
-# scapy 2.8.0: the AUTOSAR SOME/IP and EtherCAT message-model slices. Pure-python wheel,
-# no required dependencies (only optional extras), imported only inside the two slice
+# scapy 2.8.0: the AUTOSAR SOME/IP, EtherCAT, IEEE 1588 PTPv2, EtherNet/IP and
+# PROFINET message-model slices. Pure-python wheel,
+# no required dependencies (only optional extras), imported only inside the five slice
 # functions and never at module scope. Scapy is GPL-2.0 licensed, unlike this Apache-2.0
 # repository, so it stays in this test-only file: no OAIF artifact is distributed with or
 # linked against it and no OAIF consumer is asked for it.
