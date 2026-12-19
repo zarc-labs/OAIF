@@ -197,13 +197,51 @@ the model's encode failure derives from both its base error and Python's `Warnin
 model's module-level strict flag demotes the negative-value refusal from an error to a logged
 warning so that these checks bind only while that flag is left enabled, and a loaded request
 encodes only while the database that produced it stays referenced because the pinned model binds a
-parameter to its property through a weak proxy. The consolidated verdict for this expansion is
-dispatched by the push to `pre-main` and is recorded in the table below once it settles; no run is
-cited here as attesting a revision it did not execute. The slice exercises a pinned library's own
+parameter to its property through a weak proxy. The consolidated verdicts for this expansion settled: pull request #236 at
+`f2fd7be7a51e84f1297b12673163a77da51929f6` ran [run 50462383830](https://github.com/zarc-labs/OAIF/actions/runs/50462383830) reporting
+**220 tests in 72.645 seconds**, the merge commit `ad1c341323eaf854df4a1cf79b1de8c37c2505f1` ran
+[run 50462631142](https://github.com/zarc-labs/OAIF/actions/runs/50462631142) on `pre-main` reporting **220 tests in 75.729 seconds** and
+[run 50462880575](https://github.com/zarc-labs/OAIF/actions/runs/50462880575) on `main` reporting **220 tests in 74.465 seconds**, each
+`completed` with conclusion `success`, and the Pages publication
+[run 50462880557](https://github.com/zarc-labs/OAIF/actions/runs/50462880557) at that revision publishes `executable_slices: 62` while
+keeping `completion: BLOCKED` and `fully_qualified: 0`; no run is cited here as attesting a revision
+it did not execute. The slice exercises a pinned library's own
 encoder and dissector against a repository-authored document; it parses no vendor diagnostic
 database, runs no ASAM conformance evaluation of a published ODX file, and demonstrates no
 interoperability with a conformant authoring tool, an electronic control unit, a diagnostic session
 or a vehicle link. `production_qualification`, `external_binding_qualification` and
+`global_binding_completion` are unchanged by this expansion and remain `NOT_RUN` or `BLOCKED`.
+
+The ASAM XCP command and CAN transport slice is the next expansion, and it is the second in this
+campaign to add a pin: `pyxcp==0.31.0`, the master-side XCP model whose PyPI metadata declares
+`License: LGPLv3` under the OSI classifier for the GNU Lesser General Public License v3 or later
+and whose wheel for the pinned Linux runner is an ABI-tagged `cp312-manylinux_2_28_x86_64` archive
+carrying five compiled extensions rather than a pure-python one, so it is held in
+`requirements-verification.txt` on the same test-only ground as the GPL-2.0 `scapy` entry above and
+ships in no distributed artifact. The slice exercises the pinned model over its own command and
+response tables: the ten reviewed command octets and the anomaly that `GET_VERSION` dissects as a
+two-octet entry, the download request framed with the observation in its payload octets, the
+acquisition-element structure whose encoding follows the supplied byte order and whose size is
+refused without one, the ten-entry checksum algorithm table with its three byte adders, three word
+adders and two crc-16 tables that never agree on this frame, the alias the module's public
+checksum entry point actually is, the error path where an algorithm name the table does not hold
+raises a formatting error instead of its intended message, the user-defined algorithm's refusal
+without a configured master, request zero-padding at four and eight octet word sizes, the
+seven-octet checksum response whose validator accepts its own built value and rejects one altered
+afterwards while a plain mapping is rejected with the upstream misspelling pinned here, the four
+mapped status octets and the unlisted zero octet that dissects as an unnamed number, the debug
+read-modify-write response widths one, two, four and eight and the unlisted width three that
+silently encodes to nothing, the CAN frame padding and data-length code mapping including lengths
+beyond eight, the eleven- and twenty-nine-bit identifier forms and the out-of-range refusal, the
+extended-identifier predicate that reads the flag bit rather than the magnitude, the derived filter
+pair and the anomaly that a twenty-nine-bit identifier still receives the eleven-bit mask, and the
+software filter's state machine through accept-all, filtering, reject-all, a bare integer, a bare
+integer filter entry and an empty filter list. The consolidated verdict for this expansion is
+dispatched by the push to `pre-main` and is recorded in the table below once it settles; no run is
+cited here as attesting a revision it did not execute. The slice contacts no slave and opens no
+link, so it evidences no XCP slave or electronic control unit, no ASAM A2L description, no
+measurement or calibration session, no acquisition or stimulation timing, no TCP, UDP or CAN link
+and no interoperability. `production_qualification`, `external_binding_qualification` and
 `global_binding_completion` are unchanged by this expansion and remain `NOT_RUN` or `BLOCKED`.
 GitHub Actions [run 50423821539](https://github.com/zarc-labs/OAIF/actions/runs/50423821539) on exact input revision `8fa0ffbf70929516c92861266d5f5f60a8729dfd` independently recorded a successful hosted CI run of **83 tests in 60.053 seconds**. The later dependency-update input revision `0ba23e3cd3ebc0c19d977a0f68136360b3fefd78` passed [run 50424937942](https://github.com/zarc-labs/OAIF/actions/runs/50424937942), **83 tests in 52.292 seconds**. The freeze revision `932cdee7d47ff94adbf844ca27daca90bb932a30` then passed [run 50425732087](https://github.com/zarc-labs/OAIF/actions/runs/50425732087) on the default branch with **87 tests in 60.707 seconds** and [run 50426015758](https://github.com/zarc-labs/OAIF/actions/runs/50426015758) on `pre-main` with **87 tests in 59.124 seconds**. The merged base of this change, `6e72b8bace246a6a2699219bb60d5803a1641aa8`, passed [run 50439560122](https://github.com/zarc-labs/OAIF/actions/runs/50439560122) with **210 tests in 79.541 seconds**. This one-slice change is made under the freeze change-control route and re-pins `governance/baseline-2.0.0.json`; CI must rerun on this revision. The new method takes the consolidated campaign to **211 test methods** (`tests/` contains 211 `def test_` methods at this revision). The consolidated verdict for the merged revision `7f8a8f6c1c0f5b8771669bcde989529844f79cf4` settled as `failure`: the version-authority gate `test_slice_module_constants_are_derived_not_redeclared` rejected the literal `"2.0.0"` that the review agent card re-declared instead of binding from the package authority. This repair derives that advertised version from `PROFILE_VERSION` instead; the failing runs are recorded below as evidence of the defect, not of the slice, and the verdict for this repair supersedes them. The derived-version repair was authored independently in PR #230, whose consolidated `pull_request` verdict [run 50442324586](https://github.com/zarc-labs/OAIF/actions/runs/50442324586) settled `success`, and it merged as `pre-main` at `604c79d0ffca368a842f62b24a5a1dd2f1d7d646`; the byte-identical `oaif/native.py` change prepared alongside this record was therefore dropped in favour of the landed one. The Pages `status.json` published from that revision records `verification_verdict: NOT_EVALUATED_BY_THIS_RECORD` and keeps `completion: BLOCKED` with `fully_qualified: 0`, so the merge did not advertise a passing verdict or any qualification.
 
@@ -307,8 +345,10 @@ it settles.
 | [50458386159](https://github.com/zarc-labs/OAIF/actions/runs/50458386159) | `3b8133000420bf3665e4ba626040215cfb13c7b9` | push to `pre-main` (the merge commit of the same expansion) | completed, conclusion `success`; the single gating job reports `Ran 219 tests in 80.787s`, `OK` |
 | [50461615569](https://github.com/zarc-labs/OAIF/actions/runs/50461615569) | `3b8133000420bf3665e4ba626040215cfb13c7b9` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; the job log reports `Ran 219 tests in 88.782s`, `OK`, CPython 3.12.16, Node `v22.23.5`, Open MPI 4.1.6-7ubuntu2, libhdf5-dev 1.10.10+repack-3.1ubuntu4 |
 | [50461615444](https://github.com/zarc-labs/OAIF/actions/runs/50461615444) | `3b8133000420bf3665e4ba626040215cfb13c7b9` | push to `main`, workflow `Publish OAIF candidate Pages surface` | completed, conclusion `success`; the published `status.json` was re-read at this revision and reports `executable_slices: 61`, `planned_not_tested: 42`, group counts `WIRE 15 / MODEL 8 / NATIVE 38`, `completion: BLOCKED` and `fully_qualified: 0` |
-| (the consolidated verdict for the diagnostic data-object-property revision is dispatched by the push to
-`pre-main` and is not evidence of anything until it settles) | | | |
+| [50462383830](https://github.com/zarc-labs/OAIF/actions/runs/50462383830) | `f2fd7be7a51e84f1297b12673163a77da51929f6` | pull request #236 (`feat/oaif-2-0-0-wave3h`, the ASAM ODX native slice) | completed, conclusion `success`; the single gating job reports `Ran 220 tests in 72.645s` followed by `OK`; the toolchain identity step reports Python `3.12.16`, Node.js `v22.23.5`, the C compiler `13.3.0-6ubuntu2~24.04.1`, Open MPI `4.1.6`, `build-essential` `12.10ubuntu1`, `libhdf5-dev` `1.10.10+repack-3.1ubuntu4`, `libopenmpi-dev` `4.1.6-7ubuntu2` and `openmpi-bin` `4.1.6-7ubuntu2` |
+| [50462631142](https://github.com/zarc-labs/OAIF/actions/runs/50462631142) | `ad1c341323eaf854df4a1cf79b1de8c37c2505f1` | push to `pre-main` (the merge commit of #236) | completed, conclusion `success`; the single gating job reports `Ran 220 tests in 75.729s` followed by `OK`; the toolchain identity step reports the same eight values as the preceding row |
+| [50462880575](https://github.com/zarc-labs/OAIF/actions/runs/50462880575) | `ad1c341323eaf854df4a1cf79b1de8c37c2505f1` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job reports `Ran 220 tests in 74.465s` followed by `OK`; the toolchain identity step reports the same eight values as the preceding row |
+| [50462880557](https://github.com/zarc-labs/OAIF/actions/runs/50462880557) | `ad1c341323eaf854df4a1cf79b1de8c37c2505f1` | push to `main`, workflow `Publish OAIF candidate Pages surface` | completed, conclusion `success`; the published `status.json` was re-read at this revision and reports `executable_slices: 62`, `planned_not_tested: 41`, `catalog_entries: 103`, `candidate_bundled_files: 114`, the profile group counts `WIRE 15 / MODEL 8 / NATIVE 39` with `odx_dop_u32` present in the native group, `completion: BLOCKED`, `fully_qualified: 0` and `release_authorization: NOT_GRANTED`; this record publishes no approval of any kind |
 
 The toolchain identities that the `Record native toolchain identities` step prints are
 transcribed into this table from the run log when a run settles; they are the only

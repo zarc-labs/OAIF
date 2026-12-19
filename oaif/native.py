@@ -52,6 +52,7 @@ PROFILES={
     "profinet_dcp_rtc_u32": "PROFINET IO real-time cyclic frames and DCP identify, set and network-parameter blocks encoded and dissected by the pinned message model",
     "ble_att_u32": "Bluetooth low-energy attribute-protocol read, write, notification, blob, MTU-exchange and error PDUs inside host-controller acl frames, plus the security-manager pairing request, encoded and dissected by the pinned message model",
     "odx_dop_u32": "AUTOSAR ODX request parameters bound to a uint32 data object property, encoded and dissected by the pinned diagnostic object model through short-name and absolute references, positional layout, byte-order and width behaviour",
+    "xcp_can_u32": "ASAM XCP measurement and download request framing, the checksum algorithm table, response dissection and the CAN transport identifier and filtering model, encoded and dissected by the pinned master model",
 }
 
 def plan(contract,member,profile):
@@ -2237,4 +2238,236 @@ def odx_dop_u32(contract,p,value):
     """Encode and dissect one observation with the pinned ODX diagnostic object model."""
     p=check_plan(contract,p,"odx_dop_u32");n=checked_value(contract,p,value)
     _odx_exchange(n)
+    return _result(contract,p,n)
+
+_XCP="0.31.0"
+
+def _pyxcp_pinned():
+    """Refuse any pyxcp other than the pinned XCP master model."""
+    import importlib.metadata as metadata
+    found=metadata.version("pyxcp")
+    if found!=_XCP:
+        fail("native",f"pyxcp {_XCP} is the pinned XCP master model, found {found}")
+
+def _xcp_exchange(n):
+    """Carry one observation through the pinned XCP command table, response model and CAN transport framing."""
+    _pyxcp_pinned()
+    from pyxcp import checksum,types
+    from pyxcp.transport import can as xcp
+    import can as pycan
+    le=n.to_bytes(4,"little");big=n.to_bytes(4,"big")
+    intel=types.ByteOrder.INTEL;motorola=types.ByteOrder.MOTOROLA
+    for name,code in (("CONNECT",255),("DISCONNECT",254),("GET_STATUS",253),("GET_SEED",248),("SET_MTA",246),
+                      ("UPLOAD",245),("SHORT_UPLOAD",244),("BUILD_CHECKSUM",243),("DOWNLOAD",240),("SHORT_DOWNLOAD",237)):
+        got=int(getattr(types.Command,name))
+        if got!=code:
+            fail("native",f"the pinned command table reports {name} as {got} rather than {code:#04x}; the reviewed request framing needs re-measurement")
+    if int(types.Command.GET_VERSION)!=49152:
+        fail("native",f"the pinned command table now reports GET_VERSION as {int(types.Command.GET_VERSION)} rather than the measured 49152; an upstream correction to the documented octet changes how the reviewed command table decodes and needs re-measurement")
+    if types.COMMAND_CATEGORIES[types.Command.DOWNLOAD] is not types.CommandCategory.CAL_PAG:
+        fail("native","the pinned category table no longer classifies the download command with the reviewed category, so the request that was measured is not the request being carried")
+    req=bytes([int(types.Command.DOWNLOAD),4])+le
+    if len(req)!=6 or req[:2]!=bytes([0xF0,4]) or req[2:]!=le:
+        fail("native",f"the download request for the observation serialises to {req.hex()} rather than six octets with the command octet 0xf0, the element count four and the observation little-endian last")
+    element={"bitOffset":1,"size":4,"address":n,"addressExt":0}
+    wide=types.DaqElement.build(element,byteOrder=intel)
+    tight=types.DaqElement.build(element,byteOrder=motorola)
+    if wide!=bytes([1,4])+le+bytes(2) or tight!=bytes([1,4])+big+bytes(2):
+        fail("native",f"the reviewed acquisition element encodes to {wide.hex()} and {tight.hex()} rather than eight octets carrying the observation at octets two to five in each byte order")
+    for blob,order,label in ((wide,intel,"little-endian"),(tight,motorola,"big-endian")):
+        if int(types.DaqElement.parse(blob,byteOrder=order)["address"])!=n:
+            fail("native",f"the {label} acquisition element dissection does not report the observation")
+    if not _refused(lambda: types.DaqElement.build(element)):
+        fail("native","an acquisition element built without a byte-order context was accepted; the pinned model was measured to refuse to choose an octet order on its own")
+    if not _refused(lambda: types.DaqElement.sizeof()):
+        fail("native","the acquisition element now reports a fixed size; it was measured as context-dependent because its address field follows the byte-order context")
+    total=sum(req)
+    for algo,modulus in (("XCP_ADD_11",256),("XCP_ADD_12",65536),("XCP_ADD_14",2**32)):
+        if checksum.calculate_checksum(req,algo)!=total%modulus:
+            fail("native",f"{algo} no longer equals the octet sum of the request reduced modulo {modulus}, so the reviewed adder behaviour changed")
+    if checksum.calculate_checksum(req,"XCP_ADD_12")!=checksum.calculate_checksum(req,"XCP_ADD_14"):
+        fail("native","the two-byte and four-byte adders now disagree for a request whose octet sum fits both widths; the reviewed equivalence needs re-measurement")
+    cs16=checksum.calculate_checksum(req,"XCP_CRC_16")
+    csccitt=checksum.calculate_checksum(req,"XCP_CRC_16_CITT")
+    cs32=checksum.calculate_checksum(req,"XCP_CRC_32")
+    for algo,value in (("XCP_ADD_11",checksum.calculate_checksum(req,"XCP_ADD_11")),("XCP_ADD_12",checksum.calculate_checksum(req,"XCP_ADD_12")),
+                      ("XCP_CRC_16",cs16),("XCP_CRC_16_CITT",csccitt),("XCP_CRC_32",cs32)):
+        width=8 if algo=="XCP_ADD_11" else (16 if algo.startswith("XCP_CRC_16") or algo=="XCP_ADD_12" else 32)
+        if not 0<=value<2**width:
+            fail("native",f"{algo} returned {value}, outside the {width}-bit range the reviewed algorithm is bounded to")
+    if cs16==csccitt:
+        fail("native","the crc-16 and crc-16-ccitt tables now agree on the request carrying the observation; the measured algorithm tables never agree for this frame")
+    if total>=256 and checksum.calculate_checksum(req,"XCP_ADD_11")==checksum.calculate_checksum(req,"XCP_ADD_14"):
+        fail("native",f"the one-byte adder no longer truncates the octet sum {total} below the four-byte adder's result")
+    if total<256 and checksum.calculate_checksum(req,"XCP_ADD_11")!=checksum.calculate_checksum(req,"XCP_ADD_14"):
+        fail("native",f"with an octet sum of {total} below one byte the one- and four-byte adders now disagree")
+    words=[checksum.calculate_checksum(req,algo) for algo in ("XCP_ADD_22","XCP_ADD_24","XCP_ADD_44")]
+    if any(not 0<=value<2**32 for value in words):
+        fail("native",f"the word adders now report {words}, outside the thirty-two-bit range the reviewed helpers are bounded to")
+    if sorted(checksum.ALGO)!=sorted(("XCP_ADD_11","XCP_ADD_12","XCP_ADD_14","XCP_ADD_22","XCP_ADD_24","XCP_ADD_44",
+                                      "XCP_CRC_16","XCP_CRC_16_CITT","XCP_CRC_32","XCP_USER_DEFINED")):
+        fail("native",f"the pinned algorithm table now offers {sorted(checksum.ALGO)} rather than the reviewed ten names")
+    if checksum.check is not checksum.calculate_checksum:
+        fail("native","the pinned module's public checksum entry point is no longer the reviewed alias of the same function")
+    unknown=None
+    try:
+        unknown=f"accepted as {checksum.check(req,'XCP_NONE')}"
+    except ValueError as err:
+        unknown=str(err)
+    if unknown!="Unknown format code 'd' for object of type 'str'":
+        fail("native",f"an algorithm name the table does not hold now reports {unknown!r}; the reviewed refusal is an error-path defect in the pinned module that raises a formatting error instead of its intended message")
+    user=None
+    try:
+        user=f"accepted as {checksum.check(req,'XCP_USER_DEFINED')}"
+    except ValueError as err:
+        user=str(err)
+    if "requires a master" not in user:
+        fail("native",f"the user-defined algorithm without a configured master now reports {user!r} rather than the reviewed refusal")
+    if checksum.pad_to_word_size(req,4)!=req+bytes(2) or checksum.pad_to_word_size(req,8)!=req+bytes(2):
+        fail("native","zero-padding a six-octet request to a four- or eight-octet word no longer appends exactly two reserved octets")
+    if checksum.pad_to_word_size(req,6)!=req:
+        fail("native","a request whose length is already an exact multiple of the word size is no longer returned unchanged; the measured helper adds a full padding word rather than none")
+    cs=checksum.calculate_checksum(req,"XCP_CRC_16")
+    for order,octets in ((intel,cs.to_bytes(4,"little")),(motorola,cs.to_bytes(4,"big"))):
+        resp=types.BuildChecksumResponse.build({"checksumType":"XCP_CRC_16","checksum":cs},byteOrder=order)
+        if len(resp)!=7 or resp[0]!=0x07 or resp[1:3]!=bytes(2) or resp[3:]!=octets:
+            fail("native",f"the checksum response built under the reviewed byte order serialises to {resp.hex()} rather than seven octets with the algorithm identifier 0x07, two reserved octets and the checksum in that order")
+        parsed=types.BuildChecksumResponse.parse(resp,byteOrder=order)
+        if str(parsed.checksumType)!="XCP_CRC_16" or int(parsed.checksum)!=cs:
+            fail("native","the dissected checksum response does not report the reviewed algorithm identifier and checksum")
+        if checksum.validate_checksum(req,parsed) is not True:
+            fail("native","the pinned validator does not accept its own checksum response for the request the observation travelled in")
+        broken=bytearray(resp);broken[6]^=1
+        if checksum.validate_checksum(req,types.BuildChecksumResponse.parse(bytes(broken),byteOrder=order)) is not False:
+            fail("native","the pinned validator accepts a checksum response whose last octet was altered")
+    plain=None
+    try:
+        plain=f"accepted as {checksum.validate_checksum(req,{'checksumType':'XCP_CRC_16','checksum':cs})}"
+    except TypeError as err:
+        plain=str(err)
+    if plain!="paramter `cs` shall be the return value of buldChecksum().":
+        fail("native",f"a plain mapping in place of the parsed response now reports {plain!r}; the reviewed text is pinned upstream spelling and needs re-measurement")
+    for octet,name in ((0xFF,"OK"),(0xFE,"ERR"),(0xFD,"EV"),(0xFC,"SERV")):
+        got=types.Response.parse(bytes([octet]))["type"]
+        if str(got)!=name:
+            fail("native",f"the status octet {octet:#04x} dissects as {got} rather than the reviewed {name}")
+    raw=types.Response.parse(b"\x00")["type"]
+    if int(raw)!=0 or isinstance(raw,str):
+        fail("native",f"an unlisted status octet now reports {raw!r} of type {type(raw).__name__}; the measured model returns the numeric value without a name and without refusing it")
+    if not _refused(lambda: types.Response.parse(b"")):
+        fail("native","an empty response packet now dissects; the measured model requires the status octet to be present")
+    for width in (4,8):
+        rmw=types.DbgReadModifyWriteResponse.build({"value":n},width=width,byteOrder=intel)
+        if rmw!=bytes(width-1)+n.to_bytes(width,"little"):
+            fail("native",f"a debug read-modify-write response at width {width} encodes to {rmw.hex()} rather than {width-1} reserved octets and the observation")
+    rmw_big=types.DbgReadModifyWriteResponse.build({"value":n},width=4,byteOrder=motorola)
+    if rmw_big!=bytes(3)+big:
+        fail("native",f"a debug read-modify-write response at width four under the big-byte order encodes to {rmw_big.hex()} rather than three reserved octets and the observation")
+    if int(types.DbgReadModifyWriteResponse.parse(rmw_big,width=4,byteOrder=motorola)["value"])!=n:
+        fail("native","the dissected debug response does not report the observation")
+    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},width=4)):
+        fail("native","a debug response built with a width but no byte order was accepted; the measured model refuses before choosing an octet order")
+    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},byteOrder=intel)):
+        fail("native","a debug response built without a width context was accepted; the measured model refuses before selecting the value field")
+    if types.DbgReadModifyWriteResponse.build({"value":n},width=3,byteOrder=intel)!=b"":
+        fail("native",f"a debug response at the unlisted width three no longer encodes to nothing; the measured model silently drops the observation, which the reviewed refusal cases depend on")
+    for width in (1,2):
+        enc=None
+        try:
+            enc=types.DbgReadModifyWriteResponse.build({"value":n},width=width,byteOrder=intel)
+        except Exception as err:
+            enc=f"refused as {type(err).__name__}"
+        if n>=256**width:
+            if not isinstance(enc,str):
+                fail("native",f"an observation too wide for the debug width {width} was encoded to {bytes(enc).hex()}")
+        elif enc!=bytes(width-1)+n.to_bytes(width,"little"):
+            fail("native",f"an observation that fits the debug width {width} encodes to {bytes(enc).hex()} rather than {width-1} reserved octets and {width} little-endian octets")
+    frame=xcp.pad_frame(req,True,0x00)
+    if len(frame)!=8 or frame[:6]!=req or frame[6:]!=bytes(2):
+        fail("native",f"the request on a padded CAN frame is {frame.hex()} rather than the six request octets followed by two zero octets")
+    if int.from_bytes(frame[2:6],"little")!=n:
+        fail("native","the observation cannot be recovered from the octets of the padded frame where it was placed")
+    if xcp.pad_frame(req,False,0x00)!=req:
+        fail("native","a request on an unpadded frame is no longer returned as its own six octets")
+    if (xcp.set_DLC(len(req)),xcp.set_DLC(8),xcp.set_DLC(0),xcp.set_DLC(9),xcp.set_DLC(13))!=(6,8,0,12,16):
+        fail("native",f"the reviewed data-length-code mapping now reports {(xcp.set_DLC(len(req)),xcp.set_DLC(8),xcp.set_DLC(0),xcp.set_DLC(9),xcp.set_DLC(13))} rather than six, eight, zero, twelve and sixteen")
+    if not _refused(lambda: xcp.set_DLC(-1)):
+        fail("native","a negative frame length is now accepted by the data-length-code helper")
+    standard=xcp.Identifier(0x123)
+    if (standard.raw_id,standard.is_extended,standard.type_str)!=(291,False,"S"):
+        fail("native",f"the reviewed eleven-bit identifier now reports {(standard.raw_id,standard.is_extended,standard.type_str)} rather than 291, not extended and the standard type letter")
+    if standard.create_filter_from_id()!={"can_id":291,"can_mask":2047,"extended":False}:
+        fail("native",f"the identifier filter the pinned model derives now reports {standard.create_filter_from_id()} rather than the reviewed identifier, full eleven-bit mask and standard-frame flag")
+    widened=xcp.Identifier.make_identifier(0x18DAF110,True)
+    if (widened.raw_id,widened.is_extended,widened.type_str)!=(2564485392,True,"E"):
+        fail("native",f"the reviewed twenty-nine-bit identifier now reports {(widened.raw_id,widened.is_extended,widened.type_str)} rather than the flagged raw value, extended and the extended type letter")
+    if xcp.stripIdentifier(0x18DAF110)!=0x18DAF110 or xcp.stripIdentifier(0x123)!=0x123:
+        fail("native","the reviewed identifier-stripping helper no longer returns the identifier it was given")
+    if xcp.is_extended_identifier(0x80000123) is not True or xcp.is_extended_identifier(0x18DAF110) is not False:
+        fail("native",f"the pinned extended-identifier predicate now reports {xcp.is_extended_identifier(0x80000123)} for a flagged identifier and {xcp.is_extended_identifier(0x18DAF110)} for a twenty-nine-bit identifier without the flag; the measured predicate reads the extended flag bit rather than the magnitude")
+    if xcp.is_extended_identifier(widened.raw_id) is not True:
+        fail("native","the raw value the identifier factory produced is not reported as extended by the pinned predicate, so the two helpers no longer agree")
+    out_of_range=None
+    try:
+        out_of_range=f"accepted as {xcp.Identifier(0x800).raw_id}"
+    except xcp.IdentifierOutOfRangeError as err:
+        out_of_range=str(err)
+    if out_of_range!="11-bit identifier 2048 is out of range":
+        fail("native",f"an eleven-bit constructor given an over-wide identifier now reports {out_of_range!r} rather than the reviewed refusal")
+    pair=[0x123,0x124]
+    if xcp.calculate_filter(pair)!=(pair[0]&pair[1],0x7FF&~(pair[0]^pair[1])):
+        fail("native",f"the derived filter pair now reports {xcp.calculate_filter(pair)} rather than the conjunction of the identifiers and the mask of their difference")
+    if xcp.calculate_filter([0x7FF])!=(2047,2047):
+        fail("native",f"a single identifier now derives {xcp.calculate_filter([0x7FF])} rather than the reviewed identifier with the full eleven-bit mask")
+    if xcp.calculate_filter([0x18DAF110])!=(0x18DAF110,2047):
+        fail("native",f"a twenty-nine-bit identifier now derives {xcp.calculate_filter([0x18DAF110])}; the measured helper keeps the eleven-bit mask regardless of the identifier width")
+    if not _refused(lambda: xcp.calculate_filter([])):
+        fail("native","an empty identifier list is now accepted by the filter helper; the measured reduction refuses with no initial value")
+    bus=pycan.Message(arbitration_id=0x123,data=req,is_extended_id=False)
+    other=pycan.Message(arbitration_id=0x323,data=req,is_extended_id=False)
+    wide_bus=pycan.Message(arbitration_id=0x123,data=req,is_extended_id=True)
+    accept=xcp.SoftwareFilter()
+    if accept.state is not xcp.FilterState.REJECT_ALL or accept.accept(bus):
+        fail("native","a fresh software filter no longer starts by rejecting every frame")
+    accept.accept_all()
+    if not accept.accept(other) or accept.state is not xcp.FilterState.ACCEPT_ALL:
+        fail("native","the reviewed accept-all transition no longer lets every frame through")
+    if not accept.accept(0x123) or not accept.accept(None):
+        fail("native","under accept-all the pinned helper no longer answers before inspecting the frame; the measured short-circuit reports a bare integer as accepted")
+    accept.set_filters([{"can_id":0x123,"can_mask":0x7FF,"extended":False}])
+    if (accept.accept(bus),accept.accept(other),accept.accept(wide_bus))!=(True,False,False):
+        fail("native","the reviewed filter now admits a different set of frames than the matching identifier alone")
+    if accept.state is not xcp.FilterState.FILTERING:
+        fail("native","setting a filter list no longer moves the reviewed state to filtering")
+    bare=None
+    try:
+        bare=f"accepted as {accept.accept(0x123)}"
+    except AttributeError as err:
+        bare=str(err)
+    if bare!="'int' object has no attribute 'is_extended_id'":
+        fail("native",f"the filter now reports {bare!r} for a bare integer while filtering; the measured refusal is an attribute error on the frame's extended flag")
+    accept.reject_all()
+    if accept.accept(bus) or accept.accept(0x123):
+        fail("native","the reviewed reject-all transition no longer drops every frame and every value alike")
+    accept.set_filters([0x123])
+    if accept.state is not xcp.FilterState.FILTERING:
+        fail("native","a filter list holding a bare integer no longer moves the reviewed state to filtering, so the measured silent acceptance at set time changed")
+    loose=None
+    try:
+        loose=f"accepted as {accept.accept(bus)}"
+    except TypeError as err:
+        loose=str(err)
+    if loose!="argument of type 'int' is not iterable":
+        fail("native",f"matching a frame against a bare integer filter entry now reports {loose!r}; the measured refusal is a type error from iterating the entry")
+    accept.set_filters([])
+    if accept.accept(bus) or accept.state is not xcp.FilterState.FILTERING:
+        fail("native","an empty filter list no longer leaves the reviewed state filtering while dropping every frame")
+    accept.set_filters([{"can_id":0x123,"can_mask":0x7FF}])
+    if not accept.accept(bus):
+        fail("native","a filter entry without an explicit frame-type key no longer matches the reviewed standard frame; the measured helper treats the absent flag as a match")
+
+def xcp_can_u32(contract,p,value):
+    """Encode and dissect one observation with the pinned XCP model and its CAN transport framing."""
+    p=check_plan(contract,p,"xcp_can_u32");n=checked_value(contract,p,value)
+    _xcp_exchange(n)
     return _result(contract,p,n)
