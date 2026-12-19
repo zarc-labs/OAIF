@@ -185,6 +185,13 @@ class NativeStackBindings(unittest.TestCase):
                 self.assertEqual(native.profinet_dcp_rtc_u32(DOC, p, v)["value"], v)
         with self.assertRaises(InvalidContract):
             native.profinet_dcp_rtc_u32(DOC, p, "4294967296")
+    def test_native_ble_att(self):
+        p = self.p("ble_att_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.ble_att_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.ble_att_u32(DOC, p, "4294967296")
 
 if __name__ == "__main__":
     unittest.main()

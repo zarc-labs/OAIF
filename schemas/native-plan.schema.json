@@ -44,7 +44,8 @@
         "ethercat_dlpdu_u32",
         "ptp_v2_timing_u32",
         "enip_tcp_cip_u32",
-        "profinet_dcp_rtc_u32"
+        "profinet_dcp_rtc_u32",
+        "ble_att_u32"
       ]
     },
     "profile_version": {
