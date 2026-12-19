@@ -10,7 +10,13 @@ import struct
 from .contract import InvalidContract, canonical, digest, fail, structural, unique_dict, validate
 from .value import validate_value
 
-VERSION = "1.0.0"
+# Profile identity. Every reference slice in this candidate belongs to the OAIF 2.0.0
+# candidate profile set, so the emitted ``profile_version`` is the declared candidate
+# version from ``oaif/__init__.py``, which is the single version authority. It is neither
+# the pinned contract's own ``version`` nor a version of the external technology, both of
+# which are carried in separate fields. Do not restate the literal here.
+from . import __version__ as PROFILE_VERSION
+
 MAX_U32 = 0xffffffff
 PROFILES = {
     "json_u32": ("data", "RFC 8259"),
@@ -50,7 +56,7 @@ def plan(contract: dict, member: str, profile: str) -> dict:
         fail("member", "requires read-only property")
     if scope == "event" and m["kind"] != "event":
         fail("member", "requires event")
-    return {"format":"oaif.wire-plan/2.0.0","profile":profile,"profile_version":VERSION,
+    return {"format":"oaif.wire-plan/2.0.0","profile":profile,"profile_version":PROFILE_VERSION,
             "contract":{"id":contract["id"],"version":contract["version"],"sha256":digest(contract)},
             "member":member,"technology":technology,
             "scope":"ONE_MEMBER_REVIEW_ONLY"}

@@ -7,7 +7,7 @@ from .value import validate_value
 from .composition import validate_composition
 from .wire import plan, encode, decode, openapi
 from .catalog import summary as binding_summary
-from . import models,native,qualification,payload
+from . import models,native,qualification,payload,baseline
 
 def safe_text(v):
     # Escape markup; the card can be rendered by a Markdown application.
@@ -43,6 +43,10 @@ def main():
         if cmd == "wire-encode":
             p.add_argument("value"); p.add_argument("--event-id")
         elif cmd == "wire-decode": p.add_argument("hex")
+    sub.add_parser("baseline-verify")
+    p = sub.add_parser("baseline-build")
+    p.add_argument("--prior-run",type=int,required=True); p.add_argument("--prior-tests",type=int,required=True)
+    p.add_argument("--revision"); p.add_argument("--out")
     p = sub.add_parser("binding-catalog")
     p.add_argument("--require-complete",action="store_true")
     p.add_argument("--remaining",action="store_true")
@@ -57,6 +61,10 @@ def main():
         p=sub.add_parser(cmd);p.add_argument("contract");p.add_argument("other")
     args = parser.parse_args()
     try:
+        if args.command == "baseline-verify":
+            print(json.dumps(baseline.verify(), sort_keys=True));return 0
+        if args.command == "baseline-build":
+            print(json.dumps(baseline.write(args.prior_run,args.prior_tests,args.revision,args.out),sort_keys=True));return 0
         if args.command.startswith("payload-"):
             doc=validate(load(args.contract))
             if args.command=="payload-pack":
