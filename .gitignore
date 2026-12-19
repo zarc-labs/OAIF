@@ -15,6 +15,15 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 
+# Environments and scratch a contributor may create locally. /tmp/, /payload.json and
+/qualification.json are the repo-root paths README.md's documented commands write when they
+redirect CLI output; the leading slash keeps the rule from hiding a future tracked example
+that happens to share the name.
+.tox/
+/tmp/
+/payload.json
+/qualification.json
+
 # Editor and operating-system residue.
 *.swp
 *.log
