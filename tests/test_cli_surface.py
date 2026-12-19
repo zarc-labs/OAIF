@@ -34,6 +34,16 @@ GUIDE = ROOT / "specification" / "engineering-guide.md"
 EX = ROOT / "examples"
 VERIFY = ROOT / ".github" / "workflows" / "verify.yml"
 REPO = ROOT / ".github" / "workflows"
+DEPENDABOT = ROOT / ".github" / "dependabot.yml"
+# The two labels Dependabot itself applies here, measured from this repository's own Dependabot
+# pull requests (#260 for pip, #255 for github-actions), and the label naming the regeneration step
+# that a grouped proposal still needs from a person. `labels` replaces the defaults rather than
+# adding to them, so the pins below exist to keep the defaults.
+ECOSYSTEM_LABELS = {"pip": "python", "github-actions": "github_actions"}
+REGEN_LABEL = "freeze-manifest-repin-required"
+REGEN_LABEL_PREFIX = "freeze-manifest-"
+EXACT_PIN = re.compile(r"\A(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)"
+                       r"(?:\s*\[[^]]*\])?\s*==\s*(?P<version>[^;\s]+)(?:\s*;.*)?\Z")
 START, END, AS_OF = "2026-01-01T00:00:00Z", "2026-12-31T00:00:00Z", "2026-06-01T00:00:00Z"
 # Modules whose undispatched public functions are deliberate: they need a live target
 # environment and the guide routes the engineer to the test campaign instead of a subcommand.
@@ -466,6 +476,83 @@ class CliSurface(unittest.TestCase):
             self.assertNotIn("--require-hashes", command,
                              "hash enforcement needs hashes the pin files do not carry")
             self.assertNotIn("--no-deps", command, "installing without dependencies would hide the drift")
+
+    def test_cli_dependabot_groups_updates_and_names_the_regeneration(self):
+        """Dependabot proposals must arrive bounded, and only with keys the schema documents.
+
+        Audit item F3 was that every update proposal was red by construction here: both requirement
+        files and every action ref are rows of the freeze inventory, so a bump changes a digest the
+        required check compares, and the regeneration that fixes it is a human commit in the same
+        pull request (CONTRIBUTING.md). Grouping one ecosystem into one pull request bounds that
+        cost; it cannot remove it, and nothing here pretends otherwise. The allowlist below is the
+        load-bearing part of this test: an invented option key is silently ignored by the platform,
+        so a config that "worked" in review could be doing nothing, and each listed key is taken
+        from the Dependabot options reference rather than from memory.
+        """
+        config = yaml.safe_load(DEPENDABOT.read_text(encoding="utf-8"))
+        self.assertEqual(list(config), ["version", "updates"],
+                          "only the documented top-level keys may appear")
+        self.assertEqual(config["version"], 2)
+        entry_keys = {"package-ecosystem", "directory", "target-branch", "schedule",
+                      "open-pull-requests-limit", "commit-message", "labels", "groups"}
+        group_keys = {"applies-to", "patterns"}
+        entries = {e["package-ecosystem"]: e for e in config["updates"]}
+        self.assertEqual(list(entries), ["pip", "github-actions"])
+        for ecosystem, entry in entries.items():
+            with self.subTest(ecosystem=ecosystem):
+                self.assertFalse(set(entry) - entry_keys,
+                                 f"{ecosystem} uses an option the Dependabot schema does not define")
+                self.assertEqual(entry["directory"], "/")
+                self.assertEqual(entry["target-branch"], "pre-main",
+                                 "CONTRIBUTING.md directs changes to pre-main, not to main")
+                self.assertEqual(entry["schedule"], {"interval": "weekly"})
+                self.assertIsInstance(entry["open-pull-requests-limit"], int)
+                self.assertTrue(0 < entry["open-pull-requests-limit"] <= 5,
+                                "a zero limit disables updates and a large one removes the bound")
+                self.assertEqual(entry["commit-message"], {"prefix": "deps"})
+                groups = entry["groups"]
+                self.assertEqual(len(groups), 1, "one grouped pull request per ecosystem per week")
+                identifier, group = next(iter(groups.items()))
+                self.assertRegex(identifier, r"\A[A-Za-z](?:[A-Za-z|_-]*[A-Za-z])?\Z",
+                                 "a group identifier must start and end with a letter")
+                self.assertFalse(set(group) - group_keys,
+                                 f"the {ecosystem} group uses an undocumented criterion")
+                self.assertEqual(group["applies-to"], "version-updates",
+                                 "grouping security updates would delay one fix behind another review")
+                self.assertEqual(group["patterns"], ["*"],
+                                 "a pattern narrower than * leaves ungrouped pull requests behind")
+                # labels replaces the defaults, so a list that drops one is a silent regression.
+                labels = entry["labels"]
+                self.assertIsInstance(labels, list)
+                self.assertIn("dependencies", labels, "labels replace defaults, so retain this one")
+                self.assertIn(ECOSYSTEM_LABELS[ecosystem], labels,
+                              "the measured ecosystem label of this repository must stay")
+                self.assertEqual([label for label in labels if label.startswith(REGEN_LABEL_PREFIX)],
+                                 [REGEN_LABEL], "exactly one label must name the regeneration step")
+                for label in labels:
+                    self.assertIsInstance(label, str)
+                    self.assertTrue(label.strip(), "an empty label is dropped by the platform")
+        # The premise the grouping answers must stay measurable, not remembered: the freeze record
+        # carries a row for each pinned surface, so a bump really does stale it.
+        manifest = json.loads((ROOT / "governance" / "baseline-2.0.0.json").read_text(encoding="utf-8"))
+        rows = {row["path"] for row in manifest["files"]}
+        for surface in ("requirements.txt", "requirements-verification.txt"):
+            self.assertIn(surface, rows, f"{surface} left the freeze inventory, so F3's premise is stale")
+        # And the surfaces that config claims to cover really are the surfaces CI installs: every
+        # requirement line is an exact pin or a single -r reference, and no action ref is left
+        # tag-pinned, since an unpinned ref would be an update with no SHA row for anyone to bump.
+        for surface in ("requirements.txt", "requirements-verification.txt"):
+            lines = [line.split("#", 1)[0].strip()
+                     for line in (ROOT / surface).read_text(encoding="utf-8").splitlines()]
+            for line in [line for line in lines if line]:
+                self.assertTrue(EXACT_PIN.match(line) or line == "-r requirements.txt",
+                                f"{surface}: neither an exact pin nor the -r line: {line}")
+        uses = re.compile(r"uses:\s*(?P<ref>[^\s#]+)@(?P<rev>\S+)")
+        for workflow in sorted(REPO.glob("*.yml")):
+            for pin in uses.finditer(workflow.read_text(encoding="utf-8")):
+                with self.subTest(workflow=workflow.name, action=pin.group("ref")):
+                    self.assertRegex(pin.group("rev"), r"\A[0-9a-f]{40}\Z",
+                                     "an action reference is not pinned to a commit SHA")
 
     def test_cli_qualification_template_and_assess_execute(self):
         """The qualification pair round-trips through the CLI for a real catalog target.
