@@ -270,6 +270,10 @@ class SpecClaims(unittest.TestCase):
                               f"(release-gates status {unmet[gate]!r}) as finished: {sentence[:200]!r}")
 
     def test_unmet_gates_are_stated_outright(self):
+        # governance/release-gates.json is the record this suite reads for gate state and the
+        # candidate version. oaif/__init__.py is the single declared version authority and
+        # tests/test_version_authority.py already binds the gate record to it; this gate only
+        # extends that chain into the prose, so it deliberately does not restate a version.
         gates = self.gates["gates"]
         self.assertEqual(gates["global_binding_completion"], summary()["completion"],
                          "release-gates.json and oaif.catalog disagree on the completion gate, so the "
