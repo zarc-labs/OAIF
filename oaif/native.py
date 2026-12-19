@@ -114,8 +114,14 @@ def dlpack_cpu(contract,p,value):
     return _result(contract,p,int(consumer[0]))
 
 def _hdf5():
-    name=C.util.find_library("hdf5_serial")
-    if not name:raise RuntimeError("native HDF5 serial library unavailable")
+    # Debian and Ubuntu ship the thread-safe serial build as libhdf5_serial while the upstream
+    # binary, conda and most other distributions name the same library libhdf5. Both are the
+    # serial HDF5 build this slice exercises, so the probe tries the names in that order and
+    # refuses only when no loader can resolve either.
+    for soname in ("hdf5_serial","hdf5"):
+        name=C.util.find_library(soname)
+        if name:break
+    if not name:raise RuntimeError("native HDF5 serial library unavailable under hdf5_serial or hdf5")
     lib=C.CDLL(name);hid=C.c_int64;size=C.c_uint64
     def sig(symbol,ret,args):
         f=getattr(lib,symbol);f.restype=ret;f.argtypes=args;return f
@@ -570,6 +576,18 @@ def mdf_channel_u32(contract,p,value):
         if len(channel.samples)!=1:fail("native","unexpected MDF sample count")
         return _result(contract,p,int(channel.samples[0]))
 
+def _release(entity):
+    """Dispose one middleware entity, if this release of the binding offers a disposal call.
+
+    The RTPS slice creates a participant, a topic, a writer and a reader per exchange, so the
+    entities must not outlive the sample. A release without a disposal method still completed the
+    exchange, and reporting that as a native refusal would make the slice measure the binding's
+    API surface rather than the interchange, so the absence is tolerated and a raised disposal is
+    not.
+    """
+    dispose=getattr(entity,"close",None)
+    if dispose is not None:dispose()
+
 def dds_rtps_u32(contract,p,value):
     """Publish and take one typed sample with a real DDS middleware on the host."""
     import time
@@ -579,21 +597,29 @@ def dds_rtps_u32(contract,p,value):
     from cyclonedds.sub import DataReader
     from cyclonedds.topic import Topic
     from .dds_types import Observation
-    participant=DomainParticipant(0)
-    topic=Topic(participant,"OAIFObservation",Observation)
-    writer=DataWriter(participant,topic)
-    reader=DataReader(participant,topic)
-    writer.write(Observation(count=n))
-    taken=[]
-    for _ in range(250):
-        # take() answers with a list, empty while the write is still in flight, so only a non-empty
-        # result ends the wait; `is not None` would break on the first poll and index nothing.
-        taken=reader.take()
-        if taken:break
-        time.sleep(0.02)
-    if not taken:fail("native","DDS delivery did not complete")
-    if int(taken[0].count)!=n:fail("native","DDS sample differs from the observation")
-    return _result(contract,p,int(taken[0].count))
+    created=[]
+    try:
+        # Each entity is recorded as it is built, so an exchange that fails part-way through
+        # construction still releases whatever the middleware actually handed back.
+        participant=DomainParticipant(0); created.append(participant)
+        topic=Topic(participant,"OAIFObservation",Observation); created.append(topic)
+        writer=DataWriter(participant,topic); created.append(writer)
+        reader=DataReader(participant,topic); created.append(reader)
+        writer.write(Observation(count=n))
+        taken=[]
+        for _ in range(250):
+            # take() answers with a list, empty while the write is still in flight, so only a
+            # non-empty result ends the wait; `is not None` would break on the first poll and
+            # index nothing.
+            taken=reader.take()
+            if taken:break
+            time.sleep(0.02)
+        if not taken:fail("native","DDS delivery did not complete")
+        if int(taken[0].count)!=n:fail("native","DDS sample differs from the observation")
+        return _result(contract,p,int(taken[0].count))
+    finally:
+        # Reverse creation order: an entity is never released before something built on it.
+        for entity in reversed(created):_release(entity)
 
 CAPNP_SCHEMA=("@0xde23b4eaaa4a1288;\n"
               "struct Observation @0x8b3d6f42a1c9e057 {\n"

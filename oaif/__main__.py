@@ -4,7 +4,7 @@ import json
 import sys
 from .contract import InvalidContract, canonical, compare, digest, inspect, load, validate, validate_binding
 from .value import validate_value
-from .composition import validate_composition
+from .composition import pinned_contract_limit, validate_composition
 from .wire import plan, encode, decode, openapi
 from .catalog import summary as binding_summary
 from . import models,native,qualification,payload,baseline,interop,artifacts,digest_index
@@ -196,7 +196,7 @@ def main():
             print(json.dumps(result,sort_keys=True))
             return 0
         if args.command == "composition":
-            if len(args.contracts) > 128:
+            if len(args.contracts) > pinned_contract_limit():
                 raise InvalidContract("contracts: too many supplied contracts")
             result = validate_composition(load(args.composition), [load(p) for p in args.contracts])
             print(json.dumps(result, sort_keys=True))
