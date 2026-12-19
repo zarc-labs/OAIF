@@ -273,7 +273,16 @@ class NumericBounds(unittest.TestCase):
                     self.assertEqual((float_floor(kind, midpoint), float_ceil(kind, midpoint)),
                                      (value, step),
                                      "the widening may reach no value beyond the adjacent step")
-                    self.assertEqual(range_endpoints(kind, [str(midpoint), str(midpoint)], "$"),
+                    token = str(midpoint)
+                    if len(token) > MAX_TOKEN:
+                        # Most float64 midpoints need more characters than an endpoint may occupy,
+                        # so the outward step is reachable from a published record only where the
+                        # exact form is short enough to declare. The bound refuses the encoding,
+                        # not the arithmetic, which the two assertions above already settled.
+                        refuse(lambda: range_endpoints(kind, [token, token], "$"),
+                               where="$: exact endpoint exceeds %d characters" % MAX_TOKEN)
+                        continue
+                    self.assertEqual(range_endpoints(kind, [token, token], "$"),
                                      (value, step))
 
     def test_vb_outward_rounding_stops_at_the_finite_domain_edges(self):

@@ -8,8 +8,9 @@ import unittest
 
 from jsonschema import Draft202012Validator
 from oaif.contract import (MAX_DEPTH, MAX_TOKEN, RANGE_TOKEN_RX, ROOT, UNIT_RX, InvalidContract,
-                           canonical, check_range, check_tree, check_unit, compare, digest, load,
-                           parse_yaml, read_local_schema, scan_json_depth, validate, validate_binding)
+                           canonical, check_range, check_tree, check_unit, compare, digest, exact,
+                           load, parse_yaml, read_local_schema, scan_json_depth, validate,
+                           validate_binding)
 
 EX = ROOT / "examples"
 def fixture(name="temperature"):
@@ -369,6 +370,26 @@ class PublishedGrammarAgreement(unittest.TestCase):
         self.assertEqual(sum(1 for t in accepted if "/" in t), 8, "rational forms must be sampled")
         self.assertEqual(sum(1 for t in refused if t.startswith("-0")), 3)
         self.assertEqual(sum(1 for t in refused if "." in t), 10)
+
+    def test_tc_exact_bounds_the_token_before_the_grammar_scans_it(self):
+        # The ceiling belongs to exact(), not to each caller. check_range and numeric_value guard
+        # their own sites, but range_endpoints and the interop bound reader reach exact() directly,
+        # so a bound kept only in the callers is a convention rather than a rule. A non-string is
+        # refused the same way, keeping the failure an InvalidContract instead of a TypeError
+        # escaping the checker's error discipline.
+        for token in ("1" * (MAX_TOKEN + 1), "-" + "9" * (MAX_TOKEN + 1),
+                      "1/" + "3" * (MAX_TOKEN + 1)):
+            with self.subTest(token=token[:10] + "…"):
+                with self.assertRaises(InvalidContract) as caught:
+                    exact(token, "$.range")
+                self.assertIn(f"exact endpoint exceeds {MAX_TOKEN} characters", str(caught.exception))
+        for value in (0, 1.5, True, None, [], {}, ["1"], b"1"):
+            with self.subTest(value=repr(value)):
+                with self.assertRaises(InvalidContract) as caught:
+                    exact(value, "$.range")
+                self.assertIn("exact endpoint must be a quoted string", str(caught.exception))
+        self.assertEqual(exact("1" * MAX_TOKEN, "$.range"), int("1" * MAX_TOKEN))
+        self.assertEqual(float(exact("1/2", "$.range")), 0.5)
 
     def test_tc_unit_grammar_and_schema_agree(self):
         accepted, refused = self.UNITS

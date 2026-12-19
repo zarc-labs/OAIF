@@ -228,6 +228,14 @@ def digest(doc: dict) -> str:
     return hashlib.sha256(canonical(doc)).hexdigest()
 
 def exact(value: str, where: str) -> Fraction:
+    # The bound belongs here, not in each caller: two call sites reach this function without
+    # passing through a length guard of their own, and the published `$defs/exact` maxLength is
+    # the same 80. Both regexes and the Fraction parse below are near-linear, so this is a
+    # ceiling on the work an unvalidated record can request, not a fix for a blowup.
+    if not isinstance(value, str):
+        fail(where, "exact endpoint must be a quoted string")
+    if len(value) > MAX_TOKEN:
+        fail(where, f"exact endpoint exceeds {MAX_TOKEN} characters")
     if not RANGE_TOKEN_RX.fullmatch(value):
         fail(where, "expected canonical exact decimal or reduced rational string")
     m = RAT_RX.fullmatch(value)
