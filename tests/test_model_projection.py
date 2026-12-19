@@ -99,9 +99,9 @@ class ModelProjectionClauses(unittest.TestCase):
         self.assertIn("policy reference", reason)
         self.assertEqual(self.refusal(contract_with({"trust": TRUST}), "count",
                                       "wot_property_u32")[0], "facets.trust")
-        # The refused contract still projects once the agent clause is not declared.
-        self.assertEqual(models.plan(contract_with({"ai": AI}), "count",
-                                     "vss_sensor_u32")["member"], "count")
+        # The agent clause is what the projection cannot express (asserted above), so the
+        # surviving proof here is that a contract declaring no agent facet still projects.
+        self.assertEqual(models.plan(self.base, "count", "vss_sensor_u32")["member"], "count")
 
     def test_mp_device_buffer_facet_clause_is_refused(self):
         doc = contract_with({"compute": COMPUTE, "resource": RESOURCE})
