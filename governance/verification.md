@@ -349,6 +349,27 @@ it settles.
 | [50462631142](https://github.com/zarc-labs/OAIF/actions/runs/50462631142) | `ad1c341323eaf854df4a1cf79b1de8c37c2505f1` | push to `pre-main` (the merge commit of #236) | completed, conclusion `success`; the single gating job reports `Ran 220 tests in 75.729s` followed by `OK`; the toolchain identity step reports the same eight values as the preceding row |
 | [50462880575](https://github.com/zarc-labs/OAIF/actions/runs/50462880575) | `ad1c341323eaf854df4a1cf79b1de8c37c2505f1` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job reports `Ran 220 tests in 74.465s` followed by `OK`; the toolchain identity step reports the same eight values as the preceding row |
 | [50462880557](https://github.com/zarc-labs/OAIF/actions/runs/50462880557) | `ad1c341323eaf854df4a1cf79b1de8c37c2505f1` | push to `main`, workflow `Publish OAIF candidate Pages surface` | completed, conclusion `success`; the published `status.json` was re-read at this revision and reports `executable_slices: 62`, `planned_not_tested: 41` and `catalog_entries: 103` in its `bindings` section, a published surface of `file_count: 42` over 401241 bytes, the profile group counts `WIRE 15 / MODEL 8 / NATIVE 39` with `odx_dop_u32` present in the native group, `completion: BLOCKED`, `fully_qualified: 0` and `release_authorization: NOT_GRANTED`; this record publishes no approval of any kind |
+| [50469899095](https://github.com/zarc-labs/OAIF/actions/runs/50469899095) | `e75da773d34d5202db4287450a7535d0ed1d04c2` | pull request #248 (`feat/oaif-200-central-repairs`: the `interop` pin deduplication, the README CLI-inventory pointer and the `requirements.md` end-of-line normalization) | completed, conclusion `success`; the single gating job reports `Ran 386 tests in 78.078s` followed by `OK`, CPython 3.12.16 |
+| [50469910805](https://github.com/zarc-labs/OAIF/actions/runs/50469910805) | `3638f2521bcd6cca6064359138c20a99efd5fb7e` | pull request #247 (`feat/oaif-2-0-0-wave3i`, the ASAM XCP measurement and calibration slice) | completed, conclusion `success`; the single gating job reports `Ran 387 tests in 80.819s` followed by `OK`, CPython 3.12.16 |
+| [50470221713](https://github.com/zarc-labs/OAIF/actions/runs/50470221713) | `56b6e8618005fdf382a11776f64a28d3faa6b291` | push to `pre-main` (the merge commit of #248) | completed, conclusion `success`; the single gating job reports `Ran 386 tests in 106.037s` followed by `OK`, CPython 3.12.16 |
+| [50470699282](https://github.com/zarc-labs/OAIF/actions/runs/50470699282) | `e817861d088fba23cd3d225ad5cf9618acb44913` | push to `pre-main` and `main` (the merge commit of #247, then the fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job reports `Ran 387 tests in 80.700s` followed by `OK`, CPython 3.12.16. This is the settled run the preceding freeze record cites as `prior_ci_run`. |
+| [50471240697](https://github.com/zarc-labs/OAIF/actions/runs/50471240697) | `64e9b7819b2a2cf7cf626b20494d5f441a687d76` | pull request #249 (`feat/oaif-200-wire-final`, the exact single-member wire plan slice) | completed, conclusion `success`; the single gating job reports `Ran 408 tests in 101.927s` followed by `OK`, CPython 3.12.16 |
+| [50471597974](https://github.com/zarc-labs/OAIF/actions/runs/50471597974) | `da2ad0d93604974a5d5b91ff4778c59c48a008c7` | push to `pre-main` (the merge commit of #249) | completed, conclusion `success`; the single gating job reports `Ran 408 tests in 75.828s` followed by `OK`, CPython 3.12.16 |
+
+The `main` and `pre-main` tips at the time these rows were written are `e817861d088f`
+(the merge of #247, promoted by fast-forward) and `da2ad0d93604974a5d5b` (the merge of
+#249) respectively; `da2ad0d93604974a5d5b` is the settled premise the freeze record below
+cites (`prior_ci_run` 50471597974, `prior_ci_tests` 408), measured from that run's own job
+log. The 408 methods are 387 plus the 21 `test_we_*` wire checks, and the suite has no
+skips, so all 21 execute.
+
+The `test_we_*` checks are offline reference-side checks of this checker's own producer and
+consumer against one read-only `uint32` member per plan. They start no peer process, so
+they do not establish cross-peer interchange, full type or interaction coverage, native SDK
+qualification, runtime conformance, deployment eligibility, security, real-time behaviour
+or any product acceptance; `specification/requirements.md` rows OAIF2-037, OAIF2-038 and
+OAIF2-044 state the remaining scope as pending. Nothing here is an approval, an
+independent review, a certification or a release decision.
 
 The toolchain identities that the `Record native toolchain identities` step prints are
 transcribed into this table from the run log when a run settles; they are the only
