@@ -226,7 +226,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: nine vehicle-information names were probed against the Python Package Index and six returned a not-found response (viss-client, covesa-viss, vehicle-information-service, viss-server, viss-spec, uservices), leaving no bindable implementation. The live name viss is a collision, not the specification: PyPI reports one release at 0.1.0 whose summary reads 'viss revolutionizes your workflow.', whose only wheel viss-0.1.0-py3-none-any.whl at 3557 bytes is marked yanked, and whose sole requirement is numpy, so nothing in it models a VISS node tree. The Eclipse Kuksa client kuksa-viss-client 0.2.5 declares grpcio-tools~=1.46.0, which contradicts this environment's pinned grpcio-tools 1.86.1, and the 1.46.5 source archive it resolves to fails its wheel build on Python 3.12 in the consolidated container (measured pip subprocess-exited-with-error in Getting requirements to build wheel). The successor package kuksa-client 0.6.0 (Apache-2.0, twenty releases) was not installed in this candidate either, so no compatibility is claimed for it. A row here would need a rights-cleared, installable VISS server or client that survives the pinned grpcio set.",
       "qualification": "Native server/client, read/subscribe/write policy, errors and version pin",
       "exercise_kind": null
     },
@@ -241,7 +241,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: all seven probed names returned a not-found response against the Python Package Index - uservices, covesa-uservices, uservices-core, uservices-model, uservices-server, uservices-codegen and viss2-server - so no machine-readable uServices model or code generator is reachable in the pinned environment, and the uServices node structures are authored in specification documents rather than as a published python distribution this candidate can import and exercise in-process.",
       "qualification": "Service API, semantics, ports and reference implementation",
       "exercise_kind": null
     },
@@ -256,7 +256,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: seven of the ten probed names returned a not-found response against the Python Package Index (uprotocol, eclipse-uprotocol, up-transport, up-transport-websocket, up-client, up-core, up-spec). The three live names are not a usable target either: upython is a two-release package at 0.2 declaring a BSD licence with zero classifiers and up is a three-release package at 0.2.1 whose licence field reads UNKNOWN, neither of which is the transport model, while up-python at 0.2.0.dev0 (four releases, Apache-2.0) is a development pre-release that was not installed in this candidate, so no stable uProtocol transport, message or attribute contract was exercised in-process and none is claimed.",
       "qualification": "Addressing, message attributes, transport and RPC/event interoperability",
       "exercise_kind": null
     },
@@ -272,7 +272,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: the AUTOSAR Core/adaptive platform stack has no bindable python artifact here. eclipse-score and score-clang both returned a not-found response; the live name score is a single release at 0.0.1a0 whose declared licence field reads 'not open source', which the rights-clearance posture cannot admit; score-cli is a 40-release lineage at 0.4.4 under LGPL that wraps an external SCORE installation rather than modelling its interfaces; and the SOME/IP transport names someipx, vsomeip, python-someip and ipc4all all returned a not-found response, leaving only an unrelated MIT package named someip at 0.3.0. No SCORE interface definition is exercised in-process by any of them.",
       "qualification": "Runtime integration and selected IPC/API semantics",
       "exercise_kind": null
     },
@@ -288,7 +288,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: eclipse-aaf, autoapiframework and commonapi-python all returned a not-found response against the Python Package Index. The live lookalikes are not the framework: aaf is an unrelated eleven-release MIT package at 0.3.10 with zero classifiers, autoapi at 2.0.1 and commonapi at 0.0.1 both publish an empty licence field, and commonsapi 1.0.3 is a different project. The one AAF-adjacent language that is genuinely implementable, the Franca IDL application interface description, is already exercised by the landed franca_idl_u32 row through the pinned Franca parser, so an AAF row would double-count that same grammar under the name of the larger framework whose runtime this candidate cannot install.",
       "qualification": "Model/type import/export and generated API checks",
       "exercise_kind": null
     },
@@ -320,7 +320,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: yoriito, jaspar, yoriito-server, yoriito-client, vehicle-api and vapi all returned a not-found response against the Python Package Index, so no installable reference implementation of the Yoriito vehicle application framework is reachable in the pinned environment; the only nearby live artifacts are the score-cli 0.4.4 LGPL command-line wrapper measured under the SCORE probe and unrelated name collisions, none of which model the vehicle API node structures this row names.",
       "qualification": "Version-pinned Yoriito server/client and VSS value/availability semantics",
       "exercise_kind": null
     },
@@ -336,7 +336,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: agl, pyagl, homescreen, wayland-ivi and layerindex all returned a not-found response against the Python Package Index, and the two live names are unrelated: afb is an abstract factory broker for object graph construction and ivi is a viewer for peptide identifications from IMSB workflows. The Automotive Grade Linux platform is a Yocto/layer build whose APIs are C libraries and JSON manifest files, so nothing installable here exposes a binding to exercise in-process.",
       "qualification": "Rights-cleared APIs and actual AGL integration",
       "exercise_kind": null
     },
@@ -352,7 +352,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: vhal, android-vhal, pyvhal and vhal-client all returned a not-found response against the Python Package Index, and the live names are unrelated - binder is a lightweight mapping engine for SQL databases, pybinder has an empty summary, androguard plays with Android files. The measured vehicle HAL interface description lives in the Android source tree at hardware/interfaces/automotive/vehicle (the fetched page returned http 200) which is not pip-installable, and the container has no Android SDK or NDK: command -v for the aidl tool exited 1, finding nothing.",
       "qualification": "Property IDs/areas, permissions, availability, timestamp and AIDL",
       "exercise_kind": null
     },
@@ -367,7 +367,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: aidl, pyaidl, android-aidl, aidl-parser and aidlpy all returned a not-found response against the Python Package Index, and the Android Interface Definition Language compiler itself is absent from the consolidated container - the probe for the aidl executable exited 1 with nothing on the path, and no Android SDK or NDK is installed. Without the compiler no .aidl description can be turned into stubs, so there is no in-process exercise to record.",
       "qualification": "Binder typed calls, parcelables, versioning and process identity",
       "exercise_kind": null
     },
@@ -382,7 +382,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: soafee, pysoafee, soafee-spec and soafee-platform all returned a not-found response against the Python Package Index, and the specification repository measured as github.com/soafee/soafee-spec returned http 404 from this host. SOAFEE's platform description is a set of architecture specifications and reference firmware rather than an installable message contract, so no binding target exists for this candidate to exercise.",
       "qualification": "Deployment descriptor and independent target execution",
       "exercise_kind": null
     },
@@ -505,7 +505,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: pyfms 0.4.0 is a name collision with a machine-learning package: PyPI describes it as 'A Theano-based Python implementation of Factorization Machines' and its wheel contains optimizers.py, regularizers.py and transformers.py with zero fleet-management or SPN content, while its declared dependency theano>=0.8.0 resolves to a source-archive-only project whose build dies on Python 3.12, so it cannot be installed in the pinned environment at all. Separately measured: no already-pinned package reaches the FMS PGN and SPN message structures, so this target cannot gain an honest slice without a new pin that was not found.",
       "qualification": "Rights-cleared heavy-vehicle mappings, scaling and native CAN",
       "exercise_kind": null
     },
@@ -520,7 +520,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: no pinned or installable package models the ISO 11783 application-layer PGN set. can-j1939 2.0.12 holds a hardcoded 63-entry J1939 table that is entirely J1939-21 transport plus J1939-73 diagnostics and never mentions 11783 or ISOBUS, and scapy 2.8.0 contrib.j1939 models only J1939, J1939_TP_CM and J1939_TP_DT with zero ISOBUS hits, while the TP.CM and TP.DT multiplexing that does exist is already exercised by the landed J1939 row. Producing an ISOBUS slice would mean authoring the ISO 11783 PGN table in this repository, which is not a reference exercise against a published implementation.",
       "qualification": "Agricultural vehicle functions, task/controller semantics, hardware",
       "exercise_kind": null
     },
@@ -1294,7 +1294,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: the consolidated container has no Rust toolchain at all. Measured: rustc, cargo, rustup, rust-gdb and rust-lldb are each ABSENT, as are the directories /usr/lib/rustlib, /usr/local/rustup, /root/.cargo, /opt/rust, /usr/share/cargo and /usr/local/cargo, and the apt candidate lists for rustc and cargo came back empty. Only the system C toolchain (cc, gcc, ld) is present, so no Foreign Function Interface crate can be compiled and linked and then driven in-process. nvcc and hipcc and hipconfig are likewise ABSENT, which is also why the CUDA and ROCM rows are exercised through their published host bindings rather than through a compiled kernel.",
       "qualification": "ABI/lifetimes and cross-language integration",
       "exercise_kind": null
     },
@@ -1432,7 +1432,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: no pinned package models the ISO 15118 charge-control message set. Measured across the installed CAN, UDS and OCPP stacks, the literal token ISO15118 occurs in exactly two python files and both are enumeration tables, ocpp/v201/enums.py and ocpp/v16/enums.py, which merely name the standard as a connector value rather than carrying its messages; the SECC and EVCC exchanges need a TLS and EXI message layer that the pinned environment does not provide, and the two supporting names probed resolve to nothing - senml find_spec returned None and aiocoap find_spec returned None. The already-pinned ocpp row exercises the charge-station interface, not the vehicle-side ISO 15118 contract.",
       "qualification": "Rights-cleared vehicle/EVSE simulation and actual protocol, security and plug/charge",
       "exercise_kind": null
     },
@@ -1448,7 +1448,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: the CHAdeMO protocol is a CAN application-layer message set that no package in this candidate models. Measured: the case-insensitive token chademo and the exact token CHAdeMO each produce a single python file hit across the pinned CAN, UDS and OCPP stacks, ocpp/v201/enums.py, where the string appears only as an enumeration value, while can.j1939 is absent from the installed python-can distribution (ModuleNotFoundError) and cantools is not installed (ModuleNotFoundError), so no PGN registry exists in which a CHAdeMO message could be declared. Producing a slice would mean authoring the CHAdeMO CAN tables in this repository, which is not a reference exercise against a published implementation.",
       "qualification": "Rights-cleared charger/vehicle communication and bench tests",
       "exercise_kind": null
     },
@@ -1463,7 +1463,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: no reachable artifact carries the GB/T charging message profiles. Measured: can.j1939 is absent from the installed python-can distribution (ModuleNotFoundError: No module named 'can.j1939') and cantools is not installed (ModuleNotFoundError), so the J1939 PGN registry that a GB/T charging frame would extend is not present, and a scan of the pinned CAN, UDS and OCPP stacks found no GB/T charging message model; senml and aiocoap, the supporting formats for the newer charging profiles, both resolve to None in this environment. The row therefore stays unexecuted rather than transcribing a national profile by hand.",
       "qualification": "Pin applicable GB/T editions, rights and qualified vehicle/EVSE test bench",
       "exercise_kind": null
     },
@@ -1510,7 +1510,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: 3GPP authors no V2X message structure that this environment can exercise in-process. Its normative V2X contribution is the sidelink transport, QoS and control plane (TS 23.285, TS 23.434, TS 24.547 and the RRC sidelink configuration in TS 38.331), which needs a user equipment, a modem, a radio and a network rather than a codec, while the application message that rides on PC5 is the SAE J2735 and ETSI ITS structure that the landed sae_j2735_bsm_uper_u32 and etsi_its_cam_uper_u32 rows already carry through asn1tools, so a third repository-authored grammar under a 3GPP name would double-count a structure 3GPP does not author. The only genuine open C-ITS stack measured on the Python Package Index, v2xflexstack 0.12.0, pins asn1tools==0.165.0 and so is jointly unsatisfiable with this environment's asn1tools 0.169.0 - which would also break the version guard both landed ASN.1 slices share - and its C-V2X path wraps a shipped prebuilt shared library for the Qualcomm Telematics SDK, so it needs hardware; a word-boundary scan of that installed package found no 3GPP, sidelink or PC5 construct at all. Any future row here must state that it exercises a release-pinned sidelink or PC3 control-plane payload obtained from the rights holder, that no user equipment, modem, radio, PC5 interface, sidelink scheduling, QoS flow, base station or core network is exercised, and that no conformance to any 3GPP release is claimed.",
       "qualification": "Applicable release, radio/transport/operations and certified test equipment",
       "exercise_kind": null
     },
@@ -1525,7 +1525,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: this row names the message set of GB/T 45315-2025 and no machine-readable copy of that message set is reachable. The row's own reference URL was fetched and the publisher page is a bibliographic listing only (http 200, 24141 bytes, titled '国家标准|GB/T 45315-2025') with zero hits for asn.1, .asn, unpacked, .pdf or .zip, so the structures are held in a paid document this repository does not hold. Eleven plausible names returned http 404, and a word-boundary scan of the full project-name index (970,681 names from a 50,179,957-byte fetch of pypi.org/simple) found 15 names containing the v2x token and no Chinese LTE-V2X or C-ITS message implementation among them; the only real open C-ITS stack, v2xflexstack 0.12.0, pins asn1tools==0.165.0 and so conflicts with the pinned asn1tools 0.169.0, and its single GB/T occurrence is one docstring line about the SM2 curve inside IEEE 1609.2 generated base types. A repository-authored grammar was declined on substance: the LTE-V2X application payloads are the same position-based BSM and CAM structures the two landed ASN.1 slices already exercise through that compiler under other regional names, and a third grammar would read as though OAIF had validated a national standard it does not possess. A future row must state that the grammar is transcribed from a purchased, edition-identified copy held under an explicit redistribution right and that is repository-authored, and that no radio, sidelink, LTE-Uu carrier, network-management platform, CAISC or MIIT filing or conformance to the Chinese standard is exercised.",
       "qualification": "Actual standard edition, rights, message/behavior and test bench",
       "exercise_kind": null
     },
@@ -1555,7 +1555,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: the evidence for the Korean TTA ITS and connected-vehicle profiles could not be obtained by any route. The row's own reference URL is unreachable from this host, measured twice as 'curl: (56) Recv failure: Connection was reset' to ip 211.253.241.29 with http=000 in 0.945618 and 0.914755 seconds for two paths, while a control fetch of https://www.3gpp.org/ in the same session returned http=200 - the publisher endpoint refuses this connection rather than a general outage - so no TTA document, profile table or ASN.1 module was retrieved at all. Five plausible names returned http 404; a token scan of the full 970,681-name index found 140 korea-token projects that are weather, tourism, finance, real-estate and MCP data wrappers with zero vehicular ITS among them, 0 kgms names, and tta-token names that are unrelated (corrupt-tta, pylint-tta, tta-wrapper, toa-extractor). The one real C-ITS stack, v2xflexstack 0.12.0, conflicts with the pinned asn1tools 0.169.0 by pinning 0.165.0 and contains no Korean construct, measured as zero word-boundary hits for Korea and for TTA in its installed tree. The Korean ITS-Roaming and WAVE sets are profiles of the same ETSI CAM-DENM and SAE J2735 BSM structures the two landed slices already drive, so a third grammar would be the same tool under a profile name this repository has never opened. A future row must state that its structures were transcribed from a licensed, edition-identified TTA document held under an explicit redistribution right, that the grammar is repository-authored, and that no radio, WAVE or DSRC interface, LTE-V2X sidelink, Korean network management or authentication infrastructure, or conformance to any TTA or KS standard is exercised.",
       "qualification": "Identify applicable national profile editions with local standards partner and qualify",
       "exercise_kind": null
     },
@@ -1581,7 +1581,7 @@
       "state": "PLANNED_NOT_TESTED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: this row is a placeholder for proprietary OEM and supplier interfaces rather than a technology with a public grammar, and nothing rights-cleared exists to bind against. A token scan of the full project-name index (970,681 names from a 50,179,957-byte fetch of pypi.org/simple) returned 118 brand-token projects across tesla, ford, bmw, hyundai, kia, toyota, volvo, porsche, nissan, honda, gm, stellantis, byd, vw, volkswagen, mercedes, teslemetry and carconnectivity, and every one that could be fetched is either an unofficial client for the manufacturer's hosted account service or a name collision. An OEM cloud client cannot be exercised in-process without the network calls these slices forbid, and the closest genuinely offline artifact, tesla-protocol 6.3.2 (Apache-2.0, a pure wheel at 358,903 bytes, protobuf bindings that resolve cleanly beside this runner's protobuf 7.37.1), carries in its 505-character description and across 27 releases zero occurrences of unofficial, authorized, proprietary or any rights statement - so nothing measurable shows the publisher authorisation this row's own qualification column requires, and one unofficial North American binding set cannot discharge a row whose regions field lists twelve regions. A future row must name the specific OEM and interface and state that the exercise runs the manufacturer's own contract-issued specification and reference implementation under a written redistribution right held by OAIF, in-process against synthetic data, and that no vehicle, OEM cloud account, owner credential, dealer or telemetry service, over-the-air path or OEM approval or interoperability is exercised or implied.",
       "qualification": "Obtain publisher authorization and exact native specification; no inferred access or compliance",
       "exercise_kind": null
     }
