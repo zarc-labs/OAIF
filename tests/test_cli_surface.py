@@ -377,6 +377,56 @@ class CliSurface(unittest.TestCase):
             self.assertNotIn("| head", run,
                              "head closes a pipe early and exits 141 under pipefail; drain with sed")
 
+    def test_cli_ci_publishes_a_self_checking_evidence_set(self):
+        """The consolidated verdict must outlive its own job log, and an empty set must be red.
+
+        Audit item F14 was that the freeze evidence existed only in retention-limited logs. These
+        are the shape assertions that keep that from being quietly undone: one artifact, pinned
+        action, explicit retention, a refusal on an empty file set, an always() guard so a red
+        campaign still publishes the evidence that explains it, and an evidence root outside the
+        working tree (oaif/baseline.py refuses to pin uncommitted bytes, so evidence written inside
+        the repository would fail the very freeze check it records).
+        """
+        workflow = yaml.safe_load(VERIFY.read_text(encoding="utf-8"))
+        steps = workflow["jobs"]["verify"]["steps"]
+        uploads = [step for step in steps
+                   if step.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual(len(uploads), 1, "the evidence route must be one upload, not several")
+        upload = uploads[0]
+        sha = upload["uses"].split("@", 1)[1]
+        self.assertRegex(sha, r"\A[0-9a-f]{40}\Z", "the upload action must be pinned to a commit")
+        options = upload["with"]
+        self.assertEqual(options["if-no-files-found"], "error",
+                         "an empty evidence set has to fail the run, not warn")
+        self.assertIsInstance(options["retention-days"], int)
+        self.assertTrue(1 <= options["retention-days"] <= 90,
+                        "retention must be explicit and inside the documented ceiling")
+        self.assertEqual(upload["if"], "always()",
+                         "a red campaign is exactly when the evidence is needed")
+        self.assertNotIn("GITHUB_WORKSPACE", options["path"])
+        self.assertIn("runner.temp", options["path"],
+                      "evidence must not be written into the tracked working tree")
+        named = [step for step in steps if step.get("name") == "Assemble the durable verification evidence"]
+        self.assertEqual(len(named), 1, "the evidence assembly step is a named contract")
+        assemble = named[0]
+        self.assertEqual(assemble["if"], "always()")
+        for artifact in ("baseline-verify.json", "digest-index.json", "site-record.json",
+                         "suite-census.json", "unittest-discover.log", "evidence-manifest.json"):
+            self.assertIn(artifact, assemble["run"], f"{artifact} left the evidence set")
+        self.assertIn("sys.exit(1)", assemble["run"],
+                      "the assembler no longer refuses an incomplete evidence set")
+        campaign = [step for step in steps if "unittest discover -s tests" in step.get("run", "")]
+        self.assertEqual(len(campaign), 1, "the consolidated campaign left the required job")
+        self.assertIn("tee", campaign[0]["run"],
+                      "redirecting the campaign instead of teeing it loses the console record")
+        # Nothing credential-shaped may ride into the artifact, by the site's own standard.
+        raw = VERIFY.read_bytes()
+        for shape in (b"-----BEGIN", b"ghp_", b"github_pat_", b"gho_", b"xox",
+                      b"Authorization: Bearer"):
+            self.assertNotIn(shape, raw)
+        for run in [step.get("run", "") for step in steps]:
+            self.assertNotIn("secrets.", run, "no workflow secret may be written to an artifact")
+
     def test_cli_qualification_template_and_assess_execute(self):
         """The qualification pair round-trips through the CLI for a real catalog target.
 
