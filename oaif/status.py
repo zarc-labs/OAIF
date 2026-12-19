@@ -22,16 +22,28 @@ declared identity scheme:
   ``$id`` addresses under ``PAGES_BASE_URL``. An ``$id`` that does not address
   that exact file under the published base is a build refusal, not a silent 404,
   so the site cannot advertise an identity it does not serve;
-* every repository file that an already-published document cites by relative
-  Markdown path is published too, so the candidate specification is not served
-  with dead references; a citation to a directory, a missing path or a path
-  outside the repository is listed under ``document_citations`` instead of being
-  dropped silently;
+* the governance records the published claim rests on are served beside it: the
+  candidate gate record named by ``statements`` and the freeze manifest for the
+  candidate version. A reader can therefore compare the published gate values with
+  the file the record says they were copied verbatim from;
+* every repository file that an already-published document cites is published too,
+  so the candidate specification is not served with dead references. Citations are
+  read in both forms the documents use: a relative Markdown link, resolved against
+  the citing document, and an inline code path, resolved against the repository
+  root. A Markdown link to a missing path or a path outside the repository is
+  listed under ``document_citations`` instead of being dropped silently; a citation
+  to a directory is served file by file, and any member that could not be published
+  is recorded rather than hidden;
+* ``index.html`` is generated from that same derived state so the site has a landing
+  page, and it is listed in the record like any other published artifact.
 * nothing else reaches the artifact, and each published file is pinned by
-  SHA-256 in the record published beside it.
+  SHA-256 in the record published beside it. A generated file carries
+  ``generated`` instead of a repository ``source``.
 
-For a given commit the output is deterministic and byte-identical across runs: no
-timestamp, host or environment value is included.
+For a given commit and interpreter the output is deterministic and byte-identical
+across runs: no timestamp, host or path value is included. The one value not read
+from a committed file is the interpreter version named by the publishing workflow,
+recorded so the publisher of the surface is identifiable.
 
 Usage:
     python -m oaif.status --commit <40-hex>                     # record to stdout
@@ -42,7 +54,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import os
+import platform
 import re
 import stat
 import sys
@@ -57,13 +71,25 @@ from .contract import InvalidContract, MAX_BYTES, ROOT, canonical, fail, load, r
 PAGES_BASE_URL = "https://zarc-labs.github.io/OAIF"
 SITE_FORMAT = "oaif.site-status/2"
 GATES_FILE = "governance/release-gates.json"
+GOVERNANCE_DIR = "governance"
+# The freeze manifest is named after the candidate version it freezes, the same convention
+# oaif/baseline.py writes it under. The name is derived from the gate record rather than
+# hardcoded, so the published provenance cannot point at a stale version.
+BASELINE_NAME = "baseline-{version}.json"
 STATUS_FILE = "status.json"
+INDEX_FILE = "index.html"
 SCHEMA_DIR = "schemas"
 SPEC_DIR = "specification"
 MAX_SITE_BYTES = 8 * MAX_BYTES
 MAX_SITE_FILES = 512
 COMMIT_RX = re.compile(r"\A[0-9a-f]{40}\Z")
 LINK_RX = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+# A document also names repository files in inline code spans, e.g. `requirements.txt`.
+# Those are identifiers of a path in the repository, not document-relative links, so they
+# are resolved against the repository root. Only a conservative path shape is considered,
+# and a shape that names no committed file is treated as prose rather than a dead link.
+CODE_RX = re.compile(r"`([^`\n]+)`")
+PATHISH_RX = re.compile(r"\A[A-Za-z0-9][A-Za-z0-9._/-]*\Z")
 NOT_ASSERTED = (
     "approval", "acceptance", "certification", "conformance", "independent review",
     "normative admission", "production qualification", "release authorization",
@@ -181,7 +207,54 @@ def document_citations(raw: bytes, doc_rel: str) -> list[str]:
     return seen
 
 
-def surface() -> tuple[list[dict[str, Any]], dict[str, bytes], dict[str, str], dict[str, list[dict[str, str]]]]:
+def inline_code_citations(raw: bytes) -> list[str]:
+    """Repository-relative paths named by inline code spans, resolved against the root.
+
+    An inline code span is a path identifier, not a link: ``bindings/README.md`` writing
+    `requirements.txt` means the repository-root file, not ``bindings/requirements.txt``.
+    Only path-shaped tokens are considered and each is checked for existence by the caller,
+    so prose such as `opc.tcp` or `127.0.0.1` neither publishes a file nor reports a gap.
+    """
+    found: list[str] = []
+    for token in CODE_RX.findall(raw.decode("utf-8", errors="replace")):
+        token = token.strip()
+        if not PATHISH_RX.match(token) or "://" in token:
+            continue
+        if "/" not in token and "." not in token:
+            continue
+        rel = normpath(token)
+        if rel.startswith("..") or rel.split("/")[0].startswith("."):
+            continue
+        if rel not in found:
+            found.append(rel)
+    return found
+
+
+def directory_members(rel: str) -> tuple[list[str], list[dict[str, str]]]:
+    """Publishable files directly inside a cited directory, plus what had to be left out."""
+    directory = ROOT / rel
+    files: list[str] = []
+    skipped: list[dict[str, str]] = []
+    for name in sorted(os.listdir(directory)):
+        child = f"{rel}/{name}"
+        source = ROOT / child
+        if source.is_symlink():
+            skipped.append({"citation": child, "reason": "SYMLINK_NOT_PUBLISHED"})
+        elif source.is_dir():
+            skipped.append({"citation": child, "reason": "SUBDIRECTORY_NOT_PUBLISHED"})
+        elif source.is_file():
+            files.append(child)
+        else:
+            skipped.append({"citation": child, "reason": "NOT_A_PLAIN_FILE"})
+    return files, skipped
+
+
+def provenance_files(candidate_version: str) -> tuple[str, ...]:
+    """Repository files a reader needs in order to check the published claims verbatim."""
+    return (GATES_FILE, f"{GOVERNANCE_DIR}/{BASELINE_NAME.format(version=candidate_version)}")
+
+
+def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, bytes], dict[str, str], dict[str, list[dict[str, str]]]]:
     """Derive the publishable manifest, its exact bytes and the declared identities."""
     entries: dict[str, dict[str, Any]] = {}
     blobs: dict[str, bytes] = {}
@@ -216,46 +289,177 @@ def surface() -> tuple[list[dict[str, Any]], dict[str, bytes], dict[str, str], d
                 fail("status", f"{rel}: only plain files in {directory}/ are publishable")
             publish(rel, rel, read_published(rel))
 
+    # The record states its gate values are copied verbatim from the gate record, so the gate
+    # record and the freeze manifest it points at are published beside it: a reader can compare
+    # them instead of taking the claim on trust. Named files, never a directory wildcard.
+    for rel in provenance_files(candidate_version):
+        publish(rel, rel, read_published(rel))
+
     for source_rel, site_rel, artifact_id in declared_identities():
         if publish(site_rel, source_rel, blobs[source_rel], artifact_id):
             identities[site_rel] = artifact_id
 
     queue = sorted(path for path in entries if path.endswith(".md"))
     scanned = 0
+    seen_pairs: set[tuple[str, str]] = set()
     while queue:
         doc_rel = queue.pop(0)
         scanned += 1
         if scanned > MAX_SITE_FILES:
             fail("status", "document citation closure did not settle")
-        for rel in document_citations(blobs[doc_rel], doc_rel):
+        text = blobs[doc_rel]
+        # Markdown links are document-relative and a dead one is a gap. Inline code spans name
+        # repository paths from the root and a shape that matches no file is prose, not a gap.
+        targets = [(rel, True) for rel in document_citations(text, doc_rel)]
+        targets += [(rel, False) for rel in inline_code_citations(text)]
+        for rel, strict in targets:
+            if (doc_rel, rel) in seen_pairs:
+                continue
             source = ROOT / rel
-            if rel.startswith("..") or rel.split("/")[0].startswith("."):
+            if strict and (rel.startswith("..") or rel.split("/")[0].startswith(".")):
+                seen_pairs.add((doc_rel, rel))
                 reason = "OUTSIDE_REPOSITORY" if rel.startswith("..") else "HIDDEN_PATH"
                 citations["not_published"].append(
                     {"cited_from": doc_rel, "citation": rel, "reason": reason})
                 continue
-            if rel not in blobs and source.is_dir():
-                citations["not_published"].append(
-                    {"cited_from": doc_rel, "citation": rel, "reason": "DIRECTORY_NOT_PUBLISHED"})
+            if rel in blobs:
+                seen_pairs.add((doc_rel, rel))
+                citations["published"].append({"cited_from": doc_rel, "citation": rel,
+                                               "sha256": entries[rel]["sha256"]})
                 continue
-            if rel not in blobs and not os.path.isfile(source):
-                citations["not_published"].append(
-                    {"cited_from": doc_rel, "citation": rel, "reason": "MISSING_IN_REPOSITORY"})
+            if source.is_dir():
+                # A cited directory is served file by file. The recorded exception disappears only
+                # because every member is published, never because the exception was suppressed.
+                members, skipped = directory_members(rel)
+                seen_pairs.add((doc_rel, rel))
+                for item in skipped:
+                    citations["not_published"].append({"cited_from": doc_rel, **item})
+                if not members:
+                    citations["not_published"].append(
+                        {"cited_from": doc_rel, "citation": rel,
+                         "reason": "DIRECTORY_NOT_PUBLISHED"})
+                    continue
+                for child in members:
+                    publish(child, child, read_published(child))
+                    if child.endswith(".md"):
+                        queue.append(child)
+                    citations["published"].append({"cited_from": doc_rel, "citation": child,
+                                                   "via_directory": rel,
+                                                   "sha256": entries[child]["sha256"]})
                 continue
-            if rel not in blobs:
-                publish(rel, rel, read_published(rel))
-                if rel.endswith(".md"):
-                    queue.append(rel)
+            if not os.path.isfile(source):
+                if strict:
+                    seen_pairs.add((doc_rel, rel))
+                    citations["not_published"].append(
+                        {"cited_from": doc_rel, "citation": rel,
+                         "reason": "MISSING_IN_REPOSITORY"})
+                continue
+            publish(rel, rel, read_published(rel))
+            if rel.endswith(".md"):
+                queue.append(rel)
+            seen_pairs.add((doc_rel, rel))
             citations["published"].append({"cited_from": doc_rel, "citation": rel,
                                            "sha256": entries[rel]["sha256"]})
     return [entries[path] for path in sorted(entries)], blobs, identities, citations
+
+
+def landing_page(record: dict[str, Any]) -> bytes:
+    """Render the site landing page from derived state, so the surface has one entry point.
+
+    Every number on the page is measured from the record it is generated from: nothing here is a
+    hand-written count, and no timestamp, host or branch value is emitted, so a second generation
+    at the same revision on the same interpreter is byte-identical. The page carries the same
+    unresolved gate values as ``status.json`` and states its own limits; it asserts no approval.
+    """
+    published = record["published"]
+    derived = [item for item in published["files"] if item["path"] != INDEX_FILE]
+    counts = {"artifacts": len(derived), "bytes": sum(item["bytes"] for item in derived),
+              "gates": len(record["gates"]), "profiles": record["profiles"]["total"],
+              "identities": len(published["canonical_schema_ids"])}
+    this = record["this_record"]
+    esc = html.escape
+    gate_rows = "".join(f"<tr><td><code>{esc(str(k))}</code></td><td>{esc(str(v))}</td></tr>"
+                        for k, v in sorted(record["gates"].items()))
+    artifact_rows = "".join(
+        f"<tr><td><a href='/{esc(i['path'])}'><code>{esc(i['path'])}</code></a></td>"
+        f"<td><code>{esc(i['sha256'])}</code></td><td>{i['bytes']}</td></tr>" for i in derived)
+    identity_items = "".join(f"<li><code>{esc(str(a))}</code></li>"
+                             for a in published["canonical_schema_ids"])
+    group_rows = "".join(f"<tr><td><code>{esc(str(k))}</code></td><td>{len(v)}</td></tr>"
+                         for k, v in sorted(record["profiles"]["groups"].items()))
+    binding_rows = "".join(f"<tr><td><code>{esc(str(k))}</code></td><td>{esc(str(v))}</td></tr>"
+                           for k, v in sorted(record["bindings"].items()))
+    statement_items = "".join(f"<li>{esc(str(s))}</li>" for s in record["statements"])
+    baseline_file = provenance_files(record["candidate_version"])[1]
+    head = ("<!DOCTYPE html>\n<html lang='en'>\n<head>\n<meta charset='utf-8'>\n"
+            "<meta name='viewport' content='width=device-width,initial-scale=1'>\n"
+            f"<title>OAIF {esc(str(record['candidate_version']))} candidate surface</title>\n"
+            "<style>body{font:15px/1.5 system-ui,sans-serif;margin:2rem auto;max-width:62rem;"
+            "padding:0 1rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;"
+            "padding:.25rem .5rem;text-align:left;vertical-align:top}code{font-family:ui-monospace,"
+            "monospace}h2{margin-top:2rem}.note{border-left:4px solid #b00;padding:.5rem 1rem;"
+            "background:#fff4f4}</style>\n</head>\n<body>\n")
+    title = (f"<h1>OAIF {esc(str(record['candidate_version']))} candidate surface</h1>\n"
+             f"<p>Candidate state <strong>{esc(str(record['candidate_state']))}</strong>; reference "
+             f"implementation version <code>{esc(str(record['oaif_version']))}</code>; published "
+             f"revision <code>{esc(str(record['commit']))}</code>. Generated by "
+             f"<code>{esc(str(this['generated_by']))}</code> with Python "
+             f"<code>{esc(this['toolchain']['python_version_banner'])}</code>. Machine-readable "
+             "form: <a href='/status.json'><code>status.json</code></a>.</p>\n")
+    note = ("<div class='note'><p>This surface records no approval. It names no reviewer, approver "
+            f"or decision date (<code>human_decision: {esc(str(this['human_decision']))}</code>) and "
+            "does not evaluate the verification verdict "
+            f"(<code>{esc(str(this['verification_verdict']))}</code>).</p></div>\n")
+    gates = (f"<h2>Gate record ({counts['gates']} gates, copied verbatim)</h2>\n<p>Values are copied "
+             f"unchanged from <a href='/{esc(GATES_FILE)}'><code>{esc(GATES_FILE)}</code></a> at the "
+             "published revision. The freeze manifest is served at "
+             f"<a href='/{esc(baseline_file)}'><code>{esc(baseline_file)}</code></a>.</p>\n"
+             f"<table><thead><tr><th>gate</th><th>value</th></tr></thead><tbody>{gate_rows}"
+             "</tbody></table>\n")
+    profiles = (f"<h2>Reference implementation ({counts['profiles']} declared profiles)</h2>\n"
+                f"<table><thead><tr><th>exercise category</th><th>declared names</th></tr></thead>"
+                f"<tbody>{group_rows}</tbody></table>\n"
+                "<h2>Binding catalog counts</h2>\n<table><thead><tr><th>measure</th>"
+                f"<th>value</th></tr></thead><tbody>{binding_rows}</tbody></table>\n")
+    artifacts = (f"<h2>Published artifacts ({counts['artifacts']} repository files, "
+                 f"{counts['bytes']} bytes)</h2>\n<p>Each file is pinned by SHA-256 here and in "
+                 "<a href='/status.json'><code>status.json</code></a>. A generated file carries "
+                 "<code>generated</code> instead of a repository source.</p>\n"
+                 "<table><thead><tr><th>site path</th><th>sha256</th><th>bytes</th></tr></thead>"
+                 f"<tbody>{artifact_rows}</tbody></table>\n"
+                 f"<h2>Canonical schema identities ({counts['identities']})</h2>\n<p>Each declared "
+                 "<code>$id</code> is served at the exact address it names:</p>\n"
+                 f"<ul>{identity_items}</ul>\n")
+    limits = ("<h2>What this record does not assert</h2>\n<p>Nothing published here is: "
+              + ", ".join(esc(str(s)) for s in this["records_no"]) + ".</p>\n"
+              "<h2>Statements carried by the record</h2>\n<ul>" + statement_items + "</ul>\n")
+    return (head + title + note + gates + profiles + artifacts + limits + "</body>\n</html>\n"
+            ).encode("utf-8")
+
+
+def toolchain_identity() -> dict[str, str]:
+    """Measure the interpreter that ran the generator, so the publisher is identifiable.
+
+    This is the one value in the record that is not read from a committed file. It names no host,
+    path or timestamp, and it attests nothing: it records which interpreter produced the bytes.
+    """
+    version = platform.python_version()
+    return {
+        "implementation": platform.python_implementation(),
+        "measured_by": "platform.python_version() at generation time; .github/workflows/publish.yml "
+                       "pins the same interpreter point release as .github/workflows/verify.yml",
+        "not_a": "supply-chain attestation, signature or provenance record; it names the "
+                 "interpreter that ran the generator and verifies nothing about it",
+        "python_version": version,
+        "python_version_banner": f"Python {version}",
+    }
 
 
 def build(commit: str) -> tuple[dict[str, Any], list[tuple[str, bytes]]]:
     """Return (status record, [(published path, exact bytes)]) for one revision."""
     require_commit(commit)
     gates = gate_record()
-    files, blobs, identities, citations = surface()
+    files, blobs, identities, citations = surface(gates["candidate_version"])
     record = {
         "format": SITE_FORMAT,
         "oaif_version": __version__,
@@ -270,17 +474,20 @@ def build(commit: str) -> tuple[dict[str, Any], list[tuple[str, bytes]]]:
             "canonical_schema_ids": [identities[path] for path in sorted(identities)],
             "files": files,
             "file_count": len(files),
+            "index_path": INDEX_FILE,
             "status_path": STATUS_FILE,
             "total_bytes": sum(item["bytes"] for item in files),
         },
         "document_citations": citations,
         "this_record": {
-            "derived_from": ["oaif/__init__.py", GATES_FILE, "oaif/catalog.py",
+            "derived_from": ["oaif/__init__.py", GATES_FILE,
+                             provenance_files(gates["candidate_version"])[1], "oaif/catalog.py",
                              "bindings/catalog.json", "schemas/", "specification/"],
             "generated_by": "oaif/status.py from committed repository state at build time",
             "human_decision": "NONE_RECORDED",
             "records_no": list(NOT_ASSERTED),
             "revision_source": "commit supplied by the publishing workflow",
+            "toolchain": toolchain_identity(),
             "verification_verdict": "NOT_EVALUATED_BY_THIS_RECORD",
         },
         "statements": [
@@ -295,6 +502,21 @@ def build(commit: str) -> tuple[dict[str, Any], list[tuple[str, bytes]]]:
             "No artifact published here is signed, and nothing published here is an approval.",
         ],
     }
+    # The landing page is generated rather than committed, so it carries no repository source.
+    # It is rendered from the record above, then added to the manifest before serialisation so
+    # status.json describes exactly the built surface, including the page itself.
+    index_raw = landing_page(record)
+    blobs[INDEX_FILE] = index_raw
+    files.append({"bytes": len(index_raw), "generated": "oaif/status.py", "path": INDEX_FILE,
+                  "sha256": hashlib.sha256(index_raw).hexdigest()})
+    files.sort(key=lambda item: item["path"])
+    total_bytes = sum(item["bytes"] for item in files)
+    if len(files) > MAX_SITE_FILES:
+        fail("status", f"published file count exceeds {MAX_SITE_FILES}")
+    if total_bytes > MAX_SITE_BYTES:
+        fail("status", f"published surface exceeds {MAX_SITE_BYTES} bytes")
+    record["published"]["file_count"] = len(files)
+    record["published"]["total_bytes"] = total_bytes
     payload = canonical(record) + b"\n"
     return record, [(item["path"], blobs[item["path"]]) for item in files] + [(STATUS_FILE, payload)]
 

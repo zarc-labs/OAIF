@@ -1,11 +1,16 @@
 name: Publish OAIF candidate Pages surface
-# Publishes exactly three things, all of them derived from the repository at one exact
-# commit by oaif/status.py: the machine-readable schemas under schemas/ and under the
-# versioned path each schema's own $id addresses, so the declared canonical identities
-# such as https://zarc-labs.github.io/OAIF/schemas/2/interface.schema.json stop being a
-# 404; the candidate specification markdown, plus the repository files those documents
-# cite by relative path so the published docs carry no dead references; and status.json,
-# whose gate values are copied verbatim from governance/release-gates.json.
+# Publishes only things derived from the repository at one exact commit by oaif/status.py:
+# the machine-readable schemas under schemas/ and under the versioned path each schema's own
+# $id addresses, so the declared canonical identities such as
+# https://zarc-labs.github.io/OAIF/schemas/2/interface.schema.json stop being a 404; the
+# candidate specification markdown; the governance records the published record cites as its
+# own provenance (governance/release-gates.json and the freeze manifest), so a reader can
+# check the "copied verbatim" claim instead of taking it on trust; every repository file an
+# already-published document cites, whether the citation is a relative Markdown link or an
+# inline code path resolved from the repository root, so the published docs carry no dead
+# references; a generated index.html landing page rendered from that same derived state; and
+# status.json, whose gate values are copied verbatim from governance/release-gates.json and
+# which names the interpreter that generated it.
 #
 # Nothing here asserts approval of anything. The record publishes NOT_APPROVED,
 # NOT_GRANTED, NOT_RUN, NOT_RECORDED, NOT_AUTHORIZED and BLOCKED unchanged, records no
@@ -17,6 +22,9 @@ name: Publish OAIF candidate Pages surface
 # Residual gap, stated rather than hidden: this workflow is not itself a required check,
 # so a direct push to main publishes whatever main carries at that revision, and any
 # job-level gate would only be self-reported. Repository settings are not changed here.
+# The generated record embeds the interpreter version, so byte-identical regeneration below
+# holds within one toolchain; a later interpreter produces a different toolchain line and the
+# same repository bytes.
 on:
   push:
     branches: [main]
@@ -40,7 +48,12 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: '3.12'
+          # Pinned to the same interpreter point release as .github/workflows/verify.yml so the
+          # publisher and the verifier run identical code, and so the interpreter version the
+          # generated record embeds is a declared value rather than a floating minor release.
+          python-version: '3.12.16'
+      - name: Report the publisher toolchain
+        run: python -V
       - run: python -m pip install -r requirements.txt
       - name: Resolve the published revision
         id: revision
@@ -65,7 +78,7 @@ jobs:
           OAIF_SITE: ${{ runner.temp }}/oaif-site
         run: |
           python - <<'PY'
-          import json, os, pathlib
+          import json, os, pathlib, platform
           site = pathlib.Path(os.environ["OAIF_SITE"])
           record = json.loads((site / "status.json").read_text(encoding="utf-8"))
           print("candidate", record["candidate_version"], record["candidate_state"])
@@ -75,6 +88,25 @@ jobs:
               print("serves", artifact_id)
           print("files", record["published"]["file_count"], "bytes", record["published"]["total_bytes"])
           print("gates", json.dumps(record["gates"], sort_keys=True))
+          # The site must have an entry point, and must serve the governance records the
+          # published provenance claim points at, or that claim is unverifiable by a reader.
+          assert (site / record["published"]["index_path"]).is_file(), "landing page not served"
+          assert (site / "governance" / "release-gates.json").is_file(), "gate record not served"
+          manifest = "governance/baseline-%s.json" % record["candidate_version"]
+          assert (site / manifest).is_file(), f"freeze manifest {manifest} not served"
+          # Every citation the record says it published must actually be served at that path.
+          for item in record["document_citations"]["published"]:
+              assert (site / item["citation"]).is_file(), item["citation"]
+          print("serves", record["published"]["index_path"], "governance/release-gates.json", manifest)
+          print("published citations", len(record["document_citations"]["published"]),
+                "recorded gaps", len(record["document_citations"]["not_published"]))
+          for item in record["document_citations"]["not_published"]:
+              print("recorded gap", item["citation"], item["reason"])
+          # The record names the interpreter that generated it.
+          toolchain = record["this_record"]["toolchain"]
+          assert toolchain["python_version"] == platform.python_version(), toolchain
+          assert toolchain["python_version_banner"] == "Python " + platform.python_version()
+          print("generator", toolchain["python_version_banner"])
           PY
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
