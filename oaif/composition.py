@@ -133,8 +133,18 @@ def _count(value, where: str) -> int:
 
 def _identity_major(token, where: str) -> str:
     """The dialect major segment of an ``oaif[.<kind>]/<version>`` identity or a bare version."""
-    if not isinstance(token, str) or ("/" in token and not token.startswith("oaif")):
+    if not isinstance(token, str):
         fail(where, f"{str(token)[:80]!r} is not an OAIF identity")
+    if "/" in token:
+        # The namespace is exactly ``oaif`` or ``oaif.<kind>``. A token that only starts with
+        # those letters names a different dialect family and must not resolve as this one.
+        head = token.split("/", 1)[0]
+        family = head[len("oaif."):] if head.startswith("oaif.") else ""
+        letters = "abcdefghijklmnopqrstuvwxyz"
+        shaped = bool(family) and family[0] in letters and all(
+            c in letters + "0123456789-" for c in family)
+        if head != "oaif" and not shaped:
+            fail(where, f"{token[:80]!r} is not an OAIF identity")
     major = token.rsplit("/", 1)[-1].split(".", 1)[0]
     if not major.isdigit():
         fail(where, f"cannot read a dialect major version from {token[:80]!r}")

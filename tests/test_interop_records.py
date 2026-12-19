@@ -176,6 +176,21 @@ class InteropRecords(unittest.TestCase):
             with self.subTest(instant=instant), self.assertRaises(InvalidContract):
                 validate_offer(broken, self.doc)
 
+    def test_offset_instant_denotes_the_same_utc_instant(self):
+        # RFC 3339 admits an offset and any sub-second precision; the review compares one UTC
+        # timeline, so an offset-bearing instant denotes the same moment and must not be refused.
+        record = offer(self.doc, self.bind)
+        baseline = validate_offer(record, self.doc, as_of=AS_OF)
+        for instant in ("2026-06-01T02:00:00+02:00", "2026-05-31T22:00:00-02:00",
+                        "2026-06-01T00:00:00.123Z", "2026-06-01t00:00:00z"):
+            with self.subTest(instant=instant):
+                outcome = validate_offer(record, self.doc, as_of=instant)
+                self.assertEqual(outcome["status"], baseline["status"])
+        for instant in ("2026-06-01T02:00:00+2:00", "2026-06-01T00:00:00+0200",
+                        "2026-06-01T00:00:00.1234567890Z"):
+            with self.subTest(malformed=instant), self.assertRaises(InvalidContract):
+                validate_offer(record, self.doc, as_of=instant)
+
     def test_qualification_evidence_is_identified_never_resolved(self):
         referenced = offer(self.doc, self.bind, qualification={
             "state": "REFERENCED", "report_sha256": "2" * 64, "refs": ["synthetic:campaign"]})

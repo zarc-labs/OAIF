@@ -1,10 +1,13 @@
 """Derive the published candidate status record from committed repository state.
 
-The public OAIF surface is generated at build time from four real inputs and
+The public OAIF surface is generated at build time from committed repository state and
 nothing else: the declared reference-implementation version
 (``oaif.__version__``), the candidate gate record
 (``governance/release-gates.json``), the profile and binding-catalog counts
-(``oaif.catalog``) and the exact commit the publishing workflow passes in. Every
+(``oaif.catalog``) and the exact commit the publishing workflow passes in. A cited
+directory is enumerated through the repository's tracked-file census
+(``oaif.baseline.tracked_paths``), so host-created bytes such as a compiled cache are
+not repository content and never reach the surface. Every
 governance value is a verbatim copy of a committed gate string, so a recorded
 ``NOT_APPROVED``, ``NOT_GRANTED``, ``NOT_RUN``, ``NOT_RECORDED``,
 ``NOT_AUTHORIZED`` or ``BLOCKED`` reaches the published site unchanged.
@@ -32,8 +35,9 @@ declared identity scheme:
   the citing document, and an inline code path, resolved against the repository
   root. A Markdown link to a missing path or a path outside the repository is
   listed under ``document_citations`` instead of being dropped silently; a citation
-  to a directory is served file by file, and any member that could not be published
-  is recorded rather than hidden;
+  to a directory is served file by file at every depth, considering only paths the
+  repository tracks, and any tracked member that could not be published is recorded
+  rather than hidden;
 * ``index.html`` is generated from that same derived state so the site has a landing
   page, and it is listed in the record like any other published artifact.
 * nothing else reaches the artifact, and each published file is pinned by
@@ -65,6 +69,7 @@ from posixpath import normpath
 from typing import Any
 
 from . import __version__
+from .baseline import tracked_paths
 from .catalog import ALL_PROFILES, PROFILE_GROUPS, summary as catalog_summary
 from .contract import InvalidContract, MAX_BYTES, ROOT, canonical, fail, load, read_local_schema
 
@@ -231,21 +236,26 @@ def inline_code_citations(raw: bytes) -> list[str]:
 
 
 def directory_members(rel: str) -> tuple[list[str], list[dict[str, str]]]:
-    """Publishable files directly inside a cited directory, plus what had to be left out."""
-    directory = ROOT / rel
+    """Publishable repository files at any depth inside a cited directory, plus what was left out.
+
+    Two bounds make a cited directory fully servable rather than structurally unsatisfiable:
+    the walk descends to every depth, so a directory that itself contains directories has
+    members, and only paths the repository tracks are considered, so bytes a host build
+    created below a cited directory (a compiled cache, for instance) neither enter the
+    published surface nor open a citation gap. A tracked path that is a symlink or not a
+    regular file is recorded instead of hidden.
+    """
+    prefix = rel.rstrip("/") + "/"
     files: list[str] = []
     skipped: list[dict[str, str]] = []
-    for name in sorted(os.listdir(directory)):
-        child = f"{rel}/{name}"
-        source = ROOT / child
+    for child in (p for p in tracked_paths() if p.startswith(prefix)):
+        source = ROOT / PurePosixPath(child)
         if source.is_symlink():
             skipped.append({"citation": child, "reason": "SYMLINK_NOT_PUBLISHED"})
-        elif source.is_dir():
-            skipped.append({"citation": child, "reason": "SUBDIRECTORY_NOT_PUBLISHED"})
-        elif source.is_file():
-            files.append(child)
-        else:
+        elif not source.is_file():
             skipped.append({"citation": child, "reason": "NOT_A_PLAIN_FILE"})
+        else:
+            files.append(child)
     return files, skipped
 
 
@@ -328,8 +338,9 @@ def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, byt
                                                "sha256": entries[rel]["sha256"]})
                 continue
             if source.is_dir():
-                # A cited directory is served file by file. The recorded exception disappears only
-                # because every member is published, never because the exception was suppressed.
+                # A cited directory is served file by file, at every depth. The recorded exception
+                # disappears only because every tracked member is published, never because the
+                # exception was suppressed.
                 members, skipped = directory_members(rel)
                 seen_pairs.add((doc_rel, rel))
                 for item in skipped:

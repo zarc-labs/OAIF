@@ -80,7 +80,7 @@ Evidence levels: the following 55 sources were surfaced from public searches and
 | S44 | ASAM standards catalog | https://www.asam.net/standards/ | Standards overview | Diagnostics, simulation, testing, calibration, measurement |
 | S45 | ASAM SOVD | https://www.asam.net/standards/detail/sovd/ | Standards overview | Service-oriented diagnostics |
 | S46 | Eclipse OpenSOVD | https://projects.eclipse.org/projects/automotive.opensovd | Open-source initiative | SOVD implementation |
-| S47 | Android Automotive VHAL | https://source.android.com/docs/automotive/vhal?authuser=377174373 | Open-source documentation | Vehicle property abstraction |
+| S47 | Android Automotive VHAL | https://source.android.com/docs/automotive/vhal | Open-source documentation | Vehicle property abstraction |
 | S48 | ISO 26262 series overview | https://www.iso.org/publication/PUB200262.html | Standards overview | Functional safety lifecycle |
 | S49 | ISO 21448 overview | https://www.iso.org/standard/77490.html | Standards overview | Safety of intended functionality |
 | S50 | ISO/SAE 21434 overview | https://www.iso.org/standard/70918.html | Standards overview | Cybersecurity engineering |

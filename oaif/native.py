@@ -255,8 +255,12 @@ def onnx_cpu(contract,p,value,runner,library):
     with tempfile.TemporaryDirectory() as td:
         artifact=Path(td)/"observation.onnx"
         artifact.write_bytes(onnx_identity_model())
-        r=subprocess.run([str(runner),str(artifact),str(n),str(library)],
-                         check=False,capture_output=True,text=True,timeout=10)
+        try:
+            r=subprocess.run([str(runner),str(artifact),str(n),str(library)],
+                             check=False,capture_output=True,text=True,timeout=10)
+        except subprocess.TimeoutExpired:
+            # A hung peer is a refusal with a reason, never a traceback escaping the slice.
+            fail("native","ONNX peer did not finish within its declared 10 second bound")
         if r.returncode:
             reason=(r.stderr or "").strip().splitlines()
             fail("native","ONNX peer exit %d%s"%(r.returncode,": "+reason[-1] if reason else ""))

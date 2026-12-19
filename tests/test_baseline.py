@@ -137,3 +137,20 @@ class BaselineChecks(unittest.TestCase):
                     write(1, 1, "a" * 40, "candidate.json")
             self.assertEqual(target.read_bytes(), original,
                              "a refused write truncated the record it replaces")
+
+    def test_fbw_out_target_outside_the_repository_is_refused(self):
+        # The freeze record is a repository artifact; a caller-supplied target must not
+        # be able to land it elsewhere, and no platform path syntax may bypass that.
+        manifest = {"format": "oaif.baseline/2.0.0", "source_revision": "a" * 40, "files": []}
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            for declared in ("../outside.json", "/tmp/outside.json", "sub/../../escape.json",
+                             "sub\\..\\escape.json"):
+                with self.subTest(target=declared), \
+                     mock.patch("oaif.baseline.ROOT", root), \
+                     mock.patch("oaif.baseline.build", return_value=manifest), \
+                     mock.patch("oaif.baseline.verify", return_value={}):
+                    with self.assertRaises(InvalidContract):
+                        write(1, 1, "a" * 40, declared)
+            self.assertEqual(list(root.iterdir()), [],
+                             "a refused target still received manifest bytes")

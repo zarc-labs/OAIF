@@ -13,7 +13,7 @@ from posixpath import dirname, join, normpath
 
 import yaml
 
-from oaif import __version__, status
+from oaif import __version__, baseline, status
 from oaif.catalog import ALL_PROFILES, PROFILE_GROUPS
 from oaif.catalog import summary as catalog_summary
 from oaif.contract import ROOT, InvalidContract, canonical
@@ -264,6 +264,24 @@ class StatusRecordChecks(unittest.TestCase):
                 if c.get("via_directory") == cited]
         self.assertEqual(sorted(c["citation"] for c in rows), members)
         self.assertTrue(any(c["cited_from"] == "bindings/README.md" for c in rows))
+
+    def test_ps_cited_directory_publishes_tracked_members_at_every_depth(self):
+        """A cited directory is served at every depth, and only repository content is served.
+
+        A one-level walk can never satisfy the documented invariant for a directory that itself
+        holds directories, and a bare filesystem walk would publish whatever a host build left
+        beside the tracked files. Both bounds are measured against the real tree.
+        """
+        members, skipped = status.directory_members("tests")
+        self.assertEqual(skipped, [], "a tracked member of a cited directory went unpublished")
+        self.assertIn("tests/peers/observation.mjs", members,
+                      "a tracked member nested below the cited directory was not served")
+        tracked = set(baseline.tracked_paths())
+        self.assertEqual(set(members) - tracked, set(),
+                         "the citation census accepted bytes the repository does not track")
+        self.assertFalse([p for p in members if "__pycache__" in p.split("/")],
+                         "host-built bytecode counted as repository content")
+        self.assertEqual(members, sorted(members), "the citation census is not deterministic")
 
     def test_ps_landing_page_is_generated_from_derived_state(self):
         """The site has one entry point, and every number on it is measured, never written by hand."""
