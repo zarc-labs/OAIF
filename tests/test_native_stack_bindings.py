@@ -1,0 +1,115 @@
+"""Binding slices exercised through each technology's own SDK, not an OAIF codec.
+
+Missing SDKs fail the campaign; nothing here skips.
+"""
+import unittest
+from oaif import native
+from oaif.contract import ROOT, load, InvalidContract
+
+DOC = load(ROOT / "examples/bindings/observation.yaml")
+VALUES = ("0", "1", "305419896", "4294967295")
+EXCHANGED = ("0", "4294967295")
+
+
+class NativeStackBindings(unittest.TestCase):
+    def p(self, profile):
+        return native.plan(DOC, "count", profile)
+
+    def test_native_parquet_column(self):
+        p = self.p("parquet_column_u32")
+        for v in VALUES:
+            self.assertEqual(native.parquet_column_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.parquet_column_u32(DOC, p, "4294967296")
+
+    def test_native_mdf_channel(self):
+        p = self.p("mdf_channel_u32")
+        for v in VALUES:
+            self.assertEqual(native.mdf_channel_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.mdf_channel_u32(DOC, p, "-1")
+
+    def test_native_graphql_scalar(self):
+        p = self.p("graphql_scalar_u32")
+        for v in VALUES:
+            self.assertEqual(native.graphql_scalar_u32(DOC, p, v)["value"], v)
+
+    def test_native_grpc_unary_loopback(self):
+        p = self.p("grpc_unary_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.grpc_unary_u32(DOC, p, v)["value"], v)
+
+    def test_native_zenoh_keyexpr_loopback(self):
+        p = self.p("zenoh_keyexpr_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.zenoh_keyexpr_u32(DOC, p, v)["value"], v)
+
+    def test_native_dds_sample_loopback(self):
+        p = self.p("dds_rtps_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.dds_rtps_u32(DOC, p, v)["value"], v)
+
+    def test_native_capnp_canonical(self):
+        p = self.p("capnp_canonical_u32")
+        for v in VALUES:
+            with self.subTest(v=v):
+                self.assertEqual(native.capnp_canonical_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.capnp_canonical_u32(DOC, p, "4294967296")
+
+    def test_native_quic_datagram_loopback(self):
+        p = self.p("quic_datagram_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.quic_datagram_u32(DOC, p, v)["value"], v)
+
+    def test_native_ocpp_j_data_loopback(self):
+        p = self.p("ocpp_j_data_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.ocpp_j_data_u32(DOC, p, v)["value"], v)
+
+    def test_native_canopen_sdo_loopback(self):
+        p = self.p("canopen_sdo_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.canopen_sdo_u32(DOC, p, v)["value"], v)
+
+    def test_native_uds_isotp_loopback(self):
+        p = self.p("uds_isotp_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.uds_isotp_u32(DOC, p, v)["value"], v)
+
+    def test_native_doip_uds_tcp_loopback(self):
+        p = self.p("doip_uds_tcp_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.doip_uds_tcp_u32(DOC, p, v)["value"], v)
+
+    def test_native_opcua_variable_loopback(self):
+        p = self.p("opcua_variable_u32")
+        for v in EXCHANGED:
+            with self.subTest(v=v):
+                self.assertEqual(native.opcua_variable_u32(DOC, p, v)["value"], v)
+
+    def test_native_lin_ldf_signal(self):
+        p = self.p("lin_ldf_signal_u32")
+        for v in VALUES:
+            self.assertEqual(native.lin_ldf_signal_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.lin_ldf_signal_u32(DOC, p, "4294967296")
+
+    def test_native_reqif_attribute(self):
+        p = self.p("reqif_attribute_u32")
+        for v in VALUES:
+            self.assertEqual(native.reqif_attribute_u32(DOC, p, v)["value"], v)
+        with self.assertRaises(InvalidContract):
+            native.reqif_attribute_u32(DOC, p, "-1")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,1108 @@
+"""Native reference slices for exact, read-only uint32 observations.
+
+These are deliberately bounded native API exercises, not a discovery/runtime
+framework. Optional SDKs are imported only for the corresponding exercise.
+"""
+from __future__ import annotations
+import ctypes as C
+import ctypes.util
+import re
+from pathlib import Path
+import tempfile
+from .contract import validate,digest,canonical,fail,structural
+from .wire import VERSION,checked_value
+
+PROFILES={
+    "c_abi_u32": "C ABI uint32_t pure observation transfer",
+    "hdf5_u32": "HDF5 native one-element standard little-endian uint32 dataset",
+    "dlpack_cpu_u32": "DLPack CPU one-element uint32 borrowed tensor",
+    "mpi_openmpi_u32": "MPI uint32 two-rank Open MPI local exchange",
+    "mcp_resource_u32": "MCP SDK read-only JSON resource via memory transport",
+    "canfd_linux_abi_u32": "Linux SocketCAN native CAN FD fixture ABI (offline)",
+    "canxl_linux_abi_u32": "Linux SocketCAN native CAN XL fixture ABI (offline)",
+    "ethernet_local_abi_u32": "Linux Ethernet header local experimental offline buffer",
+    "flatbuffers_table_u32": "FlatBuffers 25.2.10 single-field table SDK",
+    "arrow_c_data_u32": "Arrow C data interface one-element non-null uint32",
+    "fmi3_cs_u32": "FMI 3.0.2 limited Co-Simulation C ABI lifecycle fixture",
+    "onnx_cpu_identity_u32": "ONNX Runtime 1.21 CPU Identity opset 13 uint32 tensor",
+    "parquet_column_u32": "Apache Parquet one-row uint32 column file roundtrip",
+    "grpc_unary_u32": "gRPC unary request/response uint32 over local loopback",
+    "zenoh_keyexpr_u32": "Eclipse Zenoh key-expression put with local loopback",
+    "opcua_variable_u32": "OPC UA variable read/write over opc.tcp local loopback",
+    "graphql_scalar_u32": "GraphQL execution of an OAIF canonical-decimal uint32 scalar",
+    "mdf_channel_u32": "ASAM MDF 4 one-sample uint32 measurement channel roundtrip",
+    "dds_rtps_u32": "OMG DDS writer/reader uint32 sample over local shared memory",
+    "capnp_canonical_u32": "Cap'n Proto canonical and packed framing of one uint32 field",
+    "quic_datagram_u32": "QUIC DATAGRAM frame echo over loopback with the pinned aioquic stack",
+    "ocpp_j_data_u32": "OCPP-J DataTransfer call/result over a local WebSocket with schema validation",
+    "canopen_sdo_u32": "CANopen SDO upload and download of one unsigned32 object over a local bus",
+    "uds_isotp_u32": "ISO 14229 UDS read/write of one data identifier over the pinned can-isotp stack",
+    "doip_uds_tcp_u32": "ISO 13400 DoIP diagnostic messages carrying one UDS read/write over loopback TCP",
+    "lin_ldf_signal_u32": "LIN 32-bit array signal inside a review LDF parsed and coded by the pinned library",
+    "reqif_attribute_u32": "OMG ReqIF document written and re-parsed by the pinned library with one uint32 attribute",
+}
+
+def plan(contract,member,profile):
+    validate(contract)
+    if not isinstance(profile,str) or profile not in PROFILES:
+        fail("profile","unknown native profile")
+    if not isinstance(member,str) or member not in contract["members"]:
+        fail("member","unknown member")
+    m=contract["members"][member]
+    if m["kind"]!="property" or m.get("type")!="uint32" or m.get("access")!="read":
+        fail("member","native slice requires read-only uint32 property")
+    if contract.get("profiles") or contract.get("facets") or contract.get("required_extensions"):
+        fail("contract","specialized semantics require separate admission")
+    return {"format":"oaif.native-plan/2.0.0","profile":profile,"profile_version":VERSION,
+            "contract":{"id":contract["id"],"version":contract["version"],"sha256":digest(contract)},
+            "member":member,"technology":PROFILES[profile],"scope":"ONE_MEMBER_NATIVE_REVIEW_ONLY"}
+
+def check_plan(contract,p,profile):
+    if not isinstance(p,dict):fail("plan","invalid native plan")
+    structural(p,"native-plan.schema.json")
+    expected=plan(contract,p.get("member"),profile)
+    if canonical(p)!=canonical(expected):
+        fail("plan","exact native plan or profile mismatch")
+    return expected
+
+def _result(contract,p,n):
+    if type(n) is not int:fail("native","expected uint32 value")
+    v=str(n);checked_value(contract,p,v)
+    return {"format":"oaif.value/2.0.0","member":p["member"],"value":v}
+
+def c_abi(contract,p,value,provider):
+    """Call an already approved in-process fixture function, not an arbitrary DLL path."""
+    p=check_plan(contract,p,"c_abi_u32")
+    n=checked_value(contract,p,value)
+    provider.argtypes=[C.c_uint32];provider.restype=C.c_uint32
+    return _result(contract,p,provider(n))
+
+def dlpack_cpu(contract,p,value):
+    """Actual NumPy DLPack exchange; borrowed read-only CPU memory, not GPU."""
+    import numpy as np
+    p=check_plan(contract,p,"dlpack_cpu_u32");n=checked_value(contract,p,value)
+    producer=np.array([n],dtype=np.uint32)
+    producer.flags.writeable=False
+    if producer.__dlpack_device__()!=(1,0):fail("native","expected CPU DLPack device")
+    consumer=np.from_dlpack(producer)
+    if consumer.shape!=(1,) or consumer.dtype!=np.dtype("uint32") or not np.shares_memory(producer,consumer):
+        fail("native","DLPack shape/type/ownership mismatch")
+    if consumer.flags.writeable:fail("native","borrowed observation must be read only")
+    return _result(contract,p,int(consumer[0]))
+
+def _hdf5():
+    name=C.util.find_library("hdf5_serial")
+    if not name:raise RuntimeError("native HDF5 serial library unavailable")
+    lib=C.CDLL(name);hid=C.c_int64;size=C.c_uint64
+    def sig(symbol,ret,args):
+        f=getattr(lib,symbol);f.restype=ret;f.argtypes=args;return f
+    sig("H5open",C.c_int,[])()
+    sig("H5Fcreate",hid,[C.c_char_p,C.c_uint,hid,hid])
+    sig("H5Fopen",hid,[C.c_char_p,C.c_uint,hid])
+    sig("H5Fclose",C.c_int,[hid])
+    sig("H5Screate_simple",hid,[C.c_int,C.POINTER(size),C.POINTER(size)])
+    sig("H5Sclose",C.c_int,[hid]);sig("H5Sget_simple_extent_ndims",C.c_int,[hid])
+    sig("H5Sget_simple_extent_dims",C.c_int,[hid,C.POINTER(size),C.POINTER(size)])
+    sig("H5Dcreate2",hid,[hid,C.c_char_p,hid,hid,hid,hid,hid])
+    sig("H5Dopen2",hid,[hid,C.c_char_p,hid]);sig("H5Dclose",C.c_int,[hid])
+    sig("H5Dget_type",hid,[hid]);sig("H5Dget_space",hid,[hid])
+    sig("H5Tequal",C.c_int,[hid,hid]);sig("H5Tclose",C.c_int,[hid])
+    for n in ("H5Dwrite","H5Dread"):
+        sig(n,C.c_int,[hid,hid,hid,hid,hid,C.c_void_p])
+    return lib,hid,size
+
+def _ok(x):
+    if x<0:raise RuntimeError("native HDF5 operation failed")
+    return x
+
+def hdf5_roundtrip(contract,p,value):
+    """Create and read a private synthetic HDF5 file using the native C library."""
+    p=check_plan(contract,p,"hdf5_u32");n=checked_value(contract,p,value)
+    lib,hid,size=_hdf5()
+    if C.sizeof(C.c_uint)!=4:fail("native","native unsigned int is not 32 bits")
+    std=hid.in_dll(lib,"H5T_STD_U32LE_g").value
+    native=hid.in_dll(lib,"H5T_NATIVE_UINT_g").value
+    with tempfile.TemporaryDirectory() as td:
+        path=str(Path(td)/"observation.h5").encode()
+        fid=_ok(lib.H5Fcreate(path,2,0,0))
+        sid=did=None
+        try:
+            sid=_ok(lib.H5Screate_simple(1,(size*1)(1),None))
+            did=_ok(lib.H5Dcreate2(fid,b"observation",std,sid,0,0,0))
+            _ok(lib.H5Dwrite(did,native,0,0,0,C.byref(C.c_uint(n))))
+        finally:
+            if did is not None:lib.H5Dclose(did)
+            if sid is not None:lib.H5Sclose(sid)
+            lib.H5Fclose(fid)
+        fid=_ok(lib.H5Fopen(path,0,0));did=typ=space=None
+        try:
+            did=_ok(lib.H5Dopen2(fid,b"observation",0))
+            typ=_ok(lib.H5Dget_type(did));space=_ok(lib.H5Dget_space(did))
+            if lib.H5Tequal(typ,std)!=1 or lib.H5Sget_simple_extent_ndims(space)!=1:
+                fail("native","unexpected HDF5 type or rank")
+            dims=(size*1)()
+            if lib.H5Sget_simple_extent_dims(space,dims,None)!=1 or dims[0]!=1:
+                fail("native","unexpected HDF5 extent")
+            out=C.c_uint()
+            _ok(lib.H5Dread(did,native,0,0,0,C.byref(out)))
+            return _result(contract,p,out.value)
+        finally:
+            if space is not None:lib.H5Sclose(space)
+            if typ is not None:lib.H5Tclose(typ)
+            if did is not None:lib.H5Dclose(did)
+            lib.H5Fclose(fid)
+
+def mcp_resource(contract,p,value):
+    """Construct a read-only SDK resource provider; no tools, server socket or remote authorization."""
+    from mcp.server.fastmcp import FastMCP
+    p=check_plan(contract,p,"mcp_resource_u32");n=checked_value(contract,p,value)
+    uri="oaif://review/"+p["contract"]["sha256"]+"/"+p["member"]
+    server=FastMCP("OAIF synthetic observation")
+    @server.resource(uri,mime_type="application/json")
+    def observation():
+        return canonical(_result(contract,p,n)).decode("utf-8")
+    return server,uri
+
+def mpi_local_peer(contract,p,value):
+    """One Open MPI process under the explicit trusted local test launch only.
+
+    Open MPI's C ABI global handle symbols are implementation-specific.
+    No cluster discovery, arbitrary ranks, remote launch or arbitrary messages.
+    """
+    import os
+    p=check_plan(contract,p,"mpi_openmpi_u32");n=checked_value(contract,p,value)
+    if os.environ.get("OMPI_COMM_WORLD_SIZE")!="2":
+        fail("native","requires exact local two-rank Open MPI launch")
+    name=C.util.find_library("mpi")
+    if not name:raise RuntimeError("native Open MPI library unavailable")
+    lib=C.CDLL(name,mode=C.RTLD_GLOBAL)
+    # The Open MPI ABI represents each of these handles by the address of an
+    # exported object. Refuse other MPI implementations.
+    comm=C.addressof(C.c_byte.in_dll(lib,"ompi_mpi_comm_world"))
+    dtype=C.addressof(C.c_byte.in_dll(lib,"ompi_mpi_uint32_t"))
+    ptr=C.c_void_p
+    lib.MPI_Init.argtypes=[ptr,ptr];lib.MPI_Init.restype=C.c_int
+    lib.MPI_Finalize.argtypes=[];lib.MPI_Finalize.restype=C.c_int
+    lib.MPI_Comm_rank.argtypes=[ptr,C.POINTER(C.c_int)];lib.MPI_Comm_rank.restype=C.c_int
+    lib.MPI_Comm_size.argtypes=[ptr,C.POINTER(C.c_int)];lib.MPI_Comm_size.restype=C.c_int
+    lib.MPI_Send.argtypes=[ptr,C.c_int,ptr,C.c_int,C.c_int,ptr];lib.MPI_Send.restype=C.c_int
+    lib.MPI_Recv.argtypes=[ptr,C.c_int,ptr,C.c_int,C.c_int,ptr,ptr];lib.MPI_Recv.restype=C.c_int
+    def ok(code):
+        if code!=0:raise RuntimeError("Open MPI native operation failed")
+    ok(lib.MPI_Init(None,None))
+    try:
+        rank=C.c_int();count=C.c_int()
+        ok(lib.MPI_Comm_rank(comm,C.byref(rank)));ok(lib.MPI_Comm_size(comm,C.byref(count)))
+        if count.value!=2:fail("native","expected two ranks")
+        buf=C.c_uint32(n if rank.value==0 else 0)
+        if rank.value==0:
+            ok(lib.MPI_Send(C.byref(buf),1,dtype,1,7,comm))
+            buf.value=0
+            ok(lib.MPI_Recv(C.byref(buf),1,dtype,1,8,comm,None))
+            return _result(contract,p,buf.value)
+        ok(lib.MPI_Recv(C.byref(buf),1,dtype,0,7,comm,None))
+        _result(contract,p,buf.value)
+        ok(lib.MPI_Send(C.byref(buf),1,dtype,0,8,comm))
+        return None
+    finally:
+        ok(lib.MPI_Finalize())
+
+def onnx_identity_model():
+    """Original fixed one-element ONNX IR 8 identity graph (opset 13).
+    Minimal Protobuf construction, not a general model generator or parser.
+    """
+    from .wire import varint
+    def i(field,n):return varint(field*8)+varint(n)
+    def b(field,value):
+        if isinstance(value,str):value=value.encode("ascii")
+        return varint(field*8+2)+varint(len(value))+value
+    shape=b(1,i(1,1))
+    tensor=i(1,12)+b(2,shape)  # TensorProto UINT32
+    def value_info(name):return b(1,name)+b(2,b(1,tensor))
+    node=b(1,"input")+b(2,"output")+b(4,"Identity")
+    graph=b(1,node)+b(2,"OaifObservation")+b(11,value_info("input"))+b(12,value_info("output"))
+    return i(1,8)+b(2,"OAIF synthetic review")+b(7,graph)+b(8,i(2,13))
+
+def onnx_cpu(contract,p,value,runner,library):
+    """Run only the source-authored fixed graph using an already built trusted local peer.
+    The peer resolves the C API from the exact library path, which is the only
+    identity the verification environment pins for the native runtime."""
+    import subprocess
+    p=check_plan(contract,p,"onnx_cpu_identity_u32");n=checked_value(contract,p,value)
+    with tempfile.TemporaryDirectory() as td:
+        artifact=Path(td)/"observation.onnx"
+        artifact.write_bytes(onnx_identity_model())
+        r=subprocess.run([str(runner),str(artifact),str(n),str(library)],
+                         check=False,capture_output=True,text=True,timeout=10)
+        if r.returncode:
+            reason=(r.stderr or "").strip().splitlines()
+            fail("native","ONNX peer exit %d%s"%(r.returncode,": "+reason[-1] if reason else ""))
+        try: d=int(r.stdout.strip())
+        except ValueError:fail("native","invalid ONNX peer observation")
+        return _result(contract,p,d)
+
+def automotive_frame(contract,p,value,provider):
+    """Produce/verify only offline synthetic native buffers, never transmit them."""
+    import struct
+    selected=p.get("profile") if isinstance(p,dict) else None
+    profiles={"canfd_linux_abi_u32":1,"canxl_linux_abi_u32":2,"ethernet_local_abi_u32":3}
+    if selected not in profiles:fail("native","not an automotive ABI profile")
+    p=check_plan(contract,p,selected);n=checked_value(contract,p,value)
+    provider.argtypes=[C.c_uint,C.c_uint32,C.POINTER(C.c_uint8),C.c_size_t];provider.restype=C.c_size_t
+    out=(C.c_uint8*128)()
+    used=provider(profiles[selected],n,out,len(out))
+    if used>len(out):fail("native","invalid fixture buffer length")
+    data=bytes(out[:used])
+    if selected=="canfd_linux_abi_u32":
+        expected=struct.pack("=IBBBB",0x100,12,4,0,0)+struct.pack("<I",n)+bytes(60)
+        offset=8;endian="little"
+    elif selected=="canxl_linux_abi_u32":
+        expected=struct.pack("=IBBHI",0x100,0x80,0,64,0)+struct.pack("<I",n)+bytes(60)
+        offset=12;endian="little"
+    else:
+        expected=bytes.fromhex("02000000000102000000000288b5")+struct.pack(">I",n)+bytes(42)
+        offset=14;endian="big"
+    if data!=expected:fail("native","offline frame fixture differs from declared exact structure")
+    return _result(contract,p,int.from_bytes(data[offset:offset+4],endian))
+
+def flatbuffers_u32(contract,p,value):
+    from flatbuffers import Builder,table,number_types,util,__version__
+    import struct
+    p=check_plan(contract,p,"flatbuffers_table_u32");n=checked_value(contract,p,value)
+    if __version__!="25.2.10":fail("native","pinned FlatBuffers SDK version required")
+    b=Builder(64);b.ForceDefaults(True);b.StartObject(1)
+    b.PrependUint32Slot(0,n,0)
+    root=b.EndObject();b.Finish(root,file_identifier=b"OAIF")
+    data=bytes(b.Output())
+    if not 16<=len(data)<=64 or not util.BufferHasIdentifier(data,0,b"OAIF"):
+        fail("native","unexpected FlatBuffers fixture")
+    # Independent bounded check of the canonical table layout before SDK view.
+    root=struct.unpack_from("<I",data,0)[0]
+    if not 8<=root<=len(data)-8:fail("native","bad root offset")
+    back=struct.unpack_from("<i",data,root)[0];vt=root-back
+    if not 8<=vt<=root-6:fail("native","bad vtable offset")
+    vs,os,field=struct.unpack_from("<HHH",data,vt)
+    if vs!=6 or os<8 or field<4 or field+4>os or root+field+4>len(data):
+        fail("native","unexpected single-field table layout")
+    expected=struct.unpack_from("<I",data,root+field)[0]
+    t=table.Table(data,root);o=t.Offset(4)
+    if not o:fail("native","missing explicitly encoded value")
+    result=t.Get(number_types.Uint32Flags,t.Pos+o)
+    if result!=expected:fail("native","independent FlatBuffers check differs")
+    return _result(contract,p,result)
+
+def arrow_c_data(contract,p,value,provider):
+    """Consume the exact trusted local C producer, with explicit release."""
+    p=check_plan(contract,p,"arrow_c_data_u32");n=checked_value(contract,p,value)
+    class Schema(C.Structure):pass
+    class Array(C.Structure):pass
+    schema_release=C.CFUNCTYPE(None,C.POINTER(Schema))
+    array_release=C.CFUNCTYPE(None,C.POINTER(Array))
+    Schema._fields_=[("format",C.c_char_p),("name",C.c_char_p),("metadata",C.c_char_p),
+      ("flags",C.c_int64),("n_children",C.c_int64),("children",C.POINTER(C.POINTER(Schema))),
+      ("dictionary",C.POINTER(Schema)),("release",schema_release),("private_data",C.c_void_p)]
+    Array._fields_=[("length",C.c_int64),("null_count",C.c_int64),("offset",C.c_int64),
+      ("n_buffers",C.c_int64),("n_children",C.c_int64),("buffers",C.POINTER(C.c_void_p)),
+      ("children",C.POINTER(C.POINTER(Array))),("dictionary",C.POINTER(Array)),
+      ("release",array_release),("private_data",C.c_void_p)]
+    provider.argtypes=[C.c_uint32,C.POINTER(Schema),C.POINTER(Array)];provider.restype=C.c_int
+    s=Schema();a=Array()
+    if provider(n,C.byref(s),C.byref(a))!=0:fail("native","Arrow fixture failed")
+    try:
+        if s.format!=b"I" or s.name!=b"observation" or s.flags or s.n_children or s.dictionary:
+            fail("native","unexpected Arrow uint32 schema")
+        if (a.length,a.null_count,a.offset,a.n_buffers,a.n_children)!=(1,0,0,2,0) or a.dictionary:
+            fail("native","unexpected Arrow array")
+        if not a.release or not s.release or not a.buffers or a.buffers[0] or not a.buffers[1]:
+            fail("native","unexpected Arrow buffers or ownership")
+        return _result(contract,p,C.cast(a.buffers[1],C.POINTER(C.c_uint32))[0])
+    finally:
+        if a.release:a.release(C.byref(a))
+        if s.release:s.release(C.byref(s))
+        if a.release or s.release:fail("native","Arrow producer failed release contract")
+
+def fmi3_cs(contract,p,value,lib):
+    """Exercise exact trusted local FMI C fixture lifecycle; not a general FMU loader."""
+    p=check_plan(contract,p,"fmi3_cs_u32");n=checked_value(contract,p,value)
+    ptr=C.c_void_p;boolean=C.c_bool;size=C.c_size_t;u32=C.c_uint32;dbl=C.c_double
+    def signature(name,args,ret=C.c_int):
+        f=getattr(lib,name);f.argtypes=args;f.restype=ret;return f
+    version=signature("fmi3GetVersion",[],C.c_char_p)
+    if version()!=b"3.0":fail("native","unexpected FMI version")
+    signature("oaif_fixture_source",[u32],None)(n)
+    instantiate=signature("fmi3InstantiateCoSimulation",[C.c_char_p,C.c_char_p,C.c_char_p,
+      boolean,boolean,boolean,boolean,C.POINTER(u32),size,ptr,ptr,ptr],ptr)
+    instance=instantiate(b"oaif",b"oaif-synthetic-review-token",None,False,False,False,False,None,0,None,None,None)
+    if not instance:fail("native","FMI instantiate failed")
+    free=signature("fmi3FreeInstance",[ptr],None)
+    init=signature("fmi3EnterInitializationMode",[ptr,boolean,dbl,dbl,boolean,dbl])
+    exit_init=signature("fmi3ExitInitializationMode",[ptr])
+    get=signature("fmi3GetUInt32",[ptr,C.POINTER(u32),size,C.POINTER(u32),size])
+    step=signature("fmi3DoStep",[ptr,dbl,dbl,boolean,C.POINTER(boolean),C.POINTER(boolean),C.POINTER(boolean),C.POINTER(dbl)])
+    terminate=signature("fmi3Terminate",[ptr])
+    ref=u32(1);out=u32()
+    try:
+        if get(instance,C.byref(ref),1,C.byref(out),1)!=3:fail("native","FMI fixture admitted invalid pre-init read")
+        if init(instance,False,0,0,False,0)!=0 or exit_init(instance)!=0:fail("native","FMI init failed")
+        bad=u32(2)
+        if get(instance,C.byref(bad),1,C.byref(out),1)!=3:fail("native","FMI fixture accepted unknown reference")
+        event=boolean();stop=boolean();early=boolean();last=dbl()
+        if step(instance,0,0.5,True,C.byref(event),C.byref(stop),C.byref(early),C.byref(last))!=0 or event.value or stop.value or early.value or last.value!=0.5:
+            fail("native","FMI fixture step mismatch")
+        if get(instance,C.byref(ref),1,C.byref(out),1)!=0:fail("native","FMI read failed")
+        if terminate(instance)!=0:fail("native","FMI terminate failed")
+        if get(instance,C.byref(ref),1,C.byref(out),1)!=3:fail("native","FMI fixture admitted post-terminate read")
+        return _result(contract,p,out.value)
+    finally:free(instance)
+
+def _loopback_port():
+    import socket
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1",0))
+        return probe.getsockname()[1]
+
+def parquet_column_u32(contract,p,value):
+    """Write and read one uint32 column with the pinned Apache Parquet implementation."""
+    p=check_plan(contract,p,"parquet_column_u32");n=checked_value(contract,p,value)
+    import pyarrow as pa,pyarrow.parquet as pq
+    with tempfile.TemporaryDirectory() as td:
+        path=str(Path(td)/"observation.parquet")
+        pq.write_table(pa.table({"observation":pa.array([n],type=pa.uint32())}),path)
+        table=pq.read_table(path)
+        if table.schema.field("observation").type!=pa.uint32():
+            fail("native","unexpected Parquet logical type")
+        column=table.column("observation")
+        if table.num_rows!=1 or column.null_count:
+            fail("native","unexpected Parquet row count or null")
+        return _result(contract,p,column[0].as_py())
+
+GRPC_PROTO=(
+    'syntax = "proto3";\n'
+    "package oaif.review;\n"
+    "message ObservationRequest { uint32 value = 1; }\n"
+    "message ObservationReply { uint32 value = 1; }\n"
+    "service Observation { rpc Read (ObservationRequest) returns (ObservationReply); }\n")
+
+def _executor():
+    from concurrent.futures import ThreadPoolExecutor
+    return ThreadPoolExecutor(max_workers=1)
+
+def grpc_unary_u32(contract,p,value):
+    """Compile the source-authored service, serve it on loopback and call it once.
+
+    Stubs are generated at exercise time so the exchange runs through the pinned
+    gRPC transport and protobuf runtime, not an OAIF-authored frame.
+    """
+    import sys
+    p=check_plan(contract,p,"grpc_unary_u32");n=checked_value(contract,p,value)
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        (root/"observation.proto").write_text(GRPC_PROTO,encoding="utf-8")
+        from grpc_tools import protoc
+        if protoc.main(["oaif","-I",str(root),"--python_out="+str(root),
+                        "--grpc_python_out="+str(root),str(root/"observation.proto")])!=0:
+            fail("native","gRPC service code generation failed")
+        import grpc
+        sys.path.insert(0,str(root))
+        try:
+            import observation_pb2 as pb2,observation_pb2_grpc as pb2g
+            class Service(pb2g.ObservationServicer):
+                def Read(self,request,context):
+                    return pb2.ObservationReply(value=request.value)
+            port=_loopback_port()
+            server=grpc.server(_executor())
+            pb2g.add_ObservationServicer_to_server(Service(),server)
+            server.add_insecure_port("127.0.0.1:%d"%port)
+            server.start()
+            try:
+                with grpc.insecure_channel("127.0.0.1:%d"%port) as channel:
+                    grpc.channel_ready_future(channel).result(timeout=10)
+                    reply=pb2g.ObservationStub(channel).Read(
+                        pb2.ObservationRequest(value=n),timeout=10)
+                    if reply.value!=n:fail("native","gRPC reply differs")
+                    return _result(contract,p,reply.value)
+            finally:
+                server.stop(0)
+        finally:
+            sys.path.remove(str(root))
+            for name in ("observation_pb2","observation_pb2_grpc"):
+                sys.modules.pop(name,None)
+
+def zenoh_keyexpr_u32(contract,p,value):
+    """One put through a real Zenoh session on the local host, taken by a subscriber."""
+    import time
+    p=check_plan(contract,p,"zenoh_keyexpr_u32");n=checked_value(contract,p,value)
+    import struct
+    import zenoh
+    config=zenoh.Config()
+    config.insert_json5("connect/endpoints",'["tcp/127.0.0.1:%d"]'%_loopback_port())
+    config.insert_json5("listen/endpoints","[\"tcp/127.0.0.1:0\"]")
+    config.insert_json5("scouting/multicast/enabled","false")
+    session=zenoh.open(config)
+    received=[]
+    key="oaif/review/"+p["contract"]["sha256"]+"/"+p["member"]
+    try:
+        subscriber=session.declare_subscriber(
+            key,lambda sample:received.append(
+                int.from_bytes(bytes(sample.payload),"little")))
+        publisher=session.declare_publisher(key)
+        try:
+            publisher.put(struct.pack("<I",n))
+            deadline=time.time()+10
+            while not received and time.time()<deadline:time.sleep(0.02)
+        finally:
+            publisher.undeclare();subscriber.undeclare()
+    finally:
+        session.close()
+    if len(received)!=1:fail("native","Zenoh delivery did not complete exactly once")
+    return _result(contract,p,received[0])
+
+def opcua_variable_u32(contract,p,value):
+    """Read and write one UA variable through a real opc.tcp stack on loopback."""
+    p=check_plan(contract,p,"opcua_variable_u32");n=checked_value(contract,p,value)
+    import asyncio
+    from asyncua import Client,Server
+    async def exchange():
+        port=_loopback_port()
+        server=Server();await server.init()
+        url="opc.tcp://127.0.0.1:%d"%port
+        server.set_endpoint(url);server.set_server_name("OAIF synthetic review")
+        index=await server.register_namespace("urn:oaif:review")
+        object_node=await server.nodes.objects.add_object(index,"Observation")
+        local=await object_node.add_variable(index,"count",0)
+        await local.set_writable()
+        async with server:
+            await asyncio.sleep(0.2)
+            async with Client(url) as client:
+                remote=await client.nodes.objects.get_child(
+                    ["%d:Observation"%index,"%d:count"%index])
+                await remote.write_value(n)
+                forward=int(await local.read_value())
+                await local.write_value(n)
+                backward=int(await remote.read_value())
+        return forward,backward
+    forward,backward=asyncio.run(asyncio.wait_for(exchange(),timeout=60))
+    if (forward,backward)!=(n,n):
+        fail("native","OPC UA client/server exchange differs from the observation")
+    return _result(contract,p,forward)
+
+def _canonical_decimal_scalar():
+    from graphql import GraphQLScalarType
+    def serialize(value):
+        if type(value) is not int or not 0<=value<=0xffffffff:
+            raise TypeError("value outside the OAIF uint32 domain")
+        return str(value)
+    def parse_value(value):
+        if not isinstance(value,str) or not re.fullmatch(r"0|[1-9][0-9]{0,9}",value):
+            raise TypeError("expected a canonical unsigned decimal token")
+        number=int(value)
+        if number>0xffffffff:raise TypeError("value outside the OAIF uint32 domain")
+        return number
+    def parse_literal(node,_visited=None):
+        return parse_value(node.value)
+    return GraphQLScalarType("OaifUint32",description="OAIF uint32 as canonical decimal",
+                             serialize=serialize,parse_value=parse_value,
+                             parse_literal=parse_literal)
+
+def graphql_scalar_u32(contract,p,value):
+    """Execute a real GraphQL document against a schema carrying the uint32 domain."""
+    p=check_plan(contract,p,"graphql_scalar_u32");n=checked_value(contract,p,value)
+    from graphql import GraphQLField,GraphQLObjectType,GraphQLSchema,graphql_sync
+    scalar=_canonical_decimal_scalar()
+    observation=GraphQLObjectType("Observation",lambda:{"count":GraphQLField(scalar)})
+    query=GraphQLObjectType("Query",lambda:{"observation":GraphQLField(observation)})
+    schema=GraphQLSchema(query,types=[observation,scalar])
+    result=graphql_sync(schema,"{ observation { count } }",root_value={"observation":{"count":n}})
+    if result.errors:fail("native","GraphQL execution error: %s"%result.errors[0].message)
+    returned=result.data["observation"]["count"]
+    if returned!=str(n):fail("native","GraphQL projection differs from the observation")
+    invalid=graphql_sync(schema,"query($v:OaifUint32!){ observation { count } }",
+                         variable_values={"v":"4294967296"},root_value={"observation":{"count":n}})
+    if not invalid.errors:fail("native","GraphQL scalar admitted an out-of-domain value")
+    return _result(contract,p,int(returned))
+
+def mdf_channel_u32(contract,p,value):
+    """Write and read one ASAM MDF measurement file through the pinned implementation."""
+    p=check_plan(contract,p,"mdf_channel_u32");n=checked_value(contract,p,value)
+    import numpy as np
+    from asammdf import MDF,Signal
+    with tempfile.TemporaryDirectory() as td:
+        path=str(Path(td)/"observation.mf4")
+        signal=Signal(np.array([n],dtype=np.uint32),np.array([0.0]),name="count")
+        with MDF(version="4.10") as document:
+            document.append([signal],comment="OAIF synthetic observation")
+            document.save(path,overwrite=True)
+        with MDF(path) as stored:
+            channel=stored.get("count")
+        if np.dtype(channel.samples.dtype).name not in ("uint32","uint64"):
+            fail("native","unexpected MDF channel data type")
+        if len(channel.samples)!=1:fail("native","unexpected MDF sample count")
+        return _result(contract,p,int(channel.samples[0]))
+
+def dds_rtps_u32(contract,p,value):
+    """Publish and take one typed sample with a real DDS middleware on the host."""
+    import time
+    p=check_plan(contract,p,"dds_rtps_u32");n=checked_value(contract,p,value)
+    from cyclonedds.domain import DomainParticipant
+    from cyclonedds.pub import DataWriter
+    from cyclonedds.sub import DataReader
+    from cyclonedds.topic import Topic
+    from .dds_types import Observation
+    participant=DomainParticipant(0)
+    topic=Topic(participant,"OAIFObservation",Observation)
+    writer=DataWriter(participant,topic)
+    reader=DataReader(participant,topic)
+    writer.write(Observation(count=n))
+    taken=None
+    for _ in range(250):
+        taken=reader.take()
+        if taken is not None:break
+        time.sleep(0.02)
+    if taken is None:fail("native","DDS delivery did not complete")
+    if int(taken[0].count)!=n:fail("native","DDS sample differs from the observation")
+    return _result(contract,p,int(taken[0].count))
+
+CAPNP_SCHEMA=("@0xde23b4eaaa4a1288;\n"
+              "struct Observation @0x8b3d6f42a1c9e057 {\n"
+              "  count @0 :UInt32;\n"
+              "}\n")
+_CAPNP=()
+
+def _capnp_observations():
+    """Compile the review schema once: Cap'n Proto registers file IDs process-globally."""
+    global _CAPNP
+    if not _CAPNP:
+        import capnp
+        directory=Path(tempfile.mkdtemp(prefix="oaif-capnp-"))
+        schema=directory/"observation.capnp"
+        schema.write_text(CAPNP_SCHEMA,encoding="utf-8")
+        _CAPNP=(capnp.load(str(schema)),directory)
+    return _CAPNP[0]
+
+def capnp_canonical_u32(contract,p,value):
+    """Compile a source-authored schema with the pinned Cap'n Proto toolchain."""
+    p=check_plan(contract,p,"capnp_canonical_u32");n=checked_value(contract,p,value)
+    import capnp
+    module=_capnp_observations()
+    message=module.Observation.new_message(count=n)
+    frame=message.to_bytes()
+    message.clear_write_flag()
+    packed=message.to_bytes_packed()
+    with module.Observation.from_bytes(frame) as forward:
+        a=int(forward.count)
+    b=int(module.Observation.from_bytes_packed(packed).count)
+    if a!=n or b!=n:fail("native","Cap'n Proto projection differs from the observation")
+    if len(packed)>=len(frame):fail("native","packed Cap'n Proto framing is not compact")
+    # The pinned schema compiler owns the uint32 domain, so the refusal is its own.
+    try:
+        module.Observation.new_message(count=0x100000000)
+        fail("native","Cap'n Proto admitted a value beyond uint32")
+    except capnp.KjException:
+        pass
+    return _result(contract,p,a)
+
+def _review_certificate(directory):
+    """Issue a single-use self-signed TLS pair so QUIC can run without shipped key material."""
+    import datetime
+    import ipaddress
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    from cryptography.x509.oid import NameOID
+    key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
+    subject=x509.Name([x509.NameAttribute(NameOID.COMMON_NAME,"oaif-review")])
+    now=datetime.datetime.now(datetime.timezone.utc)
+    certificate=(x509.CertificateBuilder().subject_name(subject).issuer_name(subject)
+                 .public_key(key.public_key()).serial_number(x509.random_serial_number())
+                 .not_valid_before(now-datetime.timedelta(days=1))
+                 .not_valid_after(now+datetime.timedelta(days=1))
+                 .add_extension(x509.SubjectAlternativeName(
+                     [x509.DNSName("localhost"),
+                      x509.IPAddress(ipaddress.IPv4Address("127.0.0.1"))]),False)
+                 .sign(key,hashes.SHA256()))
+    cert_path=directory/"review-cert.pem";key_path=directory/"review-key.pem"
+    cert_path.write_bytes(certificate.public_bytes(serialization.Encoding.PEM))
+    key_path.write_bytes(key.private_bytes(
+        serialization.Encoding.PEM,serialization.PrivateFormat.TraditionalOpenSSL,
+        serialization.NoEncryption()))
+    return cert_path,key_path
+
+def quic_datagram_u32(contract,p,value):
+    """Exchange one authenticated QUIC connection's DATAGRAM frames over loopback."""
+    p=check_plan(contract,p,"quic_datagram_u32");n=checked_value(contract,p,value)
+    import asyncio
+    import ssl
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        cert_path,key_path=_review_certificate(root)
+        async def exchange():
+            from aioquic.asyncio import connect,serve
+            from aioquic.asyncio.protocol import QuicConnectionProtocol
+            from aioquic.quic.configuration import QuicConfiguration
+            from aioquic.quic.events import (ConnectionTerminated,DatagramFrameReceived,
+                                             HandshakeCompleted)
+            from aioquic.quic.exceptions import DatagramFrameCapacityError
+            port=_loopback_port()
+            server_config=QuicConfiguration(is_client=False)
+            server_config.load_cert_chain(str(cert_path),str(key_path))
+            server_config.alpn_protocols=["oaif-review"]
+            server_config.max_datagram_frame_size=65536
+            class Echo(QuicConnectionProtocol):
+                def quic_event_received(self,event):
+                    if isinstance(event,DatagramFrameReceived):
+                        self.quic_connection.send_datagram_frame(b"oaif:"+event.data)
+                        self.transmit()
+            box={}
+            done=asyncio.Event()
+            class Probe(QuicConnectionProtocol):
+                def quic_event_received(self,event):
+                    if isinstance(event,HandshakeCompleted):
+                        try:
+                            capacity=self.quic_connection.get_datagram_frame_capacity()
+                            try:
+                                self.quic_connection.send_datagram_frame(b"x"*(1+capacity))
+                                box["error"]="the QUIC stack accepted an over-capacity datagram"
+                            except DatagramFrameCapacityError:
+                                pass
+                            self.quic_connection.send_datagram_frame(str(n).encode("ascii"))
+                            self.transmit()
+                        except Exception as exc:
+                            box["error"]="QUIC send failed: %s: %s"%(type(exc).__name__,exc)
+                            done.set()
+                    elif isinstance(event,DatagramFrameReceived):
+                        if event.data.startswith(b"oaif:"):
+                            box["value"]=event.data[5:].decode("ascii");done.set()
+                    elif isinstance(event,ConnectionTerminated):
+                        if "value" not in box and "error" not in box:
+                            box["error"]="QUIC closed before the echo (code %s)"%event.error_code
+                            done.set()
+            client_config=QuicConfiguration(is_client=True)
+            client_config.alpn_protocols=["oaif-review"]
+            client_config.max_datagram_frame_size=65536
+            client_config.cadata=cert_path.read_bytes()
+            client_config.verify_mode=ssl.CERT_REQUIRED
+            server=await serve("127.0.0.1",port,configuration=server_config,
+                              create_protocol=Echo)
+            try:
+                async with connect("127.0.0.1",port,configuration=client_config,
+                                   create_protocol=Probe):
+                    await asyncio.wait_for(done.wait(),timeout=20)
+            finally:
+                server.close()
+            if "error" in box:fail("native",box["error"])
+            return box.get("value")
+        got=asyncio.run(asyncio.wait_for(exchange(),timeout=60))
+        if got!=str(n):fail("native","QUIC datagram echo differs from the observation")
+        return _result(contract,p,n)
+
+def ocpp_j_data_u32(contract,p,value):
+    """Carry the observation in an OCPP 2.0.1 DataTransfer pair over a real WebSocket."""
+    p=check_plan(contract,p,"ocpp_j_data_u32");n=checked_value(contract,p,value)
+    import asyncio
+    async def exchange():
+        import websockets
+        from ocpp.exceptions import OCPPError
+        from ocpp.messages import Call,CallResult,unpack,validate_payload
+        port=_loopback_port()
+        async def responder(client):
+            frame=unpack(await client.recv())
+            await validate_payload(frame,"2.0.1")
+            if frame.action!="DataTransfer":fail("native","OCPP peer saw an unexpected action")
+            await client.send(CallResult(frame.unique_id,
+                {"status":"Accepted","data":frame.payload["data"]}).to_json())
+        async with websockets.serve(responder,"127.0.0.1",port):
+            call=Call("oaif-"+p["contract"]["sha256"][:12],"DataTransfer",
+                      {"vendorId":"org.oaif.review","messageId":"observation",
+                       "data":str(n)})
+            await validate_payload(call,"2.0.1")
+            async with websockets.connect("ws://127.0.0.1:%d/oaif"%port) as client:
+                await client.send(call.to_json())
+                reply=unpack(await client.recv())
+            if reply.unique_id!=call.unique_id:fail("native","OCPP response correlation differs")
+            if int(reply.payload["data"])!=n:
+                fail("native","OCPP response differs from the observation")
+        wrong=Call("oaif-wrong","DataTransfer",{"data":str(n)})
+        try:
+            await validate_payload(wrong,"2.0.1")
+            fail("native","OCPP schema validation admitted a missing vendorId")
+        except OCPPError:
+            pass
+        return n
+    return _result(contract,p,asyncio.run(asyncio.wait_for(exchange(),timeout=60)))
+
+def canopen_sdo_u32(contract,p,value):
+    """Upload and download one CiA 301 unsigned32 object through the pinned SDO stack."""
+    p=check_plan(contract,p,"canopen_sdo_u32");n=checked_value(contract,p,value)
+    import canopen
+    from canopen import objectdictionary as od
+    def dictionary():
+        entries=od.ObjectDictionary()
+        variable=od.Variable("ObservationCount",0x2000)
+        variable.data_type=od.UNSIGNED32
+        variable.access_type="rw"
+        variable.default=0
+        entries.add_object(variable)
+        return entries
+    channel="oaif-"+p["contract"]["sha256"][:12]
+    server=canopen.Network()
+    server.connect(channel=channel,interface="virtual",receive_own_messages=False)
+    node=canopen.LocalNode(0x0A,dictionary())
+    node.nmt.state="OPERATIONAL"
+    server.add_node(node)
+    client=canopen.Network()
+    client.connect(channel=channel,interface="virtual",receive_own_messages=False)
+    remote=canopen.RemoteNode(0x0A,dictionary())
+    client.add_node(remote)
+    try:
+        node.set_data(0x2000,0,n.to_bytes(4,"little"))
+        uploaded=int(remote.sdo[0x2000].raw)
+        if uploaded!=n:fail("native","CANopen SDO upload differs from the observation")
+        remote.sdo[0x2000].raw=(n^0x5A5A5A5A)
+        stored=node.get_data(0x2000,0)
+        if bytes(stored)!=(n^0x5A5A5A5A).to_bytes(4,"little"):
+            fail("native","CANopen SDO download did not reach the object store")
+        return _result(contract,p,uploaded)
+    finally:
+        client.disconnect()
+        server.disconnect()
+
+_UDS_DID=0x0F00
+
+def _uds_codec():
+    """ISO 14229 leaves data records opaque, so the four-byte big-endian codec is authored."""
+    import struct
+    from udsoncan.common.DidCodec import DidCodec
+    class Codec(DidCodec):
+        def encode(self,value):return struct.pack(">I",value)
+        def decode(self,payload):return struct.unpack(">I",payload)[0]
+        def __len__(self):return 4
+    return Codec()
+
+def _isotp_layer(bus,txid,rxid):
+    """Bridge the pinned ISO-TP stack frame type to python-can frames."""
+    import can,isotp
+    def receive(timeout):
+        frame=bus.recv(timeout)
+        if frame is None:return None
+        return isotp.CanMessage(arbitration_id=frame.arbitration_id,dlc=len(frame.data),
+                                data=bytes(frame.data),extended_id=bool(frame.is_extended_id))
+    def transmit(message):
+        return bus.send(can.Message(arbitration_id=message.arbitration_id,
+                                    data=bytearray(message.data),
+                                    is_extended_id=bool(message.is_extended_id)))
+    return isotp.TransportLayer(rxfn=receive,txfn=transmit,
+                                address=isotp.Address(txid=txid,rxid=rxid))
+
+def _uds_reply(payload,codec,state):
+    """Answer one UDS request with the pinned library's own request and response framing."""
+    from udsoncan import services
+    from udsoncan.Request import Request
+    from udsoncan.Response import Response
+    from udsoncan.ResponseCode import ResponseCode
+    request=Request.from_payload(bytes(payload))
+    service=request.service
+    if service is None:return None
+    did=int.from_bytes((request.data or b"")[0:2],"big")
+    if service is services.ReadDataByIdentifier:
+        if did!=_UDS_DID:
+            return Response(service=service,code=ResponseCode.RequestOutOfRange).get_payload()
+        return Response(service=service,code=ResponseCode.PositiveResponse,
+                        data=did.to_bytes(2,"big")+codec.encode(state["value"])).get_payload()
+    if service is services.WriteDataByIdentifier:
+        if did!=_UDS_DID:
+            return Response(service=service,code=ResponseCode.RequestOutOfRange).get_payload()
+        state["value"]=codec.decode(request.data[2:6])
+        return Response(service=service,code=ResponseCode.PositiveResponse,
+                        data=did.to_bytes(2,"big")).get_payload()
+    return Response(service=service,code=ResponseCode.ServiceNotSupported).get_payload()
+
+def uds_isotp_u32(contract,p,value):
+    """Read and write one data identifier through ISO 14229 UDS over a real ISO-TP stack."""
+    p=check_plan(contract,p,"uds_isotp_u32");n=checked_value(contract,p,value)
+    import can
+    import threading
+    import time
+    from udsoncan.client import Client
+    from udsoncan.connections import PythonIsoTpConnection
+    from udsoncan.exceptions import NegativeResponseException
+    from udsoncan.ResponseCode import ResponseCode
+    codec=_uds_codec()
+    state={"value":0,"stop":False,"error":None}
+    channel="oaif-uds-"+p["contract"]["sha256"][:12]
+    server=can.Bus(interface="virtual",channel=channel,receive_own_messages=False)
+    server_layer=_isotp_layer(server,0x7E8,0x7E0)
+    server_layer.start()
+    def serve():
+        try:
+            while not state["stop"]:
+                if not server_layer.available():
+                    time.sleep(0.002);continue
+                reply=_uds_reply(server_layer.recv(),codec,state)
+                if reply is not None:server_layer.send(reply)
+        except BaseException as exc:
+            state["error"]="%s: %s"%(type(exc).__name__,exc)
+    peer=threading.Thread(target=serve,daemon=True)
+    peer.start()
+    client_bus=can.Bus(interface="virtual",channel=channel,receive_own_messages=False)
+    conn=PythonIsoTpConnection(_isotp_layer(client_bus,0x7E0,0x7E8))
+    try:
+        conn.open()
+        client=Client(conn,config={"data_identifiers":{_UDS_DID:codec},
+                                   "exception_on_negative_response":True,
+                                   "p2_timeout":2,"request_timeout":5})
+        state["value"]=n
+        if int(client.read_data_by_identifier(_UDS_DID).service_data.values[_UDS_DID])!=n:
+            fail("native","UDS read differs from the observation")
+        state["value"]=0
+        if int(client.write_data_by_identifier(_UDS_DID,n).service_data.did_echo)!=_UDS_DID:
+            fail("native","UDS write did not echo the data identifier")
+        if state["value"]!=n:
+            fail("native","UDS write did not reach the review responder")
+        try:
+            client.ecu_reset(0x01)
+            fail("native","UDS answered a service the review responder does not implement")
+        except NegativeResponseException as exc:
+            if exc.response.code!=ResponseCode.ServiceNotSupported:
+                fail("native","UDS refused with an unexpected negative response code")
+        try:
+            client.read_data_by_identifier(0x10000)
+            fail("native","UDS admitted a data identifier beyond 16 bits")
+        except ValueError:
+            pass
+        client.close()
+        if state["error"]:fail("native","review UDS responder failed: "+state["error"])
+    finally:
+        state["stop"]=True
+        peer.join(timeout=5)
+        conn.close()
+        client_bus.shutdown()
+        server_layer.stop()
+        server.shutdown()
+    return _result(contract,p,n)
+
+_DOIP_VEHICLE=0x0F00
+_DOIP_TESTER=0x0E80
+
+def doip_uds_tcp_u32(contract,p,value):
+    """Carry one UDS read and write inside ISO 13400 DoIP messages over loopback TCP."""
+    p=check_plan(contract,p,"doip_uds_tcp_u32");n=checked_value(contract,p,value)
+    import socket
+    import struct
+    import threading
+    from doipclient import DoIPClient
+    from doipclient import messages
+    from doipclient.client import Parser
+    from doipclient.connectors import DoIPClientUDSConnector
+    from udsoncan.client import Client
+    from udsoncan.exceptions import NegativeResponseException
+    from udsoncan.ResponseCode import ResponseCode
+    codec=_uds_codec()
+    state={"value":0,"stop":False,"error":None,"seen":0,"activation":None}
+    def frame(message):
+        payload=bytes(message.pack())
+        return struct.pack("!BBHI",2,0xFD,message.payload_type,len(payload))+payload
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1",0))
+        port=probe.getsockname()[1]
+    listener=socket.socket()
+    listener.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+    listener.bind(("127.0.0.1",port))
+    listener.listen(1)
+    def answer(link,message):
+        if isinstance(message,messages.RoutingActivationRequest):
+            state["activation"]=int(message.activation_type)
+            link.sendall(frame(messages.RoutingActivationResponse(
+                client_logical_address=message.source_address,logical_address=_DOIP_VEHICLE,
+                response_code=messages.RoutingActivationResponse.ResponseCode.Success)))
+        elif isinstance(message,messages.DiagnosticMessage):
+            state["seen"]+=1
+            link.sendall(frame(messages.DiagnosticMessagePositiveAcknowledgement(
+                source_address=_DOIP_VEHICLE,target_address=message.source_address,ack_code=0)))
+            reply=_uds_reply(message.user_data,codec,state)
+            if reply is not None:
+                link.sendall(frame(messages.DiagnosticMessage(
+                    source_address=_DOIP_VEHICLE,target_address=message.source_address,
+                    user_data=bytearray(reply))))
+    def serve():
+        try:
+            link,_=listener.accept()
+        except OSError as exc:
+            state["error"]="review DoIP peer never accepted: %s"%exc
+            return
+        parser=Parser()
+        link.settimeout(0.5)
+        try:
+            while not state["stop"]:
+                try:
+                    data=link.recv(4096)
+                except socket.timeout:
+                    continue
+                if not data:break
+                parser.push_bytes(data)
+                message=parser.read_message(b"")
+                while message is not None:
+                    answer(link,message)
+                    message=parser.read_message(b"")
+        except BaseException as exc:
+            state["error"]="%s: %s"%(type(exc).__name__,exc)
+        finally:
+            link.close()
+    peer=threading.Thread(target=serve,daemon=True)
+    peer.start()
+    tester=DoIPClient("127.0.0.1",_DOIP_VEHICLE,tcp_port=port,
+                      client_logical_address=_DOIP_TESTER)
+    conn=DoIPClientUDSConnector(tester)
+    try:
+        conn.open()
+        client=Client(conn,config={"data_identifiers":{_UDS_DID:codec},
+                                   "exception_on_negative_response":True,
+                                   "p2_timeout":3,"request_timeout":5})
+        state["value"]=n
+        if int(client.read_data_by_identifier(_UDS_DID).service_data.values[_UDS_DID])!=n:
+            fail("native","DoIP-carried UDS read differs from the observation")
+        state["value"]=0
+        if int(client.write_data_by_identifier(_UDS_DID,n).service_data.did_echo)!=_UDS_DID:
+            fail("native","DoIP-carried UDS write did not echo the data identifier")
+        if state["value"]!=n:
+            fail("native","DoIP-carried UDS write did not reach the review responder")
+        try:
+            client.ecu_reset(0x01)
+            fail("native","DoIP-carried UDS answered a service the responder does not implement")
+        except NegativeResponseException as exc:
+            if exc.response.code!=ResponseCode.ServiceNotSupported:
+                fail("native","DoIP-carried UDS refused with an unexpected response code")
+        client.close()
+        if state["activation"] is None:fail("native","DoIP routing activation never reached the peer")
+        if state["seen"]<3:fail("native","DoIP peer saw fewer diagnostic messages than were sent")
+        if state["error"]:fail("native","review DoIP responder failed: "+state["error"])
+    finally:
+        state["stop"]=True
+        conn.close()
+        tester.close()
+        listener.close()
+        peer.join(timeout=5)
+    return _result(contract,p,n)
+
+_LIN_LDF="""LIN_description_file;
+LIN_protocol_version = "2.2";
+LIN_language_version = "2.2";
+LIN_speed = 19.2 kbps;
+Nodes {
+    Master: OAIFMaster, 50.0 ms, 10.0 ms;
+    Slaves: OAIFSlave;
+}
+Signals {
+    OAIFU32: 32, {0, 0, 0, 0}, OAIFSlave, OAIFMaster;
+}
+Frames {
+    OAIFFrame: 0x30, OAIFSlave, 4 { OAIFU32, 0; }
+}
+Node_attributes {
+    OAIFSlave {
+        LIN_protocol = 2.2;
+        configured_NAD = 0x01;
+        initial_NAD = 0x01;
+        product_id = 0x0102, 0x03;
+        response_error = OAIFU32;
+        P2_min = 50.0 ms;
+        ST_min = 50.0 ms;
+        N_As_timeout = 60.0 ms;
+        N_Cr_timeout = 60.0 ms;
+        configurable_frames {
+            OAIFFrame;
+        }
+    }
+}
+Schedule_tables {
+    OAIFTable {
+        OAIFFrame delay 20.0 ms;
+    }
+}
+"""
+
+def lin_ldf_signal_u32(contract,p,value):
+    """Encode and decode one unsigned32 as a LIN array signal with the pinned LDF toolchain."""
+    p=check_plan(contract,p,"lin_ldf_signal_u32");n=checked_value(contract,p,value)
+    import ldfparser
+    with tempfile.TemporaryDirectory() as directory:
+        source=Path(directory)/"oaif.ldf"
+        source.write_text(_LIN_LDF,encoding="utf-8")
+        network=ldfparser.parse_ldf(str(source))
+        if str(network.get_protocol_version())!="2.2" or network.get_baudrate()!=19200:
+            fail("native","review LDF did not describe the pinned LIN 2.2 network")
+        frame=network.get_unconditional_frame("OAIFFrame")
+        signal=network.get_signal("OAIFU32")
+        if signal.width!=32 or signal.init_value!=[0,0,0,0]:
+            fail("native","review LDF did not describe a 32-bit array signal")
+        if frame.frame_id!=0x30 or frame.length!=4:
+            fail("native","review LDF did not describe the pinned frame identity and length")
+        published=[node.name for node in [signal.publisher]+signal.subscribers]
+        if published!=["OAIFSlave","OAIFMaster"]:
+            fail("native","review LDF did not bind the signal between the master and the slave")
+        entry=network.get_schedule_table("OAIFTable").schedule[0]
+        if entry.frame.name!="OAIFFrame" or abs(entry.delay-0.02)>1e-9:
+            fail("native","review LDF schedule table does not dispatch the observation frame")
+        payload=[(n>>24)&255,(n>>16)&255,(n>>8)&255,n&255]
+        encoded=bytes(frame.encode({"OAIFU32":payload}))
+        if encoded!=bytes(payload):
+            fail("native","LIN signal bytes differ from the authored big-endian layout")
+        if int.from_bytes(bytes(frame.decode(bytearray(encoded))["OAIFU32"]),"big")!=n:
+            fail("native","LIN frame roundtrip differs from the observation")
+        for outside in ([0,0,0,256],[0,0,0,-1],[1,2,3]):
+            refused=False
+            try:
+                frame.encode({"OAIFU32":outside})
+            except Exception:
+                refused=True
+            if not refused:
+                fail("native","LIN codec accepted the out-of-domain signal value %r"%(outside,))
+    return _result(contract,p,n)
+
+_REQIF_STAMP="2026-12-19T00:00:00"
+
+def reqif_attribute_u32(contract,p,value):
+    """Write one uint32 into a ReqIF document and re-read it with the pinned writer and parser."""
+    p=check_plan(contract,p,"reqif_attribute_u32");n=checked_value(contract,p,value)
+    import io
+    from lxml import etree
+    from pyreqif import pyreqif as model,rif
+    observations=sorted({0,n})
+    document=model.doc()
+    document.addHeader({"identifier":"oaif-"+p["contract"]["sha256"][:12],"sourceToolId":"oaif-review",
+                        "title":"OAIF uint32 review","creationTime":_REQIF_STAMP,"comment":"review only"})
+    document.addDatatype({"identifier":"dt-u32","type":"string","longName":"unsigned32",
+                          "lastChange":_REQIF_STAMP})
+    document.addRequirementType({"identifier":"rt-u32","longName":"unsigned32 type",
+                                 "lastChange":_REQIF_STAMP,
+                                 "attr-u32":{"identifier":"attr-u32","type":"string","typeRef":"dt-u32",
+                                             "lastChange":_REQIF_STAMP,"longName":"value",
+                                             "multiValued":False}})
+    for candidate in observations:
+        document.addRequirement({"identifier":"req-%d"%candidate,"longName":"value-%d"%candidate,
+                                 "typeRef":"rt-u32","lastChange":_REQIF_STAMP,
+                                 "values":{"attr-u32":{"attributeRef":"attr-u32","type":"string",
+                                                       "content":str(candidate)}}})
+    stream=io.BytesIO()
+    rif.dump(document,stream)
+    encoded=stream.getvalue()
+    for marker in (b"REQ-IF",b"DATATYPE-DEFINITION-STRING",b"SPEC-OBJECT-TYPE-REF",
+                   b"ATTRIBUTE-VALUE-XHTML"):
+        if marker not in encoded:
+            fail("native","pinned ReqIF writer omitted the %s declaration"%marker.decode("ascii"))
+    second=io.BytesIO()
+    rif.dump(document,second)
+    if second.getvalue()!=encoded:
+        fail("native","pinned ReqIF writer is not deterministic for one document")
+    stream.seek(0)
+    parsed=rif.load(stream)
+    if len(list(parsed.requirementList))!=len(observations):
+        fail("native","re-parsed ReqIF document does not hold the review requirements")
+    recovered={}
+    for candidate in observations:
+        item=parsed.getReqById("req-%d"%candidate).values[0].toDict()
+        if item["attributeRef"]!="attr-u32" or item["type"]!="embeddedDoc":
+            fail("native","re-parsed ReqIF attribute is not the pinned embedded value")
+        recovered[candidate]="".join(etree.fromstring(item["content"]).itertext())
+    if recovered!={candidate:str(candidate) for candidate in observations}:
+        fail("native","ReqIF attribute values differ from the observations")
+    return _result(contract,p,n)

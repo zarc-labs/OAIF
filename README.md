@@ -1,0 +1,98 @@
+# OAIF — Open Automotive Interface Framework
+
+**OAIF 2.0.0 · Frozen clean-sheet design candidate · Review only**
+
+[Controlled baseline and remaining qualification](governance/design-freeze.md).
+
+> **As easy to understand as a datasheet, as easy to edit as a configuration file,
+> as precise as an engineering standard, and as portable as an open interface.**
+
+**Simple by default. Powerful when needed. Extensible by design. Independent forever.**
+
+OAIF is an automotive-first, open semantic interface framework for intelligent cyber-physical systems. A customer, OEM, supplier, architect, developer, test engineer or AI tool should be able to work with the same contract without needing the same engineering tools or runtime.
+
+**Specify · Discover · Connect · Verify · Evolve**
+
+```yaml
+format: oaif/2.0.0
+id: org.example.cabin_temperature
+version: "1.0.0"
+description: Reports the current cabin temperature.
+members:
+  temperature:
+    kind: property
+    type: float32
+    access: read
+    unit: Cel
+    range: ["-40", "85"]
+```
+
+A single semantic model; controlled YAML for humans; normalized JSON for machines;
+optional standards-based bindings; no mandatory runtime, middleware, OS, programming language, cloud, AI, or commercial tool. Specialized requirements are additive profiles, not new languages. Existing or future data formats can be pinned explicitly; unfamiliar mandatory semantics never pass silently. Compose independent contracts rather than creating one monolithic interface.
+
+## Start here
+
+| Read | Purpose |
+| --- | --- |
+| [Vision and architecture](specification/architecture.md) | Scope, stakeholders, project boundaries, profiles and adaptation |
+| [Core contract](specification/core.md) | Authoring grammar, identity, types, interaction semantics and normalization |
+| [Review values](specification/review-values.md) | Portable, exact semantic test-value representation |
+| [Profiles](specification/profiles.md) | Required facets and specialized behavior |
+| [Interoperability](specification/interoperability.md) | Binding, discovery, compatibility, third-party standards and limitations |
+| [Global binding program](bindings/README.md) | 103 technology targets, 48 reference slices, qualification and completion gate |
+| [Existing and future technology coverage](specification/future-interoperability.md) | Crosswalk, extensibility, composition and qualification boundaries |
+| [Assurance](specification/assurance.md) | Timing, safety, zero trust, AI, privacy, lifecycle, evidence |
+| [Engineering guide](specification/engineering-guide.md) | Customer/supplier workflows, CLI, examples, acceptance and UX |
+| [Requirements and trace](specification/requirements.md) | Scope and verification obligations |
+| [Standards research](specification/references.md) | Existing approaches, applicability and licensing boundaries |
+| [Governance](governance/README.md) | Approval, release, ownership and adoption gates |
+
+## Use locally
+
+Python 3.12 for authoring; the expanded verification suite additionally requires Node.js and test-only native SDKs described in the [binding program](bindings/README.md); install the declared verification dependencies in a dedicated environment (a pre-provisioned wheelhouse can be used without internet). No OAIF runtime dependency is imposed on a consumer. The Python tool is an authoring/reference checker, not a production runtime.
+
+```sh
+python -m venv .venv
+# activate the environment using your platform's shell
+python -m pip install -r requirements.txt
+python -m oaif validate examples/temperature.yaml
+python -m oaif normalize examples/temperature.yaml
+python -m oaif card examples/temperature.yaml
+python -m oaif value examples/temperature.yaml examples/values/temperature.json
+python -m oaif compare examples/temperature.yaml examples/temperature.yaml
+python -m oaif inspect examples/external_observation.yaml
+python -m oaif composition examples/compositions/mixed_system.json examples/embedded_speed.yaml examples/ai_perception.yaml examples/fleet_events.yaml examples/external_observation.yaml
+python -m oaif binding-catalog
+python -m oaif wire-plan examples/bindings/observation.yaml count protobuf_u32
+python -m oaif binding-catalog --remaining
+python -m oaif qualification-template CAN-FD > qualification.json
+python -m oaif payload-pack examples/temperature.yaml examples/values/temperature.json > payload.json
+python -m oaif payload-unpack examples/temperature.yaml payload.json
+# Full tests require the native prerequisites and verified SDK headers.
+python -m unittest discover -s tests -v
+```
+
+See [examples](examples/README.md) and [machine-readable schemas](schemas/README.md). JSON Schema checks document structure; the separate semantic checker checks references, bounds, profile completeness and selected cross-field invariants. The review-value checker verifies sample values against candidate types; this does **not** prove runtime payload, protocol, hardware, real-time, security or system conformance.
+
+## Ecosystem
+
+```text
+Customer / OEM / supplier / architect / engineer / AI
+                      |
+      ZARC-Studio or any authoring tool
+                      |
+         OAIF semantic contract & evidence
+          /           |             \
+      ZARC       independent       simulators /
+   implementation implementations    cloud / tools
+```
+
+OAIF describes public contracts; ZARC is a candidate reference runtime and engineering implementation; ZARC-Studio is a candidate visual engineering and simulation environment. Existing product contract authority is not transferred by this candidate.
+
+## Status and scope
+
+Forty-eight deliberately narrow executable binding slices are included. They are tested as reference slices, not complete native protocol conformance. See the [global catalog](bindings/catalog.json).
+
+This is a proposed OAIF 2.0.0 baseline developed as a fresh design. It does not provide historical API support, migration shims or old release artifacts. Past tags and Git history are not rewritten. No existing product pin is changed. Publication, normative admission, external licensing clearance, independent review, interoperability qualification, product acceptance, safety certification and production readiness are **not established**. See [release gates](governance/release-gates.json).
+
+Eligible original new material is proposed under Apache-2.0; see [LICENSE](LICENSE). External material is referenced, not incorporated by implication.
