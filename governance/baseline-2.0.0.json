@@ -321,8 +321,8 @@
     },
     {
       "path": "oaif/contract.py",
-      "sha256": "fcb8da00cfe353f6f39c5dbc475a1c587f342434bf6ae3ccfa8ba175b6040976",
-      "size": 21420
+      "sha256": "794d9e33d439a960aa175b3b013da816e09e7724ea5239ceb9cdd6dfb2cee6bd",
+      "size": 21539
     },
     {
       "path": "oaif/dds_types.py",
@@ -338,6 +338,11 @@
       "path": "oaif/native.py",
       "sha256": "30d13f32bb4308c7365eeb1c6f78f0e80f7f4c8350432338ef4e4f19f1d369b9",
       "size": 50298
+    },
+    {
+      "path": "oaif/outcome.py",
+      "sha256": "6864f7252cb5a649aa5c63ac0a9f72369e0986ae238dc2975020280067c04524",
+      "size": 5852
     },
     {
       "path": "oaif/payload.py",
@@ -396,8 +401,8 @@
     },
     {
       "path": "schemas/interface.schema.json",
-      "sha256": "7726c5039d35c3719054b2d72ae51bdb6ee7932cda558705fae5f7abdc61dd88",
-      "size": 38583
+      "sha256": "0c230df4d0b746ffd2e861c98da69bb8e6da6b3c050bc5caf86a692214c57df6",
+      "size": 39622
     },
     {
       "path": "schemas/model-plan.schema.json",
@@ -558,6 +563,11 @@
       "path": "tests/test_native_stack_bindings.py",
       "sha256": "6f6bb8557731912b9dff53cb8963c13388b95bafdaee69777ef11cae1bf54132",
       "size": 3732
+    },
+    {
+      "path": "tests/test_outcome.py",
+      "sha256": "2be254315fe74200f47207686aef4a1689c2386aba3f99ba9e2a88ab903a17a9",
+      "size": 10507
     },
     {
       "path": "tests/test_payload.py",
