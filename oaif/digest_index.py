@@ -95,6 +95,7 @@ ARTIFACT_SET: tuple[str, ...] = (
     "schemas/model-plan.schema.json",
     "schemas/native-plan.schema.json",
     "schemas/profiles.json",
+    "schemas/profiles.schema.json",
     "schemas/provider-offer.schema.json",
     "schemas/qualification.schema.json",
     "schemas/review-payload.schema.json",

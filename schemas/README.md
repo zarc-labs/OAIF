@@ -2,6 +2,7 @@
 
 - interface.schema.json: JSON Schema Draft 2020-12 structural definition of oaif/2.0.0. All structural objects are closed except namespaced extension payloads (informational or explicitly mandatory; mandatory specifications are separately pinned and require admission). No remote schema retrieval needed by the reference checker.
 - profiles.json: profile-to-required-facet registry; semantic checker resolves it.
+- profiles.schema.json: structural gate over profiles.json, including its registry dialect label; the cross-entry rules between profiles stay in the semantic checker.
 - binding.schema.json: review-only mapping record, separate from the contract. No runtime binding generation is asserted.
 - composition.schema.json: review-only graph with exact identity/version/digest and component roles; not a runtime topology or deployment descriptor.
 - provider-offer.schema.json and consumer-requirement.schema.json: review-only engineering-input records naming an exact contract and binding pin, capability subset, bounded operating needs, identity, evidence reference and validity interval; not trusted advertisements, discovery entries or deployment authorizations.

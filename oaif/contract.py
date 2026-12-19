@@ -228,6 +228,78 @@ def structural(doc: dict, schema: str) -> None:
         loc = ".".join(str(p) for p in err.absolute_path) or "$"
         fail(loc, err.message[:400])
 
+# The contract-profile vocabulary has exactly one declaration: schemas/profiles.json. The
+# interface schema repeats those names as an enum and oaif/vocabulary.py regenerates that
+# repetition (with its matching maxItems bound) from this registry, so adding a profile is one
+# registry edit plus a regeneration rather than a lockstep change in five places. The closed-world
+# meaning is unchanged: specification/profiles.md declares a fixed candidate list, a contract
+# naming a profile this registry does not carry is still refused, and nothing here opens the
+# vocabulary to a name no release declares. The document is read and validated once, at import,
+# which is the idiom oaif/wire.py already uses for the bounds its own schema declares.
+PROFILE_REGISTRY_FILE = "profiles.json"
+
+def load_profile_registry() -> dict:
+    """Read the profile registry and refuse a document its schema or these rules reject.
+
+    The shape half of the gate lives in schemas/profiles.schema.json. The cross-entry half cannot
+    live there: JSON Schema has no way to compare one property name with the value of a property
+    in another entry, so a conflict that names no profile, a conflict stated in one direction
+    only, a state mode that mislabels its own profile and a required facet or member kind the
+    interface schema no longer declares are all refused here.
+    """
+    document = read_local_schema(PROFILE_REGISTRY_FILE)
+    check_tree(document)
+    # A string literal on purpose: tests/test_artifact_classes.py discovers the applied schemas
+    # from the literal at each structural() call site and cannot follow a module constant.
+    structural(document, "profiles.schema.json")
+    profiles = document["profiles"]
+    facets = read_local_schema("interface.schema.json")["$defs"]["facets"]["properties"]
+    kinds = {branch["properties"]["kind"]["const"]
+             for branch in read_local_schema("interface.schema.json")["$defs"]["member"]["oneOf"]}
+    for name, entry in profiles.items():
+        outside = sorted(set(entry["required_facets"]) - set(facets))
+        if outside:
+            fail(PROFILE_REGISTRY_FILE, f"profile {name!r} requires facet(s) the interface schema "
+                                        "does not declare: " + ", ".join(outside))
+        required_kind = entry.get("requires_member_kind")
+        if required_kind is not None and required_kind not in kinds:
+            fail(PROFILE_REGISTRY_FILE, f"profile {name!r} requires a member kind the interface "
+                                        f"schema does not declare: {required_kind!r}")
+        state_mode = entry.get("state_mode")
+        if state_mode is not None and state_mode != name:
+            fail(PROFILE_REGISTRY_FILE, f"profile {name!r} declares state_mode {state_mode!r}; a "
+                                        "state-mode profile names the mode it pins")
+        for other in entry.get("conflicts_with", ()):
+            if other not in profiles:
+                fail(PROFILE_REGISTRY_FILE, f"profile {name!r} conflicts with {other!r}, which this "
+                                            "registry does not declare")
+            if name not in profiles[other].get("conflicts_with", ()):
+                fail(PROFILE_REGISTRY_FILE, f"profile {name!r} conflicts with {other!r}, which does "
+                                            "not declare the conflict back")
+            if (state_mode is None) != (profiles[other].get("state_mode") is None):
+                fail(PROFILE_REGISTRY_FILE, f"profiles {name!r} and {other!r} conflict but only one "
+                                            "of them pins a state mode")
+    return document
+
+PROFILE_DOCUMENT = load_profile_registry()
+# The registry rows, and the four obligation sets the validator derives from them. Each set is a
+# reading of a declared column, never a second list of names: schemas/profiles.json states which
+# profile requires which facets, pins a state mode, conflicts with a peer, requires a member kind
+# and sits on a critical path, and every consumer below reads that statement out of the rows.
+PROFILE_REGISTRY = PROFILE_DOCUMENT["profiles"]
+PROFILE_DIALECT = PROFILE_DOCUMENT["format"]
+CONTRACT_PROFILES = tuple(PROFILE_REGISTRY)
+CRITICAL_PATH_PROFILES = frozenset(name for name, entry in PROFILE_REGISTRY.items()
+                                   if entry["critical_path"])
+STATE_PINNING_PROFILES = frozenset(name for name, entry in PROFILE_REGISTRY.items()
+                                   if "state_mode" in entry)
+PROFILE_STATE_MODES = {name: entry["state_mode"] for name, entry in PROFILE_REGISTRY.items()
+                       if "state_mode" in entry}
+PROFILE_CONFLICTS = {name: tuple(entry["conflicts_with"]) for name, entry in PROFILE_REGISTRY.items()
+                     if "conflicts_with" in entry}
+PROFILE_MEMBER_KINDS = {name: entry["requires_member_kind"] for name, entry in PROFILE_REGISTRY.items()
+                        if "requires_member_kind" in entry}
+
 def canonical(doc: dict) -> bytes:
     check_tree(doc)
     return json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
@@ -434,17 +506,24 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
         if (m["kind"] == "action" or m.get("execution") == "async") and "delivery" not in facets:
             fail(where, "asynchronous member requires delivery facet")
         check_member(m, where)
-    registry = read_local_schema("profiles.json")["profiles"]
+    registry = PROFILE_REGISTRY
     for p in sorted(profiles):
         missing = set(registry[p]["required_facets"]) - facets.keys()
         if missing:
             fail(f"profiles.{p}", "missing facet(s): "+", ".join(sorted(missing)))
-    if {"stateful", "stateless"} <= profiles:
-        fail("profiles", "stateful and stateless conflict")
-    for p in ("stateful","stateless"):
-        if p in profiles and facets["state"]["mode"] != p:
-            fail("facets.state.mode", f"must be {p}")
-    for p, expected in (("streaming","stream"),):
+    # Every rule below reads a declared column of the registry row instead of naming profiles:
+    # a conflict, a pinned state mode, a required member kind and the critical-path qualifier are
+    # properties of a profile, and schemas/profiles.json is where they are stated. The failure
+    # locations and messages stay the published ones, so deriving them changes the source of the
+    # names and not what a rejected contract is told.
+    for p in sorted(profiles):
+        for other in PROFILE_CONFLICTS.get(p, ()):
+            if other in profiles:
+                fail("profiles", f"{p} and {other} conflict")
+    for p in sorted(profiles & STATE_PINNING_PROFILES):
+        if facets["state"]["mode"] != PROFILE_STATE_MODES[p]:
+            fail("facets.state.mode", f"must be {PROFILE_STATE_MODES[p]}")
+    for p, expected in sorted(PROFILE_MEMBER_KINDS.items()):
         if p in profiles and not any(m["kind"] == expected for m in members.values()):
             fail("profiles."+p, f"requires a {expected} member")
     f = facets
@@ -453,8 +532,9 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
     # specification/architecture.md:44 - "Critical paths must not depend on AI, remote
     # discovery or unrestricted live reconfiguration to remain safe." The contract model
     # has no critical-path object, so the critical qualifier is derived from what a
-    # declaration commits the runtime to: a safety or real-time profile, or a physical effect.
-    critical = "safety" in profiles or "realtime" in profiles or physical
+    # declaration commits the runtime to: a profile the registry marks critical-path, or a
+    # physical effect.
+    critical = bool(profiles & CRITICAL_PATH_PROFILES) or physical
     if "embedded" in profiles and f["resource"]["allocation"] == "dynamic":
         fail("facets.resource.allocation", "embedded requires static or bounded allocation")
     t = f.get("timing")

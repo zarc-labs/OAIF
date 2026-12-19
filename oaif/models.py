@@ -4,35 +4,61 @@ import yaml
 from .contract import validate,digest,fail,parse_yaml,canonical,check_tree,structural
 from .wire import MAX_U32,PROFILE_VERSION,parse_json
 
-PROFILES={
-    "vss_sensor_u32":("property","COVESA VSS synthetic scalar sensor vspec"),
-    "ifex_event_u32":("event","COVESA IFEX core event IDL documented field subset"),
-    "wot_property_u32":("property","W3C WoT Thing Description 1.1"),
-    "asyncapi_event_u32":("event","AsyncAPI 3.0.0"),
-    "dbc_signal_u32":("property","DBC synthetic unsigned little-endian signal subset"),
-    "omg_idl_property_u32":("property","OMG IDL readonly unsigned long attribute"),
-    "yang_leaf_u32":("property","RFC 7950 YANG 1.1 config false unsigned leaf"),
-    "wit_property_u32":("property","WIT component-model uint32 read function signature"),
+# One row per model slice: the member kind it projects, the native-syntax family its restricted
+# reader dispatches on, whether the projected member name is written into that language as an
+# identifier, and the technology prose the plan carries. This table is the declaration; every set
+# below is a view of one of its columns, so adding a model slice is one row and not four edits in
+# lockstep. The published ``PROFILES`` shape is kept as the name -> (kind, technology) map callers
+# and tests already read.
+#
+# The family column is declared and not inferred. The reserved-word refusal binds to the IDL family
+# as a language property, so deriving it from the technology prose would let a reworded description
+# silently narrow which projections refuse a reserved identifier; tests/test_model_projection.py
+# compares the declared column with the prose in both directions instead, and names any profile
+# that joins one without the other.
+SLICES={
+    "vss_sensor_u32":("property","yaml",False,"COVESA VSS synthetic scalar sensor vspec"),
+    "ifex_event_u32":("event","yaml",True,"COVESA IFEX core event IDL documented field subset"),
+    "wot_property_u32":("property","json",False,"W3C WoT Thing Description 1.1"),
+    "asyncapi_event_u32":("event","json",False,"AsyncAPI 3.0.0"),
+    "dbc_signal_u32":("property","text",False,"DBC synthetic unsigned little-endian signal subset"),
+    "omg_idl_property_u32":("property","text",True,"OMG IDL readonly unsigned long attribute"),
+    "yang_leaf_u32":("property","text",False,"RFC 7950 YANG 1.1 config false unsigned leaf"),
+    "wit_property_u32":("property","text",False,"WIT component-model uint32 read function signature"),
 }
+FAMILIES=("yaml","json","text")
+
+def declared_slices() -> dict:
+    """The slice table, refused if a row leaves the closed family set or mislabels its shape."""
+    for name, row in SLICES.items():
+        if len(row)!=4 or row[1] not in FAMILIES or not isinstance(row[2],bool):
+            fail("profile",f"{name} does not declare a kind, a native-syntax family from {FAMILIES} "
+                           "and an identifier flag")
+        if not row[0] or not row[3]:
+            fail("profile",f"{name} declares an empty member kind or technology description")
+    return SLICES
+
+def slice_view(column: int, accepted) -> frozenset:
+    """The profiles whose declared column value is accepted, as a set the guards dispatch on."""
+    return frozenset(name for name,row in declared_slices().items() if accepted(row[column]))
+
+PROFILES={name:(row[0],row[3]) for name,row in declared_slices().items()}
 
 IDL_RESERVED = frozenset("""abstract annotation any attribute bitfield bitmask bitset boolean case char component connector const consumes context custom default double emits enum exception factory false finder fixed float getraises home import in inout interface local long manages map mirrorport module multiple native object octet oneway out port porttype primarykey private provides public publishes raises readonly sequence setraises short string struct supports switch true truncatable typedef typeid typeprefix unsigned union uses valuebase valuetype void wchar wstring observation oaifreview int8 uint8 int16 uint16 int32 uint32 int64 uint64 """.split())
 
-# Every profile whose projected syntax is an interface definition language writes the projected
-# member name into that language as an identifier, so the reserved-word refusal binds to the IDL
-# family rather than to one profile. This declaration is the guard's source of truth: deriving it
-# from the technology prose would let a reworded description silently drop a family, so
-# tests/test_model_projection.py requires the prose and this set to agree in both directions and
-# names any profile that joins one without the other.
-IDL_PROFILES = frozenset(("ifex_event_u32", "omg_idl_property_u32"))
+IDL_PROFILES = slice_view(2, lambda flag: flag)
 
 # Native-syntax families that assert_exact_projection dispatches on. A profile missing from
 # all three is refused rather than defaulted into the JSON reader, and export() dumps the
 # YAML family and returns the text family verbatim; the disjointness and coverage of these
-# three tables is gated by tests/test_model_projection.py.
-YAML_PROFILES = frozenset(("vss_sensor_u32", "ifex_event_u32"))
-JSON_PROFILES = frozenset(("wot_property_u32", "asyncapi_event_u32"))
-TEXT_PROFILES = frozenset(("omg_idl_property_u32", "yang_leaf_u32", "wit_property_u32",
-                           "dbc_signal_u32"))
+# three views is gated by tests/test_model_projection.py against the same table they come from.
+YAML_PROFILES = slice_view(1, lambda family: family=="yaml")
+JSON_PROFILES = slice_view(1, lambda family: family=="json")
+TEXT_PROFILES = slice_view(1, lambda family: family=="text")
+# The owner of the projection byte bound. No JSON Schema states it because it bounds the text a
+# caller hands the checker, not a document the checker validates, so it belongs here rather than in
+# a schema; every caller imports it, and tests/test_profile_vocabulary.py refuses a second module
+# that writes the number out again.
 MAX_PROJECTION_BYTES = 65536
 
 # One entry per facet in schemas/interface.schema.json $defs/facets: the specialized semantic

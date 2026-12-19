@@ -81,6 +81,10 @@ The generated Pages surface comes from a separate module entry point, `python -m
 (`--commit`, `--site`, `--check-site`), invoked by the publishing workflow; it is not a subcommand of
 this checker and asserts nothing about approval.
 
+The profile vocabulary blocks inside the machine-readable schemas have their own module entry point,
+`python -m oaif.vocabulary` (`--write` to regenerate the derived blocks in place, report-only by
+default). It regenerates only blocks whose declaration is elsewhere and asserts nothing about approval.
+
 The CLI reports errors without tracebacks for expected invalid input; exit 0 for a successfully executed comparison includes NOT_PROVEN so check its status, not merely exit code. This is a minimal local authoring tool, not a generated SDK or deployment service.
 
 ## Packaging and tooling
