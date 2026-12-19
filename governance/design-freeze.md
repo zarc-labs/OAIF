@@ -30,6 +30,9 @@
 | `7bbb1e49154ac7ad8de3b6b069b14d4da4d27aca` | run 50523490798 (`pre-main`), 50523527879 (`main`) | 508 |
 | `8fcb287e21dae3fbe30e9f6a0f45bc653fc6441c` | run 50524505704 (`pre-main`), 50524537100 (`main`) | 508 |
 | `73f293296198088fc2fa6034ed0243cfb2b29f54` | run 50530619798 (`pre-main`), 50530665227 (`main`) | 508 |
+| `4ed1ef930a335d58cc54138ddb0fc0205252e1a9` | run 50533687397 (`pre-main`), 50533725583 (`main`) | 508 |
+| `c071ddf18bcafaa94663b8ec06dd10e113f70736` | run 50534684327 (`pre-main`) | 508 |
+| `1635aede103b2c77c02c3c53629b531d5c26f610` | run 50535563026 (`pre-main`), 50535818018 (`main`) | 508 |
 
 ## What is not frozen as qualified
 
