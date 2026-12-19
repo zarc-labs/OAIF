@@ -441,7 +441,7 @@
       "reference": "https://www.lin-cia.org/",
       "state": "EXECUTABLE_SLICE",
       "profile": "lin_ldf_signal_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "One four-byte unsigned value carried as a 32-bit array signal in a LIN 2.2 descriptor authored for this review, encoded and decoded by the pinned LDF parser and frame codec after the network, slave node, signal binding and schedule entry were read back from the parsed descriptor; no transceiver, bus timing, frame checksum, diagnostic service or master scheduler execution",
       "qualification": "Qualify frame checksums, sporadic and event-triggered frames, node configuration services and schedule execution against independent LIN masters and slaves on authorized transceiver hardware.",
       "exercise_kind": "NATIVE"
@@ -1371,7 +1371,7 @@
       "reference": "https://www.omg.org/spec/ReqIF/",
       "state": "EXECUTABLE_SLICE",
       "profile": "reqif_attribute_u32",
-      "profile_version": "1.0.0",
+      "profile_version": "2.0.0",
       "scope": "The canonical decimal text of one unsigned value written into a ReqIF document by the pinned writer and read back through the pinned parser as one embedded attribute value, with the datatype and specification-type declarations and a byte-identical re-serialization checked; the pinned writer exposes no integer datatype, so the value travels as embedded markup text, and no ReqIF schema validation, hierarchy, relations or tool interchange is exercised",
       "qualification": "Validate produced documents against the OMG ReqIF schema and exchange them with independent ReqIF tools; cover integer and enumeration datatypes, internal headings, hierarchy, specification relationships and embedded tables.",
       "exercise_kind": "NATIVE"
