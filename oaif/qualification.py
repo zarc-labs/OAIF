@@ -11,7 +11,7 @@ import re
 import stat
 
 from .catalog import entries
-from .contract import ROOT, InvalidContract, check_tree, digest, fail, load, structural
+from .contract import InvalidContract, check_tree, data_path, digest, fail, load, structural
 from .payload import PIN_FIELDS, resolve
 
 CAMPAIGNS = (
@@ -40,7 +40,7 @@ IDENTITY_FIELDS = (
 )
 MAX_EVIDENCE_BYTES = 64 * 1024 * 1024
 MAX_TOTAL_BYTES = 256 * 1024 * 1024
-REQUIREMENTS = ROOT / "specification" / "requirements.md"
+REQUIREMENTS_FILE = "specification/requirements.md"
 OBLIGATION_RX = re.compile(r"^\|\s*(OAIF2-[0-9]{3})\s*\|", re.M)
 STAMP_RX = re.compile(
     r"^([0-9]{4})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])[Tt]"
@@ -104,7 +104,7 @@ def instant(value):
 
 def obligations():
     """The obligation identifiers this repository actually defines, read from the table."""
-    return set(OBLIGATION_RX.findall(REQUIREMENTS.read_text(encoding="utf-8")))
+    return set(OBLIGATION_RX.findall(data_path(REQUIREMENTS_FILE).read_text(encoding="utf-8")))
 
 
 def authorised(value, where, artifacts, verified, approver):
@@ -159,7 +159,7 @@ def template(target):
         fail("qualification", "unknown technology target")
     return {
         "format": "oaif.qualification-report/2.0.0",
-        "catalog_sha256": digest(load(ROOT / "bindings/catalog.json")),
+        "catalog_sha256": digest(load(data_path("bindings/catalog.json"))),
         "target_id": target,
         "target_version": None,
         "contract": None,

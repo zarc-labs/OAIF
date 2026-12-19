@@ -7,7 +7,7 @@ import stat
 import subprocess
 from pathlib import Path, PurePosixPath
 from .catalog import summary
-from .contract import ROOT, InvalidContract, fail, load, structural
+from .contract import ROOT, InvalidContract, data_path, fail, load, repo_root, structural
 
 MANIFEST = "governance/baseline-2.0.0.json"
 COUNTS = ("catalog_entries", "executable_slices", "wire_slices", "model_slices",
@@ -61,7 +61,7 @@ def file_identity(path, limit=None, where="baseline"):
 
 def _git_rc(*args):
     """Exit status of a read-only git plumbing call; a missing object is a status, never a crash."""
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True).returncode
+    return subprocess.run(["git", *args], cwd=repo_root(), capture_output=True).returncode
 
 
 def _commit_exists(revision):
@@ -133,7 +133,7 @@ def recheck_verdict_relation(report):
 
 def verify(report=None):
     if report is None:
-        report = load(ROOT / MANIFEST)
+        report = load(data_path(MANIFEST))
     structural(report, "baseline.schema.json")
     derived = recheck_verdict_relation(report)
     paths = [entry["path"] for entry in report["files"]]
@@ -154,11 +154,12 @@ def verify(report=None):
             x in ("..", ".", ".git") for x in path.parts
         ) or "\\" in entry["path"]:
             fail("baseline", "invalid repository-relative artifact path")
-        current = ROOT
-        for part in path.parts:
-            current = current / part
-            if current.is_symlink():
+        for index in range(1, len(path.parts) + 1):
+            # Each step is a resolver path, so the link walk and the file it lands on are
+            # addressed the same way the rest of the freeze reads the tree.
+            if data_path(*path.parts[:index]).is_symlink():
                 fail("baseline", "symbolic link in frozen artifact path")
+        current = data_path(*path.parts)
         if not current.is_file():
             fail("baseline", f"missing artifact {entry['path']}")
         identity = file_identity(current, None, "baseline")
@@ -167,7 +168,7 @@ def verify(report=None):
     counts = summary()
     if report["counts"] != {key: counts[key] for key in COUNTS}:
         fail("baseline", "catalog coverage differs from freeze record")
-    gates = load(ROOT / "governance/release-gates.json")
+    gates = load(data_path("governance/release-gates.json"))
     if gates["status"] != report["status"] or gates["gates"]["release_authorization"] != "NOT_GRANTED":
         fail("baseline", "unexpected release gate status")
     return {"status": "FROZEN_REVIEW_CANDIDATE", "files_verified": len(paths),
@@ -178,7 +179,8 @@ def verify(report=None):
 
 def _git(*args):
     try:
-        return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True).stdout
+        return subprocess.run(["git", *args], cwd=repo_root(), check=True,
+                       capture_output=True).stdout
     except FileNotFoundError:
         fail("baseline", "git is required: the freeze inventory is the tracked inventory this "
                          "repository reports, and only git can enumerate it")
@@ -195,8 +197,32 @@ def tracked_paths() -> tuple[str, ...]:
     This is the one census of repository content: the freeze walk and the published
     surface both enumerate through it, so ``__pycache__`` and other host-created paths
     are absent from each by construction rather than by an exclusion list.
+
+    The census gates on being auditable before it returns, because two empty results read
+    as success to its callers. ``verify`` compares the record against this set, so a census
+    that names nothing makes every recorded row look untracked and, worse, a record with no
+    rows at all compares clean against it; ``build`` turns the census into the rows and would
+    write a manifest pinning nothing, which ``write`` then verifies before publishing it. An
+    absent ``git`` and a directory that is not a repository already exit non-zero and are
+    refused by ``_git``. What did not fail was a root sitting inside somebody else's working
+    tree -- the shape a wheel installed into a virtualenv under a checked-out project takes --
+    where ``git ls-files`` exits 0 with no output, and a repository whose index is empty does
+    the same. ``--show-prefix`` separates the first: it is empty exactly at the top level of
+    the tree the census claims to describe, and a non-empty prefix means the walk covers a
+    subdirectory of an enclosing repository whose paths it would report, so neither an
+    enclosing tree nor an empty index can attest a freeze.
     """
-    return tuple(sorted(p for p in _git("ls-files", "-z").decode().split("\0") if p))
+    prefix = _git("rev-parse", "--show-prefix").decode("utf-8", "replace").strip()
+    if prefix:
+        fail("baseline", f"the freeze census must be taken at the root of the working tree it "
+                         f"describes, but git reports {ROOT} as {prefix!r} inside an enclosing "
+                         "repository; its tracked inventory is not this project's")
+    paths = tuple(sorted(p for p in _git("ls-files", "-z").decode().split("\0") if p))
+    if not paths:
+        fail("baseline", "git ls-files reported no tracked paths: an empty census cannot attest a "
+                         "freeze, and a manifest compared against nothing would certify whatever "
+                         "rows it carries")
+    return paths
 
 
 def build(verdict_run, verdict_tests, verdict_revision, revision=None):
@@ -224,7 +250,9 @@ def build(verdict_run, verdict_tests, verdict_revision, revision=None):
     _refuse_unattesting_relation(relation, verdict_revision, revision)
     files = []
     for entry in (p for p in tracked_paths() if p != MANIFEST):
-        identity = file_identity(ROOT / PurePosixPath(entry), None, "baseline")
+        # A tracked path is already normalized by git; the resolver still answers it, so the
+        # freeze pins bytes from the tree the resolver attests rather than from a joined literal.
+        identity = file_identity(data_path(*PurePosixPath(entry).parts), None, "baseline")
         files.append({"path": entry, "sha256": identity["sha256"],
                       "size": identity["size"]})
     counts = summary()
@@ -246,9 +274,7 @@ def write(verdict_run, verdict_tests, verdict_revision, revision=None, out=None)
     parts = PurePosixPath(declared).parts
     if not parts or any(part in ("", ".", "..") for part in parts):
         fail("baseline", "the manifest target must be normalized and inside the repository")
-    target = ROOT.joinpath(*parts)
-    if not target.is_relative_to(ROOT):
-        fail("baseline", "the manifest target escapes the repository root")
+    target = data_path(*parts)
     target.write_bytes((json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
     return {"written": str(out or MANIFEST), "files_pinned": len(manifest["files"]),
             "source_revision": manifest["source_revision"],
