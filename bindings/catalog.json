@@ -991,12 +991,12 @@
         "global"
       ],
       "reference": "https://www.bluetooth.com/specifications/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Services/characteristics, subscriptions and device testing",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "ble_att_u32",
+      "profile_version": "2.0.0",
+      "scope": "One observation carried through the attribute protocol of the pinned scapy 2.8.0 model inside a host-controller acl frame on channel identifier 4: a twelve-octet Read Request whose header chain reports channel length three and acl length seven and which exposes only the attribute handle, so the observation never travels in a request; a fourteen-octet Read Response whose four value octets are the observation in little-endian order and which re-serialises byte-for-byte; a sixteen-octet Write Request naming the reviewed handle with the observation as its data; a sixteen-octet Handle Value Notification for the notified handle; the MTU Exchange request and response pair, each twelve octets, both reporting the reviewed maximum transport unit of 247; a fourteen-octet Read Blob Request whose sixteen-bit offset dissects back; a fourteen-octet Error Response carrying the failed request opcode, the offending handle and the error code; the seven-octet Security Manager pairing request whose input and output capability dissects back as the enumerated keyboard-only value alongside the reviewed authentication requirements, sixteen-octet maximum key size and key-distribution masks; the refusal of a 9-bit attribute opcode, a negative attribute opcode, a 17-bit attribute handle, a negative attribute handle, a 17-bit channel length, a 17-bit maximum transport unit, a 17-bit blob offset and a 9-bit key size; that only the complete fourteen-octet response ever reports the observation, a nine- or ten-octet prefix not even dissecting into the response layer and a shorter prefix reporting only a fragment; that the unassigned opcodes 0x00, 0x1f, 0x7f, 0x80 and 0xff stay bound to raw octets rather than a message class, so their value bytes are never interpreted; and the recorded divergences that a five-octet attribute value is accepted and round-trips with no width check against the attribute, that an empty attribute value serialises to a ten-octet frame which no longer dissects into a response at all, and that a thirteen-bit connection handle is silently zeroed rather than refused. No link-layer connection, pairing procedure, key exchange or encryption, service or characteristic discovery, GATT client or server, subscription against a radio, controller firmware or real peripheral is exercised",
+      "qualification": "Qualify the generic attribute and GATT service behaviour, the pairing and security modes and the notification and indication semantics against independent Bluetooth-qualified stacks and radios on authorized links.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "MATTER",
