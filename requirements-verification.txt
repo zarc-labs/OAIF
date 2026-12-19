@@ -30,7 +30,12 @@ python-multipart==0.0.32
 sse-starlette==3.4.8
 starlette==1.6.0
 typing-extensions==4.16.0
-typing-inspection==0.4.3
+# typing-inspection moves with the pydantic pair above rather than independently: pydantic 2.14.4
+# declares typing-inspection>=0.4.4, so the 0.4.3 row left by the 2.13.4 set makes pip report
+# ResolutionImpossible against the mcp 1.30.0 and pydantic-settings 2.15.0 rows below it. 0.4.5 is
+# the current release and satisfies every lower bound in this file (mcp >=0.4.1,
+# pydantic-settings >=0.4.0).
+typing-inspection==0.4.5
 uvicorn==0.58.0
 idna==3.18
 certifi==2026.10.19
