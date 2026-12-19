@@ -61,6 +61,14 @@
       "minLength": 1,
       "maxLength": 4096
     },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/name"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
     "contracts": {
       "type": "object",
       "propertyNames": {
