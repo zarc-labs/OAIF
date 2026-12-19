@@ -38,6 +38,8 @@ PROFILES={
     "canopen_sdo_u32": "CANopen SDO upload and download of one unsigned32 object over a local bus",
     "uds_isotp_u32": "ISO 14229 UDS read/write of one data identifier over the pinned can-isotp stack",
     "doip_uds_tcp_u32": "ISO 13400 DoIP diagnostic messages carrying one UDS read/write over loopback TCP",
+    "lin_ldf_signal_u32": "LIN 32-bit array signal inside a review LDF parsed and coded by the pinned library",
+    "reqif_attribute_u32": "OMG ReqIF document written and re-parsed by the pinned library with one uint32 attribute",
 }
 
 def plan(contract,member,profile):
@@ -979,4 +981,128 @@ def doip_uds_tcp_u32(contract,p,value):
         tester.close()
         listener.close()
         peer.join(timeout=5)
+    return _result(contract,p,n)
+
+_LIN_LDF="""LIN_description_file;
+LIN_protocol_version = "2.2";
+LIN_language_version = "2.2";
+LIN_speed = 19.2 kbps;
+Nodes {
+    Master: OAIFMaster, 50.0 ms, 10.0 ms;
+    Slaves: OAIFSlave;
+}
+Signals {
+    OAIFU32: 32, {0, 0, 0, 0}, OAIFSlave, OAIFMaster;
+}
+Frames {
+    OAIFFrame: 0x30, OAIFSlave, 4 { OAIFU32, 0; }
+}
+Node_attributes {
+    OAIFSlave {
+        LIN_protocol = 2.2;
+        configured_NAD = 0x01;
+        initial_NAD = 0x01;
+        product_id = 0x0102, 0x03;
+        response_error = OAIFU32;
+        P2_min = 50.0 ms;
+        ST_min = 50.0 ms;
+        N_As_timeout = 60.0 ms;
+        N_Cr_timeout = 60.0 ms;
+        configurable_frames {
+            OAIFFrame;
+        }
+    }
+}
+Schedule_tables {
+    OAIFTable {
+        OAIFFrame delay 20.0 ms;
+    }
+}
+"""
+
+def lin_ldf_signal_u32(contract,p,value):
+    """Encode and decode one unsigned32 as a LIN array signal with the pinned LDF toolchain."""
+    p=check_plan(contract,p,"lin_ldf_signal_u32");n=checked_value(contract,p,value)
+    import ldfparser
+    with tempfile.TemporaryDirectory() as directory:
+        source=Path(directory)/"oaif.ldf"
+        source.write_text(_LIN_LDF,encoding="utf-8")
+        network=ldfparser.parse_ldf(str(source))
+        if network.get_protocol_version()!="2.2" or network.get_baudrate()!=19200:
+            fail("native","review LDF did not describe the pinned LIN 2.2 network")
+        frame=network.get_unconditional_frame("OAIFFrame")
+        signal=network.get_signal("OAIFU32")
+        if signal.width!=32 or signal.init_value!=[0,0,0,0]:
+            fail("native","review LDF did not describe a 32-bit array signal")
+        if frame.frame_id!=0x30 or frame.length!=4:
+            fail("native","review LDF did not describe the pinned frame identity and length")
+        published=[node.name for node in [signal.publisher]+signal.subscribers]
+        if published!=["OAIFSlave","OAIFMaster"]:
+            fail("native","review LDF did not bind the signal between the master and the slave")
+        entry=network.get_schedule_table("OAIFTable").schedule[0]
+        if entry.frame.name!="OAIFFrame" or abs(entry.delay-0.02)>1e-9:
+            fail("native","review LDF schedule table does not dispatch the observation frame")
+        payload=[(n>>24)&255,(n>>16)&255,(n>>8)&255,n&255]
+        encoded=bytes(frame.encode({"OAIFU32":payload}))
+        if encoded!=bytes(payload):
+            fail("native","LIN signal bytes differ from the authored big-endian layout")
+        if int.from_bytes(bytes(frame.decode(bytearray(encoded))["OAIFU32"]),"big")!=n:
+            fail("native","LIN frame roundtrip differs from the observation")
+        for outside in ([0,0,0,256],[0,0,0,-1],[1,2,3]):
+            refused=False
+            try:
+                frame.encode({"OAIFU32":outside})
+            except Exception:
+                refused=True
+            if not refused:
+                fail("native","LIN codec accepted the out-of-domain signal value %r"%(outside,))
+    return _result(contract,p,n)
+
+_REQIF_STAMP="2026-12-19T00:00:00"
+
+def reqif_attribute_u32(contract,p,value):
+    """Write one uint32 into a ReqIF document and re-read it with the pinned writer and parser."""
+    p=check_plan(contract,p,"reqif_attribute_u32");n=checked_value(contract,p,value)
+    import io
+    from lxml import etree
+    from pyreqif import pyreqif as model,rif
+    observations=sorted({0,n})
+    document=model.doc()
+    document.addHeader({"identifier":"oaif-"+p["contract"]["sha256"][:12],"sourceToolId":"oaif-review",
+                        "title":"OAIF uint32 review","creationTime":_REQIF_STAMP,"comment":"review only"})
+    document.addDatatype({"identifier":"dt-u32","type":"string","longName":"unsigned32",
+                          "lastChange":_REQIF_STAMP})
+    document.addRequirementType({"identifier":"rt-u32","longName":"unsigned32 type",
+                                 "lastChange":_REQIF_STAMP,
+                                 "attr-u32":{"identifier":"attr-u32","type":"string","typeRef":"dt-u32",
+                                             "lastChange":_REQIF_STAMP,"longName":"value",
+                                             "multiValued":False}})
+    for candidate in observations:
+        document.addRequirement({"identifier":"req-%d"%candidate,"longName":"value-%d"%candidate,
+                                 "typeRef":"rt-u32","lastChange":_REQIF_STAMP,
+                                 "values":{"attr-u32":{"attributeRef":"attr-u32","type":"string",
+                                                       "content":str(candidate)}}})
+    stream=io.BytesIO()
+    rif.dump(document,stream)
+    encoded=stream.getvalue()
+    for marker in (b"REQ-IF",b"DATATYPE-DEFINITION-STRING",b"SPEC-OBJECT-TYPE-REF",
+                   b"ATTRIBUTE-VALUE-XHTML"):
+        if marker not in encoded:
+            fail("native","pinned ReqIF writer omitted the %s declaration"%marker.decode("ascii"))
+    second=io.BytesIO()
+    rif.dump(document,second)
+    if second.getvalue()!=encoded:
+        fail("native","pinned ReqIF writer is not deterministic for one document")
+    stream.seek(0)
+    parsed=rif.load(stream)
+    if len(list(parsed.requirementList))!=len(observations):
+        fail("native","re-parsed ReqIF document does not hold the review requirements")
+    recovered={}
+    for candidate in observations:
+        item=parsed.getReqById("req-%d"%candidate).values[0].toDict()
+        if item["attributeRef"]!="attr-u32" or item["type"]!="embeddedDoc":
+            fail("native","re-parsed ReqIF attribute is not the pinned embedded value")
+        recovered[candidate]="".join(etree.fromstring(item["content"]).itertext())
+    if recovered!={candidate:str(candidate) for candidate in observations}:
+        fail("native","ReqIF attribute values differ from the observations")
     return _result(contract,p,n)
