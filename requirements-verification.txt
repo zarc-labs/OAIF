@@ -211,3 +211,25 @@ rocm-bindings-core==10.0.0.0.1.2
 # daemon, discovery service, participant, publisher or subscriber is contacted. Imported only inside
 # the slice function and never at module scope.
 rosbags==0.11.11
+# franca-idl 0.1.11: the Franca IDL slice. Its PyPI metadata declares License: MIT with no
+# license classifier at all, and neither the wheel nor the sdist ships a LICENSE or COPYING file:
+# the wheel holds only franca_idl/__init__.py, franca_idl/__init__.pyi, franca_idl/py.typed,
+# franca_idl/franca_idl.abi3.so and the dist-info, and the sdist holds Cargo.lock, Cargo.toml,
+# PKG-INFO, README.md, pyproject.toml and the five source directories. The declaration is
+# therefore the only license artifact, which is recorded here rather than resolved. It is a
+# third-party Rust implementation of a Franca FIDL subset (the published Project-URL repository is
+# github.com/TimMeiwald/minimal-fidl, not the Franca project itself) and it states in its own
+# description that it is not complete, so it stays test-only: no OAIF artifact is distributed with
+# or linked against it and no OAIF consumer is asked for it. Unlike the pure-python slices above it
+# publishes no py3-none-any wheel at all; for a Linux x86_64 Python 3.12 runner the selected file is
+# franca_idl-0.1.11-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl at 312672 bytes, one of
+# twenty-seven published wheels spanning cp38-abi3 and cp313-cp313t tags while the metadata declares
+# requires_python >=3.8, so the declared floor is below the abi3 tag and no wheel names 3.12. That
+# archive carries exactly one compiled extension, franca_idl/franca_idl.abi3.so at 710776 bytes
+# unpacked, and the package init is the single line from .franca_idl import * among four others, so
+# importing the package loads that extension. It declares no requirement at all: requires_dist is
+# absent from the metadata, so nothing here is reused and nothing new is pulled. Installing this
+# release into the pinned verification environment was measured to add exactly one package,
+# franca-idl itself, per the recorded install report. Imported only inside the slice function and
+# never at module scope.
+franca-idl==0.1.11
