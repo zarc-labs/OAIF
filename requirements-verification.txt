@@ -11,7 +11,7 @@
 # GHSA-w4fh-qvv9-3v23, GHSA-qx49-fqc8-xw99). Their 2.x rows need 2.2.0 and do not
 # apply to a 1.x pin. 1.30.0 declares exactly the same requires_dist as 1.29.0.
 -r requirements.txt
-numpy==2.3.5
+numpy==2.5.5
 websockets==16.0
 mcp==1.30.0
 anyio==4.14.2
@@ -19,16 +19,19 @@ httpx==0.28.1
 httpcore==1.0.9
 httpx-sse==0.4.3
 pydantic-settings==2.15.0
-pydantic==2.13.4
-pydantic-core==2.46.4
+# pydantic and pydantic-core are one release pair, not two independent choices: 2.14.4 is the
+# pydantic release whose own requirement is pydantic-core==2.50.5, so moving the core pin alone
+# would leave an environment pip cannot build.
+pydantic==2.14.4
+pydantic-core==2.50.5
 PyJWT==2.15.0
-cryptography==50.0.0
+cryptography==51.0.1
 python-multipart==0.0.32
 sse-starlette==3.4.8
 starlette==1.6.0
 typing-extensions==4.16.0
 typing-inspection==0.4.3
-uvicorn==0.52.1
+uvicorn==0.58.0
 idna==3.18
 certifi==2026.10.19
 h11==0.16.0
@@ -95,7 +98,7 @@ odxtools==11.8.0
 # It declares nine requirements:
 # construct>=2.10.68,<3, pyserial>=3.5,<4, pyusb>=1.2,<2, python-can>=4.2,<5, rich>=13.0,<16,
 # chardet>=7.0.0, traitlets>=5.9,<6, toml>=0.10,<1 and pydantic>=2.5,<3. Of these python-can 4.6.1 and
-# pydantic 2.13.4 are pinned above for other slices and rich 15.0.0 and chardet 7.7.0 are already in the
+# pydantic 2.14.4 are pinned above for other slices and rich 15.0.0 and chardet 7.7.0 are already in the
 # resolved verification environment; installing this release into the pinned verification environment was
 # measured to add exactly construct 2.10.70, pyserial 3.5, pyusb 1.3.1, toml 0.10.2 and traitlets 5.16.1
 # beside pyxcp itself, and those five are resolved by pip at install time and are NOT pinned here, as with
@@ -251,7 +254,7 @@ protobuf==7.37.1
 # at two hundred eighty thousand six hundred fifty-two bytes, beside a three hundred twenty-one thousand
 # seven hundred two byte source archive, declares the Mozilla Public License Version 2.0 and requires at
 # least Python three point nine. Unlike the single-distribution slices above it declares five requirements,
-# which is why this block is seven lines rather than one: numpy is already pinned at 2.3.5 and satisfies
+# which is why this block is seven lines rather than one: numpy is already pinned at 2.5.5 and satisfies
 # the scipy bound, while scipy 1.18.1 (a thirty-five million three hundred forty-four thousand one hundred
 # ninety-nine byte cp312-cp312-manylinux_2_17_x86_64 wheel, requiring numpy above two point zero and below
 # two point eight, and at least Python three point twelve, which the verdict job's pinned 3.12.16 on
