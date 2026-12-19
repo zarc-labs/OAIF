@@ -1,9 +1,9 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "a63ce44188e9e042fa4e804f8f0d8fb573592d30",
-  "prior_ci_run": 50461615569,
-  "prior_ci_tests": 219,
+  "source_revision": "ad1c341323eaf854df4a1cf79b1de8c37c2505f1",
+  "prior_ci_run": 50462880575,
+  "prior_ci_tests": 220,
   "counts": {
     "catalog_entries": 103,
     "executable_slices": 62,
@@ -26,8 +26,8 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "9806a9a1a355eaaf580af195835ec2547e0fc676a016811662e76c01f0f0c10d",
-      "size": 4145
+      "sha256": "1a74dece492dee21b5bfbcc783ab1a917a23ece43f3a81db976f7decda9f4d8a",
+      "size": 4247
     },
     {
       "path": ".gitignore",
@@ -311,8 +311,8 @@
     },
     {
       "path": "oaif/__main__.py",
-      "sha256": "c3da22b10d2bc51699fa78ab371b026e0ae342925137a0b11a76b9e5d4df33df",
-      "size": 8830
+      "sha256": "4f5ef1e1ec5ce6d13a0592329f2f3576eb576e6407dabaa082a0fdc02a8e7d39",
+      "size": 13554
     },
     {
       "path": "oaif/artifacts.py",
@@ -496,8 +496,8 @@
     },
     {
       "path": "specification/engineering-guide.md",
-      "sha256": "2ab64da0c73aa55db4f236f4b1db9191126d6ab062bfae406dd1b050742254c9",
-      "size": 7120
+      "sha256": "c7ba8282ae69fc116e084f7c9090f6feaa8aef763c4a30081486cbb836b01b75",
+      "size": 13345
     },
     {
       "path": "specification/future-interoperability.md",
@@ -521,8 +521,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "6169dbd73946c76d66a019c39fdf54a8028b58ed2bd2b74dc004d377e05acf45",
-      "size": 17516
+      "sha256": "c8d170c6d81205890ab40299544f4c6adc58a2772dc3a18394c58462ef92281f",
+      "size": 18049
     },
     {
       "path": "specification/review-values.md",
@@ -583,6 +583,11 @@
       "path": "tests/test_binding_catalog.py",
       "sha256": "c19d9e7368dc9ac44eb822d041a79765935a182d05295476227bb6c6ecb27640",
       "size": 2237
+    },
+    {
+      "path": "tests/test_cli_surface.py",
+      "sha256": "968c087122e7bac09021a572d63a706ab8bdfd34f7beafb54f563107341956be",
+      "size": 21166
     },
     {
       "path": "tests/test_contract.py",
