@@ -14,7 +14,7 @@ States:
 
 `python -m oaif binding-catalog` returns the coverage summary. `python -m oaif binding-catalog --require-complete` intentionally exits 2 while any entry lacks independently approved qualification. This is a release-readiness gate, not a way to bypass normal candidate CI. Use `python -m oaif binding-catalog --remaining` to retrieve each of the 55 specific outstanding target actions, not a generic placeholder. The offline evidence intake below verifies artifact identities and completeness, but independent approval must still verify claims, signatures, applicable editions, exact target stacks and rights. Changing a status string is not approval.
 
-## Executable wire slices (version 1.0.0)
+## Executable wire slices (version 2.0.0)
 
 Each profile admits **one read-only uint32 property or event**, in a validated, exact-pinned OAIF contract, WITHOUT specialized profiles or facets. HTTP, Modbus and CoAP read profiles strictly require a read property; CloudEvents and MQTT strictly require an event. Data-only profiles may carry a property value or event payload, but cannot prove delivery. The choice of uint32 is deliberate: it gives a common exact semantic domain across a broad initial technology set with no loss of precision. The other types, multi-member operations, actions, write effects, streaming behavior, errors, state, trust and real-time guarantees are unimplemented in these wire exercises.
 

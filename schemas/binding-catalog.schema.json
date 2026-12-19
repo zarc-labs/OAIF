@@ -111,7 +111,7 @@
           "profile_version": {
             "enum": [
               null,
-              "1.0.0"
+              "2.0.0"
             ]
           },
           "scope": {
@@ -210,7 +210,7 @@
                   ]
                 },
                 "profile_version": {
-                  "const": "1.0.0"
+                  "const": "2.0.0"
                 },
                 "exercise_kind": {
                   "enum": [

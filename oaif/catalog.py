@@ -14,7 +14,7 @@ def entries():
     implemented=[e for e in entries if e["state"]=="EXECUTABLE_SLICE"]
     if {e["profile"] for e in implemented}!=set(ALL_PROFILES) or len(implemented)!=len(ALL_PROFILES):
         fail("catalog","executable profile registry mismatch")
-    if any(e["profile_version"]!=wire.VERSION or e["exercise_kind"]!=ALL_PROFILES[e["profile"]] for e in implemented):
+    if any(e["profile_version"]!=wire.PROFILE_VERSION or e["exercise_kind"]!=ALL_PROFILES[e["profile"]] for e in implemented):
         fail("catalog","executable version or exercise category mismatch")
     return entries
 
