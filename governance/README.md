@@ -1,6 +1,6 @@
 # Clean-sheet candidate governance
 
-Owner requested a clean-sheet OAIF 2.0.0 design, no historical support required. The usability-first principle endorsed on 2026-12-18 is prominent in the README. This tree proposes a new candidate; prior releases/tags/history remain intact, and no existing product interface authority is transferred. A review of this replacement is required; it is not normative approval.
+Owner requested a clean-sheet OAIF 2.0.0 design, no historical support required. The usability-first principle endorsed on 2026-12-18 is prominent in the README. The owner-directed [design baseline freeze](design-freeze.md) fixes the review scope, not release approval; prior releases/tags/history remain intact, and no existing product interface authority is transferred. A review of this replacement is required; it is not normative approval.
 
 The specification, schemas and machine-readable profile registry describe the candidate; the checker and examples are reference authoring artifacts. A discrepancy blocks admission. New original material is intended for Apache-2.0 subject to eligibility and provenance review. Do not include proprietary contracts or restricted third-party text. Cite external documents, pin versions and assess rights before copying. Use DCO contributions as required; a sign-off is a contributor declaration, not independent review or a cryptographic signature.
 

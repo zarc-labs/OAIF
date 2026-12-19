@@ -1,7 +1,7 @@
 {
   "format": "oaif.release-gates/2",
   "candidate_version": "2.0.0",
-  "status": "REVIEW_CANDIDATE",
+  "status": "FROZEN_REVIEW_CANDIDATE",
   "gates": {
     "owner_design_direction": "RECORDED",
     "normative_admission": "NOT_APPROVED",
@@ -14,6 +14,7 @@
     "release_authorization": "NOT_GRANTED",
     "consumer_cutover": "NOT_AUTHORIZED",
     "binding_reference_slice_campaign": "LOCAL_PASS",
-    "global_binding_completion": "BLOCKED"
+    "global_binding_completion": "BLOCKED",
+    "design_baseline_freeze": "OWNER_DIRECTED_CANDIDATE_FREEZE"
   }
 }
