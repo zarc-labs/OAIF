@@ -14,22 +14,67 @@ Work in an interface card or form in any tool, then export a single contract. Ch
 
 ## Reference commands
 
-Run from the repository root with installed requirements:
-- `python -m oaif validate FILE`: returns exit 0 only for a valid candidate contract; result contains canonical digest and profiles, plus external semantics status. Exit 2 on invalid source or schema/semantic error.
-- `python -m oaif inspect FILE`: returns base-model review, external type names and unadmitted mandatory extension IDs; exit 2 for unknown mandatory semantics, and no external content validation.
-- `python -m oaif composition GRAPH CONTRACT...`: checks exact contract pins, declared roles and required edges offline; exit 2 for incomplete required connections or invalid graph. No deployment authority.
-- `python -m oaif normalize FILE`: deterministic JSON file representation.
-- `python -m oaif card FILE`: Markdown view of contract identity, members, types, profiles and facets; not normative.
+Run from the repository root with installed requirements. This list and the checker's own parser are
+kept equal by derivation (`tests/test_cli_surface.py` reads the registered subcommands and this
+document), so a command that is undocumented, or documented but unreachable, fails the suite instead
+of surprising an engineer. Status fields that say `NOT_ASSESSED`, `NOT_VERIFIED`, `NOT_IMPLIED`,
+`NOT_PERFORMED` or `NOT_EXPRESSED` state a real limit: the checker resolves no URI, reads no clock,
+registers nothing, connects nowhere and approves nothing.
+
+### Author a contract
+- `python -m oaif validate CONTRACT`: returns exit 0 only for a valid candidate contract; result contains canonical digest and profiles, plus external semantics status. Exit 2 on invalid source or schema/semantic error.
+- `python -m oaif inspect CONTRACT`: returns base-model review, external type names and unadmitted mandatory extension IDs; exit 2 for unknown mandatory semantics, and no external content validation.
+- `python -m oaif normalize CONTRACT`: deterministic JSON file representation.
+- `python -m oaif card CONTRACT`: Markdown view of contract identity, members, types, profiles and facets; not normative.
 - `python -m oaif compare OLD NEW`: conservative declaration comparison; output status IDENTICAL, SAME_DECLARATION, DIFFERENT_ID or NOT_PROVEN, not a runtime qualification verdict.
-- `python -m oaif value CONTRACT VALUE_FILE`: checks a portable review value against declared type/member, not actual runtime encoding.
 - `python -m oaif binding CONTRACT BINDING`: checks candidate binding record structure and source coverage/digest, not actual target behavior; read the mapping disposition even on exit 0.
-- `python -m oaif binding-catalog`: global target register summary; use --remaining for individual unimplemented targets and --require-complete to check the deliberately blocked qualification gate.
-- `python -m oaif wire-plan CONTRACT MEMBER PROFILE`, wire-encode, wire-decode, wire-openapi: exact-pinned single-member executable review profiles. See [binding program](../bindings/README.md); no remote connection capability.
-- `python -m oaif model-plan CONTRACT MEMBER PROFILE`, model-export, model-assess: exact restricted native-syntax model projections, not general native parser/toolchain validation.
-- `python -m oaif payload-pack CONTRACT VALUE` / `payload-unpack CONTRACT ENVELOPE`: optional canonical UTF-8 review-value exchange; no mandatory wire encoding.
-- `python -m oaif qualification-template TARGET` / `qualification-assess REPORT --artifact ID=PATH`: offline evidence collection for any catalog entry, never release approval.
+- `python -m oaif value CONTRACT VALUE_FILE`: checks a portable review value against declared type/member, not actual runtime encoding.
+- `python -m oaif composition GRAPH CONTRACT...`: checks exact contract pins, declared roles and required edges offline; exit 2 for incomplete required connections or invalid graph. No deployment authority.
+
+### Intake a review record without its contract
+- `python -m oaif review-value VALUE_DOCUMENT`: structural intake of one `oaif.value/2.0.0` document; schema, shape and identity only, with `type_resolution` and `value_semantics` reported as `NOT_ASSESSED`. Resolve the contract with `value` for semantics.
+- `python -m oaif review-payload ENVELOPE_DOCUMENT [CONTRACT]`: structural intake of one `oaif.review-payload/2.0.0` offline envelope plus its canonical 1 MiB byte bound; supplying the contract compares its exact pin and reports `contract_pin` `CHECKED`. Delivery and approval are `NOT_EXPRESSED` and `NOT_ASSESSED`.
+
+### Compare a provider offer with a consumer requirement
+These are the offline review inputs `specification/interoperability.md:5` describes. They are engineering inputs, never trusted advertisements, discovery entries or connection permission.
+- `python -m oaif offer OFFER CONTRACT [--as-of INSTANT]`: checks one offer against the exact contract it pins: contract identity, advertised capabilities restricted to optional members, ordered operating bounds, provider identity, qualification evidence reference and validity interval; `--as-of` requires that instant to be covered inside the interval. Qualification evidence stays `NOT_VERIFIED` and deployment eligibility `NOT_ASSESSED`.
+- `python -m oaif requirement REQUIREMENT CONTRACT`: checks one consumer requirement against the contract it expects: exact pin, mandatory capabilities restricted to optional members, compatible mappings, security profiles declared by the pinned contract, effects covering every relied-upon member and an optional provider identity constraint. `authorization` is `NOT_IMPLIED`.
+- `python -m oaif match REQUIREMENT CONTRACT OFFER... [--binding BINDING...] --as-of INSTANT [--require-match]`: policy-constrained matching over exactly the supplied records at one explicit instant. Every candidate is `MATCHED` or `REFUSED` with reason codes for contract identity, validity, provider identity, unverified binding, blocked or incompatible mapping, unsupported capability and operating-bound or unit mismatch, each with the offending fields. `selection` stays `NOT_PERFORMED`: no candidate is chosen, nothing is proven redundant or failover-ready, and no binding outside the supplied records is consulted. Exit 2 only when `--require-match` is set and nothing matched.
+
+### Execute a bounded reference slice
+- `python -m oaif wire-plan CONTRACT MEMBER PROFILE`: exact pinned single-member wire plan; see [binding program](../bindings/README.md) for the admitted profiles, no remote connection capability.
+- `python -m oaif wire-encode CONTRACT PLAN VALUE [--event-id ID]`: canonical octets for one plan, hex-encoded for transfer only.
+- `python -m oaif wire-decode CONTRACT PLAN HEX`: recovers the review value and rejects malformed or noncanonical octets; occurrence ID and source stay separate from the value.
+- `python -m oaif wire-openapi CONTRACT PLAN`: restricted OpenAPI view of one HTTP plan, not a deployed service description.
+- `python -m oaif model-plan CONTRACT MEMBER PROFILE`: exact restricted native-syntax model plan.
+- `python -m oaif model-export CONTRACT PLAN`: emits the projection the plan pins; unrepresentable semantics are refused, never dropped.
+- `python -m oaif model-assess CONTRACT PLAN ARTIFACT`: proves a checked artifact is byte-identical to that projection.
 - `python -m oaif native-plan CONTRACT MEMBER PROFILE`: exact native review-slice plan; exercise adapters through the test campaign.
-- `python -m unittest discover -s tests -v`: mandatory cross-language, model and native API campaigns; provision native prerequisites listed in [the program](../bindings/README.md).
+
+### Exchange a review value offline
+- `python -m oaif payload-pack CONTRACT VALUE`: canonical `oaif.review-payload/2.0.0` envelope bytes carrying a review value; optional exchange, no mandatory wire encoding.
+- `python -m oaif payload-unpack CONTRACT ENVELOPE`: recovers that value and refuses a noncanonical or mismatched envelope.
+
+### Collect evidence and read coverage
+- `python -m oaif qualification-template TARGET`: empty evidence report for any catalog entry; filling it is not release approval.
+- `python -m oaif qualification-assess REPORT [--artifact ID=PATH]`: offline evidence intake; a report whose artifacts are present still ends at `EVIDENCE_PRESENT_REVIEW_REQUIRED` and exits 2 otherwise.
+- `python -m oaif binding-catalog [--remaining] [--require-complete]`: global target register summary; `--remaining` lists the individual unimplemented targets and `--require-complete` checks the deliberately blocked qualification gate.
+
+### Pin normative artifact provenance
+- `python -m oaif digest-index [--out FILE] [--summary]`: the canonical digest index over the declared normative artifacts (`specification/*.md`, `schemas/*.json`, `bindings/catalog.json`), recording exact-byte digests, media types, per-document canonical digests and the `artifactRef` identity shape `specification/core.md:18` requires; `--out` writes the normalized file form and `--summary` reports counts per group. A digest binds bytes, not identity, and the record carries `revision` `NOT_RECORDED` plus `approval` `NOT_ASSESSED` because this tool records neither.
+- `python -m oaif digest-index-verify RECORD`: recomputes every entry from disk and reports changed, unreadable and unindexed paths plus record problems, then cross-checks the same paths against the freeze inventory in `freeze_agreement` (`AGREE`, `STALE_FREEZE`, `DIVERGENT`, `NOT_COMPARABLE`); exit 2 on any drift. Neither index is an approval and neither replaces the other's authority.
+- `python -m oaif digest-index-pins RECORD`: projects one index into the three shapes an author needs: `artifactRef` pins, the catalog canonical digest a qualification report must carry, and qualification-report-safe artifact identities.
+
+### Check the controlled freeze
+- `python -m oaif baseline-verify`: re-hashes every tracked file against the freeze manifest at `governance/baseline-2.0.0.json` and refuses duplicate, absolute, symlinked, missing or changed artifacts; exit 2 on any drift. The consolidated CI job runs this command as its own step, and the manifest is an integrity record, not a signature.
+- `python -m oaif baseline-build --prior-run RUN --prior-tests COUNT [--revision REV] [--out FILE]`: the manifest writer, run only as the final commit of a change and only against a measured settled verdict; a manifest that invents CI facts would attest to a verification that never happened. Never edit the manifest by hand.
+
+### Run the campaign
+- `python -m unittest discover -s tests -v`: mandatory cross-language, model and native API campaigns; provision native prerequisites listed in [the program](../bindings/README.md). The consolidated CI job verifies the frozen inventory through the CLI as its own step.
+
+The generated Pages surface comes from a separate module entry point, `python -m oaif.status`
+(`--commit`, `--site`, `--check-site`), invoked by the publishing workflow; it is not a subcommand of
+this checker and asserts nothing about approval.
 
 The CLI reports errors without tracebacks for expected invalid input; exit 0 for a successfully executed comparison includes NOT_PROVEN so check its status, not merely exit code. This is a minimal local authoring tool, not a generated SDK or deployment service.
 

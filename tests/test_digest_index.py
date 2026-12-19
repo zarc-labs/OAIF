@@ -1,17 +1,20 @@
 """Canonical digest index: determinism, coverage, tamper and ordering."""
+import hashlib
 import json
 import pathlib
+import random
 import shutil
 import tempfile
 import unittest
 
 from jsonschema import Draft202012Validator
 from oaif.catalog import entries
-from oaif.contract import ROOT, InvalidContract, digest, load, structural
+from oaif.contract import (ROOT, InvalidContract, canonical, digest, load,
+                           read_local_schema, structural)
 from oaif.digest_index import (ARTIFACT_SET, CATALOG_ARTIFACT, FORMAT, NOT_CANONICAL,
                                artifact_id, artifact_pins, baseline_agreement, build,
                                canonical_bytes, catalog_sha256, discover, index_sha256,
-                               qualification_artifacts, summary, verify)
+                               qualification_artifacts, summary, verify, write)
 from oaif.qualification import template
 
 
@@ -23,6 +26,101 @@ def mirror(root):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
     return pathlib.Path(root)
+
+
+# A second canonicaliser, written to the rule rather than to the reference tool.
+#
+# It implements specification/core.md section 2 directly -- "Normalized JSON output is
+# UTF-8, sorted object keys by code point, compact separators, no extra whitespace, no
+# ASCII escaping except required JSON escaping" -- with its own recursive encoder. It
+# imports nothing from oaif and calls no json serializer, so a mistake shared with the
+# shipped encoder cannot be reproduced here by accident. Agreement proves the shipped
+# encoder follows the declared rule as this repository reads it. It does NOT claim a
+# second implementer, a cross-language reproduction or any certification: those remain
+# pending, exactly as specification/requirements.md records for OAIF2-003.
+HEX_DIGITS = "0123456789abcdef"
+REQUIRED_ESCAPES = {0x22: '\\"', 0x5C: "\\\\", 0x08: "\\b", 0x09: "\\t",
+                    0x0A: "\\n", 0x0C: "\\f", 0x0D: "\\r"}
+
+
+def quote_text(text):
+    out = ['"']
+    for char in text:
+        code = ord(char)
+        if code < 0x20:
+            out.append(REQUIRED_ESCAPES.get(
+                code, "\\u00" + HEX_DIGITS[code >> 4] + HEX_DIGITS[code & 15]))
+        elif code in REQUIRED_ESCAPES:
+            out.append(REQUIRED_ESCAPES[code])
+        else:
+            out.append(char)
+    out.append('"')
+    return "".join(out)
+
+
+def encode_value(value):
+    if value is None:
+        return "null"
+    if value is True:
+        return "true"
+    if value is False:
+        return "false"
+    if isinstance(value, str):
+        return quote_text(value)
+    if isinstance(value, int):
+        return format(value, "d") if value >= 0 else "-" + format(-value, "d")
+    if isinstance(value, list):
+        return "[" + ",".join(encode_value(item) for item in value) + "]"
+    if isinstance(value, dict):
+        keys = sorted(value, key=lambda key: [ord(char) for char in key])
+        return "{" + ",".join(quote_text(k) + ":" + encode_value(value[k]) for k in keys) + "}"
+    raise TypeError("unsupported structural value: " + type(value).__name__)
+
+
+def independent_canonical(document):
+    """The declared normalized JSON form, produced without using the reference tool."""
+    return encode_value(document).encode("utf-8")
+
+
+def independent_digest(document):
+    return hashlib.sha256(independent_canonical(document)).hexdigest()
+
+
+def fixed_corpus():
+    """Hand-written structures covering every clause of the declared rule."""
+    return [
+        {},
+        {"a": 1},
+        {"empty_map": {}, "empty_list": []},
+        {"b": {"a": [1, 2, {"z": None}], "": True}, "a": False},
+        {"z": [{"y": {"x": 0}}], "nested": {"deep": {"deeper": {"deepest": [{}]}}}},
+        {"sorted_keys": [3, 1, 2], "preserved_order": ["b", "a", "b"]},
+        {chr(0x00): "nul", chr(0x01): "soh", chr(0x07): "bel", chr(0x08): "bs",
+         chr(0x09): "tab", chr(0x0A): "lf", chr(0x0C): "ff", chr(0x0D): "cr",
+         chr(0x22): "quote", chr(0x5C): "backslash", chr(0x1F): "unit-separator"},
+        {"DEL": chr(0x7F), "LINE-SEP": chr(0x2028), "PARA-SEP": chr(0x2029),
+         "NBSP": chr(0xA0), "accent": chr(0xE9), "cjk": chr(0x4E2D),
+         "emoji": chr(0x1F600), "plane-1": chr(0x10000), "highest": chr(0x10FFFF)},
+        {"": 9, " ": 5, "-": 4, "B": 1, "_": 3, "a": 2, chr(0xE9): 6,
+         chr(0x4E2D): 7, chr(0x10FFFF): 8},
+        {"max-safe": 2**53 - 1, "min-safe": -(2**53 - 1), "zero": 0, "negative": -7},
+        {"repeats": ["a", "a", "a"], "one": [1]},
+    ]
+
+
+def reorder(document, chooser):
+    """Rebuild a document with every object's keys inserted in a different order.
+
+    Array order is part of the declared form, so lists keep their order; only the
+    mapping construction order changes, which the normalized form must not observe.
+    """
+    if isinstance(document, dict):
+        keys = list(document)
+        chooser.shuffle(keys)
+        return {key: reorder(document[key], chooser) for key in keys}
+    if isinstance(document, list):
+        return [reorder(item, chooser) for item in document]
+    return document
 
 
 class DigestIndexChecks(unittest.TestCase):
@@ -176,6 +274,100 @@ class DigestIndexChecks(unittest.TestCase):
             self.assertEqual(missing["status"], "MISMATCH")
             self.assertEqual(missing["unreadable_artifact_paths"],
                              ["schemas/qualification.schema.json"])
+
+    def test_idc_write_emits_the_digested_record_verbatim(self):
+        # The persistence path is the declared normalized form: canonical JSON plus one
+        # final LF that the digest excludes. Nothing in oaif/ calls this yet; the test is
+        # what keeps the writer honest until a command surface is wired to it.
+        with tempfile.TemporaryDirectory() as directory:
+            target = pathlib.Path(directory) / "index.json"
+            written = write(self.index, target)
+            raw = target.read_bytes()
+            self.assertEqual(written, len(raw))
+            self.assertEqual(raw, canonical_bytes(self.index))
+            self.assertEqual(raw, independent_canonical(self.index) + b"\n")
+            self.assertTrue(raw.endswith(b"\n"))
+            self.assertFalse(raw.endswith(b"\n\n"))
+            self.assertNotIn(b"\r", raw)
+            reloaded = load(target)
+            self.assertEqual(reloaded, self.index)
+            self.assertEqual(index_sha256(reloaded), self.index["index_sha256"])
+            self.assertEqual(verify(reloaded)["status"], "MATCH")
+
+    def test_idc_independent_encoder_matches_the_fixed_corpus(self):
+        for case, document in enumerate(fixed_corpus()):
+            with self.subTest(case=case):
+                self.assertEqual(independent_canonical(document), canonical(document))
+                self.assertEqual(independent_digest(document), digest(document))
+                self.assertEqual(independent_canonical(document) + b"\n",
+                                 canonical_bytes(document))
+
+    def test_idc_independent_encoder_matches_the_committed_records(self):
+        canonicalised = {rel: entry for rel, entry in self.index["artifacts"].items()
+                         if entry["canonical_sha256"] != NOT_CANONICAL}
+        self.assertGreater(len(canonicalised), 0, "no structured artifact to cross-check")
+        for rel, entry in sorted(canonicalised.items()):
+            with self.subTest(artifact=rel):
+                self.assertEqual(independent_canonical(entry), canonical(entry))
+                # ``canonical_sha256`` records the digest of the artifact document, not of the
+                # index row that describes it, so the cross-check must encode the artifact.
+                document = load(ROOT.joinpath(*rel.split("/")))
+                self.assertEqual(independent_digest(document), entry["canonical_sha256"])
+        body = {key: value for key, value in self.index.items() if key != "index_sha256"}
+        self.assertEqual(independent_canonical(body), canonical(body))
+        self.assertEqual(independent_digest(body), self.index["index_sha256"])
+        self.assertEqual(index_sha256(self.index), self.index["index_sha256"])
+        self.assertEqual(independent_canonical(self.index) + b"\n",
+                         canonical_bytes(self.index))
+        freeze = load(ROOT / "governance" / "baseline-2.0.0.json")
+        self.assertEqual(independent_canonical(freeze), canonical(freeze))
+        self.assertEqual(set(freeze), set(read_local_schema("baseline.schema.json")["properties"]))
+
+    def test_idc_random_reordering_changes_nothing_and_array_order_stays_significant(self):
+        chooser = random.Random(20261219)
+        documents = fixed_corpus() + [self.index, {str(n): n for n in range(64)}]
+        for number, document in enumerate(documents):
+            for attempt in range(6):
+                moved = reorder(document, chooser)
+                with self.subTest(case=number, attempt=attempt):
+                    self.assertEqual(independent_canonical(moved), canonical(moved))
+                    self.assertEqual(independent_canonical(moved), independent_canonical(document))
+                    self.assertEqual(canonical(moved), canonical(document))
+        ordered = {"list": ["a", "b", "c"], "map": {"b": 1, "a": 2}}
+        flipped = {"map": {"a": 2, "b": 1}, "list": ["c", "b", "a"]}
+        self.assertEqual(independent_canonical(flipped), canonical(flipped))
+        self.assertNotEqual(independent_canonical(ordered), independent_canonical(flipped),
+                            "array order is part of the declared form and must not be re-sorted")
+        self.assertIn(b'"list":["a","b","c"]', independent_canonical(ordered))
+
+    def test_idc_the_shipped_encoder_refuses_values_outside_the_declared_dialect(self):
+        # The scope difference is stated, not hidden: the independent encoder would
+        # serialize these, the reference tool refuses them before it encodes.
+        for label, document in (
+                ("float", {"f": 1.5}), ("float-zero", {"f": 0.0}), ("nan", {"f": float("nan")}),
+                ("infinity", {"f": float("inf")}), ("non-string-key", {2: "v"}),
+                ("tuple", {"t": (1, 2)}), ("set", {"s": {"a"}}), ("object", {"o": object()}),
+                ("over-safe-int", {"n": 2**53}), ("lone-surrogate", {"s": "\ud800"})):
+            with self.subTest(value=label):
+                with self.assertRaises(InvalidContract):
+                    canonical(document)
+
+    def test_idc_index_rebuilds_identically_from_a_randomly_ordered_declaration(self):
+        chooser = random.Random(20261219)
+        declared = sorted(list(ARTIFACT_SET))
+        self.assertEqual(declared, sorted(ARTIFACT_SET))
+        for attempt in range(8):
+            order = list(ARTIFACT_SET)
+            chooser.shuffle(order)
+            self.assertNotEqual(order, sorted(order))
+            moved = build(artifacts=order)
+            with self.subTest(attempt=attempt):
+                self.assertEqual(canonical_bytes(moved), canonical_bytes(self.index))
+                self.assertEqual(moved["index_sha256"], self.index["index_sha256"])
+                self.assertEqual(list(moved["artifacts"]), sorted(ARTIFACT_SET))
+                self.assertEqual(independent_canonical(moved["artifacts"]),
+                                 canonical(moved["artifacts"]))
+                self.assertEqual(verify(moved)["status"], "MATCH")
 
 
 if __name__ == "__main__":

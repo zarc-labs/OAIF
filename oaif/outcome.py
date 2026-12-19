@@ -3,7 +3,7 @@
 No wire code, transport status, retry, correlation or deadline rule is defined here:
 specification/core.md:77 assigns those to the relevant binding.
 """
-from .contract import fail
+from .contract import fail, read_local_schema
 
 # specification/core.md:77 enumerates the common outcome categories, in the order below.
 # This dictionary is the single authority for that vocabulary in the reference tool:
@@ -33,12 +33,58 @@ OUTCOMES = {
     "conflict": "the declarations cannot all be satisfied; contradictions are rejected rather than resolved by precedence",
 }
 CATEGORIES = tuple(OUTCOMES)
-ACCEPTANCE = ("accepted", "rejected")
-COMPLETION = ("succeeded", "failed", "cancelled")
-# core.md:71-75: a property read returns a value or error, an operation and an action have
-# outcomes. An event is a fact notification with "no implied request/result" and a stream is
-# a series of samples, so those two kinds declare no outcome set.
-OUTCOME_KINDS = ("property", "operation", "action")
+# The acceptance/terminal split, assigned once per category instead of listed as two tuples:
+# core.md:72 gives the acceptance/terminal split for an operation and core.md:73 gives "terminal
+# success/failure/cancellation; distinct acceptance/rejection and completion" for an action, while
+# core.md:77 leaves the remaining categories unphased. Every phase tuple below is a projection of
+# this one map, so the phase of a category cannot be stated twice and then disagree.
+PHASES = {"accepted": "acceptance", "rejected": "acceptance",
+          "succeeded": "completion", "failed": "completion", "cancelled": "completion"}
+PHASE_NAMES = ("acceptance", "completion")
+ACCEPTANCE = tuple(c for c in CATEGORIES if PHASES.get(c) == "acceptance")
+COMPLETION = tuple(c for c in CATEGORIES if PHASES.get(c) == "completion")
+UNPHASED = tuple(c for c in CATEGORIES if c not in PHASES)
+
+
+def _check_partition() -> None:
+    """Refuse a phase map that no longer partitions the closed set the vocabulary owns."""
+    phased = set(ACCEPTANCE) | set(COMPLETION)
+    if len(ACCEPTANCE) + len(COMPLETION) != len(phased):
+        fail("outcome", "the phase map assigns a category to two phases")
+    if set(PHASES) - set(CATEGORIES):
+        fail("outcome", "the phase map names a category the closed outcome set does not declare: "
+             + ", ".join(sorted(set(PHASES) - set(CATEGORIES))))
+    if not UNPHASED:
+        fail("outcome", "the phase map leaves no unphased category, so core.md:77 no longer "
+                        "describes this vocabulary")
+
+
+_check_partition()
+
+
+def member_kinds() -> tuple[str, ...]:
+    """The member kinds that may declare outcomes, read from the interface schema.
+
+    schemas/interface.schema.json declares an ``outcomes`` field inside the property, operation
+    and action variants of ``$defs.member`` and not inside the event and stream variants, which
+    is the same split core.md:71-75 states in prose: a property read returns a value or error, an
+    operation and an action have outcomes, an event is a fact notification with no implied
+    request/result and a stream is a series of samples. The tuple is a projection of that shape,
+    so a schema edit that moves the field is reported here rather than left to drift from the
+    prose.
+    """
+    variants = read_local_schema("interface.schema.json")["$defs"]["member"]["oneOf"]
+    kinds = tuple(sorted(v["properties"]["kind"]["const"] for v in variants
+                         if "outcomes" in v.get("properties", {})))
+    if not kinds:
+        fail("$defs.member", "no member variant declares an outcomes field")
+    if len(kinds) == len(variants):
+        fail("$defs.member", "every member variant declares outcomes, so no kind is left without "
+                             "an outcome declaration")
+    return kinds
+
+
+OUTCOME_KINDS = member_kinds()
 
 def check(category, where: str) -> str:
     """Return one outcome category, refusing a missing or unlisted one."""
@@ -56,9 +102,12 @@ def reported_at(category: str, phase: str) -> bool:
         fail("outcome", "outcome category must be a string")
     if category not in OUTCOMES:
         fail("outcome", f"unknown outcome category {category[:80]!r}")
-    if category in (ACCEPTANCE if phase == "acceptance" else COMPLETION):
-        return True
-    return category not in ACCEPTANCE and category not in COMPLETION
+    if phase not in PHASE_NAMES:
+        fail("outcome", "an outcome phase is "+", ".join(PHASE_NAMES)
+             + f", not {str(phase)[:40]!r}")
+    # A category the specification leaves unphased is reportable in either phase; core.md:77
+    # assigns no phase to it, so no rule here may claim one.
+    return PHASES.get(category) in (None, phase)
 
 def check_member(member: dict, where: str) -> tuple[str, ...] | None:
     """Check an optional member outcome declaration; return it in declaration order."""

@@ -62,4 +62,6 @@ jobs:
           node -e 'if (typeof WebSocket !== "function") throw new Error("native WebSocket required")'
           cc --version
           mpirun --version
+      - name: Verify the frozen inventory through the CLI
+        run: python -m oaif baseline-verify
       - run: python -m unittest discover -s tests -v

@@ -1127,6 +1127,38 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 4096
+            },
+            "state_transfer": {
+              "enum": [
+                "none",
+                "carry_forward",
+                "reinitialize",
+                "reconcile"
+              ]
+            },
+            "interruption": {
+              "enum": [
+                "none",
+                "cancel",
+                "abort",
+                "pause_resume"
+              ]
+            },
+            "isolation": {
+              "enum": [
+                "none",
+                "shared",
+                "process",
+                "partition"
+              ]
+            },
+            "revalidation": {
+              "enum": [
+                "never",
+                "on_change",
+                "on_resume",
+                "continuous"
+              ]
             }
           },
           "required": [

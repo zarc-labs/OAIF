@@ -7,7 +7,7 @@ from .value import validate_value
 from .composition import validate_composition
 from .wire import plan, encode, decode, openapi
 from .catalog import summary as binding_summary
-from . import models,native,qualification,payload,baseline
+from . import models,native,qualification,payload,baseline,interop,artifacts,digest_index
 
 def safe_text(v):
     # Escape markup; the card can be rendered by a Markdown application.
@@ -25,7 +25,9 @@ def card(doc):
     print("\n## Full contract (generated view)\n\n"+json.dumps(doc,sort_keys=True,ensure_ascii=True,indent=2).replace("`","\\u0060").replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026").join(["```json\n","\n```"]))
     print("\nReview only. Runtime qualification not assessed.")
 
-def main():
+def build_parser():
+    # The single place a subcommand is registered; tests/test_cli_surface.py derives the
+    # expected surface from the modules and requires a branch for every registered command.
     parser = argparse.ArgumentParser(description="OAIF 2.0.0 candidate authoring checker")
     sub = parser.add_subparsers(dest="command", required=True)
     for cmd in ("validate","inspect","normalize","card","compare","binding","value"):
@@ -59,12 +61,76 @@ def main():
     p=sub.add_parser("qualification-assess");p.add_argument("report");p.add_argument("--artifact",action="append",default=[])
     for cmd in ("payload-pack","payload-unpack"):
         p=sub.add_parser(cmd);p.add_argument("contract");p.add_argument("other")
+    p=sub.add_parser("offer");p.add_argument("offer");p.add_argument("contract");p.add_argument("--as-of")
+    p=sub.add_parser("requirement");p.add_argument("requirement");p.add_argument("contract")
+    p=sub.add_parser("match");p.add_argument("requirement");p.add_argument("contract")
+    p.add_argument("offers",nargs="+");p.add_argument("--binding",action="append",default=[])
+    p.add_argument("--as-of",required=True);p.add_argument("--require-match",action="store_true")
+    p=sub.add_parser("review-value");p.add_argument("document")
+    p=sub.add_parser("review-payload");p.add_argument("envelope");p.add_argument("contract",nargs="?")
+    p=sub.add_parser("digest-index");p.add_argument("--out");p.add_argument("--summary",action="store_true")
+    p=sub.add_parser("digest-index-verify");p.add_argument("record")
+    p=sub.add_parser("digest-index-pins");p.add_argument("record")
+    return parser, sub
+
+
+def index_entries(record):
+    # The projected fields every digest index entry carries. Guarding here keeps the
+    # projection commands refusing a foreign document without a traceback, which is the
+    # behaviour specification/engineering-guide.md promises for invalid input.
+    entries = record.get("artifacts")
+    fields = {"uri","version","sha256","size","media_type","canonical_sha256"}
+    if not isinstance(entries, dict) or any(
+        not isinstance(entry, dict) or not fields <= set(entry) for entry in entries.values()
+    ):
+        raise InvalidContract("digest-index: expected a record this tool emitted")
+    return entries
+
+def main():
+    parser = build_parser()[0]
     args = parser.parse_args()
     try:
         if args.command == "baseline-verify":
             print(json.dumps(baseline.verify(), sort_keys=True));return 0
         if args.command == "baseline-build":
             print(json.dumps(baseline.write(args.prior_run,args.prior_tests,args.revision,args.out),sort_keys=True));return 0
+        if args.command in ("offer","requirement","match"):
+            doc=validate(load(args.contract))
+            if args.command=="offer":
+                result=interop.validate_offer(load(args.offer),doc,as_of=args.as_of)
+                print(json.dumps(result,sort_keys=True));return 0
+            if args.command=="requirement":
+                print(json.dumps(interop.validate_requirement(load(args.requirement),doc),sort_keys=True));return 0
+            result=interop.match_offers(load(args.requirement),[load(p) for p in args.offers],doc,
+                                        [load(p) for p in args.binding],args.as_of)
+            print(json.dumps(result,sort_keys=True))
+            return 0 if result["matched"] or not args.require_match else 2
+        if args.command in ("review-value","review-payload"):
+            if args.command=="review-value":
+                print(json.dumps(artifacts.validate_review_value(load(args.document)),sort_keys=True));return 0
+            doc=validate(load(args.contract)) if args.contract else None
+            print(json.dumps(artifacts.validate_review_payload(load(args.envelope),doc),sort_keys=True));return 0
+        if args.command.startswith("digest-index"):
+            if args.command=="digest-index":
+                record=digest_index.build()
+                if args.out:
+                    print(json.dumps({"status":"INDEX_WRITTEN","path":args.out,
+                                      "bytes":digest_index.write(record,args.out),
+                                      "index_sha256":record["index_sha256"],
+                                      "coverage":digest_index.summary(record)},sort_keys=True));return 0
+                if args.summary:
+                    print(json.dumps(digest_index.summary(record),sort_keys=True));return 0
+                print(json.dumps(record,sort_keys=True,indent=2));return 0
+            record=load(args.record)
+            if args.command=="digest-index-verify":
+                result=digest_index.verify(record)
+                agreement=digest_index.baseline_agreement(record)
+                print(json.dumps({**result,"freeze_agreement":agreement},sort_keys=True))
+                return 0 if result["status"]=="MATCH" and agreement["status"]=="AGREE" else 2
+            index_entries(record)
+            print(json.dumps({"pins":digest_index.artifact_pins(record),
+                              "catalog_sha256":digest_index.catalog_sha256(record),
+                              "qualification_artifacts":digest_index.qualification_artifacts(record)},sort_keys=True));return 0
         if args.command.startswith("payload-"):
             doc=validate(load(args.contract))
             if args.command=="payload-pack":
@@ -146,8 +212,12 @@ def main():
         elif args.command == "value":
             validate_value(doc,load(args.other))
             print(json.dumps({"status":"VALID_REVIEW_VALUE","wire_conformance":"NOT_ASSESSED"}))
-        else:
+        elif args.command == "card":
             card(doc)
+        else:
+            # Unreachable while every registered command has a branch above; kept so a new
+            # registration without a handler fails visibly instead of printing a card.
+            raise InvalidContract(f"internal: no handler registered for {args.command}")
         return 0
     except InvalidContract as exc:
         print(f"OAIF validation refused: {exc}",file=sys.stderr)

@@ -25,6 +25,16 @@ NUM_LIKE = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)
 PRIMITIVES = {"bool", "unit", "decimal", "rational", "float16", "float32",
               "float64", "bfloat16", *[f"{p}{n}" for p in ("int", "uint") for n in (8,16,32,64)]}
 NUMERIC = PRIMITIVES - {"bool", "unit"}
+# Words that read like a declaration and bind nothing. A facet field that carries one of
+# these is a placeholder, not a specification, so the checks that depend on it cannot be
+# satisfied by it. Comparison is whitespace-normalised and case-insensitive.
+SOFT_PINS = frozenset({"", "-", "--", "any", "automatic", "na", "n/a", "none", "not applicable",
+                       "not applicable yet", "not determined", "not specified", "placeholder",
+                       "planned", "pending", "proposed", "t.b.d.", "tbd", "to be decided",
+                       "to be determined", "to do", "todo", "unknown", "unspecified"})
+SPDX_TOKEN_RX = re.compile(r"[A-Za-z0-9][A-Za-z0-9.+-]*\Z")
+RELEASE_SHAPE_RX = re.compile(r"\d")
+ADAPTATION_OBLIGATIONS = ("state_transfer", "interruption", "isolation", "revalidation")
 
 class InvalidContract(ValueError):
     """Expected invalid source, structure or proposed semantics."""
@@ -229,6 +239,62 @@ def references(t: dict) -> list[str]:
     if k == "tensor": return [t["element"]]
     return []
 
+def pinned(value: str, where: str, what: str) -> str:
+    """Require a concrete declaration rather than a word that stands in for one."""
+    text = " ".join(str(value).split())
+    if text.lower() in SOFT_PINS:
+        fail(where, f"{what} must name a concrete declaration; {text!r} pins nothing")
+    return text
+
+def licence_expression(value: str, where: str) -> str:
+    """Mechanical SPDX-shaped licence expression validation only.
+
+    This checks the shape of a pinned expression (identifiers, AND/OR, one WITH
+    exception per term, balanced parentheses, length). It is not a legal determination,
+    it does not test the identifier against any licence list and it records no clearance.
+    """
+    text = pinned(value, where, "licence expression")
+    if text.upper() in {"NOASSERTION", "NONE"}:
+        fail(where, "licence expression must name a licence; NOASSERTION and NONE pin no grant")
+    tokens = text.replace("(", " ( ").replace(")", " ) ").split()
+    if len(tokens) > 64:
+        fail(where, "licence expression exceeds 64 tokens")
+    pos = 0
+    def term() -> None:
+        nonlocal pos
+        if pos >= len(tokens):
+            fail(where, "licence expression ends with a dangling operator")
+        if tokens[pos] == "(":
+            pos += 1
+            expression(1)
+            if pos >= len(tokens) or tokens[pos] != ")":
+                fail(where, "licence expression parentheses are unbalanced")
+            pos += 1
+        else:
+            head = tokens[pos]
+            if head in ("AND", "OR", "WITH"):
+                fail(where, f"licence operator {head} appears where an identifier is required")
+            if not SPDX_TOKEN_RX.fullmatch(head):
+                fail(where, f"licence token {head[:60]!r} is not a plain SPDX-style identifier")
+            pos += 1
+        if pos < len(tokens) and tokens[pos] == "WITH":
+            pos += 1
+            if pos >= len(tokens) or not SPDX_TOKEN_RX.fullmatch(tokens[pos]):
+                fail(where, "licence exception after WITH must be a plain identifier")
+            pos += 1
+    def expression(depth: int) -> None:
+        nonlocal pos
+        if depth > 8:
+            fail(where, "licence expression nesting exceeds 8 levels")
+        term()
+        while pos < len(tokens) and tokens[pos] in ("AND", "OR"):
+            pos += 1
+            term()
+    expression(0)
+    if pos != len(tokens):
+        fail(where, "licence expression has unparsed trailing tokens")
+    return text
+
 def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
     from .outcome import check_member  # local import: outcome depends on contract.fail
     check_tree(doc)
@@ -319,27 +385,62 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
         if p in profiles and not any(m["kind"] == expected for m in members.values()):
             fail("profiles."+p, f"requires a {expected} member")
     f = facets
+    physical = any(effect(m) == "physical" for m in members.values())
+    effectful = any(effect(m) != "read_only" for m in members.values())
+    # specification/architecture.md:44 - "Critical paths must not depend on AI, remote
+    # discovery or unrestricted live reconfiguration to remain safe." The contract model
+    # has no critical-path object, so the critical qualifier is derived from what a
+    # declaration commits the runtime to: a safety or real-time profile, or a physical effect.
+    critical = "safety" in profiles or "realtime" in profiles or physical
     if "embedded" in profiles and f["resource"]["allocation"] == "dynamic":
         fail("facets.resource.allocation", "embedded requires static or bounded allocation")
     t = f.get("timing")
+    dist = f.get("distribution")
     if t:
         if "period_ns" in t and int(t["jitter_ns"]) > int(t["period_ns"]):
             fail("facets.timing.jitter_ns", "cannot exceed period")
-        if ("realtime" in profiles or "safety" in profiles or
-            any(effect(m) == "physical" for m in members.values())) and t["class"] == "best_effort":
+        if critical and t["class"] == "best_effort":
             fail("facets.timing.class", "cannot be best effort for required realtime or physical/safety effect")
-        dist = f.get("distribution")
-        if t["class"] == "hard" and dist:
+        if t["class"] in ("hard", "firm") and dist:
             if dist["discovery"] == "dynamic":
-                fail("facets.distribution.discovery", "dynamic discovery forbidden on hard real-time contract")
+                fail("facets.distribution.discovery", "dynamic discovery forbidden on a hard or firm real-time contract")
             if dist["connectivity"] in ("intermittent","offline") and dist["partition"] != "local_fallback":
                 fail("facets.distribution.partition", "hard real-time intermittent/offline connectivity requires local fallback")
+    if dist:
+        # architecture.md:44 - controlled dynamic discovery is the last of the three modes and
+        # "discovery alone grants no permission", so a contract on a safety, real-time or
+        # physically effectful critical path cannot rely on it for reaching a peer at all.
+        if dist["discovery"] == "dynamic" and critical:
+            fail("facets.distribution.discovery", "dynamic discovery is not permitted on a safety, real-time or physically effectful contract")
+        if dist["discovery"] == "dynamic" and "trust" not in facets:
+            fail("facets.distribution.discovery", "dynamic discovery requires an explicit trust facet")
+        if dist["connectivity"] in ("intermittent","offline") and dist["partition"] == "reject":
+            fail("facets.distribution.partition", "intermittent or offline connectivity must declare local fallback or store-forward, not reject")
+        if dist["partition"] == "store_forward" and "delivery" not in facets:
+            fail("facets.distribution.partition", "store-and-forward requires an explicit delivery facet")
     if "secure" in profiles:
         trust = f["trust"]
         if not trust["integrity"] or trust["revocation"] != "required":
             fail("facets.trust", "secure profile requires integrity and revocation")
-    if any(effect(m) != "read_only" for m in members.values()) and not f["trust"]["integrity"]:
+        pinned(trust["policy_ref"], "facets.trust.policy_ref", "secure-profile trust policy reference")
+    if effectful and not f["trust"]["integrity"]:
         fail("facets.trust.integrity", "effectful member requires integrity")
+    if effectful:
+        # core.md:77 - "All effectful members require explicit trust and integrity." A side
+        # effect the caller cannot see is not an observable obligation, so the declared
+        # authority must be attributable (audit) and pointed at (policy reference).
+        if not f["trust"]["audit"]:
+            fail("facets.trust.audit", "effectful member requires an audit trail")
+        pinned(f["trust"]["policy_ref"], "facets.trust.policy_ref", "effectful-member trust policy reference")
+    if physical:
+        # core.md:77 - "A physical effect always requires explicit trust, safety and
+        # non-best-effort timing facets." The facet presence is checked per member; this is
+        # the depth: the named authority, failure response and timing bound must be concrete.
+        if f["trust"]["identity"] == "local":
+            fail("facets.trust.identity", "physical effect requires mutual or federated trust identity, not local")
+        pinned(f["safety"]["failure_response"], "facets.safety.failure_response", "physical-effect failure response")
+        if t and t["class"] == "soft":
+            fail("facets.timing.class", "physical effect requires firm or hard timing class")
     if "delivery" in f and f["delivery"]["history"] > f["delivery"]["queue_depth"]:
         fail("facets.delivery.history", "cannot exceed queue_depth")
     state = f.get("state")
@@ -360,9 +461,62 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
             if key in seen:
                 fail("facets.state.transitions", "ambiguous transition")
             seen.add(key)
+        # OAIF2-014: caller-visible state is only visible if the caller can reach it, and a
+        # declared recovery mode is only meaningful if the persistence mode can honour it.
+        forward: dict[str, set[str]] = {}
+        for tr in state["transitions"]:
+            forward.setdefault(tr["from"], set()).add(tr["to"])
+        reachable, stack = {state["initial"]}, [state["initial"]]
+        while stack:
+            for nxt in forward.get(stack.pop(), ()):
+                if nxt not in reachable:
+                    reachable.add(nxt)
+                    stack.append(nxt)
+        if states - reachable:
+            fail("facets.state.states", "state(s) unreachable from the initial state: "+", ".join(sorted(states-reachable)))
+        if state["recovery"] in ("restore", "reconcile") and state["persistence"] != "durable":
+            fail("facets.state.recovery", f"{state['recovery']} recovery requires durable persistence")
     adapt = f.get("adaptation")
-    if adapt and ((adapt["mode"] == "static") != (not adapt["allowed_changes"])):
-        fail("facets.adaptation", "static must have no changes; approved_only requires a permitted change")
+    if adapt:
+        if (adapt["mode"] == "static") != (not adapt["allowed_changes"]):
+            fail("facets.adaptation", "static must have no changes; approved_only requires a permitted change")
+        carried = [k for k in ADAPTATION_OBLIGATIONS if k in adapt]
+        # architecture.md:44 lists five runtime-adaptation obligations. `fallback` is already
+        # mandatory; the other four are the optional fields above, and they are mandatory in
+        # the only case where a change can actually reach a critical path: approved-only
+        # reconfiguration of a safety, real-time or physically effectful contract.
+        if adapt["mode"] == "static" and carried:
+            fail("facets.adaptation", "static adaptation permits no change, so "+", ".join(carried)+" cannot be specified")
+        if adapt["mode"] == "approved_only" and critical:
+            missing = sorted(set(ADAPTATION_OBLIGATIONS) - set(adapt))
+            if missing:
+                fail("facets.adaptation", "adaptation on a safety, real-time or physically effectful contract must specify: "+", ".join(missing))
+        if adapt.get("state_transfer") in ("carry_forward", "reconcile"):
+            if not state or state["mode"] != "stateful":
+                fail("facets.adaptation.state_transfer", "carrying state across an adaptation requires a stateful contract")
+            if adapt.get("interruption") in (None, "none"):
+                fail("facets.adaptation.interruption", "carrying state requires an interruption policy for in-flight work")
+        if adapt.get("isolation") == "none" and physical:
+            fail("facets.adaptation.isolation", "adapting a contract with a physical effect requires declared isolation")
+        if adapt.get("revalidation") == "never" and effectful:
+            fail("facets.adaptation.revalidation", "an adaptation that can change an effectful member must declare revalidation")
+        if adapt["mode"] == "approved_only":
+            pinned(adapt["fallback"], "facets.adaptation.fallback", "adaptation fallback")
+            pinned(adapt["evidence_ref"], "facets.adaptation.evidence_ref", "adaptation evidence reference")
+    ai = f.get("ai")
+    if ai:
+        # architecture.md:44 - "Critical paths must not depend on AI ... to remain safe" and
+        # architecture.md:11 - "AI is a participant, never a dependency." The model carries no
+        # independent-path object, so independence is enforced as a bound: a critical contract
+        # that declares an AI facet must name a concrete fallback and must not put inference on
+        # the hard-deadline path.
+        pinned(ai["fallback"], "facets.ai.fallback", "AI fallback")
+        pinned(ai["intended_use"], "facets.ai.intended_use", "AI intended use")
+        if critical:
+            if "safety" not in facets:
+                fail("facets.ai", "an AI facet on a real-time or physically effectful contract requires a safety facet")
+            if t and t["class"] == "hard":
+                fail("facets.ai", "a hard real-time critical path must not depend on AI inference")
     agent = f.get("agent")
     if agent:
         for name in agent["exposed_members"]:
@@ -370,6 +524,13 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
                 fail("facets.agent.exposed_members", f"unknown member {name}")
             if agent["approval"] == "read_only" and effect(members[name]) != "read_only":
                 fail("facets.agent.approval", "read-only agent cannot expose effectful member")
+        # architecture.md:44 forbids "unrestricted live reconfiguration" on a critical path and
+        # architecture.md:48 lists "unrestricted physical actions by AI" as a non-goal; the
+        # `always` approval is exactly that grant, so it is refused on a critical contract.
+        if critical and agent["approval"] == "always":
+            fail("facets.agent.approval", "unrestricted agent authority is forbidden on a safety, real-time or physically effectful contract")
+        if any(effect(members[n]) != "read_only" for n in agent["exposed_members"] if n in members):
+            pinned(agent["policy_ref"], "facets.agent.policy_ref", "agent authorization policy reference")
     compute = f.get("compute")
     if compute:
         if compute["transfer"] != "copied" and (compute["synchronization"] == "none" or compute["lifetime"] == "copied"):
@@ -403,6 +564,22 @@ def validate_binding(doc: dict, binding: dict) -> dict:
     structural(binding, "binding.schema.json")
     if binding["contract"] != {"id":doc["id"],"version":doc["version"],"sha256":digest(doc)}:
         fail("binding.contract", "contract reference does not match exact source")
+    # references.md:3 - "Edition and license must be pinned in each admitted binding." A record
+    # whose technology_version is a placeholder ("proposal", "synthetic") describes nothing real
+    # and stays a review artifact; one that names a concrete release (a version-shaped token)
+    # asserts a specific external artifact, and that assertion carries the pinning obligation.
+    rights = binding.get("rights")
+    if rights:
+        rights_state = "PINNED"
+        pinned(rights["edition"], "binding.rights.edition", "pinned edition")
+        pinned(rights["source_ref"], "binding.rights.source_ref", "licence source reference")
+        licence_expression(rights["licence"], "binding.rights.licence")
+        if rights["basis"] == "unverified_assertion" and RELEASE_SHAPE_RX.search(rights["edition"]) is None:
+            fail("binding.rights.edition", "an unverified rights assertion must still name an edition")
+    elif RELEASE_SHAPE_RX.search(binding["technology_version"]) is None:
+        rights_state = "NOT_PINNED"
+    else:
+        fail("binding.rights", "binding names a concrete technology release, so edition and licence must be pinned")
     if set(binding["members"]) != set(doc["members"]):
         fail("binding.members", "must cover exactly all contract members")
     for n, entry in binding["members"].items():
@@ -431,6 +608,7 @@ def validate_binding(doc: dict, binding: dict) -> dict:
     return {"status": "VALID_REVIEW_RECORD",
             "disposition": "REQUIRED_MAPPING_BLOCKED" if blocked else "REVIEW_REQUIRED",
             "blocked_required_members": blocked, "degraded_optional_members": degraded,
+            "rights_pinned": rights_state, "licence_clearance": "NOT_ASSESSED",
             "wire_equivalence": "NOT_ASSESSED"}
 
 def compare(a: dict, b: dict) -> dict:

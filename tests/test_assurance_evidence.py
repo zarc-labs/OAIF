@@ -5,19 +5,27 @@ self-attestation or unchecked reference is not independently verified evidence" 
 "No automatic PASS from skipped tests."; :41 requires evidence to "distinguish
 planned, measured, failed, and not run". These tests pin that mandate to the record,
 and prove a report can never read as a certification, approval or independent review
-that nobody supplied.
+that nobody supplied. The companion suite tests/test_assurance_retention.py pins the
+retention and trace dispositions and what the reference tool declines to enforce.
 """
 import hashlib
+import json
 import pathlib
 import tempfile
 import unittest
 
-from oaif.contract import InvalidContract, ROOT, read_local_schema
-from oaif.qualification import (CAMPAIGNS, CAMPAIGN_STATES, IDENTITY_FIELDS, NOT_RECORDED,
-                                RECORDED, assess, template)
+from oaif.contract import InvalidContract, ROOT, load, read_local_schema
+from oaif.qualification import (CAMPAIGNS, CAMPAIGN_STATES, IDENTITY_FIELDS, NOT_APPLICABLE,
+                                NOT_RECORDED, RECORDED, RESOLVED, UNCORROBORATED, assess, template)
+from oaif.payload import pack, pin, resolve
 
 FIXED_STAMP = "2000-01-01T00:00:00Z"  # fixture instant; these tests claim no real observation
 CONTENT = b"synthetic test result; not real qualification"
+# A real contract, so the fixture's contract pin can be corroborated the way the intake
+# requires: by the bytes it names, re-derived in the same assessment.
+CONTRACT_BYTES = (ROOT / "examples" / "temperature.json").read_bytes()
+WAIVER_BYTES = b"synthetic fixture authorisation that one identity does not apply\n"
+RETENTION_STAMP = "2030-01-01T00:00:00Z"
 APPROVAL_WORDS = frozenset({
     "PASS", "CERTIFIED", "CERTIFICATION", "ACCREDITED", "COMPLIANT", "COMPLIANCE",
     "APPROVED", "APPROVAL", "ACCEPTED", "ACCEPTANCE", "SUPPORTED", "REVIEWED", "AUDITED",
@@ -38,6 +46,8 @@ HOMES = {
     "not-run checks": (("root", "not_run_checks"),),
     "timestamps": (("root", "timestamps"),),
     "approver": (("root", "approver"),),
+    "trace": (("root", "trace"),),
+    "retention disposition": (("root", "retention"),),
 }
 
 
@@ -51,12 +61,27 @@ def mandated_concepts():
     return [x.strip() for x in parts[:-1]] + [x.strip() for x in parts[-1].split(" and ")]
 
 
+def declared(report, key, blob):
+    """Declare artifact bytes and cite them from every executed campaign."""
+    report["artifacts"][key] = {"size": len(blob), "sha256": hashlib.sha256(blob).hexdigest()}
+    for campaign in report["campaigns"].values():
+        if key not in campaign["artifacts"]:
+            campaign["artifacts"].append(key)
+    return blob
+
+
 def full():
-    """A synthetic record with every mandated slot explicitly filled."""
+    """A synthetic record with every mandated slot filled and every pin corroborated.
+
+    The contract pin is the pin of a real checked-in contract, and its bytes are declared
+    as an artifact, because the intake treats a quoted digest without bytes as unresolved
+    evidence rather than as a satisfied identity.
+    """
     report = template("CAN-FD")
+    contract = pin(load(ROOT / "examples" / "temperature.json"))
     report.update(
         target_version="synthetic-edition",
-        contract={"id": "org.example.fixture", "version": "1.0.0", "sha256": "1" * 64},
+        contract={**contract, "artifact": "contract"},
         implementation={"name": "fixture", "version": "1", "source_sha256": "2" * 64},
         environment="synthetic local test",
         producer={"state": RECORDED, "name": "synthetic fixture producer", "kind": "TOOL", "self_attested": True},
@@ -68,6 +93,9 @@ def full():
         test_version={"state": RECORDED, "name": "synthetic test vectors", "version": "0"},
         binding_hashes={"state": "NONE_DECLARED", "entries": []},
         timestamps={"evidence_collected": FIXED_STAMP, "record_asserted": FIXED_STAMP},
+        retention={"state": RECORDED, "basis": "synthetic fixture retention basis",
+                   "until": RETENTION_STAMP, "locator": "oaif:artifact/examples/temperature.json"},
+        trace={"state": RECORDED, "items": [{"obligation": "OAIF2-047", "artifact": "fixture"}]},
         failures=[], not_run_checks=[],
         # example.invalid is reserved by RFC 2606, so this cannot name a real person.
         approver={"identity": "synthetic fixture reviewer <reviewer@example.invalid>",
@@ -79,16 +107,23 @@ def full():
             "state": "PASS", "description": "fixture only", "artifacts": ["fixture"],
             "results": [{"metric": "fixture", "value": "0", "unit": "count", "observed_at": FIXED_STAMP}],
         }
-    report["artifacts"]["fixture"] = {"size": len(CONTENT), "sha256": hashlib.sha256(CONTENT).hexdigest()}
+    declared(report, "fixture", CONTENT)
+    declared(report, "contract", CONTRACT_BYTES)
     return report
 
 
-def measured(report):
-    """Assess with the fixture artifact bytes actually supplied."""
+def measured(report, **extra):
+    """Assess with the declared artifact bytes actually supplied, plus any extra blobs."""
+    files = {"fixture": CONTENT, "contract": CONTRACT_BYTES}
+    files.update(extra)
     with tempfile.TemporaryDirectory() as directory:
-        path = pathlib.Path(directory) / "artifact.txt"
-        path.write_bytes(CONTENT)
-        return assess(report, {"fixture": path})
+        root = pathlib.Path(directory)
+        supplied = {}
+        for key, blob in files.items():
+            path = root / (key + (".json" if key == "contract" else ".txt"))
+            path.write_bytes(blob)
+            supplied[key] = path
+        return assess(report, supplied)
 
 
 class AssuranceEvidence(unittest.TestCase):
@@ -202,6 +237,9 @@ class AssuranceEvidence(unittest.TestCase):
                 InvalidContract, "independent review cannot pass without a named independent human approver"):
             assess(report)
         # The same record is representable once the independent campaign is honestly pending.
+        # A trace may stay "recorded" only while an independent human backs it, so this
+        # AI-authored record has to declare the trace unrecorded too.
+        report["trace"] = {"state": NOT_RECORDED, "items": []}
         report["campaigns"]["independent_review"] = {
             "state": "NOT_RUN", "description": "fixture only", "artifacts": [], "results": []}
         report["not_run_checks"] = [{"campaign": "independent_review",
@@ -209,6 +247,7 @@ class AssuranceEvidence(unittest.TestCase):
         outcome = assess(report)
         self.assertEqual(outcome["status"], "BLOCKED")
         self.assertEqual(outcome["approver_basis"], "AI_AUTHORED")
+        self.assertEqual(outcome["trace_state"], NOT_RECORDED)
         self.assertEqual(outcome["approval"], "NOT_ASSESSED")
         self.assertIn("independent_review", outcome["incomplete_campaigns"])
 
@@ -261,7 +300,13 @@ class AssuranceEvidence(unittest.TestCase):
         outcome = assess(report)
         self.assertEqual(outcome["status"], "BLOCKED")
         self.assertIn("trust_and_safety", outcome["incomplete_campaigns"])
-        self.assertEqual(outcome["missing_evidence_fields"], [])
+        # With no bytes supplied in this run nothing the report cites is corroborated: both
+        # the contract pin and the trace that cites the unsupplied artifact are enumerated
+        # rather than silently accepted. unresolved_evidence stays pin-only because a trace
+        # gap is a missing citation, not an unresolved identity.
+        self.assertEqual(outcome["missing_evidence_fields"],
+                         ["contract.sha256", "trace.OAIF2-047"])
+        self.assertEqual(outcome["unresolved_evidence"], ["contract.sha256"])
         report["failures"][0]["campaign"] = "data_semantics"
         with self.assertRaisesRegex(InvalidContract, "a recorded failure requires a failed campaign"):
             assess(report)
@@ -296,8 +341,176 @@ class AssuranceEvidence(unittest.TestCase):
                 with self.assertRaisesRegex(InvalidContract, "calendar day is out of range"):
                     assess(report)
         report = full()
-        report["timestamps"]["evidence_collected"] = "2024-02-29T00:00:00Z"
+        report["timestamps"] = {"evidence_collected": "2024-02-29T00:00:00Z",
+                                "record_asserted": "2024-02-29T00:00:00Z"}
         self.assertEqual(measured(report)["status"], "EVIDENCE_PRESENT_REVIEW_REQUIRED")
+
+    def test_as_not_applicable_flag_alone_identifies_nothing(self):
+        """specification/assurance.md:17: a flag beside free text names no platform or build.
+
+        Before this rule one NOT_APPLICABLE sentinel satisfied five mandated identities and
+        still reported EVIDENCE_PRESENT_REVIEW_REQUIRED, which is the difference between
+        recording an exemption and identifying evidence.
+        """
+        exempt = ("platform", "compiler_build", "transport", "configuration", "test_version")
+        report = full()
+        for name in exempt:
+            report[name] = {"state": NOT_APPLICABLE, "detail": "synthetic fixture exemption"}
+        outcome = measured(report)
+        self.assertEqual(outcome["status"], "BLOCKED")
+        self.assertEqual(outcome["not_applicable_fields"], sorted(exempt))
+        self.assertEqual(outcome["authorised_not_applicable"], [])
+        for name in exempt:
+            with self.subTest(field=name):
+                self.assertIn(name, outcome["missing_evidence_fields"])
+        # A non-applicable identity that also records a value contradicts itself.
+        report["platform"] = {"state": NOT_APPLICABLE, "detail": "exemption", "name": "contradiction"}
+        with self.assertRaisesRegex(InvalidContract, "cannot also record a value"):
+            measured(report)
+
+    def test_as_authorised_not_applicable_needs_cited_verified_bytes(self):
+        """The one way a mandated identity may be exempted, and what that requires."""
+        report = full()
+        declared(report, "waiver", WAIVER_BYTES)
+        report["transport"] = {"state": NOT_APPLICABLE, "detail": "no transport in this fixture",
+                               "waiver": "waiver"}
+        outcome = measured(report, waiver=WAIVER_BYTES)
+        self.assertEqual(outcome["status"], "EVIDENCE_PRESENT_REVIEW_REQUIRED")
+        self.assertEqual(outcome["not_applicable_fields"], ["transport"])
+        self.assertEqual(outcome["authorised_not_applicable"], ["transport"])
+        self.assertNotIn("transport", outcome["missing_evidence_fields"])
+        # Authorisation bytes that were not supplied in this run remain a gap: a file the
+        # report mentions is not a file the checker read.
+        unverified = measured(report)
+        self.assertEqual(unverified["status"], "BLOCKED")
+        self.assertEqual(unverified["authorised_not_applicable"], [])
+        self.assertIn("transport", unverified["missing_evidence_fields"])
+        # Citing an artifact the report never declares is refused, not downgraded.
+        broken = full()
+        broken["transport"] = {"state": NOT_APPLICABLE, "detail": "exemption", "waiver": "absent"}
+        with self.assertRaisesRegex(InvalidContract, "never declares"):
+            measured(broken)
+        # And so is an exemption authorised by anyone other than an independent human.
+        for basis in ("SELF_ATTESTED", "AI_AUTHORED"):
+            claimed = full()
+            declared(claimed, "waiver", WAIVER_BYTES)
+            claimed["approver"]["basis"] = basis
+            claimed["transport"] = {"state": NOT_APPLICABLE, "detail": "exemption", "waiver": "waiver"}
+            with self.subTest(basis=basis):
+                with self.assertRaisesRegex(InvalidContract, "independent human"):
+                    measured(claimed)
+        # A recorded identity cannot buy an exemption it does not need.
+        recorded = full()
+        declared(recorded, "waiver", WAIVER_BYTES)
+        recorded["transport"]["waiver"] = "waiver"
+        with self.assertRaises(InvalidContract):
+            measured(recorded)
+
+    def test_as_fabricated_contract_pin_is_unresolved_evidence(self):
+        """A quoted 64-hex string is not identity: assurance.md:17 binds bytes, not identity."""
+        report = full()
+        # The pre-fix fixture value: a hex string nobody could have produced from bytes.
+        report["contract"] = {"id": "org.example.fixture", "version": "1.0.0", "sha256": "1" * 64}
+        outcome = measured(report)
+        self.assertEqual(outcome["status"], "BLOCKED")
+        self.assertEqual(outcome["contract_pin_state"], UNCORROBORATED)
+        self.assertEqual(outcome["unresolved_evidence"], ["contract.sha256"])
+        self.assertIn("contract.sha256", outcome["missing_evidence_fields"])
+
+    def test_as_corroborated_contract_pin_resolves(self):
+        outcome = measured(full())
+        self.assertEqual(outcome["contract_pin_state"], RESOLVED)
+        self.assertEqual(outcome["unresolved_evidence"], [])
+        self.assertEqual(outcome["status"], "EVIDENCE_PRESENT_REVIEW_REQUIRED")
+        self.assertNotIn("contract", outcome["missing_identity_fields"])
+
+    def test_as_contract_pin_cannot_claim_foreign_bytes(self):
+        # The right artifact, a digest no bytes produce.
+        report = full()
+        report["contract"]["sha256"] = "1" * 64
+        with self.assertRaisesRegex(InvalidContract, "not the contract it cites"):
+            measured(report)
+        # Bytes that are not a contract at all, pinned to their own file digest.
+        report = full()
+        report["contract"] = {"id": "org.example.cabin_temperature", "version": "1.0.0",
+                              "sha256": hashlib.sha256(CONTENT).hexdigest(), "artifact": "fixture"}
+        with self.assertRaisesRegex(InvalidContract, "not the contract it cites"):
+            measured(report)
+        # A pin citing an artifact the report never declares.
+        report = full()
+        report["contract"]["artifact"] = "absent"
+        with self.assertRaisesRegex(InvalidContract, "never declares"):
+            measured(report)
+        # An artifact whose declared digest disagrees with its verified bytes.
+        report = full()
+        report["artifacts"]["contract"]["sha256"] = "3" * 64
+        with self.assertRaisesRegex(InvalidContract, "artifact identity mismatch"):
+            measured(report)
+
+    def test_as_declared_binding_hash_needs_cited_bytes(self):
+        blob = b"synthetic fixture binding bytes\n"
+        cited = {"binding_id": "org.example.fixture-binding",
+                 "sha256": hashlib.sha256(blob).hexdigest(), "artifact": "binding"}
+        report = full()
+        declared(report, "binding", blob)
+        report["binding_hashes"] = {"state": RECORDED, "entries": [cited]}
+        outcome = measured(report, binding=blob)
+        self.assertEqual(outcome["unresolved_evidence"], [])
+        self.assertEqual(outcome["status"], "EVIDENCE_PRESENT_REVIEW_REQUIRED")
+        self.assertEqual(outcome["not_applicable_fields"], [])
+        # Bytes not supplied: a declared hash is unresolved, never assumed.
+        self.assertEqual(measured(report)["unresolved_evidence"],
+                         ["binding_hashes.org.example.fixture-binding.sha256"])
+        # A fabricated hash with no cited bytes at all is refused outright.
+        fake = full()
+        fake["binding_hashes"] = {"state": RECORDED, "entries": [
+            {"binding_id": "org.example.fixture-binding", "sha256": "1" * 64}]}
+        with self.assertRaisesRegex(InvalidContract, "must cite the artifact holding its bytes"):
+            measured(fake)
+        # So is a hash that disagrees with the bytes it cites.
+        disagreeing = full()
+        declared(disagreeing, "binding", blob)
+        disagreeing["binding_hashes"] = {"state": RECORDED, "entries": [
+            {"binding_id": "org.example.fixture-binding", "sha256": "1" * 64, "artifact": "binding"}]}
+        with self.assertRaisesRegex(InvalidContract, "disagrees with the artifact bytes"):
+            measured(disagreeing, binding=blob)
+
+    def test_as_review_payload_and_intake_derive_one_contract_pin(self):
+        """The envelope's contract pin and the intake's corroboration rule are the same rule.
+
+        specification/requirements.md OAIF2-050 covers the structural review payload; a second
+        place that derives a contract identity would eventually disagree with it in silence, so
+        the single derivation in oaif/payload.py is pinned against both consumers here.
+        """
+        contract = load(ROOT / "examples" / "temperature.json")
+        declared = pin(contract)
+        self.assertEqual(full()["contract"], {**declared, "artifact": "contract"})
+        self.assertEqual(resolve(declared, contract), contract)
+        document = load(ROOT / "examples" / "values" / "temperature.json")
+        self.assertEqual(json.loads(pack(contract, document))["contract"], declared)
+        altered = load(ROOT / "examples" / "temperature.json")
+        altered["description"] += " Modified"
+        with self.assertRaises(InvalidContract):
+            resolve(declared, altered)
+        with self.assertRaises(InvalidContract):
+            resolve({"id": declared["id"], "version": declared["version"]}, contract)
+
+    def test_as_new_dispositions_never_assert_an_outcome(self):
+        for result in (measured(full()), assess(template("CAN-FD"))):
+            for key in ("contract_pin_state", "retention_state", "trace_state", "status",
+                        "approval", "release_eligibility"):
+                with self.subTest(key=key, result=result["status"]):
+                    self.assertNotIn(result[key], APPROVAL_WORDS)
+            self.assertEqual(result["release_eligibility"], "BLOCKED")
+            self.assertEqual(result["approval"], "NOT_ASSESSED")
+        # Nothing is invented for a fresh record: corroboration and dispositions read
+        # unrecorded, and no pin is listed as unresolved because none was declared.
+        fresh = assess(template("CAN-FD"))
+        self.assertEqual(fresh["contract_pin_state"], NOT_RECORDED)
+        self.assertEqual(fresh["retention_state"], NOT_RECORDED)
+        self.assertEqual(fresh["trace_state"], NOT_RECORDED)
+        self.assertEqual(fresh["unresolved_evidence"], [])
+        self.assertEqual(fresh["not_applicable_fields"], [])
 
     def test_schema_and_module_dispositions_cannot_drift(self):
         schema = read_local_schema("qualification.schema.json")

@@ -14,6 +14,14 @@ This module is the offline review half of that sentence. It reads no clock, reso
 no URI, registers nothing and selects nothing: the caller supplies every document and
 the evaluation instant. It is not a discovery wire protocol or runtime matchmaking
 (specification/interoperability.md:5, specification/future-interoperability.md:14).
+Requirement security is a matching policy here, not only a contract-coherence input
+(specification/interoperability.md:67): when a requirement declares a profile the
+registry gives the trust facet, an offer with no qualification evidence recorded cannot
+match at all and is REFUSED for QUALIFICATION_UNRECORDED
+(specification/interoperability.md:73). Every state and reason this module can emit is
+a member of the closed vocabularies below, recorded in
+specification/interoperability.md:91 and :100 and mirrored as $defs enums in both
+record schemas.
 Refusals are conservative because "a conservative false negative is preferable to a
 false positive" (specification/interoperability.md:42). A match is an engineering
 disposition, never connection permission (specification/interoperability.md:11) and
@@ -34,11 +42,24 @@ MAX_OFFERS = 128
 MAX_BINDINGS = 128
 INSTANT_RX = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{6})?Z\Z")
 DEGRADED = ("unsupported", "lossy")
+# The trust facet is what makes a declared profile a qualification policy: an offer under such a
+# policy must carry qualification evidence. Derived from the registry, never restated here.
+TRUST_FACET = "trust"
+# Closed vocabularies. Every member is named in specification/interoperability.md:91 and :100 and
+# in the $defs enums of both record schemas; tests/test_interop_matching_semantics.py fails if the
+# three sources stop being one set. These constants are the only source of the emitted strings.
+MATCHED = "MATCHED"
+REFUSED = "REFUSED"
+MATCH_REVIEW_REQUIRED = "MATCH_REVIEW_REQUIRED"
+NO_OFFER_MATCHED = "NO_OFFER_MATCHED"
+CANDIDATE_DISPOSITIONS = (MATCHED, REFUSED)
+MATCH_STATUSES = (MATCH_REVIEW_REQUIRED, NO_OFFER_MATCHED)
+MATCHING_STATES = tuple(sorted(set(CANDIDATE_DISPOSITIONS) | set(MATCH_STATUSES)))
 REASONS = (
     "CONTRACT_ID_MISMATCH", "CONTRACT_VERSION_MISMATCH", "CONTRACT_DIGEST_MISMATCH",
     "CAPABILITY_UNSUPPORTED", "OPERATING_BOUNDS_EXCEEDED", "BOUND_UNIT_MISMATCH",
     "VALIDITY_PENDING", "VALIDITY_EXPIRED", "IDENTITY_MISMATCH", "BINDING_UNVERIFIED",
-    "MAPPING_BLOCKED", "MAPPING_INCOMPATIBLE",
+    "MAPPING_BLOCKED", "MAPPING_INCOMPATIBLE", "QUALIFICATION_UNRECORDED",
 )
 
 
@@ -114,10 +135,11 @@ def _requirement_facts(requirement: dict, contract: dict) -> dict:
         fail("requirement.capabilities",
              "mandatory capability must be an optional contract member; required members are already "
              "binding obligations: " + ", ".join(sorted(mandatory - optional)))
-    registry = set(read_local_schema("profiles.json")["profiles"])
+    registry = read_local_schema("profiles.json")["profiles"]
     declared = set(contract.get("profiles", []))
+    registry_names = set(registry)
     security = requirement["security"]
-    unknown = sorted(set(security["profiles"]) - registry)
+    unknown = sorted(set(security["profiles"]) - registry_names)
     if unknown:
         fail("requirement.security.profiles", "unknown profile(s): " + ", ".join(unknown))
     absent = sorted(set(security["profiles"]) - declared)
@@ -129,6 +151,10 @@ def _requirement_facts(requirement: dict, contract: dict) -> dict:
     if outside:
         fail("requirement.security.effects", "pinned contract declares effects outside the security policy: "
              + ", ".join(outside))
+    # specification/interoperability.md:67: a declared profile carrying the registry's trust facet
+    # turns the offer's qualification evidence into a mandatory matching condition.
+    trust_profiles = sorted(p for p in security["profiles"]
+                            if TRUST_FACET in registry[p]["required_facets"])
     return {
         "sha256": digest(requirement),
         "pin": pin,
@@ -137,6 +163,7 @@ def _requirement_facts(requirement: dict, contract: dict) -> dict:
         "mappings": set(requirement["mappings"]),
         "bounds": _bounds(requirement["bounds"], "requirement.bounds"),
         "providers": set(requirement["providers"]),
+        "trust_profiles": trust_profiles,
     }
 
 
@@ -181,6 +208,7 @@ def validate_requirement(requirement: dict, contract: dict) -> dict:
         "compatible_mappings": sorted(facts["mappings"]),
         "bounds": sorted(facts["bounds"]),
         "security_profiles": sorted(requirement["security"]["profiles"]),
+        "trust_policy_profiles": facts["trust_profiles"],
         "identity_policy": "CONSTRAINED" if facts["providers"] else "NOT_RECORDED",
         "authorization": "NOT_IMPLIED",
         "deployment_eligibility": "NOT_ASSESSED",
@@ -231,7 +259,7 @@ def match_offers(requirement: dict, offers: list[dict], contract: dict,
         entry = {"offer_id": offer["id"], "offer_version": offer["version"], "offer_sha256": digest(offer),
                  "contract": pin, "binding": offer["binding"]}
         if reasons:
-            candidates.append({**entry, "disposition": "REFUSED", "reasons": reasons, "detail": {}})
+            candidates.append({**entry, "disposition": REFUSED, "reasons": reasons, "detail": {}})
             continue
         facts = _offer_facts(offer, doc)
         if moment < facts["start"]:
@@ -241,6 +269,15 @@ def match_offers(requirement: dict, offers: list[dict], contract: dict,
         if needs["providers"] and offer["identity"]["provider"] not in needs["providers"]:
             reasons.append("IDENTITY_MISMATCH")
             detail["IDENTITY_MISMATCH"] = [offer["identity"]["provider"]]
+        # specification/interoperability.md:73: under a trust-bearing security policy an offer with
+        # no qualification evidence recorded has an unmet mandatory condition. It is REFUSED rather
+        # than reported as review-pending because there is no report digest and no reference for a
+        # review to resolve, so a review-pending disposition would advertise a promotion path the
+        # record does not have. A REFERENCED offer may still match: the identifiers exist, while this
+        # module resolves none of them and reports qualification_evidence NOT_VERIFIED either way.
+        if needs["trust_profiles"] and offer["qualification"]["state"] != "REFERENCED":
+            reasons.append("QUALIFICATION_UNRECORDED")
+            detail["QUALIFICATION_UNRECORDED"] = list(needs["trust_profiles"])
         unmet = sorted(set(needs["capabilities"]) - set(facts["capabilities"]))
         record = pool.get((offer["binding"]["id"], offer["binding"]["version"], offer["binding"]["sha256"]))
         if record is None:
@@ -275,17 +312,20 @@ def match_offers(requirement: dict, offers: list[dict], contract: dict,
         if units:
             reasons.append("BOUND_UNIT_MISMATCH")
             detail["BOUND_UNIT_MISMATCH"] = units
-        candidates.append({**entry, "disposition": "MATCHED" if not reasons else "REFUSED",
+        candidates.append({**entry, "disposition": MATCHED if not reasons else REFUSED,
                            "reasons": reasons, "detail": detail})
-    matched = sorted(c["offer_id"] for c in candidates if c["disposition"] == "MATCHED")
+    matched = sorted(c["offer_id"] for c in candidates if c["disposition"] == MATCHED)
+    refused = sorted(c["offer_id"] for c in candidates if c["disposition"] == REFUSED)
     return {
-        "status": "MATCH_REVIEW_REQUIRED" if matched else "NO_OFFER_MATCHED",
+        "status": MATCH_REVIEW_REQUIRED if matched else NO_OFFER_MATCHED,
         "as_of": as_of,
         "requirement_sha256": needs["sha256"],
         "contract": needs["pin"],
         "candidates": candidates,
         "matched": matched,
+        "refused": refused,
         "identity_policy": "CONSTRAINED" if needs["providers"] else "NOT_RECORDED",
+        "trust_policy_profiles": needs["trust_profiles"],
         "qualification_evidence": "NOT_VERIFIED",
         "selection": "NOT_PERFORMED",
         "runtime_conformance": "NOT_ASSESSED",
