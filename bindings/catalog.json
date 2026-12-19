@@ -1399,12 +1399,12 @@
         "global"
       ],
       "reference": "https://a2a-protocol.org/",
-      "state": "PLANNED_NOT_TESTED",
-      "profile": null,
-      "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
-      "qualification": "Task lifecycle, artifacts, authentication, uncertainty and approval",
-      "exercise_kind": null
+      "state": "EXECUTABLE_SLICE",
+      "profile": "a2a_jsonrpc_u32",
+      "profile_version": "2.0.0",
+      "scope": "One observation carried as A2A text content through the pinned a2a-sdk 1.4.1 inside one process: the published agent card and its transport advertisement, the JSON-RPC 2.0 message/send envelope that carries it, the task lifecycle to the completed state, the artifact that returns the observation byte-for-byte, tasks/get of the same task, a second exchange that yields a distinct task with the same artifact, and the refusal of an unknown JSON-RPC method, a truncated JSON-RPC body, a message carrying no parts and a client that asks for a transport the agent does not serve; no HTTP socket, agent host, identity provider, streaming response, push notification, gRPC transport, extension, multi-agent delegation or durable task store is exercised",
+      "qualification": "Qualify against independently implemented agents over a real transport with streaming responses and task subscription, push notification delivery, the gRPC binding, authentication and extended agent cards, multi-turn task history and interruption, concurrent request modification, durable task storage, cryptographic card signing and declared input and output mode enforcement.",
+      "exercise_kind": "NATIVE"
     },
     {
       "id": "OCPP",

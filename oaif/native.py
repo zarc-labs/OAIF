@@ -43,6 +43,7 @@ PROFILES={
     "etsi_its_cam_uper_u32": "ETSI ITS CAM station identifier encoded by the pinned ASN.1 compiler in UPER and BER",
     "sae_j2735_bsm_uper_u32": "SAE J2735 BSM station identifier inside a CHOICE encoded by the pinned ASN.1 compiler",
     "j1939_tp_bam_u32": "SAE J1939-21 single-frame and broadcast multi-page transport between two in-process ECUs",
+    "a2a_jsonrpc_u32": "A2A JSON-RPC agent-card discovery, message/send and tasks/get between the pinned client and server in one process",
 }
 
 def plan(contract,member,profile):
@@ -1310,4 +1311,179 @@ def j1939_tp_bam_u32(contract,p,value):
         for ecu,ca in nodes:
             ca.stop()
             ecu.disconnect()
+    return _result(contract,p,n)
+_A2A_SDK="1.4.1"
+_A2A_CARD_NAME="oaif-review-agent"
+_A2A_RPC="/"
+_A2A_CARD_PATH="/.well-known/agent-card.json"
+_A2A_HOST="oaif.invalid"
+
+def _a2a_card(binding):
+    """Build one spec-shaped agent card for the pinned server and the pinned client to agree on."""
+    from a2a import types
+    from a2a.utils.constants import PROTOCOL_VERSION_1_0
+    return types.AgentCard(name=_A2A_CARD_NAME,
+        description="Returns one uint32 observation as an artifact through the A2A task lifecycle",
+        version="2.0.0",
+        supported_interfaces=[types.AgentInterface(url="http://"+_A2A_HOST,
+            protocol_binding=binding,protocol_version=PROTOCOL_VERSION_1_0)],
+        capabilities=types.AgentCapabilities(streaming=True),
+        default_input_modes=["text/plain"],default_output_modes=["text/plain"],
+        skills=[types.AgentSkill(id="oaif.observation",name="observation",
+            description="Echoes the received observation back as an artifact",tags=["oaif"],
+            input_modes=["text/plain"],output_modes=["text/plain"])])
+
+def _a2a_executor():
+    """The smallest agent that uses the pinned task lifecycle rather than shortcutting it."""
+    from a2a.server.agent_execution import AgentExecutor
+
+    class Review(AgentExecutor):
+        def __init__(self):
+            self.seen=[]
+
+        async def execute(self,context,queue):
+            from a2a import types
+            from a2a.server.tasks import TaskUpdater
+            text=context.get_user_input()
+            self.seen.append((context.task_id,context.context_id,text))
+            updater=TaskUpdater(queue,context.task_id,context.context_id)
+            if context.current_task is None:
+                await queue.enqueue_event(types.Task(id=context.task_id,
+                    context_id=context.context_id,status=types.TaskStatus(
+                        state=types.TaskState.Value("TASK_STATE_SUBMITTED"))))
+            await updater.submit()
+            await updater.start_work()
+            await updater.add_artifact(parts=[types.Part(text=text)],name="observation")
+            await updater.complete()
+
+        async def cancel(self,context,queue):
+            from a2a.server.tasks import TaskUpdater
+            await TaskUpdater(queue,context.task_id,context.context_id).cancel()
+
+    return Review()
+
+def _a2a_transport(app,records):
+    """Serve the pinned stack through ASGI so every framed call is counted and no socket exists."""
+    import httpx
+    inner=httpx.ASGITransport(app=app)
+
+    class Tap(httpx.AsyncBaseTransport):
+        async def handle_async_request(self,request):
+            records.append((request.method,request.url.host,request.url.path,
+                            bytes(request.content)))
+            return await inner.handle_async_request(request)
+
+    return Tap()
+
+def _a2a_artifacts(task):
+    return [(a.name,[part.text for part in a.parts]) for a in task.artifacts]
+
+async def _a2a_exchange(n):
+    """Drive one observation through the pinned A2A client and server and keep the frames."""
+    import importlib.metadata
+    import json
+    import httpx
+    from a2a import types
+    from a2a.client import ClientConfig, create_client
+    from a2a.server.request_handlers import DefaultRequestHandler
+    from a2a.server.routes import create_agent_card_routes, create_jsonrpc_routes
+    from a2a.server.tasks import InMemoryTaskStore
+    from a2a.utils.constants import TransportProtocol
+    from starlette.applications import Starlette
+    found=importlib.metadata.version("a2a-sdk")
+    if found!=_A2A_SDK:
+        fail("native","the A2A slice needs the pinned a2a-sdk %s, found %s"%(_A2A_SDK,found))
+    text=str(n)
+    card=_a2a_card(TransportProtocol.JSONRPC.value)
+    agent=_a2a_executor()
+    app=Starlette(routes=[*create_agent_card_routes(card),
+        *create_jsonrpc_routes(DefaultRequestHandler(agent_executor=agent,
+            task_store=InMemoryTaskStore(),agent_card=card),rpc_url=_A2A_RPC)])
+    calls=[]
+    client=httpx.AsyncClient(transport=_a2a_transport(app,calls),base_url="http://"+_A2A_HOST)
+    completed=types.TaskState.Value("TASK_STATE_COMPLETED")
+    try:
+        session=await create_client(card,client_config=ClientConfig(httpx_client=client,
+                                                                    streaming=False))
+        async def send(body):
+            return [r async for r in session.send_message(types.SendMessageRequest(
+                message=types.Message(message_id="oaif-message",
+                    role=types.Role.Value("ROLE_USER"),parts=[types.Part(text=body)])))]
+        first=await send(text)
+        if len(calls)!=1:
+            fail("native","the first A2A exchange did not stay on the in-process transport")
+        method,host,path,body=calls[0]
+        envelope=json.loads(body)
+        if (method,path)!=(b"POST".decode(),_A2A_RPC) or host!=_A2A_HOST:
+            fail("native","the pinned client addressed the review agent somewhere other than its card")
+        if envelope.get("jsonrpc")!="2.0" or envelope.get("method")!="SendMessage" \
+                or text not in body.decode():
+            fail("native","the observation never reached the wire as an A2A JSON-RPC 2.0 SendMessage")
+        if len(first)!=1 or first[0].WhichOneof("payload")!="task":
+            fail("native","the pinned server did not answer with an A2A task")
+        task=first[0].task
+        if task.status.state!=completed:
+            fail("native","the review A2A task never reached the completed state")
+        if _a2a_artifacts(task)!=[("observation",[text])]:
+            fail("native","the A2A artifact differs from the observation")
+        if agent.seen!=[(task.id,task.context_id,text)]:
+            fail("native","the pinned server never handed the observation to the review agent")
+        again=await session.get_task(types.GetTaskRequest(id=task.id))
+        if again.id!=task.id or again.status.state!=completed or _a2a_artifacts(again) \
+                !=[("observation",[text])]:
+            fail("native","A2A tasks/get does not return the review task unchanged")
+        second=await send(text)
+        other=second[0].task
+        if second[0].WhichOneof("payload")!="task" or other.id==task.id \
+                or _a2a_artifacts(other)!=[("observation",[text])]:
+            fail("native","the A2A task lifecycle is not a repeatable per-request exchange")
+        discovery=await client.get(_A2A_CARD_PATH)
+        published=discovery.json()
+        if discovery.status_code!=200 or published.get("name")!=_A2A_CARD_NAME \
+                or published.get("version")!="2.0.0":
+            fail("native","the pinned server does not publish the agent card its client used")
+        interfaces=published.get("supportedInterfaces",[])
+        if [i.get("protocolBinding") for i in interfaces]!=[TransportProtocol.JSONRPC.value] \
+                or [i.get("url") for i in interfaces]!=["http://"+_A2A_HOST]:
+            fail("native","the published agent card does not advertise the review transport")
+        before=len(calls)
+        rejected=await client.post(_A2A_RPC,json={"jsonrpc":"2.0","id":"oaif-reject",
+                                                  "method":"NoSuchMethod"})
+        if rejected.json().get("jsonrpc")!="2.0" \
+                or rejected.json().get("error",{}).get("code")!=-32601:
+            fail("native","the pinned server accepted an unknown A2A JSON-RPC method")
+        broken=await client.post(_A2A_RPC,content=b"{",
+                                 headers={"content-type":"application/json"})
+        if broken.json().get("error",{}).get("code")!=-32700:
+            fail("native","the pinned server accepted a truncated JSON-RPC body")
+        empty=False
+        try:
+            await session.send_message(types.SendMessageRequest(
+                message=types.Message(message_id="oaif-empty",
+                    role=types.Role.Value("ROLE_USER"),parts=[])))
+        except Exception:
+            empty=True
+        if not empty:
+            fail("native","the pinned stack accepted an A2A message carrying no parts")
+        if len(calls)<=before:
+            fail("native","the refused A2A requests never reached the review server")
+        if [c[1] for c in calls].count(_A2A_HOST)!=len(calls) \
+                or any(c[2] not in (_A2A_RPC,_A2A_CARD_PATH) for c in calls):
+            fail("native","part of the A2A exchange left the pinned in-process transport")
+        stranded=False
+        try:
+            await create_client(_a2a_card("oaif-unbound"),
+                                client_config=ClientConfig(httpx_client=client,streaming=False))
+        except ValueError:
+            stranded=True
+        if not stranded:
+            fail("native","the pinned client negotiated a transport the agent does not serve")
+    finally:
+        await client.aclose()
+
+def a2a_jsonrpc_u32(contract,p,value):
+    """Carry one observation through the pinned A2A JSON-RPC server and client inside one process."""
+    p=check_plan(contract,p,"a2a_jsonrpc_u32");n=checked_value(contract,p,value)
+    import asyncio
+    asyncio.run(_a2a_exchange(n))
     return _result(contract,p,n)
