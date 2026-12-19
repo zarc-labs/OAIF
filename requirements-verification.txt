@@ -22,7 +22,7 @@ pydantic-settings==2.15.0
 pydantic==2.13.4
 pydantic-core==2.46.4
 PyJWT==2.15.0
-cryptography==50.0.0
+cryptography==51.0.1
 python-multipart==0.0.32
 sse-starlette==3.4.8
 starlette==1.6.0
