@@ -34,7 +34,7 @@ CONTRACT_EXAMPLE = ROOT / "examples" / "bindings" / "observation.yaml"
 # Trees whose contents are produced or declared by this candidate. tests/ is deliberately
 # absent: tests/test_contract.py must keep a legacy "oaif/1.0.0" format value to prove that
 # such input is refused, and rewriting that probe would remove the guard it exists to test.
-IDENTITY_TREES = ("oaif", "schemas", "bindings", "examples")
+IDENTITY_TREES = ("oaif", "schemas", "bindings", "examples", "governance")
 
 
 def identity_strings(document):
