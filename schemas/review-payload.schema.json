@@ -1,48 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://zarc-labs.github.io/OAIF/schemas/2/review-payload.schema.json",
-  "title": "OAIF 2.0.0 candidate offline review payload envelope",
-  "description": "Structure only; canonical byte encoding, contract pin equality and review-value semantics require independent validation.",
-  "$defs": {
-    "name": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 80,
-      "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
-    },
-    "valueDocument": {
-      "type": "object",
-      "properties": {
-        "format": {
-          "const": "oaif.value/2.0.0"
-        },
-        "type": {
-          "$ref": "#/$defs/name"
-        },
-        "member": {
-          "$ref": "#/$defs/name"
-        },
-        "value": {}
-      },
-      "required": [
-        "format",
-        "value"
-      ],
-      "oneOf": [
-        {
-          "required": [
-            "type"
-          ]
-        },
-        {
-          "required": [
-            "member"
-          ]
-        }
-      ],
-      "additionalProperties": false
-    }
-  },
+  "title": "OAIF offline exact-pinned review envelope",
   "type": "object",
   "properties": {
     "format": {
@@ -78,7 +37,42 @@
       "additionalProperties": false
     },
     "document": {
-      "$ref": "#/$defs/valueDocument"
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "oaif.value/2.0.0"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
+        },
+        "member": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*(?![\\s\\S])"
+        },
+        "value": {}
+      },
+      "required": [
+        "format",
+        "value"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "required": [
+            "member"
+          ]
+        }
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
