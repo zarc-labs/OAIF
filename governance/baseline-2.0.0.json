@@ -301,8 +301,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "e264a52b8805c6f6cb2db12a68d4c0427fc89dcf7a0921767917db4033ee4c76",
-      "size": 31423
+      "sha256": "5878df87e4764d060155f4412080f4aa088f239b060a65b5bdba8f584c910a13",
+      "size": 32681
     },
     {
       "path": "oaif/__init__.py",
@@ -361,8 +361,8 @@
     },
     {
       "path": "oaif/native.py",
-      "sha256": "95c38fa965c8b42e0e1d0a1564ba16c110d7fb6e9a1ab7b793c41f672a9c496f",
-      "size": 75763
+      "sha256": "7c4ef1895fc7951543b1142214da5ec7a29a843817187fd26bdf341cef7558ac",
+      "size": 75779
     },
     {
       "path": "oaif/outcome.py",
