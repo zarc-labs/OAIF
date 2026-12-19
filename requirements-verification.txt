@@ -114,3 +114,28 @@ pyxcp==0.31.0
 # stays blocked rather than inferred from availability. Imported only inside the slice function
 # and never at module scope.
 a2lmodel==0.0.2
+# ais140-parser 1.0.0: the INDIA-AIS140 slice. Its PyPI metadata declares License: MIT together with
+# the OSI classifier License :: OSI Approved :: MIT License and no license_expression, while the
+# published wheel ships no license file at all: its namelist is nine entries, three modules, two
+# test modules and four dist-info records, so the declaration is the only license text available.
+# MIT is permissive and this repository is Apache-2.0, so unlike the scapy, pyxcp and odxtools
+# entries this pin raises no copyleft question, and it stays test-only like every other row here:
+# no OAIF artifact is distributed with or linked against it and no OAIF consumer is asked for it.
+# It is pure python: for a linux x86_64 cp312 runner the only file pip selects is
+# ais140_parser-1.0.0-py3-none-any.whl at 6582 bytes, whose WHEEL record says Root-Is-Purelib: true
+# and Tag: py3-none-any, and that archive contains no compiled extension, so no ABI wheel is
+# resolved and nothing is loaded beyond python source. Its metadata declares requires_python >=3.6,
+# wider than the single py3-none-any wheel it publishes. It declares no requirements at all: the
+# Requires-Dist field is absent, yet importing ais140.parser brings pandas into the process, which
+# was measured in a fresh interpreter as absent before the import and present after it. That
+# import resolves inside this environment because asammdf 8.8.35 is pinned above and declares
+# pandas>=2.2.2, and the resolved verification environment carries pandas 3.1.2, so the slice adds
+# no dataframe dependency of its own. Installing this release into the pinned verification
+# environment was measured with --dry-run --ignore-installed to say Would install
+# ais140-parser-1.0.0 and with --report to resolve exactly one install entry, so the added-package
+# delta is zero beside the library itself and nothing further needs pinning. Two caveats: the
+# wheel also installs a top-level tests package, which the repository's own tests directory
+# shadows only because the suite runs from the repository root, and the parser mutates the header
+# tables of the instance that widens them, so the slice builds a fresh parser per observation.
+# Imported only inside the slice function and never at module scope.
+ais140-parser==1.0.0

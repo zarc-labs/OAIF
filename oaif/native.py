@@ -54,6 +54,8 @@ PROFILES={
     "odx_dop_u32": "AUTOSAR ODX request parameters bound to a uint32 data object property, encoded and dissected by the pinned diagnostic object model through short-name and absolute references, positional layout, byte-order and width behaviour",
     "xcp_can_u32": "ASAM XCP measurement and download request framing, the checksum algorithm table, response dissection and the CAN transport identifier and filtering model, encoded and dissected by the pinned master model",
     "a2l_description_u32": "ASAM MCD-2 MC description parsed into measurement, characteristic, memory-segment and XCP protocol-layer tables by the pinned A2L model, re-serialised and parsed again",
+    "ais140_packet_u32": "AIS-140 vehicle-tracking sentence framing, header tables, positional dissection and checksum helper carried by the pinned third-party parser",
+    "tsn_8021q_frame_u32": "IEEE 802.1Q, 802.1ad and 802.1ah priority tags and the IEEE 802.1AB LLDP bridge TLVs, encoded and dissected by the pinned frame model",
 }
 
 def plan(contract,member,profile):
@@ -2878,3 +2880,552 @@ def a2l_description_u32(contract, p, value):
     p = check_plan(contract, p, "a2l_description_u32"); n = checked_value(contract, p, value)
     _a2l_description_exchange(n)
     return _result(contract, p, n)
+
+
+"""OAIF 2.0.0 wave-4 slice payload — INDIA-AIS140 through the pinned ais140-parser model.
+
+Site 1 (PROFILES dict, oaif/native.py):
+
+    "ais140_packet_u32": "AIS-140 vehicle-tracking sentence framing, header tables, positional dissection and checksum helper carried by the pinned third-party parser",
+
+Sites 2, 3 and 4 are the executable code below. Everything asserted here was printed
+against ais140-parser 1.0.0 in the pinned oaif-ci-w4 container. The exchange is in-process
+only: no device, no SIM, no server, no short message, no uplink and no file is touched.
+"""
+
+_AIS140="1.0.0"
+
+def _ais140_pinned():
+    """Refuse any ais140-parser other than the pinned AIS-140 sentence parser."""
+    import importlib.metadata as metadata
+    found=metadata.version("ais140-parser")
+    if found!=_AIS140:
+        fail("native",f"ais140-parser {_AIS140} is the pinned AIS-140 sentence parser, found {found}")
+
+# The reviewed thirty-five field tracking sentence. Position 33 is the cell-identity field,
+# which carries the observation as decimal text; the pinned model checks no width and no range.
+_AIS140_FIELDS=("$PKT","VID1234","FW1.2.3","OA","1","N","123456789012345","KA01AB1234","100","22","0",
+                "06042025","143015","12.971598","N","77.594566","E","48.5","270.0","10","920.0","1.8",
+                "0.9","Airtel","1","1","12.6","0","0","000123","404","45","5678","OBS","25")
+_AIS140_LABELS=("Header","vendor_id","firmware_version","Packet type","gps_fix","vehicle_mode","imei",
+                "vehicle_registration_number","alert_id","gps_signal_strength","packet_status","date",
+                "time","latitude","lat_direction","longitude","long_direction","speed","heading",
+                "satellites","altitude","pdop","hdop","network_operator","ignition","main_power_status",
+                "battery_voltage","emergency_status","tamper_alert","frame_number","mcc","mnc","lac",
+                "cell_id","signal_strength")
+_AIS140_HEALTH=("$PKT","VID","FW","HL","123456789012345","KA01AB1234","06042025","143015","12.5","12.6",
+                "30.2","1","1","90")
+_AIS140_LOGGING=("$PKT","VID","FW","LG","123456789012345","KA01AB1234","06042025143015")
+_AIS140_LOGGING_LABELS=("Header","vendor_id","firmware_version","imei","vehicle_registration_number",
+                        "log_timestamp","log_data")
+# The first example sentence of the parser's own shipped test module, measured verbatim.
+_AIS140_EXAMPLE=("$Header,VendorId,VC4.40,OA,12,L,123456789012345,MH01AB1234,1,06042025,120100,28.6139,N,"
+                 "77.2090,E,45.0,303,12,194.0,0.00,1.38,airtel,0,0,0.0,3.7,0,C,24,404,10,93e,96d640b,186,"
+                 "ffff,137,174,ffff,84,0,0,0,0,0,0,000000,1111,002958,0.0,0.0,0.0,0,(domain.com:12345,115,1)")
+_AIS140_LENGTHS={0:175,1:175,305419896:183,4294967295:184}
+_AIS140_CHECKSUMS={0:"7C",1:"7D",305419896:"71",4294967295:"41"}
+
+def _ais140_sentence(n):
+    """The reviewed tracking sentence with the observation as the cell-identity field."""
+    return ",".join(_AIS140_FIELDS[:33]+(str(n),)+_AIS140_FIELDS[34:])
+
+def _ais140_exchange(n):
+    """Carry one observation through the pinned AIS-140 parser, its header tables, positional dissection and checksum helper."""
+    _ais140_pinned()
+    from ais140 import parser as m
+    from ais140 import kpi as km
+    import functools, math, operator, warnings
+    parser=m.AIS140Parser(); twin=m.AIS140Parser()
+    if len(parser.tracking_headers)!=35 or tuple(parser.tracking_headers)!=_AIS140_LABELS:
+        fail("native",f"the pinned tracking table now holds {len(parser.tracking_headers)} labels beginning {list(parser.tracking_headers)[:4]} rather than the reviewed thirty-five in order")
+    if len(parser.health_headers)!=14:
+        fail("native",f"the pinned health table now holds {len(parser.health_headers)} labels rather than fourteen")
+    if tuple(parser.logging_headers)!=_AIS140_LOGGING_LABELS:
+        fail("native",f"the pinned logging table now reports {list(parser.logging_headers)} rather than the reviewed seven labels")
+    if parser.tracking_headers is twin.tracking_headers:
+        fail("native","two freshly built parsers now share one tracking list, so the reviewed widening would leak between observations")
+    if not issubclass(m.AIS140ParserError,Exception):
+        fail("native",f"the pinned error type now derives from {m.AIS140ParserError.__bases__} rather than Exception, which changes what the batch call catches")
+    body=_ais140_sentence(n)
+    if len(body)!=174+len(str(n)):
+        fail("native",f"the tracking sentence carrying the observation is {len(body)} characters rather than {174+len(str(n))}")
+    if n in _AIS140_LENGTHS and len(body)!=_AIS140_LENGTHS[n]:
+        fail("native",f"the sentence for this observation is {len(body)} characters rather than the measured {_AIS140_LENGTHS[n]}")
+    if len(body.encode("ascii"))!=len(body):
+        fail("native","the reviewed sentence is no longer pure ASCII, so its character count and its octet count diverge")
+    xor="%02X"%functools.reduce(operator.xor,(ord(c) for c in body),0)
+    cs=parser.calculate_checksum(body)
+    if cs!=xor:
+        fail("native",f"the checksum helper reports {cs} rather than the exclusive-or of the sentence character codes, {xor}")
+    if n in _AIS140_CHECKSUMS and cs!=_AIS140_CHECKSUMS[n]:
+        fail("native",f"the checksum helper reports {cs} for this sentence rather than the measured {_AIS140_CHECKSUMS[n]}")
+    if len(cs)!=2 or cs!=cs.upper():
+        fail("native",f"the checksum helper now renders {cs} outside the reviewed two uppercase hexadecimal characters")
+    if (parser.calculate_checksum(""),parser.calculate_checksum("A"),parser.calculate_checksum("AB"))!=("00","41","03"):
+        fail("native",f"the helper now reports {(parser.calculate_checksum(''),parser.calculate_checksum('A'),parser.calculate_checksum('AB'))} for no character, one character and the two characters AB rather than the reviewed 00, 41 and 03")
+    if "%02X"%(sum(ord(c) for c in "AB")%256)!="83" or parser.calculate_checksum("AB")=="83":
+        fail("native","the helper no longer differs from a running adder on the two characters AB, so the reviewed exclusive-or semantics changed")
+    seen=[]
+    for code,packet,reviewed in (("OA",body,"tracking"),
+                                ("NR",",".join(_AIS140_FIELDS[:3]+("NR",)+_AIS140_FIELDS[4:]),"tracking"),
+                                ("HL",",".join(_AIS140_HEALTH),"health"),
+                                ("LG",",".join(_AIS140_LOGGING),"logging")):
+        _,kind=parser.parse_packet(packet)
+        seen.append(kind)
+        if kind!=reviewed:
+            fail("native",f"a packet whose fourth field is {code} now dissects as {kind} rather than the reviewed {reviewed}")
+    if seen!=["tracking","tracking","health","logging"]:
+        fail("native",f"the four reviewed packet types now categorise as {seen}")
+    observation,_=parser.parse_packet(body)
+    if observation["cell_id"]!=str(n) or int(observation["cell_id"])!=n:
+        fail("native",f"the cell-identity field no longer yields the observation; it reports {observation['cell_id']!r}")
+    if len(observation)!=35 or list(observation)!=list(_AIS140_LABELS):
+        fail("native",f"the dissected tracking packet now labels {len(observation)} fields beginning {list(observation)[:4]} rather than the reviewed thirty-five in table order")
+    if {type(v).__name__ for v in observation.values()}!={"str"}:
+        fail("native",f"the pinned parser now coerces at least one field out of text: {sorted({type(v).__name__ for v in observation.values()})}")
+    if observation["Packet type"]!="OA" or observation["imei"]!="123456789012345":
+        fail("native",f"the reviewed labels no longer land on the packet-type and device-identity fields: {observation['Packet type']!r} and {observation['imei']!r}")
+    if observation["date"]!="06042025" or observation["speed"]!="48.5" or observation["mcc"]!="404":
+        fail("native","the reviewed date, speed and mobile-country labels no longer hold the fields the sentence places under them")
+    if parser.parse_packet(_ais140_sentence(10**20))[0]["cell_id"]!=str(10**20):
+        fail("native","the parser no longer carries a cell identity wider than any numeric field verbatim")
+    if parser.parse_packet(_ais140_sentence(-5))[0]["cell_id"]!="-5":
+        fail("native",f"a negative cell identity now dissects as {parser.parse_packet(_ais140_sentence(-5))[0]['cell_id']!r} rather than being carried verbatim")
+    starred=parser.parse_packet(body+"*00")[0]
+    wrong=parser.parse_packet(body+"*FF")[0]
+    unsigned=parser.parse_packet(body)[0]
+    if starred!=wrong or starred!=unsigned:
+        fail("native","the pinned parser now discriminates on the trailing checksum, which the measured release never reads")
+    if list(starred.values())[-1]!="25" or cs in starred.values():
+        fail("native",f"the dissected fields now end with {list(starred.values())[-1]!r} rather than the reviewed signal strength, so the checksum split changed")
+    clipped=body.replace("12.6","1*2.6",1)
+    if len(clipped.split("*")[0].split(","))!=27:
+        fail("native",f"an asterisk inside a field now leaves {len(clipped.split('*')[0].split(','))} fields rather than the reviewed twenty-seven")
+    clipped_outcome=None
+    try:
+        clipped_outcome=f"accepted as {len(parser.parse_packet(clipped+'*68')[0])} fields"
+    except m.AIS140ParserError as err:
+        clipped_outcome=str(err)
+    if clipped_outcome!="Invalid tracking packet format":
+        fail("native",f"a sentence truncated by an asterisk inside a field now reports {clipped_outcome!r} rather than the reviewed refusal")
+    health,health_kind=parser.parse_packet(",".join(_AIS140_HEALTH))
+    if health_kind!="health" or len(health)!=14 or health["imei"]!="HL":
+        fail("native",f"the fourteen-field health packet now dissects as {health_kind} with {len(health)} labels and the device identity {health['imei']!r}; the measured table has no packet-type column, so the fourth field lands on the device identity")
+    if health["vehicle_registration_number"]!="123456789012345" or health["date"]!="KA01AB1234":
+        fail("native",f"the reviewed health labels no longer sit one position behind the sentence fields: {health['vehicle_registration_number']!r} and {health['date']!r}")
+    logged,logging_kind=parser.parse_packet(",".join(_AIS140_LOGGING))
+    if logging_kind!="logging" or len(logged)!=7 or logged["imei"]!="LG":
+        fail("native",f"the seven-field logging packet now dissects as {logging_kind} with {len(logged)} labels and the device identity {logged['imei']!r}")
+    if logged["log_data"]!="06042025143015" or logged["log_timestamp"]!="KA01AB1234":
+        fail("native",f"the logging payload labels now hold {logged['log_data']!r} and {logged['log_timestamp']!r} rather than the reviewed timestamp text and registration number")
+    health_short=None
+    try:
+        health_short=f"accepted as {len(parser.parse_packet(','.join(_AIS140_HEALTH[:13]))[0])} fields"
+    except m.AIS140ParserError as err:
+        health_short=str(err)
+    if health_short!="Invalid health packet format":
+        fail("native",f"a thirteen-field health packet now reports {health_short!r} rather than the reviewed refusal")
+    logging_short=None
+    try:
+        logging_short=f"accepted as {len(parser.parse_packet(','.join(_AIS140_LOGGING[:6]))[0])} fields"
+    except m.AIS140ParserError as err:
+        logging_short=str(err)
+    if logging_short!="Invalid logging packet format":
+        fail("native",f"a six-field logging packet now reports {logging_short!r} rather than the reviewed refusal")
+    tracking_short=None
+    try:
+        tracking_short=f"accepted as {len(parser.parse_packet(','.join(_AIS140_FIELDS[:34]))[0])} fields"
+    except m.AIS140ParserError as err:
+        tracking_short=str(err)
+    if tracking_short!="Invalid tracking packet format":
+        fail("native",f"a thirty-four-field tracking packet now reports {tracking_short!r} rather than the reviewed refusal")
+    lowered=None
+    try:
+        lowered=f"accepted as {parser.parse_packet(body.replace(',OA,',',oa,',1))[1]}"
+    except m.AIS140ParserError as err:
+        lowered=str(err)
+    if lowered!="Unknown packet type: oa":
+        fail("native",f"a lower-case packet type now reports {lowered!r} rather than the reviewed case-sensitive refusal")
+    unmapped=None
+    try:
+        unmapped=f"accepted as {parser.parse_packet(body.replace(',OA,',',XX,',1))[1]}"
+    except m.AIS140ParserError as err:
+        unmapped=str(err)
+    if unmapped!="Unknown packet type: XX":
+        fail("native",f"an unlisted packet type now reports {unmapped!r} rather than the reviewed refusal naming it")
+    blank=None
+    try:
+        blank=f"accepted as {parser.parse_packet(body.replace(',OA,',',,',1))[1]}"
+    except m.AIS140ParserError as err:
+        blank=str(err)
+    if blank!="Unknown packet type: ":
+        fail("native",f"an empty packet type now reports {blank!r} rather than the reviewed refusal with its trailing space")
+    unprefixed=None
+    try:
+        unprefixed=f"accepted as {parser.parse_packet(body[1:])[1]}"
+    except m.AIS140ParserError as err:
+        unprefixed=str(err)
+    if unprefixed!="Invalid AIS-140 message format":
+        fail("native",f"a sentence without the leading dollar sign now reports {unprefixed!r} rather than the reviewed refusal")
+    nothing=None
+    try:
+        nothing=f"accepted as {parser.parse_packet('')[1]}"
+    except m.AIS140ParserError as err:
+        nothing=str(err)
+    if nothing!="Invalid AIS-140 message format":
+        fail("native",f"an empty message now reports {nothing!r} rather than the reviewed refusal")
+    thin=None
+    try:
+        thin=f"accepted as {parser.parse_packet('$OA')[1]}"
+    except Exception as err:
+        thin=f"{type(err).__name__}: {err}"
+    if thin!="IndexError: list index out of range":
+        fail("native",f"a one-field sentence now reports {thin!r}; the measured release reads the fourth field blindly and lets the index error escape its own error type")
+    dollar=None
+    try:
+        dollar=f"accepted as {parser.parse_packet('$')[1]}"
+    except Exception as err:
+        dollar=f"{type(err).__name__}: {err}"
+    if dollar!="IndexError: list index out of range":
+        fail("native",f"a bare dollar sign now reports {dollar!r} rather than the reviewed escaping index error")
+    typed=None
+    try:
+        typed=f"accepted as {parser.parse_packet(body.encode('ascii'))[1]}"
+    except Exception as err:
+        typed=f"{type(err).__name__}: {err}"
+    if typed!="TypeError: startswith first arg must be bytes or a tuple of bytes, not str":
+        fail("native",f"a byte string message now reports {typed!r} rather than the reviewed type error from the text comparison")
+    absent=None
+    try:
+        absent=f"accepted as {parser.parse_packet(None)[1]}"
+    except Exception as err:
+        absent=f"{type(err).__name__}: {err}"
+    if absent!="AttributeError: 'NoneType' object has no attribute 'startswith'":
+        fail("native",f"a missing message now reports {absent!r} rather than the reviewed attribute error")
+    widened=m.AIS140Parser()
+    wide,_=widened.parse_packet(body+",EXTRA1,EXTRA2")
+    if [x for x in wide if x.startswith("unknown")]!=["unknown1","unknown2"]:
+        fail("native",f"two surplus fields now label as {[x for x in wide if x.startswith('unknown')]} rather than unknown1 and unknown2")
+    if len(widened.tracking_headers)!=37 or len(twin.tracking_headers)!=35:
+        fail("native",f"the widened parser now carries {len(widened.tracking_headers)} tracking labels while the untouched instance carries {len(twin.tracking_headers)}")
+    narrower=None
+    try:
+        narrower=f"accepted as {len(widened.parse_packet(body)[0])} fields"
+    except m.AIS140ParserError as err:
+        narrower=str(err)
+    if narrower!="Invalid tracking packet format":
+        fail("native",f"the sentence that dissected before the wide packet now reports {narrower!r}; the measured instance keeps the widened table and refuses the ordinary packet afterwards")
+    if len(m.AIS140Parser().tracking_headers)!=35:
+        fail("native",f"a newly constructed parser now starts from {len(m.AIS140Parser().tracking_headers)} tracking labels rather than the reviewed thirty-five")
+    batch=parser.parse_packets([body+"*00","$PKT,VID,FW,XX,1",",".join(_AIS140_HEALTH)+"*00",",".join(_AIS140_LOGGING)+"*00"])
+    if len(batch)!=4 or [type(f).__name__ for f in batch]!=["DataFrame","DataFrame","DataFrame","DataFrame"]:
+        fail("native",f"the batch call now returns {len(batch)} results of kinds {[type(f).__name__ for f in batch]} rather than four data frames")
+    if [tuple(f.shape) for f in batch]!=[(1,35),(1,14),(1,7),(1,1)]:
+        fail("native",f"the four reviewed frames now have shapes {[tuple(f.shape) for f in batch]}")
+    if list(batch[3].columns)!=["raw_packet"] or batch[3]["raw_packet"].tolist()!=["$PKT,VID,FW,XX,1"]:
+        fail("native",f"the unknown bucket now holds {batch[3]['raw_packet'].tolist()} under {list(batch[3].columns)} rather than the refused sentence under raw_packet")
+    if batch[0]["cell_id"].tolist()!=["%s"%n]:
+        fail("native",f"the frame column under the cell-identity label holds {batch[0]['cell_id'].tolist()} rather than the observation text")
+    idle=parser.parse_packets([])
+    if [tuple(f.shape) for f in idle]!=[(0,35),(0,14),(0,7),(0,1)]:
+        fail("native",f"an empty batch now yields shapes {[tuple(f.shape) for f in idle]} rather than four labelled but empty frames")
+    escaped=None
+    try:
+        escaped=f"accepted as {len(parser.parse_packets(['$OA'])[0])} rows"
+    except Exception as err:
+        escaped=f"{type(err).__name__}: {err}"
+    if escaped!="IndexError: list index out of range":
+        fail("native",f"the batch call now reports {escaped!r} for a one-field sentence; the measured release catches only its own error type, so the index error aborts the whole batch")
+    held=parser.parse_packets(["nope"])
+    if held[3]["raw_packet"].tolist()!=["nope"] or tuple(held[0].shape)!=(0,35):
+        fail("native",f"a sentence without the leading dollar sign now batches to {held[3]['raw_packet'].tolist()} and shape {tuple(held[0].shape)}")
+    unpacked=None
+    try:
+        first,second=parser.parse_packets([body+"*00"])
+        unpacked=f"accepted as {type(first).__name__}"
+    except ValueError as err:
+        unpacked=str(err)
+    if unpacked!="too many values to unpack (expected 2)":
+        fail("native",f"unpacking the batch result into two names now reports {unpacked!r} rather than the measured error that shows the shipped test is out of sync with the four frames")
+    example=m.AIS140Parser()
+    example_row,example_kind=example.parse_packet(_AIS140_EXAMPLE+"*68")
+    if example_kind!="tracking" or len(example_row)!=55:
+        fail("native",f"the shipped fifty-five field example now dissects as {example_kind} with {len(example_row)} labels")
+    if list(example_row)[-1]!="unknown20" or example_row["cell_id"]!="186" or example_row["date"]!="28.6139":
+        fail("native",f"the reviewed example labels now run to {list(example_row)[-1]!r} with cell identity {example_row['cell_id']!r} and date {example_row['date']!r}")
+    if len(example.tracking_headers)!=55 or len(m.AIS140Parser().tracking_headers)!=35:
+        fail("native",f"the example widened its parser to {len(example.tracking_headers)} labels and a new parser starts at {len(m.AIS140Parser().tracking_headers)}")
+    if example.calculate_checksum(_AIS140_EXAMPLE)!="22":
+        fail("native",f"the helper now derives {example.calculate_checksum(_AIS140_EXAMPLE)} for the parser's own example sentence rather than the measured 22, which the 68 the example carries already contradicts")
+    frames=parser.parse_packets([body+"*"+cs])
+    kpi=km.AIS140KPI(frames[0])
+    if kpi.total_devices()!=1:
+        fail("native",f"the device count for the observation packet is {kpi.total_devices()} rather than one")
+    if float(kpi.average_speed())!=48.5:
+        fail("native",f"the average speed over the reviewed sentence is {float(kpi.average_speed())} rather than 48.5")
+    if kpi.overspeeding_devices(speed_limit=60)!=0 or kpi.overspeeding_devices(speed_limit=10)!=1:
+        fail("native",f"the over-speed count now reports {kpi.overspeeding_devices(speed_limit=60)} at a limit of 60 and {kpi.overspeeding_devices(speed_limit=10)} at a limit of 10 rather than zero and one")
+    boundary=km.AIS140KPI(parser.parse_packets([",".join(_AIS140_FIELDS[:17]+("60.0",)+_AIS140_FIELDS[18:])+"*00"])[0])
+    if boundary.overspeeding_devices(speed_limit=60)!=0 or boundary.overspeeding_devices(speed_limit=59)!=1:
+        fail("native",f"a sentence whose speed equals the limit now counts {boundary.overspeeding_devices(speed_limit=60)} at that limit and {boundary.overspeeding_devices(speed_limit=59)} one below, so the comparison is no longer strict")
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        online=kpi.online_devices(threshold_minutes=5)
+    offline=kpi.offline_devices(threshold_minutes=5)
+    if (online,offline)!=(0,1):
+        fail("native",f"the reviewed device counts now report {online} online and {offline} offline against a five minute threshold rather than zero and one")
+    if [w.category.__name__ for w in caught]!=["DeprecationWarning"]:
+        fail("native",f"the online-device count now raises {[w.category.__name__ for w in caught]} rather than the single deprecation warning the measured release emits from its naive universal-time call")
+    places=kpi.current_locations()
+    if tuple(places.shape)!=(1,3) or list(places.columns)!=["imei","latitude","longitude"]:
+        fail("native",f"the location frame now has shape {tuple(places.shape)} and columns {list(places.columns)} rather than one row under the device identity, latitude and longitude")
+    if places["latitude"].tolist()!=["12.971598"] or places["longitude"].tolist()!=["77.594566"]:
+        fail("native",f"the reviewed latitude and longitude no longer reach the location frame: {places['latitude'].tolist()} and {places['longitude'].tolist()}")
+    if str(kpi.tracking_df["timestamp"].dtype)!="datetime64[us]":
+        fail("native",f"the derived timestamp column now has dtype {kpi.tracking_df['timestamp'].dtype} rather than the measured microsecond datetime")
+    if str(kpi.tracking_df["timestamp"].iloc[0])!="2025-04-06 14:30:15":
+        fail("native",f"the reviewed date and time fields now combine to {str(kpi.tracking_df['timestamp'].iloc[0])!r} rather than the measured instant, so the day-first reading changed")
+    if len(kpi.tracking_df.columns)!=36:
+        fail("native",f"the device-figures frame now carries {len(kpi.tracking_df.columns)} columns rather than the reviewed thirty-five labels plus the derived timestamp")
+    if str(kpi.tracking_df["speed"].dtype)!="float64" or str(kpi.tracking_df["imei"].dtype)!="str":
+        fail("native",f"the coerced columns now report {kpi.tracking_df['speed'].dtype} and {kpi.tracking_df['imei'].dtype} rather than the measured float64 and string dtypes")
+    if sorted(kpi.get_all_kpis())!=["Average Speed","Current Locations","Health Status Summary","Logging Events Summary",
+                                    "Offline Devices","Online Devices","Over-speeding Devices","Total Devices"]:
+        fail("native",f"the figures summary now reports the keys {sorted(kpi.get_all_kpis())}")
+    if kpi.get_health_status_summary()!="No health data available" or kpi.get_logging_events_summary()!="No logging data available":
+        fail("native",f"the empty-frame summaries now return {kpi.get_health_status_summary()!r} and {kpi.get_logging_events_summary()!r} rather than the reviewed sentences")
+    figures=km.AIS140KPI(frames[0],parser.parse_packets([",".join(_AIS140_HEALTH)+"*00"])[1],
+                          parser.parse_packets([",".join(_AIS140_LOGGING)+"*00"])[2])
+    health_summary=None
+    try:
+        health_summary=f"accepted as {figures.get_health_status_summary()}"
+    except KeyError as err:
+        health_summary=f"KeyError: {err}"
+    if health_summary!="KeyError: 'engine_status'":
+        fail("native",f"a populated health frame now reports {health_summary!r} rather than the measured missing column that the reviewed header table never produces")
+    logging_summary=None
+    try:
+        logging_summary=f"accepted as {figures.get_logging_events_summary()}"
+    except KeyError as err:
+        logging_summary=f"KeyError: {err}"
+    if logging_summary!="KeyError: 'event'":
+        fail("native",f"a populated logging frame now reports {logging_summary!r} rather than the measured missing event column")
+    coerced=km.AIS140KPI(parser.parse_packets([",".join(_AIS140_FIELDS[:17]+("fast",)+_AIS140_FIELDS[18:])+"*00"])[0])
+    if not math.isnan(float(coerced.average_speed())):
+        fail("native",f"a non-numeric speed now averages to {float(coerced.average_speed())} rather than the measured not-a-number")
+    if coerced.overspeeding_devices(speed_limit=10)!=0:
+        fail("native",f"a non-numeric speed now counts {coerced.overspeeding_devices(speed_limit=10)} devices over a limit of 10")
+    stale=km.AIS140KPI(parser.parse_packets([",".join(_AIS140_FIELDS[:11]+("32042025",)+_AIS140_FIELDS[12:])+"*00"])[0])
+    if int(stale.tracking_df["timestamp"].isna().sum())!=1:
+        fail("native",f"an impossible day of the month now yields {int(stale.tracking_df['timestamp'].isna().sum())} missing timestamps rather than the measured one")
+    if stale.total_devices()!=1 or stale.online_devices(threshold_minutes=5)!=0:
+        fail("native",f"a packet with a missing timestamp now counts {stale.total_devices()} devices and {stale.online_devices(threshold_minutes=5)} online rather than one and zero")
+    pair=parser.parse_packets([body+"*00",",".join(_AIS140_FIELDS[:6]+("999999999999999",)+_AIS140_FIELDS[7:])+"*00"])[0]
+    if tuple(pair.shape)!=(2,35) or km.AIS140KPI(pair).total_devices()!=2:
+        fail("native",f"two sentences from two device identities now yield shape {tuple(pair.shape)} and the count {km.AIS140KPI(pair).total_devices()}")
+    repeat=parser.parse_packets([body+"*00",body.replace(",100,",",101,",1)+"*00"])[0]
+    if tuple(repeat.shape)!=(2,35) or km.AIS140KPI(repeat).total_devices()!=1:
+        fail("native",f"two sentences from one device identity now yield shape {tuple(repeat.shape)} and the count {km.AIS140KPI(repeat).total_devices()}")
+
+def ais140_packet_u32(contract,p,value):
+    """Encode and dissect one observation as the cell identity of an AIS-140 tracking sentence through the pinned parser."""
+    p=check_plan(contract,p,"ais140_packet_u32");n=checked_value(contract,p,value)
+    _ais140_exchange(n)
+    return _result(contract,p,n)
+
+
+# Site 2: no new pinned-version constant is needed. oaif/native.py already holds _SCAPY="2.8.0"
+# and _scapy_pinned() (added for the SOME/IP, EtherCAT, PTPv2, EtherNet/IP, PROFINET and Bluetooth LE
+# slices), and requirements-verification.txt already pins scapy==2.8.0. The TSN slice reuses both and
+# therefore adds NO pin block. The existing guard docstring and refusal sentence name the other models;
+# see NOTES.md for the proposed wording widening.
+#
+# Site 1, PROFILES entry:
+#    "tsn_8021q_frame_u32": "IEEE 802.1Q, 802.1ad and 802.1ah priority tags and the IEEE 802.1AB LLDP bridge TLVs, encoded and dissected by the pinned frame model",
+#
+# Site 3 and Site 4 follow.
+
+def _tsn_8021q_frame_exchange(n):
+    """Carry one observation through the pinned IEEE 802.1Q priority-tagged frame model, its 802.1ad and 802.1ah tag variants and the IEEE 802.1AB LLDP bridge TLVs."""
+    _scapy_pinned()
+    from scapy.config import conf
+    from scapy.layers.l2 import Ether,Dot1Q,Dot1AD,Dot1AH
+    from scapy.contrib import lldp
+    from scapy.contrib.lldp import LLDPDU,LLDPDUChassisID,LLDPDUPortID,LLDPDUTimeToLive,LLDPDUSystemName,LLDPDUEndOfLLDPDU
+    NEAREST="01:80:c2:00:00:0e";CUSTOMER="01:80:c2:00:00:00";NON_TPMR="01:80:c2:00:00:03";SRC="aa:bb:cc:dd:ee:ff"
+    tag=n&0xFFFF;prio=(n>>13)&7;dei=(n>>12)&1;vid=n&0xFFF
+    isid=n&0xFFFFFF;bprio=(n>>27)&7;bdei=(n>>26)&1;bnca=(n>>25)&1;ttl=n&0xFFFF
+    if (conf.ethertypes[0x8100],conf.ethertypes[0x88A8],conf.ethertypes[0x88E7],conf.ethertypes[0x88CC])!=("n_802_1Q","802_1AD","802_1AH","LLDP"):
+        fail("native","the pinned ethertype table no longer names the three 802.1 tag ethertypes and the LLDP ethertype as measured, so the frames below are not the reviewed frames")
+    if [getattr(f,"sz",None) for f in Dot1Q.fields_desc[:3]]!=[0.375,0.125,1.5]:
+        fail("native",f"the priority-code-point, drop-preferred and identifier fields now report {[getattr(f,'sz',None) for f in Dot1Q.fields_desc[:3]]} octet widths rather than three, one and twelve bits")
+    if len(bytes(Dot1Q()))!=4 or int(Dot1Q().type)!=0:
+        fail("native",f"a bare tag is {len(bytes(Dot1Q()))} octets with its own ethertype field reading {int(Dot1Q().type):#06x}; the measured tag is four octets whose type field stays zero until Ethernet supplies it")
+    if (Dot1Q().prio,Dot1Q().dei,Dot1Q().vlan)!=(0,0,1):
+        fail("native",f"the tag defaults now report {(Dot1Q().prio,Dot1Q().dei,Dot1Q().vlan)} rather than priority zero, drop-preferred zero and identifier one")
+    frame=Ether(dst=NEAREST,src=SRC)/Dot1Q(prio=prio,dei=dei,vlan=vid)
+    blob=bytes(frame)
+    if len(blob)!=18:
+        fail("native",f"the priority-tagged frame is {len(blob)} octets rather than the eighteen octets the reviewed tag adds to an fourteen-octet Ethernet header")
+    if blob[12:14]!=b"\x81\x00":
+        fail("native",f"the tagged frame carries ethertype {blob[12:14].hex()} rather than the 802.1Q tag ethertype 8100")
+    if blob[14:16]!=tag.to_bytes(2,"big"):
+        fail("native",f"the tag control information encodes to {blob[14:16].hex()} rather than the observation reduced to sixteen big-endian bits")
+    if int(frame.type)!=0x8100:
+        fail("native",f"the Ethernet header under the tag reports {int(frame.type):#06x}; the measured binding sets it to the 802.1Q ethertype")
+    cut=Ether(blob)
+    if (cut[Dot1Q].prio,cut[Dot1Q].dei,cut[Dot1Q].vlan)!=(prio,dei,vid):
+        fail("native",f"the dissected tag reports {(cut[Dot1Q].prio,cut[Dot1Q].dei,cut[Dot1Q].vlan)} rather than the reviewed split of the observation into three, one and twelve bits")
+    if bytes(cut)!=blob:
+        fail("native","the dissected priority-tagged frame does not re-serialise byte-for-byte")
+    if (cut.dst,cut.src)!=(NEAREST,SRC):
+        fail("native","the IEEE 802.1 bridge-group destination address does not survive dissection")
+    for label,kw,shown in (("the reserved identifier zero",{"vlan":0},b"\x00\x00"),
+                           ("the highest identifier",{"vlan":4095},b"\x0f\xff"),
+                           ("one past the identifier field",{"vlan":4096},b"\x00\x00"),
+                           ("twice past the identifier field",{"vlan":8192},b"\x00\x00")):
+        wide=bytes(Ether(dst=NEAREST,src=SRC)/Dot1Q(**kw))
+        if wide[14:16]!=shown:
+            fail("native",f"{label} encodes to {wide[14:16].hex()} rather than {shown.hex()}; the measured twelve-bit field masks silently and offers no reservation check")
+    if bytes(Ether(dst=NEAREST,src=SRC)/Dot1Q(prio=8))[14:16]!=b"\x00\x01":
+        fail("native",f"priority eight encodes to {bytes(Ether(dst=NEAREST,src=SRC)/Dot1Q(prio=8))[14:16].hex()}; the measured three-bit field masks it to the lowest class rather than refusing it")
+    if bytes(Ether(dst=NEAREST,src=SRC)/Dot1Q(prio=-1))[14:16]!=b"\xe0\x01":
+        fail("native",f"a negative priority encodes to {bytes(Ether(dst=NEAREST,src=SRC)/Dot1Q(prio=-1))[14:16].hex()}; the measured three-bit field masks minus one to the highest class seven")
+    if int(Ether(bytes(Ether(dst=NEAREST,src=SRC)/Dot1Q(dei=2)))[Dot1Q].dei)!=0:
+        fail("native","the one-bit drop-preferred field no longer masks a value of two down to zero; the reviewed tagging offers no range refusal")
+    service=Ether(dst=NEAREST,src=SRC)/Dot1AD(prio=prio,vlan=vid)
+    sbin=bytes(service)
+    if sbin[12:14]!=b"\x88\xa8" or len(sbin)!=18:
+        fail("native",f"the service tag carries ethertype {sbin[12:14].hex()} in {len(sbin)} octets rather than 88a8 in eighteen")
+    qin=Ether(dst=NEAREST,src=SRC)/Dot1AD(prio=1,vlan=7)/Dot1Q(prio=6,vlan=9)
+    qbin=bytes(qin)
+    if (len(qbin),qbin[12:20].hex())!=(22,"88a820078100c009"):
+        fail("native",f"the stacked provider and customer tags encode to {qbin.hex()} in {len(qbin)} octets rather than the reviewed twenty-two octets opening 88a8 2007 8100 c009")
+    if (qin[Dot1AD].type,qin[Dot1Q].type)!=(0x8100,0):
+        fail("native",f"the stacked tags report inner ethertypes {(hex(qin[Dot1AD].type),hex(qin[Dot1Q].type))}; the measured binding points the service tag at the customer tag and leaves the innermost type zero")
+    dq=Ether(qbin)
+    if (dq[Dot1AD].vlan,dq[Dot1Q].vlan,dq[Dot1AD].prio,dq[Dot1Q].prio)!=(7,9,1,6) or bytes(dq)!=qbin:
+        fail("native","the stacked tags do not dissect back to the reviewed identifiers and priorities")
+    back=Ether(dst=NEAREST,src=SRC)/Dot1AH(prio=bprio,dei=bdei,nca=bnca,isid=isid)
+    bbin=bytes(back)
+    if bbin[12:14]!=b"\x88\xe7" or len(bbin)!=18:
+        fail("native",f"the backbone tag carries ethertype {bbin[12:14].hex()} in {len(bbin)} octets rather than 88e7 in eighteen")
+    if bbin[14:18]!=bytes([((bprio<<5)|(bdei<<4)|(bnca<<3))])+isid.to_bytes(3,"big"):
+        fail("native",f"the backbone tag control information encodes to {bbin[14:18].hex()} rather than the reviewed priority, drop-preferred and not-capable bits followed by the twenty-four-bit service identifier")
+    da=Ether(bbin)
+    if (da[Dot1AH].prio,da[Dot1AH].dei,da[Dot1AH].nca,da[Dot1AH].isid)!=(bprio,bdei,bnca,isid) or bytes(da)!=bbin:
+        fail("native","the dissected backbone tag does not report the reviewed bit split of the observation")
+    if bytes(Dot1AH(isid=0x1000000))!=bytes(4):
+        fail("native",f"a service identifier one bit too wide encodes to {bytes(Dot1AH(isid=0x1000000)).hex()}; the measured twenty-four-bit field masks it to zero rather than refusing it")
+    if int(Ether(bytes(Ether(dst=NEAREST,src=SRC)/Dot1AH(nca=2)))[Dot1AH].nca)!=0:
+        fail("native","the one-bit not-capable-of-being-forwarded field no longer masks a value of two to zero")
+    if (lldp.LLDP_ETHER_TYPE,lldp.LLDP_NEAREST_BRIDGE_MAC,lldp.LLDP_NEAREST_CUSTOMER_BRIDGE_MAC,lldp.LLDP_NEAREST_NON_TPMR_BRIDGE_MAC)!=(0x88CC,NEAREST,CUSTOMER,NON_TPMR):
+        fail("native",f"the pinned model no longer publishes the reviewed bridge-group addresses and LLDP ethertype, reporting {hex(lldp.LLDP_ETHER_TYPE)} with {lldp.LLDP_NEAREST_BRIDGE_MAC}, {lldp.LLDP_NEAREST_CUSTOMER_BRIDGE_MAC} and {lldp.LLDP_NEAREST_NON_TPMR_BRIDGE_MAC}")
+    if len(LLDPDU.TYPES)!=10 or sorted(LLDPDU.TYPES)!=[0,1,2,3,4,5,6,7,8,127]:
+        fail("native",f"the TLV type table now offers {sorted(LLDPDU.TYPES)} rather than the reviewed ten type numbers")
+    if [LLDPDU.TYPES[k] for k in (0,1,2,3,5,127)]!=["end of LLDPDU","chassis id","port id",
+                                                     "time to live","system name","organisation specific TLV"]:
+        fail("native",f"the TLV type table now names the reviewed identifiers {[LLDPDU.TYPES[k] for k in (0,1,2,3,5,127)]}")
+    if conf.contribs["LLDP"].strict_mode() is not True:
+        fail("native","the pinned LLDP configuration no longer defaults to strict mode, so the reviewed refusals below would not fire")
+    def _du(dst,ttl_value):
+        pkt=Ether(dst=dst,src=SRC)/LLDPDUChassisID(subtype=4,id="00:11:22:33:44:55")
+        pkt=pkt/LLDPDUPortID(subtype=6,id="eth0")
+        pkt=pkt/LLDPDUTimeToLive(ttl=ttl_value)
+        pkt=pkt/LLDPDUSystemName(system_name="tsn-bridge")
+        return pkt/LLDPDUEndOfLLDPDU()
+    pdu=_du(NEAREST,ttl)
+    pbin=bytes(pdu)
+    if len(pbin)!=60:
+        fail("native",f"the discovery frame is {len(pbin)} octets rather than the sixty octets the pinned model pads it to")
+    if pbin[14:16]!=b"\x02\x07" or pbin[23:26]!=b"\x04\x05\x06":
+        fail("native",f"the chassis and port TLV headers encode to {pbin[14:16].hex()} and {pbin[23:26].hex()} rather than the reviewed type-one length-seven opening and type-two length-five port with subtype six")
+    if pbin[30:34]!=b"\x06\x02"+ttl.to_bytes(2,"big"):
+        fail("native",f"the time-to-live TLV encodes to {pbin[30:34].hex()} rather than type three, length two and the observation as sixteen big-endian bits")
+    if pbin[34:36]!=b"\x0a\x0a" or pbin[46:48]!=b"\x00\x00":
+        fail("native",f"the system-name and terminal TLV headers read {pbin[34:36].hex()} and {pbin[46:48].hex()} rather than type five with a ten-octet length and the two zero octets")
+    dp=Ether(pbin)
+    if dp[LLDPDUTimeToLive].ttl!=ttl or bytes(dp)!=pbin:
+        fail("native","the dissected time-to-live does not report the observation or re-serialise byte-for-byte")
+    if dp[LLDPDUChassisID].id!="00:11:22:33:44:55" or dp[LLDPDUPortID].id!=b"eth0":
+        fail("native","the dissected chassis and port identifiers do not report the reviewed values")
+    if dp[LLDPDUSystemName].system_name!=b"tsn-bridge":
+        fail("native",f"the dissected system name reports {dp[LLDPDUSystemName].system_name!r} rather than the reviewed bridge name")
+    if int(dp.type)!=0x88CC:
+        fail("native",f"the Ethernet header under the TLV chain reports {int(dp.type):#06x}; the measured binding sets the LLDP ethertype")
+    if len(bytes(_du(CUSTOMER,ttl)))!=60 or len(bytes(_du(NON_TPMR,ttl)))!=60:
+        fail("native",f"the customer and non-TPMR bridge-group frames are {len(bytes(_du(CUSTOMER,ttl)))} and {len(bytes(_du(NON_TPMR,ttl)))} octets rather than both padded to sixty")
+    if int(LLDPDUTimeToLive().ttl)!=20:
+        fail("native",f"the time-to-live field now defaults to {int(LLDPDUTimeToLive().ttl)} rather than the reviewed twenty seconds")
+    if bytes(Ether(dst=NEAREST,src=SRC)/LLDPDUEndOfLLDPDU())[14:16]!=b"\x00\x00":
+        fail("native","the terminal TLV no longer encodes as two zero octets")
+    swapped=bytes(Ether(dst=NEAREST,src=SRC)/LLDPDUChassisID(subtype=4,id="00:11:22:33:44:55")/LLDPDUPortID(subtype=6,id="eth0")/LLDPDUSystemName(system_name="tsn-bridge")/LLDPDUTimeToLive(ttl=ttl)/LLDPDUEndOfLLDPDU())
+    ordered=None
+    try:
+        ordered=f"accepted as {Ether(swapped)[LLDPDUTimeToLive].ttl}"
+    except lldp.LLDPInvalidFrameStructure as err:
+        ordered=str(err)
+    if ordered!="Invalid frame structure.\ngot: LLDPDUChassisID LLDPDUPortID LLDPDUSystemName LLDPDUTimeToLive LLDPDUEndOfLLDPDU\nexpected: LLDPDUChassisID LLDPDUPortID LLDPDUTimeToLive <...>":
+        fail("native",f"a discovery frame with the system name before the time-to-live now reports {ordered!r}; the reviewed refusal names the received and expected sequences")
+    missing=None
+    try:
+        missing=f"accepted as {Ether(bytes(Ether(dst=NEAREST,src=SRC)/LLDPDUChassisID(subtype=4,id='00:11:22:33:44:55')/LLDPDUPortID(subtype=6,id='eth0')/LLDPDUEndOfLLDPDU()))[LLDPDUChassisID].id}"
+    except lldp.LLDPInvalidFrameStructure as err:
+        missing=str(err)
+    if "LLDPDUTimeToLive <...>" not in missing:
+        fail("native",f"a frame with no time-to-live TLV now reports {missing!r} rather than the reviewed expectation")
+    lonely=None
+    try:
+        lonely=f"accepted as {bytes(LLDPDUTimeToLive(ttl=7)).hex()}"
+    except lldp.LLDPMissingLowerLayer as err:
+        lonely=str(err)
+    if lonely!="No lower layer (Ethernet or Dot1Q) provided.":
+        fail("native",f"a TLV built outside a frame now reports {lonely!r}; the reviewed refusal names the two acceptable lower layers")
+    def _three(ttl_value):
+        return bytes(Ether(dst=NEAREST,src=SRC)/LLDPDUChassisID(subtype=4,id="00:11:22:33:44:55")
+                     /LLDPDUPortID(subtype=6,id="eth0")/LLDPDUTimeToLive(ttl=ttl_value))
+    clipped=_three(ttl)[:30]
+    short=None
+    try:
+        short=f"accepted as {Ether(clipped)[LLDPDUTimeToLive].ttl}"
+    except lldp.LLDPInvalidFrameStructure as err:
+        short=str(err)
+    if short!="Invalid frame structure.\ngot: LLDPDUChassisID LLDPDUPortID\nexpected: LLDPDUChassisID LLDPDUPortID LLDPDUTimeToLive <...>":
+        fail("native",f"a discovery frame cut before the time-to-live header now reports {short!r}; the reviewed refusal names the received pair and the expected sequence")
+    three=_three(ttl)
+    if len(three)!=60:
+        fail("native",f"a three-TLV discovery frame is {len(three)} octets rather than the sixty the pinned model pads it to")
+    keeper=Ether(three)
+    if keeper[LLDPDUTimeToLive].ttl!=ttl:
+        fail("native","a discovery frame with no system-name or terminal TLV no longer carries the observation")
+    if list(LLDPDU.LAYER_STACK)!=["LLDPDUChassisID","LLDPDUPortID","LLDPDUTimeToLive","LLDPDUEndOfLLDPDU"]:
+        fail("native",f"the pinned model reports the accepted TLV sequence as {list(LLDPDU.LAYER_STACK)}; the measured class attribute is rewritten by every dissection to hold only the classes of the most recent frame, including the terminal TLV the zero padding supplies, rather than the five-step order its refusal message quotes")
+    empty=bytes(Ether(dst=NEAREST,src=SRC))
+    if len(empty)!=14 or Ether(empty).haslayer(LLDPDUTimeToLive):
+        fail("native",f"a frame carrying no TLV is {len(empty)} octets and reports a time-to-live layer as {Ether(empty).haslayer(LLDPDUTimeToLive)}; the measured frame is fourteen octets with no TLV dissected")
+    for label,bad in (("a negative time-to-live",-1),("a seventeen-bit time-to-live",0x10000)):
+        refused=None
+        try:
+            refused=f"accepted as {bytes(_du(NEAREST,bad))[29:33].hex()}"
+        except ValueError as err:
+            refused=str(err)
+        if "'H' format requires 0 <= number <= 65535" not in refused:
+            fail("native",f"{label} now reports {refused!r}; the measured sixteen-bit field refuses with a struct range error rather than masking, unlike the three-bit priority field")
+
+    if [f.name for f in Dot1Q.fields_desc]!=["prio","dei","vlan","type"] or len(Dot1AH.fields_desc)!=6:
+        fail("native",f"the tag layers now expose {[f.name for f in Dot1Q.fields_desc]} and {len(Dot1AH.fields_desc)} fields; the measured model carries no queue, selection, gating or reservation field, which is what bounds this slice to the tagging layer")
+    if not hasattr(lldp,"LLDPDUGenericOrganisationSpecific") or hasattr(lldp,"LLDPDU8021Qci"):
+        fail("native","the pinned LLDP model no longer offers only the generic organisation-specific TLV container; a first-class per-stream-filtering TLV would change what this slice is able to exercise")
+    if [f.name for f in LLDPDUTimeToLive.fields_desc]!=["_type","_length","ttl"]:
+        fail("native",f"the time-to-live TLV now exposes {[f.name for f in LLDPDUTimeToLive.fields_desc]} rather than the reviewed packed type, length and seconds triple")
+    header=bytes(Ether(dst=NEAREST,src=SRC))
+    if header.hex()!="0180c200000eaabbccddeeff9000" or len(header)!=14:
+        fail("native",f"the bare Ethernet header serialises to {len(header)} octets as {header.hex()}; the measured frame is fourteen octets whose unfilled type field keeps the default 9000, and only the TLV chain pads it out")
+    if len(blob)!=18 or blob[:12].hex()!="0180c200000eaabbccddeeff":
+        fail("native",f"the priority-tagged frame is {len(blob)} octets opening {blob[:12].hex()} rather than eighteen octets behind the reviewed twelve address octets")
+
+def tsn_8021q_frame_u32(contract,p,value):
+    """Encode and dissect one observation as an IEEE 802.1Q priority tag, an 802.1ah backbone tag and an IEEE 802.1AB LLDP bridge TLV chain."""
+    p=check_plan(contract,p,"tsn_8021q_frame_u32");n=checked_value(contract,p,value)
+    _tsn_8021q_frame_exchange(n)
+    return _result(contract,p,n)
