@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "b1c3d37827ef1928f489e390f0f2e3ae5439261d",
-  "last_settled_verdict_run": 50657869306,
-  "last_settled_verdict_tests": 649,
-  "last_settled_verdict_revision": "ca29b3a15cf97b7539bb4db0deded4b96023837e",
+  "source_revision": "a58413024a8d439fa5e433f0241eb05383fedba3",
+  "last_settled_verdict_run": 50659522854,
+  "last_settled_verdict_tests": 650,
+  "last_settled_verdict_revision": "33a4e3de7be08a52a4ea16dac89b3aaa7747414d",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -74,13 +74,13 @@
     },
     {
       "path": ".github/workflows/verify-portable.yml",
-      "sha256": "56c37fce20727e039ac3de236ec879fe3b371dc2e94a035b4620e35a75d51f18",
-      "size": 15313
+      "sha256": "948e8b604abe9000419a5cd2c55dedb562d60f4e9fcf5b4f8bdf9eafa03f54a6",
+      "size": 16162
     },
     {
       "path": ".github/workflows/verify-typing.yml",
-      "sha256": "8972db27e992b761ce1b200d1fb7f777a69f9098a5fad63b55d53ab413a86605",
-      "size": 17792
+      "sha256": "5242452bc16714ba9b79d12388111ef5d7f7de0b76cca139e7706a0ecffd2f9d",
+      "size": 21060
     },
     {
       "path": ".github/workflows/verify.yml",
@@ -544,7 +544,7 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "1858a7f85befe89c485769e82cd2f09cc4172234e63b0cee90c6b7984036e91d",
+      "sha256": "7fdc117ecb4fe31df9c1b852168f7780c0ca92b0d2132257edf4ef6c45719361",
       "size": 9018
     },
     {
@@ -559,8 +559,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "e2a37b00d9e443f84df7fda3cd5885dd898b073f1a916637a5991b5b39506db4",
-      "size": 149871
+      "sha256": "b03bd837ca0299c443d3ac8b7f6aa962437869c7ab55970b838a62c106dd61b9",
+      "size": 151226
     },
     {
       "path": "oaif/__init__.py",
@@ -594,8 +594,8 @@
     },
     {
       "path": "oaif/contract.py",
-      "sha256": "7170e68a85e1cf19040a17eec54859674c77da08aa720a350ad16630434158b2",
-      "size": 61574
+      "sha256": "d3ac91708acc33f904ee639d4224ac9ef27778363347441e31c74a7b4bf497ef",
+      "size": 61849
     },
     {
       "path": "oaif/dds_types.py",
@@ -644,8 +644,8 @@
     },
     {
       "path": "oaif/qualification.py",
-      "sha256": "120229e6b3a2857cb18fc1265dbe5f8801c490a651f0cf00ba615d6deed77f17",
-      "size": 27251
+      "sha256": "f7dfb1ee8fadd0331a7b71ba0a36273b4cc1505eb27c22ff05b240494be25563",
+      "size": 27201
     },
     {
       "path": "oaif/status.py",
@@ -664,8 +664,8 @@
     },
     {
       "path": "oaif/value.py",
-      "sha256": "80cf6b8f33051e06870dc766790c83c4a738b42edbc333625c46e94107d695c3",
-      "size": 14708
+      "sha256": "8973829a69f69d04c3e0efe198a1b356b70fe11c8b5da677fb9697434c586b89",
+      "size": 14625
     },
     {
       "path": "oaif/vocabulary.py",
@@ -799,7 +799,7 @@
     },
     {
       "path": "specification/architecture.md",
-      "sha256": "3e2a6a547e9f3359ecdf3147d0ed94e3489404d3ab5ebeec68659be566354652",
+      "sha256": "89213550d3721753060a8bc81c94eed4e2b672a1b6368aa7fcfd68fcc3ddc015",
       "size": 19105
     },
     {
@@ -839,8 +839,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "fcf70e3d81040c2b20b68ab0ac0ce8fbbba85e0e0be27049a59a1c32277c1d4f",
-      "size": 62004
+      "sha256": "555671d2301630da665f3bbfdcac7f7e16cc3775489b13fd3b42aa687b29202f",
+      "size": 62072
     },
     {
       "path": "specification/review-values.md",
@@ -894,7 +894,7 @@
     },
     {
       "path": "tests/test_architecture_inventory.py",
-      "sha256": "fae74c55b7b94aecb05932a03229ca58b6ffa04918cb7654085c5188ab8d5d67",
+      "sha256": "f8486b1b4675b4fe0f352400d6d3c375e53ce7847aa2e6ff32b169b5e9a91b84",
       "size": 28207
     },
     {
@@ -929,8 +929,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "5f9e9ca2655bae34a9e6f99ff023645232de151a33834863923536d0d52d17bd",
-      "size": 67271
+      "sha256": "ff212bf83534159b77c71a3adb1302a5d0970076aaed5013c26dc521dbd1861a",
+      "size": 73199
     },
     {
       "path": "tests/test_composition_semantics.py",
