@@ -93,6 +93,9 @@ RECORDED_STATIC_MODULES = {
         "the record is read as prose and the freeze record's three provenance fields are read as "
         "JSON. The module imports no subprocess and invokes no checker CLI, so there is no runtime "
         "behaviour to exercise; it can only show that the contract and the workflow still agree.",
+    "test_function_length.py":
+        "the subject is the committed source text: every method measures a definition's length from "
+        "a syntax tree of a file on disk, so there is no runtime behaviour to exercise.",
     "test_identifier_stability.py":
         "the subject is the freeze record and the published identifier inventory, read through "
         "git; there is no runtime behaviour to exercise.",
@@ -119,8 +122,14 @@ NON_CLAIM_MODULES = {
     "models.py": "restricted-model projection helpers exercised through the model projections.",
     "native.py": "a model identity helper reached through the native binding surface.",
     "qualification.py": "date and hash helpers exercised through the qualification report.",
-    "status.py": "the status-site view builders; owned by another remediation lane and recorded "
-                 "here as a deliberate non-claim rather than edited from this lane.",
+    "status.py": "the profile and binding count derivations, the commit requirement and the "
+                 "identity-to-path map, reached through the surface assembly and the status command "
+                 "rather than by direct call.",
+    "status_io.py": "the path resolver, the publication census and the citation classifier, reached "
+                    "through the derivation that assembles the surface and through the build and "
+                    "verify commands, never by direct call.",
+    "status_render.py": "the role-view renderers and the page shell, whose work is asserted through "
+                        "the published bytes of each page rather than by direct call.",
     "value.py": "numeric helpers exercised through the value checker.",
     "vocabulary.py": "pointer and token helpers exercised through the vocabulary surface.",
 }

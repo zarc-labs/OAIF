@@ -163,6 +163,7 @@ jobs:
         run: |
           status=0
           for module in \
+            test_architecture_inventory \
             test_artifact_classes \
             test_baseline \
             test_binding_catalog \
@@ -175,12 +176,15 @@ jobs:
             test_contract_semantics \
             test_dds_semantics \
             test_digest_index \
+            test_evidence_classes \
             test_evidence_retention \
             test_freeze_integrity \
             test_function_length \
             test_future_interoperability \
+            test_identifier_stability \
             test_interop_matching_semantics \
             test_interop_records \
+            test_layer_contract \
             test_model_bindings \
             test_model_projection \
             test_native_slice_ceremony \

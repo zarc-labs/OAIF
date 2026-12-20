@@ -111,7 +111,7 @@ def parse_instant(value: Any, *, where: str, leap_second: str = "refuse") -> dat
     if match is None:
         fail(where, "expected an instant of the form YYYY-MM-DDThh:mm:ss[.ffffff] carrying "
                     "a UTC designator or a numeric offset")
-    if match[6] == "60":  # type: ignore[index]
+    if match[6] == "60":
         if leap_second == "refuse":
             fail(where, "not a real instant")
         # The strict grammar admits 60 only in the seconds field, so this is that field.

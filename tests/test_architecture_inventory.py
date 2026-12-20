@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHITECTURE = ROOT / "specification" / "architecture.md"
 REFERENCES = ROOT / "specification" / "references.md"
 PACKAGE = ROOT / "oaif"
-STATUS = PACKAGE / "status.py"
+RENDER = PACKAGE / "status_render.py"
 COVERAGE = ROOT / "research" / "global-sdv-coverage-2026-12-18" / "coverage-obligations.csv"
 
 INVENTORY_HEADING = "### Module inventory"
@@ -37,7 +37,7 @@ INVENTORY_ROW = re.compile(r"^\| `([a-z_][a-z0-9_]*)` \| (L[0-9]+) \| (.+) \|$")
 NESTED_ROW = re.compile(r"^\| `([a-z_][a-z0-9_]*)` \| `([a-z_][a-z0-9_]*)` "
                         r"\| `([^`]+):([0-9]+)` \| (.+) \|$")
 VIEW_ROW = re.compile(r"^\| (.+?) \| `(views/[a-z0-9_]+\.html)` \| (.+?) "
-                      r"\| `oaif/status\.py::([a-z_][a-z0-9_]*)` \|$")
+                      r"\| `oaif/([a-z_][a-z0-9_]*)\.py::([a-z_][a-z0-9_]*)` \|$")
 NAME = re.compile(r"`([a-z_][a-z0-9_]*)`")
 CITATION = re.compile(r"`((?:oaif|schemas|tests|specification|governance|research|bindings|"
                       r"conformance|\.github)/[A-Za-z0-9_./-]+):([0-9]+)`")
@@ -59,21 +59,21 @@ LIVENESS_TOKEN = re.compile(r"watchdog|heartbeat", re.I)
 
 # Citations whose *content*, not merely their line number, is load-bearing.
 LOAD_BEARING = {
-    "oaif/contract.py:621": "from .outcome import",
-    "oaif/native.py:688": "from .dds_types import",
-    "oaif/native.py:263": "from .wire import",
-    "oaif/__main__.py:147": "from .contract import",
-    "oaif/native.py:3680": "importlib.import_module",
+    "oaif/contract.py:854": "from .outcome import",
+    "oaif/native.py:695": "from .dds_types import",
+    "oaif/native.py:270": "from .wire import",
+    "oaif/__main__.py:142": "from .contract import",
+    "oaif/native.py:3687": "importlib.import_module",
     # specification/architecture.md's stated-limitation paragraph names this function as the
     # run-time edge the static reader cannot see. The document loop above bounds-checks citations
     # only, so without an entry here a shifted line number would pass silently.
-    "oaif/native.py:3677": "def _matter_import",
+    "oaif/native.py:3684": "def _matter_import",
     "schemas/interface.schema.json:756": "monotonic",
     ".github/workflows/verify.yml:32": "timeout-minutes",
     ".github/workflows/publish.yml:62": "timeout-minutes",
     ".github/workflows/publish.yml:267": "timeout-minutes",
-    "oaif/status.py:109": "ROLE_VIEWS",
-    "oaif/status.py:111": "VIEW_NAV",
+    "oaif/status_render.py:35": "ROLE_VIEWS",
+    "oaif/status_render.py:38": "VIEW_NAV",
 }
 
 
@@ -164,8 +164,8 @@ def read_nested(text):
 
 
 def read_views(text):
-    """``(path, generator)`` parsed from the viewpoints table."""
-    return sorted((m.group(2), m.group(4))
+    """``(path, module, generator)`` parsed from the viewpoints table."""
+    return sorted((m.group(2), m.group(4), m.group(5))
                   for m in (VIEW_ROW.match(line)
                             for line in section_body(text, VIEWPOINT_HEADING).splitlines())
                   if m)
@@ -238,16 +238,24 @@ def cycles(adjacency):
 
 def role_views():
     """The role view file names the surface declares, read from the generator rather than the doc."""
-    body = STATUS.read_text(encoding="utf-8")
+    body = RENDER.read_text(encoding="utf-8")
     match = re.search(r"ROLE_VIEWS = \((.*?)\)", body, re.S)
     if not match:
-        raise AssertionError("oaif/status.py no longer declares ROLE_VIEWS")
+        raise AssertionError("oaif/status_render.py no longer declares ROLE_VIEWS")
     return sorted(re.findall(r'"([^"]+)"', match.group(1)))
 
 
-def status_generators():
-    """Names defined at module level in oaif/status.py."""
-    tree = ast.parse(STATUS.read_text(encoding="utf-8"))
+def module_generators(module):
+    """Names defined at module level in ``oaif/<module>.py``, empty for a module that is not there.
+
+    Keyed by the module the table names, because the surface was split into a derivation, an IO
+    layer and a render layer: a check hardcoded to one file would either refuse the table that
+    states the truth or accept a generator it cannot find anywhere.
+    """
+    path = PACKAGE / f"{module}.py"
+    if not path.is_file():
+        return set()
+    tree = ast.parse(path.read_text(encoding="utf-8"))
     return {node.name for node in tree.body
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}
 
@@ -446,22 +454,28 @@ class ArchitectureInventory(unittest.TestCase):
     def test_viewpoints_table_names_every_published_role_view(self):
         """Every role view the surface renders has a viewpoint row, and each names a real generator."""
         declared = role_views()
-        self.assertTrue(declared, "oaif/status.py declares no role views")
+        self.assertTrue(declared, "oaif/status_render.py declares no role views")
         published = read_views(self.text)
         expected = sorted(f"views/{name}" for name in declared)
-        covered = sorted(path for path, _ in published)
+        covered = sorted(path for path, _, _ in published)
         self.assertEqual(covered, expected,
                          "the viewpoints table does not cover the published role views")
-        generators = status_generators()
-        for path, generator in published:
+        for path, module, generator in published:
             with self.subTest(view=path):
-                self.assertIn(generator, generators,
-                              f"the viewpoints table names {generator}, which oaif/status.py does not define")
+                self.assertIn(generator, module_generators(module),
+                              f"the viewpoints table names {generator}, which oaif/{module}.py does not define")
         invented = [generator for _, generator in
                     [(path, "no_such_generator") for path in expected]
-                    if generator not in generators]
+                    if generator not in module_generators("status_render")]
         self.assertEqual(len(invented), len(expected),
                          "a viewpoint naming an absent generator would pass the check")
+        # The module half of the citation is governed too: a reader that found every generator in
+        # any file would accept a table pointing at the derivation layer for a render-layer name.
+        self.assertNotIn("register_view", module_generators("status"),
+                         "the generator reader is not scoped to the named module, so the row "
+                         "above forbids nothing")
+        self.assertEqual(module_generators("no_such_module"), set(),
+                         "an absent module is reported as a generator source")
         self.assertNotEqual(covered[:-1], expected,
                             "a viewpoint table missing one role view would pass the coverage check")
 

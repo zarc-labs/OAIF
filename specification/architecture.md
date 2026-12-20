@@ -55,9 +55,9 @@ The same model serves a bare-metal static scalar property, a real-time stream, a
 
 This section describes the implementation, which the sections above do not. It is **measured, not drawn**: the graph was derived by parsing every committed `oaif/*.py` with CPython's `ast` module and resolving `import` and `from ... import` statements to modules of this package. Statements at module scope give the dependency direction; statements nested inside a `def`, `async def` or `class` body are recorded separately, because they do not make the package cyclic at import time.
 
-Measured on the merged integration tree on 2026-12-20: 21 `.py` files, being 20 named modules plus `oaif/__init__.py`; 55 distinct module-scope intra-package edges; 4 nested ones; 57 distinct any-depth edges. `tests/test_architecture_inventory.py` re-derives all of this from the committed tree and refuses a table that disagrees with the measurement in either direction: a dependee the code no longer imports fails, and an import the table does not list fails. These four counts are prose, not read by any test, so they are re-measured by hand whenever the package changes size; the table and the nested-site list below are gated.
+Measured on the merged integration tree on 2026-12-20: 23 `.py` files, being 22 named modules plus `oaif/__init__.py`; 60 distinct module-scope intra-package edges; 4 nested ones; 62 distinct any-depth edges. `tests/test_architecture_inventory.py` re-derives all of this from the committed tree and refuses a table that disagrees with the measurement in either direction: a dependee the code no longer imports fails, and an import the table does not list fails. These four counts are prose, not read by any test, so they are re-measured by hand whenever the package changes size; the table and the nested-site list below are gated.
 
-**Stated limitation.** The reader is static. It cannot see an edge created at run time: `oaif/native.py:3677` resolves pinned third-party codecs through `importlib.import_module`, and an edge reached through attribute lookup on a module object is likewise invisible. Edges into third-party packages are out of scope entirely. The counts above are of statements resolved to a module of this package, not of import statements, and `from . import x` counts once per submodule name rather than once per statement.
+**Stated limitation.** The reader is static. It cannot see an edge created at run time: `oaif/native.py:3684` resolves pinned third-party codecs through `importlib.import_module`, and an edge reached through attribute lookup on a module object is likewise invisible. Edges into third-party packages are out of scope entirely. The counts above are of statements resolved to a module of this package, not of import statements, and `from . import x` counts once per submodule name rather than once per statement.
 
 ### Layers
 
@@ -93,12 +93,14 @@ Every module of the package appears exactly once, with its layer and its permitt
 | `payload` | L2 | `contract`, `value`, `wire` |
 | `profile_registry` | L2 | `contract`, `native_pins` |
 | `qualification` | L3 | `catalog`, `contract`, `payload` |
-| `status` | L3 | `baseline`, `catalog`, `contract` |
+| `status` | L3 | `baseline`, `catalog`, `contract`, `status_io`, `status_render` |
+| `status_io` | L3 | `baseline`, `contract` |
+| `status_render` | L3 | `contract` |
 | `value` | L1 | `contract` |
 | `vocabulary` | L2 | `catalog`, `contract`, `models`, `native`, `wire` |
 | `wire` | L2 | `contract`, `profile_registry`, `value` |
 
-`contract` is the fan-in maximum, imported by 17 of the 20 named modules. Only the four sites named below reach a module from inside a function body.
+`contract` is the fan-in maximum, imported by 19 of the 22 named modules. Only the four sites named below reach a module from inside a function body.
 
 ### Nested import sites
 
@@ -106,10 +108,10 @@ Four intra-package imports sit inside a function body. Each is a deliberate brea
 
 | Source | Target | Site | Why it is nested |
 |---|---|---|---|
-| `contract` | `outcome` | `oaif/contract.py:621` | `outcome` imports `contract.fail` at module scope, so a module-level import of `outcome` would close a two-module cycle. Nesting the import keeps the module-scope graph acyclic: `contract` and `outcome` form one strongly connected component only when nested edges are counted. |
-| `native` | `wire` | `oaif/native.py:263` | The ONNX identity graph builds its varint framing locally, so the wire helper is pulled in only by the slice that needs it. |
-| `native` | `dds_types` | `oaif/native.py:688` | `dds_types` imports `cyclonedds` at module scope, so a module-level import would make a vendor SDK mandatory on the authoring path. `tests/test_release_gates.py::test_no_mandatory_runtime_dependencies` guards this exact site by name. |
-| `__main__` | `contract` | `oaif/__main__.py:147` | The unpack path reads a size bound only when a payload command is selected. |
+| `contract` | `outcome` | `oaif/contract.py:854` | `outcome` imports `contract.fail` at module scope, so a module-level import of `outcome` would close a two-module cycle. Nesting the import keeps the module-scope graph acyclic: `contract` and `outcome` form one strongly connected component only when nested edges are counted. |
+| `native` | `wire` | `oaif/native.py:270` | The ONNX identity graph builds its varint framing locally, so the wire helper is pulled in only by the slice that needs it. |
+| `native` | `dds_types` | `oaif/native.py:695` | `dds_types` imports `cyclonedds` at module scope, so a module-level import would make a vendor SDK mandatory on the authoring path. `tests/test_release_gates.py::test_no_mandatory_runtime_dependencies` guards this exact site by name. |
+| `__main__` | `contract` | `oaif/__main__.py:142` | The unpack path reads a size bound only when a payload command is selected. |
 
 ## Resource and liveness non-claims
 
@@ -129,19 +131,19 @@ This file is an architecture description in the sense of ISO/IEC/IEEE 42010:2022
 
 | View | Published artifact | Viewpoint: the concern it answers | Generated by |
 |---|---|---|---|
-| Obligation register | `views/register.html` | Which obligations are stated, and by which clause: the completeness concern | `oaif/status.py::register_view` |
-| Gate distribution | `views/managers.html` | What decision state the gates are in, as a measured distribution no committed file states | `oaif/status.py::managers_view` |
-| Obligation-to-clause join | `views/architects.html` | How each obligation corresponds to the normative clause that states it | `oaif/status.py::architects_view` |
-| Derivation corpus | `views/engineers.html` | How an implementation is scored against the corpus, offline | `oaif/status.py::engineers_view` |
-| Binding catalog as delivered | `views/suppliers.html` | What the binding catalogue contains, unfiltered, each entry carrying its own state | `oaif/status.py::suppliers_view` |
-| Suggestion lane | `views/suggest.html` | How a reader may propose a change without editing the source | `oaif/status.py::suggest_view` |
+| Obligation register | `views/register.html` | Which obligations are stated, and by which clause: the completeness concern | `oaif/status_render.py::register_view` |
+| Gate distribution | `views/managers.html` | What decision state the gates are in, as a measured distribution no committed file states | `oaif/status_render.py::managers_view` |
+| Obligation-to-clause join | `views/architects.html` | How each obligation corresponds to the normative clause that states it | `oaif/status_render.py::architects_view` |
+| Derivation corpus | `views/engineers.html` | How an implementation is scored against the corpus, offline | `oaif/status_render.py::engineers_view` |
+| Binding catalog as delivered | `views/suppliers.html` | What the binding catalogue contains, unfiltered, each entry carrying its own state | `oaif/status_render.py::suppliers_view` |
+| Suggestion lane | `views/suggest.html` | How a reader may propose a change without editing the source | `oaif/status_render.py::suggest_view` |
 
-`oaif/status.py:109` declares the six role views and `oaif/status.py:111` declares their navigation. `index.html` is the surface page that reaches all of them and is not itself a role view.
+`oaif/status_render.py:35` declares the six role views and `oaif/status_render.py:38` declares their navigation. `index.html` is the surface page that reaches all of them and is not itself a role view.
 
 ### Correspondences
 
-* **One source, six readings.** Every view is rendered from the same derived state produced by `oaif/status.py`. No view holds a fact the committed files do not, and a fact is published once.
+* **One source, six readings.** Every view is rendered from the same derived state, produced by `oaif/status.py` and rendered by `oaif/status_render.py` from the bytes `oaif/status_io.py` reads. No view holds a fact the committed files do not, and a fact is published once.
 * **No view is an authority.** Each view cites the committed file it renders and is bound to the source digest and version, so it cannot modify that source silently. A view that disagrees with its source is a defect in the view.
-* **A new audience is a new path, not a new format.** Adding a viewpoint means adding a path to the surface manifest (`oaif/status.py:106`), not adding a tracked source or a normative document.
+* **A new audience is a new path, not a new format.** Adding a viewpoint means adding a path to the surface manifest (`oaif/status_render.py:32`), not adding a tracked source or a normative document.
 * **Correspondence to the layer view.** The layers above are the same decomposition the module inventory measures: moving from what this package is made of to what a given audience needs to see crosses no unstated boundary.
 * **What is not modelled.** No decision register exists. The design decisions this file records were taken before the trace and gate machinery, and reconstructing a decision log for them would be invention, so the absence is stated rather than filled.
