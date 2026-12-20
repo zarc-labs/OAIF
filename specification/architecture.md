@@ -57,7 +57,7 @@ This section describes the implementation, which the sections above do not. It i
 
 Measured on the merged integration tree on 2026-12-20: 23 `.py` files, being 22 named modules plus `oaif/__init__.py`; 60 distinct module-scope intra-package edges; 4 nested ones; 62 distinct any-depth edges. `tests/test_architecture_inventory.py` re-derives all of this from the committed tree and refuses a table that disagrees with the measurement in either direction: a dependee the code no longer imports fails, and an import the table does not list fails. These four counts are prose, not read by any test, so they are re-measured by hand whenever the package changes size; the table and the nested-site list below are gated.
 
-**Stated limitation.** The reader is static. It cannot see an edge created at run time: `oaif/native.py:3677` resolves pinned third-party codecs through `importlib.import_module`, and an edge reached through attribute lookup on a module object is likewise invisible. Edges into third-party packages are out of scope entirely. The counts above are of statements resolved to a module of this package, not of import statements, and `from . import x` counts once per submodule name rather than once per statement.
+**Stated limitation.** The reader is static. It cannot see an edge created at run time: `oaif/native.py:3684` resolves pinned third-party codecs through `importlib.import_module`, and an edge reached through attribute lookup on a module object is likewise invisible. Edges into third-party packages are out of scope entirely. The counts above are of statements resolved to a module of this package, not of import statements, and `from . import x` counts once per submodule name rather than once per statement.
 
 ### Layers
 
@@ -109,8 +109,8 @@ Four intra-package imports sit inside a function body. Each is a deliberate brea
 | Source | Target | Site | Why it is nested |
 |---|---|---|---|
 | `contract` | `outcome` | `oaif/contract.py:851` | `outcome` imports `contract.fail` at module scope, so a module-level import of `outcome` would close a two-module cycle. Nesting the import keeps the module-scope graph acyclic: `contract` and `outcome` form one strongly connected component only when nested edges are counted. |
-| `native` | `wire` | `oaif/native.py:263` | The ONNX identity graph builds its varint framing locally, so the wire helper is pulled in only by the slice that needs it. |
-| `native` | `dds_types` | `oaif/native.py:688` | `dds_types` imports `cyclonedds` at module scope, so a module-level import would make a vendor SDK mandatory on the authoring path. `tests/test_release_gates.py::test_no_mandatory_runtime_dependencies` guards this exact site by name. |
+| `native` | `wire` | `oaif/native.py:270` | The ONNX identity graph builds its varint framing locally, so the wire helper is pulled in only by the slice that needs it. |
+| `native` | `dds_types` | `oaif/native.py:695` | `dds_types` imports `cyclonedds` at module scope, so a module-level import would make a vendor SDK mandatory on the authoring path. `tests/test_release_gates.py::test_no_mandatory_runtime_dependencies` guards this exact site by name. |
 | `__main__` | `contract` | `oaif/__main__.py:142` | The unpack path reads a size bound only when a payload command is selected. |
 
 ## Resource and liveness non-claims

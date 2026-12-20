@@ -1,8 +1,13 @@
 # Verification evidence retention record
 
 Status: authored governance record, review only. This file is not an approval, a review, an
-attestation, a retention certificate or a release decision, and it records none; `release_eligibility`
-in `governance/baseline-3.0.0.json` stays `BLOCKED`. It states, for the external audit finding
+attestation, a retention certificate or a release decision, and it records none. The `BLOCKED`
+disposition is the `release_eligibility` field that `assess()` in `oaif/qualification.py` and
+`verify()` in `oaif/baseline.py` put in the in-memory reports they return; the freeze manifest
+`governance/baseline-3.0.0.json` carries no such key -- an earlier sentence here named it in that
+artifact, and this correction records that the artifact does not hold it -- and the disposition
+field that record does carry is `status`, whose value read from the frozen bytes is
+`FROZEN_REVIEW_CANDIDATE`. It states, for the external audit finding
 OAIF-QA-037 (verification evidence not retained or retrievable after the run's records expire),
 what the consolidated verdict run produces, which of it is retained where and for how long, and --
 in the section titled below -- what is not retained and what that means for reproducibility.
@@ -59,16 +64,19 @@ verdict are the ones committed. The freeze record `governance/baseline-3.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 50652067941 |
-| `last_settled_verdict_tests` | 633 |
-| `last_settled_verdict_revision` | fc89cd416c405c99d5b34facf583dea9efd32827 |
+| `last_settled_verdict_run` | 50654523090 |
+| `last_settled_verdict_tests` | 648 |
+| `last_settled_verdict_revision` | 26f579c8010da63baa9ce2f979d6af8d9a10eb1c |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
 retention terms are themselves digest-pinned by the inventory they describe. The run id
-[50652067941](https://github.com/zarc-labs/OAIF/actions/runs/50652067941) and the revision
-`fc89cd416c405c99d5b34facf583dea9efd32827` are cited here only as the settled provenance the freeze
+[50654523090](https://github.com/zarc-labs/OAIF/actions/runs/50654523090) and the revision
+`26f579c8010da63baa9ce2f979d6af8d9a10eb1c` are cited here only as the settled provenance the freeze
 record already carries; this file measures nothing new about that run and re-derives nothing from it.
+That run measured the revision named, which is a strict ancestor of the revision the record pins, so
+the record states the relationship rather than claiming a verdict at the revision it pins; the
+verification record holds the ledger row for this run.
 
 ## What is NOT retained
 
