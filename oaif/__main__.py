@@ -41,6 +41,9 @@ def build_parser():
     p = sub.add_parser("composition")
     p.add_argument("composition")
     p.add_argument("contracts", nargs="+")
+    # The flow model arrives beside the composition because schemas/composition.schema.json closes
+    # the composition document; validate_composition reports its absence, so the flag is optional.
+    p.add_argument("--flow-model", help="member-level flow model reviewed beside the composition")
     p = sub.add_parser("architecture-review")
     p.add_argument("deployment")
     p.add_argument("contracts", nargs="*")
@@ -246,7 +249,8 @@ def main(argv=None):
         if args.command == "composition":
             if len(args.contracts) > pinned_contract_limit():
                 raise InvalidContract("contracts: too many supplied contracts")
-            result = validate_composition(load(args.composition), [load(p) for p in args.contracts])
+            result = validate_composition(load(args.composition), [load(p) for p in args.contracts],
+                                          load(args.flow_model) if args.flow_model else None)
             print(json.dumps(result, sort_keys=True))
             return 2 if result["unresolved"] else 0
         if args.command == "architecture-review":

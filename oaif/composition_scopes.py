@@ -6,7 +6,7 @@ pinned contracts one behavioural constraint actually covers. That determination 
 
 The scope authority is the composition graph, because a component is the only place the model
 declares two contracts to be handled together (``oaif/composition.py`` states this for the seam
-rules, and ``specification/architecture.md:36`` keeps the review graph free of implicit topology).
+rules, and ``specification/architecture.md:21`` keeps the review graph free of implicit topology).
 Two pinned contracts are in one subsystem when a component names both among the roles it provides or
 requires -- including two inputs of one component, because a component that consumes both has
 declared one handler for both -- and subsystems are the connected groups of that relation. A contract
