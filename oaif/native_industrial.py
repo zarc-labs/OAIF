@@ -9,6 +9,7 @@ independent, interoperability, hardware or approval claim.
 from __future__ import annotations
 from .contract import fail
 from .native_ceremony import _dissected_as_message, _exchange_slice, _quiet_model_log, _refused, _scapy_pinned
+from .native_evidence import measured
 
 
 def _ethercat_exchange(n):
@@ -71,6 +72,12 @@ def _ethercat_exchange(n):
     if not _refused(lambda: bytes(EtherCat())):
         fail("native","a datagram list header with no Ethernet layer was encoded rather than refused")
     if _dissected_as_message(EtherCatLRD,b[:12],"data",data):fail("native","a datagram truncated inside its declared length was dissected with its data intact")
+    measured("ethercat_dlpdu_u32","the dissected EtherCatLRD datagram and the Ethernet frame carrying it",n,
+        datagram_octets=len(b),logical_address_octets=b[2:6].hex(),
+        declared_data_length=int.from_bytes(b[6:8],"little")&0x7FF,working_counter_octets=b[14:16].hex(),
+        frame_octets=len(frame),datagram_list_length=carried[EtherCat].length,
+        chained_datagram_octets=len(chained),empty_datagram_octets=narrow,full_datagram_octets=widest,
+        reserialises_byte_for_byte=bytes(q)==b)
 
 def ethercat_dlpdu_u32(contract,p,value):
     """Encode and dissect one observation with the pinned EtherCAT datagram model."""
@@ -127,6 +134,12 @@ def _ptp_exchange(n):
     if PTP(b).getfieldval("version")!=2:fail("native","the reviewed two-step version field does not survive dissection")
     masked=bytes(PTP(messageType=16))
     if masked[0]!=0:fail("native",f"an out-of-range message type encoded as {masked[0]:#04x}; the pinned four-bit field is documented to mask rather than refuse")
+    measured("ptp_v2_timing_u32","the dissected PTPv2 Sync, Follow Up and Announce messages and their UDP carriage",n,
+        sync_octets=len(b),header_opening=b[:4].hex(),port_and_sequence_octets=b[28:32].hex(),
+        dissected_message_length=d.messageLength,dissected_clock_identity=d.clockIdentity,
+        dissected_sequence_id=d.sequenceId,follow_up_octets=len(follow),announce_octets=len(announce),
+        udp_carried_octets=len(carried),out_of_range_type_octet=masked[0],
+        reserialises_byte_for_byte=bytes(d)==b)
 
 def ptp_v2_timing_u32(contract,p,value):
     """Encode and dissect one observation with the pinned IEEE 1588 PTPv2 message model."""
@@ -182,6 +195,12 @@ def _enip_exchange(n):
     for cut in (4,20):
         if _dissected_as_message(ENIPTCP,bu[:cut],"length",24):
             fail("native",f"a frame truncated to {cut} octets still reported its command length")
+    measured("enip_tcp_cip_u32","the dissected ENIPTCP Register Session, Unregister Session and two-item Send Unit Data frames",n,
+        register_session_octets=len(reg),dissected_command_id=dr.commandId,dissected_command_length=dr.length,
+        unregister_session_octets=len(off),send_unit_data_octets=len(bu),declared_command_octets=du.length,
+        session_handle=du.session,sender_context=du.senderContext,
+        item_type_ids=[i.typeId for i in du.payload.items],oversized_item_octets=len(loose),
+        reserialises_byte_for_byte=bytes(du)==bu)
 
 def enip_tcp_cip_u32(contract,p,value):
     """Encode and dissect one observation with the pinned EtherNet/IP and CIP item model."""
@@ -285,6 +304,13 @@ def _profinet_exchange(n):
             fail("native",f"{label} was accepted by the pinned model rather than refused")
     long_name=bytes(DCPNameOfStationBlock(name_of_station="x"*40))
     if len(long_name)<=40:fail("native",f"the pinned name block trimmed a forty-octet station name to {len(long_name)} octets; the recorded divergence needs re-measurement")
+    measured("profinet_dcp_rtc_u32","the dissected PROFINET real-time cyclic frame and the DCP identify, set and response blocks",n,
+        cyclic_frame_octets=len(frame),ethertype_octets=frame[12:14].hex(),frame_identifier_octets=frame[14:16].hex(),
+        status_octets=frame[20:].hex(),dissected_cycle_counter=pdu.getfieldval("cycleCounter"),
+        pinned_minimum_pdu=MIN_PACKET_LENGTH,identify_frame_octets=len(ident),set_request_octets=len(named),
+        response_block_count=len(blocks),response_data_length=dresp.getfieldval("dcp_data_length"),
+        dissected_network_address=dip.getfieldval("ip"),name_block_octets=len(long_name),
+        reserialises_byte_for_byte=bytes(back)==frame)
 
 def profinet_dcp_rtc_u32(contract,p,value):
     """Encode and dissect one observation with the pinned PROFINET IO and DCP models."""
@@ -468,6 +494,13 @@ def _tsn_8021q_frame_exchange(n):
         fail("native",f"the bare Ethernet header serialises to {len(header)} octets as {header.hex()}; the measured frame is fourteen octets whose unfilled type field keeps the default 9000, and only the TLV chain pads it out")
     if len(blob)!=18 or blob[:12].hex()!="0180c200000eaabbccddeeff":
         fail("native",f"the priority-tagged frame is {len(blob)} octets opening {blob[:12].hex()} rather than eighteen octets behind the reviewed twelve address octets")
+    measured("tsn_8021q_frame_u32","the dissected 802.1Q, 802.1ad and 802.1ah tags and the LLDP bridge TLV chain",n,
+        priority_tagged_frame_octets=len(blob),tag_address_octets=blob[:12].hex(),tag_ethertype=blob[12:14].hex(),
+        service_tagged_frame_octets=len(sbin),stacked_tag_octets=len(qbin),stacked_tag_head=qbin[12:20].hex(),
+        backbone_tag_octets=len(bbin),lldp_frame_octets=len(pbin),three_tlv_frame_octets=len(three),
+        bare_ethernet_octets=len(header),tlv_type_entries=len(LLDPDU.TYPES),
+        tag_field_names=",".join(f.name for f in Dot1Q.fields_desc),
+        reserialises_byte_for_byte=bytes(dp)==pbin)
 
 def tsn_8021q_frame_u32(contract,p,value):
     """Encode and dissect one observation as an IEEE 802.1Q priority tag, an 802.1ah backbone tag and an IEEE 802.1AB LLDP bridge TLV chain."""
