@@ -13,7 +13,8 @@ from fractions import Fraction
 from jsonschema import Draft202012Validator
 
 from oaif.artifacts import REVIEW_VALUE_FORMAT, validate_review_value
-from oaif.contract import MAX_TOKEN, ROOT, InvalidContract, check_range, load, read_local_schema
+from oaif.contract import (MAX_TOKEN, ROOT, InvalidContract, check_range, load, read_local_schema,
+                           validate)
 from oaif.value import (FLOATS, float_at, float_ceil, float_floor, float_last, float_span,
                         numeric_value, range_endpoints, validate_value)
 
@@ -672,22 +673,44 @@ class ReviewValueContract(unittest.TestCase):
         opaque["types"]["Image"]["layout"] = "opaque"
         value = {"shape": [2, 2], "data": ["0", "1", "2", "3"]}
         good = {"id": "org.example.opaque_layout", "version": "1.0.0", "sha256": "a" * 64}
-        # Without the reference the document itself is incomplete, not merely unevaluable.
-        refuse(lambda: validate_value(opaque, select("Image", value)),
-               where="$.binding: opaque tensor layout requires an exact binding reference")
-        # A named binding still does not make the layout evaluable by this checker.
+        # OAIF-QA-002 MOVED THE FIRST REFUSAL IN THIS METHOD FROM THE DOCUMENT TO THE CONTRACT.
+        # At base `oaif/contract.py` never read a tensor layout: validate() accepted a contract
+        # declaring `layout: opaque`, and both old diagnostics surfaced only while `oaif/value.py`
+        # walked a value document -- "$.binding: ..." from check_binding_reference at value.py:119
+        # and "$.value: opaque layout needs a binding-specific value checker" at value.py:226.
+        # core.md section 3 states "a declaration naming no binding is not an admitted opaque
+        # layout", and the interface schema gives a tensor declaration no binding field to name
+        # (kind, element, shape, layout under additionalProperties: false), so the contract is now
+        # refused outright. value.py:156 runs validate(contract) BEFORE it reads any document, which
+        # is precisely why the pins below carry a `types.<name>.layout` path instead of `$.binding`.
+        contract_refusal = ("types.Image.layout: opaque tensor layout requires an exact binding "
+                            "reference")
+        # The contract-side guard needs no value document at all: the declaration alone is refused.
+        # This is the guard owning a decision, not a document-side one arriving earlier.
+        refuse(lambda: validate(opaque), where=contract_refusal)
+        # Without a contract-side binding the contract is incomplete; the document's missing
+        # reference is no longer the diagnostic that answers it.
+        refuse(lambda: validate_value(opaque, select("Image", value)), where=contract_refusal)
+        # A named binding in the document cannot repair the contract half. The pre-OAIF-QA-002 pin
+        # here was "$.value: opaque layout needs a binding-specific value checker", raised by the
+        # opaque limb in value.py; that limb is no longer reached through validate_value, because
+        # the contract that would first have to be sound is refused. The refusal is unchanged in
+        # kind -- the layout stays unevaluated -- only its owner and its path moved.
         refuse(lambda: validate_value(opaque, dict(select("Image", value), binding=good)),
-               where="$.value: opaque layout needs a binding-specific value checker")
+               where=contract_refusal)
+        # No document-side binding shape selects past the contract: absent, malformed, forged and
+        # non-object references all stop at the same contract-side pin. Each pin was previously a
+        # bare "refuses" with no path, so this narrows what the suite accepts, never widens it.
         for forged in ({}, {"id": good["id"]}, dict(good, extra=1), dict(good, id="Short"),
                        dict(good, id="org.example.Bad"), dict(good, version="01.0.0"),
                        dict(good, version="1.0"), dict(good, sha256="A" * 64),
                        dict(good, sha256="a" * 63), dict(good, id=None), [], None, 1):
             with self.subTest(forged=forged):
-                # The structural schema refuses every one of these at the ``binding`` location,
-                # whichever sub-rule it is; ``check_binding_reference`` is never reached.
                 refuse(lambda: validate_value(opaque, dict(select("Image", value), binding=forged)),
-                       where="binding")
-        # A reference attached to a selection with no layout obligation is refused too.
+                       where=contract_refusal)
+        # A reference attached to a selection with no layout obligation is refused too, and it is
+        # STILL refused document-side: these three contracts carry no opaque layout, so the new
+        # guard does not fire and value.py's orphan limb stays the first diagnostic.
         for contract, document in ((self.perception, dict(select("Image", value), binding=good)),
                                    (self.temperature, dict(select("float32", "41a00000"),
                                                            binding=good)),
@@ -695,15 +718,29 @@ class ReviewValueContract(unittest.TestCase):
             with self.subTest(orphan=document["type"]):
                 refuse(lambda: validate_value(contract, document),
                        where="$.binding: a binding reference is only meaningful")
-        # The layout obligation is reached through nesting as well as through the selection.
+            with self.subTest(binding_independent_contract=document["type"]):
+                # The same contract without the orphan reference validates: the guard is keyed on a
+                # binding-dependent layout, not on tensors or on the presence of a binding pin.
+                self.assertIs(validate(contract), contract)
+        # The obligation is reached through nesting as well as through the selection, and the
+        # contract-side refusal names the type that DECLARES the layout, not the type selected.
+        # The pre-OAIF-QA-002 pin here was the document path "$.binding: opaque tensor layout
+        # requires an exact binding reference", reached only after the contract had been accepted.
         nested = copy.deepcopy(self.structured)
         nested["types"]["Opaque"] = {"kind": "tensor", "element": "uint8",
                                      "shape": [2], "layout": "opaque"}
         nested["types"]["Holder"] = {"kind": "record",
                                      "fields": {"data": {"type": "Opaque", "required": True}}}
+        nested_refusal = ("types.Opaque.layout: opaque tensor layout requires an exact binding "
+                          "reference")
+        refuse(lambda: validate(nested), where=nested_refusal)
         refuse(lambda: validate_value(nested, select("Holder", {"data": {"shape": [2],
                                                                       "data": ["0", "1"]}})),
-               where="$.binding: opaque tensor layout requires an exact binding reference")
+               where=nested_refusal)
+        # A binding-independent layout in the same tensor position stays admitted, so the new guard
+        # owns exactly the binding-dependent case.
+        self.assertIsNone(validate_value(self.perception, select("Image", value)))
+
 
     def test_vb_value_schema_refuses_unquoted_structural_numbers(self):
         validator = Draft202012Validator(self.schema)
