@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "5c7bcaf420fcf9be8523f454216fd61cd63aa021",
-  "last_settled_verdict_run": 50654523090,
-  "last_settled_verdict_tests": 648,
-  "last_settled_verdict_revision": "26f579c8010da63baa9ce2f979d6af8d9a10eb1c",
+  "source_revision": "b1c3d37827ef1928f489e390f0f2e3ae5439261d",
+  "last_settled_verdict_run": 50657869306,
+  "last_settled_verdict_tests": 649,
+  "last_settled_verdict_revision": "ca29b3a15cf97b7539bb4db0deded4b96023837e",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -74,8 +74,8 @@
     },
     {
       "path": ".github/workflows/verify-portable.yml",
-      "sha256": "d0de037436f428eb8ea6e8eae4136fdfe56fe502fad8c0e8fee52d7f49ca4717",
-      "size": 14493
+      "sha256": "56c37fce20727e039ac3de236ec879fe3b371dc2e94a035b4620e35a75d51f18",
+      "size": 15313
     },
     {
       "path": ".github/workflows/verify-typing.yml",
@@ -544,7 +544,7 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "5a5e1915b8674a31ef74e05387446c058114c1ce93301e80c5ebdc9db0f5604a",
+      "sha256": "1858a7f85befe89c485769e82cd2f09cc4172234e63b0cee90c6b7984036e91d",
       "size": 9018
     },
     {
@@ -559,8 +559,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "80e2dc41d44a200d161b022ee3e9a99e93ba811a5228d3b29211d28bfd7771d5",
-      "size": 148512
+      "sha256": "e2a37b00d9e443f84df7fda3cd5885dd898b073f1a916637a5991b5b39506db4",
+      "size": 149871
     },
     {
       "path": "oaif/__init__.py",
@@ -839,8 +839,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "0ef57da7423353a228220ff0318a0e38af9808aae0b953c1dad6f7d969856e02",
-      "size": 61947
+      "sha256": "fcf70e3d81040c2b20b68ab0ac0ce8fbbba85e0e0be27049a59a1c32277c1d4f",
+      "size": 62004
     },
     {
       "path": "specification/review-values.md",
@@ -929,8 +929,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "0e19fefab6d793fc314c272c74fa58674aa25c42f4e0e739bd020cbbd41c8245",
-      "size": 52248
+      "sha256": "5f9e9ca2655bae34a9e6f99ff023645232de151a33834863923536d0d52d17bd",
+      "size": 67271
     },
     {
       "path": "tests/test_composition_semantics.py",
