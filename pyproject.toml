@@ -43,21 +43,20 @@
 # authority: tests/test_packaging.py holds every row here to an exact pin that names none of the
 # distributions pinned there, so a toolchain pin cannot grow into a second list to reconcile.
 # What the pin does not buy is byte-identical archives, and it would be a lie to imply otherwise.
-# The shape, re-measured 2026-12-20 with this exact backend and one clean copy per build: two
-# wheels at SOURCE_DATE_EPOCH=1700000000 are byte-identical and agree on all 29 member payloads,
-# and the fixed-epoch wheel holds exactly one ZIP date_time equal to the epoch's UTC broken-down
-# time, while a build with no epoch at all carries three distinct wall-clock fields. An # earlier
-# note here counted 25 payloads and 5 differing date_time fields; that was already stale, which is
-# why these numbers are measured in the required job (.github/workflows/verify.yml, "Measure
-# whether the built archives are byte reproducible") instead of restated in this comment. Each build there runs in its own interpreter: distutils caches directory
-# creation per process, so a second in-process build_wheel writes into the staging directory the
-# first build removed, which the earlier note never recorded.
-# Fixing SOURCE_DATE_EPOCH does not make the sdists identical: setuptools writes each sdist
-# member's mtime from os.stat and carries no SOURCE_DATE_EPOCH path at all, so 97 entries answer
-# with 8 distinct mtimes, some sub-second, while their 93 file payloads match. 84.2.1 behaves the
-# same way, so that is not a question of choosing a newer pin. The boundary is stated by content:
-# the wheel is reproducible under a fixed epoch, the sdist's files are reproducible and its
-# container is not.
+# The shape is measured, not remembered. .github/workflows/verify.yml, "Measure whether the built
+# archives are byte reproducible", builds this revision twice in clean interpreters at
+# SOURCE_DATE_EPOCH=1700000000, asserts the two wheels are byte-identical while an epoch shift
+# changes the bytes and nothing else, and asserts the sdist's file payloads match while its container
+# does not: setuptools writes each sdist member's mtime from os.stat and carries no SOURCE_DATE_EPOCH
+# path at all. That step prints the census, and this comment deliberately does not restate it,
+# because every figure restated here has gone stale the moment a module joined the package -- the note
+# read 25 payloads, then 29, while the tree at 0d869fc builds 59 wheel members against 133 sdist
+# entries (measured 2026-12-21 with setuptools 84.2.1, one clean copy per build). Each build there
+# runs in its own interpreter: distutils caches directory creation per process, so a second in-process
+# build_wheel writes into the staging directory the first build removed, which the earlier note never
+# recorded. 84.2.1 behaves the same way as the pinned 84.1.0, so that is not a question of choosing a
+# newer release. The boundary is stated by content: the wheel is reproducible under a fixed epoch, the
+# sdist's files are reproducible and its container is not.
 requires = ["setuptools==84.1.0"]
 build-backend = "setuptools.build_meta"
 
