@@ -383,6 +383,92 @@ def check_seam_declarations(seam: str, in_alias: str, in_document: dict, out_ali
                            f"comparison the claim requires is not decidable with one side silent")
 
 
+def _seam_timing(seam: str, in_alias: str, out_alias: str, in_timing: dict, out_timing: dict,
+                 out_class: str, classes: tuple[str, ...], freshness: str, limit: str) -> None:
+    """The three timing obligations a seam carries: clock domain, class, and freshness bound.
+
+    Each is presence-guarded, because ``_facet`` answers an absent facet with an empty mapping and a
+    facet the reviewer cannot see cannot be contradicted; ``check_seam_declarations`` decides
+    which absences are relaxations.
+    """
+    in_clock, out_clock = in_timing.get("clock"), out_timing.get("clock")
+    if in_clock and out_clock and in_clock["id"] != out_clock["id"]:
+        fail(seam+".facets.timing.clock",
+             f"the incoming contract declares clock domain {in_clock['id']!r} and the "
+             f"outgoing contract declares {out_clock['id']!r}; timestamps from distinct "
+             f"domains are not comparable without a declared remapping")
+    if out_class and in_timing.get("class"):
+        if classes.index(out_class) < classes.index(in_timing["class"]):
+            fail(seam+".facets.timing.class",
+                 f"{out_alias} promises {out_class} timing while its input {in_alias} "
+                 f"declares only {in_timing['class']}; a component cannot strengthen a "
+                 f"timing class it does not receive")
+    if out_timing and in_timing:
+        path = seam+".facets."+freshness+"."+limit
+        in_fresh = _ns(_declared(in_timing, freshness, limit, path), path)
+        out_fresh = _ns(_declared(out_timing, freshness, limit, path), path)
+        if out_fresh > in_fresh:
+            fail(path,
+                 f"{out_alias} declares a freshness limit of {out_fresh} ns on data taken "
+                 f"from {in_alias}, whose own freshness limit is {in_fresh} ns; the "
+                 f"freshness limit belongs to the {freshness} facet, so a wider outgoing "
+                 f"value would report an already stale sample as fresh")
+
+
+def _seam_resource(seam: str, in_alias: str, out_alias: str, in_resource: dict, out_resource: dict,
+                   payload: str, memory: str) -> None:
+    """The two resource bounds a seam may not narrow on the way through the component."""
+    if payload in in_resource and payload in out_resource:
+        path = seam+".facets.resource."+payload
+        in_bytes = _count(in_resource[payload], path)
+        out_bytes = _count(out_resource[payload], path)
+        if out_bytes < in_bytes:
+            fail(path,
+                 f"{out_alias} bounds payloads at {out_bytes} bytes while the input "
+                 f"{in_alias} permits {in_bytes}; the component cannot bound incoming data "
+                 f"to a smaller declared maximum")
+    if memory in in_resource and memory in out_resource:
+        path = seam+".facets.resource."+memory
+        in_budget = _count(in_resource[memory], path)
+        out_budget = _count(out_resource[memory], path)
+        if out_budget < in_budget:
+            fail(path,
+                 f"{out_alias} budgets {out_budget} bytes of working memory while the input "
+                 f"{in_alias} budgets {in_budget}; profiles.md:31 makes the resource fields "
+                 f"the declared requirement of the contract, so the component cannot hold the "
+                 f"data its input is allowed to occupy inside a smaller declared budget")
+
+
+def _seam_state_mode(seam: str, in_alias: str, out_alias: str, in_state: dict,
+                     out_mode: str) -> None:
+    """A seam may not change the declared state mode of the data it carries."""
+    if out_mode and in_state.get("mode") and in_state["mode"] != out_mode:
+        fail(seam+".facets.state.mode",
+             f"{out_alias} declares state mode {out_mode!r} while the input {in_alias} "
+             f"declares {in_state['mode']!r}; profiles.md:48 rejects a state-mode "
+             f"contradiction rather than resolving it by precedence")
+
+
+def _seam_distribution(seam: str, in_alias: str, out_alias: str, out_class: str,
+                       in_distribution: dict, hard: str, dynamic: str, unavailable: tuple[str, ...],
+                       fallback: str, unconstrained: str) -> None:
+    """The two distribution obligations a bounded real-time class imposes on its input."""
+    if out_class == hard and in_distribution.get("discovery") == dynamic:
+        fail(seam+".facets.distribution.discovery",
+             f"{out_alias} declares {out_class} timing while the input {in_alias} declares "
+             f"{dynamic} discovery; profiles.md:48 rejects {dynamic} discovery on a "
+             f"{out_class} real-time path unless it is expressed outside that path in a "
+             f"separate contract, and this seam places it inside one")
+    connectivity = in_distribution.get("connectivity")
+    if out_class and out_class != unconstrained and connectivity in unavailable \
+            and in_distribution.get("partition") != fallback:
+        fail(seam+".facets.distribution.partition",
+             f"{out_alias} promises {out_class} timing over an input whose connectivity is "
+             f"{connectivity!r} and whose partition response is "
+             f"{in_distribution.get('partition')!r}; profiles.md:37 requires the provider to "
+             f"refuse or enter an approved {fallback}")
+
+
 def check_seam(name: str, requires: list[str], provides: list[str], pinned: dict[str, dict],
                classes: tuple[str, ...], freshness: str,
                claimed_facets: tuple[str, ...] = ()) -> None:
@@ -421,69 +507,15 @@ def check_seam(name: str, requires: list[str], provides: list[str], pinned: dict
         for in_alias, in_document in incoming:
             seam = f"{where}.{in_alias}>{out_alias}"
             in_timing = _facet(in_document, _TIMING)
-            in_clock, out_clock = in_timing.get("clock"), out_timing.get("clock")
-            if in_clock and out_clock and in_clock["id"] != out_clock["id"]:
-                fail(seam+".facets.timing.clock",
-                     f"the incoming contract declares clock domain {in_clock['id']!r} and the "
-                     f"outgoing contract declares {out_clock['id']!r}; timestamps from distinct "
-                     f"domains are not comparable without a declared remapping")
-            if out_class and in_timing.get("class"):
-                if classes.index(out_class) < classes.index(in_timing["class"]):
-                    fail(seam+".facets.timing.class",
-                         f"{out_alias} promises {out_class} timing while its input {in_alias} "
-                         f"declares only {in_timing['class']}; a component cannot strengthen a "
-                         f"timing class it does not receive")
-            if out_timing and in_timing:
-                path = seam+".facets."+freshness+"."+limit
-                in_fresh = _ns(_declared(in_timing, freshness, limit, path), path)
-                out_fresh = _ns(_declared(out_timing, freshness, limit, path), path)
-                if out_fresh > in_fresh:
-                    fail(path,
-                         f"{out_alias} declares a freshness limit of {out_fresh} ns on data taken "
-                         f"from {in_alias}, whose own freshness limit is {in_fresh} ns; the "
-                         f"freshness limit belongs to the {freshness} facet, so a wider outgoing "
-                         f"value would report an already stale sample as fresh")
+            _seam_timing(seam, in_alias, out_alias, in_timing, out_timing, out_class,
+                         classes, freshness, limit)
             in_resource = _facet(in_document, _RESOURCE)
-            if payload in in_resource and payload in out_resource:
-                path = seam+".facets.resource."+payload
-                in_bytes = _count(in_resource[payload], path)
-                out_bytes = _count(out_resource[payload], path)
-                if out_bytes < in_bytes:
-                    fail(path,
-                         f"{out_alias} bounds payloads at {out_bytes} bytes while the input "
-                         f"{in_alias} permits {in_bytes}; the component cannot bound incoming data "
-                         f"to a smaller declared maximum")
-            if memory in in_resource and memory in out_resource:
-                path = seam+".facets.resource."+memory
-                in_budget = _count(in_resource[memory], path)
-                out_budget = _count(out_resource[memory], path)
-                if out_budget < in_budget:
-                    fail(path,
-                         f"{out_alias} budgets {out_budget} bytes of working memory while the input "
-                         f"{in_alias} budgets {in_budget}; profiles.md:31 makes the resource fields "
-                         f"the declared requirement of the contract, so the component cannot hold the "
-                         f"data its input is allowed to occupy inside a smaller declared budget")
+            _seam_resource(seam, in_alias, out_alias, in_resource, out_resource, payload, memory)
             in_state, out_mode = _facet(in_document, _STATE), out_state.get("mode")
-            if out_mode and in_state.get("mode") and in_state["mode"] != out_mode:
-                fail(seam+".facets.state.mode",
-                     f"{out_alias} declares state mode {out_mode!r} while the input {in_alias} "
-                     f"declares {in_state['mode']!r}; profiles.md:48 rejects a state-mode "
-                     f"contradiction rather than resolving it by precedence")
+            _seam_state_mode(seam, in_alias, out_alias, in_state, out_mode)
             in_distribution = _facet(in_document, _DISTRIBUTION)
-            if out_class == hard and in_distribution.get("discovery") == dynamic:
-                fail(seam+".facets.distribution.discovery",
-                     f"{out_alias} declares {out_class} timing while the input {in_alias} declares "
-                     f"{dynamic} discovery; profiles.md:48 rejects {dynamic} discovery on a "
-                     f"{out_class} real-time path unless it is expressed outside that path in a "
-                     f"separate contract, and this seam places it inside one")
-            connectivity = in_distribution.get("connectivity")
-            if out_class and out_class != unconstrained and connectivity in unavailable \
-                    and in_distribution.get("partition") != fallback:
-                fail(seam+".facets.distribution.partition",
-                     f"{out_alias} promises {out_class} timing over an input whose connectivity is "
-                     f"{connectivity!r} and whose partition response is "
-                     f"{in_distribution.get('partition')!r}; profiles.md:37 requires the provider to "
-                     f"refuse or enter an approved {fallback}")
+            _seam_distribution(seam, in_alias, out_alias, out_class, in_distribution,
+                               hard, dynamic, unavailable, fallback, unconstrained)
             # Last, so a seam that already contradicts itself on a value reports the specific value
             # rather than the shape of the declaration that hid it.
             check_seam_declarations(seam, in_alias, in_document, out_alias, out_document,

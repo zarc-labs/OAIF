@@ -9,7 +9,7 @@ import ctypes.util
 import re
 from pathlib import Path
 import tempfile
-from .contract import validate,digest,canonical,fail,structural
+from .contract import validate,digest,canonical,fail,structural,InvalidContract
 from .native_pins import ONNXRUNTIME_SDK_INPUT
 from .wire import PROFILE_VERSION,checked_value
 
@@ -423,20 +423,48 @@ def fmi3_cs(contract,p,value,lib):
         return _result(contract,p,out.value)
     finally:free(instance)
 
-def _loopback_port():
-    """Reserve an unused loopback port by asking the kernel for one and releasing it again.
+_LOOPBACK_REBIND_TRIES=4
 
-    The number is released the moment the probe closes, so a caller can lose it to another process
-    before it binds. The gRPC and DoIP legs avoid this entirely -- they bind port 0 themselves and
-    report the assignment -- and the OCPP leg reads the assignment back off the listening socket the
-    transport hands it. The QUIC and OPC UA legs still probe because neither pinned release exposes
-    the port its own listener ended up on through a public attribute; a probe lost to a race shows
-    there as a bind or connect refusal, not as a passing exchange.
+def _loopback_port(datagram=False):
+    """Ask the kernel for a loopback port and release it again, which is the window this documents.
+
+    The number is free to any other process from the moment this probe closes until the caller binds
+    it, so a leg takes one only where its own pinned release gives it no way to read back the port its
+    listener ended up on. ``zenoh_keyexpr_u32`` is such a leg: the pinned eclipse-zenoh 1.10.2 opens
+    its listener inside ``open``, reports no bound endpoint anywhere -- ``Session.info`` answers with
+    identifiers, links and transports and never with an address -- takes no socket from the caller, and
+    a foreign listener that permitted address reuse was measured opening over the same number without a
+    word. The gRPC, DoIP, OCPP and OPC UA legs bind port 0 and read the assignment off their own live
+    listener instead; ``quic_datagram_u32`` cannot, because the pinned aioquic's ``serve`` takes no
+    socket and hands back only the protocol whose transport is private, so it re-probes under a bound
+    through ``_loopback_rebind``. A probe is asked for the socket kind the leg will bind: the stream and
+    datagram port namespaces on loopback are independent, so a stream probe reserves nothing a UDP
+    listener needs.
     """
     import socket
-    with socket.socket() as probe:
+    with socket.socket(socket.AF_INET,socket.SOCK_DGRAM if datagram else socket.SOCK_STREAM) as probe:
         probe.bind(("127.0.0.1",0))
         return probe.getsockname()[1]
+
+async def _loopback_rebind(what,bind,datagram):
+    """Hand ``bind`` freshly probed loopback ports until one of them is a port the bind takes.
+
+    This bounds the window ``_loopback_port`` documents rather than closing it, and a leg reaches for it
+    only when its pinned release offers neither a bound socket to be handed nor a public readback of the
+    assignment it got. ``aioquic.asyncio.serve`` is that shape: its signature has no socket or transport
+    parameter and the returned server keeps the opened transport on a private attribute, so a number this
+    module probed cannot be confirmed as still its own before the client dials it. Here each attempt
+    re-probes, only a bind refused because another process claimed the number is retried, any other
+    error keeps its own exception, and an exhausted bound is a refusal -- never a passing exchange.
+    """
+    import errno
+    for _ in range(_LOOPBACK_REBIND_TRIES):
+        port=_loopback_port(datagram)
+        try:
+            return port,await bind(port)
+        except OSError as refused:
+            if refused.errno!=errno.EADDRINUSE:raise
+    fail("native","%s refused a loopback bind on %d probed ports"%(what,_LOOPBACK_REBIND_TRIES))
 
 def parquet_column_u32(contract,p,value):
     """Write and read one uint32 column with the pinned Apache Parquet implementation."""
@@ -514,10 +542,15 @@ def zenoh_keyexpr_u32(contract,p,value):
     p=check_plan(contract,p,"zenoh_keyexpr_u32");n=checked_value(contract,p,value)
     import struct
     import zenoh
-    # One port for both directions. The measured configuration probed a number, released it, then
-    # listened on an unrelated ephemeral port, so the endpoint the session connected to was never
-    # the one it held; naming the same probed port for listen and connect turns a number another
-    # process claimed into a listen failure the slice reports rather than a silent mismatch.
+    # One port for both directions, still probed. The pinned eclipse-zenoh 1.10.2 opens the listener
+    # inside ``zenoh.open`` and reports no bound endpoint anywhere -- ``Session.info`` answers with the
+    # session and router identifiers, the peers, the links and the transports, never with an address --
+    # and it takes no socket, so neither of the shapes the other loopback legs use is available here.
+    # What a stolen number costs was measured rather than assumed: with a foreign listener on it the
+    # open is refused outright, and with a listener that set SO_REUSEADDR the session opens, the sample
+    # is still delivered, and the session reports no link and no transport, so no exchange crosses the
+    # endpoint the probe named. Either way the leg fails closed or is unaffected; it cannot pass on a
+    # port it lost, and it cannot confirm the port it holds.
     port=_loopback_port()
     config=zenoh.Config()
     config.insert_json5("connect/endpoints",'["tcp/127.0.0.1:%d"]'%port)
@@ -549,17 +582,23 @@ def opcua_variable_u32(contract,p,value):
     import asyncio
     from asyncua import Client,Server
     async def exchange():
-        port=_loopback_port()
         server=Server();await server.init()
-        url="opc.tcp://127.0.0.1:%d"%port
-        server.set_endpoint(url);server.set_server_name("OAIF synthetic review")
+        # Ask the pinned stack for the port instead of probing one: asyncua's started server keeps the
+        # binary transport it opened as the public ``bserver`` attribute, and that transport replaces
+        # the zero with the number its own sockets carry, so the URL the client dials is read from the
+        # listener rather than from a probe this leg released before the bind.
+        server.set_endpoint("opc.tcp://127.0.0.1:0");server.set_server_name("OAIF synthetic review")
         index=await server.register_namespace("urn:oaif:review")
         object_node=await server.nodes.objects.add_object(index,"Observation")
         local=await object_node.add_variable(index,"count",0)
         await local.set_writable()
         async with server:
+            listener=getattr(server,"bserver",None)
+            host=getattr(listener,"hostname","");bound=getattr(listener,"port",0)
+            if not bound or not host:
+                fail("native","OPC UA started without reporting the loopback endpoint it bound")
             await asyncio.sleep(0.2)
-            async with Client(url) as client:
+            async with Client("opc.tcp://%s:%d"%(host,bound)) as client:
                 remote=await client.nodes.objects.get_child(
                     ["%d:Observation"%index,"%d:count"%index])
                 await remote.write_value(n)
@@ -751,7 +790,6 @@ def quic_datagram_u32(contract,p,value):
             from aioquic.quic.events import (ConnectionTerminated,DatagramFrameReceived,
                                              HandshakeCompleted)
             from aioquic.quic.exceptions import DatagramFrameCapacityError
-            port=_loopback_port()
             server_config=QuicConfiguration(is_client=False)
             server_config.load_cert_chain(str(cert_path),str(key_path))
             server_config.alpn_protocols=["oaif-review"]
@@ -790,8 +828,16 @@ def quic_datagram_u32(contract,p,value):
             client_config.max_datagram_frame_size=65536
             client_config.cadata=cert_path.read_bytes()
             client_config.verify_mode=ssl.CERT_REQUIRED
-            server=await serve("127.0.0.1",port,configuration=server_config,
-                              create_protocol=Echo)
+            # The pinned aioquic opens the datagram socket inside ``serve`` and publishes no readback of
+            # the number it took, so this leg cannot bind 0 and learn its own assignment the way the
+            # gRPC, DoIP, OCPP and OPC UA legs do. It bounds the probe window instead: a bind refused
+            # because another process claimed the probed number is retried on a fresh one, and the
+            # client dials the number the successful attempt was given.
+            port,server=await _loopback_rebind(
+                "QUIC",
+                lambda taken: serve("127.0.0.1",taken,configuration=server_config,
+                                    create_protocol=Echo),
+                datagram=True)
             try:
                 async with connect("127.0.0.1",port,configuration=client_config,
                                    create_protocol=Probe):
@@ -1176,7 +1222,7 @@ def lin_ldf_signal_u32(contract,p,value):
         if int.from_bytes(bytes(frame.decode(bytearray(encoded))["OAIFU32"]),"big")!=n:
             fail("native","LIN frame roundtrip differs from the observation")
         for outside in ([0,0,0,256],[0,0,0,-1],[1,2,3]):
-            if not _refused(lambda outside=outside: frame.encode({"OAIFU32":outside})):
+            if not _refused(lambda outside=outside: frame.encode({"OAIFU32":outside}),"ldfparser"):
                 fail("native","LIN codec accepted the out-of-domain signal value %r"%(outside,))
     return _result(contract,p,n)
 
@@ -1279,19 +1325,91 @@ def _asn_compile(text,variant):
 # findings the reviewed texts do not support.
 BROKEN_PROBE=(NameError,ImportError,SyntaxError)
 
-def _refused(action):
-    """True when the pinned library itself rejected the probe.
+# The refusal vocabulary of every pinned library a refusal probe drives, as (module, attribute) rows,
+# one of which may carry the refusal text as a third element. Classifying a probe against the library
+# it actually calls is what turns "the library refused this input" into a claim about the library: an
+# exception the row does not name is an unrelated failure of the runner, and counting one as a refusal
+# lets a slice that never reached its pinned library record a pass. Each row was measured against the
+# release the slice pins, on the probe this module issues, not inferred from what the library documents.
+#
+#   asn1tools 0.169.0          every codec refusal descends asn1tools.Error. The negative station
+#                              identifier probe never reaches a constraint check: the compiler formats
+#                              the value as hex and dies as binascii.Error inside its own path, so that
+#                              name is carried as the measured shape of the refusal in this release, and
+#                              a release that refuses through Error instead still matches.
+#   ldfparser 0.26.0           the frame codec delegates signal packing to bitstruct 8.24.0, which
+#                              refuses a width or element-count violation as bitstruct.Error -- neither
+#                              a ValueError nor a TypeError, so a vocabulary chosen from the usual codec
+#                              names would have missed it.
+#   can 4.6.1 / can-j1939 2.0.12  an oversized PDU is refused while the stack builds its message, as a
+#                              bare ValueError from the frame length check.
+#   pyxcp 0.31.0               the model is construct 2.10.70 based: a build with no byte-order context
+#                              is a KeyError from the context lookup, an unresolvable size or a short
+#                              stream is a construct.ConstructError, and the two transport helpers raise
+#                              ValueError and TypeError from their own code.
+#   franca-idl 0.1.11          the parsed views are read-only slots, refused as AttributeError, whose
+#                              exact text the slice pins below.
+#
+# scapy 2.8.0 is the one row that needs more than a name: the pinned EtherCAT model answers with a bare
+# Exception, so declaring only the class would leave that probe as unbounded as the catch-all it
+# replaces, and the measured text is what bounds it.
+PROBE_REFUSALS={
+    "asn1tools":(("asn1tools","Error"),("binascii","Error")),
+    "can-j1939":(("builtins","ValueError"),),
+    "franca_idl":(("builtins","AttributeError"),),
+    "ldfparser":(("bitstruct","Error"),),
+    "pyxcp":(("construct","ConstructError"),("builtins","KeyError"),
+             ("builtins","ValueError"),("builtins","TypeError")),
+    "scapy":(("builtins","Exception","missing Ether layer"),),
+}
+
+def _probe_refusal_vocabulary(adapter):
+    """Resolve one adapter's declared rows into exception classes, refusing a row that cannot stand.
+
+    Resolution happens before the probe is guarded on purpose. A row naming nothing, or naming a name in
+    ``BROKEN_PROBE``, is a declaration that would turn every broken runner into a wall of recorded
+    refusals, and a report raised from inside the guard that provokes it never reaches the campaign.
+    """
+    import importlib
+    declared=PROBE_REFUSALS.get(adapter)
+    if not declared:
+        fail("native",f"the refusal probe for {adapter} declares no refusal vocabulary")
+    classes=[]
+    text=None
+    for row in declared:
+        kind=getattr(importlib.import_module(row[0]),row[1],None)
+        if not isinstance(kind,type) or not issubclass(kind,Exception):
+            fail("native",f"the refusal row {row[0]}.{row[1]} for {adapter} names no exception class")
+        if issubclass(kind,BROKEN_PROBE):
+            fail("native",f"the refusal row {row[0]}.{row[1]} for {adapter} names a broken-probe exception, which no probe may count as a refusal")
+        if len(row)>2:
+            text=row[2]
+        classes.append(kind)
+    return tuple(classes),text
+
+def _refused(action,adapter):
+    """True only when the pinned library named by ``adapter`` rejected the probe in its recorded way.
 
     A name in ``BROKEN_PROBE`` means the probe never reached the library, which is a broken slice
     rather than a refusal, so it is reported with its class name instead of counted as evidence that
-    an input was refused.
+    an input was refused. A name outside that adapter's declared row is an unrelated failure of the
+    runner and is reported the same way: the oracle holds no evidence that the library answered.
+    ``InvalidContract`` is never a refusal even where a row declares ``ValueError``, because it is this
+    checker's own report and a probe can raise it only by failing inside the guard built to catch it.
     """
+    classes,text=_probe_refusal_vocabulary(adapter)
     try:
         action()
     except BROKEN_PROBE as exc:
         fail("native",f"a refusal probe raised {type(exc).__name__}: {exc} before the pinned library answered")
-    except Exception:
+    except InvalidContract as exc:
+        fail("native",f"a refusal probe for {adapter} reported {exc} instead of the pinned library answering")
+    except classes as exc:
+        if text is not None and text not in str(exc):
+            fail("native",f"a refusal probe for {adapter} raised {type(exc).__name__}: {exc}, which is not the measured refusal {text!r}")
         return True
+    except Exception as exc:
+        fail("native",f"a refusal probe for {adapter} raised {type(exc).__name__}: {exc}, which is not a refusal {adapter} states")
     return False
 
 def etsi_its_cam_uper_u32(contract,p,value):
@@ -1316,11 +1434,11 @@ def etsi_its_cam_uper_u32(contract,p,value):
     ber_frames=ber.encode("ItsPdu",observation)
     if ber.decode("ItsPdu",ber_frames)!=observation or ber_frames==frames:
         fail("native","ETSI ITS BER roundtrip differs from the observation or from UPER framing")
-    if not _refused(lambda: ber.decode("ItsPdu",frames)):
+    if not _refused(lambda: ber.decode("ItsPdu",frames),"asn1tools"):
         fail("native","ETSI ITS BER decoder accepted UPER framing")
-    if not _refused(lambda: uper.decode("ItsPdu",frames[:-1])):
+    if not _refused(lambda: uper.decode("ItsPdu",frames[:-1]),"asn1tools"):
         fail("native","ETSI ITS UPER decoder accepted a truncated message")
-    if not _refused(lambda: uper.encode("ItsPdu",message(-1))):
+    if not _refused(lambda: uper.encode("ItsPdu",message(-1)),"asn1tools"):
         fail("native","ETSI ITS compiler accepted a negative station identifier")
     return _result(contract,p,n)
 
@@ -1342,11 +1460,11 @@ def sae_j2735_bsm_uper_u32(contract,p,value):
     ber_frames=ber.encode("DsrcMsg",observation)
     if ber.decode("DsrcMsg",ber_frames)!=observation or ber_frames==frames:
         fail("native","SAE J2735 BER roundtrip differs from the observation or from UPER framing")
-    if not _refused(lambda: ber.decode("DsrcMsg",frames)):
+    if not _refused(lambda: ber.decode("DsrcMsg",frames),"asn1tools"):
         fail("native","SAE J2735 BER decoder accepted UPER framing")
     if uper.decode("DsrcMsg",ber_frames)==observation:
         fail("native","SAE J2735 UPER decoder reproduced BER framing")
-    if not _refused(lambda: uper.decode("DsrcMsg",frames[:-1])):
+    if not _refused(lambda: uper.decode("DsrcMsg",frames[:-1]),"asn1tools"):
         fail("native","SAE J2735 UPER decoder accepted a truncated message")
     return _result(contract,p,n)
 
@@ -1433,7 +1551,7 @@ def j1939_tp_bam_u32(contract,p,value):
         if filtered!=[_J1939_PGN]:
             fail("native","a destination-filtered subscriber did not receive the broadcast PDU")
         raw.clear(); hits.clear()
-        if not _refused(lambda: nodes[0][1].send_pgn(0,0xFE,0x00,6,bytearray(2000))):
+        if not _refused(lambda: nodes[0][1].send_pgn(0,0xFE,0x00,6,bytearray(2000)),"can-j1939"):
             fail("native","the pinned stack accepted a payload beyond its transport capacity")
         time.sleep(0.4)
         if raw or hits:
@@ -1834,7 +1952,7 @@ def _ethercat_exchange(n):
             refused=True
         if not refused:
             fail("native",f"{label} was accepted by the pinned model rather than refused")
-    if not _refused(lambda: bytes(EtherCat())):
+    if not _refused(lambda: bytes(EtherCat()),"scapy"):
         fail("native","a datagram list header with no Ethernet layer was encoded rather than refused")
     if _dissected_as_message(EtherCatLRD,b[:12],"data",data):fail("native","a datagram truncated inside its declared length was dissected with its data intact")
 
@@ -2401,9 +2519,9 @@ def _xcp_exchange(n):
     for blob,order,label in ((wide,intel,"little-endian"),(tight,motorola,"big-endian")):
         if int(types.DaqElement.parse(blob,byteOrder=order)["address"])!=n:
             fail("native",f"the {label} acquisition element dissection does not report the observation")
-    if not _refused(lambda: types.DaqElement.build(element)):
+    if not _refused(lambda: types.DaqElement.build(element),"pyxcp"):
         fail("native","an acquisition element built without a byte-order context was accepted; the pinned model was measured to refuse to choose an octet order on its own")
-    if not _refused(lambda: types.DaqElement.sizeof()):
+    if not _refused(lambda: types.DaqElement.sizeof(),"pyxcp"):
         fail("native","the acquisition element now reports a fixed size; it was measured as context-dependent because its address field follows the byte-order context")
     total=sum(req)
     for algo,modulus in (("XCP_ADD_11",256),("XCP_ADD_12",65536),("XCP_ADD_14",2**32)):
@@ -2478,7 +2596,7 @@ def _xcp_exchange(n):
     raw=types.Response.parse(b"\x00")["type"]
     if int(raw)!=0 or isinstance(raw,str):
         fail("native",f"an unlisted status octet now reports {raw!r} of type {type(raw).__name__}; the measured model returns the numeric value without a name and without refusing it")
-    if not _refused(lambda: types.Response.parse(b"")):
+    if not _refused(lambda: types.Response.parse(b""),"pyxcp"):
         fail("native","an empty response packet now dissects; the measured model requires the status octet to be present")
     for width in (4,8):
         rmw=types.DbgReadModifyWriteResponse.build({"value":n},width=width,byteOrder=intel)
@@ -2489,9 +2607,9 @@ def _xcp_exchange(n):
         fail("native",f"a debug read-modify-write response at width four under the big-byte order encodes to {rmw_big.hex()} rather than three reserved octets and the observation")
     if int(types.DbgReadModifyWriteResponse.parse(rmw_big,width=4,byteOrder=motorola)["value"])!=n:
         fail("native","the dissected debug response does not report the observation")
-    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},width=4)):
+    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},width=4),"pyxcp"):
         fail("native","a debug response built with a width but no byte order was accepted; the measured model refuses before choosing an octet order")
-    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},byteOrder=intel)):
+    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},byteOrder=intel),"pyxcp"):
         fail("native","a debug response built without a width context was accepted; the measured model refuses before selecting the value field")
     if types.DbgReadModifyWriteResponse.build({"value":n},width=3,byteOrder=intel)!=b"":
         fail("native",f"a debug response at the unlisted width three no longer encodes to nothing; the measured model silently drops the observation, which the reviewed refusal cases depend on")
@@ -2515,7 +2633,7 @@ def _xcp_exchange(n):
         fail("native","a request on an unpadded frame is no longer returned as its own six octets")
     if (xcp.set_DLC(len(req)),xcp.set_DLC(8),xcp.set_DLC(0),xcp.set_DLC(9),xcp.set_DLC(13))!=(6,8,0,12,16):
         fail("native",f"the reviewed data-length-code mapping now reports {(xcp.set_DLC(len(req)),xcp.set_DLC(8),xcp.set_DLC(0),xcp.set_DLC(9),xcp.set_DLC(13))} rather than six, eight, zero, twelve and sixteen")
-    if not _refused(lambda: xcp.set_DLC(-1)):
+    if not _refused(lambda: xcp.set_DLC(-1),"pyxcp"):
         fail("native","a negative frame length is now accepted by the data-length-code helper")
     standard=xcp.Identifier(0x123)
     if (standard.raw_id,standard.is_extended,standard.type_str)!=(291,False,"S"):
@@ -2545,7 +2663,7 @@ def _xcp_exchange(n):
         fail("native",f"a single identifier now derives {xcp.calculate_filter([0x7FF])} rather than the reviewed identifier with the full eleven-bit mask")
     if xcp.calculate_filter([0x18DAF110])!=(0x18DAF110,2047):
         fail("native",f"a twenty-nine-bit identifier now derives {xcp.calculate_filter([0x18DAF110])}; the measured helper keeps the eleven-bit mask regardless of the identifier width")
-    if not _refused(lambda: xcp.calculate_filter([])):
+    if not _refused(lambda: xcp.calculate_filter([]),"pyxcp"):
         fail("native","an empty identifier list is now accepted by the filter helper; the measured reduction refuses with no initial value")
     bus=pycan.Message(arbitration_id=0x123,data=req,is_extended_id=False)
     other=pycan.Message(arbitration_id=0x323,data=req,is_extended_id=False)
@@ -4730,7 +4848,7 @@ def _franca_idl_exchange(n):
         fail("native","the debug text of the parsed interface no longer names it or no longer spells the inline-array attribute type it carries")
     if [a for a in dir(iface) if not a.startswith("_")]!=["annotations","attributes","enumerations","methods","name","structures","typedefs","version"]:
         fail("native",f"the parsed interface now exposes {[a for a in dir(iface) if not a.startswith('_')]} rather than the eight reviewed readers")
-    if not _refused(lambda: setattr(iface,"name","altered")):
+    if not _refused(lambda: setattr(iface,"name","altered"),"franca_idl"):
         fail("native","a parsed interface accepted a rewritten name; the measured model hands out read-only views of the parse")
     frozen=None
     try:

@@ -285,6 +285,131 @@ def validate_requirement(requirement: dict, contract: dict) -> dict:
     }
 
 
+def _binding_pool(bindings: list[dict]) -> dict[tuple[Any, Any, Any], dict]:
+    """Index the supplied binding records by the identity triple an offer pins, refusing duplicates.
+
+    Depth is checked here and structural coherence later, per candidate: a malformed binding record
+    must cost the one offer that names it its match, not the whole report.
+    """
+    pool: dict[tuple[Any, Any, Any], dict] = {}
+    for record in bindings:
+        check_tree(record)
+        if not isinstance(record, dict):
+            fail("bindings", "binding record must be an object")
+        key = (record.get("id"), record.get("version"), digest(record))
+        if key in pool:
+            fail("bindings", "duplicate supplied binding record")
+        pool[key] = record
+    return pool
+
+
+def _admissible_offers(offers: list[dict]) -> list[dict]:
+    """Keep the offers whose record shape and ID/version uniqueness the review may act on."""
+    checked: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    for offer in offers:
+        check_tree(offer)
+        if not isinstance(offer, dict):
+            fail("offers", "offer record must be an object")
+        structural(offer, "provider-offer.schema.json")
+        if (offer["id"], offer["version"]) in seen:
+            fail("offers", "one offer record per ID and version")
+        seen.add((offer["id"], offer["version"]))
+        checked.append(offer)
+    return checked
+
+
+def _bound_refusals(needs: dict, facts: dict) -> tuple[list[str], list[str]]:
+    """Keys whose need the offer does not reach, and keys whose unit the offer restates wrongly.
+
+    The requirement states the direction of the need, so the offer is measured against it:
+    an offer that falls short of a covers request is a refusal, never a match.
+    """
+    exceeded = []
+    units = []
+    for key, (relation, unit, low, high) in sorted(needs["bounds"].items()):
+        offered = facts["bounds"].get(key)
+        if offered is None:
+            exceeded.append(key)
+        elif offered[0] != unit:
+            units.append(key)
+        elif not _bound_met(relation, offered, low, high):
+            exceeded.append(key)
+    return exceeded, units
+
+
+def _offer_candidate(offer: dict, needs: dict, pool: dict, moment: datetime, doc: dict) -> dict:
+    """One offer's disposition for this requirement, with every reason that contributed to it.
+
+    Reasons are collected, never short-circuited: the review record states all the ways an offer
+    falls short, and the caller is expected to receive one entry per supplied offer.
+    """
+    reasons: list[str] = []
+    detail: dict[str, list[str]] = {}
+    pin = offer["contract"]
+    for reason, field in (("CONTRACT_ID_MISMATCH", "id"), ("CONTRACT_VERSION_MISMATCH", "version"),
+                          ("CONTRACT_DIGEST_MISMATCH", "sha256")):
+        if pin[field] != needs["pin"][field]:
+            reasons.append(reason)
+    entry = {"offer_id": offer["id"], "offer_version": offer["version"], "offer_sha256": digest(offer),
+             "contract": pin, "binding": offer["binding"]}
+    if reasons:
+        return {**entry, "disposition": REFUSED, "reasons": reasons, "detail": {}}
+    facts = _offer_facts(offer, doc)
+    if moment < facts["start"]:
+        reasons.append("VALIDITY_PENDING")
+    if moment > facts["end"]:
+        reasons.append("VALIDITY_EXPIRED")
+    if needs["providers"] and offer["identity"]["provider"] not in needs["providers"]:
+        reasons.append("IDENTITY_MISMATCH")
+        detail["IDENTITY_MISMATCH"] = [offer["identity"]["provider"]]
+    # specification/interoperability.md:73: under a trust-bearing policy an offer with no
+    # qualification evidence recorded has an unmet mandatory condition. The imposing profiles are
+    # the pinned contract's declarations combined with the requirement's own, so an offer cannot
+    # clear the gate because the requirement left security.profiles out. It is REFUSED rather
+    # than reported as review-pending because there is no report digest and no reference for a
+    # review to resolve, so a review-pending disposition would advertise a promotion path the
+    # record does not have. A REFERENCED offer may still match: the identifiers exist, while this
+    # module resolves none of them and reports qualification_evidence NOT_VERIFIED either way.
+    if needs["trust_profiles"] and offer["qualification"]["state"] != "REFERENCED":
+        reasons.append("QUALIFICATION_UNRECORDED")
+        detail["QUALIFICATION_UNRECORDED"] = list(needs["trust_profiles"])
+    unmet = sorted(set(needs["capabilities"]) - set(facts["capabilities"]))
+    record = pool.get((offer["binding"]["id"], offer["binding"]["version"], offer["binding"]["sha256"]))
+    if record is None:
+        reasons.append("BINDING_UNVERIFIED")
+    else:
+        # Binding records are only depth-checked before they enter the pool, so a malformed one
+        # reaches validate_binding. That refusal concerns this candidate's pin, not the whole
+        # report: the caller supplied many offers and expects a disposition for each.
+        try:
+            outcome = validate_binding(doc, record)
+        except InvalidContract:
+            reasons.append("BINDING_UNVERIFIED")
+        else:
+            classes = {n: e["classification"] for n, e in record["members"].items()}
+            if outcome["disposition"] == "REQUIRED_MAPPING_BLOCKED":
+                reasons.append("MAPPING_BLOCKED")
+                detail["MAPPING_BLOCKED"] = outcome["blocked_required_members"]
+            blocked = sorted(n for n in needs["relied_members"] if classes[n] not in needs["mappings"])
+            if blocked:
+                reasons.append("MAPPING_INCOMPATIBLE")
+                detail["MAPPING_INCOMPATIBLE"] = blocked
+            unmet = sorted(set(unmet) | {c for c in facts["capabilities"] if classes[c] in DEGRADED})
+    if unmet:
+        reasons.append("CAPABILITY_UNSUPPORTED")
+        detail["CAPABILITY_UNSUPPORTED"] = unmet
+    exceeded, units = _bound_refusals(needs, facts)
+    if exceeded:
+        reasons.append("OPERATING_BOUNDS_EXCEEDED")
+        detail["OPERATING_BOUNDS_EXCEEDED"] = exceeded
+    if units:
+        reasons.append("BOUND_UNIT_MISMATCH")
+        detail["BOUND_UNIT_MISMATCH"] = units
+    return {**entry, "disposition": MATCHED if not reasons else REFUSED,
+            "reasons": reasons, "detail": detail}
+
+
 def match_offers(requirement: dict, offers: list[dict], contract: dict,
                  bindings: list[dict], as_of: str) -> dict:
     """Report which supplied offers satisfy a supplied requirement at an explicit instant."""
@@ -297,104 +422,11 @@ def match_offers(requirement: dict, offers: list[dict], contract: dict,
     if len(bindings) > MAX_BINDINGS:
         fail("bindings", "too many supplied binding records")
     moment = _instant(as_of, "as_of")
-    pool: dict[tuple[Any, Any, Any], dict] = {}
-    for record in bindings:
-        check_tree(record)
-        if not isinstance(record, dict):
-            fail("bindings", "binding record must be an object")
-        key = (record.get("id"), record.get("version"), digest(record))
-        if key in pool:
-            fail("bindings", "duplicate supplied binding record")
-        pool[key] = record
-    checked: list[dict] = []
-    seen: set[tuple[str, str]] = set()
-    for offer in offers:
-        check_tree(offer)
-        if not isinstance(offer, dict):
-            fail("offers", "offer record must be an object")
-        structural(offer, "provider-offer.schema.json")
-        if (offer["id"], offer["version"]) in seen:
-            fail("offers", "one offer record per ID and version")
-        seen.add((offer["id"], offer["version"]))
-        checked.append(offer)
+    pool = _binding_pool(bindings)
+    checked = _admissible_offers(offers)
     candidates = []
     for offer in sorted(checked, key=lambda o: (o["id"], o["version"], digest(o))):
-        reasons: list[str] = []
-        detail: dict[str, list[str]] = {}
-        pin = offer["contract"]
-        for reason, field in (("CONTRACT_ID_MISMATCH", "id"), ("CONTRACT_VERSION_MISMATCH", "version"),
-                              ("CONTRACT_DIGEST_MISMATCH", "sha256")):
-            if pin[field] != needs["pin"][field]:
-                reasons.append(reason)
-        entry = {"offer_id": offer["id"], "offer_version": offer["version"], "offer_sha256": digest(offer),
-                 "contract": pin, "binding": offer["binding"]}
-        if reasons:
-            candidates.append({**entry, "disposition": REFUSED, "reasons": reasons, "detail": {}})
-            continue
-        facts = _offer_facts(offer, doc)
-        if moment < facts["start"]:
-            reasons.append("VALIDITY_PENDING")
-        if moment > facts["end"]:
-            reasons.append("VALIDITY_EXPIRED")
-        if needs["providers"] and offer["identity"]["provider"] not in needs["providers"]:
-            reasons.append("IDENTITY_MISMATCH")
-            detail["IDENTITY_MISMATCH"] = [offer["identity"]["provider"]]
-        # specification/interoperability.md:73: under a trust-bearing policy an offer with no
-        # qualification evidence recorded has an unmet mandatory condition. The imposing profiles are
-        # the pinned contract's declarations combined with the requirement's own, so an offer cannot
-        # clear the gate because the requirement left security.profiles out. It is REFUSED rather
-        # than reported as review-pending because there is no report digest and no reference for a
-        # review to resolve, so a review-pending disposition would advertise a promotion path the
-        # record does not have. A REFERENCED offer may still match: the identifiers exist, while this
-        # module resolves none of them and reports qualification_evidence NOT_VERIFIED either way.
-        if needs["trust_profiles"] and offer["qualification"]["state"] != "REFERENCED":
-            reasons.append("QUALIFICATION_UNRECORDED")
-            detail["QUALIFICATION_UNRECORDED"] = list(needs["trust_profiles"])
-        unmet = sorted(set(needs["capabilities"]) - set(facts["capabilities"]))
-        record = pool.get((offer["binding"]["id"], offer["binding"]["version"], offer["binding"]["sha256"]))
-        if record is None:
-            reasons.append("BINDING_UNVERIFIED")
-        else:
-            # Binding records are only depth-checked before they enter the pool, so a malformed one
-            # reaches validate_binding. That refusal concerns this candidate's pin, not the whole
-            # report: the caller supplied many offers and expects a disposition for each.
-            try:
-                outcome = validate_binding(doc, record)
-            except InvalidContract:
-                reasons.append("BINDING_UNVERIFIED")
-            else:
-                classes = {n: e["classification"] for n, e in record["members"].items()}
-                if outcome["disposition"] == "REQUIRED_MAPPING_BLOCKED":
-                    reasons.append("MAPPING_BLOCKED")
-                    detail["MAPPING_BLOCKED"] = outcome["blocked_required_members"]
-                blocked = sorted(n for n in needs["relied_members"] if classes[n] not in needs["mappings"])
-                if blocked:
-                    reasons.append("MAPPING_INCOMPATIBLE")
-                    detail["MAPPING_INCOMPATIBLE"] = blocked
-                unmet = sorted(set(unmet) | {c for c in facts["capabilities"] if classes[c] in DEGRADED})
-        if unmet:
-            reasons.append("CAPABILITY_UNSUPPORTED")
-            detail["CAPABILITY_UNSUPPORTED"] = unmet
-        exceeded = []
-        units = []
-        # The requirement states the direction of the need, so the offer is measured against it:
-        # an offer that falls short of a covers request is a refusal, never a match.
-        for key, (relation, unit, low, high) in sorted(needs["bounds"].items()):
-            offered = facts["bounds"].get(key)
-            if offered is None:
-                exceeded.append(key)
-            elif offered[0] != unit:
-                units.append(key)
-            elif not _bound_met(relation, offered, low, high):
-                exceeded.append(key)
-        if exceeded:
-            reasons.append("OPERATING_BOUNDS_EXCEEDED")
-            detail["OPERATING_BOUNDS_EXCEEDED"] = exceeded
-        if units:
-            reasons.append("BOUND_UNIT_MISMATCH")
-            detail["BOUND_UNIT_MISMATCH"] = units
-        candidates.append({**entry, "disposition": MATCHED if not reasons else REFUSED,
-                           "reasons": reasons, "detail": detail})
+        candidates.append(_offer_candidate(offer, needs, pool, moment, doc))
     matched = sorted(c["offer_id"] for c in candidates if c["disposition"] == MATCHED)
     refused = sorted(c["offer_id"] for c in candidates if c["disposition"] == REFUSED)
     return {

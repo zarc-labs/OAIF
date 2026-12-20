@@ -1,4 +1,5 @@
 """The published status record and Pages surface must be derived state asserting no approval."""
+import ast
 import hashlib
 import json
 import os
@@ -14,6 +15,7 @@ from posixpath import dirname, join, normpath
 import yaml
 
 from oaif import __version__, baseline, status
+from oaif import status_io, status_render
 from oaif.catalog import ALL_PROFILES, PROFILE_GROUPS
 from oaif.catalog import summary as catalog_summary
 from oaif.contract import ROOT, InvalidContract, canonical
@@ -67,6 +69,111 @@ def repository_decision_values(gates):
         if isinstance(outcome, str):
             values.add(outcome)
     return values
+
+
+STATUS_LAYERS = ("status", "status_io", "status_render")
+# The primitives that reach outside a module: the repository resolver, the bytes it answers with, and
+# the host the build runs on. `oaif/status.py` and `oaif/status_render.py` must answer with nothing
+# here, because a record derived from an argument and a record derived from a read look identical
+# until the tree moves under them.
+OUTSIDE_READS = ("data_path", "listdir", "load", "lstat", "open", "python_version", "read_bytes",
+                 "read_local_schema", "read_text", "repo_root", "tracked_paths", "write_bytes",
+                 "write_text")
+OUTSIDE_MODULES = ("io", "os", "platform", "shutil", "stat", "subprocess")
+# What the template layer is allowed to be made of: markup escaping, a lexical scan, and typing.
+# `__future__` is admitted because `annotations` is inert at run time and the package declares it in
+# every module; it opens no door. Anything else here is a door out of the record, so the set is a
+# ceiling rather than a convenience -- `pathlib` is absent because a template that can name a path can
+# read one.
+RENDER_ALLOWED_IMPORTS = frozenset({"__future__", "html", "re", "typing"})
+TREE_READS = ("read_bytes", "read_text", "listdir", "iterdir", "rglob", "glob", "exists", "is_dir",
+              "is_file", "lstat", "stat", "walk", "mkdir", "write_bytes", "write_text", "open")
+HOST_BUILTINS = ("open", "__import__", "exec", "eval", "compile", "input", "breakpoint")
+HOST_MODULES = ("io", "os", "pathlib", "platform", "shutil", "stat", "subprocess", "sys", "tempfile")
+
+
+def layer_imports(module):
+    """Which status layers a layer takes names from, whether by relative or absolute import.
+
+    Both spellings matter: `from . import status` and `from oaif import status` are the same edge, and
+    a module that imports its own package by name could re-derive the record behind the derivation's
+    back. Only the layer names count, because the shared primitives in `oaif/contract.py` are taken by
+    every layer on purpose.
+    """
+    tree = ast.parse((ROOT / "oaif" / f"{module}.py").read_text(encoding="utf-8"))
+    found = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom):
+            sources = [node.module] if node.module else []
+            if node.level:
+                sources += [alias.name for alias in node.names]
+            elif (node.module or "").split(".")[0] == "oaif":
+                sources += [f"oaif.{alias.name}" for alias in node.names]
+            for name in sources:
+                if name in STATUS_LAYERS or (name or "").split(".")[-1] in STATUS_LAYERS:
+                    found.add((name or "").split(".")[-1])
+        elif isinstance(node, ast.Import):
+            for alias in node.names:
+                parts = alias.name.split(".")
+                if "oaif" in parts and STATUS_LAYERS and parts[-1] in STATUS_LAYERS:
+                    found.add(parts[-1])
+    return found
+
+
+def layer_reads(module):
+    """Every access to the tree or the host one status layer performs, as qualified names.
+
+    Read from the syntax tree, not the text, for two reasons. A docstring is free to *discuss*
+    `data_path` while only a call can use it, and `oaif/status.py` deliberately binds the names it
+    re-exports without calling them, so an import is not a read. An attribute on a host module counts
+    once for the module and once for the access, because `os.path.isfile` and `os.listdir` are
+    different calls that both leave the module.
+    """
+    tree = ast.parse((ROOT / "oaif" / f"{module}.py").read_text(encoding="utf-8"))
+    found = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) \
+                and node.func.id in OUTSIDE_READS:
+            found.add(node.func.id)
+        elif isinstance(node, ast.Attribute):
+            owner = node.value.id if isinstance(node.value, ast.Name) else ""
+            if owner in OUTSIDE_MODULES or node.attr in OUTSIDE_READS:
+                found.add(f"{owner}.{node.attr}")
+    return found
+
+
+def layer_edges(module):
+    """Which status layers a layer takes names from, so the split has a stated direction.
+
+    The templates may not read, and a template that imported the reading layer would read. Naming the
+    edge rather than only the primitive is what keeps `counts = gate_value_counts(record["gates"])`
+    from being quietly moved back into a page, where it would render a number the derivation never
+    handed over.
+    """
+    tree = ast.parse((ROOT / "oaif" / f"{module}.py").read_text(encoding="utf-8"))
+    found = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.level == 1:
+            for name in [node.module or ""] + [alias.name for alias in node.names]:
+                if name in STATUS_LAYERS:
+                    found.add(name)
+    return found
+
+
+def layer_definitions():
+    """Top-level functions each status layer defines, so one name cannot live in two of them.
+
+    A copy is how a split decays: the record keeps rendering from the old one and the new module
+    becomes the file nobody reads. Only functions count, because the re-exported constants and readers
+    are bound by import on purpose.
+    """
+    found = {}
+    for module in STATUS_LAYERS:
+        tree = ast.parse((ROOT / "oaif" / f"{module}.py").read_text(encoding="utf-8"))
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and not node.name.startswith("_"):
+                found.setdefault(node.name, []).append(module)
+    return found
 
 
 def boundary_problems(site, revision):
@@ -144,6 +251,28 @@ class StatusRecordChecks(unittest.TestCase):
         self.assertEqual(self.record["gates"], self.gates["gates"])
         self.assertEqual(self.record["commit"], COMMIT)
         self.assertEqual(self.record["format"], status.SITE_FORMAT)
+        # The record is derived in `oaif/status.py`, and that sentence is only worth checking because
+        # the module that derives it reads nothing: every byte arrives through `oaif/status_io.py` and
+        # every page through `oaif/status_render.py`. A derivation that could reach the tree directly
+        # would let a record and a page disagree about the same committed file, which is what the
+        # separation exists to prevent. `oaif.status` stays the one address the publisher and this
+        # suite resolve, so each re-exported name has to be the layer's own object and not a copy.
+        self.assertEqual(layer_reads("status"), set(),
+                         f"the derivation reaches the tree or the host itself: "
+                         f"{sorted(layer_reads('status'))}")
+        self.assertEqual(layer_edges("status"), {"status_io", "status_render"},
+                         "the module that derives the record is no longer the only point the two "
+                         "layers are composed at")
+        duplicated = {name: modules for name, modules in layer_definitions().items() if len(modules) > 1}
+        self.assertEqual(duplicated, {}, f"a status name is defined by more than one layer: {duplicated}")
+        for name in ("binding_catalog", "conformance_corpus", "directory_members", "obligation_rows",
+                     "provenance_files", "read_published", "toolchain_identity", "tracked_paths",
+                     "verify_site", "write_site"):
+            self.assertIs(getattr(status, name), getattr(status_io, name),
+                          f"oaif.status.{name} is a second definition, not the reading layer's own")
+        for name in ("landing_page", "role_views"):
+            self.assertIs(getattr(status, name), getattr(status_render, name),
+                          f"oaif.status.{name} is a second definition, not the template's own")
 
     def test_profile_and_catalog_counts_match_the_checker(self):
         profiles = self.record["profiles"]
@@ -228,6 +357,33 @@ class StatusRecordChecks(unittest.TestCase):
         spec = {item["source"] for item in self.record["published"]["files"]
                 if item.get("source", "").startswith("specification/")}
         self.assertEqual(spec, {f"specification/{n}" for n in sorted(os.listdir(ROOT / "specification"))})
+        # The generated half of the surface is exactly the landing page and the audience pages the
+        # template layer declares it renders, and every other artifact is a committed file pinned to
+        # the repository path it was read from. This is the intended set stated once, not inferred
+        # from what the build happened to emit.
+        generated = {item["path"] for item in self.record["published"]["files"] if "generated" in item}
+        self.assertEqual(generated, {self.record["published"]["index_path"]}
+                         | {f"{status.VIEWS_DIR}/{name}" for name in status.ROLE_VIEWS},
+                         "the generated half of the surface is not the declared page set")
+        paths = {item["path"] for item in self.record["published"]["files"]}
+        sources = {item["source"] for item in self.record["published"]["files"] if "source" in item}
+        self.assertTrue(sources <= paths,
+                        "an artifact is published from a file the surface itself does not serve: "
+                        f"{sorted(sources - paths)}")
+        self.assertNotIn(self.record["published"]["status_path"], generated,
+                         "status.json is served beside the manifest, not listed inside it")
+        # Each generated page credits the module the publishing workflow runs, and nothing else: the two
+        # layers hold definitions rather than published provenance, so a reader is never sent to check
+        # the surface against a file the record does not derive it from. The freeze manifest does carry
+        # the layer paths, because they are tracked repository content, and that is the inventory's
+        # claim rather than this one.
+        for path in sorted(generated):
+            raw = blobs[path]
+            with self.subTest(artifact=path):
+                self.assertEqual(self.paths[path]["generated"], "oaif/status.py")
+                for layer in ("oaif/status_io.py", "oaif/status_render.py"):
+                    self.assertNotIn(layer.encode("utf-8"), raw,
+                                     f"{path} attributes published bytes to {layer!r}")
 
     def test_every_published_document_citation_is_published_or_recorded(self):
         """Both citation forms must resolve, so no published document carries a dead reference.
@@ -350,7 +506,9 @@ class StatusRecordChecks(unittest.TestCase):
         self.assertEqual(gaps, [], "the directory gap was recorded while its files are now served")
         rows = [c for c in self.record["document_citations"]["published"]
                 if c.get("via_directory") == cited]
-        self.assertEqual(sorted(c["citation"] for c in rows), members)
+        # A member may be cited through the directory by several documents; each contributes one row.
+        # The invariant is that the cited members are exactly the served set, so compare as a set.
+        self.assertEqual(sorted({c["citation"] for c in rows}), members)
         self.assertTrue(any(c["cited_from"] == "bindings/README.md" for c in rows))
 
     def test_ps_cited_directory_publishes_tracked_members_at_every_depth(self):
@@ -565,6 +723,40 @@ class StatusRecordChecks(unittest.TestCase):
                          status.conformance_corpus()["counts"]["total"])
         suppliers = blobs[f"{status.VIEWS_DIR}/suppliers.html"].decode("utf-8")
         self.assertEqual(suppliers.count("<tr><td><code>"), len(status.binding_catalog()["entries"]))
+        # Agreement with a committed source is only a claim about a page if the page was handed that
+        # source. The templates hold no read of their own and take no name from the reading layer, so
+        # every number above arrives as an argument; re-rendering from the derivation's own state must
+        # reproduce the published bytes, because a page that needed anything else could not be checked
+        # against this record at all.
+        self.assertEqual(layer_reads("status_render"), set(),
+                         f"a template reaches the tree or the host itself: "
+                         f"{sorted(layer_reads('status_render'))}")
+        self.assertEqual(layer_edges("status_render"), set(),
+                         f"a template imports another status layer: {sorted(layer_edges('status_render'))}")
+        provenance = status.provenance_files(self.record["candidate_version"])
+        published = set(self.paths) | {status.STATUS_FILE}
+        rendered = status_render.role_views(self.record, rows, status.normative_clauses(rows),
+                                            published, status.conformance_corpus(),
+                                            status.binding_catalog(), distribution, provenance)
+        self.assertEqual(rendered, {path: blobs[path] for path in rendered},
+                         "a role view is not a function of the state the derivation passes it")
+        self.assertEqual(sorted(rendered),
+                         sorted(f"{status.VIEWS_DIR}/{name}" for name in status.ROLE_VIEWS),
+                         "the template layer no longer renders exactly the declared audience pages")
+        # The provenance file names are handed to the landing page instead of read by it, so an
+        # invented pair has to appear on the rendered page and the committed pair must not. This is the
+        # read moving out of a template, checked by behaviour rather than by shape.
+        invented = ("gate-record.json", "freeze-manifest.json")
+        page = status_render.landing_page(self.record, invented).decode("utf-8")
+        self.assertIn(f"unchanged from <a href='/{invented[0]}'><code>", page,
+                      "the landing page names a gate record of its own choosing, not the one derived")
+        self.assertIn(f"manifest is served at <a href='/{invented[1]}'><code>", page,
+                      "the landing page names a freeze manifest of its own choosing, not the one derived")
+        for path in provenance:
+            self.assertNotIn(f"unchanged from <a href='/{path}'><code>", page,
+                             f"the landing page still derives {path} from the repository")
+            self.assertNotIn(f"manifest is served at <a href='/{path}'><code>", page,
+                             f"the landing page still derives {path} from the repository")
 
     def test_role_view_links_resolve_to_published_paths(self):
         """An audience page that links somewhere the surface does not serve is a dead reference."""
@@ -625,6 +817,101 @@ class StatusRecordChecks(unittest.TestCase):
             with self.subTest(view=name):
                 self.assertIn(f"href='/{path}'", index)
                 self.assertIn(self.paths[path]["sha256"], index)
+
+    def test_render_layer_performs_no_repository_or_host_access(self):
+        """The template layer cannot reach the tree or the host, by shape and by import alike.
+
+        `OAIF2-027` says the generated views are a derived rendering of the record. That is only true
+        while a page is a function of what it is handed, so this checks the two ways a template could
+        stop being one. An import census catches a module that would make access possible at all
+        (`os`, `subprocess`, `pathlib`, `shutil`) even before any call uses it; a call census catches
+        a read spelled without an import, through the builtins `open`, `__import__` or an attribute
+        read such as `Path.read_text`. A docstring that merely names these words is not evidence, so
+        both halves read the syntax tree. Red cases: a template opening a file, listing a directory,
+        running a process, or asking the interpreter which host it is on.
+        """
+        tree = ast.parse((ROOT / "oaif" / "status_render.py").read_text(encoding="utf-8"))
+        imported = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                imported |= {alias.name.split(".")[0] for alias in node.names}
+            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                imported.add(node.module.split(".")[0])
+        self.assertEqual(imported, RENDER_ALLOWED_IMPORTS,
+                         f"the template layer imports something it could reach the host with: "
+                         f"{sorted(imported - RENDER_ALLOWED_IMPORTS)}; it may take "
+                         f"{sorted(RENDER_ALLOWED_IMPORTS - imported)} back")
+        escaped = set()
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            func = node.func
+            if isinstance(func, ast.Name):
+                if func.id in HOST_BUILTINS:
+                    escaped.add(func.id)
+            elif isinstance(func, ast.Attribute):
+                # A method on a host module escapes whatever the module is; an attribute whose name is
+                # a filesystem verb escapes regardless of its owner. A builtin name used as a method --
+                # `re.compile` -- is not the builtin `compile`, so the two lists stay separate.
+                owner = func.value.id if isinstance(func.value, ast.Name) else ""
+                if owner in HOST_MODULES or func.attr in TREE_READS:
+                    escaped.add(f"{owner}.{func.attr}")
+        self.assertEqual(escaped, set(),
+                         f"a template read the tree or the host instead of the record: "
+                         f"{sorted(escaped)}")
+
+    def test_status_layer_edges_run_one_way_only(self):
+        """Neither lower layer may name the derivation, so the split cannot silently invert.
+
+        `oaif/status.py` composes the record from the reading layer and hands both to the templates; a
+        lower layer that imported it could re-derive state behind the record's back and the published
+        page would no longer be checkable against the published JSON. This walks the relative and
+        absolute package imports of `status_io.py` and `status_render.py` and requires an empty set of
+        edges into any status layer, then requires the derivation itself to take names from exactly
+        the two layers it is composed of. Red cases: `from . import status` in either lower layer, a
+        `from .status_io import` inside the templates, and the derivation losing one of its edges.
+        """
+        for module in ("status_io", "status_render"):
+            with self.subTest(layer=module):
+                self.assertEqual(layer_imports(module), set(),
+                                 f"oaif/{module}.py imports a status layer, so the layering is a cycle")
+        self.assertEqual(layer_imports("status"), {"status_io", "status_render"},
+                         "oaif/status.py no longer composes exactly the two lower layers")
+        for module in ("status", "status_io", "status_render"):
+            text = (ROOT / "oaif" / f"{module}.py").read_text(encoding="utf-8")
+            self.assertNotIn("import oaif.", text,
+                             f"oaif/{module}.py reaches its own package by absolute import")
+
+    def test_representative_page_digest_moves_only_with_the_record(self):
+        """A re-rendered page reproduces its published digest, and a changed record changes it.
+
+        Two assertions make this a pin rather than a tautology. First the equality: rendering the
+        managers view from the derived record and the derived distribution reproduces the bytes the
+        surface published, digest for digest -- the page is that function and nothing else. Then the
+        positive control, because an equality a template could satisfy from any input proves nothing:
+        adding a gate to a copy of the record, and changing one value of the distribution, must each
+        move the digest away from the published one. Red cases: a template that ignores an argument it
+        claims to render, and a template that stops depending on the record it is handed.
+        """
+        published = self.paths[f"{status.VIEWS_DIR}/managers.html"]["sha256"]
+        counts = status.gate_value_counts(self.record["gates"])
+        def digest(record, values):
+            return hashlib.sha256(status_render.managers_view(record, values)).hexdigest()
+        self.assertEqual(digest(self.record, counts), published,
+                         "a re-rendered audience page is not the byte the surface published")
+        moved = {
+            "one more gate": ({**self.record, "gates": {**self.record["gates"],
+                                                        "OAIF-TEST-CONTROL": "UNSET"}}, counts),
+            "one different count": (self.record, {**counts,
+                                                  next(iter(counts)): next(iter(counts.values())) + 1}),
+        }
+        for label, (record, values) in moved.items():
+            with self.subTest(control=label):
+                self.assertNotEqual(digest(record, values), published,
+                                    f"the published digest survived {label}, so the page does not "
+                                    f"depend on the state it is handed")
+
+
 class StatusCliChecks(unittest.TestCase):
     """The workflow calls this module directly; the CLI form is the published mechanism."""
 
