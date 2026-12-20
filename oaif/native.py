@@ -142,7 +142,9 @@ def c_abi(contract,p,value,provider):
     p=check_plan(contract,p,"c_abi_u32")
     n=checked_value(contract,p,value)
     provider.argtypes=[C.c_uint32];provider.restype=C.c_uint32
-    return _result(contract,p,provider(n))
+    got=provider(n)
+    if got!=n:fail("native","C ABI return differs from the observation")
+    return _result(contract,p,got)
 
 def dlpack_cpu(contract,p,value):
     """Actual NumPy DLPack exchange; borrowed read-only CPU memory, not GPU."""
@@ -155,6 +157,7 @@ def dlpack_cpu(contract,p,value):
     if consumer.shape!=(1,) or consumer.dtype!=np.dtype("uint32") or not np.shares_memory(producer,consumer):
         fail("native","DLPack shape/type/ownership mismatch")
     if consumer.flags.writeable:fail("native","borrowed observation must be read only")
+    if int(consumer[0])!=n:fail("native","DLPack borrowed tensor differs from the observation")
     return _result(contract,p,int(consumer[0]))
 
 def _hdf5():
@@ -218,6 +221,7 @@ def hdf5_roundtrip(contract,p,value):
                 fail("native","unexpected HDF5 extent")
             out=C.c_uint()
             _ok(lib.H5Dread(did,native,0,0,0,C.byref(out)))
+            if out.value!=n:fail("native","HDF5 dataset differs from the observation")
             return _result(contract,p,out.value)
         finally:
             if space is not None:lib.H5Sclose(space)
@@ -289,8 +293,10 @@ def mpi_local_peer(contract,p,value):
             ok(lib.MPI_Send(C.byref(buf),1,dtype,1,7,comm))
             buf.value=0
             ok(lib.MPI_Recv(C.byref(buf),1,dtype,1,8,comm,None))
+            if buf.value!=n:fail("native","MPI loopback delivery differs from the observation")
             return _result(contract,p,buf.value)
         ok(lib.MPI_Recv(C.byref(buf),1,dtype,0,7,comm,None))
+        if buf.value!=n:fail("native","MPI peer delivery differs from the observation")
         _result(contract,p,buf.value)
         ok(lib.MPI_Send(C.byref(buf),1,dtype,0,8,comm))
         return None
@@ -336,6 +342,7 @@ def onnx_cpu(contract,p,value,runner,library,version_prefix):
             fail("native","ONNX peer exit %d%s"%(r.returncode,": "+reason[-1] if reason else ""))
         try: d=int(r.stdout.strip())
         except ValueError:fail("native","invalid ONNX peer observation")
+        if d!=n:fail("native","ONNX Runtime identity output differs from the observation")
         return _result(contract,p,d)
 
 def automotive_frame(contract,p,value,provider):
@@ -393,6 +400,7 @@ def flatbuffers_u32(contract,p,value):
     if not o:fail("native","missing explicitly encoded value")
     result=t.Get(number_types.Uint32Flags,t.Pos+o)
     if result!=expected:fail("native","independent FlatBuffers check differs")
+    if result!=n:fail("native","FlatBuffers table field differs from the observation")
     return _result(contract,p,result)
 
 def arrow_c_data(contract,p,value,provider):
@@ -419,7 +427,9 @@ def arrow_c_data(contract,p,value,provider):
             fail("native","unexpected Arrow array")
         if not a.release or not s.release or not a.buffers or a.buffers[0] or not a.buffers[1]:
             fail("native","unexpected Arrow buffers or ownership")
-        return _result(contract,p,C.cast(a.buffers[1],C.POINTER(C.c_uint32))[0])
+        carried=C.cast(a.buffers[1],C.POINTER(C.c_uint32))[0]
+        if carried!=n:fail("native","Arrow C data buffer differs from the observation")
+        return _result(contract,p,carried)
     finally:
         if a.release:a.release(C.byref(a))
         if s.release:s.release(C.byref(s))
@@ -456,6 +466,7 @@ def fmi3_cs(contract,p,value,lib):
         if get(instance,C.byref(ref),1,C.byref(out),1)!=0:fail("native","FMI read failed")
         if terminate(instance)!=0:fail("native","FMI terminate failed")
         if get(instance,C.byref(ref),1,C.byref(out),1)!=3:fail("native","FMI fixture admitted post-terminate read")
+        if out.value!=n:fail("native","FMI Co-Simulation read differs from the observation")
         return _result(contract,p,out.value)
     finally:free(instance)
 
@@ -487,6 +498,7 @@ def parquet_column_u32(contract,p,value):
         column=table.column("observation")
         if table.num_rows!=1 or column.null_count:
             fail("native","unexpected Parquet row count or null")
+        if column[0].as_py()!=n:fail("native","Parquet column value differs from the observation")
         return _result(contract,p,column[0].as_py())
 
 GRPC_PROTO=(
@@ -575,6 +587,7 @@ def zenoh_keyexpr_u32(contract,p,value):
     finally:
         session.close()
     if len(received)!=1:fail("native","Zenoh delivery did not complete exactly once")
+    if received[0]!=n:fail("native","Zenoh sample differs from the observation")
     return _result(contract,p,received[0])
 
 def opcua_variable_u32(contract,p,value):
@@ -657,6 +670,7 @@ def mdf_channel_u32(contract,p,value):
         if np.dtype(channel.samples.dtype).name not in ("uint32","uint64"):
             fail("native","unexpected MDF channel data type")
         if len(channel.samples)!=1:fail("native","unexpected MDF sample count")
+        if int(channel.samples[0])!=n:fail("native","MDF channel sample differs from the observation")
         return _result(contract,p,int(channel.samples[0]))
 
 def _release(entity):

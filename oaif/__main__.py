@@ -90,9 +90,13 @@ def index_entries(record):
         raise InvalidContract("digest-index: expected a record this tool emitted")
     return entries
 
-def main():
+def main(argv=None):
+    # ``argv`` is the argument list without the program name, and defaults to the process's own.
+    # The suite drives this function in process, and reading only ``sys.argv`` left it no way to
+    # say which command it meant except by rebinding a process global that every later test in the
+    # same interpreter shares; a leaked binding would be measured as a CLI argument.
     parser = build_parser()[0]
-    args = parser.parse_args()
+    args = parser.parse_args(sys.argv[1:] if argv is None else argv)
     try:
         if args.command == "baseline-verify":
             print(json.dumps(baseline.verify(), sort_keys=True));return 0
