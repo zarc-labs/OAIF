@@ -891,7 +891,7 @@ carries `ONE_MEMBER_MODEL_REVIEW_ONLY`, the catalog still derives 8 model slices
 `NOT_ASSESSED_BY_REFERENCE_TOOL` with 0 fully qualified entries and the completion gate `BLOCKED`, and
 this section claims no external validator run, no admitted version and no native conformance result
 for any of them. The key is written in exactly two places in the assessor: the model projection at
-`oaif/models.py:260-262` and the DDS native slice at `oaif/dds_types.py:41`, both `NOT_ASSESSED`, and
+`oaif/models.py:274-276` and the DDS native slice at `oaif/dds_types.py:41`, both `NOT_ASSESSED`, and
 neither is a conformance verdict.
 
 The audit register located this claim at `bindings/README.md:65-68`. Measured at this revision those
@@ -901,8 +901,8 @@ projection claim is the paragraph at `bindings/README.md:58`, which is the sente
 files under `examples/bindings/models` and states that the published native schema and compiler tools
 are not run for these targets; its profile table is `bindings/README.md:47-56`, the classification
 sentence that an exact model projection is not a native toolchain qualification is
-`bindings/README.md:45`, the emission is `oaif/models.py:260-262`, and the scope token is written at
-`oaif/models.py:140`. `tests/test_environment_record.py` resolves the cited location and refuses a
+`bindings/README.md:45`, the emission is `oaif/models.py:274-276`, and the scope token is written at
+`oaif/models.py:143`. `tests/test_environment_record.py` resolves the cited location and refuses a
 citation that lands on a native-profile table row or on a line that states neither, so a pointer of
 that kind cannot recur unnoticed.
 

@@ -123,8 +123,8 @@ FILE_CITATION = re.compile(r"`((?:bindings|governance|specification|oaif|example
 CITATION_CLAIMS = {
     ("bindings/README.md", 58, 58): ("examples/bindings/models", "not run"),
     ("bindings/README.md", 45, 45): ("exact model projection", "not a native toolchain qualification"),
-    ("oaif/models.py", 260, 262): (PROJECTION_TOKEN, CONFORMANCE_KEY, NOT_ASSESSED),
-    ("oaif/models.py", 140, 140): (SCOPE_TOKEN,),
+    ("oaif/models.py", 274, 276): (PROJECTION_TOKEN, CONFORMANCE_KEY, NOT_ASSESSED),
+    ("oaif/models.py", 143, 143): (SCOPE_TOKEN,),
     ("oaif/dds_types.py", 41, 41): (CONFORMANCE_KEY, NOT_ASSESSED),
     ("oaif/baseline.py", 176, 176): ("release_eligibility", '"BLOCKED"'),
 }
