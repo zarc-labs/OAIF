@@ -1,8 +1,13 @@
 # Verification evidence retention record
 
 Status: authored governance record, review only. This file is not an approval, a review, an
-attestation, a retention certificate or a release decision, and it records none; `release_eligibility`
-in `governance/baseline-3.0.0.json` stays `BLOCKED`. It states, for the external audit finding
+attestation, a retention certificate or a release decision, and it records none. The `BLOCKED`
+disposition is the `release_eligibility` field that `assess()` in `oaif/qualification.py` and
+`verify()` in `oaif/baseline.py` put in the in-memory reports they return; the freeze manifest
+`governance/baseline-3.0.0.json` carries no such key -- an earlier sentence here named it in that
+artifact, and this correction records that the artifact does not hold it -- and the disposition
+field that record does carry is `status`, whose value read from the frozen bytes is
+`FROZEN_REVIEW_CANDIDATE`. It states, for the external audit finding
 OAIF-QA-037 (verification evidence not retained or retrievable after the run's records expire),
 what the consolidated verdict run produces, which of it is retained where and for how long, and --
 in the section titled below -- what is not retained and what that means for reproducibility.

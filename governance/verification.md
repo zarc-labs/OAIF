@@ -100,7 +100,7 @@ qualification or a release decision.
 As derived on 2026-12-20 from the tree carrying this file: the candidate global catalog contains 103
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 30 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 636 test methods,
+the completion gate stays BLOCKED. The consolidated suite in this tree is 644 test methods,
 counted by the same `def test_` rule `tests/test_spec_claims.py` gates this sentence with, so the
 figure moves with the suite instead of drifting from it.
 
@@ -790,8 +790,13 @@ here now, each read from its own job log. Thirty-five further settled `success` 
 runs, and one in-lineage push run that settled `failure` (run 50408664094), measured on 2026-12-20
 still have no row in this ledger; they are interim and superseded landings, and this
 change records that gap rather than inventing rows for it.
-Nothing here is an approval, an admission, a qualification or a release decision; no gate changes
-state, and `release_eligibility` in `governance/baseline-3.0.0.json` stays `BLOCKED`.
+Nothing here is an approval, an admission, a qualification or a release decision, and no gate
+changes state. The `BLOCKED` disposition is the `release_eligibility` field that `verify()` in
+`oaif/baseline.py` puts in the in-memory report it returns; the freeze manifest
+`governance/baseline-3.0.0.json` carries no such key -- a sentence this campaign wrote named it
+there, and this correction records that the named artifact does not hold it -- and the disposition
+field that record does carry is `status`, whose value read from the frozen bytes is
+`FROZEN_REVIEW_CANDIDATE`.
 
 ### Environment record for the restricted model projections (OAIF-QA-017)
 
@@ -918,3 +923,4 @@ What remains open, and the external artifact each leg needs:
   `external_binding_qualification` and `release_authorization` in `governance/release-gates.json` stay
   `NOT_RUN` and `NOT_GRANTED`, and nothing in this section is an approval, an admission, a
   qualification, an independent review or a release decision.
+
