@@ -12,7 +12,7 @@ Counts never include a row that names an external blocker. Mission section 20:
 
 | Domain | Total applicable obligations | Implemented | Integrated | Software verified | Independently verified | Hardware qualified | External blockers | Remaining |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Core semantics | 87 | 31 | 18 | 18 | 0 | 0 | 0 | 56 |
+| Core semantics | 85 | 29 | 16 | 16 | 0 | 0 | 0 | 56 |
 | Schema system | 4 | 3 | 3 | 3 | 0 | 0 | 0 | 1 |
 | Composition | 3 | 2 | 2 | 2 | 0 | 0 | 0 | 1 |
 | Compatibility | 5 | 3 | 3 | 3 | 0 | 0 | 0 | 2 |
@@ -40,12 +40,12 @@ Counts never include a row that names an external blocker. Mission section 20:
 | Vehicle data models | 12 | 4 | 2 | 2 | 0 | 0 | 0 | 8 |
 | Industrial networks | 13 | 7 | 1 | 1 | 0 | 0 | 0 | 6 |
 | Timing and realtime | 5 | 3 | 2 | 2 | 0 | 0 | 0 | 2 |
-| Verification and conformance | 26 | 4 | 4 | 4 | 0 | 0 | 0 | 22 |
+| Verification and conformance | 26 | 4 | 3 | 4 | 0 | 0 | 0 | 22 |
 | Research coverage | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
-| Governance and ecosystem | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
+| Governance and ecosystem | 7 | 3 | 3 | 3 | 0 | 0 | 0 | 4 |
 
-Across 423 records: 144 implemented,
-71 integrated, 71 software verified,
+Across 424 records: 145 implemented,
+71 integrated, 72 software verified,
 0 independently verified,
 0 hardware qualified,
 0 rows naming an external blocker.
@@ -54,7 +54,7 @@ Across 423 records: 144 implemented,
 
 | Record class | Rows |
 | --- | --- |
-| requirement | 71 |
+| requirement | 72 |
 | research_obligation | 80 |
 | interface_capability | 35 |
 | technology_target | 103 |
@@ -80,12 +80,35 @@ Across 423 records: 144 implemented,
 | --- | --- |
 | STRUCTURALLY_VALIDATED | 0 |
 | SEMANTICALLY_VALIDATED | 73 |
-| REFERENCE_IMPLEMENTATION_EXECUTED | 71 |
+| REFERENCE_IMPLEMENTATION_EXECUTED | 72 |
 | INDEPENDENT_IMPLEMENTATION_VERIFIED | 0 |
 | NATIVE_TARGET_INTEROPERABILITY_VERIFIED | 0 |
 | PHYSICAL_HARDWARE_QUALIFIED | 0 |
 | INDEPENDENTLY_APPROVED | 0 |
 | UNDECLARED | 279 |
+
+## Acceptance criteria
+
+Mission section 21's criteria, counted over every row. A row counts toward a criterion only
+where the criterion applies to it, so the columns do not sum to the record count.
+
+| Criterion | Satisfied | Not satisfied | Not applicable | Not assessed |
+| --- | --- | --- | --- | --- |
+| requirement_documented | 424 | 0 | 0 | 0 |
+| semantics_specified | 72 | 146 | 206 | 0 |
+| implementation_exists | 218 | 0 | 206 | 0 |
+| integration_established | 217 | 1 | 206 | 0 |
+| normal_behavior_verified | 218 | 0 | 206 | 0 |
+| refusal_behavior_verified | 213 | 5 | 206 | 0 |
+| limitations_explicit | 424 | 0 | 0 | 0 |
+| evidence_reproducible | 218 | 0 | 206 | 0 |
+| dependencies_and_rights_documented | 248 | 176 | 0 | 0 |
+| catalog_scope_accurate | 176 | 0 | 248 | 0 |
+| documentation_matches_implementation | 0 | 0 | 0 | 424 |
+
+0 of 424 rows satisfy every applicable criterion. The
+remaining rows are the work list, and `governance/external-qualification-plan.md` is what
+the register says stands between them and completion.
 
 This dashboard records measured reach. It is not an approval, a certification or a
 release admission; `governance/release-gates.json` holds those, separately, and this
