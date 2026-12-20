@@ -32,6 +32,12 @@ RELATION_DIVERGENT = "DIVERGENT_FROM_FROZEN_REVISION"
 RELATION_UNDETERMINED = "UNDETERMINED_HISTORY_ABSENT"
 VERDICT_RELATIONS = (RELATION_EQUAL, RELATION_ANCESTOR, RELATION_DIVERGENT, RELATION_UNDETERMINED)
 _HEX40 = re.compile(r"[0-9a-f]{40}")
+# Read-only git plumbing in this module measured ~0.035s per call on the campaign host, so the
+# bound below leaves three orders of magnitude: a fire means a stalled git (an index.lock held by
+# another process, a credential helper waiting on a terminal), not a busy machine. A stall is
+# refused rather than read as absence -- `cat-file -e` answering late is not evidence that a
+# commit object is missing, and an ancestry verdict derived from a hung probe would be invented.
+GIT_PROBE_SECONDS = 30
 
 
 def file_identity(path, limit=None, where="baseline"):
@@ -71,8 +77,14 @@ def file_identity(path, limit=None, where="baseline"):
 
 
 def _git_rc(*args):
-    """Exit status of a read-only git plumbing call; a missing object is a status, never a crash."""
-    return subprocess.run(["git", *args], cwd=repo_root(), capture_output=True).returncode
+    """Exit status of a bounded read-only git call; a missing object is a status, never a crash."""
+    try:
+        return subprocess.run(["git", *args], cwd=repo_root(), capture_output=True,
+                              timeout=GIT_PROBE_SECONDS).returncode
+    except subprocess.TimeoutExpired:
+        fail("baseline", f"git {' '.join(args)} exceeded its {GIT_PROBE_SECONDS}s bound: a stalled "
+                         "plumbing call is not evidence that an object is absent, so the ancestry "
+                         "question is refused instead of answered from a hung probe")
 
 
 def _commit_exists(revision):
@@ -213,10 +225,14 @@ def verify(report=None):
 def _git(*args):
     try:
         return subprocess.run(["git", *args], cwd=repo_root(), check=True,
-                       capture_output=True).stdout
+                              capture_output=True, timeout=GIT_PROBE_SECONDS).stdout
     except FileNotFoundError:
         fail("baseline", "git is required: the freeze inventory is the tracked inventory this "
                          "repository reports, and only git can enumerate it")
+    except subprocess.TimeoutExpired:
+        fail("baseline", f"git {' '.join(args)} exceeded its {GIT_PROBE_SECONDS}s bound: the tracked "
+                         "inventory could not be enumerated, and a census that never completed "
+                         "would attest a tree this module did not read")
     except subprocess.CalledProcessError as exc:
         # A non-zero git status usually means the working directory is not a repository at all
         # (exit 128); name the command so the reader sees which census could not be taken.

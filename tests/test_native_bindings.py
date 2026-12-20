@@ -8,6 +8,14 @@ from oaif.contract import ROOT,load,InvalidContract
 from oaif.native_pins import ONNXRUNTIME_SDK_INPUT
 from oaif import native
 
+# Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
+# puts only the repository root there. Every child process this module starts is routed
+# through this one bounded helper, so no probe can hang the campaign (OAIF-QA-020).
+try:
+    from probe_bounds import GIT_BOUND_SECONDS, check_output_bounded
+except ImportError:
+    from tests.probe_bounds import GIT_BOUND_SECONDS, check_output_bounded
+
 EX=ROOT/"examples/bindings/observation.yaml"
 VALUES=("0","1","305419896","4294967295")
 
@@ -580,8 +588,8 @@ class NativeBindings(unittest.TestCase):
                                    f"the record no longer describes a full {name}")
                 self.assertIn(f"/v{record['version']}/",row["url"],
                               f"the URL for {name} does not name the release the record claims")
-        listed=subprocess.run(["git","ls-files","-z"],cwd=ROOT,capture_output=True,check=True)
-        tracked=[rel for rel in listed.stdout.decode("utf-8","surrogateescape").split("\0") if rel]
+        listed=check_output_bounded(["git","ls-files","-z"],cwd=ROOT,bound=GIT_BOUND_SECONDS)
+        tracked=[rel for rel in listed.decode("utf-8","surrogateescape").split("\0") if rel]
         blobs={rel:(ROOT/rel).read_bytes() for rel in tracked if (ROOT/rel).is_file()}
         for name,digest in sorted(digests.items()):
             needle=digest.encode()

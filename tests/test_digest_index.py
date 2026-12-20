@@ -5,7 +5,6 @@ import os
 import pathlib
 import random
 import shutil
-import subprocess
 import tempfile
 import unicodedata
 import unittest
@@ -23,6 +22,14 @@ from oaif.digest_index import (ARTIFACT_SET, CATALOG_ARTIFACT, COLLATION, FORMAT
                                qualification_artifacts, output_target, read_artifact,
                                record_target, sort_paths, summary, verify, write)
 from oaif.qualification import template
+
+# Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
+# puts only the repository root there. Every child process this module starts is routed
+# through this one bounded helper, so no probe can hang the campaign (OAIF-QA-020).
+try:
+    from probe_bounds import LINK_BOUND_SECONDS, run_bounded
+except ImportError:
+    from tests.probe_bounds import LINK_BOUND_SECONDS, run_bounded
 
 
 def make_link(target, link):
@@ -45,8 +52,8 @@ def make_link(target, link):
     except (OSError, NotImplementedError):
         pass
     if os.name == "nt":
-        result = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)],
-                                capture_output=True)
+        result = run_bounded(["cmd", "/c", "mklink", "/J", str(link), str(target)],
+                             capture_output=True, bound=LINK_BOUND_SECONDS)
         if result.returncode == 0 and os.path.lexists(link):
             return "junction"
     return None
