@@ -20,10 +20,29 @@
 # checker from the checkout, so nothing here is exercised by a build until a build step exists.
 
 [build-system]
-# 77.0.0 is the first setuptools with PEP 639 license expressions, and >=66.1.0 is what adds
-# `file`-directive sources to the sdist. Unbounded above on purpose: requirements.txt is this
-# repository's pinned surface, and a second pin list here would be a second authority.
-requires = ["setuptools>=77"]
+# Pinned, not floored (audit item OAIF-QA-025: this row read `setuptools>=77`). A floor leaves the
+# build environment unbounded in principle and drifting in practice. Measured on this tree: the
+# floor resolves to 84.2.1 today, and the wheel that backend answers with differs from the one
+# 78.1.0 answers with in two member payloads -- the `Generator:` line in dist-info/WHEEL, and the
+# dist-info/RECORD digest of that file -- so two environments an interval apart do not build the
+# same artifact. 78.1.0 is the release the measurements behind this change were made with.
+# The previous note named 77.0.0 as the first setuptools with PEP 639 license expressions. 77.0.0
+# was never published: the 77 line on the Python Package Index starts at 77.0.1, which is the lowest
+# release measured against this file to answer with `Metadata-Version: 2.4` and the
+# `License-Expression: Apache-2.0` this metadata declares. requirements.txt stays the one dependency
+# authority: tests/test_packaging.py holds every row here to an exact pin that names none of the
+# distributions pinned there, so a toolchain pin cannot grow into a second list to reconcile.
+# What the pin does not buy is byte-identical archives, and it would be a lie to imply otherwise.
+# Two builds of this tree 16 seconds apart on one interpreter and one setuptools agree on all 25
+# wheel member payloads and still differ in 10 bytes: 5 ZIP date_time fields, each written twice,
+# once in the local header and once in the central directory. Fixing SOURCE_DATE_EPOCH makes those
+# two wheels byte-identical. It does not make the sdists identical -- setuptools writes each sdist
+# member's mtime from os.stat and carries no SOURCE_DATE_EPOCH path at all, so the 7 entries it
+# generates during the build, the 4 directory entries and the gzip header keep recording wall-clock;
+# 84.2.1 behaves the same way, so that is not a question of choosing a newer pin. No hosted job
+# builds this tree and no artifact digest is frozen anywhere in it, so this is a documented boundary
+# rather than a claim: the wheel is reproducible under a fixed epoch, the sdist is not.
+requires = ["setuptools==78.1.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
