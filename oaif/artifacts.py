@@ -23,12 +23,13 @@ from .payload import pin
 
 REVIEW_VALUE_FORMAT = f"oaif.value/{__version__}"
 REVIEW_PAYLOAD_FORMAT = f"oaif.review-payload/{__version__}"
-# Names the structural schemas these entry points apply. The schema argument at each
-# structural() call site below is written as a string literal on purpose: tests/
-# test_artifact_classes.py discovers wiring with a regex over that literal and does not
-# follow a module constant, so a constant-valued call site would read as unapplied.
-# test_ac_structural_call_sites_use_schema_name_literals keeps these bindings and the
-# literals from drifting apart.
+# Names the structural schemas these entry points apply, and the single authority for them:
+# each structural() call site below reads these bindings instead of restating a path, so the
+# module and its tests agree on one spelling of each schema. The gate
+# test_ac_structural_call_sites_use_schema_name_literals holds each call site to this table by
+# reading the schema name an entry point hands the validator at runtime, so a call site that is
+# absent, delegated away or pointed at another file fails it rather than passing a search over
+# this module's source text.
 REVIEW_VALUE_SCHEMA = "value.schema.json"
 REVIEW_PAYLOAD_SCHEMA = "review-payload.schema.json"
 # Both review artifact classes are canonical UTF-8 JSON documents, so their media type is
@@ -39,7 +40,7 @@ REVIEW_MEDIA_TYPE = "application/json"
 def validate_review_value(document: dict[str, Any]) -> dict[str, Any]:
     """Structure of an oaif.value/3.0.0 document; not a value or type check."""
     check_tree(document)
-    structural(document, "value.schema.json")
+    structural(document, REVIEW_VALUE_SCHEMA)
     encoded = canonical(document)
     if len(encoded) > MAX_BYTES:
         fail("value", "review value document exceeds 1 MiB")
@@ -66,7 +67,7 @@ def validate_review_payload(envelope: dict[str, Any],
     the media type and canonical byte bound of the class are reported with it.
     """
     check_tree(envelope)
-    structural(envelope, "review-payload.schema.json")
+    structural(envelope, REVIEW_PAYLOAD_SCHEMA)
     if contract is not None and (not isinstance(contract, dict)
                                  or not {"id", "version"} <= contract.keys()):
         fail("contract", "supply the candidate contract document the envelope pins")

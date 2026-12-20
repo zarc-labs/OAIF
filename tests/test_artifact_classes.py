@@ -9,7 +9,7 @@ import unittest
 
 from jsonschema import Draft202012Validator
 
-from oaif import __version__
+from oaif import __version__, artifacts
 from oaif.artifacts import (REVIEW_MEDIA_TYPE, REVIEW_PAYLOAD_FORMAT,
                             REVIEW_PAYLOAD_SCHEMA, REVIEW_VALUE_FORMAT,
                             REVIEW_VALUE_SCHEMA, validate_review_payload,
@@ -71,6 +71,34 @@ def wired_schemas():
     for path in sorted(CODE_DIR.glob("*.py")):
         found.update(SCHEMA_ARG_RX.findall(path.read_text(encoding="utf-8")))
     return found
+
+
+def applied_schemas(entry, *arguments):
+    """(schema names, refusal) for an entry point run once, observed at runtime.
+
+    A recording stand-in replaces the structural binding this module imported, forwards every call
+    unchanged, and is put back whatever the entry point does. The call sites are therefore read from
+    the running function rather than from its source text: a string literal, a module constant or any
+    other expression all report the name actually resolved, while a call site that is commented out,
+    deleted, or repointed at another file reports that instead. Each name is recorded before the
+    forwarded call, so a mis-wiring that makes the entry point refuse its own valid record still
+    arrives here as the name it used rather than as that refusal's unrelated message.
+    """
+    recorded, refusal = [], None
+    real = artifacts.structural
+
+    def spy(document, schema):
+        recorded.append(schema)
+        return real(document, schema)
+
+    artifacts.structural = spy
+    try:
+        entry(*arguments)
+    except InvalidContract as exc:
+        refusal = str(exc)
+    finally:
+        artifacts.structural = real
+    return recorded, refusal
 
 
 def object_nodes(node, trail):
@@ -236,14 +264,43 @@ class ArtifactClassChecks(unittest.TestCase):
                 self.assertIn(path.name, text)
 
     def test_ac_structural_call_sites_use_schema_name_literals(self):
-        source = (CODE_DIR / "artifacts.py").read_text(encoding="utf-8")
-        found = SCHEMA_ARG_RX.findall(source)
-        self.assertEqual(sorted(found), sorted([REVIEW_VALUE_SCHEMA, REVIEW_PAYLOAD_SCHEMA]),
-                         "an intake schema is not applied at a discoverable string-literal "
-                         f"call site; found {found}")
-        self.assertNotRegex(source, r"structural\([^()]*?,\s*REVIEW_[A-Z_]+_SCHEMA\s*\)",
-                            "a structural call site went back to a module constant, which the "
-                            "discovery regex above cannot follow")
+        # Which schema each review intake applies is measured by running it, never by searching the
+        # module's text. A comment naming a call site used to satisfy this gate while the function
+        # applied no schema at all, and the same comment kept a constant-valued call site from
+        # reading as wired; oaif/artifacts.py now binds its own REVIEW_*_SCHEMA table at each site.
+        # The function name is unchanged because specification/requirements.md cites it for
+        # OAIF2-032 and tests/test_traceability.py resolves that citation in both directions.
+        expected = {"validate_review_value": [REVIEW_VALUE_SCHEMA],
+                    # The envelope applies its own class and then hands the document half to the value
+                    # intake, so one run shows both bindings. Losing that delegation would seal an
+                    # unvalidated document that the intake still reports as valid, and no search of
+                    # the source text could tell the two states apart.
+                    "validate_review_payload": [REVIEW_PAYLOAD_SCHEMA, REVIEW_VALUE_SCHEMA]}
+        for entry, function, document in (
+                ("validate_review_value", validate_review_value, VALUE),
+                ("validate_review_payload", validate_review_payload, ENVELOPE)):
+            applied, refusal = applied_schemas(function, copy.deepcopy(document))
+            with self.subTest(entry=entry):
+                self.assertEqual(applied, expected[entry],
+                                 f"{entry} does not apply exactly the schema the module declares for "
+                                 f"its class; expected {expected[entry]}, applied {applied}")
+                self.assertIsNone(refusal,
+                                  f"{entry} refused a record its own fixture carries: {refusal}")
+                for name in applied:
+                    self.assertTrue((SCHEMA_DIR / name).is_file(),
+                                    f"{entry} applies {name}, which is not a committed schema")
+                # Comparing a call site to the table alone would still pass if the table itself were
+                # pointed at the wrong class, so the accepted record is checked against the resource
+                # that was actually applied and against the sibling it must not have been.
+                first = applied[0]
+                self.assertTrue(accepts(read_local_schema(first), copy.deepcopy(document)),
+                                f"{entry} returned a valid record that {first} refuses, so this call "
+                                "site and its table agree only because both are wrong")
+                lookalike = sorted(other for other in REVIEW_SCHEMAS if other != first
+                                   and accepts(read_local_schema(other), copy.deepcopy(document)))
+                self.assertEqual(lookalike, [],
+                                 f"{entry} accepted a record {lookalike} also accepts, so applying "
+                                 "it would not prove which review class was wired")
 
     def test_ac_review_value_canonical_byte_bound_is_enforced(self):
         under = dict(VALUE, value="x" * (MAX_BYTES - 64))
