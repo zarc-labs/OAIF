@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "4a6b43b01f7c2a8401b54cab1ffbdf7090cffc61",
-  "last_settled_verdict_run": 50634870685,
-  "last_settled_verdict_tests": 578,
-  "last_settled_verdict_revision": "0efd636efe4adaa2799dbc3036db0096b6576fdc",
+  "source_revision": "e69c7057419e90742c2b9f36b43fe9a0f7b7c3f6",
+  "last_settled_verdict_run": 50694391665,
+  "last_settled_verdict_tests": 925,
+  "last_settled_verdict_revision": "833f7f10480d9732f0c1c2c2d37532d46a919ddc",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -664,8 +664,8 @@
     },
     {
       "path": "governance/design-freeze.md",
-      "sha256": "731892618d39d443ede72b2eb78c3d54491e4c2bbb97f7b9c077718b91756957",
-      "size": 8422
+      "sha256": "1858a5c6b4f216cd11a8c34405437e463789de1f6cf81ac4910cc48b2fac4309",
+      "size": 8528
     },
     {
       "path": "governance/evidence-retention.md",
@@ -694,8 +694,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "9b6c20f7ed0f2f30b595f081faaf7d456021f71f21ea77cefdf6850b0e17fc44",
-      "size": 140811
+      "sha256": "20ebbafdc33029c38e92609c7d6254a402a77f3ad9b2d37f3392cf25e151ed8c",
+      "size": 143666
     },
     {
       "path": "oaif/__init__.py",
@@ -704,8 +704,8 @@
     },
     {
       "path": "oaif/__main__.py",
-      "sha256": "8cc53af5aaa36fe54d026cb1470018440e6a2d7b7b31ec11439d36200d9f4f7d",
-      "size": 19639
+      "sha256": "8ae61c2c3fd66dcba04708bda5f8b238e847063f0be295d410a593052952e570",
+      "size": 19754
     },
     {
       "path": "oaif/architecture.py",
@@ -899,8 +899,8 @@
     },
     {
       "path": "oaif/qualification.py",
-      "sha256": "ce94a5312c97e17830c90c1dad4809ee509d58c0ab683e457cc797d72063987f",
-      "size": 33948
+      "sha256": "96678c3cfcc687c1fd8846a7c04e38201cd601afe58299445437bb8d19816f16",
+      "size": 34794
     },
     {
       "path": "oaif/register.py",
@@ -949,8 +949,8 @@
     },
     {
       "path": "oaif/value.py",
-      "sha256": "e029b3e37951ed146a5f3b25e4eedcdf9043c214513309df8b708997cf99a290",
-      "size": 13098
+      "sha256": "dfb30a9e4c00d8f1a98f9190cce78953120ad95a801bc7c1dbc24fda56b66c5e",
+      "size": 13497
     },
     {
       "path": "oaif/vocabulary.py",
