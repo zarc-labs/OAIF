@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "25645dd074f9a6d0002c48cae534e403863a202b",
+  "source_revision": "c95180f41af3dac338f33e8f8dde1ed2613aecc8",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -569,8 +569,8 @@
     },
     {
       "path": "oaif/native.py",
-      "sha256": "d0329e0c20ada81c06c0b7c2c5b3783bcb9e91645cbfb1f8bdd618f86686e2d3",
-      "size": 419150
+      "sha256": "bcc07a5e6d022de3975c35f865092f02ab7edae0dc839c48a6ef385af22bf2f0",
+      "size": 420268
     },
     {
       "path": "oaif/native_pins.py",
@@ -914,8 +914,8 @@
     },
     {
       "path": "tests/test_native_bindings.py",
-      "sha256": "aa4b64d98563561ed0ddba57a2d7093c250e8c73395f1761e2d64c430bc0d30d",
-      "size": 39543
+      "sha256": "1f8517cfa002274649a7088a6e98246a46f7bad1572fb194c4cdd4c1d22fcf9b",
+      "size": 45965
     },
     {
       "path": "tests/test_native_cuda_host_bindings.py",
