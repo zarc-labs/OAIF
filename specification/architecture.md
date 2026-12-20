@@ -80,24 +80,25 @@ Every module of the package appears exactly once, with its layer and its permitt
 | `__main__` | L4 | `artifacts`, `baseline`, `catalog`, `composition`, `contract`, `digest_index`, `interop`, `models`, `native`, `payload`, `qualification`, `value`, `wire` |
 | `artifacts` | L3 | `contract`, `payload` |
 | `baseline` | L3 | `catalog`, `contract` |
-| `catalog` | L2 | `contract`, `models`, `native`, `wire` |
+| `catalog` | L2 | `contract`, `profile_registry` |
 | `composition` | L3 | `contract`, `outcome` |
 | `contract` | L1 | — |
 | `dds_types` | L2 | `models` |
 | `digest_index` | L3 | `baseline`, `contract` |
 | `interop` | L3 | `contract`, `payload`, `qualification` |
-| `models` | L2 | `contract`, `wire` |
-| `native` | L2 | `contract`, `native_pins`, `wire` |
+| `models` | L2 | `contract`, `profile_registry`, `wire` |
+| `native` | L2 | `contract`, `native_pins`, `profile_registry`, `wire` |
 | `native_pins` | L2 | — |
 | `outcome` | L1 | `contract` |
 | `payload` | L2 | `contract`, `value`, `wire` |
+| `profile_registry` | L2 | `contract`, `native_pins` |
 | `qualification` | L3 | `catalog`, `contract`, `payload` |
 | `status` | L3 | `baseline`, `catalog`, `contract` |
 | `value` | L1 | `contract` |
 | `vocabulary` | L2 | `catalog`, `contract`, `models`, `native`, `wire` |
-| `wire` | L2 | `contract`, `value` |
+| `wire` | L2 | `contract`, `profile_registry`, `value` |
 
-`contract` is the fan-in maximum, imported by 16 of the 19 named modules. Only the four sites named below reach a module from inside a function body.
+`contract` is the fan-in maximum, imported by 17 of the 20 named modules. Only the four sites named below reach a module from inside a function body.
 
 ### Nested import sites
 
@@ -105,9 +106,9 @@ Four intra-package imports sit inside a function body. Each is a deliberate brea
 
 | Source | Target | Site | Why it is nested |
 |---|---|---|---|
-| `contract` | `outcome` | `oaif/contract.py:562` | `outcome` imports `contract.fail` at module scope, so a module-level import of `outcome` would close a two-module cycle. Nesting the import keeps the module-scope graph acyclic: `contract` and `outcome` form one strongly connected component only when nested edges are counted. |
-| `native` | `wire` | `oaif/native.py:310` | The ONNX identity graph builds its varint framing locally, so the wire helper is pulled in only by the slice that needs it. |
-| `native` | `dds_types` | `oaif/native.py:696` | `dds_types` imports `cyclonedds` at module scope, so a module-level import would make a vendor SDK mandatory on the authoring path. `tests/test_release_gates.py::test_no_mandatory_runtime_dependencies` guards this exact site by name. |
+| `contract` | `outcome` | `oaif/contract.py:621` | `outcome` imports `contract.fail` at module scope, so a module-level import of `outcome` would close a two-module cycle. Nesting the import keeps the module-scope graph acyclic: `contract` and `outcome` form one strongly connected component only when nested edges are counted. |
+| `native` | `wire` | `oaif/native.py:263` | The ONNX identity graph builds its varint framing locally, so the wire helper is pulled in only by the slice that needs it. |
+| `native` | `dds_types` | `oaif/native.py:649` | `dds_types` imports `cyclonedds` at module scope, so a module-level import would make a vendor SDK mandatory on the authoring path. `tests/test_release_gates.py::test_no_mandatory_runtime_dependencies` guards this exact site by name. |
 | `__main__` | `contract` | `oaif/__main__.py:147` | The unpack path reads a size bound only when a payload command is selected. |
 
 ## Resource and liveness non-claims

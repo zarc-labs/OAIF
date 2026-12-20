@@ -59,11 +59,11 @@ LIVENESS_TOKEN = re.compile(r"watchdog|heartbeat", re.I)
 
 # Citations whose *content*, not merely their line number, is load-bearing.
 LOAD_BEARING = {
-    "oaif/contract.py:562": "from .outcome import",
-    "oaif/native.py:696": "from .dds_types import",
-    "oaif/native.py:310": "from .wire import",
+    "oaif/contract.py:621": "from .outcome import",
+    "oaif/native.py:649": "from .dds_types import",
+    "oaif/native.py:263": "from .wire import",
     "oaif/__main__.py:147": "from .contract import",
-    "oaif/native.py:3609": "importlib.import_module",
+    "oaif/native.py:3562": "importlib.import_module",
     "schemas/interface.schema.json:756": "monotonic",
     ".github/workflows/verify.yml:26": "timeout-minutes",
     ".github/workflows/publish.yml:62": "timeout-minutes",
