@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "0380990339ec7caf72b733b76de30bbf967ea8ed",
+  "source_revision": "fada04dcd0943f046ba73ad7639a1e9bcf5740bc",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "27a01e52ab7de50255e02b82468f89d791bc839c77e007c44ac8569a3628629a",
-      "size": 16176
+      "sha256": "6f28f5d887e2c0035df6121beaffa8ad737b898de0b4415ccb9b7a43f4d3cd12",
+      "size": 16552
     },
     {
       "path": ".gitignore",
@@ -59,13 +59,13 @@
     },
     {
       "path": "CODE_OF_CONDUCT.md",
-      "sha256": "c715b58fc84642338373a649b747b19205eacfc20de6f99ac1f8fdd2234717f9",
-      "size": 5988
+      "sha256": "49e4c73dafe1b2e86b2ec8894205fe27b46d71c773392903a4f255fca3a1710b",
+      "size": 7246
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "4ed43f8c3b0851ac1f738eee98cfffd471873d78ca72083c7dbbb9f61dc93cae",
-      "size": 3659
+      "sha256": "682060bf575564da2f8db02b7fd9d4848e2c89542bf63c70fa578550f97b95e4",
+      "size": 6477
     },
     {
       "path": "LICENSE",
@@ -79,8 +79,8 @@
     },
     {
       "path": "SECURITY.md",
-      "sha256": "0b4464e6e29b06de04f6caf67b060ff74faaeb889dcfc5faf62393f3d5767d0d",
-      "size": 559
+      "sha256": "68b34387d0cd59485a601015cd975d3a494ea61067c6cebcad1ceb9c82ffa61b",
+      "size": 5929
     },
     {
       "path": "SUPPORT.md",
@@ -519,8 +519,8 @@
     },
     {
       "path": "oaif/__main__.py",
-      "sha256": "edd44eaa5ebf0cdc80ad804ed55e8dc2747880425be406b11995c8b9512dcfd1",
-      "size": 15154
+      "sha256": "fdc47a8dc1bff0e820305001b322d67ff9578f9f3f56828691fb3138f6e0dba2",
+      "size": 14729
     },
     {
       "path": "oaif/artifacts.py",
@@ -734,8 +734,8 @@
     },
     {
       "path": "specification/engineering-guide.md",
-      "sha256": "ee06b85a7ff53a49a8fbd7e370e4a06bf21fe5bd798f62e4aa54e2687d23f503",
-      "size": 14762
+      "sha256": "1c68fd21665f09d35843bd7b525cb80c75c24ab9e848e651bfc8306db64c1fa8",
+      "size": 14844
     },
     {
       "path": "specification/future-interoperability.md",
@@ -829,8 +829,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "eb3b2e81f253adee69c9f248ebcc407974b389568364ce16077556a7d8524be4",
-      "size": 46887
+      "sha256": "2985dcd3bf70a054031830b9e81ea44ed8b9bc0ff4757d57dd2e57c5c28e1810",
+      "size": 48480
     },
     {
       "path": "tests/test_composition_semantics.py",
