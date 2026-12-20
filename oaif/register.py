@@ -721,17 +721,30 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
 
     for language in section_bullets(11, "Support:"):
         slug_name = slug(language)
+        tree_rel = f"sdk/{slug_name}/manifest.json"
+        committed = slug_name in sdk_trees
         rows.append({
             "id": f"SDK-{slug_name}", "record_class": "language_sdk", "title": language,
             "source": f"{MISSION_DOC} section 11",
             "requirement_reference": [f"{MISSION_DOC} section 11"],
-            "implementation_location": [], "technology_target": None, "evidence": [],
+            # The generator module derives the tree and the manifest pins it: the row points at the
+            # bytes a reader can go and hash, not at a claim that they were compiled or published.
+            "implementation_location": ["oaif/sdk.py"] if committed else [],
+            "technology_target": None,
+            "evidence": [tree_rel] if committed else [],
             "known_limitations": (
-                f"A tree is committed under sdk/{slug_name}/ while this row cites no publication or "
-                "reproduction digest for it." if slug_name in sdk_trees else
+                f"A tree is committed under sdk/{slug_name}/ and its manifest.json pins every "
+                "artifact's octets and sha256 over one canonical contract and review value, but the "
+                "generator records GENERATED_NOT_COMPILED: no toolchain ran to compile these "
+                "sources, and no publication or reproduction digest exists for them." if committed else
                 "No SDK artifact for this language is committed."),
             "next_action": "", "domain": "Programming languages",
-            "implementation_status": "NOT_IMPLEMENTED", "verification_status": "NOT_RUN",
+            # The artifact exists, which is the section 20 sense the TCK rows use; verification
+            # stays NOT_RUN because no compilation, publication or independent reproduction is
+            # recorded for any tree, and the interpreter round-trips tests/test_sdk.py runs are
+            # this repository's own runs, not evidence about another implementation.
+            "implementation_status": "IMPLEMENTED" if committed else "NOT_IMPLEMENTED",
+            "verification_status": "NOT_RUN",
         })
 
     for capability in section_bullets(6):
