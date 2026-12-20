@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "beb15dff3da7764819242de8de54516c03080463",
+  "source_revision": "b5a841d8071571a7f46cf7950610a829db915356",
   "last_settled_verdict_run": 50634870685,
   "last_settled_verdict_tests": 578,
   "last_settled_verdict_revision": "0efd636efe4adaa2799dbc3036db0096b6576fdc",
@@ -69,13 +69,13 @@
     },
     {
       "path": ".github/workflows/verify-coverage.yml",
-      "sha256": "d8ca5850a2d4da034808a834cc8fa4ebb03b9427b81bf9cd74091ce51088c366",
-      "size": 65631
+      "sha256": "bae4dea11df729da2667940224796371f387e60878115484ed1f65e06938baef",
+      "size": 66673
     },
     {
       "path": ".github/workflows/verify-portable.yml",
-      "sha256": "3000363bddd14d30f9781acbc3ae2898da1143bd16d70abea601595cd3cacd19",
-      "size": 16709
+      "sha256": "5b74e15e99a6762be9037860e3b464ebeb8bd50450c2bac77d50337262b3b859",
+      "size": 17929
     },
     {
       "path": ".github/workflows/verify-typing.yml",
@@ -84,8 +84,8 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "88dae3cbf22f12f4f7c7726432519de62f06329149e6305e438e9f3ab1b1a778",
-      "size": 50062
+      "sha256": "a43e8ddbe0945b13c44a2efc048fa73390502abf3434aa3f547a8e9575b8d71c",
+      "size": 50083
     },
     {
       "path": ".gitignore",
@@ -904,8 +904,8 @@
     },
     {
       "path": "oaif/register.py",
-      "sha256": "6bcf1d8726df0284b7793979570a0c8b2dfec0f9e435920edb76b486e7f25004",
-      "size": 103215
+      "sha256": "e7eef108f6107d28a85e2b5987a82a080f689558ce7156f0fdce53c8a61aa995",
+      "size": 103973
     },
     {
       "path": "oaif/sdk.py",
@@ -964,13 +964,13 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "211a0f4be34b6dbf377f6968c3a8211e51a815f5248da366efa23e94c83bc3d8",
-      "size": 6692
+      "sha256": "00233729bf1fb33428696bc3d62a6feb9c24c2bbfd5ffcbf2f13782b64b50e70",
+      "size": 6921
     },
     {
       "path": "requirements-verification.txt",
-      "sha256": "41b8f55800c55ba7de54364173db996102ba07c4f8e27540642276587d3bb913",
-      "size": 28025
+      "sha256": "77ea5a07468b5c81e8843665cef31955ebd3506608c9817f8a6856fbd6974a33",
+      "size": 28026
     },
     {
       "path": "requirements.txt",
@@ -1269,8 +1269,8 @@
     },
     {
       "path": "specification/architecture.md",
-      "sha256": "9f1f0e02a51cf5baa2aba139d4245f086804e3b0bd3a1eb29c38681428944d45",
-      "size": 23040
+      "sha256": "69a45cc8d94648dc51a310ba90bd38393a6cc5e9a5ec9d6c35461e259e2e5e61",
+      "size": 25573
     },
     {
       "path": "specification/assurance.md",
@@ -1679,8 +1679,8 @@
     },
     {
       "path": "tests/mutation_probe.py",
-      "sha256": "7f2dd0d0405ba7cf77d8cf61e7153fbbb076d5fdeafa222bec6367df31c5052a",
-      "size": 20011
+      "sha256": "1ef3834c6d858af8afec0d66e3a46ed49a775cd4d6b4b0581c4c69f1008206d7",
+      "size": 22267
     },
     {
       "path": "tests/peers/arrow_observation.c",
@@ -1729,8 +1729,8 @@
     },
     {
       "path": "tests/test_architecture_inventory.py",
-      "sha256": "1e17fe2a03360a669d5d9bc54dde9f656710d666709682812c296be7233ae4a8",
-      "size": 28207
+      "sha256": "65594665e0fb749e3128c29c974d39ffe9f9e94eb8c137e3bfc5b57c445a8a0e",
+      "size": 28221
     },
     {
       "path": "tests/test_artifact_classes.py",
@@ -1764,8 +1764,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "b230805cb41f1ae9ce911688d0a9217095e4c9c4a8fba541293f59ba60a0f521",
-      "size": 108039
+      "sha256": "923f7f0e631da735ef1584420c1184724ece93ffe9eaf61351efb90990854ac9",
+      "size": 108212
     },
     {
       "path": "tests/test_completion_register.py",
@@ -1874,8 +1874,8 @@
     },
     {
       "path": "tests/test_layer_contract.py",
-      "sha256": "d7a3c7fed17a8d144cc8fa792cf83e02dfa57c9f9098fb6022a515244f89bc00",
-      "size": 9922
+      "sha256": "8cde7e421d57fcb4717f1a2df6ad17053275d9df8bd235e91f366fcbd6fa1642",
+      "size": 10344
     },
     {
       "path": "tests/test_model_bindings.py",
@@ -1984,8 +1984,8 @@
     },
     {
       "path": "tests/test_qualification.py",
-      "sha256": "71247c509384fea6386e8c894230c57b7d755012e2da57400fc416bc5b5dde2a",
-      "size": 22021
+      "sha256": "7d74ee88d7b94ec3ef5251f33a09d2ce0cc92d19debaedc70a712607124b0c1c",
+      "size": 22833
     },
     {
       "path": "tests/test_record_key_claims.py",
