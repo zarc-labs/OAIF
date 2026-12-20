@@ -41,7 +41,7 @@ import re
 import subprocess
 
 from . import __version__ as PROFILE_VERSION
-from . import baseline
+from . import baseline, models
 from .contract import InvalidContract, canonical, data_path, fail, load, repo_root
 
 FORMAT = f"oaif.completion-register/{PROFILE_VERSION}"
@@ -210,6 +210,14 @@ TEST_TOKEN = re.compile(r"test_[A-Za-z0-9_]+")
 DEFINED_TEST = re.compile(r"^\s*def\s+(test_[A-Za-z0-9_]+)\s*\(", re.M)
 FINDING_HEAD = re.compile(r"^(OAIF-\d{3}):\s*$", re.M)
 BULLET = re.compile(r"^- (.+)$", re.M)
+FOR_IN = re.compile(r"\bfor\s+\w+(?:\s*,\s*\w+)*\s+in\s+([A-Za-z_][\w.]*)")
+# A loop over a projection table reaches every profile in that table, so a naming census alone would
+# report an exercised slice as a gap: tests/test_model_bindings.py plans all eight model profiles by
+# iterating models.PROFILES and never spells one of them. Each entry pairs a collection a test module
+# iterates with the call that consumes its loop variable; membership is read from the module that owns
+# the table, so a removed table or a call that no longer exists trips _mapping_guards instead of
+# quietly widening the credit.
+LOOP_EXERCISE = {"models.PROFILES": "models.plan("}
 
 DEFAULT_ACCEPTANCE = (
     "Requirement documented; semantics precisely specified; implementation exists; "
@@ -277,8 +285,20 @@ def defined_tests(sources: dict | None = None) -> dict:
     return owner
 
 
+def exercise_table(collection: str) -> list:
+    """The profiles a table holds, read from the module that owns it.
+
+    ``LOOP_EXERCISE`` is keyed by the dotted name a test module writes, and its members are whatever
+    the owner declares now, so the credit follows the code instead of a list copied here.
+    """
+    owner, _, attribute = collection.partition(".")
+    if owner == "models" and attribute == "PROFILES":
+        return sorted(models.PROFILES)
+    fail("register", f"LOOP_EXERCISE names the table {collection!r}, which this module cannot read")
+
+
 def profile_tests(sources: dict) -> dict:
-    """Each catalog profile -> the test modules that name it.
+    """Each catalog profile -> the test modules that reach it, by name or by table iteration.
 
     Module paths, not function names: one narrow per-profile test and a shared ceremony module
     that names every profile are different strengths of evidence, and a register that conflated
@@ -293,6 +313,14 @@ def profile_tests(sources: dict) -> dict:
     for rel, text in sources.items():
         for found in pattern.findall(text):
             hits[found].add(rel)
+        walked = {collection for collection in LOOP_EXERCISE
+                  if any(name == collection or name.startswith(collection + ".")
+                         for name in FOR_IN.findall(text))
+                  and LOOP_EXERCISE[collection] in text}
+        for collection in walked:
+            for profile in exercise_table(collection):
+                if profile in hits:
+                    hits[profile].add(rel)
     return {profile: sorted(modules) for profile, modules in hits.items()}
 
 
@@ -613,6 +641,23 @@ def _mapping_guards() -> None:
     if not set(GSDV_DOMAIN) <= tags:
         fail("register", f"GSDV_DOMAIN maps subject tags the coverage register no longer uses: "
                          f"{sorted(set(GSDV_DOMAIN) - tags)}")
+    # The loop-exercise map credits evidence by iteration, so it is the map most likely to outlive
+    # what it points at: a table that no longer holds those profiles, a call renamed away from the
+    # one the loop consumes, or a module that stopped walking it would each silently change which
+    # bindings read as exercised.
+    sources = test_sources()
+    registered = {entry["profile"] for entry in catalog if entry["profile"]}
+    for collection, call in LOOP_EXERCISE.items():
+        members = exercise_table(collection)
+        if not set(members) <= registered:
+            fail("register", f"{collection} holds profiles the catalog does not register: "
+                             f"{sorted(set(members) - registered)}")
+        walking = [rel for rel, text in sources.items()
+                   if call in text and any(name == collection or name.startswith(collection + ".")
+                                           for name in FOR_IN.findall(text))]
+        if not walking:
+            fail("register", f"LOOP_EXERCISE credits {collection} through {call!r}, which no "
+                             "committed test module does")
 
 
 def build() -> dict:

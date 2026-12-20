@@ -23,7 +23,7 @@ import unittest
 from unittest import mock
 
 from oaif import __version__ as AUTHORITY
-from oaif import register
+from oaif import models, register
 from oaif.contract import InvalidContract, ROOT, load
 
 REQUIREMENTS = ROOT / "specification" / "requirements.md"
@@ -37,7 +37,6 @@ MISSION = ROOT / register.MISSION_DOC
 RECORD = ROOT / "governance" / "completion-register.json"
 DASHBOARD = ROOT / "governance" / "completion-dashboard.md"
 OVERLAY = ROOT / "governance" / "register-overlay.json"
-README = ROOT / "bindings" / "README.md"
 CELL = re.compile(r"^\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|"
                   r"\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|")
 FINDING = re.compile(r"^(OAIF-\d{3}):\s*$", re.M)
@@ -313,12 +312,22 @@ class CompletionRegisterTests(unittest.TestCase):
              "requirement ids that requirements.md does not define"),
             ("csv tag", "GSDV_DOMAIN", {k: v for k, v in register.GSDV_DOMAIN.items()
                                         if k != "core"}, "no dashboard domain"),
+            ("exercise table", "LOOP_EXERCISE", {"models.NOPE": "models.plan("},
+             "which this module cannot read"),
+            ("exercise call", "LOOP_EXERCISE", {"models.PROFILES": "models.nosuchprojection("},
+             "which no committed test module does"),
         ):
             with self.subTest(case=case):
                 with mock.patch.object(register, attribute, value):
                     with self.assertRaises(InvalidContract) as caught:
                         register.build()
                 self.assertIn(reason, str(caught.exception))
+        with self.subTest(case="a projection table the catalog never registered"):
+            with mock.patch.dict(models.PROFILES, {"not_a_catalog_profile": ("property", "text",
+                                                                            False, "drift")}):
+                with self.assertRaises(InvalidContract) as caught:
+                    register.build()
+            self.assertIn("the catalog does not register", str(caught.exception))
         with self.subTest(case="a catalog layer the map never learned"):
             widened = dict(register.LAYER_DOMAIN)
             del widened["robotics"]
@@ -439,22 +448,36 @@ class CompletionRegisterTests(unittest.TestCase):
                     self.assertEqual(row["verification_status"], "NOT_RUN")
 
     def test_binding_rows_carry_their_own_exercise_evidence(self):
-        """A binding is only as verified as the modules that actually name its profile.
+        """A binding is only as verified as the modules that actually reach its profile.
 
-        ``bindings/README.md`` lists one projection among the exercised slices while no committed
-        test module names it. The register reports that row NOT_RUN rather than inheriting the
-        claim, so this pins the measurement rule, the gap, and the contradiction between them.
+        Two readings are pinned here because only one of them is obvious. A module that spells a
+        profile id is easy to credit; a module that plans every member of a table by iterating it is
+        easy to miss, and a register that missed it would report an exercised slice as a gap. The
+        second half is measured, not assumed: with the loop rule removed, exactly one catalog
+        profile reads as unexercised, and with it restored that profile names the module that walks
+        the table holding it.
 
-        The gap is counted, never spelled. This module is part of the tree the census walks, so a
-        profile id written here would become the exercise evidence the assertion is looking for --
-        the register would cite its own gate for the claim the gate is testing.
+        The profile is counted, never spelled. This module is part of the tree the census walks, so
+        a profile id written here would become the exercise evidence the assertion looks for.
         """
         exercising = register.profile_tests(register.test_sources())
         self.assertEqual(sorted(exercising),
                          sorted(e["profile"] for e in load(CATALOG)["entries"] if e["profile"]))
+        with mock.patch.object(register, "LOOP_EXERCISE", {}):
+            naming_only = register.profile_tests(register.test_sources())
+        unnamed = sorted(profile for profile, hits in naming_only.items() if not hits)
+        self.assertEqual(len(unnamed), 1,
+                         f"more than one profile is reached only through a table loop: {unnamed}")
+        self.assertTrue(exercising[unnamed[0]],
+                        "the loop rule did not credit the module that iterates the table")
+        credited = exercising[unnamed[0]]
+        self.assertEqual(len(credited), 1, f"the loop-credited profile has {len(credited)} modules")
+        walker = (ROOT / credited[0]).read_text(encoding="utf-8")
+        self.assertIn(register.LOOP_EXERCISE["models.PROFILES"], walker,
+                      "the credited module never calls the projection the loop variable feeds")
         unexercised = sorted(profile for profile, hits in exercising.items() if not hits)
-        self.assertEqual(len(unexercised), 1,
-                         f"the exercised-evidence gap has changed shape: {unexercised}")
+        self.assertEqual(unexercised, [],
+                         f"a binding reports as exercised with no module reaching it: {unexercised}")
         for row in rows_of(self.record, "binding"):
             profile = row["id"].removeprefix("BINDING-")
             with self.subTest(row=row["id"]):
@@ -462,12 +485,10 @@ class CompletionRegisterTests(unittest.TestCase):
                                  exercising[profile])
                 self.assertEqual(row["verification_status"],
                                  "PARTIALLY_VERIFIED" if exercising[profile] else "NOT_RUN")
-        # The one hand-authored binding exception exists for this gap and for nothing else, and a
-        # document still claims the slice is exercised: both halves of the finding, measured.
-        named = {key for key in committed_overlay()["records"]["binding"] if key != "_default"}
-        self.assertEqual(named, {"BINDING-" + unexercised[0]})
-        self.assertIn(unexercised[0], README.read_text(encoding="utf-8"),
-                      "the register reports a gap no document asserts is closed")
+        # The per-binding exception the overlay once carried existed for the gap this measurement
+        # retracted, so an overlay that still named one would be asserting a finding it cannot show.
+        self.assertEqual({key for key in committed_overlay()["records"]["binding"]
+                          if key != "_default"}, set())
 
     def test_register_summary_is_a_work_list_not_a_tally(self):
         """The CLI's default view must show outstanding rows and refuse an unknown filter."""
