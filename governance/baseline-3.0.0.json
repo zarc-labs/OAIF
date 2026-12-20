@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "0898bff1b37e0acad536a264ce131362a9e26e15",
+  "source_revision": "af26ccea2b35481ecc8ab1b5f3072e45fb4bd837",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -499,8 +499,8 @@
     },
     {
       "path": "governance/design-freeze.md",
-      "sha256": "ea26fe9cc8d35a404ef9d1dbbb379fe0f006e4a190b8b72879fbe6b3b58861c7",
-      "size": 5883
+      "sha256": "1183864be92e9c69fefdece412e20defaef4090a0b465fe2685fed24be084494",
+      "size": 7402
     },
     {
       "path": "governance/missions/oaif-3.0.0-global-sdv-mission.md",
@@ -514,7 +514,7 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "21d706e4c4ea794e26675de998ee6970670141f48b712ae948c4df835e9ba32f",
+      "sha256": "cc6ef152c6f9575587ceb5180d0846bc101499530f97222e970b69892b32c3cf",
       "size": 118137
     },
     {
@@ -594,8 +594,8 @@
     },
     {
       "path": "oaif/qualification.py",
-      "sha256": "b3f0c0c6c2c3d6e1bd1248891fa603c7b6bbd859973de388df6b8a8239161c28",
-      "size": 24790
+      "sha256": "96da51ff0d18b46e33863076038c6988d49920839eca8abff8d11a691fffa23e",
+      "size": 25471
     },
     {
       "path": "oaif/status.py",
@@ -764,8 +764,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "f30a98c8ecfa81018d74590522e2447266d3d7151b974f3e728cee860b02a037",
-      "size": 44871
+      "sha256": "a4ae85f387b482b8f2b955457ca29aab7cf464f265a3ffd221b495f787551f19",
+      "size": 44994
     },
     {
       "path": "specification/review-values.md",
@@ -989,8 +989,8 @@
     },
     {
       "path": "tests/test_qualification.py",
-      "sha256": "59d95aff1ff5d2ae183487e8577f1fb72cbcd3c78f34b2c9a0669ccb83d88aba",
-      "size": 7188
+      "sha256": "398efaed6fed939e244a55b72aa99909d5751afb55f72ed835560b18742503ed",
+      "size": 12447
     },
     {
       "path": "tests/test_release_gates.py",
