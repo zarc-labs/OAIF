@@ -60,13 +60,15 @@ are the same measurement rather than two approximations of it.
 Two policies this module owns, because both are read off a path rather than off a
 document:
 
-- **Containment.** Every path this module joins -- an artifact it reads and the record
-  it writes -- goes through ``record_target()``: a normalized repository-relative
-  POSIX path inside the tree it attests, with every component from that tree down
-  ``lstat``-ed and refused when it is a symbolic link, a junction or a mount point.
-  ``baseline.file_identity()`` refuses a symlinked leaf and nothing refused the
-  directories on the way to one, so the rule is now one rule over the whole walk
-  rather than a check at the far end of it.
+- **Containment.** Every path this module *digests* goes through ``record_target()``: a
+  normalized repository-relative POSIX path inside the tree it attests, with every component
+  from that tree down ``lstat``-ed and refused when it is a symbolic link, a junction or a
+  mount point. ``baseline.file_identity()`` refuses a symlinked leaf and nothing refused the
+  directories on the way to one, so the rule is now one rule over the whole walk rather than a
+  check at the far end of it. A destination the record is *written to* is held by ``output_target``
+  to the same rule when it is relative, and honoured outright when the caller names an absolute
+  location, because the CI evidence bundle lives outside the checkout and containment of a path
+  the operator spelled out attests nothing about this tree.
 - **Collation.** Every sort that precedes a digest goes through ``sort_paths()``:
   Unicode NFC of the path, then the path itself as the tie-breaker. A name written
   in either normalisation form therefore lands at the same place in the order, which
@@ -76,6 +78,7 @@ document:
 from __future__ import annotations
 
 import os
+import re
 import stat
 import unicodedata
 from pathlib import Path
@@ -191,11 +194,11 @@ def _refuse_non_local_component(path: Path, root: Path, where: str) -> None:
 
 
 def _repository_relative_parts(target: str | Path, where: str) -> tuple[str, ...]:
-    """The path shape every destination and source in this module is held to.
+    """The path shape every source in this module, and every relative destination, is held to.
 
-    One implementation, so a read and a write cannot be given different rules: an absolute path, a
-    Windows separator, an empty segment or an unnormalized segment would address something outside
-    the tree the index attests, so it is refused rather than joined.
+    One implementation, so a read and a relative write cannot be given different rules: an absolute
+    path, a Windows separator, an empty segment or an unnormalized segment would address something
+    outside the tree the index attests, so it is refused rather than joined.
     """
     if not isinstance(target, str):
         try:
@@ -216,15 +219,66 @@ def record_target(target: str | Path, root: Path | str | None = None) -> Path:
     """A path inside the tree this index attests, held to one rule for reads and writes alike.
 
     ``oaif/baseline.py`` ``write`` holds the freeze-manifest destination to a normalized
-    repository-relative POSIX path; this module's writer held itself to nothing at all and joined
-    whatever the caller handed it. Both records are committed bytes, so both now answer the same
-    shape rule -- the one ``artifact_file`` declared for a read -- and both are walked for links.
+    repository-relative POSIX path; this module's reader already held every artifact path it digests
+    to that shape through ``artifact_file``. A target resolved through here is therefore joined to
+    the tree and every component walked for links, which is what makes a relative destination
+    unable to name something the index does not attest.
     """
     where = f"digest-index: {target}"
     base = tree_root(root)
     path = base.joinpath(*_repository_relative_parts(target, where))
     _refuse_non_local_component(path, base, where)
     return path
+
+
+# A destination is absolute by SHAPE, not by the host's ``os.path.isabs``, so one string classifies
+# the same way on every cell of ``.github/workflows/verify-portable.yml``: a POSIX root, a Windows
+# drive root, or a UNC root. A bare ``C:x`` is deliberately absent -- it is drive-relative, not a
+# root -- and a POSIX host cannot honour either of the last two, which ``output_target`` refuses
+# rather than writing a file whose name contains a colon and a backslash.
+_ABSOLUTE_DESTINATION = re.compile(r"^(/|[A-Za-z]:[\\/]|\\\\[^\\/]+[/\\])")
+
+
+def output_target(target: str | Path, root: Path | str | None = None) -> Path:
+    """Where ``write`` may put a record: inside the tree, or where the caller names outright.
+
+    A relative target keeps ``record_target``'s rule whole -- normalized, no traversal, walked for
+    links from the tree down -- because a relative destination is an instruction about THIS tree and
+    an unnormalized one would attest bytes the index never measured.
+
+    An absolute target is a different kind of statement. It names a filesystem location the caller
+    chose, and containment has nothing left to protect there: refusing it does not stop a write
+    outside the tree, it only stops the write the operator asked for. The record's identity is held
+    by the paths it *contains*, and those still go through ``record_target`` on every read and
+    through ``build``'s own refusal of an escaping artifact. So an absolute destination is honoured
+    as given, and its ancestors are not link-walked: the tree the index attests is not involved, and
+    the standard locations for run evidence are themselves reached through links on some platforms.
+
+    The one consumer that decides this is ``.github/workflows/verify.yml:561``, which assembles the
+    durable evidence bundle into ``${{ runner.temp }}/oaif-evidence`` beside the ``site-record.json``,
+    ``pip-freeze.txt`` and ``requirements-digests.txt`` written by the same step. That bundle is
+    uploaded as an artifact and never committed, so a destination forced inside the checkout would
+    put an untracked record into the tree mid-verification to satisfy a rule about committed records
+    that do not exist here: no digest index is tracked (``git ls-files`` carries
+    ``oaif/digest_index.py`` and ``tests/test_digest_index.py`` and no index). The freeze manifest
+    keeps the strict rule because ``governance/baseline-3.0.0.json`` IS committed bytes; this is an
+    asserted asymmetry between two writers with two different outputs, not a shared rule gone quiet.
+    """
+    where = f"digest-index: {target}"
+    if not isinstance(target, str):
+        try:
+            target = os.fspath(target)
+        except TypeError as exc:
+            fail(where, f"target is not a path: {exc}")
+        if not isinstance(target, str):
+            fail(where, "target must be a string path")
+    if not target:
+        fail(where, "must be a repository-relative POSIX path or an absolute path")
+    if _ABSOLUTE_DESTINATION.match(target):
+        if not target.startswith("/") and os.name != "nt":
+            fail(where, "a Windows-style destination cannot be honoured on this platform")
+        return Path(target)
+    return record_target(target, root)
 
 
 def _collation_key(rel_path: str) -> tuple[str, str]:
@@ -519,21 +573,19 @@ def canonical_bytes(record: Mapping[str, Any]) -> bytes:
 
 def write(record: Mapping[str, Any], target: str | Path,
           root: Path | str | None = None) -> int:
-    """Persist the record at a target held to the same rule as every path it reads.
+    """Persist the record at a destination resolved by ``output_target``.
 
-    The writer used to join whatever the caller handed it, so a destination outside the tree, a
-    traversal or a link on the way to one was written as readily as a repository path. It now
-    routes through ``record_target``: a normalized repository-relative POSIX path inside the tree
-    being attested, with every component walked for links -- the rule ``oaif/baseline.py`` ``write``
-    already applies to the freeze manifest, and the one shape rule ``artifact_file`` declares for a
-    read. ``root`` names the tree the target is relative to and defaults to the tree this tool is
-    allowed to read.
+    The writer used to join whatever the caller handed it, so a relative traversal reached outside
+    the tree. It now refuses one: a relative target goes through ``record_target`` -- normalized,
+    inside the tree being attested, every component walked for links -- and an absolute target is
+    honoured as the operator named it, because a destination outside the tree is not a claim about
+    the tree's identity. ``root`` names the tree a relative target is resolved against and defaults
+    to the tree this tool is allowed to read.
 
-    This is a change of behaviour for a caller that passed an absolute destination: that target is
-    now a refusal rather than a write, because a record this repository commits cannot be pointed
-    at an arbitrary path and still be a record of this repository's tree.
+    The rule that binds what the record MEANS is untouched: every path the index digests still
+    answers ``_repository_relative_parts``, so an entry cannot name bytes the tree does not carry.
     """
-    path = record_target(target, root)
+    path = output_target(target, root)
     data = canonical_bytes(record)
     path.write_bytes(data)
     return len(data)
