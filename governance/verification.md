@@ -821,7 +821,7 @@ conditions, and only one of them is an absence:
   whole of what can be observed. It never means a version was checked.
 
 The authority for a Python distribution is its `name==version` row in `requirements-verification.txt`
-(70 such rows at this revision, and `requirements.txt` is pulled in by the `-r` include on its line 29); the authority for the interpreter is the consolidated job's `python-version` input. A tool with
+(70 such rows at this revision, and `requirements.txt` is pulled in by the `-r` include on its line 41); the authority for the interpreter is the consolidated job's `python-version` input. A tool with
 no row in either file has no version authority, which is an owner decision still to be taken and not
 a measurement gap this lane closes.
 
@@ -923,7 +923,7 @@ What remains open, and the external artifact each leg needs:
   is exactly why the register asks for an external one.
 - The acceptance clause "each admitted model has external tool and fixture evidence; otherwise remains
   restricted" is therefore unmet for all eight, and they stay restricted. `release_eligibility` stays
-  `BLOCKED` in the freeze verifier's own outcome (`oaif/baseline.py:176`), the release gates
+  `BLOCKED` in the freeze verifier's own outcome (`oaif/baseline.py:218`), the release gates
   `external_binding_qualification` and `release_authorization` in `governance/release-gates.json` stay
   `NOT_RUN` and `NOT_GRANTED`, and nothing in this section is an approval, an admission, a
   qualification, an independent review or a release decision.

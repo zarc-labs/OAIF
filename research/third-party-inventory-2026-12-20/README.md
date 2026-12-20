@@ -17,7 +17,7 @@ figures, the coverage claim and the unresolved names are re-checked against the 
 against this README by `tests/test_research_coverage_register.py`, which refuses a silent gap in
 either direction.
 
-`requirements-verification.txt` has 71 non-comment, non-blank lines but only 70 pins: line 29 is the
+`requirements-verification.txt` has 71 non-comment, non-blank lines but only 70 pins: line 41 is the
 `-r requirements.txt` include, which is an option rather than a dependency. Counting it as a
 dependency is how the earlier 71 + 6 = 77 arithmetic over-reported coverage by one.
 
