@@ -13,6 +13,10 @@ from oaif.catalog import (ABSENCE_REFUTED, ALL_PROFILES, DEVICE_BASES, EVIDENCE_
 from oaif.contract import read_local_schema
 from oaif.contract import ROOT,load
 from oaif.wire import PROFILE_VERSION
+# The slice modules and the leaf, for the boundary assertions in CatalogChecks below: the claim is
+# that the catalogue reads the tables from the leaf and that each table keeps one home, which needs
+# both sides of that binding in hand.
+from oaif import models, native, profile_registry, wire
 
 # A qualification entry is a next action, not a technology description. These three patterns are
 # the failure modes the register actually showed: one generic sentence copied across the wire
@@ -127,6 +131,73 @@ def absence_pinned_rows(rows):
                             if isinstance(node, ast.Constant)) for body in funcs.values()):
                     found.add(by_profile[literal])
     return found
+
+
+def _catalog_import_targets():
+    """Every sibling module ``oaif/catalog.py`` binds, by the package name it resolves to.
+
+    Read from the source rather than from the module object so an import hidden inside a function
+    body counts too: the boundary this guards is about what the catalogue may reach, and a deferred
+    import reaches it just the same.
+    """
+    tree = ast.parse((ROOT / "oaif" / "catalog.py").read_text(encoding="utf-8"))
+    targets = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.level == 1:
+            if node.module:
+                targets.add(node.module.split(".")[0])
+            else:
+                # ``from . import wire`` binds the sibling under its own name.
+                targets.update(alias.name for alias in node.names)
+        elif isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name == "oaif" or alias.name.startswith("oaif."):
+                    rest = alias.name.split(".")[1:]
+                    if rest:
+                        targets.add(rest[0])
+    return targets
+
+
+# The three modules whose tables the catalogue used to import directly, and the probe that proves the
+# registry leaf needs none of them. ``oaif/profile_registry.py`` is only a boundary if it loads while
+# the execution modules are unreachable, so the probe refuses them through a meta-path finder instead
+# of trusting an import order that a later edit could change.
+_EXECUTION_MODULES = frozenset(("wire", "models", "native"))
+_LEAF_ISOLATION_PROBE = '''
+import json
+import sys
+
+BLOCKED = ("oaif.wire", "oaif.models", "oaif.native", "oaif.catalog")
+
+
+class _RefuseExecutionModules:
+    def find_spec(self, name, path=None, target=None):
+        if name in BLOCKED:
+            raise ImportError("oaif.profile_registry reached " + name)
+        return None
+
+
+sys.meta_path.insert(0, _RefuseExecutionModules())
+import oaif.profile_registry as registry
+print(json.dumps({
+    "sizes": {kind: len(group) for kind, group in registry.PROFILE_GROUPS.items()},
+    "all": [[name, kind] for name, kind in registry.ALL_PROFILES.items()],
+    "version": registry.PROFILE_VERSION,
+    "reached": sorted(name for name in BLOCKED if name in sys.modules),
+}))
+'''
+
+
+def _leaf_without_execution_modules():
+    """Load the registry leaf in a fresh interpreter that refuses the slice modules outright."""
+    run = subprocess.run([sys.executable, "-c", _LEAF_ISOLATION_PROBE], cwd=ROOT,
+                         capture_output=True, text=True, timeout=120)
+    if run.returncode != 0:
+        raise AssertionError("the registry leaf does not load without the slice modules:\n" + run.stderr)
+    parsed = json.loads(run.stdout.strip())
+    if not isinstance(parsed, dict):
+        raise AssertionError("the leaf isolation probe returned no registry view")
+    return parsed
 
 
 class QualificationBacklog(unittest.TestCase):
@@ -247,6 +318,40 @@ class CatalogChecks(unittest.TestCase):
                     self.assertEqual(e["state"],"PLANNED_NOT_TESTED")
                     self.assertIsNone(e["profile"])
                     self.assertIsNone(e["profile_version"])
+        # --- the dependency direction itself (OAIF-QA-007) --------------------------------------
+        # Which modules the catalogue may read is part of the claim above, not a style preference:
+        # the register is reported from registry tables, and this module runs no slice. Three separate
+        # readings, because each breaks on its own -- this module's imports, the leaf loaded while the
+        # slice modules are unreachable at all, and the single home the tables share.
+        targets = _catalog_import_targets()
+        self.assertEqual(sorted(targets & _EXECUTION_MODULES), [],
+                         "oaif/catalog.py reaches a slice module again; the tables it reports against "
+                         "live in the registry leaf oaif/profile_registry.py")
+        self.assertIn("profile_registry", targets,
+                      "oaif/catalog.py no longer reads the registry from the leaf")
+        isolated = _leaf_without_execution_modules()
+        self.assertEqual(isolated["reached"], [],
+                         "the registry leaf pulled in a slice module it is meant to stand without")
+        self.assertEqual(isolated["sizes"], {"WIRE": len(wire.PROFILES), "MODEL": len(models.PROFILES),
+                                             "NATIVE": len(native.PROFILES)},
+                         "the registry the leaf publishes on its own is not the registry the slices carry")
+        self.assertEqual(isolated["all"], [[name, kind] for name, kind in ALL_PROFILES.items()],
+                         "the flattened registry changes once the slice modules are out of the process; "
+                         "the name order is published, so it is part of the agreement")
+        self.assertEqual(isolated["version"], PROFILE_VERSION,
+                         "the leaf no longer derives the candidate identity from the same authority")
+        # One home per table. The slice modules keep the attribute names their callers and schema
+        # cross-checks resolve, bound to this leaf's objects rather than to a second copy.
+        self.assertIs(wire.PROFILES, profile_registry.WIRE_PROFILES)
+        self.assertIs(models.PROFILES, profile_registry.MODEL_PROFILES)
+        self.assertIs(native.PROFILES, profile_registry.NATIVE_PROFILES)
+        # The tables still name what the schemas that enumerate them name, in the same order: this is
+        # what the published vocabulary projections are built from, so the move has to preserve it.
+        for schema, table in (("wire-plan.schema.json", profile_registry.WIRE_PROFILES),
+                              ("model-plan.schema.json", profile_registry.MODEL_PROFILES),
+                              ("native-plan.schema.json", profile_registry.NATIVE_PROFILES)):
+            self.assertEqual(read_local_schema(schema)["properties"]["profile"]["enum"], list(table),
+                             f"{schema} and the registry leaf no longer name the same profiles in order")
 
     def test_completion_gate_and_schemas(self):
         for name in ("wire-plan.schema.json","model-plan.schema.json","native-plan.schema.json","binding-catalog.schema.json"):

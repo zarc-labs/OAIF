@@ -11,7 +11,7 @@
 - One semantic contract, expressed in controlled YAML for people and deterministic JSON for machines; profiles and composition express specialized needs.
 - Specifications, all schemas and profile definitions, reference authoring checker, examples, binding catalog, requirements and verification trace, dependencies, tests, and governance.
 - Every tracked artifact is pinned by path, byte size and SHA-256 in [baseline-3.0.0.json](baseline-3.0.0.json). The manifest excludes itself; the exact Git commit/tree pins the manifest. The manifest is an integrity record, not a signature, and must be obtained from a trusted revision. CI verifies the full tracked file inventory and all hashes. Run `python -m oaif baseline-verify` to check the artifact bytes offline.
-- Prior hosted CI evidence, one row per settled run, each figure read from that run's own job log. Each later change requires its own CI result; a prior run cannot attest to later changes.
+- Prior hosted CI evidence for the landed revisions listed below: one row per landed revision, naming the settled runs recorded for it and reading each figure from that run's own job log. The table is a summary of the landings it enumerates, not one row per settled run — measured on 2026-12-20, `governance/verification.md` holds settled in-lineage push runs that have no row of its own either, so neither document is exhaustive and the per-run ledger there is the fuller record. Each later change requires its own CI result; a prior run cannot attest to later changes.
 
 | Merged revision | Settled run(s) | Test methods reported |
 | --- | --- | --- |
@@ -37,6 +37,12 @@
 | `b3c08d5bb539807e5af48d8fc1fd7854a5eab4ee` | run 50538127478 (`pre-main`), 50538154206 (`main`) | 508 |
 | `f7cda354e099d6aff147eda0c09ce04316bf0b87` | run 50539407721 (`pre-main`), 50539425776 (`main`) | 508 |
 | `f4a3571cc2cf59c9d276fcbfabd27fae8b021646` | run 50540374378 (`pre-main`), 50540407374 (`main`) | 514 |
+| `b4fb8d9440deac82afd9fe97eddfcd5581a1009b` | run 50551865548 (`pre-main`), 50551933233 (`main`) | 551 |
+| `02753d8d63fcf219393ca31e1faf582eb343d764` | run 50553561866 (`pre-main`), 50553924545 (`main`) | 551 |
+| `c9b66177312b0ad3120b80486e63ab7a8066b8c9` | run 50559281000 (`pre-main`), 50559288286 (`main`) | 567 |
+| `86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4` | run 50559998390 (`pre-main`), 50559985624 (`main`) | 567 |
+| `cf5d0b3eff45b561a86120d235439ef40c1d3cb3` | run 50563964991 (`pre-main`), 50563987866 (`main`) | 571 |
+| `c6965405a964c31c2531bd214cc4fa578bf07a1a` | run 50567506561 (`pre-main`), 50570168931 (`main`) | 571 |
 
 ## What is not frozen as qualified
 
