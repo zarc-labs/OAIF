@@ -80,6 +80,20 @@ def artifact_pin(rel, version, media=None):
     return pin
 
 
+def criteria_pin():
+    """The register's criteria pin: the one pin outside ``extensions/``, measured directly.
+
+    ``artifact_pin`` runs every path through ``extension_artifact``, which refuses a first segment that is
+    not ``extensions``; the criteria document is the specification itself (``X.CRITERIA_PATH``), so its
+    identity is measured through the same byte-identity reader ``criteria_identity`` re-checks with, under
+    the version this build declares, which is what ``verify_all`` holds the pin to.
+    """
+    rel = X.CRITERIA_PATH
+    measured = X.file_identity(_R / rel, X.MAX_ARTIFACT_BYTES, f"extensions: {rel}")
+    return {"path": rel, "sha256": measured["sha256"], "size": measured["size"],
+            "uri": X.ARTIFACT_URI_PREFIX + rel, "version": X.__version__, "media_type": "text/markdown"}
+
+
 def rules(pairs):
     return [{"decidable_by": how, "id": key, "statement": text} for key, how, text in pairs]
 
@@ -104,7 +118,7 @@ def record(key, title, description, spec_rel, schema_rel, vectors_rel, kind, law
         "format": X.RECORD_FORMAT,
         "id": key,
         "limitations": limitations,
-        "namespace": {"owner": OWNER if namespace == "org.zarc_labs.oaif" else "Reserved documentation prefix",
+        "namespace": {"owner": OWNER if namespace == "org.zarc_labs.oaif.ext" else "Reserved documentation prefix",
                       "prefix": namespace},
         "qualification": X.FIXED_CLAIMS["qualification"],
         "rights": rights,
@@ -126,7 +140,7 @@ def write(path, document):
     reloaded = load(path)
     if reloaded != json.loads(body):
         raise SystemExit(f"{path} does not round-trip")
-    return {"canonical_sha256": digest(reloaded), "file_sha256": hashlib.sha256(body).hexdigest()}
+    return {"canonical_sha256": digest(reloaded), "file_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest()}
 
 
 def probe_of(vectors_rel):
@@ -289,7 +303,7 @@ records[DERIVED] = record(
      clause("extensions/specifications/derived-unit.md", "checkable as a mapping onto a registry until a "
             "registry is admitted",
             "The specification's own statement of the dependency limit recorded in this record's limitations."),
-     clause("specification/extensions.md", "A `PROVISIONAL` record must name the external need",
+     clause("specification/extensions.md", "record must name the external need that keeps it out of admission",
             "The criterion that turns an unmet requirement outside this tree into a named need rather than an "
             "admission."),
      test_pointer("tests/test_extensions.py::test_derived_record_exercises_each_rule_in_both_directions",
@@ -432,7 +446,7 @@ def build_register():
     return {
         "approval": X.FIXED_CLAIMS["approval"],
         "authorization": X.FIXED_CLAIMS["authorization"],
-        "criteria": artifact_pin(X.CRITERIA_PATH, X.__version__, "text/markdown"),
+        "criteria": criteria_pin(),
         "declines": declines(),
         "description": (
             "The census of every extension identity this framework has considered, the namespaces that own "
@@ -534,7 +548,7 @@ for key, codes in derived.items():
     if body["admission"]["refusals"] != list(codes):
         body["admission"]["refusals"] = list(codes)
         written[key] = (f"extensions/records/{key}.json", write(path, body))
-        write(ROOT / rel, build_register())
+        write(ROOT / f"extensions/records/{key}.json", build_register())
         print("re-patched", key)
 report = X.verify_all()
 print(json.dumps(report["extensions"], indent=1, sort_keys=True)[:1500])
