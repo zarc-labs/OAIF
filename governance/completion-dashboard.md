@@ -12,12 +12,12 @@ Counts never include a row that names an external blocker. Mission section 20:
 
 | Domain | Total applicable obligations | Implemented | Integrated | Software verified | Independently verified | Hardware qualified | External blockers | Remaining |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Core semantics | 86 | 47 | 29 | 29 | 0 | 0 | 4 | 35 |
+| Core semantics | 100 | 61 | 43 | 43 | 0 | 0 | 4 | 35 |
 | Schema system | 7 | 4 | 3 | 3 | 0 | 0 | 1 | 2 |
 | Composition | 8 | 6 | 6 | 6 | 0 | 0 | 0 | 2 |
 | Compatibility | 6 | 3 | 3 | 3 | 0 | 0 | 0 | 3 |
 | Extension framework | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
-| Automotive platforms | 21 | 3 | 1 | 1 | 0 | 0 | 7 | 11 |
+| Automotive platforms | 38 | 3 | 1 | 1 | 0 | 0 | 7 | 28 |
 | Automotive networks | 33 | 14 | 3 | 3 | 0 | 0 | 3 | 16 |
 | Diagnostics | 12 | 5 | 2 | 2 | 0 | 0 | 1 | 6 |
 | Commercial vehicles | 4 | 0 | 0 | 0 | 0 | 0 | 2 | 2 |
@@ -30,7 +30,7 @@ Counts never include a row that names an external blocker. Mission section 20:
 | HPC | 11 | 6 | 1 | 1 | 0 | 0 | 0 | 5 |
 | Accelerators | 6 | 2 | 2 | 2 | 0 | 0 | 1 | 3 |
 | Native ABI | 15 | 5 | 2 | 2 | 0 | 0 | 1 | 9 |
-| Programming languages | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 13 |
+| Programming languages | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Engineering tooling | 14 | 6 | 2 | 2 | 0 | 0 | 3 | 5 |
 | Simulation | 10 | 6 | 3 | 3 | 0 | 0 | 1 | 3 |
 | Safety assurance | 21 | 3 | 3 | 3 | 0 | 0 | 3 | 15 |
@@ -44,8 +44,8 @@ Counts never include a row that names an external blocker. Mission section 20:
 | Research coverage | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | Governance and ecosystem | 7 | 3 | 3 | 3 | 0 | 0 | 3 | 1 |
 
-Across 442 records: 191 implemented,
-89 integrated, 90 software verified,
+Across 473 records: 218 implemented,
+103 integrated, 104 software verified,
 0 independently verified,
 0 hardware qualified,
 46 rows naming an external blocker.
@@ -54,10 +54,10 @@ Across 442 records: 191 implemented,
 
 | Record class | Rows |
 | --- | --- |
-| requirement | 90 |
+| requirement | 104 |
 | research_obligation | 80 |
 | interface_capability | 35 |
-| technology_target | 103 |
+| technology_target | 120 |
 | binding | 73 |
 | language_sdk | 13 |
 | review_finding | 15 |
@@ -80,12 +80,12 @@ Across 442 records: 191 implemented,
 | --- | --- |
 | STRUCTURALLY_VALIDATED | 0 |
 | SEMANTICALLY_VALIDATED | 73 |
-| REFERENCE_IMPLEMENTATION_EXECUTED | 90 |
+| REFERENCE_IMPLEMENTATION_EXECUTED | 104 |
 | INDEPENDENT_IMPLEMENTATION_VERIFIED | 0 |
 | NATIVE_TARGET_INTEROPERABILITY_VERIFIED | 0 |
 | PHYSICAL_HARDWARE_QUALIFIED | 0 |
 | INDEPENDENTLY_APPROVED | 0 |
-| UNDECLARED | 279 |
+| UNDECLARED | 296 |
 
 ## Acceptance criteria
 
@@ -94,19 +94,19 @@ where the criterion applies to it, so the columns do not sum to the record count
 
 | Criterion | Satisfied | Not satisfied | Not applicable | Not assessed |
 | --- | --- | --- | --- | --- |
-| requirement_documented | 442 | 0 | 0 | 0 |
-| semantics_specified | 123 | 166 | 153 | 0 |
-| implementation_exists | 269 | 20 | 153 | 0 |
-| integration_established | 268 | 21 | 153 | 0 |
-| normal_behavior_verified | 269 | 20 | 153 | 0 |
-| refusal_behavior_verified | 255 | 14 | 173 | 0 |
-| limitations_explicit | 442 | 0 | 0 | 0 |
-| evidence_reproducible | 289 | 0 | 153 | 0 |
-| dependencies_and_rights_documented | 266 | 176 | 0 | 0 |
-| catalog_scope_accurate | 176 | 0 | 266 | 0 |
-| documentation_matches_implementation | 0 | 0 | 0 | 442 |
+| requirement_documented | 473 | 0 | 0 | 0 |
+| semantics_specified | 137 | 179 | 157 | 0 |
+| implementation_exists | 296 | 20 | 157 | 0 |
+| integration_established | 282 | 34 | 157 | 0 |
+| normal_behavior_verified | 283 | 33 | 157 | 0 |
+| refusal_behavior_verified | 262 | 21 | 190 | 0 |
+| limitations_explicit | 473 | 0 | 0 | 0 |
+| evidence_reproducible | 316 | 0 | 157 | 0 |
+| dependencies_and_rights_documented | 280 | 193 | 0 | 0 |
+| catalog_scope_accurate | 193 | 0 | 280 | 0 |
+| documentation_matches_implementation | 0 | 0 | 0 | 473 |
 
-0 of 442 rows satisfy every applicable criterion. The
+0 of 473 rows satisfy every applicable criterion. The
 remaining rows are the work list, and `governance/external-qualification-plan.md` is what
 the register says stands between them and completion.
 

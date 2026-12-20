@@ -167,6 +167,24 @@ stale paragraph behind.
 | `TARGET-MSGPACK` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#MSGPACK` |
 | `TARGET-OCPP` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OCPP` |
 | `TARGET-ODX` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#ODX` |
+| `TARGET-OEMIF-AFRICA-ECOSYSTEM` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-AFRICA-ECOSYSTEM` |
+| `TARGET-OEMIF-CN-PASSENGER-OEM` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-CN-PASSENGER-OEM` |
+| `TARGET-OEMIF-COMMERCIAL-VEHICLE` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-COMMERCIAL-VEHICLE` |
+| `TARGET-OEMIF-ENGINEERING-TOOLCHAIN` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-ENGINEERING-TOOLCHAIN` |
+| `TARGET-OEMIF-EU-PASSENGER-OEM` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-EU-PASSENGER-OEM` |
+| `TARGET-OEMIF-GLOBAL-EMERGING-ECOSYSTEM` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-GLOBAL-EMERGING-ECOSYSTEM` |
+| `TARGET-OEMIF-IN-PASSENGER-OEM` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-IN-PASSENGER-OEM` |
+| `TARGET-OEMIF-JP-PASSENGER-OEM` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-JP-PASSENGER-OEM` |
+| `TARGET-OEMIF-KR-PASSENGER-OEM` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-KR-PASSENGER-OEM` |
+| `TARGET-OEMIF-LATIN-AMERICA-ECOSYSTEM` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-LATIN-AMERICA-ECOSYSTEM` |
+| `TARGET-OEMIF-MIDDLE-EAST-ECOSYSTEM` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-MIDDLE-EAST-ECOSYSTEM` |
+| `TARGET-OEMIF-NA-PASSENGER-OEM` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-NA-PASSENGER-OEM` |
+| `TARGET-OEMIF-OCEANIA-ECOSYSTEM` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-OCEANIA-ECOSYSTEM` |
+| `TARGET-OEMIF-OS-MIDDLEWARE` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-OS-MIDDLEWARE` |
+| `TARGET-OEMIF-PACKAGE-INDEX-EVIDENCE` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-PACKAGE-INDEX-EVIDENCE` |
+| `TARGET-OEMIF-SILICON-COMPUTING` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-SILICON-COMPUTING` |
+| `TARGET-OEMIF-SOUTHEAST-ASIA-ECOSYSTEM` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-SOUTHEAST-ASIA-ECOSYSTEM` |
+| `TARGET-OEMIF-TIER1-SUPPLIER` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OEMIF-TIER1-SUPPLIER` |
 | `TARGET-OMG-IDL` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OMG-IDL` |
 | `TARGET-ONNX` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#ONNX` |
 | `TARGET-OPCUA` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#OPCUA` |
@@ -179,7 +197,6 @@ stale paragraph behind.
 | `TARGET-PROTOBUF` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#PROTOBUF` |
 | `TARGET-PTP` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#PTP` |
 | `TARGET-QUIC` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#QUIC` |
-| `TARGET-REGIONAL-OEM` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#REGIONAL-OEM` |
 | `TARGET-REQIF` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#REQIF` |
 | `TARGET-RFC-8259` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#RFC-8259` |
 | `TARGET-RFC-8949` | technology_target | rights determination, access determination, feasibility determination | `bindings/catalog.json#RFC-8949` |
@@ -229,22 +246,22 @@ stale paragraph behind.
 
 ## Acceptance criteria still open
 
-- `semantics_specified`: 166 not satisfied, 0 not assessed
-  166 rows -- see each row's own `acceptance_gate` field.
+- `semantics_specified`: 179 not satisfied, 0 not assessed
+  179 rows -- see each row's own `acceptance_gate` field.
 - `implementation_exists`: 20 not satisfied, 0 not assessed
   20 rows -- see each row's own `acceptance_gate` field.
-- `integration_established`: 21 not satisfied, 0 not assessed
+- `integration_established`: 34 not satisfied, 0 not assessed
+  34 rows -- see each row's own `acceptance_gate` field.
+- `normal_behavior_verified`: 33 not satisfied, 0 not assessed
+  33 rows -- see each row's own `acceptance_gate` field.
+- `refusal_behavior_verified`: 21 not satisfied, 0 not assessed
   21 rows -- see each row's own `acceptance_gate` field.
-- `normal_behavior_verified`: 20 not satisfied, 0 not assessed
-  20 rows -- see each row's own `acceptance_gate` field.
-- `refusal_behavior_verified`: 14 not satisfied, 0 not assessed
-  14 rows -- see each row's own `acceptance_gate` field.
-- `dependencies_and_rights_documented`: 176 not satisfied, 0 not assessed
-  176 rows -- see each row's own `acceptance_gate` field.
-- `documentation_matches_implementation`: 0 not satisfied, 442 not assessed
-  442 rows -- see each row's own `acceptance_gate` field.
+- `dependencies_and_rights_documented`: 193 not satisfied, 0 not assessed
+  193 rows -- see each row's own `acceptance_gate` field.
+- `documentation_matches_implementation`: 0 not satisfied, 473 not assessed
+  473 rows -- see each row's own `acceptance_gate` field.
 
-153 rows state no implementation yet, so the criteria about behaviour are not
+157 rows state no implementation yet, so the criteria about behaviour are not
 applicable to them and their gate reads as a work item rather than a pass.
 
 `documentation_matches_implementation` is the criterion no checker in this repository can
@@ -258,12 +275,12 @@ assessed for every row, and no row is reported ready.
 | --- | --- |
 | STRUCTURALLY_VALIDATED | 0 |
 | SEMANTICALLY_VALIDATED | 73 |
-| REFERENCE_IMPLEMENTATION_EXECUTED | 90 |
+| REFERENCE_IMPLEMENTATION_EXECUTED | 104 |
 | INDEPENDENT_IMPLEMENTATION_VERIFIED | 0 |
 | NATIVE_TARGET_INTEROPERABILITY_VERIFIED | 0 |
 | PHYSICAL_HARDWARE_QUALIFIED | 0 |
 | INDEPENDENTLY_APPROVED | 0 |
-| UNDECLARED | 279 |
+| UNDECLARED | 296 |
 
 0 rows reach the rung an independent implementation provides and 0
 reach a native-target interchange. Both rungs belong to parties outside this repository,
