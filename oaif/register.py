@@ -42,7 +42,7 @@ import subprocess
 
 from . import __version__ as PROFILE_VERSION
 from . import baseline, models
-from .contract import InvalidContract, canonical, data_path, fail, load, repo_root
+from .contract import (MAX_BYTES, InvalidContract, canonical, data_path, fail, load, repo_root)
 
 FORMAT = f"oaif.completion-register/{PROFILE_VERSION}"
 OVERLAY_DOC = "governance/register-overlay.json"
@@ -147,6 +147,9 @@ EVIDENCE_LEVELS = (
 # Rungs this repository may not claim for itself: the fourth and beyond belong to someone
 # outside it, so an overlay entry reaching them must name that party.
 EXTERNAL_RUNGS = EVIDENCE_LEVELS[3:]
+# The rung order the dashboard reports, with the state every row starts in: a row with no declared
+# rung is measured as UNDECLARED rather than left out of the table, so an absent rung stays visible.
+EVIDENCE_ORDER = (*EVIDENCE_LEVELS, "UNDECLARED")
 # Mission section 22's domains, plus five a technology register needs that the named list does
 # not cover. "Cover at least" permits the additions; refusing them would force industrial
 # fieldbuses to be reported as automotive networks and a supply-chain obligation to be reported
@@ -234,7 +237,7 @@ REQUIREMENT_DOMAIN = {
     "OAIF2-016": "Safety assurance", "OAIF2-030": "Safety assurance",
     "OAIF2-051": "Safety assurance",
     "OAIF2-015": "Trust and privacy", "OAIF2-029": "Trust and privacy",
-    "OAIF2-019": "AI", "OAIF2-020": "AI",
+    "OAIF2-019": "AI", "OAIF2-020": "AI", "OAIF2-090": "Repository quality",
     "OAIF2-021": "Native ABI", "OAIF2-048": "Native ABI",
     "OAIF2-022": "Robotics", "OAIF2-063": "Robotics",
     "OAIF2-023": "Simulation", "OAIF2-065": "Simulation", "OAIF2-066": "Simulation",
@@ -1270,8 +1273,14 @@ def build() -> dict:
 
 
 def dashboard(record: dict | None = None) -> str:
-    """The section 22 table, rendered only from the register's own counts."""
+    """The section 22 table, rendered only from the register's own counts.
+
+    A caller may hand the committed file rather than a fresh build, so the shared references that
+    file encodes are expanded here first: a dashboard of ``shared:next_action/4`` would be a table of
+    pointers instead of a table of claims.
+    """
     record = record or build()
+    record = hydrate(record)
     totals = record["counts"]
     lines = [
         "# OAIF completion dashboard",
@@ -1290,7 +1299,7 @@ def dashboard(record: dict | None = None) -> str:
         " Independently verified | Hardware qualified | External blockers | Remaining |",
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
-    for domain, cells in record["by_domain"].items():
+    for domain, cells in _ordered(record["by_domain"], DOMAINS):
         lines.append(
             f"| {domain} | {cells['total_applicable']} | {cells['implemented']} |"
             f" {cells['integrated']} | {cells['software_verified']} |"
@@ -1309,9 +1318,11 @@ def dashboard(record: dict | None = None) -> str:
         "| Record class | Rows |",
         "| --- | --- |",
     ]
-    lines += [f"| {cls} | {number} |" for cls, number in totals["by_class"].items()]
+    lines += [f"| {cls} | {number} |" for cls, number
+                in _ordered(totals["by_class"], RECORD_CLASSES)]
     lines += ["", "## External blockers", "", "| Blocker class | Rows |", "| --- | --- |"]
-    lines += [f"| {blocker} | {number} |" for blocker, number in totals["external_blockers"].items()]
+    lines += [f"| {blocker} | {number} |" for blocker, number
+                in _ordered(totals["external_blockers"], BLOCKERS)]
     lines += [
         "",
         "## Evidence ladder",
@@ -1319,7 +1330,8 @@ def dashboard(record: dict | None = None) -> str:
         "| Rung | Rows |",
         "| --- | --- |",
     ]
-    lines += [f"| {level} | {number} |" for level, number in totals["evidence_levels"].items()]
+    lines += [f"| {level} | {number} |" for level, number
+                in _ordered(totals["evidence_levels"], EVIDENCE_ORDER)]
     lines += [
         "",
         "## Acceptance criteria",
@@ -1333,7 +1345,7 @@ def dashboard(record: dict | None = None) -> str:
     lines += [
         f"| {criterion} | {cells['SATISFIED']} | {cells['NOT_SATISFIED']} |"
         f" {cells['NOT_APPLICABLE']} | {cells['NOT_ASSESSED']} |"
-        for criterion, cells in totals["acceptance_criteria"].items()]
+        for criterion, cells in _ordered(totals["acceptance_criteria"], ACCEPTANCE_CRITERIA)]
     lines += [
         "",
         f"{totals['gate_ready']} of {totals['total']} rows satisfy every applicable criterion. The",
@@ -1378,7 +1390,7 @@ def external_plan(record: dict | None = None) -> str:
     cannot be satisfied by rephrasing it, and each section is derived from the gate's own verdicts --
     a section empties when the rows in it change state, which is the only way this file improves.
     """
-    record = record or build()
+    record = hydrate(record or build())
     rows = record["rows"]
     totals = record["counts"]
     criteria = {r["id"]: r["acceptance_gate"]["criteria"] for r in rows}
@@ -1405,7 +1417,7 @@ def external_plan(record: dict | None = None) -> str:
         "",
     ]
     if totals["rows_with_blockers"]:
-        for blocker, number in totals["external_blockers"].items():
+        for blocker, number in _ordered(totals["external_blockers"], BLOCKERS):
             if number:
                 lines += _bullet(f"- `{blocker}`: {number} row(s)",
                                  [r["id"] for r in rows if blocker in r["external_blockers"]])
@@ -1476,7 +1488,8 @@ def external_plan(record: dict | None = None) -> str:
         "| Rung | Rows |",
         "| --- | --- |",
     ]
-    lines += [f"| {level} | {number} |" for level, number in totals["evidence_levels"].items()]
+    lines += [f"| {level} | {number} |" for level, number
+                in _ordered(totals["evidence_levels"], EVIDENCE_ORDER)]
     independent = totals["evidence_levels"].get("INDEPENDENT_IMPLEMENTATION_VERIFIED", 0)
     interchange = totals["evidence_levels"].get("NATIVE_TARGET_INTEROPERABILITY_VERIFIED", 0)
     lines += [
@@ -1495,6 +1508,22 @@ def external_plan(record: dict | None = None) -> str:
     return text
 
 
+def _ordered(table: dict, authority: tuple) -> list:
+    """``table`` read in the order the authority lists it, and only that order.
+
+    Two problems are answered here. The committed register cannot carry a key order, because its
+    canonical encoding sorts keys for digest stability, so a rendering that followed the document's
+    own order would reorder every table when read back from the file. And a counts table that names a
+    state outside the vocabulary, or drops one, is a table that silently stopped measuring.
+    """
+    missing = [key for key in authority if key not in table]
+    extra = sorted(set(table) - set(authority))
+    if missing or extra:
+        fail("register", f"a counts table omits {missing} or names {extra} outside the authority "
+                         f"{list(authority)}")
+    return [(key, table[key]) for key in authority]
+
+
 def summary(record: dict, domain: str | None = None, status: str | None = None,
             outstanding_only: bool = True) -> list[str]:
     """The register as a work list, one line per row.
@@ -1509,7 +1538,7 @@ def summary(record: dict, domain: str | None = None, status: str | None = None,
     if status and status not in IMPLEMENTED_STATES:
         fail("register", f"no implementation state {status!r}; the register uses "
                          f"{list(IMPLEMENTED_STATES)}")
-    rows = [r for r in record["rows"]
+    rows = [r for r in hydrate(record)["rows"]
             if (domain is None or r["domain"] == domain)
             and (status is None or r["implementation_status"] == status)
             and (not outstanding_only or r["implementation_status"] in
@@ -1519,8 +1548,110 @@ def summary(record: dict, domain: str | None = None, status: str | None = None,
             + (f"\t{r['next_action']}" if r["next_action"] else "") for r in rows]
 
 
+# --- the committed encoding -------------------------------------------------
+#
+# Mission section 20 asks for one authoritative register, and section 21's criteria are the same
+# sentences for most rows: the rows this file derives repeat a couple of hundred distinct texts
+# thousands of times. Stated inline, that repetition pushed the document past the per-file bound
+# ``oaif.status.read_published`` refuses, so the published site could not carry the register at all.
+# The compact encoding states each repeated value once in ``shared`` and lets rows point at it, which
+# is the same claim with less paper -- ``hydrate`` returns exactly what ``build`` produced. The
+# reference form belongs to the committed file only: ``build`` keeps returning whole rows, so nothing
+# in the code has to carry two representations of one register.
+SHARED_FIELDS = ("acceptance_criteria", "evidence_provenance", "known_limitations", "next_action",
+                 "remaining_dependencies", "source")
+SHARED_GATE = "acceptance_gate_criteria"
+REFERENCE_PREFIX = "shared:"
+# The publisher's own bound is ``MAX_BYTES``; the register is refused at three quarters of it so a
+# growing record is caught while there is room to compact it, not at the page that fails to publish.
+PUBLICATION_LIMIT = MAX_BYTES * 3 // 4
+
+
+def _intern(field: str, sites: list) -> list:
+    """Replace the value at each site by a reference; return one entry per distinct value.
+
+    A site is ``(container, key, row id)``. Two values share an entry only when their canonical JSON
+    is equal, so no row is quietly merged with a row that phrases the same claim differently.
+    """
+    texts, chosen = [], {}
+    for container, key, row_id in sites:
+        value = container[key]
+        if isinstance(value, str) and value.startswith(REFERENCE_PREFIX):
+            fail("register", f"{row_id}: {field} reads as a shared reference, a form this file "
+                             "writes and no derived row may spell for itself")
+        text = json.dumps(value, sort_keys=True)
+        if text not in chosen:
+            chosen[text] = f"{REFERENCE_PREFIX}{field}/{len(texts)}"
+            texts.append(text)
+        container[key] = chosen[text]
+    return [json.loads(text) for text in texts]
+
+
+def deduplicate(record: dict) -> dict:
+    """``record`` in the form committed to ``governance/completion-register.json``."""
+    compact = json.loads(json.dumps(record))
+    rows = compact["rows"]
+    shared: dict[str, list] = {}
+    for field in (*SHARED_FIELDS, SHARED_GATE):
+        if field == SHARED_GATE:
+            sites = [(row["acceptance_gate"], "criteria", row["id"]) for row in rows]
+        else:
+            sites = [(row, field, row["id"]) for row in rows if field in row]
+        distinct = {json.dumps(container[key], sort_keys=True) for container, key, _ in sites}
+        # A value no row repeats gains nothing from an indirection, and a reader of the file should
+        # find it in the row it belongs to rather than in a shared table of one.
+        if len(distinct) < len(sites):
+            shared[field] = _intern(field, sites)
+    if shared:
+        compact["shared"] = shared
+    return compact
+
+
+def hydrate(record: dict) -> dict:
+    """``record`` with every shared reference replaced by the value it names.
+
+    Strict in both directions: a reference that names no value, or names a different field than the
+    one holding it, is refused, and so is a ``shared`` entry no row cites. A register that decodes to
+    something other than what it says it holds is the failure this whole encoding could introduce.
+    """
+    full = json.loads(json.dumps(record))
+    shared = full.pop("shared", {})
+    used = {name: set() for name in shared}
+
+    def expand(container, key, field, row_id):
+        value = container.get(key)
+        if not (isinstance(value, str) and value.startswith(REFERENCE_PREFIX)):
+            return
+        name, separator, digits = value[len(REFERENCE_PREFIX):].rpartition("/")
+        items = shared.get(name) if separator else None
+        if (items is None or name != field or not digits.isdigit() or int(digits) >= len(items)):
+            fail("register", f"{row_id}: shared reference {value!r} names no {field!r} value the "
+                             "register publishes")
+        used[name].add(int(digits))
+        container[key] = items[int(digits)]
+
+    for row in full["rows"]:
+        for field in SHARED_FIELDS:
+            expand(row, field, field, row.get("id", "a register row"))
+        if isinstance(row.get("acceptance_gate"), dict):
+            expand(row["acceptance_gate"], "criteria", SHARED_GATE, row.get("id", "a register row"))
+    for name, items in shared.items():
+        unused = sorted(set(range(len(items))) - used[name])
+        if unused:
+            fail("register", f"shared table {name!r} publishes values no row cites at "
+                             f"{unused}; the register states what its rows claim, nothing beside it")
+    return full
+
+
 def serialise(record: dict) -> bytes:
-    return canonical(record) + b"\n"
+    payload = canonical(deduplicate(record)) + b"\n"
+    if len(payload) > PUBLICATION_LIMIT:
+        fail("register", f"the completion register encodes to {len(payload)} bytes, past the "
+                         f"{PUBLICATION_LIMIT} byte limit set at three quarters of the "
+                         f"{MAX_BYTES} byte bound the site publisher applies to every document "
+                         "(oaif/status.py:read_published); the register has to state what its rows "
+                         "share instead of repeating it per row")
+    return payload
 
 
 def verify() -> dict:

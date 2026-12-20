@@ -8,7 +8,7 @@
   "required": ["format", "id", "owner", "components"],
   "properties": {
     "format": {
-      "const": "oaif.architecture-deployment/1.0.0"
+      "const": "oaif.architecture-deployment/3.0.0"
     },
     "id": {
       "type": "string",

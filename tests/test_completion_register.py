@@ -25,7 +25,7 @@ from unittest import mock
 
 from oaif import __version__ as AUTHORITY
 from oaif import models, register
-from oaif.contract import InvalidContract, ROOT, load
+from oaif.contract import MAX_BYTES, InvalidContract, ROOT, load
 
 REQUIREMENTS = ROOT / "specification" / "requirements.md"
 CATALOG = ROOT / "bindings" / "catalog.json"
@@ -396,7 +396,7 @@ class CompletionRegisterTests(unittest.TestCase):
     def test_drifted_register_is_refused(self):
         """Positive control for the check above: the gate sees a hand-edited number."""
         with self.subTest(case="forged counts in the committed file"):
-            forged = json.loads(RECORD.read_bytes().decode("utf-8"))
+            forged = register.hydrate(json.loads(RECORD.read_bytes().decode("utf-8")))
             forged["counts"]["implemented"] += 40
             self.assertNotEqual(register.serialise(forged), RECORD.read_bytes(),
                                 "rewriting a count left the file unchanged, so the comparison "
@@ -737,6 +737,123 @@ class CompletionRegisterTests(unittest.TestCase):
                 with self.assertRaises(InvalidContract) as caught:
                     register.verify()
             self.assertIn("is not committed", str(caught.exception))
+
+
+class PublishedEncoding(unittest.TestCase):
+    """The committed register states each shared sentence once, and still says everything.
+
+    The register is one document, and the publisher reads a document whole or refuses it: a file past
+    ``MAX_BYTES`` never reaches the site (``oaif/status.py:read_published``), which is where a register
+    that repeats section 21's criteria verbatim in every row ends up. Compaction is the repair, and the
+    hazard it creates is a file that decodes into something other than what it states, so every case
+    here either proves the two forms agree or proves an unresolvable reference is refused. A derived
+    row is never trusted to be citable: the counts tables are read in the order the authorities list
+    them, because the canonical encoding the freeze digests sorts keys and an order taken from the file
+    would silently reorder every published table.
+    """
+
+    def setUp(self):
+        self.record = register.build()
+        self.committed = json.loads(register.serialise(self.record).decode("utf-8"))
+
+    def test_committed_register_expands_to_the_register_it_derives(self):
+        self.assertIn("shared", self.committed, "the committed register interning nothing")
+        self.assertEqual(register.hydrate(self.committed), self.record)
+        self.assertEqual(register.serialise(register.hydrate(self.committed)),
+                         register.serialise(self.record))
+
+    def test_every_shared_value_is_cited_and_per_row_claims_stay_inline(self):
+        """No orphan entry in the shared table, and no row's own evidence folded into a template."""
+        cited = collections.Counter()
+        for row in self.committed["rows"]:
+            values = [row.get(field) for field in register.SHARED_FIELDS]
+            values.append(row["acceptance_gate"]["criteria"])
+            cited.update(value for value in values
+                         if isinstance(value, str) and value.startswith(register.REFERENCE_PREFIX))
+        for name, items in self.committed["shared"].items():
+            self.assertLess(len(items), len(self.committed["rows"]),
+                            f"{name} was interned without repeating")
+            for index in range(len(items)):
+                reference = f"{register.REFERENCE_PREFIX}{name}/{index}"
+                self.assertTrue(cited[reference], f"{reference} is published and cited by no row")
+        # ``evidence`` is the row's own pointer, never a template: rows citing one shared evidence
+        # list would be a register that stopped measuring per row.
+        self.assertNotIn("evidence", self.committed["shared"])
+        distinct = {json.dumps(row["evidence"], sort_keys=True) for row in self.committed["rows"]}
+        self.assertGreater(len(distinct), 1, "every row cites the same evidence list")
+
+    def test_a_shared_reference_that_does_not_resolve_is_refused(self):
+        cases = (
+            ("past the end of the table", lambda row: row.update(source="shared:source/99999")),
+            ("names a different field", lambda row: row.update(
+                source=row["acceptance_criteria"])),
+            ("names no table at all", lambda row: row.update(next_action="shared:no_such/0")),
+        )
+        for label, mutate in cases:
+            with self.subTest(case=label):
+                forged = json.loads(register.serialise(self.record).decode("utf-8"))
+                mutate(forged["rows"][0])
+                self.assertNotEqual(forged, self.committed,
+                                    "the forgery changed nothing the encoder can see")
+                with self.assertRaises(InvalidContract) as caught:
+                    register.hydrate(forged)
+                self.assertIn("names no", str(caught.exception))
+        with self.subTest(case="a shared entry no row cites"):
+            forged = json.loads(register.serialise(self.record).decode("utf-8"))
+            forged["shared"]["source"].append("an entry nobody cites")
+            with self.assertRaises(InvalidContract) as caught:
+                register.hydrate(forged)
+            self.assertIn("no row cites", str(caught.exception))
+
+    def test_a_row_spelling_the_reference_form_is_refused_at_build(self):
+        """An overlay cannot write a value the encoder would read back as a pointer."""
+        with self.assertRaises(InvalidContract) as caught:
+            tamper("requirement", source="shared:source/0")
+        self.assertIn("reads as a shared reference", str(caught.exception))
+
+    def test_dashboard_tables_follow_the_authority_order(self):
+        """Rendering the committed file returns the rendering the register produced, row for row."""
+        self.assertEqual(register.dashboard(self.committed), register.dashboard(self.record))
+        self.assertEqual(register.external_plan(self.committed),
+                         register.external_plan(self.record))
+        self.assertEqual(register.summary(self.committed), register.summary(self.record))
+        rendered = [match.group(1) for match in
+                    (CELL.match(line) for line in register.dashboard(self.committed).splitlines())
+                    if match]
+        self.assertEqual(rendered, list(register.DOMAINS),
+                         "the domain table came out in the file's key order, not the mission's")
+
+    def test_counts_table_outside_its_authority_is_refused(self):
+        """A rendering that lost or invented a state is a table that stopped measuring."""
+        for label, mutate in (
+                ("omits a domain", lambda doc: doc["by_domain"].pop(register.DOMAINS[0])),
+                ("invents a domain", lambda doc: doc["by_domain"].__setitem__("Whatever", {})),
+                ("invents a verdict", lambda doc: doc["counts"]["acceptance_criteria"]
+                    .__setitem__("MOSTLY", {})),
+        ):
+            with self.subTest(case=label):
+                broken = json.loads(json.dumps(self.record))
+                mutate(broken)
+                with self.assertRaises(InvalidContract) as caught:
+                    register.dashboard(broken)
+                self.assertIn("outside the authority", str(caught.exception))
+
+    def test_register_fits_the_bound_the_publisher_applies(self):
+        """The size the site needs, measured now, and proof the gate behind it can fail."""
+        size = len(register.serialise(self.record))
+        self.assertLessEqual(size, register.PUBLICATION_LIMIT,
+                             f"the register encodes to {size} bytes")
+        self.assertLess(register.PUBLICATION_LIMIT, MAX_BYTES,
+                        "the internal limit no longer sits below the publisher's bound")
+        inflated = register.build()
+        for index, row in enumerate(inflated["rows"]):
+            row["known_limitations"] = f"{row['known_limitations']} (row {index:04d} " + "x" * 900
+        self.assertEqual(len({r["known_limitations"] for r in inflated["rows"]}),
+                         len(inflated["rows"]), "the inflation probe shares values, so it cannot "
+                                                "defeat the interning it means to defeat")
+        with self.assertRaises(InvalidContract) as caught:
+            register.serialise(inflated)
+        self.assertIn("byte limit", str(caught.exception))
 
 
 if __name__ == "__main__":

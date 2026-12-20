@@ -20,12 +20,18 @@ as a *describable* architecture, never as a supported or certified platform.
 """
 from __future__ import annotations
 
+from . import __version__
 from .catalog import NOT_ASSESSED
 from .composition import state_modes, timing_class_order
 from .contract import check_tree, data_path, digest, fail, load, structural
 
-DEPLOYMENT_FORMAT = "oaif.architecture-deployment/1.0.0"
-REVIEW_FORMAT = "oaif.architecture-review/1.0.0"
+# Every artifact class this module emits carries the candidate identity, derived from the one version
+# authority: an emitted document that reads as a 1.x artifact in a 3.0.0 candidate is a second,
+# contradictory version statement (tests/test_version_authority.py refuses it outright).
+DEPLOYMENT_FORMAT = f"oaif.architecture-deployment/{__version__}"
+REVIEW_FORMAT = f"oaif.architecture-review/{__version__}"
+COVERAGE_FORMAT = f"oaif.architecture-coverage/{__version__}"
+COVERAGE_SUMMARY_FORMAT = f"oaif.architecture-coverage-summary/{__version__}"
 MAX_COMPONENTS = 256
 
 # The strictness order comes from the facet schema, not from this module, so a reordering there moves
@@ -710,7 +716,7 @@ def coverage() -> dict:
     sentence saying what the claim does not reach.
     """
     document = load(data_path("governance", "architecture-coverage.json"))
-    if document["format"] != "oaif.architecture-coverage/1.0.0":
+    if document["format"] != COVERAGE_FORMAT:
         fail("architecture", "the coverage register carries an unknown format")
     rows = {row["architecture"]: row for row in document["classes"]}
     if set(rows) != set(MISSION_CLASSES):
@@ -728,7 +734,7 @@ def coverage() -> dict:
                  f"the row for {architecture} claims an exercised architecture with no device citation")
         if not row.get("claim_limit"):
             fail("architecture", f"the row for {architecture} states no limit on its own claim")
-    return {"format": "oaif.architecture-coverage-summary/1.0.0",
+    return {"format": COVERAGE_SUMMARY_FORMAT,
             "classes": len(rows),
             "placeable": placeable_classes(),
             "by_state": {state: sum(1 for r in rows.values() if r["state"] == state)

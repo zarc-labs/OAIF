@@ -7,7 +7,7 @@
 # container runs on the HPC beside them, the twin model lives on the operator's edge, and a charger
 # reaches off-board. Each of those placements is a claim the checker can refuse: the same ECU placed
 # on the zone's POSIX side, where no partition exists, is a contradiction the review does not accept.
-format: oaif.architecture-deployment/1.0.0
+format: oaif.architecture-deployment/3.0.0
 id: org.example.zonal_vehicle
 owner: Example Fleet Engineering
 notes: >-
