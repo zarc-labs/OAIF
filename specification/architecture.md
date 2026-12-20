@@ -1,6 +1,6 @@
 # Architecture and permanent design principles
 
-**OAIF 3.0.0 candidate · design specification · not admitted**
+**OAIF 3.0.0 candidate · design principles, layers and reference-tool architecture description · not admitted**
 
 ## Purpose
 
@@ -50,3 +50,97 @@ No claim of universal performance, automatically generated safety cases, univers
 ## Portfolio scope and scalability
 
 The same model serves a bare-metal static scalar property, a real-time stream, a long-running simulation, a stateful service, a high-volume perception tensor, a cloud event and an offline IoT device. Specialized numeric ranges, time units, coordinate frames, shape bounds, security policies, failure responses and resource budgets are explicit. A device may implement only a small admitted contract subset; parsing or reflection on that device is not mandatory. Build-time generation and offline static integration are first-class. High-performance targets can use separately qualified buffers, QoS, execution and acceleration mechanisms.
+
+## Reference-tool module inventory
+
+This section describes the implementation, which the sections above do not. It is **measured, not drawn**: the graph was derived by parsing every committed `oaif/*.py` with CPython's `ast` module and resolving `import` and `from ... import` statements to modules of this package. Statements at module scope give the dependency direction; statements nested inside a `def`, `async def` or `class` body are recorded separately, because they do not make the package cyclic at import time.
+
+Measured at revision `41c7443` on 2026-12-20: 20 `.py` files, being 19 named modules plus `oaif/__init__.py`; 51 distinct module-scope intra-package edges; 4 nested ones; 53 distinct any-depth edges. `tests/test_architecture_inventory.py` re-derives all of this from the committed tree and refuses a table that disagrees with the measurement in either direction: a dependee the code no longer imports fails, and an import the table does not list fails.
+
+**Stated limitation.** The reader is static. It cannot see an edge created at run time: `oaif/native.py:3595` resolves pinned third-party codecs through `importlib.import_module`, and an edge reached through attribute lookup on a module object is likewise invisible. Edges into third-party packages are out of scope entirely. The counts above are of statements resolved to a module of this package, not of import statements, and `from . import x` counts once per submodule name rather than once per statement.
+
+### Layers
+
+| Layer | Name | Responsibility |
+|---|---|---|
+| L1 | Core semantics | Contract identity, types and interaction kinds, the closed outcome categories, bounded review values |
+| L2 | Representation and catalogue | Wire bindings, the review-value envelope, native model projections, the binding catalogue, the profile vocabulary, native pins, DDS type declarations |
+| L3 | Review and derivation | Artifact intake, the freeze baseline, the digest index, interop records, qualification intake, composition review, the published status record |
+| L4 | Entry point | The command line |
+
+The layer assignment is a design decision recorded here; the edges are a measurement. The rule the assignment imposes is: **a module MAY import only from a module in its own layer or a lower-numbered one.** An edge that points upward is a design decision, not a refactor. It requires this layer table, the inventory and the acyclicity check to be changed together, and the gate refuses an inventory that contradicts the code without regard to whether the new edge looks reasonable.
+
+### Module inventory
+
+Every module of the package appears exactly once, with its layer and its permitted dependees. The permitted set is the measured set: it describes the edges the code has today, it is not an aspiration, and widening it is a change to be argued for.
+
+| Module | Layer | Permitted dependees |
+|---|---|---|
+| `__init__` | L1 | — |
+| `__main__` | L4 | `artifacts`, `baseline`, `catalog`, `composition`, `contract`, `digest_index`, `interop`, `models`, `native`, `payload`, `qualification`, `value`, `wire` |
+| `artifacts` | L3 | `contract`, `payload` |
+| `baseline` | L3 | `catalog`, `contract` |
+| `catalog` | L2 | `contract`, `models`, `native`, `wire` |
+| `composition` | L3 | `contract`, `outcome` |
+| `contract` | L1 | — |
+| `dds_types` | L2 | `models` |
+| `digest_index` | L3 | `baseline`, `contract` |
+| `interop` | L3 | `contract`, `payload` |
+| `models` | L2 | `contract`, `wire` |
+| `native` | L2 | `contract`, `native_pins`, `wire` |
+| `native_pins` | L2 | — |
+| `outcome` | L1 | `contract` |
+| `payload` | L2 | `contract`, `value`, `wire` |
+| `qualification` | L3 | `catalog`, `contract`, `payload` |
+| `status` | L3 | `baseline`, `catalog`, `contract` |
+| `value` | L1 | `contract` |
+| `vocabulary` | L2 | `catalog`, `contract`, `models`, `native`, `wire` |
+| `wire` | L2 | `contract`, `value` |
+
+`contract` is the fan-in maximum, imported by 16 of the 19 named modules. Only the four sites named below reach a module from inside a function body.
+
+### Nested import sites
+
+Four intra-package imports sit inside a function body. Each is a deliberate break, and each is named here so the break cannot be widened silently.
+
+| Source | Target | Site | Why it is nested |
+|---|---|---|---|
+| `contract` | `outcome` | `oaif/contract.py:562` | `outcome` imports `contract.fail` at module scope, so a module-level import of `outcome` would close a two-module cycle. Nesting the import keeps the module-scope graph acyclic: `contract` and `outcome` form one strongly connected component only when nested edges are counted. |
+| `native` | `wire` | `oaif/native.py:304` | The ONNX identity graph builds its varint framing locally, so the wire helper is pulled in only by the slice that needs it. |
+| `native` | `dds_types` | `oaif/native.py:682` | `dds_types` imports `cyclonedds` at module scope, so a module-level import would make a vendor SDK mandatory on the authoring path. `tests/test_release_gates.py::test_no_mandatory_runtime_dependencies` guards this exact site by name. |
+| `__main__` | `contract` | `oaif/__main__.py:143` | The unpack path reads a size bound only when a payload command is selected. |
+
+## Resource and liveness non-claims
+
+**Bounded execution: no claim is made.** The reference tool declares no bounded-execution property. No memory ceiling, CPU budget, scheduler setting, cgroup limit or `ulimit` is declared for the process or for any job in this repository; the only bound in the committed CI definition is a wall-clock job timeout (`timeout-minutes: 10` at `.github/workflows/verify.yml:22` and `publish.yml:48`). The `threading`, `concurrent.futures`, `asyncio` and wall-clock waiting sites that do exist are all inside function bodies of `oaif/native.py`, where they bound the native verification campaign's own test run. They are scaffolding for a measurement, not a runtime resource model, and they support no claim about execution in a target system. The C peer programs under `tests/peers/` use no locks, atomics or threads and therefore cannot race; that is a property of the peer code, not of OAIF. No resource consumption is estimated anywhere in this repository, and no reader may infer one.
+
+**Liveness: delegated, not provided.** Liveness is not a primitive of this model. No watchdog, heartbeat or monotonic-clock primitive exists in `oaif/` or in any committed schema. The `monotonic` value at `schemas/interface.schema.json:755` is an ordering kind for a value series, not a clock, and the wall-clock reads in `oaif/native.py` bound a test run only. Liveness, health supervision, watchdog policy, degraded state and recovery reporting live in the implementing system and in that system's own assurance case, outside this repository. The need is recorded as a P0 discovery row at `research/global-sdv-coverage-2026-12-18/coverage-obligations.csv:47` (GSDV-46), whose `related_candidate_requirements` column reads `UNMAPPED`. Its `proposed_disposition` value is a proposal authored during the 2026-12-18 discovery pass, **not an owner decision**. No owner disposition exists for that row and this document does not create one: assigning it is an owner act requiring a named authority, and none has been recorded. A reader must not infer liveness support from OAIF.
+
+## Viewpoints and correspondences
+
+This file is an architecture description in the sense of ISO/IEC/IEEE 42010:2022, *Software, systems and enterprise: Architecture description* (2nd edition), listed in the [research and standards register](references.md). The edition is named from the ISO/IEC JTC 1 catalogue listing. The standard's licensed text is not in this repository and was not read while writing this section, so what follows aligns published artifacts to the standard's element names. It is not a conformance claim, and no body has assessed it as one.
+
+**Stakeholders.** Interface authors; contract consumers and integrators; supplier and binding-catalogue readers; verification and test engineers; assurance reviewers; implementers of a runtime, whom this repository explicitly does not serve.
+
+**Concerns.** Which interfaces exist and where their boundaries are; what a contract obliges; how a contract is represented on a given transport; what has been composed with what; what evidence exists and what it does not prove; what may be claimed about conformance.
+
+**Viewpoints and views.** One derived record is rendered once per audience. Each row names the viewpoint it realises and the concern that viewpoint answers.
+
+| View | Published artifact | Viewpoint: the concern it answers | Generated by |
+|---|---|---|---|
+| Obligation register | `views/register.html` | Which obligations are stated, and by which clause: the completeness concern | `oaif/status.py::register_view` |
+| Gate distribution | `views/managers.html` | What decision state the gates are in, as a measured distribution no committed file states | `oaif/status.py::managers_view` |
+| Obligation-to-clause join | `views/architects.html` | How each obligation corresponds to the normative clause that states it | `oaif/status.py::architects_view` |
+| Derivation corpus | `views/engineers.html` | How an implementation is scored against the corpus, offline | `oaif/status.py::engineers_view` |
+| Binding catalog as delivered | `views/suppliers.html` | What the binding catalogue contains, unfiltered, each entry carrying its own state | `oaif/status.py::suppliers_view` |
+| Suggestion lane | `views/suggest.html` | How a reader may propose a change without editing the source | `oaif/status.py::suggest_view` |
+
+`oaif/status.py:109` declares the six role views and `oaif/status.py:111` declares their navigation. `index.html` is the surface page that reaches all of them and is not itself a role view.
+
+### Correspondences
+
+* **One source, six readings.** Every view is rendered from the same derived state produced by `oaif/status.py`. No view holds a fact the committed files do not, and a fact is published once.
+* **No view is an authority.** Each view cites the committed file it renders and is bound to the source digest and version, so it cannot modify that source silently. A view that disagrees with its source is a defect in the view.
+* **A new audience is a new path, not a new format.** Adding a viewpoint means adding a path to the surface manifest (`oaif/status.py:106`), not adding a tracked source or a normative document.
+* **Correspondence to the layer view.** The layers above are the same decomposition the module inventory measures: moving from what this package is made of to what a given audience needs to see crosses no unstated boundary.
+* **What is not modelled.** No decision register exists. The design decisions this file records were taken before the trace and gate machinery, and reconstructing a decision log for them would be invention, so the absence is stated rather than filled.
