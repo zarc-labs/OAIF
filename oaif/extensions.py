@@ -140,6 +140,7 @@ FIXED_CLAIMS = {"approval": "NOT_ASSESSED", "qualification": "NOT_QUALIFIED",
                 "authorization": "NOT_IMPLIED"}
 NOT_CLAIM_VALUES = ("NONE", "NOT_APPLICABLE", "NOT_ASSESSED", "NOT_GRANTED", "NOT_IMPLIED",
                     "NOT_QUALIFIED", "NOT_RECORDED")
+_NOT_CLAIM_FOLDED = frozenset(value.casefold() for value in NOT_CLAIM_VALUES)
 # The fields one admission decision carries, so the verdict and its limits travel together and a
 # reader cannot take the first without the rest.
 DECISION_FIELDS = ("mechanical_admission", "scope", "basis", "outstanding", "human_review",
@@ -255,7 +256,9 @@ def _is_absence(value: Any) -> bool:
     if isinstance(value, bool):
         return not value
     if isinstance(value, str):
-        return value.strip().casefold().replace(" ", "_") in NOT_CLAIM_VALUES
+        # Compared case-insensitively against the declared vocabulary: the fixed non-claims are emitted
+        # verbatim, and a reader's casing of the same token states the same absence.
+        return value.strip().casefold().replace(" ", "_") in _NOT_CLAIM_FOLDED
     return value is None or value == [] or value == {}
 
 
