@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "b9fc12c577c0d153da5669695007c0c158ea7a5f",
+  "source_revision": "8a94f8847c12dc5789fb47fb6529967628272758",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -94,8 +94,8 @@
     },
     {
       "path": "bindings/catalog.json",
-      "sha256": "e1d8c81349e6ea226879987e5ba16e9261d65ab9178f617d41498d79caaf90eb",
-      "size": 151161
+      "sha256": "04a132df85b909d762561b44931d1ad2e0297ff2b9817b4b15e40ec9bec7775e",
+      "size": 171184
     },
     {
       "path": "conformance/README.md",
@@ -303,6 +303,11 @@
       "size": 1482
     },
     {
+      "path": "examples/architectures/zonal_vehicle.yaml",
+      "sha256": "7c89c81eeb11d1af91922391fbf041150cf00822a4a935145a293d5945001e76",
+      "size": 2832
+    },
+    {
       "path": "examples/bindings/fmi-modelDescription.xml",
       "sha256": "8a974e8c10fa3d72dd2fda786d64970d5288374ca40058059a8fc0803e65c121",
       "size": 492
@@ -493,19 +498,34 @@
       "size": 1880
     },
     {
+      "path": "governance/architecture-coverage.json",
+      "sha256": "f45b5d2cea4cdf0458d9ff40b8e2c371d93cc0e98fd496b201bbaf5ac5a59d4f",
+      "size": 19228
+    },
+    {
+      "path": "governance/capability-matrix.json",
+      "sha256": "9d6869dca306ebe596a876e082148d8baaac78bfc0141d34611f6660156adace",
+      "size": 29298
+    },
+    {
       "path": "governance/completion-dashboard.md",
-      "sha256": "759925fa18b6d1d25f6e07b8b6f373c664606bd2021df44da990e93435cee4d0",
-      "size": 3694
+      "sha256": "cc2f37252963cedb1e10686be030f91c3cb1745f4cd5d5b37f75962d806ba9dd",
+      "size": 4741
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "189e54c2be92aedffc0c5669ca21d3a0eb34e44a4abcf069b40ae044f74b3586",
-      "size": 641915
+      "sha256": "786b4ac15ab405fe73c5e90ab83c5f16d27267a5480be33436eb194ab5b946cb",
+      "size": 1184322
     },
     {
       "path": "governance/design-freeze.md",
-      "sha256": "ea26fe9cc8d35a404ef9d1dbbb379fe0f006e4a190b8b72879fbe6b3b58861c7",
-      "size": 5883
+      "sha256": "e84f7b60d418698fbd96d564f637acdf586fb162395faab41ca28e21df732056",
+      "size": 6013
+    },
+    {
+      "path": "governance/external-qualification-plan.md",
+      "sha256": "740831d20e6e87c0544fb4337b080972c1417c7e521af9d015c59455c7ca9be8",
+      "size": 29701
     },
     {
       "path": "governance/missions/oaif-3.0.0-global-sdv-mission.md",
@@ -514,8 +534,8 @@
     },
     {
       "path": "governance/register-overlay.json",
-      "sha256": "832ebe824581ba9a542e1254fbb973899e262edc4dd4f5e5f7c5e4dfef22a779",
-      "size": 22323
+      "sha256": "51015915c354968b29987717bda8123d31f432c3d84f4e9359ad3ba766a07818",
+      "size": 23892
     },
     {
       "path": "governance/release-gates.json",
@@ -524,8 +544,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "d89f905d475d3b225d58369b8a0bf5a9e31270c702244346141016a724b710f4",
-      "size": 119110
+      "sha256": "c446bd51bef02a0dd455448233b46f6fbeb065747649f544935d3db79fb9c8bf",
+      "size": 119756
     },
     {
       "path": "oaif/__init__.py",
@@ -534,8 +554,13 @@
     },
     {
       "path": "oaif/__main__.py",
-      "sha256": "9ca164b8db9c7bfaadbad8da62b3b317ce67b18bb4ab826fb774dbe9937c55ab",
-      "size": 16544
+      "sha256": "2fd471d3457825e86b5b5d8ae0b718b99e396922bd27c8632687fa34ab89049d",
+      "size": 17502
+    },
+    {
+      "path": "oaif/architecture.py",
+      "sha256": "843f072d423dd2a44f2d3021aa843efe9dfe3180cc27feb2a8c8585cea670e93",
+      "size": 39997
     },
     {
       "path": "oaif/artifacts.py",
@@ -569,8 +594,8 @@
     },
     {
       "path": "oaif/digest_index.py",
-      "sha256": "0cc819075979900dd9e25fbfb80c47c3d8834005b2208b9815a39b1c5d420b84",
-      "size": 20245
+      "sha256": "6718a7e3af17499ace84a1a37602670ec6b17201f5ecc7d36283eebfc6bdbc42",
+      "size": 20330
     },
     {
       "path": "oaif/interop.py",
@@ -579,18 +604,113 @@
     },
     {
       "path": "oaif/models.py",
-      "sha256": "a5de1682b0a8869f4389d1cc3fd1315f25861fa32d0c5793fc822e8260bdbe6d",
-      "size": 17407
+      "sha256": "9287056203eeeb51d69add4cd7fc8325315585179cd92fde42e29700c749375d",
+      "size": 18659
     },
     {
       "path": "oaif/native.py",
-      "sha256": "d0329e0c20ada81c06c0b7c2c5b3783bcb9e91645cbfb1f8bdd618f86686e2d3",
-      "size": 419150
+      "sha256": "46e5a5e5a8347f074b227ce873551b6398203e45e5285e07300f5aebcb589f59",
+      "size": 73128
+    },
+    {
+      "path": "oaif/native_abi.py",
+      "sha256": "747649f6ba088346977aa513772870adce0275433d7bea1862cf1b8dd879ecc3",
+      "size": 7724
+    },
+    {
+      "path": "oaif/native_accelerator.py",
+      "sha256": "32cfbc0383d736f41ccfeb4fc63fa10ad25057a06b77e195ec9a6da32dd1e84f",
+      "size": 6862
+    },
+    {
+      "path": "oaif/native_bus.py",
+      "sha256": "0f04acc17d3a96283d81315e7d04ffe309cc744e9c5b5e2d15108e7deaf91d6a",
+      "size": 10827
+    },
+    {
+      "path": "oaif/native_ceremony.py",
+      "sha256": "3d389065143939ae9653c32cf0f4926e4df7aebba1fff5c2bd279f1fd267385b",
+      "size": 17669
+    },
+    {
+      "path": "oaif/native_column.py",
+      "sha256": "71a2526b1c3e762d3a5f3d018f582ce499bdd983d084db45d516e5a243c6308c",
+      "size": 9726
+    },
+    {
+      "path": "oaif/native_description.py",
+      "sha256": "8bf4146d519b660c4e409901f68e274ec97cb247b2e9741b4a91fbb54a624be9",
+      "size": 29867
+    },
+    {
+      "path": "oaif/native_device.py",
+      "sha256": "e23254a028672442bff9dc5f5059a040358fe81e15a0e9d82ddc6e49ef2e7684",
+      "size": 11443
+    },
+    {
+      "path": "oaif/native_diagnostics.py",
+      "sha256": "7cc46dbd3ca69cb79406e40b74d1b50e8cb49b74dfe5734042d99fa9b69f5b40",
+      "size": 24079
+    },
+    {
+      "path": "oaif/native_evidence.py",
+      "sha256": "2fb4c6c643443fa987e92d6de05d0fd813fb228a2dce10cd73bdb98a69023fd1",
+      "size": 6506
+    },
+    {
+      "path": "oaif/native_industrial.py",
+      "sha256": "b1d47e22e12f074998f517218e59cfbb9bf1e6297d32500d947562ba8be10146",
+      "size": 41924
+    },
+    {
+      "path": "oaif/native_measurement.py",
+      "sha256": "8528381bd6582cd9a4054e65c860328b896b315d54d1380da040c0da86fb1cf3",
+      "size": 54404
+    },
+    {
+      "path": "oaif/native_middleware.py",
+      "sha256": "5e4d683567b55f55e0955cbd73c0b215e461634065a6edc135c283311d809feb",
+      "size": 13443
+    },
+    {
+      "path": "oaif/native_osi.py",
+      "sha256": "fddfce0669e79a17f1e8716d1cbbdca4a70e10c5a3af4785ce63e1c3962caffd",
+      "size": 30735
     },
     {
       "path": "oaif/native_pins.py",
       "sha256": "4f29c9e5e96a7d020a089c9ab2ff41575ee5ddb6b931920e0da2dfc89cf55048",
       "size": 3284
+    },
+    {
+      "path": "oaif/native_ros2.py",
+      "sha256": "3763b7d92e0819174ecc1a686ae97fc95c9e7fba5f413cc95a228d5d7a49ccb7",
+      "size": 38486
+    },
+    {
+      "path": "oaif/native_rpc.py",
+      "sha256": "97c9962aacbfc1220faed2cdaf9a5b82c671002ff7b333e81ac34a4b6a507874",
+      "size": 19908
+    },
+    {
+      "path": "oaif/native_scenario.py",
+      "sha256": "9febcbe4d8ea5565de12639cb02ebb18e2a5f4952eed3d77252e592c015ef6a8",
+      "size": 32839
+    },
+    {
+      "path": "oaif/native_serialization.py",
+      "sha256": "8b48e38e03c9a1ea6e8aa7752713953dc476807dd2165111820fefdc2c213838",
+      "size": 5423
+    },
+    {
+      "path": "oaif/native_transport.py",
+      "sha256": "b97cd27eba697b08e2e87ca7ec772e47f2f97c852a25f1244b089a3f27e86eb5",
+      "size": 11149
+    },
+    {
+      "path": "oaif/native_v2x.py",
+      "sha256": "3359ae6746fdc696ffbb3800ac012b71d9eaf2eb8b2e218b59be1e88af3efce0",
+      "size": 34936
     },
     {
       "path": "oaif/outcome.py",
@@ -604,13 +724,18 @@
     },
     {
       "path": "oaif/qualification.py",
-      "sha256": "fb35b2765d7980fba35a0571c0cab1ac9e1edf0b24c991f5db1185a12909ebc8",
-      "size": 22692
+      "sha256": "4e724cec287e82dd127f24d440d9d8139761bd203cc5b793aed2372af93d124a",
+      "size": 30966
     },
     {
       "path": "oaif/register.py",
-      "sha256": "d4fa9663eb0d93353b31390aa130e45f434ac5be9989ddac51161ba9b952093b",
-      "size": 53243
+      "sha256": "152d28452a539a39ecdb107c7e8e7a824aa981b1956eb594c5ecd31ffb931837",
+      "size": 91469
+    },
+    {
+      "path": "oaif/semantics.py",
+      "sha256": "ac3be33e35c92eccc4665c3b18766abcd379189e35818d01c5ad5d3ff0e915fb",
+      "size": 47370
     },
     {
       "path": "oaif/status.py",
@@ -619,8 +744,8 @@
     },
     {
       "path": "oaif/value.py",
-      "sha256": "677325a7ce73d22bf7bdf30fbd84bfcb09e3e96e4d61c10352ed24659d662cc9",
-      "size": 12351
+      "sha256": "981bdb580cd09464a42b620a3ef6b7885d267ef69a4024e51a4b5bf16a6bda71",
+      "size": 12186
     },
     {
       "path": "oaif/vocabulary.py",
@@ -649,18 +774,33 @@
     },
     {
       "path": "research/global-sdv-coverage-2026-12-18/README.md",
-      "sha256": "94b53e2fa05e14449f4880940a2b04981690df0e71baba1325315722f3f2bac9",
-      "size": 22323
+      "sha256": "2c89d8d61ebc9f93f8e8ffad8533a5ee327494c4d75ab3f966d6ee84d17fae66",
+      "size": 22883
     },
     {
       "path": "research/global-sdv-coverage-2026-12-18/coverage-obligations.csv",
-      "sha256": "fbd72dcb319f1feb632d3320d4672ce0e6764eacdce681193906f46dfb3c6b21",
-      "size": 24708
+      "sha256": "32bcd1bc2901114ee4318c722541e730ee4103b22c28ca958b07b66f85c53859",
+      "size": 27574
+    },
+    {
+      "path": "research/global-sdv-coverage-2026-12-18/dispositions.md",
+      "sha256": "088d5c39a84dff05c17f6c691f0b9dce7b3d3af05aade275bdc654e9865b2814",
+      "size": 101581
+    },
+    {
+      "path": "research/reference-audit-2026-12-20.md",
+      "sha256": "6cc9ffabdf8bfc8582490ec3030b09d76ada0a242b695e8b7bd9b4099b3f77f6",
+      "size": 56935
     },
     {
       "path": "schemas/README.md",
       "sha256": "79481edb2cbd6d84b2deb9b9235fc3492deeee1aa1a9a29ea79129ae38fa76ae",
       "size": 3273
+    },
+    {
+      "path": "schemas/architecture-deployment.schema.json",
+      "sha256": "8a5979d6f246bf162fce8bb705f617914988d51a37f5d1264fa938cca3e4536a",
+      "size": 2424
     },
     {
       "path": "schemas/baseline.schema.json",
@@ -739,23 +879,23 @@
     },
     {
       "path": "specification/architecture.md",
-      "sha256": "8c84edcfbfc2d7d1e2fe999ae9ab69900ad24df506e059295580f859968c4c4f",
-      "size": 7584
+      "sha256": "a19ba272231e0a42fc7ef17a22e92a31bec83470a2190648f61805103e5c3126",
+      "size": 11519
     },
     {
       "path": "specification/assurance.md",
-      "sha256": "6f2cd366ce2bb733c57918dfc4cc41eb4941d7029f08541572e71160acb74257",
-      "size": 8285
+      "sha256": "25d7fe9e404a7c17e734189e999983cb90ced16b4844926e397fdcf34acb29a8",
+      "size": 9193
     },
     {
       "path": "specification/core.md",
-      "sha256": "01b58c96cb81f1eeeba5956c200f0138984996b1d7db80577578b8a725910c74",
-      "size": 37063
+      "sha256": "6d169bac294d6c91b3820cdd5b224ff7935b60324bb933a5dbdb21a36d513d59",
+      "size": 44622
     },
     {
       "path": "specification/engineering-guide.md",
-      "sha256": "c217c89b5a6b3ecb15255ae8b9b734a1e70c4f22f51e47bf1fe176d784549571",
-      "size": 15833
+      "sha256": "58165e9ac924a2614afce2e157359479a6c8310590fdaa851f330fb644ea5e38",
+      "size": 17092
     },
     {
       "path": "specification/future-interoperability.md",
@@ -779,13 +919,18 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "f2c5e833d4a39104073a8db2a4e6f27472b2708639d2b840cbc6e36f040e2876",
-      "size": 47179
+      "sha256": "946efceee2580fe864b874041d98b0aa8fd370f056a3f204d391df30d6984ca1",
+      "size": 64632
     },
     {
       "path": "specification/review-values.md",
       "sha256": "6f9a5efac971509443fe01fd18e250b266be10f4246d3c81bc61b06bf5978c76",
       "size": 7174
+    },
+    {
+      "path": "specification/semantics.md",
+      "sha256": "04f296584475dc5115db515ac92eb6de681cd158b8d07dfc1bbffe4fa7b05892",
+      "size": 14099
     },
     {
       "path": "tests/peers/arrow_observation.c",
@@ -823,14 +968,19 @@
       "size": 4310
     },
     {
+      "path": "tests/test_architecture.py",
+      "sha256": "2b18fc9c544f111b8d9b7929ad23a02b40e25c43deb6a10fee89792bf419233a",
+      "size": 26860
+    },
+    {
       "path": "tests/test_artifact_classes.py",
       "sha256": "dcde688ccbfa78debd01ed1d9494e8b1dcc853d1024cca933b7ccf69c4f55cc5",
       "size": 15507
     },
     {
       "path": "tests/test_assurance_evidence.py",
-      "sha256": "2c5a3b4dea05fdbb3018a287c5ed3cf6e9f313c8d72851d65890054d77a358c0",
-      "size": 32296
+      "sha256": "9fed4d455496b3d5e27b187912065b4e9691ce54378eabfb4fc8ce4cc9da0f63",
+      "size": 32380
     },
     {
       "path": "tests/test_assurance_retention.py",
@@ -844,8 +994,8 @@
     },
     {
       "path": "tests/test_binding_catalog.py",
-      "sha256": "1147df79ee44e2ea230f80888c65b5c9bc935bdaca3c39b2d7011de68a238704",
-      "size": 28138
+      "sha256": "dc66211a91da2e96e229df1128cef13d9fa297ad7df4866a39896e48ed8a1c98",
+      "size": 28444
     },
     {
       "path": "tests/test_cli_surface.py",
@@ -854,8 +1004,8 @@
     },
     {
       "path": "tests/test_completion_register.py",
-      "sha256": "852f9368468a65d98db1bceded02de4e58ce5e9842962b3f34587dec30aa5efe",
-      "size": 31670
+      "sha256": "00f851e7282fe11b3268cb07853c03ccc9d103e61f18d42274031f231576b53c",
+      "size": 46431
     },
     {
       "path": "tests/test_composition_semantics.py",
@@ -884,7 +1034,7 @@
     },
     {
       "path": "tests/test_digest_index.py",
-      "sha256": "f30672bc316859e7bf91680d69a59ded83f345a47470703f9cf0b0773f158f39",
+      "sha256": "651bce141b61140b621ce0f379eb44d1ddf95c8f27d236117ef09b6f1b159b1a",
       "size": 21938
     },
     {
@@ -934,8 +1084,8 @@
     },
     {
       "path": "tests/test_native_bindings.py",
-      "sha256": "aa4b64d98563561ed0ddba57a2d7093c250e8c73395f1761e2d64c430bc0d30d",
-      "size": 39543
+      "sha256": "bf44b04bf1c397ad2fb71a55b50646c61c1bc143ba68536ba2f3afddac13adb7",
+      "size": 40091
     },
     {
       "path": "tests/test_native_cuda_host_bindings.py",
@@ -974,8 +1124,8 @@
     },
     {
       "path": "tests/test_native_slice_ceremony.py",
-      "sha256": "deed536bca690e9bb5eb3a23cc6ff903eab1fcf6ef89e86d2caa4b3db8897ac1",
-      "size": 11862
+      "sha256": "d8c133df1dcd97c502ab614995651ecf24e35adf584d95e8af244269e9e707fc",
+      "size": 17684
     },
     {
       "path": "tests/test_native_stack_bindings.py",
@@ -1009,8 +1159,8 @@
     },
     {
       "path": "tests/test_qualification.py",
-      "sha256": "59d95aff1ff5d2ae183487e8577f1fb72cbcd3c78f34b2c9a0669ccb83d88aba",
-      "size": 7188
+      "sha256": "3d1ab9a48ca74ac22c4e03558255861bd81993dc98c2ab490405c8da32bdd8eb",
+      "size": 18909
     },
     {
       "path": "tests/test_release_gates.py",
@@ -1019,13 +1169,18 @@
     },
     {
       "path": "tests/test_research_coverage_register.py",
-      "sha256": "e46e4e550b8f903b050d63eb6720b9436ee7810c4468ae706f9b24044ff2d5b3",
-      "size": 5139
+      "sha256": "fca1f22cf551a7f707080a51b56f21fa046c4319cf0242a2168fb877a20750b1",
+      "size": 5719
     },
     {
       "path": "tests/test_schema_resolution.py",
       "sha256": "b4c9ce564f8f7418dbeaefcdb72bfb09c90c1565f086cbe65c7449b0f593b884",
       "size": 16914
+    },
+    {
+      "path": "tests/test_semantics.py",
+      "sha256": "1a3ba4da1ff74550664e7033c07c9be4d5cb667bd08abd4f88a1764d74073a57",
+      "size": 29145
     },
     {
       "path": "tests/test_spec_claims.py",
