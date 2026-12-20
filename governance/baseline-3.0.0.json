@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "5d50e15330933301ef33ffa644032b4d97501946",
+  "source_revision": "bddee6ac36e1213dab42cf251d8d3f5f6bc53628",
   "last_settled_verdict_run": 50659522854,
   "last_settled_verdict_tests": 650,
   "last_settled_verdict_revision": "33a4e3de7be08a52a4ea16dac89b3aaa7747414d",
@@ -84,8 +84,8 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "f815195edbfc159fa7f72fd416758014c8b2f807098d0d3513cfa4769da38d30",
-      "size": 39174
+      "sha256": "88dae3cbf22f12f4f7c7726432519de62f06329149e6305e438e9f3ab1b1a778",
+      "size": 50062
     },
     {
       "path": ".gitignore",
@@ -679,8 +679,8 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "779fd069fd9ce760eb357f97c7a32790a049b52462e5f615acfffff286007b4e",
-      "size": 6170
+      "sha256": "211a0f4be34b6dbf377f6968c3a8211e51a815f5248da366efa23e94c83bc3d8",
+      "size": 6692
     },
     {
       "path": "requirements-verification.txt",
