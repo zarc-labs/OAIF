@@ -13,6 +13,9 @@ independent, interoperability, hardware or approval claim.
 from __future__ import annotations
 from pathlib import Path
 import ctypes as C
+# ``ctypes.util`` is a submodule, so importing ctypes alone leaves no ``util`` attribute on it and the
+# loader probe below would die with an AttributeError before it could report an absent HDF5 library.
+import ctypes.util
 import tempfile
 from .contract import fail
 from .wire import checked_value
