@@ -31,6 +31,17 @@ MANIFEST = CORPUS / "manifest.json"
 # default; this canonicaliser does not, so the corpus pins the raw form.
 HTML_SIGNIFICANT = ("<", ">", "&")
 
+# The vocabularies this suite's own reader implements. A manifest row naming anything outside
+# them pins bytes that verify while the corpus silently stops meaning what it says, so these are
+# asserted against the decoded document rather than trusted from the row.
+READERS = ("restricted-yaml", "strict-json")
+OUTCOMES = ("ACCEPT", "REFUSE")
+INPUT_MODES = ("inline_hex", "inline_text", "tracked_file")
+VECTOR_DOCUMENT_KEYS = ("expected", "input", "normalization_rules", "outcome", "profile",
+                        "reader", "title", "vector")
+EXPECTED_KEYS = {"ACCEPT": ("canonical_hex", "canonical_text", "octets", "sha256"),
+                 "REFUSE": ("refusal",)}
+
 
 def _sha(blob):
     return hashlib.sha256(blob).hexdigest()
@@ -126,17 +137,52 @@ class ConformanceVectors(unittest.TestCase):
                               "the refusal fired, but not the guard this vector records")
 
     def test_corpus_manifest_digests_are_self_consistent(self):
-        """The manifest names every shipped vector and its digest, and covers nothing else."""
+        """The manifest names every shipped vector, and each row describes the document it pins.
+
+        Digest and octet equality alone cannot see a row whose `outcome`, `reader` or `path`
+        describes a different document than the bytes it hashes, and `_regenerate` branches on
+        the input mode rather than on `reader`, so a wrong parser label stays invisible until a
+        second implementation reads the corpus. Every metadata field is therefore compared
+        against the decoded vector, and the identifiers are required to be unique.
+        """
         manifest = _read(MANIFEST)
         entries = manifest["vectors"]
         self.assertEqual({e["vector"] for e in entries},
                          {p.stem for p in _vector_files()},
                          "the manifest and the vectors on disk are not the same set")
+        self.assertEqual(len(entries), len({e["vector"] for e in entries}),
+                         "a vector identifier is declared by more than one manifest row")
+        self.assertEqual(len(entries), len({e["path"] for e in entries}),
+                         "a vector path is declared by more than one manifest row")
         for entry in entries:
             with self.subTest(vector=entry["vector"]):
+                self.assertIn(entry["outcome"], OUTCOMES,
+                              "a manifest row declares an outcome outside the corpus vocabulary")
+                self.assertIn(entry["reader"], READERS,
+                              "a manifest row declares a reader this suite does not implement")
+                self.assertEqual(entry["path"], f"vectors/{entry['vector']}.json",
+                                 "a manifest row locates its vector outside the corpus layout")
                 raw = (CORPUS / entry["path"]).read_bytes()
                 self.assertEqual(_sha(raw), entry["sha256"])
                 self.assertEqual(len(raw), entry["octets"])
+                document = json.loads(raw.decode("utf-8"))
+                self.assertEqual(tuple(sorted(document)), VECTOR_DOCUMENT_KEYS,
+                                 "a shipped vector document is not the shape the corpus declares")
+                self.assertEqual(document["vector"], entry["vector"],
+                                 "a manifest row hashes a document identifying itself differently")
+                self.assertEqual(document["outcome"], entry["outcome"],
+                                 "a manifest row reports an outcome its document does not carry")
+                self.assertEqual(document["reader"], entry["reader"],
+                                 "a manifest row reports a reader its document does not name")
+                self.assertEqual(document["profile"], manifest["profile"],
+                                 "a vector declares a profile the corpus manifest does not")
+                self.assertEqual(document["normalization_rules"], manifest["normalization_rules"],
+                                 "a vector was generated under rules other than the corpus declares")
+                self.assertIn(document["input"]["mode"], INPUT_MODES,
+                              "a vector names an input mode the reference reader cannot replay")
+                self.assertEqual(tuple(sorted(document["expected"])),
+                                 EXPECTED_KEYS[entry["outcome"]],
+                                 "a vector's expected block does not match its own outcome")
         self.assertEqual(manifest["counts"]["total"], len(entries))
         self.assertEqual(manifest["counts"]["accept"],
                          sum(1 for e in entries if e["outcome"] == "ACCEPT"))
