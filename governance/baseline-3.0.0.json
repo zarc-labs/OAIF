@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "98d4d1907a90924898437eb3d720d9c5f326b9b7",
+  "source_revision": "5e7b91f6744022f59c1c2eab1d09da86ed106c8f",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -534,7 +534,7 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "50f73555dd32a83006757458b2261f9584db5983d49016f15cc33d53eee8e536",
+      "sha256": "7fcc26360f318b741b7febcff7487b1638c6c1860fa32fc49d55f251af318fb8",
       "size": 139360
     },
     {
@@ -569,8 +569,8 @@
     },
     {
       "path": "oaif/contract.py",
-      "sha256": "4944a728bcc1db85064651dce6bc5888b7bc060ff320018790b41e88eda61e50",
-      "size": 56500
+      "sha256": "7170e68a85e1cf19040a17eec54859674c77da08aa720a350ad16630434158b2",
+      "size": 61574
     },
     {
       "path": "oaif/dds_types.py",
@@ -804,8 +804,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "da2a09eb02b733cdf3f8b5aec39b8e64aacdf85f75e57a10c0abcb148876c2f4",
-      "size": 47756
+      "sha256": "f1ea4e42587d5783e37cd4d179198f3e79b04be131336b2bb62decbdd65d8b4f",
+      "size": 49500
     },
     {
       "path": "specification/review-values.md",
@@ -901,6 +901,11 @@
       "path": "tests/test_contract.py",
       "sha256": "b8a375a1933d3f8fcf071f34c435ab4b483f215beec3eb80e087696383bd12b0",
       "size": 30812
+    },
+    {
+      "path": "tests/test_contract_facets.py",
+      "sha256": "8a0b81e18ec07b8881e6f17f3bec4c74deb0ee2c8e38268bf478ce59fc934392",
+      "size": 13047
     },
     {
       "path": "tests/test_contract_semantics.py",
