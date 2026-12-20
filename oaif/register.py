@@ -36,6 +36,7 @@ register built where the test walk found nothing would report every citation as 
 register built where the coverage file was absent would report no obligation outstanding.
 """
 import csv
+import hashlib
 import json
 import re
 import subprocess
@@ -599,6 +600,20 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
     tracked = tracked_files()
     sdk_trees = {rel.split("/")[1] for rel in tracked if rel.startswith("sdk/")}
     tck_cases = [rel for rel in tracked if rel.startswith("tck/")]
+    # The kit, read off the tree rather than through its own runner: oaif/tck.py imports this module
+    # for the ladder and the activity list, so the register cannot import the kit back. What it needs
+    # is which activity has a case whose bytes are the ones the kit pinned -- an activity is discharged
+    # by a case that exists and matches its pin, not by a directory that merely holds files.
+    kit_cases: dict[str, str] = {}
+    kit_path = data_path("tck", "kit.json")
+    if kit_path.is_file():
+        for entry in json.loads(kit_path.read_bytes().decode("utf-8")).get("cases", []):
+            if not isinstance(entry, dict) or not {"id", "path", "sha256"} <= set(entry):
+                continue
+            rel = f"tck/{entry['path']}"
+            body = data_path(*rel.split("/"))
+            if body.is_file() and hashlib.sha256(body.read_bytes()).hexdigest() == entry["sha256"]:
+                kit_cases[entry["id"]] = rel
 
     def documented_by(catalog_id: str) -> list:
         """The candidate obligations that name this catalog entry, by id or by its display name."""
@@ -764,19 +779,31 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
         })
 
     for activity in section_bullets(18):
+        case_id = f"TCK-{slug(activity)}"
+        case_rel = kit_cases.get(case_id)
         rows.append({
-            "id": f"TCK-{slug(activity)}", "record_class": "verification_activity",
+            "id": case_id, "record_class": "verification_activity",
             "title": activity, "source": f"{MISSION_DOC} section 18",
             "requirement_reference": [f"{MISSION_DOC} section 18"],
-            "implementation_location": [], "technology_target": None, "evidence": [],
+            "implementation_location": [], "technology_target": None,
+            "evidence": [case_rel] if case_rel else [],
             "known_limitations": (
+                f"{len(tck_cases)} files are committed under tck/ and this activity's case "
+                f"{case_rel} carries the digest the kit pins, but only this repository's own runner "
+                "has executed it, so the case demonstrates what this implementation does with it "
+                "and nothing about an independent one." if case_rel else
                 f"{len(tck_cases)} files are committed under tck/ while this row cites none of "
                 "them, so no case is tied to this activity." if tck_cases else
                 "No tck/ tree is committed, so this activity has no conformance case, pass report "
                 "or matching refusal case."),
             "next_action": "",
             "domain": CLASS_DOMAIN["verification_activity"],
-            "implementation_status": "NOT_IMPLEMENTED", "verification_status": "NOT_RUN",
+            # An activity whose case is committed and matches its pin is implemented in the section 20
+            # sense: the artifact exists. Verification stays NOT_RUN because no test module here
+            # executes the kit and no implementation outside this repository has reported a run, which
+            # is the distinction section 18 refuses to collapse.
+            "implementation_status": "IMPLEMENTED" if case_rel else "NOT_IMPLEMENTED",
+            "verification_status": "NOT_RUN",
         })
 
     gates = json.loads(data_path(GATES_DOC).read_bytes().decode("utf-8"))["gates"]

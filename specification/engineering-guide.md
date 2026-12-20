@@ -90,6 +90,24 @@ The profile vocabulary blocks inside the machine-readable schemas have their own
 `python -m oaif.vocabulary` (`--write` to regenerate the derived blocks in place, report-only by
 default). It regenerates only blocks whose declaration is elsewhere and asserts nothing about approval.
 
+The technology compatibility kit is a separate module entry point, `python -m oaif.tck`
+(`verify` to re-derive the kit's own pins, `run` to execute every committed case, `case ID` to execute
+one). An independent implementer runs it against their own implementation and compares the reported
+measurements with the case's expectation; the kit reads `tck/kit.json` and the case files, never
+OAIF's internal test helpers, which is why it can serve as an oracle outside this repository. A report
+states which evidence rungs the case reached and which it did not, and its `approval` field is
+`NOT_ASSESSED`: the kit exercises an implementation, it certifies nothing and promotes nothing along
+the ladder by itself.
+
+Extension admission has its own module entry point too, `python -m oaif.extensions` (`--check` to
+re-derive every verdict in the register, which is the default, `--summary` for the register census,
+`--assess INTERFACE` to evaluate one interface document's extension declarations, `--admit KEY` to
+report what admitting one extension identity -- `key` or `key/version` -- would take, `--json`). It reads `extensions/register.json`,
+the pinned specification and schema bytes behind each record, and the vectors beside them. A record it
+accepts is a registered extension with verified provenance, not an approved one: independent approval
+is a decision this tool reports as outstanding and can never make for itself, and an unadmitted
+required extension is refused rather than ignored.
+
 The CLI reports errors without tracebacks for expected invalid input; exit 0 for a successfully executed comparison includes NOT_PROVEN so check its status, not merely exit code. This is a minimal local authoring tool, not a generated SDK or deployment service.
 
 ## Packaging and tooling
