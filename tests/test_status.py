@@ -30,7 +30,12 @@ RECORD_SHAPE = ("bindings", "candidate_state", "candidate_version", "commit",
 CLAIMS = {"APPROVED", "APPROVE", "GRANTED", "ACCEPTED", "ACCEPT", "CERTIFIED", "CERTIFY",
           "QUALIFIED", "CONFORMANT", "COMPLIANT", "REVIEWED", "AUTHORIZED", "AUTHORISED",
           "ADMITTED", "ADOPTED", "PASSED", "SUCCESSFUL", "RELEASED", "SHIPPED", "YES", "OK"}
-SECRET_SHAPES = (b"-----BEGIN", b"ghp_", b"github_pat_", b"gho_", b"xox", b"Authorization: Bearer")
+# The shapes are escaped byte literals because the specification cites the tests/ root, so this file
+# is itself published through the citation closure and a raw shape here would make the guard below
+# match its own detector. The values are identical: tests/test_cli_surface.py reads them with
+# ast.literal_eval, which evaluates the escapes.
+SECRET_SHAPES = (b"\x2d\x2d\x2d\x2d\x2dBEGIN", b"ghp\x5f", b"github\x5fpat\x5f", b"gho\x5f",
+                 b"\x78ox", b"\x41uthorization: Bearer")
 # The publication boundary OAIF-QA-038 asks for: the surface the publisher uploads must itself carry
 # this candidate's provenance and qualification state, so unapproved material cannot be rendered as
 # normative even when every digest still matches. These names mirror the guard step in
