@@ -12,6 +12,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  # actions/upload-artifact cannot create the run's artifact without the `actions` write scope,
+  # and GitHub resolves every scope an explicit permissions block omits to `none` -- so below the
+  # moment this block declared only `contents`, the evidence-publish step asked for a retention the
+  # grant could not deliver. The scope is written for that step and no other: nothing else in this
+  # job touches the token's write surface (the checkout below persists no credential at all).
+  actions: write
 concurrency:
   # `github.ref` is `refs/pull/N/merge` for a pull request and the branch name for a push, so one
   # group per head already separates the two without keying on the event. Cancellation is off on
@@ -612,6 +618,21 @@ jobs:
               sys.exit(1)
           print("OAIF evidence set assembled:", " ".join(required))
           PY
+      - name: Archive the retention contract with the evidence
+        if: always()
+        env:
+          OAIF_EVIDENCE: ${{ runner.temp }}/oaif-evidence
+        run: |
+          # The manifest above records which bytes a run produced; it cannot say what any of them
+          # mean, how long they stay retrievable, or what outlives the window. That contract is
+          # governance/evidence-retention.md -- a human-authored, source-controlled record whose
+          # bytes the freeze inventory itself pins -- and the artifact bundle is its only retrieval
+          # route from a finished run, so it is archived with the evidence and never committed as
+          # CI output: the tree keeps the authored record, the runner keeps the derived reports.
+          # A bundle published without its contract is refused: evidence no reader can interpret
+          # is evidence not retained.
+          cp governance/evidence-retention.md "$OAIF_EVIDENCE/evidence-retention.md"
+          test -s "$OAIF_EVIDENCE/evidence-retention.md"
       - name: Publish the durable verification evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
