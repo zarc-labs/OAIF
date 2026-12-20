@@ -36,6 +36,7 @@ GATES = ROOT / "governance" / "release-gates.json"
 MISSION = ROOT / register.MISSION_DOC
 RECORD = ROOT / "governance" / "completion-register.json"
 DASHBOARD = ROOT / "governance" / "completion-dashboard.md"
+PLAN = ROOT / register.PLAN_DOC
 OVERLAY = ROOT / "governance" / "register-overlay.json"
 CELL = re.compile(r"^\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|"
                   r"\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|")
@@ -511,6 +512,122 @@ class CompletionRegisterTests(unittest.TestCase):
                     register.summary(self.record, domain=bad)
         with self.assertRaises(InvalidContract):
             register.summary(self.record, status="ALMOST")
+
+    def test_gate_reports_every_acceptance_criterion(self):
+        """Section 21's bullet list IS the gate's key set, and the counts are its own rows.
+
+        The criteria are counted from the mission text rather than from this module: an added
+        twelfth bullet has to fail here until the gate grows one, because a gate that quietly
+        dropped a criterion would keep reporting the remaining ten as the whole of it.
+        """
+        self.assertEqual(len(BULLET.findall(mission_section(21))),
+                         len(register.ACCEPTANCE_CRITERIA),
+                         "the acceptance gate no longer has one key per section 21 bullet")
+        for row in self.record["rows"]:
+            gate = row["acceptance_gate"]
+            with self.subTest(row=row["id"]):
+                self.assertEqual(list(gate["criteria"]), list(register.ACCEPTANCE_CRITERIA))
+                for verdict in gate["criteria"].values():
+                    self.assertTrue(verdict.startswith(register.GATE_VERDICTS), verdict)
+                self.assertEqual(gate["open"], sorted(
+                    key for key, verdict in gate["criteria"].items()
+                    if not verdict.startswith(("SATISFIED", "NOT_APPLICABLE"))))
+                self.assertEqual(gate["ready"], not gate["open"])
+        tally = {criterion: {verdict: sum(1 for r in self.record["rows"]
+                                          if r["acceptance_gate"]["criteria"][criterion]
+                                          .split(":")[0] == verdict)
+                             for verdict in register.GATE_VERDICTS}
+                 for criterion in register.ACCEPTANCE_CRITERIA}
+        self.assertEqual(tally, self.record["counts"]["acceptance_criteria"],
+                         "the published gate tally does not count the rows it claims to")
+
+    def test_gate_semantics_follow_the_normative_core_clause(self):
+        """A requirement's semantics are the clause ``core.md`` states, not the row that names it."""
+        bare = [row for row in self.record["rows"] if row["record_class"] == "requirement"
+                and all(not part.startswith("specification/")
+                        or part.startswith(register.REQUIREMENTS_DOC)
+                        for part in [row["source"], *row["evidence"],
+                                     *row["implementation_location"]])]
+        self.assertTrue(bare, "every requirement row now cites a normative document, so the "
+                              "clause check below is no longer the thing being tested")
+        victim = bare[0]
+        self.assertEqual(victim["acceptance_gate"]["criteria"]["semantics_specified"], "SATISFIED")
+        with mock.patch.object(register, "CLAUSE_HEAD",
+                               re.compile(r"^- (OAIF9-\d{3}) [^\n]*\n", re.M)):
+            rebuilt = register.build()
+        moved = next(row for row in rebuilt["rows"] if row["id"] == victim["id"])
+        self.assertTrue(
+            moved["acceptance_gate"]["criteria"]["semantics_specified"].startswith("NOT_SATISFIED"),
+            "hiding every clause from the gate left semantics satisfied, so the criterion reads "
+            "something other than the normative core")
+
+    def test_gate_integration_is_import_reach_not_a_claim(self):
+        """Integration follows the import graph, and an authored status must follow it back."""
+        claimed = [row for row in self.record["rows"]
+                   if row["integration_status"] in ("INTEGRATED", "INTEROPERABILITY_VERIFIED")]
+        self.assertTrue(claimed)
+        for row in claimed:
+            with self.subTest(row=row["id"]):
+                self.assertEqual(row["acceptance_gate"]["criteria"]["integration_established"],
+                                 "SATISFIED")
+                self.assertTrue(row["acceptance_gate"]["package_reach"])
+        blind = {rel: [] for rel in register.test_sources()}
+        with mock.patch.object(register, "package_reach", return_value=blind):
+            with self.assertRaises(InvalidContract) as caught:
+                register.build()
+        self.assertIn("claims INTEGRATED while integration is NOT_SATISFIED", str(caught.exception))
+
+    def test_gate_leaves_documentation_review_unassessed(self):
+        """Section 24's review is a person reading code against prose; no checker casts that vote."""
+        verdicts = {row["acceptance_gate"]["criteria"]["documentation_matches_implementation"]
+                    for row in self.record["rows"]}
+        self.assertEqual(len(verdicts), 1)
+        verdict = verdicts.pop()
+        self.assertTrue(verdict.startswith("NOT_ASSESSED"), verdict)
+        self.assertIn("section 24", verdict)
+        self.assertEqual(self.record["counts"]["gate_ready"], 0)
+        self.assertFalse([row for row in self.record["rows"] if row["acceptance_gate"]["ready"]],
+                         "a row reports itself ready while the review limb is unassessed")
+
+    def test_qualification_plan_names_every_open_dependency(self):
+        """Section 23's deliverable 20 is per row or it is a paragraph of intent."""
+        open_rows = [row for row in self.record["rows"]
+                     if row["acceptance_gate"]["criteria"]
+                     ["dependencies_and_rights_documented"].startswith("NOT_SATISFIED")]
+        self.assertTrue(open_rows, "every determination is recorded, so this check has gone inert")
+        plan = register.external_plan(self.record)
+        named = set(re.findall(r"^\| `([^`]+)` \|", plan, re.M))
+        self.assertEqual(sorted({row["id"] for row in open_rows} - named), [])
+        self.assertTrue(all(row["id"] in named
+                            for row in rows_of(self.record, "qualification_obligation")),
+                        "a release gate is missing from the plan an owner acts on")
+        self.assertIn("No row names an external blocker." if
+                      not self.record["counts"]["rows_with_blockers"] else
+                      "External blockers named by a row", plan)
+        # Positive control that the plan tracks the tree: recording the three determinations
+        # empties the awaiting table rather than leaving its rows behind as prose.
+        recorded = {name: "recorded" for name in register.DETERMINATIONS}
+        with mock.patch.object(register, "determinations", return_value=recorded):
+            widened = register.external_plan(register.build())
+        self.assertIn("Every row's dependencies and rights are documented", widened)
+        self.assertEqual(sorted(row["id"] for row in open_rows
+                                if row["id"] in set(re.findall(r"^\| `([^`]+)` \|", widened, re.M))),
+                         [])
+
+    def test_qualification_plan_drift_is_refused(self):
+        """The plan is a rendering, so an edited copy is drift and a missing one is an absence."""
+        self.assertTrue(PLAN.is_file(), f"{register.PLAN_DOC} was never generated")
+        self.assertEqual(PLAN.read_text(encoding="utf-8"), register.external_plan(self.record))
+        with self.subTest(case="hand-edited plan"):
+            with mock.patch.object(register, "external_plan", return_value="# forged\n"):
+                with self.assertRaises(InvalidContract) as caught:
+                    register.verify()
+            self.assertIn("external-qualification-plan.md has drifted", str(caught.exception))
+        with self.subTest(case="plan never generated"):
+            with mock.patch.object(register, "PLAN_DOC", "governance/absent-plan.md"):
+                with self.assertRaises(InvalidContract) as caught:
+                    register.verify()
+            self.assertIn("is not committed", str(caught.exception))
 
 
 if __name__ == "__main__":

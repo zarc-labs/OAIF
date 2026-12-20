@@ -48,8 +48,16 @@ FORMAT = f"oaif.completion-register/{PROFILE_VERSION}"
 OVERLAY_DOC = "governance/register-overlay.json"
 RECORD_DOC = "governance/completion-register.json"
 DASHBOARD_DOC = "governance/completion-dashboard.md"
+# Mission section 23 deliverable 20. Its own file because it is the part a reader outside this
+# repository acts on: what is owed by whom, and what no amount of local work can close.
+PLAN_DOC = "governance/external-qualification-plan.md"
 
 MISSION_DOC = "governance/missions/oaif-3.0.0-global-sdv-mission.md"
+CORE_DOC = "specification/core.md"
+# A requirement id is only semantics if the normative core carries its clause, so the gate
+# reads the obligation register itself rather than trusting a row to point at it.
+CLAUSE_HEAD = re.compile(r"^- (OAIF2-\d{3}) [^\n]*\n", re.M)
+
 REQUIREMENTS_DOC = "specification/requirements.md"
 CATALOG_DOC = "bindings/catalog.json"
 COVERAGE_CSV = "research/global-sdv-coverage-2026-12-18/coverage-obligations.csv"
@@ -201,6 +209,10 @@ REQUIREMENT_DOMAIN = {
     "OAIF2-064": "Engineering tooling", "OAIF2-057": "Automotive platforms",
     "OAIF2-061": "Accelerators", "OAIF2-062": "Accelerators",
     "OAIF2-052": "Repository quality", "OAIF2-028": "Core semantics",
+    # The register, its dashboard and its qualification plan are governance artifacts: they report on
+    # the programme rather than on the interface model, so their obligations sit with the programme.
+    "OAIF2-070": "Governance and ecosystem", "OAIF2-071": "Governance and ecosystem",
+    "OAIF2-072": "Governance and ecosystem",
 }
 IMPLEMENTED_SET = ("IMPLEMENTED", "INTEGRATED", "SOFTWARE_VERIFIED", "INDEPENDENTLY_VERIFIED")
 INTEGRATED_SET = ("INTEGRATED", "INTEROPERABILITY_VERIFIED")
@@ -225,6 +237,16 @@ DEFAULT_ACCEPTANCE = (
     "verified; limitations explicit; evidence reproducible; dependencies and rights "
     "documented; catalog scope accurate; documentation matches implementation."
 )
+# Section 21's eleven bullets, in the order the mission states them, as the keys the gate reports.
+# A twelfth judgement or a renamed limb is a change to the acceptance criteria, so it is refused by
+# _counts() rather than absorbed quietly into a committed register.
+ACCEPTANCE_CRITERIA = (
+    "requirement_documented", "semantics_specified", "implementation_exists",
+    "integration_established", "normal_behavior_verified", "refusal_behavior_verified",
+    "limitations_explicit", "evidence_reproducible", "dependencies_and_rights_documented",
+    "catalog_scope_accurate", "documentation_matches_implementation",
+)
+GATE_VERDICTS = ("SATISFIED", "NOT_SATISFIED", "NOT_APPLICABLE", "NOT_ASSESSED")
 
 
 def tree_file(rel: str) -> bool:
@@ -269,6 +291,25 @@ def tracked_files() -> list[str]:
     return list(baseline.tracked_paths())
 
 
+def documented_pointers() -> set:
+    """Every requirement pointer the tree currently honors.
+
+    The gate reads a row's pointers against this set instead of trusting the string: section 21 asks
+    whether a requirement is documented, and a pointer to a renumbered mission section, a renamed
+    release gate or a dropped coverage row documents nothing while still looking like a citation.
+    """
+    found = {f"{REQUIREMENTS_DOC}#{rid}" for rid, _, _ in
+             ROW_HEAD.findall(data_path(REQUIREMENTS_DOC).read_text(encoding="utf-8"))}
+    found |= {f"{MISSION_DOC} section {number}"
+              for number in re.findall(r"^## (\d+)\.",
+                                       data_path(MISSION_DOC).read_text(encoding="utf-8"), re.M)}
+    with data_path(COVERAGE_CSV).open(encoding="utf-8", newline="") as handle:
+        found |= {f"{COVERAGE_CSV}#{row['id'].strip()}" for row in csv.DictReader(handle)}
+    gates = json.loads(data_path(GATES_DOC).read_bytes().decode("utf-8"))["gates"]
+    found |= {f"{GATES_DOC}#{name}" for name in gates}
+    return found
+
+
 def test_sources() -> dict:
     """Committed test module path -> its text, read once per build."""
     return {rel: data_path(rel).read_text(encoding="utf-8")
@@ -283,6 +324,84 @@ def defined_tests(sources: dict | None = None) -> dict:
         for name in DEFINED_TEST.findall(text):
             owner.setdefault(name, rel)
     return owner
+
+
+IMPORT_ABS = re.compile(r"^(?:from|import)\s+(oaif(?:\.[A-Za-z_]\w*)*)", re.M)
+IMPORT_FROM = re.compile(r"^from\s+(oaif(?:\.[A-Za-z_]\w*)*)\s+import\s+([^\n(#]+)", re.M)
+# ``from . import x`` and ``from .mod import x`` inside the package: one leading dot is the
+# package itself, so only one-dot forms are followed. Two dots leave ``oaif/``, where the register
+# has no module to credit.
+IMPORT_REL = re.compile(r"^from\s+\.([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)?\s+import\s+([^\n(#]+)", re.M)
+
+
+def imported_names(text: str, own_module: str | None) -> set:
+    """Dotted names one module pulls in, including names bound by ``from oaif import a, b``.
+
+    A ``from`` line is credited both to the module named and to each name imported from it, because
+    ``from oaif import models`` executes ``oaif/models.py``. Relative forms are resolved against the
+    importing module's package, which for this repository is always ``oaif`` itself.
+    """
+    found = set(IMPORT_ABS.findall(text))
+    for parent, names in IMPORT_FROM.findall(text):
+        found.add(parent)
+        for name in names.replace("(", "").split(","):
+            leaf = name.strip().split(" ")[0]
+            if leaf.isidentifier():
+                found.add(f"{parent}.{leaf}")
+    if own_module:
+        package = own_module.rpartition(".")[0] or "oaif"
+        for stem, names in IMPORT_REL.findall(text):
+            base = f"{package}.{stem}" if stem else package
+            found.add(base)
+            for name in names.replace("(", "").split(","):
+                leaf = name.strip().split(" ")[0]
+                if leaf.isidentifier():
+                    found.add(f"{base}.{leaf}")
+    return found
+
+
+def module_paths() -> dict:
+    """Dotted module name -> tracked path, for everything importable inside the package."""
+    paths = {}
+    for rel in tracked_files():
+        if not rel.startswith("oaif/") or not rel.endswith(".py"):
+            continue
+        dotted = rel[: -len(".py")].replace("/", ".")
+        paths[dotted] = rel
+        if dotted.endswith(".__init__"):
+            paths[dotted[: -len(".__init__")]] = rel
+    return paths
+
+
+def package_reach(sources: dict | None = None) -> dict:
+    """Each committed test module -> the shipped ``oaif`` modules its imports execute transitively.
+
+    Section 21 asks whether integration is established, and a figure copied from the register's own
+    integration column cannot answer that: it would only repeat whatever was last claimed. Following
+    the import graph does. A test that reimplements the behaviour inline reaches no shipped module,
+    so it establishes nothing about integration however confidently its row is labelled.
+    """
+    sources = test_sources() if sources is None else sources
+    paths = module_paths()
+    shipped = set(paths.values())
+
+    def text_of(rel: str) -> str:
+        return sources.get(rel) or (data_path(rel).read_text(encoding="utf-8")
+                                    if rel in shipped else "")
+
+    def reach(rel: str) -> set:
+        reached, queue = set(), [rel]
+        while queue:
+            current = queue.pop()
+            for name in imported_names(text_of(current),
+                                       current[: -len(".py")].replace("/", ".")):
+                target = paths.get(name)
+                if target and target not in reached:
+                    reached.add(target)
+                    queue.append(target)
+        return reached
+
+    return {rel: sorted(reach(rel)) for rel in sources}
 
 
 def exercise_table(collection: str) -> list:
@@ -349,21 +468,40 @@ def slice_module(kind) -> str:
 
 
 def derived_rows(tests: dict | None = None, matrix: dict | None = None,
-                 sources: dict | None = None) -> list:
+                 sources: dict | None = None, reach: dict | None = None) -> list:
     """Every row the repository can state about itself, before overlay dispositions."""
     sources = test_sources() if sources is None else sources
     tests = defined_tests(sources) if tests is None else tests
     matrix = capability_matrix() if matrix is None else matrix
+    reach = package_reach(sources) if reach is None else reach
     exercising = profile_tests(sources)
     rows = []
+    # Kept as rows rather than re-derived per catalog entry: mission section 3 rule 3 makes one
+    # register state each fact once, and a target's requirement pointer is which obligation names it.
+    spec_rows = ROW_HEAD.findall(data_path(REQUIREMENTS_DOC).read_text(encoding="utf-8"))
 
-    for row in ROW_HEAD.findall(data_path(REQUIREMENTS_DOC).read_text(encoding="utf-8")):
+    # Two tree censuses, read once: sections 11 and 18 ask for artifacts whose absence the register
+    # may state only while the directory really is absent, so the wording follows the listing.
+    tracked = tracked_files()
+    sdk_trees = {rel.split("/")[1] for rel in tracked if rel.startswith("sdk/")}
+    tck_cases = [rel for rel in tracked if rel.startswith("tck/")]
+
+    def documented_by(catalog_id: str) -> list:
+        """The candidate obligations that name this catalog entry, by id or by its display name."""
+        return [f"{REQUIREMENTS_DOC}#{rid}" for rid, title, text in spec_rows
+                if catalog_id in f"{title} {text}"]
+
+    for row in spec_rows:
         rid, title, evidence_text = row
         cited = sorted({t for t in TEST_TOKEN.findall(evidence_text) if t in tests})
         rows.append({
             "id": rid, "record_class": "requirement", "title": title.strip(),
             "source": REQUIREMENTS_DOC, "requirement_reference": [f"{REQUIREMENTS_DOC}#{rid}"],
-            "implementation_location": sorted({tests[t] for t in cited}),
+            # The package modules the cited tests import are the implementation; the test file is
+            # where the behaviour is shown. Section 20 asks for the location, so both are named and
+            # neither is authored: an import graph decides it.
+            "implementation_location": sorted({tests[t] for t in cited}
+                                              | {m for t in cited for m in reach[tests[t]]}),
             "technology_target": None, "evidence": cited,
             "unmet_citations": sorted({t for t in TEST_TOKEN.findall(evidence_text) if t not in tests}),
             "known_limitations": evidence_text.strip(),
@@ -375,8 +513,11 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
     with data_path(COVERAGE_CSV).open(encoding="utf-8", newline="") as handle:
         for obligation in csv.DictReader(handle):
             gid = obligation["id"].strip()
+            # ``UNMAPPED`` is the coverage register's sentinel for "no candidate requirement yet",
+            # not an identifier. Reading it as one would point at a requirement row that never
+            # existed and report the obligation as documented by it.
             links = [x.strip() for x in obligation["related_candidate_requirements"].split(";")
-                     if x.strip()]
+                     if x.strip() and x.strip() != "UNMAPPED"]
             tag = obligation["domain"].strip()
             if tag not in GSDV_DOMAIN:
                 fail("register", f"{gid} carries the subject tag {tag!r}, which no dashboard "
@@ -384,7 +525,11 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
             rows.append({
                 "id": gid, "record_class": "research_obligation",
                 "title": obligation["title"].strip(), "source": COVERAGE_CSV,
-                "requirement_reference": [f"{REQUIREMENTS_DOC}#{x}" for x in links],
+                # A linked candidate requirement is the stronger pointer, but the coverage row is
+                # itself the documented obligation, so an unlinked row is documented rather than
+                # floating free of any authority.
+                "requirement_reference": [f"{REQUIREMENTS_DOC}#{x}" for x in links]
+                or [f"{COVERAGE_CSV}#{gid}"],
                 "implementation_location": [], "technology_target": None,
                 "evidence": [f"{COVERAGE_CSV}#{gid}"],
                 # The register's status column is the honest ceiling here: every row is
@@ -402,13 +547,19 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
     for entry in json.loads(data_path(CATALOG_DOC).read_bytes().decode("utf-8"))["entries"]:
         executable = entry["state"] == "EXECUTABLE_SLICE"
         domain = TARGET_DOMAIN.get(entry["id"], LAYER_DOMAIN[entry["layer"]])
+        # The target row and its binding row cite the same modules because the same modules reach
+        # them. Stating a slice as implemented while its target named no evidence would let the
+        # register report an exercise the reader could not go and run.
+        profile = entry["profile"]
+        modules = exercising.get(profile, []) if executable else []
         rows.append({
             "id": f"TARGET-{entry['id']}", "record_class": "technology_target",
-            "title": entry["name"], "source": CATALOG_DOC, "requirement_reference": [],
+            "title": entry["name"], "source": CATALOG_DOC,
+            "requirement_reference": [f"{MISSION_DOC} section 5", *documented_by(entry["id"])],
             "implementation_location": [slice_module(entry["exercise_kind"])] if executable else [],
             "technology_target": entry["id"],
             "evidence": [f"{CATALOG_DOC}#{entry['id']}", entry["evidence_basis"],
-                         entry["qualification_state"]],
+                         entry["qualification_state"], *modules],
             "known_limitations": entry["scope"], "next_action": entry["qualification"],
             "domain": domain,
             "implementation_status": "PARTIALLY_IMPLEMENTED" if executable else "NOT_IMPLEMENTED",
@@ -416,12 +567,11 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
         })
         if not executable:
             continue
-        profile = entry["profile"]
-        modules = exercising.get(profile, [])
         rows.append({
             "id": f"BINDING-{profile}", "record_class": "binding",
             "title": f"{entry['name']} slice {profile}", "source": CATALOG_DOC,
-            "requirement_reference": [], "implementation_location": [slice_module(entry["exercise_kind"])],
+            "requirement_reference": [f"{MISSION_DOC} section 6", *documented_by(entry["id"])],
+            "implementation_location": [slice_module(entry["exercise_kind"])],
             "technology_target": entry["id"],
             "evidence": [f"{CATALOG_DOC}#{entry['id']}"] + modules,
             "known_limitations": entry["scope"] if modules else (
@@ -434,11 +584,16 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
         })
 
     for language in section_bullets(11, "Support:"):
+        slug_name = slug(language)
         rows.append({
-            "id": f"SDK-{slug(language)}", "record_class": "language_sdk", "title": language,
-            "source": f"{MISSION_DOC} section 11", "requirement_reference": [],
+            "id": f"SDK-{slug_name}", "record_class": "language_sdk", "title": language,
+            "source": f"{MISSION_DOC} section 11",
+            "requirement_reference": [f"{MISSION_DOC} section 11"],
             "implementation_location": [], "technology_target": None, "evidence": [],
-            "known_limitations": "No SDK artifact for this language is committed.",
+            "known_limitations": (
+                f"A tree is committed under sdk/{slug_name}/ while this row cites no publication or "
+                "reproduction digest for it." if slug_name in sdk_trees else
+                "No SDK artifact for this language is committed."),
             "next_action": "", "domain": "Programming languages",
             "implementation_status": "NOT_IMPLEMENTED", "verification_status": "NOT_RUN",
         })
@@ -448,7 +603,8 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
         declared = matrix.get(cid, {})
         rows.append({
             "id": cid, "record_class": "interface_capability", "title": capability,
-            "source": f"{MISSION_DOC} section 6", "requirement_reference": [],
+            "source": f"{MISSION_DOC} section 6",
+            "requirement_reference": [f"{MISSION_DOC} section 6"],
             "implementation_location": sorted(declared.get("locations", [])),
             "technology_target": None, "evidence": declared.get("evidence", []),
             "known_limitations": declared.get("limitations", "No capability matrix entry."),
@@ -463,18 +619,31 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
         title = body[match.end():].lstrip("\n").split("\n\n", 1)[0].strip().replace("\n", " ")
         rows.append({
             "id": f"FINDING-{match.group(1)}", "record_class": "review_finding", "title": title,
-            "source": f"{MISSION_DOC} section 4", "requirement_reference": [],
+            "source": f"{MISSION_DOC} section 4",
+            "requirement_reference": [f"{MISSION_DOC} section 4"],
             "implementation_location": [], "technology_target": None, "evidence": [],
-            "known_limitations": "", "next_action": "", "domain": CLASS_DOMAIN["review_finding"],
+            # The mission reports the finding and no other committed artifact adjudicates it, which
+            # is why the row carries no evidence pointer. A resolution belongs in the overlay, where
+            # the register can show what was decided against what was found.
+            "known_limitations": ("No artifact in this repository records that the defect was "
+                                  "corrected or the claim retracted, so the finding stays open as "
+                                  "reported."),
+            "next_action": "", "domain": CLASS_DOMAIN["review_finding"],
             "implementation_status": "NOT_IMPLEMENTED", "verification_status": "NOT_RUN",
         })
 
     for activity in section_bullets(18):
         rows.append({
             "id": f"TCK-{slug(activity)}", "record_class": "verification_activity",
-            "title": activity, "source": f"{MISSION_DOC} section 18", "requirement_reference": [],
+            "title": activity, "source": f"{MISSION_DOC} section 18",
+            "requirement_reference": [f"{MISSION_DOC} section 18"],
             "implementation_location": [], "technology_target": None, "evidence": [],
-            "known_limitations": "", "next_action": "",
+            "known_limitations": (
+                f"{len(tck_cases)} files are committed under tck/ while this row cites none of "
+                "them, so no case is tied to this activity." if tck_cases else
+                "No tck/ tree is committed, so this activity has no conformance case, pass report "
+                "or matching refusal case."),
+            "next_action": "",
             "domain": CLASS_DOMAIN["verification_activity"],
             "implementation_status": "NOT_IMPLEMENTED", "verification_status": "NOT_RUN",
         })
@@ -484,7 +653,8 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
         rows.append({
             "id": f"GATE-{name}", "record_class": "qualification_obligation",
             "title": f"Release gate {name.replace('_', ' ')}", "source": GATES_DOC,
-            "requirement_reference": [], "implementation_location": [GATES_DOC],
+            "requirement_reference": [f"{GATES_DOC}#{name}"],
+            "implementation_location": [GATES_DOC],
             "technology_target": None, "evidence": [f"{GATES_DOC}#{name}={value}"],
             "known_limitations": "", "next_action": "",
             "domain": CLASS_DOMAIN["qualification_obligation"],
@@ -494,6 +664,12 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
             # towards a qualification, not one, so it stays NOT_RUN rather than being promoted.
             "qualification_status": GATE_VALUES.get(value, "NOT_RUN"),
         })
+
+    # A row whose authority is one mission section is documented by that section. The gate refuses a
+    # pointer whose section no longer exists, so this stays a measured link rather than a filler.
+    for row in rows:
+        if not row["requirement_reference"] and row["source"].startswith(MISSION_DOC):
+            row["requirement_reference"] = [row["source"]]
     return rows
 
 
@@ -556,6 +732,112 @@ def _disposition(overlay: dict, row: dict) -> dict:
     return merged
 
 
+REFUSAL = re.compile(r"assertRaises\(InvalidContract\)|\.refusal\(|raises\(InvalidContract\)")
+# What mission section 5 says a planned target lacks: a recorded determination, not a promise.
+DETERMINATIONS = ("rights", "access", "feasibility")
+
+
+def determinations(target: dict | None) -> dict:
+    """The catalog's rights, access and feasibility record for one target.
+
+    The three may be spelled as top-level catalog fields or grouped under one ``grounds``
+    object, because section 21 asks whether the determination exists, not which key shape the
+    catalog author chose. A missing, empty or whitespace-only value reads as not recorded, so a
+    placeholder key cannot retire the criterion.
+    """
+    if not target:
+        return {}
+    merged = dict(target)
+    grounds = target.get("grounds")
+    if isinstance(grounds, dict):
+        merged.update(grounds)
+    return {name: str(merged[name]).strip() for name in DETERMINATIONS
+            if str(merged.get(name) or "").strip()}
+
+
+def acceptance_gate(record: dict, sources: dict, target: dict | None, clauses: set,
+                    reach: dict, owners: dict, documented: set) -> dict:
+    """Mission section 21's eleven criteria, evaluated against the tree for one row.
+
+    Section 21 says a capability may not be marked complete until each criterion is proven. Most of
+    them are decidable from the tree, and two are reported rather than inferred: whether a cited
+    module refuses THIS row's near-miss, and whether the documentation matches the implementation.
+    A criterion is never satisfied by the register's own status column, because that would let the
+    claim under review certify itself. ``documentation_matches_implementation`` stays NOT_ASSESSED
+    until section 24's review is recorded, so no row is reported ready while that review is missing.
+    """
+    # Evidence is cited either as a module path or as the test function inside one; both name the
+    # same committed file to a reader who runs it, so both are read as the module here.
+    modules = sorted({owners.get(item, item) for item in record["evidence"]
+                      if item in owners or item.startswith("tests/")}
+                     | {p for p in record["implementation_location"] if p.startswith("tests/")})
+    refusal_seen = any(REFUSAL.search(sources.get(module, "")) for module in modules)
+    reached = sorted({rel for module in modules for rel in reach.get(module, [])})
+    claimed = record["implementation_status"] != "NOT_IMPLEMENTED"
+    grounds_needed = record["record_class"] in ("technology_target", "binding")
+    absent = ([f"{name} determination" for name in DETERMINATIONS
+               if name not in determinations(target)] if grounds_needed else [])
+    undocumented = absent + ([] if record["remaining_dependencies"] else ["remaining dependencies"])
+
+    def decide(applicable, satisfied, reason):
+        if not applicable:
+            return "NOT_APPLICABLE"
+        return "SATISFIED" if satisfied else "NOT_SATISFIED: " + reason
+
+    gate = {
+        "requirement_documented": decide(
+            True,
+            record["requirement_reference"]
+            and all(part in documented for part in record["requirement_reference"]),
+            "no pointer this row carries names a requirement the repository still states"),
+        "semantics_specified": decide(
+            True,
+            any(part.startswith("specification/") and not part.startswith(REQUIREMENTS_DOC)
+                for part in [record["source"], *record["evidence"],
+                             *record["implementation_location"]])
+            or (record["record_class"] == "requirement" and record["id"].split("#")[-1] in clauses),
+            "nothing this row cites defines its semantics; the requirements table states the "
+            "obligation, the normative core is what specifies it"),
+        "implementation_exists": decide(
+            claimed, bool(record["implementation_location"]),
+            "the row claims implementation while naming no location in the tree"),
+        "integration_established": decide(
+            claimed, bool(reached),
+            "the modules this row cites import nothing from the shipped package, so the behaviour "
+            "is exercised beside the implementation rather than through it"),
+        "normal_behavior_verified": decide(
+            claimed, bool(modules),
+            "no committed test module is cited as evidence of the ordinary case"),
+        "refusal_behavior_verified": decide(
+            claimed and bool(modules), refusal_seen,
+            "the cited modules contain no refusal assertion; only an acceptance case is shown"),
+        "limitations_explicit": decide(
+            True, bool(record["known_limitations"].strip()),
+            "the row states no limitation, so a reader cannot tell what it does not cover"),
+        "evidence_reproducible": decide(
+            claimed, bool(record["evidence"]),
+            "the row claims progress with no evidence pointer to re-run"),
+        "dependencies_and_rights_documented": decide(
+            True, not undocumented, "undocumented: " + ", ".join(undocumented)),
+        "catalog_scope_accurate": decide(
+            record["record_class"] in ("technology_target", "binding"),
+            bool(target) and ((target.get("state") == "EXECUTABLE_SLICE") == claimed),
+            "the catalog's state and this row's implementation status disagree"),
+        # Section 24's line-by-line review, not a checker: a document agreeing with a script is a
+        # claim about the script, so this stays NOT_ASSESSED until the review is recorded.
+        "documentation_matches_implementation": "NOT_ASSESSED: section 24's review is not recorded",
+    }
+    drift = sorted(set(ACCEPTANCE_CRITERIA) ^ set(gate))
+    if drift:
+        fail("register", f"the gate reports {drift} against section 21's criteria "
+                         f"{list(ACCEPTANCE_CRITERIA)}; an acceptance criterion is added or "
+                         "renamed in the mission, not here")
+    open_items = sorted(key for key, value in gate.items() if not value.startswith("SATISFIED")
+                        and not value.startswith("NOT_APPLICABLE"))
+    return {"criteria": {key: gate[key] for key in ACCEPTANCE_CRITERIA},
+            "ready": not open_items, "open": open_items, "package_reach": reached}
+
+
 def _counts(rows: list) -> dict:
     """Section 21's anti-inflation rule: a row naming a blocker never counts as complete."""
     free = [r for r in rows if not r["external_blockers"]]
@@ -573,6 +855,15 @@ def _counts(rows: list) -> dict:
         "external_blockers": {b: sum(1 for r in rows if b in r["external_blockers"])
                               for b in BLOCKERS},
         "rows_with_blockers": len(rows) - len(free),
+        # Section 21's gate per criterion, not one "ready" boolean: a single number would hide which
+        # limb is outstanding, and eleven measurements summarized as one is how inflation starts.
+        "acceptance_criteria": {
+            criterion: {verdict: sum(1 for r in rows
+                                     if r["acceptance_gate"]["criteria"][criterion].split(":")[0]
+                                     == verdict)
+                        for verdict in GATE_VERDICTS}
+            for criterion in ACCEPTANCE_CRITERIA},
+        "gate_ready": sum(1 for r in rows if r["acceptance_gate"]["ready"]),
         "evidence_levels": {**{e: sum(1 for r in rows if r["evidence_level"] == e)
                                for e in EVIDENCE_LEVELS},
                             # A row with no rung is the normal state, not an omission: the rung
@@ -667,9 +958,14 @@ def build() -> dict:
     validate_overlay(overlay)
     sources = test_sources()
     tests = defined_tests(sources)
+    reach = package_reach(sources)
+    clauses = set(CLAUSE_HEAD.findall(data_path(CORE_DOC).read_text(encoding="utf-8")))
+    documented = documented_pointers()
+    catalog = {entry["id"]: entry for entry in
+               json.loads(data_path(CATALOG_DOC).read_bytes().decode("utf-8"))["entries"]}
     matrix = capability_matrix()
     rows = []
-    for row in derived_rows(tests, matrix, sources):
+    for row in derived_rows(tests, matrix, sources, reach):
         if row.get("unmet_citations"):
             fail("register", f"{row['id']} is cited to test names no module defines: "
                              f"{row['unmet_citations']}")
@@ -761,6 +1057,16 @@ def build() -> dict:
                              "section 22 dashboard does not render")
         if blockers and record["qualification_status"] == "QUALIFIED":
             fail("register", f"{record['id']} is qualified while naming {blockers}")
+        record["acceptance_gate"] = acceptance_gate(
+            record, sources, catalog.get(record["technology_target"]), clauses, reach, tests,
+            documented)
+        integration = record["acceptance_gate"]["criteria"]["integration_established"]
+        if (record["integration_status"] in ("INTEGRATED", "INTEROPERABILITY_VERIFIED")
+                and not integration.startswith("SATISFIED")):
+            # Section 21's own shape: the gate is measured, so an authored status that the gate
+            # contradicts is a claim the register cannot print as established.
+            fail("register", f"{record['id']} claims {record['integration_status']} while "
+                             f"integration is {integration}")
         rows.append(record)
 
     rows.sort(key=lambda r: (r["record_class"], r["id"]))
@@ -800,6 +1106,10 @@ def build() -> dict:
             "external_blockers": list(BLOCKERS),
             "evidence_levels": list(EVIDENCE_LEVELS),
             "domains": list(DOMAINS),
+            # Section 21's own list, printed with the figures it produces: a reader who doubts which
+            # limb a count came from can check it against the mission without reading the code.
+            "acceptance_criteria": list(ACCEPTANCE_CRITERIA),
+            "gate_verdicts": list(GATE_VERDICTS),
         },
         "counts": _counts(rows),
         "by_domain": _domain_counts(rows),
@@ -860,12 +1170,150 @@ def dashboard(record: dict | None = None) -> str:
     lines += [f"| {level} | {number} |" for level, number in totals["evidence_levels"].items()]
     lines += [
         "",
+        "## Acceptance criteria",
+        "",
+        "Mission section 21's criteria, counted over every row. A row counts toward a criterion only",
+        "where the criterion applies to it, so the columns do not sum to the record count.",
+        "",
+        "| Criterion | Satisfied | Not satisfied | Not applicable | Not assessed |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    lines += [
+        f"| {criterion} | {cells['SATISFIED']} | {cells['NOT_SATISFIED']} |"
+        f" {cells['NOT_APPLICABLE']} | {cells['NOT_ASSESSED']} |"
+        for criterion, cells in totals["acceptance_criteria"].items()]
+    lines += [
+        "",
+        f"{totals['gate_ready']} of {totals['total']} rows satisfy every applicable criterion. The",
+        "remaining rows are the work list, and `governance/external-qualification-plan.md` is what",
+        "the register says stands between them and completion.",
+        "",
         "This dashboard records measured reach. It is not an approval, a certification or a",
         "release admission; `governance/release-gates.json` holds those, separately, and this",
         "file cannot edit that one.",
         "",
     ]
     return "\n".join(lines)
+
+
+def _ids(rows: list, limit: int = 12) -> str:
+    """Row identifiers, truncated with the number left out rather than dropped silently."""
+    named = sorted(r["id"] for r in rows)
+    if len(named) <= limit:
+        return ", ".join(f"`{name}`" for name in named)
+    return (", ".join(f"`{name}`" for name in named[:limit])
+            + f" and {len(named) - limit} more")
+
+
+def external_plan(record: dict | None = None) -> str:
+    """Mission section 23's deliverable 20: the remaining external qualification plan.
+
+    "Exact" is the operative word. Every line names the rows that carry the dependency, so the plan
+    cannot be satisfied by rephrasing it, and each section is derived from the gate's own verdicts --
+    a section empties when the rows in it change state, which is the only way this file improves.
+    """
+    record = record or build()
+    rows = record["rows"]
+    totals = record["counts"]
+    criteria = {r["id"]: r["acceptance_gate"]["criteria"] for r in rows}
+
+    def open_on(criterion: str, verdict: str = "NOT_SATISFIED") -> list:
+        return [r for r in rows
+                if criteria[r["id"]][criterion].split(":")[0] == verdict]
+
+    lines = [
+        "# OAIF remaining external qualification plan",
+        "",
+        "Derived from `governance/completion-register.json` by `python -m oaif register-build`.",
+        "This file has no authored counts: every row below is a register row whose section 21 gate",
+        "names the dependency, so the plan changes only when the repository changes.",
+        "",
+        "## What this plan is not",
+        "",
+        "It is not an approval, a certification, or authority to release. Mission section 24 refuses",
+        "production release, external qualification, normative adoption and consumer migration on",
+        "the strength of passing repository CI, and `governance/release-gates.json` holds admissions",
+        "that this register reads and cannot write.",
+        "",
+        "## External blockers named by a row",
+        "",
+    ]
+    if totals["rows_with_blockers"]:
+        lines += [f"- `{blocker}`: {number} row(s) -- "
+                  f"{_ids([r for r in rows if blocker in r['external_blockers']])}"
+                  for blocker, number in totals["external_blockers"].items() if number]
+    else:
+        lines += [
+            f"No row names an external blocker. Read that beside the section below: "
+            f"{len(open_on('dependencies_and_rights_documented'))} rows still lack a recorded",
+            "rights, access or feasibility determination, and the register reports that gap through",
+            "the gate rather than as a blocker nobody told it about. A blocker is entered in",
+            "`governance/register-overlay.json` by whoever establishes it, and a row that names one",
+            "leaves every completion count.",
+        ]
+    lines += ["", "## Rows awaiting a rights, access or feasibility determination", ""]
+    awaiting = open_on("dependencies_and_rights_documented")
+    if awaiting:
+        lines += ["| Row | Class | Undocumented | Recorded next action |", "| --- | --- | --- | --- |"]
+        for row in sorted(awaiting, key=lambda r: (r["record_class"], r["id"])):
+            gap = criteria[row["id"]]["dependencies_and_rights_documented"].split(": ", 1)[1]
+            lines.append(f"| `{row['id']}` | {row['record_class']} | {gap} |"
+                         f" {row['next_action'] or 'none recorded'} |")
+    else:
+        lines += ["Every row's dependencies and rights are documented in the catalog or the overlay."]
+    lines += [
+        "",
+        "## Release gates awaiting an owner decision",
+        "",
+        "| Gate | Recorded value | Qualification state |",
+        "| --- | --- | --- |",
+    ]
+    gates = [r for r in rows if r["record_class"] == "qualification_obligation"]
+    for row in sorted(gates, key=lambda r: r["id"]):
+        stated = next((e.split("=", 1)[1] for e in row["evidence"] if "=" in e), "unknown")
+        lines.append(f"| `{row['id']}` | {stated} | {row['qualification_status']} |")
+    lines += [
+        "",
+        "## Criteria no repository work can close on its own",
+        "",
+    ]
+    for criterion in ACCEPTANCE_CRITERIA:
+        blocked = open_on(criterion)
+        unassessed = open_on(criterion, "NOT_ASSESSED")
+        if not (blocked or unassessed):
+            continue
+        lines.append(f"- `{criterion}`: {len(blocked)} not satisfied,"
+                     f" {len(unassessed)} not assessed -- "
+                     f"{_ids(blocked + unassessed, limit=6)}")
+    lines += [
+        "",
+        "`documentation_matches_implementation` is the criterion no checker in this repository can",
+        "close: mission section 24's second line-by-line independent review is a person reading the",
+        "code against the prose. Until that review is recorded the register reports it as not",
+        "assessed for every row, and no row is reported ready.",
+        "",
+        "## Evidence ladder position",
+        "",
+        "| Rung | Rows |",
+        "| --- | --- |",
+    ]
+    lines += [f"| {level} | {number} |" for level, number in totals["evidence_levels"].items()]
+    lines += [
+        "",
+        f"{totals['evidence_levels'].get('INDEPENDENT_IMPLEMENTATION_VERIFIED', 0)} rows reach the",
+        "rung an independent implementation provides, and",
+        f"{totals['evidence_levels'].get('NATIVE_TARGET_INTEROPERABILITY_VERIFIED', 0)} reach a",
+        "native-target interchange. Those rungs belong to parties outside this repository, which is",
+        "why they are listed here rather than counted as progress.",
+        "",
+    ]
+    text = "\n".join(lines)
+    # Prose wraps; a markdown table row cannot, so only the prose is length-checked.
+    long = [line for line in text.split("\n") if len(line) > 100 and not line.startswith("|")]
+    if long:
+        fail("register", f"the qualification plan renders {len(long)} prose lines over 100 "
+                         f"characters, starting {long[0][:60]!r}")
+    return text
 
 
 def summary(record: dict, domain: str | None = None, status: str | None = None,
@@ -913,6 +1361,11 @@ def verify() -> dict:
         fail("register", f"{DASHBOARD_DOC} is not committed")
     if rendered.read_text(encoding="utf-8") != dashboard(record):
         fail("register", f"{DASHBOARD_DOC} has drifted from the register")
+    plan = data_path(PLAN_DOC)
+    if not plan.is_file():
+        fail("register", f"{PLAN_DOC} is not committed; it is section 23's deliverable 20")
+    if plan.read_text(encoding="utf-8") != external_plan(record):
+        fail("register", f"{PLAN_DOC} has drifted from the register")
     return record
 
 
@@ -937,4 +1390,5 @@ def write() -> dict:
     record = build()
     data_path(RECORD_DOC).write_bytes(serialise(record))
     data_path(DASHBOARD_DOC).write_text(dashboard(record), encoding="utf-8", newline="")
+    data_path(PLAN_DOC).write_text(external_plan(record), encoding="utf-8", newline="")
     return record

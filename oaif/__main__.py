@@ -126,8 +126,10 @@ def main():
         if args.command == "register-build":
             counts = register.write()["counts"]
             print(json.dumps({"status": "REGISTER_WRITTEN", "records": counts["total"],
+                              "gate_ready": counts["gate_ready"],
                               "register": register.RECORD_DOC,
-                              "dashboard": register.DASHBOARD_DOC}, sort_keys=True))
+                              "dashboard": register.DASHBOARD_DOC,
+                              "plan": register.PLAN_DOC}, sort_keys=True))
             return 0
         if args.command in ("offer","requirement","match"):
             doc=validate(load(args.contract))
