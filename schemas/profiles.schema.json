@@ -38,16 +38,16 @@
   "additionalProperties": false,
   "$defs": {
     "name": {
-      "description": "An OAIF lower-underscore name, the same lexical shape every other artifact in this tree uses for a member, facet or profile identifier.",
+      "description": "An OAIF lower-underscore name, the same lexical shape every other artifact in this tree uses for a member, facet or profile identifier. The pattern is a whole-value match in the house form (^ ... (?![\\s\\S])), so a name carrying a trailing newline is refused instead of matching as a substring; a bare $ end anchor would admit one, because $ matches before a final newline in the regex flavour every reader of this tree uses.",
       "type": "string",
-      "pattern": "^[a-z][a-z0-9_]*$"
+      "pattern": "^[a-z][a-z0-9_]*(?![\\s\\S])"
     },
     "entry": {
       "description": "One profile row. Every obligation column is a name reference whose target oaif/contract.py resolves against the interface schema and against this registry's own key set, so a row cannot point at a facet, member kind, state mode or conflicting profile that the standard does not declare.",
       "type": "object",
       "properties": {
         "required_facets": {
-          "description": "The facets a contract must carry to select this profile. Values are facet names from schemas/interface.schema.json $defs/facets; membership is checked at registry load because that vocabulary belongs to the interface schema and is not restated here.",
+          "description": "The facets a contract must carry to select this profile. Values are facet names from schemas/interface.schema.json $defs/facets; membership is checked at registry load because that vocabulary belongs to the interface schema and is not restated here. No upper bound is stated on this list and that is a declared exception, for the same reason the registry states no bound on its own row count: the ceiling is the facet key set of the interface schema, and restating a count here would create the second declaration this file exists to remove. tests/test_artifact_classes.py pins this location as the declared exception.",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
@@ -64,7 +64,7 @@
           "$ref": "#/$defs/name"
         },
         "conflicts_with": {
-          "description": "Profiles that cannot be selected beside this one. Each named profile must exist and must name this one back, which oaif/contract.py enforces, so a conflict can never be declared in one direction only.",
+          "description": "Profiles that cannot be selected beside this one. Each named profile must exist and must name this one back, which oaif/contract.py enforces, so a conflict can never be declared in one direction only. No upper bound is stated on this list and that is a declared exception for the recorded reason above: the ceiling is the registry's own key set, which this file must not restate. tests/test_artifact_classes.py pins this location as the declared exception.",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
