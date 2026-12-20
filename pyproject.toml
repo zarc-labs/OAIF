@@ -35,7 +35,7 @@
 # floor resolves to 84.2.1 today, and the wheel that backend answers with differs from the one
 # 78.1.0 answers with in two member payloads -- the `Generator:` line in dist-info/WHEEL, and the
 # dist-info/RECORD digest of that file -- so two environments an interval apart do not build the
-# same artifact. 78.1.0 is the release the measurements behind this change were made with.
+# same artifact. 78.1.0 is the release the measurements behind that change were made with, and the pin has since moved to 84.1.0: the reproducibility figures in this comment and in .github/workflows/verify.yml are recorded at 78.1.0, and the required job re-measures whatever this file pins rather than inheriting them.
 # The previous note named 77.0.0 as the first setuptools with PEP 639 license expressions. 77.0.0
 # was never published: the 77 line on the Python Package Index starts at 77.0.1, which is the lowest
 # release measured against this file to answer with `Metadata-Version: 2.4` and the
@@ -58,7 +58,7 @@
 # same way, so that is not a question of choosing a newer pin. The boundary is stated by content:
 # the wheel is reproducible under a fixed epoch, the sdist's files are reproducible and its
 # container is not.
-requires = ["setuptools==78.1.0"]
+requires = ["setuptools==84.1.0"]
 build-backend = "setuptools.build_meta"
 
 [project]

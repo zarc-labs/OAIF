@@ -429,7 +429,7 @@ jobs:
           # build cannot be reading the first one's output -- the failure mode that makes a two-build
           # comparison measure one build twice.
           #
-          # Measured 2026-12-20 with the pinned setuptools 78.1.0, one clean copy per build: two
+          # Measured 2026-12-20 with setuptools 78.1.0, the pin this file carried then, one clean copy per build: two
           # wheels at SOURCE_DATE_EPOCH=1700000000 are byte-identical, carry exactly one ZIP date_time
           # equal to gmtime of that epoch, and match on all 29 member payloads; raising the epoch by
           # 1000 s changes the bytes and nothing else; a build with no epoch carries three distinct
