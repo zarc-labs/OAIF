@@ -255,6 +255,48 @@ def write_json(directory, name, document):
     return path
 
 
+TYPING = REPO / "verify-typing.yml"
+
+
+def ignore_directives(path: Path) -> list[str]:
+    """The codes of real ``type: ignore`` directives in ``path``, prose mentions excluded.
+
+    Header paragraphs in these modules discuss suppressions by name, and a plain substring search
+    counts that discussion as a directive. A directive needs executable code before the ``#``.
+    """
+    codes = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        found = re.search(r"#\s*type:\s*ignore(?:\[([a-z-]+)\])?", line)
+        if found:
+            codes.append(found.group(1) or "unqualified")
+    return codes
+
+
+def mypy_flags(steps: list) -> list[str]:
+    """Every ``--flag`` on a real mypy command line in the job, continuation lines joined.
+
+    The step bodies discuss flags at length, so a substring search over a step cannot tell a flag on
+    the invocation from a flag in a sentence about it. A continued command ends at the first line
+    without a trailing backslash, which is also the line carrying the file list.
+    """
+    flags: list[str] = []
+    for step in steps:
+        lines = step.get("run", "").splitlines()
+        index = 0
+        while index < len(lines):
+            if re.match(r"\s*python -m mypy\b", lines[index]):
+                while index < len(lines):
+                    flags.extend(re.findall(r"--[a-z][a-z-]+", lines[index]))
+                    if not lines[index].rstrip().endswith("\\"):
+                        break
+                    index += 1
+            index += 1
+    return flags
+
+
 class CliSurface(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -481,6 +523,64 @@ class CliSurface(unittest.TestCase):
         for run in runs:
             self.assertNotIn("| head", run,
                              "head closes a pipe early and exits 141 under pipefail; drain with sed")
+
+    def test_cli_typing_scope_holds_no_suppression_the_annotation_retired(self):
+        """The typed boundary must not keep suppressions whose cause this tree fixed.
+
+        ``oaif/contract.py`` is outside ``TYPING_SCOPE`` -- two signature gaps, four absent stub
+        packages and one ``jsonschema.Registry`` ``call-arg`` remain there -- so no hosted run reads
+        ``fail``'s return annotation and refuses if it moves back to ``-> None``. That mattered in the
+        files that *are* in scope: twelve of their thirteen ``type: ignore`` directives existed only
+        because a call to ``fail`` proved nothing to the checker, so the guarded value stayed in its
+        pre-narrowing type. Measured here, ``fail -> NoReturn`` is what pays for their removal: with
+        the annotation reverted and the directives still deleted, the job's own command reports twelve
+        errors across ``value.py`` and ``qualification.py``. Nothing else in this repository would
+        notice either half of that, which is why the gate pins three things together:
+
+        * the annotation, resolved through the import rather than matched in text;
+        * the directive census of every file the workflow itself declares in scope, read from the
+          ``TYPING_SCOPE`` line instead of a list copied here; and
+        * the flag in the job that turns a suppression outliving its cause into a red check.
+        """
+        import typing
+
+        from oaif import contract
+
+        hints = typing.get_type_hints(contract.fail)
+        self.assertIs(hints["return"], typing.NoReturn,
+                      "fail() must be declared NoReturn, not None: its body only raises, and a "
+                      "declaration of None leaves every guarded value in its pre-narrowing type")
+        source = ast.parse((PKG / "contract.py").read_text(encoding="utf-8"))
+        declared = [n.returns for n in ast.walk(source)
+                    if isinstance(n, ast.FunctionDef) and n.name == "fail"]
+        self.assertEqual([getattr(n, "id", None) for n in declared], ["NoReturn"],
+                         "the AST must agree with the runtime hint, or the annotation is an alias "
+                         "that a reader of the file cannot see")
+
+        workflow = yaml.safe_load(TYPING.read_text(encoding="utf-8"))
+        scope = workflow["jobs"]["typing"]["env"]["TYPING_SCOPE"].split()
+        self.assertEqual(len(scope), 5, "the typed boundary is five modules; the census below is "
+                                        "written against that list, so it moves with it")
+        census = {name: ignore_directives(ROOT / name) for name in scope}
+        self.assertEqual(census, {"oaif/value.py": ["operator"], "oaif/qualification.py": [],
+                                  "oaif/payload.py": [], "oaif/vocabulary.py": [],
+                                  "oaif/artifacts.py": []},
+                         "the only suppression the measured mypy run still needs is the range operand "
+                         "in value.py; a new directive needs a cause the annotation does not supply, "
+                         "and the job's --warn-unused-ignores refuses one that has no error behind it")
+        # Read the flags off the command, not off the step. This step's comment block explains the
+        # flag at length, so a substring test passes with the flag deleted from the invocation -- the
+        # arm was run, and it is the reason the parser below exists.
+        flags = mypy_flags(workflow["jobs"]["typing"]["steps"])
+        self.assertIn("--warn-unused-ignores", flags,
+                      "without the flag on the command a redundant suppression is invisible, and this "
+                      "census would drift the way the exclusion list it replaces did")
+        self.assertIn("--disallow-untyped-defs", flags,
+                      "the typed-boundary refusal itself must stay on the command, not only in prose")
+        # The prose is part of the same claim: three files described fail as still un-narrowing.
+        for path in [PKG / "value.py", PKG / "qualification.py", TYPING]:
+            self.assertNotIn("is declared ``-> None``", path.read_text(encoding="utf-8"),
+                             f"{path.name} states a cause this tree no longer has")
 
     def test_cli_ci_publishes_a_self_checking_evidence_set(self):
         """The consolidated verdict must outlive its own job log, and an empty set must be red.
