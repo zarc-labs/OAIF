@@ -410,6 +410,8 @@ def verify_kit(root: Path | str | None = None) -> dict[str, Any]:
     if not isinstance(document["cases"], list) or not document["cases"]:
         fail(KIT_FILE, "the kit register declares no cases, which is not a conformance program")
     known: set[str] = set()
+    listed: set[str] = set()
+    homes: set[str] = set()
     cases: list[dict[str, Any]] = []
     for entry in document["cases"]:
         if not isinstance(entry, dict) or set(entry) != {"id", "path", "sha256"}:
@@ -420,6 +422,10 @@ def verify_kit(root: Path | str | None = None) -> dict[str, Any]:
             problems.append(f"{where}: case id repeated in the kit register")
             continue
         known.add(entry["id"])
+        if isinstance(entry["path"], str):
+            listed.add(entry["path"])
+        if isinstance(entry["id"], str):
+            homes.add(f"{FIXTURE_DIR}/{entry['id']}")
         if entry["path"] != f"{CASE_DIR}/{entry['id']}.json":
             problems.append(f"{where}: case file {entry['path']!r} is not named after the case id")
         try:
@@ -436,6 +442,26 @@ def verify_kit(root: Path | str | None = None) -> dict[str, Any]:
         problems.extend(check_case(record["document"], authority, where))
         problems.extend(check_fixtures(record["document"], root, where))
         cases.append(record["document"])
+    # The register is a claim about a tree, so the tree is read back at it. A case file sitting in
+    # ``cases/`` that no row lists is a case nothing pins, no digest covers and no run executes, and
+    # a fixture tree no registered case owns is evidence no record cites. Either one left standing
+    # makes "the kit describes this tree" false while every listed row still reads clean, which is
+    # the same hazard ``check_fixtures`` refuses one level down, at the level of the whole kit.
+    case_dir = kit_file(CASE_DIR, root)
+    if case_dir.is_dir():
+        on_disk = {f"{CASE_DIR}/{path.name}" for path in sorted(case_dir.glob("*.json"))
+                   if path.is_file()}
+        if unlisted := sorted(on_disk - listed):
+            problems.append(f"{KIT_FILE}: case files are committed that the register does not list: "
+                            + ", ".join(unlisted) + "; nothing pins them and no run executes them")
+    fixture_dir = kit_file(FIXTURE_DIR, root)
+    if fixture_dir.is_dir():
+        owners = {f"{FIXTURE_DIR}/{path.relative_to(fixture_dir).parts[0]}"
+                  for path in fixture_dir.rglob("*")
+                  if path.is_file() and path.relative_to(fixture_dir).parts}
+        if orphan := sorted(owners - homes):
+            problems.append(f"{KIT_FILE}: fixture trees are committed that no registered case names: "
+                            + ", ".join(orphan) + "; evidence outside a case record certifies nothing")
     expected = {f"TCK-{slug(activity)}" for activity in authority}
     if known != expected:
         problems.append(f"{KIT_FILE}: cases cover {len(known)} activities where the mission names "
@@ -893,9 +919,15 @@ def verify_report(case: dict[str, Any], report: Any, kit: str | None = None) -> 
         problems.append(f"{where}: reports an unreachable rung for a case that defers none")
     if report["outcome"] == "PASSED":
         by_side = {entry["side"]: entry for entry in report["observations"]}
-        if by_side["pass"]["verdict"] != "ACCEPTED":
+        # A report that left a side out is refused, not indexed: reaching for ``by_side["refusal"]``
+        # on a one-sided report raised KeyError out of the gate that exists to answer with a
+        # verdict, so the reader saw a crash where the honest answer was a named refusal.
+        if set(by_side) != set(SIDES):
+            problems.append(f"{where}: outcome PASSED is answered on sides {sorted(by_side)}, which "
+                            "is not the pass side and the refusal side this kit runs")
+        elif by_side["pass"]["verdict"] != "ACCEPTED":
             problems.append(f"{where}: outcome PASSED without an accepted pass side")
-        if by_side["refusal"]["verdict"] != "REFUSED" or \
+        elif by_side["refusal"]["verdict"] != "REFUSED" or \
                 case["expected_refusal"] not in by_side["refusal"]["message"]:
             problems.append(f"{where}: outcome PASSED without the named refusal having fired")
         if reached != list(case["rungs"]):

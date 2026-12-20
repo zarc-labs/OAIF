@@ -799,9 +799,10 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
             "next_action": "",
             "domain": CLASS_DOMAIN["verification_activity"],
             # An activity whose case is committed and matches its pin is implemented in the section 20
-            # sense: the artifact exists. Verification stays NOT_RUN because no test module here
-            # executes the kit and no implementation outside this repository has reported a run, which
-            # is the distinction section 18 refuses to collapse.
+            # sense: the artifact exists. Verification stays NOT_RUN because no implementation outside
+            # this repository has reported a run of the case, which is the distinction section 18
+            # refuses to collapse; tests/test_tck.py gates the kit's own behaviour in this tree, and a
+            # run by this repository's checker is not that external report.
             "implementation_status": "IMPLEMENTED" if case_rel else "NOT_IMPLEMENTED",
             "verification_status": "NOT_RUN",
         })
