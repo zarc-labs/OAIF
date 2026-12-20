@@ -1,4 +1,11 @@
-"""Integrity check for the owner-directed, non-normative candidate freeze."""
+"""Integrity check for the owner-directed, non-normative candidate freeze.
+
+The freeze attests the tracked inventory only: the census is ``tracked_paths()``, so ``build/``,
+``dist/`` and ``*.egg-info/`` -- the shapes ``.gitignore`` hides -- are outside the pinned set
+while an interpreter importing from a tree that carries them can still read bytes no record pins.
+``verify`` and ``build`` therefore refuse to run while any such artifact is present, and the
+verify verdict names its scope, so the attested set and the importable set cannot differ silently.
+"""
 import hashlib
 import json
 import os
@@ -13,6 +20,9 @@ from .contract import ROOT, InvalidContract, data_path, fail, load, repo_root, s
 MANIFEST = f"governance/baseline-{__version__}.json"
 COUNTS = ("catalog_entries", "executable_slices", "wire_slices", "model_slices",
           "native_slices", "planned_not_tested", "fully_qualified")
+# The root-level shapes a build or an install leaves beside the tree. None is tracked (the census
+# is `git ls-files`), so each is importable-or-shadowable bytes the freeze never attests.
+BUILD_ARTIFACT_PATTERNS = ("build", "dist", "*.egg-info")
 # The manifest excludes itself, so it is necessarily written after the run that settles the tree it
 # describes. The keys below are named for what they are: the last verdict that settled and can be
 # measured, not a verdict about the revision this manifest freezes.
@@ -132,7 +142,26 @@ def recheck_verdict_relation(report):
     return {"relation": relation, "history_present": relation != RELATION_UNDETERMINED}
 
 
+def refuse_build_artifacts():
+    """Refuse a tree whose importable bytes can differ from the attested tracked bytes.
+
+    The freeze pins ``tracked_paths()`` only, so a ``build/``, ``dist/`` or ``*.egg-info/``
+    directory at the root is a set of bytes an interpreter can import (or a stale copy can
+    shadow) that no record pins. Refusing here -- before any verdict is printed or any manifest
+    is written -- is what keeps the attested set and the importable set from differing silently;
+    CI runs this through ``baseline-verify``, so a hosted run cannot pass over such a tree.
+    """
+    present = sorted({path.name for pattern in BUILD_ARTIFACT_PATTERNS
+                      for path in ROOT.glob(pattern)})
+    if present:
+        fail("baseline", "build artifacts sit beside the frozen tree: " + ", ".join(present)
+                         + "; the freeze attests tracked files only, so bytes an interpreter can "
+                           "import that the record does not pin would let the attested set and "
+                           "the importable set differ silently; remove them and re-run")
+
+
 def verify(report=None):
+    refuse_build_artifacts()
     if report is None:
         report = load(data_path(MANIFEST))
     structural(report, "baseline.schema.json")
@@ -174,6 +203,9 @@ def verify(report=None):
         fail("baseline", "unexpected release gate status")
     return {"status": "FROZEN_REVIEW_CANDIDATE", "files_verified": len(paths),
             "counts": report["counts"], "release_eligibility": "BLOCKED",
+            # The verdict names what it attests: the tracked inventory, never the build shapes
+            # .gitignore hides, so a reader cannot infer coverage the record does not carry.
+            "attested_scope": "TRACKED_FILES_ONLY",
             "verdict_revision_relation": report["verdict_revision_relation"],
             "verdict_relation_rechecked": derived["history_present"]}
 
@@ -236,6 +268,7 @@ def build(verdict_run, verdict_tests, verdict_revision, revision=None):
     from the two revisions rather than supplied: the record states plainly whether the cited run
     settled at the revision it freezes, and a run outside this lineage is refused outright.
     """
+    refuse_build_artifacts()
     for name, value in (("last_settled_verdict_run", verdict_run),
                         ("last_settled_verdict_tests", verdict_tests)):
         if not isinstance(value, int) or isinstance(value, bool) or value < 1:
@@ -266,16 +299,32 @@ def build(verdict_run, verdict_tests, verdict_revision, revision=None):
             "counts": {key: counts[key] for key in COUNTS}, "files": files}
 
 
+def repository_target(declared, where="baseline"):
+    """Resolve one caller-supplied target to a path inside the repository, refusing every escape.
+
+    Containment lives here, once, so a future consumer of the target shape cannot forget it: the
+    target must be a string and a normalized repository-relative POSIX path, and an absolute,
+    backslash, empty, ``.`` or ``..`` shape is a contract violation refused here rather than a
+    path this module hands back and lets the caller police. ``data_path`` is the belt-and-braces
+    second layer, refusing the same shapes at the resolver itself. Every refusal is an
+    ``InvalidContract``, the one type the CLI maps to its exit code, so no argument shape of a
+    freeze call escapes as a bare ``TypeError`` or ``ValueError``.
+    """
+    if not isinstance(declared, str):
+        fail(where, "the target must be a repository-relative POSIX path string")
+    if os.path.isabs(declared) or "\\" in declared:
+        fail(where, "the target must be a repository-relative POSIX path")
+    parts = PurePosixPath(declared).parts
+    if not parts or any(part in ("", ".", "..") for part in parts) \
+            or PurePosixPath(declared).as_posix() != declared:
+        fail(where, "the target must be normalized and inside the repository")
+    return data_path(*parts)
+
+
 def write(verdict_run, verdict_tests, verdict_revision, revision=None, out=None):
     manifest = build(verdict_run, verdict_tests, verdict_revision, revision)
     verify(manifest)
-    declared = out or MANIFEST
-    if os.path.isabs(declared) or "\\" in declared:
-        fail("baseline", "the manifest target must be a repository-relative POSIX path")
-    parts = PurePosixPath(declared).parts
-    if not parts or any(part in ("", ".", "..") for part in parts):
-        fail("baseline", "the manifest target must be normalized and inside the repository")
-    target = data_path(*parts)
+    target = repository_target(out or MANIFEST)
     target.write_bytes((json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
     return {"written": str(out or MANIFEST), "files_pinned": len(manifest["files"]),
             "source_revision": manifest["source_revision"],
