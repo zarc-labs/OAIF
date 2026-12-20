@@ -1,0 +1,467 @@
+"""Evidence classes: what the suite proves by reading, and what it proves by running.
+
+``governance/verification.md`` reports one census -- a count of test methods. A method census
+cannot say whether a row of evidence is "the document says X" or "the code does X", and the two
+fail differently: a static guard goes red when the text moves, a behavioural guard goes red when
+the checker misbehaves. Reporting only the total merges them, so the record cannot be read for
+either question.
+
+This module derives the split rather than restating it, by reading each ``tests/test_*.py`` as a
+syntax tree and classifying every defined test method into exactly one class:
+
+* **behavioural** -- the method's body, transitively through helpers it calls, executes the
+  repository: it references a name bound to an ``oaif`` import, imports ``oaif`` inside the body,
+  or starts a subprocess. The claim it makes is about what the code does.
+* **static** -- otherwise. The evidence is repository text, a syntax tree, a schema document or a
+  git object. Static guards are legitimate change-detectors -- a rename, a missing entry point or
+  an unpinned file is a real defect -- but they are not evidence that a checker works.
+
+The classification is deliberately about the *transitive* body. A method that calls a module-level
+helper which calls the checker is behavioural, and a method whose only assertion is a
+``raise AssertionError`` inside a shared refusal helper is assertion-bearing. Counting either as
+missing would report a suite weaker than the one that exists.
+
+Nothing here is a verdict on any obligation. A green run says the evidence classes are counted
+and separated; it does not say the obligations are satisfied.
+"""
+import ast
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TESTS = ROOT / "tests"
+PACKAGE = ROOT / "oaif"
+IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+
+#: Names bound to an ``oaif`` import, and the methods whose body only reads the repository.
+OAF = "oaif"
+
+#: unittest assertions and the failure helper. ``fail`` is an assertion site because it stops the
+#: method without evidence, exactly as an equality check does.
+ASSERTIONS = {"assertRaises", "assertRaisesRegex", "assertEqual", "assertNotEqual", "assertIn",
+              "assertNotIn", "assertTrue", "assertFalse", "assertIs", "assertIsNot",
+              "assertIsNone", "assertIsNotNone", "assertListEqual", "assertTupleEqual",
+              "assertDictEqual", "assertSetEqual", "assertRegex", "assertNotRegex",
+              "assertGreater", "assertGreaterEqual", "assertLess", "assertLessEqual",
+              "assertSequenceEqual", "assertCountEqual", "assertAlmostEqual",
+              "assertMultiLineEqual", "fail"}
+
+#: Assertion-free methods, each with the reason it carries no assertion of its own. This is the
+#: marker: a method with no assertion site -- not in its own body and not in any helper it calls --
+#: must appear here, so the census can never grow a silent member. The reason is a statement of
+#: where the assertion actually lives, not an apology.
+RECORDED_REASONS = {
+    ("test_contract.py", "Positive.test_schemas"):
+        "the assertion is the validator's own raise: jsonschema's check_schema raises "
+        "SchemaError for a schema it cannot compile, so wrapping it in assertRaises would "
+        "assert that a call which must not raise does not raise.",
+    ("test_contract.py", "Positive.test_binding_example"):
+        "the assertion is oaif.contract.validate_binding raising InvalidContract; the example "
+        "is published precisely so the checker accepts it, and an expect-no-raise wrapper would "
+        "restate the call.",
+    ("test_value.py", "ValueTests.test_examples"):
+        "the assertion is oaif.value.validate_value raising InvalidContract over the published "
+        "value documents; the same reason as the binding example.",
+}
+
+#: Modules whose every test method is static, each with why. A wholly-static module is a
+#: change-detector with no behavioural claim, which is a deliberate choice for a gate whose
+#: subject is the repository's own text; it is recorded so the class split can be read.
+RECORDED_STATIC_MODULES = {
+    "test_evidence_classes.py":
+        "the subject is this classifier: the evidence classes of the suite are read as syntax "
+        "trees, so the module that counts the classes is itself counted as static. That is not an "
+        "excuse for a gap, it is the classification applied to its own reader.",
+    "test_identifier_stability.py":
+        "the subject is the freeze record and the published identifier inventory, read through "
+        "git; there is no runtime behaviour to exercise.",
+    "test_layer_contract.py":
+        "the subject is the import graph, read as syntax trees; executing an import would not "
+        "show whether the declared layering holds.",
+    "test_research_coverage_register.py":
+        "the subject is a register of declared non-claims in the repository text.",
+    "test_traceability.py":
+        "the subject is the obligation table and section 7 of core.md; the gate reads documents.",
+}
+
+#: Public functions of a module that no test names, each with why it is not claimed. The per
+#: function list is derived by ``unreferenced_functions`` and handed to the verification record;
+#: this table records the *modules*, so the record cannot go stale every time one function is
+#: added, while still refusing a module nobody has considered.
+NON_CLAIM_MODULES = {
+    "__main__.py": "CLI-internal renderers reached through the command, never by direct call.",
+    "catalog.py": "a backlog row renderer whose output is asserted through the catalog command.",
+    "composition.py": "facet and seam helpers whose behaviour is asserted through composition.",
+    "contract.py": "private-by-spelling validators reachable only through the public checkers.",
+    "digest_index.py": "artifact path and URI helpers exercised through the digest index command.",
+    "models.py": "restricted-model projection helpers exercised through the model projections.",
+    "native.py": "a model identity helper reached through the native binding surface.",
+    "qualification.py": "date and hash helpers exercised through the qualification report.",
+    "status.py": "the status-site view builders; owned by another remediation lane and recorded "
+                 "here as a deliberate non-claim rather than edited from this lane.",
+    "value.py": "numeric helpers exercised through the value checker.",
+    "vocabulary.py": "pointer and token helpers exercised through the vocabulary surface.",
+}
+
+#: The canonical-encoding primitives the audit called out as unreferenced. These are named by
+#: tests/test_wire_interop.py, so their absence from the non-claim set is a measured fact rather
+#: than an intention: if a future edit drops the reference, the primitive silently becomes an
+#: untested public capability and this gate says so.
+CLAIMED_PRIMITIVES = ("varint", "cbor", "msgpack", "event_header", "declared_cap", "parse_json")
+
+
+def call_target(node):
+    """The bare name a call site targets, or ``None`` for a computed callee."""
+    func = node.func
+    if isinstance(func, ast.Attribute):
+        return func.attr
+    if isinstance(func, ast.Name):
+        return func.id
+    return None
+
+
+def oaf_bindings(tree):
+    """Names this module binds to an ``oaif`` import, by module or package import."""
+    bound = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module:
+            if node.module.split(".")[0] == OAF:
+                bound.update(alias.asname or alias.name for alias in node.names)
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name.split(".")[0] == OAF:
+                    bound.add(alias.asname or alias.name)
+    return bound
+
+
+def defines_oaf(node):
+    """True when this node itself imports ``oaif`` inside a body."""
+    if isinstance(node, ast.ImportFrom) and node.module and node.module.split(".")[0] == OAF:
+        return True
+    return isinstance(node, ast.Import) and any(
+        alias.name.split(".")[0] == OAF for alias in node.names)
+
+
+def starts_a_process(node):
+    """True when this node hands work to a program, and False for read-only git plumbing.
+
+    ``subprocess.run([sys.executable, "-m", "oaif", ...])`` or a peer program is execution: the
+    repository's behaviour runs. ``subprocess.run(["git", "show", ...])`` reads committed objects,
+    which is evidence about text obtained by a helper rather than a behaviour of the package. The
+    distinction is drawn on the literal first argument, so a computed command line counts as
+    execution -- the conservative direction, since it can only overstate the behavioural class.
+    """
+    if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name)
+            and node.func.value.id == "subprocess" and node.args):
+        return None
+    first = node.args[0]
+    if isinstance(first, (ast.List, ast.Tuple)):
+        literals = [element.value for element in first.elts
+                    if isinstance(element, ast.Constant) and isinstance(element.value, str)]
+        if literals and literals[0] == "git":
+            return False
+    return True
+
+
+def executes(node, bound):
+    """True when this node runs repository code: an ``oaif`` name, an ``oaif`` import, or a process.
+
+    A ``git`` invocation stays static, because reading a committed blob is evidence about text
+    rather than a behaviour; see ``starts_a_process``.
+    """
+    if defines_oaf(node):
+        return True
+    if starts_a_process(node):
+        return True
+    if isinstance(node, ast.Name):
+        return node.id in bound
+    if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+        return node.value.id in bound
+    return False
+
+
+def asserts(node):
+    """True when this node is an assertion site: a bare assert, a unittest assertion, or a raise."""
+    if isinstance(node, ast.Assert):
+        return True
+    if isinstance(node, ast.Call) and call_target(node) in ASSERTIONS:
+        return True
+    if isinstance(node, ast.Raise) and node.exc is not None:
+        raised = node.exc.func if isinstance(node.exc, ast.Call) else node.exc
+        return isinstance(raised, ast.Name) and raised.id == "AssertionError"
+    return False
+
+
+def helpers_of(tree):
+    """``{callable name: FunctionDef}`` for module-level functions and every class method."""
+    found = {}
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef):
+            found[node.name] = node
+        if isinstance(node, ast.ClassDef):
+            for member in node.body:
+                if isinstance(member, ast.FunctionDef):
+                    found[f"{node.name}.{member.name}"] = member
+    return found
+
+
+def resolve(helper, owners, node, seen):
+    """Add every helper this body calls to ``seen``, following module and ``self`` methods transitively."""
+    for child in ast.walk(node):
+        if not isinstance(child, ast.Call):
+            continue
+        func = child.func
+        key = None
+        if isinstance(func, ast.Name) and func.id in helper:
+            key = func.id
+        elif isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name):
+            if func.value.id == "self":
+                for owner in owners:
+                    if f"{owner}.{func.attr}" in helper:
+                        key = f"{owner}.{func.attr}"
+        if key and key not in seen:
+            seen.add(key)
+            resolve(helper, owners, helper[key], seen)
+
+
+def reached(helper, owners, member):
+    """The method body plus every helper body it reaches, transitively."""
+    seen = set()
+    resolve(helper, owners, member, seen)
+    return [member] + [helper[name] for name in seen if name in helper]
+
+
+def classify(tree):
+    """``[(qualified name, class)]`` for every defined test method, class ``behavioural`` or ``static``.
+
+    The class follows the transitive body, so a method that delegates its check to a helper is
+    judged by what the helper does. A method is behavioural if any part of that body executes the
+    repository; only a method whose every path reads text is static.
+    """
+    bound = oaf_bindings(tree)
+    helper = helpers_of(tree)
+    owners = [node.name for node in tree.body if isinstance(node, ast.ClassDef)]
+    rows = []
+    for owner in tree.body:
+        if not isinstance(owner, ast.ClassDef):
+            continue
+        for member in owner.body:
+            if not isinstance(member, ast.FunctionDef) or not member.name.startswith("test"):
+                continue
+            bodies = reached(helper, owners, member)
+            rows.append((f"{owner.name}.{member.name}",
+                         "behavioural" if any(executes(n, bound) for b in bodies
+                                              for n in ast.walk(b)) else "static"))
+    return rows
+
+
+def assertion_sites(tree):
+    """``[(qualified name, assertion-site count)]`` over the transitive body of each test method."""
+    helper = helpers_of(tree)
+    owners = [node.name for node in tree.body if isinstance(node, ast.ClassDef)]
+    rows = []
+    for owner in tree.body:
+        if not isinstance(owner, ast.ClassDef):
+            continue
+        for member in owner.body:
+            if not isinstance(member, ast.FunctionDef) or not member.name.startswith("test"):
+                continue
+            reached_bodies = reached(helper, owners, member)
+            rows.append((f"{owner.name}.{member.name}",
+                         sum(1 for b in reached_bodies for n in ast.walk(b) if asserts(n))))
+    return rows
+
+
+def public_functions():
+    """``[(module file name, function name)]`` for every public callable the package ships."""
+    found = []
+    for path in sorted(PACKAGE.glob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and not node.name.startswith("_"):
+                found.append((path.name, node.name))
+            if isinstance(node, ast.ClassDef) and not node.name.startswith("_"):
+                for member in node.body:
+                    if isinstance(member, ast.FunctionDef) and not member.name.startswith("_"):
+                        found.append((path.name, member.name))
+    return found
+
+
+def test_surface():
+    """The identifier tokens that appear anywhere under ``tests/``, peers included."""
+    tokens = set()
+    for path in sorted(TESTS.rglob("*")):
+        if path.suffix in (".py", ".mjs", ".js", ".json", ".yaml"):
+            tokens.update(IDENTIFIER.findall(path.read_text(encoding="utf-8", errors="replace")))
+    return tokens
+
+
+def unreferenced_functions():
+    """``[(module, function)]`` for public functions no test file names, in package order."""
+    surface = test_surface()
+    return [(module, name) for module, name in public_functions() if name not in surface]
+
+
+BEHAVIOURAL_SAMPLE = """
+import unittest
+from oaif.value import validate_value
+class Sample(unittest.TestCase):
+    def test_calls_the_checker(self):
+        validate_value(None, None)
+"""
+
+STATIC_SAMPLE = """
+import unittest
+from pathlib import Path
+class Sample(unittest.TestCase):
+    def test_reads_the_document(self):
+        self.assertEqual(Path("specification/core.md").read_text(encoding="utf-8"), "")
+"""
+
+DELEGATED_SAMPLE = """
+import unittest
+from oaif.value import validate_value
+def check():
+    validate_value(None, None)
+class Sample(unittest.TestCase):
+    def test_via_a_helper(self):
+        check()
+"""
+
+REFUSAL_SAMPLE = """
+class Sample(unittest.TestCase):
+    def test_via_a_refusal_helper(self):
+        refuse()
+def refuse():
+    raise AssertionError("expected a refusal")
+"""
+
+EMPTY_SAMPLE = """
+class Sample(unittest.TestCase):
+    def test_checks_nothing(self):
+        pass
+"""
+
+
+class EvidenceClasses(unittest.TestCase):
+    def test_ec_the_evidence_classes_are_counted_separately(self):
+        """Every defined test method is classified once, and the two counts stay separate.
+
+        The counts are derived, so this gate does not restate a total that another lane may change;
+        what it pins is that the split is total, that both classes are non-empty, and that the
+        classifier is shown to fire before its result is accepted.
+        """
+        classes = {}
+        for path in sorted(TESTS.glob("test_*.py")):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            rows = classify(tree)
+            self.assertTrue(rows, f"{path.name} defines no test method; the census would skip it")
+            for name, klass in rows:
+                self.assertNotIn(path.name, classes.setdefault(path.name, {}),
+                                 f"{path.name}::{name} is defined twice")
+                classes[path.name][name] = klass
+        total = {name: klass for module in classes.values() for name, klass in module.items()}
+        self.assertGreaterEqual(len(total), 100, "the census found an implausibly small suite")
+        counts = {"behavioural": sum(1 for k in total.values() if k == "behavioural"),
+                  "static": sum(1 for k in total.values() if k == "static")}
+        self.assertEqual(sum(counts.values()), len(total), "a method landed in no class")
+        for klass, count in sorted(counts.items()):
+            self.assertGreater(count, 0, f"no {klass} test method exists; the split is meaningless")
+        # Positive controls: the classifier is shown to call a method that runs the checker, a
+        # method that only reads text, and a method that reaches the checker through a helper. The
+        # last two are what stop the split from being a tautology: a reader that called everything
+        # behavioural, or everything static, would still report a nonzero count in both classes.
+        self.assertEqual(classify(ast.parse(BEHAVIOURAL_SAMPLE)),
+                         [("Sample.test_calls_the_checker", "behavioural")])
+        self.assertEqual(classify(ast.parse(STATIC_SAMPLE)),
+                         [("Sample.test_reads_the_document", "static")])
+        self.assertEqual(classify(ast.parse(DELEGATED_SAMPLE)),
+                         [("Sample.test_via_a_helper", "behavioural")],
+                         "a method that reaches the checker through a helper is not seen as "
+                         "behavioural, so the transitive body is not being followed")
+        static_modules = sorted(module for module, methods in classes.items()
+                                if all(k == "static" for k in methods.values()))
+        self.assertEqual(sorted(set(static_modules) - set(RECORDED_STATIC_MODULES)), [],
+                         "a wholly-static test module nobody has recorded; the class split then "
+                         "understates how much of the suite reads text instead of running code")
+        self.assertEqual(sorted(set(RECORDED_STATIC_MODULES) - set(static_modules)), [],
+                         "a recorded wholly-static module now carries a behavioural claim; the "
+                         "record is stale")
+
+    def test_ec_assertion_free_methods_carry_a_recorded_reason(self):
+        """No test method may be assertion-free without a reason on record.
+
+        An assertion site is counted wherever the method's transitive body spells one, including a
+        ``raise AssertionError`` inside a shared refusal helper: a helper that refuses is
+        asserting, and counting it as silence would report a suite weaker than the one that
+        exists. What is refused is a method with no such site anywhere and no recorded reason.
+        """
+        unrecorded, measured = set(), set()
+        for path in sorted(TESTS.glob("test_*.py")):
+            for name, sites in assertion_sites(ast.parse(path.read_text(encoding="utf-8"))):
+                if sites:
+                    continue
+                measured.add((path.name, name))
+                if (path.name, name) not in RECORDED_REASONS:
+                    unrecorded.add((path.name, name))
+        self.assertEqual(sorted(unrecorded), [],
+                         "assertion-free test methods with no recorded reason: "
+                         + ", ".join(f"{m}::{n}" for m, n in sorted(unrecorded)))
+        self.assertEqual(sorted(set(RECORDED_REASONS) - measured), [],
+                         "a recorded assertion-free method now asserts something; the reason is "
+                         "stale and the census would keep excusing a method that no longer needs "
+                         "to be excused")
+        for reason in RECORDED_REASONS.values():
+            self.assertGreater(len(reason.split()), 8,
+                               "a recorded reason that does not say where the assertion lives")
+        # Positive control: the census is shown to report an empty method and to stop reporting one
+        # that asserts, before an empty unrecorded set is accepted as a pass.
+        empty = assertion_sites(ast.parse(EMPTY_SAMPLE))
+        self.assertEqual([(n, s) for n, s in empty if s == 0],
+                         [("Sample.test_checks_nothing", 0)],
+                         "the census no longer sees an assertion-free method, so the empty result "
+                         "above is vacuous")
+        refusal = assertion_sites(ast.parse(REFUSAL_SAMPLE))
+        self.assertEqual([s for _, s in refusal], [1],
+                         "a raise inside a refusal helper is not counted as an assertion site")
+
+    def test_ec_public_surface_is_named_or_recorded_as_a_non_claim(self):
+        """Every public capability is either named by a test or recorded as deliberately untested.
+
+        The reference surface is the identifier tokens that appear under ``tests/``, including the
+        independently-authored peer programs: a name a peer implements is a name a consumer resolves,
+        and the audit measured it that way. The gate pins two things -- no public function may sit
+        in a module nobody has considered, and the canonical-encoding primitives must stay named,
+        because those were the audit's specific finding and their coverage is what backs the
+        conformance corpus.
+        """
+        surface = test_surface()
+        self.assertGreater(len(surface), 500, "the reference surface was read as empty")
+        self.assertIn("validate_value", surface, "the reader cannot see a name it must see")
+        # Positive control on coverage: a decoder the peer programs alone implement must be in the
+        # surface, so a reader that censused only tests/*.py would be shown to be narrow rather
+        # than quietly reporting a smaller surface than the audit measured.
+        self.assertIn("readUInt32BE", surface,
+                      "the reference surface omits the independently-authored peer programs, so "
+                      "the unreferenced census overstates what the suite names")
+        unclaimed = unreferenced_functions()
+        modules = {module for module, _ in unclaimed}
+        self.assertEqual(sorted(modules - set(NON_CLAIM_MODULES)), [],
+                         "public functions in a module recorded as neither named nor a non-claim: "
+                         + ", ".join(sorted(modules - set(NON_CLAIM_MODULES))))
+        self.assertEqual(sorted(set(NON_CLAIM_MODULES) - modules), [],
+                         "a module recorded as a non-claim now has every function named by a test; "
+                         "the non-claim is stale")
+        primitives = {name for name in CLAIMED_PRIMITIVES
+                      if any(module == "wire.py" and function == name for module, function in unclaimed)}
+        self.assertEqual(sorted(primitives), [],
+                         "a canonical-encoding primitive is no longer named by any test; the "
+                         "conformance corpus it backs is then unevidenced")
+        self.assertTrue(unclaimed, "the package has no untested public function at all, so the "
+                                   "non-claim table is measuring nothing")
+
+
+if __name__ == "__main__":
+    unittest.main()
