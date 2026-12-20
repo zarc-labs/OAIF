@@ -358,7 +358,7 @@ class VersionAuthority(unittest.TestCase):
         carriers = sorted(name for name, rows in derived.items() if rows)
         self.assertTrue(carriers, "no oaif module derives an identity from the authority")
         for name in ("wire.py", "models.py", "native.py", "artifacts.py", "payload.py",
-                     "baseline.py", "digest_index.py", "qualification.py"):
+                     "baseline.py", "digest_index.py", "qualification.py", "register.py"):
             self.assertIn(name, carriers, f"{name} no longer derives its emitted identity")
 
     def test_checked_in_artifacts_carry_the_authority(self):

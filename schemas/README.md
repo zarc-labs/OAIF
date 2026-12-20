@@ -5,6 +5,7 @@
 - profiles.schema.json: structural gate over profiles.json, including its registry dialect label; the cross-entry rules between profiles stay in the semantic checker.
 - binding.schema.json: review-only mapping record, separate from the contract. No runtime binding generation is asserted.
 - composition.schema.json: review-only graph with exact identity/version/digest and component roles; not a runtime topology or deployment descriptor.
+- architecture-deployment.schema.json: structural gate over an authored deployment document -- named components on named hosts with their contract, placement, execution, timing, state and interface requirements, and the joins between them. It describes describability, not support: no deployment admitted by it is a measurement of a real ECU, hypervisor, scheduler or cloud service, and nothing here schedules, places or admits a deployment.
 - provider-offer.schema.json and consumer-requirement.schema.json: review-only engineering-input records naming an exact contract and binding pin, capability subset, bounded operating needs, identity, evidence reference and validity interval; not trusted advertisements, discovery entries or deployment authorizations.
 - wire-plan.schema.json: exact per-member versioned executable slice plan, cross-checked semantically against the source.
 - model-plan.schema.json and native-plan.schema.json: exact per-member restricted model or native API exercise plans. These plans cannot be interpreted as runtime admission.

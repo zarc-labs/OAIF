@@ -1,0 +1,1 @@
+{"artifact":"tck/fixtures/TCK-CROSS_IMPLEMENTATION_INTEROPERABILITY/pass/record.json","canonical_octets":218,"canonical_sha256":"cb01653736a011eadd60b61ce3ef3fe1ae0aa2f0bd94b54bb8ba2a6832c37b39","file_sha256":"8481599c874ea7a37235889cb69272362f785d3c0b1262063c8bed44c8c0c56b","reader":"sha256 and a JSON reader only, no OAIF code"}

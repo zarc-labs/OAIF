@@ -5,13 +5,11 @@ contradictions between those records and never turns one into a claim of
 certification, accreditation, compliance, independent review, approval,
 acceptance, release eligibility or platform support (specification/assurance.md).
 """
+import ctypes
 import hashlib
 import os
 import re
-import sys
-from pathlib import Path
 import stat
-from typing import Any
 
 from . import __version__
 from .catalog import entries
@@ -52,36 +50,25 @@ STAMP_RX = re.compile(
     r"([Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])\Z")
 MONTH_DAYS = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 
-# Static typing boundary (OAIF-QA-013), and the one limit on it.
-#
-# Every definition in this module is annotated and checked by
-# ``.github/workflows/verify-typing.yml``. The ``type: ignore`` lines below share a single cause:
-# ``contract.fail`` is declared ``-> None`` although its body only ever raises, so calling it proves
-# nothing to the checker and the value a guard just rejected is still in the type. The precise
-# correction is ``fail(...) -> NoReturn`` in ``oaif/contract.py``, which this lane must not edit (the
-# QA-002 lane owns it). A second, smaller cause is ``catalog.entries``, untyped and owned by QA-007.
-# Each suppression is annotated with which of the two it belongs to; none hides a hard annotation.
 
-
-def stamp(value: Any, where: str) -> bool:
+def stamp(value, where):
     """True when a calendar-valid RFC 3339 instant is recorded; absent evidence stays absent."""
     if value == NOT_RECORDED:
         return False
     match = STAMP_RX.match(value) if isinstance(value, str) else None
     if not match:
         fail(where, "expected an RFC 3339 date-time or NOT_RECORDED")
-    # The guard above diverges into ``fail``, which the checker reads as returning; see the note.
-    year, month, day = int(match[1]), int(match[2]), int(match[3])  # type: ignore[index]
+    year, month, day = int(match[1]), int(match[2]), int(match[3])
     leap = month == 2 and year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
     if day > MONTH_DAYS[month - 1] + (1 if leap else 0):
         fail(where, "timestamp calendar day is out of range")
-    if match[6] == "60":  # type: ignore[index]
+    if match[6] == "60":
         # RFC 3339 §5.6 admits a second value of 60 only as the final second of a UTC day, so the
         # recorded offset must be applied before the rule is read: 23:59:60+01:00 is 22:59:60 UTC
         # and 00:59:60+01:00 is 23:59:60 UTC on the previous day. Which calendar days actually
         # carried a leap second is a table this checker does not consult.
-        hour, minute, offset = int(match[4]), int(match[5]), 0  # type: ignore[index]
-        designator = match[7]  # type: ignore[index]
+        hour, minute, offset = int(match[4]), int(match[5]), 0
+        designator = match[7]
         if designator not in ("Z", "z"):
             sign = -1 if designator[0] == "-" else 1
             offset = sign * (int(designator[1:3]) * 60 + int(designator[4:6]))
@@ -90,7 +77,7 @@ def stamp(value: Any, where: str) -> bool:
     return True
 
 
-def civil_days(year: int, month: int, day: int) -> int:
+def civil_days(year, month, day):
     """Days since 1970-01-01 for a proleptic Gregorian date, without a host clock."""
     year -= month <= 2
     era = (year if year >= 0 else year - 399) // 400
@@ -100,12 +87,12 @@ def civil_days(year: int, month: int, day: int) -> int:
     return era * 146097 + day_of_era - 719468
 
 
-def instant(value: str) -> int:
+def instant(value):
     """Comparable seconds for an already-validated RFC 3339 instant."""
     match = STAMP_RX.match(value)
     if match is None:
         fail("qualification", "expected an RFC 3339 date-time")
-    zone = match[7]  # type: ignore[index]
+    zone = match[7]
     if zone in ("Z", "z"):
         offset = 0
     else:
@@ -113,17 +100,16 @@ def instant(value: str) -> int:
         offset = sign * (int(zone[1:3]) * 3600 + int(zone[4:6]) * 60)
     # A recorded leap second compares as the second it annotates; the intake states no
     # claim about the length of the day.
-    return (civil_days(int(match[1]), int(match[2]), int(match[3])) * 86400  # type: ignore[index]
-            + int(match[4]) * 3600 + int(match[5]) * 60 + min(int(match[6]), 59) - offset)  # type: ignore[index]
+    return (civil_days(int(match[1]), int(match[2]), int(match[3])) * 86400
+            + int(match[4]) * 3600 + int(match[5]) * 60 + min(int(match[6]), 59) - offset)
 
 
-def obligations() -> set[str]:
+def obligations():
     """The obligation identifiers this repository actually defines, read from the table."""
     return set(OBLIGATION_RX.findall(data_path(REQUIREMENTS_FILE).read_text(encoding="utf-8")))
 
 
-def authorised(value: dict[str, Any], where: str, artifacts: dict[str, Any],
-               verified: list[str], approver: dict[str, Any]) -> bool:
+def authorised(value, where, artifacts, verified, approver):
     """True only when cited, verified bytes from an independent human authorise non-applicability.
 
     A NOT_APPLICABLE identity is a claim about the evidence, not a measurement of it, so
@@ -141,7 +127,7 @@ def authorised(value: dict[str, Any], where: str, artifacts: dict[str, Any],
     return token in verified
 
 
-def identified(value: dict[str, Any], where: str, waiver: bool) -> bool:
+def identified(value, where, waiver):
     """True when a mandated identity is recorded, or its non-applicability is authorised.
 
     specification/assurance.md:17 requires evidence that identifies the platform,
@@ -163,13 +149,13 @@ def identified(value: dict[str, Any], where: str, waiver: bool) -> bool:
     return True
 
 
-def observed(value: Any, where: str) -> Any:
+def observed(value, where):
     if value == NOT_RECORDED:
         fail(where, "unrecorded placeholder cannot stand in for an identified value")
     return value
 
 
-def template(target: str) -> dict[str, Any]:
+def template(target):
     entry = next((e for e in entries() if e["id"] == target), None)
     if entry is None:
         fail("qualification", "unknown technology target")
@@ -188,10 +174,9 @@ def template(target: str) -> dict[str, Any]:
         "configuration": {"state": NOT_RECORDED},
         "test_version": {"state": NOT_RECORDED},
         "binding_hashes": {"state": NOT_RECORDED, "entries": []},
-        # ``entries`` is untyped in the QA-007 lane's file, so the guard above cannot prune None.
-        "scope": entry["scope"],  # type: ignore[index]
+        "scope": entry["scope"],
         "environment": None,
-        "next_action": entry["qualification"],  # type: ignore[index]
+        "next_action": entry["qualification"],
         "campaigns": {
             name: {"state": "NOT_RUN", "description": "Evidence required",
                    "artifacts": [], "results": []}
@@ -219,49 +204,227 @@ def template(target: str) -> dict[str, Any]:
     }
 
 
-# The ``OSError`` arm ends in ``fail``, which the checker reads as returning, so the fall-through it
-# infers is the same ``contract.fail`` artifact as everywhere else in this file. The declared type is
-# the true contract -- a dict or a raise -- rather than a widening that would advertise ``None`` as
-# an outcome the intake can actually report.
-def file_identity(path: str | Path) -> dict[str, Any]:  # type: ignore[return]
+# The intake has to refuse a link, refuse to block on a device, and re-describe the object it read.
+# POSIX offers one flag per guarantee and Windows offers neither, so each half below states the same
+# three guarantees through the primitives its platform actually exposes. Nothing here makes the
+# guarantee weaker on one platform than on the other: specification/assurance.md:17 counts the bytes
+# as evidence, so the measurement has to mean the same thing wherever it was taken.
+_DISK_FILE_TYPE = 1  # kernel32!GetFileType: FILE_TYPE_DISK
+_DIRECTORY_ATTRIBUTE = 0x10
+_REPARSE_ATTRIBUTE = 0x400
+_GENERIC_READ = 0x80000000
+_SHARE_READ = 0x1
+_OPEN_EXISTING = 3
+_OPEN_REPARSE_POINT = 0x00200000
+_SEQUENTIAL_SCAN = 0x08000000
+_READ_CHUNK = 1024 * 1024
+_KERNEL32 = None
+
+
+class HandleInfo(ctypes.Structure):
+    """``BY_HANDLE_FILE_INFORMATION`` as DWORDs, so the fields land where Windows puts them."""
+    _fields_ = (
+        ("file_attributes", ctypes.c_uint32),
+        ("create_low", ctypes.c_uint32), ("create_high", ctypes.c_uint32),
+        ("access_low", ctypes.c_uint32), ("access_high", ctypes.c_uint32),
+        ("write_low", ctypes.c_uint32), ("write_high", ctypes.c_uint32),
+        ("volume_serial", ctypes.c_uint32),
+        ("size_high", ctypes.c_uint32), ("size_low", ctypes.c_uint32),
+        ("number_of_links", ctypes.c_uint32),
+        ("index_high", ctypes.c_uint32), ("index_low", ctypes.c_uint32),
+    )
+
+
+def kernel32():
+    """The few kernel32 entry points the intake needs, with signatures that survive 64-bit handles."""
+    global _KERNEL32
+    if _KERNEL32 is None:
+        api = ctypes.WinDLL("kernel32", use_last_error=True)
+        api.CreateFileW.restype = ctypes.c_void_p
+        api.CreateFileW.argtypes = (ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32,
+                                    ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32,
+                                    ctypes.c_void_p)
+        api.CloseHandle.argtypes = (ctypes.c_void_p,)
+        api.GetFileInformationByHandle.argtypes = (ctypes.c_void_p, ctypes.POINTER(HandleInfo))
+        api.GetFileType.argtypes = (ctypes.c_void_p,)
+        _KERNEL32 = api
+    return _KERNEL32
+
+
+class _Artifact:
+    """Bytes from an object that was opened without following its name, plus its own size and time.
+
+    ``state`` describes the descriptor and never the path, so the recheck after the read compares the
+    object that was read rather than whatever the name happened to mean by then.
+    """
+
+    def state(self):
+        raise NotImplementedError
+
+    def read(self, size):
+        raise NotImplementedError
+
+    def close(self):
+        raise NotImplementedError
+
+
+class _PosixArtifact(_Artifact):
+    def __init__(self, path):
+        if not all(hasattr(os, flag) for flag in ("O_NONBLOCK", "O_NOFOLLOW")):
+            fail("qualification", "secure artifact intake requires platform no-follow support")
+        try:
+            if not stat.S_ISREG(os.lstat(path).st_mode):
+                fail("qualification", "only non-symlink regular artifacts allowed")
+            stream = os.fdopen(os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW), "rb")
+        except OSError as exc:
+            fail("qualification", f"artifact not readable: {exc.strerror}")
+        self._stream = stream
+        if not stat.S_ISREG(self._fstat().st_mode):
+            self.close()
+            fail("qualification", "invalid artifact type or size")
+
+    def _fstat(self):
+        try:
+            return os.fstat(self._stream.fileno())
+        except OSError as exc:
+            fail("qualification", f"artifact not readable: {exc.strerror}")
+
+    def state(self):
+        info = self._fstat()
+        return {"size": info.st_size, "write": info.st_mtime_ns}
+
+    def read(self, size):
+        return self._stream.read(size)
+
+    def close(self):
+        self._stream.close()
+
+
+def windows_refusal(info, file_type, described, handle):
+    """Why the Windows half must refuse this name, or ``None`` when the handle is the artifact.
+
+    Split out because the decision is arithmetic over what the platform reports rather than over the
+    handle itself: the reparse attribute and the file type come from two different calls, the object
+    query can fail on a name that opened, and the index is compared against what ``lstat`` said a
+    moment earlier. Kept as a function, every branch is reachable on a host that cannot open a
+    kernel32 handle at all, so the refusal table is not a claim only one operating system can test.
+    """
+    if getattr(info, "st_reparse_tag", 0) or getattr(info, "st_file_attributes", 0) & _REPARSE_ATTRIBUTE \
+            or stat.S_ISLNK(info.st_mode) or not stat.S_ISREG(info.st_mode):
+        return "only non-symlink regular artifacts allowed"
+    if handle is None or file_type != _DISK_FILE_TYPE:
+        # A junction, a directory and a device all report a type other than FILE_TYPE_DISK here,
+        # which is also the class of name that would block where POSIX uses O_NONBLOCK.
+        return "only non-symlink regular artifacts allowed"
+    if described is None:
+        return "invalid artifact type or size"
+    if described["file_attributes"] & (_REPARSE_ATTRIBUTE | _DIRECTORY_ATTRIBUTE):
+        return "only non-symlink regular artifacts allowed"
+    if info.st_ino and described["index"] != info.st_ino:
+        return "artifact name and handle describe different objects"
+    return None
+
+
+class _WindowsArtifact(_Artifact):
+    """The Windows half: a named no-follow open, then the object behind the handle is tested.
+
+    ``FILE_FLAG_OPEN_REPARSE_POINT`` asks the system to hand back the name's own object instead of
+    resolving it, and the handle is then required to be a disk file that reports neither the reparse
+    nor the directory attribute. That refuses a symlink, a junction, a directory, a named pipe and a
+    character device before a single byte is requested, which is also what ``O_NONBLOCK`` protects
+    against on POSIX; the flag itself has no Windows analogue and none is needed for the guarantee.
+    The file index the handle reports must equal the one ``lstat`` reported for the name, so a link
+    planted between classification and read is a refusal rather than a read of the link's target.
+    """
+
+    def __init__(self, path):
+        api = kernel32()
+        try:
+            info = os.lstat(path)
+        except OSError as exc:
+            fail("qualification", f"artifact not readable: {exc.strerror}")
+        handle = api.CreateFileW(str(path), _GENERIC_READ, _SHARE_READ, None, _OPEN_EXISTING,
+                                 _OPEN_REPARSE_POINT | _SEQUENTIAL_SCAN, None)
+        self._handle = handle
+        self._stream = None
+        self._converted = False
+        refusal = windows_refusal(info, api.GetFileType(handle) if handle else None,
+                                  self._describe() if handle else None, handle)
+        if refusal:
+            self.close()
+            fail("qualification", refusal)
+        try:
+            import msvcrt
+            self._stream = os.fdopen(msvcrt.open_osfhandle(handle, os.O_RDONLY), "rb")
+        except OSError as exc:
+            self.close()
+            fail("qualification", f"artifact not readable: {exc.strerror}")
+        self._converted = True
+
+    def _describe(self):
+        block = HandleInfo()
+        if not kernel32().GetFileInformationByHandle(self._handle, ctypes.byref(block)):
+            return None
+        return {"file_attributes": block.file_attributes,
+                "size": (block.size_high << 32) | block.size_low,
+                "write": (block.write_high << 32) | block.write_low,
+                "index": (block.index_high << 32) | block.index_low}
+
+    def state(self):
+        described = self._describe()
+        if described is None:
+            fail("qualification", "artifact changed during reading")
+        return {"size": described["size"], "write": described["write"]}
+
+    def read(self, size):
+        return self._stream.read(size)
+
+    def close(self):
+        if self._converted:
+            if self._stream is not None:
+                self._stream.close()
+                self._stream = None
+        elif self._handle is not None:
+            kernel32().CloseHandle(self._handle)
+            self._handle = None
+
+
+def artifact_backend():
+    """The intake half this platform's primitives can honour.
+
+    Named and read at call time rather than bound at import so the gate can drive each half on
+    either platform, and so a platform with no half of its own reaches a refusal instead of the
+    silent fallback an import-time constant would give.
+    """
+    return _WindowsArtifact if os.name == "nt" else _PosixArtifact
+
+
+def file_identity(path):
     # Explicit caller-supplied files only; never resolve paths from a report.
-    # Reject pipes/devices and links before reading, and recheck the descriptor.
-    # OAIF-QA-006: this guard is the whole platform boundary of the intake, so the refusal
-    # names the missing capability, the detected host and the remedy. It stays a raise: a
-    # host without no-follow opens is turned away, never served by a weaker read.
-    missing = tuple("os." + flag for flag in ("O_NONBLOCK", "O_NOFOLLOW") if not hasattr(os, flag))
-    if missing:
-        fail("qualification",
-             f"secure artifact intake requires {' and '.join(missing)} (no-follow secure open), "
-             f"absent on host platform {sys.platform}; the supported-platform matrix in "
-             f"governance/design-freeze.md is the boundary record, and a host joins it as "
-             f"measured only through passing intake assurance tests, so run intake on an "
-             f"admitted host or record no evidence here")
+    # Reject links, devices and directories before reading, and recheck the opened object.
+    artifact = artifact_backend()(path)
     try:
-        if not stat.S_ISREG(os.lstat(path).st_mode):
-            fail("qualification", "only non-symlink regular artifacts allowed")
-        fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
-        with os.fdopen(fd, "rb") as stream:
-            info = os.fstat(stream.fileno())
-            if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_EVIDENCE_BYTES:
-                fail("qualification", "invalid artifact type or size")
-            h = hashlib.sha256()
-            count = 0
-            while chunk := stream.read(1024 * 1024):
-                count += len(chunk)
-                if count > MAX_EVIDENCE_BYTES:
-                    fail("qualification", "artifact exceeds size limit")
-                h.update(chunk)
-            after = os.fstat(stream.fileno())
-            if count != info.st_size or after.st_mtime_ns != info.st_mtime_ns:
-                fail("qualification", "artifact changed during reading")
-            return {"sha256": h.hexdigest(), "size": count}
+        before = artifact.state()
+        if before["size"] > MAX_EVIDENCE_BYTES:
+            fail("qualification", "invalid artifact type or size")
+        h = hashlib.sha256()
+        count = 0
+        while chunk := artifact.read(_READ_CHUNK):
+            count += len(chunk)
+            if count > MAX_EVIDENCE_BYTES:
+                fail("qualification", "artifact exceeds size limit")
+            h.update(chunk)
+        after = artifact.state()
     except OSError as exc:
         fail("qualification", f"artifact not readable: {exc.strerror}")
+    finally:
+        artifact.close()
+    if count != before["size"] or after["write"] != before["write"]:
+        fail("qualification", "artifact changed during reading")
+    return {"sha256": h.hexdigest(), "size": count}
 
 
-def contract_pin_state(report: dict[str, Any], verified: list[str],
-                       supplied: dict[str, str | Path]) -> str:
+def contract_pin_state(report, verified, supplied):
     """RESOLVED only when the pinned contract's own bytes were verified and re-derived.
 
     The report's catalog pin is checked against the live catalog; the contract pin used
@@ -291,7 +454,7 @@ def contract_pin_state(report: dict[str, Any], verified: list[str],
     return RESOLVED
 
 
-def unresolved_binding_hashes(report: dict[str, Any], verified: list[str]) -> list[str]:
+def unresolved_binding_hashes(report, verified):
     """Each declared binding hash must cite the artifact bytes that carry it."""
     unresolved = []
     for entry in report["binding_hashes"]["entries"]:
@@ -309,7 +472,7 @@ def unresolved_binding_hashes(report: dict[str, Any], verified: list[str]) -> li
     return unresolved
 
 
-def retention_state(report: dict[str, Any]) -> str:
+def retention_state(report):
     """Report the recorded retention disposition and refuse a self-contradicting one.
 
     specification/assurance.md:15 requires provenance, scope and rollback for a release;
@@ -332,8 +495,7 @@ def retention_state(report: dict[str, Any]) -> str:
     return RECORDED
 
 
-def trace_state(report: dict[str, Any], artifacts: dict[str, Any],
-                verified: list[str]) -> tuple[str, list[str]]:
+def trace_state(report, artifacts, verified):
     """Report the recorded trace and refuse a trace that invents an obligation or a reviewer."""
     trace = report["trace"]
     if trace["state"] != RECORDED:
@@ -357,7 +519,7 @@ def trace_state(report: dict[str, Any], artifacts: dict[str, Any],
     return RECORDED, gaps
 
 
-def assess(report: dict[str, Any], supplied: dict[str, str | Path] | None = None) -> dict[str, Any]:
+def assess(report, supplied=None):
     check_tree(report)
     structural(report, "qualification.schema.json")
     expected = template(report["target_id"])

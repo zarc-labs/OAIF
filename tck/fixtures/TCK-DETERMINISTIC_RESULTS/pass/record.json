@@ -1,0 +1,1 @@
+{"description":"Deterministic canonicalisation input.","format":"oaif/3.0.0","id":"org.oaif.tck.observation","members":{"count":{"access":"read","kind":"property","type":"uint32"}},"version":"1.0.0"}

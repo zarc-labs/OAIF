@@ -87,6 +87,7 @@ MEDIA_TYPES = {".md": "text/markdown", ".json": "application/json",
 # schema, not the schema.
 ARTIFACT_SET: tuple[str, ...] = (
     "bindings/catalog.json",
+    "schemas/architecture-deployment.schema.json",
     "schemas/baseline.schema.json",
     "schemas/binding-catalog.schema.json",
     "schemas/binding.schema.json",
@@ -112,6 +113,7 @@ ARTIFACT_SET: tuple[str, ...] = (
     "specification/references.md",
     "specification/requirements.md",
     "specification/review-values.md",
+    "specification/semantics.md",
 )
 
 CATALOG_ARTIFACT = "bindings/catalog.json"

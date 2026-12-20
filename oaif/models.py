@@ -2,6 +2,7 @@
 import json,re
 import yaml
 from .contract import validate,digest,fail,parse_yaml,canonical,check_tree,structural
+from .semantics import IDENTITY_AFFINE,affine_image,integer_span,urn_for
 from .wire import MAX_U32,PROFILE_VERSION,parse_json
 
 # One row per model slice: the member kind it projects, the native-syntax family its restricted
@@ -128,7 +129,9 @@ def plan(contract,member,profile):
         fail(where+".unit","unit vocabulary is not mapped by this model projection")
     if m.get("availability")=="optional":
         fail(where+".availability","optional availability has no declared mapping disposition here")
-    lo,hi=map(int,m.get("range",["0","4294967295"]))
+    # The bound pair is validated through the shared fixed-point span check, so a malformed
+    # bound token is refused by name here rather than surfacing as a bare int() error below.
+    lo,hi=integer_span(m.get("range",["0","4294967295"]),where+".range",0,MAX_U32)
     if profile in ("ifex_event_u32","omg_idl_property_u32","wit_property_u32") and (lo,hi)!=(0,MAX_U32):
         fail(where+".range","restricted model projection cannot express narrower range")
     if profile in IDL_PROFILES:
@@ -149,7 +152,7 @@ def check_plan(contract,p):
 def native_object(contract,p):
     p=check_plan(contract,p);m=contract["members"][p["member"]];name=p["member"]
     desc=m.get("description",contract["description"])
-    lo,hi=map(int,m.get("range",["0","4294967295"]))
+    lo,hi=integer_span(m.get("range",["0","4294967295"]),"members."+name+".range",0,MAX_U32)
     schema={"type":"integer","minimum":lo,"maximum":hi}
     profile=p["profile"]
     if profile=="vss_sensor_u32":
@@ -161,7 +164,7 @@ def native_object(contract,p):
         return {"name":"oaif_candidate","namespaces":[{"name":"observation",
             "events":[{"name":name,"description":desc,"input":[{"name":"value","datatype":"uint32"}]}]}]}
     if profile=="wot_property_u32":
-        return {"@context":"https://www.w3.org/2022/wot/td/v1.1","id":"urn:oaif:"+contract["id"],
+        return {"@context":"https://www.w3.org/2022/wot/td/v1.1","id":urn_for(contract["id"]),
             "title":"OAIF synthetic observation","securityDefinitions":{"synthetic_nosec":{"scheme":"nosec"}},
             "security":["synthetic_nosec"],"properties":{name:dict(schema,description=desc,
             readOnly=True,observable=False,forms=[{"href":"https://example.invalid/oaif/"+name,
@@ -179,8 +182,14 @@ def native_object(contract,p):
     if profile=="wit_property_u32":
         return "package oaif:review@"+PROFILE_VERSION+";\ninterface observation {\n  read-"+name.replace("_","-")+": func() -> u32;\n}\nworld observation-provider {\n  export observation;\n}\n"
     if profile=="dbc_signal_u32":
-        # Standalone synthetic frame definition; no real vehicle CAN identifier.
-        return f'VERSION "OAIF review"\n\nNS_ :\n\nBS_:\n\nBU_: OaifSource OaifSink\n\nBO_ 100 OaifObservation: 4 OaifSource\n SG_ {name} : 0|32@1+ (1,0) [{lo}|{hi}] "" OaifSink\n'
+        # Standalone synthetic frame definition; no real vehicle CAN identifier. The scaling
+        # pair is the identity affine of oaif/semantics.py, and the physical interval written
+        # beside it must be exactly the declared raw interval under that pair: a projection
+        # whose stated bounds are not the image of its own scaling is refused, not emitted.
+        factor,offset=IDENTITY_AFFINE
+        if affine_image(str(factor),str(offset),str(lo),str(hi),"dbc_signal_u32.range")!= (str(lo),str(hi)):
+            fail("dbc_signal_u32.range","identity scaling must map the declared interval onto itself")
+        return f'VERSION "OAIF review"\n\nNS_ :\n\nBS_:\n\nBU_: OaifSource OaifSink\n\nBO_ 100 OaifObservation: 4 OaifSource\n SG_ {name} : 0|32@1+ ({factor},{offset}) [{lo}|{hi}] "" OaifSink\n'
     fail("profile","unknown model projection")
 
 def export(contract,p):
@@ -235,7 +244,12 @@ def assert_exact_projection(contract,p,text):
         if not isinstance(expected,str):fail("artifact","unsupported native text projection")
         if text!=expected:fail("artifact","unsupported or changed native text projection")
         if profile=="dbc_signal_u32":
-            match=re.search(r'^ SG_ ([A-Za-z][A-Za-z0-9_]*) : 0\|32@1\+ \(1,0\) \[([0-9]+)\|([0-9]+)\] "" OaifSink$',text,re.M)
+            # The accepted signal shape is read from the same identity affine the exporter
+            # writes, so an edit that changes the emitted scaling cannot leave this parser
+            # silently refusing every projection (or, worse, accepting an old one).
+            factor,offset=IDENTITY_AFFINE
+            signal_rx=r'^ SG_ ([A-Za-z][A-Za-z0-9_]*) : 0\|32@1\+ \('+re.escape(f"{factor},{offset}")+r'\) \[([0-9]+)\|([0-9]+)\] "" OaifSink$'
+            match=re.search(signal_rx,text,re.M)
             if not match:fail("artifact","unsupported DBC signal declaration")
             actual=match.group(1)
         else:

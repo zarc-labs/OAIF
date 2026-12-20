@@ -1,0 +1,72 @@
+# A heterogeneous zonal vehicle, written to be read by ``python -m oaif architecture-review``.
+# It is a statement of assumptions, not a supported platform: nothing here has run, and the review it
+# produces reports deployment conformance and runtime behaviour as unassessed.
+#
+# What the file is for is the mission's demand that combinations be describable rather than assumed.
+# A hard real-time ECU and a bare-metal camera node sit on partitions of one zone controller, a
+# container runs on the HPC beside them, the twin model lives on the operator's edge, and a charger
+# reaches off-board. Each of those placements is a claim the checker can refuse: the same ECU placed
+# on the zone's POSIX side, where no partition exists, is a contradiction the review does not accept.
+format: oaif.architecture-deployment/3.0.0
+id: org.example.zonal_vehicle
+owner: Example Fleet Engineering
+notes: >-
+  Synthetic architecture description. The pinned contracts are the repository's own example
+  interfaces, used to show that an obligation read from a contract can exceed the ceiling of the
+  class a component is placed in, and that a stated reservation is what carries that.
+components:
+  - name: zone_front
+    architecture: zonal_controller
+    substrate: hypervisor_partition
+  - name: brake_ecu
+    architecture: distributed_ecu
+    substrate: rtos
+    inside: zone_front
+    contract: 46dde647843da65aa0b3cb88d8cdb14991ed93a235d375f0374effe22938e529
+  - name: camera_node
+    architecture: distributed_ecu
+    substrate: bare_metal
+    inside: zone_front
+  - name: central
+    architecture: central_vehicle_computer
+    substrate: virtual_machine
+  - name: body_services
+    architecture: posix
+    substrate: posix
+    inside: central
+  - name: hpc
+    architecture: automotive_hpc
+    substrate: posix
+  - name: infotainment_net
+    architecture: legacy_and_modern_networks
+    substrate: rtos
+    inside: zone_front
+  - name: perception
+    architecture: container
+    substrate: container
+    inside: hpc
+  - name: edge
+    architecture: edge_computing
+    substrate: container
+  - name: cloud_link
+    architecture: cloud_connected_vehicle
+    substrate: external_service
+  - name: roadside_unit
+    architecture: iot
+    substrate: external_service
+    inside: edge
+  - name: twin
+    architecture: digital_twin
+    substrate: container
+    inside: edge
+    contract: 3e3c15226a440651facc6f16b03990f7922cfc121967b613ae9441d743762f69
+    reservation: >-
+      The twin replays recorded samples for an offline study; its soft timing obligation is carried by
+      the recording, not by a live path, so no actuation depends on the model keeping up.
+  - name: vehicle
+    architecture: electric_vehicle
+    substrate: posix
+  - name: charger
+    architecture: charging_interface
+    substrate: external_service
+    inside: vehicle

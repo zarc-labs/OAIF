@@ -52,6 +52,16 @@ cites an obligation this specification does not define or an artifact it cannot 
 retention horizon preceding the evidence it retains, refuses a record asserted before its own
 evidence was collected, and enumerates every campaign that did not run.
 
+The byte identity behind a pin is taken from the object the caller named, not from whatever its name
+means by the time the read finishes. POSIX gets that from `O_NOFOLLOW` beside `O_NONBLOCK`. Windows
+has neither flag, so the intake opens with `FILE_FLAG_OPEN_REPARSE_POINT`, requires the handle to be
+a disk file, requires it to report neither the reparse nor the directory attribute, and requires the
+file index it reports to be the index the name was classified with a moment earlier; a junction, a
+directory, a character device, a pipe or a link planted after classification is refused before a byte
+is requested. Size and modification time are read from the open handle on both halves, before and
+after the read, so bytes that disagree with their own description are refused rather than recorded. A
+platform with no route to any of this is refused outright instead of falling back to an ordinary read.
+
 It does not judge the rest, and says so instead of implying it. The exact immutable revision, the
 authorized decision, the rights review, the provenance of each toolchain and the rollback path in
 the Released row belong to the releasing authority's record in `governance/release-gates.json` and
