@@ -19,17 +19,17 @@ PIN_ID = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){2,}\Z")
 PIN_VERSION = re.compile(r"(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})\Z")
 PIN_SHA = re.compile(r"[0-9a-f]{64}\Z")
 
-# Static typing boundary (OAIF-QA-013), and the two limits on it.
+# Static typing boundary (OAIF-QA-013), and the one limit left on it.
 #
 # Every definition in this module is annotated and checked by
-# ``.github/workflows/verify-typing.yml``. Two of the three ``type: ignore`` lines below share one
-# cause: ``contract.fail`` is declared ``-> None`` although its body only ever raises, so a call to
-# it proves nothing to the checker and the value the guard rejected stays in the type. The precise
-# correction is ``fail(...) -> NoReturn`` in ``oaif/contract.py``, which this lane must not edit (the
-# QA-002 lane owns it). The third line records a different limit, stated where it occurs: a range
-# operand whose numeric-ness ``contract.py`` guarantees but does not declare. No annotation was
-# weakened to reach a green run. Re-measure this job after QA-002 lands: an ignore that has become
-# redundant stays harmless there, and the scope list is where a cleaner result would be recorded.
+# ``.github/workflows/verify-typing.yml``. The ``[index]`` suppressions this file used to carry are
+# gone, and one line remains: a range operand whose numeric-ness ``contract.py`` guarantees but does
+# not declare, stated where it occurs. The removed pair shared one cause -- ``contract.fail`` was
+# declared ``-> None`` although its body only ever raises, so a call to it proved nothing to the
+# checker and the value a guard had just rejected stayed in the type. ``fail`` now returns
+# ``NoReturn``, which is the narrowing those two lines worked around. No annotation was weakened to
+# reach a green run, and the job now runs ``--warn-unused-ignores``, so a suppression that stops
+# earning its place is a red check rather than a quiet passenger.
 
 def float_magnitude(e: int, m: int, bits: int) -> Fraction:
     """Exact value of the finite magnitude `bits` at width (e, m), ignoring any sign bit.
@@ -134,8 +134,8 @@ def check_binding_reference(document: dict[str, Any]) -> None:
     if not isinstance(ref, dict) or set(ref) != set(PIN_FIELDS) \
             or not all(isinstance(ref[k], str) for k in PIN_FIELDS):
         fail("$.binding", "opaque tensor layout requires an exact binding reference carrying id, version and sha256")
-    if not (PIN_ID.fullmatch(ref["id"]) and PIN_VERSION.fullmatch(ref["version"])  # type: ignore[index]
-            and PIN_SHA.fullmatch(ref["sha256"])):  # type: ignore[index]
+    if not (PIN_ID.fullmatch(ref["id"]) and PIN_VERSION.fullmatch(ref["version"])
+            and PIN_SHA.fullmatch(ref["sha256"])):
         fail("$.binding", "binding reference is not a canonical reverse-domain identifier, three-part version and lowercase SHA-256 pin")
 
 def numeric_value(t: str, v: Any, where: str) -> Fraction:

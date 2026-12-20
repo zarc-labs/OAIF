@@ -5,7 +5,7 @@ import json
 from fractions import Fraction
 from pathlib import Path, PurePosixPath
 import re
-from typing import Any
+from typing import Any, NoReturn
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -72,7 +72,10 @@ ADAPTATION_OBLIGATIONS = ("state_transfer", "interruption", "isolation", "revali
 class InvalidContract(ValueError):
     """Expected invalid source, structure or proposed semantics."""
 
-def fail(where: str, message: str) -> None:
+def fail(where: str, message: str) -> NoReturn:
+    """Refuse, always. Returning ``NoReturn`` rather than ``None`` is what lets a call site narrow:
+    ``if bad(x): fail(...)`` leaves ``x`` out of the type afterwards, so the caller needs no
+    suppression to read the value it has already proved present."""
     raise InvalidContract(f"{where}: {message}")
 
 def repo_root() -> Path:

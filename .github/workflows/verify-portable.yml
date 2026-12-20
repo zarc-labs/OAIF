@@ -160,9 +160,17 @@ jobs:
         # ``requirements.txt`` and repository content. Run one module per invocation because
         # ``tests`` is not a package and several modules import their sibling by bare name, which is
         # what ``discover -s tests`` puts on the path.
+        # ``test_cli_portable_matrix_accounts_for_every_test_module`` reads this loop against the
+        # ``tests`` directory and refuses a module that is in neither place, so the scope is stated
+        # rather than left to drift. The four static-tree gates below (``test_architecture_inventory``,
+        # ``test_evidence_classes``, ``test_identifier_stability``, ``test_layer_contract``) are
+        # included, not declared absent: measured with the gate's own ``beyond_runtime_pins``, each
+        # reaches nothing ``requirements.txt`` does not pin, and the one that shells out to git does
+        # so read-only against a ``fetch-depth: 0`` clone, which this job's checkout already is.
         run: |
           status=0
           for module in \
+            test_architecture_inventory \
             test_artifact_classes \
             test_baseline \
             test_binding_catalog \
@@ -175,12 +183,15 @@ jobs:
             test_contract_semantics \
             test_dds_semantics \
             test_digest_index \
+            test_evidence_classes \
             test_evidence_retention \
             test_freeze_integrity \
             test_function_length \
             test_future_interoperability \
+            test_identifier_stability \
             test_interop_matching_semantics \
             test_interop_records \
+            test_layer_contract \
             test_model_bindings \
             test_model_projection \
             test_native_slice_ceremony \

@@ -53,15 +53,18 @@ STAMP_RX = re.compile(
     r"([Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])\Z")
 MONTH_DAYS = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 
-# Static typing boundary (OAIF-QA-013), and the one limit on it.
+# Static typing boundary (OAIF-QA-013), and what closed it.
 #
 # Every definition in this module is annotated and checked by
-# ``.github/workflows/verify-typing.yml``. The ``type: ignore`` lines below share a single cause:
-# ``contract.fail`` is declared ``-> None`` although its body only ever raises, so calling it proves
-# nothing to the checker and the value a guard just rejected is still in the type. The precise
-# correction is ``fail(...) -> NoReturn`` in ``oaif/contract.py``, which this lane must not edit (the
-# QA-002 lane owns it). A second, smaller cause is ``catalog.entries``, untyped and owned by QA-007.
-# Each suppression is annotated with which of the two it belongs to; none hides a hard annotation.
+# ``.github/workflows/verify-typing.yml``, and this file now carries no ``type: ignore`` at all. The
+# ten suppressions here shared a single cause: ``contract.fail`` was declared ``-> None`` although its
+# body only ever raises, so calling it proved nothing to the checker, a guard that ended a
+# value-returning path left that path open (``[return]``), and the guarded value stayed in its
+# pre-narrowing type (``[index]``). ``fail`` returns ``NoReturn`` now, which is the inference all ten
+# were standing in for. The second cause the earlier version of this note named -- ``catalog.entries``,
+# untyped and owned by QA-007 -- turned out not to need a suppression in this file: the measured set
+# under mypy 2.5.0 with ``--warn-unused-ignores`` is empty, and the job runs that flag so it stays
+# empty.
 
 
 def stamp(value: Any, where: str) -> bool:
@@ -72,17 +75,17 @@ def stamp(value: Any, where: str) -> bool:
     if not match:
         fail(where, "expected an RFC 3339 date-time or NOT_RECORDED")
     # The guard above diverges into ``fail``, which the checker reads as returning; see the note.
-    year, month, day = int(match[1]), int(match[2]), int(match[3])  # type: ignore[index]
+    year, month, day = int(match[1]), int(match[2]), int(match[3])
     leap = month == 2 and year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
     if day > MONTH_DAYS[month - 1] + (1 if leap else 0):
         fail(where, "timestamp calendar day is out of range")
-    if match[6] == "60":  # type: ignore[index]
+    if match[6] == "60":
         # RFC 3339 §5.6 admits a second value of 60 only as the final second of a UTC day, so the
         # recorded offset must be applied before the rule is read: 23:59:60+01:00 is 22:59:60 UTC
         # and 00:59:60+01:00 is 23:59:60 UTC on the previous day. Which calendar days actually
         # carried a leap second is a table this checker does not consult.
-        hour, minute, offset = int(match[4]), int(match[5]), 0  # type: ignore[index]
-        designator = match[7]  # type: ignore[index]
+        hour, minute, offset = int(match[4]), int(match[5]), 0
+        designator = match[7]
         if designator not in ("Z", "z"):
             sign = -1 if designator[0] == "-" else 1
             offset = sign * (int(designator[1:3]) * 60 + int(designator[4:6]))
@@ -108,7 +111,7 @@ def parse_instant(value: Any, *, where: str, leap_second: str = "refuse") -> dat
     if match is None:
         fail(where, "expected an instant of the form YYYY-MM-DDThh:mm:ss[.ffffff] carrying "
                     "a UTC designator or a numeric offset")
-    if match[6] == "60":  # type: ignore[index]
+    if match[6] == "60":
         if leap_second == "refuse":
             fail(where, "not a real instant")
         # The strict grammar admits 60 only in the seconds field, so this is that field.
@@ -136,7 +139,7 @@ def instant(value: str) -> int:
     match = STAMP_RX.match(value)
     if match is None:
         fail("qualification", "expected an RFC 3339 date-time")
-    zone = match[7]  # type: ignore[index]
+    zone = match[7]
     if zone in ("Z", "z"):
         offset = 0
     else:
@@ -144,8 +147,8 @@ def instant(value: str) -> int:
         offset = sign * (int(zone[1:3]) * 3600 + int(zone[4:6]) * 60)
     # A recorded leap second compares as the second it annotates; the intake states no
     # claim about the length of the day.
-    return (civil_days(int(match[1]), int(match[2]), int(match[3])) * 86400  # type: ignore[index]
-            + int(match[4]) * 3600 + int(match[5]) * 60 + min(int(match[6]), 59) - offset)  # type: ignore[index]
+    return (civil_days(int(match[1]), int(match[2]), int(match[3])) * 86400
+            + int(match[4]) * 3600 + int(match[5]) * 60 + min(int(match[6]), 59) - offset)
 
 
 def obligations() -> set[str]:
@@ -220,9 +223,9 @@ def template(target: str) -> dict[str, Any]:
         "test_version": {"state": NOT_RECORDED},
         "binding_hashes": {"state": NOT_RECORDED, "entries": []},
         # ``entries`` is untyped in the QA-007 lane's file, so the guard above cannot prune None.
-        "scope": entry["scope"],  # type: ignore[index]
+        "scope": entry["scope"],
         "environment": None,
-        "next_action": entry["qualification"],  # type: ignore[index]
+        "next_action": entry["qualification"],
         "campaigns": {
             name: {"state": "NOT_RUN", "description": "Evidence required",
                    "artifacts": [], "results": []}
@@ -254,7 +257,7 @@ def template(target: str) -> dict[str, Any]:
 # infers is the same ``contract.fail`` artifact as everywhere else in this file. The declared type is
 # the true contract -- a dict or a raise -- rather than a widening that would advertise ``None`` as
 # an outcome the intake can actually report.
-def file_identity(path: str | Path) -> dict[str, Any]:  # type: ignore[return]
+def file_identity(path: str | Path) -> dict[str, Any]:
     # Explicit caller-supplied files only; never resolve paths from a report.
     # Reject pipes/devices and links before reading, and recheck the descriptor.
     # OAIF-QA-006: this guard is the whole platform boundary of the intake, so the refusal
