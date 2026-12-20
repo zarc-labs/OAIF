@@ -41,8 +41,14 @@ def name_of(call):
 # name -> (module, FunctionDef) for every module-level function across the lane. A name defined
 # twice is refused rather than silently attributed to whichever module sorted first.
 MODULE_FUNCS = {}
+# Coroutine bodies are recorded separately: the dispatcher can only call a synchronous exchange, so
+# an ``async def`` is never a slice, but a recording inside one must still reach the census below.
+ASYNC_FUNCS = {}
 for _path in NATIVE_MODULES:
     for _node in ast.parse(_path.read_text(encoding="utf-8")).body:
+        if isinstance(_node, ast.AsyncFunctionDef):
+            ASYNC_FUNCS[_node.name] = (_path.name, _node)
+            continue
         if isinstance(_node, ast.FunctionDef):
             if _node.name in MODULE_FUNCS:
                 raise AssertionError(f"{_node.name} is a module-level function in both "
@@ -121,6 +127,11 @@ def folded_profiles():
 RECORDING_SINKS = ("measured", "blocked")
 
 
+def lane_function(name):
+    """The (module, node) pair a lane-wide name resolves to, synchronous or coroutine."""
+    return MODULE_FUNCS.get(name) or ASYNC_FUNCS.get(name)
+
+
 def recording_reachable(name, limit=24):
     """``measured``/``blocked`` call sites this slice can reach, as ``(where, profile_literal)``.
 
@@ -134,20 +145,20 @@ def recording_reachable(name, limit=24):
     # ``arrow_c_data_u32``), so start from the function the dispatch table actually names.
     for start in (getattr(native.NATIVE_SLICES.get(name), "__name__", None),
                   getattr(native.EXCHANGE_SLICES.get(name), "__name__", None), name):
-        if start in MODULE_FUNCS and start not in seen:
+        if lane_function(start) and start not in seen:
             seen.add(start)
             queue.append(start)
     while queue and len(seen) <= limit:
         owner = queue.pop(0)
-        node = MODULE_FUNCS[owner][1]
+        module, node = lane_function(owner)
         for call in ast.walk(node):
             if not isinstance(call, ast.Call):
                 continue
             callee = name_of(call)
             if callee in RECORDING_SINKS:
                 literal = call.args[0].value if call.args and isinstance(call.args[0], ast.Constant) else None
-                sites.append((f"{MODULE_FUNCS[owner][0]}:{owner}->{callee}:{call.lineno}", literal))
-            elif callee in MODULE_FUNCS and callee not in seen and callee != "_exchange_slice":
+                sites.append((f"{module}:{owner}->{callee}:{call.lineno}", literal))
+            elif lane_function(callee) and callee not in seen and callee != "_exchange_slice":
                 seen.add(callee)
                 queue.append(callee)
     return sites, sorted(seen)
