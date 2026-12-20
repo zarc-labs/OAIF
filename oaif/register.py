@@ -61,6 +61,9 @@ CLAUSE_HEAD = re.compile(r"^- (OAIF2-\d{3}) [^\n]*\n", re.M)
 REQUIREMENTS_DOC = "specification/requirements.md"
 CATALOG_DOC = "bindings/catalog.json"
 COVERAGE_CSV = "research/global-sdv-coverage-2026-12-18/coverage-obligations.csv"
+# Where each coverage obligation's disposition is argued. The CSV column carries the verdict; this
+# file carries why, so a row without a paragraph here has an assertion rather than a judgement.
+DISPOSITIONS_DOC = "research/global-sdv-coverage-2026-12-18/dispositions.md"
 GATES_DOC = "governance/release-gates.json"
 # The capability matrix is what mission section 6's widening work produces. Its absence
 # leaves every semantic category at NOT_IMPLEMENTED, so the register cannot report coverage
@@ -92,6 +95,49 @@ BLOCKERS = (
     "PHYSICAL_HARDWARE_REQUIRED", "INDEPENDENT_ASSESSMENT_REQUIRED",
     "OEM_OR_SUPPLIER_ACCESS_REQUIRED",
 )
+# Mission section 10's recorded dispositions, read from the coverage register's ``status`` column.
+# Each verb commits the repository to a next action, which is why an unrecognised verb is refused
+# rather than reported as unknown: a disposition nobody can act on is the review's original
+# PROPOSED_REVIEW_ONLY under a new name.
+DISPOSITIONS = ("MAPPED_TO_EXISTING", "REFINE_EXISTING", "NEW_REQUIREMENT", "REJECTED_JUSTIFIED",
+                "DEFERRED_NEEDS_EVIDENCE")
+DISPOSITION_ACTION = {
+    "MAPPED_TO_EXISTING": "Implement the obligation behind the candidate requirement this row maps "
+                          "to, then cite the artifact that verifies it.",
+    "REFINE_EXISTING": "Refine the linked candidate requirement until it states this obligation, "
+                       "then implement and cite the verification.",
+    "NEW_REQUIREMENT": "Raise the candidate requirement row this disposition says is needed in "
+                       "specification/requirements.md and specification/core.md, then implement it.",
+    "REJECTED_JUSTIFIED": "Nothing further unless the recorded reason is refuted: the obligation is "
+                          "rejected, and the reason stands in its place.",
+    "DEFERRED_NEEDS_EVIDENCE": "Obtain the evidence this row defers to, then re-disposition it.",
+}
+# A bracketed token is either a section 21 blocker or a rejection reason. They are different claims:
+# a blocker says something outside this repository is owed, a reason says nothing is owed.
+REJECTION_REASONS = ("DUPLICATES_EXISTING_REQUIREMENT", "NOT_EXPRESSIBLE_IN_IDL")
+UNDISPOSED = "PROPOSED_REVIEW_ONLY"
+# The four ways a semantic category can reach an implementation, which is the axis mission section 6
+# is counted over: the pinned wire plan, the restricted model projection, the native API/ABI slice,
+# and the planned targets that exercise none of them yet.
+FAMILIES = ("wire", "model", "native", "planned")
+# Section 6's own words for what a binding may do with a semantic: preserve it faithfully, map it
+# conditionally with the conditions stated and verified, map it lossily with the loss enumerated, or
+# refuse it precisely. UNEXERCISED is the fifth the matrix needs: a path nobody ran proves nothing in
+# either direction, and reporting it as a refusal would claim a decision that was never made.
+FAMILY_DISPOSITIONS = ("FAITHFUL", "CONDITIONAL", "LOSSY", "REFUSED", "UNEXERCISED")
+# What each verb leaves outstanding inside this repository, stated beside whatever it names outside.
+DISPOSITION_DEBT = {
+    "MAPPED_TO_EXISTING": "The candidate requirement this row maps to has no implementation of this "
+                          "obligation behind it yet.",
+    "REFINE_EXISTING": "The linked candidate requirement does not yet state this obligation, and "
+                       "nothing implements what it will state.",
+    "NEW_REQUIREMENT": "The candidate requirement row and normative clause this disposition calls "
+                       "for are not written, so nothing implements them either.",
+    "REJECTED_JUSTIFIED": "Nothing is owed while the recorded reason stands; reopening the "
+                          "obligation requires refuting it.",
+    "DEFERRED_NEEDS_EVIDENCE": "The disposition is recorded but the evidence it waits for is not in "
+                               "this repository, so the obligation stays undispositioned in fact.",
+}
 # Section 18's ladder, ordered, so a refusal can name the rung it stopped at.
 EVIDENCE_LEVELS = (
     "STRUCTURALLY_VALIDATED", "SEMANTICALLY_VALIDATED", "REFERENCE_IMPLEMENTATION_EXECUTED",
@@ -444,10 +490,19 @@ def profile_tests(sources: dict) -> dict:
 
 
 def capability_matrix() -> dict:
+    """Section 6's capability matrix, unwrapped to the mapping keyed by capability identifier.
+
+    The artifact is a document with a format field rather than a bare map, because a reader holding a
+    file named ``capability-matrix.json`` needs to know which revision of the matrix they are reading.
+    """
     path = data_path(CAPABILITY_MATRIX)
     if not path.is_file():
         return {}
-    return json.loads(path.read_bytes().decode("utf-8"))
+    document = json.loads(path.read_bytes().decode("utf-8"))
+    if "capabilities" not in document or "format" not in document:
+        fail("register", f"{CAPABILITY_MATRIX} is not a matrix document: it carries "
+                         f"{sorted(document)} rather than a format and a capabilities map")
+    return document["capabilities"]
 
 
 def slug(text: str) -> str:
@@ -465,6 +520,52 @@ def slug(text: str) -> str:
 def slice_module(kind) -> str:
     return {"WIRE": "oaif/wire.py", "MODEL": "oaif/models.py", "NATIVE": "oaif/native.py"}[
         kind if kind in ("WIRE", "MODEL", "NATIVE") else "NATIVE"]
+
+
+def coverage_obligations() -> list:
+    """The coverage register's rows as section 10's disposition record wrote them.
+
+    Read through one function so a test can substitute a row and prove the refusals below actually
+    fire, rather than trusting that a hand-written CSV would have been noticed.
+    """
+    with data_path(COVERAGE_CSV).open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def disposition(value: str, gid: str) -> tuple[str, list, list]:
+    """Split a coverage-register status into its verb, its blockers and its rejection reasons.
+
+    The coverage register spells a disposition as ``RECORDED_<VERB>[TOKEN;TOKEN]``. Only three things
+    may appear inside the bracket, and which of the three it was decides whether the row owes the
+    reader a dependency, an explanation or nothing, so an unrecognised token is refused instead of
+    quietly read as a reason.
+    """
+    text = value.strip()
+    if text == UNDISPOSED:
+        fail("register", f"{gid} still reads {UNDISPOSED}: mission section 10 asks every coverage "
+                         "obligation for a recorded disposition, and this row has none")
+    head, bracket, rest = text.partition("[")
+    if not head.startswith("RECORDED_") or (bracket and not rest.endswith("]")):
+        fail("register", f"{gid} has the coverage status {text!r}, which is not the "
+                         "RECORDED_<verb>[<token>;...] form the dispositions record writes")
+    verb = head[len("RECORDED_"):]
+    if verb not in DISPOSITIONS:
+        fail("register", f"{gid} records the disposition {verb!r}; the coverage register uses "
+                         f"{list(DISPOSITIONS)}")
+    tokens = [t.strip() for t in rest[:-1].split(";")] if bracket else []
+    if any(not t for t in tokens):
+        fail("register", f"{gid} has an empty token in its coverage status {text!r}")
+    blockers = [t for t in tokens if t in BLOCKERS]
+    reasons = [t for t in tokens if t not in BLOCKERS]
+    unknown = sorted(set(reasons) - set(REJECTION_REASONS))
+    if unknown:
+        fail("register", f"{gid} names {unknown}, which is neither a section 21 blocker nor a "
+                         f"recorded rejection reason {list(REJECTION_REASONS)}")
+    if verb == "REJECTED_JUSTIFIED" and not reasons:
+        fail("register", f"{gid} is rejected without a reason, which section 10 does not permit")
+    if verb == "DEFERRED_NEEDS_EVIDENCE" and not blockers:
+        fail("register", f"{gid} defers to evidence while naming nothing that owes it")
+    return verb, blockers, reasons
 
 
 def derived_rows(tests: dict | None = None, matrix: dict | None = None,
@@ -510,39 +611,46 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
             "verification_status": "PARTIALLY_VERIFIED" if cited else "NOT_RUN",
         })
 
-    with data_path(COVERAGE_CSV).open(encoding="utf-8", newline="") as handle:
-        for obligation in csv.DictReader(handle):
-            gid = obligation["id"].strip()
-            # ``UNMAPPED`` is the coverage register's sentinel for "no candidate requirement yet",
-            # not an identifier. Reading it as one would point at a requirement row that never
-            # existed and report the obligation as documented by it.
-            links = [x.strip() for x in obligation["related_candidate_requirements"].split(";")
-                     if x.strip() and x.strip() != "UNMAPPED"]
-            tag = obligation["domain"].strip()
-            if tag not in GSDV_DOMAIN:
-                fail("register", f"{gid} carries the subject tag {tag!r}, which no dashboard "
-                                 "domain accepts")
-            rows.append({
-                "id": gid, "record_class": "research_obligation",
-                "title": obligation["title"].strip(), "source": COVERAGE_CSV,
-                # A linked candidate requirement is the stronger pointer, but the coverage row is
-                # itself the documented obligation, so an unlinked row is documented rather than
-                # floating free of any authority.
-                "requirement_reference": [f"{REQUIREMENTS_DOC}#{x}" for x in links]
-                or [f"{COVERAGE_CSV}#{gid}"],
-                "implementation_location": [], "technology_target": None,
-                "evidence": [f"{COVERAGE_CSV}#{gid}"],
-                # The register's status column is the honest ceiling here: every row is
-                # PROPOSED_REVIEW_ONLY, so section 10's disposition is an outstanding
-                # obligation, not a completed one, whatever the proposed disposition says.
-                "known_limitations": f"Priority {obligation['priority']}; proposed "
-                                     f"{obligation['proposed_disposition']}; register status "
-                                     f"{obligation['status']}.",
-                "acceptance_criteria": obligation["acceptance_evidence"].strip(),
-                "next_action": obligation["proposed_coverage_obligation"].strip(),
-                "domain": GSDV_DOMAIN[tag],
-                "implementation_status": "NOT_IMPLEMENTED", "verification_status": "NOT_RUN",
-            })
+    for obligation in coverage_obligations():
+        gid = obligation["id"].strip()
+        # ``UNMAPPED`` is the coverage register's sentinel for "no candidate requirement yet",
+        # not an identifier. Reading it as one would point at a requirement row that never
+        # existed and report the obligation as documented by it.
+        links = [x.strip() for x in obligation["related_candidate_requirements"].split(";")
+                 if x.strip() and x.strip() != "UNMAPPED"]
+        tag = obligation["domain"].strip()
+        if tag not in GSDV_DOMAIN:
+            fail("register", f"{gid} carries the subject tag {tag!r}, which no dashboard "
+                             "domain accepts")
+        verb, blockers, reasons = disposition(obligation["status"], gid)
+        rows.append({
+            "id": gid, "record_class": "research_obligation",
+            "title": obligation["title"].strip(), "source": COVERAGE_CSV,
+            # A linked candidate requirement is the stronger pointer, but the coverage row is
+            # itself the documented obligation, so an unlinked row is documented rather than
+            # floating free of any authority.
+            "requirement_reference": [f"{REQUIREMENTS_DOC}#{x}" for x in links]
+            or [f"{COVERAGE_CSV}#{gid}"],
+            "implementation_location": [], "technology_target": None,
+            # The disposition is a written engineering judgement, so the document that carries
+            # its reasoning is evidence beside the row it disposes.
+            "evidence": [f"{COVERAGE_CSV}#{gid}", f"{DISPOSITIONS_DOC}#{gid}"],
+            "disposition": verb, "disposition_reasons": reasons,
+            "external_blockers": blockers,
+            "known_limitations": f"Priority {obligation['priority']}; the 2026-12-18 review "
+                                 f"proposed {obligation['proposed_disposition']}; recorded "
+                                 f"disposition {verb}"
+                                 + (f", rejected because {'; '.join(reasons)}" if reasons else "")
+                                 + (f", owed {'; '.join(blockers)}" if blockers else "") + ".",
+            "acceptance_criteria": obligation["acceptance_evidence"].strip(),
+            "remaining_dependencies": [DISPOSITION_DEBT[verb]]
+            + [f"Owed {blocker} by a party outside this repository." for blocker in blockers],
+            "next_action": DISPOSITION_ACTION[verb],
+            "domain": GSDV_DOMAIN[tag],
+            # A disposition is not an implementation. Section 10 records what the repository will
+            # do; whether it did is a question the test tree answers, and nothing here has.
+            "implementation_status": "NOT_IMPLEMENTED", "verification_status": "NOT_RUN",
+        })
 
     for entry in json.loads(data_path(CATALOG_DOC).read_bytes().decode("utf-8"))["entries"]:
         executable = entry["state"] == "EXECUTABLE_SLICE"
@@ -601,12 +709,22 @@ def derived_rows(tests: dict | None = None, matrix: dict | None = None,
     for capability in section_bullets(6):
         cid = f"CAP-{slug(capability)}"
         declared = matrix.get(cid, {})
+        families = declared.get("families", {})
+        unknown = sorted(set(families.values()) - set(FAMILY_DISPOSITIONS))
+        if unknown:
+            fail("register", f"{cid} reports the family disposition(s) {unknown}, which section 6 "
+                             f"does not name; it uses {list(FAMILY_DISPOSITIONS)}")
+        missing = sorted(set(FAMILIES) - set(families))
+        if families and missing:
+            fail("register", f"{cid} reports {sorted(families)} but leaves {missing} unjudged; a "
+                             "family nobody rated reads as absent rather than as not exercised")
         rows.append({
             "id": cid, "record_class": "interface_capability", "title": capability,
             "source": f"{MISSION_DOC} section 6",
             "requirement_reference": [f"{MISSION_DOC} section 6"],
             "implementation_location": sorted(declared.get("locations", [])),
             "technology_target": None, "evidence": declared.get("evidence", []),
+            "families": {family: families.get(family, "UNJUDGED") for family in FAMILIES},
             "known_limitations": declared.get("limitations", "No capability matrix entry."),
             "next_action": declared.get("next_action", ""),
             "domain": declared.get("domain", CLASS_DOMAIN["interface_capability"]),
@@ -976,7 +1094,11 @@ def build() -> dict:
             fail("register", f"{row['id']} is cited to test names no module defines: "
                              f"{row['unmet_citations']}")
         entry = _disposition(overlay, row)
-        blockers = sorted(set(entry.get("external_blockers", [])))
+        # A blocker may be derived from the authority a row reads (the coverage register's own
+        # disposition bracket) or entered in the overlay by whoever establishes it. Neither replaces
+        # the other: an overlay may add one it has evidence for, and it may not delete a derived one.
+        blockers = sorted(set(entry.get("external_blockers", []))
+                          | set(row.get("external_blockers", [])))
         for blocker in blockers:
             if blocker not in BLOCKERS:
                 fail("register", f"{row['id']} names {blocker!r}, outside the section 20 "
@@ -1010,8 +1132,12 @@ def build() -> dict:
                 fail("register", f"{row['id']} carries a non-string evidence item")
             if TEST_TOKEN.fullmatch(cited) and cited not in tests:
                 fail("register", f"{row['id']} cites {cited}, which no test module defines")
-            if "/" in cited and "#" not in cited and not tree_file(cited):
-                fail("register", f"{row['id']} cites {cited}, which is not in the tree")
+            # An anchored citation names a file and a place inside it. Which place, the pointer gates
+            # above resolve; what matters here is that the file is real. A row whose evidence document
+            # had been deleted would otherwise keep reading as evidenced, because the string still
+            # contains a slash.
+            if "/" in cited and not tree_file(cited.split("#", 1)[0]):
+                fail("register", f"{row['id']} cites {cited}, whose file is not in the tree")
         location = sorted(set(entry.get("implementation_location", row["implementation_location"])))
         for rel in location:
             if not tree_file(rel):
@@ -1026,6 +1152,10 @@ def build() -> dict:
             "acceptance_criteria": entry.get("acceptance_criteria",
                                              row.get("acceptance_criteria", DEFAULT_ACCEPTANCE)),
             "domain": entry.get("domain", row["domain"]),
+            # Section 10's disposition is a fact the coverage register states and the reader must be
+            # able to see per row, so it travels with the row rather than only through its prose.
+            "disposition": row.get("disposition", ""),
+            "disposition_reasons": list(row.get("disposition_reasons", [])),
             "evidence": evidence,
             "evidence_level": level,
             # Section 18's rungs above the third are reached by someone else, so who is recorded
@@ -1033,6 +1163,9 @@ def build() -> dict:
             # survive as a bare assertion in a committed artifact.
             "evidence_provenance": entry.get("evidence_provenance", ""),
             "external_blockers": blockers,
+            # Section 6 asks which of the four semantic families a capability serves, and the matrix
+            # judges each one; a row that served no family would read as complete without the gap.
+            "families": dict(row.get("families", {})),
             "id": row["id"],
             "implementation_location": location,
             "implementation_status": implementation,
@@ -1042,7 +1175,10 @@ def build() -> dict:
             "qualification_status": entry.get("qualification_status",
                                              row.get("qualification_status", "NOT_RUN")),
             "record_class": row["record_class"],
-            "remaining_dependencies": sorted(set(entry.get("remaining_dependencies", []))),
+            # Same discipline as a blocker: the overlay adds what its author established and cannot
+            # delete what the authority a row reads already says is owed.
+            "remaining_dependencies": sorted(set(entry.get("remaining_dependencies", []))
+                                             | set(row.get("remaining_dependencies", []))),
             "requirement_reference": entry.get("requirement_reference", row["requirement_reference"]),
             "source": row["source"],
             "technology_target": entry.get("technology_target", row["technology_target"]),

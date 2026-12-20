@@ -803,6 +803,34 @@ So the integrator has exactly these things to land, and no more:
    `RECORDED_NEW_REQUIREMENT` dispositions in §9 are a backlog statement for whoever lands those
    requirement rows, and each names the requirement it would refine or replace.
 
+### 12.1 Integrator record, 2026-12-20 — what actually landed
+
+Written after the merge, against the tree at the revision that carries this file. Where it differs
+from the proposal above, this record governs; the items above are left as the reviewing agent
+measured them.
+
+- **Item 4 was resolved by derivation, not by rewording the overlay.** `_default` for
+  `research_obligation` now states only `implementation_status` and `verification_status`. Its
+  `next_action` and `remaining_dependencies` are gone because both are per-verb facts the CSV
+  already carries: `oaif/register.py` reads each row's `RECORDED_<verb>[tokens]` status and derives
+  `disposition`, `disposition_reasons`, `external_blockers`, `next_action` from `DISPOSITION_ACTION`
+  and `remaining_dependencies` from `DISPOSITION_DEBT`. A single class-wide sentence would have gone
+  stale the next time a row was re-dispositioned, which is the failure mode mission section 3 rule 3
+  exists to prevent. `build()` merges a derived dependency with an overlay-entered one rather than
+  letting the overlay replace it, so an overlay still cannot delete an obligation the authority
+  states.
+- **Item 5's warning came true in the measured way.** 46 of the 80 rows name a blocker, so the
+  register's `rows_with_blockers` moved from 0 to 46 without anything being implemented. That is the
+  honest classification, and the dashboard's `external_blockers` column rose to meet it.
+- **Item 6 is closed.** `test_coverage_dispositions_stay_unreviewed_until_recorded` no longer exists;
+  `tests/test_completion_register.py::test_coverage_dispositions_are_recorded_and_carry_their_consequences`
+  pins the verb census (5 mapped / 31 refine / 21 new / 1 rejected / 22 deferred = 80), requires all
+  five verbs to still be exercised, refuses a mapped row that also names a blocker, and shows the
+  refusals firing by substituting one status cell in a copy of the real CSV — with a positive control
+  proving the substitution is surgical and that the untouched register still builds.
+- **Item 7 is closed.** `research/global-sdv-coverage-2026-12-18/README.md` now points at this file
+  and its literal is reconciled with the recorded state, together with the test that pinned it.
+
 ## 13. Claims this file deliberately does not make
 
 - **No obligation is implemented, verified, integrated or qualified.** All 80 rows remain

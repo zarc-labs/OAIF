@@ -18,6 +18,7 @@ Reporting only. Nothing here admits a release, qualifies a binding or assesses a
 """
 import csv
 import json
+import collections
 import re
 import unittest
 from unittest import mock
@@ -194,15 +195,30 @@ class CompletionRegisterTests(unittest.TestCase):
         self.assertEqual(bare["counts"]["software_verified"], 0)
 
     def test_a_row_naming_a_blocker_is_excluded_from_every_count(self):
-        """Section 20: an external blocker is not a successful implementation."""
+        """Section 20: an external blocker is not a successful implementation.
+
+        Asserted as a delta, not as an absolute. The register derives blockers from the coverage
+        dispositions now, so 46 research rows already name one on an untouched tree; a test that
+        read "no row names a blocker" as its baseline would fail for the right reason and be
+        "fixed" into asserting nothing.
+        """
         requirement_rows = authority_counts()["requirement"]
+        base = self.record["counts"]
+        free_implemented = [r for r in self.record["rows"] if r["record_class"] == "requirement"
+                            and not r["external_blockers"]
+                            and r["implementation_status"] in register.IMPLEMENTED_SET]
         blocked = tamper("requirement", external_blockers=["PHYSICAL_HARDWARE_REQUIRED"])
         with self.subTest(case="excluded from the tallies"):
-            self.assertEqual(blocked["counts"]["rows_with_blockers"], requirement_rows)
+            self.assertEqual(blocked["counts"]["rows_with_blockers"],
+                             base["rows_with_blockers"] + requirement_rows)
             self.assertEqual(blocked["counts"]["implemented"],
-                             self.record["counts"]["implemented"] - requirement_rows)
-            self.assertEqual(blocked["counts"]["external_blockers"]["PHYSICAL_HARDWARE_REQUIRED"],
-                             requirement_rows)
+                             base["implemented"] - len(free_implemented))
+            self.assertEqual(
+                blocked["counts"]["external_blockers"]["PHYSICAL_HARDWARE_REQUIRED"],
+                base["external_blockers"]["PHYSICAL_HARDWARE_REQUIRED"] + requirement_rows)
+            self.assertTrue(free_implemented,
+                            "no requirement row counts as implemented, so the exclusion above is "
+                            "vacuous and this gate no longer tests what it names")
         with self.subTest(case="refused while also claiming completion"):
             with self.assertRaises(InvalidContract) as caught:
                 tamper("requirement", external_blockers=["PHYSICAL_HARDWARE_REQUIRED"],
@@ -428,25 +444,94 @@ class CompletionRegisterTests(unittest.TestCase):
             with self.subTest(row=row["id"]):
                 self.assertEqual(row["domain"], expected)
 
-    def test_coverage_dispositions_stay_unreviewed_until_recorded(self):
-        """Section 10: every coverage row needs a disposition, and none is adopted yet.
+    def test_coverage_dispositions_are_recorded_and_carry_their_consequences(self):
+        """Section 10: every coverage row carries a recorded disposition, and the register reads it.
 
-        The register must keep reporting the coverage obligations as outstanding while the coverage
-        file marks them PROPOSED_REVIEW_ONLY. The day a disposition is adopted, this is the gate
-        that has to change with the evidence for it, never ahead of it.
+        Mission section 10 was satisfied on 2026-12-20, so this gate moved with the evidence rather
+        than ahead of it: it now refuses a row that lost its disposition, a verb outside the
+        vocabulary, a rejection without a reason, a deferral that names nobody, and the blockers a
+        disposition brackets, which must reach the row that counts against completion.
         """
         with COVERAGE.open(encoding="utf-8", newline="") as handle:
             statuses = {row["id"]: row["status"] for row in csv.DictReader(handle)}
         self.assertEqual(len(statuses), authority_counts()["research_obligation"])
-        for row in rows_of(self.record, "research_obligation"):
-            with self.subTest(row=row["id"]):
+        rows = {row["id"]: row for row in rows_of(self.record, "research_obligation")}
+        self.assertEqual(sorted(rows), sorted(statuses))
+        disposed = set()
+        for gid, row in rows.items():
+            with self.subTest(row=gid):
                 self.assertTrue(row["acceptance_criteria"].strip(),
-                                f"{row['id']} carries no acceptance evidence from the CSV")
+                                f"{gid} carries no acceptance evidence from the CSV")
                 self.assertTrue(row["requirement_reference"],
-                                f"{row['id']} maps to no obligation it could satisfy")
-                if statuses[row["id"]] == "PROPOSED_REVIEW_ONLY":
-                    self.assertEqual(row["implementation_status"], "NOT_IMPLEMENTED")
-                    self.assertEqual(row["verification_status"], "NOT_RUN")
+                                f"{gid} maps to no obligation it could satisfy")
+                verb, blockers, _ = register.disposition(statuses[gid], gid)
+                self.assertEqual(row["disposition"], verb)
+                self.assertEqual(row["external_blockers"], sorted(blockers))
+                self.assertEqual(row["next_action"], register.DISPOSITION_ACTION[verb])
+                self.assertIn(f"{register.DISPOSITIONS_DOC}#{gid}", row["evidence"])
+                # A disposition is a judgement about what to do, never a claim that it was done.
+                self.assertEqual(row["implementation_status"], "NOT_IMPLEMENTED")
+                self.assertEqual(row["verification_status"], "NOT_RUN")
+                disposed.add(verb)
+        self.assertEqual(disposed, set(register.DISPOSITIONS),
+                         "the coverage register no longer exercises every recorded disposition, so "
+                         "the mapping from verb to next action is partly untested")
+        # Pinned, not derived from the same loop: the agent that recorded these dispositions left its
+        # own census in dispositions.md section 6, and a register that silently reclassified a row
+        # would otherwise keep passing while the written record became false.
+        census = collections.Counter(row["disposition"] for row in rows.values())
+        self.assertEqual(
+            dict(census),
+            {"MAPPED_TO_EXISTING": 5, "REFINE_EXISTING": 31, "NEW_REQUIREMENT": 21,
+             "REJECTED_JUSTIFIED": 1, "DEFERRED_NEEDS_EVIDENCE": 22},
+            "the disposition census in research/global-sdv-coverage-2026-12-18/dispositions.md "
+            "section 6 no longer matches the register")
+        self.assertEqual(
+            [row["id"] for row in rows.values()
+             if row["disposition"] == "MAPPED_TO_EXISTING" and row["external_blockers"]],
+            [], "a row already covered by an existing obligation names nothing owed outside the repo")
+        victim = rows[sorted(rows)[0]]
+        original = statuses[victim["id"]]
+        pristine = register.coverage_obligations()
+
+        def with_status(status):
+            """A copy of the real register whose one victim row lost, or faked, its disposition."""
+            tampered = [dict(row) for row in pristine]
+            hit = 0
+            for row in tampered:
+                if row["id"].strip() == victim["id"]:
+                    row["status"] = status
+                    hit += 1
+            self.assertEqual(hit, 1, f"{victim['id']} is not exactly one coverage row")
+            return tampered
+
+        for case, status, expected in (
+            ("positive control", original, ""),
+            ("undispositioned", "PROPOSED_REVIEW_ONLY", "still reads PROPOSED_REVIEW_ONLY"),
+            ("invented verb", "RECORDED_MOSTLY_FINE", "the coverage register uses"),
+            ("empty token", "RECORDED_REFINE_EXISTING[]", "empty token"),
+            ("unknown token", "RECORDED_REFINE_EXISTING[SOMETHING_ELSE]",
+             "neither a section 21 blocker nor a recorded rejection reason"),
+            ("reasonless rejection", "RECORDED_REJECTED_JUSTIFIED", "rejected without a reason"),
+            ("ownerless deferral", "RECORDED_DEFERRED_NEEDS_EVIDENCE",
+             "defers to evidence while naming nothing"),
+        ):
+            with self.subTest(case=case):
+                # return_value, not side_effect: a list passed as side_effect makes the mock yield
+                # one row per call, so the second build would iterate a dict's keys and the refusal
+                # below would fire for the wrong reason.
+                with mock.patch.object(register, "coverage_obligations",
+                                       return_value=with_status(status)):
+                    if not expected:
+                        register.build()
+                        continue
+                    with self.assertRaises(InvalidContract) as caught:
+                        register.build()
+                self.assertIn(expected, str(caught.exception))
+        mutated = with_status("RECORDED_MAPPED_TO_EXISTING")
+        self.assertEqual([a["id"] for a, b in zip(pristine, mutated) if a != b], [victim["id"]],
+                         "the substitution was not surgical, so a refusal below could be another "
+                         "row's rather than the tampered one")
 
     def test_binding_rows_carry_their_own_exercise_evidence(self):
         """A binding is only as verified as the modules that actually reach its profile.
