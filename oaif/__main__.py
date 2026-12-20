@@ -90,11 +90,124 @@ def index_entries(record):
         raise InvalidContract("digest-index: expected a record this tool emitted")
     return entries
 
+def _run_interop_review(args):
+    """The offer / requirement / match commands: read the caller's records, print the review."""
+    doc=validate(load(args.contract))
+    if args.command=="offer":
+        result=interop.validate_offer(load(args.offer),doc,as_of=args.as_of)
+        print(json.dumps(result,sort_keys=True));return 0
+    if args.command=="requirement":
+        print(json.dumps(interop.validate_requirement(load(args.requirement),doc),sort_keys=True));return 0
+    result=interop.match_offers(load(args.requirement),[load(p) for p in args.offers],doc,
+                                [load(p) for p in args.binding],args.as_of)
+    print(json.dumps(result,sort_keys=True))
+    return 0 if result["matched"] or not args.require_match else 2
+
+def _run_review_artifact(args):
+    """The review-value / review-payload commands: structural intake of a review record."""
+    if args.command=="review-value":
+        print(json.dumps(artifacts.validate_review_value(load(args.document)),sort_keys=True));return 0
+    doc=validate(load(args.contract)) if args.contract else None
+    print(json.dumps(artifacts.validate_review_payload(load(args.envelope),doc),sort_keys=True));return 0
+
+def _run_digest_index(args):
+    """The digest-index group: build the index, verify a record against the freeze, or project it."""
+    if args.command=="digest-index":
+        record=digest_index.build()
+        if args.out:
+            print(json.dumps({"status":"INDEX_WRITTEN","path":args.out,
+                              "bytes":digest_index.write(record,args.out),
+                              "index_sha256":record["index_sha256"],
+                              "coverage":digest_index.summary(record)},sort_keys=True));return 0
+        if args.summary:
+            print(json.dumps(digest_index.summary(record),sort_keys=True));return 0
+        print(json.dumps(record,sort_keys=True,indent=2));return 0
+    record=load(args.record)
+    if args.command=="digest-index-verify":
+        result=digest_index.verify(record)
+        agreement=digest_index.baseline_agreement(record)
+        print(json.dumps({**result,"freeze_agreement":agreement},sort_keys=True))
+        return 0 if result["status"]=="MATCH" and agreement["status"]=="AGREE" else 2
+    index_entries(record)
+    print(json.dumps({"pins":digest_index.artifact_pins(record),
+                      "catalog_sha256":digest_index.catalog_sha256(record),
+                      "qualification_artifacts":digest_index.qualification_artifacts(record)},sort_keys=True));return 0
+
+def _run_payload(args):
+    """The payload group: pack a value into the envelope, or unpack one and print it canonically."""
+    doc=validate(load(args.contract))
+    if args.command=="payload-pack":
+        sys.stdout.buffer.write(payload.pack(doc,load(args.other)))
+    else:
+        from .contract import MAX_BYTES
+        try:
+            with open(args.other,"rb") as stream: raw=stream.read(MAX_BYTES+1)
+        except OSError as exc:raise InvalidContract("payload unreadable") from exc
+        sys.stdout.buffer.write(canonical(payload.unpack(doc,raw))+b"\n")
+    return 0
+
+def _run_qualification_assess(args):
+    """Assess a qualification report against the artifact set the reviewer supplied on the command line."""
+    supplied={}
+    for item in args.artifact:
+        key,sep,path=item.partition("=")
+        if not sep or not key or not path or key in supplied:
+            raise InvalidContract("qualification: expected unique artifact ID=PATH")
+        supplied[key]=path
+    result=qualification.assess(load(args.report),supplied)
+    print(json.dumps(result,sort_keys=True))
+    return 0 if result["status"]=="EVIDENCE_PRESENT_REVIEW_REQUIRED" else 2
+
+def _run_model(args):
+    """The model group: plan a projection, export it, or assert an artifact is exactly it."""
+    doc=validate(load(args.contract))
+    if args.command=="model-plan":
+        result=models.plan(doc,args.member,args.profile)
+    else:
+        p=load(args.plan)
+        if args.command=="model-export":
+            print(models.export(doc,p),end="")
+            return 0
+        try:
+            with open(args.artifact,"rb") as f:
+                raw=f.read(models.MAX_PROJECTION_BYTES+1)
+            if len(raw)>models.MAX_PROJECTION_BYTES:
+                raise InvalidContract("artifact exceeds the native projection bound")
+            result=models.assert_exact_projection(doc,p,raw.decode("utf-8"))
+        except (OSError,UnicodeError) as exc:raise InvalidContract("artifact unreadable") from exc
+    print(json.dumps(result,sort_keys=True));return 0
+
+def _run_wire(args):
+    """The wire group: plan a slice, encode a value, decode an octet string, or emit the OpenAPI view."""
+    doc = validate(load(args.contract))
+    if args.command == "wire-plan":
+        result = plan(doc,args.member,args.profile)
+    else:
+        p = load(args.plan)
+        if args.command == "wire-encode":
+            print(encode(doc,p,args.value,event_id=args.event_id).hex())
+            return 0
+        if args.command == "wire-decode":
+            # The accepted length is twice the payload bound the wire plan reads from
+            # wire-plan.schema.json, because each octet arrives as two hexadecimal
+            # characters. Restating the figure here would drift from the schema it bounds.
+            if len(args.hex)>2*PAYLOAD_MAX_OCTETS or len(args.hex)%2 or any(c not in "0123456789abcdefABCDEF" for c in args.hex):
+                raise InvalidContract("wire: expected bounded hexadecimal octets")
+            result = decode(doc,p,bytes.fromhex(args.hex))
+        else: result = openapi(doc,p)
+    print(json.dumps(result,sort_keys=True))
+    return 0
+
 def main(argv=None):
     # ``argv`` is the argument list without the program name, and defaults to the process's own.
     # The suite drives this function in process, and reading only ``sys.argv`` left it no way to
     # say which command it meant except by rebinding a process global that every later test in the
     # same interpreter shares; a leaked binding would be measured as a CLI argument.
+    #
+    # This function is the dispatcher and nothing else: every comparison against ``args.command``
+    # lives here, because tests/test_cli_surface.py derives the handled command set from this
+    # source unit and a branch moved into a handler would silently un-register a command. What a
+    # command does lives in the named ``_run_*`` handler beside it.
     parser = build_parser()[0]
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
     try:
@@ -103,107 +216,27 @@ def main(argv=None):
         if args.command == "baseline-build":
             print(json.dumps(baseline.write(args.verdict_run,args.verdict_tests,args.verdict_revision,args.revision,args.out),sort_keys=True));return 0
         if args.command in ("offer","requirement","match"):
-            doc=validate(load(args.contract))
-            if args.command=="offer":
-                result=interop.validate_offer(load(args.offer),doc,as_of=args.as_of)
-                print(json.dumps(result,sort_keys=True));return 0
-            if args.command=="requirement":
-                print(json.dumps(interop.validate_requirement(load(args.requirement),doc),sort_keys=True));return 0
-            result=interop.match_offers(load(args.requirement),[load(p) for p in args.offers],doc,
-                                        [load(p) for p in args.binding],args.as_of)
-            print(json.dumps(result,sort_keys=True))
-            return 0 if result["matched"] or not args.require_match else 2
+            return _run_interop_review(args)
         if args.command in ("review-value","review-payload"):
-            if args.command=="review-value":
-                print(json.dumps(artifacts.validate_review_value(load(args.document)),sort_keys=True));return 0
-            doc=validate(load(args.contract)) if args.contract else None
-            print(json.dumps(artifacts.validate_review_payload(load(args.envelope),doc),sort_keys=True));return 0
+            return _run_review_artifact(args)
         if args.command.startswith("digest-index"):
-            if args.command=="digest-index":
-                record=digest_index.build()
-                if args.out:
-                    print(json.dumps({"status":"INDEX_WRITTEN","path":args.out,
-                                      "bytes":digest_index.write(record,args.out),
-                                      "index_sha256":record["index_sha256"],
-                                      "coverage":digest_index.summary(record)},sort_keys=True));return 0
-                if args.summary:
-                    print(json.dumps(digest_index.summary(record),sort_keys=True));return 0
-                print(json.dumps(record,sort_keys=True,indent=2));return 0
-            record=load(args.record)
-            if args.command=="digest-index-verify":
-                result=digest_index.verify(record)
-                agreement=digest_index.baseline_agreement(record)
-                print(json.dumps({**result,"freeze_agreement":agreement},sort_keys=True))
-                return 0 if result["status"]=="MATCH" and agreement["status"]=="AGREE" else 2
-            index_entries(record)
-            print(json.dumps({"pins":digest_index.artifact_pins(record),
-                              "catalog_sha256":digest_index.catalog_sha256(record),
-                              "qualification_artifacts":digest_index.qualification_artifacts(record)},sort_keys=True));return 0
+            return _run_digest_index(args)
         if args.command.startswith("payload-"):
-            doc=validate(load(args.contract))
-            if args.command=="payload-pack":
-                sys.stdout.buffer.write(payload.pack(doc,load(args.other)))
-            else:
-                from .contract import MAX_BYTES
-                try:
-                    with open(args.other,"rb") as stream: raw=stream.read(MAX_BYTES+1)
-                except OSError as exc:raise InvalidContract("payload unreadable") from exc
-                sys.stdout.buffer.write(canonical(payload.unpack(doc,raw))+b"\n")
-            return 0
+            return _run_payload(args)
         if args.command=="qualification-template":
             print(json.dumps(qualification.template(args.target),sort_keys=True,indent=2));return 0
         if args.command=="qualification-assess":
-            supplied={}
-            for item in args.artifact:
-                key,sep,path=item.partition("=")
-                if not sep or not key or not path or key in supplied:
-                    raise InvalidContract("qualification: expected unique artifact ID=PATH")
-                supplied[key]=path
-            result=qualification.assess(load(args.report),supplied)
-            print(json.dumps(result,sort_keys=True))
-            return 0 if result["status"]=="EVIDENCE_PRESENT_REVIEW_REQUIRED" else 2
+            return _run_qualification_assess(args)
         if args.command=="native-plan":
             print(json.dumps(native.plan(validate(load(args.contract)),args.member,args.profile),sort_keys=True));return 0
         if args.command.startswith("model-"):
-            doc=validate(load(args.contract))
-            if args.command=="model-plan":
-                result=models.plan(doc,args.member,args.profile)
-            else:
-                p=load(args.plan)
-                if args.command=="model-export":
-                    print(models.export(doc,p),end="")
-                    return 0
-                try:
-                    with open(args.artifact,"rb") as f:
-                        raw=f.read(models.MAX_PROJECTION_BYTES+1)
-                    if len(raw)>models.MAX_PROJECTION_BYTES:
-                        raise InvalidContract("artifact exceeds the native projection bound")
-                    result=models.assert_exact_projection(doc,p,raw.decode("utf-8"))
-                except (OSError,UnicodeError) as exc:raise InvalidContract("artifact unreadable") from exc
-            print(json.dumps(result,sort_keys=True));return 0
+            return _run_model(args)
         if args.command == "binding-catalog":
             result=binding_summary(include_remaining=args.remaining)
             print(json.dumps(result,sort_keys=True))
             return 2 if args.require_complete and result["completion"]!="COMPLETE" else 0
         if args.command.startswith("wire-"):
-            doc = validate(load(args.contract))
-            if args.command == "wire-plan":
-                result = plan(doc,args.member,args.profile)
-            else:
-                p = load(args.plan)
-                if args.command == "wire-encode":
-                    print(encode(doc,p,args.value,event_id=args.event_id).hex())
-                    return 0
-                if args.command == "wire-decode":
-                    # The accepted length is twice the payload bound the wire plan reads from
-                    # wire-plan.schema.json, because each octet arrives as two hexadecimal
-                    # characters. Restating the figure here would drift from the schema it bounds.
-                    if len(args.hex)>2*PAYLOAD_MAX_OCTETS or len(args.hex)%2 or any(c not in "0123456789abcdefABCDEF" for c in args.hex):
-                        raise InvalidContract("wire: expected bounded hexadecimal octets")
-                    result = decode(doc,p,bytes.fromhex(args.hex))
-                else: result = openapi(doc,p)
-            print(json.dumps(result,sort_keys=True))
-            return 0
+            return _run_wire(args)
         if args.command == "composition":
             if len(args.contracts) > pinned_contract_limit():
                 raise InvalidContract("contracts: too many supplied contracts")
