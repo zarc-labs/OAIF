@@ -1,4 +1,5 @@
 """Portable offline review-value envelope, unrelated to runtime transport."""
+from typing import Any
 from . import __version__
 from .contract import MAX_BYTES, canonical, digest, fail, scan_json_depth, structural, validate
 from .value import validate_value
@@ -8,11 +9,11 @@ from .wire import parse_json
 PIN_FIELDS = ("id", "version", "sha256")
 
 
-def pin(contract):
+def pin(contract: dict[str, Any]) -> dict[str, Any]:
     return {key: (digest(contract) if key == "sha256" else contract[key]) for key in PIN_FIELDS}
 
 
-def resolve(declared, document):
+def resolve(declared: object, document: dict[str, Any]) -> dict[str, Any]:
     """Return the contract a declared pin names, refusing bytes that disagree with it.
 
     specification/assurance.md:17 states that "A hash binds bytes, not identity", so a
@@ -29,7 +30,7 @@ def resolve(declared, document):
     return observed
 
 
-def pack(contract, document):
+def pack(contract: dict[str, Any], document: dict[str, Any]) -> bytes:
     validate_value(contract, document)
     envelope = {"format": f"oaif.review-payload/{__version__}", "contract": pin(contract), "document": document}
     structural(envelope, "review-payload.schema.json")
@@ -39,7 +40,7 @@ def pack(contract, document):
     return result
 
 
-def unpack(contract, payload):
+def unpack(contract: dict[str, Any], payload: bytes) -> dict[str, Any]:
     validate(contract)
     if not isinstance(payload, bytes) or not 1 <= len(payload) <= MAX_BYTES:
         fail("payload", "expected bounded review envelope bytes")

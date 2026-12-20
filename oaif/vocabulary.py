@@ -41,7 +41,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from . import models, native, wire
 from .catalog import ALL_PROFILES
@@ -62,7 +62,8 @@ class Block:
 
     __slots__ = ("name", "pointer", "value")
 
-    def __init__(self, name: str, pointer: str, value) -> None:
+    def __init__(self, name: str, pointer: str,
+                 value: Callable[[dict, Path], object]) -> None:
         self.name = name
         self.pointer = pointer
         self.value = value
