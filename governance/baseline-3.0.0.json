@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "f7e0b15aa891d19ca5597146dc2b59e527cbb2b5",
+  "source_revision": "0898bff1b37e0acad536a264ce131362a9e26e15",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -41,6 +41,11 @@
       "path": ".github/workflows/shared-free-quality-review.yml",
       "sha256": "168c3161c50f177c99d59ce639200574ed6ef708f1e8a8bcadf1d327e8fb25d4",
       "size": 2552
+    },
+    {
+      "path": ".github/workflows/verify-typing.yml",
+      "sha256": "692d7ad2f46c42b54eeffc5715cc434b6b08e6d475fe369b44d633e134357a31",
+      "size": 11272
     },
     {
       "path": ".github/workflows/verify.yml",
@@ -589,8 +594,8 @@
     },
     {
       "path": "oaif/qualification.py",
-      "sha256": "fb35b2765d7980fba35a0571c0cab1ac9e1edf0b24c991f5db1185a12909ebc8",
-      "size": 22692
+      "sha256": "b3f0c0c6c2c3d6e1bd1248891fa603c7b6bbd859973de388df6b8a8239161c28",
+      "size": 24790
     },
     {
       "path": "oaif/status.py",
@@ -599,8 +604,8 @@
     },
     {
       "path": "oaif/value.py",
-      "sha256": "677325a7ce73d22bf7bdf30fbd84bfcb09e3e96e4d61c10352ed24659d662cc9",
-      "size": 12351
+      "sha256": "80cf6b8f33051e06870dc766790c83c4a738b42edbc333625c46e94107d695c3",
+      "size": 14708
     },
     {
       "path": "oaif/vocabulary.py",
