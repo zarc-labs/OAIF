@@ -1,0 +1,1 @@
+{ "contract":{"id":"org.oaif.tck.observation","sha256":"72d12130a3d9c9ee4ceb31b266246b0e475cb9e9f8afa9c98dd6c400d19959bf","version":"1.0.0"},"document":{"format":"oaif.value/3.0.0","member":"count","value":"4294967295"},"format":"oaif.review-payload/3.0.0"}
