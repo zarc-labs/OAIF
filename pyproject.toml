@@ -3,7 +3,13 @@
 # could not be installed at all, so every consumer had to vendor this tree).
 #
 # What this file makes true: `pip install .` resolves the `oaif` package and the pinned review-tool
-# dependencies this repository already declares, so the checker can be imported by name.
+# dependencies this repository already declares, so `import oaif` succeeds and reading
+# `oaif.__version__` answers. It does not make the checker importable by name: `oaif.contract`
+# calls load_profile_registry() at module scope (oaif/contract.py:417), which resolves repository
+# data through repo_root(), so the precondition fires at import -- before argparse -- and
+# `import oaif.contract` and `python -m oaif --help` both refuse in an installed wheel whose
+# site-packages directory is not beside the data directories. The supported usage is a full
+# repository checkout.
 #
 # What it deliberately does not claim: that an installed wheel can run the candidate's own verdicts.
 # The freeze walk, the digest index and the published surface read repository content -- the
@@ -16,8 +22,12 @@
 # missing file. tests/test_packaging.py proves the declared set and the in-package data set agree,
 # so a future file placed inside the package without a declaration fails that gate.
 #
-# CI is not changed by this file: both hosted jobs install with `-r requirements.txt` and run the
-# checker from the checkout, so nothing here is exercised by a build until a build step exists.
+# CI as of this revision (base 41c7443, 2026-12-20): the hosted jobs install their pinned
+# requirements files (verify.yml via `-r requirements-verification.txt`, which itself pulls
+# `-r requirements.txt`; publish.yml via `-r requirements.txt`) and run the checker from the
+# checkout. No workflow step at this commit builds or installs this project, so the installed
+# behaviour recorded above is not exercised by any build here. A later build step would supersede
+# this sentence and must re-verify it, not inherit it.
 
 [build-system]
 # Pinned, not floored (audit item OAIF-QA-025: this row read `setuptools>=77`). A floor leaves the
