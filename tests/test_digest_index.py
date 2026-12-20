@@ -173,7 +173,7 @@ class DigestIndexChecks(unittest.TestCase):
             with self.subTest(artifact=rel):
                 self.assertTrue(ROOT.joinpath(*rel.split("/")).is_file())
         self.assertEqual(summary(self.index)["groups"],
-                         {"bindings": 1, "schemas": 15, "specification": 10})
+                         {"bindings": 1, "schemas": 16, "specification": 11})
 
     def test_tampered_artifact_changes_the_digest(self):
         with tempfile.TemporaryDirectory() as directory:
