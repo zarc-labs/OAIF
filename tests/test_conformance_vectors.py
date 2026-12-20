@@ -65,7 +65,15 @@ def _regenerate(vector):
 
 class ConformanceVectors(unittest.TestCase):
     def test_conformance_corpus_ships_only_plain_json_documents(self):
-        """No Python-only encoding, no binary blob: any language can read these files."""
+        """No Python-only encoding, no binary blob: any language can read these files.
+
+        The same method also pins the *form* of each file, because that is the half of "the corpus
+        can be reproduced" that is actually reproducible. Nothing in this repository writes the
+        vectors: conformance/README.md says so, and an assertion that the shipped bytes are already
+        the canonical form of their own parsed content is what turns that sentence into something a
+        consumer can rely on. A formatting-only edit is then safe, and a document that drifted away
+        from the representation the corpus specifies fails here rather than in a reader's parser.
+        """
         files = _vector_files() + [MANIFEST]
         self.assertGreaterEqual(len(_vector_files()), 20,
                                 "the corpus is too small to exercise the stated rules")
@@ -75,6 +83,12 @@ class ConformanceVectors(unittest.TestCase):
                 self.assertNotIn(b"\r\n", raw, "corpus files carry LF endings")
                 document = json.loads(raw.decode("utf-8"))
                 self.assertIsInstance(document, dict)
+                regenerated = canonical(document) + b"\n"
+                if regenerated != raw:
+                    # Not assertEqual: these documents run to kilobytes and a full byte diff would
+                    # bury the finding. The sizes say whether the form or the content moved.
+                    self.fail(f"{path.name} is not its own canonical form plus one LF: {len(raw)} "
+                              f"bytes shipped, {len(regenerated)} from canonical(parsed)")
                 for key in ("vector", "profile", "outcome", "input", "expected"):
                     if path != MANIFEST:
                         self.assertIn(key, document)
