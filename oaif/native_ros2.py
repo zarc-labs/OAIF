@@ -9,6 +9,7 @@ independent, interoperability, hardware or approval claim.
 from __future__ import annotations
 from .contract import fail
 from .native_ceremony import _exchange_slice
+from .native_evidence import measured
 
 
 _ROS2 = "0.11.11"
@@ -379,6 +380,16 @@ def _ros2_cdr_exchange(n):
     lonely = _ros2_outcome(lambda: get_types_from_idl("module oaif;\n"))
     if not lonely.startswith("TypesysError: Could not parse:"):
         fail("native", f"a module declaration with no body now reports {lonely}; the measured parser refuses it")
+    # The store's own interface counts, the encapsulation marker it wrote, the frames it produced under
+    # each byte order, the definition text and digest it regenerates and the names it normalised are the
+    # readings that carried the observation; the payload is only the last four octets of one frame.
+    measured("ros2_cdr_u32","the CDR frame the pinned typestore encoded for the review interface",n,
+        interfaces_after_registration=len(store.types),empty_store_interfaces=len(bare.types),
+        distribution_counts=len(counts),encapsulation_marker=_ROS2_MARKER.hex(),
+        encapsulated_frame=blob.hex(),big_endian_frame=wide.hex(),frame_octets=len(blob),
+        labelled_frame=label.hex(),normalised_names=",".join("/".join(x) for x in names),
+        regenerated_definition=defined[0],regenerated_digest=defined[1],
+        idl_interfaces=",".join(idl),maximum_sequence_length=store.max_sequence_length)
 
 
 def ros2_cdr_u32(contract,p,value):
