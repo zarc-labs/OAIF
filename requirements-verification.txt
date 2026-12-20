@@ -61,7 +61,7 @@ pydantic-core==2.50.5
 PyJWT==2.15.1
 cryptography==51.0.1
 # python-multipart: no import site measured in oaif/ or tests/ and no consumer recorded anywhere in this tree; kept as a resolved-set row under the verify.yml pin guard, and whether it can be deleted is unproven here -- an owner decision, not a silent removal.
-python-multipart==0.0.34
+python-multipart==0.0.36
 # sse-starlette: no import site measured in oaif/ or tests/ and no consumer recorded anywhere in this tree; the mcp header block above does not claim it either way; kept as a resolved-set row under the verify.yml pin guard, and whether it can be deleted is unproven here -- an owner decision, not a silent removal.
 sse-starlette==4.0.1
 starlette==1.10.0
@@ -89,7 +89,7 @@ click==8.5.1
 cffi==2.1.1
 # pycparser: no import site measured in oaif/ or tests/; resolved-set row kept under the verify.yml pin guard -- it is a transitive requirement of the cffi row above, and dropping the pin would leave it unpinned and free to drift.
 pycparser==3.12
-flatbuffers==25.2.10
+flatbuffers==26.12.11
 # onnxruntime 1.32.0: the release the consolidated CI job's ONNX Runtime C API slice runs against.
 # Three test-environment facts move with this row as one unit and are written once, in
 # oaif/native_pins.py: the public header URL at the matching tag, its SHA-256, and the native library
