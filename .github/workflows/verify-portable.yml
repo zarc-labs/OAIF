@@ -1,0 +1,227 @@
+# SPDX-License-Identifier: Apache-2.0
+name: OAIF portable authoring matrix
+
+# What this workflow is.
+#
+# ``pyproject.toml`` declares ``requires-python = ">=3.12"`` with no upper bound and no platform
+# marker. Before this file, exactly one interpreter on exactly one operating system ever measured
+# that declaration: the consolidated verdict job in ``.github/workflows/verify.yml`` runs
+# ubuntu-24.04 with CPython 3.12.16 and Node 22.23.5, so the declared portable range was a claim
+# resting on a single point in the range rather than on a measurement of it. This workflow turns
+# that claim into a matrix across three operating systems and four interpreter minors, for the
+# part of the checker that is portable by construction: the pure-Python authoring paths that read
+# this repository's own content and need no vendor SDK, no compiler and no MPI runtime.
+#
+# What this workflow is NOT, stated so a reader cannot infer more than it measures.
+#
+# * It is not the required context. Branch protection reads the single job named "Required
+#   consolidated verification verdict" in ``.github/workflows/verify.yml``. That job, its trigger
+#   set, its step order and its evidence artifact are untouched by this file, and the assertion
+#   ``tests/test_cli_surface.py::CliSurface.test_cli_ci_step_runs_the_frozen_inventory_check``
+#   keeps ``verify.yml`` at exactly one job. This file is a second workflow precisely because that
+#   gate is deliberate: a second job inside ``verify.yml`` would break it, and duplicating the
+#   verdict context is a platform-integration decision this file does not make.
+# * A green matrix here qualifies nothing. It records that a named module set imported and passed
+#   on a runner image at a date; it is not a release artifact, it carries no approval, and no
+#   ``governance`` record may cite it as evidence of a settled verdict. Only the consolidated job
+#   named above is a verdict, and even that one publishes BLOCKED for release.
+# * It measures no compiled surface. The ONNX Runtime / Arrow / FMI header intake, the Node peer,
+#   MPI, HDF5 and every slice that loads a vendor library stay where they are: in the consolidated
+#   campaign on ubuntu-24.04. One exception is named below and it exercises no library.
+# * It does not claim the exclusions below are portable, and it does not claim the included set is
+#   the whole suite. The module list further down is the scope, and the scope is derived from what
+#   needs no vendor SDK, not from what happens to be convenient.
+#
+# Declared exclusions, with the measured reason for each. These are reported, not hidden: the same
+# list is printed into the run summary by the last step so a reader of a run sees the boundary.
+#
+# * ``test_native_*`` except one named below (13 modules): they import distributions that
+#   ``requirements-verification.txt`` pins and that this job deliberately does not install. Their
+#   outcome on Windows or macOS is unknown, not negative.
+# * ``test_native_slice_ceremony`` IS included, against the rule above, because it reads
+#   ``oaif/native.py`` as source and substitutes a recorder for each pinned exchange instead of
+#   loading a library, and its own docstring states it is the comparison that runs on a host where
+#   no native library is installed. Measured on a Windows host with only ``requirements.txt``
+#   present: 5 tests, OK. Including it is a scope statement, not a native qualification.
+# * ``test_wire_interop``: needs the ``websockets`` distribution, which is a verification pin and not
+#   a ``requirements.txt`` pin.
+# * ``test_qualification``, ``test_assurance_evidence``, ``test_assurance_retention``: these reach
+#   ``oaif/qualification.py`` ``file_identity``, which refuses with "secure artifact intake requires
+#   platform no-follow support" on any platform without ``os.O_NOFOLLOW``. Windows has none. So the
+#   refusal is a platform-specific scope boundary the checker itself declares, and running these
+#   modules here would report a refusal as if it were a regression. They are excluded on every axis
+#   and their status stays whatever the consolidated Linux verdict recorded.
+# * Interpreters this matrix does not run: free-threaded builds (a distinct arch in the
+#   actions/python-versions manifest), Windows x86 and linux arm64 cells, and any point release
+#   other than the one setup-python resolves per cell. ``pyproject.toml`` bounds nothing, so no
+#   result here can be read as the whole of the declared range even after a green sweep.
+
+on:
+  pull_request:
+    # The same base branches the consolidated verdict uses. Deliberately no ``push`` trigger: the
+    # matrix is breadth, not a gate, and a push to a long-lived branch with no reviewer would spend
+    # twelve OS/interpreter queues to inform nobody. ``workflow_dispatch`` covers an operator asking
+    # for a sweep against current images without opening a pull request.
+    branches: [pre-main, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Keyed on ``github.ref`` alone, and with a group name that is not the verdict's
+  # (``verify.yml`` uses ``oaif-verify-${{ github.ref }}``); GitHub queues runs per exact group
+  # string, so this workflow can neither join nor displace the verdict's queue. Cancellation is on
+  # here and off there on purpose: the verdict must not be cancelled because branch protection
+  # needs a settled success to merge on, whereas a superseded matrix run carries no such
+  # dependency -- nothing is required of it, so cancelling the stale one only returns runner
+  # minutes. This file declares no ``workflow_call`` trigger, so it is never invoked as a reusable
+  # child workflow, which is the case where ``github.workflow`` resolves to the caller's name and a
+  # blanket child group can self-cancel an unrelated run; nothing here keys on ``github.workflow``.
+  group: oaif-verify-portable-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portable:
+    name: Portable authoring surface (${{ matrix.os }} / Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    # The measured wall time of the module set below on this repository's own tree is a few minutes;
+    # the ceiling is generous because a Windows runner pays for a cold pip resolution and because
+    # twelve parallel queues must not be able to sit on a hung subprocess for an hour.
+    timeout-minutes: 30
+    strategy:
+      # One axis failing must not hide whether the others passed; the point of this job is the
+      # per-cell result, and ``fail-fast`` would erase exactly the information it exists to produce.
+      fail-fast: false
+      matrix:
+        # Named runner images rather than ``-latest`` aliases, so moving an axis is a reviewable
+        # edit. Measured 2026-12-20 against the current image families in actions/runner-images:
+        # ubuntu (22.04/24.04/26.04), windows (2022/2025), macos (15/26). ``ubuntu-24.04`` is the
+        # image the consolidated verdict already runs on, so that cell is the control: it reproduces
+        # the verdict's platform, and only the interpreter differs.
+        os: [ubuntu-24.04, windows-2022, macos-15]
+        # Minors, not point releases, and that is a measured constraint rather than a stylistic
+        # choice: the actions/python-versions manifest carries no win32 or darwin binary for any
+        # 3.12 release after 3.12.10 or any 3.13 release after 3.13.17, so the point release the
+        # verdict pins (3.12.16) is installable on Linux only. Each minor therefore resolves to the
+        # newest release that has a binary for that runner's platform, which means the same axis
+        # value can be a different patch level on a different OS. The step below prints ``python -V``
+        # so every run records which interpreter it actually measured. 3.12 is the declared floor
+        # and 3.13 to 3.15 are inside the same unbounded declaration; 3.15 has a win32-x64,
+        # darwin-arm64 and linux-x64 binary for every patch 3.15.0 to 3.15.3, so the newest declared
+        # minor is measured rather than assumed, and no local run on this host (CPython 3.14.10)
+        # stands in for that cell.
+        python: ['3.12', '3.13', '3.14', '3.15']
+    defaults:
+      run:
+        # Required on the Windows axis, whose implicit shell is PowerShell: the module loop below is
+        # POSIX shell. It also selects the documented ``-eo pipefail`` form, matching the choice
+        # ``verify.yml`` records for the same reason.
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Same reason ``verify.yml`` gives: the freeze check reads the relationship between the
+          # commit carrying the record and the settled verdict revision, and a shallow clone cannot
+          # see it, so the assertion would degrade into an unreported gap.
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          cache: 'pip'
+          # ``requirements.txt`` is the only input this job installs. ``requirements-verification.txt``
+          # is not installed here on purpose: it is the vendor-SDK surface, and installing it is what
+          # would make this matrix a copy of the native campaign instead of the portable check.
+          cache-dependency-path: requirements.txt
+      - name: Report the interpreter this cell resolved to
+        run: |
+          python -V
+          python -c 'import sys, platform; print("machine", platform.machine(), "system", sys.platform)'
+      - run: python -m pip install -r requirements.txt
+      - name: Require the installed set to be self-consistent
+        # ``pip check`` only: the consolidated verdict is where the resolved environment is compared
+        # against every pin in both requirement files and hashed into the evidence artifact. This job
+        # installs one file and records its freeze below, and does not pretend to authenticate it.
+        run: python -m pip check
+      - name: Verify the frozen inventory through the CLI
+        # The checker's own integrity path: a git-object digest walk over every tracked file, read and
+        # re-digested through the CLI, with no third-party native code involved. It shares the
+        # verdict's precondition, so a red here can be manifest drift for the pull request rather
+        # than a platform finding; the step name says which one it was.
+        run: python -m oaif baseline-verify
+      - name: Run the portable authoring modules
+        # The scope of this matrix, named rather than globbed, so adding a test module cannot join
+        # the portable lane by accident. Each entry is a module that needs nothing beyond
+        # ``requirements.txt`` and repository content. Run one module per invocation because
+        # ``tests`` is not a package and several modules import their sibling by bare name, which is
+        # what ``discover -s tests`` puts on the path.
+        run: |
+          status=0
+          for module in \
+            test_artifact_classes \
+            test_baseline \
+            test_binding_catalog \
+            test_cli_surface \
+            test_composition_semantics \
+            test_conformance_vectors \
+            test_contract \
+            test_contract_semantics \
+            test_dds_semantics \
+            test_digest_index \
+            test_freeze_integrity \
+            test_future_interoperability \
+            test_interop_matching_semantics \
+            test_interop_records \
+            test_model_bindings \
+            test_model_projection \
+            test_native_slice_ceremony \
+            test_outcome \
+            test_packaging \
+            test_payload \
+            test_profile_vocabulary \
+            test_release_gates \
+            test_research_coverage_register \
+            test_schema_resolution \
+            test_spec_claims \
+            test_status \
+            test_traceability \
+            test_value \
+            test_value_bounds \
+            test_version_authority \
+            test_wire_encoding; do
+            echo "::group::${module}"
+            python -m unittest discover -s tests -p "${module}.py" || status=1
+            echo "::endgroup::"
+          done
+          exit "$status"
+      - name: Record the resolved environment and the declared exclusions
+        # Written even when the campaign step above is red: the exclusions statement is the part a
+        # reader needs in order to read a failure correctly.
+        if: always()
+        run: |
+          python -m pip freeze --all --disable-pip-version-check > "$RUNNER_TEMP/portable-pip-freeze.txt"
+          {
+            echo "## Portable authoring matrix scope"
+            echo
+            echo "- Cell: \`${{ matrix.os }}\` / axis Python \`${{ matrix.python }}\` / resolved \`$(python -V 2>&1)\`"
+            echo "- Installed from \`requirements.txt\`: $(python -m pip freeze --all --disable-pip-version-check | grep -c .) distributions"
+            echo "- Modules run: the portable authoring set named in this job's module loop."
+            echo
+            echo "### Not measured here (declared, not inferred)"
+            echo
+            echo "- Thirteen \`test_native_*\` modules (all but \`test_native_slice_ceremony\`): vendor SDK"
+            echo "  pins and compiled peers; consolidated Linux verdict only."
+            echo "- \`test_wire_interop\`: needs the \`websockets\` verification pin."
+            echo "- \`test_qualification\`, \`test_assurance_evidence\`, \`test_assurance_retention\`:"
+            echo "  \`oaif/qualification.py\` refuses secure artifact intake where \`os.O_NOFOLLOW\` is absent."
+            echo "- Not run in any cell: free-threaded builds, Windows x86, linux arm64, and every"
+            echo '  interpreter point release other than the one setup-python resolved for this cell;'
+            echo '  requires-python = ">=3.12" is unbounded, so a green sweep still measures less than'
+            echo '  the declaration makes true.'
+            echo
+            echo "### What a pass on this cell does not establish"
+            echo
+            echo "No approval, no release authorization, no qualification, and no verdict: the required"
+            echo "consolidated verdict is the single job of that name in \`.github/workflows/verify.yml\`."
+          } >> "$GITHUB_STEP_SUMMARY"

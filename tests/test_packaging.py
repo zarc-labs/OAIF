@@ -15,6 +15,7 @@ A pass here is an integrity statement about the distribution, not an approval of
 import ast
 import fnmatch
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -35,6 +36,23 @@ PACKAGE = ROOT / "oaif"
 RESOLVERS = ("data_path", "repo_root", "read_local_schema")
 WORKFLOW_FILES = (".github/workflows/verify.yml", ".github/workflows/publish.yml")
 ROOT_DERIVATION = ("Path(__file__)", ".parents[")
+# PEP 503 name folding, so a build tool spelled with another case or separator cannot slip past the
+# comparison against the install pins below.
+NAME_SEP = re.compile(r"[-_.]+")
+# A build requirement as this gate accepts it: a plain name and one exact version. PEP 518 allows
+# extras and environment markers in these strings; both are refused here because either one makes
+# the installed set depend on the environment that is supposed to be pinned.
+BUILD_PIN = re.compile(
+    r"\A(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)==(?P<version>[0-9]+(?:\.[0-9]+)*)\Z")
+# The lowest published release of each build tool this gate measured against this file. setuptools
+# 77.0.0 is not published at all -- the 77 line begins at 77.0.1 -- and 77.0.1 is the lowest release
+# here that answered with Metadata-Version 2.4 and the License-Expression this pyproject declares.
+BUILD_TOOL_FLOORS = {"setuptools": (77, 0, 1)}
+
+
+def fold(name):
+    """A distribution name folded the way PEP 503 folds it for comparison."""
+    return NAME_SEP.sub("-", name).lower()
 
 
 def tracked():
@@ -216,7 +234,15 @@ class DistributionMetadata(unittest.TestCase):
                          f"in-package data files and declarations differ: {sorted(inside)}")
 
     def test_pk_metadata_reads_dependencies_from_the_single_requirements_file(self):
-        """requirements.txt stays the one dependency authority; no second list is invented."""
+        """requirements.txt is the one dependency authority, and `[build-system]` is a toolchain pin.
+
+        OAIF-QA-025 found this row reading `setuptools>=77`: an interval, so the environment that
+        turns this metadata into an artifact was never the repository's to determine. Being an exact
+        pin is not on its own enough to keep the table subordinate to requirements.txt, so three
+        conditions are held here -- every entry is a name with one exact version, no entry repeats a
+        distribution requirements.txt already owns, and the pinned version stays at or above the
+        release measured against this file to emit the PEP 639 metadata it declares.
+        """
         project = metadata()["project"]
         self.assertIn("dependencies", project.get("dynamic", []),
                       "dependencies are not declared dynamic")
@@ -230,6 +256,31 @@ class DistributionMetadata(unittest.TestCase):
         for pin in pins:
             with self.subTest(pin=pin):
                 self.assertRegex(pin, r"^[A-Za-z0-9][A-Za-z0-9._-]*==[0-9][^=]*$")
+        requires = metadata()["build-system"]["requires"]
+        self.assertTrue(requires, "build-system.requires declares no requirement to pin")
+        build_tools = {}
+        for entry in requires:
+            with self.subTest(build_requires=entry):
+                match = BUILD_PIN.match(entry)
+                self.assertIsNotNone(match, f"{entry!r} is not a name with one exact version, so "
+                                            "the build environment it names is not determined")
+                if match is not None:
+                    build_tools[fold(match["name"])] = match["version"]
+        backend = fold(metadata()["build-system"]["build-backend"].partition(".")[0])
+        self.assertIn(backend, build_tools,
+                      f"build-backend names {backend}, which no pinned build requirement provides")
+        owned = {fold(pin.partition("==")[0]) for pin in pins}
+        shared = set(build_tools) & owned
+        self.assertEqual(shared, set(),
+                         "build-system.requires re-pins a distribution requirements.txt already "
+                         "owns, which makes it a second dependency authority: "
+                         f"{sorted(shared)}")
+        for tool, floor in BUILD_TOOL_FLOORS.items():
+            with self.subTest(tool=tool):
+                self.assertIn(tool, build_tools, f"{tool} is no longer a declared build requirement")
+                self.assertGreaterEqual(tuple(int(part) for part in build_tools[tool].split(".")),
+                                        floor, f"{tool}=={build_tools[tool]} is below the release "
+                                               f"{floor} measured against this file for PEP 639")
 
     def test_pk_metadata_does_not_restate_the_version(self):
         """The version is read from the single authority, and no metadata value carries it."""
