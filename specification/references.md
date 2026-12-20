@@ -50,10 +50,12 @@ The right to describe conformance is separate from the licence above and is not 
 | ISO/SAE 21434 | NOT_VERIFIED | Road vehicles, cybersecurity engineering. Cited without a part or edition; not verified |
 | ISO 24089 | NOT_VERIFIED | Road vehicles, software update engineering. Not verified |
 | ISO/PAS 8800 | NOT_VERIFIED | Road vehicles, safety and artificial intelligence. A publicly available specification, not an International Standard; title read from a public listing on 2026-12-20, edition not verified |
+
 **How the edition field is earned, stated rather than assumed.** Two provenances are accepted and no
 third is. `(url)` means the edition is readable from an entry point the row cites, and
 `tests/test_architecture_inventory.py::test_every_reference_entry_carries_a_supported_edition`
-checks that mechanically by requiring the edition string to appear in that entry point's own text.
+checks that mechanically by requiring every version-bearing token of the edition to appear in one
+of the entry points the row cites.
 `(catalogue YYYY-MM-DD)` means the edition was read from a public standards catalogue on the named
 date; the date is part of the claim, so a reader knows how old the verification is. Everywhere
 else the cell reads `NOT_VERIFIED`, which is a finding and not a placeholder: a rolling portal such
