@@ -12,6 +12,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  # actions/upload-artifact cannot create the run's artifact without the `actions` write scope,
+  # and GitHub resolves every scope an explicit permissions block omits to `none` -- so below the
+  # moment this block declared only `contents`, the evidence-publish step asked for a retention the
+  # grant could not deliver. The scope is written for that step and no other: nothing else in this
+  # job touches the token's write surface (the checkout below persists no credential at all).
+  actions: write
 concurrency:
   # `github.ref` is `refs/pull/N/merge` for a pull request and the branch name for a push, so one
   # group per head already separates the two without keying on the event. Cancellation is off on
@@ -164,15 +170,21 @@ jobs:
           echo "OAIF_ORT_LIB=$(python -c 'from importlib.util import find_spec; from pathlib import Path; from oaif.native_pins import ONNXRUNTIME_SDK_INPUT as ort; print(next((Path(find_spec("onnxruntime").origin).parent / "capi").glob(ort["library_glob"])))')" >> "$GITHUB_ENV"
       - name: Acquire pinned Arrow C and FMI 3 test headers
         run: |
-          mkdir -p "$RUNNER_TEMP/oaif-arrow/arrow/c" "$RUNNER_TEMP/oaif-fmi"
-          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' https://raw.githubusercontent.com/apache/arrow/apache-arrow-18.1.0/cpp/src/arrow/c/abi.h -o "$RUNNER_TEMP/oaif-arrow/arrow/c/abi.h"
-          echo "66885692a1e84c178820662cda2bf654b2fc2381b994ff0c01681bb6958a2d53  $RUNNER_TEMP/oaif-arrow/arrow/c/abi.h" | sha256sum --check
-          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/headers/fmi3Functions.h -o "$RUNNER_TEMP/oaif-fmi/fmi3Functions.h"
-          echo "038358fb0209c3547fe8c6f03b80582960c93ce0a7d342b0d9348c8ce6137784  $RUNNER_TEMP/oaif-fmi/fmi3Functions.h" | sha256sum --check
-          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/headers/fmi3FunctionTypes.h -o "$RUNNER_TEMP/oaif-fmi/fmi3FunctionTypes.h"
-          echo "d247d1c5fbf58e32379f1d38e7f73990709e0501fc4a9b3901ce3f9638503a0f  $RUNNER_TEMP/oaif-fmi/fmi3FunctionTypes.h" | sha256sum --check
-          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/headers/fmi3PlatformTypes.h -o "$RUNNER_TEMP/oaif-fmi/fmi3PlatformTypes.h"
-          echo "1aa81efddeb84b0d9425f9226969525bd034cb63848c086b6696655179500616  $RUNNER_TEMP/oaif-fmi/fmi3PlatformTypes.h" | sha256sum --check
+          # Which header to fetch, where the runner puts it, and what its SHA-256 must be are written
+          # once, in oaif/native_pins.py, and read from those records below -- the same shape the ONNX
+          # Runtime step above uses for its own record. A digest restated here would be a second source
+          # of truth for one revision: the step could then be seen enforcing a value the record no
+          # longer declares, and the record is what a reviewer reads. The rows are written by a plain
+          # command into a file, not through a process substitution, because a loop fed by a
+          # substitution reads nothing and exits zero when its producer fails: on this step's exit
+          # status depend a record that no longer imports and a record that declares no row.
+          rows="$RUNNER_TEMP/oaif-native-header-rows.txt"
+          python -c 'from oaif.native_pins import ARROW_C_SDK_INPUT as ac, FMI3_SDK_INPUT as fmi; records=[(r["include_dir"] + "/" + p, h["url"], h["sha256"]) for r in (ac, fmi) for p, h in sorted(r["headers"].items())]; records or exit("oaif/native_pins.py declares no native header row to fetch"); [print(*row) for row in records]' > "$rows"
+          while read -r path url digest; do
+            mkdir -p "$RUNNER_TEMP/$(dirname "$path")"
+            curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' "$url" -o "$RUNNER_TEMP/$path" || exit 1
+            echo "$digest  $RUNNER_TEMP/$path" | sha256sum --check
+          done < "$rows"
           echo "OAIF_ARROW_INCLUDE=$RUNNER_TEMP/oaif-arrow" >> "$GITHUB_ENV"
           echo "OAIF_FMI_INCLUDE=$RUNNER_TEMP/oaif-fmi" >> "$GITHUB_ENV"
       - run: python -m pip check
@@ -606,6 +618,21 @@ jobs:
               sys.exit(1)
           print("OAIF evidence set assembled:", " ".join(required))
           PY
+      - name: Archive the retention contract with the evidence
+        if: always()
+        env:
+          OAIF_EVIDENCE: ${{ runner.temp }}/oaif-evidence
+        run: |
+          # The manifest above records which bytes a run produced; it cannot say what any of them
+          # mean, how long they stay retrievable, or what outlives the window. That contract is
+          # governance/evidence-retention.md -- a human-authored, source-controlled record whose
+          # bytes the freeze inventory itself pins -- and the artifact bundle is its only retrieval
+          # route from a finished run, so it is archived with the evidence and never committed as
+          # CI output: the tree keeps the authored record, the runner keeps the derived reports.
+          # A bundle published without its contract is refused: evidence no reader can interpret
+          # is evidence not retained.
+          cp governance/evidence-retention.md "$OAIF_EVIDENCE/evidence-retention.md"
+          test -s "$OAIF_EVIDENCE/evidence-retention.md"
       - name: Publish the durable verification evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
