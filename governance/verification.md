@@ -444,6 +444,12 @@ it settles.
 | [50553924545](https://github.com/zarc-labs/OAIF/actions/runs/50553924545) | `02753d8d63fcf219393ca31e1faf582eb343d764` | push to `main` (fast-forward promotion of #277), workflow `OAIF candidate verification` | completed, conclusion `success`; the single gating job `155988996277` reports `Ran 551 tests in 144.645s` followed by `OK`, read from that job's own log. This is the settled verdict the wave-2 freeze record cites as `last_settled_verdict_run`. One run carries one trigger. |
 | [50553923889](https://github.com/zarc-labs/OAIF/actions/runs/50553923889) | `02753d8d63fcf219393ca31e1faf582eb343d764` | push to `main`, workflow `Push on main` | completed, conclusion `success` across its four CodeQL analyze jobs (`javascript-typescript`, `python`, `actions`, `c-cpp`); it is the analysis surface for the same revision, not a second verdict. |
 | [50553924554](https://github.com/zarc-labs/OAIF/actions/runs/50553924554) | `02753d8d63fcf219393ca31e1faf582eb343d764` | push to `main`, workflow `Publish OAIF candidate Pages surface` | completed, conclusion `success`; the publication of the schema set and status surface for the same revision. |
+| [50557695989](https://github.com/zarc-labs/OAIF/actions/runs/50557695989) | `4697215d3563bb6f7829532f3f82d4bba1701cc7` | pull request #279, workflow `OAIF candidate verification` | completed, conclusion `failure`; its one job `156000778151` reports `Ran 567 tests in 106.806s` then `FAILED (failures=3, errors=1)`, read from that job's own log. The merge was withheld on this verdict; the four assertions it reported are described in the dated record below. |
+| [50558869830](https://github.com/zarc-labs/OAIF/actions/runs/50558869830) | `5b56a24e1007997dc82ae0c59c01601197ffe908` | pull request #279 after the repair, workflow `OAIF candidate verification` | completed, conclusion `success`; job `156004551219` reports `Ran 567 tests in 143.536s` then `OK`. This is the verdict the merge relied on. |
+| [50559281000](https://github.com/zarc-labs/OAIF/actions/runs/50559281000) | `c9b66177312b0ad3120b80486e63ab7a8066b8c9` | push to `pre-main` (the merge commit), workflow `OAIF candidate verification` | completed, conclusion `success`; job `156005883902` reports `Ran 567 tests in 106.523s` then `OK`. One run carries one trigger. |
+| [50559288286](https://github.com/zarc-labs/OAIF/actions/runs/50559288286) | `c9b66177312b0ad3120b80486e63ab7a8066b8c9` | push to `main` (fast-forward promotion of #279), workflow `OAIF candidate verification` | completed, conclusion `success`; job `156005907092` reports `Ran 567 tests in 108.063s` then `OK`, read from that job's own log. The freeze record cites this run as the last settled verdict, and it is a main-line verdict at the landing revision rather than a pull-request verdict at a head. |
+| [50559287790](https://github.com/zarc-labs/OAIF/actions/runs/50559287790) | `c9b66177312b0ad3120b80486e63ab7a8066b8c9` | push to `main`, workflow `Push on main` | completed, conclusion `success` across its four CodeQL analyze jobs (`javascript-typescript`, `python`, `actions`, `c-cpp`); it is the analysis surface for the same revision, not a second verdict. |
+| [50559288258](https://github.com/zarc-labs/OAIF/actions/runs/50559288258) | `c9b66177312b0ad3120b80486e63ab7a8066b8c9` | push to `main`, workflow `Publish OAIF candidate Pages surface` | completed, conclusion `success` for both jobs; deployment `8696281582` published this revision. |
 
 The `main` and `pre-main` tips at the time these rows were written are `e817861d088f`
 (the merge of #247, promoted by fast-forward) and `da2ad0d93604974a5d5b` (the merge of
@@ -688,3 +694,20 @@ file with itself; what replaces them is stronger in one direction and equal in t
 document the referenced schema must refuse is refused through the envelope and accepted only when the
 same registry admits it. No refusal case was dropped to obtain a green result, and no gate's threshold
 was moved.
+Recorded 2026-12-20, as another dated sibling: the wave-2 lane is integrated. Pull request #279 merged
+as `c9b66177312b0ad3120b80486e63ab7a8066b8c9` at 00:26:34Z and `main` was fast-forwarded to that same commit, so `main == pre-main`. The
+merge was withheld from the first head `4697215d3563bb6f7829532f3f82d4bba1701cc7`, whose verdict `50557695989` concluded `failure`; the
+repaired head `5b56a24e1007997dc82ae0c59c01601197ffe908` settled green on `50558869830` and is what merged. The ledger above carries all
+six runs at their own revisions, each figure read from the job's own log rather than from a run-level
+conclusion.
+
+The freeze record now cites `50559288286` at `c9b66177312b0ad3120b80486e63ab7a8066b8c9` as the last settled verdict, which is a main-line
+verdict at the landing revision instead of an earlier ancestor, so `verdict_at_source_revision` is false
+for this revision by construction: this file and the re-pinned manifest are the only bytes the citation
+commit changes, and no verdict can cover a revision that does not yet exist when the run starts. The
+suite census stays 567 methods. Three branches and six worktrees from the wave-2 lanes were deleted after
+each tip was proven an ancestor of `main` with zero unique commits, and after the uncommitted half of the
+test lane was proven byte-identical to the blobs on `archive/oaif-remF-native-pins-2026-12-20`; that
+archive branch is kept deliberately, and the native dependency-pin tests it carries are the starting
+point of the dependency-migration lane rather than dead work. Nothing here is an approval, an admission, a
+qualification or a release decision; the gates in `governance/release-gates.json` are unchanged.
