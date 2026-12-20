@@ -107,20 +107,22 @@ The same model serves a bare-metal static scalar property, a real-time stream, a
 
 This section describes the implementation, which the sections above do not. It is **measured, not drawn**: the graph was derived by parsing every committed `oaif/*.py` with CPython's `ast` module and resolving `import` and `from ... import` statements to modules of this package. Statements at module scope give the dependency direction; statements nested inside a `def`, `async def` or `class` body are recorded separately, because they do not make the package cyclic at import time.
 
-Measured on the merged integration tree on 2026-12-20: 23 `.py` files, being 22 named modules plus `oaif/__init__.py`; 60 distinct module-scope intra-package edges; 4 nested ones; 62 distinct any-depth edges. `tests/test_architecture_inventory.py` re-derives all of this from the committed tree and refuses a table that disagrees with the measurement in either direction: a dependee the code no longer imports fails, and an import the table does not list fails. These four counts are prose, not read by any test, so they are re-measured by hand whenever the package changes size; the table and the nested-site list below are gated.
+Measured on the merged integration tree on 2026-12-20: 53 `.py` files, being 52 named modules plus `oaif/__init__.py`; 175 distinct module-scope intra-package edges; 6 nested ones; 179 distinct any-depth edges. `tests/test_architecture_inventory.py` re-derives all of this from the committed tree and refuses a table that disagrees with the measurement in either direction: a dependee the code no longer imports fails, and an import the table does not list fails. These four counts are prose, not read by any test, so they are re-measured by hand whenever the package changes size; the table and the nested-site list below are gated.
 
-**Stated limitation.** The reader is static. It cannot see an edge created at run time: `oaif/native.py:3684` resolves pinned third-party codecs through `importlib.import_module`, and an edge reached through attribute lookup on a module object is likewise invisible. Edges into third-party packages are out of scope entirely. The counts above are of statements resolved to a module of this package, not of import statements, and `from . import x` counts once per submodule name rather than once per statement.
+**Stated limitation.** The reader is static. It cannot see an edge created at run time: `oaif/native.py:323` resolves pinned third-party codecs through `importlib.import_module`, and an edge reached through attribute lookup on a module object is likewise invisible. Edges into third-party packages are out of scope entirely. The counts above are of statements resolved to a module of this package, not of import statements, and `from . import x` counts once per submodule name rather than once per statement.
 
 ### Layers
 
 | Layer | Name | Responsibility |
 |---|---|---|
-| L1 | Core semantics | Contract identity, types and interaction kinds, the closed outcome categories, bounded review values |
-| L2 | Representation and catalogue | Wire bindings, the review-value envelope, native model projections, the binding catalogue, the profile vocabulary, native pins, DDS type declarations |
-| L3 | Review and derivation | Artifact intake, the freeze baseline, the digest index, interop records, qualification intake, composition review, the published status record |
+| L1 | Core semantics | Contract identity, types and interaction kinds, the closed outcome categories, bounded review values, what the description language can decide per semantic obligation |
+| L2 | Representation and catalogue | Wire bindings, the review-value envelope, native model projections, the binding catalogue, the profile vocabulary, native pins, DDS type declarations, the native profile slices with their shared observation ceremony and their evidence journal |
+| L3 | Review and derivation | Artifact intake, the freeze baseline, the digest index, interop records, qualification intake, composition review and its scope, dimension and flow determination, the extension surface, the architecture-class review, the derived register, the technology compatibility kit, the SDK generators, the published status record |
 | L4 | Entry point | The command line |
 
 The layer assignment is a design decision recorded here; the edges are a measurement. The rule the assignment imposes is: **a module MAY import only from a module in its own layer or a lower-numbered one.** An edge that points upward is a design decision, not a refactor. It requires this layer table, the inventory and the acyclicity check to be changed together, and the gate refuses an inventory that contradicts the code without regard to whether the new edge looks reasonable.
+
+Most of the 3.0.0 modules took their layer from what they do. Two placements are instead forced by a measured edge. `semantics` is L1 because `value` imports it at module scope and `value` is L1, so any higher layer would be an upward edge. Every `native_*` module is L2 because `native` imports each of them at module scope, which forbids one from sitting above L2; each of them except `native_evidence` and `native_pins` also imports an L2 module at module scope, which forbids it from sitting below one. No existing module's layer moved to accommodate the merged tree: the 23 rows the document carried before pass the same rule against the 175 measured edges.
 
 ### Module inventory
 
@@ -129,47 +131,79 @@ Every module of the package appears exactly once, with its layer and its permitt
 | Module | Layer | Permitted dependees |
 |---|---|---|
 | `__init__` | L1 | — |
-| `__main__` | L4 | `artifacts`, `baseline`, `catalog`, `composition`, `contract`, `digest_index`, `interop`, `models`, `native`, `payload`, `qualification`, `value`, `wire` |
+| `__main__` | L4 | `architecture`, `artifacts`, `baseline`, `catalog`, `composition`, `contract`, `digest_index`, `interop`, `models`, `native`, `payload`, `qualification`, `register`, `value`, `wire` |
+| `architecture` | L3 | `catalog`, `composition`, `contract` |
 | `artifacts` | L3 | `contract`, `payload` |
 | `baseline` | L3 | `catalog`, `contract` |
 | `catalog` | L2 | `contract`, `profile_registry` |
-| `composition` | L3 | `contract`, `outcome` |
+| `composition` | L3 | `composition_dimensions`, `composition_flows`, `composition_scopes`, `contract`, `outcome` |
+| `composition_dimensions` | L3 | `composition_scopes`, `contract` |
+| `composition_flows` | L3 | `composition_scopes`, `contract` |
+| `composition_scopes` | L3 | `contract` |
 | `contract` | L1 | — |
 | `dds_types` | L2 | `models` |
 | `digest_index` | L3 | `baseline`, `contract` |
+| `extensions` | L3 | `baseline`, `contract` |
 | `interop` | L3 | `contract`, `payload`, `qualification` |
-| `models` | L2 | `contract`, `profile_registry`, `wire` |
-| `native` | L2 | `contract`, `native_pins`, `profile_registry`, `wire` |
+| `models` | L2 | `contract`, `profile_registry`, `semantics`, `wire` |
+| `native` | L2 | `contract`, `native_abi`, `native_accelerator`, `native_bus`, `native_ceremony`, `native_column`, `native_description`, `native_device`, `native_diagnostics`, `native_evidence`, `native_industrial`, `native_measurement`, `native_middleware`, `native_osi`, `native_pins`, `native_ros2`, `native_rpc`, `native_scenario`, `native_serialization`, `native_transport`, `native_v2x`, `wire` |
+| `native_abi` | L2 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_accelerator` | L2 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_bus` | L2 | `contract`, `native_ceremony`, `wire` |
+| `native_ceremony` | L2 | `contract`, `native_evidence`, `native_pins`, `profile_registry`, `wire` |
+| `native_column` | L2 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_description` | L2 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_device` | L2 | `contract`, `native_ceremony`, `native_evidence` |
+| `native_diagnostics` | L2 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_evidence` | L2 | `contract` |
+| `native_industrial` | L2 | `contract`, `native_ceremony`, `native_evidence` |
+| `native_measurement` | L2 | `contract`, `native_ceremony`, `native_evidence` |
+| `native_middleware` | L2 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_osi` | L2 | `contract`, `native_ceremony`, `native_evidence` |
 | `native_pins` | L2 | — |
+| `native_ros2` | L2 | `contract`, `native_ceremony`, `native_evidence` |
+| `native_rpc` | L2 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_scenario` | L2 | `contract`, `native_ceremony`, `native_evidence` |
+| `native_serialization` | L2 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_transport` | L2 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_v2x` | L2 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
 | `outcome` | L1 | `contract` |
 | `payload` | L2 | `contract`, `value`, `wire` |
 | `profile_registry` | L2 | `contract`, `native_pins` |
 | `qualification` | L3 | `catalog`, `contract`, `payload` |
+| `register` | L3 | `baseline`, `contract`, `models` |
+| `sdk` | L3 | `contract` |
+| `sdk_emitters` | L3 | `sdk` |
+| `sdk_static` | L3 | `sdk_emitters` |
+| `semantics` | L1 | `contract`, `outcome` |
 | `status` | L3 | `baseline`, `catalog`, `contract`, `status_io`, `status_render` |
 | `status_io` | L3 | `baseline`, `contract` |
 | `status_render` | L3 | `contract` |
-| `value` | L1 | `contract` |
+| `tck` | L3 | `contract`, `models`, `payload`, `register`, `value` |
+| `value` | L1 | `contract`, `semantics` |
 | `vocabulary` | L2 | `catalog`, `contract`, `models`, `native`, `wire` |
 | `wire` | L2 | `contract`, `profile_registry`, `value` |
 
-`contract` is the fan-in maximum, imported by 19 of the 22 named modules. Only the four sites named below reach a module from inside a function body.
+`contract` is the fan-in maximum, imported by 47 of the 52 named modules. Only the six sites named below reach a module from inside a function body.
 
 ### Nested import sites
 
-Four intra-package imports sit inside a function body. Each is a deliberate break, and each is named here so the break cannot be widened silently.
+Six intra-package imports sit inside a function body, and each is named here so the set cannot be widened silently. They are not one kind of decision: three break a two-module cycle that a module-level import would close (`contract`→`outcome`, `sdk`→`sdk_emitters`, `sdk_emitters`→`sdk_static`), one keeps a vendor SDK off the authoring path (`native`→`dds_types`), and two are locality inside a module that already imports the same target at module scope (`__main__`→`contract`, `native_accelerator`→`wire`). The last two break nothing; they are recorded because the gate counts them as nested edges and a reader cannot tell them apart from a cycle break without this table.
 
 | Source | Target | Site | Why it is nested |
 |---|---|---|---|
-| `contract` | `outcome` | `oaif/contract.py:854` | `outcome` imports `contract.fail` at module scope, so a module-level import of `outcome` would close a two-module cycle. Nesting the import keeps the module-scope graph acyclic: `contract` and `outcome` form one strongly connected component only when nested edges are counted. |
-| `native` | `wire` | `oaif/native.py:270` | The ONNX identity graph builds its varint framing locally, so the wire helper is pulled in only by the slice that needs it. |
-| `native` | `dds_types` | `oaif/native.py:695` | `dds_types` imports `cyclonedds` at module scope, so a module-level import would make a vendor SDK mandatory on the authoring path. `tests/test_release_gates.py::test_no_mandatory_runtime_dependencies` guards this exact site by name. |
-| `__main__` | `contract` | `oaif/__main__.py:143` | The unpack path reads a size bound only when a payload command is selected. |
+| `contract` | `outcome` | `oaif/contract.py:860` | `outcome` imports `contract.fail` at module scope, so a module-level import of `outcome` would close a two-module cycle. Nesting the import keeps the module-scope graph acyclic: `contract` and `outcome` form one strongly connected component only when nested edges are counted. |
+| `native` | `dds_types` | `oaif/native.py:268` | `dds_types` imports `cyclonedds` at module scope, so a module-level import would make a vendor SDK mandatory on the authoring path. `tests/test_release_gates.py::test_no_mandatory_runtime_dependencies` guards this exact site by name. |
+| `native_accelerator` | `wire` | `oaif/native_accelerator.py:90` | The fixed ONNX identity graph is assembled as Protobuf bytes, and only that one function needs `wire.varint`. The module already imports `wire.checked_value` at module scope (`oaif/native_accelerator.py:15`), so the nesting breaks no cycle; the helper is simply taken where the framing is written. |
+| `sdk` | `sdk_emitters` | `oaif/sdk.py:914` | `sdk_emitters` imports `sdk` at module scope for the shared helpers it writes text with (`oaif/sdk_emitters.py:32`), so a module-level import back would close a two-module cycle between the generator and its emitters. The emitters are reached only when a tree is actually assembled. |
+| `sdk_emitters` | `sdk_static` | `oaif/sdk_emitters.py:436` | `sdk_static` imports the shared spine from `sdk_emitters` at module scope (`oaif/sdk_static.py:14`), so a module-level import back would close a two-module cycle. The branch is taken only for a dialect whose roundtrip is neither the Python nor the script one. |
+| `__main__` | `contract` | `oaif/__main__.py:158` | The unpack path reads the size bound only when a payload command is selected. `__main__` imports `contract` at module scope already (`oaif/__main__.py:6`), so the nesting is locality, not a cycle break. |
 
 ## Resource and liveness non-claims
 
-**Bounded execution: no claim is made.** The reference tool declares no bounded-execution property. No memory ceiling, CPU budget, scheduler setting, cgroup limit or `ulimit` is declared for the process or for any job in this repository; the only bound in the committed CI definition is a wall-clock job timeout (`timeout-minutes: 10` at `.github/workflows/verify.yml:32`, and one per job in `.github/workflows/publish.yml` at `publish.yml:62` and `publish.yml:267`). The `threading`, `concurrent.futures`, `asyncio` and wall-clock waiting sites that do exist are all inside function bodies of `oaif/native.py`, where they bound the native verification campaign's own test run. They are scaffolding for a measurement, not a runtime resource model, and they support no claim about execution in a target system. The C peer programs under `tests/peers/` use no locks, atomics or threads and therefore cannot race; that is a property of the peer code, not of OAIF. No resource consumption is estimated anywhere in this repository, and no reader may infer one.
+**Bounded execution: no claim is made.** The reference tool declares no bounded-execution property. No memory ceiling, CPU budget, scheduler setting, cgroup limit or `ulimit` is declared for the process or for any job in this repository; the only bound in the committed CI definition is a wall-clock job timeout (`timeout-minutes: 10` at `.github/workflows/verify.yml:32`, and one per job in `.github/workflows/publish.yml` at `publish.yml:62` and `publish.yml:267`). The `threading`, `concurrent.futures`, `asyncio` and wall-clock waiting sites that do exist are all inside function bodies: one `threading` site each in `oaif/native_bus.py` and `oaif/native_diagnostics.py`, one `concurrent.futures` site in `oaif/native_ceremony.py`, and one `asyncio` site each in `oaif/native_middleware.py`, `oaif/native_rpc.py` and `oaif/native_transport.py`, with the wall-clock reads in `oaif/native.py`, `oaif/native_bus.py`, `oaif/native_diagnostics.py` and `oaif/native_middleware.py`. They bound the native verification campaign's own test run. They are scaffolding for a measurement, not a runtime resource model, and they support no claim about execution in a target system. The C peer programs under `tests/peers/` use no locks, atomics or threads and therefore cannot race; that is a property of the peer code, not of OAIF. No resource consumption is estimated anywhere in this repository, and no reader may infer one.
 
-**Liveness: delegated, not provided.** Liveness is not a primitive of this model. No watchdog, heartbeat or monotonic-clock primitive exists anywhere in the reference package or in any committed schema. The `monotonic` value at `schemas/interface.schema.json:756` is an ordering kind for a value series, not a clock, and the wall-clock reads in `oaif/native.py` bound a test run only. Liveness, health supervision, watchdog policy, degraded state and recovery reporting live in the implementing system and in that system's own assurance case, outside this repository. The need is recorded as a P0 discovery row at `research/global-sdv-coverage-2026-12-18/coverage-obligations.csv:47` (GSDV-46), whose `related_candidate_requirements` column reads `UNMAPPED`. Its `proposed_disposition` value is a proposal authored during the 2026-12-18 discovery pass, **not an owner decision**. No owner disposition exists for that row and this document does not create one: assigning it is an owner act requiring a named authority, and none has been recorded. A reader must not infer liveness support from OAIF.
+**Liveness: delegated, not provided.** Liveness is not a primitive of this model. No watchdog, heartbeat or monotonic-clock primitive exists anywhere in the reference package or in any committed schema. The `monotonic` value at `schemas/interface.schema.json:756` is an ordering kind for a value series, not a clock, and the wall-clock reads named above bound a test run only. Liveness, health supervision, watchdog policy, degraded state and recovery reporting live in the implementing system and in that system's own assurance case, outside this repository. The need is recorded as a P0 discovery row at `research/global-sdv-coverage-2026-12-18/coverage-obligations.csv:47` (GSDV-46), whose `related_candidate_requirements` column reads `UNMAPPED`. Its `proposed_disposition` value is a proposal authored during the 2026-12-18 discovery pass, **not an owner decision**. No owner disposition exists for that row and this document does not create one: assigning it is an owner act requiring a named authority, and none has been recorded. A reader must not infer liveness support from OAIF.
 
 ## Viewpoints and correspondences
 
