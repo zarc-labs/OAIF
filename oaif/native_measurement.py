@@ -9,6 +9,7 @@ independent, interoperability, hardware or approval claim.
 from __future__ import annotations
 from .contract import fail
 from .native_ceremony import _exchange_slice, _refused
+from .native_evidence import measured
 
 
 _XCP="0.31.0"
@@ -236,6 +237,15 @@ def _xcp_exchange(n):
     accept.set_filters([{"can_id":0x123,"can_mask":0x7FF}])
     if not accept.accept(bus):
         fail("native","a filter entry without an explicit frame-type key no longer matches the reviewed standard frame; the measured helper treats the absent flag as a match")
+    # The framed request, its octet sum, the answers of the pinned algorithm table, the identifier the
+    # model reads back for each width and the state the filter reached are what this leg measured; the
+    # observation only sits inside the request octets the transport padded.
+    measured("xcp_can_u32","the XCP download request the pinned master model framed and checksummed",n,
+        request_octets=len(req),request_frame=req.hex(),padded_frame_octets=len(frame),
+        padded_frame=frame.hex(),request_octet_sum=total,crc16_of_request=cs,
+        crc16_differs_from_ccitt=cs16!=csccitt,word_adder_results=words,
+        published_algorithms=len(checksum.ALGO),standard_identifier_reads=standard.raw_id,
+        widened_identifier_reads=widened.raw_id,filter_state=str(accept.state))
 
 def xcp_can_u32(contract,p,value):
     """Encode and dissect one observation with the pinned XCP model and its CAN transport framing."""
@@ -639,6 +649,18 @@ def _a2l_description_exchange(n):
         missing = str(err)
     if not missing.startswith("[Errno 2] No such file or directory"):
         fail("native", f"a missing description file now reports {missing!r} rather than the operating system's own message")
+    # The description the slice authored, the tables the parse answers with, and the maxima the second
+    # and third passes report are the measurements this leg took; the observation sits in the four
+    # address positions the writer re-emitted, not in any of them.
+    measured("a2l_description_u32","the A2L description the pinned parser read and re-serialised",n,
+        authored_lines=text.count(chr(10))+1,re_serialised_lines=len(head),
+        written_octets=len(written),protocol_version=pl.version,protocol_byte_order=pl.byte_order,
+        protocol_address_granularity=pl.address_granularity,timing_run=pl.timing_values,
+        re_read_protocol_maxima=(again.protocol_layer.max_cto,again.protocol_layer.max_dto,
+            third.protocol_layer.max_cto,third.protocol_layer.max_dto),
+        re_read_communication_mode=str(again.protocol_layer.communication_mode),
+        exported_mapping_keys=len(payload),
+        exported_symbol_link=str(payload["measurements"][0]["symbol_link"]))
 
 
 def a2l_description_u32(contract,p,value):
