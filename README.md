@@ -48,6 +48,7 @@ optional standards-based bindings; no mandatory runtime, middleware, OS, program
 | [Requirements and trace](specification/requirements.md) | Scope and verification obligations |
 | [Standards research](specification/references.md) | Existing approaches, applicability and licensing boundaries |
 | [Governance](governance/README.md) | Approval, release, ownership and adoption gates |
+| [Terminology](specification/interoperability.md#terminology) | The corpus's terms of art, defined as this repository uses them |
 
 ## Use locally
 

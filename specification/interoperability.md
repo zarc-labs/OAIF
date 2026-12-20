@@ -279,3 +279,75 @@ papered over by inventing a record field. Structural validation of a verdict aga
 therefore possible from the published schema, while an offer or requirement document remains
 validated exactly as before.
 
+## Terminology
+
+The corpus leans on a set of terms of art that no glossary defined. They are defined here as this
+repository uses them, each against the artifact that fixes its meaning. Where a word carries more
+than one distinct sense in the tree, both senses are named rather than merged into a comfortable
+single meaning. The root README references this section.
+
+- **binding** — a declaration of exactly how a target technology represents the meaning of a
+  contract and how observable behavior is preserved (`specification/interoperability.md`, first
+  section). In the catalog a binding is one of the technology targets, classified WIRE, MODEL or
+  NATIVE (`bindings/README.md`). In this candidate a binding is expressed as a binding review
+  record — a review artifact, never a runtime plugin — and its validity is distinct from mapping
+  eligibility.
+- **binding review record** — the artifact `schemas/binding.schema.json` defines: one mapping entry
+  per source member with a classification (`exact`, `conditional`, `lossy`, `unsupported`),
+  assumptions and evidence references. `validate_binding` answers `REQUIRED_MAPPING_BLOCKED` or
+  `REVIEW_REQUIRED`; neither answer is connection permission, and a structurally valid negative
+  review record still exits successfully.
+- **campaign** — the tree uses this word in two distinct senses and it has no single meaning.
+  (1) One of the nine qualification campaigns per catalog target declared by
+  `oaif/qualification.py` (`edition_and_rights`, `native_implementations`, `data_semantics`,
+  `interaction_behavior`, `negative_and_evolution`, `timing_and_resources`, `trust_and_safety`,
+  `deployment_and_devices`, `independent_review`), each in state `PASS`, `FAIL`, `NOT_RUN` or
+  `PLANNED`. (2) Informally, a consolidated verification test run recorded with its date and
+  revision in `governance/verification.md` ("expanded campaign", "authoring-campaign record").
+  Which sense is meant is decided by context; the qualification sense is the normative one.
+- **candidate** — the status of this repository's baseline: `FROZEN_REVIEW_CANDIDATE`, published as
+  `candidate_state` (`governance/design-freeze.md`, `governance/verification.md`). A proposed
+  OAIF 3.0.0 baseline under review, not an approved normative standard or production release; a
+  candidate asserts nothing about itself as qualified.
+- **freeze** — two linked artifacts: the owner-directed freeze decision of 2026-12-19 that makes
+  the tree a fixed engineering reference point (`governance/design-freeze.md`), and the freeze
+  manifest `governance/baseline-3.0.0.json`, which pins one `(path, size, sha256)` row per tracked
+  file. Changes travel through freeze change control with a regenerated manifest; the manifest
+  attests tracked files only, and a freeze grants no release authorization.
+- **model artifact** — the tree uses this phrase in three distinct senses and it has no single
+  meaning. (1) The eight restricted native-syntax model projection documents catalogued in
+  `examples/README.md` (obligation OAIF2-042). (2) An AI model's
+  artifact referenced from the `ai` facet — "model artifact reference, digest, version, intended
+  use, uncertainty and fallback" (`oaif/models.py`, `specification/profiles.md`). (3) Any evidence
+  artifact supplied to qualification intake (`bindings/README.md`). Context decides which is meant.
+- **observation** — the informal name of the synthetic, non-actuating uint32 review value the
+  executable binding slices exchange (`examples/bindings/observation.yaml`; the slice records in
+  `governance/verification.md` describe each exchange as carrying "the observation"). Several
+  contract examples carry the same name for the same reason. The specification never defines the
+  word; it is example vocabulary, not a normative term.
+- **obligation** — (1) primarily, a normative requirement row `OAIF2-nnn` in
+  `specification/requirements.md` ("Proposed obligation"), traced to named test evidence; that
+  register is the record for verification obligations. (2) A MUST/SHOULD statement of the
+  specification in the RFC 2119 sense (`specification/core.md`). (3) A facet-level duty, such as
+  the adaptation facet's state transfer, interruption, isolation and revalidation obligations
+  (`specification/architecture.md`) accumulated across a composition graph.
+- **profile** — a named specialization declared in `schemas/profiles.json`: required facets, a
+  `critical_path` flag and optional conflict or member-kind constraints. Contracts declare
+  profiles; specialized requirements are additive profiles, not new languages; the checker reads
+  the registry instead of restating it; and a profile the registry gives the `trust` facet turns
+  the offer's qualification evidence into a mandatory matching condition (above).
+- **qualified** — a binding or catalog target is qualified only when independently approved
+  qualification evidence exists for its stated scope. This repository records `fully_qualified: 0`
+  with all catalogued targets in the qualification backlog; qualification intake answers at best
+  `EVIDENCE_PRESENT_REVIEW_REQUIRED` and never "qualified"; and changing a status string is not
+  approval (`bindings/README.md`).
+- **settled verdict** — a hosted CI run that completed with a conclusion (`success` or `failure`),
+  as opposed to a queued or in-flight run, which is never one. The freeze record's
+  `last_settled_verdict_run`, `last_settled_verdict_tests` and `last_settled_verdict_revision`
+  fields each name one, and every ledger row in `governance/verification.md` records one run, one
+  revision and one trigger (`CONTRIBUTING.md`, `oaif/baseline.py`).
+- **slice** — the `EXECUTABLE_SLICE` state of a catalog entry: a limited reference profile that is
+  implemented and for which the repository includes mandatory executable tests, classified WIRE,
+  MODEL or NATIVE. The label is not a test result or full protocol conformance: a slice proves an
+  exercise ran, not that a binding is qualified (`bindings/README.md`).
+
