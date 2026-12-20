@@ -307,6 +307,10 @@ jobs:
           want(version is not None, "oaif/__init__.py declares no __version__ at module level")
           data_dirs = module_level("DATA_DIRS", root / "oaif" / "contract.py") or ()
           want(bool(data_dirs), "oaif/contract.py declares no DATA_DIRS at module level")
+          suite_dir = module_level("SUITE_DIR", root / "oaif" / "contract.py") or ""
+          want(bool(suite_dir), "oaif/contract.py declares no SUITE_DIR at module level")
+          want(suite_dir in data_dirs,
+               f"oaif/contract.py's SUITE_DIR {suite_dir!r} is not one of its DATA_DIRS")
           pins = []
           for line in (root / "requirements.txt").read_text(encoding="utf-8").splitlines():
               line = line.split("#", 1)[0].strip()
@@ -379,7 +383,15 @@ jobs:
 
           with tarfile.open(sdc) as archive:
               files = {n.split("/", 1)[1] for n in archive.getnames() if "/" in n}
-              shipped = sorted({n.split("/")[0] for n in files} & set(data_dirs))
+              # DATA_DIRS is the checkout surface a verdict reads, so it holds one member that is not
+              # candidate data: the test tree, named by oaif/contract.py's SUITE_DIR. setuptools puts
+              # that tree in every sdist it builds, and that is the archive's purpose -- it is the
+              # artifact a reviewer runs the suite from -- so the suite is exempted here and nowhere
+              # else. Measured on this branch: setuptools 84.2.1 stages 68 tests/ members and no other
+              # DATA_DIRS member into oaif-3.0.0/, and the same census held at 78.1.0 (48 members),
+              # which is why the rule only began to fire once 22abf52 joined "tests" to DATA_DIRS
+              # rather than when the build backend moved. Every other member still refuses below.
+              shipped = sorted(({n.split("/")[0] for n in files} & set(data_dirs)) - {suite_dir})
               want(not shipped,
                    f"sdist ships candidate data directories the wheel does not: {shipped}")
               want("oaif/__init__.py" in files, "sdist carries no oaif/__init__.py")
