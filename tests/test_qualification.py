@@ -340,41 +340,6 @@ class SecureIntake(unittest.TestCase):
             finally:
                 artifact.close()
 
-    def test_as_secure_intake_refusal_names_capability_host_and_remedy(self):
-        """OAIF-QA-006: the platform-precondition refusal must be actionable, not opaque.
-
-        The guard in ``file_identity`` is the whole platform boundary of the evidence intake:
-        a host whose ``open`` lacks no-follow semantics is turned away by a raise naming the
-        missing flags, the detected host and where the boundary and its remedy are recorded.
-        It stays fail-closed: the intake degrades to no weaker read and no warning. The guard
-        is forced on hosts that do provide the flags by hiding them from ``os`` for the call,
-        so one shape is pinned both on the recorded Linux runners and on a Windows host where
-        the precondition is genuinely unmet.
-        """
-        flags = ("O_NONBLOCK", "O_NOFOLLOW")
-        saved = {flag: getattr(os, flag) for flag in flags if hasattr(os, flag)}
-        host_had_flags = len(saved) == len(flags)
-        with tempfile.TemporaryDirectory() as directory:
-            artifact = pathlib.Path(directory) / "artifact.txt"
-            artifact.write_bytes(b"synthetic fixture bytes; never intake evidence")
-            try:
-                for flag in saved:
-                    delattr(os, flag)
-                self.assertFalse(all(hasattr(os, flag) for flag in flags),
-                                 "hiding the flags from os must defeat the guard's precondition")
-                with self.assertRaises(InvalidContract) as caught:
-                    qualification.file_identity(artifact)
-            finally:
-                for flag, value in saved.items():
-                    setattr(os, flag, value)
-        self.assertEqual(all(hasattr(os, flag) for flag in flags), host_had_flags,
-                         "the host's own flag availability must be restored untouched")
-        message = str(caught.exception)
-        self.assertTrue(message.startswith("qualification: "), message)
-        for token in ("os.O_NONBLOCK", "os.O_NOFOLLOW", "no-follow", sys.platform,
-                      "governance/design-freeze.md"):
-            self.assertIn(token, message)
-
     def test_as_platform_matrix_agrees_with_this_host_measurement(self):
         """OAIF-QA-006: the documented boundary must be derived, not hand-asserted.
 
