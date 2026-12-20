@@ -20,8 +20,8 @@ from oaif.contract import (ROOT, InvalidContract, canonical, digest, load,
 from oaif.digest_index import (ARTIFACT_SET, CATALOG_ARTIFACT, COLLATION, FORMAT, NOT_CANONICAL,
                                artifact_id, artifact_pins, baseline_agreement, build,
                                canonical_bytes, catalog_sha256, discover, index_sha256,
-                               qualification_artifacts, read_artifact, record_target, sort_paths,
-                               summary, verify, write)
+                               qualification_artifacts, output_target, read_artifact,
+                               record_target, sort_paths, summary, verify, write)
 from oaif.qualification import template
 
 
@@ -432,15 +432,16 @@ class DigestIndexChecks(unittest.TestCase):
             invented["artifacts"][7] = {"sha256": "0" * 64}
             with self.assertRaises(InvalidContract):
                 verify(invented)
-            # The record writer is held to the same destination rule as every path this module
-            # reads: an absolute path, a traversal, a dot or empty segment, a Windows separator
-            # and a non-path are refusals rather than a write somewhere the index does not
-            # attest. Each is a near-miss of the one shape the rule admits.
-            for target in ("", "/tmp/index.json", "governance/../index.json",
+            # The record writer's RELATIVE destination is held to the same rule as every path this
+            # module reads: an empty string, a traversal, a dot or empty segment, a Windows
+            # separator and a non-path are refusals rather than a write somewhere the index does not
+            # attest. Each is a near-miss of the one relative shape the rule admits. An absolute
+            # destination is the other half of the writer's contract, and it is asserted below
+            # rather than refused here, because the step that assembles this record in CI writes it
+            # outside the checkout it attests.
+            for target in ("", "governance/../index.json",
                            "governance/./index.json", "governance//index.json",
-                           "governance/", "governance\\index.json",
-                           str(ROOT / "governance" / "index.json"),
-                           str(pathlib.Path(directory) / "index.json"), 7):
+                           "governance/", "governance\\index.json", 7):
                 with self.subTest(target=repr(target)):
                     with self.assertRaises(InvalidContract):
                         write(self.index, target, root=root)
@@ -450,15 +451,41 @@ class DigestIndexChecks(unittest.TestCase):
             self.assertEqual(write(self.index, "index.json", root=root),
                                  (root / "index.json").stat().st_size)
             self.assertEqual((root / "index.json").read_bytes(), canonical_bytes(self.index))
-            # And the resolver the writer joins through is the one rule: the same target set is
-            # refused by record_target before any byte is written.
+            # An absolute destination lands where it was named and nowhere else. This is the shape
+            # ``.github/workflows/verify.yml:561`` uses for the durable evidence bundle, so the
+            # positive case is the production case: bytes at the named path, and the attested tree
+            # unchanged by a write that was pointed outside it.
+            inventory = sorted(str(p.relative_to(root)) for p in root.rglob("*"))
+            with tempfile.TemporaryDirectory() as elsewhere:
+                target = pathlib.Path(elsewhere) / "digest-index.json"
+                self.assertEqual(write(self.index, str(target), root=root),
+                                 target.stat().st_size)
+                self.assertEqual(target.read_bytes(), canonical_bytes(self.index))
+                self.assertEqual(sorted(str(p.relative_to(root)) for p in root.rglob("*")),
+                                 inventory, "an absolute destination also wrote in the tree")
+            # A Windows-shaped destination is a root only where the host has drive roots. A POSIX
+            # writer says so instead of creating a file named ``Z:\x``, and the classification, not
+            # the write, is what is asserted on the other host.
+            windows_style = "Z:/audit-digest-index/index.json"
+            if os.name == "nt":
+                self.assertEqual(output_target(windows_style, root=root),
+                                 pathlib.Path(windows_style))
+            else:
+                with self.assertRaises(InvalidContract):
+                    output_target(windows_style, root=root)
+            # And the resolver a relative target joins through is still the one rule: an absolute
+            # path and a traversal are refused by record_target before any byte is written, because
+            # that function's whole subject is a path inside the tree.
             for target in ("../outside.json", str(pathlib.Path(directory) / "index.json")):
                 with self.subTest(target=repr(target)):
                     with self.assertRaises(InvalidContract):
                         record_target(target, root=root)
             self.assertEqual(record_target("governance/index.json", root=root),
                                  root / "governance" / "index.json")
-            # PYP-09: the digest-index writer and the freeze-manifest writer are held to one rule.
+            # PYP-09 held as far as its premise goes: the digest-index writer and the freeze-manifest
+            # writer share one rule for a relative destination, and differ on exactly one shape --
+            # an absolute target -- because one of the two outputs is committed bytes and the other
+            # is an uploaded artifact that lives outside the checkout by design.
             # ``baseline.write`` builds the manifest and verifies it before it looks at the
             # destination, and on this branch neither step can pass (the freeze record is re-pinned
             # once, at integration), so the build and the verify are replaced with stand-ins and
@@ -493,26 +520,38 @@ class DigestIndexChecks(unittest.TestCase):
                                           side_effect=lambda *parts: root.joinpath(*parts)):
                     return baseline.write(1, 1, "a" * 40, None, target)
 
-            # The target set both writers refuse: an absolute path, a Windows separator, a
-            # traversal and a POSIX-absolute path -- the last refused by the freeze writer through
-            # the resolver it joins with, which refuses an absolute part.
-            for target in ("/tmp/index.json", "governance/../index.json",
-                           "governance\\index.json", str(ROOT / "governance" / "index.json")):
+            # The relative malformations both writers refuse: a traversal and a Windows separator,
+            # the last reaching a path the resolver would join rather than one it would attest. Each
+            # writer is shown refusing it, so the shared rule is a measurement and not a quote.
+            for target in ("governance/../index.json", "governance\\index.json"):
                 with self.subTest(target=repr(target)):
                     with self.assertRaises(InvalidContract):
                         freeze_writer(target)
                     with self.assertRaises(InvalidContract):
                         write(self.index, target, root=root)
+            # The one shape they differ on, asserted in both directions. A POSIX-absolute path and
+            # the repository's own absolute manifest path are refusals for the freeze writer, which
+            # only ever writes committed bytes into the tree, and destinations for this writer, whose
+            # only production caller parks the record in the CI evidence directory. The acceptance
+            # side is asserted through ``output_target``, the resolver, so that naming a real path
+            # proves the classification without creating the file.
+            for target in ("/tmp/index.json", str(ROOT / "governance" / "index.json")):
+                with self.subTest(target=repr(target)):
+                    with self.assertRaises(InvalidContract):
+                        freeze_writer(target)
+                    self.assertEqual(output_target(target, root=root), pathlib.Path(target))
             self.assertEqual(sorted(p.name for p in (root / "governance").iterdir()), [],
                              "a refused target wrote a file anyway")
-            # The two writers now share one destination rule, and this block records that closure
-            # rather than the difference it used to be. ``baseline.write`` resolves its target
-            # through ``repository_target``, the single containment rule both records are held to,
-            # and that rule refuses the same shapes this module refuses: a dot segment, a trailing
-            # separator, an empty segment. The one shape that is still not a refusal for the freeze
-            # writer is the empty target, because ``out or MANIFEST`` substitutes the default
-            # manifest path before the rule ever sees it -- a default, not a caller escape.
-            # Each direction is asserted rather than assumed, so the closure stays visible work and
+            # The two writers share the rule for every shape a relative target can get wrong, and
+            # this block records that overlap rather than the difference it used to be.
+            # ``baseline.write`` resolves its target through ``repository_target``, the containment
+            # rule a committed record is held to, and that rule refuses the same shapes this module
+            # refuses for a relative destination: a dot segment, a trailing separator, an empty
+            # segment. The one shape where the two are deliberately not the same is an absolute
+            # target, asserted above in both directions. The one shape that is still not a refusal
+            # for the freeze writer is the empty target, because ``out or MANIFEST`` substitutes the
+            # default manifest path before the rule ever sees it -- a default, not a caller escape.
+            # Each direction is asserted rather than assumed, so the overlap stays visible work and
             # not a silent agreement between them.
             with self.assertRaises(InvalidContract):
                 write(self.index, "", root=root)
@@ -554,9 +593,9 @@ class DigestIndexChecks(unittest.TestCase):
 
     def test_idc_write_emits_the_digested_record_verbatim(self):
         # The persistence path is the declared normalized form: canonical JSON plus one
-        # final LF that the digest excludes. The destination is a repository-relative path
-        # inside the tree being attested, which is the rule the writer holds it to; the
-        # refusals for a destination outside that rule are in test_refusal_paths_fail_closed.
+        # final LF that the digest excludes. The destination here is the repository-relative
+        # spelling; an absolute one is honoured too, and what a relative destination may not be is
+        # asserted in test_refusal_paths_fail_closed.
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
             target = root / "index.json"
