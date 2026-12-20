@@ -87,6 +87,11 @@ jobs:
           # requirements-verification.txt, which declares the environment under test. 7.18.0 is
           # the revision measured against this tree; changing it changes the reported figures, so
           # it moves as a reviewed edit and the record below names what ran.
+          # The same pin is written a second time by `.github/workflows/verify-coverage.yml`, in its
+          # "Install the coverage tool at an exact version" step, because that job measures the candidate
+          # on a pull request and this one measures it on a push -- two events, one instrument. `tests/
+          # test_cli_surface.py::test_cli_ci_inline_installs_resolve_to_one_authority_per_distribution`
+          # refuses the day one copy moves alone, and a bump is a reviewed edit to BOTH lines.
           python -m pip install coverage==7.18.0
       - name: Record the instrument and the commit under measurement
         run: |

@@ -296,6 +296,119 @@ def bounded_child_calls(*paths):
     return sorted(rows)
 
 
+INSTALL_LINE = re.compile(r"pip[0-9.]*\s+install\b(?P<args>.*)$")
+INSTALL_SPEC = re.compile(r"(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)"
+                          r"(?:\s*\[[^\]]*\])?\s*==\s*"
+                          r"(?P<version>\$\{?[A-Za-z_][A-Za-z0-9_]*\}?|[0-9][0-9A-Za-z.]*)")
+LOOSE_SPEC = re.compile(r"(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)"
+                        r"(?:\s*\[[^\]]*\])?\s*(?P<op>>=|<=|~=)\s*"
+                        r"(?P<version>[0-9][0-9A-Za-z.*]*|\$\{?[A-Za-z_][A-Za-z0-9_]*\}?)")
+SHELL_ASSIGN = re.compile(r"^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)=(['\"]?)([^'\"]+)\2")
+VAR_TOKEN = re.compile(r"\$\{?([A-Za-z_][A-Za-z0-9_]*)\}?")
+
+
+def inline_installs(texts, pinned_names):
+    """``(specs, other_lines)`` for every ``pip install`` in a set of workflow texts.
+
+    ``specs`` are the installs this directory decides a version for; each row carries the distribution,
+    the version the file resolves to, how it got that version (``literal``, ``from-env``, ``unresolved``),
+    the step's whole script, and whether a committed requirement file already pins the same distribution.
+    ``other_lines`` are the installs left out of the rules on purpose -- a ``-r`` file (which IS the
+    authority the rules ask for) and a target the shell builds at run time, such as ``verify.yml:247``'s
+    ``$backend``, the wheel this repository just built, which no static version could name.
+
+    Rows come from the parsed document, never from the file's text: a comment can say ``coverage==9.9.9``
+    and install nothing, exactly the shape ``suite_job_checkouts`` records for ``fetch-depth``. The
+    indirection is resolved through the mappings GitHub itself would use (workflow ``env``, job ``env``,
+    step ``env``, then a shell assignment in the same script), because ``verify-typing.yml`` declares
+    ``MYPY_VERSION`` in a job-level ``env`` block and no grep of the install line can see it.
+    """
+    specs, other = [], []
+    for name, text in sorted(texts.items()):
+        try:
+            doc = yaml.safe_load(text)
+        except yaml.YAMLError:
+            continue  # an unparseable workflow starts no job; `job_env_rejections` is that gate
+        if not isinstance(doc, dict):
+            continue
+        workflow_env = (doc.get("env") or {}) if isinstance(doc.get("env"), dict) else {}
+        for job_id, job in sorted(((doc.get("jobs") or {}) or {}).items()):
+            job_env = dict(workflow_env)
+            job_env.update((job or {}).get("env") or {})
+            for step in (job or {}).get("steps") or []:
+                run = str((step or {}).get("run") or "")
+                if "pip" not in run:
+                    continue
+                env = dict(job_env)
+                env.update((step or {}).get("env") or {})
+                assigned = {}
+                for line in run.splitlines():
+                    match = SHELL_ASSIGN.match(line.strip().split("&&")[0].strip())
+                    if match and not line.strip().startswith("#"):
+                        assigned[match.group(1)] = match.group(3)
+                for position, line in enumerate(run.splitlines(), 1):
+                    stripped = line.strip()
+                    if stripped.startswith("#") or "install" not in stripped:
+                        continue
+                    found = INSTALL_LINE.search(stripped)
+                    if not found:
+                        continue
+                    args = found.group("args")
+                    if re.search(r"(^|\s)(-r|--requirement)(\s|=)", args):
+                        other.append((name, str(job_id), position, "requirement-file"))
+                        continue
+                    matched = list(INSTALL_SPEC.finditer(args))
+                    if not matched:
+                        ranged = list(LOOSE_SPEC.finditer(args))
+                        for spec in ranged:
+                            specs.append({"workflow": name, "job": str(job_id), "line": position,
+                                          "dist": dist_name(spec.group("name")),
+                                          "version": spec.group("version"), "kind": "range",
+                                          "run": run, "loose": True,
+                                          "also_pinned": dist_name(spec.group("name")) in pinned_names})
+                        if ranged:
+                            continue
+                        other.append((name, str(job_id), position, "no-version-spec"))
+                        continue
+                    for spec in matched:
+                        version = spec.group("version")
+                        kind = "literal"
+                        variable = VAR_TOKEN.fullmatch(version)
+                        if variable:
+                            value = env.get(variable.group(1), assigned.get(variable.group(1)))
+                            kind = "from-env" if value is not None else "unresolved"
+                            version = str(value) if value is not None else version
+                        specs.append({"workflow": name, "job": str(job_id), "line": position,
+                                      "dist": dist_name(spec.group("name")), "version": version,
+                                      "kind": kind, "run": run, "loose": bool(LOOSE_SPEC.search(args)),
+                                      "also_pinned": dist_name(spec.group("name")) in pinned_names})
+    return specs, other
+
+
+def unnamed_duplicates(specs):
+    """``(dist, workflow, missing)`` for each install whose file never names the other files it copies.
+
+    A distribution installed by two workflows is one decision written twice. Nothing here forbids that --
+    deleting an install would delete a measurement -- but from either file the duplication has to be
+    readable, so a bump that moves one copy and not the other can be noticed by the person holding one file.
+    """
+    rows = []
+    by_dist = {}
+    for row in specs:
+        by_dist.setdefault(row["dist"], set()).add(row["workflow"])
+    for dist, files in sorted(by_dist.items()):
+        if len(files) < 2:
+            continue
+        for row in specs:
+            if row["dist"] != dist:
+                continue
+            missing = sorted(other for other in files
+                             if other != row["workflow"] and other not in row["run"])
+            if missing:
+                rows.append((dist, row["workflow"], missing))
+    return rows
+
+
 def stated_count(text):
     """A count the bullet states as "(13 modules)" or as a leading word, or None when it states none."""
     match = (re.search(r"\((\d+|[a-z]+)\s+modules?\)", text)
@@ -1320,6 +1433,119 @@ class CliSurface(unittest.TestCase):
                               ("twice.yml", "probe", -1, "checkout-steps=2")],
                              "control: a second checkout is reported alongside a sentinel rather than "
                              "averaged, because the later one is the tree the suite actually sees")
+
+    def test_cli_ci_inline_installs_resolve_to_one_authority_per_distribution(self):
+        """Every version a workflow installs for itself must be readable, single, and not a second pin.
+
+        Audit item OAIF-QA-022's coverage work left a shape behind that no gate could see. Measured on this
+        tree: `.github/workflows/coverage-report.yml:90` and `.github/workflows/verify-coverage.yml:187`
+        both run ``python -m pip install coverage==7.18.0``, in two files that neither mention each other
+        nor the fact that the same instrument version is declared twice. The two copies agree today because
+        a person remembered to move them together. Nothing in the suite notices the day one moves alone,
+        and then the push report and the pull-request report measure with two different instruments while
+        both say they measured coverage -- which is the same class of defect this directory has now caught
+        twice from the other direction (`job_env_rejections`, where a workflow that could not parse made 11
+        runs look alive, and `suite_job_checkouts`, where a shallow fetch let a job publish a figure it
+        could not have produced).
+
+        The rule is deliberately not "one copy". Deleting ``coverage-report.yml`` would break
+        ``test_cli_surface.py``'s own census of jobs that run the suite, and folding the pin into a new
+        ``requirements-tooling.txt`` would move it outside the two files the published dependency inventory
+        derives from -- ``test_research_coverage_register.py:107`` reads the component count as
+        "N from `requirements.txt`, M from `requirements-verification.txt`", so an instrument pinned in a
+        third file would be a dependency the record does not enumerate. What is refused instead, at the
+        install sites as they stand:
+
+        * a version the reading cannot resolve -- an install whose revision comes from a variable no
+          ``env`` mapping or assignment in that file declares;
+        * a range (``>=``, ``<=``, ``~=`) instead of an exact pin, which would let the runner pick a
+          revision the report never names;
+        * one distribution resolving to two different versions anywhere in the directory;
+        * an inline install of a distribution a committed requirement file already pins, which makes two
+          authorities for one instrument and the later install wins;
+        * a copy written twice that cannot be seen from either file.
+
+        The census is structural (parsed steps, comment lines skipped), and each refusal below is shown
+        live by perturbing the real file text and re-running the same function.
+        """
+        pinned = requirement_names(RUNTIME_PINS) | requirement_names(VERIFICATION_PINS)
+        real = {path.name: path.read_text(encoding="utf-8") for path in REPO.glob("*.yml")}
+        specs, other = inline_installs(real, pinned)
+
+        self.assertGreaterEqual(len(real), 5, "the workflow census is not reading this directory")
+        self.assertGreaterEqual(len(specs), 2, "no inline install was found, so every assertion below "
+                                "would pass on an empty list -- the failure shape this suite keeps hitting")
+        self.assertGreaterEqual(len(other), 2, "the out-of-scope arms are empty, which means the parse "
+                                "is not seeing the installs that should NOT be ruled on either")
+
+        unresolved = [row for row in specs if row["kind"] == "unresolved"]
+        self.assertEqual(unresolved, [], "an install takes its version from a variable the file never "
+                         f"declares: {[(r['workflow'], r['dist'], r['version']) for r in unresolved]}")
+        ranged = [row for row in specs if row["loose"]]
+        self.assertEqual(ranged, [], f"an install declares a range instead of an exact revision: "
+                         f"{[(r['workflow'], r['dist']) for r in ranged]}")
+        versions = {}
+        for row in specs:
+            versions.setdefault(row["dist"], set()).add(row["version"])
+        diverged = {dist: sorted(seen) for dist, seen in versions.items() if len(seen) > 1}
+        self.assertEqual(diverged, {}, "these distributions resolve to more than one version across the "
+                         f"directory, so two jobs measure with two instruments: {diverged}")
+        doubled = [row for row in specs if row["also_pinned"]]
+        self.assertEqual(doubled, [], "an inline install duplicates a distribution a committed "
+                         f"requirement file already pins: {[(r['workflow'], r['dist']) for r in doubled]}"
+                         " -- say which authority wins rather than letting the install order decide")
+        self.assertEqual(unnamed_duplicates(specs), [], "these installs are written in more than one "
+                         "workflow without naming the sibling copies, so a bump can move one file and "
+                         "leave the other behind unread: see the install step in each file listed")
+
+        def counts(rows):
+            return {row["dist"] for row in rows if row["version"] == "7.18.0"}
+
+        self.assertEqual(counts(specs), {"coverage"}, "control: the census does not read the coverage "
+                         "install this lane is about, so nothing above can be believed")
+
+        diverging = dict(real)
+        source = diverging["coverage-report.yml"]
+        diverging["coverage-report.yml"] = source.replace("python -m pip install coverage==7.18.0",
+                                                         "python -m pip install coverage==7.17.0")
+        self.assertEqual(source.count("python -m pip install coverage==7.18.0"), 1,
+                         "control anchor: the install line this arm perturbs is not the one shipped")
+        moved_specs, _ = inline_installs(diverging, pinned)
+        moved_versions = {}
+        for row in moved_specs:
+            moved_versions.setdefault(row["dist"], set()).add(row["version"])
+        self.assertEqual(moved_versions.get("coverage"), {"7.18.0", "7.17.0"},
+                         "control: one copy moving alone must read as two versions of one instrument")
+
+        unresolvable = dict(real)
+        typing_text = unresolvable["verify-typing.yml"]
+        unresolvable["verify-typing.yml"] = typing_text.replace("MYPY_VERSION: '2.5.0'",
+                                                               "TYPING_TOOL_VERSION: '2.5.0'")
+        self.assertEqual(typing_text.count("MYPY_VERSION: '2.5.0'"), 1,
+                         "control anchor: the env declaration this arm perturbs is not the one shipped")
+        hidden, _ = inline_installs(unresolvable, pinned)
+        self.assertIn("unresolved", [row["kind"] for row in hidden if row["dist"] == "mypy"],
+                      "control: an indirection the file no longer resolves must not read as a pin")
+
+        widened = dict(real)
+        widened["verify-coverage.yml"] = real["verify-coverage.yml"].replace(
+            "python -m pip install coverage==7.18.0", "python -m pip install 'coverage>=7.18.0'")
+        loose, _ = inline_installs(widened, pinned)
+        self.assertIn("coverage", [row["dist"] for row in loose if row["loose"]],
+                      "control: a range where an exact revision used to sit must be refused")
+
+        authority = requirement_names(RUNTIME_PINS) | requirement_names(VERIFICATION_PINS) | {"coverage"}
+        shadowed, _ = inline_installs(real, authority)
+        self.assertIn("coverage", [row["dist"] for row in shadowed if row["also_pinned"]],
+                      "control: an instrument pinned in a requirement file AND installed inline must be "
+                      "reported as two authorities (fed as a pin set because writing a real row here would "
+                      "move the published dependency inventory the docstring declines to disturb)")
+
+        blinded = dict(real)
+        blinded["coverage-report.yml"] = source.replace("verify-coverage.yml", "sibling-workflow.yml")
+        self.assertEqual(unnamed_duplicates(inline_installs(blinded, pinned)[0]),
+                         [("coverage", "coverage-report.yml", ["verify-coverage.yml"])],
+                         "control: a copy that stops naming the file it duplicates must be refused")
 
     def test_cli_no_probe_reaches_a_child_process_unbounded(self):
         """Every child process this tree starts, in the suite and in the shipped code, is bounded.
