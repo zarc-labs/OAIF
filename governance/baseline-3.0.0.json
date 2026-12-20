@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "f7e0b15aa891d19ca5597146dc2b59e527cbb2b5",
+  "source_revision": "b872acd05d375c877abdb05b29757fe9b71891a0",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -803,6 +803,11 @@
       "size": 4310
     },
     {
+      "path": "tests/probe_bounds.py",
+      "sha256": "1a2b3cf2c5dcbc8bcf4a8c080a758583ebe445b9fef6d6593d2d2ea96f22b1d9",
+      "size": 6695
+    },
+    {
       "path": "tests/test_artifact_classes.py",
       "sha256": "dcde688ccbfa78debd01ed1d9494e8b1dcc853d1024cca933b7ccf69c4f55cc5",
       "size": 15507
@@ -819,8 +824,8 @@
     },
     {
       "path": "tests/test_baseline.py",
-      "sha256": "f7d2d7b5b46df0bb68ea9f58c9f673e99c250f34005d708ad3dc63610b322a0a",
-      "size": 24400
+      "sha256": "6979de720b0329603dbc14e9a71e5b070cc71a993f36e0f3ea10ac08080fcf61",
+      "size": 24897
     },
     {
       "path": "tests/test_binding_catalog.py",
@@ -844,8 +849,8 @@
     },
     {
       "path": "tests/test_contract.py",
-      "sha256": "93cb10bc9528728714c3ffcf5cd3ac596ae155dc86a1cc0ba77ed5c76cc2ba68",
-      "size": 29597
+      "sha256": "b8a375a1933d3f8fcf071f34c435ab4b483f215beec3eb80e087696383bd12b0",
+      "size": 30812
     },
     {
       "path": "tests/test_contract_semantics.py",
@@ -864,13 +869,13 @@
     },
     {
       "path": "tests/test_freeze_integrity.py",
-      "sha256": "877b20e2bda42b102853ea7da7e77f8bafc170a08c4be055bce8ef6b4cdf6d02",
-      "size": 22276
+      "sha256": "98b873cceece452357ebe85b419285b065265a918e17b158259967b50dd986a9",
+      "size": 22822
     },
     {
       "path": "tests/test_future_interoperability.py",
-      "sha256": "8a0b9b04c9f12a7a4460309cdfdb1858d78a19bf578fb4500c8f42fb4d1ab392",
-      "size": 5896
+      "sha256": "055a4de3cecf802159433f15cb9dbbe49b29b8d193ad9bb6a306e74b6442ebca",
+      "size": 6235
     },
     {
       "path": "tests/test_interop_matching_semantics.py",
