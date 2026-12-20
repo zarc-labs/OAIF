@@ -972,6 +972,38 @@ class CliSurface(unittest.TestCase):
                                                            runtime, verification)["unsupported"],
                       "control: an exclusion whose reason names nothing real must be refused")
 
+        # The trigger scope is part of the published scope, and it was the half that lied. The header
+        # claimed "the same base branches the consolidated verdict uses" while listing two of its three;
+        # ``pull_request.branches`` filters on the BASE branch, so every pull request toward the branch
+        # left out started no matrix run. Measured 2026-12-20: this workflow had never run at all, on
+        # any event, because every pull request in the campaign was based on the release lane.
+        def triggers_of(workflow_text):
+            doc = yaml.safe_load(workflow_text)
+            return doc["on"] if "on" in doc else doc[True]
+
+        def pr_bases(workflow_text):
+            pull = triggers_of(workflow_text).get("pull_request")
+            return sorted(pull["branches"]) if isinstance(pull, dict) else None
+
+        bases = pr_bases(text)
+        lane = CANDIDATE_VERSION
+        self.assertEqual(bases, pr_bases(VERIFY.read_text(encoding="utf-8")),
+                         "verify-portable.yml and verify.yml no longer read the same base branches, so "
+                         "the parity this file's trigger comment claims is false for one of the two")
+        self.assertIn(lane, bases, "the release lane this candidate is carried on is not a base the "
+                      "matrix will ever run for, which makes the workflow inert for every pull request "
+                      "that could fix it")
+        self.assertNotIn("push", triggers_of(text), "a push trigger here would make the breadth matrix a "
+                         "second queue on the verdict's own branches, which its header disclaims")
+        self.assertIn("workflow_dispatch", triggers_of(text), "without a dispatch trigger an operator "
+                      "cannot request a sweep outside a pull request, the only other way the header says "
+                      "a run can be produced")
+        narrowed = text.replace(f"branches: [{lane}, pre-main, main]", "branches: [pre-main, main]")
+        self.assertEqual(text.count(f"branches: [{lane}, pre-main, main]"), 1,
+                         "control anchor: the trigger line this arm perturbs is not the one shipped")
+        self.assertNotEqual(pr_bases(narrowed), pr_bases(VERIFY.read_text(encoding="utf-8")),
+                            "control: the parity arm above would not notice the omission it exists to catch")
+
     def test_cli_dependabot_groups_updates_and_names_the_regeneration(self):
         """Dependabot proposals must arrive bounded, and only with keys the schema documents.
 

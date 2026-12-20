@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "c31ae593c8f9daa7fb185add220eff6ceae20cd0",
+  "source_revision": "70aba3de4cdd967ce10c222dcc6f8b950d422740",
   "last_settled_verdict_run": 50659522854,
   "last_settled_verdict_tests": 650,
   "last_settled_verdict_revision": "33a4e3de7be08a52a4ea16dac89b3aaa7747414d",
@@ -74,8 +74,8 @@
     },
     {
       "path": ".github/workflows/verify-portable.yml",
-      "sha256": "948e8b604abe9000419a5cd2c55dedb562d60f4e9fcf5b4f8bdf9eafa03f54a6",
-      "size": 16162
+      "sha256": "3000363bddd14d30f9781acbc3ae2898da1143bd16d70abea601595cd3cacd19",
+      "size": 16709
     },
     {
       "path": ".github/workflows/verify-typing.yml",
@@ -929,8 +929,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "f57e6e8720f3ee05d9eda59ecea099f54a1f63bc92ee41c552097dfd1cbe37d9",
-      "size": 74574
+      "sha256": "638a7bd8f194b152e4f92c84cba7961166846489ce27fb18243542d73c17342e",
+      "size": 76964
     },
     {
       "path": "tests/test_composition_semantics.py",
