@@ -18,23 +18,12 @@ from .value import validate_value
 # which are carried in separate fields. Do not restate the literal here.
 from . import __version__ as PROFILE_VERSION
 
-PROFILES = {
-    "json_u32": ("data", "RFC 8259"),
-    "xml_u32": ("data", "XML 1.0 fifth edition"),
-    "cbor_u32": ("data", "RFC 8949"),
-    "protobuf_u32": ("data", "Protocol Buffers proto2"),
-    "msgpack_u32": ("data", "MessagePack specification"),
-    "can_payload_u32_le": ("data", "Classical CAN payload; OAIF little-endian signal mapping"),
-    "modbus_read_u32": ("read", "Modbus Application Protocol V1.1b3 response PDU"),
-    "http_openapi_u32": ("read", "HTTP/1.1 + OpenAPI 3.1.1 + JSON"),
-    "cloudevents_u32": ("event", "CloudEvents 1.0 structured JSON"),
-    "tcp_u32_be": ("data", "RFC 9293 TCP + OAIF fixed four-octet big-endian framing"),
-    "udp_u32_be": ("data", "RFC 768 UDP + OAIF four-octet big-endian datagram"),
-    "websocket_json_u32": ("data", "RFC 6455 WebSocket text message + RFC 8259 JSON"),
-    "avro_long_u32": ("data", "Apache Avro binary long constrained to uint32"),
-    "mqtt_publish_u32": ("event", "MQTT 3.1.1 bounded QoS 0 PUBLISH packet"),
-    "coap_read_u32": ("read", "RFC 7252 CoAP fixed synthetic JSON GET response"),
-}
+# The registry table lives in the dependency leaf ``oaif/profile_registry.py`` (OAIF-QA-007), so the
+# module that reports the catalogue can read the profile names without importing this module's
+# encoders. The binding keeps ``oaif.wire.PROFILES`` the very same dict object every existing reader,
+# schema cross-check and test already resolves, and this module stays the only place that derives
+# ``PROFILE_VERSION`` from the package above.
+from .profile_registry import WIRE_PROFILES as PROFILES
 DECIMAL = re.compile(rb"(?:0|[1-9][0-9]{0,9})\Z")
 
 # Derivation discipline. This module owns no limit that another artefact already owns.
