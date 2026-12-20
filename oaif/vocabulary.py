@@ -46,7 +46,7 @@ from typing import Any, Callable
 from . import models, native, wire
 from .catalog import ALL_PROFILES
 from .contract import (PROFILE_REGISTRY, PROFILE_REGISTRY_FILE, InvalidContract, ROOT, check_tree,
-                       fail, read_local_schema)
+                       fail, invalidate_schema_registry, read_local_schema)
 
 SCHEMA_DIR = "schemas"
 INTERFACE_SCHEMA = "interface.schema.json"
@@ -319,7 +319,14 @@ def verify(root: Path = ROOT) -> dict[str, Any]:
 
 
 def write(root: Path = ROOT) -> dict[str, Any]:
-    """Regenerate the derived blocks in place, then re-check the written tree."""
+    """Regenerate the derived blocks in place, then re-check the written tree.
+
+    A registry is a reading of files, not a watcher of them, so rewriting a schema here leaves any
+    cached reading of the old bytes behind. The re-check below must not be that stale reading, so
+    every root's registry is released when anything was written: the cache keys on the process's
+    own repository root, which is not necessarily ``root``, so naming one root could release an
+    entry nobody is about to read. Nothing is dropped when the tree was already in sync.
+    """
     blocks = render(root)
     written = []
     for name, blob in blocks.items():
@@ -327,8 +334,9 @@ def write(root: Path = ROOT) -> dict[str, Any]:
         if path.read_bytes() != blob:
             path.write_bytes(blob)
             written.append(f"{SCHEMA_DIR}/{name}")
+    dropped = invalidate_schema_registry() if written else 0
     report = verify(root)
-    return {**report, "written": written,
+    return {**report, "written": written, "registry_entries_dropped": dropped,
             "status": "WRITTEN" if report["status"] == "IN_SYNC" else "DRIFT_REMAINS"}
 
 
