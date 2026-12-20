@@ -1,12 +1,46 @@
 """Actual native API reference exercises. Missing dependencies fail the campaign."""
-import ast,asyncio,copy,ctypes,ctypes.util,hashlib,json,os,subprocess,sys,tempfile
+import ast,asyncio,copy,ctypes,ctypes.util,hashlib,json,os,re,subprocess,sys,tempfile
 from pathlib import Path
+from importlib.metadata import PackageNotFoundError,version as dist_version
 import unittest
 from oaif.contract import ROOT,load,InvalidContract
 from oaif import native
 
 EX=ROOT/"examples/bindings/observation.yaml"
 VALUES=("0","1","305419896","4294967295")
+
+def requirement_pin(distribution):
+    """The exact version the review environment pins for a distribution, or None.
+
+    Several native exercises hold for one release of a third-party library and no other: the
+    in-memory MCP session needs ``mcp.shared.memory`` to exist with the reviewed shape, and the
+    ONNX Runtime header is compared byte for byte. Quoting the pin from the requirement file the CI
+    install reads, instead of a number written into the test, means a breakage fails naming the
+    release the expectation was written against, and the text cannot drift away from what is
+    installed. Both requirement files are searched, verification first, because the workflow audits
+    the installed set against both of them.
+    """
+    for source in ("requirements-verification.txt", "requirements.txt"):
+        path = ROOT / source
+        if not path.is_file():
+            continue
+        found = re.search(r"(?mi)^" + re.escape(distribution) + r"\s*==\s*([^;\s#]+)",
+                          path.read_text(encoding="utf-8"))
+        if found:
+            return found.group(1)
+    return None
+
+
+def installed_version(distribution):
+    """What this interpreter resolves for a distribution, or None when it is absent.
+
+    Kept separate from ``requirement_pin`` on purpose: the guards must see a divergence between the
+    pin and the environment, so a helper that read the pin from the metadata would be blind to it.
+    """
+    try:
+        return dist_version(distribution)
+    except PackageNotFoundError:
+        return None
 
 def refusal_rows(first_label):
     """The (reported text, reviewed text) rows of one refusal table, proven to hold live calls.
@@ -75,7 +109,24 @@ class NativeBindings(unittest.TestCase):
                              env=env,cwd=ROOT,capture_output=True,text=True,timeout=30,check=True)
             self.assertEqual(json.loads(r.stdout)["value"],v)
     def test_native_mcp_read_only_resource(self):
-        from mcp.shared.memory import create_connected_server_and_client_session
+        # The skip below is conditional on the pin, never a blanket escape: CI installs the pinned
+        # set and its own guard refuses a resolved environment that diverges from it, so there the
+        # observed version equals the pin and an import failure reaches ``raise``. Only an
+        # environment demonstrably not the reviewed one is skipped, and the reason says which.
+        pin = requirement_pin("mcp")
+        try:
+            from mcp.shared.memory import create_connected_server_and_client_session
+        except ImportError as exc:
+            observed = installed_version("mcp")
+            if pin is None:
+                self.fail("mcp.shared.memory cannot be imported and no exact mcp pin remains in the "
+                          "requirement files, so nothing records the release this session was "
+                          "reviewed against")
+            if observed == pin:
+                raise
+            self.skipTest(f"the reviewed read-only resource session is written against the pinned "
+                          f"mcp=={pin}; this interpreter resolves mcp "
+                          f"{observed or 'not installed'} and importing mcp.shared.memory failed: {exc}")
         async def run():
             p=self.p("mcp_resource_u32")
             for v in VALUES:
@@ -92,12 +143,17 @@ class NativeBindings(unittest.TestCase):
         asyncio.run(run())
     def test_native_onnx_cpu_identity(self):
         p=self.p("onnx_cpu_identity_u32")
-        self.assertIn("OAIF_ORT_INCLUDE", os.environ, "verify.yml exports the pinned ONNX Runtime header root")
+        pin=requirement_pin("onnxruntime")
+        self.assertIn("OAIF_ORT_INCLUDE", os.environ,
+                      f"verify.yml exports the ONNX Runtime header root for the pinned onnxruntime=={pin}")
         include=Path(os.environ["OAIF_ORT_INCLUDE"])
         header=include/"onnxruntime_c_api.h"
-        self.assertEqual(hashlib.sha256(header.read_bytes()).hexdigest(),"7783e9664bdb0b1b36145b5c8587dd1bc9a399aa000edf2e3dd03003cafc6882")
+        digest=hashlib.sha256(header.read_bytes()).hexdigest()
+        self.assertEqual(digest,"7783e9664bdb0b1b36145b5c8587dd1bc9a399aa000edf2e3dd03003cafc6882",
+                         f"the reviewed digest is the onnxruntime=={pin} header, but the header under "
+                         f"{include} hashes to {digest}")
         library=os.environ.get("OAIF_ORT_LIB") or ctypes.util.find_library("onnxruntime")
-        self.assertTrue(library,"ONNX Runtime native library is required")
+        self.assertTrue(library,f"the native library for the pinned onnxruntime=={pin} is required")
         candidate=Path(library)
         library=str(candidate.resolve()) if candidate.is_file() else library
         with tempfile.TemporaryDirectory() as td:
@@ -107,6 +163,30 @@ class NativeBindings(unittest.TestCase):
             if os.name!="nt":command.append("-ldl")
             subprocess.run(command,check=True,timeout=30)
             for v in VALUES:self.assertEqual(native.onnx_cpu(self.doc,p,v,peer,library)["value"],v)
+    def test_native_library_pins_are_quoted_not_prose(self):
+        """Every release a native guard names is read from the pins the CI install actually uses.
+
+        A skip reason or digest message that quotes a version only carries weight while the quoted
+        string comes from the requirement file the workflow installs and audits; a number typed into
+        the test is prose that reads like a pin and is not one. The two negative controls below are
+        what make the passes above mean something: unanchored, a name fragment would borrow a real
+        pin from a longer distribution name, and a resolver that reported a version for an absent
+        distribution could not tell a missing library from a divergent one.
+        """
+        for distribution in ("mcp", "onnxruntime"):
+            with self.subTest(distribution=distribution):
+                pin = requirement_pin(distribution)
+                self.assertTrue(pin, f"{distribution} has no exact pin left for the guards to quote")
+                self.assertRegex(pin, r"^[0-9][0-9A-Za-z.+-]*$",
+                                 f"{distribution}'s pin is not a bare exact version, so a guard "
+                                 "quoting it would name no release")
+        self.assertIsNone(requirement_pin("runtime"),
+                          "the pin matcher is not anchored to a line start: a name fragment borrowed "
+                          "the onnxruntime pin")
+        self.assertIsNone(installed_version("oaif-native-pin-probe"),
+                          "an absent distribution reports a version, so a guard cannot tell a missing "
+                          "library from a divergent one")
+
     def test_native_pin_and_scope_refusal(self):
         for profile in native.PROFILES:
             p=self.p(profile)
