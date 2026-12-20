@@ -3,6 +3,7 @@ import copy
 import subprocess
 import unittest
 
+from oaif.artifacts import REVIEW_VALUE_FORMAT
 from oaif.contract import ROOT, InvalidContract, load
 from oaif.payload import pack, unpack
 
@@ -15,10 +16,10 @@ class PayloadChecks(unittest.TestCase):
         image = load(ROOT/"examples/ai_perception.yaml")
         image["types"]["Image"]["shape"] = [2,{"max":2}]
         cases = [(structured,value),
-                 (image,{"format":"oaif.value/2.0.0","type":"Image","value":{"shape":[2,2],"data":["0","1","2","255"]}})]
+                 (image,{"format":REVIEW_VALUE_FORMAT,"type":"Image","value":{"shape":[2,2],"data":["0","1","2","255"]}})]
         for kind, val in (("uint64","18446744073709551615"),("int64","-9223372036854775808"),
                           ("float64","3ff0000000000000"),("rational","1/3"),("bool",False),("unit",None)):
-            cases.append((structured,{"format":"oaif.value/2.0.0","type":kind,"value":val}))
+            cases.append((structured,{"format":REVIEW_VALUE_FORMAT,"type":kind,"value":val}))
         for contract, document in cases:
             with self.subTest(document=document):
                 blob = pack(contract,document)
@@ -50,3 +51,7 @@ process.stdout.write(enc(JSON.parse(fs.readFileSync(0,'utf8'))));"""
                 with self.assertRaisesRegex(InvalidContract, r"^payload: ") as caught:
                     unpack(contract, raw)
                 self.assertIn(phrase, str(caught.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()

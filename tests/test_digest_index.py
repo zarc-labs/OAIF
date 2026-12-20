@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from jsonschema import Draft202012Validator
+from oaif.baseline import MANIFEST
 from oaif.catalog import entries
 from oaif.contract import (ROOT, InvalidContract, canonical, digest, load,
                            read_local_schema, structural)
@@ -355,7 +356,7 @@ class DigestIndexChecks(unittest.TestCase):
         self.assertEqual(index_sha256(self.index), self.index["index_sha256"])
         self.assertEqual(independent_canonical(self.index) + b"\n",
                          canonical_bytes(self.index))
-        freeze = load(ROOT / "governance" / "baseline-2.0.0.json")
+        freeze = load(ROOT / MANIFEST)
         self.assertEqual(independent_canonical(freeze), canonical(freeze))
         self.assertEqual(set(freeze), set(read_local_schema("baseline.schema.json")["properties"]))
 

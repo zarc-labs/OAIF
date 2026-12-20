@@ -5,6 +5,7 @@ import subprocess
 import sys
 import unittest
 from jsonschema import Draft202012Validator
+from oaif.artifacts import REVIEW_VALUE_FORMAT
 from oaif.contract import (ROOT, InvalidContract, canonical, digest, inspect, load,
                            read_local_schema, validate, validate_binding)
 from oaif.composition import validate_composition
@@ -26,7 +27,7 @@ class FutureInteroperability(unittest.TestCase):
             with self.subTest(field=field),self.assertRaises(InvalidContract):
                 validate(broken)
         with self.assertRaisesRegex(InvalidContract,"independently admitted"):
-            validate_value(d,{"format":"oaif.value/2.0.0","member":"observation","value":"00"})
+            validate_value(d,{"format":REVIEW_VALUE_FORMAT,"member":"observation","value":"00"})
     def test_required_extension(self):
         d=fixture("temperature")
         key="org.example.future_semantics"
@@ -102,3 +103,7 @@ class FutureInteroperability(unittest.TestCase):
                          cwd=ROOT,capture_output=True,text=True)
         self.assertEqual(r.returncode,0,r.stderr)
         self.assertEqual(json.loads(r.stdout)["external_semantics"],"NOT_ASSESSED")
+
+
+if __name__ == "__main__":
+    unittest.main()

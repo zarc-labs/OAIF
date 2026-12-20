@@ -322,3 +322,7 @@ class NativeBindings(unittest.TestCase):
         self.assertEqual(len(written),1,"the observation is not recorded under ENVIRONMENT")
         self.assertIn("ENVIRONMENT",{getattr(t,"id",None) for n in ast.walk(tree)
                                     if isinstance(n,ast.Assign) for t in n.targets})
+
+
+if __name__ == "__main__":
+    unittest.main()

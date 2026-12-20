@@ -13,6 +13,7 @@ import json
 import unittest
 
 from oaif import wire
+from oaif.artifacts import REVIEW_VALUE_FORMAT
 from oaif.contract import (PRIMITIVES, ROOT, InvalidContract, canonical, check_range,
                            digest, load, validate)
 
@@ -564,7 +565,7 @@ class WireEncoding(unittest.TestCase):
                     blob = wire.encode(self.doc, p, str(n), **self.context(profile))
                     result = wire.decode(self.doc, p, blob)
                     self.assertEqual(result["document"],
-                                     {"format": "oaif.value/2.0.0", "member": p["member"],
+                                     {"format": REVIEW_VALUE_FORMAT, "member": p["member"],
                                       "value": str(n)})
                     # Bit-exact in the other direction as well: the same value, the same bytes.
                     self.assertEqual(wire.encode(self.doc, p, result["document"]["value"],

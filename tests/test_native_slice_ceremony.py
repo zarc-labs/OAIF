@@ -12,6 +12,7 @@ sequence can be compared with the per-slice sequence it replaced.
 import ast
 import unittest
 
+from oaif.artifacts import REVIEW_VALUE_FORMAT
 from oaif.contract import ROOT, load, InvalidContract
 from oaif import native
 
@@ -183,7 +184,7 @@ class NativeSliceCeremony(unittest.TestCase):
                     outcome = getattr(native, profile)(DOC, plan, value)
                     self.assertEqual(seen, [int(value)], "the exchange did not receive the checked int")
                     self.assertEqual(outcome, native._result(DOC, plan, int(value)))
-                    self.assertEqual(outcome, {"format": "oaif.value/2.0.0", "member": "count",
+                    self.assertEqual(outcome, {"format": REVIEW_VALUE_FORMAT, "member": "count",
                                                "value": value})
         # Both cases are self-proving: a recorder the dispatcher never reads leaves the success
         # list empty, and a recorder it runs too early fills the refusal list.

@@ -265,3 +265,7 @@ class WireInterop(unittest.TestCase):
         path=Path(self.tmp.name)/"plan.json";path.write_text(json.dumps(p))
         self.assertEqual(run("wire-encode",contract,path,"150").strip(),"089601")
         self.assertEqual(json.loads(run("wire-decode",contract,path,"089601"))["document"]["value"],"150")
+
+
+if __name__ == "__main__":
+    unittest.main()

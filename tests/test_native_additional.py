@@ -45,3 +45,7 @@ class NativeAdditional(unittest.TestCase):
             lib=build(td,"fmi_observation",root)
             p=native.plan(DOC,"count","fmi3_cs_u32")
             for v in VALUES:self.assertEqual(native.fmi3_cs(DOC,p,v,lib)["value"],v)
+
+
+if __name__ == "__main__":
+    unittest.main()

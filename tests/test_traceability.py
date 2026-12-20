@@ -24,6 +24,9 @@ CLAIM = re.compile(r"These (\d+) candidate obligations")
 REGISTER_HEADING = "## 7. Normative obligation register"
 REGISTER_CLAUSE = re.compile(r"^- (OAIF2-\d{3}) [—-] (.+)$", re.M)
 MODAL = re.compile(r"\bMUST NOT\b|\bMUST\b|\bMAY\b")
+# The block every test module ends with, so a module can also be run as a script rather
+# than only through a runner that already knows its file name.
+MAIN_GUARD = 'if __name__ == "__main__":'
 
 
 def defined_functions():
@@ -33,6 +36,21 @@ def defined_functions():
         for name in DEF.findall(path.read_text(encoding="utf-8")):
             found.setdefault(name, []).append(path.name)
     return found
+
+
+def has_guard(text):
+    """True when a module body ends in the standalone entry point."""
+    return MAIN_GUARD in text
+
+
+def unguarded_modules():
+    """Test modules that no longer carry the standalone entry point.
+
+    Only tests/test_*.py is censused: tests/peers holds peer programs with their own entry points
+    that discovery never collects, so a guard there would be decoration.
+    """
+    return sorted(path.name for path in TESTS_DIR.glob("test_*.py")
+                  if not has_guard(path.read_text(encoding="utf-8")))
 
 
 def obligation_rows():
@@ -120,6 +138,23 @@ class Traceability(unittest.TestCase):
         self.assertEqual(thin, [],
                          f"obligations cited only by tests each shared across more than "
                          f"{shared_ceiling} rows")
+
+    def test_every_test_module_runs_standalone(self):
+        """A module without an entry point runs only through a runner that names it.
+
+        The audit item asked for nine guards to be added; this stops them silently going missing
+        again. The check is a convention gate rather than a measurement of the thing it bounds, so
+        an empty census is a verdict and not a tautology.
+        """
+        # Positive control: the reader is shown to see the guard in its own module, and to stop
+        # seeing it when the spelling changes, before an empty census is accepted as a pass.
+        sample = (TESTS_DIR / "test_digest_index.py").read_text(encoding="utf-8")
+        self.assertTrue(has_guard(sample), "the reader no longer recognises a guarded module")
+        self.assertFalse(has_guard(sample.replace(MAIN_GUARD, "if False:")),
+                         "the reader reports a guard it cannot see, so the census would be vacuous")
+        missing = unguarded_modules()
+        self.assertEqual(missing, [], "test modules without a standalone entry point: "
+                                      + ", ".join(missing))
 
     def test_register_clauses_carry_a_modal_verb(self):
         clauses = self.register_clauses()

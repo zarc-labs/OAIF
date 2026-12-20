@@ -1,11 +1,12 @@
 import copy
 import unittest
+from oaif.artifacts import REVIEW_VALUE_FORMAT
 from oaif.contract import ROOT, InvalidContract, load, validate, compare
 from oaif.value import validate_value
 
 EX=ROOT/"examples"
 def fixture(n):return load(EX/(n+".yaml"))
-def val(t,v):return {"format":"oaif.value/2.0.0","type":t,"value":v}
+def val(t,v):return {"format":REVIEW_VALUE_FORMAT,"type":t,"value":v}
 class ValueTests(unittest.TestCase):
     def test_examples(self):
         for contract,name in (("temperature","temperature"),("structured_data","structured")):
@@ -44,3 +45,7 @@ class ValueTests(unittest.TestCase):
         a=copy.deepcopy(d);b=copy.deepcopy(d)
         a["extensions"]={"org.example.note":True};b["extensions"]={"org.example.note":1}
         self.assertEqual(compare(a,b)["status"],"NOT_PROVEN")
+
+
+if __name__ == "__main__":
+    unittest.main()

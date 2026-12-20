@@ -42,6 +42,16 @@ AS_OF = "2026-06-01T00:00:00Z"
 START = "2026-01-01T00:00:00Z"
 END = "2026-12-31T00:00:00Z"
 MEMBER = "observation"
+# A record class names itself once, in the ``format`` const of its own structural schema, and
+# tests/test_version_authority.py binds every schema const to the package version. The fixtures read
+# the label back from the schema, so this file holds no copy of a version to fall out of step with.
+def record_format(schema):
+    return read_local_schema(schema)["properties"]["format"]["const"]
+
+
+BINDING_FORMAT = record_format("binding.schema.json")
+OFFER_FORMAT = record_format("provider-offer.schema.json")
+REQUIREMENT_FORMAT = record_format("consumer-requirement.schema.json")
 OPTIONAL = "diagnostic_note"
 UNRECORDED = {"state": "NOT_RECORDED", "report_sha256": None, "refs": []}
 REFERENCED = {"state": "REFERENCED", "report_sha256": "2" * 64, "refs": ["synthetic:campaign"]}
@@ -114,7 +124,7 @@ def contract_pin(doc):
 
 def binding_record(doc):
     return {
-        "format": "oaif.binding/2.0.0",
+        "format": BINDING_FORMAT,
         "id": "org.example.external_observation_binding",
         "version": "1.0.0",
         "status": "review_only",
@@ -132,7 +142,7 @@ def binding_record(doc):
 
 def provider_offer(doc, bind, **changes):
     record = {
-        "format": "oaif.provider-offer/2.0.0",
+        "format": OFFER_FORMAT,
         "id": "org.example.provider.offer",
         "version": "1.0.0",
         "status": "review_only",
@@ -157,7 +167,7 @@ def consumer_requirement(doc, profiles=(), posture=None, **changes):
     if posture is not None:
         security["trust_posture"] = posture
     record = {
-        "format": "oaif.consumer-requirement/2.0.0",
+        "format": REQUIREMENT_FORMAT,
         "id": "org.example.consumer.requirement",
         "version": "1.0.0",
         "status": "review_only",

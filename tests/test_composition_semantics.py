@@ -23,6 +23,15 @@ from oaif.contract import ROOT, InvalidContract, digest, load, read_local_schema
 
 EX = ROOT / "examples"
 COMPOSITION_SOURCE = inspect.getsource(composition)
+# The composition record names itself once, in the ``format`` const of its structural schema, which
+# tests/test_version_authority.py binds to the package version, and the reference tool's own dialect
+# authority is the binding oaif/composition.py passes at its real call site. Both are read back here
+# so this file carries no copy of a version string. The malformed-identity and deliberately mismatched
+# literals below stay literals on purpose: they name what the checker must NOT accept, and deriving
+# them from the authority would make each refusal probe vacuous.
+COMPOSITION_FORMAT = read_local_schema("composition.schema.json")["properties"]["format"]["const"]
+DIALECT_AUTHORITY = composition.AUTHORITY_VERSION
+BARE_IDENTITY = "oaif/" + DIALECT_AUTHORITY
 
 
 def phase_of_meaning(category):
@@ -87,7 +96,7 @@ def review(alias_to_doc, components, connections, profiles=None):
     """Build a composition whose pins are exactly the supplied documents."""
     pins = {alias: {"id": doc["id"], "version": doc["version"], "sha256": digest(doc)}
             for alias, doc in alias_to_doc.items()}
-    document = {"format": "oaif.composition/2.0.0", "id": "org.example.composition_review",
+    document = {"format": COMPOSITION_FORMAT, "id": "org.example.composition_review",
                 "version": "1.0.0",
                 "description": "Synthetic review graph; no runtime, deployment or approval claim.",
                 "contracts": pins, "components": components, "connections": connections}
@@ -348,20 +357,20 @@ class ProfileComposition(unittest.TestCase):
         # construction below must agree with it on major while differing in the rest.
         major = registry_format.rsplit("/", 1)[-1].split(".")[0]
         self.assertEqual(check_dialect(registry_format, "oaif.composition/" + major + ".0.0",
-                                      {"A": "oaif/" + major + ".0.0"}, "2.0.0"), major)
+                                      {"A": "oaif/" + major + ".0.0"}, DIALECT_AUTHORITY), major)
         with self.assertRaisesRegex(InvalidContract, "composition dialect"):
-            check_dialect("oaif.profiles/9", "oaif.composition/2.0.0", {}, "2.0.0")
+            check_dialect("oaif.profiles/9", COMPOSITION_FORMAT, {}, DIALECT_AUTHORITY)
         with self.assertRaisesRegex(InvalidContract, "contracts.A.format"):
-            check_dialect(registry_format, "oaif.composition/2.0.0", {"A": "oaif/1.4.0"}, "2.0.0")
+            check_dialect(registry_format, COMPOSITION_FORMAT, {"A": "oaif/1.4.0"}, DIALECT_AUTHORITY)
         with self.assertRaisesRegex(InvalidContract, "reference checker version"):
-            check_dialect(registry_format, "oaif.composition/2.0.0", {"A": "oaif/2.0.0"}, "1.9.9")
+            check_dialect(registry_format, COMPOSITION_FORMAT, {"A": BARE_IDENTITY}, "1.9.9")
         for lookalike in ("example.com/dialect/2", "oaifxyz/2.0.0", "oaif-x/2.0.0", "OAIF/2.0.0",
                           "oaif./2.0.0"):
             with self.subTest(identity=lookalike), \
                  self.assertRaisesRegex(InvalidContract, "is not an OAIF identity"):
-                check_dialect(registry_format, lookalike, {"A": "oaif/2.0.0"}, "2.0.0")
+                check_dialect(registry_format, lookalike, {"A": BARE_IDENTITY}, DIALECT_AUTHORITY)
         with self.assertRaisesRegex(InvalidContract, "cannot read a dialect major version"):
-            check_dialect(registry_format, "unversioned-dialect", {"A": "oaif/2.0.0"}, "2.0.0")
+            check_dialect(registry_format, "unversioned-dialect", {"A": BARE_IDENTITY}, DIALECT_AUTHORITY)
 
     def test_cp_schema_profile_enum_and_registry_stay_one_list(self):
         # The interface schema repeats the registry as an enum. The review resolves profiles only
