@@ -159,7 +159,10 @@ def graphql_scalar_u32(contract,p,value):
     # and the message the same schema refused the out-of-domain variable with.
     measured("graphql_scalar_u32","the execution result the schema's uint32 scalar serialized",
         int(returned),serialized_form=returned,serialized_octets=len(returned),
-        scalar_type=type(scalar).__name__,execution_errors=len(result.errors),
+        scalar_type=type(scalar).__name__,
+        # graphql-core leaves `errors` as None on a successful execution and as a list on a failed
+        # one, so the census reads the engine's answer rather than its representation of no answer.
+        execution_errors=len(result.errors or []),
         out_of_domain_refusal=invalid.errors[0].message)
     return _result(contract,p,int(returned))
 
