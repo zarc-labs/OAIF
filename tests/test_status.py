@@ -374,16 +374,27 @@ class StatusRecordChecks(unittest.TestCase):
         self.assertNotIn(self.record["published"]["status_path"], generated,
                          "status.json is served beside the manifest, not listed inside it")
         # Each generated page credits the module the publishing workflow runs, and nothing else: the two
-        # layers hold definitions rather than published provenance, so a reader is never sent to check
-        # the surface against a file the record does not derive it from. The freeze manifest does carry
-        # the layer paths, because they are tracked repository content, and that is the inventory's
-        # claim rather than this one.
+        # layers hold definitions rather than published provenance. A row of the published-artifact
+        # inventory is not such a credit -- it states the SHA-256 of tracked content, which the freeze
+        # manifest pins too, and an architecture document may cite a directory whose members are then
+        # served. So the inventory rows are taken out before the attribution test, and the removal is
+        # proved to have removed real rows rather than matching nothing and passing vacuously.
+        inventory_row = re.compile(
+            r"<tr><td><a href='[^']*'><code>[^<]*</code></a></td>"
+            r"<td><code>[0-9a-f]{64}</code></td><td>\d+</td></tr>")
+        prose = {}
         for path in sorted(generated):
-            raw = blobs[path]
+            text, hits = inventory_row.subn("", blobs[path].decode("utf-8", "replace"))
+            prose[path] = (text.encode("utf-8"), hits)
+        self.assertGreater(sum(hits for _, hits in prose.values()), 20,
+                           "no published-artifact rows matched, so the attribution test below "
+                           "would read the inventory as prose and prove nothing either way")
+        for path in sorted(generated):
+            text, hits = prose[path]
             with self.subTest(artifact=path):
                 self.assertEqual(self.paths[path]["generated"], "oaif/status.py")
                 for layer in ("oaif/status_io.py", "oaif/status_render.py"):
-                    self.assertNotIn(layer.encode("utf-8"), raw,
+                    self.assertNotIn(layer.encode("utf-8"), text,
                                      f"{path} attributes published bytes to {layer!r}")
 
     def test_every_published_document_citation_is_published_or_recorded(self):
@@ -652,13 +663,14 @@ class StatusRecordChecks(unittest.TestCase):
         self.assertFalse((ROOT / "_site").exists())
         # An unreadable path is a recorded refusal at every census site, never an escaping
         # OSError: the schema census, the surface directory census and the built-surface read
-        # each convert the way the module's own lstat site already did.
+        # each convert the way the module's own lstat site already did. The two censuses live in
+        # the IO layer, which is the only one of the three that reaches a directory handle.
         denied = PermissionError(13, "denied")
-        with mock.patch.object(status.os, "listdir", side_effect=denied):
+        with mock.patch.object(status_io.os, "listdir", side_effect=denied):
             with self.assertRaises(InvalidContract) as ctx:
                 status.declared_identities()
             self.assertIn("not readable", str(ctx.exception))
-        with mock.patch.object(status.os, "listdir", side_effect=denied):
+        with mock.patch.object(status_io.os, "listdir", side_effect=denied):
             with self.assertRaises(InvalidContract) as ctx:
                 status.surface(self.record["candidate_version"])
             self.assertIn("not readable", str(ctx.exception))
