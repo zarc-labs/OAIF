@@ -279,8 +279,18 @@ def dds_rtps_u32(contract,p,value):
             taken=reader.take()
             if taken:break
             time.sleep(0.02)
-        if not taken:fail("native","DDS delivery did not complete")
+        # The two refusals below keep their exact texts; the ledger records beside them so a reader
+        # of measured_report() sees that this slice ran and what the middleware answered, rather than
+        # a profile that looks like nobody touched it.
+        if not taken:
+            blocked("dds_rtps_u32","the CycloneDDS DataReader on the local RTPS loopback",
+                    "a sample to take","the writer published and 250 polls over five seconds "
+                    "returned nothing, so the interchange never delivered the observation")
+            fail("native","DDS delivery did not complete")
         if int(taken[0].count)!=n:fail("native","DDS sample differs from the observation")
+        measured("dds_rtps_u32","the CycloneDDS DataReader's own taken sample on the local loopback",n,
+                 samples_taken=len(taken),entities_built=len(created),
+                 sample_class=type(taken[0]).__name__,round_trip_count=int(taken[0].count))
         return _result(contract,p,int(taken[0].count))
     finally:
         # Reverse creation order: an entity is never released before something built on it.
@@ -508,6 +518,11 @@ def _matter_exchange(n):
                      "ModuleNotFoundError: No module named 'chip.clusters.Attribute'")
     _matter_measured("interaction module absent",_matter_outcome(lambda:_matter_import("chip.interaction_manager")),
                      "ModuleNotFoundError: No module named 'chip.interaction_manager'")
+    measured("matter_tlv_u32","the pinned Matter TLV codec's own framing of the breadcrumb attribute",n,
+             element_table=len(m.ElementTypes),tag_controls=len(m.TagControls),
+             control_element=buf[0],wire_octets=len(buf),end_of_container=m.TLVEndOfContainer,
+             cluster_id=int(attr.cluster_id),attribute_id=int(attr.attribute_id),
+             command_wire_octets=len(cbuf),struct_wire_octets=len(sbuf))
 
 def matter_tlv_u32(contract,p,value):
     """Encode and dissect one observation with the pinned Matter TLV codec and its generated cluster model."""
@@ -723,6 +738,13 @@ def _cuda_host_bindings_exchange(n):
         got=cu.get_minimal_required_cuda_ver_from_ptx_ver(ptx)
         if got!=want:
             fail("native",f"PTX {ptx} now maps to release {got} rather than the reviewed {want}, so the pinned version table changed")
+    measured("cuda_host_bindings_u32","the pinned CUDA binding layer's own descriptor buffer and release tables",n,
+             descriptor_octets=len(eight),descriptor_buffer_stable=ptr==m.getPtr(),
+             driver_release_stamp=dv.CUDA_VERSION,device_count_error=int(count[0]),
+             driver_version_answer=int(driver_version[1]),host_memory_type=int(dv.CUmemorytype.CU_MEMORYTYPE_HOST),
+             runtime_error_members=len([a for a in dir(rt.cudaError_t) if a.startswith("cuda")]),
+             driver_result_members=len([a for a in dir(dv.CUresult) if a.startswith("CUDA_")]),
+             public_driver_names=len([a for a in dir(dv) if not a.startswith("_")]))
 
 def cuda_host_bindings_u32(contract,p,value):
     """Encode and dissect one observation in the pinned CUDA binding layer's host-side tables, which refuse every device-facing call."""
@@ -919,6 +941,11 @@ def _rocm_host_bindings_exchange(n):
         got=_rocm_reported(lambda name=name:getattr(rv,name)())
         if got!=answer:
             fail("native",f"the version accessor {name} now reports {got!r}; the reviewed name suggests a call and the module holds a plain value")
+    measured("rocm_host_bindings_u32","the pinned HIP binding layer's own descriptor and release tables",n,
+             descriptor_octets=len(eight),negative_address_ceiling=wrapped.as_c_void_p().value,
+             hip_release=rv.HIP_VERSION,rocm_release=rv.ROCM_VERSION,
+             hip_major=rv.HIP_VERSION_TUPLE[0],version_module_names=len([a for a in dir(rv) if not a.startswith("_")]),
+             base_revision=rv.BASE_REV,interfacegen_stamp=rv.INTERFACEGEN_VERSION)
 
 def rocm_host_bindings_u32(contract,p,value):
     """Encode and dissect one observation in the pinned HIP binding layer's host-side tables, which refuse every runtime-facing call."""
