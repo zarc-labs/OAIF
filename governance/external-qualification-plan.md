@@ -233,14 +233,14 @@ stale paragraph behind.
   146 rows -- see each row's own `acceptance_gate` field.
 - `integration_established`: 1 not satisfied, 0 not assessed
   `OAIF2-067`
-- `refusal_behavior_verified`: 5 not satisfied, 0 not assessed
-  `BINDING-mpi_openmpi_u32`, `OAIF2-029`, `OAIF2-067`, `OAIF2-069`, `TARGET-MPI`
+- `refusal_behavior_verified`: 14 not satisfied, 0 not assessed
+  14 rows -- see each row's own `acceptance_gate` field.
 - `dependencies_and_rights_documented`: 176 not satisfied, 0 not assessed
   176 rows -- see each row's own `acceptance_gate` field.
 - `documentation_matches_implementation`: 0 not satisfied, 424 not assessed
   424 rows -- see each row's own `acceptance_gate` field.
 
-206 rows state no implementation yet, so the criteria about behaviour are not
+173 rows state no implementation yet, so the criteria about behaviour are not
 applicable to them and their gate reads as a work item rather than a pass.
 
 `documentation_matches_implementation` is the criterion no checker in this repository can

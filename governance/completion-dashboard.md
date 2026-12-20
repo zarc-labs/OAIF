@@ -12,10 +12,10 @@ Counts never include a row that names an external blocker. Mission section 20:
 
 | Domain | Total applicable obligations | Implemented | Integrated | Software verified | Independently verified | Hardware qualified | External blockers | Remaining |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Core semantics | 85 | 29 | 16 | 16 | 0 | 0 | 4 | 52 |
-| Schema system | 4 | 3 | 3 | 3 | 0 | 0 | 1 | 0 |
-| Composition | 3 | 2 | 2 | 2 | 0 | 0 | 0 | 1 |
-| Compatibility | 5 | 3 | 3 | 3 | 0 | 0 | 0 | 2 |
+| Core semantics | 73 | 34 | 16 | 16 | 0 | 0 | 4 | 35 |
+| Schema system | 7 | 4 | 3 | 3 | 0 | 0 | 1 | 2 |
+| Composition | 4 | 2 | 2 | 2 | 0 | 0 | 0 | 2 |
+| Compatibility | 6 | 3 | 3 | 3 | 0 | 0 | 0 | 3 |
 | Extension framework | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | Automotive platforms | 21 | 3 | 1 | 1 | 0 | 0 | 7 | 11 |
 | Automotive networks | 33 | 14 | 3 | 3 | 0 | 0 | 3 | 16 |
@@ -23,13 +23,13 @@ Counts never include a row that names an external blocker. Mission section 20:
 | Commercial vehicles | 4 | 0 | 0 | 0 | 0 | 0 | 2 | 2 |
 | Charging | 8 | 1 | 0 | 0 | 0 | 0 | 2 | 5 |
 | IoT | 10 | 5 | 2 | 2 | 0 | 0 | 0 | 5 |
-| Distributed middleware | 25 | 10 | 1 | 1 | 0 | 0 | 1 | 14 |
+| Distributed middleware | 26 | 10 | 1 | 1 | 0 | 0 | 1 | 15 |
 | Cloud integration | 18 | 6 | 1 | 1 | 0 | 0 | 3 | 9 |
 | AI | 9 | 4 | 2 | 2 | 0 | 0 | 2 | 3 |
 | Robotics | 4 | 3 | 2 | 2 | 0 | 0 | 0 | 1 |
 | HPC | 11 | 6 | 1 | 1 | 0 | 0 | 0 | 5 |
 | Accelerators | 6 | 2 | 2 | 2 | 0 | 0 | 1 | 3 |
-| Native ABI | 13 | 4 | 2 | 2 | 0 | 0 | 1 | 8 |
+| Native ABI | 15 | 5 | 2 | 2 | 0 | 0 | 1 | 9 |
 | Programming languages | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 13 |
 | Engineering tooling | 14 | 6 | 2 | 2 | 0 | 0 | 3 | 5 |
 | Simulation | 10 | 6 | 3 | 3 | 0 | 0 | 1 | 3 |
@@ -39,12 +39,12 @@ Counts never include a row that names an external blocker. Mission section 20:
 | Repository quality | 18 | 1 | 1 | 1 | 0 | 0 | 0 | 17 |
 | Vehicle data models | 12 | 4 | 2 | 2 | 0 | 0 | 1 | 7 |
 | Industrial networks | 13 | 7 | 1 | 1 | 0 | 0 | 0 | 6 |
-| Timing and realtime | 5 | 3 | 2 | 2 | 0 | 0 | 1 | 1 |
-| Verification and conformance | 26 | 4 | 3 | 4 | 0 | 0 | 2 | 20 |
+| Timing and realtime | 6 | 3 | 2 | 2 | 0 | 0 | 1 | 2 |
+| Verification and conformance | 29 | 5 | 3 | 4 | 0 | 0 | 2 | 22 |
 | Research coverage | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | Governance and ecosystem | 7 | 3 | 3 | 3 | 0 | 0 | 3 | 1 |
 
-Across 424 records: 145 implemented,
+Across 424 records: 153 implemented,
 71 integrated, 72 software verified,
 0 independently verified,
 0 hardware qualified,
@@ -95,13 +95,13 @@ where the criterion applies to it, so the columns do not sum to the record count
 | Criterion | Satisfied | Not satisfied | Not applicable | Not assessed |
 | --- | --- | --- | --- | --- |
 | requirement_documented | 424 | 0 | 0 | 0 |
-| semantics_specified | 72 | 146 | 206 | 0 |
-| implementation_exists | 218 | 0 | 206 | 0 |
-| integration_established | 217 | 1 | 206 | 0 |
-| normal_behavior_verified | 218 | 0 | 206 | 0 |
-| refusal_behavior_verified | 213 | 5 | 206 | 0 |
+| semantics_specified | 105 | 146 | 173 | 0 |
+| implementation_exists | 251 | 0 | 173 | 0 |
+| integration_established | 250 | 1 | 173 | 0 |
+| normal_behavior_verified | 251 | 0 | 173 | 0 |
+| refusal_behavior_verified | 237 | 14 | 173 | 0 |
 | limitations_explicit | 424 | 0 | 0 | 0 |
-| evidence_reproducible | 218 | 0 | 206 | 0 |
+| evidence_reproducible | 251 | 0 | 173 | 0 |
 | dependencies_and_rights_documented | 248 | 176 | 0 | 0 |
 | catalog_scope_accurate | 176 | 0 | 248 | 0 |
 | documentation_matches_implementation | 0 | 0 | 0 | 424 |
