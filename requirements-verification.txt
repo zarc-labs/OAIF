@@ -26,6 +26,18 @@
 # EndObject, Finish with a file_identifier, Output, table.Table, Table.Offset, Table.Get with
 # number_types.Uint32Flags and util.BufferHasIdentifier -- and produced a byte-identical twenty-byte
 # buffer to 25.2.10 for the same observation, with the same vtable and root offsets.
+# Import-site census measured 2026-12-20 on this revision: each of the 70 pin rows was searched
+# for an import site across oaif/ and tests/ and for a justification comment in this file. 42
+# rows carry an import site, 15 more carry a recorded reason above (mcp-types, httpx-sse,
+# pydantic-settings, pydantic, pydantic-core, typing-extensions, typing-inspection, onnxruntime,
+# python-dotenv, rocm-bindings-core, scipy, xmlschema, elementpath, pyclothoids, pybind11), and
+# the 13 rows that carried neither are annotated at their rows below. None of the 13 was deleted:
+# no row was proven unnecessary from this tree, the pin guard in .github/workflows/verify.yml
+# ("Require the installed set to match the pins") audits every named row, and deleting a pin does
+# not remove its distribution -- pip resolves it unpinned and free to drift between installs.
+# Whether any of the 13 can be dropped is an owner decision, not a silent removal. The gate that
+# every pin is imported or annotated is not landed in this lane (test modules are outside its
+# file set) and is handed to the integrator with the proposal.
 -r requirements.txt
 numpy==2.5.5
 websockets==17.4
@@ -33,8 +45,10 @@ mcp==2.3.0
 # mcp-types is not an independent choice: mcp 2.3.0 declares mcp-types==2.3.0, one release pair, so
 # pinning the row alone would leave an environment pip cannot build.
 mcp-types==2.3.0
+# anyio: no import site measured in oaif/ or tests/; resolved-set row kept under the verify.yml pin guard -- it is a transitive requirement of the pinned httpx, starlette and mcp rows, and dropping the pin would leave it unpinned and free to drift.
 anyio==4.16.0
 httpx==0.29.0
+# httpcore: no import site measured in oaif/ or tests/; resolved-set row kept under the verify.yml pin guard -- it is the transport layer under the pinned httpx row, and dropping the pin would leave it unpinned and free to drift.
 httpcore==1.0.9
 httpx-sse==0.4.3
 pydantic-settings==2.16.4
@@ -43,9 +57,12 @@ pydantic-settings==2.16.4
 # would leave an environment pip cannot build.
 pydantic==2.14.4
 pydantic-core==2.50.5
+# PyJWT: no import site measured in oaif/ or tests/ and no consumer recorded anywhere in this tree; kept as a resolved-set row under the verify.yml pin guard, and whether it can be deleted is unproven here -- an owner decision, not a silent removal.
 PyJWT==2.15.1
 cryptography==51.0.1
+# python-multipart: no import site measured in oaif/ or tests/ and no consumer recorded anywhere in this tree; kept as a resolved-set row under the verify.yml pin guard, and whether it can be deleted is unproven here -- an owner decision, not a silent removal.
 python-multipart==0.0.34
+# sse-starlette: no import site measured in oaif/ or tests/ and no consumer recorded anywhere in this tree; the mcp header block above does not claim it either way; kept as a resolved-set row under the verify.yml pin guard, and whether it can be deleted is unproven here -- an owner decision, not a silent removal.
 sse-starlette==4.0.1
 starlette==1.10.0
 typing-extensions==4.16.0
@@ -55,14 +72,22 @@ typing-extensions==4.16.0
 # the current release and satisfies every lower bound in this file (mcp >=0.4.1,
 # pydantic-settings >=0.4.0).
 typing-inspection==0.4.5
+# uvicorn: no import site measured in oaif/ or tests/; governance/verification.md records uvicorn 0.58.0 as one of the six dependency updates carried by merge b3c08d5, so the row has a recorded update history; kept as a resolved-set row under the verify.yml pin guard.
 uvicorn==0.58.0
+# idna: no import site measured in oaif/ or tests/; resolved-set row kept under the verify.yml pin guard -- it is a transitive requirement of the pinned httpx row, and dropping the pin would leave it unpinned and free to drift.
 idna==3.22
+# certifi: no import site measured in oaif/ or tests/; resolved-set row kept under the verify.yml pin guard -- it is a transitive requirement of the pinned httpx row's TLS chain, and dropping the pin would leave it unpinned and free to drift.
 certifi==2026.11.20
+# h11: no import site measured in oaif/ or tests/; resolved-set row kept under the verify.yml pin guard -- it is a transitive requirement under the pinned httpcore/httpx rows, and dropping the pin would leave it unpinned and free to drift.
 h11==0.16.0
+# annotated-types: no import site measured in oaif/ or tests/; resolved-set row kept under the verify.yml pin guard -- it is a transitive requirement of the pinned pydantic row, and dropping the pin would leave it unpinned and free to drift.
 annotated-types==0.8.0
 python-dotenv==1.2.4
+# click: no import site measured in oaif/ or tests/; resolved-set row kept under the verify.yml pin guard -- its consumer, if any, lies outside this tree (the pinned uvicorn row's command-line layer); whether it can be deleted is unproven here.
 click==8.5.1
+# cffi: no import site measured in oaif/ or tests/ and no consumer recorded anywhere in this tree; kept as a resolved-set row under the verify.yml pin guard, and whether it can be deleted is unproven here -- an owner decision, not a silent removal.
 cffi==2.1.1
+# pycparser: no import site measured in oaif/ or tests/; resolved-set row kept under the verify.yml pin guard -- it is a transitive requirement of the cffi row above, and dropping the pin would leave it unpinned and free to drift.
 pycparser==3.12
 flatbuffers==25.2.10
 # onnxruntime 1.32.0: the release the consolidated CI job's ONNX Runtime C API slice runs against.
