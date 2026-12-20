@@ -47,10 +47,14 @@ static void check(OrtStatus *s) {
     }
 }
 int main(int argc, char **argv) {
-    if (argc != 4) return 2;
+    if (argc != 5) return 2;
     const OrtApiBase *base = load_entry_point(argv[3]);
     if (base == NULL) return 8;
-    if (strncmp(base->GetVersionString(), "1.21.", 5) != 0) return 3;
+    /* The caller passes the version prefix of the runtime its environment pinned, so this peer
+     * identifies the library it loaded without restating a release the repository already holds
+     * in exactly one place. An empty prefix is refused rather than treated as a wildcard. */
+    const size_t wanted = strlen(argv[4]);
+    if (wanted == 0 || strncmp(base->GetVersionString(), argv[4], wanted) != 0) return 3;
     api = base->GetApi(ORT_API_VERSION);
     if (!api) return 4;
     char *end = NULL;

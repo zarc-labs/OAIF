@@ -97,10 +97,10 @@ measured, because a merged slice moves these numbers and requires this snapshot 
 to be re-derived in the same change. Nothing here is an independent review, an admission, a
 qualification or a release decision.
 
-As derived on 2026-12-19 from the tree carrying this file: the candidate global catalog contains 103
+As derived on 2026-12-20 from the tree carrying this file: the candidate global catalog contains 103
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 30 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 567 test methods.
+the completion gate stays BLOCKED. The consolidated suite in this tree is 571 test methods.
 
 The last settled hosted verdicts are the pair at the audited revision
 `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434`: the `main` push,
@@ -450,6 +450,10 @@ it settles.
 | [50559288286](https://github.com/zarc-labs/OAIF/actions/runs/50559288286) | `c9b66177312b0ad3120b80486e63ab7a8066b8c9` | push to `main` (fast-forward promotion of #279), workflow `OAIF candidate verification` | completed, conclusion `success`; job `156005907092` reports `Ran 567 tests in 108.063s` then `OK`, read from that job's own log. The freeze record cites this run as the last settled verdict, and it is a main-line verdict at the landing revision rather than a pull-request verdict at a head. |
 | [50559287790](https://github.com/zarc-labs/OAIF/actions/runs/50559287790) | `c9b66177312b0ad3120b80486e63ab7a8066b8c9` | push to `main`, workflow `Push on main` | completed, conclusion `success` across its four CodeQL analyze jobs (`javascript-typescript`, `python`, `actions`, `c-cpp`); it is the analysis surface for the same revision, not a second verdict. |
 | [50559288258](https://github.com/zarc-labs/OAIF/actions/runs/50559288258) | `c9b66177312b0ad3120b80486e63ab7a8066b8c9` | push to `main`, workflow `Publish OAIF candidate Pages surface` | completed, conclusion `success` for both jobs; deployment `8696281582` published this revision. |
+| [50559987267](https://github.com/zarc-labs/OAIF/actions/runs/50559987267) | `86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4` | pull request #280, workflow `OAIF candidate verification` | completed, conclusion `success`; its one job `156008112931` reports `Ran 567 tests in 155.744s` then `OK`, read from that job's own log. This run concluded after the merge it accompanied, so it is a confirmation of the same revision rather than the premise of that merge. |
+| [50559985624](https://github.com/zarc-labs/OAIF/actions/runs/50559985624) | `86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4` | push to `pre-main`, workflow `OAIF candidate verification` | completed, conclusion `success`; its one job `156008107440` reports `Ran 567 tests in 109.020s` then `OK`, read from that job's own log. One run carries one trigger. |
+| [50559998390](https://github.com/zarc-labs/OAIF/actions/runs/50559998390) | `86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4` | push to `main` (fast-forward promotion of #280), workflow `OAIF candidate verification` | completed, conclusion `success`; its one job `156008148049` reports `Ran 567 tests in 103.476s` then `OK`, read from that job's own log. The dependency-lane freeze record cites this run as `last_settled_verdict_run`. |
+| [50559985634](https://github.com/zarc-labs/OAIF/actions/runs/50559985634) | `86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4` | push to `main`, workflow `Publish OAIF candidate Pages surface` | completed, conclusion `success` for both jobs (`156008107828` derive, `156008228681` deploy); the published `status.json` was re-read from the live site on 2026-12-20 reporting `commit: 86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4`. |
 
 The `main` and `pre-main` tips at the time these rows were written are `e817861d088f`
 (the merge of #247, promoted by fast-forward) and `da2ad0d93604974a5d5b` (the merge of

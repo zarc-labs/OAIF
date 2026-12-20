@@ -1,12 +1,104 @@
 """Actual native API reference exercises. Missing dependencies fail the campaign."""
-import ast,asyncio,copy,ctypes,ctypes.util,hashlib,json,os,subprocess,sys,tempfile
+import ast,asyncio,copy,ctypes,ctypes.util,fnmatch,hashlib,json,os,re,subprocess,sys,tempfile
+from contextlib import asynccontextmanager
 from pathlib import Path
+from importlib.metadata import PackageNotFoundError,version as dist_version
 import unittest
 from oaif.contract import ROOT,load,InvalidContract
+from oaif.native_pins import ONNXRUNTIME_SDK_INPUT
 from oaif import native
 
 EX=ROOT/"examples/bindings/observation.yaml"
 VALUES=("0","1","305419896","4294967295")
+
+def requirement_pin(distribution):
+    """The exact version the review environment pins for a distribution, or None.
+
+    Several native exercises hold for one release of a third-party library and no other: the ONNX
+    Runtime header is compared byte for byte against the fetched-input record, and that record is
+    itself only current while it names the pinned release. Quoting the pin from the requirement file
+    the CI install reads, instead of a number written into the test, means a breakage fails naming
+    the release the expectation was written against, and the text cannot drift away from what is
+    installed. Both requirement files are searched, verification first, because the workflow audits
+    the installed set against both of them.
+    """
+    for source in ("requirements-verification.txt", "requirements.txt"):
+        path = ROOT / source
+        if not path.is_file():
+            continue
+        found = re.search(r"(?mi)^" + re.escape(distribution) + r"\s*==\s*([^;\s#]+)",
+                          path.read_text(encoding="utf-8"))
+        if found:
+            return found.group(1)
+    return None
+
+
+def installed_version(distribution):
+    """What this interpreter resolves for a distribution, or None when it is absent.
+
+    Kept separate from ``requirement_pin`` on purpose: the guards must see a divergence between the
+    pin and the environment, so a helper that read the pin from the metadata would be blind to it.
+    """
+    try:
+        return dist_version(distribution)
+    except PackageNotFoundError:
+        return None
+
+
+# The fully qualified name of the SDK server class each MCP major builds. oaif.native._mcp_server
+# picks between them, and the round trip below asserts the one it picked is the one this
+# interpreter's major offers, so a port that quietly fell back is caught rather than admired.
+MCP_SERVER_CLASSES = {
+    "1": {"mcp.server.fastmcp.FastMCP"},
+    "2": {"mcp.server.mcpserver.server.MCPServer"},
+}
+
+
+def mcp_major():
+    """Major of the MCP SDK this interpreter resolves, refusing to answer with nothing."""
+    found = installed_version("mcp")
+    if found is None:
+        raise AssertionError("no MCP SDK is installed here, so the read-only resource round trip "
+                             "cannot be executed; the reviewed exchange reports that as an error")
+    return found.split(".", 1)[0]
+
+
+def mcp_reported_server(initialized):
+    """The server identity an initialize result reports, across the two spellings that field holds.
+
+    mcp 1 names the field serverInfo and mcp 2 renamed it to server_info. The reviewed claim is that
+    the answer came from the server the slice constructed, so the reader looks the identity up under
+    whichever spelling the installed major uses and refuses a result carrying neither.
+    """
+    for spelling in ("server_info", "serverInfo"):
+        info = getattr(initialized, spelling, None)
+        if info is not None:
+            return info.name
+    raise AssertionError("the initialize result carries no server identity under either spelling, "
+                         "so the round trip cannot be attributed to the server the slice built")
+
+
+@asynccontextmanager
+async def mcp_roundtrip_session(server):
+    """One connected session over the SDK's own in-memory streams, under either installed major.
+
+    mcp 1.x hands this to callers as mcp.shared.memory.create_connected_server_and_client_session:
+    it starts the server on a pair of memory streams, runs the initialize handshake and yields the
+    session. mcp 2 removed that helper and put the same machinery behind Client, which reaches an
+    in-process server through the same module's stream pair and performs the same handshake when
+    asked for legacy mode. Yielding the session rather than the wrapper keeps the four reviewed
+    calls identical for both majors, which is what lets the slice execute instead of standing down
+    when the release it was first written against is not the one installed.
+    """
+    try:
+        from mcp.shared.memory import create_connected_server_and_client_session
+    except ImportError:
+        from mcp.client import Client
+        async with Client(server=server, mode="legacy") as connected:
+            yield connected.session
+        return
+    async with create_connected_server_and_client_session(server) as session:
+        yield session
 
 def refusal_rows(first_label):
     """The (reported text, reviewed text) rows of one refusal table, proven to hold live calls.
@@ -75,29 +167,77 @@ class NativeBindings(unittest.TestCase):
                              env=env,cwd=ROOT,capture_output=True,text=True,timeout=30,check=True)
             self.assertEqual(json.loads(r.stdout)["value"],v)
     def test_native_mcp_read_only_resource(self):
-        from mcp.shared.memory import create_connected_server_and_client_session
-        async def run():
-            p=self.p("mcp_resource_u32")
-            for v in VALUES:
-                server,uri=native.mcp_resource(self.doc,p,v)
-                async with create_connected_server_and_client_session(server) as client:
-                    await client.initialize()
-                    listing=await client.list_resources()
-                    self.assertEqual(len(listing.resources),1)
-                    self.assertEqual(str(listing.resources[0].uri),uri)
-                    response=await client.read_resource(uri)
-                    self.assertEqual(len(response.contents),1)
-                    self.assertEqual(json.loads(response.contents[0].text)["value"],v)
-                    tools=await client.list_tools();self.assertEqual(tools.tools,[])
-        asyncio.run(run())
+        # Nothing here stands down on a version. The reviewed exchange is the round trip itself, and
+        # mcp_roundtrip_session builds it under either installed major, so a session that cannot be
+        # connected is a finding rather than a skip.
+        p=self.p("mcp_resource_u32")
+        served=set()
+        async def exchange(v):
+            server,uri=native.mcp_resource(self.doc,p,v)
+            served.add(type(server).__module__+"."+type(server).__name__)
+            async with mcp_roundtrip_session(server) as client:
+                initialized=await client.initialize()
+                listing=await client.list_resources()
+                self.assertEqual(len(listing.resources),1)
+                self.assertEqual(str(listing.resources[0].uri),uri)
+                response=await client.read_resource(uri)
+                self.assertEqual(len(response.contents),1)
+                self.assertEqual(json.loads(response.contents[0].text)["value"],v)
+                tools=await client.list_tools();self.assertEqual(tools.tools,[])
+            return initialized
+        answered=None
+        for v in VALUES:
+            answered=asyncio.run(exchange(v))
+        # The positive controls: the answer names the server the slice built, so the four calls above
+        # travelled the transport instead of being answered locally, and one interpreter reported the
+        # one SDK server class its own major offers.
+        self.assertEqual(mcp_reported_server(answered),"OAIF synthetic observation")
+        self.assertEqual(served,MCP_SERVER_CLASSES[mcp_major()])
     def test_native_onnx_cpu_identity(self):
         p=self.p("onnx_cpu_identity_u32")
-        self.assertIn("OAIF_ORT_INCLUDE", os.environ, "verify.yml exports the pinned ONNX Runtime header root")
+        record=ONNXRUNTIME_SDK_INPUT
+        pin=requirement_pin("onnxruntime")
+        self.assertIn("OAIF_ORT_INCLUDE", os.environ,
+                      f"verify.yml exports the ONNX Runtime header root for the pinned onnxruntime=={pin}")
         include=Path(os.environ["OAIF_ORT_INCLUDE"])
-        header=include/"onnxruntime_c_api.h"
-        self.assertEqual(hashlib.sha256(header.read_bytes()).hexdigest(),"7783e9664bdb0b1b36145b5c8587dd1bc9a399aa000edf2e3dd03003cafc6882")
+        header=include/record["header_name"]
+        digest=hashlib.sha256(header.read_bytes()).hexdigest()
+        self.assertEqual(digest,record["header_sha256"],
+                         f"the single fetched-input record expects {record['header_sha256']} for the "
+                         f"onnxruntime=={record['version']} header, but {header} under the exported "
+                         f"root hashes to {digest}")
+        self.assertEqual(header.stat().st_size,record["header_bytes"],
+                         f"the record says the onnxruntime=={record['version']} header is "
+                         f"{record['header_bytes']} bytes, {header} is {header.stat().st_size}")
+        # The fetched header says what it needs. Deriving the closure from the file rather than from a
+        # list typed beside it is what makes this a gate: a release that quotes one more sibling fails
+        # here naming that header, instead of failing in the compile below where the cause reads as a
+        # broken toolchain.
+        quoted=set(re.findall(r'^\s*#\s*include "([^"]+)"',
+                              header.read_text(encoding="utf-8",errors="surrogateescape"),
+                              flags=re.M))
+        self.assertEqual(quoted,set(record["include_siblings"]),
+                         f"onnxruntime {record['version']} quotes {sorted(quoted)} from its own "
+                         f"directory while the record carries {sorted(record['include_siblings'])}")
+        for name,row in sorted(record["include_siblings"].items()):
+            with self.subTest(header=name):
+                sibling=include/name
+                self.assertTrue(sibling.is_file(),
+                                f"the exported root has no {name}, which onnxruntime "
+                                f"{record['version']} includes by quoted path")
+                self.assertEqual(hashlib.sha256(sibling.read_bytes()).hexdigest(),row["sha256"],
+                                 f"the fetched {name} is not the bytes the record pins for "
+                                 f"onnxruntime {record['version']}")
+                self.assertEqual(sibling.stat().st_size,row["bytes"],
+                                 f"the record says {name} is {row['bytes']} bytes at "
+                                 f"onnxruntime {record['version']}, it is {sibling.stat().st_size}")
         library=os.environ.get("OAIF_ORT_LIB") or ctypes.util.find_library("onnxruntime")
-        self.assertTrue(library,"ONNX Runtime native library is required")
+        self.assertTrue(library,f"the native library for the pinned onnxruntime=={pin} is required")
+        # The workflow resolved the library through the record's own glob, so the name it exported
+        # has to answer to it: a wheel that carries a different shared object is a different release.
+        self.assertTrue(fnmatch.fnmatch(Path(library).name,record["library_glob"]),
+                        f"the exported native library {Path(library).name} is not what the record "
+                        f"globs for onnxruntime=={record['version']}: {record['library_glob']}")
         candidate=Path(library)
         library=str(candidate.resolve()) if candidate.is_file() else library
         with tempfile.TemporaryDirectory() as td:
@@ -106,7 +246,148 @@ class NativeBindings(unittest.TestCase):
                      str(ROOT/"tests/peers/onnx_observation.c"),"-o",str(peer)]
             if os.name!="nt":command.append("-ldl")
             subprocess.run(command,check=True,timeout=30)
-            for v in VALUES:self.assertEqual(native.onnx_cpu(self.doc,p,v,peer,library)["value"],v)
+            for v in VALUES:self.assertEqual(
+                native.onnx_cpu(self.doc,p,v,peer,library,record["version_prefix"])["value"],v)
+    def test_native_library_pins_are_quoted_not_prose(self):
+        """Every release a native guard names is read from the pins the CI install actually uses.
+
+        A refusal message or digest expectation that quotes a version only carries weight while the
+        quoted string comes from the requirement file the workflow installs and audits; a number typed
+        into the test is prose that reads like a pin and is not one. The two negative controls below are
+        what make the passes above mean something: unanchored, a name fragment would borrow a real
+        pin from a longer distribution name, and a resolver that reported a version for an absent
+        distribution could not tell a missing library from a divergent one.
+        """
+        for distribution in ("mcp", "onnxruntime"):
+            with self.subTest(distribution=distribution):
+                pin = requirement_pin(distribution)
+                self.assertTrue(pin, f"{distribution} has no exact pin left for the guards to quote")
+                self.assertRegex(pin, r"^[0-9][0-9A-Za-z.+-]*$",
+                                 f"{distribution}'s pin is not a bare exact version, so a guard "
+                                 "quoting it would name no release")
+        self.assertIsNone(requirement_pin("runtime"),
+                          "the pin matcher is not anchored to a line start: a name fragment borrowed "
+                          "the onnxruntime pin")
+        self.assertIsNone(installed_version("oaif-native-pin-probe"),
+                          "an absent distribution reports a version, so a guard cannot tell a missing "
+                          "library from a divergent one")
+
+    def test_native_mcp_exchange_reports_no_skip_for_either_major(self):
+        """The ported round trip is written against both MCP majors and stands down for neither.
+
+        The declined migration refused mcp 2 because the reviewed helper the slice drove was removed
+        there. A port that answered by skipping the slice when the installed major was not the pinned
+        one would keep the campaign green while proving nothing, so this guard holds the four things
+        that make the port real: the product reaches both server classes, the harness reaches both
+        session mechanisms, and the MCP test method contains no skip of any kind.
+        """
+        shipped=(ROOT/"oaif"/"native.py").read_text(encoding="utf-8")
+        for spelling in ("from mcp.server.mcpserver import MCPServer",
+                         "from mcp.server.fastmcp import FastMCP"):
+            with self.subTest(server_import=spelling):
+                self.assertIn(spelling,shipped,
+                              "oaif.native no longer builds the server one MCP major offers, so the "
+                              "resource slice is single-major again")
+        here=(ROOT/"tests"/"test_native_bindings.py").read_text(encoding="utf-8")
+        for mechanism in ("create_connected_server_and_client_session",
+                          'Client(server=server, mode="legacy"'):
+            with self.subTest(session_mechanism=mechanism):
+                self.assertIn(mechanism,here,
+                              "the in-memory session harness no longer offers the mechanism one MCP "
+                              "major uses, so the round trip cannot run there")
+        tree=ast.parse(here)
+        method=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)
+                    and n.name=="test_native_mcp_read_only_resource")
+        escaped=[ast.unparse(n) for n in ast.walk(method) if isinstance(n,ast.Call)
+                 and getattr(n.func,"attr",None) in ("skipTest","skip")]
+        self.assertEqual(escaped,[],f"the ported MCP exchange stands down at {escaped}")
+
+    def test_native_onnxruntime_header_record_is_the_one_digest_source(self):
+        """The fetched ONNX Runtime header has exactly one recorded digest, and it names the pin.
+
+        The migration this replaces left the same digest written twice: once in the workflow step that
+        downloads and verifies the header, once in the test that re-checks what it compiled against.
+        Two copies agree only while nobody edits one, so the record now holds it alone and the rest of
+        the tree is scanned for a second copy. The version coupling is the other half: the header URL,
+        the digest and the wheel's library glob are one migration, so a record left naming an older
+        release than the requirement pin is refused instead of silently downloading the old header.
+        """
+        record=ONNXRUNTIME_SDK_INPUT
+        pin=requirement_pin(record["distribution"])
+        self.assertEqual(record["version"],pin,
+                         f"the fetched-input record describes onnxruntime {record['version']} while "
+                         f"requirements-verification.txt pins {pin}: the header URL, its SHA-256 and "
+                         "the native library glob move with the pin row as one unit")
+        self.assertRegex(record["header_sha256"],r"^[0-9a-f]{64}$",
+                         "the record's header digest is not a lowercase SHA-256, so the workflow's "
+                         "checksum step compares nothing meaningful")
+        self.assertGreater(record["header_bytes"],100_000,
+                           "the record no longer describes a full public C API header")
+        series=".".join(record["version"].split(".")[:2])
+        self.assertIn(f"/v{record['version']}/",record["header_url"],
+                      "the header URL does not name the release the record claims")
+        self.assertEqual(record["library_glob"],f"libonnxruntime.so.{series}*",
+                         "the wheel's library glob did not move with the pinned release")
+        self.assertEqual(record["version_prefix"],f"{series}.",
+                         "the runtime version prefix the review peer checks did not move with the pin")
+        digests={"onnxruntime_c_api.h":record["header_sha256"]}
+        digests.update({name:row["sha256"] for name,row in record["include_siblings"].items()})
+        for name,row in sorted(record["include_siblings"].items()):
+            with self.subTest(header=name):
+                self.assertRegex(row["sha256"],r"^[0-9a-f]{64}$",
+                                 f"the record's digest for {name} is not a lowercase SHA-256")
+                self.assertGreater(row["bytes"],1_000,
+                                   f"the record no longer describes a full {name}")
+                self.assertIn(f"/v{record['version']}/",row["url"],
+                              f"the URL for {name} does not name the release the record claims")
+        listed=subprocess.run(["git","ls-files","-z"],cwd=ROOT,capture_output=True,check=True)
+        tracked=[rel for rel in listed.stdout.decode("utf-8","surrogateescape").split("\0") if rel]
+        blobs={rel:(ROOT/rel).read_bytes() for rel in tracked if (ROOT/rel).is_file()}
+        for name,digest in sorted(digests.items()):
+            needle=digest.encode()
+            holders=sorted(rel for rel,raw in blobs.items() if needle in raw)
+            self.assertEqual(holders,["oaif/native_pins.py"],
+                             f"the fetched digest for {name} is written in {len(holders)} places "
+                             f"{holders}; one record is the point of this gate")
+        workflow=(ROOT/".github"/"workflows"/"verify.yml").read_text(encoding="utf-8")
+        marker="- name: Acquire pinned ONNX Runtime SDK test inputs"
+        self.assertIn(marker,workflow,"the workflow no longer fetches the ONNX Runtime header")
+        step=workflow.split(marker,1)[1].split("- name:",1)[0]
+        self.assertIn("oaif.native_pins",step,
+                      "the fetch step no longer reads the record, so it restates the pin it verifies")
+        self.assertIn("include_siblings",step,
+                      "the fetch step no longer walks the record's include closure, so a release that "
+                      "quotes a new sibling cannot compile against what this step downloaded")
+        for digest in sorted(digests.values()):
+            self.assertNotIn(digest,step,"the fetch step carries a digest literal again")
+
+    def test_native_flatbuffers_refusal_names_both_releases(self):
+        """The kept FlatBuffers pin reports what it holds and what it found.
+
+        FlatBuffers 25.2.10 stays pinned because the encoded buffer below is that release's recorded
+        evidence, so a divergent install is a finding a reader has to be able to interpret: naming only
+        "the pinned SDK is required" leaves the reader guessing whether the tree moved or the
+        environment never carried the pin. This drives the guard with a deliberate wrong release rather
+        than trusting the one installed, so both halves of the sentence are checked on every run.
+        """
+        import flatbuffers
+        p=self.p("flatbuffers_table_u32")
+        held=getattr(flatbuffers,"__version__",None)
+        wrong="24.3.22"
+        self.assertNotEqual(wrong,native._FLATBUFFERS_SDK,
+                            "the probe release collides with the pinned one")
+        try:
+            flatbuffers.__version__=wrong
+            with self.assertRaises(InvalidContract) as caught:
+                native.flatbuffers_u32(self.doc,p,"1")
+        finally:
+            flatbuffers.__version__=held
+        reported=str(caught.exception)
+        self.assertIn(native._FLATBUFFERS_SDK,reported,
+                      f"the refusal does not name the release it holds: {reported}")
+        self.assertIn(wrong,reported,
+                      f"the refusal does not name the release it found: {reported}")
+
     def test_native_pin_and_scope_refusal(self):
         for profile in native.PROFILES:
             p=self.p(profile)

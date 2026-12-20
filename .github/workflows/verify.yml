@@ -117,11 +117,47 @@ jobs:
           PY
       - name: Acquire pinned ONNX Runtime SDK test inputs
         run: |
+          # The release this slice runs against, every header that release needs at compile time, the
+          # SHA-256 and byte count each fetched file must match, and the native library glob the wheel
+          # carries are written once, in oaif/native_pins.py, and read from that record below. Restating
+          # any of them here would leave two sources of truth for one release: a version bump performed
+          # in the requirements file alone would make this step fetch the previous release's headers and
+          # the review peer glob the previous release's library, and both would pass. The check command
+          # is the load-bearing part: a header that changes at the tag, or a record edited without
+          # re-measuring the bytes, fails this step instead of testing something else.
           mkdir -p "$RUNNER_TEMP/oaif-ort"
-          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' https://raw.githubusercontent.com/microsoft/onnxruntime/v1.21.0/include/onnxruntime/core/session/onnxruntime_c_api.h -o "$RUNNER_TEMP/oaif-ort/onnxruntime_c_api.h"
-          echo "7783e9664bdb0b1b36145b5c8587dd1bc9a399aa000edf2e3dd03003cafc6882  $RUNNER_TEMP/oaif-ort/onnxruntime_c_api.h" | sha256sum --check
+          while read -r url name; do
+            curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' "$url" -o "$RUNNER_TEMP/oaif-ort/$name" || exit 1
+          done < <(python -c 'from oaif.native_pins import ONNXRUNTIME_SDK_INPUT as ort; print(ort["header_url"], ort["header_name"]); [print(row["url"], name) for name, row in sorted(ort["include_siblings"].items())]')
+          python - <<'PY'
+          import hashlib
+          import os
+          import pathlib
+          import sys
+
+          from oaif.native_pins import ONNXRUNTIME_SDK_INPUT as ort
+
+          root = pathlib.Path(os.environ["RUNNER_TEMP"], "oaif-ort")
+          wanted = {ort["header_name"]: (ort["header_url"], ort["header_sha256"], ort["header_bytes"])}
+          for name, row in ort["include_siblings"].items():
+              wanted[name] = (row["url"], row["sha256"], row["bytes"])
+          for name, (url, want_digest, want_bytes) in sorted(wanted.items()):
+              path = root / name
+              if not path.is_file():
+                  print(f"OAIF fetched no {name} from {url}", file=sys.stderr)
+                  sys.exit(1)
+              data = path.read_bytes()
+              digest = hashlib.sha256(data).hexdigest()
+              if digest != want_digest or len(data) != want_bytes:
+                  print(f"OAIF ONNX Runtime input {name} from {url} is {digest} over {len(data)} "
+                        f"bytes, oaif/native_pins.py records {want_digest} over {want_bytes}",
+                        file=sys.stderr)
+                  sys.exit(1)
+              print(f"OAIF ONNX Runtime input matches its record: {ort['version']} {name} "
+                    f"{len(data)} bytes {digest}")
+          PY
           echo "OAIF_ORT_INCLUDE=$RUNNER_TEMP/oaif-ort" >> "$GITHUB_ENV"
-          echo "OAIF_ORT_LIB=$(python -c 'from importlib.util import find_spec; from pathlib import Path; print(next((Path(find_spec("onnxruntime").origin).parent / "capi").glob("libonnxruntime.so.1.21*")))')" >> "$GITHUB_ENV"
+          echo "OAIF_ORT_LIB=$(python -c 'from importlib.util import find_spec; from pathlib import Path; from oaif.native_pins import ONNXRUNTIME_SDK_INPUT as ort; print(next((Path(find_spec("onnxruntime").origin).parent / "capi").glob(ort["library_glob"])))')" >> "$GITHUB_ENV"
       - name: Acquire pinned Arrow C and FMI 3 test headers
         run: |
           mkdir -p "$RUNNER_TEMP/oaif-arrow/arrow/c" "$RUNNER_TEMP/oaif-fmi"

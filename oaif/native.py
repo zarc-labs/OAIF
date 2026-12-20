@@ -10,7 +10,15 @@ import re
 from pathlib import Path
 import tempfile
 from .contract import validate,digest,canonical,fail,structural
+from .native_pins import ONNXRUNTIME_SDK_INPUT
 from .wire import PROFILE_VERSION,checked_value
+
+# The two SDK releases a profile description names, held as the one literal each is written as.
+# FlatBuffers stays at 25.2.10 because that release is the recorded evidence of this slice, not a
+# dependency choice; the ONNX Runtime series is derived from the fetched-input record so the
+# description cannot outlive the header the verification environment pins.
+_FLATBUFFERS_SDK="25.2.10"
+_ONNXRUNTIME_SERIES=".".join(ONNXRUNTIME_SDK_INPUT["version"].split(".")[:2])
 
 PROFILES={
     "c_abi_u32": "C ABI uint32_t pure observation transfer",
@@ -21,10 +29,10 @@ PROFILES={
     "canfd_linux_abi_u32": "Linux SocketCAN native CAN FD fixture ABI (offline)",
     "canxl_linux_abi_u32": "Linux SocketCAN native CAN XL fixture ABI (offline)",
     "ethernet_local_abi_u32": "Linux Ethernet header local experimental offline buffer",
-    "flatbuffers_table_u32": "FlatBuffers 25.2.10 single-field table SDK",
+    "flatbuffers_table_u32": f"FlatBuffers {_FLATBUFFERS_SDK} single-field table SDK",
     "arrow_c_data_u32": "Arrow C data interface one-element non-null uint32",
     "fmi3_cs_u32": "FMI 3.0.2 limited Co-Simulation C ABI lifecycle fixture",
-    "onnx_cpu_identity_u32": "ONNX Runtime 1.21 CPU Identity opset 13 uint32 tensor",
+    "onnx_cpu_identity_u32": f"ONNX Runtime {_ONNXRUNTIME_SERIES} CPU Identity opset 13 uint32 tensor",
     "parquet_column_u32": "Apache Parquet one-row uint32 column file roundtrip",
     "grpc_unary_u32": "gRPC unary request/response uint32 over local loopback",
     "zenoh_keyexpr_u32": "Eclipse Zenoh key-expression put with local loopback",
@@ -217,12 +225,29 @@ def hdf5_roundtrip(contract,p,value):
             if did is not None:lib.H5Dclose(did)
             lib.H5Fclose(fid)
 
+def _mcp_server(name):
+    """Build the SDK's high-level server object under whichever MCP major is installed.
+
+    mcp 2 renamed ``FastMCP`` to ``MCPServer`` and moved it to ``mcp.server.mcpserver``, leaving the
+    1.x module path as a stub. Registering one static read-only resource is the same call on both
+    classes, so the major decides only which name is imported. An absent SDK is reported by the
+    first import, which is the campaign's own missing-dependency signal; the 1.x path is not tried
+    when ``mcp`` itself is missing, because there the second import would only rename the finding.
+    """
+    try:
+        from mcp.server.mcpserver import MCPServer
+    except ModuleNotFoundError as err:
+        if err.name not in ("mcp.server.mcpserver", "mcp.server.mcpserver.server"):
+            raise
+        from mcp.server.fastmcp import FastMCP
+        return FastMCP(name)
+    return MCPServer(name)
+
 def mcp_resource(contract,p,value):
     """Construct a read-only SDK resource provider; no tools, server socket or remote authorization."""
-    from mcp.server.fastmcp import FastMCP
     p=check_plan(contract,p,"mcp_resource_u32");n=checked_value(contract,p,value)
     uri="oaif://review/"+p["contract"]["sha256"]+"/"+p["member"]
-    server=FastMCP("OAIF synthetic observation")
+    server=_mcp_server("OAIF synthetic observation")
     @server.resource(uri,mime_type="application/json")
     def observation():
         return canonical(_result(contract,p,n)).decode("utf-8")
@@ -288,17 +313,20 @@ def onnx_identity_model():
     graph=b(1,node)+b(2,"OaifObservation")+b(11,value_info("input"))+b(12,value_info("output"))
     return i(1,8)+b(2,"OAIF synthetic review")+b(7,graph)+b(8,i(2,13))
 
-def onnx_cpu(contract,p,value,runner,library):
+def onnx_cpu(contract,p,value,runner,library,version_prefix):
     """Run only the source-authored fixed graph using an already built trusted local peer.
     The peer resolves the C API from the exact library path, which is the only
-    identity the verification environment pins for the native runtime."""
+    identity the verification environment pins for the native runtime. The reported
+    version prefix it must answer with comes from the same fetched-input record that
+    pins the header, so no release string is restated in the peer's source.
+    """
     import subprocess
     p=check_plan(contract,p,"onnx_cpu_identity_u32");n=checked_value(contract,p,value)
     with tempfile.TemporaryDirectory() as td:
         artifact=Path(td)/"observation.onnx"
         artifact.write_bytes(onnx_identity_model())
         try:
-            r=subprocess.run([str(runner),str(artifact),str(n),str(library)],
+            r=subprocess.run([str(runner),str(artifact),str(n),str(library),str(version_prefix)],
                              check=False,capture_output=True,text=True,timeout=10)
         except subprocess.TimeoutExpired:
             # A hung peer is a refusal with a reason, never a traceback escaping the slice.
@@ -334,11 +362,18 @@ def automotive_frame(contract,p,value,provider):
     if data!=expected:fail("native","offline frame fixture differs from declared exact structure")
     return _result(contract,p,int.from_bytes(data[offset:offset+4],endian))
 
+# The FlatBuffers SDK release this slice holds is evidence, not a dependency preference: the encoded
+# buffer and the independent table-layout check below are the record of what 25.2.10 produced, so the
+# equality guard stays and a newer SDK is refused rather than silently accepted. The refusal names the
+# release it holds and the release the interpreter actually resolved, because a reader of a campaign
+# finding has to be able to tell "the pin moved" from "this environment never carried the pin".
 def flatbuffers_u32(contract,p,value):
     from flatbuffers import Builder,table,number_types,util,__version__
     import struct
     p=check_plan(contract,p,"flatbuffers_table_u32");n=checked_value(contract,p,value)
-    if __version__!="25.2.10":fail("native","pinned FlatBuffers SDK version required")
+    if __version__!=_FLATBUFFERS_SDK:
+        fail("native",f"flatbuffers {_FLATBUFFERS_SDK} is the pinned SDK for this slice, "
+                      f"this interpreter resolves {__version__}")
     b=Builder(64);b.ForceDefaults(True);b.StartObject(1)
     b.PrependUint32Slot(0,n,0)
     root=b.EndObject();b.Finish(root,file_identifier=b"OAIF")

@@ -1310,7 +1310,7 @@
       "evidence_basis": "HOST_BINDING_ONLY",
       "profile": "onnx_cpu_identity_u32",
       "profile_version": "2.0.0",
-      "scope": "Actual ONNX Runtime 1.21 native C API CPU execution of fixed IR 8 opset 13 uint32 Identity graph; pinned header and shape/type checks. No generic model import, arbitrary operator, AI inference quality or accelerator qualification.",
+      "scope": "Actual ONNX Runtime 1.32 native C API CPU execution of fixed IR 8 opset 13 uint32 Identity graph; pinned header and shape/type checks. No generic model import, arbitrary operator, AI inference quality or accelerator qualification.",
       "qualification": "Graph/artifact version, tensors, model outputs and runtime backend",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": "NATIVE"
