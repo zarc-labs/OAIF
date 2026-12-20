@@ -8,7 +8,7 @@ from .composition import pinned_contract_limit, validate_composition
 from .wire import plan, encode, decode, openapi, PAYLOAD_MAX_OCTETS
 from .catalog import summary as binding_summary
 from . import (artifacts, baseline, digest_index, interop, models, native, payload,
-                qualification)
+                qualification, register)
 from . import __version__
 
 def safe_text(v):
@@ -75,6 +75,12 @@ def build_parser():
     p=sub.add_parser("digest-index");p.add_argument("--out");p.add_argument("--summary",action="store_true")
     p=sub.add_parser("digest-index-verify");p.add_argument("record")
     p=sub.add_parser("digest-index-pins");p.add_argument("record")
+    p=sub.add_parser("register-summary")
+    p.add_argument("--domain"); p.add_argument("--status")
+    p.add_argument("--json",action="store_true",help="dump the whole machine-readable register")
+    p.add_argument("--all",action="store_true",help="also list rows already reported complete")
+    sub.add_parser("register-verify")
+    sub.add_parser("register-build")
     return parser, sub
 
 
@@ -98,6 +104,31 @@ def main():
             print(json.dumps(baseline.verify(), sort_keys=True));return 0
         if args.command == "baseline-build":
             print(json.dumps(baseline.write(args.verdict_run,args.verdict_tests,args.verdict_revision,args.revision,args.out),sort_keys=True));return 0
+        if args.command == "register-summary":
+            record = register.build()
+            if args.json:
+                sys.stdout.write(register.serialise(record).decode("utf-8"))
+                return 0
+            counts = record["counts"]
+            lines = register.summary(record, args.domain, args.status, not args.all)
+            print(f"OAIF {__version__} completion register: {counts['total']} records, "
+                  f"{counts['implemented']} implemented, {counts['integrated']} integrated, "
+                  f"{counts['software_verified']} software verified, "
+                  f"{counts['remaining']} remaining, "
+                  f"{counts['rows_with_blockers']} naming an external blocker.")
+            print("\n".join(lines))
+            print(f"\n{len(lines)} of {counts['total']} rows listed"
+                  + ("" if args.all else " (complete rows omitted; --all lists every row)"))
+            return 0
+        if args.command == "register-verify":
+            print(json.dumps(register.verify()["counts"], sort_keys=True))
+            return 0
+        if args.command == "register-build":
+            counts = register.write()["counts"]
+            print(json.dumps({"status": "REGISTER_WRITTEN", "records": counts["total"],
+                              "register": register.RECORD_DOC,
+                              "dashboard": register.DASHBOARD_DOC}, sort_keys=True))
+            return 0
         if args.command in ("offer","requirement","match"):
             doc=validate(load(args.contract))
             if args.command=="offer":

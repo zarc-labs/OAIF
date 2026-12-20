@@ -86,6 +86,16 @@ it installs it, and is the authority for reproducing the consolidated verdict.
   itself, so it is necessarily written after the last run that can settle it, and the derived
   relation states where that run's revision sits relative to the revision the record pins instead
   of leaving the reader to infer an attestation that no run made.
+- Completion accounting: `governance/completion-register.json` is the one authoritative register of
+  the mission's outstanding work, and `governance/completion-dashboard.md` renders it. Both come
+  from `python -m oaif register-build`, which derives every record's identity, title, source and
+  evidence from `specification/requirements.md`, `bindings/catalog.json`, the research coverage
+  register, `governance/release-gates.json`, the saved mission directive and the committed test
+  tree; `governance/register-overlay.json` is the only hand-authored input and states dispositions
+  alone. `python -m oaif register-verify` refuses a committed copy that has drifted, a row counted
+  complete while it names an external blocker, and any rung of the evidence ladder this repository
+  would have granted itself. A row is therefore a measurement of those files, never a recollection:
+  like the manifest, it reports reach, and neither it nor the dashboard admits a release.
 
 ## Current derived snapshot
 
@@ -100,7 +110,7 @@ qualification or a release decision.
 As derived on 2026-12-20 from the tree carrying this file: the candidate global catalog contains 103
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 30 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 572 test methods.
+the completion gate stays BLOCKED. The consolidated suite in this tree is 594 test methods.
 
 The last settled hosted verdicts are the pair at the audited revision
 `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434`: the `main` push,
