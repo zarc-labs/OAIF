@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ca5d015ee1d0abebc95eee0207841e96111ee708",
+  "source_revision": "08460d78b5d247b9a45f160253333d942dfc07d2",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -619,8 +619,8 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "c7a72528b7cc365b539207d1bc6480323fb579b8c6a6d5faf63e67a88d5a07b5",
-      "size": 5353
+      "sha256": "779fd069fd9ce760eb357f97c7a32790a049b52462e5f615acfffff286007b4e",
+      "size": 6170
     },
     {
       "path": "requirements-verification.txt",
