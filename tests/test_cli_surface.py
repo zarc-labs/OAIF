@@ -72,6 +72,11 @@ DIGEST_INDEX_FORMAT = "oaif.digest-index/" + CANDIDATE_VERSION
 # exemption cannot outlive the documentation that justifies it.
 CAMPAIGN_MODULES = {"native"}
 COMMAND_TOKEN = re.compile(r"`python -m oaif ([a-z][a-z0-9-]*)(?=[\s`])")
+# The same invocation with its argument text, so a documented flag can be resolved against the
+# parser that has to accept it. COMMAND_TOKEN alone stops at the command name and cannot see
+# that the flags beside it were renamed away.
+GUIDE_INVOCATION = re.compile(r"`python -m oaif ([a-z][a-z0-9-]*)((?:\s+[^\n`]*)?)`")
+DOCUMENTED_FLAG = re.compile(r"(--[a-z][a-z0-9-]*)")
 
 
 def module_names():
@@ -301,6 +306,26 @@ class CliSurface(unittest.TestCase):
                          "the guide's command list and the parser's command list differ")
         self.assertEqual(sorted(name for name in set(documented) if documented.count(name) > 1), [],
                          "a command is documented more than once, so the list cannot be read once")
+        # Names alone cannot see a flag that no longer exists. The invocation this gate was written
+        # for named `--prior-run` and `--prior-tests` on a parser whose required options are
+        # `--verdict-run`, `--verdict-tests` and `--verdict-revision`: every assertion above stayed
+        # green while the documented command could not run. Resolve each documented flag against the
+        # subparser that has to accept it, and require the options argparse marks mandatory to
+        # appear, since omitting one documents a command that exits in argparse's own error path.
+        choices = cli.build_parser()[1].choices
+        for command, arguments in GUIDE_INVOCATION.findall(guide):
+            with self.subTest(command=command):
+                actions = choices[command]._option_string_actions
+                known = set(actions) - {"-h", "--help"}
+                flags = set(DOCUMENTED_FLAG.findall(arguments))
+                self.assertTrue(flags <= known,
+                                f"the guide gives {command} the flags "
+                                f"{sorted(flags - known)}, which its parser accepts no option for; "
+                                f"it accepts {sorted(known)}")
+                mandatory = {option for option, action in actions.items() if action.required}
+                self.assertTrue(mandatory <= flags,
+                                f"the guide omits the mandatory flags {sorted(mandatory - flags)} "
+                                f"from {command}")
 
     def test_cli_offer_requirement_and_match_execute(self):
         doc, binding, offer, need = review_records()
@@ -729,13 +754,17 @@ class CliSurface(unittest.TestCase):
                 def flush(self):
                     pass
 
-            argv, stream = sys.argv, sys.stdout
-            sys.argv = ["oaif", "inspect", str(EX / "external_observation.yaml")]
+            # Only the stdout rebind is a process global this case needs: the command arrives as
+            # ``argv``, so the suite no longer rewrites ``sys.argv`` for the duration of an
+            # assertion, which left every later test in the same interpreter dependent on this
+            # one's ``finally`` having run.
+            stream = sys.stdout
             sys.stdout = ClosedStdout()
             try:
-                self.assertEqual(cli.main(), 2, "a closed stdout was not reported as a refusal")
+                self.assertEqual(cli.main(["inspect", str(EX / "external_observation.yaml")]), 2,
+                                 "a closed stdout was not reported as a refusal")
             finally:
-                sys.argv, sys.stdout = argv, stream
+                sys.stdout = stream
 
 
 if __name__ == "__main__":
