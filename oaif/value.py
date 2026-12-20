@@ -1,8 +1,8 @@
 """Portable, bounded review-value representation. Not a runtime wire encoding."""
 from fractions import Fraction
 from functools import lru_cache
-import math
-import re
+import math, re
+from typing import Any
 from .contract import (PRIMITIVES, NUMERIC, INT_RX, DEC_RX, MAX_TOKEN, exact, check_range,
                        check_tree, fail, structural, validate)
 from .semantics import (PIN_FIELDS, PIN_ID, PIN_SHA, PIN_VERSION, check_boolean, check_pin,
@@ -44,14 +44,14 @@ def float_magnitude(e: int, m: int, bits: int) -> Fraction:
     power = (1 - bias if exponent == 0 else exponent - bias) - m
     return Fraction(mantissa) * (Fraction(2) ** power)
 
-def float_last(kind):
+def float_last(kind: str) -> int:
     """Largest finite magnitude pattern at `kind`: the last exponent field that is not all ones,
     with every significand bit set. The all-ones exponent is nonfinite and outside this review
     profile, so the domain ends below it and no boundary search may step onto such a pattern."""
     e, m = FLOATS[kind]
     return (1 << (e + m)) - (1 << m) - 1
 
-def float_at(kind, index):
+def float_at(kind: str, index: int) -> Fraction:
     """The admitted value at ordered grid position `index` of `kind`.
 
     Position 0 is positive zero and each step away from zero names the next representable
@@ -63,7 +63,7 @@ def float_at(kind, index):
     magnitude = float_magnitude(e, m, abs(index))
     return magnitude if index > 0 else -magnitude
 
-def float_floor(kind, bound):
+def float_floor(kind: str, bound: Fraction) -> Fraction | None:
     """Greatest value representable at `kind` that is <= `bound`, or None when the finite domain
     ends below it. This is roundTowardNegative onto the domain's own grid."""
     last = float_last(kind)
@@ -78,7 +78,7 @@ def float_floor(kind, bound):
             high = middle - 1
     return float_at(kind, low)
 
-def float_ceil(kind, bound):
+def float_ceil(kind: str, bound: Fraction) -> Fraction | None:
     """Least value representable at `kind` that is >= `bound`, or None when the finite domain
     ends above it. This is roundTowardPositive onto the domain's own grid."""
     last = float_last(kind)
@@ -94,7 +94,7 @@ def float_ceil(kind, bound):
     return float_at(kind, low)
 
 @lru_cache(maxsize=256)
-def float_span(kind, lo, hi):
+def float_span(kind: str, lo: Fraction, hi: Fraction) -> tuple[Fraction, Fraction]:
     """Outward rounding of the inclusive endpoints of a range declared on the float domain
     `kind`: the lower endpoint moves to the nearest representable value at or below it and the
     upper endpoint to the nearest representable value at or above it. Each side therefore
@@ -104,13 +104,13 @@ def float_span(kind, lo, hi):
     above = float_ceil(kind, hi)
     return (lo if below is None else below, hi if above is None else above)
 
-def range_endpoints(kind, rng, where):
+def range_endpoints(kind: str | None, rng: list[str], where: str) -> tuple[Fraction, Fraction]:
     """Exact inclusive endpoints of a declared range, rounded outward to the representable grid
     of a float domain and left as exact mathematical limits for every other domain."""
     lo, hi = [exact(x, where) for x in rng]
     return float_span(kind, lo, hi) if kind in FLOATS else (lo, hi)
 
-def numeric_domain(typ, named):
+def numeric_domain(typ: str, named: dict) -> str | None:
     """The numeric primitive a declared type resolves to, or None when it resolves to no numeric
     domain. Only a float primitive supplies a range with a representable-value grid."""
     if typ in NUMERIC:
@@ -121,7 +121,7 @@ def numeric_domain(typ, named):
         return base if base in NUMERIC else None
     return None
 
-def check_binding_reference(document):
+def check_binding_reference(document: dict) -> None:
     """core.md section 3 makes an opaque tensor layout conditional on a binding-defined
     layout, so a review value document that selects one must name the exact binding that
     defines it. Naming a binding never makes the value evaluable by this checker. The pin
@@ -132,7 +132,7 @@ def check_binding_reference(document):
               "binding reference is not a canonical reverse-domain identifier, "
               "three-part version and lowercase SHA-256 pin")
 
-def numeric_value(t, v, where):
+def numeric_value(t: str, v: object, where: str) -> Fraction:
     if not isinstance(v,str):
         fail(where, "numeric review values must be quoted strings")
     if t in FLOATS:
@@ -162,7 +162,7 @@ def numeric_value(t, v, where):
         check_range([v,v],t,where)
     return f
 
-def validate_value(contract, document):
+def validate_value(contract: dict, document: dict) -> None:
     validate(contract)
     check_tree(document)
     structural(document, "value.schema.json")
@@ -180,11 +180,11 @@ def validate_value(contract, document):
     named=contract.get("types",{})
     if not isinstance(typ,str) or (typ not in PRIMITIVES and typ not in named):
         fail("$.type","unknown type")
-    def check_range_value(v, rng, loc, kind):
+    def check_range_value(v: Any, rng: list[str], loc: str, kind: str | None) -> None:
         lo,hi=range_endpoints(kind,rng,loc)
         if not lo<=v<=hi:
             fail(loc,"numeric value outside declared range")
-    def visit(t,v,loc):
+    def visit(t: str, v: object, loc: str) -> Fraction | None:
         if t in NUMERIC:
             return numeric_value(t,v,loc)
         if t=="unit":
