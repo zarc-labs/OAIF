@@ -111,7 +111,7 @@
       "regions": [
         "global"
       ],
-      "reference": "https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf",
+      "reference": "https://modbus.org/",
       "state": "EXECUTABLE_SLICE",
       "evidence_basis": "HOST_BINDING_ONLY",
       "profile": "modbus_read_u32",
@@ -168,7 +168,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the reference audit of 2026-12-20: the row's publisher page returned http 200 with the title \"AUTOSAR Classic Platform\" and carries the notice that all files \"are made available for download on this website as released by AUTOSAR for the purpose of INFORMATION ONLY\", that the material \"is protected by copyright and other types of intellectual property rights\", and that \"the commercial exploitation of the contained material requires a license to such intellectual property rights\", with the page's own stated route being to \"apply for a AUTOSAR partnership\" beside its Terms of Use link. Rights holder: AUTOSAR e.V. Outstanding before this row can hold a slice: no AUTOSAR release document was downloaded or read in the recorded environment, this host has no Classic stack, MCAL, authoring tool or ECU, and the licence or partnership position for publishing derived material was never requested, so no determination is recorded on what a partnership would permit. This row asserts no worldwide absence of a bindable Classic artifact; it records three separate missing inputs - the licensed specification copy, the toolchain, and target hardware or an authorised simulation environment.",
       "qualification": "Rights-cleared ARXML import/export; signal/service types, SWC ports, deployment, timing and E2E",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -186,7 +186,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the reference audit of 2026-12-20: the row's publisher page returned http 200 with the title \"AUTOSAR Adaptive Platform\" and carries the same notice as the Classic page, that files are released \"for the purpose of INFORMATION ONLY\", that the material is \"protected by copyright and other types of intellectual property rights\" and that \"the commercial exploitation of the contained material requires a license\", with AUTOSAR partnership named as the route to that licence. Rights holder: AUTOSAR e.V. Outstanding before this row can hold a slice: the Adaptive Foundation release whose machine-readable ARA APIs and method/field binding tables a mapping would follow was not downloaded or read here, the recorded environment has no ARA/POSIX runtime, no adaptive platform build and no target to run one on, and no licence position was requested, so no determination is recorded on the terms a partnership or licence would grant. This row asserts no worldwide absence of a bindable Adaptive artifact; it records that the specification licence, a conformant runtime and a target are each outstanding.",
       "qualification": "Service instances, methods/events/fields, manifests, lifecycle and actual stack",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -250,12 +250,12 @@
       "regions": [
         "global"
       ],
-      "reference": "https://covesa.github.io/vehicle-information-service-specification/",
+      "reference": "https://github.com/COVESA/vehicle-information-service-specification",
       "state": "PLANNED_NOT_TESTED",
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: nine vehicle-information names were probed against the Python Package Index and six returned a not-found response (viss-client, covesa-viss, vehicle-information-service, viss-server, viss-spec, uservices), leaving no bindable implementation. The live name viss is a collision, not the specification: PyPI reports one release at 0.1.0 whose summary reads 'viss revolutionizes your workflow.', whose only wheel viss-0.1.0-py3-none-any.whl at 3557 bytes is marked yanked, and whose sole requirement is numpy, so nothing in it models a VISS node tree. The Eclipse Kuksa client kuksa-viss-client 0.2.5 declares grpcio-tools~=1.46.0, which contradicts this environment's pinned grpcio-tools 1.86.1, and the 1.46.5 source archive it resolves to fails its wheel build on Python 3.12 in the consolidated container (measured pip subprocess-exited-with-error in Getting requirements to build wheel). The successor package kuksa-client 0.6.0 (Apache-2.0, twenty releases) was not installed in this candidate either, so no compatibility is claimed for it. A row here would need a rights-cleared, installable VISS server or client that survives the pinned grpcio set.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: nine vehicle-information names were probed against the Python Package Index and six returned a not-found response (viss-client, covesa-viss, vehicle-information-service, viss-server, viss-spec, uservices), leaving no bindable implementation. The live name viss is a collision, not the specification: PyPI reports one release at 0.1.0 whose summary reads 'viss revolutionizes your workflow.', whose only wheel viss-0.1.0-py3-none-any.whl at 3557 bytes is marked yanked, and whose sole requirement is numpy, so nothing in it models a VISS node tree. The Eclipse Kuksa client kuksa-viss-client 0.2.5 declares grpcio-tools~=1.46.0, which contradicts this environment's pinned grpcio-tools 1.86.1, and the 1.46.5 source archive it resolves to fails its wheel build on Python 3.12 in the consolidated container (measured pip subprocess-exited-with-error in Getting requirements to build wheel). The successor package kuksa-client 0.6.0 (Apache-2.0, twenty releases) was not installed in this candidate either, so no compatibility is claimed for it. A row here would need a rights-cleared, installable VISS server or client that survives the pinned grpcio set. Rights and access recorded 2026-12-20: the repository measured on this host declares MPL-2.0 in its GitHub resources panel and https://api.github.com/repos/COVESA/vehicle-information-service-specification returned license.spdx_id \"MPL-2.0\", and its README lists the \"COVESA VISS version 3.3-Transport\" and \"3.3-Payload Encoding\" documents, so the specification is openly licensed under MPL-2.0 and no publisher authorisation is outstanding for it; what is outstanding is an installable server or client, which the probe record above found only as a yanked name collision.",
       "qualification": "Native server/client, read/subscribe/write policy, errors and version pin",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -272,7 +272,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: all seven probed names returned a not-found response against the Python Package Index - uservices, covesa-uservices, uservices-core, uservices-model, uservices-server, uservices-codegen and viss2-server - so no machine-readable uServices model or code generator is reachable in the pinned environment, and the uServices node structures are authored in specification documents rather than as a published python distribution this candidate can import and exercise in-process.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: all seven probed names returned a not-found response against the Python Package Index - uservices, covesa-uservices, uservices-core, uservices-model, uservices-server, uservices-codegen and viss2-server - so no machine-readable uServices model or code generator is reachable in the pinned environment, and the uServices node structures are authored in specification documents rather than as a published python distribution this candidate can import and exercise in-process. Rights and access recorded 2026-12-20: https://api.github.com/repos/COVESA/uservices returned license.spdx_id \"Apache-2.0\" and the repository README states that \"The COVESA uServices project is released under the Apache 2.0 license and is open to contributions\", so no publisher authorisation is outstanding; the outstanding input is a published, installable artifact carrying these service definitions, which the probe record above found absent.",
       "qualification": "Service API, semantics, ports and reference implementation",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -361,7 +361,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: yoriito, jaspar, yoriito-server, yoriito-client, vehicle-api and vapi all returned a not-found response against the Python Package Index, so no installable reference implementation of the Yoriito vehicle application framework is reachable in the pinned environment; the only nearby live artifacts are the score-cli 0.4.4 LGPL command-line wrapper measured under the SCORE probe and unrelated name collisions, none of which model the vehicle API node structures this row names.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: yoriito, jaspar, yoriito-server, yoriito-client, vehicle-api and vapi all returned a not-found response against the Python Package Index, so no installable reference implementation of the Yoriito vehicle application framework is reachable in the pinned environment; the only nearby live artifacts are the score-cli 0.4.4 LGPL command-line wrapper measured under the SCORE probe and unrelated name collisions, none of which model the vehicle API node structures this row names. Rights and access recorded 2026-12-20: https://yoriito.dev/ returned http 200 and states that \"Yoriito is an open-source project promoted by JASPAR (Japan Automotive Software Platform and Architecture)\" and records \"Published outputs as open source under the name Yoriito\", so the project is openly published under JASPAR's stewardship; the licence attached to the individual API deliverables was not readable from any page obtained in this environment, so no determination is recorded for those terms and the next action is to fetch the deliverable index and its licence before mapping it.",
       "qualification": "Establish a versioned Yoriito vehicle-API edition pin, then run a pinned server and client pair over VSS value, availability and metadata semantics with the access modes, errors and data types this register has not exercised.",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -379,7 +379,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: agl, pyagl, homescreen, wayland-ivi and layerindex all returned a not-found response against the Python Package Index, and the two live names are unrelated: afb is an abstract factory broker for object graph construction and ivi is a viewer for peptide identifications from IMSB workflows. The Automotive Grade Linux platform is a Yocto/layer build whose APIs are C libraries and JSON manifest files, so nothing installable here exposes a binding to exercise in-process.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: agl, pyagl, homescreen, wayland-ivi and layerindex all returned a not-found response against the Python Package Index, and the two live names are unrelated: afb is an abstract factory broker for object graph construction and ivi is a viewer for peptide identifications from IMSB workflows. The Automotive Grade Linux platform is a Yocto/layer build whose APIs are C libraries and JSON manifest files, so nothing installable here exposes a binding to exercise in-process. Rights and access: no determination recorded - only https://www.automotivelinux.org/ was fetched measured at http 200, and no documentation-licence or participation page on that site was read in this environment, so this row states no position on the terms for reusing AGL interface definitions. Next action: read AGL's documentation licence and membership terms on the publisher site, then record which IVI API revision a binding would follow and what a distro build with those APIs requires.",
       "qualification": "Rights-cleared APIs and actual AGL integration",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -397,7 +397,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: vhal, android-vhal, pyvhal and vhal-client all returned a not-found response against the Python Package Index, and the live names are unrelated - binder is a lightweight mapping engine for SQL databases, pybinder has an empty summary, androguard plays with Android files. The measured vehicle HAL interface description lives in the Android source tree at hardware/interfaces/automotive/vehicle (the fetched page returned http 200) which is not pip-installable, and the container has no Android SDK or NDK: command -v for the aidl tool exited 1, finding nothing.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: vhal, android-vhal, pyvhal and vhal-client all returned a not-found response against the Python Package Index, and the live names are unrelated - binder is a lightweight mapping engine for SQL databases, pybinder has an empty summary, androguard plays with Android files. The measured vehicle HAL interface description lives in the Android source tree at hardware/interfaces/automotive/vehicle (the fetched page returned http 200) which is not pip-installable, and the container has no Android SDK or NDK: command -v for the aidl tool exited 1, finding nothing. Rights and access recorded 2026-12-20: https://source.android.com/docs/automotive/vhal returned http 200 and carries the notice that \"Content and code samples on this page are subject to the licenses described in the Content License\", so the terms exist and are held by the Android Open Source Project documentation licence; the linked Content License page was not fetched here, so no determination is recorded about what it permits beyond that notice, and the outstanding inputs are the VHAL AIDL interface definitions with their release tag plus an emulator or device that runs a VHAL server.",
       "qualification": "Property IDs/areas, permissions, availability, timestamp and AIDL",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -414,7 +414,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: aidl, pyaidl, android-aidl, aidl-parser and aidlpy all returned a not-found response against the Python Package Index, and the Android Interface Definition Language compiler itself is absent from the consolidated container - the probe for the aidl executable exited 1 with nothing on the path, and no Android SDK or NDK is installed. Without the compiler no .aidl description can be turned into stubs, so there is no in-process exercise to record.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: aidl, pyaidl, android-aidl, aidl-parser and aidlpy all returned a not-found response against the Python Package Index, and the Android Interface Definition Language compiler itself is absent from the consolidated container - the probe for the aidl executable exited 1 with nothing on the path, and no Android SDK or NDK is installed. Without the compiler no .aidl description can be turned into stubs, so there is no in-process exercise to record. Rights and access recorded 2026-12-20: https://source.android.com/docs/core/architecture/aidl returned http 200 with the same notice that \"Content and code samples on this page are subject to the licenses described in the Content License\", and the measured environment is the one the row's own probe record names, where command -v aidl exited 1, so no authorisation step is missing on the documentation side and no determination is recorded about the Content License terms themselves because that page was not fetched; the outstanding input is the Android SDK or NDK toolchain that provides aidl and a target to compile the generated stubs for.",
       "qualification": "Binder typed calls, parcelables, versioning and process identity",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -443,7 +443,7 @@
       "regions": [
         "global"
       ],
-      "reference": "https://www.can-cia.org/can-knowledge/can-fd",
+      "reference": "https://www.can-cia.org/can-knowledge/can-fd-the-basic-idea",
       "state": "EXECUTABLE_SLICE",
       "evidence_basis": "HOST_BINDING_ONLY",
       "profile": "canfd_linux_abi_u32",
@@ -494,7 +494,7 @@
       "regions": [
         "global"
       ],
-      "reference": "https://www.lin-cia.org/",
+      "reference": "https://www.lin-cia.org/standards",
       "state": "EXECUTABLE_SLICE",
       "evidence_basis": "HOST_BINDING_ONLY",
       "profile": "lin_ldf_signal_u32",
@@ -511,12 +511,12 @@
       "regions": [
         "global"
       ],
-      "reference": "https://www.asam.net/standards/detail/fibex/",
+      "reference": "https://www.asam.net/standards/detail/mcd-2-net/",
       "state": "PLANNED_NOT_TESTED",
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the reference audit of 2026-12-20: the superseded reference returned http 404 carrying ASAM's own 404 body of 32207 bytes, the identical body an invented slug under /standards/detail/ also returned, so the path was retired rather than blocked; the live page is https://www.asam.net/standards/detail/mcd-2-net/ at http 200 with the title \"ASAM MCD-2 NET\", whose description states the standard \"consists of a generic interface description and technology-specific extensions for FlexRay, MOST, CAN, TTCAN, LIN and Ethernet\" and whose DOWNLOADS block lists \"ASAM MCD-2 NET v 4.1.2 (Free of charge for members)\" with a release presentation \"(Free of charge)\". Rights holder for the FIBEX half: ASAM e.V., whose license page (measured http 200, title \"License Terms\") states that ASAM products \"constitute intellectual property belonging to ASAM e.V. and protected by copyright law\" and that enterprises acquire the licence \"as purchasers or by becoming ASAM members\". Outstanding for the protocol half: the host this family's own site used to live on no longer serves it - both flexray.com and www.flexray.com measured http 403 and resolved through to https://www.atom.com/name/flexray, a domain-parking page - so no FlexRay electrical, schedule or cluster startup document was verified from any publisher here, and no determination is recorded for it beyond that measurement. The outstanding inputs are the FlexRay specification from its current publisher, the ASAM licence position for FIBEX, and a FlexRay-capable controller or an authorised simulation host.",
       "qualification": "Right-cleared network descriptions, slots, cycles and frame timing",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -570,7 +570,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: pyfms 0.4.0 is a name collision with a machine-learning package: PyPI describes it as 'A Theano-based Python implementation of Factorization Machines' and its wheel contains optimizers.py, regularizers.py and transformers.py with zero fleet-management or SPN content, while its declared dependency theano>=0.8.0 resolves to a source-archive-only project whose build dies on Python 3.12, so it cannot be installed in the pinned environment at all. Separately measured: no already-pinned package reaches the FMS PGN and SPN message structures, so this target cannot gain an honest slice without a new pin that was not found.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: pyfms 0.4.0 is a name collision with a machine-learning package: PyPI describes it as 'A Theano-based Python implementation of Factorization Machines' and its wheel contains optimizers.py, regularizers.py and transformers.py with zero fleet-management or SPN content, while its declared dependency theano>=0.8.0 resolves to a source-archive-only project whose build dies on Python 3.12, so it cannot be installed in the pinned environment at all. Separately measured: no already-pinned package reaches the FMS PGN and SPN message structures, so this target cannot gain an honest slice without a new pin that was not found. Rights and access recorded 2026-12-20: https://www.fms-standard.com/ returned http 200 at 5078 bytes whose visible text is a standard picker stating \"Please select your Standard\" and \"Please note that you need for each standard a seperate registration to get information about updates\", so the publisher conditions document access on a per-standard registration that was not performed here; no determination is recorded about the licence terms of the FMS specification itself. Outstanding: the registration, the SPN and PGN tables for the intended FMS revision, and a heavy-duty CAN bus or authorised simulator.",
       "qualification": "Rights-cleared heavy-vehicle mappings, scaling and native CAN",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -587,7 +587,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: no pinned or installable package models the ISO 11783 application-layer PGN set. can-j1939 2.0.12 holds a hardcoded 63-entry J1939 table that is entirely J1939-21 transport plus J1939-73 diagnostics and never mentions 11783 or ISOBUS, and scapy 2.8.0 contrib.j1939 models only J1939, J1939_TP_CM and J1939_TP_DT with zero ISOBUS hits, while the TP.CM and TP.DT multiplexing that does exist is already exercised by the landed J1939 row. Producing an ISOBUS slice would mean authoring the ISO 11783 PGN table in this repository, which is not a reference exercise against a published implementation.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: no pinned or installable package models the ISO 11783 application-layer PGN set. can-j1939 2.0.12 holds a hardcoded 63-entry J1939 table that is entirely J1939-21 transport plus J1939-73 diagnostics and never mentions 11783 or ISOBUS, and scapy 2.8.0 contrib.j1939 models only J1939, J1939_TP_CM and J1939_TP_DT with zero ISOBUS hits, while the TP.CM and TP.DT multiplexing that does exist is already exercised by the landed J1939 row. Producing an ISOBUS slice would mean authoring the ISO 11783 PGN table in this repository, which is not a reference exercise against a published implementation. Rights and access recorded 2026-12-20: https://www.aef-online.org/ returned http 200 and redirected to its home page, whose navigation names \"Core Members\", \"Membership / Become a Member\", \"AEF Certified Label\", \"Conformance Test\", \"AEF ISOBUS Database\" and \"Plugfest\", so AEF access to the ISOBUS database and conformance material is framed in membership and registration terms and was not obtained from this host; the ISO 11783 edition behind ISOBUS additionally could not be read here because iso.org measured http 403 under both user agents, so no determination is recorded for either licence. Outstanding: AEF database access, the ISO 11783 edition, and an ISOBUS-capable ECU or authorised bench.",
       "qualification": "Agricultural vehicle functions, task/controller semantics, hardware",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -685,7 +685,7 @@
         "global",
         "Europe"
       ],
-      "reference": "https://www.asam.net/standards/detail/odx/",
+      "reference": "https://www.asam.net/standards/detail/mcd-2-d/",
       "state": "EXECUTABLE_SLICE",
       "evidence_basis": "HOST_BINDING_ONLY",
       "profile": "odx_dop_u32",
@@ -703,12 +703,12 @@
         "global",
         "Europe"
       ],
-      "reference": "https://www.asam.net/standards/detail/otx/",
+      "reference": "https://www.asam.net/standards/detail/otx-extensions/",
       "state": "PLANNED_NOT_TESTED",
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the reference audit of 2026-12-20: /standards/detail/otx/, /standards/detail/otx-2/ and /standards/detail/otx-2-2/ each returned http 404 with ASAM's 32207-byte 404 body, and the ASAM standards index lists no base OTX detail page, only https://www.asam.net/standards/detail/otx-extensions/ at http 200 titled \"ASAM OTX Extensions\", showing current project \"ASAM OTX Extensions 3.4.0\" and a downloadable \"v 3.3.0 (Free of charge for members)\" with a \"(Free of charge)\" release presentation. That same page states \"ASAM OTX in conjunction with ISO 13209 (OTX)\", which places the core sequence language with ISO 13209 and leaves ASAM as the holder of the automotive extensions. Rights holders: ASAM e.V. (its License Terms page, measured http 200, makes ASAM products the copyright IP of ASAM e.V., licensed to purchasers or members) and ISO for 13209. Outstanding before a slice: the ISO 13209 text and edition could not be read from this environment because iso.org measured http 403 under both the prescribed and a browser user agent, so no determination is recorded about which ISO 13209 edition the current OTX extensions assume, and executing a declared sequence additionally needs an ECU or an authorised diagnostic simulator, neither of which exists here.",
       "qualification": "Declarative diagnostic sequence mapping; no untrusted script execution",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -726,7 +726,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the reference audit of 2026-12-20: the row's reference returned http 200 with the title \"ASAM SOVD\", showing current project \"P_2025_05 SOVD 1.2.0\" and a downloadable \"ASAM SOVD v 1.0.0 (Free of charge for members)\" beside a \"(Free of charge)\" release presentation of 688 KB, so what this host could obtain free of charge was the presentation rather than the specification, and the normative resource, endpoint, data-stream and error-model tables sit behind ASAM's own licence terms (measured http 200, title \"License Terms\": ASAM products are the intellectual property of ASAM e.V. protected by copyright law, licensed to purchasers or members). Rights holder: ASAM e.V. Outstanding before a slice: an edition of the SOVD specification has to be obtained and read before any implementation can name the version it follows - no determination is recorded here about what the free tier permits beyond the sentence quoted from the licence page - and an executable exercise needs an SOVD provider (vehicle-side or an authorised simulator) plus a separate client, which this environment does not have. This row asserts no worldwide absence of an open-source SOVD implementation; it records that none was obtained or assessed here.",
       "qualification": "Implement an SOVD resource model with endpoints, operations, data streams and asynchronous jobs, then exercise it between an independent provider and client against an authorized diagnostic simulator, recording versions and error responses.",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -739,7 +739,7 @@
         "global",
         "Europe"
       ],
-      "reference": "https://www.asam.net/standards/detail/xcp/",
+      "reference": "https://www.asam.net/standards/detail/mcd-1-xcp/",
       "state": "EXECUTABLE_SLICE",
       "evidence_basis": "HOST_BINDING_ONLY",
       "profile": "xcp_can_u32",
@@ -1152,12 +1152,12 @@
       "regions": [
         "global"
       ],
-      "reference": "https://omaspecworks.org/",
+      "reference": "https://openmobilealliance.org/specifications/lwm2m",
       "state": "PLANNED_NOT_TESTED",
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the reference audit of 2026-12-20: the superseded reference only reached a generic OMA specifications index after redirect, while the corrected reference https://openmobilealliance.org/specifications/lwm2m returned http 200 with the title \"OMA - LwM2M\" at 134059 bytes, and that page's own navigation is framed in membership terms for the specification and registry material: \"JOIN OMA\", \"MEMBERSHIP PACKAGES\", \"LIST OF MEMBERS\", \"OMNA REGISTRIES\" and an \"OMA Conformance Tool - Apply for Early Access\" entry. Rights holder: OMA Mobile Alliance. Outstanding before a slice: the LwM2M specification edition and its licence terms were not readable from this host, so no determination is recorded about whether the core objects may be reproduced in a repository-authored binding, the OMNA object and resource registry entries this target would model were not obtained, and an exercise needs a client on a device plus a server with bootstrap, which the recorded environment has none of.",
       "qualification": "Objects/resources, registration, observation and native client/server",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -1174,7 +1174,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the reference audit of 2026-12-20: https://lora-alliance.org/ returned http 200 titled \"LoRa Alliance(R): Driving the LoRaWAN(R) Open IoT Standard\", and https://lora-alliance.org/resource-hub/ returned http 200 at 266602 bytes whose visible text pairs \"Specification Documents\" with \"Member Login\", \"Membership Options & Benefits\" and \"Shape the future of massive IoT with membership of the LoRa Alliance\", together with the sentence \"Each member company receives one free LCTT license.\" Rights holder: LoRa Alliance. Outstanding before a slice: the LoRaWAN specification documents and the regional parameter set are described on the measured page as member material, membership was neither requested nor obtained, so no edition or region parameter plan was read and no determination is recorded about the terms a member receives beyond the single LCTT licence sentence quoted; an executable exercise additionally needs certified RF hardware and a network server. This row asserts no worldwide absence of an implementation; it records that membership and radio hardware are the missing inputs.",
       "qualification": "Device payload, network/application semantics and test hardware",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -1344,7 +1344,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the reference audit of 2026-12-20: https://registry.khronos.org/SYCL/ returned http 200 titled \"Khronos SYCL Registry - The Khronos Group Inc\" and directs issues for the specification and the conformance test suite to the SYCL-Docs and SYCL-CTS repositories, while https://www.khronos.org/developers/ returned http 200 stating that \"Any company, institution, or individual may use the specifications and development resources to implement these standards in their products without royalties or licensing fees\", and https://www.khronos.org/members/ returned http 200 describing a \"member-funded consortium\" whose members get \"early access to specification drafts and conformance tests\" with Promoter and Contributor seats priced \"$90,000 per year\" and \"$22,000 per year\", next to a separate Adopter route (\"Become an Adopter\", \"Conformant Products\", \"Trademark Guidelines\", \"IP Framework\"). Rights position as measured: implementing the published specification is royalty-free, drafts are members-only, and naming a product conformant is an Adopter and conformance matter; no determination is recorded about what the FRAND patent terms behind the IP Framework would require of this repository, because that document was not read here. Outstanding before a slice: no SYCL compiler, device or platform exists in the recorded environment, so the executable step needs a SYCL implementation plus hardware or an authorised emulator.",
       "qualification": "Device memory, kernels, synchronization and heterogeneous targets",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -1361,7 +1361,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the reference audit of 2026-12-20: https://registry.khronos.org/OpenCL/ returned http 200 titled \"Khronos OpenCL Registry - The Khronos Group Inc\" and carries the notice that the OpenGL family marks are \"used under license by Khronos\", while the Khronos pages measured the same day state that any party \"may use the specifications and development resources to implement these standards in their products without royalties or licensing fees\" and that membership, at \"$90,000 per year\" or \"$22,000 per year\" as measured on https://www.khronos.org/members/, is what grants \"early access to specification drafts and conformance tests\". Rights holder: The Khronos Group Inc. Outstanding before a slice: an OpenCL ICD, a platform and a device are all absent from the recorded environment, so no kernel, queue or memory flag was executed, and no determination is recorded here about the conformance-trade-mark position because the Adopter agreement itself was not downloaded.",
       "qualification": "Exercise buffers, events, command queues, program build and device selection against a real OpenCL platform, then record vendor, profile, device and floating-point behaviour; the recorded environment discovered no platform.",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -1378,7 +1378,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the reference audit of 2026-12-20: https://registry.khronos.org/vulkan/ returned http 200 titled \"Khronos Vulkan Registry - The Khronos Group Inc\" and lists the Vulkan Specification Repository, the header files and valid usage database, the API registry, the conformance test suite repository, and the loader and validation layers repositories as the material a target needs, while the Khronos pages measured the same day state that the specifications may be used \"to implement these standards in their products without royalties or licensing fees\" and reserve draft and conformance-test access to members (\"$90,000 per year\" and \"$22,000 per year\" on the measured membership page). Rights holder: The Khronos Group Inc. Outstanding before a slice: this host has no Vulkan driver, no GPU device and no validation layer build, so nothing was executed, and no determination is recorded about Khronos trade-mark use or conformance listing because the Adopter agreement and conformance policy were not obtained here.",
       "qualification": "Resource ownership, memory domains, synchronization and device tests",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -1463,7 +1463,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: the consolidated container has no Rust toolchain at all. Measured: rustc, cargo, rustup, rust-gdb and rust-lldb are each ABSENT, as are the directories /usr/lib/rustlib, /usr/local/rustup, /root/.cargo, /opt/rust, /usr/share/cargo and /usr/local/cargo, and the apt candidate lists for rustc and cargo came back empty. Only the system C toolchain (cc, gcc, ld) is present, so no Foreign Function Interface crate can be compiled and linked and then driven in-process. nvcc and hipcc and hipconfig are likewise ABSENT, which is also why the CUDA and ROCM rows are exercised through their published host bindings rather than through a compiled kernel.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: the consolidated container has no Rust toolchain at all. Measured: rustc, cargo, rustup, rust-gdb and rust-lldb are each ABSENT, as are the directories /usr/lib/rustlib, /usr/local/rustup, /root/.cargo, /opt/rust, /usr/share/cargo and /usr/local/cargo, and the apt candidate lists for rustc and cargo came back empty. Only the system C toolchain (cc, gcc, ld) is present, so no Foreign Function Interface crate can be compiled and linked and then driven in-process. nvcc and hipcc and hipconfig are likewise ABSENT, which is also why the CUDA and ROCM rows are exercised through their published host bindings rather than through a compiled kernel. Rights and access: no determination recorded beyond what was measured - https://doc.rust-lang.org/nomicon/ffi.html returned http 200 at 62470 bytes and the extracted text of that page carries no licence or copyright notice, so this row states no position on the terms of the guide it cites. The outstanding input is not authorisation but a foreign ABI to bind against on a real target: the row's probe record shows the observations come from compiled host exercises rather than a foreign library on qualified hardware.",
       "qualification": "ABI/lifetimes and cross-language integration",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -1529,7 +1529,7 @@
         "global",
         "Europe"
       ],
-      "reference": "https://www.asam.net/standards/detail/openscenario/",
+      "reference": "https://www.asam.net/standards/detail/openscenario-xml/",
       "state": "EXECUTABLE_SLICE",
       "evidence_basis": "HOST_BINDING_ONLY",
       "profile": "openscenario_u32",
@@ -1619,7 +1619,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: no pinned package models the ISO 15118 charge-control message set. Measured across the installed CAN, UDS and OCPP stacks, the literal token ISO15118 occurs in exactly two python files and both are enumeration tables, ocpp/v201/enums.py and ocpp/v16/enums.py, which merely name the standard as a connector value rather than carrying its messages; the SECC and EVCC exchanges need a TLS and EXI message layer that the pinned environment does not provide, and the two supporting names probed resolve to nothing - senml find_spec returned None and aiocoap find_spec returned None. The already-pinned ocpp row exercises the charge-station interface, not the vehicle-side ISO 15118 contract.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: no pinned package models the ISO 15118 charge-control message set. Measured across the installed CAN, UDS and OCPP stacks, the literal token ISO15118 occurs in exactly two python files and both are enumeration tables, ocpp/v201/enums.py and ocpp/v16/enums.py, which merely name the standard as a connector value rather than carrying its messages; the SECC and EVCC exchanges need a TLS and EXI message layer that the pinned environment does not provide, and the two supporting names probed resolve to nothing - senml find_spec returned None and aiocoap find_spec returned None. The already-pinned ocpp row exercises the charge-station interface, not the vehicle-side ISO 15118 contract. Rights and access: no determination recorded - the ISO catalogue is unreachable from this environment, measured http 403 for https://www.iso.org/ under both the prescribed and a browser user agent and http 403 again for https://www.iso.org/standard/72439.html and https://www.iso.org/standard/77520.html, and the page-fetch route available here also failed with 403, so neither the ISO 15118 part structure nor its licence was read. Next action: fetch the ISO catalogue entry for ISO 15118 from a network the publisher answers, record the part and edition, then obtain a rights-cleared copy plus an EVSE and vehicle-side simulator for the TLS and EXI exchange.",
       "qualification": "Rights-cleared vehicle/EVSE simulation and actual protocol, security and plug/charge",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -1637,7 +1637,7 @@
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: the CHAdeMO protocol is a CAN application-layer message set that no package in this candidate models. Measured: the case-insensitive token chademo and the exact token CHAdeMO each produce a single python file hit across the pinned CAN, UDS and OCPP stacks, ocpp/v201/enums.py, where the string appears only as an enumeration value, while can.j1939 is absent from the installed python-can distribution (ModuleNotFoundError) and cantools is not installed (ModuleNotFoundError), so no PGN registry exists in which a CHAdeMO message could be declared. Producing a slice would mean authoring the CHAdeMO CAN tables in this repository, which is not a reference exercise against a published implementation.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: the CHAdeMO protocol is a CAN application-layer message set that no package in this candidate models. Measured: the case-insensitive token chademo and the exact token CHAdeMO each produce a single python file hit across the pinned CAN, UDS and OCPP stacks, ocpp/v201/enums.py, where the string appears only as an enumeration value, while can.j1939 is absent from the installed python-can distribution (ModuleNotFoundError) and cantools is not installed (ModuleNotFoundError), so no PGN registry exists in which a CHAdeMO message could be declared. Producing a slice would mean authoring the CHAdeMO CAN tables in this repository, which is not a reference exercise against a published implementation. Rights and access recorded 2026-12-20: https://www.chademo.com/ returned http 200 whose navigation names \"Organisation / Membership\", \"CHAdeMO Association is an ecosystem of companies offering CHAdeMO-related products\", \"Certification\" and \"Technology / Protocol Development\", while the deeper path https://www.chademo.com/specifications/ measured http 404, so the specification set is published through the association's member and certification structure rather than fetched openly, and no determination is recorded about its licence terms because no specification document was obtained. Outstanding: association access to the CHAdeMO protocol documents, plus a charger and EV-side simulator or an authorised test bench.",
       "qualification": "Rights-cleared charger/vehicle communication and bench tests",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -1649,12 +1649,12 @@
       "regions": [
         "China"
       ],
-      "reference": "https://openstd.samr.gov.cn/",
+      "reference": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=6ECF725CD2BCCA2819082279F6B2E243",
       "state": "PLANNED_NOT_TESTED",
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: no reachable artifact carries the GB/T charging message profiles. Measured: can.j1939 is absent from the installed python-can distribution (ModuleNotFoundError: No module named 'can.j1939') and cantools is not installed (ModuleNotFoundError), so the J1939 PGN registry that a GB/T charging frame would extend is not present, and a scan of the pinned CAN, UDS and OCPP stacks found no GB/T charging message model; senml and aiocoap, the supporting formats for the newer charging profiles, both resolve to None in this environment. The row therefore stays unexecuted rather than transcribing a national profile by hand.",
+      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: no reachable artifact carries the GB/T charging message profiles. Measured: can.j1939 is absent from the installed python-can distribution (ModuleNotFoundError: No module named 'can.j1939') and cantools is not installed (ModuleNotFoundError), so the J1939 PGN registry that a GB/T charging frame would extend is not present, and a scan of the pinned CAN, UDS and OCPP stacks found no GB/T charging message model; senml and aiocoap, the supporting formats for the newer charging profiles, both resolve to None in this environment. The row therefore stays unexecuted rather than transcribing a national profile by hand. Rights and access recorded 2026-12-20: the row's reference is now the standard's own record page https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=6ECF725CD2BCCA2819082279F6B2E243, which returned http 200 and states the designation GB/T 27930-2023, the English title \"Digital communication protocols between off-board conductive charger and electric vehicle\", status current (the page's \"现行\" field), issue date 2023-09-07 and implementation date 2024-04-01, with the secretariat named as the China Electricity Council and the issuers the State Administration for Market Regulation together with the Standardization Administration of China; the same page offers an online preview that its own notice refuses to this browser (\"the current browser does not support full-text online preview\") and asserts \"all rights reserved\" in its footer, so the full text was not read and no determination is recorded about the terms on which its message tables may be reproduced. Outstanding: a readable copy of GB/T 27930-2023 with its licence position, and a qualified charger and vehicle-side bench.",
       "qualification": "Pin applicable GB/T editions, rights and qualified vehicle/EVSE test bench",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
@@ -1702,7 +1702,7 @@
       "regions": [
         "global"
       ],
-      "reference": "https://www.3gpp.org/",
+      "reference": "https://www.3gpp.org/ftp/Specs/archive/23_series/23.285/",
       "state": "PLANNED_NOT_TESTED",
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
@@ -1781,7 +1781,7 @@
         "Southeast Asia",
         "global"
       ],
-      "reference": "https://www.iso.org/",
+      "reference": "https://github.com/zarc-labs/OAIF/blob/main/bindings/README.md",
       "state": "PLANNED_NOT_TESTED",
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
