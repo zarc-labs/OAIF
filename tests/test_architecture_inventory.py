@@ -59,10 +59,10 @@ LIVENESS_TOKEN = re.compile(r"watchdog|heartbeat", re.I)
 
 # Citations whose *content*, not merely their line number, is load-bearing.
 LOAD_BEARING = {
-    "oaif/contract.py:621": "from .outcome import",
+    "oaif/contract.py:851": "from .outcome import",
     "oaif/native.py:688": "from .dds_types import",
     "oaif/native.py:263": "from .wire import",
-    "oaif/__main__.py:147": "from .contract import",
+    "oaif/__main__.py:142": "from .contract import",
     "oaif/native.py:3680": "importlib.import_module",
     # specification/architecture.md's stated-limitation paragraph names this function as the
     # run-time edge the static reader cannot see. The document loop above bounds-checks citations
