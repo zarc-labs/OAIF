@@ -2,15 +2,21 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://zarc-labs.github.io/OAIF/schemas/2/binding-catalog.schema.json",
   "title": "Global candidate binding evaluation catalog",
+  "$defs": {
+    "text": {
+      "description": "One free-text field of the review record: a bounded string, never an inlined document.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    }
+  },
   "type": "object",
   "properties": {
     "format": {
       "const": "oaif.binding-catalog/2.0.0"
     },
     "scope": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 4096
+      "$ref": "#/$defs/text"
     },
     "entries": {
       "type": "array",
@@ -25,14 +31,10 @@
             "maxLength": 80
           },
           "name": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 4096
+            "$ref": "#/$defs/text"
           },
           "layer": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 4096
+            "$ref": "#/$defs/text"
           },
           "regions": {
             "type": "array",
@@ -40,9 +42,7 @@
             "maxItems": 32,
             "uniqueItems": true,
             "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 4096
+              "$ref": "#/$defs/text"
             }
           },
           "reference": {
@@ -73,9 +73,7 @@
             "description": "The register's own qualification record for this row. NOT_ASSESSED_BY_REFERENCE_TOOL is the only state an authored row may hold without a decision record: this repository's reference tool exercises slices and never adjudicates them. QUALIFIED_BY_DECISION_RECORD asserts that an independent qualification was approved outside this repository, and it is admissible only together with a non-empty qualification_decision naming that record and only on a state EXECUTABLE_SLICE row."
           },
           "qualification_decision": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 4096
+            "$ref": "#/$defs/text"
           },
           "profile": {
             "enum": [
@@ -162,14 +160,10 @@
             ]
           },
           "scope": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 4096
+            "$ref": "#/$defs/text"
           },
           "qualification": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 4096
+            "$ref": "#/$defs/text"
           },
           "exercise_kind": {
             "enum": [
