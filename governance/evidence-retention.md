@@ -64,16 +64,20 @@ verdict are the ones committed. The freeze record `governance/baseline-3.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 50634870685 |
-| `last_settled_verdict_tests` | 578 |
-| `last_settled_verdict_revision` | 0efd636efe4adaa2799dbc3036db0096b6576fdc |
+| `last_settled_verdict_run` | 50694391665 |
+| `last_settled_verdict_tests` | 925 |
+| `last_settled_verdict_revision` | 833f7f10480d9732f0c1c2c2d37532d46a919ddc |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
 retention terms are themselves digest-pinned by the inventory they describe. The run id
-[50634870685](https://github.com/zarc-labs/OAIF/actions/runs/50634870685) and the revision
-`0efd636efe4adaa2799dbc3036db0096b6576fdc` are cited here only as the settled provenance the freeze
+[50694391665](https://github.com/zarc-labs/OAIF/actions/runs/50694391665) and the revision
+`833f7f10480d9732f0c1c2c2d37532d46a919ddc` are cited here only as the settled provenance the freeze
 record already carries; this file measures nothing new about that run and re-derives nothing from it.
+Moved on 2026-12-21 by the re-pin that landed the typed-boundary tranche: the table and the sentence
+above then read `last_settled_verdict_run` 50634870685, `last_settled_verdict_tests` 578 and the
+revision `0efd636efe4adaa2799dbc3036db0096b6576fdc`, which is the settled verdict of the wave-3
+integration rather than the newest one, and `governance/verification.md` records both rows.
 
 ## What is NOT retained
 

@@ -493,8 +493,8 @@ workflow's header already declares rather than a regression its merge introduced
 second revision, all 45 findings carry `[no-untyped-def]` and fall 12 in `oaif/value.py`, 28 in
 `oaif/qualification.py` and 5 in `oaif/__main__.py`. A green there claims that the ten modules in
 that job's declared scope carry complete signatures under its own flags; it claims nothing about the
-remaining `oaif/` modules that header enumerates as unannotated, and nothing about qualification,
-review or release.
+remaining modules of the package that header enumerates as unannotated, and nothing about
+qualification, review or release.
 
 The `main` and `pre-main` tips at the time these rows were written are `e817861d088f`
 (the merge of #247, promoted by fast-forward) and `da2ad0d93604974a5d5b` (the merge of
