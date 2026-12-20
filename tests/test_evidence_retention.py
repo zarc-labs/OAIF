@@ -19,10 +19,14 @@ from pathlib import Path
 
 import yaml
 
+from oaif.baseline import MANIFEST
+
 ROOT = Path(__file__).resolve().parents[1]
 VERIFY = ROOT / ".github" / "workflows" / "verify.yml"
 RECORD = ROOT / "governance" / "evidence-retention.md"
-BASELINE = ROOT / "governance" / "baseline-3.0.0.json"
+# Read the manifest path from the module that declares it: tests/test_version_authority.py forbids a test
+# module restating the candidate version, which would make this file a second authority for it.
+BASELINE = ROOT / MANIFEST
 
 PUBLISH_STEP = "Publish the durable verification evidence"
 ARCHIVE_STEP = "Archive the retention contract with the evidence"
