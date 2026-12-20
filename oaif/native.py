@@ -470,20 +470,48 @@ def fmi3_cs(contract,p,value,lib):
         return _result(contract,p,out.value)
     finally:free(instance)
 
-def _loopback_port():
-    """Reserve an unused loopback port by asking the kernel for one and releasing it again.
+_LOOPBACK_REBIND_TRIES=4
 
-    The number is released the moment the probe closes, so a caller can lose it to another process
-    before it binds. The gRPC and DoIP legs avoid this entirely -- they bind port 0 themselves and
-    report the assignment -- and the OCPP leg reads the assignment back off the listening socket the
-    transport hands it. The QUIC and OPC UA legs still probe because neither pinned release exposes
-    the port its own listener ended up on through a public attribute; a probe lost to a race shows
-    there as a bind or connect refusal, not as a passing exchange.
+def _loopback_port(datagram=False):
+    """Ask the kernel for a loopback port and release it again, which is the window this documents.
+
+    The number is free to any other process from the moment this probe closes until the caller binds
+    it, so a leg takes one only where its own pinned release gives it no way to read back the port its
+    listener ended up on. ``zenoh_keyexpr_u32`` is such a leg: the pinned eclipse-zenoh 1.10.2 opens
+    its listener inside ``open``, reports no bound endpoint anywhere -- ``Session.info`` answers with
+    identifiers, links and transports and never with an address -- takes no socket from the caller, and
+    a foreign listener that permitted address reuse was measured opening over the same number without a
+    word. The gRPC, DoIP, OCPP and OPC UA legs bind port 0 and read the assignment off their own live
+    listener instead; ``quic_datagram_u32`` cannot, because the pinned aioquic's ``serve`` takes no
+    socket and hands back only the protocol whose transport is private, so it re-probes under a bound
+    through ``_loopback_rebind``. A probe is asked for the socket kind the leg will bind: the stream and
+    datagram port namespaces on loopback are independent, so a stream probe reserves nothing a UDP
+    listener needs.
     """
     import socket
-    with socket.socket() as probe:
+    with socket.socket(socket.AF_INET,socket.SOCK_DGRAM if datagram else socket.SOCK_STREAM) as probe:
         probe.bind(("127.0.0.1",0))
         return probe.getsockname()[1]
+
+async def _loopback_rebind(what,bind,datagram):
+    """Hand ``bind`` freshly probed loopback ports until one of them is a port the bind takes.
+
+    This bounds the window ``_loopback_port`` documents rather than closing it, and a leg reaches for it
+    only when its pinned release offers neither a bound socket to be handed nor a public readback of the
+    assignment it got. ``aioquic.asyncio.serve`` is that shape: its signature has no socket or transport
+    parameter and the returned server keeps the opened transport on a private attribute, so a number this
+    module probed cannot be confirmed as still its own before the client dials it. Here each attempt
+    re-probes, only a bind refused because another process claimed the number is retried, any other
+    error keeps its own exception, and an exhausted bound is a refusal -- never a passing exchange.
+    """
+    import errno
+    for _ in range(_LOOPBACK_REBIND_TRIES):
+        port=_loopback_port(datagram)
+        try:
+            return port,await bind(port)
+        except OSError as refused:
+            if refused.errno!=errno.EADDRINUSE:raise
+    fail("native","%s refused a loopback bind on %d probed ports"%(what,_LOOPBACK_REBIND_TRIES))
 
 def parquet_column_u32(contract,p,value):
     """Write and read one uint32 column with the pinned Apache Parquet implementation."""
@@ -561,10 +589,15 @@ def zenoh_keyexpr_u32(contract,p,value):
     p=check_plan(contract,p,"zenoh_keyexpr_u32");n=checked_value(contract,p,value)
     import struct
     import zenoh
-    # One port for both directions. The measured configuration probed a number, released it, then
-    # listened on an unrelated ephemeral port, so the endpoint the session connected to was never
-    # the one it held; naming the same probed port for listen and connect turns a number another
-    # process claimed into a listen failure the slice reports rather than a silent mismatch.
+    # One port for both directions, still probed. The pinned eclipse-zenoh 1.10.2 opens the listener
+    # inside ``zenoh.open`` and reports no bound endpoint anywhere -- ``Session.info`` answers with the
+    # session and router identifiers, the peers, the links and the transports, never with an address --
+    # and it takes no socket, so neither of the shapes the other loopback legs use is available here.
+    # What a stolen number costs was measured rather than assumed: with a foreign listener on it the
+    # open is refused outright, and with a listener that set SO_REUSEADDR the session opens, the sample
+    # is still delivered, and the session reports no link and no transport, so no exchange crosses the
+    # endpoint the probe named. Either way the leg fails closed or is unaffected; it cannot pass on a
+    # port it lost, and it cannot confirm the port it holds.
     port=_loopback_port()
     config=zenoh.Config()
     config.insert_json5("connect/endpoints",'["tcp/127.0.0.1:%d"]'%port)
@@ -596,17 +629,23 @@ def opcua_variable_u32(contract,p,value):
     import asyncio
     from asyncua import Client,Server
     async def exchange():
-        port=_loopback_port()
         server=Server();await server.init()
-        url="opc.tcp://127.0.0.1:%d"%port
-        server.set_endpoint(url);server.set_server_name("OAIF synthetic review")
+        # Ask the pinned stack for the port instead of probing one: asyncua's started server keeps the
+        # binary transport it opened as the public ``bserver`` attribute, and that transport replaces
+        # the zero with the number its own sockets carry, so the URL the client dials is read from the
+        # listener rather than from a probe this leg released before the bind.
+        server.set_endpoint("opc.tcp://127.0.0.1:0");server.set_server_name("OAIF synthetic review")
         index=await server.register_namespace("urn:oaif:review")
         object_node=await server.nodes.objects.add_object(index,"Observation")
         local=await object_node.add_variable(index,"count",0)
         await local.set_writable()
         async with server:
+            listener=getattr(server,"bserver",None)
+            host=getattr(listener,"hostname","");bound=getattr(listener,"port",0)
+            if not bound or not host:
+                fail("native","OPC UA started without reporting the loopback endpoint it bound")
             await asyncio.sleep(0.2)
-            async with Client(url) as client:
+            async with Client("opc.tcp://%s:%d"%(host,bound)) as client:
                 remote=await client.nodes.objects.get_child(
                     ["%d:Observation"%index,"%d:count"%index])
                 await remote.write_value(n)
@@ -798,7 +837,6 @@ def quic_datagram_u32(contract,p,value):
             from aioquic.quic.events import (ConnectionTerminated,DatagramFrameReceived,
                                              HandshakeCompleted)
             from aioquic.quic.exceptions import DatagramFrameCapacityError
-            port=_loopback_port()
             server_config=QuicConfiguration(is_client=False)
             server_config.load_cert_chain(str(cert_path),str(key_path))
             server_config.alpn_protocols=["oaif-review"]
@@ -837,8 +875,16 @@ def quic_datagram_u32(contract,p,value):
             client_config.max_datagram_frame_size=65536
             client_config.cadata=cert_path.read_bytes()
             client_config.verify_mode=ssl.CERT_REQUIRED
-            server=await serve("127.0.0.1",port,configuration=server_config,
-                              create_protocol=Echo)
+            # The pinned aioquic opens the datagram socket inside ``serve`` and publishes no readback of
+            # the number it took, so this leg cannot bind 0 and learn its own assignment the way the
+            # gRPC, DoIP, OCPP and OPC UA legs do. It bounds the probe window instead: a bind refused
+            # because another process claimed the probed number is retried on a fresh one, and the
+            # client dials the number the successful attempt was given.
+            port,server=await _loopback_rebind(
+                "QUIC",
+                lambda taken: serve("127.0.0.1",taken,configuration=server_config,
+                                    create_protocol=Echo),
+                datagram=True)
             try:
                 async with connect("127.0.0.1",port,configuration=client_config,
                                    create_protocol=Probe):
