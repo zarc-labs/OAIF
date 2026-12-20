@@ -108,6 +108,15 @@ accepts is a registered extension with verified provenance, not an approved one:
 is a decision this tool reports as outstanding and can never make for itself, and an unadmitted
 required extension is refused rather than ignored.
 
+The language SDK generator has its own module entry point, `python -m oaif.sdk` (`build` to
+regenerate every `sdk/<slug>/` tree from the pinned example contract and review value, `verify` to
+re-read the committed trees against their manifests and refuse drift). It emits source only: every
+tree states its toolchain as `GENERATED_NOT_COMPILED`, the generator runs no toolchain, and the
+completion register cites no publication or reproduction digest for a tree. Its two helper modules
+carry the same spelling -- `python -m oaif.sdk_emitters` prints the dialect table it emits from and
+`python -m oaif.sdk_static` lists the three static round-trip emitters -- and neither asserts a
+build fact.
+
 The CLI reports errors without tracebacks for expected invalid input; exit 0 for a successfully executed comparison includes NOT_PROVEN so check its status, not merely exit code. This is a minimal local authoring tool, not a generated SDK or deployment service.
 
 ## Packaging and tooling
