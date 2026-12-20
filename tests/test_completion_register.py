@@ -532,7 +532,9 @@ class CompletionRegisterTests(unittest.TestCase):
                 self.assertEqual(gate["open"], sorted(
                     key for key, verdict in gate["criteria"].items()
                     if not verdict.startswith(("SATISFIED", "NOT_APPLICABLE"))))
-                self.assertEqual(gate["ready"], not gate["open"])
+                self.assertEqual(gate["ready"], (
+                    row["implementation_status"] != "NOT_IMPLEMENTED" and not gate["open"]),
+                    "a row with nothing implemented reported itself acceptance-ready")
         tally = {criterion: {verdict: sum(1 for r in self.record["rows"]
                                           if r["acceptance_gate"]["criteria"][criterion]
                                           .split(":")[0] == verdict)
@@ -560,6 +562,28 @@ class CompletionRegisterTests(unittest.TestCase):
             moved["acceptance_gate"]["criteria"]["semantics_specified"].startswith("NOT_SATISFIED"),
             "hiding every clause from the gate left semantics satisfied, so the criterion reads "
             "something other than the normative core")
+
+    def test_gate_semantics_apply_only_to_a_row_that_claims_an_implementation(self):
+        """Section 21 asks for the applicable criteria: a row with nothing built has no behaviour to
+        specify, so the criteria about behaviour read NOT_APPLICABLE and never contribute a pass."""
+        unclaimed = [row for row in self.record["rows"]
+                     if row["implementation_status"] == "NOT_IMPLEMENTED"]
+        self.assertTrue(unclaimed, "every row claims an implementation, so this rule has gone inert")
+        for row in unclaimed:
+            with self.subTest(row=row["id"]):
+                for criterion in ("semantics_specified", "implementation_exists",
+                                  "integration_established", "normal_behavior_verified",
+                                  "evidence_reproducible"):
+                    self.assertEqual(row["acceptance_gate"]["criteria"][criterion], "NOT_APPLICABLE")
+                self.assertFalse(row["acceptance_gate"]["ready"],
+                                 "an unimplemented row was reported acceptance-ready")
+        gap = [row for row in self.record["rows"]
+               if row["acceptance_gate"]["criteria"]["semantics_specified"]
+               .startswith("NOT_SATISFIED")]
+        self.assertTrue(gap, "the criterion can no longer fail, so it reports nothing")
+        self.assertEqual([row["id"] for row in gap
+                          if row["implementation_status"] == "NOT_IMPLEMENTED"], [],
+                         "a row that claims nothing was counted against the semantics criterion")
 
     def test_gate_integration_is_import_reach_not_a_claim(self):
         """Integration follows the import graph, and an authored status must follow it back."""

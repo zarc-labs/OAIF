@@ -765,6 +765,12 @@ def acceptance_gate(record: dict, sources: dict, target: dict | None, clauses: s
     A criterion is never satisfied by the register's own status column, because that would let the
     claim under review certify itself. ``documentation_matches_implementation`` stays NOT_ASSESSED
     until section 24's review is recorded, so no row is reported ready while that review is missing.
+
+    Section 21 says "all applicable criteria", so the criteria that speak about behaviour do not
+    apply to a row that claims no implementation: that row is the work item, not a candidate for
+    completion, and ``ready`` requires the claim as well as the criteria. The claim comes from
+    ``implementation_status``, which the catalog sets, so a row cannot step across the line by
+    editing this register.
     """
     # Evidence is cited either as a module path or as the test function inside one; both name the
     # same committed file to a reader who runs it, so both are read as the module here.
@@ -791,7 +797,7 @@ def acceptance_gate(record: dict, sources: dict, target: dict | None, clauses: s
             and all(part in documented for part in record["requirement_reference"]),
             "no pointer this row carries names a requirement the repository still states"),
         "semantics_specified": decide(
-            True,
+            claimed,
             any(part.startswith("specification/") and not part.startswith(REQUIREMENTS_DOC)
                 for part in [record["source"], *record["evidence"],
                              *record["implementation_location"]])
@@ -835,7 +841,7 @@ def acceptance_gate(record: dict, sources: dict, target: dict | None, clauses: s
     open_items = sorted(key for key, value in gate.items() if not value.startswith("SATISFIED")
                         and not value.startswith("NOT_APPLICABLE"))
     return {"criteria": {key: gate[key] for key in ACCEPTANCE_CRITERIA},
-            "ready": not open_items, "open": open_items, "package_reach": reached}
+            "ready": claimed and not open_items, "open": open_items, "package_reach": reached}
 
 
 def _counts(rows: list) -> dict:
@@ -1196,13 +1202,27 @@ def dashboard(record: dict | None = None) -> str:
     return "\n".join(lines)
 
 
-def _ids(rows: list, limit: int = 12) -> str:
-    """Row identifiers, truncated with the number left out rather than dropped silently."""
-    named = sorted(r["id"] for r in rows)
-    if len(named) <= limit:
-        return ", ".join(f"`{name}`" for name in named)
-    return (", ".join(f"`{name}`" for name in named[:limit])
-            + f" and {len(named) - limit} more")
+def _bullet(head: str, ids: list, limit: int = 12) -> list:
+    """One bullet, with the identifiers it names wrapped onto continuation lines.
+
+    Markdown folds an indented continuation into the list item, and the plan's own line-length guard
+    refuses a single line carrying a dozen long identifiers. A set larger than the limit is counted
+    rather than listed, because a truncation the reader cannot complete is worse than a pointer.
+    """
+    lines = [head]
+    if len(ids) > limit:
+        return lines + [f"  {len(ids)} rows -- see each row's own `acceptance_gate` field."]
+    row = ""
+    for name in sorted(ids):
+        piece = f"`{name}`"
+        if row and len(row) + 2 + len(piece) > 94:
+            lines.append("  " + row)
+            row = piece
+        else:
+            row = f"{row}, {piece}" if row else piece
+    if row:
+        lines.append("  " + row)
+    return lines
 
 
 def external_plan(record: dict | None = None) -> str:
@@ -1239,26 +1259,35 @@ def external_plan(record: dict | None = None) -> str:
         "",
     ]
     if totals["rows_with_blockers"]:
-        lines += [f"- `{blocker}`: {number} row(s) -- "
-                  f"{_ids([r for r in rows if blocker in r['external_blockers']])}"
-                  for blocker, number in totals["external_blockers"].items() if number]
+        for blocker, number in totals["external_blockers"].items():
+            if number:
+                lines += _bullet(f"- `{blocker}`: {number} row(s)",
+                                 [r["id"] for r in rows if blocker in r["external_blockers"]])
     else:
+        missing = len(open_on("dependencies_and_rights_documented"))
         lines += [
-            f"No row names an external blocker. Read that beside the section below: "
-            f"{len(open_on('dependencies_and_rights_documented'))} rows still lack a recorded",
-            "rights, access or feasibility determination, and the register reports that gap through",
-            "the gate rather than as a blocker nobody told it about. A blocker is entered in",
-            "`governance/register-overlay.json` by whoever establishes it, and a row that names one",
-            "leaves every completion count.",
+            f"No row names an external blocker. Read that beside the next section, where {missing}",
+            "rows still lack a recorded rights, access or feasibility determination. The register",
+            "reports that gap through the gate rather than as a blocker nobody told it about. A",
+            "blocker is entered in `governance/register-overlay.json` by whoever establishes it, and",
+            "a row that names one leaves every completion count.",
         ]
     lines += ["", "## Rows awaiting a rights, access or feasibility determination", ""]
     awaiting = open_on("dependencies_and_rights_documented")
     if awaiting:
-        lines += ["| Row | Class | Undocumented | Recorded next action |", "| --- | --- | --- | --- |"]
+        lines += [
+            "Each row's qualification action is recorded beside the entry it comes from, and this",
+            "table points there instead of copying it, so rewording a catalog entry cannot leave a",
+            "stale paragraph behind.",
+            "",
+            "| Row | Class | Undocumented limb | Action recorded in |", "| --- | --- | --- | --- |",
+        ]
         for row in sorted(awaiting, key=lambda r: (r["record_class"], r["id"])):
-            gap = criteria[row["id"]]["dependencies_and_rights_documented"].split(": ", 1)[1]
-            lines.append(f"| `{row['id']}` | {row['record_class']} | {gap} |"
-                         f" {row['next_action'] or 'none recorded'} |")
+            # acceptance_gate builds this verdict as "NOT_SATISFIED: undocumented: <limbs>".
+            gap = criteria[row["id"]]["dependencies_and_rights_documented"].split(": ", 2)[2]
+            where = next((e for e in row["evidence"] if e.startswith(row["source"] + "#")),
+                         row["source"])
+            lines.append(f"| `{row['id']}` | {row['record_class']} | {gap} | `{where}` |")
     else:
         lines += ["Every row's dependencies and rights are documented in the catalog or the overlay."]
     lines += [
@@ -1274,7 +1303,7 @@ def external_plan(record: dict | None = None) -> str:
         lines.append(f"| `{row['id']}` | {stated} | {row['qualification_status']} |")
     lines += [
         "",
-        "## Criteria no repository work can close on its own",
+        "## Acceptance criteria still open",
         "",
     ]
     for criterion in ACCEPTANCE_CRITERIA:
@@ -1282,10 +1311,14 @@ def external_plan(record: dict | None = None) -> str:
         unassessed = open_on(criterion, "NOT_ASSESSED")
         if not (blocked or unassessed):
             continue
-        lines.append(f"- `{criterion}`: {len(blocked)} not satisfied,"
-                     f" {len(unassessed)} not assessed -- "
-                     f"{_ids(blocked + unassessed, limit=6)}")
+        lines += _bullet(f"- `{criterion}`: {len(blocked)} not satisfied,"
+                         f" {len(unassessed)} not assessed",
+                         [r["id"] for r in blocked + unassessed])
+    unclaimed = sum(1 for row in rows if row["implementation_status"] == "NOT_IMPLEMENTED")
     lines += [
+        "",
+        f"{unclaimed} rows state no implementation yet, so the criteria about behaviour are not",
+        "applicable to them and their gate reads as a work item rather than a pass.",
         "",
         "`documentation_matches_implementation` is the criterion no checker in this repository can",
         "close: mission section 24's second line-by-line independent review is a person reading the",
@@ -1298,13 +1331,13 @@ def external_plan(record: dict | None = None) -> str:
         "| --- | --- |",
     ]
     lines += [f"| {level} | {number} |" for level, number in totals["evidence_levels"].items()]
+    independent = totals["evidence_levels"].get("INDEPENDENT_IMPLEMENTATION_VERIFIED", 0)
+    interchange = totals["evidence_levels"].get("NATIVE_TARGET_INTEROPERABILITY_VERIFIED", 0)
     lines += [
         "",
-        f"{totals['evidence_levels'].get('INDEPENDENT_IMPLEMENTATION_VERIFIED', 0)} rows reach the",
-        "rung an independent implementation provides, and",
-        f"{totals['evidence_levels'].get('NATIVE_TARGET_INTEROPERABILITY_VERIFIED', 0)} reach a",
-        "native-target interchange. Those rungs belong to parties outside this repository, which is",
-        "why they are listed here rather than counted as progress.",
+        f"{independent} rows reach the rung an independent implementation provides and {interchange}",
+        "reach a native-target interchange. Both rungs belong to parties outside this repository,",
+        "which is why they are listed here rather than counted as progress.",
         "",
     ]
     text = "\n".join(lines)
@@ -1322,7 +1355,7 @@ def summary(record: dict, domain: str | None = None, status: str | None = None,
 
     Read as a queue rather than a tally: a count tells an author how far the project is and
     nothing about what to do, which is why next action is a mandated field of every row. The
-    default drops rows already reported complete, because a list of 421 lines where 142 need
+    default drops rows already reported complete, because a list of every row where most of them need
     nothing is how a work list stops being one.
     """
     if domain and domain not in DOMAINS:
@@ -1388,7 +1421,15 @@ def _clean_tree() -> None:
 def write() -> dict:
     _clean_tree()
     record = build()
-    data_path(RECORD_DOC).write_bytes(serialise(record))
-    data_path(DASHBOARD_DOC).write_text(dashboard(record), encoding="utf-8", newline="")
-    data_path(PLAN_DOC).write_text(external_plan(record), encoding="utf-8", newline="")
+    # Render all three before touching the disk: a refusal in one renderer would otherwise leave the
+    # other two committed against a tree that no longer describes, which is the drift this tool exists
+    # to prevent.
+    rendered = {
+        RECORD_DOC: serialise(record),
+        DASHBOARD_DOC: dashboard(record),
+        PLAN_DOC: external_plan(record),
+    }
+    for name, payload in rendered.items():
+        data_path(name).write_bytes(payload if isinstance(payload, bytes)
+                                   else payload.encode("utf-8"))
     return record
