@@ -10,6 +10,7 @@ from __future__ import annotations
 from .contract import fail
 from .wire import checked_value
 from .native_ceremony import _exchange_slice, _refused, _result, check_plan
+from .native_evidence import measured
 
 
 _REQIF_STAMP="2026-12-19T00:00:00"
@@ -59,6 +60,15 @@ def reqif_attribute_u32(contract,p,value):
         recovered[candidate]="".join(etree.fromstring(item["content"]).itertext())
     if recovered!={candidate:str(candidate) for candidate in observations}:
         fail("native","ReqIF attribute values differ from the observations")
+    # The dumped document, whether a second dump of it matched octet for octet, how many requirements
+    # the re-parse reported and what it handed back for each are what this slice read off the writer
+    # and the parser; the observation is only one of the values it recovered.
+    measured("reqif_attribute_u32","the ReqIF document the pinned writer dumped and the parser re-read",n,
+        dumped_octets=len(encoded),second_dump_identical=second.getvalue()==encoded,
+        parsed_requirement_records=len(list(parsed.requirementList)),
+        written_requirement_records=len(observations),
+        recovered_identifiers=sorted(recovered),
+        recovered_attribute_values=",".join(sorted(recovered.values())))
     return _result(contract,p,n)
 
 _FRANCA="0.1.11"
@@ -379,6 +389,16 @@ def _franca_idl_exchange(n):
         absent=load_fidl_project(str(hold/"nowhere"))
         if absent!=[]:
             fail("native",f"scanning a directory that does not exist now returns {len(absent)} files; the measured scan answers with an empty list rather than a refusal")
+    # What the parse itself reports is the observation: how many interfaces and collections the file
+    # carries, the package the dotted name split into, the members and literals the interface holds,
+    # the width of its debug rendering and whether the parse by path names the file that was written.
+    measured("franca_idl_u32","the Franca IDL file the pinned parser built from the review source",n,
+        parsed_interfaces=len(f.interfaces),package_path=".".join(f.package.path),
+        exported_reader_names=len(franca_idl.__all__),interface_attributes=len(iface.attributes),
+        interface_methods=len(iface.methods),enumeration_literals=len(values),
+        interface_readers=len([a for a in dir(iface) if not a.startswith("_")]),
+        type_collections=len(f.type_collections),debug_text_octets=len(rendered),
+        path_parse_names_the_written_file=bypath.file_path==str(written))
 
 def franca_idl_u32(contract,p,value):
     """Carry one observation through the pinned Franca IDL parser: version block, members, literals and refusals."""

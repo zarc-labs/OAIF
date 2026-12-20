@@ -10,6 +10,7 @@ from __future__ import annotations
 from .contract import fail
 from .wire import checked_value
 from .native_ceremony import _exchange_slice, _result, check_plan
+from .native_evidence import measured
 
 
 _UDS_DID=0x0F00
@@ -99,10 +100,12 @@ def uds_isotp_u32(contract,p,value):
                                    "exception_on_negative_response":True,
                                    "p2_timeout":2,"request_timeout":5})
         state["value"]=n
-        if int(client.read_data_by_identifier(_UDS_DID).service_data.values[_UDS_DID])!=n:
+        read=int(client.read_data_by_identifier(_UDS_DID).service_data.values[_UDS_DID])
+        if read!=n:
             fail("native","UDS read differs from the observation")
         state["value"]=0
-        if int(client.write_data_by_identifier(_UDS_DID,n).service_data.did_echo)!=_UDS_DID:
+        echoed=int(client.write_data_by_identifier(_UDS_DID,n).service_data.did_echo)
+        if echoed!=_UDS_DID:
             fail("native","UDS write did not echo the data identifier")
         if state["value"]!=n:
             fail("native","UDS write did not reach the review responder")
@@ -110,6 +113,7 @@ def uds_isotp_u32(contract,p,value):
             client.ecu_reset(0x01)
             fail("native","UDS answered a service the review responder does not implement")
         except NegativeResponseException as exc:
+            refused_code=str(exc.response.code)
             if exc.response.code!=ResponseCode.ServiceNotSupported:
                 fail("native","UDS refused with an unexpected negative response code")
         refused=False
@@ -131,6 +135,13 @@ def uds_isotp_u32(contract,p,value):
     # After the guard so an in-flight refusal keeps its own reason, and matching the DoIP leg: a
     # responder thread that outlives its own shutdown flag means the review loop is wedged.
     if peer.is_alive():fail("native","the review UDS responder thread never exited")
+    # The channel the two ends joined, the width the authored codec declared, the value the read
+    # answer carried, the identifier the write echoed back and the value the responder thread was left
+    # holding are what this exchange measured on its way to answering with the observation.
+    measured("uds_isotp_u32","the review UDS responder's own ISO-TP session on the virtual bus",n,
+        joined_channel=channel,declared_codec_octets=len(codec),dissected_read_value=read,
+        echoed_data_identifier=echoed,responder_held_value=state["value"],
+        unsupported_service_answered_with=refused_code,over_wide_identifier_refused=refused)
     return _result(contract,p,n)
 
 _DOIP_VEHICLE=0x0F00
@@ -217,10 +228,12 @@ def doip_uds_tcp_u32(contract,p,value):
                                    "exception_on_negative_response":True,
                                    "p2_timeout":3,"request_timeout":5})
         state["value"]=n
-        if int(client.read_data_by_identifier(_UDS_DID).service_data.values[_UDS_DID])!=n:
+        read=int(client.read_data_by_identifier(_UDS_DID).service_data.values[_UDS_DID])
+        if read!=n:
             fail("native","DoIP-carried UDS read differs from the observation")
         state["value"]=0
-        if int(client.write_data_by_identifier(_UDS_DID,n).service_data.did_echo)!=_UDS_DID:
+        echoed=int(client.write_data_by_identifier(_UDS_DID,n).service_data.did_echo)
+        if echoed!=_UDS_DID:
             fail("native","DoIP-carried UDS write did not echo the data identifier")
         if state["value"]!=n:
             fail("native","DoIP-carried UDS write did not reach the review responder")
@@ -243,6 +256,13 @@ def doip_uds_tcp_u32(contract,p,value):
     # After the guard so an in-flight refusal keeps its own reason; a responder thread that still
     # has not exited means the review peer loop is wedged, which is a finding, not a detail.
     if peer.is_alive():fail("native","the review DoIP responder thread never exited")
+    # The port the listener reserved for itself, the routing-activation type the peer read off the
+    # wire, how many diagnostic messages it counted and the value it was left holding are the readings
+    # that carried the observation; the echoed identifier is the tester's own answer.
+    measured("doip_uds_tcp_u32","the review DoIP peer's own loopback session on the port it reserved",n,
+        reserved_loopback_port=port,activation_type_read=state["activation"],
+        diagnostic_messages_counted=state["seen"],dissected_read_value=read,
+        echoed_data_identifier=echoed,responder_held_value=state["value"])
     return _result(contract,p,n)
 
 _ODXTOOLS="11.8.0"
@@ -415,6 +435,15 @@ def _odx_exchange(n):
         dangling="refused as ReferenceError"
     if dangling!="refused as ReferenceError":
         fail("native",f"a request whose database was released now reports {dangling}; the recorded weak-proxy failure needs re-measurement")
+    # What the parsed document itself reports is the observation here: the width and base type of the
+    # bound property, how many parameters it carries, the octets each framing the model produced, both
+    # byte-order answers and how many databases the slice had to keep referenced.
+    measured("odx_dop_u32","the ODX request the pinned model parsed from the review document",n,
+        static_bit_length=req.get_static_bit_length(),bound_parameters=len(req.parameters),
+        bound_property=req.parameters[0].dop.short_name,coded_bit_length=coded.bit_length,
+        coded_base_type=coded.base_data_type.name,encoded_request=enc.hex(),
+        two_property_request=pe.hex(),byte_order_answers=hi.hex()+","+lo.hex(),
+        databases_held=len(held))
 
 def odx_dop_u32(contract,p,value):
     """Encode and dissect one observation with the pinned ODX diagnostic object model."""
