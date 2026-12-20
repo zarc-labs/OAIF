@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "5acb9d6bdcf92e277f49a2bdd169a0b85eb5fc0c",
+  "source_revision": "98d4d1907a90924898437eb3d720d9c5f326b9b7",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -534,7 +534,7 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "ed8c598903d6b1231fa919823aff8015f0bb34ddc3fb3df40003c92676fb9ad4",
+      "sha256": "50f73555dd32a83006757458b2261f9584db5983d49016f15cc33d53eee8e536",
       "size": 139360
     },
     {
@@ -594,8 +594,8 @@
     },
     {
       "path": "oaif/native.py",
-      "sha256": "9af26af1413cff734428678a6082bc622f1e5b0e6ebd4bb87c7a1b49afeec509",
-      "size": 419852
+      "sha256": "9e23f1651f0e4f808451fca3faa551efbcd4b75c8dc9c92e1a989db9bf1174cd",
+      "size": 423447
     },
     {
       "path": "oaif/native_pins.py",
@@ -804,8 +804,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "667e7dbfd8b52b8cdc7a7ad2693a224b555f876185acc42775a04ac3b4f713b3",
-      "size": 47519
+      "sha256": "da2a09eb02b733cdf3f8b5aec39b8e64aacdf85f75e57a10c0abcb148876c2f4",
+      "size": 47756
     },
     {
       "path": "specification/review-values.md",
@@ -974,8 +974,8 @@
     },
     {
       "path": "tests/test_native_bindings.py",
-      "sha256": "a2e7343fce2836581a7055e553b4ac297c0e5161d20a3d60bafcd4c32a46ab75",
-      "size": 53976
+      "sha256": "9fb56c2ebe68d8dc077bd75198830cf3ad80feea0494f694ab31f8ee76ca9c70",
+      "size": 69380
     },
     {
       "path": "tests/test_native_cuda_host_bindings.py",
