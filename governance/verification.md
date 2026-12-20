@@ -100,7 +100,7 @@ qualification or a release decision.
 As derived on 2026-12-20 from the tree carrying this file: the candidate global catalog contains 103
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 30 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 673 test methods,
+the completion gate stays BLOCKED. The consolidated suite in this tree is 674 test methods,
 counted by the same `def test_` rule `tests/test_spec_claims.py` gates this sentence with, so the
 figure moves with the suite instead of drifting from it.
 
@@ -932,7 +932,7 @@ What remains open, and the external artifact each leg needs:
   is exactly why the register asks for an external one.
 - The acceptance clause "each admitted model has external tool and fixture evidence; otherwise remains
   restricted" is therefore unmet for all eight, and they stay restricted. `release_eligibility` stays
-  `BLOCKED` in the freeze verifier's own outcome (`oaif/baseline.py:217`), the release gates
+  `BLOCKED` in the freeze verifier's own outcome (`oaif/baseline.py:218`), the release gates
   `external_binding_qualification` and `release_authorization` in `governance/release-gates.json` stay
   `NOT_RUN` and `NOT_GRANTED`, and nothing in this section is an approval, an admission, a
   qualification, an independent review or a release decision.

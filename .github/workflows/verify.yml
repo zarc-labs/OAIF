@@ -408,6 +408,196 @@ jobs:
           # can reach the freeze inventory, which enumerates `git ls-files`; removing them keeps the
           # tree the steps below read exactly as the checkout action left it.
           rm -rf build *.egg-info
+      - name: Measure whether the built archives are byte reproducible
+        env:
+          OAIF_PKG_SMOKE: ${{ runner.temp }}/oaif-package
+        run: |
+          # Audit item OAIF-QA-025 asks for byte reproducible artifacts in a controlled build
+          # environment. The environment half is pinned and already gated (`[build-system].requires`
+          # is an exact pin that tests/test_packaging.py refuses to let drift into an interval); the
+          # reproducibility half was prose. A claim carried only in a comment cannot fail, which is
+          # how it goes stale: this same note counted "25 wheel member payloads" while the tree now
+          # builds 29, so the sentence was already wrong while still being cited as the boundary.
+          # Measuring it in the job that already builds this revision with the pinned backend is what
+          # turns it into a fact rather than a recollection.
+          #
+          # Two shapes here are load-bearing, both measured rather than assumed. Each build runs in
+          # its own interpreter: a second in-process build_meta.build_wheel call dies with "could not
+          # create build/bdist.<plat>/wheel/./oaif/artifacts.py: No such file or directory", because
+          # distutils caches directory creation per process and the first build removes that staging
+          # directory at its end. And intermediates are removed before every build, so the second
+          # build cannot be reading the first one's output -- the failure mode that makes a two-build
+          # comparison measure one build twice.
+          #
+          # Measured 2026-12-20 with the pinned setuptools 78.1.0, one clean copy per build: two
+          # wheels at SOURCE_DATE_EPOCH=1700000000 are byte-identical, carry exactly one ZIP date_time
+          # equal to gmtime of that epoch, and match on all 29 member payloads; raising the epoch by
+          # 1000 s changes the bytes and nothing else; a build with no epoch carries three distinct
+          # wall-clock date_time fields. Two sdists at one fixed epoch are NOT byte-identical -- 97
+          # entries answer with 8 distinct mtimes, some sub-second -- while their 93 file payloads
+          # match. So the wheel is asserted on byte identity and the sdist only on content: asserting
+          # the sdist stays unreproducible would refuse a future fix, and asserting it is reproducible
+          # would repeat the lie the comment told.
+          "$OAIF_PKG_SMOKE/build-env/bin/python" - "$PWD" "$OAIF_PKG_SMOKE/repro" <<'PY'
+          import hashlib
+          import os
+          import shutil
+          import subprocess
+          import sys
+          import tarfile
+          import time
+          import zipfile
+          from pathlib import Path
+
+          src, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+          EPOCH = 1700000000
+          BUILD_SECONDS = 600
+          problems = []
+
+          # One hook per interpreter. The target directory is passed, never read from sys.argv after
+          # the call: setuptools' legacy commands rewrite sys.argv while parsing it, which measured as
+          # the sdist landing in the source tree instead of the directory handed to it.
+          BUILDER = """
+          import os, sys
+          from pathlib import Path
+          from setuptools import build_meta
+          dist, kind = sys.argv[1], sys.argv[2]
+          Path(dist).mkdir(parents=True, exist_ok=True)
+          name = (build_meta.build_wheel if kind == "wheel" else build_meta.build_sdist)(dist)
+          print("OAIF_ARTIFACT " + name)
+          """
+
+
+          def want(condition, message):
+              if not condition:
+                  problems.append(message)
+
+
+          def clean_intermediates():
+              """Remove what a previous build left, so the next one is a real second build."""
+              stale = [src / "build", *(p for p in src.glob("*.egg-info"))]
+              for path in stale:
+                  if path.is_dir():
+                      shutil.rmtree(path)
+                  elif path.exists():
+                      path.unlink()
+              left = sorted(str(p) for p in stale if p.exists())
+              want(not left, f"build intermediates survived removal and would contaminate the "
+                             f"comparison: {left}")
+
+
+          def build(kind, tag, epoch):
+              """One independent PEP 517 build with SOURCE_DATE_EPOCH pinned to `epoch`."""
+              clean_intermediates()
+              dist = out / kind / tag
+              dist.mkdir(parents=True, exist_ok=True)
+              env = dict(os.environ, SOURCE_DATE_EPOCH=str(epoch))
+              try:
+                  done = subprocess.run([sys.executable, "-c", BUILDER, str(dist), kind],
+                                        cwd=str(src), env=env, capture_output=True, text=True,
+                                        timeout=BUILD_SECONDS)
+              except subprocess.TimeoutExpired:
+                  want(False, f"the {kind} build {tag} did not finish inside {BUILD_SECONDS}s")
+                  return None
+              want(done.returncode == 0, f"the {kind} build {tag} exited {done.returncode}: "
+                                         f"{done.stderr.strip()[-400:]}")
+              names = [line.split(" ", 1)[1] for line in done.stdout.splitlines()
+                       if line.startswith("OAIF_ARTIFACT ")]
+              want(len(names) == 1, f"the {kind} build {tag} reported {len(names)} artifacts, "
+                                    f"expected exactly one: {names}")
+              if not names:
+                  return None
+              artifact = dist / names[0]
+              want(artifact.is_file(), f"the {kind} build {tag} named {names[0]!r} but wrote nothing "
+                                       f"into {dist}")
+              return artifact
+
+
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+          def wheel_payloads(path):
+              with zipfile.ZipFile(path) as archive:
+                  return {info.filename: hashlib.sha256(archive.read(info.filename)).hexdigest()
+                          for info in archive.infolist()}
+
+
+          def wheel_times(path):
+              with zipfile.ZipFile(path) as archive:
+                  return sorted({info.date_time for info in archive.infolist()})
+
+
+          def sdist_payloads(path):
+              with tarfile.open(path) as archive:
+                  return {member.name: hashlib.sha256(archive.extractfile(member).read()).hexdigest()
+                          for member in archive.getmembers() if member.isfile()}
+
+
+          wheels = {tag: build("wheel", tag, epoch)
+                    for tag, epoch in (("epoch-a", EPOCH), ("epoch-b", EPOCH),
+                                       ("shifted", EPOCH + 1000))}
+          sdists = {tag: build("sdist", tag, EPOCH) for tag in ("epoch-a", "epoch-b")}
+          want(all(wheels.values()) and all(sdists.values()),
+               "an arm of the census produced no artifact, so no comparison below has a subject")
+
+          base = wheel_payloads(wheels["epoch-a"]) if wheels["epoch-a"] else {}
+          times_a = wheel_times(wheels["epoch-a"]) if wheels["epoch-a"] else []
+          want(len(times_a) == 1,
+               f"a fixed-epoch wheel still carries {len(times_a)} distinct ZIP date_time fields, so "
+               f"SOURCE_DATE_EPOCH does not govern the archive: {times_a}")
+          want(times_a[:1] == [time.gmtime(EPOCH)[:6]],
+               f"the wheel's single ZIP date_time {times_a[:1]} is not the epoch's UTC broken-down "
+               f"time {time.gmtime(EPOCH)[:6]}")
+          want(wheels["epoch-a"] and wheels["epoch-b"] and
+               digest(wheels["epoch-a"]) == digest(wheels["epoch-b"]),
+               "two independent wheel builds at one SOURCE_DATE_EPOCH are not byte-identical: "
+               f"{digest(wheels['epoch-a'])[:16] if wheels['epoch-a'] else '?'} vs "
+               f"{digest(wheels['epoch-b'])[:16] if wheels['epoch-b'] else '?'}")
+          want(wheels["epoch-a"] and wheels["shifted"] and
+               digest(wheels["epoch-a"]) != digest(wheels["shifted"]),
+               "a wheel built 1000 s later in the epoch is byte-identical to the first, so this "
+               "comparison cannot see a difference and the identity above proves nothing")
+          want(bool(base), "the wheel holds no members to compare")
+          for tag, artifact in wheels.items():
+              if artifact is None:
+                  continue
+              other = wheel_payloads(artifact)
+              want(other == base, f"wheel build {tag} differs in member payloads, not merely in "
+                                  f"container metadata: missing={sorted(set(other) ^ set(base))[:5]} "
+                                  f"changed={[n for n in other if n in base and base[n] != other[n]][:5]}")
+
+          sdist_base = sdist_payloads(sdists["epoch-a"]) if sdists["epoch-a"] else {}
+          want(bool(sdist_base), "the sdist holds no files to compare")
+          for tag, artifact in sdists.items():
+              if artifact is None:
+                  continue
+              want(sdist_payloads(artifact) == sdist_base,
+                   f"sdist build {tag} differs in file content, which is a reproducibility defect "
+                   "rather than a container artefact")
+
+          print(f"OAIF reproducibility census: wheel members={len(base)} "
+                f"epoch-builds byte-identical={bool(wheels['epoch-a'] and wheels['epoch-b']) and digest(wheels['epoch-a']) == digest(wheels['epoch-b'])} "
+                f"epoch-shift changes bytes={bool(wheels['epoch-a'] and wheels['shifted']) and digest(wheels['epoch-a']) != digest(wheels['shifted'])} "
+                f"sdist files={len(sdist_base)} "
+                f"sdist byte-identical={bool(sdists['epoch-a'] and sdists['epoch-b']) and digest(sdists['epoch-a']) == digest(sdists['epoch-b'])}")
+          for kind, table in (("wheel", wheels), ("sdist", sdists)):
+              for tag, artifact in table.items():
+                  if artifact is None:
+                      print(f"OAIF repro {kind} {tag}: no artifact")
+                      continue
+                  print(f"OAIF repro {kind} {tag}: {artifact.name} {artifact.stat().st_size} bytes "
+                        f"sha256 {digest(artifact)[:32]}")
+          clean_intermediates()
+          if problems:
+              for problem in problems:
+                  print(f"OAIF reproducibility refused: {problem}", file=sys.stderr)
+              sys.exit(1)
+          PY
+          # setuptools leaves these in the directory it built from; the step above cleans them and
+          # this keeps the tree the next step reads exactly as the checkout action left it even when
+          # the census below exits non-zero.
+          rm -rf build *.egg-info
       - name: Install each artifact in a throwaway environment and smoke the installed scope
         env:
           OAIF_PKG_SMOKE: ${{ runner.temp }}/oaif-package

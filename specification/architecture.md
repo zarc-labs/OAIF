@@ -111,7 +111,7 @@ Four intra-package imports sit inside a function body. Each is a deliberate brea
 | `contract` | `outcome` | `oaif/contract.py:854` | `outcome` imports `contract.fail` at module scope, so a module-level import of `outcome` would close a two-module cycle. Nesting the import keeps the module-scope graph acyclic: `contract` and `outcome` form one strongly connected component only when nested edges are counted. |
 | `native` | `wire` | `oaif/native.py:270` | The ONNX identity graph builds its varint framing locally, so the wire helper is pulled in only by the slice that needs it. |
 | `native` | `dds_types` | `oaif/native.py:695` | `dds_types` imports `cyclonedds` at module scope, so a module-level import would make a vendor SDK mandatory on the authoring path. `tests/test_release_gates.py::test_no_mandatory_runtime_dependencies` guards this exact site by name. |
-| `__main__` | `contract` | `oaif/__main__.py:142` | The unpack path reads a size bound only when a payload command is selected. |
+| `__main__` | `contract` | `oaif/__main__.py:143` | The unpack path reads a size bound only when a payload command is selected. |
 
 ## Resource and liveness non-claims
 

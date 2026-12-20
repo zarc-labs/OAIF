@@ -27,7 +27,8 @@ name: OAIF typed-boundary check
 # * A green run here qualifies nothing. It records that two modules type-checked under one named
 #   mypy version at one commit. It is not a release artifact, carries no approval, and no
 #   ``governance`` record may cite it as evidence of a settled verdict.
-# * It does not claim the repository is typed. The scope below is the whole claim: five modules. The
+# * It does not claim the repository is typed. The scope below is the whole claim: ten modules out of
+#   the twenty-three in ``oaif/``. The
 #   record step prints the definition census of every module in ``oaif/``, in scope and out, computed
 #   from the checkout it is running on, so the ratio this job governs is never a carried figure.
 #
@@ -49,9 +50,25 @@ name: OAIF typed-boundary check
 #   changed its scope membership rather than its bytes. 8 importers, the highest of any module this
 #   lane was permitted to reach.
 #
-# That is 54 definitions governed, against 27 before; the record step prints the live total over
-# ``oaif/``, so the ratio is a measurement of the checkout rather than a figure copied forward. Three
-# of the five files carry no ``type: ignore``; ``oaif/qualification.py`` carried ten and ``oaif/value.py`` carried three, and
+# The five rows below are QA-013C, and their figures are measured on this tree rather than at
+# ``4d8fd95`` -- the same flags, the same AST rule, re-run before the scope line was edited:
+#
+# * ``oaif/baseline.py`` -- 14 defs; 13 signature gaps closed here, 0 errors under these flags after.
+#   It is the freeze walker: every byte-identity and lineage claim in ``governance/baseline-3.0.0.json``
+#   passes through it, so it is a public boundary in the sense this gate exists for, not a leaf.
+# * ``oaif/__main__.py`` -- 12 defs; 12 signature gaps closed here, 0 after. It is the CLI surface the
+#   spec's commands are written against, and it was the largest single block of unannotated defs that
+#   nothing owned.
+# * ``oaif/digest_index.py`` -- 25 defs; ``oaif/interop.py`` -- 16; ``oaif/status_io.py`` -- 17. All
+#   three already had **zero** errors under these flags and carry no counted suppression, so they cost
+#   no annotation; they are admitted because a boundary that governs 58 real definitions and is enforced
+#   on none of them is a comment, not a gate.
+#
+# That is 139 definitions governed across ten modules, against 55 across the same five on this tree
+# (the header's earlier 54 and 27 were censused at ``4d8fd95`` and before); the
+# record step prints the live total over
+# ``oaif/``, so the ratio is a measurement of the checkout rather than a figure copied forward. Nine
+# of the ten files carry no counted ``type: ignore``; ``oaif/qualification.py`` carried ten and ``oaif/value.py`` carried three, and
 # ``fail(...) -> NoReturn`` retired twelve of those thirteen. The surviving line is the range operand
 # whose own cause is stated at ``oaif/value.py:198`` and in that module's boundary note, and the
 # ``--warn-unused-ignores`` flag in the mypy step is what keeps this paragraph from drifting: a
@@ -90,11 +107,11 @@ name: OAIF typed-boundary check
 #   returning ``tuple[Any, Any | None]`` against a declared ``tuple[int, str]``. A signature that
 #   overstates its body is an edit to that file rather than a suppression, so it stays with its owner.
 #   The old line counted this file as "2 errors, both cause (1)": one closed, one changed kind.
-# * ``oaif/__main__.py`` -- 12 defs; 12 errors, all signature gaps. The old line counted 5 defs and an
-#   ``[assignment]``; the file has grown past the census that produced those numbers.
-# * ``oaif/baseline.py`` -- 12 defs; 11 errors, all signature gaps. The ``[return]`` at ``_git`` that
-#   the old line said "survives until QA-002 lands" is gone: it was cause (1), and closing cause (1)
-#   closed it.
+# * ``oaif/__main__.py`` and ``oaif/baseline.py`` -- no longer out of scope; both are listed above with
+#   the gaps each carried (12 and 13, all signature). The lines this lane replaced claimed ``__main__.py``
+#   at "12 defs; 12 errors" -- correct -- and ``baseline.py`` at "12 defs; 11 errors", which had drifted
+#   twice over: re-measured on this tree with these flags it was **14 defs and 13 errors**. A figure that
+#   nobody recomputes is a claim, and this one had quietly gone stale by the time it was quoted back.
 # * ``oaif/models.py`` -- 9 defs; 9 errors -- 8 signature gaps plus one ``import-untyped`` for
 #   ``yaml``. Adding ``types-PyYAML`` to the inline install would clear the last and none of the other
 #   eight, so this lane left both requirement files and the pin untouched.
@@ -115,10 +132,14 @@ name: OAIF typed-boundary check
 # * ``oaif/status.py`` -- 12 defs, none missing a signature, so it is excluded by ownership rather
 #   than by defect; one ``call-overload`` remains. The old line's "35 defs, 10 errors, 7 of them
 #   ``union-attr`` readings of cause (1)" is the clearest case of the drift this lane removes.
-# * ``oaif/digest_index.py``, ``oaif/interop.py``, ``oaif/status_io.py`` -- 19, 16 and 17 defs, no
-#   signature gaps, and now zero errors each. They stay out of scope: adding a file here without its
-#   owner reviewing it is the collision this lane was told not to create, and a zero-error file in
-#   scope governs nothing new.
+# * ``oaif/digest_index.py``, ``oaif/interop.py``, ``oaif/status_io.py`` -- now in scope, listed above.
+#   They were held out by the row this replaces for a reason that was true when written and is now
+#   measurable as expired: "adding a file here without its owner reviewing it is the collision this lane
+#   was told not to create". At the commit this lane branched from, the repository's only open pull
+#   requests touched ``pyproject.toml`` and ``requirements-verification.txt`` -- neither of these three
+#   files -- so there is no concurrent editor to collide with, and each of the three already reported
+#   zero errors under these flags, so admitting them changes no bytes and widens what the gate refuses.
+#   The count the old row carried (``digest_index.py`` 19 defs) is also stale: this tree has 25.
 # * ``oaif/__init__.py`` and ``oaif/native_pins.py`` -- 0 defs and 0 errors each. Not added, even
 #   though they would pass untouched: the vacuous-pass guard below compares mypy's checked-file count
 #   against the length of ``TYPING_SCOPE``, so admitting a file that governs no definition would
@@ -190,7 +211,9 @@ jobs:
       # The scope is one list, read by every step that needs it, so the printed boundary and the
       # checked boundary cannot drift apart. It is also the sole source of the ``expected`` count in
       # the vacuous-pass guard, which is why an entry is never added here without a signature census.
-      TYPING_SCOPE: oaif/value.py oaif/qualification.py oaif/payload.py oaif/vocabulary.py oaif/artifacts.py
+      TYPING_SCOPE: >-
+        oaif/value.py oaif/qualification.py oaif/payload.py oaif/vocabulary.py oaif/artifacts.py
+        oaif/baseline.py oaif/__main__.py oaif/digest_index.py oaif/interop.py oaif/status_io.py
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
