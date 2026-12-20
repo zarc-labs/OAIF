@@ -38,8 +38,8 @@ RECORD = ROOT / "governance" / "completion-register.json"
 DASHBOARD = ROOT / "governance" / "completion-dashboard.md"
 OVERLAY = ROOT / "governance" / "register-overlay.json"
 README = ROOT / "bindings" / "README.md"
-CELL = re.compile(r"^\|\s*([^|]+?)\s*\|(\d+)\s*\|(\d+)\s*\|(\d+)\s*\|(\d+)\s*\|(\d+)\s*\|"
-                  r"(\d+)\s*\|(\d+)\s*\|(\d+)\s*\|")
+CELL = re.compile(r"^\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|"
+                  r"\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|")
 FINDING = re.compile(r"^(OAIF-\d{3}):\s*$", re.M)
 BULLET = re.compile(r"^- (.+)$", re.M)
 
