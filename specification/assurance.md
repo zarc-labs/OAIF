@@ -22,6 +22,33 @@ For safety-relevant physical effects identify operational design domain/limits, 
 
 For automotive safety, consider ISO 26262 and ISO 21448; applicability depends on system/function. For AI-based safety-related functionality consider ISO/PAS 8800 and relevant AI assurance processes. For robotics choose applicable domain-specific robot safety standards and assess human interaction. Read the actual edition and scope before making a conformity claim.
 
+### Safety work products this repository does not provide
+
+OAIF is a specification artifact. It claims no safety process, and the boundary above is otherwise
+inferable only by reading the whole document. This register makes it explicit: the standard safety
+work products an assessor would expect from a safety-relevant development, their recorded status in
+this tree, and where a consumer must supply them. The status column reuses only tokens the
+repository already defines (`oaif/qualification.py`, `oaif/status.py`, `governance/release-gates.json`),
+so the boundary is machine-readable rather than prose-inferred. `NOT_APPLICABLE` here is a statement
+about repository scope — the work product belongs to an implementation's lifecycle, which this
+repository does not have — not an exemption granted to any consumer; nothing in this register is an
+approval, and no row below may be read as a qualified status.
+
+| Standard safety work product | Status in this repository | Where it must come from |
+| --- | --- | --- |
+| Safety plan (ISO 26262-2/-3 development phases) | NOT_APPLICABLE — no development lifecycle exists here to plan | The implementing organization's own lifecycle |
+| Item definition and operational design domain | NOT_APPLICABLE — contract facets (safety, timing, adaptation, delivery) can declare ODD-adjacent limits, but an item definition is not this repository's artifact | The integrator, per function and deployment |
+| Hazard analysis and risk assessment (HARA, ISO 26262-3) | NOT_APPLICABLE at repository scope; no hazard analysis of any OAIF content exists | The consumer, before any safety-relevant physical effect (the mandate in this section already binds implementers) |
+| Functional safety concept (FSC) | NOT_APPLICABLE | The consumer's safety architecture |
+| Technical safety concept | NOT_APPLICABLE | The consumer's safety architecture |
+| Dependent failure analysis | NOT_APPLICABLE | The consumer's hardware/software design |
+| Safety case | NOT_APPLICABLE — nothing in this tree substantiates one, and no document here may be cited as safety-case evidence | The consumer and its assessor |
+| Safety validation report | NOT_RUN — no safety validation has been executed against any OAIF content | The consumer, on the real deployment |
+| Functional safety assessment / audit and confirmation measures | NOT_RUN — no independent safety assessment exists, and this repository never claims independent verification | An independent assessor, outside this repository |
+| Safety manual | NOT_APPLICABLE | The consumer's release documentation |
+| Change-impact and review process for safety-relevant changes | NOT_APPLICABLE — no process artifact binds a requirement ID to a reviewed diff; the OAIF2-nnn trace in `specification/requirements.md` is evidence trace, not a safety review process | The consumer's change control |
+| Per-target `trust_and_safety` qualification campaign | NOT_RUN — the offline intake enumerates every campaign that did not run, and the catalog records `fully_qualified: 0` | Independent approval per catalog target (`bindings/README.md`) |
+
 ## Security and privacy
 
 No implicit trust based on physical locality, vendor, network or device ownership. A runtime establishes authenticated identity, enforces least privilege per operation/resource and applies relevant integrity, confidentiality, logging and revocation policy. Delegation cannot widen permissions. Discovery and metadata disclosure are access-controlled. Treat imported contracts, model inputs/outputs, AI suggestions and external tool metadata as untrusted. Validate and authorize before effects; policy decisions are made by an independently enforced trusted boundary, not by an AI or self-declared annotation. A controlled offline policy can authorize a bounded local service without a remote dependency when explicitly approved. Refuse or use an approved safe fallback when trust conditions fail. Do not publish secrets, private vehicle identities, personal location or proprietary interfaces.
