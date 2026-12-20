@@ -138,6 +138,17 @@ def refusal_rows(first_label):
             return [(label,answer) for label,_,answer in parsed]
     raise AssertionError(f"no reviewed refusal table beginning {first_label!r}")
 
+
+def stub_refusal_row(case,adapter,*rows):
+    """Register one stub adapter's refusal vocabulary in the module's own table, for one test.
+
+    ``PROBE_REFUSALS`` is the registration path the real slices use, so these tests drive the shipped
+    classifier rather than a copy of it, and they decide the oracle's three outcomes without any pinned
+    native library present: the row says what the adapter refuses with, the action says what happened.
+    """
+    case.addCleanup(native.PROBE_REFUSALS.pop,adapter,None)
+    native.PROBE_REFUSALS[adapter]=rows
+
 class NativeBindings(unittest.TestCase):
     def setUp(self):
         self.doc=load(EX)
@@ -416,6 +427,111 @@ class NativeBindings(unittest.TestCase):
                         and getattr(c.func,"id",None)=="fail"]
         self.assertEqual(swallowed,[],f"refusal reports swallowable by their own guard at lines {swallowed}")
 
+    def test_native_refusal_vocabulary_is_per_adapter(self):
+        """One exception name is a refusal only for the adapter whose row declares it.
+
+        The oracle ended in a bare ``except Exception: return True``, so any probe that blew up on
+        anything at all was recorded as the pinned library refusing the input. Two stub rows carrying
+        different vocabularies prove the answer is now the adapter's own: the same ``ValueError`` is a
+        refusal for the row that declares it and a reported failure for the row that does not.
+        """
+        stub_refusal_row(self,"oaif-value-refuser",("builtins","ValueError"))
+        stub_refusal_row(self,"oaif-type-refuser",("builtins","TypeError"))
+        refused=lambda:(_ for _ in ()).throw(ValueError("outside the reviewed domain"))
+        self.assertTrue(native._refused(refused,"oaif-value-refuser"),
+                        "a probe refused by the name its adapter declares must count as a refusal")
+        with self.assertRaises(InvalidContract) as caught:
+            native._refused(refused,"oaif-type-refuser")
+        reported=str(caught.exception)
+        self.assertIn("ValueError",reported)
+        self.assertIn("oaif-type-refuser",reported,
+                      f"the report does not name the adapter whose row the probe missed: {reported}")
+
+    def test_native_refusal_probe_reports_an_unrelated_failure(self):
+        """A name no row declares fails the oracle instead of quietly counting as a refusal.
+
+        This is the whole defect: under the catch-all a ``RuntimeError`` from a broken runner, an
+        ``OSError`` from a vanished fixture or a ``MemoryError`` all arrived as "the library refused
+        this input", so the leg passed having measured nothing. The report has to carry the exception
+        name and its text, because that is the only thing that identifies which leg went wrong.
+        """
+        stub_refusal_row(self,"oaif-narrow-row",("builtins","ValueError"))
+        for unrelated in (RuntimeError("the runner is broken"),OSError("no fixture here")):
+            with self.subTest(name=type(unrelated).__name__), self.assertRaises(InvalidContract) as caught:
+                native._refused(lambda exc=unrelated:(_ for _ in ()).throw(exc),"oaif-narrow-row")
+            reported=str(caught.exception)
+            self.assertIn(type(unrelated).__name__,reported)
+            self.assertIn(str(unrelated),reported,
+                          f"the report loses the text that identifies the failure: {reported}")
+
+    def test_native_refusal_probe_cannot_declare_a_broken_probe_name(self):
+        """A row cannot launder a broken runner, and a broad row stays bounded by its measured text.
+
+        ``BROKEN_PROBE`` holds the names that can only mean the probe never reached its library. A row
+        naming one of them would turn a slice with an unimportable dependency into a wall of recorded
+        refusals, so the declaration itself is refused before any probe runs -- and the carve-out still
+        wins over an adapter that declares ``Exception``, which is the shape the scapy row has to take
+        because the pinned model refuses with a bare ``Exception``. That row is the one place a name
+        carries no information, so its measured refusal text is part of the declaration: a broad row
+        answering with some other ``Exception`` is an unrelated failure, not a refusal.
+        """
+        stub_refusal_row(self,"oaif-laundered-row",("builtins","NameError"))
+        with self.assertRaises(InvalidContract) as caught:
+            native._refused(lambda: None,"oaif-laundered-row")
+        self.assertIn("broken-probe",str(caught.exception),
+                      "declaring a broken-probe name as a refusal must be reported as a bad declaration")
+        stub_refusal_row(self,"oaif-broad-row",("builtins","Exception"))
+        with self.assertRaises(InvalidContract) as caught:
+            native._refused(lambda:(_ for _ in ()).throw(ImportError("the dependency is absent")),"oaif-broad-row")
+        self.assertIn("before the pinned library answered",str(caught.exception))
+        stub_refusal_row(self,"oaif-text-row",("builtins","Exception","missing Ether layer"))
+        self.assertTrue(native._refused(lambda:(_ for _ in ()).throw(Exception("missing Ether layer")),"oaif-text-row"),
+                        "the measured refusal itself still has to count as a refusal")
+        with self.assertRaises(InvalidContract) as caught:
+            native._refused(lambda:(_ for _ in ()).throw(Exception("a different failure")),"oaif-text-row")
+        self.assertIn("missing Ether layer",str(caught.exception),
+                      f"a broad row must report the text it required: {caught.exception}")
+
+    def test_native_refusal_probe_never_counts_its_own_report_as_a_refusal(self):
+        """The checker's own report cannot be mistaken for a library refusal.
+
+        ``contract.fail`` raises ``InvalidContract``, which is a ``ValueError``, and several rows declare
+        ``ValueError`` because their pinned library really does refuse with it. Under the catch-all a
+        report raised inside a probe was swallowed by that same row and recorded as a refusal -- the
+        guard eating its own finding, which the guard above this one exists to prevent.
+        """
+        stub_refusal_row(self,"oaif-self-report",("builtins","ValueError"))
+        with self.assertRaises(InvalidContract) as caught:
+            native._refused(lambda: native.fail("native","the slice found a real defect"),"oaif-self-report")
+        self.assertIn("the slice found a real defect",str(caught.exception),
+                      "the swallowed report must still reach the campaign")
+
+    def test_native_refusal_probes_name_a_declared_adapter(self):
+        """Every refusal probe names the adapter it drives, and every declared row drives a probe.
+
+        A call site that names nothing is the catch-all returning by another door: the classifier would
+        be checking a probe against a vocabulary nobody measured. Reading the module's own call sites
+        keeps a future native leg from registering a row nothing uses or using a name nothing declares,
+        and keeps each row a shape the resolver can actually read.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        named=[]
+        for node in ast.walk(tree):
+            if not (isinstance(node,ast.Call) and getattr(node.func,"id",None)=="_refused"):continue
+            self.assertEqual(len(node.args),2,
+                             f"the refusal probe at line {node.lineno} names no adapter")
+            adapter=node.args[1]
+            self.assertTrue(isinstance(adapter,ast.Constant) and isinstance(adapter.value,str),
+                            f"the refusal probe at line {node.lineno} does not name its adapter with a literal")
+            named.append(adapter.value)
+        self.assertEqual(sorted(set(named)),sorted(native.PROBE_REFUSALS),
+                         "the adapters the probes name and the adapters the table declares must be one set")
+        for adapter,rows in native.PROBE_REFUSALS.items():
+            for row in rows:
+                self.assertIn(len(row),(2,3),f"the {adapter} row {row!r} is not (module, name[, text])")
+                self.assertTrue(all(isinstance(part,str) for part in row),
+                                f"the {adapter} row {row!r} holds a non-text part")
+
     def test_native_handlers_never_catch_interpreter_signals(self):
         """No slice may swallow the exceptions that end a process.
 
@@ -441,9 +557,10 @@ class NativeBindings(unittest.TestCase):
         A number learned from a socket that is then closed is available to any other process for
         the whole interval before the real listener binds it, so the reported port and the port
         actually listening can differ. Binding 0 removes the window: the kernel assigns a port that
-        this socket already holds. ``_loopback_port`` remains the one place a number is probed for a
-        middleware that offers no public way to read its own assignment back, and this guard is
-        what stops a new leg from re-introducing the probe-then-rebind shape.
+        this socket already holds. No slice binds a raw socket to a number it probed any more; the two
+        legs whose pinned release reports no assignment take their port from ``_loopback_port``, and that
+        helper is the only place left that releases one, which the probe-naming and rebind guards below
+        pin. This guard is what stops a new leg from re-introducing the probe-then-rebind shape.
         """
         tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
         # Names the file assigns from some socket's own getsockname(), e.g. ``port=probe.getsockname()[1]``.
@@ -705,6 +822,222 @@ class NativeBindings(unittest.TestCase):
         self.assertEqual(len(written),1,"the observation is not recorded under ENVIRONMENT")
         self.assertIn("ENVIRONMENT",{getattr(t,"id",None) for n in ast.walk(tree)
                                     if isinstance(n,ast.Assign) for t in n.targets})
+
+    def test_native_loopback_probe_names_every_leg_that_reaches_one(self):
+        """A number released by a probe is a claim the helper's own text has to keep up with.
+
+        Which legs still dial a port nothing holds is the whole reliability argument for the loopback
+        slices, and it is the kind of claim that reads true for months after a leg stops probing or a new
+        one starts. So the set is taken from the call graph and compared with the leg identifiers written
+        in ``_loopback_port``'s docstring: a leg that begins probing without saying so, and a leg the text
+        still names but whose pinned release does report its own assignment, both refuse here. The prose
+        was wrong in exactly that direction, excusing an OPC UA leg whose started server publishes the
+        endpoint its own listener bound.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        legs={n.name:n for n in ast.walk(tree) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))
+              and n.name.endswith("_u32")}
+        self.assertTrue(legs,"no uint32 leg was parsed, so this guard measures nothing")
+        releasing={"_loopback_port","_loopback_rebind"}
+        probing={name for name,leg in legs.items() if any(isinstance(c,ast.Call)
+                 and getattr(c.func,"id",None) in releasing for c in ast.walk(leg))}
+        self.assertTrue(probing,"no leg takes a probed loopback port, so this guard measures nothing")
+        helper=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)
+                    and n.name=="_loopback_port")
+        named={n for n in re.findall(r"\b[a-z][a-z0-9_]*_u32\b",ast.get_docstring(helper) or "")}
+        self.assertEqual(probing,named,
+                         f"legs dialing a released port {sorted(probing)} are not the legs the probe "
+                         f"documents {sorted(named)}")
+        # The positive control: the reader sees the probe calls it reads for, so the comparison above is
+        # a statement about the call graph rather than about an empty scan of it.
+        self.assertTrue(any(isinstance(c,ast.Call) and getattr(c.func,"id",None)=="_loopback_port"
+                            for c in ast.walk(tree)),"nothing calls the loopback probe any more")
+
+    def test_native_opcua_leg_dials_the_port_its_listener_holds(self):
+        """The OPC UA leg asks for an assignment and dials the number its started server reports.
+
+        A probed number is released before the server binds it, so the URL the slice reports and the
+        socket actually listening can name different ports. The pinned asyncua keeps the transport it
+        started on the documented ``bserver`` attribute and rewrites a zero endpoint with the address that
+        listener took -- the same shape the gRPC leg reads ``add_insecure_port`` from -- so this leg has
+        no reason to probe one and this guard is what keeps the probe out: the endpoint literal must ask
+        for port 0, the address the client dials must come from a name read back off the started server,
+        that read must follow the ``async with server:`` that opens the listener, and a server that
+        reports no endpoint is refused rather than dialled anyway.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        leg=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)
+                 and n.name=="opcua_variable_u32")
+        self.assertEqual([c.lineno for c in ast.walk(leg) if isinstance(c,ast.Call)
+                          and getattr(c.func,"id",None)=="_loopback_port"],[],
+                         "the OPC UA leg probes a loopback port again")
+        endpoint=[c for c in ast.walk(leg) if isinstance(c,ast.Call)
+                  and getattr(c.func,"attr",None)=="set_endpoint"]
+        self.assertEqual(len(endpoint),1,"the leg no longer states one endpoint to bind")
+        self.assertIsInstance(endpoint[0].args[0],ast.Constant,
+                              "the endpoint is assembled from something other than a literal")
+        self.assertTrue(str(endpoint[0].args[0].value).endswith(":0"),
+                        f"the endpoint {endpoint[0].args[0].value!r} claims a number instead of asking")
+        opened=next((n for n in ast.walk(leg) if isinstance(n,ast.AsyncWith)
+                     and any(isinstance(i.context_expr,ast.Name) and i.context_expr.id=="server"
+                             for i in n.items)),None)
+        self.assertIsNotNone(opened,"the leg no longer starts the server it exchanges with")
+        readback={n.targets[0].id for n in ast.walk(leg) if isinstance(n,ast.Assign)
+                  and len(n.targets)==1 and isinstance(n.targets[0],ast.Name)
+                  and "bserver" in ast.unparse(n.value)}
+        self.assertTrue(readback,"nothing is read back from the transport the server started")
+        # The address may be carried further than the first name, e.g. ``host=getattr(listener,...)``.
+        growing=True
+        while growing:
+            growing=False
+            for n in ast.walk(leg):
+                if not isinstance(n,ast.Assign) or len(n.targets)!=1 \
+                        or not isinstance(n.targets[0],ast.Name) or n.targets[0].id in readback:continue
+                if {x.id for x in ast.walk(n.value) if isinstance(x,ast.Name)}&readback:
+                    readback.add(n.targets[0].id);growing=True
+        client=[c for c in ast.walk(leg) if isinstance(c,ast.Call)
+                and getattr(c.func,"id",None)=="Client"]
+        self.assertEqual(len(client),1,"the leg no longer dials one client")
+        dialed={x.id for x in ast.walk(client[0]) if isinstance(x,ast.Name)}
+        self.assertTrue(dialed&readback,
+                        f"the client is dialled from {sorted(dialed)}, none of it read back off the "
+                        "started server")
+        self.assertGreater(client[0].lineno,opened.lineno,
+                           "the client address is built before the listener that assigns it is open")
+        self.assertTrue(any(isinstance(n,ast.If)
+                            and any(isinstance(x,ast.Name) and x.id in readback for x in ast.walk(n.test))
+                            and any(isinstance(c,ast.Call) and getattr(c.func,"id",None)=="fail"
+                                    for c in ast.walk(n)) for n in ast.walk(leg)),
+                        "a server that reports no bound endpoint is not refused before the exchange")
+
+    def test_native_quic_leg_bounds_a_reprobed_port_before_refusing(self):
+        """The QUIC leg cannot read its own assignment, so the window it leaves has to be a bounded one.
+
+        ``aioquic.asyncio.serve`` opens the datagram socket itself, takes no socket as an argument and
+        publishes the transport it made on a private attribute, so neither binding port 0 and reading the
+        number back nor being handed a live listener is available on the pinned release. What is left is a
+        retry, and a retry earns its place by being narrow: bounded by a named constant, restricted to the
+        one error that means another process took the number, re-probing on every attempt, letting any
+        other error keep its own type, and ending in a refusal rather than in an exchange the leg cannot
+        vouch for. Each is checked because dropping any of them turns the bound back into the race, or
+        into a pass.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        functions={n.name:n for n in ast.walk(tree)
+                   if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
+        self.assertIn("_loopback_rebind",functions,
+                      "the datagram leg has no bounded rebind helper to take its port from")
+        helper=functions["_loopback_rebind"]
+        self.assertIsInstance(helper,ast.AsyncFunctionDef,
+                              "the rebind helper cannot await the bind it retries")
+        loop=next((n for n in ast.walk(helper) if isinstance(n,ast.For)),None)
+        self.assertIsNotNone(loop,"the rebind helper does not retry at all")
+        counted=[c for c in ast.walk(loop) if isinstance(c,ast.Call)
+                 and getattr(c.func,"id",None)=="range"]
+        self.assertEqual(len(counted),1,"the retry bound is not one counted range")
+        self.assertIn("_LOOPBACK_REBIND_TRIES",ast.unparse(counted[0]),
+                      f"the bound is not the named constant: {ast.unparse(counted[0])}")
+        limit=next((n for n in tree.body if isinstance(n,ast.Assign)
+                    and any(getattr(t,"id",None)=="_LOOPBACK_REBIND_TRIES" for t in n.targets)),None)
+        self.assertIsNotNone(limit,"the retry bound names no module constant")
+        tries=limit.value.value
+        self.assertIsInstance(tries,int,f"the loopback rebind bound is not a number: {tries!r}")
+        self.assertTrue(1<tries<10,f"the loopback rebind bound is {tries!r}")
+        self.assertTrue(any(isinstance(c,ast.Call) and getattr(c.func,"id",None)=="_loopback_port"
+                            for c in ast.walk(loop)),
+                        "the retry keeps the port it lost instead of probing a fresh one")
+        handler=next((h for n in ast.walk(loop) if isinstance(n,ast.Try) for h in n.handlers),None)
+        self.assertIsNotNone(handler,"the retry catches nothing, so every error is retried alike")
+        self.assertEqual(ast.unparse(handler.type),"OSError",
+                         "the retry does not name the bind refusal it means to retry")
+        self.assertIn("EADDRINUSE",ast.unparse(handler),
+                      "the retry does not restrict itself to a port another process claimed")
+        self.assertTrue(any(isinstance(r,ast.Raise) for r in ast.walk(handler)),
+                        "the retry swallows a bind error that is not a lost port")
+        self.assertTrue(any(isinstance(c,ast.Call) and getattr(c.func,"id",None)=="fail"
+                            for c in ast.walk(helper.body[-1])),
+                        "running out of retries is not reported as a refusal")
+        leg=functions["quic_datagram_u32"]
+        self.assertEqual([c.lineno for c in ast.walk(leg) if isinstance(c,ast.Call)
+                          and getattr(c.func,"id",None)=="_loopback_port"],[],
+                         "the QUIC leg probes a port and releases it again")
+        taken=[c for c in ast.walk(leg) if isinstance(c,ast.Call)
+               and getattr(c.func,"id",None)=="_loopback_rebind"]
+        self.assertEqual(len(taken),1,"the QUIC leg does not take its endpoint from the bounded rebind")
+        self.assertTrue(any(k.arg=="datagram" and isinstance(k.value,ast.Constant)
+                            and k.value.value is True for k in taken[0].keywords),
+                        "the QUIC leg reserves its port from the stream namespace it never binds")
+        self.assertTrue(any(isinstance(n,ast.Assign)
+                            and any(isinstance(t,ast.Name) and t.id=="port"
+                                    for t in (n.targets[0].elts if isinstance(n.targets[0],ast.Tuple)
+                                              else []))
+                            and "_loopback_rebind" in ast.unparse(n.value) for n in ast.walk(leg)),
+                        "the leg does not bind the port it dials to the attempt that held it")
+        dial=next(c for c in ast.walk(leg) if isinstance(c,ast.Call)
+                  and getattr(c.func,"id",None)=="connect")
+        self.assertTrue(any(isinstance(x,ast.Name) and x.id=="port" for x in ast.walk(dial)),
+                        "the client dials a number the leg probed rather than the one it bound")
+
+    def test_native_loopback_rebind_holds_the_port_it_returns(self):
+        """The rebind helper is driven with real loopback sockets, because its shape is the finding.
+
+        The QUIC slice itself needs a package this environment does not carry, so what runs here is the
+        mechanism the leg now depends on and nothing more: a bind refused because another process holds
+        the number is retried on a fresh probe, the number the helper returns is one this process is
+        holding on the socket it returns, a refusal that is not a lost port keeps its own error type
+        instead of being retried into a result, and an exhausted bound reports a refusal. Every arm asks
+        for the datagram namespace the leg binds, since a stream socket reserves nothing a UDP listener
+        needs -- measured on this host, where a TCP bind succeeds on a number a live datagram socket holds.
+        """
+        import errno,socket
+        tries=native._LOOPBACK_REBIND_TRIES
+        seen=[];held=[]
+        async def claim(port):
+            """Bind a loopback datagram socket, which is what the attempt that wins the port looks like."""
+            listener=socket.socket(socket.AF_INET,socket.SOCK_DGRAM)
+            listener.bind(("127.0.0.1",port))
+            held.append(listener)
+            return listener
+        async def stolen(port):
+            seen.append(port)
+            if len(seen)<tries:
+                raise OSError(errno.EADDRINUSE,"another process holds the probed port")
+            return await claim(port)
+        async def drive(bind):
+            return await native._loopback_rebind("fixture",bind,datagram=True)
+        try:
+            port,listener=asyncio.run(asyncio.wait_for(drive(stolen),timeout=30))
+            self.assertEqual(len(seen),tries,"the retry did not re-probe until the bound ran out")
+            self.assertEqual(len(set(seen)),len(seen),"two attempts were handed the same probed port")
+            self.assertEqual(listener.getsockname()[1],port,
+                             "the helper reported a port other than the socket it returned holds")
+            rival=socket.socket(socket.AF_INET,socket.SOCK_DGRAM)
+            try:
+                with self.assertRaises(OSError) as refused:
+                    rival.bind(("127.0.0.1",port))
+                self.assertEqual(refused.exception.errno,errno.EADDRINUSE,
+                                 "the port returned is not one this process still holds")
+            finally:
+                rival.close()
+            other=[]
+            async def forbidden(port):
+                other.append(port)
+                raise OSError(errno.EACCES,"the bind itself was refused")
+            with self.assertRaises(OSError) as raised:
+                asyncio.run(asyncio.wait_for(drive(forbidden),timeout=30))
+            self.assertEqual(raised.exception.errno,errno.EACCES,
+                             "a bind refusal that was not a lost port was rewritten")
+            self.assertEqual(len(other),1,"the helper retried an error that was not a lost port")
+            exhausted=[]
+            async def always_stolen(port):
+                exhausted.append(port)
+                raise OSError(errno.EADDRINUSE,"still claimed")
+            with self.assertRaises(InvalidContract):
+                asyncio.run(asyncio.wait_for(drive(always_stolen),timeout=30))
+            self.assertEqual(len(exhausted),tries,"an exhausted bound refused without trying them all")
+        finally:
+            for listener in held:
+                listener.close()
 
 
 if __name__ == "__main__":
