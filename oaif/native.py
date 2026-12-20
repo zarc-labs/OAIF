@@ -9,69 +9,22 @@ import ctypes.util
 import re
 from pathlib import Path
 import tempfile
-from .contract import validate,digest,canonical,fail,structural
+from .contract import validate,digest,canonical,fail,structural,InvalidContract
 from .native_pins import ONNXRUNTIME_SDK_INPUT
 from .wire import PROFILE_VERSION,checked_value
 
-# The two SDK releases a profile description names, held as the one literal each is written as.
-# FlatBuffers stays at 25.2.10 because that release is the recorded evidence of this slice, not a
-# dependency choice; the ONNX Runtime series is derived from the fetched-input record so the
-# description cannot outlive the header the verification environment pins.
-_FLATBUFFERS_SDK="25.2.10"
-_ONNXRUNTIME_SERIES=".".join(ONNXRUNTIME_SDK_INPUT["version"].split(".")[:2])
-
-PROFILES={
-    "c_abi_u32": "C ABI uint32_t pure observation transfer",
-    "hdf5_u32": "HDF5 native one-element standard little-endian uint32 dataset",
-    "dlpack_cpu_u32": "DLPack CPU one-element uint32 borrowed tensor",
-    "mpi_openmpi_u32": "MPI uint32 two-rank Open MPI local exchange",
-    "mcp_resource_u32": "MCP SDK read-only JSON resource via memory transport",
-    "canfd_linux_abi_u32": "Linux SocketCAN native CAN FD fixture ABI (offline)",
-    "canxl_linux_abi_u32": "Linux SocketCAN native CAN XL fixture ABI (offline)",
-    "ethernet_local_abi_u32": "Linux Ethernet header local experimental offline buffer",
-    "flatbuffers_table_u32": f"FlatBuffers {_FLATBUFFERS_SDK} single-field table SDK",
-    "arrow_c_data_u32": "Arrow C data interface one-element non-null uint32",
-    "fmi3_cs_u32": "FMI 3.0.2 limited Co-Simulation C ABI lifecycle fixture",
-    "onnx_cpu_identity_u32": f"ONNX Runtime {_ONNXRUNTIME_SERIES} CPU Identity opset 13 uint32 tensor",
-    "parquet_column_u32": "Apache Parquet one-row uint32 column file roundtrip",
-    "grpc_unary_u32": "gRPC unary request/response uint32 over local loopback",
-    "zenoh_keyexpr_u32": "Eclipse Zenoh key-expression put with local loopback",
-    "opcua_variable_u32": "OPC UA variable read/write over opc.tcp local loopback",
-    "graphql_scalar_u32": "GraphQL execution of an OAIF canonical-decimal uint32 scalar",
-    "mdf_channel_u32": "ASAM MDF 4 one-sample uint32 measurement channel roundtrip",
-    "dds_rtps_u32": "OMG DDS writer/reader uint32 sample over CycloneDDS local RTPS loopback",
-    "capnp_canonical_u32": "Cap'n Proto canonical and packed framing of one uint32 field",
-    "quic_datagram_u32": "QUIC DATAGRAM frame echo over loopback with the pinned aioquic stack",
-    "ocpp_j_data_u32": "OCPP-J DataTransfer call/result over a local WebSocket with schema validation",
-    "canopen_sdo_u32": "CANopen SDO upload and download of one unsigned32 object over a local bus",
-    "uds_isotp_u32": "ISO 14229 UDS read/write of one data identifier over the pinned can-isotp stack",
-    "doip_uds_tcp_u32": "ISO 13400 DoIP diagnostic messages carrying one UDS read/write over loopback TCP",
-    "lin_ldf_signal_u32": "LIN 32-bit array signal inside a review LDF parsed and coded by the pinned library",
-    "reqif_attribute_u32": "OMG ReqIF document written and re-parsed by the pinned library with one uint32 attribute",
-    "etsi_its_cam_uper_u32": "ETSI ITS CAM station identifier encoded by the pinned ASN.1 compiler in UPER and BER",
-    "sae_j2735_bsm_uper_u32": "SAE J2735 BSM station identifier inside a CHOICE encoded by the pinned ASN.1 compiler",
-    "j1939_tp_bam_u32": "SAE J1939-21 single-frame and broadcast multi-page transport between two in-process ECUs",
-    "a2a_jsonrpc_u32": "A2A JSON-RPC agent-card discovery, message/send and tasks/get between the pinned client and server in one process",
-    "amqp1_message_u32": "AMQP 1.0 data and AmqpValue message sections encoded and dissected by the pinned codec",
-    "someip_message_u32": "AUTOSAR SOME/IP request header and payload encoded and dissected by the pinned message model",
-    "ethercat_dlpdu_u32": "EtherCAT logical and physical addressing datagrams and their Ethernet frame encoded and dissected by the pinned message model",
-    "ptp_v2_timing_u32": "IEEE 1588 PTPv2 Sync, Follow Up and Announce messages over the event port encoded and dissected by the pinned message model",
-    "enip_tcp_cip_u32": "EtherNet/IP Register Session, Unregister Session and Send Unit Data CIP items over TCP encoded and dissected by the pinned encapsulation model",
-    "profinet_dcp_rtc_u32": "PROFINET IO real-time cyclic frames and DCP identify, set and network-parameter blocks encoded and dissected by the pinned message model",
-    "ble_att_u32": "Bluetooth low-energy attribute-protocol read, write, notification, blob, MTU-exchange and error PDUs inside host-controller acl frames, plus the security-manager pairing request, encoded and dissected by the pinned message model",
-    "odx_dop_u32": "AUTOSAR ODX request parameters bound to a uint32 data object property, encoded and dissected by the pinned diagnostic object model through short-name and absolute references, positional layout, byte-order and width behaviour",
-    "xcp_can_u32": "ASAM XCP measurement and download request framing, the checksum algorithm table, response dissection and the CAN transport identifier and filtering model, encoded and dissected by the pinned master model",
-    "a2l_description_u32": "ASAM MCD-2 MC description parsed into measurement, characteristic, memory-segment and XCP protocol-layer tables by the pinned A2L model, re-serialised and parsed again",
-    "ais140_packet_u32": "AIS-140 vehicle-tracking sentence framing, header tables, positional dissection and checksum helper carried by the pinned third-party parser",
-    "tsn_8021q_frame_u32": "IEEE 802.1Q, 802.1ad and 802.1ah priority tags and the IEEE 802.1AB LLDP bridge TLVs, encoded and dissected by the pinned frame model",
-    "matter_tlv_u32": "Matter cluster attribute TLV encoding, dissection and tag-width behaviour and the pinned cluster data model tables read through the generated model",
-    "cuda_host_bindings_u32": "NVIDIA CUDA binding-layer copy descriptor, handle wrappers, error tables and PTX version map, encoded and dissected in-process with no CUDA library present",
-    "rocm_host_bindings_u32": "AMD HIP binding-layer copy descriptor, pointer wrappers, result and version tables encoded and dissected in-process with no ROCm runtime installed",
-    "ros2_cdr_u32": "ROS 2 interface definition parsed, CDR-encapsulated and dissected by the pinned rosbags typestore, with its sequences, alignment, conversions and RIHS-01 type hashes",
-    "franca_idl_u32": "Franca IDL interface, type collection, enumeration and version-block model parsed by the pinned franca-idl parser",
-    "osi_sensor_view_u32": "Open Simulation Interface shaped sensor view, ground-truth extensions, headers and detection records encoded, dissected and re-rendered by the pinned protobuf model",
-    "openscenario_u32": "ASAM OpenSCENARIO 1.x scenario and its paired OpenDRIVE road authored through the pinned model, schema-validated and re-parsed with the observation carried as a document parameter",
-}
+# The profile table, and the two SDK releases its descriptions name, live in the dependency leaf
+# ``oaif/profile_registry.py`` (OAIF-QA-007): that is the module the catalogue reads the registry
+# from, so a report no longer imports an execution layer for a name list. FlatBuffers stays at the
+# release the recorded evidence names, which is a measurement rather than a dependency choice, and
+# the ONNX Runtime series is derived from the fetched-input record so a description cannot outlive
+# the header the verification environment pins. The bindings below preserve the names this module
+# already exposed -- ``oaif.native.PROFILES`` is the same dict object it was -- because the
+# flatbuffers ceremony further down compares the installed release with ``_FLATBUFFERS_SDK``, and
+# ``_ONNXRUNTIME_SERIES`` stays bound so the fetched-input import above keeps the use it had.
+from .profile_registry import (FLATBUFFERS_SDK_VERSION as _FLATBUFFERS_SDK,
+                               NATIVE_PROFILES as PROFILES,
+                               ONNXRUNTIME_SDK_SERIES as _ONNXRUNTIME_SERIES)
 
 # What the runner offered a slice, recorded while the slice ran. A frozen candidate has to answer the
 # same contract the same way whether or not the machine happens to hold a GPU runtime, so an
@@ -1269,7 +1222,7 @@ def lin_ldf_signal_u32(contract,p,value):
         if int.from_bytes(bytes(frame.decode(bytearray(encoded))["OAIFU32"]),"big")!=n:
             fail("native","LIN frame roundtrip differs from the observation")
         for outside in ([0,0,0,256],[0,0,0,-1],[1,2,3]):
-            if not _refused(lambda outside=outside: frame.encode({"OAIFU32":outside})):
+            if not _refused(lambda outside=outside: frame.encode({"OAIFU32":outside}),"ldfparser"):
                 fail("native","LIN codec accepted the out-of-domain signal value %r"%(outside,))
     return _result(contract,p,n)
 
@@ -1372,19 +1325,91 @@ def _asn_compile(text,variant):
 # findings the reviewed texts do not support.
 BROKEN_PROBE=(NameError,ImportError,SyntaxError)
 
-def _refused(action):
-    """True when the pinned library itself rejected the probe.
+# The refusal vocabulary of every pinned library a refusal probe drives, as (module, attribute) rows,
+# one of which may carry the refusal text as a third element. Classifying a probe against the library
+# it actually calls is what turns "the library refused this input" into a claim about the library: an
+# exception the row does not name is an unrelated failure of the runner, and counting one as a refusal
+# lets a slice that never reached its pinned library record a pass. Each row was measured against the
+# release the slice pins, on the probe this module issues, not inferred from what the library documents.
+#
+#   asn1tools 0.169.0          every codec refusal descends asn1tools.Error. The negative station
+#                              identifier probe never reaches a constraint check: the compiler formats
+#                              the value as hex and dies as binascii.Error inside its own path, so that
+#                              name is carried as the measured shape of the refusal in this release, and
+#                              a release that refuses through Error instead still matches.
+#   ldfparser 0.26.0           the frame codec delegates signal packing to bitstruct 8.24.0, which
+#                              refuses a width or element-count violation as bitstruct.Error -- neither
+#                              a ValueError nor a TypeError, so a vocabulary chosen from the usual codec
+#                              names would have missed it.
+#   can 4.6.1 / can-j1939 2.0.12  an oversized PDU is refused while the stack builds its message, as a
+#                              bare ValueError from the frame length check.
+#   pyxcp 0.31.0               the model is construct 2.10.70 based: a build with no byte-order context
+#                              is a KeyError from the context lookup, an unresolvable size or a short
+#                              stream is a construct.ConstructError, and the two transport helpers raise
+#                              ValueError and TypeError from their own code.
+#   franca-idl 0.1.11          the parsed views are read-only slots, refused as AttributeError, whose
+#                              exact text the slice pins below.
+#
+# scapy 2.8.0 is the one row that needs more than a name: the pinned EtherCAT model answers with a bare
+# Exception, so declaring only the class would leave that probe as unbounded as the catch-all it
+# replaces, and the measured text is what bounds it.
+PROBE_REFUSALS={
+    "asn1tools":(("asn1tools","Error"),("binascii","Error")),
+    "can-j1939":(("builtins","ValueError"),),
+    "franca_idl":(("builtins","AttributeError"),),
+    "ldfparser":(("bitstruct","Error"),),
+    "pyxcp":(("construct","ConstructError"),("builtins","KeyError"),
+             ("builtins","ValueError"),("builtins","TypeError")),
+    "scapy":(("builtins","Exception","missing Ether layer"),),
+}
+
+def _probe_refusal_vocabulary(adapter):
+    """Resolve one adapter's declared rows into exception classes, refusing a row that cannot stand.
+
+    Resolution happens before the probe is guarded on purpose. A row naming nothing, or naming a name in
+    ``BROKEN_PROBE``, is a declaration that would turn every broken runner into a wall of recorded
+    refusals, and a report raised from inside the guard that provokes it never reaches the campaign.
+    """
+    import importlib
+    declared=PROBE_REFUSALS.get(adapter)
+    if not declared:
+        fail("native",f"the refusal probe for {adapter} declares no refusal vocabulary")
+    classes=[]
+    text=None
+    for row in declared:
+        kind=getattr(importlib.import_module(row[0]),row[1],None)
+        if not isinstance(kind,type) or not issubclass(kind,Exception):
+            fail("native",f"the refusal row {row[0]}.{row[1]} for {adapter} names no exception class")
+        if issubclass(kind,BROKEN_PROBE):
+            fail("native",f"the refusal row {row[0]}.{row[1]} for {adapter} names a broken-probe exception, which no probe may count as a refusal")
+        if len(row)>2:
+            text=row[2]
+        classes.append(kind)
+    return tuple(classes),text
+
+def _refused(action,adapter):
+    """True only when the pinned library named by ``adapter`` rejected the probe in its recorded way.
 
     A name in ``BROKEN_PROBE`` means the probe never reached the library, which is a broken slice
     rather than a refusal, so it is reported with its class name instead of counted as evidence that
-    an input was refused.
+    an input was refused. A name outside that adapter's declared row is an unrelated failure of the
+    runner and is reported the same way: the oracle holds no evidence that the library answered.
+    ``InvalidContract`` is never a refusal even where a row declares ``ValueError``, because it is this
+    checker's own report and a probe can raise it only by failing inside the guard built to catch it.
     """
+    classes,text=_probe_refusal_vocabulary(adapter)
     try:
         action()
     except BROKEN_PROBE as exc:
         fail("native",f"a refusal probe raised {type(exc).__name__}: {exc} before the pinned library answered")
-    except Exception:
+    except InvalidContract as exc:
+        fail("native",f"a refusal probe for {adapter} reported {exc} instead of the pinned library answering")
+    except classes as exc:
+        if text is not None and text not in str(exc):
+            fail("native",f"a refusal probe for {adapter} raised {type(exc).__name__}: {exc}, which is not the measured refusal {text!r}")
         return True
+    except Exception as exc:
+        fail("native",f"a refusal probe for {adapter} raised {type(exc).__name__}: {exc}, which is not a refusal {adapter} states")
     return False
 
 def etsi_its_cam_uper_u32(contract,p,value):
@@ -1409,11 +1434,11 @@ def etsi_its_cam_uper_u32(contract,p,value):
     ber_frames=ber.encode("ItsPdu",observation)
     if ber.decode("ItsPdu",ber_frames)!=observation or ber_frames==frames:
         fail("native","ETSI ITS BER roundtrip differs from the observation or from UPER framing")
-    if not _refused(lambda: ber.decode("ItsPdu",frames)):
+    if not _refused(lambda: ber.decode("ItsPdu",frames),"asn1tools"):
         fail("native","ETSI ITS BER decoder accepted UPER framing")
-    if not _refused(lambda: uper.decode("ItsPdu",frames[:-1])):
+    if not _refused(lambda: uper.decode("ItsPdu",frames[:-1]),"asn1tools"):
         fail("native","ETSI ITS UPER decoder accepted a truncated message")
-    if not _refused(lambda: uper.encode("ItsPdu",message(-1))):
+    if not _refused(lambda: uper.encode("ItsPdu",message(-1)),"asn1tools"):
         fail("native","ETSI ITS compiler accepted a negative station identifier")
     return _result(contract,p,n)
 
@@ -1435,11 +1460,11 @@ def sae_j2735_bsm_uper_u32(contract,p,value):
     ber_frames=ber.encode("DsrcMsg",observation)
     if ber.decode("DsrcMsg",ber_frames)!=observation or ber_frames==frames:
         fail("native","SAE J2735 BER roundtrip differs from the observation or from UPER framing")
-    if not _refused(lambda: ber.decode("DsrcMsg",frames)):
+    if not _refused(lambda: ber.decode("DsrcMsg",frames),"asn1tools"):
         fail("native","SAE J2735 BER decoder accepted UPER framing")
     if uper.decode("DsrcMsg",ber_frames)==observation:
         fail("native","SAE J2735 UPER decoder reproduced BER framing")
-    if not _refused(lambda: uper.decode("DsrcMsg",frames[:-1])):
+    if not _refused(lambda: uper.decode("DsrcMsg",frames[:-1]),"asn1tools"):
         fail("native","SAE J2735 UPER decoder accepted a truncated message")
     return _result(contract,p,n)
 
@@ -1526,7 +1551,7 @@ def j1939_tp_bam_u32(contract,p,value):
         if filtered!=[_J1939_PGN]:
             fail("native","a destination-filtered subscriber did not receive the broadcast PDU")
         raw.clear(); hits.clear()
-        if not _refused(lambda: nodes[0][1].send_pgn(0,0xFE,0x00,6,bytearray(2000))):
+        if not _refused(lambda: nodes[0][1].send_pgn(0,0xFE,0x00,6,bytearray(2000)),"can-j1939"):
             fail("native","the pinned stack accepted a payload beyond its transport capacity")
         time.sleep(0.4)
         if raw or hits:
@@ -1927,7 +1952,7 @@ def _ethercat_exchange(n):
             refused=True
         if not refused:
             fail("native",f"{label} was accepted by the pinned model rather than refused")
-    if not _refused(lambda: bytes(EtherCat())):
+    if not _refused(lambda: bytes(EtherCat()),"scapy"):
         fail("native","a datagram list header with no Ethernet layer was encoded rather than refused")
     if _dissected_as_message(EtherCatLRD,b[:12],"data",data):fail("native","a datagram truncated inside its declared length was dissected with its data intact")
 
@@ -2494,9 +2519,9 @@ def _xcp_exchange(n):
     for blob,order,label in ((wide,intel,"little-endian"),(tight,motorola,"big-endian")):
         if int(types.DaqElement.parse(blob,byteOrder=order)["address"])!=n:
             fail("native",f"the {label} acquisition element dissection does not report the observation")
-    if not _refused(lambda: types.DaqElement.build(element)):
+    if not _refused(lambda: types.DaqElement.build(element),"pyxcp"):
         fail("native","an acquisition element built without a byte-order context was accepted; the pinned model was measured to refuse to choose an octet order on its own")
-    if not _refused(lambda: types.DaqElement.sizeof()):
+    if not _refused(lambda: types.DaqElement.sizeof(),"pyxcp"):
         fail("native","the acquisition element now reports a fixed size; it was measured as context-dependent because its address field follows the byte-order context")
     total=sum(req)
     for algo,modulus in (("XCP_ADD_11",256),("XCP_ADD_12",65536),("XCP_ADD_14",2**32)):
@@ -2571,7 +2596,7 @@ def _xcp_exchange(n):
     raw=types.Response.parse(b"\x00")["type"]
     if int(raw)!=0 or isinstance(raw,str):
         fail("native",f"an unlisted status octet now reports {raw!r} of type {type(raw).__name__}; the measured model returns the numeric value without a name and without refusing it")
-    if not _refused(lambda: types.Response.parse(b"")):
+    if not _refused(lambda: types.Response.parse(b""),"pyxcp"):
         fail("native","an empty response packet now dissects; the measured model requires the status octet to be present")
     for width in (4,8):
         rmw=types.DbgReadModifyWriteResponse.build({"value":n},width=width,byteOrder=intel)
@@ -2582,9 +2607,9 @@ def _xcp_exchange(n):
         fail("native",f"a debug read-modify-write response at width four under the big-byte order encodes to {rmw_big.hex()} rather than three reserved octets and the observation")
     if int(types.DbgReadModifyWriteResponse.parse(rmw_big,width=4,byteOrder=motorola)["value"])!=n:
         fail("native","the dissected debug response does not report the observation")
-    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},width=4)):
+    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},width=4),"pyxcp"):
         fail("native","a debug response built with a width but no byte order was accepted; the measured model refuses before choosing an octet order")
-    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},byteOrder=intel)):
+    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},byteOrder=intel),"pyxcp"):
         fail("native","a debug response built without a width context was accepted; the measured model refuses before selecting the value field")
     if types.DbgReadModifyWriteResponse.build({"value":n},width=3,byteOrder=intel)!=b"":
         fail("native",f"a debug response at the unlisted width three no longer encodes to nothing; the measured model silently drops the observation, which the reviewed refusal cases depend on")
@@ -2608,7 +2633,7 @@ def _xcp_exchange(n):
         fail("native","a request on an unpadded frame is no longer returned as its own six octets")
     if (xcp.set_DLC(len(req)),xcp.set_DLC(8),xcp.set_DLC(0),xcp.set_DLC(9),xcp.set_DLC(13))!=(6,8,0,12,16):
         fail("native",f"the reviewed data-length-code mapping now reports {(xcp.set_DLC(len(req)),xcp.set_DLC(8),xcp.set_DLC(0),xcp.set_DLC(9),xcp.set_DLC(13))} rather than six, eight, zero, twelve and sixteen")
-    if not _refused(lambda: xcp.set_DLC(-1)):
+    if not _refused(lambda: xcp.set_DLC(-1),"pyxcp"):
         fail("native","a negative frame length is now accepted by the data-length-code helper")
     standard=xcp.Identifier(0x123)
     if (standard.raw_id,standard.is_extended,standard.type_str)!=(291,False,"S"):
@@ -2638,7 +2663,7 @@ def _xcp_exchange(n):
         fail("native",f"a single identifier now derives {xcp.calculate_filter([0x7FF])} rather than the reviewed identifier with the full eleven-bit mask")
     if xcp.calculate_filter([0x18DAF110])!=(0x18DAF110,2047):
         fail("native",f"a twenty-nine-bit identifier now derives {xcp.calculate_filter([0x18DAF110])}; the measured helper keeps the eleven-bit mask regardless of the identifier width")
-    if not _refused(lambda: xcp.calculate_filter([])):
+    if not _refused(lambda: xcp.calculate_filter([]),"pyxcp"):
         fail("native","an empty identifier list is now accepted by the filter helper; the measured reduction refuses with no initial value")
     bus=pycan.Message(arbitration_id=0x123,data=req,is_extended_id=False)
     other=pycan.Message(arbitration_id=0x323,data=req,is_extended_id=False)
@@ -4823,7 +4848,7 @@ def _franca_idl_exchange(n):
         fail("native","the debug text of the parsed interface no longer names it or no longer spells the inline-array attribute type it carries")
     if [a for a in dir(iface) if not a.startswith("_")]!=["annotations","attributes","enumerations","methods","name","structures","typedefs","version"]:
         fail("native",f"the parsed interface now exposes {[a for a in dir(iface) if not a.startswith('_')]} rather than the eight reviewed readers")
-    if not _refused(lambda: setattr(iface,"name","altered")):
+    if not _refused(lambda: setattr(iface,"name","altered"),"franca_idl"):
         fail("native","a parsed interface accepted a rewritten name; the measured model hands out read-only views of the parse")
     frozen=None
     try:

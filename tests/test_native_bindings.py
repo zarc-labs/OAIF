@@ -138,6 +138,17 @@ def refusal_rows(first_label):
             return [(label,answer) for label,_,answer in parsed]
     raise AssertionError(f"no reviewed refusal table beginning {first_label!r}")
 
+
+def stub_refusal_row(case,adapter,*rows):
+    """Register one stub adapter's refusal vocabulary in the module's own table, for one test.
+
+    ``PROBE_REFUSALS`` is the registration path the real slices use, so these tests drive the shipped
+    classifier rather than a copy of it, and they decide the oracle's three outcomes without any pinned
+    native library present: the row says what the adapter refuses with, the action says what happened.
+    """
+    case.addCleanup(native.PROBE_REFUSALS.pop,adapter,None)
+    native.PROBE_REFUSALS[adapter]=rows
+
 class NativeBindings(unittest.TestCase):
     def setUp(self):
         self.doc=load(EX)
@@ -415,6 +426,111 @@ class NativeBindings(unittest.TestCase):
             swallowed+=[c.lineno for c in statements if isinstance(c,ast.Call)
                         and getattr(c.func,"id",None)=="fail"]
         self.assertEqual(swallowed,[],f"refusal reports swallowable by their own guard at lines {swallowed}")
+
+    def test_native_refusal_vocabulary_is_per_adapter(self):
+        """One exception name is a refusal only for the adapter whose row declares it.
+
+        The oracle ended in a bare ``except Exception: return True``, so any probe that blew up on
+        anything at all was recorded as the pinned library refusing the input. Two stub rows carrying
+        different vocabularies prove the answer is now the adapter's own: the same ``ValueError`` is a
+        refusal for the row that declares it and a reported failure for the row that does not.
+        """
+        stub_refusal_row(self,"oaif-value-refuser",("builtins","ValueError"))
+        stub_refusal_row(self,"oaif-type-refuser",("builtins","TypeError"))
+        refused=lambda:(_ for _ in ()).throw(ValueError("outside the reviewed domain"))
+        self.assertTrue(native._refused(refused,"oaif-value-refuser"),
+                        "a probe refused by the name its adapter declares must count as a refusal")
+        with self.assertRaises(InvalidContract) as caught:
+            native._refused(refused,"oaif-type-refuser")
+        reported=str(caught.exception)
+        self.assertIn("ValueError",reported)
+        self.assertIn("oaif-type-refuser",reported,
+                      f"the report does not name the adapter whose row the probe missed: {reported}")
+
+    def test_native_refusal_probe_reports_an_unrelated_failure(self):
+        """A name no row declares fails the oracle instead of quietly counting as a refusal.
+
+        This is the whole defect: under the catch-all a ``RuntimeError`` from a broken runner, an
+        ``OSError`` from a vanished fixture or a ``MemoryError`` all arrived as "the library refused
+        this input", so the leg passed having measured nothing. The report has to carry the exception
+        name and its text, because that is the only thing that identifies which leg went wrong.
+        """
+        stub_refusal_row(self,"oaif-narrow-row",("builtins","ValueError"))
+        for unrelated in (RuntimeError("the runner is broken"),OSError("no fixture here")):
+            with self.subTest(name=type(unrelated).__name__), self.assertRaises(InvalidContract) as caught:
+                native._refused(lambda exc=unrelated:(_ for _ in ()).throw(exc),"oaif-narrow-row")
+            reported=str(caught.exception)
+            self.assertIn(type(unrelated).__name__,reported)
+            self.assertIn(str(unrelated),reported,
+                          f"the report loses the text that identifies the failure: {reported}")
+
+    def test_native_refusal_probe_cannot_declare_a_broken_probe_name(self):
+        """A row cannot launder a broken runner, and a broad row stays bounded by its measured text.
+
+        ``BROKEN_PROBE`` holds the names that can only mean the probe never reached its library. A row
+        naming one of them would turn a slice with an unimportable dependency into a wall of recorded
+        refusals, so the declaration itself is refused before any probe runs -- and the carve-out still
+        wins over an adapter that declares ``Exception``, which is the shape the scapy row has to take
+        because the pinned model refuses with a bare ``Exception``. That row is the one place a name
+        carries no information, so its measured refusal text is part of the declaration: a broad row
+        answering with some other ``Exception`` is an unrelated failure, not a refusal.
+        """
+        stub_refusal_row(self,"oaif-laundered-row",("builtins","NameError"))
+        with self.assertRaises(InvalidContract) as caught:
+            native._refused(lambda: None,"oaif-laundered-row")
+        self.assertIn("broken-probe",str(caught.exception),
+                      "declaring a broken-probe name as a refusal must be reported as a bad declaration")
+        stub_refusal_row(self,"oaif-broad-row",("builtins","Exception"))
+        with self.assertRaises(InvalidContract) as caught:
+            native._refused(lambda:(_ for _ in ()).throw(ImportError("the dependency is absent")),"oaif-broad-row")
+        self.assertIn("before the pinned library answered",str(caught.exception))
+        stub_refusal_row(self,"oaif-text-row",("builtins","Exception","missing Ether layer"))
+        self.assertTrue(native._refused(lambda:(_ for _ in ()).throw(Exception("missing Ether layer")),"oaif-text-row"),
+                        "the measured refusal itself still has to count as a refusal")
+        with self.assertRaises(InvalidContract) as caught:
+            native._refused(lambda:(_ for _ in ()).throw(Exception("a different failure")),"oaif-text-row")
+        self.assertIn("missing Ether layer",str(caught.exception),
+                      f"a broad row must report the text it required: {caught.exception}")
+
+    def test_native_refusal_probe_never_counts_its_own_report_as_a_refusal(self):
+        """The checker's own report cannot be mistaken for a library refusal.
+
+        ``contract.fail`` raises ``InvalidContract``, which is a ``ValueError``, and several rows declare
+        ``ValueError`` because their pinned library really does refuse with it. Under the catch-all a
+        report raised inside a probe was swallowed by that same row and recorded as a refusal -- the
+        guard eating its own finding, which the guard above this one exists to prevent.
+        """
+        stub_refusal_row(self,"oaif-self-report",("builtins","ValueError"))
+        with self.assertRaises(InvalidContract) as caught:
+            native._refused(lambda: native.fail("native","the slice found a real defect"),"oaif-self-report")
+        self.assertIn("the slice found a real defect",str(caught.exception),
+                      "the swallowed report must still reach the campaign")
+
+    def test_native_refusal_probes_name_a_declared_adapter(self):
+        """Every refusal probe names the adapter it drives, and every declared row drives a probe.
+
+        A call site that names nothing is the catch-all returning by another door: the classifier would
+        be checking a probe against a vocabulary nobody measured. Reading the module's own call sites
+        keeps a future native leg from registering a row nothing uses or using a name nothing declares,
+        and keeps each row a shape the resolver can actually read.
+        """
+        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
+        named=[]
+        for node in ast.walk(tree):
+            if not (isinstance(node,ast.Call) and getattr(node.func,"id",None)=="_refused"):continue
+            self.assertEqual(len(node.args),2,
+                             f"the refusal probe at line {node.lineno} names no adapter")
+            adapter=node.args[1]
+            self.assertTrue(isinstance(adapter,ast.Constant) and isinstance(adapter.value,str),
+                            f"the refusal probe at line {node.lineno} does not name its adapter with a literal")
+            named.append(adapter.value)
+        self.assertEqual(sorted(set(named)),sorted(native.PROBE_REFUSALS),
+                         "the adapters the probes name and the adapters the table declares must be one set")
+        for adapter,rows in native.PROBE_REFUSALS.items():
+            for row in rows:
+                self.assertIn(len(row),(2,3),f"the {adapter} row {row!r} is not (module, name[, text])")
+                self.assertTrue(all(isinstance(part,str) for part in row),
+                                f"the {adapter} row {row!r} holds a non-text part")
 
     def test_native_handlers_never_catch_interpreter_signals(self):
         """No slice may swallow the exceptions that end a process.

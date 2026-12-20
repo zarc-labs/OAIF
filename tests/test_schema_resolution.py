@@ -1,12 +1,14 @@
 """The committed schema set is one body of documents, resolved offline from this checkout.
 
-Two things are pinned here and nowhere else in the suite. First, a schema that references a sibling
+Three things are pinned here and nowhere else in the suite. First, a schema that references a sibling
 is answered from the files of this tree, so validation cannot depend on a network reaching the
 published identity, and a sibling the checkout lacks is refused as the incomplete read it is instead
 of leaving the document validated against nothing. Second, the referenced body is the *authority*
 for the referring schema's verdict: rewrite the sibling and the referring verdict moves with it.
 That is the regression the dedup closed, since a restated copy could, and did, decide differently
-from the schema the checker applies to the same bytes.
+from the schema the checker applies to the same bytes. Third, the lifecycle of the cache that holds
+those bodies: a root is keyed on, reused while unchanged, revisited with its own bytes after a
+revision is invalidated, and released once a process stops reading it (OAIF-QA-031).
 
 Every check is offline and reads the committed files; nothing here retrieves a schema or runs a peer.
 """
@@ -322,6 +324,199 @@ class SchemaResolution(unittest.TestCase):
                          "the temp copy was not rewritten, so this verdict proves nothing")
         with self.assertRaises(InvalidContract):
             structural(copy.deepcopy(ENVELOPE), REVIEW_PAYLOAD_SCHEMA)
+
+    # ---- the registry cache lifecycle: OAIF-QA-031 -------------------------------------------
+    # Three limbs are pinned below, one per property the acceptance clause names. A changed candidate
+    # root resolves its own tree rather than an earlier tree's reading. A changed resource revision
+    # under a root already read becomes the authority once that root's entry is dropped. An unchanged
+    # read is deterministic, which here means literally the same object, not merely the same verdict.
+    # Nothing below asserts that a shipped path is served stale schemas today: the one writer that
+    # revises a reviewed resource in place is ``python -m oaif.vocabulary --write``, it regenerates
+    # derived blocks inside the root it checks, and the invalidation call is the stated way for a
+    # caller that ran it (or that otherwise changed the tree) to get a reading of the new bytes.
+
+    def test_sr_an_unchanged_root_answers_with_one_registry_object(self):
+        """Determinism: one root, one reading, and the call that ends that reading's authority."""
+        contract.invalidate_schema_registry()
+        first = schema_registry()
+        self.assertIs(schema_registry(), first,
+                      "an unchanged root was rebuilt rather than reused, so a validation run over it "
+                      "is not deterministic in the object it validates against")
+        self.assertEqual(list(contract._REGISTRIES), [str(contract.repo_root())],
+                         "the single read above did not populate the cache it is documented to use")
+        # Positive control, because object identity is the whole claim: a build from the same bytes is
+        # a different object (the retriever closure is fresh each time, so even equality is False), and
+        # without showing that the assertIs above could be the trivial truth about a cache that stores
+        # nothing at all.
+        self.assertEqual(contract.invalidate_schema_registry(), 1,
+                         "no entry was dropped, so nothing was cached and the identity claim is empty")
+        second = schema_registry()
+        self.assertIsNot(second, first, "the dropped entry came straight back")
+        self.assertEqual(len(second), len(SCHEMA_FILES), "the rebuilt reading is not the committed set")
+        self.assertIs(schema_registry(), second)
+
+    def test_sr_a_second_root_resolves_its_own_schemas_not_the_cached_ones(self):
+        """Changed candidate root identity: a cached registry is never an answer for another tree."""
+        def loosen(document):
+            document["properties"]["value"] = {}
+            return document
+
+        def demand_another_dialect(document):
+            document["properties"]["format"]["const"] = "oaif.value/2.9.9"
+            return document
+
+        contract.invalidate_schema_registry()
+        committed = read_local_schema(REVIEW_VALUE_SCHEMA)
+        identity = committed["$id"]
+        default = schema_registry()
+        numeric = copy.deepcopy(ENVELOPE)
+        numeric["document"]["value"] = 5
+        with self.assertRaises(InvalidContract):
+            structural(numeric, REVIEW_PAYLOAD_SCHEMA)
+
+        root_a = self.checkout(rewrite={REVIEW_VALUE_SCHEMA: loosen})
+        registry_a = schema_registry()
+        self.assertIsNot(registry_a, default,
+                         "a second root was answered with the first root's cached registry")
+        # The verdict moves with the root, which is the load-bearing half: if the cache keyed on
+        # something other than the root, the bare number the committed value schema forbids would
+        # still be refused against this loosened tree.
+        structural(numeric, REVIEW_PAYLOAD_SCHEMA)
+        self.assertEqual(registry_a.get_or_retrieve(identity).value.contents["properties"]["value"], {},
+                         "the second root's registry does not hold that root's bytes")
+
+        root_b = self.checkout(rewrite={REVIEW_VALUE_SCHEMA: demand_another_dialect})
+        self.assertNotEqual(str(root_a), str(root_b), "the two fixtures are one root, so this proves nothing")
+        registry_b = schema_registry()
+        self.assertIsNot(registry_b, registry_a, "a third read reused the second root's registry")
+        self.assertIsNot(registry_b, default)
+        self.assertEqual(
+            registry_b.get_or_retrieve(identity).value.contents["properties"]["format"]["const"],
+            "oaif.value/2.9.9")
+        with self.assertRaises(InvalidContract):
+            structural(copy.deepcopy(ENVELOPE), REVIEW_PAYLOAD_SCHEMA)
+        # Neither rewritten tree disturbed the reading taken of the committed one, and the committed
+        # body is still what a read of the original root answers.
+        self.assertEqual(default.get_or_retrieve(identity).value.contents, committed)
+        self.assertEqual(registry_a.get_or_retrieve(identity).value.contents,
+                         json.loads((root_a / "schemas" / REVIEW_VALUE_SCHEMA).read_text(encoding="utf-8")))
+
+    def test_sr_a_resource_revision_under_a_cached_root_is_seen_after_invalidation(self):
+        """Changed resource revision: the cache keeps its reading until that root's entry is dropped."""
+        def loosened(document):
+            document["properties"]["value"] = {}
+            return document
+
+        contract.invalidate_schema_registry()
+        committed = read_local_schema(REVIEW_VALUE_SCHEMA)
+        identity = committed["$id"]
+        root = self.checkout()
+        before = schema_registry()
+        self.assertEqual(before.get_or_retrieve(identity).value.contents, committed)
+        numeric = copy.deepcopy(ENVELOPE)
+        numeric["document"]["value"] = 5
+        with self.assertRaises(InvalidContract):
+            structural(numeric, REVIEW_PAYLOAD_SCHEMA)
+
+        write_text(root / "schemas" / REVIEW_VALUE_SCHEMA,
+                   json.dumps(loosened(copy.deepcopy(committed)), indent=2) + "\n")
+        self.assertEqual(read_local_schema(REVIEW_VALUE_SCHEMA)["properties"]["value"], {},
+                         "the revision was never written under this root, so nothing is being decided")
+        # A cached read does not re-scan the disk. That is the documented property, and it is the only
+        # reason an invalidation call has to exist; pinning it here is what stops the next assertion
+        # from passing because a rebuild happened on its own.
+        self.assertIs(schema_registry(), before,
+                      "the cache rebuilt itself without being asked, so the invalidation below is "
+                      "decorative and the revision limb is not the mechanism being tested")
+        self.assertEqual(contract.invalidate_schema_registry(root), 1,
+                         "invalidating the root this process is reading names no entry")
+        after = schema_registry()
+        self.assertIsNot(after, before, "the dropped entry came straight back")
+        self.assertEqual(after.get_or_retrieve(identity).value.contents["properties"]["value"], {},
+                         "the revised bytes are still not the authority for this root")
+        structural(numeric, REVIEW_PAYLOAD_SCHEMA)
+        # Either spelling of the same root selects the same entry, and a root nothing holds cached
+        # answers zero rather than a refusal: the first call below drops what the rebuild put back, the
+        # second finds nothing left to drop.
+        self.assertEqual(contract.invalidate_schema_registry(root), 1)
+        self.assertEqual(contract.invalidate_schema_registry(str(root)), 0,
+                         "an already-dropped root is not a no-op, so the key spellings diverge")
+
+    def test_sr_a_root_read_again_is_kept_over_one_touched_only_once(self):
+        """Recency, not insertion order: a root re-read after others is the last one dropped."""
+        limit = contract.MAX_REGISTRY_ROOTS
+        contract.invalidate_schema_registry()
+        original = contract.ROOT
+        self.addCleanup(setattr, contract, "ROOT", original)
+        roots = []
+        for _ in range(limit):
+            roots.append(self.checkout())
+            schema_registry()
+        self.assertEqual(list(contract._REGISTRIES), [str(root) for root in roots],
+                         "the cache was not filled in the order the roots were first read")
+        # Touch the first-inserted root again. Its position must move to the recent end while the
+        # object stays the same; a cache that only ever appended would leave it at the front, where
+        # the bound below would take it, and this test could not tell the two policies apart.
+        contract.ROOT = roots[0]
+        self.assertIs(schema_registry(), contract._REGISTRIES[str(roots[0])],
+                      "re-reading a cached root rebuilt it instead of reusing it")
+        keys = list(contract._REGISTRIES)
+        self.assertEqual(keys[-1], str(roots[0]),
+                         "a root read after every other is still ordered as though it had never "
+                         "been touched again, so eviction follows insertion and not recency")
+        # Cross the bound from a root nobody has read since the fill: the entry that leaves must be
+        # the one touched once and then abandoned, never the one just re-read.
+        self.checkout()
+        schema_registry()
+        keys = list(contract._REGISTRIES)
+        self.assertIn(str(roots[0]), keys,
+                      "the root this process read most recently was evicted before one it abandoned")
+        self.assertNotIn(str(roots[1]), keys,
+                         "nothing was evicted from the abandoned end, so the bound is not enforced")
+        contract.invalidate_schema_registry()
+
+    def test_sr_the_registry_cache_is_bounded_over_distinct_roots(self):
+        """Bounded growth: roots a process stops reading are released, and the live one survives."""
+        def loosen(document):
+            document["properties"]["value"] = {}
+            return document
+
+        limit = contract.MAX_REGISTRY_ROOTS
+        self.assertGreater(limit, 1, "a bound of one would evict the tree a run is validating against")
+        contract.invalidate_schema_registry()
+        self.assertEqual(contract._REGISTRIES, {}, "no empty cache to measure growth against")
+        original = contract.ROOT
+        committed = read_local_schema(REVIEW_VALUE_SCHEMA)
+        identity = committed["$id"]
+        first_real = schema_registry()
+        roots = []
+        for index in range(limit + 2):
+            roots.append(self.checkout(rewrite={REVIEW_VALUE_SCHEMA: loosen} if index == 0 else None))
+            schema_registry()
+        keys = list(contract._REGISTRIES)
+        self.assertLessEqual(len(keys), limit,
+                             f"{len(keys)} roots are cached against a bound of {limit}: the cache "
+                             "still grows without limit")
+        self.assertTrue(keys, "nothing is cached, so the bound above was reached by emptying")
+        self.assertNotIn(str(roots[0]), keys,
+                         "the root touched first, and untouched since, was never evicted")
+        self.assertIn(str(roots[-1]), keys, "the bound evicted the root this run is reading now")
+        self.assertNotIn(str(original), keys, "least-recently-touched eviction kept the root read first")
+        # Positive control for the eviction being a real loss of a real entry: the evicted tree did hold
+        # a distinct body, so a cache that had never stored it would show the same absence either way.
+        self.assertEqual(json.loads((roots[0] / "schemas" / REVIEW_VALUE_SCHEMA)
+                                    .read_text(encoding="utf-8"))["properties"]["value"], {})
+        contract.ROOT = original
+        restored = schema_registry()
+        self.assertIsNot(restored, first_real, "an evicted root was answered with a stale object")
+        self.assertEqual(restored.get_or_retrieve(identity).value.contents, committed,
+                         "the rebuilt reading of the original root is not that root's files")
+        # And the verdict is the committed one, not the evicted loosened tree's: no foreign content.
+        structural(copy.deepcopy(ENVELOPE), REVIEW_PAYLOAD_SCHEMA)
+        numeric = copy.deepcopy(ENVELOPE)
+        numeric["document"]["value"] = 5
+        with self.assertRaises(InvalidContract):
+            structural(numeric, REVIEW_PAYLOAD_SCHEMA)
 
 
 if __name__ == "__main__":

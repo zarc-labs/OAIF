@@ -274,8 +274,54 @@ def read_local_schema(name: str) -> dict:
 # the checkout lacks is refused as the incomplete read it is, naming the file, instead of a document
 # being silently validated against nothing. The registry is built once per tree because one
 # authoring run validates many documents.
+#
+# That "once per tree" is a lifecycle, and a lifecycle needs a stated end. Three properties hold it:
+# a registry is keyed on the root it was read from, so a second tree is never answered with the first
+# tree's documents; an unchanged root read twice answers with the identical object, which is what makes
+# a validation run deterministic rather than merely repeatable; and an entry can be dropped, because a
+# registry is a reading of files, so a revision of those files beneath a root this process has already
+# read stays invisible until that reading is discarded. The cache holds the roots touched most recently
+# rather than every root a long-lived process ever names, so a tool that walks candidate trees cannot
+# grow the map without bound. Eviction is least-recently-touched: the tree a caller is validating
+# against now is the last one dropped, never the first one read.
 SCHEMA_SUFFIX = ".schema.json"
 _REGISTRIES: dict[str, Registry] = {}
+# A module constant, not a literal, so the bound a test measures is the bound the code enforces. It is
+# a ceiling on memory, not a correctness parameter: the live root survives it by construction, and every
+# root it displaces is rebuilt from its own files on the next read.
+MAX_REGISTRY_ROOTS = 8
+
+
+def _registry_key(root: Path | str) -> str:
+    """The cache key for a root, normalised to the form ``repo_root`` itself produces.
+
+    A caller names a root as a ``Path`` or as a string, and both spellings have to select the entry
+    ``schema_registry`` stored. Nothing is resolved against the working directory: an empty name has no
+    entry of its own, and quietly reading it as the current directory would let a caller drop a registry
+    it never named.
+    """
+    if isinstance(root, str) and not root:
+        fail("source", "registry invalidation needs a root to name, or none for every root")
+    return str(Path(root))
+
+
+def invalidate_schema_registry(root: Path | str | None = None) -> int:
+    """Drop cached schema registries -- one root's, or every root's -- and report how many went.
+
+    This is the explicit end of the cache's lifecycle. A resource revision written under a root this
+    process has already read is not visible to a cached registry: the registry is a reading of files,
+    not a watcher of them, and the alternative is re-reading the schema set for every document a run
+    validates. So the tool that changes reviewed resources says so here instead of leaving the caller
+    to guess whether a stale reading is in play -- ``oaif/vocabulary.py --write`` is that tool, it
+    rewrites derived blocks in place inside the root being checked. Idempotent by construction: a second
+    call for a root nothing cached answers zero rather than a refusal. ``root=None`` releases every
+    entry, which is how a long-lived process gives back trees it stopped reading.
+    """
+    if root is None:
+        dropped = len(_REGISTRIES)
+        _REGISTRIES.clear()
+        return dropped
+    return 1 if _REGISTRIES.pop(_registry_key(root), None) is not None else 0
 
 
 def _retriever_for(base: str):
@@ -304,11 +350,18 @@ def schema_registry() -> Registry:
     instead of becoming addressable by a name nobody published. Two files claiming one identity, or
     a set split across bases, would make a sibling reference mean more than one thing, so both are
     refused here rather than resolved by whichever read won. The cache is keyed on the resolved root,
-    so a caller that points the checker at a second tree resolves that tree's schemas.
+    so a caller that points the checker at a second tree resolves that tree's schemas; the roots it
+    keeps are the ones touched most recently, and ``invalidate_schema_registry`` ends the lifecycle
+    explicitly for a caller that revised a resource under a root it is still reading.
     """
     root = str(repo_root())
     cached = _REGISTRIES.get(root)
     if cached is not None:
+        # Re-insert to move this root to the recently-touched end. Skipping it would evict whichever
+        # root happens to sit first in insertion order, which is the tree an authoring run started on
+        # rather than the one it stopped reading.
+        del _REGISTRIES[root]
+        _REGISTRIES[root] = cached
         return cached
     resources = {}
     for path in sorted(data_path("schemas").glob("*" + SCHEMA_SUFFIX)):
@@ -329,6 +382,12 @@ def schema_registry() -> Registry:
     registry = Registry(retrieve=_retriever_for(bases[0]))
     for identity, resource in resources.items():
         registry = registry.with_resource(identity, resource)
+    # One removal path for the cache: the bound is enforced through the same primitive a caller uses
+    # explicitly, so an entry can only ever leave the map the way it is documented to. How many to drop
+    # is computed rather than spun for, so a broken invalidation fails a test instead of hanging a
+    # validation run, and the insert below is what brings the map back to the bound.
+    for stale in list(_REGISTRIES)[: max(0, len(_REGISTRIES) - MAX_REGISTRY_ROOTS + 1)]:
+        invalidate_schema_registry(stale)
     _REGISTRIES[root] = registry
     return registry
 
