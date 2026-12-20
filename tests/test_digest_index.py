@@ -1,22 +1,63 @@
 """Canonical digest index: determinism, coverage, tamper and ordering."""
 import hashlib
 import json
+import os
 import pathlib
 import random
 import shutil
+import subprocess
 import tempfile
+import unicodedata
 import unittest
 
 from jsonschema import Draft202012Validator
+from unittest import mock
+from oaif import baseline
 from oaif.baseline import MANIFEST
 from oaif.catalog import entries
 from oaif.contract import (ROOT, InvalidContract, canonical, digest, load,
                            read_local_schema, structural)
-from oaif.digest_index import (ARTIFACT_SET, CATALOG_ARTIFACT, FORMAT, NOT_CANONICAL,
+from oaif.digest_index import (ARTIFACT_SET, CATALOG_ARTIFACT, COLLATION, FORMAT, NOT_CANONICAL,
                                artifact_id, artifact_pins, baseline_agreement, build,
                                canonical_bytes, catalog_sha256, discover, index_sha256,
-                               qualification_artifacts, summary, verify, write)
+                               qualification_artifacts, read_artifact, record_target, sort_paths,
+                               summary, verify, write)
 from oaif.qualification import template
+
+
+def make_link(target, link):
+    """Point ``link`` at ``target`` with whatever kind of link this platform allows.
+
+    Returns the kind, or ``None`` where the host grants no link at all -- a Windows account
+    without the symlink privilege cannot make one, and a junction cannot name a file. A gate
+    that cannot be exercised is reported as unexercised, never as a pass.
+
+    A link to a path that does not exist is refused outright rather than created: ``mklink``
+    happily builds a junction to a missing target, which reads as absent through ``exists()`` yet
+    still occupies the path, so an unexercised gate would quietly leave the tree unreadable.
+    """
+    target = pathlib.Path(target)
+    if not target.is_dir() and not target.is_file():
+        raise ValueError("no link can be made to a path that does not exist: " + str(target))
+    try:
+        link.symlink_to(target, target_is_directory=target.is_dir())
+        return "symlink"
+    except (OSError, NotImplementedError):
+        pass
+    if os.name == "nt":
+        result = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)],
+                                capture_output=True)
+        if result.returncode == 0 and os.path.lexists(link):
+            return "junction"
+    return None
+
+
+def drop_link(link):
+    """Remove a link and only the link: never the directory it points at."""
+    if link.is_dir() and not link.is_symlink():
+        os.rmdir(link)  # a junction: the link goes, the tree it names stays
+    else:
+        link.unlink()
 
 
 def mirror(root):
@@ -142,6 +183,56 @@ class DigestIndexChecks(unittest.TestCase):
                 self.assertFalse(path.startswith("/"))
                 self.assertNotIn("..", path.split("/"))
                 self.assertTrue(path.startswith(("specification/", "schemas/", "bindings/")))
+        # SEC-06: one containment rule covers the leaves and the ancestors between them. A glob
+        # lists a directory reached through a link exactly as eagerly as a real one, so the link
+        # is planted in a mirrored tree and every entry point is shown to refuse it -- tamper
+        # driven, with a control build immediately before and the same tree read again after the
+        # link is removed, so the gate is shown to close on the tampered tree and not on the tree.
+        with tempfile.TemporaryDirectory() as directory:
+            root = mirror(directory)
+            outside = pathlib.Path(directory) / "outside" / "specification"
+            outside.mkdir(parents=True)
+            with open(outside / "core.md", "wb") as stream:
+                stream.write(b"# a tree this index does not attest\n")
+            before = build(root=root)
+            control = before["artifacts"]["specification/core.md"]["sha256"]
+            shutil.rmtree(root / "specification")
+            kind = make_link(outside, root / "specification")
+            if kind is None:
+                # Neither a symlink nor a junction can be made here, so the rule cannot be
+                # exercised on this host. That is stated, not reported as a pass: a link that was
+                # never created is absent even to lstat, so an unreadable path may not stand in
+                # for an unexercised gate.
+                self.assertFalse(os.path.lexists(root / "specification"))
+            else:
+                try:
+                    for label, call in (("discover", lambda: discover(root)),
+                                        ("build", lambda: build(root=root)),
+                                        ("read_artifact",
+                                         lambda: read_artifact("specification/core.md", root=root)),
+                                        ("verify", lambda: verify(before, root=root))):
+                        with self.subTest(entry=label):
+                            with self.assertRaises(InvalidContract):
+                                call()
+                finally:
+                    drop_link(root / "specification")
+            mirror(root)
+            self.assertEqual(build(root=root)["artifacts"]["specification/core.md"]["sha256"],
+                             control, "the tree stopped being readable after the link was removed")
+            # The leaf half of the rule, in a tree whose ancestors are all real, so the refusal
+            # below is the leaf and not the directory above it.
+            leaf_root = mirror(pathlib.Path(directory) / "leaf-tree")
+            foreign = pathlib.Path(directory) / "foreign.json"
+            with open(foreign, "wb") as stream:
+                stream.write(b'{"profiles": {}}')
+            leaf = make_link(foreign, leaf_root / "schemas" / "profiles.json")
+            if leaf is None:
+                # Windows without the symlink privilege makes no file link and no file junction,
+                # so the leaf refusal is unexercised here and is stated rather than counted.
+                self.assertTrue((leaf_root / "schemas" / "profiles.json").is_file())
+            else:
+                with self.assertRaises(InvalidContract):
+                    read_artifact("schemas/profiles.json", root=leaf_root)
 
     def test_agrees_with_the_frozen_repository_inventory(self):
         outcome = baseline_agreement(self.index)
@@ -212,6 +303,45 @@ class DigestIndexChecks(unittest.TestCase):
         self.assertEqual(canonical_bytes(moved), canonical_bytes(self.index))
         self.assertEqual(moved["index_sha256"], self.index["index_sha256"])
         self.assertEqual(verify(moved)["status"], "MATCH")
+        # SEC-08: the order is a written rule, not the default collation. Raw code-point ordering
+        # sorts a name by the characters it holds, so a name written with a combining mark orders
+        # differently from the same name written precomposed, and two producers of one index could
+        # order one artifact set differently. The rule is NFC then the path, and it is shown to
+        # hold in both forms and to differ from the raw collation it replaces.
+        decomposed, precomposed, plain = "e\u0301.md", "\u00e9.md", "f.md"
+        self.assertNotEqual(decomposed, precomposed)
+        self.assertEqual(unicodedata.normalize("NFC", decomposed), precomposed)
+        self.assertEqual(COLLATION, "unicode NFC of the path, then the path as the tie-breaker")
+        composed = [unicodedata.normalize("NFC", name)
+                    for name in sort_paths([decomposed, plain])]
+        self.assertEqual(composed, [unicodedata.normalize("NFC", name)
+                                    for name in sort_paths([precomposed, plain])])
+        self.assertEqual(sort_paths([decomposed, plain]).index(plain),
+                         sort_paths([precomposed, plain]).index(plain))
+        self.assertEqual(list(sort_paths([decomposed, plain])), [plain, decomposed])
+        # The near-miss: without the rule the same pair orders oppositely by form alone.
+        self.assertEqual(sorted([decomposed, plain]), [decomposed, plain])
+        self.assertEqual(sorted([precomposed, plain]), [plain, precomposed])
+        # End to end: two trees holding one document under the two forms put it at the same
+        # position, and each record still names its file as it is on disk.
+        orders = []
+        for form in (decomposed, precomposed):
+            with tempfile.TemporaryDirectory() as directory:
+                base = pathlib.Path(directory) / "specification"
+                base.mkdir(parents=True)
+                for name in (form, plain):
+                    with open(base / name, "wb") as stream:
+                        stream.write(b"# one document\n")
+                declared = ["specification/" + form, "specification/" + plain]
+                record = build(artifacts=list(reversed(declared)), root=pathlib.Path(directory))
+                self.assertEqual(list(record["artifacts"]),
+                                 ["specification/" + plain, "specification/" + form])
+                self.assertEqual(record["artifacts"]["specification/" + form]["uri"],
+                                 "oaif:artifact/specification/" + form)
+                orders.append([unicodedata.normalize("NFC", key) for key in record["artifacts"]])
+        self.assertEqual(orders[0], orders[1],
+                         "the same two artifacts ordered differently by normalisation form")
+        self.assertEqual(orders[0], ["specification/f.md", "specification/\u00e9.md"])
 
     def test_entries_are_exact_specification_artifact_pins(self):
         ref = load(ROOT / "schemas" / "interface.schema.json")["$defs"]["artifactRef"]
@@ -302,6 +432,102 @@ class DigestIndexChecks(unittest.TestCase):
             invented["artifacts"][7] = {"sha256": "0" * 64}
             with self.assertRaises(InvalidContract):
                 verify(invented)
+            # The record writer is held to the same destination rule as every path this module
+            # reads: an absolute path, a traversal, a dot or empty segment, a Windows separator
+            # and a non-path are refusals rather than a write somewhere the index does not
+            # attest. Each is a near-miss of the one shape the rule admits.
+            for target in ("", "/tmp/index.json", "governance/../index.json",
+                           "governance/./index.json", "governance//index.json",
+                           "governance/", "governance\\index.json",
+                           str(ROOT / "governance" / "index.json"),
+                           str(pathlib.Path(directory) / "index.json"), 7):
+                with self.subTest(target=repr(target)):
+                    with self.assertRaises(InvalidContract):
+                        write(self.index, target, root=root)
+            # The matched acceptance case, in the same breath: the identical record written to
+            # the identical tree at the one admitted shape lands as exactly those bytes, so the
+            # refusals above are a rule and not a writer that fails whatever it is given.
+            self.assertEqual(write(self.index, "index.json", root=root),
+                                 (root / "index.json").stat().st_size)
+            self.assertEqual((root / "index.json").read_bytes(), canonical_bytes(self.index))
+            # And the resolver the writer joins through is the one rule: the same target set is
+            # refused by record_target before any byte is written.
+            for target in ("../outside.json", str(pathlib.Path(directory) / "index.json")):
+                with self.subTest(target=repr(target)):
+                    with self.assertRaises(InvalidContract):
+                        record_target(target, root=root)
+            self.assertEqual(record_target("governance/index.json", root=root),
+                                 root / "governance" / "index.json")
+            # PYP-09: the digest-index writer and the freeze-manifest writer are held to one rule.
+            # ``baseline.write`` builds the manifest and verifies it before it looks at the
+            # destination, and on this branch neither step can pass (the freeze record is re-pinned
+            # once, at integration), so the build and the verify are replaced with stand-ins and
+            # what is exercised is the writer's own destination rule. Nothing here may write into
+            # the real tree: refused targets are refused before any resolver call, admitted ones are
+            # admitted under a resolver redirected into the temporary tree, and the freeze record's
+            # bytes are re-read at the end to prove the real tree did not move.
+            (root / "governance").mkdir(exist_ok=True)
+            committed = (ROOT / MANIFEST).read_bytes()
+            real_governance = sorted(p.name for p in (ROOT / "governance").iterdir())
+            # The fields the writer reports back, so it reaches its destination rule and returns
+            # instead of raising on the way out.
+            stub_manifest = {"files": [], "source_revision": "0" * 40,
+                             "last_settled_verdict_run": 1, "last_settled_verdict_tests": 1,
+                             "last_settled_verdict_revision": "0" * 40,
+                             "verdict_at_source_revision": True,
+                             "verdict_revision_relation": "EQUAL_TO_FROZEN_REVISION"}
+
+            def freeze_writer(target):
+                """The freeze writer's destination rule, with the manifest build stepped over and
+                its resolver left exactly as shipped."""
+                with mock.patch.object(baseline, "build", return_value=stub_manifest), \
+                        mock.patch.object(baseline, "verify"):
+                    return baseline.write(1, 1, "a" * 40, None, target)
+
+            def redirected_writer(target):
+                """The same rule, with the resolver answering inside the temporary tree so a target
+                its rule admits cannot reach the real ``governance/``."""
+                with mock.patch.object(baseline, "build", return_value=stub_manifest), \
+                        mock.patch.object(baseline, "verify"), \
+                        mock.patch.object(baseline, "data_path",
+                                          side_effect=lambda *parts: root.joinpath(*parts)):
+                    return baseline.write(1, 1, "a" * 40, None, target)
+
+            # The target set both writers refuse: an absolute path, a Windows separator, a
+            # traversal and a POSIX-absolute path -- the last refused by the freeze writer through
+            # the resolver it joins with, which refuses an absolute part.
+            for target in ("/tmp/index.json", "governance/../index.json",
+                           "governance\\index.json", str(ROOT / "governance" / "index.json")):
+                with self.subTest(target=repr(target)):
+                    with self.assertRaises(InvalidContract):
+                        freeze_writer(target)
+                    with self.assertRaises(InvalidContract):
+                        write(self.index, target, root=root)
+            self.assertEqual(sorted(p.name for p in (root / "governance").iterdir()), [],
+                             "a refused target wrote a file anyway")
+            # Where the two rules part company, and in which direction: an empty target is not a
+            # refusal for the freeze writer, which substitutes its own default manifest path, and a
+            # dot segment or a trailing separator is admitted by its shape rule and reaches the
+            # filesystem, where one writes and one fails. The digest-index writer refuses all of
+            # them. Each direction is asserted rather than assumed, so closing the asymmetry in one
+            # shared implementation stays visible work and not a silent difference between them.
+            with self.assertRaises(InvalidContract):
+                write(self.index, "", root=root)
+            redirected_writer("")
+            self.assertTrue(root.joinpath(*MANIFEST.split("/")).is_file(),
+                            "the freeze writer's default target did not land where it says")
+            redirected_writer("governance/./index.json")
+            self.assertTrue((root / "governance" / "index.json").is_file())
+            with self.assertRaises(OSError):
+                redirected_writer("governance/")
+            for target in ("", "governance/./index.json", "governance//index.json", "governance/"):
+                with self.subTest(target=repr(target)):
+                    with self.assertRaises(InvalidContract):
+                        write(self.index, target, root=root)
+            self.assertEqual((ROOT / MANIFEST).read_bytes(), committed,
+                             "the freeze record in the real tree moved")
+            self.assertEqual(sorted(p.name for p in (ROOT / "governance").iterdir()),
+                             real_governance, "the refused writes reached the real tree")
 
     def test_unindexed_normative_artifact_refuses_the_match_verdict(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -315,10 +541,13 @@ class DigestIndexChecks(unittest.TestCase):
 
     def test_idc_write_emits_the_digested_record_verbatim(self):
         # The persistence path is the declared normalized form: canonical JSON plus one
-        # final LF that the digest excludes.
+        # final LF that the digest excludes. The destination is a repository-relative path
+        # inside the tree being attested, which is the rule the writer holds it to; the
+        # refusals for a destination outside that rule are in test_refusal_paths_fail_closed.
         with tempfile.TemporaryDirectory() as directory:
-            target = pathlib.Path(directory) / "index.json"
-            written = write(self.index, target)
+            root = pathlib.Path(directory)
+            target = root / "index.json"
+            written = write(self.index, "index.json", root=root)
             raw = target.read_bytes()
             self.assertEqual(written, len(raw))
             self.assertEqual(raw, canonical_bytes(self.index))
