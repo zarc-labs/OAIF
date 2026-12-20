@@ -520,7 +520,15 @@ class StatusCliChecks(unittest.TestCase):
             self.assertEqual(checked.returncode, 0, checked.stderr)
             self.assertIn("OAIF surface verified", checked.stdout)
             self.assertTrue(Path(site, "status.json").is_file())
-            self.assertTrue(Path(site, "schemas", "2", "interface.schema.json").is_file())
+            # The site path for a schema is a function of the $id the schema itself declares,
+            # so the expectation reads that declaration instead of restating a major segment --
+            # a restated "2" would survive as a passing assertion only until the next release.
+            interface_id = json.loads((ROOT / "schemas" / "interface.schema.json").read_text(
+                encoding="utf-8"))["$id"].split("/")
+            published = Path(site, "schemas",
+                             interface_id[interface_id.index("schemas") + 1],
+                             "interface.schema.json")
+            self.assertTrue(published.is_file(), f"{published} was not written to the surface")
             version = json.loads((ROOT / "governance" / "release-gates.json").read_text(
                 encoding="utf-8"))["candidate_version"]
             for served in ("index.html", "requirements.txt",
