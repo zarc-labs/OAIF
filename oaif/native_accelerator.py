@@ -9,10 +9,12 @@ independent, interoperability, hardware or approval claim.
 from __future__ import annotations
 from pathlib import Path
 import ctypes as C
+import ctypes.util
 import tempfile
 from .contract import fail
 from .wire import checked_value
 from .native_ceremony import _result, check_plan
+from .native_evidence import blocked, measured
 
 
 def mpi_local_peer(contract,p,value):
@@ -26,7 +28,12 @@ def mpi_local_peer(contract,p,value):
     if os.environ.get("OMPI_COMM_WORLD_SIZE")!="2":
         fail("native","requires exact local two-rank Open MPI launch")
     name=C.util.find_library("mpi")
-    if not name:raise RuntimeError("native Open MPI library unavailable")
+    if not name:
+        # Recorded beside the refusal the slice has always raised, in its own words, so a host with no
+        # MPI library reads as blocked rather than as a profile whose slice never ran.
+        blocked("mpi_openmpi_u32","the Open MPI shared library a local rank links against",
+            "libmpi","the platform loader resolves no mpi library for this process")
+        raise RuntimeError("native Open MPI library unavailable")
     lib=C.CDLL(name,mode=C.RTLD_GLOBAL)
     # The Open MPI ABI represents each of these handles by the address of an
     # exported object. Refuse other MPI implementations.
@@ -51,8 +58,16 @@ def mpi_local_peer(contract,p,value):
             ok(lib.MPI_Send(C.byref(buf),1,dtype,1,7,comm))
             buf.value=0
             ok(lib.MPI_Recv(C.byref(buf),1,dtype,1,8,comm,None))
+            # The rank read its own identity and world size back out of the communicator the library
+            # handed it, and the buffer it returns is the one the receive call filled.
+            measured("mpi_openmpi_u32","the receiving local rank's own filled receive buffer",buf.value,
+                resolved_library=name,communicant_rank=rank.value,communicant_count=count.value,
+                buffer_octets=C.sizeof(buf),recovered_python_type=type(buf.value).__name__)
             return _result(contract,p,buf.value)
         ok(lib.MPI_Recv(C.byref(buf),1,dtype,0,7,comm,None))
+        measured("mpi_openmpi_u32","the sending local rank's own filled receive buffer",buf.value,
+            resolved_library=name,communicant_rank=rank.value,communicant_count=count.value,
+            buffer_octets=C.sizeof(buf),recovered_python_type=type(buf.value).__name__)
         _result(contract,p,buf.value)
         ok(lib.MPI_Send(C.byref(buf),1,dtype,0,8,comm))
         return None
@@ -98,4 +113,11 @@ def onnx_cpu(contract,p,value,runner,library,version_prefix):
             fail("native","ONNX peer exit %d%s"%(r.returncode,": "+reason[-1] if reason else ""))
         try: d=int(r.stdout.strip())
         except ValueError:fail("native","invalid ONNX peer observation")
+        # The peer's own exit status, the text it printed, the description it was handed and the
+        # element count it answered with are what this leg read back; the number is only the text.
+        measured("onnx_cpu_identity_u32","the pinned runtime peer's stdout for the written identity model",
+            d,model_octets=artifact.stat().st_size,peer_exit_code=r.returncode,
+            reported_text=r.stdout.strip(),reported_text_octets=len(r.stdout.strip()),
+            reported_stderr_lines=len((r.stderr or "").strip().splitlines()),
+            graph_output_named=b"OaifObservation" in artifact.read_bytes())
         return _result(contract,p,d)
