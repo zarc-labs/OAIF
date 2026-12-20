@@ -13,65 +13,18 @@ from .contract import validate,digest,canonical,fail,structural,InvalidContract
 from .native_pins import ONNXRUNTIME_SDK_INPUT
 from .wire import PROFILE_VERSION,checked_value
 
-# The two SDK releases a profile description names, held as the one literal each is written as.
-# FlatBuffers stays at 25.2.10 because that release is the recorded evidence of this slice, not a
-# dependency choice; the ONNX Runtime series is derived from the fetched-input record so the
-# description cannot outlive the header the verification environment pins.
-_FLATBUFFERS_SDK="25.2.10"
-_ONNXRUNTIME_SERIES=".".join(ONNXRUNTIME_SDK_INPUT["version"].split(".")[:2])
-
-PROFILES={
-    "c_abi_u32": "C ABI uint32_t pure observation transfer",
-    "hdf5_u32": "HDF5 native one-element standard little-endian uint32 dataset",
-    "dlpack_cpu_u32": "DLPack CPU one-element uint32 borrowed tensor",
-    "mpi_openmpi_u32": "MPI uint32 two-rank Open MPI local exchange",
-    "mcp_resource_u32": "MCP SDK read-only JSON resource via memory transport",
-    "canfd_linux_abi_u32": "Linux SocketCAN native CAN FD fixture ABI (offline)",
-    "canxl_linux_abi_u32": "Linux SocketCAN native CAN XL fixture ABI (offline)",
-    "ethernet_local_abi_u32": "Linux Ethernet header local experimental offline buffer",
-    "flatbuffers_table_u32": f"FlatBuffers {_FLATBUFFERS_SDK} single-field table SDK",
-    "arrow_c_data_u32": "Arrow C data interface one-element non-null uint32",
-    "fmi3_cs_u32": "FMI 3.0.2 limited Co-Simulation C ABI lifecycle fixture",
-    "onnx_cpu_identity_u32": f"ONNX Runtime {_ONNXRUNTIME_SERIES} CPU Identity opset 13 uint32 tensor",
-    "parquet_column_u32": "Apache Parquet one-row uint32 column file roundtrip",
-    "grpc_unary_u32": "gRPC unary request/response uint32 over local loopback",
-    "zenoh_keyexpr_u32": "Eclipse Zenoh key-expression put with local loopback",
-    "opcua_variable_u32": "OPC UA variable read/write over opc.tcp local loopback",
-    "graphql_scalar_u32": "GraphQL execution of an OAIF canonical-decimal uint32 scalar",
-    "mdf_channel_u32": "ASAM MDF 4 one-sample uint32 measurement channel roundtrip",
-    "dds_rtps_u32": "OMG DDS writer/reader uint32 sample over CycloneDDS local RTPS loopback",
-    "capnp_canonical_u32": "Cap'n Proto canonical and packed framing of one uint32 field",
-    "quic_datagram_u32": "QUIC DATAGRAM frame echo over loopback with the pinned aioquic stack",
-    "ocpp_j_data_u32": "OCPP-J DataTransfer call/result over a local WebSocket with schema validation",
-    "canopen_sdo_u32": "CANopen SDO upload and download of one unsigned32 object over a local bus",
-    "uds_isotp_u32": "ISO 14229 UDS read/write of one data identifier over the pinned can-isotp stack",
-    "doip_uds_tcp_u32": "ISO 13400 DoIP diagnostic messages carrying one UDS read/write over loopback TCP",
-    "lin_ldf_signal_u32": "LIN 32-bit array signal inside a review LDF parsed and coded by the pinned library",
-    "reqif_attribute_u32": "OMG ReqIF document written and re-parsed by the pinned library with one uint32 attribute",
-    "etsi_its_cam_uper_u32": "ETSI ITS CAM station identifier encoded by the pinned ASN.1 compiler in UPER and BER",
-    "sae_j2735_bsm_uper_u32": "SAE J2735 BSM station identifier inside a CHOICE encoded by the pinned ASN.1 compiler",
-    "j1939_tp_bam_u32": "SAE J1939-21 single-frame and broadcast multi-page transport between two in-process ECUs",
-    "a2a_jsonrpc_u32": "A2A JSON-RPC agent-card discovery, message/send and tasks/get between the pinned client and server in one process",
-    "amqp1_message_u32": "AMQP 1.0 data and AmqpValue message sections encoded and dissected by the pinned codec",
-    "someip_message_u32": "AUTOSAR SOME/IP request header and payload encoded and dissected by the pinned message model",
-    "ethercat_dlpdu_u32": "EtherCAT logical and physical addressing datagrams and their Ethernet frame encoded and dissected by the pinned message model",
-    "ptp_v2_timing_u32": "IEEE 1588 PTPv2 Sync, Follow Up and Announce messages over the event port encoded and dissected by the pinned message model",
-    "enip_tcp_cip_u32": "EtherNet/IP Register Session, Unregister Session and Send Unit Data CIP items over TCP encoded and dissected by the pinned encapsulation model",
-    "profinet_dcp_rtc_u32": "PROFINET IO real-time cyclic frames and DCP identify, set and network-parameter blocks encoded and dissected by the pinned message model",
-    "ble_att_u32": "Bluetooth low-energy attribute-protocol read, write, notification, blob, MTU-exchange and error PDUs inside host-controller acl frames, plus the security-manager pairing request, encoded and dissected by the pinned message model",
-    "odx_dop_u32": "AUTOSAR ODX request parameters bound to a uint32 data object property, encoded and dissected by the pinned diagnostic object model through short-name and absolute references, positional layout, byte-order and width behaviour",
-    "xcp_can_u32": "ASAM XCP measurement and download request framing, the checksum algorithm table, response dissection and the CAN transport identifier and filtering model, encoded and dissected by the pinned master model",
-    "a2l_description_u32": "ASAM MCD-2 MC description parsed into measurement, characteristic, memory-segment and XCP protocol-layer tables by the pinned A2L model, re-serialised and parsed again",
-    "ais140_packet_u32": "AIS-140 vehicle-tracking sentence framing, header tables, positional dissection and checksum helper carried by the pinned third-party parser",
-    "tsn_8021q_frame_u32": "IEEE 802.1Q, 802.1ad and 802.1ah priority tags and the IEEE 802.1AB LLDP bridge TLVs, encoded and dissected by the pinned frame model",
-    "matter_tlv_u32": "Matter cluster attribute TLV encoding, dissection and tag-width behaviour and the pinned cluster data model tables read through the generated model",
-    "cuda_host_bindings_u32": "NVIDIA CUDA binding-layer copy descriptor, handle wrappers, error tables and PTX version map, encoded and dissected in-process with no CUDA library present",
-    "rocm_host_bindings_u32": "AMD HIP binding-layer copy descriptor, pointer wrappers, result and version tables encoded and dissected in-process with no ROCm runtime installed",
-    "ros2_cdr_u32": "ROS 2 interface definition parsed, CDR-encapsulated and dissected by the pinned rosbags typestore, with its sequences, alignment, conversions and RIHS-01 type hashes",
-    "franca_idl_u32": "Franca IDL interface, type collection, enumeration and version-block model parsed by the pinned franca-idl parser",
-    "osi_sensor_view_u32": "Open Simulation Interface shaped sensor view, ground-truth extensions, headers and detection records encoded, dissected and re-rendered by the pinned protobuf model",
-    "openscenario_u32": "ASAM OpenSCENARIO 1.x scenario and its paired OpenDRIVE road authored through the pinned model, schema-validated and re-parsed with the observation carried as a document parameter",
-}
+# The profile table, and the two SDK releases its descriptions name, live in the dependency leaf
+# ``oaif/profile_registry.py`` (OAIF-QA-007): that is the module the catalogue reads the registry
+# from, so a report no longer imports an execution layer for a name list. FlatBuffers stays at the
+# release the recorded evidence names, which is a measurement rather than a dependency choice, and
+# the ONNX Runtime series is derived from the fetched-input record so a description cannot outlive
+# the header the verification environment pins. The bindings below preserve the names this module
+# already exposed -- ``oaif.native.PROFILES`` is the same dict object it was -- because the
+# flatbuffers ceremony further down compares the installed release with ``_FLATBUFFERS_SDK``, and
+# ``_ONNXRUNTIME_SERIES`` stays bound so the fetched-input import above keeps the use it had.
+from .profile_registry import (FLATBUFFERS_SDK_VERSION as _FLATBUFFERS_SDK,
+                               NATIVE_PROFILES as PROFILES,
+                               ONNXRUNTIME_SDK_SERIES as _ONNXRUNTIME_SERIES)
 
 # What the runner offered a slice, recorded while the slice ran. A frozen candidate has to answer the
 # same contract the same way whether or not the machine happens to hold a GPU runtime, so an

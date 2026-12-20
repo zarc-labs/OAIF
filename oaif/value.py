@@ -3,6 +3,7 @@ from fractions import Fraction
 from functools import lru_cache
 import math
 import re
+from typing import Any
 from .contract import (PRIMITIVES, NUMERIC, INT_RX, DEC_RX, MAX_TOKEN, exact, check_range,
                        check_tree, fail, structural, validate)
 
@@ -18,7 +19,19 @@ PIN_ID = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){2,}\Z")
 PIN_VERSION = re.compile(r"(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})\Z")
 PIN_SHA = re.compile(r"[0-9a-f]{64}\Z")
 
-def float_magnitude(e, m, bits):
+# Static typing boundary (OAIF-QA-013), and the two limits on it.
+#
+# Every definition in this module is annotated and checked by
+# ``.github/workflows/verify-typing.yml``. Two of the three ``type: ignore`` lines below share one
+# cause: ``contract.fail`` is declared ``-> None`` although its body only ever raises, so a call to
+# it proves nothing to the checker and the value the guard rejected stays in the type. The precise
+# correction is ``fail(...) -> NoReturn`` in ``oaif/contract.py``, which this lane must not edit (the
+# QA-002 lane owns it). The third line records a different limit, stated where it occurs: a range
+# operand whose numeric-ness ``contract.py`` guarantees but does not declare. No annotation was
+# weakened to reach a green run. Re-measure this job after QA-002 lands: an ignore that has become
+# redundant stays harmless there, and the scope list is where a cleaner result would be recorded.
+
+def float_magnitude(e: int, m: int, bits: int) -> Fraction:
     """Exact value of the finite magnitude `bits` at width (e, m), ignoring any sign bit.
 
     This is the one decode path for a float domain: a review value and a range boundary are
@@ -32,14 +45,14 @@ def float_magnitude(e, m, bits):
     power = (1 - bias if exponent == 0 else exponent - bias) - m
     return Fraction(mantissa) * (Fraction(2) ** power)
 
-def float_last(kind):
+def float_last(kind: str) -> int:
     """Largest finite magnitude pattern at `kind`: the last exponent field that is not all ones,
     with every significand bit set. The all-ones exponent is nonfinite and outside this review
     profile, so the domain ends below it and no boundary search may step onto such a pattern."""
     e, m = FLOATS[kind]
     return (1 << (e + m)) - (1 << m) - 1
 
-def float_at(kind, index):
+def float_at(kind: str, index: int) -> Fraction:
     """The admitted value at ordered grid position `index` of `kind`.
 
     Position 0 is positive zero and each step away from zero names the next representable
@@ -51,7 +64,7 @@ def float_at(kind, index):
     magnitude = float_magnitude(e, m, abs(index))
     return magnitude if index > 0 else -magnitude
 
-def float_floor(kind, bound):
+def float_floor(kind: str, bound: Fraction) -> Fraction | None:
     """Greatest value representable at `kind` that is <= `bound`, or None when the finite domain
     ends below it. This is roundTowardNegative onto the domain's own grid."""
     last = float_last(kind)
@@ -66,7 +79,7 @@ def float_floor(kind, bound):
             high = middle - 1
     return float_at(kind, low)
 
-def float_ceil(kind, bound):
+def float_ceil(kind: str, bound: Fraction) -> Fraction | None:
     """Least value representable at `kind` that is >= `bound`, or None when the finite domain
     ends above it. This is roundTowardPositive onto the domain's own grid."""
     last = float_last(kind)
@@ -82,7 +95,7 @@ def float_ceil(kind, bound):
     return float_at(kind, low)
 
 @lru_cache(maxsize=256)
-def float_span(kind, lo, hi):
+def float_span(kind: str, lo: Fraction, hi: Fraction) -> tuple[Fraction, Fraction]:
     """Outward rounding of the inclusive endpoints of a range declared on the float domain
     `kind`: the lower endpoint moves to the nearest representable value at or below it and the
     upper endpoint to the nearest representable value at or above it. Each side therefore
@@ -92,13 +105,17 @@ def float_span(kind, lo, hi):
     above = float_ceil(kind, hi)
     return (lo if below is None else below, hi if above is None else above)
 
-def range_endpoints(kind, rng, where):
+# ``kind`` stays optional because the only in-tree caller passes numeric_domain, which answers None
+# for every non-numeric declaration. No suppression is needed: membership of a dict keyed by ``str``
+# does narrow the union for the checker, and FLOATS carries no None key, so the rounded branch never
+# runs on that input.
+def range_endpoints(kind: str | None, rng: list[str], where: str) -> tuple[Fraction, Fraction]:
     """Exact inclusive endpoints of a declared range, rounded outward to the representable grid
     of a float domain and left as exact mathematical limits for every other domain."""
     lo, hi = [exact(x, where) for x in rng]
     return float_span(kind, lo, hi) if kind in FLOATS else (lo, hi)
 
-def numeric_domain(typ, named):
+def numeric_domain(typ: str, named: dict[str, Any]) -> str | None:
     """The numeric primitive a declared type resolves to, or None when it resolves to no numeric
     domain. Only a float primitive supplies a range with a representable-value grid."""
     if typ in NUMERIC:
@@ -109,7 +126,7 @@ def numeric_domain(typ, named):
         return base if base in NUMERIC else None
     return None
 
-def check_binding_reference(document):
+def check_binding_reference(document: dict[str, Any]) -> None:
     """core.md section 3 makes an opaque tensor layout conditional on a binding-defined
     layout, so a review value document that selects one must name the exact binding that
     defines it. Naming a binding never makes the value evaluable by this checker."""
@@ -117,11 +134,11 @@ def check_binding_reference(document):
     if not isinstance(ref, dict) or set(ref) != set(PIN_FIELDS) \
             or not all(isinstance(ref[k], str) for k in PIN_FIELDS):
         fail("$.binding", "opaque tensor layout requires an exact binding reference carrying id, version and sha256")
-    if not (PIN_ID.fullmatch(ref["id"]) and PIN_VERSION.fullmatch(ref["version"])
-            and PIN_SHA.fullmatch(ref["sha256"])):
+    if not (PIN_ID.fullmatch(ref["id"]) and PIN_VERSION.fullmatch(ref["version"])  # type: ignore[index]
+            and PIN_SHA.fullmatch(ref["sha256"])):  # type: ignore[index]
         fail("$.binding", "binding reference is not a canonical reverse-domain identifier, three-part version and lowercase SHA-256 pin")
 
-def numeric_value(t, v, where):
+def numeric_value(t: str, v: Any, where: str) -> Fraction:
     if not isinstance(v,str):
         fail(where, "numeric review values must be quoted strings")
     if t in FLOATS:
@@ -152,7 +169,7 @@ def numeric_value(t, v, where):
         check_range([v,v],t,where)
     return f
 
-def validate_value(contract, document):
+def validate_value(contract: dict[str, Any], document: dict[str, Any]) -> None:
     validate(contract)
     check_tree(document)
     structural(document, "value.schema.json")
@@ -170,11 +187,17 @@ def validate_value(contract, document):
     named=contract.get("types",{})
     if not isinstance(typ,str) or (typ not in PRIMITIVES and typ not in named):
         fail("$.type","unknown type")
-    def check_range_value(v, rng, loc, kind):
+    # ``v`` is the result of a ``visit``, which answers None for every non-numeric kind, so the
+    # comparison below genuinely receives an optional. Both call sites are guarded by a declared
+    # ``range`` key, which only a numeric type may carry -- but that invariant lives in
+    # ``oaif/contract.py``, which this lane does not own and cannot restate here. Declaring ``v``
+    # as ``Fraction`` would advertise a guarantee nothing in the checked scope proves, so the
+    # honest annotation is the optional and the comparison carries the one suppression.
+    def check_range_value(v: Fraction | None, rng: list[str], loc: str, kind: str | None) -> None:
         lo,hi=range_endpoints(kind,rng,loc)
-        if not lo<=v<=hi:
+        if not lo<=v<=hi:  # type: ignore[operator]
             fail(loc,"numeric value outside declared range")
-    def visit(t,v,loc):
+    def visit(t: str, v: Any, loc: str) -> Fraction | None:
         if t in NUMERIC:
             return numeric_value(t,v,loc)
         if t=="unit":

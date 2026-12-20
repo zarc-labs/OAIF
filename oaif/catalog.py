@@ -1,9 +1,18 @@
-"""Global binding catalogue summary: qualification and evidence basis are read off every row."""
-from .contract import data_path,load,structural,fail
-from . import wire,models,native
+"""Global binding catalogue summary: qualification and evidence basis are read off every row.
 
-PROFILE_GROUPS={"WIRE":wire.PROFILES,"MODEL":models.PROFILES,"NATIVE":native.PROFILES}
-ALL_PROFILES={name:kind for kind,group in PROFILE_GROUPS.items() for name in group}
+Dependency direction (OAIF-QA-007). This module answers one question -- does the published register
+describe exactly the profiles this candidate can execute, and under which exercise category -- and it
+answers it from tables, never from behaviour. It used to obtain those tables by importing the three
+execution modules it reports on; it now imports the registry leaf ``oaif/profile_registry.py`` and the
+stable abstraction ``oaif.contract``, and none of ``wire``, ``models`` or ``native``. An encoder, a
+projection or an SDK ceremony can therefore change without moving what the catalogue means, and the
+leaf has no edge back out, so the arrangement cannot form a cycle. ``PROFILE_GROUPS`` and
+``ALL_PROFILES`` stay resolvable from this module because ``oaif.status``, ``oaif.vocabulary`` and the
+published projections read them through it.
+"""
+from .contract import data_path,load,structural,fail
+from .profile_registry import (ALL_PROFILES, MODEL_PROFILES, NATIVE_PROFILES, PROFILE_GROUPS,
+                               PROFILE_VERSION, WIRE_PROFILES)
 
 # The two closed vocabularies a register row carries beside its state. They are restated here only
 # as the reading rules for ``bindings/catalog.json``; ``schemas/binding-catalog.schema.json`` is the
@@ -16,7 +25,7 @@ EVIDENCE_BASES=frozenset(("DEVICE_EXERCISED","HOST_BINDING_ONLY","ABSENCE_REFUTE
 ABSENCE_REFUTED="ABSENCE_REFUTED"
 DEVICE_BASES=frozenset(("DEVICE_EXERCISED",))
 
-def entries():
+def entries() -> list:
     catalog=load(data_path("bindings/catalog.json"))
     structural(catalog,"binding-catalog.schema.json")
     entries=catalog["entries"]
@@ -25,7 +34,7 @@ def entries():
     implemented=[e for e in entries if e["state"]=="EXECUTABLE_SLICE"]
     if {e["profile"] for e in implemented}!=set(ALL_PROFILES) or len(implemented)!=len(ALL_PROFILES):
         fail("catalog","executable profile registry mismatch")
-    if any(e["profile_version"]!=wire.PROFILE_VERSION or e["exercise_kind"]!=ALL_PROFILES[e["profile"]] for e in implemented):
+    if any(e["profile_version"]!=PROFILE_VERSION or e["exercise_kind"]!=ALL_PROFILES[e["profile"]] for e in implemented):
         fail("catalog","executable version or exercise category mismatch")
     # Every row declares an evidence basis from the closed set, and a basis may not claim more than
     # the row's state allows: only an executed slice can claim any exercise, and a planned target
@@ -43,7 +52,7 @@ QUALIFIED_STATES=frozenset((QUALIFIED_BY_DECISION,))
 # not a restatement of a constant: a row that records a real qualification with its decision
 # identifier moves ``fully_qualified``, and the schema refuses such a row without that identifier.
 
-def qualification_counts(catalog):
+def qualification_counts(catalog) -> dict:
     """Derive the qualification census from each row's own recorded state.
 
     ``fully_qualified`` counts the rows whose ``qualification_state`` is a state the schema admits
@@ -56,7 +65,7 @@ def qualification_counts(catalog):
             "qualified_ids":sorted(e["id"] for e in qualified),
             "completion":"COMPLETE" if catalog and len(qualified)==len(catalog) else "BLOCKED"}
 
-def evidence_counts(catalog):
+def evidence_counts(catalog) -> dict:
     """Partition the register by the evidence basis each row declares for itself."""
     bases={}
     for name in sorted(EVIDENCE_BASES):
@@ -67,7 +76,7 @@ def evidence_counts(catalog):
             "absence_refuted_ids":sorted(e["id"] for e in catalog if e["evidence_basis"]==ABSENCE_REFUTED),
             "device_exercised_ids":sorted(e["id"] for e in catalog if e["evidence_basis"] in DEVICE_BASES)}
 
-def unqualified_entries(catalog):
+def unqualified_entries(catalog) -> list:
     """Entries whose qualification is still outstanding.
 
     A row is qualified only when it carries ``QUALIFIED_BY_DECISION_RECORD`` beside the decision
@@ -77,14 +86,14 @@ def unqualified_entries(catalog):
     return [e for e in catalog if e["qualification_state"] not in QUALIFIED_STATES
             or not e.get("qualification_decision","").strip()]
 
-def backlog_row(e):
+def backlog_row(e) -> dict:
     return {"id":e["id"],"name":e["name"],"layer":e["layer"],"state":e["state"],
             "exercise_kind":e["exercise_kind"],"executable_slice":e["state"]=="EXECUTABLE_SLICE",
             "evidence_basis":e["evidence_basis"],
             "qualification_state":e["qualification_state"],
             "next_qualification_action":e["qualification"],"publisher":e["reference"]}
 
-def summary(include_remaining=False):
+def summary(include_remaining=False) -> dict:
     catalog=entries()
     implemented=[e for e in catalog if e["state"]=="EXECUTABLE_SLICE"]
     planned=[e for e in catalog if e["state"]=="PLANNED_NOT_TESTED"]
@@ -95,7 +104,7 @@ def summary(include_remaining=False):
     # no slice yet, the qualification backlog is every target whose evidence still needs approval,
     # which includes the executable-but-unqualified slices a planned-only list silently drops.
     r={"catalog_entries":len(catalog),"executable_slices":len(implemented),
-        "wire_slices":len(wire.PROFILES),"model_slices":len(models.PROFILES),"native_slices":len(native.PROFILES),
+        "wire_slices":len(WIRE_PROFILES),"model_slices":len(MODEL_PROFILES),"native_slices":len(NATIVE_PROFILES),
         "planned_not_tested":len(planned),
         "fully_qualified":qualification["fully_qualified"],"completion":qualification["completion"],
         "qualification":NOT_ASSESSED if all(e["qualification_state"]==NOT_ASSESSED for e in catalog)
