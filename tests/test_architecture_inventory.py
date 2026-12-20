@@ -65,7 +65,7 @@ LOAD_BEARING = {
     "oaif/__main__.py:147": "from .contract import",
     "oaif/native.py:3562": "importlib.import_module",
     "schemas/interface.schema.json:756": "monotonic",
-    ".github/workflows/verify.yml:26": "timeout-minutes",
+    ".github/workflows/verify.yml:32": "timeout-minutes",
     ".github/workflows/publish.yml:62": "timeout-minutes",
     ".github/workflows/publish.yml:267": "timeout-minutes",
     "oaif/status.py:109": "ROLE_VIEWS",
