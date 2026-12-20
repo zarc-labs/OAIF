@@ -261,7 +261,7 @@ class DigestIndexChecks(unittest.TestCase):
         # The counts are not redundant with the discovery equality below: a change that deletes a
         # normative artifact and drops its declaration in the same edit keeps both agreeing. These
         # two literals are the only tripwire for that coordinated shrink.
-        self.assertEqual(len(ARTIFACT_SET), 26)
+        self.assertEqual(len(ARTIFACT_SET), 29)
         self.assertEqual(len(set(ARTIFACT_SET)), len(ARTIFACT_SET))
         self.assertEqual(sorted(ARTIFACT_SET), list(discover(ROOT)))
         self.assertEqual(sorted(self.index["artifacts"]), sorted(ARTIFACT_SET))
@@ -271,7 +271,7 @@ class DigestIndexChecks(unittest.TestCase):
             with self.subTest(artifact=rel):
                 self.assertTrue(ROOT.joinpath(*rel.split("/")).is_file())
         self.assertEqual(summary(self.index)["groups"],
-                         {"bindings": 1, "schemas": 15, "specification": 10})
+                         {"bindings": 1, "schemas": 16, "specification": 12})
 
     def test_tampered_artifact_changes_the_digest(self):
         with tempfile.TemporaryDirectory() as directory:

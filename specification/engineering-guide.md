@@ -29,7 +29,9 @@ registers nothing, connects nowhere and approves nothing.
 - `python -m oaif compare OLD NEW`: conservative declaration comparison; output status IDENTICAL, SAME_DECLARATION, DIFFERENT_ID or NOT_PROVEN, not a runtime qualification verdict.
 - `python -m oaif binding CONTRACT BINDING`: checks candidate binding record structure and source coverage/digest, not actual target behavior; read the mapping disposition even on exit 0.
 - `python -m oaif value CONTRACT VALUE_FILE`: checks a portable review value against declared type/member, not actual runtime encoding.
-- `python -m oaif composition GRAPH CONTRACT...`: checks exact contract pins, declared roles and required edges offline; exit 2 for incomplete required connections or invalid graph. No deployment authority.
+- `python -m oaif composition GRAPH CONTRACT... [--flow-model FLOW]`: checks exact contract pins, declared roles and required edges offline; the optional FLOW document carries the member-level flow model (dependencies, transformations, component isolation boundaries and end-to-end paths) reviewed beside the graph, and its absence is reported, never assumed. Exit 2 for incomplete required connections, an invalid graph or a flow model that contradicts it. No deployment authority.
+- `python -m oaif architecture-review DEPLOYMENT [CONTRACT...]`: checks a deployment description against the 29 architecture classes offline: substrate placement, admission of a nesting, whether the host substrate can host the guest, nesting cycles, duplicate names, ownership-boundary contradictions and, for each supplied contract, timing ceilings against member obligations and state against persistence. Exit 2 on a refused description. `deployment_conformance` and `runtime_behaviour` are `NOT_ASSESSED_BY_REFERENCE_TOOL` and `approval` is `NOT_GRANTED` on every accepted result.
+- `python -m oaif architecture-coverage`: prints the per-class coverage summary read from `governance/architecture-coverage.json`: the state counts, the group counts, and each class rebuilt as a root component on every substrate it presupposes and reviewed, so `placeable` counts what the checker can actually describe rather than what the table lists. `approval` is `NOT_GRANTED`. A row claiming an exercised architecture without a device citation is a refusal, so the summary reports what OAIF has described and never what a vehicle has done.
 
 ### Intake a review record without its contract
 - `python -m oaif review-value VALUE_DOCUMENT`: structural intake of one `oaif.value/3.0.0` document; schema, shape and identity only, with `type_resolution` and `value_semantics` reported as `NOT_ASSESSED`. Resolve the contract with `value` for semantics.
@@ -73,6 +75,9 @@ make which of those imposed the condition attributable. `selection` stays `NOT_P
 ### Check the controlled freeze
 - `python -m oaif baseline-verify`: re-hashes every tracked file against the freeze manifest at `governance/baseline-3.0.0.json` and refuses duplicate, absolute, symlinked, missing or changed artifacts; exit 2 on any drift. The consolidated CI job runs this command as its own step, and the manifest is an integrity record, not a signature.
 - `python -m oaif baseline-build --verdict-run RUN --verdict-tests COUNT --verdict-revision REV [--revision REV] [--out FILE]`: the manifest writer, run only as the final commit of a change and only against a measured settled verdict; all three verdict flags are required precisely because a manifest that invents CI facts would attest to a verification that never happened. Never edit the manifest by hand.
+- `python -m oaif register-summary [--domain D] [--status S] [--all] [--json]`: the completion register as a work list. The default omits rows already reported complete, `--domain` and `--status` filter to one dashboard domain or implementation state and refuse a value the register does not use, and `--json` writes the whole machine-readable register. It reports measured reach only: it admits no release and qualifies no binding.
+- `python -m oaif register-verify`: re-derives the register, the dashboard and the qualification plan from the tree and refuses a committed copy that has drifted, a row that claims completion while naming an external blocker, an integration status the section 21 gate contradicts, and a disposition that grants this repository independent verification of itself; exit 2 on any of them.
+- `python -m oaif register-build`: regenerates `governance/completion-register.json`, `governance/completion-dashboard.md` and `governance/external-qualification-plan.md` together, and refuses a tree with uncommitted tracked changes, because a register written over unstaged edits describes a state nobody committed. Never edit any of the three by hand.
 
 ### Run the campaign
 - `python -m unittest discover -s tests -v`: mandatory cross-language, model and native API campaigns; provision native prerequisites listed in [the program](../bindings/README.md). The consolidated CI job verifies the frozen inventory through the CLI as its own step.
@@ -84,6 +89,33 @@ this checker and asserts nothing about approval.
 The profile vocabulary blocks inside the machine-readable schemas have their own module entry point,
 `python -m oaif.vocabulary` (`--write` to regenerate the derived blocks in place, report-only by
 default). It regenerates only blocks whose declaration is elsewhere and asserts nothing about approval.
+
+The technology compatibility kit is a separate module entry point, `python -m oaif.tck`
+(`verify` to check the kit's own pins against the tree, `run` to execute every committed case, `case ID` to execute
+one). An independent implementer runs it against their own implementation and compares the reported
+measurements with the case's expectation; the kit reads `tck/kit.json` and the case files, never
+OAIF's internal test helpers, which is why it can serve as an oracle outside this repository. A report
+states which evidence rungs the case reached and which it did not, and its `approval` field is
+`NOT_ASSESSED`: the kit exercises an implementation, it certifies nothing and promotes nothing along
+the ladder by itself.
+
+Extension admission has its own module entry point too, `python -m oaif.extensions` (`--check` to
+re-derive every verdict in the register, which is the default, `--summary` for the register census,
+`--assess INTERFACE` to evaluate one interface document's extension declarations, `--admit KEY` to
+report what admitting one extension identity -- `key` or `key/version` -- would take, `--json`). It reads `extensions/register.json`,
+the pinned specification and schema bytes behind each record, and the vectors beside them. A record it
+accepts is a registered extension with verified provenance, not an approved one: independent approval
+is a decision this tool reports as outstanding and can never make for itself, and an unadmitted
+required extension is refused rather than ignored.
+
+The language SDK generator has its own module entry point, `python -m oaif.sdk` (`build` to
+regenerate every `sdk/<slug>/` tree from the pinned example contract and review value, `verify` to
+re-read the committed trees against their manifests and refuse drift). It emits source only: every
+tree states its toolchain as `GENERATED_NOT_COMPILED`, the generator runs no toolchain, and the
+completion register cites no publication or reproduction digest for a tree. Its two helper modules
+carry the same spelling -- `python -m oaif.sdk_emitters` prints the dialect table it emits from and
+`python -m oaif.sdk_static` lists the three static round-trip emitters -- and neither asserts a
+build fact.
 
 The CLI reports errors without tracebacks for expected invalid input; exit 0 for a successfully executed comparison includes NOT_PROVEN so check its status, not merely exit code. This is a minimal local authoring tool, not a generated SDK or deployment service.
 

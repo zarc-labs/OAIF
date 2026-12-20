@@ -43,6 +43,58 @@ Control plane: versioned contracts, capabilities, identity, policy, health, life
 
 Three deployment modes: static, startup discovery, controlled dynamic discovery. A provider advertises supported exact versions, bindings, capabilities, resource limits and evidence; a consumer declares compatible requirements. Discovery alone grants no permission, compatible shape alone grants no equivalence, and a declaration alone proves no performance. A runtime may select an alternative only after policy, semantic compatibility, timing/resource and applicable qualification checks. Changes are restricted to permitted choices within approved operational limits. The adaptation facet always carries mode, permitted changes, fallback and an evidence reference; a contract whose permitted changes can reach a safety, real-time or physically effectful member must additionally specify state transfer, interruption, isolation and revalidation, and a static facet specifies none of them. Critical paths must not depend on AI, remote discovery or unrestricted live reconfiguration to remain safe; the model carries no independent-path object, so this is bounded rather than proved: an AI facet requires a named fallback and intended use, is refused on a hard real-time contract and without a safety facet on any critical contract, unrestricted agent approval is refused on a critical contract, and dynamic discovery is refused on a critical contract or without a trust facet. A partitioned node with intermittent or offline connectivity declares local fallback or store-and-forward with a delivery facet, never rejection. No runtime is required to implement every profile.
 
+
+## Architecture description
+
+A contract says what a member means. It does not say what the member runs on, and a system of
+contracts has no meaning at all until someone states which computers carry it. OAIF therefore
+describes a deployment as a set of components, each placed on one substrate, inside one architecture
+class, optionally nested inside another component, with `schemas/architecture-deployment.schema.json`
+holding the shape and `oaif/architecture.py` holding the classes.
+
+Twenty-nine architecture classes are describable: distributed ECUs, domain controllers, zonal
+controllers, central vehicle computers, automotive HPC, mixed-criticality systems, bare-metal systems,
+RTOS systems, POSIX systems, microkernel systems, containers, virtual machines, hypervisors,
+hardware/software co-design, connected vehicles, cloud-connected vehicles, disconnected vehicles,
+legacy and modern networks, software-defined commercial vehicles, agricultural vehicles, off-highway
+vehicles, electric vehicles, hybrid vehicles, autonomous systems, robotics, humanoid systems, edge
+computing, IoT and digital twins. Each class states the substrates it presupposes, the strictest timing
+obligation it carries without a stated reservation, whose ownership boundary its obligations sit
+behind, which classes it may be placed inside, and the assumption a reader is entitled to draw from
+placing something there. An electric or hybrid charge session is modelled through a supporting
+charging-interface class rather than by pretending the off-board side is part of the vehicle.
+
+Nothing in that list is a supported platform. A class is admitted as *describable*, which is why
+`governance/architecture-coverage.json` records each one as modelled by the reference tool with a
+sentence naming the limit of the claim, and why no row is recorded as exercised: no device has been
+cited. A description that could not be wrong could not be checked either, so the classes exist to be
+contradicted by a deployment.
+
+### Reviewing a deployment
+
+`python -m oaif architecture-review DEPLOYMENT [CONTRACT...]` reads the deployment against the class
+table and refuses the incoherence a heterogeneous diagram hides: a component placed on a substrate its
+class does not presuppose, a placement the guest class declares no admission for, a component nested
+inside one whose substrate cannot host it, a nesting cycle, two components sharing a name, an
+externally-owned component holding state the operator cannot read back, a disconnected vehicle that
+still depends off-board, and a contract pin the review was not given the contract for. Supplied
+contracts are read rather than trusted: a member obligation stricter than the ceiling of the class a
+component sits in is refused unless the deployment states a reservation that carries it, and a facet
+reference that resolves to nothing is a refusal instead of an absence of obligation.
+
+Every substrate is real at the same time, which is the point of the description: a hard real-time ECU
+and a bare-metal camera node can sit on partitions of one zone controller while a container runs on
+the HPC beside them and a twin model runs on the operator's edge. The order is directed and acyclic,
+so a deployment always has a top, and it is checked as a graph rather than pairwise, because a
+three-class loop passes every pairwise test and still leaves a nesting depth without a bottom.
+
+A review that passes has refused contradictions between declarations. It has not run a vehicle, a
+scheduler, a hypervisor or a cloud service. Its result carries deployment conformance and runtime
+behaviour as unassessed and approval as not granted, and the interfaces it counted as exercised stay
+zero, because an architecture description is an assumption record and never an authorization:
+`specification/assurance.md` keeps the evidence levels apart and `specification/interoperability.md`
+keeps matching an engineering disposition.
+
 ## Non-goals
 
 No claim of universal performance, automatically generated safety cases, universal lossless translation, ISO certification, production release, transport-specific behavior without a binding or unrestricted physical actions by AI. Proprietary definitions are never assumed reusable. Historical API migration and backwards compatibility with the earlier OAIF tree are not in scope.

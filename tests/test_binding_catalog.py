@@ -48,7 +48,10 @@ BACKLOG_FIELDS = {"id", "name", "layer", "state", "exercise_kind", "executable_s
 # refusal behind it fails too.
 MISSING_DEPENDENCY = re.compile(
     r"No module named|cannot import name|cannot open shared object file|dlopen|DynamicLibNotFoundError")
-SLICE_MODULES = ("native", "wire", "models")
+# The native lane split into per-technology modules for 3.0.0, so the scan reads every one of them.
+# Listing only the facade would shrink this gate to the slices that stay there while still reporting
+# itself as covering the whole pinned surface.
+SLICE_MODULES = tuple(sorted(p.stem for p in (ROOT / "oaif").glob("native*.py"))) + ("wire", "models")
 
 
 def _module_functions(tree):
@@ -228,8 +231,8 @@ class QualificationBacklog(unittest.TestCase):
         self.assertEqual(counts["executable_and_unqualified"], len(executable))
         # The audited current values: a merged slice moves them, and the derived prose snapshot in
         # governance/verification.md plus bindings/README.md moves with it or test_spec_claims fails.
-        self.assertEqual(counts, {"remaining": 30, "implementation_backlog": 30,
-                                  "qualification_backlog": 103, "executable_and_unqualified": 73})
+        self.assertEqual(counts, {"remaining": 47, "implementation_backlog": 47,
+                                  "qualification_backlog": 120, "executable_and_unqualified": 73})
         self.assertEqual(counts["implementation_backlog"] + counts["executable_and_unqualified"],
                          counts["qualification_backlog"])
 

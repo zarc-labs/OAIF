@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/architecture-deployment.schema.json",
+  "title": "OAIF 3.0.0 candidate SDV architecture deployment",
+  "description": "A statement of which SDV architecture classes a deployment places its components on, which substrate each one runs on and how they are nested. It describes assumptions only: nothing here admits a runtime, measures a device or grants an authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "id", "owner", "components"],
+  "properties": {
+    "format": {
+      "const": "oaif.architecture-deployment/3.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._()/'-]*(?![\\s\\S])"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-z][a-z0-9_]*(?![\\s\\S])"
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "architecture", "substrate"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "architecture": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[a-z][a-z0-9_]*(?![\\s\\S])"
+        },
+        "substrate": {
+          "enum": ["bare_metal", "rtos", "posix", "microkernel", "container", "virtual_machine",
+                   "hypervisor_partition", "accelerator_offload", "external_service", "unspecified"]
+        },
+        "inside": {
+          "$ref": "#/$defs/name"
+        },
+        "contract": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "reservation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]*(?![\\s\\S])"
+        }
+      }
+    }
+  }
+}

@@ -3,21 +3,20 @@ from fractions import Fraction
 from functools import lru_cache
 import math
 import re
-from typing import Any
 from .contract import (PRIMITIVES, NUMERIC, INT_RX, DEC_RX, MAX_TOKEN, exact, check_range,
                        check_tree, fail, structural, validate)
+from .semantics import (PIN_FIELDS, PIN_ID, PIN_SHA, PIN_VERSION, check_boolean, check_pin,
+                        check_unit, refuse_exceptional)
 
 HEX = re.compile(r"[0-9a-f]*\Z")
 # Every float domain this profile admits, as (exponent bits, significand bits). The pair fixes
 # both the width of the stored bit pattern and, with the implicit-bias rule below, the exact
 # set of rational numbers the domain can name.
 FLOATS = {"float16": (5,10), "bfloat16": (8,7), "float32": (8,23), "float64": (11,52)}
-# Exact pin of the binding document that defines a layout, mirroring the reverse-domain
-# identifier, three-part version and SHA-256 vocabularies used by every other OAIF pin.
-PIN_FIELDS = ("id", "version", "sha256")
-PIN_ID = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){2,}\Z")
-PIN_VERSION = re.compile(r"(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})\Z")
-PIN_SHA = re.compile(r"[0-9a-f]{64}\Z")
+# Exact pin of the binding document that defines a layout. The grammars live in
+# oaif/semantics.py as the single authority for every identity claim in the candidate, so a
+# review-value pin and a contract pin can no longer drift apart; the names above stay
+# importable from this module for callers that resolve them here.
 
 # Static typing boundary (OAIF-QA-013), and the one limit left on it.
 #
@@ -45,14 +44,14 @@ def float_magnitude(e: int, m: int, bits: int) -> Fraction:
     power = (1 - bias if exponent == 0 else exponent - bias) - m
     return Fraction(mantissa) * (Fraction(2) ** power)
 
-def float_last(kind: str) -> int:
+def float_last(kind):
     """Largest finite magnitude pattern at `kind`: the last exponent field that is not all ones,
     with every significand bit set. The all-ones exponent is nonfinite and outside this review
     profile, so the domain ends below it and no boundary search may step onto such a pattern."""
     e, m = FLOATS[kind]
     return (1 << (e + m)) - (1 << m) - 1
 
-def float_at(kind: str, index: int) -> Fraction:
+def float_at(kind, index):
     """The admitted value at ordered grid position `index` of `kind`.
 
     Position 0 is positive zero and each step away from zero names the next representable
@@ -64,7 +63,7 @@ def float_at(kind: str, index: int) -> Fraction:
     magnitude = float_magnitude(e, m, abs(index))
     return magnitude if index > 0 else -magnitude
 
-def float_floor(kind: str, bound: Fraction) -> Fraction | None:
+def float_floor(kind, bound):
     """Greatest value representable at `kind` that is <= `bound`, or None when the finite domain
     ends below it. This is roundTowardNegative onto the domain's own grid."""
     last = float_last(kind)
@@ -79,7 +78,7 @@ def float_floor(kind: str, bound: Fraction) -> Fraction | None:
             high = middle - 1
     return float_at(kind, low)
 
-def float_ceil(kind: str, bound: Fraction) -> Fraction | None:
+def float_ceil(kind, bound):
     """Least value representable at `kind` that is >= `bound`, or None when the finite domain
     ends above it. This is roundTowardPositive onto the domain's own grid."""
     last = float_last(kind)
@@ -95,7 +94,7 @@ def float_ceil(kind: str, bound: Fraction) -> Fraction | None:
     return float_at(kind, low)
 
 @lru_cache(maxsize=256)
-def float_span(kind: str, lo: Fraction, hi: Fraction) -> tuple[Fraction, Fraction]:
+def float_span(kind, lo, hi):
     """Outward rounding of the inclusive endpoints of a range declared on the float domain
     `kind`: the lower endpoint moves to the nearest representable value at or below it and the
     upper endpoint to the nearest representable value at or above it. Each side therefore
@@ -105,17 +104,13 @@ def float_span(kind: str, lo: Fraction, hi: Fraction) -> tuple[Fraction, Fractio
     above = float_ceil(kind, hi)
     return (lo if below is None else below, hi if above is None else above)
 
-# ``kind`` stays optional because the only in-tree caller passes numeric_domain, which answers None
-# for every non-numeric declaration. No suppression is needed: membership of a dict keyed by ``str``
-# does narrow the union for the checker, and FLOATS carries no None key, so the rounded branch never
-# runs on that input.
-def range_endpoints(kind: str | None, rng: list[str], where: str) -> tuple[Fraction, Fraction]:
+def range_endpoints(kind, rng, where):
     """Exact inclusive endpoints of a declared range, rounded outward to the representable grid
     of a float domain and left as exact mathematical limits for every other domain."""
     lo, hi = [exact(x, where) for x in rng]
     return float_span(kind, lo, hi) if kind in FLOATS else (lo, hi)
 
-def numeric_domain(typ: str, named: dict[str, Any]) -> str | None:
+def numeric_domain(typ, named):
     """The numeric primitive a declared type resolves to, or None when it resolves to no numeric
     domain. Only a float primitive supplies a range with a representable-value grid."""
     if typ in NUMERIC:
@@ -126,19 +121,18 @@ def numeric_domain(typ: str, named: dict[str, Any]) -> str | None:
         return base if base in NUMERIC else None
     return None
 
-def check_binding_reference(document: dict[str, Any]) -> None:
+def check_binding_reference(document):
     """core.md section 3 makes an opaque tensor layout conditional on a binding-defined
     layout, so a review value document that selects one must name the exact binding that
-    defines it. Naming a binding never makes the value evaluable by this checker."""
-    ref = document.get("binding")
-    if not isinstance(ref, dict) or set(ref) != set(PIN_FIELDS) \
-            or not all(isinstance(ref[k], str) for k in PIN_FIELDS):
-        fail("$.binding", "opaque tensor layout requires an exact binding reference carrying id, version and sha256")
-    if not (PIN_ID.fullmatch(ref["id"]) and PIN_VERSION.fullmatch(ref["version"])
-            and PIN_SHA.fullmatch(ref["sha256"])):
-        fail("$.binding", "binding reference is not a canonical reverse-domain identifier, three-part version and lowercase SHA-256 pin")
+    defines it. Naming a binding never makes the value evaluable by this checker. The pin
+    grammar itself is oaif.semantics.check_pin; the wording below is this profile's."""
+    check_pin(document.get("binding"), "$.binding",
+              "opaque tensor layout requires an exact binding reference carrying id, "
+              "version and sha256",
+              "binding reference is not a canonical reverse-domain identifier, "
+              "three-part version and lowercase SHA-256 pin")
 
-def numeric_value(t: str, v: Any, where: str) -> Fraction:
+def numeric_value(t, v, where):
     if not isinstance(v,str):
         fail(where, "numeric review values must be quoted strings")
     if t in FLOATS:
@@ -149,10 +143,9 @@ def numeric_value(t: str, v: Any, where: str) -> Fraction:
         sign=bits >> (e+m)
         exponent=(bits >> m) & ((1<<e)-1)
         fraction=bits & ((1<<m)-1)
-        if exponent == (1<<e)-1:
-            fail(where, "nonfinite float is outside this review profile")
-        if sign and exponent == 0 and fraction == 0:
-            fail(where, "negative zero is not admitted in this review representation")
+        # The admission policy for exceptional patterns is stated once, in oaif/semantics.py
+        # (NUMERIC_ADMISSION); refuse_exceptional applies it with this profile's wording.
+        refuse_exceptional(sign, exponent, fraction, e, where)
         magnitude=float_magnitude(e,m,bits & ((1<<(e+m))-1))
         return -magnitude if sign else magnitude
     if len(v)>MAX_TOKEN:
@@ -169,7 +162,7 @@ def numeric_value(t: str, v: Any, where: str) -> Fraction:
         check_range([v,v],t,where)
     return f
 
-def validate_value(contract: dict[str, Any], document: dict[str, Any]) -> None:
+def validate_value(contract, document):
     validate(contract)
     check_tree(document)
     structural(document, "value.schema.json")
@@ -187,24 +180,18 @@ def validate_value(contract: dict[str, Any], document: dict[str, Any]) -> None:
     named=contract.get("types",{})
     if not isinstance(typ,str) or (typ not in PRIMITIVES and typ not in named):
         fail("$.type","unknown type")
-    # ``v`` is the result of a ``visit``, which answers None for every non-numeric kind, so the
-    # comparison below genuinely receives an optional. Both call sites are guarded by a declared
-    # ``range`` key, which only a numeric type may carry -- but that invariant lives in
-    # ``oaif/contract.py``, which this lane does not own and cannot restate here. Declaring ``v``
-    # as ``Fraction`` would advertise a guarantee nothing in the checked scope proves, so the
-    # honest annotation is the optional and the comparison carries the one suppression.
-    def check_range_value(v: Fraction | None, rng: list[str], loc: str, kind: str | None) -> None:
+    def check_range_value(v, rng, loc, kind):
         lo,hi=range_endpoints(kind,rng,loc)
-        if not lo<=v<=hi:  # type: ignore[operator]
+        if not lo<=v<=hi:
             fail(loc,"numeric value outside declared range")
-    def visit(t: str, v: Any, loc: str) -> Fraction | None:
+    def visit(t,v,loc):
         if t in NUMERIC:
             return numeric_value(t,v,loc)
         if t=="unit":
-            if v is not None:fail(loc,"unit requires null")
+            check_unit(v,loc)
             return None
         if t=="bool":
-            if type(v) is not bool:fail(loc,"bool requires boolean")
+            check_boolean(v,loc)
             return None
         d=named[t];k=d["kind"]
         if k=="scalar":

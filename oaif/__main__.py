@@ -5,11 +5,13 @@ import json
 import sys
 from .contract import InvalidContract, canonical, compare, digest, inspect, load, validate, validate_binding
 from .value import validate_value
+from .architecture import coverage as architecture_coverage
+from .architecture import review as review_deployment
 from .composition import pinned_contract_limit, validate_composition
 from .wire import plan, encode, decode, openapi, PAYLOAD_MAX_OCTETS
 from .catalog import summary as binding_summary
 from . import (artifacts, baseline, digest_index, interop, models, native, payload,
-                qualification)
+                qualification, register)
 from . import __version__
 
 def safe_text(v: object) -> str:
@@ -40,6 +42,13 @@ def build_parser() -> tuple[argparse.ArgumentParser, argparse._SubParsersAction]
     p = sub.add_parser("composition")
     p.add_argument("composition")
     p.add_argument("contracts", nargs="+")
+    # The flow model arrives beside the composition because schemas/composition.schema.json closes
+    # the composition document; validate_composition reports its absence, so the flag is optional.
+    p.add_argument("--flow-model", help="member-level flow model reviewed beside the composition")
+    p = sub.add_parser("architecture-review")
+    p.add_argument("deployment")
+    p.add_argument("contracts", nargs="*")
+    sub.add_parser("architecture-coverage")
     p = sub.add_parser("wire-plan")
     p.add_argument("contract"); p.add_argument("member"); p.add_argument("profile")
     for cmd in ("wire-encode","wire-decode","wire-openapi"):
@@ -76,6 +85,12 @@ def build_parser() -> tuple[argparse.ArgumentParser, argparse._SubParsersAction]
     p=sub.add_parser("digest-index");p.add_argument("--out");p.add_argument("--summary",action="store_true")
     p=sub.add_parser("digest-index-verify");p.add_argument("record")
     p=sub.add_parser("digest-index-pins");p.add_argument("record")
+    p=sub.add_parser("register-summary")
+    p.add_argument("--domain"); p.add_argument("--status")
+    p.add_argument("--json",action="store_true",help="dump the whole machine-readable register")
+    p.add_argument("--all",action="store_true",help="also list rows already reported complete")
+    sub.add_parser("register-verify")
+    sub.add_parser("register-build")
     return parser, sub
 
 
@@ -199,6 +214,52 @@ def _run_wire(args: argparse.Namespace) -> int:
     print(json.dumps(result,sort_keys=True))
     return 0
 
+def _run_register_summary(args):
+    record = register.build()
+    if args.json:
+        sys.stdout.write(register.serialise(record).decode("utf-8"))
+        return 0
+    counts = record["counts"]
+    lines = register.summary(record, args.domain, args.status, not args.all)
+    print(f"OAIF {__version__} completion register: {counts['total']} records, "
+          f"{counts['implemented']} implemented, {counts['integrated']} integrated, "
+          f"{counts['software_verified']} software verified, "
+          f"{counts['remaining']} remaining, "
+          f"{counts['rows_with_blockers']} naming an external blocker.")
+    print("\n".join(lines))
+    print(f"\n{len(lines)} of {counts['total']} rows listed"
+          + ("" if args.all else " (complete rows omitted; --all lists every row)"))
+    return 0
+
+def _run_register_build():
+    counts = register.write()["counts"]
+    print(json.dumps({"status": "REGISTER_WRITTEN", "records": counts["total"],
+                      "gate_ready": counts["gate_ready"],
+                      "register": register.RECORD_DOC,
+                      "dashboard": register.DASHBOARD_DOC,
+                      "plan": register.PLAN_DOC}, sort_keys=True))
+    return 0
+
+def _run_composition(args):
+    if len(args.contracts) > pinned_contract_limit():
+        raise InvalidContract("contracts: too many supplied contracts")
+    result = validate_composition(load(args.composition), [load(p) for p in args.contracts],
+                                  load(args.flow_model) if args.flow_model else None)
+    print(json.dumps(result, sort_keys=True))
+    return 2 if result["unresolved"] else 0
+
+def _run_architecture_review(args):
+    if len(args.contracts) > pinned_contract_limit():
+        raise InvalidContract("contracts: too many supplied contracts")
+    pool = {digest(document): document for document in (load(path) for path in args.contracts)}
+    print(json.dumps(review_deployment(load(args.deployment), pool), sort_keys=True))
+    return 0
+
+def _run_inspect(args):
+    result = inspect(load(args.contract))
+    print(json.dumps(result, sort_keys=True))
+    return 2 if result["unadmitted_required_extensions"] else 0
+
 def main(argv: list[str] | None = None) -> int:
     # ``argv`` is the argument list without the program name, and defaults to the process's own.
     # The suite drives this function in process, and reading only ``sys.argv`` left it no way to
@@ -216,6 +277,13 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(baseline.verify(), sort_keys=True));return 0
         if args.command == "baseline-build":
             print(json.dumps(baseline.write(args.verdict_run,args.verdict_tests,args.verdict_revision,args.revision,args.out),sort_keys=True));return 0
+        if args.command == "register-summary":
+            return _run_register_summary(args)
+        if args.command == "register-verify":
+            print(json.dumps(register.verify()["counts"], sort_keys=True))
+            return 0
+        if args.command == "register-build":
+            return _run_register_build()
         if args.command in ("offer","requirement","match"):
             return _run_interop_review(args)
         if args.command in ("review-value","review-payload"):
@@ -239,15 +307,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.command.startswith("wire-"):
             return _run_wire(args)
         if args.command == "composition":
-            if len(args.contracts) > pinned_contract_limit():
-                raise InvalidContract("contracts: too many supplied contracts")
-            result = validate_composition(load(args.composition), [load(p) for p in args.contracts])
-            print(json.dumps(result, sort_keys=True))
-            return 2 if result["unresolved"] else 0
+            return _run_composition(args)
+        if args.command == "architecture-review":
+            return _run_architecture_review(args)
+        if args.command == "architecture-coverage":
+            print(json.dumps(architecture_coverage(), sort_keys=True))
+            return 0
         if args.command in ("inspect", "validate"):
-            result = inspect(load(args.contract))
-            print(json.dumps(result, sort_keys=True))
-            return 2 if result["unadmitted_required_extensions"] else 0
+            return _run_inspect(args)
         doc = validate(load(args.contract))
         if args.command == "normalize":
             sys.stdout.buffer.write(canonical(doc)+b"\n")

@@ -283,10 +283,19 @@ class ResearchCoverageRegister(unittest.TestCase):
         self.assertEqual(_properties(bom["metadata"]["component"])[NO_RIGHTS_KEY], NO_RIGHTS)
 
     def test_readme_pre_declares_figures_are_not_current_tree_counts(self):
-        """The disclosure that this record measures an older baseline must not be deleted."""
+        """The disclosure that this record measures an older baseline must not be deleted.
+
+        Its status literal is asserted as two halves because the record changed on 2026-12-20 without
+        changing what it is: the dispositions are recorded, and they are still not normative. A test
+        that pinned only the old phrase would have had to be edited to keep passing, which is how a
+        disclosure disappears.
+        """
         readme = README_PATH.read_text(encoding="utf-8")
         self.assertIn("they are not counts of the tree that now carries this file", readme)
-        self.assertIn("Status: PROPOSED / REVIEW ONLY / NON-NORMATIVE", readme)
+        self.assertIn("Status: NON-NORMATIVE / REVIEW ONLY for normativity", readme)
+        self.assertIn("DISPOSITIONED for engineering follow-up", readme)
+        self.assertIn("admits no requirement", readme,
+                      "the README no longer says a recorded disposition is not a normative admission")
         self.assertIn("re-derived by topical correspondence", readme,
                       "the README no longer says how the cited IDs were linked")
 

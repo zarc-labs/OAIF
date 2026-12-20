@@ -15,10 +15,26 @@ Single sources are read, never restated:
     schemas/interface.schema.json;
   * the closed outcome vocabulary and its phase membership -- oaif/outcome.py;
   * the pinned-contract cap -- schemas/composition.schema.json.
+
+Three layers sit under this one, and this module is the only caller they need:
+  * ``oaif.composition_scopes`` decides which pinned contracts form a subsystem, refuses a state
+    contradiction inside one and attributes a claimed obligation to the subsystem it binds;
+  * ``oaif.composition_flows`` validates the optional member-level flow model -- dependencies,
+    transformations, component isolation boundaries and end-to-end paths -- that a review supplies
+    beside the composition document;
+  * ``oaif.composition_dimensions`` reports the compatibility assessment dimension by dimension, so a
+    dimension nobody compared is an open obligation instead of a silence.
 """
 from __future__ import annotations
 
 from . import __version__ as AUTHORITY_VERSION
+from .composition_dimensions import assess_compatibility
+from .composition_flows import (boundary_rows, check_flow_claims, check_model,
+                                check_state_crossings, flow_rows, path_rows, path_scopes,
+                                separated_pairs, transformation_rows, unresolved_flow)
+from .composition_scopes import (attribute_obligations, check_attribution, check_scoped_state,
+                                 facet_group, seam_inventory, state_coexistence, subsystem_scopes,
+                                 subsystem_state)
 from .contract import check_tree, digest, fail, read_local_schema, structural, validate
 from .outcome import ACCEPTANCE, CATEGORIES, check_member
 
@@ -119,9 +135,7 @@ def _facet(document: dict, name: str) -> dict:
     contract abstains from from one whose obligation the seam must carry. check_seam_declarations
     owns that decision; a monotonicity rule reads a value only where both sides state one.
     """
-    facets = document.get("facets")
-    value = facets.get(name) if isinstance(facets, dict) else None
-    return value if isinstance(value, dict) else {}
+    return facet_group(document, name)
 
 
 def _declared(facet: dict, facet_name: str, field: str, where: str):
@@ -602,8 +616,27 @@ def _quantity(facet: str, field: str, value, where: str) -> int:
                 f"{shape}")
 
 
+def _accumulated_bounds_rows(pinned: dict[str, dict], merged: list) -> list:
+    """One row per compared quantity facet: who declared it, who omitted it, what accumulated."""
+    rows = []
+    for facet, field, basis in merged:
+        values: dict[str, int] = {}
+        silent: list[str] = []
+        for alias, document in sorted(pinned.items()):
+            value = _facet(document, facet).get(field)
+            if value is None:
+                silent.append(alias)
+                continue
+            where = f"contracts.{alias}.facets.{facet}.{field}"
+            values[alias] = _quantity(facet, field, value, where)
+        rows.append({"facet": facet, "field": field, "basis": basis, "declared_by": values,
+                     "omitted_by": silent,
+                     "accumulated": (min if basis == CEILING_BASIS else max)(values.values())
+                     if values else None})
+    return rows
+
 def accumulate_obligations(pinned: dict[str, dict], classes: tuple[str, ...],
-                           freshness: str) -> dict:
+                           freshness: str, scopes: dict[str, str] | None = None) -> dict:
     """Merge the pinned facet declarations into the obligations the composition carries.
 
     specification/architecture.md:32 says profile obligations "accumulate and never weaken", which
@@ -614,11 +647,18 @@ def accumulate_obligations(pinned: dict[str, dict], classes: tuple[str, ...],
       * a numeric ceiling or requirement merges to one reported value, and every pin that declares
         nothing is named in ``omitted_by`` rather than counted as agreement -- this is where the
         seam's presence-guarded omissions become visible even when refusing them is not licensed;
-      * a state mode has mutually exclusive values, so two pins that declare different modes
-        contradict and the review refuses, reusing the same ``state_modes()`` vocabulary and the
-        seam rule's disposition;
+      * a state mode has mutually exclusive values *within one subsystem*: two pins that a component
+        handles together and that declare different modes contradict and the review refuses, reusing
+        the ``state_modes()`` vocabulary and the seam rule's disposition, while two pins in separate
+        subsystems coexist and the accumulation says so (OAIF-001, and
+        ``oaif.composition_scopes.subsystem_scopes`` owns the partition);
       * every other field is reported ``NOT_ASSESSED`` with the reason the schema's own shape gives
         for it (a closed policy list, a clock identifier, a reference). No merge is invented.
+
+    ``scopes`` is the alias -> subsystem map the review derives from the graph. A caller that supplies
+    none gets the conservative reading: every pin in one subsystem, which is exactly the scope the
+    pre-OAIF-001 review-wide rule refused inside, so no caller can obtain coexistence by forgetting
+    to say which contracts meet.
 
     Nothing here measures a target: an accumulated bound is the strictest thing the pins *declared*,
     which stays a requirement and not a conformance result.
@@ -634,35 +674,22 @@ def accumulate_obligations(pinned: dict[str, dict], classes: tuple[str, ...],
         fail("facets.state.mode", "the pins declare state mode(s) " + ", ".join(unknown)
              + "; this reviewer reads the modes from the facet schema")
     distinct = sorted(declared)
-    if len(distinct) > 1:
-        fail("facets.state.mode", "the pinned contracts declare the state modes "
-             + ", ".join(repr(mode) for mode in distinct)
-             + "; profiles.md:48 rejects a state-mode contradiction rather than resolving it by "
-               "precedence, and no pin pair has to meet at a component for the accumulated set to "
-               "carry both")
+    scoped = scopes or {alias: "subsystem_1" for alias in sorted(pinned)}
+    # An empty registry here is deliberate, not an omission: the profile-name contradiction belongs
+    # to check_accumulated_profiles, which is handed the registry, while this function owns the
+    # declared-mode contradiction. check_scoped_state refuses the mode class per subsystem, so a
+    # difference the graph does not join is reported by ``subsystems`` instead.
+    state_rows = subsystem_state(pinned, scoped, state_modes(), {}, ())
+    check_scoped_state(state_rows)
 
     declared_classes = {alias: value for alias, document in sorted(pinned.items())
                         if (value := _facet(document, _TIMING).get(facet_field(_TIMING, "class")))
                         is not None}
-    rows = []
     merged = [(freshness, facet_field(freshness, "freshness_ns"), CEILING_BASIS)]
     merged += [(facet, field, CEILING_BASIS) for facet, field in CEILING_FIELDS
                if field != "freshness_ns"]
     merged += [(facet, field, REQUIREMENT_BASIS) for facet, field in REQUIREMENT_FIELDS]
-    for facet, field, basis in merged:
-        values: dict[str, int] = {}
-        silent: list[str] = []
-        for alias, document in sorted(pinned.items()):
-            value = _facet(document, facet).get(field)
-            if value is None:
-                silent.append(alias)
-                continue
-            where = f"contracts.{alias}.facets.{facet}.{field}"
-            values[alias] = _quantity(facet, field, value, where)
-        rows.append({"facet": facet, "field": field, "basis": basis, "declared_by": values,
-                     "omitted_by": silent,
-                     "accumulated": (min if basis == CEILING_BASIS else max)(values.values())
-                     if values else None})
+    rows = _accumulated_bounds_rows(pinned, merged)
 
     # ``state.mode`` and ``timing.class`` keep their own rows above; every other field the compared
     # facets require is listed as not assessed, with the reason the schema's own shape gives.
@@ -676,6 +703,7 @@ def accumulate_obligations(pinned: dict[str, dict], classes: tuple[str, ...],
                            "reason": _NO_MERGE[merge_shape(facet, field)].format(facet=facet,
                                                                                  field=field)})
     return {"state_modes": {"declared_by": modes, "declared": distinct},
+            "subsystems": state_rows,
             "timing_classes": {"declared_by": declared_classes,
                                "strictest": min(declared_classes.values(), key=classes.index)
                                if declared_classes else None,
@@ -693,7 +721,8 @@ def accumulate_obligations(pinned: dict[str, dict], classes: tuple[str, ...],
 
 def check_accumulated_profiles(claimed: list[str], derived: set[str], registry: dict,
                                pinned: dict[str, dict], outcomes: dict[str, dict],
-                               kinds: tuple[str, ...], classes: tuple[str, ...]) -> None:
+                               kinds: tuple[str, ...], classes: tuple[str, ...],
+                               scopes: dict[str, str] | None = None) -> None:
     """Refuse a contradiction the pins accumulate, and a claim they cannot substantiate.
 
     Two scopes are deliberate, because the specification attaches the two kinds of obligation
@@ -704,10 +733,18 @@ def check_accumulated_profiles(claimed: list[str], derived: set[str], registry: 
     never see that class: it validates one document at a time, so two pins that each name a
     mutually exclusive profile only contradict each other in the review.
 
+    OAIF-001 scoped that accumulation. ``profiles.md:3`` speaks of the requirements one subject
+    accumulates, and the subject a composition graph assembles is a subsystem, not the whole document
+    set, so with ``scopes`` supplied the contradiction is refused inside the subsystem that
+    accumulates both names -- which is what lets an independent stateful subsystem and an independent
+    stateless one be reviewed in one composition. Without ``scopes`` every pin is one subsystem and
+    the refusal is the review-wide one this function made before OAIF-001, so a caller cannot obtain
+    coexistence by forgetting to say which contracts meet.
+
     A positive obligation (the facets a profile must have, the member kind it asserts, the outcome
     semantics a delivery claim needs) is what ``specification/profiles.md:12-13`` attaches to the
-    entity that selects the profile, so those are checked against what the composition itself
-    claims; ``oaif.contract.validate`` already holds each pin to them for its own selection.
+    entity that selects the profile, so those are checked against what the composition itself claims;
+    ``oaif.contract.validate`` already holds each pin to them for its own selection.
 
     The name union this function makes is not the whole accumulation: ``accumulate_obligations``
     merges the facet values behind those names, because a set of profile names cannot show that the
@@ -716,13 +753,21 @@ def check_accumulated_profiles(claimed: list[str], derived: set[str], registry: 
     for profile in sorted(set(claimed) - set(registry)):
         fail(f"profiles.{profile}", f"{profile!r} is not in the profile registry; no unknown "
                                     f"profile may be composed")
-    accumulated = set(claimed) | derived
-    conflicting = sorted(accumulated & set(state_modes()))
-    if len(conflicting) > 1:
-        fail("profiles", "the composition accumulates the state profiles " + ", ".join(conflicting)
-             + "; profiles.md:48 says they cannot coexist and contradictions are rejected rather "
-               "than resolved by precedence")
+    if scopes is None:
+        conflicting = sorted((set(claimed) | derived) & set(state_modes()))
+        if len(conflicting) > 1:
+            fail("profiles", "the composition accumulates the state profiles " + ", ".join(conflicting)
+                 + "; profiles.md:48 says they cannot coexist and contradictions are rejected rather "
+                   "than resolved by precedence")
+    else:
+        check_scoped_state(subsystem_state(pinned, scopes, state_modes(), registry,
+                                           tuple(sorted(set(claimed)))))
     declared_facets = {facet for document in pinned.values() for facet in _facets_of(document)}
+    # This is the review-wide floor: it refuses a claim no pin anywhere substantiates. It is not the
+    # last word. OAIF-003 attributes each obligation to the subsystem it binds, and
+    # ``oaif.composition_scopes.attribute_obligations`` -- called by ``validate_composition`` after
+    # this function returns -- refuses the subsystem where the claim has no evidence even though
+    # another contract in the review supplies one.
     for profile in sorted(set(claimed)):
         missing = sorted(set(registry[profile]["required_facets"]) - declared_facets)
         if missing:
@@ -765,11 +810,8 @@ def _facets_of(document: dict) -> list[str]:
     return sorted(facets) if isinstance(facets, dict) else []
 
 
-def validate_composition(composition: dict, contracts: list[dict]) -> dict:
-    check_tree(composition)
-    structural(composition, "composition.schema.json")
-    pins = composition["contracts"]
-    components = composition["components"]
+def _supplied_documents(pins: dict, contracts: list) -> dict:
+    """The supplied documents keyed by pin identity, refusing anything but an exact match."""
     identities = [(p["id"], p["version"], p["sha256"]) for p in pins.values()]
     if len(set(identities)) != len(identities):
         fail("contracts", "exact contract may have only one alias")
@@ -789,6 +831,10 @@ def validate_composition(composition: dict, contracts: list[dict]) -> dict:
         documents[identity] = doc
     if supplied != set(identities):
         fail("contracts", "supply exactly the documents matching all pinned contracts")
+    return documents
+
+def _component_roles(components: dict, pins) -> tuple[set, set]:
+    """The roles every component declares, and the (component, contract) obligations it requires."""
     used = set()
     required = set()
     for name, component in components.items():
@@ -799,6 +845,10 @@ def validate_composition(composition: dict, contracts: list[dict]) -> dict:
         required.update((name, alias) for alias in component["requires"])
     if used != pins.keys():
         fail("contracts", "every pinned contract must have a component role")
+    return used, required
+
+def _resolved_connections(composition: dict, components: dict, pins) -> set:
+    """The (consumer, contract) pairs every connection resolves, refusing unknown or mismatched ends."""
     resolved = set()
     for edge in composition["connections"]:
         p, c, a = edge["provider"], edge["consumer"], edge["contract"]
@@ -807,6 +857,31 @@ def validate_composition(composition: dict, contracts: list[dict]) -> dict:
         if a not in components[p]["provides"] or a not in components[c]["requires"]:
             fail("connections", "connection must match provider and consumer roles")
         resolved.add((c, a))
+    return resolved
+
+def _check_component_seams(components, pinned, classes, freshness, claimed_facets):
+    for name, component in sorted(components.items()):
+        check_seam(name, component["requires"], component["provides"], pinned, classes, freshness,
+                   claimed_facets)
+
+def validate_composition(composition: dict, contracts: list[dict],
+                         model: dict | None = None) -> dict:
+    """Review a composition against its pinned contracts, and an optional member-level flow model.
+
+    ``model`` is the flow document ``oaif.composition_flows`` validates: member-to-member
+    dependencies, the transformations that cross them, the component boundaries that isolate them and
+    the end-to-end paths they compose. It is optional because the composition schema closes the
+    composition document, so the model arrives beside it rather than inside it, and the shipped
+    reviews carry none. Its absence is reported, never assumed: the result names every component seam
+    the model left unrelated in ``open_obligations``.
+    """
+    check_tree(composition)
+    structural(composition, "composition.schema.json")
+    pins = composition["contracts"]
+    components = composition["components"]
+    documents = _supplied_documents(pins, contracts)
+    used, required = _component_roles(components, pins)
+    resolved = _resolved_connections(composition, components, pins)
     # From here the review compares declarations, not identifiers. Every pinned contract is
     # already structurally and semantically valid on its own; these checks refuse the
     # incompatibilities that only appear when several declarations are composed.
@@ -825,23 +900,57 @@ def validate_composition(composition: dict, contracts: list[dict]) -> dict:
     check_registry_membership(pinned, registry)
     check_clock_domains(pinned)
     outcomes = {alias: check_contract_outcomes(alias, document) for alias, document in sorted(pinned.items())}
-    check_accumulated_profiles(claimed, derived, registry, pinned, outcomes, member_kinds(), classes)
+    # The flow model is validated before the subsystem partition is used, because an isolating
+    # component boundary is what keeps two declared subsystems apart. With no model the partition is
+    # the graph's alone, and separated_pairs() answers with the empty set.
+    flow = check_model(model, pinned, components)
+    scopes = subsystem_scopes(components, tuple(sorted(pinned)), separated_pairs(flow))
+    # OAIF-002 at the data-flow scope: a component seam compares a provider to a consumer, and two
+    # contracts a component consumes together have no seam between them, so the flow model is the only
+    # place the author can say which member feeds which and what carries the state across.
+    # Before the profile accumulation and the subsystem rule, so a review that declares a crossing
+    # states the refusal the author can act on: which boundary and which transformation the model owes.
+    # With no model at all there is no crossing to explain, and the subsystem rule in
+    # accumulate_obligations remains the authority for a graph that declares no flow model.
+    crossings = check_state_crossings(flow, pinned, state_modes())
+    check_accumulated_profiles(claimed, derived, registry, pinned, outcomes, member_kinds(), classes,
+                               scopes)
     # The facets the composition claims for itself bind every seam it draws: check_accumulated_profiles
     # has already refused a claimed profile outside the registry, so the lookup below is total.
     claimed_facets = tuple(sorted({facet for profile in set(claimed)
                                    for facet in registry[profile]["required_facets"]}
                                   & set(COMPARED_FACETS)))
-    for name, component in sorted(components.items()):
-        check_seam(name, component["requires"], component["provides"], pinned, classes, freshness,
-                   claimed_facets)
+    _check_component_seams(components, pinned, classes, freshness, claimed_facets)
     # After the seams, so a pair of pins that meet at a component reports the specific directional
     # refusal there rather than a review-wide one here.
-    accumulation = accumulate_obligations(pinned, classes, freshness)
+    accumulation = accumulate_obligations(pinned, classes, freshness, scopes)
+    attribution = attribute_obligations(claimed, scopes, pinned, outcomes, registry, ACCEPTANCE,
+                                        {profile: kind_named_by(profile, member_kinds())
+                                         for profile in sorted(set(claimed))},
+                                        path_scopes(flow, scopes))
+    check_attribution(attribution)
+    seams = seam_inventory(components, tuple(sorted(pinned)))
+    open_obligations = unresolved_flow(flow, pinned, scopes, seams)
+    check_flow_claims(open_obligations, tuple(sorted(set(claimed))), registry)
+    compatibility = assess_compatibility(
+        pinned, scopes, seams, claimed_facets=claimed_facets,
+        transformations={} if not flow else
+        {(dependency["source"][0], dependency["sink"][0]): dependency["cited"]
+         for dependency in flow["dependencies"].values()})
     missing = [{"consumer": c, "contract": a} for c, a in sorted(required - resolved)]
     return {"status": "REQUIRED_CONNECTION_BLOCKED" if missing else "VALID_REVIEW_GRAPH",
             "unresolved": missing, "sha256": digest(composition),
             "dialect": dialect, "profile_registry": registry_format,
             "profiles": sorted(set(claimed) | derived),
             "accumulation": accumulation,
+            "subsystems": {"assignment": scopes, "state": accumulation["subsystems"],
+                           "coexistence": state_coexistence(accumulation["subsystems"])},
+            "flows": {"declared": bool(flow), "dependencies": flow_rows(flow, scopes, crossings),
+                      "transformations": transformation_rows(flow),
+                      "boundaries": boundary_rows(flow),
+                      "paths": path_rows(flow, pinned, scopes)},
+            "attribution": attribution,
+            "compatibility": compatibility["dimensions"],
+            "open_obligations": open_obligations + compatibility["unresolved"],
             "runtime_conformance": "NOT_ASSESSED",
             "deployment_eligibility": "NOT_ASSESSED"}
