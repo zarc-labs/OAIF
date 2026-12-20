@@ -45,6 +45,11 @@ from . import __version__ as PROFILE_VERSION
 from . import baseline, models
 from .contract import (MAX_BYTES, InvalidContract, canonical, data_path, fail, load, repo_root)
 
+# `git status` walks the index, so a held index.lock or a credential prompt is a stall rather than an
+# answer, and a stall here is the register reading a dirty tree as clean. Same bound as
+# oaif/baseline.py's plumbing probes: measured 0.07-0.09s per call, so this carries ~300x headroom and
+# a bound that fires means a hang (OAIF-QA-020).
+GIT_PROBE_SECONDS = 30
 FORMAT = f"oaif.completion-register/{PROFILE_VERSION}"
 OVERLAY_DOC = "governance/register-overlay.json"
 RECORD_DOC = "governance/completion-register.json"
@@ -1762,8 +1767,15 @@ def _clean_tree() -> None:
     tree, so the tree has to be the committed one. Untracked files -- the register's own output
     among them -- are not a divergence.
     """
-    dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
-                           cwd=repo_root(), capture_output=True, text=True).stdout.strip()
+    try:
+        probe = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
+                               cwd=repo_root(), capture_output=True, text=True,
+                               timeout=GIT_PROBE_SECONDS)
+    except subprocess.TimeoutExpired:
+        fail("register", f"git status --porcelain exceeded its {GIT_PROBE_SECONDS}s bound; a git that "
+                         "will not answer is not a clean tree, and refusing is the only reading that "
+                         "cannot be mistaken for one")
+    dirty = probe.stdout.strip()
     if dirty:
         fail("register", "refusing to write a completion register over uncommitted tracked "
                          f"changes:\n{dirty}\ncommit them, then regenerate the register.")

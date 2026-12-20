@@ -4,7 +4,6 @@ import os
 import pathlib
 import re
 import stat
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -16,6 +15,15 @@ from oaif.catalog import entries
 from oaif.contract import InvalidContract, ROOT, read_local_schema
 from oaif.qualification import (CAMPAIGNS, IDENTITY_FIELDS, NOT_RECORDED, UNCORROBORATED,
                                 assess, template)
+
+# Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>` puts
+# only the repository root there. The junction below is a child process, so it carries the bound every
+# other probe in this suite carries (OAIF-QA-020).
+try:
+    from probe_bounds import LINK_BOUND_SECONDS, run_bounded
+except ImportError:
+    from tests.probe_bounds import LINK_BOUND_SECONDS, run_bounded
+
 
 FIXED_STAMP = "2000-01-01T00:00:00Z"  # fixture instant; these tests claim no real observation
 
@@ -32,8 +40,13 @@ def link_onto(name, source, directory):
     """
     link = pathlib.Path(name)
     if os.name == "nt":
-        subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(directory)],
-                       capture_output=True, check=True)
+        # ``check=`` is not this helper's to take: it owns the bound and returns the exit status, so
+        # a refusal is asserted here where the command and its stderr can be named.
+        made = run_bounded(["cmd", "/c", "mklink", "/J", str(link), str(directory)],
+                           capture_output=True, text=True, bound=LINK_BOUND_SECONDS)
+        if made.returncode != 0:
+            raise RuntimeError(f"mklink /J refused to create the fixture link {link}: exit "
+                               f"{made.returncode}, {made.stderr.strip()}")
     else:
         os.symlink(str(source), str(link))
     return link

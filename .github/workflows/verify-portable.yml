@@ -173,15 +173,29 @@ jobs:
         # included, not declared absent: measured with the gate's own ``beyond_runtime_pins``, each
         # reaches nothing ``requirements.txt`` does not pin, and the one that shells out to git does
         # so read-only against a ``fetch-depth: 0`` clone, which this job's checkout already is.
+        # The ten modules the 3.0.0 mission integration added (``test_architecture``,
+        # ``test_completion_register``, the three ``test_composition_*`` gates beyond semantics,
+        # ``test_extensions``, ``test_oem_interface_evaluation``, ``test_sdk``, ``test_semantics``,
+        # ``test_tck``) joined the same way, not by exception: measured with ``beyond_runtime_pins``
+        # each reaches nothing ``requirements.txt`` leaves unpinned, so the gate's own instruction --
+        # run them, or write the reason they are not measured here -- resolves to running them. None
+        # of them is qualified as portable by this list. The cell results say what a cell did, and a
+        # module that fails on a non-Linux cell for a reason the checker itself declares becomes a
+        # declared exclusion with that reason, which is the only other answer the gate accepts.
         run: |
           status=0
           for module in \
+            test_architecture \
             test_architecture_inventory \
             test_artifact_classes \
             test_baseline \
             test_binding_catalog \
             test_canonicalisation_differential \
             test_cli_surface \
+            test_completion_register \
+            test_composition_dimensions \
+            test_composition_flows \
+            test_composition_scopes \
             test_composition_semantics \
             test_conformance_vectors \
             test_contract \
@@ -191,6 +205,7 @@ jobs:
             test_digest_index \
             test_evidence_classes \
             test_evidence_retention \
+            test_extensions \
             test_freeze_integrity \
             test_function_length \
             test_future_interoperability \
@@ -201,16 +216,20 @@ jobs:
             test_model_bindings \
             test_model_projection \
             test_native_slice_ceremony \
+            test_oem_interface_evaluation \
             test_outcome \
             test_packaging \
             test_payload \
             test_profile_vocabulary \
-            test_release_gates \
             test_record_key_claims \
+            test_release_gates \
             test_research_coverage_register \
             test_schema_resolution \
+            test_sdk \
+            test_semantics \
             test_spec_claims \
             test_status \
+            test_tck \
             test_traceability \
             test_value \
             test_value_bounds \
