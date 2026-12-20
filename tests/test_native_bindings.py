@@ -209,6 +209,28 @@ class NativeBindings(unittest.TestCase):
         self.assertEqual(header.stat().st_size,record["header_bytes"],
                          f"the record says the onnxruntime=={record['version']} header is "
                          f"{record['header_bytes']} bytes, {header} is {header.stat().st_size}")
+        # The fetched header says what it needs. Deriving the closure from the file rather than from a
+        # list typed beside it is what makes this a gate: a release that quotes one more sibling fails
+        # here naming that header, instead of failing in the compile below where the cause reads as a
+        # broken toolchain.
+        quoted=set(re.findall(r'^\s*#\s*include "([^"]+)"',
+                              header.read_text(encoding="utf-8",errors="surrogateescape"),
+                              flags=re.M))
+        self.assertEqual(quoted,set(record["include_siblings"]),
+                         f"onnxruntime {record['version']} quotes {sorted(quoted)} from its own "
+                         f"directory while the record carries {sorted(record['include_siblings'])}")
+        for name,row in sorted(record["include_siblings"].items()):
+            with self.subTest(header=name):
+                sibling=include/name
+                self.assertTrue(sibling.is_file(),
+                                f"the exported root has no {name}, which onnxruntime "
+                                f"{record['version']} includes by quoted path")
+                self.assertEqual(hashlib.sha256(sibling.read_bytes()).hexdigest(),row["sha256"],
+                                 f"the fetched {name} is not the bytes the record pins for "
+                                 f"onnxruntime {record['version']}")
+                self.assertEqual(sibling.stat().st_size,row["bytes"],
+                                 f"the record says {name} is {row['bytes']} bytes at "
+                                 f"onnxruntime {record['version']}, it is {sibling.stat().st_size}")
         library=os.environ.get("OAIF_ORT_LIB") or ctypes.util.find_library("onnxruntime")
         self.assertTrue(library,f"the native library for the pinned onnxruntime=={pin} is required")
         # The workflow resolved the library through the record's own glob, so the name it exported
@@ -308,26 +330,36 @@ class NativeBindings(unittest.TestCase):
                          "the wheel's library glob did not move with the pinned release")
         self.assertEqual(record["version_prefix"],f"{series}.",
                          "the runtime version prefix the review peer checks did not move with the pin")
-        digest=record["header_sha256"].encode()
+        digests={"onnxruntime_c_api.h":record["header_sha256"]}
+        digests.update({name:row["sha256"] for name,row in record["include_siblings"].items()})
+        for name,row in sorted(record["include_siblings"].items()):
+            with self.subTest(header=name):
+                self.assertRegex(row["sha256"],r"^[0-9a-f]{64}$",
+                                 f"the record's digest for {name} is not a lowercase SHA-256")
+                self.assertGreater(row["bytes"],1_000,
+                                   f"the record no longer describes a full {name}")
+                self.assertIn(f"/v{record['version']}/",row["url"],
+                              f"the URL for {name} does not name the release the record claims")
         listed=subprocess.run(["git","ls-files","-z"],cwd=ROOT,capture_output=True,check=True)
-        holders=[]
-        for rel in listed.stdout.decode("utf-8","surrogateescape").split("\0"):
-            if not rel:
-                continue
-            path=ROOT/rel
-            if path.is_file() and digest in path.read_bytes():
-                holders.append(rel)
-        self.assertEqual(holders,["oaif/native_pins.py"],
-                         f"the fetched-header digest is written in {len(holders)} places {holders}; "
-                         "one record is the point of this gate")
+        tracked=[rel for rel in listed.stdout.decode("utf-8","surrogateescape").split("\0") if rel]
+        blobs={rel:(ROOT/rel).read_bytes() for rel in tracked if (ROOT/rel).is_file()}
+        for name,digest in sorted(digests.items()):
+            needle=digest.encode()
+            holders=sorted(rel for rel,raw in blobs.items() if needle in raw)
+            self.assertEqual(holders,["oaif/native_pins.py"],
+                             f"the fetched digest for {name} is written in {len(holders)} places "
+                             f"{holders}; one record is the point of this gate")
         workflow=(ROOT/".github"/"workflows"/"verify.yml").read_text(encoding="utf-8")
         marker="- name: Acquire pinned ONNX Runtime SDK test inputs"
         self.assertIn(marker,workflow,"the workflow no longer fetches the ONNX Runtime header")
         step=workflow.split(marker,1)[1].split("- name:",1)[0]
         self.assertIn("oaif.native_pins",step,
                       "the fetch step no longer reads the record, so it restates the pin it verifies")
-        self.assertNotIn(digest.decode(),step,
-                         "the fetch step carries a digest literal again")
+        self.assertIn("include_siblings",step,
+                      "the fetch step no longer walks the record's include closure, so a release that "
+                      "quotes a new sibling cannot compile against what this step downloaded")
+        for digest in sorted(digests.values()):
+            self.assertNotIn(digest,step,"the fetch step carries a digest literal again")
 
     def test_native_flatbuffers_refusal_names_both_releases(self):
         """The kept FlatBuffers pin reports what it holds and what it found.
