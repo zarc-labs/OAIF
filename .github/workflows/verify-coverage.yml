@@ -184,6 +184,13 @@ jobs:
           # declares `requires_python >=3.11`, publishes 119 files including a `py3-none-any` wheel and
           # the cp312 manylinux x86_64 wheel this runner resolves, and none of the 119 is yanked. No
           # dependency-hiding flag is used: the pin is exact and the resolution is printed below.
+          # `.github/workflows/coverage-report.yml` installs this same distribution at this same
+          # revision: that job is the push/dispatch report, this one is the candidate report a pull
+          # request gates on, and the pin is deliberately duplicated rather than folded into one file --
+          # a third requirements file would sit outside the two the published dependency inventory
+          # enumerates (`tests/test_research_coverage_register.py` reads the component count as a split of
+          # `requirements.txt` and `requirements-verification.txt`). Moving this version moves that line
+          # too; `test_cli_ci_inline_installs_resolve_to_one_authority_per_distribution` refuses otherwise.
           python -m pip install coverage==7.18.0
           python -m coverage --version
           python -m pip show coverage | sed -n '1,4p'
