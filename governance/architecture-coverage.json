@@ -1,0 +1,488 @@
+{
+  "approval": "NOT_GRANTED",
+  "classes": [
+    {
+      "architecture": "distributed_ecu",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "topology",
+      "interfaces_exercised": 0,
+      "label": "Distributed ECUs",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "bare_metal",
+        "rtos",
+        "posix"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "domain_controller",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "topology",
+      "interfaces_exercised": 0,
+      "label": "Domain controllers",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "rtos",
+        "posix",
+        "microkernel"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "zonal_controller",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "topology",
+      "interfaces_exercised": 0,
+      "label": "Zonal controllers",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "rtos",
+        "posix",
+        "microkernel"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "central_vehicle_computer",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "topology",
+      "interfaces_exercised": 0,
+      "label": "Central vehicle computers",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "posix",
+        "microkernel",
+        "virtual_machine"
+      ],
+      "timing_ceiling": "firm"
+    },
+    {
+      "architecture": "automotive_hpc",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "topology",
+      "interfaces_exercised": 0,
+      "label": "Automotive HPC",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "posix",
+        "virtual_machine",
+        "accelerator_offload"
+      ],
+      "timing_ceiling": "soft"
+    },
+    {
+      "architecture": "mixed_criticality",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "integration_model",
+      "interfaces_exercised": 0,
+      "label": "Mixed-criticality systems",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "rtos",
+        "microkernel",
+        "hypervisor_partition",
+        "posix"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "bare_metal",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "substrate",
+      "interfaces_exercised": 0,
+      "label": "Bare-metal systems",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "bare_metal"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "rtos",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "substrate",
+      "interfaces_exercised": 0,
+      "label": "RTOS systems",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "rtos"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "posix",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "substrate",
+      "interfaces_exercised": 0,
+      "label": "POSIX systems",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "posix"
+      ],
+      "timing_ceiling": "firm"
+    },
+    {
+      "architecture": "microkernel",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "substrate",
+      "interfaces_exercised": 0,
+      "label": "Microkernel systems",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "microkernel"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "container",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "substrate",
+      "interfaces_exercised": 0,
+      "label": "Containers",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "container"
+      ],
+      "timing_ceiling": "soft"
+    },
+    {
+      "architecture": "virtual_machine",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "substrate",
+      "interfaces_exercised": 0,
+      "label": "Virtual machines",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "virtual_machine"
+      ],
+      "timing_ceiling": "firm"
+    },
+    {
+      "architecture": "hypervisor",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "substrate",
+      "interfaces_exercised": 0,
+      "label": "Hypervisors",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "hypervisor_partition"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "hardware_software_codesign",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "integration_model",
+      "interfaces_exercised": 0,
+      "label": "Hardware/software co-design",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "bare_metal",
+        "accelerator_offload",
+        "rtos"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "connected_vehicle",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "deployment_context",
+      "interfaces_exercised": 0,
+      "label": "Connected vehicles",
+      "ownership_boundary": "operator",
+      "state": "MODELLED",
+      "substrates": [
+        "posix",
+        "rtos",
+        "external_service"
+      ],
+      "timing_ceiling": "soft"
+    },
+    {
+      "architecture": "cloud_connected_vehicle",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "deployment_context",
+      "interfaces_exercised": 0,
+      "label": "Cloud-connected vehicles",
+      "ownership_boundary": "external",
+      "state": "MODELLED",
+      "substrates": [
+        "external_service",
+        "posix"
+      ],
+      "timing_ceiling": "best_effort"
+    },
+    {
+      "architecture": "disconnected_vehicle",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "deployment_context",
+      "interfaces_exercised": 0,
+      "label": "Disconnected vehicles",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "bare_metal",
+        "rtos",
+        "posix",
+        "microkernel"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "legacy_and_modern_networks",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "deployment_context",
+      "interfaces_exercised": 0,
+      "label": "Legacy and modern networks",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "bare_metal",
+        "rtos",
+        "posix"
+      ],
+      "timing_ceiling": "firm"
+    },
+    {
+      "architecture": "software_defined_commercial_vehicle",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "market_segment",
+      "interfaces_exercised": 0,
+      "label": "Software-defined commercial vehicles",
+      "ownership_boundary": "operator",
+      "state": "MODELLED",
+      "substrates": [
+        "posix",
+        "container",
+        "virtual_machine"
+      ],
+      "timing_ceiling": "firm"
+    },
+    {
+      "architecture": "agricultural_vehicle",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "market_segment",
+      "interfaces_exercised": 0,
+      "label": "Agricultural vehicles",
+      "ownership_boundary": "operator",
+      "state": "MODELLED",
+      "substrates": [
+        "rtos",
+        "posix",
+        "bare_metal"
+      ],
+      "timing_ceiling": "firm"
+    },
+    {
+      "architecture": "off_highway_vehicle",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "market_segment",
+      "interfaces_exercised": 0,
+      "label": "Off-highway vehicles",
+      "ownership_boundary": "operator",
+      "state": "MODELLED",
+      "substrates": [
+        "rtos",
+        "bare_metal",
+        "posix"
+      ],
+      "timing_ceiling": "firm"
+    },
+    {
+      "architecture": "electric_vehicle",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "market_segment",
+      "interfaces_exercised": 0,
+      "label": "Electric vehicles",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "rtos",
+        "posix",
+        "bare_metal"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "hybrid_vehicle",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "market_segment",
+      "interfaces_exercised": 0,
+      "label": "Hybrid vehicles",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "rtos",
+        "bare_metal",
+        "posix"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "autonomous_system",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "capability",
+      "interfaces_exercised": 0,
+      "label": "Autonomous systems",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "posix",
+        "accelerator_offload",
+        "virtual_machine"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "robotics",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "capability",
+      "interfaces_exercised": 0,
+      "label": "Robotics",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "posix",
+        "rtos",
+        "accelerator_offload"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "humanoid_system",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "capability",
+      "interfaces_exercised": 0,
+      "label": "Humanoid systems",
+      "ownership_boundary": "in_vehicle",
+      "state": "MODELLED",
+      "substrates": [
+        "posix",
+        "rtos",
+        "accelerator_offload"
+      ],
+      "timing_ceiling": "hard"
+    },
+    {
+      "architecture": "edge_computing",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "edge",
+      "interfaces_exercised": 0,
+      "label": "Edge computing",
+      "ownership_boundary": "operator",
+      "state": "MODELLED",
+      "substrates": [
+        "posix",
+        "container",
+        "virtual_machine"
+      ],
+      "timing_ceiling": "soft"
+    },
+    {
+      "architecture": "iot",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "edge",
+      "interfaces_exercised": 0,
+      "label": "Internet of Things",
+      "ownership_boundary": "external",
+      "state": "MODELLED",
+      "substrates": [
+        "rtos",
+        "posix",
+        "external_service"
+      ],
+      "timing_ceiling": "best_effort"
+    },
+    {
+      "architecture": "digital_twin",
+      "basis": "reference tool executed",
+      "claim_limit": "The reference tool can describe this class and refuse an incoherent placement of it; no vehicle, controller, hypervisor, accelerator or service was run against it, so nothing here is a support, conformance or safety claim.",
+      "devices_cited": 0,
+      "group": "edge",
+      "interfaces_exercised": 0,
+      "label": "Digital twins",
+      "ownership_boundary": "operator",
+      "state": "MODELLED",
+      "substrates": [
+        "posix",
+        "container",
+        "external_service"
+      ],
+      "timing_ceiling": "best_effort"
+    }
+  ],
+  "format": "oaif.architecture-coverage/1.0.0",
+  "note": "Derived from oaif/architecture.py. A row records what the reference tool can do with the class today, never what a product does with it.",
+  "status": "CANDIDATE_DESIGN_ONLY"
+}

@@ -4,6 +4,8 @@ import json
 import sys
 from .contract import InvalidContract, canonical, compare, digest, inspect, load, validate, validate_binding
 from .value import validate_value
+from .architecture import coverage as architecture_coverage
+from .architecture import review as review_deployment
 from .composition import pinned_contract_limit, validate_composition
 from .wire import plan, encode, decode, openapi, PAYLOAD_MAX_OCTETS
 from .catalog import summary as binding_summary
@@ -39,6 +41,10 @@ def build_parser():
     p = sub.add_parser("composition")
     p.add_argument("composition")
     p.add_argument("contracts", nargs="+")
+    p = sub.add_parser("architecture-review")
+    p.add_argument("deployment")
+    p.add_argument("contracts", nargs="*")
+    sub.add_parser("architecture-coverage")
     p = sub.add_parser("wire-plan")
     p.add_argument("contract"); p.add_argument("member"); p.add_argument("profile")
     for cmd in ("wire-encode","wire-decode","wire-openapi"):
@@ -239,6 +245,15 @@ def main():
             result = validate_composition(load(args.composition), [load(p) for p in args.contracts])
             print(json.dumps(result, sort_keys=True))
             return 2 if result["unresolved"] else 0
+        if args.command == "architecture-review":
+            if len(args.contracts) > pinned_contract_limit():
+                raise InvalidContract("contracts: too many supplied contracts")
+            pool = {digest(document): document for document in (load(path) for path in args.contracts)}
+            print(json.dumps(review_deployment(load(args.deployment), pool), sort_keys=True))
+            return 0
+        if args.command == "architecture-coverage":
+            print(json.dumps(architecture_coverage(), sort_keys=True))
+            return 0
         if args.command in ("inspect", "validate"):
             result = inspect(load(args.contract))
             print(json.dumps(result, sort_keys=True))

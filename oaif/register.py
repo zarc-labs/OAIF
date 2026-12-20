@@ -267,6 +267,8 @@ REQUIREMENT_DOMAIN = {
     "OAIF2-076": "Core semantics", "OAIF2-077": "Core semantics", "OAIF2-078": "Core semantics",
     "OAIF2-079": "Core semantics", "OAIF2-080": "Core semantics", "OAIF2-081": "Core semantics",
     "OAIF2-082": "Core semantics", "OAIF2-083": "Core semantics", "OAIF2-084": "Core semantics",
+    "OAIF2-085": "Composition", "OAIF2-086": "Composition", "OAIF2-087": "Composition",
+    "OAIF2-088": "Composition",
 }
 IMPLEMENTED_SET = ("IMPLEMENTED", "INTEGRATED", "SOFTWARE_VERIFIED", "INDEPENDENTLY_VERIFIED")
 INTEGRATED_SET = ("INTEGRATED", "INTEROPERABILITY_VERIFIED")

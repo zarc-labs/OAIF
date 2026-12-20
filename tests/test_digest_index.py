@@ -163,7 +163,7 @@ class DigestIndexChecks(unittest.TestCase):
         # The counts are not redundant with the discovery equality below: a change that deletes a
         # normative artifact and drops its declaration in the same edit keeps both agreeing. These
         # two literals are the only tripwire for that coordinated shrink.
-        self.assertEqual(len(ARTIFACT_SET), 26)
+        self.assertEqual(len(ARTIFACT_SET), 28)
         self.assertEqual(len(set(ARTIFACT_SET)), len(ARTIFACT_SET))
         self.assertEqual(sorted(ARTIFACT_SET), list(discover(ROOT)))
         self.assertEqual(sorted(self.index["artifacts"]), sorted(ARTIFACT_SET))
