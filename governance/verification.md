@@ -100,7 +100,7 @@ qualification or a release decision.
 As derived on 2026-12-20 from the tree carrying this file: the candidate global catalog contains 103
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 30 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 578 test methods,
+the completion gate stays BLOCKED. The consolidated suite in this tree is 587 test methods,
 counted by the same `def test_` rule `tests/test_spec_claims.py` gates this sentence with, so the
 figure moves with the suite instead of drifting from it.
 
@@ -565,13 +565,27 @@ These are not covered by any run above and must not be inferred from a green ver
 
 ### Observed local blockers for the remaining campaign
 
+Every bullet in this list is a **2026-12-18 pre-provisioning observation** taken on the local
+campaign container while the expanded campaign was still being provisioned. It entered this record at
+`2f67c4fbd6ff88eb0be2b911dbdf4593ed2f99de` and was not re-measured there, so it states what one host
+did not have on 2026-12-18 and nothing about any later host. The re-measurement of every tool and
+module named below, each row bound to the version authority that governs it, is in
+[Environment record for the restricted model projections](#environment-record-for-the-restricted-model-projections-oaif-qa-017)
+at the end of this file; `tests/test_environment_record.py` refuses this list if it loses that
+provenance again.
+
 - No CAN interface was returned by the local CAN link query; no actual vehicle,
   DBC vendor tool, automotive bus or OEM SDK was available.
 - Tool discovery did not find rustc, cargo, protoc, flatc, capnp, mosquitto,
   vulkaninfo, nvcc, hipcc or clinfo. Python discovery did not find cantools,
   python-can, paho-mqtt, Cyclone DDS, ROS 2 rclpy, asyncua, a CoAP SDK, PyArrow,
-  Avro, or asammdf before provisioning the official FlatBuffers SDK for the expanded campaign. The earlier discovery did not find FlatBuffers either. This is only an environment inventory, not a
-  conclusion that those technologies are unavailable worldwide.
+  Avro, or asammdf before provisioning the official FlatBuffers SDK for the expanded campaign. The
+  earlier discovery did not find FlatBuffers either. This is one host's 2026-12-18 environment
+  inventory, not a conclusion that those technologies are unavailable worldwide, not a statement that
+  every name in it is still absent, and not a present-tense claim about any other machine: measured on
+  2026-12-20 at `7fe9021618068b03a61988fc03f25fdb0d47d453`, `rustc`, `cargo` and `vulkaninfo` are on
+  `PATH` after all, and `flatbuffers` and `onnxruntime` import at versions the pin file does not
+  state. The dated record named above gives the per-row condition.
 - The installed OpenCL loader returned CL_PLATFORM_NOT_FOUND_KHR (-1001) and
   zero platforms; no actual accelerator qualification can be inferred.
 - Open MPI emitted a local hwloc topology warning; the tested two-rank messages
@@ -778,3 +792,129 @@ still have no row in this ledger; they are interim and superseded landings, and 
 change records that gap rather than inventing rows for it.
 Nothing here is an approval, an admission, a qualification or a release decision; no gate changes
 state, and `release_eligibility` in `governance/baseline-3.0.0.json` stays `BLOCKED`.
+
+### Environment record for the restricted model projections (OAIF-QA-017)
+
+Recorded 2026-12-20 against revision `7fe9021618068b03a61988fc03f25fdb0d47d453`, on one Windows 11
+x64 developer host reached through Git Bash, where `python` resolved CPython 3.14.10. This section
+replaces no earlier paragraph: the undated tool-discovery bullet above is the record of the local
+container on 2026-12-18 at `2f67c4fbd6ff88eb0be2b911dbdf4593ed2f99de`, and records in this repository
+append. What changed is the tense. An inventory that says only "not found" conflates three different
+conditions, and only one of them is an absence:
+
+- `ABSENT` — the command is not on that host's `PATH`, or the distribution carries no installed
+  metadata there. Nothing follows about whether the technology exists or is permitted.
+- `PRESENT_OFF_PIN` — the input resolves and reports a version, and that version is not the one its
+  version authority states. This is a divergence, not an absence, and it is the condition a runner
+  built from `.github/workflows/verify.yml` will not reproduce.
+- `PRESENT_ON_PIN` — the input resolves at exactly the version its authority states.
+- `PRESENT` — used only where the repository declares no version authority at all, so presence is the
+  whole of what can be observed. It never means a version was checked.
+
+The authority for a Python distribution is its `name==version` row in `requirements-verification.txt`
+(70 such rows at this revision, and `requirements.txt` is pulled in by the `-r` include on its line 29); the authority for the interpreter is the consolidated job's `python-version` input. A tool with
+no row in either file has no version authority, which is an owner decision still to be taken and not
+a measurement gap this lane closes.
+
+| Declared input | Version authority | Condition measured on the host named above | How that condition was derived |
+| --- | --- | --- | --- |
+| `protoc` | no requirement row; a protoc reaches this tree only inside `grpcio-tools==1.86.1` | ABSENT | PATH lookup for the standalone command |
+| `flatc` | no requirement row | ABSENT | PATH lookup for the standalone command |
+| `capnp` | no requirement row; the library reaches this tree through `pycapnp==2.3.0` | ABSENT | PATH lookup for the standalone command |
+| `nvcc` | no requirement row | ABSENT | PATH lookup for the standalone command |
+| `mosquitto` | no requirement row | ABSENT | PATH lookup for the standalone command |
+| `hipcc` | no requirement row | ABSENT | PATH lookup for the standalone command |
+| `clinfo` | no requirement row | ABSENT | PATH lookup for the standalone command |
+| `mpicc` | no requirement row; the consolidated job installs the Open MPI packages, not a pin | ABSENT | PATH lookup for the standalone command |
+| `rustc` | no requirement row | PRESENT | PATH lookup; this name was reported not found on 2026-12-18 and is not absent here |
+| `cargo` | no requirement row | PRESENT | PATH lookup; as above |
+| `vulkaninfo` | no requirement row | PRESENT | PATH lookup; as above |
+| `cantools` | no requirement row | ABSENT | installed distribution metadata |
+| `paho-mqtt` | no requirement row | ABSENT | installed distribution metadata |
+| `rclpy` | no requirement row | ABSENT | installed distribution metadata |
+| `aiocoap` | no requirement row; the 2026-12-18 bullet names only "a CoAP SDK" | ABSENT | installed distribution metadata |
+| `avro` | no requirement row | ABSENT | installed distribution metadata |
+| `python-can` | `python-can==4.6.1` | ABSENT | installed distribution metadata against the requirement row |
+| `cyclonedds` | `cyclonedds==11.1.1` | ABSENT | installed distribution metadata against the requirement row |
+| `asyncua` | `asyncua==2.2.0` | ABSENT | installed distribution metadata against the requirement row |
+| `pyarrow` | `pyarrow==26.0.1` | ABSENT | installed distribution metadata against the requirement row |
+| `asammdf` | `asammdf==8.8.35` | ABSENT | installed distribution metadata against the requirement row |
+| `grpcio` | `grpcio==1.86.1` | ABSENT | installed distribution metadata against the requirement row |
+| `grpcio-tools` | `grpcio-tools==1.86.1` | ABSENT | installed distribution metadata against the requirement row |
+| `flatbuffers` | `flatbuffers==25.2.10` | PRESENT_OFF_PIN (25.12.19) | installed distribution metadata against the requirement row |
+| `onnxruntime` | `onnxruntime==1.32.0` | PRESENT_OFF_PIN (1.31.1) | installed distribution metadata against the requirement row |
+| `protobuf` | `protobuf==7.37.1` | PRESENT_OFF_PIN (7.36.2) | installed distribution metadata against the requirement row |
+| `CPython` | workflow python-version 3.12.16 (`.github/workflows/verify.yml`) | PRESENT_OFF_PIN (3.14.10) | the interpreter that ran the suite reports its own version |
+
+Reading the two off-pin Python rows together with the three `PRESENT` PATH rows is the correction this
+record exists to make: on 2026-12-20 this host is not missing fourteen toolchain modules, it is
+missing some and holding others at versions the pin file does not state, and the 2026-12-18 bullet
+listed `rustc`, `cargo` and `vulkaninfo` as not found although two of the three are ordinary Rust
+toolchain installs and the third ships with the graphics driver. Over the whole file the same
+measurement classified 59 of the 70 requirement rows `ABSENT`, 8 `PRESENT_OFF_PIN` (the three
+`PRESENT_OFF_PIN` requirement rows named above plus `numpy`, `cryptography`, `typing-extensions`,
+`click` and `scipy`) and 3 `PRESENT_ON_PIN`.
+
+None of the figures in this table, and no condition cell in it, is asserted by the suite. A hosted
+runner and a developer laptop have different environments, so a test that re-derives "protoc is
+absent" would simply be wrong somewhere, and a green run would prove nothing about the candidate. What
+`tests/test_environment_record.py` re-derives instead is every part of this section that a file in
+this tree can decide: that each `name==version` authority cell still equals the row in
+`requirements-verification.txt`, that each measured version agrees with the condition label written
+beside it, that a row claiming `no requirement row` genuinely has none, that the interpreter authority
+cell equals the consolidated job's own `python-version` input, that the table below names exactly the
+profiles the registry declares and no others, and that the projection and restriction tokens the record
+describes are the ones the code and the fixtures actually carry. The census of PATH presence and of
+installed versions is re-derivable on any host by `command -v` for each name and
+`python -c "from importlib.metadata import version"` for each distribution; it is reported, not
+required.
+
+| Model profile | Declared technology, read from `oaif.profile_registry.MODEL_SLICES` | Catalog entry | Checked-in fixture pair | Native tool conformance |
+| --- | --- | --- | --- | --- |
+| `vss_sensor_u32` | COVESA VSS synthetic scalar sensor vspec | `VSS` | `vss_sensor_u32.vspec` | NOT_ASSESSED |
+| `ifex_event_u32` | COVESA IFEX core event IDL documented field subset | `IFEX` | `ifex_event_u32.yaml` | NOT_ASSESSED |
+| `wot_property_u32` | W3C WoT Thing Description 1.1 | `WOT` | `wot_property_u32.json` | NOT_ASSESSED |
+| `asyncapi_event_u32` | AsyncAPI 3.0.0 | `ASYNCAPI` | `asyncapi_event_u32.json` | NOT_ASSESSED |
+| `dbc_signal_u32` | DBC synthetic unsigned little-endian signal subset | `DBC` | `dbc_signal_u32.dbc` | NOT_ASSESSED |
+| `omg_idl_property_u32` | OMG IDL readonly unsigned long attribute | `OMG-IDL` | `omg_idl_property_u32.idl` | NOT_ASSESSED |
+| `yang_leaf_u32` | RFC 7950 YANG 1.1 config false unsigned leaf | `YANG` | `yang_leaf_u32.yang` | NOT_ASSESSED |
+| `wit_property_u32` | WIT component-model uint32 read function signature | `WIT-WASI` | `wit_property_u32.wit` | NOT_ASSESSED |
+
+The eight rows above are the whole restricted set and each stays restricted: `oaif/models.py` still
+emits `EXACT_RESTRICTED_PROJECTION` with `native_tool_conformance` `NOT_ASSESSED`, every plan still
+carries `ONE_MEMBER_MODEL_REVIEW_ONLY`, the catalog still derives 8 model slices at
+`NOT_ASSESSED_BY_REFERENCE_TOOL` with 0 fully qualified entries and the completion gate `BLOCKED`, and
+this section claims no external validator run, no admitted version and no native conformance result
+for any of them. The key is written in exactly two places in the assessor: the model projection at
+`oaif/models.py:260-262` and the DDS native slice at `oaif/dds_types.py:41`, both `NOT_ASSESSED`, and
+neither is a conformance verdict.
+
+The audit register located this claim at `bindings/README.md:65-68`. Measured at this revision those
+lines are rows of the **native** profile table (`mpi_openmpi_u32`, `mcp_resource_u32`,
+`onnx_cpu_identity_u32`, `canfd_linux_abi_u32`) and say nothing about model projections. The
+projection claim is the paragraph at `bindings/README.md:58`, which is the sentence that places the
+files under `examples/bindings/models` and states that the published native schema and compiler tools
+are not run for these targets; its profile table is `bindings/README.md:47-56`, the classification
+sentence that an exact model projection is not a native toolchain qualification is
+`bindings/README.md:45`, the emission is `oaif/models.py:260-262`, and the scope token is written at
+`oaif/models.py:140`. `tests/test_environment_record.py` resolves the cited location and refuses a
+citation that lands on a native-profile table row or on a line that states neither, so a pointer of
+that kind cannot recur unnoticed.
+
+What remains open, and the external artifact each leg needs:
+
+- Pinning the native tool versions is an owner decision recorded in
+  `requirements-verification.txt`. This lane changed no pin row, installed nothing, and did not choose
+  a toolchain set; the four PATH tools above that carry no requirement row have no authority for a
+  test to compare against until that decision exists.
+- Independent positive, negative and boundary fixture corpora need the external validators themselves:
+  an independent implementation of each family in the table above, at a version the owner pins, run
+  against the checked-in artifact and refusing the perturbed ones. No such run is recorded here, and
+  repository-authored readers are not that evidence: `oaif/models.py` checks its own projection, which
+  is exactly why the register asks for an external one.
+- The acceptance clause "each admitted model has external tool and fixture evidence; otherwise remains
+  restricted" is therefore unmet for all eight, and they stay restricted. `release_eligibility` stays
+  `BLOCKED` in the freeze verifier's own outcome (`oaif/baseline.py:176`), the release gates
+  `external_binding_qualification` and `release_authorization` in `governance/release-gates.json` stay
+  `NOT_RUN` and `NOT_GRANTED`, and nothing in this section is an approval, an admission, a
+  qualification, an independent review or a release decision.
