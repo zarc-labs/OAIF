@@ -3,6 +3,12 @@ import ctypes,hashlib,os,subprocess,tempfile,unittest
 from pathlib import Path
 from oaif import native
 from oaif.contract import ROOT,load,InvalidContract
+# The pin helper lives with the other native guards. Both spellings are tried so the module loads
+# whether the runner put tests/ on the path (unittest discovery) or only the repository root.
+try:
+    from test_native_bindings import requirement_pin
+except ImportError:
+    from tests.test_native_bindings import requirement_pin
 
 DOC=load(ROOT/"examples/bindings/observation.yaml")
 VALUES=("0","1","305419896","4294967295")
@@ -27,20 +33,33 @@ class NativeAdditional(unittest.TestCase):
     def test_native_arrow_c_data(self):
         # An unset variable is a runner-setup finding, not a slice failure; the four pinned roots
         # are named in governance/verification.md.
-        self.assertIn("OAIF_ARROW_INCLUDE", os.environ, "verify.yml exports the pinned Arrow header root")
+        pin=requirement_pin("pyarrow")
+        self.assertIn("OAIF_ARROW_INCLUDE", os.environ,
+                      f"verify.yml exports the Arrow C data header root for the pinned pyarrow=={pin}")
         root=Path(os.environ["OAIF_ARROW_INCLUDE"])
-        self.assertEqual(hashlib.sha256((root/"arrow/c/abi.h").read_bytes()).hexdigest(),"66885692a1e84c178820662cda2bf654b2fc2381b994ff0c01681bb6958a2d53")
+        arrow_digest=hashlib.sha256((root/"arrow/c/abi.h").read_bytes()).hexdigest()
+        self.assertEqual(arrow_digest,"66885692a1e84c178820662cda2bf654b2fc2381b994ff0c01681bb6958a2d53",
+                         f"the reviewed digest is the pyarrow=={pin} header, but arrow/c/abi.h under "
+                         f"{root} hashes to {arrow_digest}")
         with tempfile.TemporaryDirectory() as td:
             lib=build(td,"arrow_observation",root)
             p=native.plan(DOC,"count","arrow_c_data_u32")
             for v in VALUES:self.assertEqual(native.arrow_c_data(DOC,p,v,lib.oaif_arrow_observation)["value"],v)
     def test_native_fmi_co_simulation_abi(self):
-        self.assertIn("OAIF_FMI_INCLUDE", os.environ, "verify.yml exports the pinned FMI header root")
+        # The FMI headers are a vendored specification surface, not a distribution, so no requirement
+        # pin exists to quote: the three header digests below are the authority naming the revision
+        # the reviewed slices were written against.
+        self.assertIn("OAIF_FMI_INCLUDE", os.environ,
+                      "verify.yml exports the FMI header root whose three header digests the slices "
+                      "are pinned against")
         root=Path(os.environ["OAIF_FMI_INCLUDE"])
         pins={"fmi3Functions.h":"038358fb0209c3547fe8c6f03b80582960c93ce0a7d342b0d9348c8ce6137784",
               "fmi3FunctionTypes.h":"d247d1c5fbf58e32379f1d38e7f73990709e0501fc4a9b3901ce3f9638503a0f",
               "fmi3PlatformTypes.h":"1aa81efddeb84b0d9425f9226969525bd034cb63848c086b6696655179500616"}
-        for n,sha in pins.items():self.assertEqual(hashlib.sha256((root/n).read_bytes()).hexdigest(),sha)
+        for n,sha in pins.items():
+            observed=hashlib.sha256((root/n).read_bytes()).hexdigest()
+            self.assertEqual(observed,sha,f"{n} under {root} is not the reviewed FMI header text; "
+                                          f"observed digest {observed}")
         with tempfile.TemporaryDirectory() as td:
             lib=build(td,"fmi_observation",root)
             p=native.plan(DOC,"count","fmi3_cs_u32")
