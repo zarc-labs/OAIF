@@ -19,10 +19,15 @@ def zenoh_keyexpr_u32(contract,p,value):
     p=check_plan(contract,p,"zenoh_keyexpr_u32");n=checked_value(contract,p,value)
     import struct
     import zenoh
-    # One port for both directions. The measured configuration probed a number, released it, then
-    # listened on an unrelated ephemeral port, so the endpoint the session connected to was never
-    # the one it held; naming the same probed port for listen and connect turns a number another
-    # process claimed into a listen failure the slice reports rather than a silent mismatch.
+    # One port for both directions, still probed. The pinned eclipse-zenoh 1.10.2 opens the listener
+    # inside ``zenoh.open`` and reports no bound endpoint anywhere -- ``Session.info`` answers with the
+    # session and router identifiers, the peers, the links and the transports, never with an address --
+    # and it takes no socket, so neither of the shapes the other loopback legs use is available here.
+    # What a stolen number costs was measured rather than assumed: with a foreign listener on it the
+    # open is refused outright, and with a listener that set SO_REUSEADDR the session opens, the sample
+    # is still delivered, and the session reports no link and no transport, so no exchange crosses the
+    # endpoint the probe named. Either way the leg fails closed or is unaffected; it cannot pass on a
+    # port it lost, and it cannot confirm the port it holds.
     port=_loopback_port()
     config=zenoh.Config()
     config.insert_json5("connect/endpoints",'["tcp/127.0.0.1:%d"]'%port)
@@ -68,31 +73,38 @@ def opcua_variable_u32(contract,p,value):
     import asyncio
     from asyncua import Client,Server
     async def exchange():
-        port=_loopback_port()
         server=Server();await server.init()
-        url="opc.tcp://127.0.0.1:%d"%port
-        server.set_endpoint(url);server.set_server_name("OAIF synthetic review")
+        # Ask the pinned stack for the port instead of probing one: asyncua's started server keeps the
+        # binary transport it opened as the public ``bserver`` attribute, and that transport replaces
+        # the zero with the number its own sockets carry, so the URL the client dials is read from the
+        # listener rather than from a probe this leg released before the bind.
+        server.set_endpoint("opc.tcp://127.0.0.1:0");server.set_server_name("OAIF synthetic review")
         index=await server.register_namespace("urn:oaif:review")
         object_node=await server.nodes.objects.add_object(index,"Observation")
         local=await object_node.add_variable(index,"count",0)
         await local.set_writable()
         async with server:
+            listener=getattr(server,"bserver",None)
+            host=getattr(listener,"hostname","");bound=getattr(listener,"port",0)
+            if not bound or not host:
+                fail("native","OPC UA started without reporting the loopback endpoint it bound")
             await asyncio.sleep(0.2)
-            async with Client(url) as client:
+            async with Client("opc.tcp://%s:%d"%(host,bound)) as client:
                 remote=await client.nodes.objects.get_child(
                     ["%d:Observation"%index,"%d:count"%index])
                 await remote.write_value(n)
                 forward=int(await local.read_value())
                 await local.write_value(n)
                 backward=int(await remote.read_value())
-        # The port and the namespace index leave the exchange with the two read values: the index is
-        # the one the running server assigned to the review namespace, which nothing in the plan knows.
-        return forward,backward,port,index
-    forward,backward,port,namespace=asyncio.run(asyncio.wait_for(exchange(),timeout=60))
+        # The endpoint the listener bound and the namespace index leave the exchange with the two read
+        # values: the index is the one the running server assigned to the review namespace, which
+        # nothing in the plan knows.
+        return forward,backward,bound,index
+    forward,backward,bound,namespace=asyncio.run(asyncio.wait_for(exchange(),timeout=60))
     if (forward,backward)!=(n,n):
         fail("native","OPC UA client/server exchange differs from the observation")
     measured("opcua_variable_u32","the opc.tcp server's variable node read back across the loopback session",
-        forward,server_read_back=backward,namespace_index=namespace,probed_endpoint_port=port)
+        forward,server_read_back=backward,namespace_index=namespace,listener_endpoint_port=bound)
     return _result(contract,p,forward)
 
 _UAMQP="1.6.11"

@@ -316,19 +316,24 @@ class NativeBindings(unittest.TestCase):
         The controls matter more than the pass: a loader the walker cannot see would make an empty
         census read as a clean module, and a mode it cannot distinguish from an absent one would
         report an undeclared load as an explicit local decision.
+
+        The census walks the family modules, because the shipped loader calls live beside the slices
+        that own them and each module is reported by name.
         """
-        shipped=(ROOT/"oaif"/"native.py").read_text(encoding="utf-8")
-        scopes=native_dlopen_scopes(shipped)
+        scopes=[]
+        for path in NATIVE_MODULES:
+            for row in native_dlopen_scopes(path.read_text(encoding="utf-8")):
+                scopes.append((path.name,)+row)
         self.assertGreaterEqual(len(scopes),2,
-                                "the loader walker found no ctypes load sites in oaif/native.py, so it "
+                                "the loader walker found no ctypes load sites in the native family, so it "
                                 "cannot distinguish a local scope from no load at all")
-        self.assertEqual([line for owner,mode,line in scopes if mode and "GLOBAL" in mode],[],
-                         "oaif/native.py publishes native symbols into the process namespace")
-        declared={owner for owner,mode,line in scopes if mode}
+        self.assertEqual([(mod,line) for mod,owner,mode,line in scopes if mode and "GLOBAL" in mode],[],
+                         "the native family publishes native symbols into the process namespace")
+        declared={owner for mod,owner,mode,line in scopes if mode}
         self.assertEqual(declared,{"mpi_local_peer"},
                          "a loader other than the MPI one declares a mode, or the MPI one lost its "
-                         "explicit scope, so the module no longer has one local-scope rule")
-        self.assertEqual(next(mode for owner,mode,line in scopes if owner=="mpi_local_peer"),
+                         "explicit scope, so the family no longer has one local-scope rule")
+        self.assertEqual(next(mode for mod,owner,mode,line in scopes if owner=="mpi_local_peer"),
                          "C.RTLD_LOCAL","the MPI slice stopped naming its link scope explicitly")
         for name,src in (("global",b'import ctypes\nfrom ctypes import CDLL\ndef f():\n\tCDLL("x",mode=ctypes.RTLD_GLOBAL)\n'),
                          ("undeclared",b'import ctypes\nfrom ctypes import CDLL\ndef g():\n\tCDLL("x")\n'),
@@ -355,10 +360,14 @@ class NativeBindings(unittest.TestCase):
         constraint the acceptance clause states is only a claim while nothing checks the shape that
         makes it true. This pins the three things that hold it: one opener in the whole package, one
         closer, and that the closer sits in a ``finally`` so it runs on the refusal paths too rather
-        than only after a clean exchange.
+        than only after a clean exchange. The census walks the family modules, which is where the
+        slice now lives.
         """
-        shipped=(ROOT/"oaif"/"native.py").read_text(encoding="utf-8")
-        shape=mpi_session_shape(shipped)
+        shape={}
+        for path in NATIVE_MODULES:
+            for owner,value in mpi_session_shape(path.read_text(encoding="utf-8")).items():
+                self.assertNotIn(owner,shape,f"{owner} opens an MPI session in two family modules")
+                shape[owner]=value
         self.assertEqual(sorted(shape),["mpi_local_peer"],
                          f"an MPI session is opened or closed in {sorted(shape)}, not only in the reviewed slice")
         opened,closed=shape["mpi_local_peer"]
@@ -366,9 +375,10 @@ class NativeBindings(unittest.TestCase):
         self.assertEqual([guard for _,guard in closed],[True],
                          "the MPI slice's leave is not guarded by a finally, so a refusal path can "
                          "return from the process without closing the session it opened")
-        others=sorted(p.name for p in (ROOT/"oaif").glob("*.py") if p.name!="native.py"
-                      and mpi_session_shape(p.read_text(encoding="utf-8")))
-        self.assertEqual(others,[],f"{others} open a second in-process MPI session beside native.py")
+        others=sorted(p.name for p in (ROOT/"oaif").glob("*.py")
+                      if mpi_session_shape(p.read_text(encoding="utf-8")))
+        self.assertEqual(others,["native_accelerator.py"],
+                         f"{others} open an in-process MPI session beside the reviewed slice's module")
         for name,src,want in (
                 ("two openers",b'def a():\n\tlib.MPI_Init(None,None)\ndef b():\n\tlib.MPI_Init(None,None)\n',
                  lambda s:sorted(s)==["a","b"]),
@@ -387,10 +397,14 @@ class NativeBindings(unittest.TestCase):
         their work inside a ``finally``: the guard is what makes the leave independent of which path
         returned or raised, so an unguarded undo — not the undo's wording — is the failure mode pinned
         here. The environment half of the finding is measured in the same census, and its empty result
-        is reported only beside a written-out mutation the walker is shown to catch.
+        is reported only beside a written-out mutation the walker is shown to catch. The census walks
+        the family modules, which is where the two slices now live.
         """
-        shipped=(ROOT/"oaif"/"native.py").read_text(encoding="utf-8")
-        edits=import_state_edits(shipped)
+        edits={}
+        for path in NATIVE_MODULES:
+            for owner,rows in import_state_edits(path.read_text(encoding="utf-8")).items():
+                self.assertNotIn(owner,edits,f"{owner} mutates import state in two family modules")
+                edits[owner]=rows
         self.assertEqual(sorted(edits),["_osi_sensor_view_exchange","grpc_unary_u32"],
                          f"{sorted(edits)} touch import state, not only the two reviewed slices")
         for owner,rows in edits.items():
@@ -404,9 +418,10 @@ class NativeBindings(unittest.TestCase):
                 if kind!="sys.path.insert":
                     self.assertTrue(guard,f"{owner}:{line} undoes {kind} outside a finally body, so a "
                                           "refusal path can leave the change installed for the run")
-        others=sorted(p.name for p in (ROOT/"oaif").glob("*.py") if p.name!="native.py"
-                      and import_state_edits(p.read_text(encoding="utf-8")))
-        self.assertEqual(others,[],f"{others} mutate import state beside native.py")
+        others=sorted(p.name for p in (ROOT/"oaif").glob("*.py")
+                      if import_state_edits(p.read_text(encoding="utf-8")))
+        self.assertEqual(others,["native_osi.py","native_rpc.py"],
+                         f"{others} mutate import state beside the two reviewed slices' modules")
         wrote=sorted(p.name for p in (ROOT/"oaif").glob("*.py")
                      if environ_writes(p.read_text(encoding="utf-8")))
         self.assertEqual(wrote,[],f"{wrote} write the process environment")
@@ -760,20 +775,25 @@ class NativeBindings(unittest.TestCase):
         """Every refusal probe names the adapter it drives, and every declared row drives a probe.
 
         A call site that names nothing is the catch-all returning by another door: the classifier would
-        be checking a probe against a vocabulary nobody measured. Reading the module's own call sites
+        be checking a probe against a vocabulary nobody measured. Reading the lane's own call sites
         keeps a future native leg from registering a row nothing uses or using a name nothing declares,
-        and keeps each row a shape the resolver can actually read.
+        and keeps each row a shape the resolver can actually read. Since the 3.0.0 split the probes sit
+        in the per-domain modules behind the ``oaif/native.py`` facade, so the census walks the module
+        set the header declares and names the module in what it reports.
         """
-        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
         named=[]
-        for node in ast.walk(tree):
-            if not (isinstance(node,ast.Call) and getattr(node.func,"id",None)=="_refused"):continue
-            self.assertEqual(len(node.args),2,
-                             f"the refusal probe at line {node.lineno} names no adapter")
-            adapter=node.args[1]
-            self.assertTrue(isinstance(adapter,ast.Constant) and isinstance(adapter.value,str),
-                            f"the refusal probe at line {node.lineno} does not name its adapter with a literal")
-            named.append(adapter.value)
+        for path in NATIVE_MODULES:
+            tree=ast.parse(path.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if not (isinstance(node,ast.Call) and getattr(node.func,"id",None)=="_refused"):continue
+                self.assertEqual(len(node.args),2,
+                                 f"the refusal probe at {path.name}:{node.lineno} names no adapter")
+                adapter=node.args[1]
+                self.assertTrue(isinstance(adapter,ast.Constant) and isinstance(adapter.value,str),
+                                f"the refusal probe at {path.name}:{node.lineno} does not name its adapter with a literal")
+                named.append(adapter.value)
+        self.assertTrue(named,
+                         "the census found no refusal probe in the native lane, so this guard measures nothing")
         self.assertEqual(sorted(set(named)),sorted(native.PROBE_REFUSALS),
                          "the adapters the probes name and the adapters the table declares must be one set")
         for adapter,rows in native.PROBE_REFUSALS.items():
@@ -1084,26 +1104,35 @@ class NativeBindings(unittest.TestCase):
         in ``_loopback_port``'s docstring: a leg that begins probing without saying so, and a leg the text
         still names but whose pinned release does report its own assignment, both refuse here. The prose
         was wrong in exactly that direction, excusing an OPC UA leg whose started server publishes the
-        endpoint its own listener bound.
+        endpoint its own listener bound. Since the 3.0.0 split the legs and the helper sit in the
+        per-domain modules behind the facade, so the census walks the module set the header declares.
         """
-        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
-        legs={n.name:n for n in ast.walk(tree) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))
-              and n.name.endswith("_u32")}
+        legs={}
+        helper=None
+        for path in NATIVE_MODULES:
+            tree=ast.parse(path.read_text(encoding="utf-8"))
+            for n in ast.walk(tree):
+                if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)):
+                    if n.name.endswith("_u32"):legs.setdefault(n.name,(path.name,n))
+                    if n.name=="_loopback_port" and isinstance(n,ast.FunctionDef):
+                        self.assertIsNone(helper,f"_loopback_port is defined by more than one module: {path.name}")
+                        helper=(path.name,n)
         self.assertTrue(legs,"no uint32 leg was parsed, so this guard measures nothing")
+        self.assertIsNotNone(helper,"the loopback probe helper is gone, so this guard measures nothing")
         releasing={"_loopback_port","_loopback_rebind"}
-        probing={name for name,leg in legs.items() if any(isinstance(c,ast.Call)
+        probing={name for name,(mod,leg) in legs.items() if any(isinstance(c,ast.Call)
                  and getattr(c.func,"id",None) in releasing for c in ast.walk(leg))}
         self.assertTrue(probing,"no leg takes a probed loopback port, so this guard measures nothing")
-        helper=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)
-                    and n.name=="_loopback_port")
-        named={n for n in re.findall(r"\b[a-z][a-z0-9_]*_u32\b",ast.get_docstring(helper) or "")}
+        named={n for n in re.findall(r"\b[a-z][a-z0-9_]*_u32\b",ast.get_docstring(helper[1]) or "")}
         self.assertEqual(probing,named,
                          f"legs dialing a released port {sorted(probing)} are not the legs the probe "
                          f"documents {sorted(named)}")
         # The positive control: the reader sees the probe calls it reads for, so the comparison above is
         # a statement about the call graph rather than about an empty scan of it.
         self.assertTrue(any(isinstance(c,ast.Call) and getattr(c.func,"id",None)=="_loopback_port"
-                            for c in ast.walk(tree)),"nothing calls the loopback probe any more")
+                            for path in NATIVE_MODULES
+                            for c in ast.walk(ast.parse(path.read_text(encoding="utf-8")))),
+                        "nothing calls the loopback probe any more")
 
     def test_native_opcua_leg_dials_the_port_its_listener_holds(self):
         """The OPC UA leg asks for an assignment and dials the number its started server reports.
@@ -1115,11 +1144,17 @@ class NativeBindings(unittest.TestCase):
         no reason to probe one and this guard is what keeps the probe out: the endpoint literal must ask
         for port 0, the address the client dials must come from a name read back off the started server,
         that read must follow the ``async with server:`` that opens the listener, and a server that
-        reports no endpoint is refused rather than dialled anyway.
+        reports no endpoint is refused rather than dialled anyway. Since the 3.0.0 split the leg sits
+        in the per-domain module behind the facade, so the census walks the module set the header
+        declares.
         """
-        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
-        leg=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)
-                 and n.name=="opcua_variable_u32")
+        leg=None
+        for path in NATIVE_MODULES:
+            for n in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+                if isinstance(n,ast.FunctionDef) and n.name=="opcua_variable_u32":
+                    self.assertIsNone(leg,"opcua_variable_u32 is defined by more than one module")
+                    leg=n
+        self.assertIsNotNone(leg,"the OPC UA leg is gone, so this guard measures nothing")
         self.assertEqual([c.lineno for c in ast.walk(leg) if isinstance(c,ast.Call)
                           and getattr(c.func,"id",None)=="_loopback_port"],[],
                          "the OPC UA leg probes a loopback port again")
@@ -1172,14 +1207,24 @@ class NativeBindings(unittest.TestCase):
         one error that means another process took the number, re-probing on every attempt, letting any
         other error keep its own type, and ending in a refusal rather than in an exchange the leg cannot
         vouch for. Each is checked because dropping any of them turns the bound back into the race, or
-        into a pass.
+        into a pass. Since the 3.0.0 split the helper, the bound and the leg sit in the per-domain
+        modules behind the facade, so the census walks the module set the header declares.
         """
-        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
-        functions={n.name:n for n in ast.walk(tree)
-                   if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
+        functions={}
+        limit=None
+        for path in NATIVE_MODULES:
+            tree=ast.parse(path.read_text(encoding="utf-8"))
+            for n in ast.walk(tree):
+                if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)):
+                    functions.setdefault(n.name,(path.name,n))
+            for n in tree.body:
+                if isinstance(n,ast.Assign) and any(getattr(t,"id",None)=="_LOOPBACK_REBIND_TRIES"
+                                                    for t in n.targets):
+                    self.assertIsNone(limit,"the retry bound is assigned by more than one module")
+                    limit=n
         self.assertIn("_loopback_rebind",functions,
                       "the datagram leg has no bounded rebind helper to take its port from")
-        helper=functions["_loopback_rebind"]
+        helper=functions["_loopback_rebind"][1]
         self.assertIsInstance(helper,ast.AsyncFunctionDef,
                               "the rebind helper cannot await the bind it retries")
         loop=next((n for n in ast.walk(helper) if isinstance(n,ast.For)),None)
@@ -1189,8 +1234,6 @@ class NativeBindings(unittest.TestCase):
         self.assertEqual(len(counted),1,"the retry bound is not one counted range")
         self.assertIn("_LOOPBACK_REBIND_TRIES",ast.unparse(counted[0]),
                       f"the bound is not the named constant: {ast.unparse(counted[0])}")
-        limit=next((n for n in tree.body if isinstance(n,ast.Assign)
-                    and any(getattr(t,"id",None)=="_LOOPBACK_REBIND_TRIES" for t in n.targets)),None)
         self.assertIsNotNone(limit,"the retry bound names no module constant")
         tries=limit.value.value
         self.assertIsInstance(tries,int,f"the loopback rebind bound is not a number: {tries!r}")
@@ -1209,7 +1252,7 @@ class NativeBindings(unittest.TestCase):
         self.assertTrue(any(isinstance(c,ast.Call) and getattr(c.func,"id",None)=="fail"
                             for c in ast.walk(helper.body[-1])),
                         "running out of retries is not reported as a refusal")
-        leg=functions["quic_datagram_u32"]
+        leg=functions["quic_datagram_u32"][1]
         self.assertEqual([c.lineno for c in ast.walk(leg) if isinstance(c,ast.Call)
                           and getattr(c.func,"id",None)=="_loopback_port"],[],
                          "the QUIC leg probes a port and releases it again")

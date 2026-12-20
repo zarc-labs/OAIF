@@ -34,7 +34,14 @@ def mpi_local_peer(contract,p,value):
         blocked("mpi_openmpi_u32","the Open MPI shared library a local rank links against",
             "libmpi","the platform loader resolves no mpi library for this process")
         raise RuntimeError("native Open MPI library unavailable")
-    lib=C.CDLL(name,mode=C.RTLD_GLOBAL)
+    # Local scope, not global. Each handle below is read through this handle (`in_dll`) and every
+    # call goes through `lib.MPI_*`; neither needs the library's symbols published into the process,
+    # and publishing them there is a change no later free undoes - the names stay visible to every
+    # subsequent load for the rest of the run. The HDF5 slice in ``native_column`` loads without a
+    # mode, which is the same local scope, so this call was the only global outlier among the
+    # package's loaders. What genuinely cannot be undone is stated rather than fixed here: MPI_Init
+    # and MPI_Finalize run in this process, so one host run carries one serialized MPI session.
+    lib=C.CDLL(name,mode=C.RTLD_LOCAL)
     # The Open MPI ABI represents each of these handles by the address of an
     # exported object. Refuse other MPI implementations.
     comm=C.addressof(C.c_byte.in_dll(lib,"ompi_mpi_comm_world"))

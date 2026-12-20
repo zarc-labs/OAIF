@@ -93,11 +93,11 @@ def etsi_its_cam_uper_u32(contract,p,value):
     ber_frames=ber.encode("ItsPdu",observation)
     if ber.decode("ItsPdu",ber_frames)!=observation or ber_frames==frames:
         fail("native","ETSI ITS BER roundtrip differs from the observation or from UPER framing")
-    if not _refused(lambda: ber.decode("ItsPdu",frames)):
+    if not _refused(lambda: ber.decode("ItsPdu",frames),"asn1tools"):
         fail("native","ETSI ITS BER decoder accepted UPER framing")
-    if not _refused(lambda: uper.decode("ItsPdu",frames[:-1])):
+    if not _refused(lambda: uper.decode("ItsPdu",frames[:-1]),"asn1tools"):
         fail("native","ETSI ITS UPER decoder accepted a truncated message")
-    if not _refused(lambda: uper.encode("ItsPdu",message(-1))):
+    if not _refused(lambda: uper.encode("ItsPdu",message(-1)),"asn1tools"):
         fail("native","ETSI ITS compiler accepted a negative station identifier")
     measured("etsi_its_cam_uper_u32","the UPER and BER framings asn1tools built for this station identifier",n,
              uper_octets=len(frames),ber_octets=len(ber_frames),
@@ -125,11 +125,11 @@ def sae_j2735_bsm_uper_u32(contract,p,value):
     ber_frames=ber.encode("DsrcMsg",observation)
     if ber.decode("DsrcMsg",ber_frames)!=observation or ber_frames==frames:
         fail("native","SAE J2735 BER roundtrip differs from the observation or from UPER framing")
-    if not _refused(lambda: ber.decode("DsrcMsg",frames)):
+    if not _refused(lambda: ber.decode("DsrcMsg",frames),"asn1tools"):
         fail("native","SAE J2735 BER decoder accepted UPER framing")
     if uper.decode("DsrcMsg",ber_frames)==observation:
         fail("native","SAE J2735 UPER decoder reproduced BER framing")
-    if not _refused(lambda: uper.decode("DsrcMsg",frames[:-1])):
+    if not _refused(lambda: uper.decode("DsrcMsg",frames[:-1]),"asn1tools"):
         fail("native","SAE J2735 UPER decoder accepted a truncated message")
     measured("sae_j2735_bsm_uper_u32","the UPER and BER framings asn1tools built for this station identifier",n,
              uper_octets=len(frames),ber_octets=len(ber_frames),uper_framing=frames.hex(),

@@ -69,7 +69,7 @@ def _ethercat_exchange(n):
             refused=True
         if not refused:
             fail("native",f"{label} was accepted by the pinned model rather than refused")
-    if not _refused(lambda: bytes(EtherCat())):
+    if not _refused(lambda: bytes(EtherCat()),"scapy"):
         fail("native","a datagram list header with no Ethernet layer was encoded rather than refused")
     if _dissected_as_message(EtherCatLRD,b[:12],"data",data):fail("native","a datagram truncated inside its declared length was dissected with its data intact")
     measured("ethercat_dlpdu_u32","the dissected EtherCatLRD datagram and the Ethernet frame carrying it",n,

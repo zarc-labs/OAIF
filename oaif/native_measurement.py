@@ -49,9 +49,9 @@ def _xcp_exchange(n):
     for blob,order,label in ((wide,intel,"little-endian"),(tight,motorola,"big-endian")):
         if int(types.DaqElement.parse(blob,byteOrder=order)["address"])!=n:
             fail("native",f"the {label} acquisition element dissection does not report the observation")
-    if not _refused(lambda: types.DaqElement.build(element)):
+    if not _refused(lambda: types.DaqElement.build(element),"pyxcp"):
         fail("native","an acquisition element built without a byte-order context was accepted; the pinned model was measured to refuse to choose an octet order on its own")
-    if not _refused(lambda: types.DaqElement.sizeof()):
+    if not _refused(lambda: types.DaqElement.sizeof(),"pyxcp"):
         fail("native","the acquisition element now reports a fixed size; it was measured as context-dependent because its address field follows the byte-order context")
     total=sum(req)
     for algo,modulus in (("XCP_ADD_11",256),("XCP_ADD_12",65536),("XCP_ADD_14",2**32)):
@@ -126,7 +126,7 @@ def _xcp_exchange(n):
     raw=types.Response.parse(b"\x00")["type"]
     if int(raw)!=0 or isinstance(raw,str):
         fail("native",f"an unlisted status octet now reports {raw!r} of type {type(raw).__name__}; the measured model returns the numeric value without a name and without refusing it")
-    if not _refused(lambda: types.Response.parse(b"")):
+    if not _refused(lambda: types.Response.parse(b""),"pyxcp"):
         fail("native","an empty response packet now dissects; the measured model requires the status octet to be present")
     for width in (4,8):
         rmw=types.DbgReadModifyWriteResponse.build({"value":n},width=width,byteOrder=intel)
@@ -137,9 +137,9 @@ def _xcp_exchange(n):
         fail("native",f"a debug read-modify-write response at width four under the big-byte order encodes to {rmw_big.hex()} rather than three reserved octets and the observation")
     if int(types.DbgReadModifyWriteResponse.parse(rmw_big,width=4,byteOrder=motorola)["value"])!=n:
         fail("native","the dissected debug response does not report the observation")
-    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},width=4)):
+    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},width=4),"pyxcp"):
         fail("native","a debug response built with a width but no byte order was accepted; the measured model refuses before choosing an octet order")
-    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},byteOrder=intel)):
+    if not _refused(lambda: types.DbgReadModifyWriteResponse.build({"value":n},byteOrder=intel),"pyxcp"):
         fail("native","a debug response built without a width context was accepted; the measured model refuses before selecting the value field")
     if types.DbgReadModifyWriteResponse.build({"value":n},width=3,byteOrder=intel)!=b"":
         fail("native",f"a debug response at the unlisted width three no longer encodes to nothing; the measured model silently drops the observation, which the reviewed refusal cases depend on")
@@ -163,7 +163,7 @@ def _xcp_exchange(n):
         fail("native","a request on an unpadded frame is no longer returned as its own six octets")
     if (xcp.set_DLC(len(req)),xcp.set_DLC(8),xcp.set_DLC(0),xcp.set_DLC(9),xcp.set_DLC(13))!=(6,8,0,12,16):
         fail("native",f"the reviewed data-length-code mapping now reports {(xcp.set_DLC(len(req)),xcp.set_DLC(8),xcp.set_DLC(0),xcp.set_DLC(9),xcp.set_DLC(13))} rather than six, eight, zero, twelve and sixteen")
-    if not _refused(lambda: xcp.set_DLC(-1)):
+    if not _refused(lambda: xcp.set_DLC(-1),"pyxcp"):
         fail("native","a negative frame length is now accepted by the data-length-code helper")
     standard=xcp.Identifier(0x123)
     if (standard.raw_id,standard.is_extended,standard.type_str)!=(291,False,"S"):
@@ -193,7 +193,7 @@ def _xcp_exchange(n):
         fail("native",f"a single identifier now derives {xcp.calculate_filter([0x7FF])} rather than the reviewed identifier with the full eleven-bit mask")
     if xcp.calculate_filter([0x18DAF110])!=(0x18DAF110,2047):
         fail("native",f"a twenty-nine-bit identifier now derives {xcp.calculate_filter([0x18DAF110])}; the measured helper keeps the eleven-bit mask regardless of the identifier width")
-    if not _refused(lambda: xcp.calculate_filter([])):
+    if not _refused(lambda: xcp.calculate_filter([]),"pyxcp"):
         fail("native","an empty identifier list is now accepted by the filter helper; the measured reduction refuses with no initial value")
     bus=pycan.Message(arbitration_id=0x123,data=req,is_extended_id=False)
     other=pycan.Message(arbitration_id=0x323,data=req,is_extended_id=False)

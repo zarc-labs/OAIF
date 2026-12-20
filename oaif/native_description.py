@@ -224,7 +224,7 @@ def _franca_idl_exchange(n):
         fail("native","the debug text of the parsed interface no longer names it or no longer spells the inline-array attribute type it carries")
     if [a for a in dir(iface) if not a.startswith("_")]!=["annotations","attributes","enumerations","methods","name","structures","typedefs","version"]:
         fail("native",f"the parsed interface now exposes {[a for a in dir(iface) if not a.startswith('_')]} rather than the eight reviewed readers")
-    if not _refused(lambda: setattr(iface,"name","altered")):
+    if not _refused(lambda: setattr(iface,"name","altered"),"franca_idl"):
         fail("native","a parsed interface accepted a rewritten name; the measured model hands out read-only views of the parse")
     frozen=None
     try:

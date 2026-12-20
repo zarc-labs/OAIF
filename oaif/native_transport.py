@@ -17,7 +17,7 @@ from pathlib import Path
 import tempfile
 from .contract import fail
 from .wire import checked_value
-from .native_ceremony import _loopback_port, _result, check_plan
+from .native_ceremony import _loopback_rebind, _result, check_plan
 from .native_evidence import blocked, measured
 
 
@@ -74,8 +74,7 @@ def quic_datagram_u32(contract,p,value):
                         "the aioquic distribution whose DATAGRAM frame this slice echoes over loopback",
                         "%s: %s"%(type(exc).__name__,exc))
                 raise
-            port=_loopback_port()
-            box={"loopback_port":port}
+            box={}
             server_config=QuicConfiguration(is_client=False)
             server_config.load_cert_chain(str(cert_path),str(key_path))
             server_config.alpn_protocols=["oaif-review"]
@@ -119,8 +118,17 @@ def quic_datagram_u32(contract,p,value):
             client_config.max_datagram_frame_size=65536
             client_config.cadata=cert_path.read_bytes()
             client_config.verify_mode=ssl.CERT_REQUIRED
-            server=await serve("127.0.0.1",port,configuration=server_config,
-                              create_protocol=Echo)
+            # The pinned aioquic opens the datagram socket inside ``serve`` and publishes no readback of
+            # the number it took, so this leg cannot bind 0 and learn its own assignment the way the
+            # gRPC, DoIP, OCPP and OPC UA legs do. It bounds the probe window instead: a bind refused
+            # because another process claimed the probed number is retried on a fresh one, and the
+            # client dials the number the successful attempt was given.
+            port,server=await _loopback_rebind(
+                "QUIC",
+                lambda taken: serve("127.0.0.1",taken,configuration=server_config,
+                                    create_protocol=Echo),
+                datagram=True)
+            box["loopback_port"]=port
             try:
                 async with connect("127.0.0.1",port,configuration=client_config,
                                    create_protocol=Probe):

@@ -120,7 +120,7 @@ def lin_ldf_signal_u32(contract,p,value):
         if int.from_bytes(bytes(frame.decode(bytearray(encoded))["OAIFU32"]),"big")!=n:
             fail("native","LIN frame roundtrip differs from the observation")
         for outside in ([0,0,0,256],[0,0,0,-1],[1,2,3]):
-            if not _refused(lambda outside=outside: frame.encode({"OAIFU32":outside})):
+            if not _refused(lambda outside=outside: frame.encode({"OAIFU32":outside}),"ldfparser"):
                 fail("native","LIN codec accepted the out-of-domain signal value %r"%(outside,))
     measured("lin_ldf_signal_u32","the review LDF the pinned parser read back and the frame it coded from it",n,
         ldf_protocol_version=str(network.get_protocol_version()),ldf_baudrate=network.get_baudrate(),
@@ -215,7 +215,7 @@ def j1939_tp_bam_u32(contract,p,value):
         if filtered!=[_J1939_PGN]:
             fail("native","a destination-filtered subscriber did not receive the broadcast PDU")
         raw.clear(); hits.clear()
-        if not _refused(lambda: nodes[0][1].send_pgn(0,0xFE,0x00,6,bytearray(2000))):
+        if not _refused(lambda: nodes[0][1].send_pgn(0,0xFE,0x00,6,bytearray(2000)),"can-j1939"):
             fail("native","the pinned stack accepted a payload beyond its transport capacity")
         time.sleep(0.4)
         if raw or hits:

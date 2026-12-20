@@ -13,7 +13,7 @@ interoperability, hardware or approval claim.
 
 from __future__ import annotations
 import ctypes as C
-from .contract import canonical, digest, fail, structural, validate
+from .contract import InvalidContract, canonical, digest, fail, structural, validate
 from .wire import PROFILE_VERSION, checked_value
 from .native_pins import ONNXRUNTIME_SDK_INPUT
 from .native_evidence import blocked, observation
@@ -115,20 +115,48 @@ def _exchange_slice(contract,p,value,profile):
     exchange(n)
     return _result(contract,p,n)
 
-def _loopback_port():
-    """Reserve an unused loopback port by asking the kernel for one and releasing it again.
+_LOOPBACK_REBIND_TRIES=4
 
-    The number is released the moment the probe closes, so a caller can lose it to another process
-    before it binds. The gRPC and DoIP legs avoid this entirely -- they bind port 0 themselves and
-    report the assignment -- and the OCPP leg reads the assignment back off the listening socket the
-    transport hands it. The QUIC and OPC UA legs still probe because neither pinned release exposes
-    the port its own listener ended up on through a public attribute; a probe lost to a race shows
-    there as a bind or connect refusal, not as a passing exchange.
+def _loopback_port(datagram=False):
+    """Ask the kernel for a loopback port and release it again, which is the window this documents.
+
+    The number is free to any other process from the moment this probe closes until the caller binds
+    it, so a leg takes one only where its own pinned release gives it no way to read back the port its
+    listener ended up on. ``zenoh_keyexpr_u32`` is such a leg: the pinned eclipse-zenoh 1.10.2 opens
+    its listener inside ``open``, reports no bound endpoint anywhere -- ``Session.info`` answers with
+    identifiers, links and transports and never with an address -- takes no socket from the caller, and
+    a foreign listener that permitted address reuse was measured opening over the same number without a
+    word. The gRPC, DoIP, OCPP and OPC UA legs bind port 0 and read the assignment off their own live
+    listener instead; ``quic_datagram_u32`` cannot, because the pinned aioquic's ``serve`` takes no
+    socket and hands back only the protocol whose transport is private, so it re-probes under a bound
+    through ``_loopback_rebind``. A probe is asked for the socket kind the leg will bind: the stream and
+    datagram port namespaces on loopback are independent, so a stream probe reserves nothing a UDP
+    listener needs.
     """
     import socket
-    with socket.socket() as probe:
+    with socket.socket(socket.AF_INET,socket.SOCK_DGRAM if datagram else socket.SOCK_STREAM) as probe:
         probe.bind(("127.0.0.1",0))
         return probe.getsockname()[1]
+
+async def _loopback_rebind(what,bind,datagram):
+    """Hand ``bind`` freshly probed loopback ports until one of them is a port the bind takes.
+
+    This bounds the window ``_loopback_port`` documents rather than closing it, and a leg reaches for it
+    only when its pinned release offers neither a bound socket to be handed nor a public readback of the
+    assignment it got. ``aioquic.asyncio.serve`` is that shape: its signature has no socket or transport
+    parameter and the returned server keeps the opened transport on a private attribute, so a number this
+    module probed cannot be confirmed as still its own before the client dials it. Here each attempt
+    re-probes, only a bind refused because another process claimed the number is retried, any other
+    error keeps its own exception, and an exhausted bound is a refusal -- never a passing exchange.
+    """
+    import errno
+    for _ in range(_LOOPBACK_REBIND_TRIES):
+        port=_loopback_port(datagram)
+        try:
+            return port,await bind(port)
+        except OSError as refused:
+            if refused.errno!=errno.EADDRINUSE:raise
+    fail("native","%s refused a loopback bind on %d probed ports"%(what,_LOOPBACK_REBIND_TRIES))
 
 def _executor():
     from concurrent.futures import ThreadPoolExecutor
@@ -142,19 +170,91 @@ def _executor():
 # findings the reviewed texts do not support.
 BROKEN_PROBE=(NameError,ImportError,SyntaxError)
 
-def _refused(action):
-    """True when the pinned library itself rejected the probe.
+# The refusal vocabulary of every pinned library a refusal probe drives, as (module, attribute) rows,
+# one of which may carry the refusal text as a third element. Classifying a probe against the library
+# it actually calls is what turns "the library refused this input" into a claim about the library: an
+# exception the row does not name is an unrelated failure of the runner, and counting one as a refusal
+# lets a slice that never reached its pinned library record a pass. Each row was measured against the
+# release the slice pins, on the probe this lane issues, not inferred from what the library documents.
+#
+#   asn1tools 0.169.0          every codec refusal descends asn1tools.Error. The negative station
+#                              identifier probe never reaches a constraint check: the compiler formats
+#                              the value as hex and dies as binascii.Error inside its own path, so that
+#                              name is carried as the measured shape of the refusal in this release, and
+#                              a release that refuses through Error instead still matches.
+#   ldfparser 0.26.0           the frame codec delegates signal packing to bitstruct 8.24.0, which
+#                              refuses a width or element-count violation as bitstruct.Error -- neither
+#                              a ValueError nor a TypeError, so a vocabulary chosen from the usual codec
+#                              names would have missed it.
+#   can 4.6.1 / can-j1939 2.0.12  an oversized PDU is refused while the stack builds its message, as a
+#                              bare ValueError from the frame length check.
+#   pyxcp 0.31.0               the model is construct 2.10.70 based: a build with no byte-order context
+#                              is a KeyError from the context lookup, an unresolvable size or a short
+#                              stream is a construct.ConstructError, and the two transport helpers raise
+#                              ValueError and TypeError from their own code.
+#   franca-idl 0.1.11          the parsed views are read-only slots, refused as AttributeError, whose
+#                              exact text the slice pins below.
+#
+# scapy 2.8.0 is the one row that needs more than a name: the pinned EtherCAT model answers with a bare
+# Exception, so declaring only the class would leave that probe as unbounded as the catch-all it
+# replaces, and the measured text is what bounds it.
+PROBE_REFUSALS={
+    "asn1tools":(("asn1tools","Error"),("binascii","Error")),
+    "can-j1939":(("builtins","ValueError"),),
+    "franca_idl":(("builtins","AttributeError"),),
+    "ldfparser":(("bitstruct","Error"),),
+    "pyxcp":(("construct","ConstructError"),("builtins","KeyError"),
+             ("builtins","ValueError"),("builtins","TypeError")),
+    "scapy":(("builtins","Exception","missing Ether layer"),),
+}
+
+def _probe_refusal_vocabulary(adapter):
+    """Resolve one adapter's declared rows into exception classes, refusing a row that cannot stand.
+
+    Resolution happens before the probe is guarded on purpose. A row naming nothing, or naming a name in
+    ``BROKEN_PROBE``, is a declaration that would turn every broken runner into a wall of recorded
+    refusals, and a report raised from inside the guard that provokes it never reaches the campaign.
+    """
+    import importlib
+    declared=PROBE_REFUSALS.get(adapter)
+    if not declared:
+        fail("native",f"the refusal probe for {adapter} declares no refusal vocabulary")
+    classes=[]
+    text=None
+    for row in declared:
+        kind=getattr(importlib.import_module(row[0]),row[1],None)
+        if not isinstance(kind,type) or not issubclass(kind,Exception):
+            fail("native",f"the refusal row {row[0]}.{row[1]} for {adapter} names no exception class")
+        if issubclass(kind,BROKEN_PROBE):
+            fail("native",f"the refusal row {row[0]}.{row[1]} for {adapter} names a broken-probe exception, which no probe may count as a refusal")
+        if len(row)>2:
+            text=row[2]
+        classes.append(kind)
+    return tuple(classes),text
+
+def _refused(action,adapter):
+    """True only when the pinned library named by ``adapter`` rejected the probe in its recorded way.
 
     A name in ``BROKEN_PROBE`` means the probe never reached the library, which is a broken slice
     rather than a refusal, so it is reported with its class name instead of counted as evidence that
-    an input was refused.
+    an input was refused. A name outside that adapter's declared row is an unrelated failure of the
+    runner and is reported the same way: the oracle holds no evidence that the library answered.
+    ``InvalidContract`` is never a refusal even where a row declares ``ValueError``, because it is this
+    checker's own report and a probe can raise it only by failing inside the guard built to catch it.
     """
+    classes,text=_probe_refusal_vocabulary(adapter)
     try:
         action()
     except BROKEN_PROBE as exc:
         fail("native",f"a refusal probe raised {type(exc).__name__}: {exc} before the pinned library answered")
-    except Exception:
+    except InvalidContract as exc:
+        fail("native",f"a refusal probe for {adapter} reported {exc} instead of the pinned library answering")
+    except classes as exc:
+        if text is not None and text not in str(exc):
+            fail("native",f"a refusal probe for {adapter} raised {type(exc).__name__}: {exc}, which is not the measured refusal {text!r}")
         return True
+    except Exception as exc:
+        fail("native",f"a refusal probe for {adapter} raised {type(exc).__name__}: {exc}, which is not a refusal {adapter} states")
     return False
 
 _SCAPY="2.8.0"
