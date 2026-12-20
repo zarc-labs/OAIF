@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "f7e0b15aa891d19ca5597146dc2b59e527cbb2b5",
+  "source_revision": "ca462693a5e5d1f10767d662aff2856c6d33f563",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -524,8 +524,8 @@
     },
     {
       "path": "oaif/artifacts.py",
-      "sha256": "844d121e24e3c2e2b6966810563d33d3edcaf34d4469de531f3c36aeab6c9b50",
-      "size": 4925
+      "sha256": "1dcf64971b506cdb2f25d3245f8a5ae35573d9717751f38ea2add517cb832f5e",
+      "size": 5032
     },
     {
       "path": "oaif/baseline.py",
@@ -804,8 +804,8 @@
     },
     {
       "path": "tests/test_artifact_classes.py",
-      "sha256": "dcde688ccbfa78debd01ed1d9494e8b1dcc853d1024cca933b7ccf69c4f55cc5",
-      "size": 15507
+      "sha256": "53699e568d8e429dcb14fabf182d3e6d6dd4d90e09f1b52d1fd33a335ee03759",
+      "size": 19158
     },
     {
       "path": "tests/test_assurance_evidence.py",
