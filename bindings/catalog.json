@@ -1764,30 +1764,314 @@
       "exercise_kind": null
     },
     {
-      "id": "REGIONAL-OEM",
-      "name": "Regional and proprietary OEM / supplier APIs",
+      "id": "OEMIF-EU-PASSENGER-OEM",
+      "name": "European passenger car OEM interface evaluation surfaces",
       "layer": "automotive_model",
       "regions": [
-        "Africa",
-        "Latin America",
-        "Middle East",
-        "Oceania",
         "Europe",
-        "North America",
-        "China",
-        "Japan",
-        "South Korea",
-        "India",
-        "Southeast Asia",
         "global"
       ],
-      "reference": "https://github.com/zarc-labs/OAIF/blob/main/bindings/README.md",
+      "reference": "https://developer.mercedes-benz.com/",
       "state": "PLANNED_NOT_TESTED",
       "evidence_basis": "NO_SLICE_RECORDED",
       "profile": null,
       "profile_version": null,
-      "scope": "No executable OAIF binding qualified in this candidate. Measured grounds from the wave-4 probe sweep: this row is a placeholder for proprietary OEM and supplier interfaces rather than a technology with a public grammar, and no rights-cleared artifact was obtained or assessed in the recorded environment; this row asserts no worldwide absence of one and states its publisher authorisation as unassessed. A token scan of the full project-name index (970,681 names from a 50,179,957-byte fetch of pypi.org/simple) returned 118 brand-token projects across tesla, ford, bmw, hyundai, kia, toyota, volvo, porsche, nissan, honda, gm, stellantis, byd, vw, volkswagen, mercedes, teslemetry and carconnectivity, and every one of those that was fetched in the recorded environment is either an unofficial client for the manufacturer's hosted account service or a name collision. An OEM cloud client cannot be exercised in-process without the network calls these slices forbid, and the closest genuinely offline artifact, tesla-protocol 6.3.2 (Apache-2.0, a pure wheel at 358,903 bytes, protobuf bindings that resolve cleanly beside this runner's protobuf 7.37.1), carries in its 505-character description and across 27 releases zero occurrences of unofficial, authorized, proprietary or any rights statement - so no evidence obtained in the recorded environment shows the publisher authorisation this row's own qualification column requires, and one unofficial North American binding set cannot discharge a row whose regions field lists twelve regions. A future row must name the specific OEM and interface and state that the exercise runs the manufacturer's own contract-issued specification and reference implementation under a written redistribution right held by OAIF, in-process against synthetic data, and that no vehicle, OEM cloud account, owner credential, dealer or telemetry service, over-the-air path or OEM approval or interoperability is exercised or implied.",
-      "qualification": "Obtain publisher authorization and exact native specification; no inferred access or compliance",
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-EU-PASSENGER-OEM, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: developer surfaces published by Audi, BMW, JLR, Mercedes-Benz, Polestar, Porsche, Renault, Stellantis, Volvo Cars and Volkswagen Group. VERSION: no European OEM page read this session states an edition; the corporate and developer documents name products, not interfaces. PERMISSION: no published interface was readable, so no permission basis exists to map from. MAPPING: 6 of 10 member records yielded a document this session could read, and none of them names an interface definition, so no OAIF core member has an admitted mapping here and none is drafted from an organization's name.  EVIDENCE: 10 member records in the register each carry a measured publisher endpoint: 5 public_source_read_this_session, 3 source_refused_this_session, 1 source_serves_browser_runtime_this_session, 1 source_unreachable_this_session. No fetched document in this group named an edition token. Every count is an HTTP measurement from this host on 2026-12-20, which says what was reachable and nothing about the organization's engineering. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Obtain a written vehicle interface specification from each member -- starting with Audi, BMW, JLR -- together with the written interoperability permission that covers it, then bind one profile, record a host exchange and state the edition the run used",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-NA-PASSENGER-OEM",
+      "name": "North American passenger and light-truck OEM interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "North America",
+        "global"
+      ],
+      "reference": "https://developer.gm.com/",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-NA-PASSENGER-OEM, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: developer surfaces published by Ford, General Motors, Lucid, Rivian and Tesla. VERSION: the only version token this assessment holds for the group is the public index project 6.3.2, not an OEM interface edition. PERMISSION: two portals answered as application shells and one refused this host entirely, so the permission basis is unrecorded for every member. MAPPING: 4 of 5 member records yielded a document this session could read, and none of them names an interface definition, so no OAIF core member has an admitted mapping here and none is drafted from an organization's name.  EVIDENCE: 5 member records in the register each carry a measured publisher endpoint: 3 public_source_read_this_session, 1 source_refused_this_session, 1 source_serves_browser_runtime_this_session. Edition tokens read from a fetched document: 6.3.2. Every count is an HTTP measurement from this host on 2026-12-20, which says what was reachable and nothing about the organization's engineering. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Obtain the developer programme terms and an API catalogue listing for each member -- starting with Ford, General Motors, Lucid -- together with the written interoperability permission that covers it, then bind one profile, record a host exchange and state the edition the run used",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-JP-PASSENGER-OEM",
+      "name": "Japanese passenger and commercial OEM interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "Japan",
+        "global"
+      ],
+      "reference": "https://global.toyota/en/",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-JP-PASSENGER-OEM, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: connected-vehicle surfaces published by Honda, Hino, Isuzu, Mazda, Mitsubishi Motors, Nissan, Subaru, Suzuki, Toyota and Woven by Toyota. VERSION: no Japanese OEM page read this session names an interface edition. PERMISSION: one member refused this host and another is unreachable from it, so no access term was read for the group. MAPPING: 8 of 10 member records yielded a document this session could read, and none of them names an interface definition, so no OAIF core member has an admitted mapping here and none is drafted from an organization's name.  EVIDENCE: 10 member records in the register each carry a measured publisher endpoint: 8 public_source_read_this_session, 1 source_refused_this_session, 1 source_unreachable_this_session. No fetched document in this group named an edition token. Every count is an HTTP measurement from this host on 2026-12-20, which says what was reachable and nothing about the organization's engineering. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Obtain the connected-vehicle interface document each member publishes or confirms that it publishes none -- starting with Hino, Honda, Isuzu -- together with the written interoperability permission that covers it, then bind one profile, record a host exchange and state the edition the run used",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-KR-PASSENGER-OEM",
+      "name": "Korean OEM and mobility software interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "South Korea",
+        "global"
+      ],
+      "reference": "https://www.hyundai.com/worldwide/en",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-KR-PASSENGER-OEM, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: connected-vehicle surfaces published by Genesis, Hyundai, Hyundai Mobis, Kia and Pleos. VERSION: no Korean OEM page read this session names an interface edition. PERMISSION: the group's software platform is unreachable from this host and its second member returns not-found documents, so no permission basis was read. MAPPING: 3 of 5 member records yielded a document this session could read, and none of them names an interface definition, so no OAIF core member has an admitted mapping here and none is drafted from an organization's name.  EVIDENCE: 5 member records in the register each carry a measured publisher endpoint: 3 public_source_read_this_session, 1 source_not_found_this_session, 1 source_unreachable_this_session. No fetched document in this group named an edition token. Every count is an HTTP measurement from this host on 2026-12-20, which says what was reachable and nothing about the organization's engineering. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Obtain a reachable publisher endpoint for each member and record the interface edition it names -- starting with Genesis, Hyundai, Hyundai Mobis -- together with the written interoperability permission that covers it, then bind one profile, record a host exchange and state the edition the run used",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-CN-PASSENGER-OEM",
+      "name": "Chinese OEM interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "China",
+        "global"
+      ],
+      "reference": "https://www.bydglobal.com/",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-CN-PASSENGER-OEM, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: vehicle and cloud surfaces published by BYD, Changan, Chery, Geely, Great Wall Motor, Huawei, Li Auto, NIO, SAIC Motor, XPeng and Xiaomi. VERSION: no Chinese OEM page read this session names an interface edition. PERMISSION: every fetched document is a corporate or consumer site carrying no interoperability term, and one member is an ecosystem clause rather than an organization. MAPPING: 11 of 11 member records yielded a document this session could read, and none of them names an interface definition, so no OAIF core member has an admitted mapping here and none is drafted from an organization's name.  EVIDENCE: 11 member records in the register each carry a measured publisher endpoint: 11 public_source_read_this_session. No fetched document in this group named an edition token. Every count is an HTTP measurement from this host on 2026-12-20, which says what was reachable and nothing about the organization's engineering. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Obtain the account-service contract and message definitions each member offers to third-party integrators -- starting with BYD, Changan, Chery -- together with the written interoperability permission that covers it, then bind one profile, record a host exchange and state the edition the run used",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-IN-PASSENGER-OEM",
+      "name": "Indian OEM interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "India",
+        "global"
+      ],
+      "reference": "https://www.mahindra.com/",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-IN-PASSENGER-OEM, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: vehicle and tracking surfaces published by Ashok Leyland, Ather, Eicher, Maruti Suzuki, Mahindra and Tata Motors. VERSION: no Indian OEM page read this session names an interface edition. PERMISSION: one member returned an interstitial challenge instead of a document and two roots returned 114-byte stubs, so no permission basis was read. MAPPING: 5 of 6 member records yielded a document this session could read, and none of them names an interface definition, so no OAIF core member has an admitted mapping here and none is drafted from an organization's name.  EVIDENCE: 6 member records in the register each carry a measured publisher endpoint: 5 public_source_read_this_session, 1 source_refused_this_session. No fetched document in this group named an edition token. Every count is an HTTP measurement from this host on 2026-12-20, which says what was reachable and nothing about the organization's engineering. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Obtain the tracking and telematics interface editions each member declares, then record the relation to the listed AIS-140 target -- starting with Ashok Leyland, Ather, Eicher -- together with the written interoperability permission that covers it, then bind one profile, record a host exchange and state the edition the run used",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-COMMERCIAL-VEHICLE",
+      "name": "Commercial and specialty vehicle interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.daimlertruck.com/",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-COMMERCIAL-VEHICLE, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: fleet and machine surfaces published by Caterpillar, Coretura, Daimler Truck, Deere, Iveco, Komatsu, PACCAR, TRATON and Volvo Group. VERSION: no commercial vehicle page read this session names an interface edition; the agricultural and off-road families are covered by listed ISOBUS, J1939 and FMS targets instead. PERMISSION: the fetched documents are equipment catalogues with no access term, and the mission's agricultural machinery supplier clause names no organization. MAPPING: 9 of 9 member records yielded a document this session could read, and none of them names an interface definition, so no OAIF core member has an admitted mapping here and none is drafted from an organization's name.  EVIDENCE: 9 member records in the register each carry a measured publisher endpoint: 9 public_source_read_this_session. No fetched document in this group named an edition token. Every count is an HTTP measurement from this host on 2026-12-20, which says what was reachable and nothing about the organization's engineering. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Obtain the fleet and machine bus specifications each member publishes, then record how they meet J1939, FMS and ISOBUS -- starting with Caterpillar, Coretura, Daimler Truck -- together with the written interoperability permission that covers it, then bind one profile, record a host exchange and state the edition the run used",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-TIER1-SUPPLIER",
+      "name": "Tier 1 supplier interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.bosch-mobility.com/",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-TIER1-SUPPLIER, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: component and domain-controller surfaces published by AUMOVIO, Aisin, Aptiv, Bosch, Denso, ETAS, Forvia, Harman, Magna, Visteon and ZF. VERSION: no supplier page read this session names an interface edition; the fetched documents carry product names only. PERMISSION: two members refused this host, so their access terms were never read, and the remaining documents state none. MAPPING: 10 of 12 member records yielded a document this session could read, and none of them names an interface definition, so no OAIF core member has an admitted mapping here and none is drafted from an organization's name.  EVIDENCE: 12 member records in the register each carry a measured publisher endpoint: 10 public_source_read_this_session, 2 source_refused_this_session. No fetched document in this group named an edition token. Every count is an HTTP measurement from this host on 2026-12-20, which says what was reachable and nothing about the organization's engineering. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Obtain the component and domain-controller API documents each member makes available to integration partners -- starting with AUMOVIO, Aisin, Aptiv -- together with the written interoperability permission that covers it, then bind one profile, record a host exchange and state the edition the run used",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-SILICON-COMPUTING",
+      "name": "Semiconductor and compute platform interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://developer.nvidia.com/drive",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-SILICON-COMPUTING, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: board and SDK surfaces published by AMD, Arm, Infineon, Intel, Mobileye, NVIDIA, NXP, Qualcomm, Renesas, RISC-V, STMicroelectronics and Texas Instruments. VERSION: the ratified RISC-V specification index and the Arm architecture page name no release number in the fetched documents. PERMISSION: SDK download surfaces sit behind agreements this assessment did not accept, and two members are unreachable or return not-found documents. MAPPING: 9 of 12 member records yielded a document this session could read, and none of them names an interface definition, so no OAIF core member has an admitted mapping here and none is drafted from an organization's name.  EVIDENCE: 12 member records in the register each carry a measured publisher endpoint: 9 public_source_read_this_session, 1 source_not_found_this_session, 1 source_refused_this_session, 1 source_unreachable_this_session. No fetched document in this group named an edition token. Every count is an HTTP measurement from this host on 2026-12-20, which says what was reachable and nothing about the organization's engineering. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Obtain the board support package interface document each member distributes, with the release it belongs to -- starting with AMD, Arm, Infineon -- together with the written interoperability permission that covers it, then bind one profile, record a host exchange and state the edition the run used",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-ENGINEERING-TOOLCHAIN",
+      "name": "Engineering and toolchain interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.vector.com/int/en/products/products-a-z/",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-ENGINEERING-TOOLCHAIN, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: tool and format surfaces published by ANSYS, AVL, Applied Intuition, Cadence, DSPACE, Elektrobit, ETAS, FEV, IPG Automotive, Lauterbach, MathWorks, Modelon, Siemens, Synopsys and Vector. VERSION: no toolchain page read this session names the edition of an exchange format; the simulation and measurement formats those tools consume are already listed targets. PERMISSION: the fetched portfolio and product pages carry no redistribution or interoperability term, and one member refused this host on both paths. MAPPING: 13 of 14 member records yielded a document this session could read, and none of them names an interface definition, so no OAIF core member has an admitted mapping here and none is drafted from an organization's name.  EVIDENCE: 14 member records in the register each carry a measured publisher endpoint: 13 public_source_read_this_session, 1 source_refused_this_session. No fetched document in this group named an edition token. Every count is an HTTP measurement from this host on 2026-12-20, which says what was reachable and nothing about the organization's engineering. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Obtain the exchange-format specification and version each member's tools read or write -- starting with AVL, Ansys, Applied Intuition -- together with the written interoperability permission that covers it, then bind one profile, record a host exchange and state the edition the run used",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-OS-MIDDLEWARE",
+      "name": "Operating system and middleware interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.autosar.org/standards/classic-platform",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-OS-MIDDLEWARE, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: platform surfaces published by Eclipse SDV, FreeRTOS, INTEGRITY, Linux, QNX, Ubuntu and VxWorks. VERSION: the read editions are VxWorks 653 as a profile designation and Zephyr v4.4.0 labelled current beside a 6.0.0 asset path; the remaining documents name none. PERMISSION: the fetched documents are product and archive pages; the middleware bodies this row names publish their own terms and this register records none of them. MAPPING: 10 of 12 member records yielded a document this session could read, and none of them names an interface definition, so no OAIF core member has an admitted mapping here and none is drafted from an organization's name.  EVIDENCE: 12 member records in the register each carry a measured publisher endpoint: 10 public_source_read_this_session, 1 source_not_found_this_session, 1 source_refused_this_session. Edition tokens read from a fetched document: 1.4, 653, R26-11, v4.4.0. Every count is an HTTP measurement from this host on 2026-12-20, which says what was reachable and nothing about the organization's engineering. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Record the release and interface contract each member publishes, then pin the edition a future slice exercises -- starting with AUTOSAR, Eclipse SDV, FreeRTOS -- together with the written interoperability permission that covers it, then bind one profile, record a host exchange and state the edition the run used",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-AFRICA-ECOSYSTEM",
+      "name": "African automotive ecosystem interface evaluation scope",
+      "layer": "automotive_model",
+      "regions": [
+        "Africa"
+      ],
+      "reference": "https://github.com/zarc-labs/OAIF/blob/main/research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-AFRICA-ECOSYSTEM, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: no interface identity: the region names no organization. VERSION: no version to state for a region that names no organization. PERMISSION: no permission basis exists to record for an unnamed counterparty. MAPPING: no mapping is proposed: this row carries no organization record with a publisher document, so there is no semantic surface to place beside an interface.  EVIDENCE: the evidence for this row is the absence of a named organization in mission section 9, recorded in this register rather than in an external document, alongside the predecessor row's own claim of this region. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Identify a named Africa organization in this scope, record the interface document and permission basis it publishes, then bind one profile before any mapping is claimed for OEMIF-AFRICA-ECOSYSTEM",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-LATIN-AMERICA-ECOSYSTEM",
+      "name": "Latin American automotive ecosystem interface evaluation scope",
+      "layer": "automotive_model",
+      "regions": [
+        "Latin America"
+      ],
+      "reference": "https://github.com/zarc-labs/OAIF/blob/main/research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-LATIN-AMERICA-ECOSYSTEM, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: no interface identity: the region names no organization. VERSION: no version to state for a region that names no organization. PERMISSION: no permission basis exists to record for an unnamed counterparty. MAPPING: no mapping is proposed: this row carries no organization record with a publisher document, so there is no semantic surface to place beside an interface.  EVIDENCE: the evidence for this row is the absence of a named organization in mission section 9, recorded in this register rather than in an external document, alongside the predecessor row's own claim of this region. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Identify a named Latin America organization in this scope, record the interface document and permission basis it publishes, then bind one profile before any mapping is claimed for OEMIF-LATIN-AMERICA-ECOSYSTEM",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-MIDDLE-EAST-ECOSYSTEM",
+      "name": "Middle East automotive ecosystem interface evaluation scope",
+      "layer": "automotive_model",
+      "regions": [
+        "Middle East"
+      ],
+      "reference": "https://github.com/zarc-labs/OAIF/blob/main/research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-MIDDLE-EAST-ECOSYSTEM, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: no interface identity: the region names no organization. VERSION: no version to state for a region that names no organization. PERMISSION: no permission basis exists to record for an unnamed counterparty. MAPPING: no mapping is proposed: this row carries no organization record with a publisher document, so there is no semantic surface to place beside an interface.  EVIDENCE: the evidence for this row is the absence of a named organization in mission section 9, recorded in this register rather than in an external document, alongside the predecessor row's own claim of this region. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Identify a named Middle East organization in this scope, record the interface document and permission basis it publishes, then bind one profile before any mapping is claimed for OEMIF-MIDDLE-EAST-ECOSYSTEM",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-OCEANIA-ECOSYSTEM",
+      "name": "Oceanian automotive ecosystem interface evaluation scope",
+      "layer": "automotive_model",
+      "regions": [
+        "Oceania"
+      ],
+      "reference": "https://github.com/zarc-labs/OAIF/blob/main/research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-OCEANIA-ECOSYSTEM, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: no interface identity: the region names no organization. VERSION: no version to state for a region that names no organization. PERMISSION: no permission basis exists to record for an unnamed counterparty. MAPPING: no mapping is proposed: this row carries no organization record with a publisher document, so there is no semantic surface to place beside an interface.  EVIDENCE: the evidence for this row is the absence of a named organization in mission section 9, recorded in this register rather than in an external document, alongside the predecessor row's own claim of this region. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Identify a named Oceania organization in this scope, record the interface document and permission basis it publishes, then bind one profile before any mapping is claimed for OEMIF-OCEANIA-ECOSYSTEM",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-SOUTHEAST-ASIA-ECOSYSTEM",
+      "name": "Southeast Asian automotive ecosystem interface evaluation scope",
+      "layer": "automotive_model",
+      "regions": [
+        "Southeast Asia"
+      ],
+      "reference": "https://github.com/zarc-labs/OAIF/blob/main/research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-SOUTHEAST-ASIA-ECOSYSTEM, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: no interface identity: the region names no organization. VERSION: no version to state for a region that names no organization. PERMISSION: no permission basis exists to record for an unnamed counterparty. MAPPING: no mapping is proposed: this row carries no organization record with a publisher document, so there is no semantic surface to place beside an interface.  EVIDENCE: the evidence for this row is the absence of a named organization in mission section 9, recorded in this register rather than in an external document, alongside the predecessor row's own claim of this region. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Identify a named Southeast Asia organization in this scope, record the interface document and permission basis it publishes, then bind one profile before any mapping is claimed for OEMIF-SOUTHEAST-ASIA-ECOSYSTEM",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-GLOBAL-EMERGING-ECOSYSTEM",
+      "name": "Global emerging ecosystem and standards body interface evaluation scope",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://github.com/zarc-labs/OAIF/blob/main/research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-GLOBAL-EMERGING-ECOSYSTEM, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: no interface identity: the mission's closing clause names no organization. VERSION: no version to state for an unnamed ecosystem. PERMISSION: no permission basis exists to record for an unnamed counterparty. MAPPING: no mapping is proposed: this row carries no organization record with a publisher document, so there is no semantic surface to place beside an interface.  EVIDENCE: the evidence for this row is the absence of a named organization in mission section 9, recorded in this register rather than in an external document, alongside the predecessor row's own claim of this region. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Identify a named global organization in this scope, record the interface document and permission basis it publishes, then bind one profile before any mapping is claimed for OEMIF-GLOBAL-EMERGING-ECOSYSTEM",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "exercise_kind": null
+    },
+    {
+      "id": "OEMIF-PACKAGE-INDEX-EVIDENCE",
+      "name": "Public package index evidence for OEM-adjacent interface packages",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://pypi.org/simple/",
+      "state": "PLANNED_NOT_TESTED",
+      "evidence_basis": "NO_SLICE_RECORDED",
+      "profile": null,
+      "profile_version": null,
+      "scope": "No executable OAIF binding qualified in this candidate. Member of the OEM interface evaluation family oaif.oem-interface-evaluation/2026-12-20, record OEMIF-PACKAGE-INDEX-EVIDENCE, which replaces the single REGIONAL-OEM placeholder under mission section 5: interface identity, version, permission basis, mapping disposition, evidence and qualification requirement are stated per row instead of asserted for twelve regions at once. INTERFACE: the package index carries 118 manufacturer-brand project names, of which one offline artifact (tesla-protocol 6.3.2) was readable. VERSION: 6.3.2 is the artifact edition the scan recorded and it is not an OEM interface edition. PERMISSION: the scanned artifact states no rights position, and an unofficial client for a hosted account service confers no permission on this repository. MAPPING: no mapping is proposed: this row carries no organization record with a publisher document, so there is no semantic surface to place beside an interface.  EVIDENCE: The wave-4 measurement this repository carries scanned the full public package index name index: 970,681 project names from a 50,179,957-byte fetch of pypi.org/simple, of which 118 carry a manufacturer brand token drawn from tesla, ford, bmw, hyundai, kia, toyota, volvo, porsche, nissan, honda, gm, stellantis, byd, vw, volkswagen, mercedes, teslemetry and carconnectivity. Every branded project fetched in the recorded environment is either an unofficial client for a hosted account service or a name collision. The closest genuinely offline artifact, tesla-protocol 6.3.2, is a pure wheel of 358,903 bytes whose protobuf bindings resolve beside this runner, and whose 505-character description and 27 releases contain zero occurrences of unofficial, authorized, proprietary or any rights statement. The scan was run against https://pypi.org/simple/ and contacted no manufacturer service. Regions are research scope, not a market, regulatory or homologation claim, and no row here claims access to a proprietary interface.",
+      "qualification": "Re-run the index scan against the current package listing and record which brand names resolve to a genuine offline interface definition rather than an account client",
       "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL",
       "exercise_kind": null
     }
