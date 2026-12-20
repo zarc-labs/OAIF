@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "f7e0b15aa891d19ca5597146dc2b59e527cbb2b5",
+  "source_revision": "82e91527dcb3a9ee78cabc1455bfaa93dbea0233",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -1014,8 +1014,8 @@
     },
     {
       "path": "tests/test_traceability.py",
-      "sha256": "27d58175932bfff4a6bed460b4199de177224e399d60a2aa3bfee43a8e198311",
-      "size": 9786
+      "sha256": "5f32d2418678c5748b9e9165049ac3ddb35ed7b7c8e22977d4ba73ce0bd8497e",
+      "size": 15647
     },
     {
       "path": "tests/test_value.py",
