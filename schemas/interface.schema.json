@@ -695,6 +695,7 @@
       ]
     },
     "facets": {
+      "description": "The facet key set is closed and enumerated. additionalProperties is false on this node, so a key the specification does not define is refused rather than carried, and no patternProperties block exists anywhere in the published schema tree: tests/test_artifact_classes.py refuses one if it appears. The closed set is what a safety reader expects of a facet map, and it is the same key set oaif/models.py maps one specialized clause per facet. The single declared freeform exception in this tree is properties/extensions, whose values are caller-owned and whose keys are bounded by the artifact identity shape and by maxProperties; that exception is named here and gated there, and every other key-carrying map constrains propertyNames and bounds cardinality.",
       "type": "object",
       "properties": {
         "resource": {
@@ -1014,14 +1015,17 @@
           "additionalProperties": false
         },
         "safety": {
+          "description": "A documentation record, and the non-claim is recorded here. These four fields carry what an author declares about the operating context, the assumptions it rests on, the response to a failure and the evidence it points at. Nothing in this facet is computed, verified, compared or adjudicated anywhere in this repository: oaif/contract.py refuses a contract with a physical-effect member that omits this facet, refuses a physical-effect contract whose timing class is soft, and refuses a failure_response that is a word standing in for a declaration, and that is the whole of what is checked. No field named 'safety' asserts a safety analysis, a hazard assessment, an assurance level, a qualification or an approval, and a reader must not infer any of them from the presence or the content of this facet. The facet keeps its published key rather than being renamed safety_notes because schemas/profiles.json declares it by that key in the safety profile's required_facets and oaif/contract.py addresses facets.safety.failure_response by that path; both files are owned outside this change and a rename would be a normative change to a published model, so the bounded-fields-and-recorded-non-claim limb is the one taken here.",
           "type": "object",
           "properties": {
             "context": {
+              "description": "Declared operating context in prose. Bounded by length only; no analysis content is asserted or measured.",
               "type": "string",
               "minLength": 1,
               "maxLength": 4096
             },
             "assumptions": {
+              "description": "Declared assumptions, bounded in count and in length. They are statements an author makes, not verified premises.",
               "type": "array",
               "items": {
                 "type": "string",
@@ -1033,11 +1037,13 @@
               "uniqueItems": true
             },
             "failure_response": {
+              "description": "The declared response to a failure. oaif/contract.py applies its soft-pin refusal to this one field on a physical-effect contract; that is a check that the field names something concrete, not a check that the response is adequate.",
               "type": "string",
               "minLength": 1,
               "maxLength": 4096
             },
             "evidence_ref": {
+              "description": "A reference the author points at. No digest, no retrieval and no verification of the referenced evidence is performed or claimed here.",
               "type": "string",
               "minLength": 1,
               "maxLength": 4096

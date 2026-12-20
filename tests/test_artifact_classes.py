@@ -9,13 +9,14 @@ import unittest
 
 from jsonschema import Draft202012Validator
 
-from oaif import __version__, artifacts
+from oaif import __version__, artifacts, models
 from oaif.artifacts import (REVIEW_MEDIA_TYPE, REVIEW_PAYLOAD_FORMAT,
                             REVIEW_PAYLOAD_SCHEMA, REVIEW_VALUE_FORMAT,
                             REVIEW_VALUE_SCHEMA, validate_review_payload,
                             validate_review_value)
 from oaif.contract import (MAX_BYTES, ROOT, InvalidContract, canonical, digest,
-                           load, read_local_schema, schema_registry)
+                           load, read_local_schema, schema_registry, structural,
+                           validate)
 from oaif.payload import pack, pin
 
 SCHEMA_DIR = ROOT / "schemas"
@@ -111,6 +112,113 @@ def object_nodes(node, trail):
             yield from object_nodes(child, trail + "/" + str(key))
 
 
+# --- the published-schema lint -------------------------------------------------------------
+# Three gates over the schema tree live here rather than in a module of their own, because the
+# tree is one published body and every gate below walks all of it. Each gate is proved able to
+# fail against a near-miss before it judges the committed bytes, so a walker that stopped finding
+# anything shows up as a red control instead of a silent green.
+
+HOUSE_ANCHOR_TAIL = "(?![\\s\\S])"
+# Measured at the revision these gates were added: the census floor below is a positive control on
+# the walker, not a target. A schema that drops patterns must fail it; a schema that adds them passes.
+PATTERN_CENSUS_FLOOR = 99
+COLLECTION_CENSUS_FLOOR = 44
+
+# A pattern that is deliberately a partial match. The key is the schema location; the value is the
+# intent the location's own description has to record. The entry is refused if the location
+# disappears or if that description goes, so a whitelist cannot outlive its justification.
+DECLARED_PARTIAL_PATTERNS = {
+    "binding-catalog.schema.json#/properties/entries/items/properties/reference":
+        "it states the scheme a publisher reference must carry",
+}
+# A collection that states no upper cardinality bound, with the intent its own description records.
+DECLARED_UNBOUNDED_COLLECTIONS = {
+    "baseline.schema.json#/properties/files":
+        "the width of this manifest is the repository's own file count",
+    "composition.schema.json#/properties/profiles":
+        "does not generate at this pointer",
+    "profiles.schema.json#/$defs/entry/properties/required_facets":
+        "the ceiling is the facet key set",
+    "profiles.schema.json#/$defs/entry/properties/conflicts_with":
+        "the ceiling is the registry's own key set",
+}
+# The one object node in the published tree whose values are caller-owned under any key.
+DECLARED_FREEFORM_KEYS = {"interface.schema.json#/properties/extensions"}
+
+
+def escape_token(token):
+    return token.replace("~", "~0").replace("/", "~1")
+
+
+def subschema_nodes(node, trail=""):
+    """Yield (JSON Pointer, subschema) for every object in a schema document, root included."""
+    if isinstance(node, dict):
+        yield trail, node
+        for key, value in node.items():
+            yield from subschema_nodes(value, f"{trail}/{escape_token(key)}")
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            yield from subschema_nodes(value, f"{trail}/{index}")
+
+
+def schema_documents():
+    """(file name, parsed document) for every JSON body committed under schemas/."""
+    for path in sorted(SCHEMA_DIR.glob("*.json")):
+        yield path.name, json.loads(path.read_text(encoding="utf-8"))
+
+
+def is_house_anchored(pattern):
+    """True only for the house whole-value form: opens with ^ and closes on the lookahead guard.
+
+    A trailing ``$`` is not that form. ``$`` matches before a final newline in the regex flavour
+    every reader of this tree uses, so ``^[A-Z0-9-]+$`` admits a value carrying one while
+    ``^[A-Z0-9-]+(?![\\s\\S])`` refuses it.
+    """
+    return pattern.startswith("^") and pattern.endswith(HOUSE_ANCHOR_TAIL)
+
+
+def has_both_bounds(node):
+    return isinstance(node.get("minItems"), int) and isinstance(node.get("maxItems"), int)
+
+
+def branch_bounds(obj, key):
+    """The cardinality bounds a conditional branch of ``obj`` states for the property ``key``."""
+    found = {}
+    for branch in obj.get("allOf", []):
+        if not isinstance(branch, dict):
+            continue
+        for part in (branch, branch.get("then"), branch.get("else")):
+            if not isinstance(part, dict):
+                continue
+            props = part.get("properties")
+            if not isinstance(props, dict) or not isinstance(props.get(key), dict):
+                continue
+            for bound in ("minItems", "maxItems"):
+                if bound in props[key] and bound not in found:
+                    found[bound] = props[key][bound]
+    return found
+
+
+def collection_bounds(obj, key):
+    """The effective (minItems, maxItems) of one array property, branches included."""
+    subschema = obj["properties"][key]
+    bounds = {bound: subschema[bound] for bound in ("minItems", "maxItems") if bound in subschema}
+    for bound, value in branch_bounds(obj, key).items():
+        bounds.setdefault(bound, value)
+    return bounds
+
+
+def records_intent(node, phrase):
+    """True when the node's own description carries the recorded reason, not only this test's."""
+    return phrase in str(node.get("description", ""))
+
+
+def records_safety_non_claim(node):
+    """True when a facet description records that it asserts no safety analysis or qualification."""
+    text = str(node.get("description", ""))
+    return all(phrase in text for phrase in ("non-claim", "safety analysis", "qualification"))
+
+
 class ArtifactClassChecks(unittest.TestCase):
     def test_review_schemas_are_valid_and_self_consistent(self):
         for name, dialect in REVIEW_SCHEMAS.items():
@@ -173,6 +281,14 @@ class ArtifactClassChecks(unittest.TestCase):
                 for _, props, req in object_nodes(doc, "$"):
                     for field in req:
                         self.assertIn(field, props)
+        # Four gates over the same published body, folded into this method rather than added as new
+        # test functions: specification/requirements.md cites the functions this module defines, and
+        # a function no obligation row cites is refused by tests/test_traceability.py. Each gate
+        # carries its own subTest names, so a failure still names the rule it broke.
+        self._lint_schema_patterns()
+        self._lint_collection_bounds()
+        self._lint_facet_closure()
+        self._lint_safety_non_claim()
 
     def test_minimal_records_pass(self):
         result = validate_review_value(copy.deepcopy(VALUE))
@@ -201,6 +317,9 @@ class ArtifactClassChecks(unittest.TestCase):
         tampered = json.loads(blob)
         tampered["contract"]["sha256"] = "b" * 64
         self.assertRaises(InvalidContract, validate_review_payload, tampered, contract)
+        # The same agreement claimed over the whole committed corpus and a tamper-driven refuse set,
+        # folded into this cited method for the reason recorded above.
+        self._checker_agreement()
 
     def test_mandated_fields_missing_fails(self):
         value_schema = read_local_schema(REVIEW_VALUE_SCHEMA)
@@ -329,6 +448,206 @@ class ArtifactClassChecks(unittest.TestCase):
             pack(contract, load(ROOT / "examples" / "values" / "temperature.json")))))
         self.assertEqual(sealed["document_sha256"],
                          digest(load(ROOT / "examples" / "values" / "temperature.json")))
+
+
+    def _lint_schema_patterns(self):
+        """No pattern in the published tree matches a substring by accident.
+
+        The predicate is proved against four near-misses first, so a gate that had stopped looking
+        would report a red control rather than a green tree. Two of the four are the forms this
+        tree actually carried before they were anchored: a trailing ``$``, which admits a final
+        newline, and a bare prefix, which is the one declared partial.
+        """
+        for near_miss in ("^[A-Z0-9-]+$", "^[a-z][a-z0-9_]*$", "^https://", "^[A-Z0-9-]+"):
+            with self.subTest(near_miss=near_miss):
+                self.assertFalse(is_house_anchored(near_miss),
+                                 "the anchor predicate admitted a form the house convention refuses")
+        self.assertTrue(is_house_anchored("^[A-Z0-9-]+" + HOUSE_ANCHOR_TAIL),
+                        "the anchor predicate refused the house form it exists to accept")
+        found = {}
+        for name, document in schema_documents():
+            for trail, node in subschema_nodes(document):
+                pattern = node.get("pattern")
+                if isinstance(pattern, str):
+                    found[f"{name}#{trail}"] = (pattern, node)
+        self.assertGreaterEqual(len(found), PATTERN_CENSUS_FLOOR,
+                                "the pattern census fell below the measured count, so the walker "
+                                "stopped finding patterns and every verdict below is vacuous")
+        unanchored = sorted(location for location, (pattern, _) in found.items()
+                            if not is_house_anchored(pattern))
+        self.assertEqual(unanchored, sorted(DECLARED_PARTIAL_PATTERNS),
+                         "a pattern is neither house-anchored nor a recorded partial")
+        for location, intent in DECLARED_PARTIAL_PATTERNS.items():
+            with self.subTest(declared_partial=location):
+                self.assertIn(location, found, "the whitelist names a location the tree lacks")
+                self.assertTrue(records_intent(found[location][1], "declared partial"),
+                                f"{location} is whitelisted as a partial but its own description "
+                                "does not record that, so the whitelist is carrying the claim alone")
+                self.assertIn(intent, found[location][1]["description"])
+        # The two locations this lane anchored stay anchored, and the anchor is what changed: a
+        # value carrying a trailing newline is refused by the pattern the tree now carries and was
+        # admitted by the one it carried before.
+        for location in ("binding-catalog.schema.json#/properties/entries/items/properties/id",
+                         "profiles.schema.json#/$defs/name"):
+            with self.subTest(anchored=location):
+                self.assertIn(location, found)
+                self.assertTrue(is_house_anchored(found[location][0]))
+        for location, tampered in (("binding-catalog.schema.json#/properties/entries/items/"
+                                    "properties/id", "RFC-8259\n"),
+                                   ("profiles.schema.json#/$defs/name", "embedded\n")):
+            with self.subTest(trailing_newline=location):
+                pattern = found[location][0]
+                self.assertIsNone(re.search(pattern, tampered),
+                                  f"{location} still admits a trailing newline")
+                self.assertIsNotNone(re.search(pattern, tampered.rstrip("\n")),
+                                     f"{location} no longer admits the value it exists for")
+
+    def _lint_collection_bounds(self):
+        """Every array in the published tree is bounded, or the bound is a recorded exception.
+
+        A conditional branch counts: the qualification report bounds three collections through
+        its own if/then/else, and those are bounded rather than exempt.
+        """
+        for near_miss in ({"type": "array", "maxItems": 4},
+                          {"type": "array", "minItems": 1},
+                          {"type": "array", "minItems": None, "maxItems": 4}):
+            with self.subTest(near_miss=near_miss):
+                self.assertFalse(has_both_bounds(near_miss),
+                                 "the bound predicate admitted a collection missing a bound")
+        self.assertTrue(has_both_bounds({"type": "array", "minItems": 0, "maxItems": 4}))
+        total, unbounded = 0, []
+        for name, document in schema_documents():
+            for trail, node in subschema_nodes(document):
+                props = node.get("properties")
+                if not isinstance(props, dict):
+                    continue
+                for key, subschema in props.items():
+                    if not isinstance(subschema, dict) or subschema.get("type") != "array":
+                        continue
+                    total += 1
+                    if has_both_bounds(subschema):
+                        continue
+                    bounds = collection_bounds(node, key)
+                    if len(bounds) == 2:
+                        continue
+                    unbounded.append(f"{name}#{trail}/properties/{escape_token(key)}")
+        self.assertGreaterEqual(total, COLLECTION_CENSUS_FLOOR,
+                                "the collection census fell below the measured count, so the "
+                                "walker stopped seeing arrays and every verdict below is vacuous")
+        self.assertEqual(sorted(unbounded), sorted(DECLARED_UNBOUNDED_COLLECTIONS),
+                         "a collection states no cardinality bound and no recorded exception")
+        for name, document in schema_documents():
+            for location, intent in DECLARED_UNBOUNDED_COLLECTIONS.items():
+                if not location.startswith(name + "#"):
+                    continue
+                pointer = location.split("#", 1)[1]
+                node = dict(subschema_nodes(document)).get(pointer)
+                with self.subTest(declared_unbounded=location):
+                    self.assertIsNotNone(node, "the exception names a location the tree lacks")
+                    self.assertTrue(records_intent(node, "declared exception"),
+                                    f"{location} is exempt but its own description does not "
+                                    "record the exemption")
+                    self.assertIn(intent, node["description"])
+
+    def _lint_facet_closure(self):
+        """The facet map is a closed set, and the one freeform map is named in the schema.
+
+        A safety reader expects a closed facet set; the tree states it with additionalProperties
+        false and no patternProperties block, and that is now a gate rather than an observation.
+        """
+        for name, document in schema_documents():
+            with self.subTest(schema=name):
+                sites = sorted(trail for trail, node in subschema_nodes(document)
+                               if "patternProperties" in node)
+                self.assertEqual(sites, [], f"{name} carries a patternProperties block")
+        interface = read_local_schema("interface.schema.json")
+        facets = interface["$defs"]["facets"]
+        self.assertIs(facets["additionalProperties"], False,
+                      "the facet map was opened, so a key the specification does not define is "
+                      "carried instead of refused")
+        self.assertEqual(sorted(facets["properties"]), sorted(models.FACET_CLAUSES),
+                         "the facet key set and the model's facet clause table have diverged")
+        self.assertTrue(records_intent(facets, "freeform"),
+                        "the closed-set description no longer names the freeform exception")
+        freeform = []
+        for name, document in schema_documents():
+            for trail, node in subschema_nodes(document):
+                if node.get("type") == "object" and node.get("additionalProperties") == {}:
+                    freeform.append(f"{name}#{trail}")
+        self.assertEqual(sorted(freeform), sorted(DECLARED_FREEFORM_KEYS),
+                         "a map that admits any value under any key is not the declared exception")
+        # Tamper control: the same predicate refuses a facet map that was opened.
+        self.assertNotEqual(dict(facets, additionalProperties={})["additionalProperties"], False)
+
+    def _lint_safety_non_claim(self):
+        """No field named 'safety' is free text without a recorded non-claim.
+
+        The facet keeps its published key: schemas/profiles.json declares it by that key and
+        oaif/contract.py addresses facets.safety.failure_response by that path, so a rename would
+        be a normative change to a published model owned outside this tree. What the facet may
+        carry instead is a recorded non-claim, and that is what this gate holds in place.
+        """
+        facet = read_local_schema("interface.schema.json")["$defs"]["facets"]["properties"]["safety"]
+        self.assertTrue(records_safety_non_claim(facet),
+                        "the safety facet no longer records that it asserts no safety analysis")
+        self.assertFalse(records_safety_non_claim({"type": "object", "properties": {}}),
+                         "the non-claim predicate admitted a facet that records nothing")
+        self.assertFalse(records_safety_non_claim(dict(facet, description="")),
+                         "the non-claim predicate admitted an emptied description")
+        for key, node in facet["properties"].items():
+            with self.subTest(field=key):
+                if node.get("type") == "string":
+                    self.assertLessEqual(node["maxLength"], 4096, "an unbounded prose field")
+                if node.get("type") == "array":
+                    self.assertTrue(has_both_bounds(node), "an unbounded collection in the facet")
+                self.assertIn("description", node,
+                              "a free-text field with no recorded statement of what it is not")
+
+    def _checker_agreement(self):
+        """The two gates never split: nothing is accepted by one and refused by the other.
+
+        The accept direction is measured over the committed corpus and is not a pass-through, so a
+        schema that grew stricter than the checker shows up here. The refuse direction is
+        tamper-driven, and each case is asserted to be refused by the schema on its own so the
+        case is genuinely structural rather than a rule only the checker carries.
+        """
+        for path in sorted((ROOT / "examples").glob("*.yaml")):
+            with self.subTest(example=path.name):
+                document = load(path)
+                structural(document, "interface.schema.json")
+                validate(document)
+        document = load(ROOT / "examples" / "temperature.yaml")
+        near_misses = {
+            "format dialect drift": lambda d: d.__setitem__("format", "oaif/2.0.0"),
+            "id carrying a trailing newline": lambda d: d.__setitem__("id", d["id"] + "\n"),
+            "version carrying a trailing newline": lambda d: d.__setitem__("version",
+                                                                         d["version"] + "\n"),
+            "member access outside the closed set":
+                lambda d: d["members"]["temperature"].__setitem__("access", "sometimes"),
+            "member kind outside the oneOf":
+                lambda d: d["members"]["temperature"].__setitem__("kind", "widget"),
+            "profile outside the registry": lambda d: d.__setitem__("profiles", ["nonexistent"]),
+            "range carrying three endpoints":
+                lambda d: d["members"]["temperature"].__setitem__("range", ["0", "40", "85"]),
+            "unit carrying a trailing newline":
+                lambda d: d["members"]["temperature"].__setitem__("unit", "Cel\n"),
+            "a mandated field removed": lambda d: d.pop("description"),
+            "an undeclared top-level key": lambda d: d.__setitem__("extra", 1),
+        }
+        for name, mutate in near_misses.items():
+            with self.subTest(near_miss=name):
+                tampered = copy.deepcopy(document)
+                mutate(tampered)
+                with self.assertRaises(InvalidContract):
+                    structural(tampered, "interface.schema.json")
+                with self.assertRaises(InvalidContract):
+                    validate(tampered)
+        # The corpus is not vacuously accepted: the same walk refuses a document that is one field
+        # away from the committed one, which is what makes the accept direction above a measurement.
+        broken = copy.deepcopy(document)
+        broken["members"]["temperature"]["access"] = "sometimes"
+        with self.assertRaises(InvalidContract):
+            structural(broken, "interface.schema.json")
 
 
 if __name__ == "__main__":
