@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "96e5d6ec753a7739903a6c6dfe0e8f15e243332c",
-  "last_settled_verdict_run": 50645457119,
-  "last_settled_verdict_tests": 586,
-  "last_settled_verdict_revision": "6321ac1a39a5ac5ae97e5af4af595e3bc3a95e81",
+  "source_revision": "8ca05dd6b9e2536c159d3a3ed8420ccd95cf346e",
+  "last_settled_verdict_run": 50646476910,
+  "last_settled_verdict_tests": 596,
+  "last_settled_verdict_revision": "257f7d91ec425aca1224d891c16072f91c7dbb59",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -544,7 +544,7 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "8e2a2277205dcf8344eafedc2c46f779911c363b43870242ce0887cf8646d216",
+      "sha256": "41d55c2b4ff7115bbfc8caa4a552a16083c4e8e9ed98a97d7dca473365b6e6bf",
       "size": 8334
     },
     {
@@ -559,8 +559,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "c4bbdfb68ed4b2373f4e8f1532fe8cb42a6024a64a6272d98aace37dcb6be5a5",
-      "size": 130391
+      "sha256": "1ce3263641712dbf7d8e392fd58f076f1811159a993af20ee306cd2be8fcd297",
+      "size": 131386
     },
     {
       "path": "oaif/__init__.py",
@@ -829,8 +829,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "6a2654bbba1d97575bf92fb3c2fa05c6380742b22a486f5d6c310f6913c9f6e3",
-      "size": 56641
+      "sha256": "27be27ea0cdddb66f9dca5909ea892124fc10b07c29947e4adc782443d8c171e",
+      "size": 57573
     },
     {
       "path": "specification/review-values.md",
@@ -911,6 +911,11 @@
       "path": "tests/test_binding_catalog.py",
       "sha256": "7453209af494873a6a28699e8eac5ca8c34c3ecce29f483ba980f41838e4c7d5",
       "size": 34259
+    },
+    {
+      "path": "tests/test_canonicalisation_differential.py",
+      "sha256": "b985a45e805b676f665ec0cedf3eeb3625c79d4843cbfbfd43f25140ca77d1a9",
+      "size": 47554
     },
     {
       "path": "tests/test_cli_surface.py",
