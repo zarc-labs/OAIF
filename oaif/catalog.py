@@ -19,6 +19,13 @@ DEVICE_BASES=frozenset(("DEVICE_EXERCISED",))
 def entries():
     catalog=load(data_path("bindings/catalog.json"))
     structural(catalog,"binding-catalog.schema.json")
+    # The merged registry is a dict comprehension keyed by profile name, so a name reused across
+    # two layers silently overwrites the earlier row and shrinks the merged set -- and both
+    # guards below derive from that shrunken set, so the collision would pass them. The per-layer
+    # total is the count the merge must preserve; a mismatch names a reused name, and the gate is
+    # closed before the shrunken set can vouch for itself.
+    if sum(len(group) for group in PROFILE_GROUPS.values())!=len(ALL_PROFILES):
+        fail("catalog","profile name reused across layers")
     entries=catalog["entries"]
     ids=[e["id"] for e in entries]
     if len(set(ids))!=len(ids):fail("catalog","duplicate technology ID")
