@@ -118,7 +118,7 @@ def folded_profiles():
     return sorted(native.EXCHANGE_SLICES)
 
 
-RECORDING_SINKS = ("measured", "blocked", "_loader_observation")
+RECORDING_SINKS = ("measured", "blocked")
 
 
 def recording_reachable(name, limit=24):
@@ -276,9 +276,9 @@ class NativeSliceCeremony(unittest.TestCase):
                          f"a recording is filed under a profile its slice does not run: {mismatched}")
         # Positive control: the walk distinguishes a recorder from a non-recorder, so the census above
         # measures reachability rather than rejecting every function it is handed.
-        self.assertTrue(recording_reachable("_loader_observation")[0],
-                        "positive control: the shared recorder is not seen as a recording")
-        self.assertEqual(recording_reachable("_quiet_model_log")[0],
+        self.assertTrue(recording_reachable("_ble_att_exchange")[0],
+                        "positive control: an exchange that records is not seen as recording")
+        self.assertEqual(recording_reachable("plan")[0],
                          [], "positive control: a function that records nothing reports a recording")
 
     def test_native_ceremony_dispatcher_decides_nothing(self):
