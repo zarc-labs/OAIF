@@ -1,11 +1,33 @@
 /* Original fixture using the public Arrow C data interface. No third-party
  * header is copied into OAIF. The consumer owns the release calls. */
 #include <arrow/c/abi.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
+
 struct storage { uint32_t value; const void *buffers[2]; };
+
+/* NATC-03: report the observed Arrow C data interface layout so the Python
+ * consumer can assert it instead of hardcoding unverifiable offsets here.
+ * out[0]=sizeof(ArrowSchema) out[1]=sizeof(ArrowArray)
+ * out[2]=offsetof(format) out[3]=offsetof(release)
+ * out[4]=offsetof(length) out[5]=offsetof(n_buffers) out[6]=offsetof(buffers)
+ * out[7]=offsetof(array release) out[8]=offsetof(private_data)
+ * out[9]=sizeof(struct storage) */
+void oaif_arrow_layout(size_t out[10]) {
+    out[0]=sizeof(struct ArrowSchema);
+    out[1]=sizeof(struct ArrowArray);
+    out[2]=offsetof(struct ArrowSchema,format);
+    out[3]=offsetof(struct ArrowSchema,release);
+    out[4]=offsetof(struct ArrowArray,length);
+    out[5]=offsetof(struct ArrowArray,n_buffers);
+    out[6]=offsetof(struct ArrowArray,buffers);
+    out[7]=offsetof(struct ArrowArray,release);
+    out[8]=offsetof(struct ArrowArray,private_data);
+    out[9]=sizeof(struct storage);
+}
 static void release_schema(struct ArrowSchema *s) {
     if (!s || !s->release) return;
     s->release=NULL;

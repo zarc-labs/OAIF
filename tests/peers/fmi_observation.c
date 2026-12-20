@@ -1,10 +1,24 @@
 /* Original limited FMI 3 Co-Simulation C ABI fixture, not a complete FMU.
  * Source value set only by the local harness, never by FMI client actuation. */
 #include <fmi3Functions.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+
+/* NATC-03: report the observed FMI 3 basic-type widths so the Python
+ * ctypes mirrors can assert them instead of trusting implicit defaults.
+ * out[0]=sizeof(fmi3Boolean) out[1]=sizeof(fmi3Float64)
+ * out[2]=sizeof(fmi3Status) out[3]=sizeof(fmi3ValueReference)
+ * out[4]=sizeof(fmi3Instance) */
+void oaif_fmi3_layout(size_t out[5]) {
+    out[0]=sizeof(fmi3Boolean);
+    out[1]=sizeof(fmi3Float64);
+    out[2]=sizeof(fmi3Status);
+    out[3]=sizeof(fmi3ValueReference);
+    out[4]=sizeof(fmi3Instance);
+}
 
 struct instance { unsigned state; uint32_t count; double time; };
 static uint32_t fixture_source;
