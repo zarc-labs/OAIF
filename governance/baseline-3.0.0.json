@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "2f90291ede7e5c36efcd7c23606da0f2568b98af",
+  "source_revision": "ff04178841cd73aef56782cf4badf8a6963d18ae",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -874,8 +874,8 @@
     },
     {
       "path": "tests/test_interop_matching_semantics.py",
-      "sha256": "992cd476ccf29ceff052077350e9dfcc262dee297ee075dd006c32fbbb4b4218",
-      "size": 31616
+      "sha256": "3fb1e1fb72210f85168e62bcca228b46920986bffd772cee8317c168a2cf4a28",
+      "size": 37547
     },
     {
       "path": "tests/test_interop_records.py",
