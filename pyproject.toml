@@ -52,7 +52,7 @@
 # 84.2.1 behaves the same way, so that is not a question of choosing a newer pin. No hosted job
 # builds this tree and no artifact digest is frozen anywhere in it, so this is a documented boundary
 # rather than a claim: the wheel is reproducible under a fixed epoch, the sdist is not.
-requires = ["setuptools==78.1.0"]
+requires = ["setuptools==84.1.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
