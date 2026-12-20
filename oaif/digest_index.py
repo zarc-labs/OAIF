@@ -257,7 +257,7 @@ def output_target(target: str | Path, root: Path | str | None = None) -> Path:
     as given, and its ancestors are not link-walked: the tree the index attests is not involved, and
     the standard locations for run evidence are themselves reached through links on some platforms.
 
-    The one consumer that decides this is ``.github/workflows/verify.yml:561``, which assembles the
+    The one consumer that decides this is ``.github/workflows/verify.yml:763``, which assembles the
     durable evidence bundle into ``${{ runner.temp }}/oaif-evidence`` beside the ``site-record.json``,
     ``pip-freeze.txt`` and ``requirements-digests.txt`` written by the same step. That bundle is
     uploaded as an artifact and never committed, so a destination forced inside the checkout would

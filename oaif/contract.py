@@ -26,6 +26,13 @@ ROOT = Path(__file__).resolve().parents[1]
 # censuses for the evidence each row cites. Declared here because it is the resolver's own
 # precondition, and tests/test_packaging.py asserts it equals the set the shipped code actually
 # opens, so a new data directory cannot join one side only.
+SUITE_DIR = "tests"
+# Named apart from the rest of the tuple below because one of its members is not content a verdict
+# reads about the candidate: it is the candidate's own test tree, and a source distribution is the
+# artifact a reviewer opens to run it. The release-artifact gate in .github/workflows/verify.yml
+# reads this name from here, and refuses when it is no longer one of DATA_DIRS, so the two cannot
+# drift apart. The tuple stays literal on purpose: that gate reads it with ast.literal_eval, which
+# resolves no names.
 DATA_DIRS = ("bindings", "conformance", "examples", "extensions", "governance", "research",
              "schemas", "sdk", "specification", "tck", "tests")
 MAX_BYTES = 1_048_576
