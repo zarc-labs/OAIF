@@ -9,6 +9,7 @@ independent, interoperability, hardware or approval claim.
 from __future__ import annotations
 from .contract import fail
 from .native_ceremony import BROKEN_PROBE, _exchange_slice, _quiet_model_log, _scapy_pinned
+from .native_evidence import measured
 
 
 def _ble_att_exchange(n):
@@ -17,7 +18,7 @@ def _ble_att_exchange(n):
                                         ATT_Write_Request,ATT_Handle_Value_Notification,ATT_Read_Blob_Request,
                                         ATT_Error_Response,ATT_Exchange_MTU_Request,ATT_Exchange_MTU_Response,
                                         SM_Hdr,SM_Pairing_Request)
-    _scapy_pinned()
+    _scapy_pinned("ble_att_u32")
     le=n.to_bytes(4,"little")
 
     def carrier(opcode,payload):
@@ -138,6 +139,12 @@ def _ble_att_exchange(n):
             refused=True
         if not refused:
             fail("native",f"{label} was accepted by the pinned model rather than refused")
+    measured("ble_att_u32","the Bluetooth attribute frames the pinned model built from the observation and dissected again",n,
+             observation_octets=len(le),read_request_octets=len(rq),read_response_octets=len(rs),
+             response_opcode=rs[9],write_request_octets=len(wr),notification_octets=len(nt),
+             mtu_exchange_octets=(len(mr),len(msr)),blob_read_octets=len(bl),error_response_octets=len(er),
+             wide_value_octets=len(wide),empty_value_octets=len(empty),pairing_request_octets=len(bs),
+             prefix_dissections=dissected,prefix_refusals=len(unusable))
 
 def ble_att_u32(contract,p,value):
     """Encode and dissect one observation with the pinned Bluetooth attribute protocol model."""

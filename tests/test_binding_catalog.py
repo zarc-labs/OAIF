@@ -44,7 +44,10 @@ BACKLOG_FIELDS = {"id", "name", "layer", "state", "exercise_kind", "executable_s
 # refusal behind it fails too.
 MISSING_DEPENDENCY = re.compile(
     r"No module named|cannot import name|cannot open shared object file|dlopen|DynamicLibNotFoundError")
-SLICE_MODULES = ("native", "wire", "models")
+# The native lane split into per-technology modules for 3.0.0, so the scan reads every one of them.
+# Listing only the facade would shrink this gate to the slices that stay there while still reporting
+# itself as covering the whole pinned surface.
+SLICE_MODULES = tuple(sorted(p.stem for p in (ROOT / "oaif").glob("native*.py"))) + ("wire", "models")
 
 
 def _module_functions(tree):

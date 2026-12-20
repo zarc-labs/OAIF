@@ -16,7 +16,7 @@ def _ethercat_exchange(n):
     """Carry one observation through the pinned EtherCAT datagram model and dissect it again."""
     from scapy.contrib.ethercat import EtherCat,EtherCatLRD,EtherCatLWR,EtherCatLRW,EtherCatFPRD
     from scapy.layers.l2 import Ether
-    _scapy_pinned()
+    _scapy_pinned("ethercat_dlpdu_u32")
     data=list(n.to_bytes(4,"big"))
     b=bytes(EtherCatLRD(adr=0x00010002,idx=2,data=data))
     if len(b)!=16:fail("native",f"the encoded datagram is {len(b)} bytes rather than a ten-byte header plus four data bytes plus a working counter")
@@ -88,7 +88,7 @@ def _ptp_exchange(n):
     """Carry one observation through the pinned IEEE 1588 PTPv2 message model and dissect it again."""
     from scapy.contrib.ptp_v2 import PTP
     from scapy.layers.inet import UDP
-    _scapy_pinned()
+    _scapy_pinned("ptp_v2_timing_u32")
     b=bytes(PTP(messageType="Sync",domainNumber=0,clockIdentity=0x0011223344556677,portNumber=1,
                 sequenceId=7,controlField="Sync",originTimestamp_seconds=0x010203040506,
                 originTimestamp_nanoseconds=n))
@@ -150,7 +150,7 @@ def _enip_exchange(n):
     """Carry one observation through the pinned EtherNet/IP encapsulation and CIP item model."""
     from scapy.contrib.enipTCP import ENIPTCP,ENIPRegisterSession,ENIPSendUnitData,ItemData
     from scapy.layers.inet import IP,TCP
-    _scapy_pinned()
+    _scapy_pinned("enip_tcp_cip_u32")
     item=n.to_bytes(4,"big")
     reg=bytes(ENIPTCP(commandId=0x65,length=None,session=0,status=0)/ENIPRegisterSession(protocolVersion=1,options=0))
     if len(reg)!=28:fail("native",f"a Register Session request is {len(reg)} octets rather than 28")
@@ -213,7 +213,7 @@ def _profinet_exchange(n):
     from scapy.contrib.pnio import ProfinetIO,PNIORealTimeCyclicPDU,i2s_frameid
     from scapy.contrib.pnio_dcp import ProfinetDCP,DCPNameOfStationBlock,MIN_PACKET_LENGTH
     from scapy.layers.l2 import Ether
-    _scapy_pinned()
+    _scapy_pinned("profinet_dcp_rtc_u32")
     src,dst="02:00:00:00:00:01","ff:ff:ff:ff:ff:ff"
     data=f"{n:08x}"
     key=(src,dst,0x082E)
@@ -318,7 +318,7 @@ def profinet_dcp_rtc_u32(contract,p,value):
 
 def _tsn_8021q_frame_exchange(n):
     """Carry one observation through the pinned IEEE 802.1Q priority-tagged frame model, its 802.1ad and 802.1ah tag variants and the IEEE 802.1AB LLDP bridge TLVs."""
-    _scapy_pinned()
+    _scapy_pinned("tsn_8021q_frame_u32")
     from scapy.config import conf
     from scapy.layers.l2 import Ether,Dot1Q,Dot1AD,Dot1AH
     from scapy.contrib import lldp

@@ -16,7 +16,7 @@ import ctypes as C
 from .contract import canonical, digest, fail, structural, validate
 from .wire import PROFILE_VERSION, checked_value
 from .native_pins import ONNXRUNTIME_SDK_INPUT
-from .native_evidence import observation
+from .native_evidence import blocked, observation
 
 # One row per folded native profile: the pinned library's own exchange it dispatches to. It is
 # declared empty here and filled by ``oaif/native.py``, where the slice entry points and the profile
@@ -206,11 +206,26 @@ def _refused(action):
 
 _SCAPY="2.8.0"
 
-def _scapy_pinned():
-    """Refuse any scapy other than the pinned automotive message model."""
+def _scapy_pinned(profile=None):
+    """Refuse any scapy other than the pinned automotive message model.
+
+    With a profile named, an absent or diverging release is recorded as a blocked observation before
+    the refusal, so the ledger reports the profile as reaching for a harness that is not installed
+    rather than leaving it indistinguishable from a profile no slice ran. The refusal texts, and the
+    category they carry, stay exactly as they were.
+    """
     import importlib.metadata as metadata
-    found=metadata.version("scapy")
+    try:
+        found=metadata.version("scapy")
+    except metadata.PackageNotFoundError as exc:
+        if profile:
+            blocked(profile,"the scapy distribution this interpreter resolves","scapy=="+_SCAPY,
+                    "importlib.metadata: %s"%exc)
+        fail("native",f"scapy {_SCAPY} is the pinned SOME/IP and EtherCAT message model, none is installed")
     if found!=_SCAPY:
+        if profile:
+            blocked(profile,"the scapy distribution this interpreter resolves","scapy=="+_SCAPY,
+                    f"found {found}")
         fail("native",f"scapy {_SCAPY} is the pinned SOME/IP and EtherCAT message model, found {found}")
 
 class _quiet_model_log:

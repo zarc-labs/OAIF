@@ -11,7 +11,9 @@ sequence can be compared with the per-slice sequence it replaced.
 
 The lane is a facade over per-domain modules since the 3.0.0 split, so the census below walks all
 of them. Reading only ``oaif/native.py`` would shrink this gate to the four slices that stay there
-while still reporting itself as covering fifty.
+while still reporting itself as covering fifty. The observation ledger is held to the same standard:
+``_result`` refuses a document with no recorded read-back, so every pinned profile must reach a
+``measured`` or ``blocked`` call, not merely the folded rows.
 """
 import ast
 import unittest
@@ -116,6 +118,41 @@ def folded_profiles():
     return sorted(native.EXCHANGE_SLICES)
 
 
+RECORDING_SINKS = ("measured", "blocked", "_loader_observation")
+
+
+def recording_reachable(name, limit=24):
+    """``measured``/``blocked`` call sites this slice can reach, as ``(where, profile_literal)``.
+
+    A slice may delegate the recording to a helper it calls, and a folded slice delegates it to the
+    pinned exchange its table row names, because the dispatcher reaches that exchange only through
+    the dict and no static call. Names are unique across the lane, which ``MODULE_FUNCS`` already
+    refuses, and the walk is capped so a cycle cannot hang the gate.
+    """
+    sites, seen, queue = [], set(), []
+    # A profile's slice may be spelled differently from the profile (``arrow_c_data`` serves
+    # ``arrow_c_data_u32``), so start from the function the dispatch table actually names.
+    for start in (getattr(native.NATIVE_SLICES.get(name), "__name__", None),
+                  getattr(native.EXCHANGE_SLICES.get(name), "__name__", None), name):
+        if start in MODULE_FUNCS and start not in seen:
+            seen.add(start)
+            queue.append(start)
+    while queue and len(seen) <= limit:
+        owner = queue.pop(0)
+        node = MODULE_FUNCS[owner][1]
+        for call in ast.walk(node):
+            if not isinstance(call, ast.Call):
+                continue
+            callee = name_of(call)
+            if callee in RECORDING_SINKS:
+                literal = call.args[0].value if call.args and isinstance(call.args[0], ast.Constant) else None
+                sites.append((f"{MODULE_FUNCS[owner][0]}:{owner}->{callee}:{call.lineno}", literal))
+            elif callee in MODULE_FUNCS and callee not in seen and callee != "_exchange_slice":
+                seen.add(callee)
+                queue.append(callee)
+    return sites, sorted(seen)
+
+
 class NativeSliceCeremony(unittest.TestCase):
     def stub_exchange(self, profile):
         """Swap one row's pinned exchange for a recorder, restored whichever way the case ends.
@@ -216,6 +253,33 @@ class NativeSliceCeremony(unittest.TestCase):
                                                "value": value})
         # Both cases are self-proving: a recorder the dispatcher never reads leaves the success
         # list empty, and a recorder it runs too early fills the refusal list.
+
+    def test_native_ceremony_every_profile_records_an_observation(self):
+        """No slice may reach a result document without recording what it read back.
+
+        ``_result`` refuses a value document with no measured observation, so a profile that records
+        nothing is not merely unreported: it cannot run. The ledger was added as a consumer without
+        producers, which is the same unfinished-mechanism defect the ceremony fold closed, so this
+        census holds every pinned profile to it instead of only the folded rows.
+        """
+        silent, mismatched = [], []
+        for profile in sorted(native.PROFILES):
+            sites, _ = recording_reachable(profile)
+            if not sites:
+                silent.append(profile)
+                continue
+            for where, literal in sites:
+                if literal is not None and literal != profile:
+                    mismatched.append(f"{where} names {literal!r}")
+        self.assertEqual(silent, [], f"slices reach the result builder with no recording: {silent}")
+        self.assertEqual(mismatched, [],
+                         f"a recording is filed under a profile its slice does not run: {mismatched}")
+        # Positive control: the walk distinguishes a recorder from a non-recorder, so the census above
+        # measures reachability rather than rejecting every function it is handed.
+        self.assertTrue(recording_reachable("_loader_observation")[0],
+                        "positive control: the shared recorder is not seen as a recording")
+        self.assertEqual(recording_reachable("_quiet_model_log")[0],
+                         [], "positive control: a function that records nothing reports a recording")
 
     def test_native_ceremony_dispatcher_decides_nothing(self):
         """The shared sequence holds no branch of its own beyond the fail-closed row guard."""
