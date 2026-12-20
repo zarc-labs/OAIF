@@ -9,6 +9,7 @@ import hashlib
 import os
 import re
 import stat
+from datetime import datetime, timezone
 
 from . import __version__
 from .catalog import entries
@@ -45,7 +46,7 @@ REQUIREMENTS_FILE = "specification/requirements.md"
 OBLIGATION_RX = re.compile(r"^\|\s*(OAIF2-[0-9]{3})\s*\|", re.M)
 STAMP_RX = re.compile(
     r"^([0-9]{4})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])[Tt]"
-    r"([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]|60)(?:\.[0-9]+)?"
+    r"([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]|60)(?:\.[0-9]{1,6})?"
     r"([Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])\Z")
 MONTH_DAYS = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 
@@ -76,31 +77,45 @@ def stamp(value, where):
     return True
 
 
-def civil_days(year, month, day):
-    """Days since 1970-01-01 for a proleptic Gregorian date, without a host clock."""
-    year -= month <= 2
-    era = (year if year >= 0 else year - 399) // 400
-    year_of_era = year - era * 400
-    day_of_year = (153 * (month + (-3 if month > 2 else 9)) + 2) // 5 + day - 1
-    day_of_era = year_of_era * 365 + year_of_era // 4 - year_of_era // 100 + day_of_year
-    return era * 146097 + day_of_era - 719468
+def parse_instant(value, *, where, leap_second="refuse"):
+    """The one RFC 3339 instant grammar, shared so qualification and interop cannot disagree.
+
+    Audit PYP-10: these two modules used to parse an instant with separate grammars, so one
+    could accept a string the other refused. The grammar here is the strict qualification form
+    with the fraction capped at the six digits both comparisons retain. ``leap_second`` makes
+    the policy for a recorded second of 60 explicit instead of an accident of two
+    implementations: ``refuse`` rejects it, because a datetime cannot represent a leap second
+    and interop compares validity intervals against a real instant, while ``floor`` compares it
+    as the second it annotates, which qualification evidence timestamps may legitimately carry
+    (RFC 3339 section 5.6; stamp() has already confirmed it is the final second of a UTC day).
+    Returns a UTC-aware datetime.
+    """
+    match = STAMP_RX.match(value) if isinstance(value, str) else None
+    if match is None:
+        fail(where, "expected an instant of the form YYYY-MM-DDThh:mm:ss[.ffffff] carrying "
+                    "a UTC designator or a numeric offset")
+    if match[6] == "60":
+        if leap_second == "refuse":
+            fail(where, "not a real instant")
+        # The strict grammar admits 60 only in the seconds field, so this is that field.
+        value = value.replace(":60", ":59", 1)
+    try:
+        moment = (datetime.fromisoformat(value[:-1] + "+00:00") if value[-1] in "Zz"
+                  else datetime.fromisoformat(value))
+    except ValueError:
+        fail(where, "not a real instant")
+    return moment.astimezone(timezone.utc)
 
 
 def instant(value):
-    """Comparable seconds for an already-validated RFC 3339 instant."""
-    match = STAMP_RX.match(value)
-    if match is None:
-        fail("qualification", "expected an RFC 3339 date-time")
-    zone = match[7]
-    if zone in ("Z", "z"):
-        offset = 0
-    else:
-        sign = -1 if zone[0] == "-" else 1
-        offset = sign * (int(zone[1:3]) * 3600 + int(zone[4:6]) * 60)
-    # A recorded leap second compares as the second it annotates; the intake states no
-    # claim about the length of the day.
-    return (civil_days(int(match[1]), int(match[2]), int(match[3])) * 86400
-            + int(match[4]) * 3600 + int(match[5]) * 60 + min(int(match[6]), 59) - offset)
+    """Comparable instant for an already-validated RFC 3339 instant.
+
+    Qualification evidence timestamps may carry a leap second, so a recorded second of 60 is
+    floored to the second it annotates rather than refused; stamp() has already confirmed it is
+    the final second of a UTC day before this is reached, and the intake states no claim about
+    the length of the day.
+    """
+    return parse_instant(value, where="qualification", leap_second="floor")
 
 
 def obligations():

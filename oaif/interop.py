@@ -34,25 +34,17 @@ never proof that multiple candidates are redundant or failover-ready
 """
 from __future__ import annotations
 
-import re
-from datetime import datetime, timezone
+from datetime import datetime
 from fractions import Fraction
 from typing import Any
 
 from .contract import (InvalidContract, check_tree, digest, exact, fail,
                        read_local_schema, structural, validate, validate_binding)
 from .payload import pin as contract_pin
+from .qualification import parse_instant
 
 MAX_OFFERS = 128
 MAX_BINDINGS = 128
-# RFC 3339 permits any fractional precision; this gate caps it at six digits, which is the
-# microsecond resolution the interval comparison below retains, and requires either a UTC
-# designator or a numeric offset.
-# A local time with no designator is ambiguous and stays refused; an offset-bearing instant is
-# not, so it is normalized to the same UTC timeline the interval comparison uses.
-INSTANT_RX = re.compile(
-    r"[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt]([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]|60)"
-    r"(?:\.[0-9]{1,6})?(?:[Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])\Z")
 DEGRADED = ("unsupported", "lossy")
 # The trust facet is what makes a declared profile a qualification policy: an offer under such a
 # policy must carry qualification evidence. Derived from the registry, never restated here.
@@ -100,15 +92,10 @@ def _availability(contract: dict, name: str) -> str:
 
 
 def _instant(value: str, where: str) -> datetime:
-    if not isinstance(value, str) or not INSTANT_RX.fullmatch(value):
-        fail(where, "expected an instant of the form YYYY-MM-DDThh:mm:ss[.ffffff] carrying "
-                    "a UTC designator or a numeric offset")
-    try:
-        moment = (datetime.fromisoformat(value[:-1] + "+00:00") if value[-1] in "Zz"
-                  else datetime.fromisoformat(value))
-    except ValueError:
-        fail(where, "not a real instant")
-    return moment.astimezone(timezone.utc)
+    # One instant grammar backs both modules (audit PYP-10). An offer validity interval is
+    # compared against the evaluation instant, so a recorded leap second is not a real instant
+    # here and is refused rather than floored.
+    return parse_instant(value, where=where, leap_second="refuse")
 
 
 def _interval(declared: dict, where: str) -> tuple[str, Fraction, Fraction]:
