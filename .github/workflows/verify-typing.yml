@@ -8,7 +8,13 @@ name: OAIF typed-boundary check
 # annotations a reader found were an unmeasured convention. The register row said 176 functions in
 # ``oaif/native.py`` lack return annotations, and that the core AST path finds 250 of 420 missing.
 # Both figures are real; neither is closed here. This job establishes the mechanism, applied to the
-# two modules that can pass today, and records the rest as declared scope rather than as silence.
+# modules that can pass today, and records the rest as declared scope rather than as silence.
+#
+# OAIF-QA-013B extends the scope below; it does not restate OAIF-QA-013. The whole-tree census at
+# the base of QA-013B, taken with the flags this job uses, is 420 definitions in ``oaif/``, 235 of
+# them without a complete signature, and 368 errors across 15 files. Three modules are added here
+# because they are the importable boundaries inside that residue that a signature pass can close,
+# and every refusal below carries the measured reason rather than a silence.
 #
 # What this workflow is NOT, stated so a reader cannot infer more than it measures.
 #
@@ -21,30 +27,83 @@ name: OAIF typed-boundary check
 # * A green run here qualifies nothing. It records that two modules type-checked under one named
 #   mypy version at one commit. It is not a release artifact, carries no approval, and no
 #   ``governance`` record may cite it as evidence of a settled verdict.
-# * It does not claim the repository is typed. The scope below is the whole claim, and it is two
-#   files out of ``oaif/``.
+# * It does not claim the repository is typed. The scope below is the whole claim, and it is five
+#   files out of twenty in ``oaif/``.
 #
 # SCOPE -- typed today, and refused out of it.
 #
-# * ``oaif/value.py``   -- 13 defs, all annotated at HEAD of this lane (was 13 missing).
+# Def counts are the AST census at the QA-013B base (``4d8fd95``); "was" is what this job's flags
+# reported for that module before its annotations landed. Import counts are the number of distinct
+# files under ``oaif/`` and ``tests/`` that name the module in an import statement.
+#
+# * ``oaif/value.py``   -- 13 defs, all annotated at HEAD of QA-013 (was 13 missing).
 # * ``oaif/qualification.py`` -- 14 defs, all annotated (was 14 missing).
+# * ``oaif/payload.py`` -- 4 defs, annotated by QA-013B (was 4 missing). 3 importers, and it is the
+#   module that owns the contract-pin identity ``artifacts.py`` and ``qualification.py`` both call,
+#   so it is a public boundary rather than a leaf.
+# * ``oaif/vocabulary.py`` -- 21 defs, the last one annotated by QA-013B (was 1 missing). 1 importer,
+#   but it is the largest definition count entering the gate and it was already clean apart from that
+#   one ``Block.__init__`` parameter.
+# * ``oaif/artifacts.py`` -- 2 defs, both already complete: it needed no edit at all, so QA-013B
+#   changed its scope membership rather than its bytes. 8 importers, the highest of any module this
+#   lane was permitted to reach.
+#
+# That is 54 of the tree's 420 definitions governed, against 27 before. Four of the five files carry
+# no ``type: ignore``; the two QA-013 files keep the seven suppressions they documented there, and
+# this lane does not edit them.
 #
 # DELIBERATELY OUT OF SCOPE, with the reason. These are reported, not hidden: the exclusion list is
 # printed into the run summary by the last step so a reader of a run sees the boundary and the owner.
 #
-# * ``oaif/native.py`` -- 176 defs with no return annotation at the base of this lane. Owned by the
-#   open native-correctness lane (#296), which is editing that file now; annotating it here would
-#   collide. It is the bulk of the register row and it stays open.
-# * ``oaif/catalog.py`` -- 6 defs, all missing. Being refactored by the QA-007 lane.
-# * ``oaif/contract.py`` -- owned by the QA-002 lane. Its ``fail`` is declared ``-> None`` although
-#   its body only ever raises, which is the single cause of every ``type: ignore`` in the two scoped
-#   modules; when QA-002 lands ``NoReturn`` those suppressions become redundant and this job still
-#   passes unchanged.
-# * ``oaif/models.py``, ``oaif/payload.py``, ``oaif/profile_registry.py``, ``oaif/wire.py``,
-#   ``oaif/native_pins.py``, ``oaif/artifacts.py``, ``oaif/status.py``, ``oaif/__main__.py`` and the
-#   rest of ``oaif/`` -- not in this lane's file list. ``oaif/status.py`` needs nothing: measured at
-#   the base of this lane it has 35 defs with 0 missing return annotations, so it is excluded by
-#   ownership rather than by defect.
+# Three causes account for every refusal, and two of them are the same cause OAIF-QA-013 recorded.
+#
+# (1) ``contract.fail`` is declared ``-> None`` although its body only ever raises. A call to it
+#     therefore proves nothing to the checker, so a guard that ends a value-returning path leaves that
+#     path open (``[return]``) and leaves the guarded value in its pre-narrowing type. QA-002 owns
+#     ``oaif/contract.py`` and the ``NoReturn`` correction; nothing below can be closed before it.
+# (2) A name bound to one type and rebound to a wider one in the same scope. Closing it is a rename,
+#     and an annotation-only lane may not rename.
+# (3) An import the checker cannot resolve from this tree, which no in-tree annotation can supply.
+#
+# * ``oaif/native.py`` -- 176 defs, all 176 missing a signature; 271 errors. Owned by the open
+#   native-correctness lane (#296), which is editing that file now; annotating it here would collide.
+#   It is the bulk of the register row and it stays open.
+# * ``oaif/catalog.py`` -- 6 defs, all missing, plus one ``attr-defined``. Lane QA-007 owns the file.
+# * ``oaif/contract.py`` -- 34 defs, 2 missing, 8 further errors. Lane QA-002 owns the file, and its
+#   own ``fail`` annotation is cause (1) above.
+# * ``oaif/status.py`` -- 35 defs with 0 missing signatures, so it is excluded by ownership rather
+#   than by defect: 10 errors remain, 7 of them ``union-attr`` readings of cause (1).
+# * ``oaif/outcome.py`` -- 5 defs, 1 missing. Another lane's file.
+# * ``oaif/baseline.py`` -- 12 defs. QA-013B wrote all 12 signatures and measured the result: 11 of
+#   the 11 ``no-untyped-def`` errors close, and exactly one ``[return]`` error survives at ``_git``
+#   (cause 1 -- its ``try`` returns and each ``except`` ends in ``fail``). Refused from scope until
+#   QA-002 lands, and the annotations were reverted rather than shipped ungated.
+# * ``oaif/__main__.py`` -- 5 defs, 5 missing. The 5 close; one ``[assignment]`` survives, cause (2):
+#   ``doc`` is bound to a contract document in the offer branch and rebound to ``None`` in the
+#   review-payload branch. Annotating the binding at its first use makes the second error visible at
+#   three further call sites, so no signature-only or local-annotation edit reaches green here.
+# * ``oaif/wire.py`` -- 20 defs, 14 missing. The 14 close; 2 errors survive, both cause (1): the
+#   ``digits[1]`` read after the ``primitive_maximum`` guard, and the ``_encode`` path that ends in
+#   ``fail``. 4 importers make this the most valuable file on this list.
+# * ``oaif/composition.py`` -- 31 defs, 5 missing. 5 close; 5 errors survive -- two ``[return]`` and a
+#   ``union-attr`` from cause (1), one ``[assignment]`` from cause (2), one ``[var-annotated]`` that
+#   needs a local annotation on ``required``.
+# * ``oaif/models.py`` -- 9 defs, 8 missing. Two independent blocks: cause (3) (``yaml`` has no
+#   in-tree stubs, so the gate reports ``import-untyped`` at models.py:3) and cause (1)
+#   (``native_object`` ends in ``fail``). Adding ``types-PyYAML`` to the inline install would clear
+#   the first and none of the second, so this lane left both requirement files and the pin untouched.
+# * ``oaif/digest_index.py`` -- 19 defs with 0 missing signatures, so this is not a signature gap: 7
+#   errors, all cause (1) readings of values guarded by ``fail``.
+# * ``oaif/interop.py`` -- 12 defs with 0 missing signatures; 1 ``[assignment]`` error, cause (2)
+#   (``record`` is a loop binding at interop.py:301 and an optional pool lookup at interop.py:354).
+# * ``oaif/dds_types.py`` -- 2 defs, 2 missing, cause (3) twice: ``cyclonedds.idl`` is not in this
+#   tree, and its absent declaration is also the source of the only ``call-arg`` error.
+# * ``oaif/__init__.py`` and ``oaif/native_pins.py`` -- 0 defs and 0 errors each. Not added, even
+#   though they would pass untouched: the vacuous-pass guard below compares mypy's checked-file count
+#   against the length of ``TYPING_SCOPE``, so admitting a file that governs no definition would
+#   inflate that arithmetic without widening the typed boundary. The scope list stays a list of
+#   modules with signatures to hold.
+
 #
 # Why the checker is installed inline rather than from a requirements file.
 #
@@ -108,8 +167,9 @@ jobs:
     env:
       MYPY_VERSION: '2.5.0'
       # The scope is one list, read by every step that needs it, so the printed boundary and the
-      # checked boundary cannot drift apart.
-      TYPING_SCOPE: oaif/value.py oaif/qualification.py
+      # checked boundary cannot drift apart. It is also the sole source of the ``expected`` count in
+      # the vacuous-pass guard, which is why an entry is never added here without a signature census.
+      TYPING_SCOPE: oaif/value.py oaif/qualification.py oaif/payload.py oaif/vocabulary.py oaif/artifacts.py
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -134,10 +194,23 @@ jobs:
             echo "  ${path}"
           done
           # The exclusions are printed as part of the record, so a run states what it did not check.
-          echo "out of scope (declared, with owner):"
+          # Each figure below is the QA-013B census of the same tree this step checked out.
+          echo "out of scope (declared, with owner and measured cause):"
           echo "  oaif/native.py -- 176 defs unannotated; lane #296 owns the file"
-          echo "  oaif/catalog.py -- being refactored; lane QA-007 owns the file"
-          echo "  oaif/contract.py -- fail() -> NoReturn is lane QA-002's change"
+          echo "  oaif/catalog.py -- 6 defs unannotated; lane QA-007 owns the file"
+          echo "  oaif/contract.py -- 2 defs unannotated; lane QA-002 owns fail() -> NoReturn"
+          echo "  oaif/status.py -- 0 unannotated, 10 errors; lane-owned, not a signature gap"
+          echo "  oaif/outcome.py -- 1 def unannotated; another lane owns the file"
+          echo "  oaif/baseline.py -- 12 signatures close to green; 1 [return] at _git needs QA-002"
+          echo "  oaif/__main__.py -- 5 signatures close; 1 [assignment] needs a rename"
+          echo "  oaif/wire.py -- 14 signatures close; 2 errors need QA-002"
+          echo "  oaif/composition.py -- 5 signatures close; 5 errors need QA-002 and a rename"
+          echo "  oaif/models.py -- 8 signatures close; needs QA-002 and yaml stubs"
+          echo "  oaif/digest_index.py -- 0 unannotated, 7 errors; needs QA-002"
+          echo "  oaif/interop.py -- 0 unannotated, 1 error; needs a rename"
+          echo "  oaif/dds_types.py -- 2 signatures close; cyclonedds.idl is absent from this tree"
+          echo "  oaif/__init__.py, oaif/native_pins.py -- pass untouched, govern 0 defs; excluded"
+          echo "                                    so the checked-file guard keeps meaning"
 
       - name: Install the pinned checker inline
         run: |
@@ -152,9 +225,12 @@ jobs:
           LOG="${RUNNER_TEMP}/mypy.log"
           # ``--disallow-untyped-defs`` is what makes this a typed-boundary gate rather than a
           # suggestion: every definition in scope must carry a full signature, and a partially
-          # annotated one is refused too. Measured against the base of this lane, this flag reports
-          # exactly 27 errors -- the 13 in oaif/value.py and the 14 in oaif/qualification.py -- so
-          # the gate is known to be able to fail for the reason it exists to catch.
+          # annotated one is refused too. Measured against the base of QA-013, this flag reports
+          # exactly 27 errors -- the 13 in oaif/value.py and the 14 in oaif/qualification.py -- so the
+          # gate is known to be able to fail for the reason it exists to catch. Re-measured at the base
+          # of QA-013B against the five-file scope above, the same command reports 5 errors: the 4 in
+          # oaif/payload.py and the 1 in oaif/vocabulary.py, with artifacts.py already clean. Both
+          # figures are failures produced by the flag itself, which is what the guard asserts.
           # ``--follow-imports=silent`` keeps the claim honest at the boundary: modules reached from
           # the scope are read for their types but their own errors are not reported here, because
           # their owners have not opted in yet. Without it this job would report the unannotated
