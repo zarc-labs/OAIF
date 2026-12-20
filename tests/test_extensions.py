@@ -312,7 +312,8 @@ class ExtensionRefusals(unittest.TestCase):
         for token in sorted(X.SOFT_VERSIONS):
             with self.subTest(token=token):
                 self.assertEqual(refused(lambda: X.version_parts(token, "probe")), "VERSION_IMPRECISE")
-        self.assertEqual(X.version_parts("3.0.0", "probe"), (3, 0))
+        major, minor = (int(part) for part in __version__.split(".")[:2])
+        self.assertEqual(X.version_parts(__version__, "probe"), (major, minor))
         self.assertEqual(X.version_parts("3.1", "probe"), (3, 1))
 
     def test_refusal_census_is_closed_in_both_directions(self):
