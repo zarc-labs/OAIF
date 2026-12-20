@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "118602e6b8f0486e70ca47fefdc663cd4c4ee86f",
+  "source_revision": "f7e0b15aa891d19ca5597146dc2b59e527cbb2b5",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -104,7 +104,7 @@
     },
     {
       "path": "conformance/manifest.json",
-      "sha256": "1949735847738eeb55a15bc64ec5b1bb1dda759404747e07a4c757e07d066c4f",
+      "sha256": "7fcf4e1b81330fcc93e380ff4fb1caa4d8b5dcb6a3ee6308b40e412ddd2f54a7",
       "size": 7622
     },
     {
@@ -199,12 +199,12 @@
     },
     {
       "path": "conformance/vectors/OAIF-CAN-019.json",
-      "sha256": "2c1d61989cd7006c83b79002cbe0bd707fe40ffde876642cd9212b2a92d288f7",
+      "sha256": "5e0d16e32ae9bb93175a4de49faa6fca8819194f5cb8137f567f4966402256fd",
       "size": 1715
     },
     {
       "path": "conformance/vectors/OAIF-CAN-020.json",
-      "sha256": "301316dcd415c3c8bf7b675fae69647b48bfe5528937059aab9a21847ccc7a7c",
+      "sha256": "de9a24bce1b8c2f0c7d4023cb54941a762c2658381af03058de293c326ad7b65",
       "size": 1756
     },
     {
@@ -509,7 +509,7 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "0ed0617c95e720f6aad9d074b9e2239ac46fbba6e65f55352649759b9a6f3380",
+      "sha256": "21d706e4c4ea794e26675de998ee6970670141f48b712ae948c4df835e9ba32f",
       "size": 118137
     },
     {
@@ -1009,8 +1009,8 @@
     },
     {
       "path": "tests/test_status.py",
-      "sha256": "43f401ceb5ecfd19ddde3c2835c3015d015a3cf9fdcdd13c7b0e5c96d97bf254",
-      "size": 38852
+      "sha256": "8f0f94277973027bca3cc5ab8797b171dc0c1d620eb70d7cd07f26aa152e0fc8",
+      "size": 39467
     },
     {
       "path": "tests/test_traceability.py",
