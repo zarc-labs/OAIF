@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "aa78183aa9e36fc19883b047da576b736367c213",
+  "source_revision": "d6f5f2a242a2709d387b8717ffdcbc829a3a20e4",
   "last_settled_verdict_run": 50659522854,
   "last_settled_verdict_tests": 650,
   "last_settled_verdict_revision": "33a4e3de7be08a52a4ea16dac89b3aaa7747414d",
@@ -54,8 +54,8 @@
     },
     {
       "path": ".github/workflows/coverage-report.yml",
-      "sha256": "e698a2699feda45b45881653ceacdce8d2abe53b76d4892eea488d5ebddb44ee",
-      "size": 15251
+      "sha256": "ca110abfbfa63f682c38e264940eb7033352c6d9a90b13f09e833cedfaa8be1d",
+      "size": 15761
     },
     {
       "path": ".github/workflows/publish.yml",
@@ -69,8 +69,8 @@
     },
     {
       "path": ".github/workflows/verify-coverage.yml",
-      "sha256": "04ffcca045cda8e321e5a99966c3e80b86a6ee44f5bb0a4947444968680d80e4",
-      "size": 64910
+      "sha256": "d8ca5850a2d4da034808a834cc8fa4ebb03b9427b81bf9cd74091ce51088c366",
+      "size": 65631
     },
     {
       "path": ".github/workflows/verify-portable.yml",
@@ -559,7 +559,7 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "821820b1a71d56868377c49ab82a82bef375f1145e48a5588cb82b5c80d36435",
+      "sha256": "374b81f35d64ca14c668d45d9c4c6958c67b9222edde8e4408cab05ba513e59e",
       "size": 151226
     },
     {
@@ -839,8 +839,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "ea8af1cbf78695de843b19966a46e6163a8e1a07b9f926e60c19e1c44f5aba13",
-      "size": 62186
+      "sha256": "753058a84aee06a94c44fde3282789f4264a67e7d8b7955123e0038158113ad8",
+      "size": 62257
     },
     {
       "path": "specification/review-values.md",
@@ -934,8 +934,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "c47bea64d3a8390a6bf28729fd4e0e0177136017c946f53fc1bb23d7e167ea27",
-      "size": 93330
+      "sha256": "b230805cb41f1ae9ce911688d0a9217095e4c9c4a8fba541293f59ba60a0f521",
+      "size": 108039
     },
     {
       "path": "tests/test_composition_semantics.py",
