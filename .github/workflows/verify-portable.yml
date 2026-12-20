@@ -62,11 +62,17 @@ name: OAIF portable authoring matrix
 
 on:
   pull_request:
-    # The same base branches the consolidated verdict uses. Deliberately no ``push`` trigger: the
-    # matrix is breadth, not a gate, and a push to a long-lived branch with no reviewer would spend
-    # twelve OS/interpreter queues to inform nobody. ``workflow_dispatch`` covers an operator asking
-    # for a sweep against current images without opening a pull request.
-    branches: [pre-main, main]
+    # The same base branches the consolidated verdict reads, at this file's own commit:
+    # ``verify.yml:9`` lists ``[3.0.0, pre-main, main]``, and a list here that omits the release lane
+    # while its comment claims parity measures nothing. ``pull_request.branches`` filters on the BASE
+    # branch, so every pull request proposing a fix to ``3.0.0`` -- which is where this candidate is
+    # carried -- started no matrix run at all. Measured 2026-12-20: no run of this workflow exists
+    # yet, on any branch or event, because nothing has satisfied these filters since the file landed.
+    # Deliberately no ``push`` trigger: the matrix is breadth, not a gate, and a push to a long-lived
+    # branch with no reviewer would spend twelve OS/interpreter queues to inform nobody.
+    # ``workflow_dispatch`` covers an operator asking for a sweep against current images without
+    # opening a pull request.
+    branches: [3.0.0, pre-main, main]
   workflow_dispatch:
 
 permissions:
