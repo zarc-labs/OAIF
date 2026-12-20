@@ -11,7 +11,7 @@ from ``oaif``, so ``from oaif.native import ...`` and ``oaif --native-plan`` are
 
 Four slices stay here, and each stay is a measured consequence of a gate that reads this file's
 source text rather than its behaviour. ``dds_rtps_u32`` is the one leg that crosses the vendor-SDK
-quarantine, and tests/test_release_gates.py:188 pins the function-local ``from .dds_types import``
+quarantine, and tests/test_release_gates.py:218 pins the function-local ``from .dds_types import``
 line to this module. ``cuda_host_bindings_u32``, ``rocm_host_bindings_u32`` and ``matter_tlv_u32``
 carry the measured runtime-absence refusals that tests/test_binding_catalog.py:89 credits as
 ABSENCE_REFUTED only from this module's syntax tree. Moving any of the four needs that gate moved
