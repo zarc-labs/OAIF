@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "5606d422212459a1d5dd50de869fbd4bda03ebb5",
+  "source_revision": "14974502810b342681cf7d4fa467e17fccaf152a",
   "last_settled_verdict_run": 50659522854,
   "last_settled_verdict_tests": 650,
   "last_settled_verdict_revision": "33a4e3de7be08a52a4ea16dac89b3aaa7747414d",
@@ -544,7 +544,7 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "38a12895cf39356d612adf2706ee9ed25d4af7d2cf1d40249c01a015d40a4e09",
+      "sha256": "cc26f82e00615f2c946e0a7736391e1f78bd67265f0642d45118ea0b2ef760f3",
       "size": 8767
     },
     {
