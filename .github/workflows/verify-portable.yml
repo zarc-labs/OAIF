@@ -35,9 +35,9 @@ name: OAIF portable authoring matrix
 # Declared exclusions, with the measured reason for each. These are reported, not hidden: the same
 # list is printed into the run summary by the last step so a reader of a run sees the boundary.
 #
-# * ``test_native_*`` except one named below (13 modules): they import distributions that
-#   ``requirements-verification.txt`` pins and that this job deliberately does not install. Their
-#   outcome on Windows or macOS is unknown, not negative.
+# * ``test_native_*`` except one named below (13 modules): each exercises an ``oaif/native.py`` slice
+#   whose SDK distribution ``requirements-verification.txt`` pins and this job deliberately does not
+#   install. Their outcome on Windows or macOS is unknown, not negative.
 # * ``test_native_slice_ceremony`` IS included, against the rule above, because it reads
 #   ``oaif/native.py`` as source and substitutes a recorder for each pinned exchange instead of
 #   loading a library, and its own docstring states it is the comparison that runs on a host where
@@ -45,6 +45,10 @@ name: OAIF portable authoring matrix
 #   present: 5 tests, OK. Including it is a scope statement, not a native qualification.
 # * ``test_wire_interop``: needs the ``websockets`` distribution, which is a verification pin and not
 #   a ``requirements.txt`` pin.
+# * ``test_environment_record``: it borrows ``installed_version`` and ``requirement_pin`` from the
+#   native slice's module, and that module imports ``mcp`` and ``flatbuffers`` at its top, so this one
+#   cannot even be imported on a cell that installs only ``requirements.txt``. Its subject is also the
+#   consolidated job's environment record, which a portable cell never produces.
 # * ``test_qualification``, ``test_assurance_evidence``, ``test_assurance_retention``: these reach
 #   ``oaif/qualification.py`` ``file_identity``, which refuses with "secure artifact intake requires
 #   platform no-follow support" on any platform without ``os.O_NOFOLLOW``. Windows has none. So the
@@ -162,14 +166,18 @@ jobs:
             test_artifact_classes \
             test_baseline \
             test_binding_catalog \
+            test_canonicalisation_differential \
             test_cli_surface \
             test_composition_semantics \
             test_conformance_vectors \
             test_contract \
+            test_contract_facets \
             test_contract_semantics \
             test_dds_semantics \
             test_digest_index \
+            test_evidence_retention \
             test_freeze_integrity \
+            test_function_length \
             test_future_interoperability \
             test_interop_matching_semantics \
             test_interop_records \
@@ -181,6 +189,7 @@ jobs:
             test_payload \
             test_profile_vocabulary \
             test_release_gates \
+            test_record_key_claims \
             test_research_coverage_register \
             test_schema_resolution \
             test_spec_claims \
@@ -213,6 +222,8 @@ jobs:
             echo "- Thirteen \`test_native_*\` modules (all but \`test_native_slice_ceremony\`): vendor SDK"
             echo "  pins and compiled peers; consolidated Linux verdict only."
             echo "- \`test_wire_interop\`: needs the \`websockets\` verification pin."
+            echo "- \`test_environment_record\`: imports helpers from the native slice's module, which"
+            echo "  imports \`mcp\` and \`flatbuffers\`, so it cannot be imported on this job's install."
             echo "- \`test_qualification\`, \`test_assurance_evidence\`, \`test_assurance_retention\`:"
             echo "  \`oaif/qualification.py\` refuses secure artifact intake where \`os.O_NOFOLLOW\` is absent."
             echo "- Not run in any cell: free-threaded builds, Windows x86, linux arm64, and every"
