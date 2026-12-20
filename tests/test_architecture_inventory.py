@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHITECTURE = ROOT / "specification" / "architecture.md"
 REFERENCES = ROOT / "specification" / "references.md"
 PACKAGE = ROOT / "oaif"
-STATUS = PACKAGE / "status.py"
+STATUS_RENDER = PACKAGE / "status_render.py"
 COVERAGE = ROOT / "research" / "global-sdv-coverage-2026-12-18" / "coverage-obligations.csv"
 
 INVENTORY_HEADING = "### Module inventory"
@@ -37,7 +37,7 @@ INVENTORY_ROW = re.compile(r"^\| `([a-z_][a-z0-9_]*)` \| (L[0-9]+) \| (.+) \|$")
 NESTED_ROW = re.compile(r"^\| `([a-z_][a-z0-9_]*)` \| `([a-z_][a-z0-9_]*)` "
                         r"\| `([^`]+):([0-9]+)` \| (.+) \|$")
 VIEW_ROW = re.compile(r"^\| (.+?) \| `(views/[a-z0-9_]+\.html)` \| (.+?) "
-                      r"\| `oaif/status\.py::([a-z_][a-z0-9_]*)` \|$")
+                      r"\| `oaif/status_render\.py::([a-z_][a-z0-9_]*)` \|$")
 NAME = re.compile(r"`([a-z_][a-z0-9_]*)`")
 CITATION = re.compile(r"`((?:oaif|schemas|tests|specification|governance|research|bindings|"
                       r"conformance|\.github)/[A-Za-z0-9_./-]+):([0-9]+)`")
@@ -72,8 +72,12 @@ LOAD_BEARING = {
     ".github/workflows/verify.yml:32": "timeout-minutes",
     ".github/workflows/publish.yml:62": "timeout-minutes",
     ".github/workflows/publish.yml:267": "timeout-minutes",
-    "oaif/status.py:109": "ROLE_VIEWS",
-    "oaif/status.py:111": "VIEW_NAV",
+    "oaif/status_render.py:35": "ROLE_VIEWS",
+    "oaif/status_render.py:38": "VIEW_NAV",
+    # architecture.md's "a new audience is a new path" correspondence cites the comment that
+    # states the rule, not the manifest constant itself. Bounds-checked only, like the entry
+    # above, so the line that carries the rule is pinned here too.
+    "oaif/status_render.py:33": "new audience is a new path",
 }
 
 
@@ -238,16 +242,21 @@ def cycles(adjacency):
 
 def role_views():
     """The role view file names the surface declares, read from the generator rather than the doc."""
-    body = STATUS.read_text(encoding="utf-8")
+    body = STATUS_RENDER.read_text(encoding="utf-8")
     match = re.search(r"ROLE_VIEWS = \((.*?)\)", body, re.S)
     if not match:
-        raise AssertionError("oaif/status.py no longer declares ROLE_VIEWS")
+        raise AssertionError("oaif/status_render.py no longer declares ROLE_VIEWS")
     return sorted(re.findall(r'"([^"]+)"', match.group(1)))
 
 
 def status_generators():
-    """Names defined at module level in oaif/status.py."""
-    tree = ast.parse(STATUS.read_text(encoding="utf-8"))
+    """Names defined at module level in the view generator, oaif/status_render.py.
+
+    ``oaif/status.py`` re-exports two of these names, so reading it would prove the re-export and
+    not the generator. The declaring module is read instead, and a move that takes ROLE_VIEWS
+    elsewhere fails here loudly rather than passing on a name the surface no longer renders from.
+    """
+    tree = ast.parse(STATUS_RENDER.read_text(encoding="utf-8"))
     return {node.name for node in tree.body
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}
 
@@ -446,7 +455,7 @@ class ArchitectureInventory(unittest.TestCase):
     def test_viewpoints_table_names_every_published_role_view(self):
         """Every role view the surface renders has a viewpoint row, and each names a real generator."""
         declared = role_views()
-        self.assertTrue(declared, "oaif/status.py declares no role views")
+        self.assertTrue(declared, "oaif/status_render.py declares no role views")
         published = read_views(self.text)
         expected = sorted(f"views/{name}" for name in declared)
         covered = sorted(path for path, _ in published)
@@ -456,7 +465,7 @@ class ArchitectureInventory(unittest.TestCase):
         for path, generator in published:
             with self.subTest(view=path):
                 self.assertIn(generator, generators,
-                              f"the viewpoints table names {generator}, which oaif/status.py does not define")
+                              f"the viewpoints table names {generator}, which oaif/status_render.py does not define")
         invented = [generator for _, generator in
                     [(path, "no_such_generator") for path in expected]
                     if generator not in generators]

@@ -93,6 +93,11 @@ RECORDED_STATIC_MODULES = {
         "the record is read as prose and the freeze record's three provenance fields are read as "
         "JSON. The module imports no subprocess and invokes no checker CLI, so there is no runtime "
         "behaviour to exercise; it can only show that the contract and the workflow still agree.",
+    "test_function_length.py":
+        "the subject is the declared long-function scope: every scoped module is opened as text and "
+        "parsed as a syntax tree to measure its function bodies, and the scope list is compared "
+        "against the requirement register read the same way. The module imports no oaif name, runs "
+        "no subprocess and invokes no checker CLI, so there is no runtime behaviour to exercise.",
     "test_identifier_stability.py":
         "the subject is the freeze record and the published identifier inventory, read through "
         "git; there is no runtime behaviour to exercise.",
@@ -121,6 +126,14 @@ NON_CLAIM_MODULES = {
     "qualification.py": "date and hash helpers exercised through the qualification report.",
     "status.py": "the status-site view builders; owned by another remediation lane and recorded "
                  "here as a deliberate non-claim rather than edited from this lane.",
+    "status_io.py": "the publication census and repository-addressing helpers -- the directory "
+                    "listings, the committed schema and gate-record readers, the publishable-file "
+                    "test, the citation classifier and the output-directory guard -- exercised "
+                    "through the status site build and verify the surface test drives, never by "
+                    "direct call.",
+    "status_render.py": "the page builders behind the role views that no test names directly, and "
+                        "their shared shell and cell helpers, exercised through the built surface "
+                        "the surface test writes and reads back, never by direct call.",
     "value.py": "numeric helpers exercised through the value checker.",
     "vocabulary.py": "pointer and token helpers exercised through the vocabulary surface.",
 }

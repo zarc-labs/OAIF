@@ -37,8 +37,11 @@ LAYERS = (
     # Model and interchange: the freeze record, profiles, the member-kind vocabulary, the wire.
     ("baseline", "composition", "vocabulary", "wire"),
     # Records and views: the CLI, the digest index, the model projections, the campaign slice,
-    # the payload envelope and the published status site.
-    ("__main__", "digest_index", "models", "native", "payload", "status"),
+    # the payload envelope and the published status site with the two modules it was split into --
+    # repository IO and page rendering. Both halves stay at this index because the split moved no
+    # dependency: each imports only what ``status`` already imported, one layer down or lower.
+    ("__main__", "digest_index", "models", "native", "payload", "status", "status_io",
+     "status_render"),
     # Aggregates: artefacts, the vendor adapter, interoperability and qualification.
     ("artifacts", "dds_types", "interop", "qualification"),
 )
@@ -144,7 +147,7 @@ class LayerContract(unittest.TestCase):
         self.assertEqual(sorted(declared), module_names(),
                          "the declared layer contract no longer covers the package it declares")
         self.assertEqual(len(LAYERS), len(LAYER_NAMES), "a layer has no name")
-        self.assertEqual(len(module_names()), 21,
+        self.assertEqual(len(module_names()), 23,
                          "the package changed size; the layer contract must be re-declared")
 
     def test_lc_no_module_scope_import_crosses_a_layer_boundary(self):
