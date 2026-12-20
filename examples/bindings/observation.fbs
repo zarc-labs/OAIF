@@ -1,4 +1,15 @@
 // Synthetic single-field OAIF review projection, not a general schema binding.
+//
+// STATUS: ILLUSTRATIVE ONLY. This file is not compiled and no OAIF code path
+// reads it. OAIF does not invoke flatc anywhere -- that is recorded in
+// bindings/README.md, which states the campaign "uses original OAIF schema
+// text but does not invoke flatc" -- and the flatbuffers Python SDK is a
+// runtime, not a schema compiler.
+//
+// The flatbuffers_table_u32 slice in oaif/native.py builds its buffer at
+// exercise time through the pinned Python SDK and parses no schema, so the
+// table below is a description of shape, not an input to anything. Do not read
+// it as a compiled, qualified or interoperable binding.
 namespace Oaif.Review;
 table Observation {
   value:uint32;

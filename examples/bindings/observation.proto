@@ -1,6 +1,26 @@
+// Synthetic schema for the single uint32 field candidate binding.
+//
+// STATUS: illustrative reference text. No OAIF code path reads, parses or
+// compiles this file, and no protobuf compiler is run on it. The pinned
+// compiler for this repository is grpcio-tools 1.86.1 (see
+// requirements-verification.txt) and it is never pointed at this file.
+//
+// What this file states, and why it does not contradict the enforced schema:
+// the protobuf_u32 wire profile is declared in oaif/wire.py as
+// ("data", "Protocol Buffers proto2") and its encoder emits b"\x08" followed
+// by the value's varint -- tag 0x08 is field 1, wire type 0 (varint). The
+// declaration below produces exactly those bytes for every value in the
+// profile's domain, so the text and the enforced encoder agree; the
+// conformance plan beside this file (observation.protobuf.plan.json) pins the
+// same "Protocol Buffers proto2" technology string.
+//
+// This is NOT the schema of the grpc_unary_u32 slice. That slice is a native
+// exercise, not a wire profile: oaif/native.py holds its own proto3 service
+// source as GRPC_PROTO and writes it into a temporary directory at exercise
+// time. Nothing connects the two, and no interoperability between this file
+// and that slice is claimed.
 syntax = "proto2";
 package org.example.wire_observation;
-// Synthetic schema for the single uint32 field candidate binding.
 message Observation {
   required uint32 value = 1;
 }

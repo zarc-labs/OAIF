@@ -1,4 +1,4 @@
 {
   "type": "long",
-  "doc": "OAIF synthetic observation profile: non-negative values from 0 to 4294967295. External UInt32 bound, not an Avro logical type."
+  "doc": "OAIF synthetic observation profile: non-negative values from 0 to 4294967295. External UInt32 bound, not an Avro logical type. STATUS: illustrative reference text -- no OAIF code path reads, parses or compiles this schema and no Avro SDK is run on it. It states the avro_long_u32 wire profile that oaif/wire.py enforces directly: the encoder emits the zig-zag varint of a signed Avro long (value * 2), which is exactly what a schema of type long produces for this domain."
 }
