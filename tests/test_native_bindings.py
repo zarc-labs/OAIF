@@ -149,6 +149,110 @@ def stub_refusal_row(case,adapter,*rows):
     case.addCleanup(native.PROBE_REFUSALS.pop,adapter,None)
     native.PROBE_REFUSALS[adapter]=rows
 
+def native_dlopen_scopes(text):
+    """Each ctypes loader call in a module, with the link scope it declares and who owns it.
+
+    ``mode`` decides whether a native library's symbols join the process namespace or stay behind the
+    handle, and an omitted ``mode`` is ctypes' local default rather than a silent global, so the two
+    are returned apart: a guard that conflates them cannot tell an explicit decision from none. The
+    sites come back as data instead of a verdict because an empty census is a broken probe, and a
+    module with no loader call at all would otherwise read as a clean one.
+    """
+    out = {}
+    for node in ast.walk(ast.parse(text)):
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Module)):
+            continue
+        for call in ast.walk(node):
+            if isinstance(call, ast.Call) and ast.unparse(call.func) in (
+                    "CDLL", "PyDLL", "ctypes.CDLL", "ctypes.PyDLL", "C.CDLL", "C.PyDLL"):
+                mode = next((ast.unparse(kw.value) for kw in call.keywords if kw.arg == "mode"), None)
+                # Breadth-first reaches a nested function after its enclosing one, so the deepest
+                # owner is the last writer and a call never appears under two names.
+                out[call.lineno] = (getattr(node, "name", None), mode, call.lineno)
+    return [out[line] for line in sorted(out)]
+
+
+def mpi_session_shape(text):
+    """The functions that enter and leave an in-process MPI session, and whether each leave is guarded.
+
+    MPI is entered once per process and cannot be re-entered after it is left, so the constraint the
+    acceptance clause states is a fact about this file's shape: one opener, and a closer that still
+    runs on the refusal paths. The guard flag is whether the ``MPI_Finalize`` call sits inside a
+    ``finally`` body, which is what makes the leave independent of which path returned or raised.
+    """
+    shape = {}
+    for fn in (n for n in ast.walk(ast.parse(text))
+               if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))):
+        guarded = set()
+        for node in ast.walk(fn):
+            if isinstance(node, ast.Try):
+                for stmt in node.finalbody:
+                    guarded.update(id(x) for x in ast.walk(stmt))
+        opened = [n.lineno for n in ast.walk(fn) if isinstance(n, ast.Call)
+                  and getattr(n.func, "attr", None) == "MPI_Init"]
+        closed = [(n.lineno, id(n) in guarded) for n in ast.walk(fn) if isinstance(n, ast.Call)
+                  and getattr(n.func, "attr", None) == "MPI_Finalize"]
+        if opened or closed:
+            shape[fn.name] = (opened, closed)
+    return shape
+
+
+IMPORT_EDITS = ("sys.path.insert", "sys.path.remove", "sys.modules.pop")
+
+
+def import_state_edits(text):
+    """Every process-import-state edit in a module, per function, with whether each one is guarded.
+
+    The shapes this has to tell apart are the ones a reviewer cannot see from a count: an insert with
+    no undo, an undo that sits on the success path instead of in a ``finally`` (a refusal raised inside
+    the slice skips it, so the path entry outlives the call), and an undo that belongs to a different
+    function than its insert. Each row is therefore ``(kind, lineno, in_finally)``, keyed to the
+    innermost function that encloses it, and the owner set is returned as data because an empty census
+    is a broken walker rather than a clean module.
+    """
+    tree = ast.parse(text)
+    guarded = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Try):
+            for stmt in node.finalbody:
+                guarded.update(id(x) for x in ast.walk(stmt))
+    seen = {}
+    for node in ast.walk(tree):        # breadth-first, so a nested def overwrites its enclosing one
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        for call in ast.walk(node):
+            if isinstance(call, ast.Call) and ast.unparse(call.func) in IMPORT_EDITS:
+                seen[call.lineno] = (node.name, ast.unparse(call.func), call.lineno,
+                                     id(call) in guarded)
+    out = {}
+    for owner, kind, line, guard in (seen[k] for k in sorted(seen)):
+        out.setdefault(owner, []).append((kind, line, guard))
+    return out
+
+
+def environ_writes(text):
+    """Assignments and mutations of ``os.environ`` visible in one module's source.
+
+    The environment is the other half of the shared state the finding names, and a module that never
+    touches it and a walker that cannot see it look the same from a bare count, so the caller feeds
+    this a written-out mutation as a control before believing an empty result.
+    """
+    out = []
+    for node in ast.walk(ast.parse(text)):
+        if isinstance(node, ast.Assign):
+            for tgt in node.targets:
+                base = tgt.value if isinstance(tgt, ast.Subscript) else tgt
+                if isinstance(base, ast.Attribute) and isinstance(base.value, ast.Name) \
+                        and base.value.id == "os" and base.attr == "environ":
+                    out.append(("assign", tgt.lineno))
+        elif isinstance(node, ast.Call):
+            fn = node.func
+            if isinstance(fn, ast.Attribute) and fn.attr in ("setdefault", "pop", "update") \
+                    and isinstance(fn.value, ast.Attribute) and fn.value.attr == "environ":
+                out.append((fn.attr, node.lineno))
+    return out
+
+
 class NativeBindings(unittest.TestCase):
     def setUp(self):
         self.doc=load(EX)
@@ -177,6 +281,131 @@ class NativeBindings(unittest.TestCase):
                               str(ROOT/"tests/peers/mpi_observation.py"),str(EX),v],
                              env=env,cwd=ROOT,capture_output=True,text=True,timeout=30,check=True)
             self.assertEqual(json.loads(r.stdout)["value"],v)
+    def test_native_mpi_library_loads_without_publishing_global_symbols(self):
+        """No native library in the shipped module joins the process namespace, and MPI says so.
+
+        Loading a library process-globally publishes its symbols to every later load for the rest of
+        the run, and no free undoes that, so it is a host-state change the review environment should
+        not make on spec: each handle this slice needs is read through the handle itself and every
+        call goes through the handle's attribute, neither of which requires the global scope. The
+        census is over the whole module rather than the MPI line, because the finding was that MPI was
+        the one outlier and an outlier is only knowable against its peers.
+
+        The controls matter more than the pass: a loader the walker cannot see would make an empty
+        census read as a clean module, and a mode it cannot distinguish from an absent one would
+        report an undeclared load as an explicit local decision.
+        """
+        shipped=(ROOT/"oaif"/"native.py").read_text(encoding="utf-8")
+        scopes=native_dlopen_scopes(shipped)
+        self.assertGreaterEqual(len(scopes),2,
+                                "the loader walker found no ctypes load sites in oaif/native.py, so it "
+                                "cannot distinguish a local scope from no load at all")
+        self.assertEqual([line for owner,mode,line in scopes if mode and "GLOBAL" in mode],[],
+                         "oaif/native.py publishes native symbols into the process namespace")
+        declared={owner for owner,mode,line in scopes if mode}
+        self.assertEqual(declared,{"mpi_local_peer"},
+                         "a loader other than the MPI one declares a mode, or the MPI one lost its "
+                         "explicit scope, so the module no longer has one local-scope rule")
+        self.assertEqual(next(mode for owner,mode,line in scopes if owner=="mpi_local_peer"),
+                         "C.RTLD_LOCAL","the MPI slice stopped naming its link scope explicitly")
+        for name,src in (("global",b'import ctypes\nfrom ctypes import CDLL\ndef f():\n\tCDLL("x",mode=ctypes.RTLD_GLOBAL)\n'),
+                         ("undeclared",b'import ctypes\nfrom ctypes import CDLL\ndef g():\n\tCDLL("x")\n'),
+                         ("aliased",b'import ctypes as C\ndef h():\n\tC.CDLL("y",mode=C.RTLD_LOCAL)\n')):
+            with self.subTest(synthetic=name):
+                found=native_dlopen_scopes(src.decode())
+                self.assertEqual(len(found),1,f"{name}: the walker is blind to a loader it should see")
+                owner,mode,line=found[0]
+                if name=="global":
+                    self.assertTrue(mode and "GLOBAL" in mode,
+                                    f"{name}: a process-global load was census'd as {mode!r}, so the "
+                                    "guard above could not fail")
+                elif name=="undeclared":
+                    self.assertIsNone(mode,
+                                      f"{name}: an absent mode was reported as {mode!r}, so absence and "
+                                      "an explicit local scope are indistinguishable")
+                else:
+                    self.assertEqual((owner,mode),("h","C.RTLD_LOCAL"),
+                                     "the module's alias form of the loader is not census'd at all")
+    def test_native_mpi_session_is_one_finalize_guarded_process(self):
+        """The MPI slice opens one in-process session per run and leaves it under a guard.
+
+        ``MPI_Init`` cannot be undone and repeated within a process, so the serialized single-use
+        constraint the acceptance clause states is only a claim while nothing checks the shape that
+        makes it true. This pins the three things that hold it: one opener in the whole package, one
+        closer, and that the closer sits in a ``finally`` so it runs on the refusal paths too rather
+        than only after a clean exchange.
+        """
+        shipped=(ROOT/"oaif"/"native.py").read_text(encoding="utf-8")
+        shape=mpi_session_shape(shipped)
+        self.assertEqual(sorted(shape),["mpi_local_peer"],
+                         f"an MPI session is opened or closed in {sorted(shape)}, not only in the reviewed slice")
+        opened,closed=shape["mpi_local_peer"]
+        self.assertEqual(len(opened),1,f"the MPI slice enters the process {len(opened)} times")
+        self.assertEqual([guard for _,guard in closed],[True],
+                         "the MPI slice's leave is not guarded by a finally, so a refusal path can "
+                         "return from the process without closing the session it opened")
+        others=sorted(p.name for p in (ROOT/"oaif").glob("*.py") if p.name!="native.py"
+                      and mpi_session_shape(p.read_text(encoding="utf-8")))
+        self.assertEqual(others,[],f"{others} open a second in-process MPI session beside native.py")
+        for name,src,want in (
+                ("two openers",b'def a():\n\tlib.MPI_Init(None,None)\ndef b():\n\tlib.MPI_Init(None,None)\n',
+                 lambda s:sorted(s)==["a","b"]),
+                ("unguarded close",b'def c():\n\tlib.MPI_Init(None,None)\n\tlib.MPI_Finalize()\n',
+                 lambda s:s["c"][1]==[(3,False)]),
+                ("guarded close",b'def d():\n\tlib.MPI_Init(None,None)\n\ttry:\n\t\tx=1\n\tfinally:\n\t\tlib.MPI_Finalize()\n',
+                 lambda s:s["d"][1]==[(6,True)])):
+            with self.subTest(synthetic=name):
+                got=mpi_session_shape(src.decode())
+                self.assertTrue(want(got),f"{name}: the shape reader returned {got}")
+    def test_native_import_state_is_restored_in_the_same_slice(self):
+        """A slice that enters the interpreter's import path leaves it again, refusal paths included.
+
+        ``sys.path`` and ``sys.modules`` are process-wide, so an entry one native profile leaves behind
+        changes what a later import resolves for the rest of the run. Both slices that mutate them undo
+        their work inside a ``finally``: the guard is what makes the leave independent of which path
+        returned or raised, so an unguarded undo — not the undo's wording — is the failure mode pinned
+        here. The environment half of the finding is measured in the same census, and its empty result
+        is reported only beside a written-out mutation the walker is shown to catch.
+        """
+        shipped=(ROOT/"oaif"/"native.py").read_text(encoding="utf-8")
+        edits=import_state_edits(shipped)
+        self.assertEqual(sorted(edits),["_osi_sensor_view_exchange","grpc_unary_u32"],
+                         f"{sorted(edits)} touch import state, not only the two reviewed slices")
+        for owner,rows in edits.items():
+            kinds=[k for k,_,_ in rows]
+            self.assertEqual(kinds.count("sys.path.insert"),kinds.count("sys.path.remove"),
+                             f"{owner} inserts into sys.path {kinds.count('sys.path.insert')} times and "
+                             f"removes {kinds.count('sys.path.remove')} times")
+            self.assertGreaterEqual(kinds.count("sys.modules.pop"),1,
+                                    f"{owner} adds an import directory without dropping the module it loaded")
+            for kind,line,guard in rows:
+                if kind!="sys.path.insert":
+                    self.assertTrue(guard,f"{owner}:{line} undoes {kind} outside a finally body, so a "
+                                          "refusal path can leave the change installed for the run")
+        others=sorted(p.name for p in (ROOT/"oaif").glob("*.py") if p.name!="native.py"
+                      and import_state_edits(p.read_text(encoding="utf-8")))
+        self.assertEqual(others,[],f"{others} mutate import state beside native.py")
+        wrote=sorted(p.name for p in (ROOT/"oaif").glob("*.py")
+                     if environ_writes(p.read_text(encoding="utf-8")))
+        self.assertEqual(wrote,[],f"{wrote} write the process environment")
+        for name,src,want in (
+                ("unguarded undo",
+                 'def a():\n\tsys.path.insert(0,"x")\n\ttry:\n\t\tpass\n\tfinally:\n\t\tpass\n\tsys.path.remove("x")\n',
+                 lambda e:e["a"][1][2] is False),
+                ("guarded undo",
+                 'def b():\n\tsys.path.insert(0,"x")\n\ttry:\n\t\tpass\n\tfinally:\n\t\tsys.path.remove("x")\n',
+                 lambda e:e["b"][1][2] is True),
+                ("nested owner",'def c():\n\tdef inner():\n\t\tsys.modules.pop("x",None)\n',
+                 lambda e:sorted(e)==["inner"]),
+                ("no edits at all",'def d():\n\treturn 1\n',lambda e:e=={})):
+            with self.subTest(synthetic=name):
+                got=import_state_edits(src)
+                self.assertTrue(want(got),f"{name}: the import-state walker returned {got}")
+        self.assertEqual([k for k,_ in environ_writes('import os\ndef e():\n\tos.environ["X"]="1"\n')],
+                         ["assign"],"the environment walker is blind to a written-out assignment, so the "
+                         "empty census above would measure nothing")
+        self.assertEqual([k for k,_ in environ_writes('import os\ndef f():\n\tos.environ.setdefault("Y","2")\n')],
+                         ["setdefault"],"the environment walker is blind to a setdefault mutation")
     def test_native_mcp_read_only_resource(self):
         # Nothing here stands down on a version. The reviewed exchange is the round trip itself, and
         # mcp_roundtrip_session builds it under either installed major, so a session that cannot be
