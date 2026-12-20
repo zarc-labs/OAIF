@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "6bcf7d5ad1c5dd346848ac987f08417d6e5a5d65",
-  "last_settled_verdict_run": 50559998390,
-  "last_settled_verdict_tests": 567,
-  "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
+  "source_revision": "b90503528de4ae751c30a41c2f14faddde42d20f",
+  "last_settled_verdict_run": 50636116700,
+  "last_settled_verdict_tests": 578,
+  "last_settled_verdict_revision": "1df2d0f831b6dc19c99bd1f1731b05210ef554f2",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -544,7 +544,7 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "f08fc52cf171f7bd2c1d8762271709b6a512327505a0800d864f789f12064ce3",
+      "sha256": "2195082d751501f0deb99cea343ce43c55c1dd32554e2446d1c38b03a710fded",
       "size": 127297
     },
     {
@@ -569,8 +569,8 @@
     },
     {
       "path": "oaif/catalog.py",
-      "sha256": "37c6a0e1b5f2199b7a4923dff8ff50995a2cc22394ab5487aff0af24c57d167a",
-      "size": 7897
+      "sha256": "d3abd9a8fe79f04a98c19b47cb04fc9fc2e45f099b243eab6fb7305b77957194",
+      "size": 8735
     },
     {
       "path": "oaif/composition.py",
@@ -629,8 +629,8 @@
     },
     {
       "path": "oaif/qualification.py",
-      "sha256": "09fd440f9e25aa38b9b90ec077a7b031f6a1050c6c7e70aef2e83869011fb114",
-      "size": 23761
+      "sha256": "3a7b0603830c62cfd9bdf17722ca92f5481dab2205e46046e16094d4c0c43ca8",
+      "size": 26570
     },
     {
       "path": "oaif/status.py",
@@ -774,8 +774,8 @@
     },
     {
       "path": "specification/architecture.md",
-      "sha256": "d15acc46fbf96d8f4147e11d13273a5ccf0c4016ec3fe334dad9cea6fbc85c26",
-      "size": 18630
+      "sha256": "b60677eb30cd88af06724afde255130402ffdc12c67085e9dabb74a5edbfef09",
+      "size": 18908
     },
     {
       "path": "specification/assurance.md",
@@ -814,8 +814,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "d505f858ce8ac2d584e52cbeec7d31401d8c8d70bda9a98b1e6b40f7434d5249",
-      "size": 55845
+      "sha256": "d88b42f1cb252d739baecb80a328edf5537eea4972fe5554c79fe575dadef361",
+      "size": 56170
     },
     {
       "path": "specification/review-values.md",
@@ -869,7 +869,7 @@
     },
     {
       "path": "tests/test_architecture_inventory.py",
-      "sha256": "a2c53e8da723568916e72b76087240198e507d8f2e0a34ba091b2c510cdea2f3",
+      "sha256": "2dfc31c7d25b5a3bbb97f40c2419f4a07535632b746f638ac133da4073968715",
       "size": 27181
     },
     {
@@ -964,8 +964,8 @@
     },
     {
       "path": "tests/test_layer_contract.py",
-      "sha256": "2c1ff0fad15879576755dfe848c82f1f6b80f51bf2baa75c9dabd028f644eb70",
-      "size": 9245
+      "sha256": "1251ad56ff0f0ff8488cdf31cefbe0498aa10d03babe79469e3cca9ea6ca3636",
+      "size": 9653
     },
     {
       "path": "tests/test_model_bindings.py",
