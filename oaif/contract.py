@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # precondition, and tests/test_packaging.py asserts it equals the set the shipped code actually
 # opens, so a new data directory cannot join one side only.
 DATA_DIRS = ("bindings", "conformance", "examples", "extensions", "governance", "research",
-             "schemas", "specification", "tck", "tests")
+             "schemas", "sdk", "specification", "tck", "tests")
 MAX_BYTES = 1_048_576
 MAX_DEPTH = 48
 MAX_NODES = 50_000

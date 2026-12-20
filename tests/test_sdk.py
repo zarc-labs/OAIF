@@ -19,10 +19,10 @@ from probe_bounds import run_bounded
 
 from oaif import register
 from oaif.contract import InvalidContract, canonical, data_path, digest
-from oaif.sdk import (BY_SLUG, LANGUAGES, RECORD_NAME, SDK_FORMAT, SOURCE_CONTRACT,
-                      SOURCE_VALUE, _check_literal, build_tree, carrier_of, contract_surface,
-                      manifest_bytes, normalise_value, resolve, roundtrip_shape,
-                      sha256_hex, spell, verify_tree)
+from oaif.sdk import (BY_SLUG, LANGUAGES, RECORD_NAME, ROUND_TRIP_CARRIER, SDK_FORMAT,
+                      SOURCE_CONTRACT, SOURCE_VALUE, _check_literal, build_tree, carrier_of,
+                      contract_surface, manifest_bytes, normalise_value, resolve,
+                      roundtrip_shape, sha256_hex, spell, verify_tree)
 
 ROOT = Path(__file__).resolve().parents[1]
 SDK_DIR = ROOT / "sdk"
@@ -146,8 +146,7 @@ class SdkTrees(unittest.TestCase):
                 self.assertEqual(toolchain["name"], BY_SLUG[slug]["toolchain"])
                 self.assertEqual(record["format"], SDK_FORMAT)
                 self.assertEqual(record["generator"]["entry_point"], "python -m oaif.sdk build")
-                self.assertEqual(record["round_trip"]["carrier"],
-                                 "canonical oaif/3.0.0 review value bytes")
+                self.assertEqual(record["round_trip"]["carrier"], ROUND_TRIP_CARRIER)
                 limbs = {row["limb"] for row in record["not_expressed"]}
                 self.assertEqual(limbs, {"profiles", "facets", "extensions", "description"},
                                  f"{slug}: the not-expressed limbs drifted from the mission's")

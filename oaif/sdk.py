@@ -40,6 +40,9 @@ from .contract import InvalidContract, PRIMITIVES, canonical, data_path, digest,
 SDK_ROOT = "sdk"
 SDK_FORMAT = f"oaif.sdk/{__version__}"
 RECORD_NAME = "manifest.json"
+# The one carrier sentence every manifest states for its round-trip, built from the version the
+# package declares so no module restates the dialect figure by hand.
+ROUND_TRIP_CARRIER = f"canonical oaif/{__version__} review value bytes"
 MISSION_DOC = "governance/missions/oaif-3.0.0-global-sdv-mission.md"
 
 # The contract this campaign generates from, and the review value published beside it. Cited in
@@ -662,7 +665,7 @@ def manifest(slug: str, doc: dict, source_rel: str, files: dict[str, str],
         "mappings": sorted(mappings, key=lambda row: (row["construct"], row["declared_by"])),
         "not_expressed": [{"limb": limb, "reason": reason} for limb, reason in NOT_EXPRESSED],
         "refusals": sorted(refusals, key=lambda row: row["construct"]),
-        "round_trip": ({"carrier": "canonical oaif/3.0.0 review value bytes",
+        "round_trip": ({"carrier": ROUND_TRIP_CARRIER,
                         "octets": len(canonical(value_document)),
                         "sha256": sha256_hex(canonical(value_document)),
                         "source": SOURCE_VALUE} if value_document else
@@ -972,7 +975,7 @@ def verify_tree(slug: str, doc: dict, value_document: dict,
     round_trip = record.get("round_trip", {})
     if value_document is not None:
         raw = canonical(value_document)
-        if (round_trip.get("carrier") != "canonical oaif/3.0.0 review value bytes"
+        if (round_trip.get("carrier") != ROUND_TRIP_CARRIER
                 or round_trip.get("sha256") != sha256_hex(raw)
                 or round_trip.get("octets") != len(raw)):
             fail("sdk", f"{slug}: the manifest's round-trip digest is not the canonical digest "
