@@ -39,7 +39,7 @@ optional standards-based bindings; no mandatory runtime, middleware, OS, program
 | [Review values](specification/review-values.md) | Portable, exact semantic test-value representation |
 | [Profiles](specification/profiles.md) | Required facets and specialized behavior |
 | [Interoperability](specification/interoperability.md) | Binding, discovery, compatibility, third-party standards and limitations |
-| [Global binding program](bindings/README.md) | 103 technology targets, 73 executable reference slices, qualification and completion gate |
+| [Global binding program](bindings/README.md) | 120 technology targets, 73 executable reference slices, qualification and completion gate |
 | [Existing and future technology coverage](specification/future-interoperability.md) | Crosswalk, extensibility, composition and qualification boundaries |
 | [Assurance](specification/assurance.md) | Timing, safety, zero trust, AI, privacy, lifecycle, evidence |
 | [Engineering guide](specification/engineering-guide.md) | Customer/supplier workflows, CLI, examples, acceptance and UX |
@@ -119,7 +119,7 @@ OAIF describes public contracts; ZARC is a candidate reference runtime and engin
 
 ## Status and scope
 
-The binding catalog derives 73 executable reference slices across 103 technology targets, split
+The binding catalog derives 73 executable reference slices across 120 technology targets, split
 15 wire, 8 restricted model and 50 native API/ABI. They are deliberately narrow and are tested as
 reference slices, not complete native protocol conformance, and 0 entries are fully qualified: all
 103 targets remain in the qualification backlog. See the [global catalog](bindings/catalog.json)

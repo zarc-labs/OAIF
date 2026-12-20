@@ -48,9 +48,9 @@
 
 | Scope | Status |
 | --- | --- |
-| Representative binding targets | 103 |
+| Representative binding targets | 120 |
 | Reference slices | 73 (15 wire, 8 model, 50 native) |
-| Targets without executable reference slices | 30 |
+| Targets without executable reference slices | 47 |
 | Independently fully qualified targets | 0 |
 | Normative admission, rights, independent implementation, external/hardware/production qualification | Blocked or not run |
 | Release and downstream consumer cutover | Not authorized |

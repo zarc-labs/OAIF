@@ -97,10 +97,10 @@ measured, because a merged slice moves these numbers and requires this snapshot 
 to be re-derived in the same change. Nothing here is an independent review, an admission, a
 qualification or a release decision.
 
-As derived on 2026-12-20 from the tree carrying this file: the candidate global catalog contains 103
+As derived on 2026-12-20 from the tree carrying this file: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
-50 native API/ABI) and 30 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 757 test methods,
+50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
+the completion gate stays BLOCKED. The consolidated suite in this tree is 899 test methods,
 counted by the same `def test_` rule `tests/test_spec_claims.py` gates this sentence with, so the
 figure moves with the suite instead of drifting from it.
 
@@ -121,8 +121,8 @@ at `86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4`, whose rows are both in the ledger
 pair at `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434` (runs 50486247927 and 50486234170, each reporting
 426 methods) was the last settled pair when this section was first written and is kept as a dated
 sibling in that ledger rather than as a current claim.
-The remaining work splits in two: 30 targets in the implementation backlog (no executable slice
-yet) and 103 targets in the qualification backlog, because all 73 executable slices are
+The remaining work splits in two: 47 targets in the implementation backlog (no executable slice
+yet) and 120 targets in the qualification backlog, because all 73 executable slices are
 themselves unqualified reference exercises.
 
 Every section below this one is a **dated historical campaign ledger**. Its figures are the
