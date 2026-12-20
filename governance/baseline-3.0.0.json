@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "91e1d1ad8b1cc0df6a7b26e84759366c6b92ea82",
+  "source_revision": "097edfd726897b0631b76015db1517fa1bcbfd06",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -614,8 +614,8 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "509f9ac13aaab92b4e49eeec5ff7a0601b3fba82a394102ac965e29c70172535",
-      "size": 3499
+      "sha256": "c7a72528b7cc365b539207d1bc6480323fb579b8c6a6d5faf63e67a88d5a07b5",
+      "size": 5353
     },
     {
       "path": "requirements-verification.txt",
@@ -974,8 +974,8 @@
     },
     {
       "path": "tests/test_packaging.py",
-      "sha256": "ee7a8fb21b1c453572b43d38d1de754a76c85172987d9b293627b0fa90de3cc7",
-      "size": 20453
+      "sha256": "e52ecd5fb771904627426c60569326c6920da6a2c9106c077093eb418d4588f3",
+      "size": 23808
     },
     {
       "path": "tests/test_payload.py",
