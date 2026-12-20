@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "f7e0b15aa891d19ca5597146dc2b59e527cbb2b5",
+  "source_revision": "7eea0e54e80aff028af2f0f8828c63703b332e9d",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -34,8 +34,8 @@
     },
     {
       "path": ".github/workflows/publish.yml",
-      "sha256": "f15438c83586fcce07ae1a8a628dd621a5c025d180d85a2cb6fc85180e9dbde7",
-      "size": 8287
+      "sha256": "f67ea42e72c1c2dd49459b32bc69b80ffa5d967d1bba7111b269aca97ead27ed",
+      "size": 17592
     },
     {
       "path": ".github/workflows/shared-free-quality-review.yml",
@@ -1009,8 +1009,8 @@
     },
     {
       "path": "tests/test_status.py",
-      "sha256": "8f0f94277973027bca3cc5ab8797b171dc0c1d620eb70d7cd07f26aa152e0fc8",
-      "size": 39467
+      "sha256": "dee121fad4e550d8e96983291f560a097727a848e62aec2df506e22abe8ea5d4",
+      "size": 49251
     },
     {
       "path": "tests/test_traceability.py",
