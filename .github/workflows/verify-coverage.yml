@@ -64,11 +64,25 @@ name: OAIF candidate coverage report
 #   modules are in scope and what minimum reach they owe. The numbers here are the input to that
 #   decision, not a substitute for it. `.coveragerc` carries measured baselines and states plainly that
 #   they are measurements, not policy, and sets no `fail_under` so the tool itself cannot gate.
-# * Mutation testing, and the function-level framing of it. It needs a mutation tool installed, which
-#   means a new pin in an environment another open lane recomputes against the published 76-component
-#   CycloneDX figure (6 + 70 requirement pins); adding one turns that gate red at merge and invalidates
-#   a published SBOM count. A mutation run belongs with the owner-chosen scoped gate, not as an inline
-#   install pretending to be one.
+# * A comprehensive mutation score. What this job DOES run is a targeted matrix -- `tests/mutation_probe.py`
+#   -- because the reason first written here for running neither was wrong about the method, and a wrong
+#   reason outlives the finding: it said mutation testing "needs a mutation tool installed, which means a
+#   new pin" that would turn the 76-component CycloneDX gate red and invalidate a published SBOM count.
+#   Changing a comparison operator in a source file, compiling the result and running the suite against it
+#   needs no install at all -- the probe is standard library (`shutil`, `json`, `unittest`, and
+#   `tests/probe_bounds.py` for every child process), so no requirement file changes and the SBOM census
+#   cannot see it. The probe mutates ten decisions in the two modules the review path runs through and
+#   carries two behaviourally identical rewrites, whose survival is what proves the kills are the suite's
+#   response and not the harness's noise. A comprehensive score -- every reachable branch of every shipped
+#   module, which is thousands of runs and does need real tooling -- remains open, with the owner-chosen
+#   scoped gate.
+# * Why the matrix reports its survivors instead of refusing on them. A survivor is a statement about the
+#   suite ("nothing noticed this decision being changed"), which is the blind-spot census the acceptance
+#   clause asks for; failing the job on survivors would make shortening the table the way to a green. What
+#   the step does refuse on is an instrument that graded nothing: an ambiguous anchor, a mutation that did
+#   not land, a child importing `oaif` from an installed distribution rather than the copy under mutation,
+#   a run whose output carries no unittest trailer, a mutant graded only against modules that were red at
+#   base, and an equivalent mutant that dies.
 # * Negative-path assessment. Deciding which refusals the suite must keep refusing is a specification
 #   reading; `specification/requirements.md` already carries the per-requirement refusal inventory. No
 #   percentage produced here approximates it.
@@ -201,6 +215,75 @@ jobs:
           echo "$status" > "$OAIF_COVERAGE/campaign-exit.txt"
           echo "OAIF coverage campaign exited $status"
           exit "$status"
+      - name: Grade the suite against targeted source mutations
+        if: always()
+        run: |
+          # Audit item OAIF-QA-022 asks for "targeted mutation" evidence beside the line/branch figures.
+          # The report above measures which statements executed; it cannot say whether any of them are
+          # ASSERTED, which is the question a coverage percentage structurally cannot answer -- a test that
+          # runs a function and checks nothing scores full coverage of it. So this step changes ten
+          # decisions in `oaif/payload.py` and `oaif/value.py`, one at a time, in a copy of the tracked
+          # tree, and asks which modules go red. Two of the twelve entries are behaviourally identical
+          # rewrites that must SURVIVE: an equivalent that gets killed means the harness is grading its own
+          # noise. That control is not theoretical -- the dev pass for this lane ran on a Windows host where
+          # two candidate modules are red at base (`test_wire_interop` cannot import `websockets`, and
+          # `test_assurance_evidence` needs the `os.O_NOFOLLOW` intake win32 does not provide) and those two
+          # modules answered "killed" to every mutant, the equivalents included. Reading that as coverage
+          # would have named owners that do not exist. The probe therefore grades only modules that pass on
+          # an UNMUTATED copy in the same harness, and prints each dropped module with its reason, so a host
+          # limitation becomes a void row rather than a kill or a survival. Measured on the dev host:
+          # 100.3s, 6 of 10 real mutants killed, 4 blind spots, 2 modules void.
+          #
+          # Two hazards are handled here rather than assumed away.
+          #
+          # `COVERAGE_PROCESS_START` is exported job-wide and an interpreter startup hook is installed, so a
+          # child unittest run started by this step would write its own coverage data file into the same data
+          # set the report combines -- mutant figures would then enter the published coverage percentage for
+          # the real tree. The hook no-ops when the variable is unset, so the probe runs with it removed, and
+          # the file census below proves that claim about this run instead of resting on a reading of the
+          # coverage documentation.
+          #
+          # The probe writes its machine record before it prints anything, so a refusal still leaves a matrix
+          # a reviewer can read; and it writes it under `$OAIF_COVERAGE`, outside the working tree, for the
+          # reason this job's first step gives: the freeze walk enumerates tracked paths.
+          #
+          # Why this step runs even when the campaign above is red -- which, in this job, is every run. A
+          # first draft of this comment argued the opposite, that skipping was correct because a red campaign
+          # would void most modules. That was wrong about the instrument, and the first hosted run at the
+          # re-pinned head proved it (job `156378140832`, 2026-12-20): this step skipped, and the binding step
+          # then refused with exactly two problems -- "no mutation matrix was written, so OAIF-QA-022's
+          # targeted-mutation limb is unmeasured in this run" and the missing evidence pair -- while every
+          # other binding check passed. So the shipped state was an instrument that never executes: the
+          # header of this file already declares that this job declines `verify.yml`'s apt toolchain, the
+          # ONNX/Arrow/FMI header intake and the Node peer, so five native tests fail here by scope. Measured,
+          # step 8 answered `Ran 673 tests in 315.927s / FAILED (failures=3, errors=2)`, and the same five
+          # identifiers with the same trailer appear at three other open lanes' heads (`869b591`, `b82048a`,
+          # `f54162e`) -- a pre-existing boundary of this job, not a finding about this pull request.
+          #
+          # Grading anyway is safe because the preflight is per module, not per run: each mutant is scored
+          # only against modules that pass on an unmutated copy in the same harness, so the five
+          # scope-boundary failures arrive as `void` rows and the pure-Python modules stay admissible. The
+          # matrix therefore still says what the suite asserts, and records in its own file which modules it
+          # could not use. `always()` rather than `!cancelled()` to match the two steps below it, so a
+          # cancelled run leaves the same kind of record as a red one rather than none.
+          cd "$GITHUB_WORKSPACE"
+          data_before=$(find "$OAIF_COVERAGE" -maxdepth 1 -name '.coverage*' | wc -l | tr -d ' ')
+          status=0
+          env -u COVERAGE_PROCESS_START -u COVERAGE_FILE \
+            python tests/mutation_probe.py "$OAIF_COVERAGE/mutation-matrix.json" 2>&1 \
+            | tee "$OAIF_COVERAGE/mutation-matrix.log" || status=$?
+          data_after=$(find "$OAIF_COVERAGE" -maxdepth 1 -name '.coverage*' | wc -l | tr -d ' ')
+          if [ "$data_before" != "$data_after" ]; then
+            echo "OAIF mutation probe contaminated the coverage data set: $data_before data file(s) " \
+                 "before the run, $data_after after. The report above would combine mutants with the " \
+                 "tree under test, so neither figure would describe this checkout." >&2
+            exit 1
+          fi
+          if [ "$status" != "0" ]; then
+            echo "OAIF mutation probe refused (exit $status); see the lines above and mutation-matrix.json." >&2
+            exit "$status"
+          fi
+          echo "OAIF mutation matrix kept the coverage data set at $data_before file(s)."
       - name: Combine the measurements and write the commit-bound report
         if: always()
         run: |
@@ -408,6 +491,29 @@ jobs:
               f"measurements and neither corrects the other: a module that fails to import contributes one "
               f"loader pseudo-test instead of its methods, which is how the register's \"571\" and this "
               f"repository's \"572\" both coexist with a run log that says something else again.")
+          # The targeted matrix is a separate measurement with host-conditional voids of its own, so it is
+          # carried into the machine record as what it is rather than folded into a coverage percentage. It
+          # is read HERE, above the summary writer, because `report` is joined and written before the
+          # identities dict exists: read beside that dict, the markdown section below would raise NameError
+          # on the path where the matrix is present and on the path where it is absent.
+          mutation_path = out / "mutation-matrix.json"
+          if mutation_path.is_file():
+              matrix = json.loads(mutation_path.read_text(encoding="utf-8"))
+              real = matrix.get("mutants") or []
+              mutation = {"present": True, "revision": matrix.get("revision"),
+                          "graded": len(real),
+                          "killed": sorted(row["id"] for row in real if row.get("owners")),
+                          "blind_spots": sorted(matrix.get("blind_spots") or []),
+                          "void_modules": sorted(matrix.get("void_modules") or {}),
+                          "admissible_modules": sorted(matrix.get("admissible_modules") or []),
+                          "equivalents": sorted(row["id"] for row in matrix.get("equivalents") or []),
+                          "seconds": matrix.get("seconds"),
+                          "instrument_refusals": len(matrix.get("refusals") or [])}
+          else:
+              mutation = {"present": False,
+                          "reason": "the mutation step wrote no matrix, so this job measured no "
+                                    "mutation response"}
+
           lines = [
               "# OAIF test-metrics report: line and branch coverage of `oaif/`",
               "",
@@ -540,13 +646,44 @@ jobs:
               "that the report mechanism produces measurements off-CI as well as on it, and so the "
               "figures above are visibly the product of this job rather than of the comment block.",
               "",
+              "## Targeted mutation matrix",
+              "",
+              *(
+                  [
+                      f"Graded at `{mutation['revision']}` in {mutation['seconds']}s against "
+                      f"{len(mutation['admissible_modules'])} module(s) that passed on an unmuted copy; "
+                      "the child interpreter is proven to import `oaif` from the copy under mutation "
+                      "before any mutant runs.",
+                      f"- killed by at least one module: {len(mutation['killed'])} of "
+                      f"{mutation['graded']} real mutants -- {', '.join(mutation['killed']) or 'none'}",
+                      f"- blind spots, where no admissible module noticed the decision changing: "
+                      f"{len(mutation['blind_spots'])} -- {', '.join(mutation['blind_spots']) or 'none'}",
+                      f"- modules void on this host (red before any mutation), so their rows count as "
+                      f"neither kill nor survival: {', '.join(mutation['void_modules']) or 'none'}",
+                      "- behaviourally identical rewrites survived, which is what they are for: "
+                      f"{', '.join(mutation['equivalents']) or 'NONE RECORDED'}",
+                      "- A survivor is a statement about the suite, not a threshold: this job reports it "
+                      "and refuses nothing on it. What it refuses on is the instrument grading nothing "
+                      "(see the header of `tests/mutation_probe.py`).",
+                  ]
+                  if mutation.get("present") else
+                  [f"- No matrix: {mutation['reason']}."]
+              ) + [
+                  "",
+              ],
               "## What this report does not establish",
               "",
               "- No threshold is met, missed or implied, and nothing here is a scoped gate: the scoped "
               "gates OAIF-QA-022 expects still need an owner to agree them.",
-              "- No mutation testing and no negative-path assessment was run. Both are named in the "
-              "finding's recommended correction and both remain open; see this file's header for why an "
-              "agent could not close them in this lane.",
+              "- The mutation evidence above is TARGETED: twelve entries over the two modules the review "
+              "path runs through -- ten real changes to a refusal and two behaviourally identical "
+              "controls. It is not a mutation score for the package, and no figure here should be read as "
+              "one; a comprehensive score means every reachable branch of every shipped module.",
+              "- No negative-path assessment was run. Deciding which refusals the suite must keep refusing "
+              "is a specification reading, and `specification/requirements.md` already carries the "
+              "per-requirement refusal inventory; no percentage produced here approximates it. It is "
+              "separate from this matrix on purpose: a mutant asks whether a guard is noticed, while a "
+              "refusal inventory asks whether a guard is still owed.",
               "- No approval, review, release authorization or qualification is recorded, and no "
               "`governance` record may cite this artifact as a settled verdict. Only the single job of "
               "`verify.yml` is a verdict, and even that one publishes `BLOCKED` for release.",
@@ -585,14 +722,17 @@ jobs:
                         "measured_at": measured_at,
                         "authority": "NO_APPROVAL_RECORDED",
                         "records_no": ["APPROVAL", "REVIEW", "RELEASE_AUTHORIZATION", "QUALIFICATION",
-                                       "AGREED_THRESHOLD", "MUTATION_ASSESSMENT", "NEGATIVE_PATH_ASSESSMENT"],
+                                       "AGREED_THRESHOLD", "COMPREHENSIVE_MUTATION_ASSESSMENT",
+                                       "NEGATIVE_PATH_ASSESSMENT"],
+                        "measured_yes": ["LINE_AND_BRANCH_COVERAGE", "TARGETED_MUTATION_MATRIX"],
+                        "mutation": mutation,
                         "writer_failures": failures}
           (out / "report-identities.json").write_text(
               json.dumps(identities, sort_keys=True, indent=2) + "\n", encoding="utf-8", newline="\n")
 
           names = ["coverage-summary.md", "report-identities.json", "coverage.json",
                    "coverage-report.txt", "unittest-coverage.log.raw", "combine.log",
-                   "campaign-exit.txt"]
+                   "campaign-exit.txt", "mutation-matrix.json", "mutation-matrix.log"]
           manifest = {"format": "oaif.test-metrics-evidence/1", "commit": commit,
                       "files": {name: sha256(out / name) for name in names if (out / name).is_file()},
                       "required": names,
@@ -737,6 +877,27 @@ jobs:
                   problems.append(f"the {record} declaration left the machine record")
           if "AGREED_THRESHOLD" not in identities.get("records_no", []):
               problems.append("the report no longer states that it records no agreed threshold")
+
+          # 4b. The matrix is either present and bound to this commit, or its absence is said out loud. A
+          #     job that quietly stopped grading mutants would otherwise publish a report reading exactly
+          #     like one that graded them and found nothing worth naming.
+          mut = identities.get("mutation") or {}
+          if mut.get("present"):
+              if mut.get("revision") != commit:
+                  problems.append(f"the mutation matrix names {mut.get('revision')!r}, not the commit this "
+                                  f"job measured ({commit})")
+              if not mut.get("admissible_modules"):
+                  problems.append("the mutation matrix graded every mutant against no module, so it "
+                                  "publishes a matrix that measured nothing")
+              if not mut.get("equivalents"):
+                  problems.append("the mutation matrix carries no behaviourally identical rewrite, so "
+                                  "nothing in it separates a kill from harness noise")
+              if mut.get("instrument_refusals"):
+                  problems.append(f"the probe recorded {mut['instrument_refusals']} instrument refusal(s) "
+                                  "in its own matrix file")
+          else:
+              problems.append("no mutation matrix was written, so OAIF-QA-022's targeted-mutation limb is "
+                              "unmeasured in this run")
 
           # 5. The exclusions claim is measured, not asserted: a non-zero `excluded_lines` means the
           #    configuration dropped lines from the denominator, which is the one way a coverage figure
