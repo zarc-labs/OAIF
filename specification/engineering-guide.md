@@ -91,7 +91,7 @@ The profile vocabulary blocks inside the machine-readable schemas have their own
 default). It regenerates only blocks whose declaration is elsewhere and asserts nothing about approval.
 
 The technology compatibility kit is a separate module entry point, `python -m oaif.tck`
-(`verify` to re-derive the kit's own pins, `run` to execute every committed case, `case ID` to execute
+(`verify` to check the kit's own pins against the tree, `run` to execute every committed case, `case ID` to execute
 one). An independent implementer runs it against their own implementation and compares the reported
 measurements with the case's expectation; the kit reads `tck/kit.json` and the case files, never
 OAIF's internal test helpers, which is why it can serve as an oracle outside this repository. A report
