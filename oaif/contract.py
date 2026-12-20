@@ -617,6 +617,236 @@ def licence_expression(value: str, where: str) -> str:
         fail(where, "licence expression has unparsed trailing tokens")
     return text
 
+def _declared_effect(member: dict) -> str:
+    """The side effect a member declares. A read-only declaration leaves the field out, so
+    the default is the declaration's meaning rather than a missing value."""
+    return member.get("effect", "read_only")
+
+def _check_required_facets(profiles: set, facets: dict) -> None:
+    """A contract that selects a profile must declare the facets that profile reads. The
+    required-facet columns are read from the registry row, never restated here, so a profile
+    that gains a facet obligation moves this policy without moving a name."""
+    registry = PROFILE_REGISTRY
+    for p in sorted(profiles):
+        missing = set(registry[p]["required_facets"]) - facets.keys()
+        if missing:
+            fail(f"profiles.{p}", "missing facet(s): "+", ".join(sorted(missing)))
+
+def _check_profile_conflicts(profiles: set) -> None:
+    """Two selected profiles that the registry declares incompatible cannot both hold. The pairs
+    come from the registry row, so no profile name is written in this policy."""
+    for p in sorted(profiles):
+        for other in PROFILE_CONFLICTS.get(p, ()):
+            if other in profiles:
+                fail("profiles", f"{p} and {other} conflict")
+
+def _check_profile_member_kinds(profiles: set, members: dict) -> None:
+    """A profile that requires a member kind refuses a contract declaring none; the kind is the
+    registry row's `requires_member_kind` column."""
+    for p, expected in sorted(PROFILE_MEMBER_KINDS.items()):
+        if p in profiles and not any(m["kind"] == expected for m in members.values()):
+            fail("profiles."+p, f"requires a {expected} member")
+
+def _check_embedded_allocation(profiles: set, facets: dict) -> None:
+    """An embedded contract may not allocate dynamically: the resource facet has to bound what
+    the runtime may take."""
+    if "embedded" in profiles and facets["resource"]["allocation"] == "dynamic":
+        fail("facets.resource.allocation", "embedded requires static or bounded allocation")
+
+def _check_timing_and_distribution(t: dict | None, dist: dict | None, critical: bool, facets: dict) -> None:
+    """architecture.md:44 - the deadline and discovery declarations have to agree with each other
+    and with how critical the contract is. Dynamic discovery is refused on a hard or firm
+    deadline and on a critical path, an intermittent or offline partition must fall back
+    rather than reject, and store-and-forward needs the delivery facet it leans on."""
+    if t:
+        if "period_ns" in t and int(t["jitter_ns"]) > int(t["period_ns"]):
+            fail("facets.timing.jitter_ns", "cannot exceed period")
+        if critical and t["class"] == "best_effort":
+            fail("facets.timing.class", "cannot be best effort for required realtime or physical/safety effect")
+        if t["class"] in ("hard", "firm") and dist:
+            if dist["discovery"] == "dynamic":
+                fail("facets.distribution.discovery", "dynamic discovery forbidden on a hard or firm real-time contract")
+            if dist["connectivity"] in ("intermittent","offline") and dist["partition"] != "local_fallback":
+                fail("facets.distribution.partition", "hard real-time intermittent/offline connectivity requires local fallback")
+    if dist:
+        # architecture.md:44 - controlled dynamic discovery is the last of the three modes and
+        # "discovery alone grants no permission", so a contract on a safety, real-time or
+        # physically effectful critical path cannot rely on it for reaching a peer at all.
+        if dist["discovery"] == "dynamic" and critical:
+            fail("facets.distribution.discovery", "dynamic discovery is not permitted on a safety, real-time or physically effectful contract")
+        if dist["discovery"] == "dynamic" and "trust" not in facets:
+            fail("facets.distribution.discovery", "dynamic discovery requires an explicit trust facet")
+        if dist["connectivity"] in ("intermittent","offline") and dist["partition"] == "reject":
+            fail("facets.distribution.partition", "intermittent or offline connectivity must declare local fallback or store-forward, not reject")
+        if dist["partition"] == "store_forward" and "delivery" not in facets:
+            fail("facets.distribution.partition", "store-and-forward requires an explicit delivery facet")
+
+def _check_trust_authority(profiles: set, facets: dict, effectful: bool, physical: bool, t: dict | None) -> None:
+    """core.md:77 - the trust facet has to name the authority its declared effects act under.
+    `secure` pins integrity and revocation, an effectful member pins an audit trail and a
+    concrete policy reference, and a physical effect additionally refuses a local identity,
+    an unpinned failure response and a soft timing class."""
+    if "secure" in profiles:
+        trust = facets["trust"]
+        if not trust["integrity"] or trust["revocation"] != "required":
+            fail("facets.trust", "secure profile requires integrity and revocation")
+        pinned(trust["policy_ref"], "facets.trust.policy_ref", "secure-profile trust policy reference")
+    if effectful and not facets["trust"]["integrity"]:
+        fail("facets.trust.integrity", "effectful member requires integrity")
+    if effectful:
+        # core.md:77 - "All effectful members require explicit trust and integrity." A side
+        # effect the caller cannot see is not an observable obligation, so the declared
+        # authority must be attributable (audit) and pointed at (policy reference).
+        if not facets["trust"]["audit"]:
+            fail("facets.trust.audit", "effectful member requires an audit trail")
+        pinned(facets["trust"]["policy_ref"], "facets.trust.policy_ref", "effectful-member trust policy reference")
+    if physical:
+        # core.md:77 - "A physical effect always requires explicit trust, safety and
+        # non-best-effort timing facets." The facet presence is checked per member; this is
+        # the depth: the named authority, failure response and timing bound must be concrete.
+        if facets["trust"]["identity"] == "local":
+            fail("facets.trust.identity", "physical effect requires mutual or federated trust identity, not local")
+        pinned(facets["safety"]["failure_response"], "facets.safety.failure_response", "physical-effect failure response")
+        if t and t["class"] == "soft":
+            fail("facets.timing.class", "physical effect requires firm or hard timing class")
+
+def _check_delivery_depth(facets: dict) -> None:
+    """A delivery facet cannot promise more replay history than its queue can hold."""
+    if "delivery" in facets and facets["delivery"]["history"] > facets["delivery"]["queue_depth"]:
+        fail("facets.delivery.history", "cannot exceed queue_depth")
+
+def _check_state_machine(state: dict | None, members: dict) -> None:
+    """OAIF2-014 - a declared state machine has to be one a caller can actually be in. The initial
+    state, the triggers, the shadowing, the ambiguity and the reachability are cross-checked
+    against the members the contract declares, and a recovery mode is accepted only if the
+    persistence mode can honour it."""
+    if state and state["mode"] == "stateful":
+        states = set(state["states"])
+        if state["initial"] not in states:
+            fail("facets.state.initial", "unknown initial state")
+        triggers = set(members) | set(state["system_events"])
+        if set(members) & set(state["system_events"]):
+            fail("facets.state.system_events", "system event shadows a member")
+        seen = set()
+        for tr in state["transitions"]:
+            key = tr["from"], tr["trigger"]
+            if tr["from"] not in states or tr["to"] not in states or tr["trigger"] not in triggers:
+                fail("facets.state.transitions", "unknown state or trigger")
+            if tr["trigger"] in members and members[tr["trigger"]].get("availability") == "optional":
+                fail("facets.state.transitions", "optional member cannot trigger a required state transition")
+            if key in seen:
+                fail("facets.state.transitions", "ambiguous transition")
+            seen.add(key)
+        # OAIF2-014: caller-visible state is only visible if the caller can reach it, and a
+        # declared recovery mode is only meaningful if the persistence mode can honour it.
+        forward: dict[str, set[str]] = {}
+        for tr in state["transitions"]:
+            forward.setdefault(tr["from"], set()).add(tr["to"])
+        reachable, stack = {state["initial"]}, [state["initial"]]
+        while stack:
+            for nxt in forward.get(stack.pop(), ()):
+                if nxt not in reachable:
+                    reachable.add(nxt)
+                    stack.append(nxt)
+        if states - reachable:
+            fail("facets.state.states", "state(s) unreachable from the initial state: "+", ".join(sorted(states-reachable)))
+        if state["recovery"] in ("restore", "reconcile") and state["persistence"] != "durable":
+            fail("facets.state.recovery", f"{state['recovery']} recovery requires durable persistence")
+
+def _check_adaptation_policy(adapt: dict | None, state: dict | None, critical: bool, effectful: bool, physical: bool) -> None:
+    """architecture.md:44 - live reconfiguration is bounded by what the contract declares it
+    permits. A static facet carries no change and no obligations, an approved-only facet on a
+    critical path names all five obligations, and state carry-over, isolation, revalidation
+    and the fallback and evidence references are refused when the declaration cannot honour
+    them."""
+    if adapt:
+        if (adapt["mode"] == "static") != (not adapt["allowed_changes"]):
+            fail("facets.adaptation", "static must have no changes; approved_only requires a permitted change")
+        carried = [k for k in ADAPTATION_OBLIGATIONS if k in adapt]
+        # architecture.md:44 lists five runtime-adaptation obligations. `fallback` is already
+        # mandatory; the other four are the optional fields above, and they are mandatory in
+        # the only case where a change can actually reach a critical path: approved-only
+        # reconfiguration of a safety, real-time or physically effectful contract.
+        if adapt["mode"] == "static" and carried:
+            fail("facets.adaptation", "static adaptation permits no change, so "+", ".join(carried)+" cannot be specified")
+        if adapt["mode"] == "approved_only" and critical:
+            missing = sorted(set(ADAPTATION_OBLIGATIONS) - set(adapt))
+            if missing:
+                fail("facets.adaptation", "adaptation on a safety, real-time or physically effectful contract must specify: "+", ".join(missing))
+        if adapt.get("state_transfer") in ("carry_forward", "reconcile"):
+            if not state or state["mode"] != "stateful":
+                fail("facets.adaptation.state_transfer", "carrying state across an adaptation requires a stateful contract")
+            if adapt.get("interruption") in (None, "none"):
+                fail("facets.adaptation.interruption", "carrying state requires an interruption policy for in-flight work")
+        if adapt.get("isolation") == "none" and physical:
+            fail("facets.adaptation.isolation", "adapting a contract with a physical effect requires declared isolation")
+        if adapt.get("revalidation") == "never" and effectful:
+            fail("facets.adaptation.revalidation", "an adaptation that can change an effectful member must declare revalidation")
+        if adapt["mode"] == "approved_only":
+            pinned(adapt["fallback"], "facets.adaptation.fallback", "adaptation fallback")
+            pinned(adapt["evidence_ref"], "facets.adaptation.evidence_ref", "adaptation evidence reference")
+
+def _check_ai_independence(facets: dict, critical: bool, t: dict | None) -> None:
+    """architecture.md:11 - AI is a participant, never a dependency. An AI facet names a concrete
+    fallback and intended use, and a critical contract keeps its safety facet and stays off a
+    hard real-time path."""
+    ai = facets.get("ai")
+    if ai:
+        # architecture.md:44 - "Critical paths must not depend on AI ... to remain safe" and
+        # architecture.md:11 - "AI is a participant, never a dependency." The model carries no
+        # independent-path object, so independence is enforced as a bound: a critical contract
+        # that declares an AI facet must name a concrete fallback and must not put inference on
+        # the hard-deadline path.
+        pinned(ai["fallback"], "facets.ai.fallback", "AI fallback")
+        pinned(ai["intended_use"], "facets.ai.intended_use", "AI intended use")
+        if critical:
+            if "safety" not in facets:
+                fail("facets.ai", "an AI facet on a real-time or physically effectful contract requires a safety facet")
+            if t and t["class"] == "hard":
+                fail("facets.ai", "a hard real-time critical path must not depend on AI inference")
+
+def _check_agent_authority(facets: dict, members: dict, critical: bool) -> None:
+    """architecture.md:48 - an agent may only be granted what the contract can show. Exposed
+    members exist, a read-only approval exposes no effectful member, `always` is refused on a
+    critical path, and exposing an effectful member pins an authorization policy."""
+    agent = facets.get("agent")
+    if agent:
+        for name in agent["exposed_members"]:
+            if name not in members:
+                fail("facets.agent.exposed_members", f"unknown member {name}")
+            if agent["approval"] == "read_only" and _declared_effect(members[name]) != "read_only":
+                fail("facets.agent.approval", "read-only agent cannot expose effectful member")
+        # architecture.md:44 forbids "unrestricted live reconfiguration" on a critical path and
+        # architecture.md:48 lists "unrestricted physical actions by AI" as a non-goal; the
+        # `always` approval is exactly that grant, so it is refused on a critical contract.
+        if critical and agent["approval"] == "always":
+            fail("facets.agent.approval", "unrestricted agent authority is forbidden on a safety, real-time or physically effectful contract")
+        if any(_declared_effect(members[n]) != "read_only" for n in agent["exposed_members"] if n in members):
+            pinned(agent["policy_ref"], "facets.agent.policy_ref", "agent authorization policy reference")
+
+def _check_compute_buffers(facets: dict) -> None:
+    """A compute declaration states how a buffer crosses devices: a borrowed or shared buffer
+    names its synchronization and lifetime, and a copied buffer says so about its lifetime."""
+    compute = facets.get("compute")
+    if compute:
+        if compute["transfer"] != "copied" and (compute["synchronization"] == "none" or compute["lifetime"] == "copied"):
+            fail("facets.compute", "borrowed/shared buffer requires explicit synchronization and lifetime")
+        if compute["transfer"] == "copied" and compute["lifetime"] != "copied":
+            fail("facets.compute", "copied buffer requires copied lifetime")
+
+def _check_robotics_frame(facets: dict) -> None:
+    """A robotics contract resolves poses in a frame it declared."""
+    robot = facets.get("robotics")
+    if robot and robot["reference_frame"] not in robot["frames"]:
+        fail("facets.robotics.reference_frame", "reference frame undeclared")
+
+def _check_simulation_clock(facets: dict, t: dict | None) -> None:
+    """A simulation contract's time mode and its timing clock say the same thing."""
+    sim = facets.get("simulation")
+    if sim:
+        if not t or ((sim["time_mode"] == "virtual") != (t["clock"]["kind"] == "simulation")):
+            fail("facets.simulation.time_mode", "simulation time mode and timing clock must agree")
+
 def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
     from .outcome import check_member  # local import: outcome depends on contract.fail
     check_tree(doc)
@@ -678,8 +908,6 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
                  "declares none; the contract profile gives a tensor declaration no binding field, "
                  "so a binding-defined layout is refused pending that declaration rather than "
                  "admitted as an opaque layout that binds nothing")
-    def effect(m: dict) -> str:
-        return m.get("effect", "read_only")
     for n, m in members.items():
         where = f"members.{n}"
         for key in ("type", "input", "output", "feedback"):
@@ -704,198 +932,52 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
                     if lo < a or hi > b:
                         fail(where, "member range widens named type range")
         if m["kind"] == "property":
-            if m["access"] == "read" and "effect" in m and effect(m) != "read_only":
+            if m["access"] == "read" and "effect" in m and _declared_effect(m) != "read_only":
                 fail(where, "read-only property cannot declare write effect")
-            if m["access"] != "read" and effect(m) == "read_only":
+            if m["access"] != "read" and _declared_effect(m) == "read_only":
                 fail(where, "writable property requires logical_write or physical effect")
-        if effect(m) != "read_only" and "trust" not in facets:
+        if _declared_effect(m) != "read_only" and "trust" not in facets:
             fail(where, "effectful member requires explicit trust facet")
-        if effect(m) == "physical" and ("safety" not in facets or "timing" not in facets):
+        if _declared_effect(m) == "physical" and ("safety" not in facets or "timing" not in facets):
             fail(where, "physical effect requires safety and timing facets")
         if (m["kind"] == "action" or m.get("execution") == "async") and "delivery" not in facets:
             fail(where, "asynchronous member requires delivery facet")
         check_member(m, where)
-    registry = PROFILE_REGISTRY
-    for p in sorted(profiles):
-        missing = set(registry[p]["required_facets"]) - facets.keys()
-        if missing:
-            fail(f"profiles.{p}", "missing facet(s): "+", ".join(sorted(missing)))
+    _check_required_facets(profiles, facets)
     # Every rule below reads a declared column of the registry row instead of naming profiles:
     # a conflict, a pinned state mode, a required member kind and the critical-path qualifier are
     # properties of a profile, and schemas/profiles.json is where they are stated. The failure
     # locations and messages stay the published ones, so deriving them changes the source of the
     # names and not what a rejected contract is told.
-    for p in sorted(profiles):
-        for other in PROFILE_CONFLICTS.get(p, ()):
-            if other in profiles:
-                fail("profiles", f"{p} and {other} conflict")
+    _check_profile_conflicts(profiles)
     for p in sorted(profiles & STATE_PINNING_PROFILES):
         if facets["state"]["mode"] != PROFILE_STATE_MODES[p]:
             fail("facets.state.mode", f"must be {PROFILE_STATE_MODES[p]}")
-    for p, expected in sorted(PROFILE_MEMBER_KINDS.items()):
-        if p in profiles and not any(m["kind"] == expected for m in members.values()):
-            fail("profiles."+p, f"requires a {expected} member")
+    _check_profile_member_kinds(profiles, members)
     f = facets
-    physical = any(effect(m) == "physical" for m in members.values())
-    effectful = any(effect(m) != "read_only" for m in members.values())
+    physical = any(_declared_effect(m) == "physical" for m in members.values())
+    effectful = any(_declared_effect(m) != "read_only" for m in members.values())
     # specification/architecture.md:44 - "Critical paths must not depend on AI, remote
     # discovery or unrestricted live reconfiguration to remain safe." The contract model
     # has no critical-path object, so the critical qualifier is derived from what a
     # declaration commits the runtime to: a profile the registry marks critical-path, or a
     # physical effect.
     critical = bool(profiles & CRITICAL_PATH_PROFILES) or physical
-    if "embedded" in profiles and f["resource"]["allocation"] == "dynamic":
-        fail("facets.resource.allocation", "embedded requires static or bounded allocation")
+    _check_embedded_allocation(profiles, f)
     t = f.get("timing")
     dist = f.get("distribution")
-    if t:
-        if "period_ns" in t and int(t["jitter_ns"]) > int(t["period_ns"]):
-            fail("facets.timing.jitter_ns", "cannot exceed period")
-        if critical and t["class"] == "best_effort":
-            fail("facets.timing.class", "cannot be best effort for required realtime or physical/safety effect")
-        if t["class"] in ("hard", "firm") and dist:
-            if dist["discovery"] == "dynamic":
-                fail("facets.distribution.discovery", "dynamic discovery forbidden on a hard or firm real-time contract")
-            if dist["connectivity"] in ("intermittent","offline") and dist["partition"] != "local_fallback":
-                fail("facets.distribution.partition", "hard real-time intermittent/offline connectivity requires local fallback")
-    if dist:
-        # architecture.md:44 - controlled dynamic discovery is the last of the three modes and
-        # "discovery alone grants no permission", so a contract on a safety, real-time or
-        # physically effectful critical path cannot rely on it for reaching a peer at all.
-        if dist["discovery"] == "dynamic" and critical:
-            fail("facets.distribution.discovery", "dynamic discovery is not permitted on a safety, real-time or physically effectful contract")
-        if dist["discovery"] == "dynamic" and "trust" not in facets:
-            fail("facets.distribution.discovery", "dynamic discovery requires an explicit trust facet")
-        if dist["connectivity"] in ("intermittent","offline") and dist["partition"] == "reject":
-            fail("facets.distribution.partition", "intermittent or offline connectivity must declare local fallback or store-forward, not reject")
-        if dist["partition"] == "store_forward" and "delivery" not in facets:
-            fail("facets.distribution.partition", "store-and-forward requires an explicit delivery facet")
-    if "secure" in profiles:
-        trust = f["trust"]
-        if not trust["integrity"] or trust["revocation"] != "required":
-            fail("facets.trust", "secure profile requires integrity and revocation")
-        pinned(trust["policy_ref"], "facets.trust.policy_ref", "secure-profile trust policy reference")
-    if effectful and not f["trust"]["integrity"]:
-        fail("facets.trust.integrity", "effectful member requires integrity")
-    if effectful:
-        # core.md:77 - "All effectful members require explicit trust and integrity." A side
-        # effect the caller cannot see is not an observable obligation, so the declared
-        # authority must be attributable (audit) and pointed at (policy reference).
-        if not f["trust"]["audit"]:
-            fail("facets.trust.audit", "effectful member requires an audit trail")
-        pinned(f["trust"]["policy_ref"], "facets.trust.policy_ref", "effectful-member trust policy reference")
-    if physical:
-        # core.md:77 - "A physical effect always requires explicit trust, safety and
-        # non-best-effort timing facets." The facet presence is checked per member; this is
-        # the depth: the named authority, failure response and timing bound must be concrete.
-        if f["trust"]["identity"] == "local":
-            fail("facets.trust.identity", "physical effect requires mutual or federated trust identity, not local")
-        pinned(f["safety"]["failure_response"], "facets.safety.failure_response", "physical-effect failure response")
-        if t and t["class"] == "soft":
-            fail("facets.timing.class", "physical effect requires firm or hard timing class")
-    if "delivery" in f and f["delivery"]["history"] > f["delivery"]["queue_depth"]:
-        fail("facets.delivery.history", "cannot exceed queue_depth")
+    _check_timing_and_distribution(t, dist, critical, f)
+    _check_trust_authority(profiles, f, effectful, physical, t)
+    _check_delivery_depth(f)
     state = f.get("state")
-    if state and state["mode"] == "stateful":
-        states = set(state["states"])
-        if state["initial"] not in states:
-            fail("facets.state.initial", "unknown initial state")
-        triggers = set(members) | set(state["system_events"])
-        if set(members) & set(state["system_events"]):
-            fail("facets.state.system_events", "system event shadows a member")
-        seen = set()
-        for tr in state["transitions"]:
-            key = tr["from"], tr["trigger"]
-            if tr["from"] not in states or tr["to"] not in states or tr["trigger"] not in triggers:
-                fail("facets.state.transitions", "unknown state or trigger")
-            if tr["trigger"] in members and members[tr["trigger"]].get("availability") == "optional":
-                fail("facets.state.transitions", "optional member cannot trigger a required state transition")
-            if key in seen:
-                fail("facets.state.transitions", "ambiguous transition")
-            seen.add(key)
-        # OAIF2-014: caller-visible state is only visible if the caller can reach it, and a
-        # declared recovery mode is only meaningful if the persistence mode can honour it.
-        forward: dict[str, set[str]] = {}
-        for tr in state["transitions"]:
-            forward.setdefault(tr["from"], set()).add(tr["to"])
-        reachable, stack = {state["initial"]}, [state["initial"]]
-        while stack:
-            for nxt in forward.get(stack.pop(), ()):
-                if nxt not in reachable:
-                    reachable.add(nxt)
-                    stack.append(nxt)
-        if states - reachable:
-            fail("facets.state.states", "state(s) unreachable from the initial state: "+", ".join(sorted(states-reachable)))
-        if state["recovery"] in ("restore", "reconcile") and state["persistence"] != "durable":
-            fail("facets.state.recovery", f"{state['recovery']} recovery requires durable persistence")
+    _check_state_machine(state, members)
     adapt = f.get("adaptation")
-    if adapt:
-        if (adapt["mode"] == "static") != (not adapt["allowed_changes"]):
-            fail("facets.adaptation", "static must have no changes; approved_only requires a permitted change")
-        carried = [k for k in ADAPTATION_OBLIGATIONS if k in adapt]
-        # architecture.md:44 lists five runtime-adaptation obligations. `fallback` is already
-        # mandatory; the other four are the optional fields above, and they are mandatory in
-        # the only case where a change can actually reach a critical path: approved-only
-        # reconfiguration of a safety, real-time or physically effectful contract.
-        if adapt["mode"] == "static" and carried:
-            fail("facets.adaptation", "static adaptation permits no change, so "+", ".join(carried)+" cannot be specified")
-        if adapt["mode"] == "approved_only" and critical:
-            missing = sorted(set(ADAPTATION_OBLIGATIONS) - set(adapt))
-            if missing:
-                fail("facets.adaptation", "adaptation on a safety, real-time or physically effectful contract must specify: "+", ".join(missing))
-        if adapt.get("state_transfer") in ("carry_forward", "reconcile"):
-            if not state or state["mode"] != "stateful":
-                fail("facets.adaptation.state_transfer", "carrying state across an adaptation requires a stateful contract")
-            if adapt.get("interruption") in (None, "none"):
-                fail("facets.adaptation.interruption", "carrying state requires an interruption policy for in-flight work")
-        if adapt.get("isolation") == "none" and physical:
-            fail("facets.adaptation.isolation", "adapting a contract with a physical effect requires declared isolation")
-        if adapt.get("revalidation") == "never" and effectful:
-            fail("facets.adaptation.revalidation", "an adaptation that can change an effectful member must declare revalidation")
-        if adapt["mode"] == "approved_only":
-            pinned(adapt["fallback"], "facets.adaptation.fallback", "adaptation fallback")
-            pinned(adapt["evidence_ref"], "facets.adaptation.evidence_ref", "adaptation evidence reference")
-    ai = f.get("ai")
-    if ai:
-        # architecture.md:44 - "Critical paths must not depend on AI ... to remain safe" and
-        # architecture.md:11 - "AI is a participant, never a dependency." The model carries no
-        # independent-path object, so independence is enforced as a bound: a critical contract
-        # that declares an AI facet must name a concrete fallback and must not put inference on
-        # the hard-deadline path.
-        pinned(ai["fallback"], "facets.ai.fallback", "AI fallback")
-        pinned(ai["intended_use"], "facets.ai.intended_use", "AI intended use")
-        if critical:
-            if "safety" not in facets:
-                fail("facets.ai", "an AI facet on a real-time or physically effectful contract requires a safety facet")
-            if t and t["class"] == "hard":
-                fail("facets.ai", "a hard real-time critical path must not depend on AI inference")
-    agent = f.get("agent")
-    if agent:
-        for name in agent["exposed_members"]:
-            if name not in members:
-                fail("facets.agent.exposed_members", f"unknown member {name}")
-            if agent["approval"] == "read_only" and effect(members[name]) != "read_only":
-                fail("facets.agent.approval", "read-only agent cannot expose effectful member")
-        # architecture.md:44 forbids "unrestricted live reconfiguration" on a critical path and
-        # architecture.md:48 lists "unrestricted physical actions by AI" as a non-goal; the
-        # `always` approval is exactly that grant, so it is refused on a critical contract.
-        if critical and agent["approval"] == "always":
-            fail("facets.agent.approval", "unrestricted agent authority is forbidden on a safety, real-time or physically effectful contract")
-        if any(effect(members[n]) != "read_only" for n in agent["exposed_members"] if n in members):
-            pinned(agent["policy_ref"], "facets.agent.policy_ref", "agent authorization policy reference")
-    compute = f.get("compute")
-    if compute:
-        if compute["transfer"] != "copied" and (compute["synchronization"] == "none" or compute["lifetime"] == "copied"):
-            fail("facets.compute", "borrowed/shared buffer requires explicit synchronization and lifetime")
-        if compute["transfer"] == "copied" and compute["lifetime"] != "copied":
-            fail("facets.compute", "copied buffer requires copied lifetime")
-    robot = f.get("robotics")
-    if robot and robot["reference_frame"] not in robot["frames"]:
-        fail("facets.robotics.reference_frame", "reference frame undeclared")
-    sim = f.get("simulation")
-    if sim:
-        if not t or ((sim["time_mode"] == "virtual") != (t["clock"]["kind"] == "simulation")):
-            fail("facets.simulation.time_mode", "simulation time mode and timing clock must agree")
+    _check_adaptation_policy(adapt, state, critical, effectful, physical)
+    _check_ai_independence(f, critical, t)
+    _check_agent_authority(f, members, critical)
+    _check_compute_buffers(f)
+    _check_robotics_frame(f)
+    _check_simulation_clock(f, t)
     if required and not allow_unadmitted:
         fail("required_extensions", "UNSUPPORTED_REQUIRED_EXTENSION: "+", ".join(sorted(required)))
     return doc
