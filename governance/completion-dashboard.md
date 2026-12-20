@@ -40,11 +40,11 @@ Counts never include a row that names an external blocker. Mission section 20:
 | Vehicle data models | 12 | 4 | 2 | 2 | 0 | 0 | 1 | 7 |
 | Industrial networks | 13 | 7 | 1 | 1 | 0 | 0 | 0 | 6 |
 | Timing and realtime | 6 | 3 | 2 | 2 | 0 | 0 | 1 | 2 |
-| Verification and conformance | 29 | 5 | 3 | 4 | 0 | 0 | 2 | 22 |
+| Verification and conformance | 29 | 25 | 3 | 4 | 0 | 0 | 2 | 2 |
 | Research coverage | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | Governance and ecosystem | 7 | 3 | 3 | 3 | 0 | 0 | 3 | 1 |
 
-Across 442 records: 171 implemented,
+Across 442 records: 191 implemented,
 89 integrated, 90 software verified,
 0 independently verified,
 0 hardware qualified,
@@ -95,13 +95,13 @@ where the criterion applies to it, so the columns do not sum to the record count
 | Criterion | Satisfied | Not satisfied | Not applicable | Not assessed |
 | --- | --- | --- | --- | --- |
 | requirement_documented | 442 | 0 | 0 | 0 |
-| semantics_specified | 123 | 146 | 173 | 0 |
-| implementation_exists | 269 | 0 | 173 | 0 |
-| integration_established | 268 | 1 | 173 | 0 |
-| normal_behavior_verified | 269 | 0 | 173 | 0 |
+| semantics_specified | 123 | 166 | 153 | 0 |
+| implementation_exists | 269 | 20 | 153 | 0 |
+| integration_established | 268 | 21 | 153 | 0 |
+| normal_behavior_verified | 269 | 20 | 153 | 0 |
 | refusal_behavior_verified | 255 | 14 | 173 | 0 |
 | limitations_explicit | 442 | 0 | 0 | 0 |
-| evidence_reproducible | 269 | 0 | 173 | 0 |
+| evidence_reproducible | 289 | 0 | 153 | 0 |
 | dependencies_and_rights_documented | 266 | 176 | 0 | 0 |
 | catalog_scope_accurate | 176 | 0 | 266 | 0 |
 | documentation_matches_implementation | 0 | 0 | 0 | 442 |
