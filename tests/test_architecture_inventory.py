@@ -395,7 +395,7 @@ class ArchitectureInventory(unittest.TestCase):
         doctored["contract"] = sorted(set(doctored["contract"]) | {"status"})
         self.assertEqual(layer_violations(layers, doctored), [("contract", "status")],
                          "the layer rule accepts an upward edge, so it forbids nothing")
-        self.assertEqual(layer_violations(layers, {"contract": ["value"]}), [],
+        self.assertEqual(layer_violations(layers, {"contract": ["native_pins"]}), [],
                          "the layer rule refuses a same-layer edge it is allowed to permit")
 
     def test_an_invented_dependee_is_refused(self):

@@ -26,26 +26,33 @@ PKG = ROOT / "oaif"
 # module-scope graph, so it is a declaration of the boundary the package already has rather than
 # an aspiration; the test below refuses an aspiration the tree does not meet.
 LAYERS = (
-    # Foundation: the refusal primitive, the vocabulary, the pinned layer record and the pinned
-    # profile data. ``profile_registry`` sits here because its only module-scope dependees are
-    # ``contract`` and ``native_pins``, both foundation, and its own docstring claims it is a leaf:
-    # it imports no execution module, so an edge into it cannot close a cycle. Every module that
-    # does import it -- ``catalog``, ``wire``, ``models``, ``native`` -- sits above.
-    ("__init__", "contract", "native_pins", "profile_registry"),
-    # Names: the catalog, the outcome vocabulary and the review-value domain.
-    ("catalog", "outcome", "value"),
-    # Model and interchange: the freeze record, profiles, the member-kind vocabulary, the wire.
-    ("baseline", "composition", "vocabulary", "wire"),
-    # Records and views: the CLI, the digest index, the model projections, the campaign slice,
-    # the payload envelope and the published status site with the two modules it was split into --
-    # repository IO and page rendering. Both halves stay at this index because the split moved no
-    # dependency: each imports only what ``status`` already imported, one layer down or lower.
-    ("__main__", "digest_index", "models", "native", "payload", "status", "status_io",
-     "status_render"),
-    # Aggregates: artefacts, the vendor adapter, interoperability and qualification.
-    ("artifacts", "dds_types", "interop", "qualification"),
+    # L0: the refusal primitive, the vocabulary and the pinned layer record.
+    ("__init__", "contract", "native_pins"),
+    # L1: composition scopes, native evidence, outcome vocabulary, profile registry, SDK base and
+    # status rendering -- modules whose only module-scope dependees sit at L0 or L1.
+    ("composition_scopes", "native_evidence", "outcome", "profile_registry", "sdk", "status_render"),
+    # L2: catalog, composition dimensions/flows, SDK emitters and semantic pin grammar.
+    ("catalog", "composition_dimensions", "composition_flows", "sdk_emitters", "semantics"),
+    # L3: freeze record, composition, static SDK surface and review-value domain.
+    ("baseline", "composition", "sdk_static", "value"),
+    # L4: architecture inventory, digest index, extensions, status IO and wire.
+    ("architecture", "digest_index", "extensions", "status_io", "wire"),
+    # L5: models, native ceremony, payload envelope and status site.
+    ("models", "native_ceremony", "payload", "status"),
+    # L6: artefacts, DDS types, every native protocol sub-module, qualification and register.
+    ("artifacts", "dds_types", "native_abi", "native_accelerator", "native_bus", "native_column",
+     "native_description", "native_device", "native_diagnostics", "native_industrial",
+     "native_measurement", "native_middleware", "native_osi", "native_ros2", "native_rpc",
+     "native_scenario", "native_serialization", "native_transport", "native_v2x", "qualification",
+     "register"),
+    # L7: interoperability, the native umbrella module and the TCK case validator.
+    ("interop", "native", "tck"),
+    # L8: the CLI entry point and the vocabulary module.
+    ("__main__", "vocabulary"),
 )
-LAYER_NAMES = ("foundation", "names", "model-and-interchange", "records-and-views", "aggregates")
+LAYER_NAMES = ("foundation", "vocabulary-and-pins", "catalog-and-composition-shapes",
+               "model-and-value", "architecture-and-wire", "models-and-ceremony",
+               "native-protocols-and-aggregates", "interop-and-tck", "cli-and-vocabulary")
 
 
 def module_names():
@@ -147,7 +154,7 @@ class LayerContract(unittest.TestCase):
         self.assertEqual(sorted(declared), module_names(),
                          "the declared layer contract no longer covers the package it declares")
         self.assertEqual(len(LAYERS), len(LAYER_NAMES), "a layer has no name")
-        self.assertEqual(len(module_names()), 23,
+        self.assertEqual(len(module_names()), 53,
                          "the package changed size; the layer contract must be re-declared")
 
     def test_lc_no_module_scope_import_crosses_a_layer_boundary(self):
@@ -160,7 +167,7 @@ class LayerContract(unittest.TestCase):
         # edge is legal downward and forbidden upward, and an undeclared module is refused too.
         probe = {"contract": ["value"], "value": ["contract"]}
         self.assertEqual(forbidden_edges(probe, index),
-                         [("contract", "value", "foundation imports names")])
+                         [("contract", "value", "foundation imports model-and-value")])
         self.assertEqual(forbidden_edges({"contract": []}, index), [])
         self.assertEqual(forbidden_edges({"campaign_ghost": ["contract"]}, index),
                          [("campaign_ghost", None, "module outside every declared layer")])

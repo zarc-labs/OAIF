@@ -129,30 +129,60 @@ Every module of the package appears exactly once, with its layer and its permitt
 | Module | Layer | Permitted dependees |
 |---|---|---|
 | `__init__` | L1 | — |
-| `__main__` | L4 | `artifacts`, `baseline`, `catalog`, `composition`, `contract`, `digest_index`, `interop`, `models`, `native`, `payload`, `qualification`, `value`, `wire` |
-| `artifacts` | L3 | `contract`, `payload` |
-| `baseline` | L3 | `catalog`, `contract` |
-| `catalog` | L2 | `contract`, `profile_registry` |
-| `composition` | L3 | `contract`, `outcome` |
+| `__main__` | L9 | `architecture`, `artifacts`, `baseline`, `catalog`, `composition`, `contract`, `digest_index`, `interop`, `models`, `native`, `payload`, `qualification`, `register`, `value`, `wire` |
+| `architecture` | L5 | `catalog`, `composition`, `contract` |
+| `artifacts` | L7 | `contract`, `payload` |
+| `baseline` | L4 | `catalog`, `contract` |
+| `catalog` | L3 | `contract`, `profile_registry` |
+| `composition` | L4 | `composition_dimensions`, `composition_flows`, `composition_scopes`, `contract`, `outcome` |
+| `composition_dimensions` | L3 | `composition_scopes`, `contract` |
+| `composition_flows` | L3 | `composition_scopes`, `contract` |
+| `composition_scopes` | L2 | `contract` |
 | `contract` | L1 | — |
-| `dds_types` | L2 | `models` |
-| `digest_index` | L3 | `baseline`, `contract` |
-| `interop` | L3 | `contract`, `payload`, `qualification` |
-| `models` | L2 | `contract`, `profile_registry`, `wire` |
-| `native` | L2 | `contract`, `native_pins`, `profile_registry`, `wire` |
-| `native_pins` | L2 | — |
-| `outcome` | L1 | `contract` |
-| `payload` | L2 | `contract`, `value`, `wire` |
+| `dds_types` | L7 | `models` |
+| `digest_index` | L5 | `baseline`, `contract` |
+| `extensions` | L5 | `baseline`, `contract` |
+| `interop` | L8 | `contract`, `payload`, `qualification` |
+| `models` | L6 | `contract`, `profile_registry`, `semantics`, `wire` |
+| `native` | L8 | `contract`, `native_abi`, `native_accelerator`, `native_bus`, `native_ceremony`, `native_column`, `native_description`, `native_device`, `native_diagnostics`, `native_evidence`, `native_industrial`, `native_measurement`, `native_middleware`, `native_osi`, `native_pins`, `native_ros2`, `native_rpc`, `native_scenario`, `native_serialization`, `native_transport`, `native_v2x`, `wire` |
+| `native_abi` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_accelerator` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_bus` | L7 | `contract`, `native_ceremony`, `wire` |
+| `native_ceremony` | L6 | `contract`, `native_evidence`, `native_pins`, `profile_registry`, `wire` |
+| `native_column` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_description` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_device` | L7 | `contract`, `native_ceremony`, `native_evidence` |
+| `native_diagnostics` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_evidence` | L2 | `contract` |
+| `native_industrial` | L7 | `contract`, `native_ceremony`, `native_evidence` |
+| `native_measurement` | L7 | `contract`, `native_ceremony`, `native_evidence` |
+| `native_middleware` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_osi` | L7 | `contract`, `native_ceremony`, `native_evidence` |
+| `native_pins` | L1 | — |
+| `native_ros2` | L7 | `contract`, `native_ceremony`, `native_evidence` |
+| `native_rpc` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_scenario` | L7 | `contract`, `native_ceremony`, `native_evidence` |
+| `native_serialization` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_transport` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `native_v2x` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
+| `outcome` | L2 | `contract` |
+| `payload` | L6 | `contract`, `value`, `wire` |
 | `profile_registry` | L2 | `contract`, `native_pins` |
-| `qualification` | L3 | `catalog`, `contract`, `payload` |
-| `status` | L3 | `baseline`, `catalog`, `contract`, `status_io`, `status_render` |
-| `status_io` | L3 | `baseline`, `contract` |
-| `status_render` | L3 | `contract` |
-| `value` | L1 | `contract` |
-| `vocabulary` | L2 | `catalog`, `contract`, `models`, `native`, `wire` |
-| `wire` | L2 | `contract`, `profile_registry`, `value` |
+| `qualification` | L7 | `catalog`, `contract`, `payload` |
+| `register` | L7 | `baseline`, `contract`, `models` |
+| `sdk` | L2 | `contract` |
+| `sdk_emitters` | L3 | `sdk` |
+| `sdk_static` | L4 | `sdk_emitters` |
+| `semantics` | L3 | `contract`, `outcome` |
+| `status` | L6 | `baseline`, `catalog`, `contract`, `status_io`, `status_render` |
+| `status_io` | L5 | `baseline`, `contract` |
+| `status_render` | L2 | `contract` |
+| `tck` | L8 | `contract`, `models`, `payload`, `register`, `value` |
+| `value` | L4 | `contract`, `semantics` |
+| `vocabulary` | L9 | `catalog`, `contract`, `models`, `native`, `wire` |
+| `wire` | L5 | `contract`, `profile_registry`, `value` |
 
-`contract` is the fan-in maximum, imported by 19 of the 22 named modules. Only the four sites named below reach a module from inside a function body.
+`contract` is the fan-in maximum, imported by 47 of the 52 named modules. Only the four sites named below reach a module from inside a function body.
 
 ### Nested import sites
 
