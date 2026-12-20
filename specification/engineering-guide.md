@@ -72,7 +72,7 @@ make which of those imposed the condition attributable. `selection` stays `NOT_P
 
 ### Check the controlled freeze
 - `python -m oaif baseline-verify`: re-hashes every tracked file against the freeze manifest at `governance/baseline-3.0.0.json` and refuses duplicate, absolute, symlinked, missing or changed artifacts; exit 2 on any drift. The consolidated CI job runs this command as its own step, and the manifest is an integrity record, not a signature.
-- `python -m oaif baseline-build --prior-run RUN --prior-tests COUNT [--revision REV] [--out FILE]`: the manifest writer, run only as the final commit of a change and only against a measured settled verdict; a manifest that invents CI facts would attest to a verification that never happened. Never edit the manifest by hand.
+- `python -m oaif baseline-build --verdict-run RUN --verdict-tests COUNT --verdict-revision REV [--revision REV] [--out FILE]`: the manifest writer, run only as the final commit of a change and only against a measured settled verdict; all three verdict flags are required precisely because a manifest that invents CI facts would attest to a verification that never happened. Never edit the manifest by hand.
 
 ### Run the campaign
 - `python -m unittest discover -s tests -v`: mandatory cross-language, model and native API campaigns; provision native prerequisites listed in [the program](../bindings/README.md). The consolidated CI job verifies the frozen inventory through the CLI as its own step.
