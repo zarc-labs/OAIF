@@ -3,8 +3,9 @@
 Every expectation here is derived at run time, never pinned to a recorded count: the module list
 comes from the package directory, the registered commands come from the parser the CLI itself
 builds, the handled commands come from the dispatch source, and the documented commands come from
-``specification/engineering-guide.md``. Red cases are: a capability module no CLI command imports
-(which is how ``specification/interoperability.md:5`` provider offers were unreachable), a public
+``specification/engineering-guide.md``. Red cases are: a capability module no CLI command and no
+invoked module entry point imports (which is how ``specification/interoperability.md:5`` provider
+offers were unreachable), a public
 entry point no branch dispatches, a registered command with no dispatch branch, a dispatch branch
 or guide entry naming a command the parser never registered, a documented command that no longer
 exists, and the frozen inventory check no longer running through the CLI that
@@ -136,9 +137,9 @@ def public_functions(tree):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and not node.name.startswith("_")]
 
 
-def cli_closure():
-    """Modules reachable from the CLI entry point through the package's own imports."""
-    reached, queue = {"__main__"}, ["__main__"]
+def import_closure(roots):
+    """Modules reachable from ``roots`` through the package's own relative imports."""
+    reached, queue = set(roots), list(roots)
     while queue:
         for local, (source, original) in relative_imports(module_tree(queue.pop())).items():
             for candidate in ({source} if source else {original}):
@@ -146,6 +147,18 @@ def cli_closure():
                     reached.add(candidate)
                     queue.append(candidate)
     return reached
+
+
+def cli_closure():
+    """Modules reachable from the CLI entry point through the package's own imports."""
+    return import_closure({"__main__"})
+
+
+def documented_module(name):
+    """Whether an invoking surface -- a workflow or a repository document -- runs this module."""
+    return any(f"python -m oaif.{name}" in path.read_text(encoding="utf-8")
+               for path in list(REPO.glob("*.yml")) + list(ROOT.glob("*.md"))
+               + list((ROOT / "specification").glob("*.md")))
 
 
 def production_usage():
@@ -261,6 +274,16 @@ class CliSurface(unittest.TestCase):
                          "prefix dispatch group with no registered command to handle")
 
     def test_cli_package_modules_reach_the_checker(self):
+        """Every capability module is reachable from a root the repository actually runs.
+
+        Two kinds of root are measured here, never recorded. ``oaif/__main__.py`` dispatches the
+        subcommands, and a module the repository names as ``python -m oaif.<name>`` is an entry point
+        of its own -- which is how the published Pages surface is generated, by the workflow and by
+        ``specification/engineering-guide.md``, without becoming a checker subcommand. A layer behind
+        such a module is reached through it, so the search is run from both roots. The orphan this
+        gate exists to catch stays caught: a module only roots the search once something outside it
+        invokes it, so a module nothing runs, and every module only it imports, remain unwired.
+        """
         unwired, standalone = [], []
         for name in module_names():
             if name in self.closure:
@@ -272,13 +295,13 @@ class CliSurface(unittest.TestCase):
                 unwired.append(name)
             elif public_functions(tree):
                 standalone.append(name)
-        self.assertEqual(unwired, [],
-                         f"capability modules no CLI path reaches: {unwired}")
+        roots = set(self.closure) | {name for name in standalone if documented_module(name)}
+        unreachable = sorted(name for name in unwired if name not in import_closure(roots))
+        self.assertEqual(unreachable, [],
+                         f"capability modules no entry point reaches: {unreachable}")
         for name in standalone:
-            documented = any(f"python -m oaif.{name}" in (path.read_text(encoding="utf-8"))
-                             for path in list(REPO.glob("*.yml")) + list(ROOT.glob("*.md"))
-                             + list((ROOT / "specification").glob("*.md")))
-            self.assertTrue(documented, f"{name} claims a module entry point nothing invokes")
+            self.assertTrue(documented_module(name),
+                            f"{name} claims a module entry point nothing invokes")
 
     def test_cli_public_entry_points_are_dispatched(self):
         for name in sorted(self.closure & set(module_names()) - CAMPAIGN_MODULES):

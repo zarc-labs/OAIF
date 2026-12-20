@@ -22,7 +22,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from referencing.exceptions import Unretrievable
 
-from oaif import contract
+from oaif import contract, vocabulary
 from oaif.artifacts import REVIEW_PAYLOAD_FORMAT, REVIEW_VALUE_FORMAT
 from oaif.contract import (InvalidContract, ROOT, read_local_schema, schema_registry, structural)
 
@@ -517,6 +517,55 @@ class SchemaResolution(unittest.TestCase):
         numeric["document"]["value"] = 5
         with self.assertRaises(InvalidContract):
             structural(numeric, REVIEW_PAYLOAD_SCHEMA)
+
+    def test_sr_the_vocabulary_writer_releases_the_reading_it_superseded(self):
+        """The one shipped writer of reviewed schemas drops the cache its own write invalidated.
+
+        ``oaif/vocabulary.py --write`` regenerates derived blocks inside the tree it is checking, so a
+        registry read before that write is a reading of bytes that no longer exist. The invalidation
+        primitive existed; nothing on the write path called it.
+        """
+        name = "wire-plan.schema.json"
+        pointer = ("/properties/profile", "enum")
+        contract.invalidate_schema_registry()
+        root = self.checkout()
+        target = Path(root) / "schemas" / name
+        self.assertIn(name, vocabulary.render(root), f"{name} is not a derived block")
+        document = json.loads(target.read_text(encoding="utf-8"))
+        declared = document["properties"]["profile"]["enum"]
+        self.assertTrue(declared, "the derived enum is empty, so no edit below can drift it")
+        # Only a value the renderer owns can drift: rendered() merges the derived vocabulary into the
+        # file it finds, so an added key would survive regeneration and prove nothing about drift.
+        document["properties"]["profile"]["enum"] = declared[:-1]
+        write_text(target, json.dumps(document, indent=2) + "\n")
+        self.assertEqual(vocabulary.drift(root), [f"schemas/{name}"],
+                         "the rewritten copy is not drifted, so the write below proves nothing")
+        cached = schema_registry()
+        self.assertIs(schema_registry(), cached, "no cached reading exists to be made stale")
+        self.assertIn(str(root), list(contract._REGISTRIES),
+                      "the read above did not populate the root the writer will supersede")
+
+        report = vocabulary.write(root)
+        self.assertEqual(report["written"], [f"schemas/{name}"],
+                         "the writer did not rewrite the file it found drifted")
+        self.assertGreaterEqual(report["registry_entries_dropped"], 1,
+                                "the writer left a reading of the superseded bytes cached")
+        self.assertEqual(list(contract._REGISTRIES), [],
+                         "the reported drop did not empty the cache it claims to have released")
+        self.assertEqual(vocabulary.drift(root), [], "the regenerated tree is still drifted")
+        rebuilt = schema_registry()
+        self.assertIsNot(rebuilt, cached, "the stale reading came straight back after the write")
+        self.assertIn("$id", rebuilt.get_or_retrieve(document["$id"]).value.contents,
+                      "the rebuilt reading does not hold the regenerated file")
+        # Control for the release being tied to an actual write rather than run unconditionally: a
+        # second write over an in-sync tree changes nothing and therefore invalidates nothing.
+        contract.invalidate_schema_registry()
+        idle = schema_registry()
+        second = vocabulary.write(root)
+        self.assertEqual(second["written"], [], "the tree was not in sync, so this arm is not idle")
+        self.assertEqual(second["registry_entries_dropped"], 0,
+                         "the writer released a reading it had not superseded")
+        self.assertIs(schema_registry(), idle, "an unchanged write still rebuilt the registry")
 
 
 if __name__ == "__main__":
