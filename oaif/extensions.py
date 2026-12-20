@@ -36,7 +36,7 @@ Two constraints from the mission that asks for this framework decide the design.
 
 Spec basis, in the words that bind it:
 
-* ``specification/core.md:89``: a registered extension "needs a public semantic specification,
+* ``specification/core.md:95``: a registered extension "needs a public semantic specification,
   machine-readable schema, validation rules, deterministic interpretation, compatibility policy, rights and
   provenance, negative and boundary tests, and an independent approval path", and "a name alone is not
   registration or compatibility proof". Each need is a field of the admission record and each is *verified*
@@ -45,7 +45,7 @@ Spec basis, in the words that bind it:
   interpretation is the ``decidable_by`` census, the compatibility policy is the version rule ``assess()``
   applies, and the independent approval path is recorded as outstanding (``independent_review:
   "NOT_RECORDED"``) rather than satisfied.
-* ``specification/core.md:84``: "An unsupported profile, unknown required extension, unresolved reference
+* ``specification/core.md:85``: "An unsupported profile, unknown required extension, unresolved reference
   or unpreservable required mapping blocks admission", and informational extensions "cannot weaken
   obligations or become a source of policy truth". That is ``assess()``: mandatory semantics are admitted or
   blocked, an informational payload is recorded with ``obligation_change: "NONE"``, and the outcome
@@ -97,6 +97,10 @@ REGISTER_SCHEMA_FILE = "register.schema.json"
 VECTORS_SCHEMA_FILE = "vectors.schema.json"
 SPECIFICATION_DIR = f"{EXTENSION_DIR}/specifications"
 SCHEMA_DIR = f"{EXTENSION_DIR}/schemas"
+# The one pinned artifact outside the admitted tree, and the only one: the criteria a verdict is measured
+# against are this framework's normative text, so a register that pinned a private copy of them under
+# ``extensions/`` would be checking itself against a document no reader of the specification ever opens.
+CRITERIA_PATH = "specification/extensions.md"
 KEY_MAX_LENGTH = 240
 KEY_CENSUS = 32
 MAX_STATEMENTS = 16
@@ -205,10 +209,19 @@ CALL_SHAPE_RX = re.compile(r"(?i)(?:(?:^|[\s;])__[a-z_]+__|\b(?:os|sys|subproces
                            r"|builtins)\s*\.\s*[a-z_]+\s*\()")
 # The one shape a ``.py`` suffix is permitted to take inside an admitted document: a pointer to a test
 # function that already exists in this checkout. It names a proof, not something to run, and
-# ``check_evidence`` independently demands the ``tests/`` root and the ``test_`` prefix, so the carve-out
-# cannot hide a loader -- a string shaped like ``evil/x.py::test_y`` is masked here and then refused there.
+# ``check_evidence`` independently demands the ``tests/`` root, the ``test_`` prefix and a ``def`` of that
+# name in that committed file, so the carve-out cannot hide a loader: a path that does not start at
+# ``tests/`` is never masked here and is refused by the hazard scan, and one that does but names nothing
+# is refused as unverifiable evidence. Without this shape admitted, ``EVIDENCE_KINDS`` TEST would be a
+# kind no record could ever carry, because every pointer to a test module ends in ``.py``.
 TEST_POINTER_RX = re.compile(r"(?:^|(?<=[\s\"'`(=]))tests/[A-Za-z0-9._/-]+\.py::test_[A-Za-z0-9_]+")
 VERSION_RX = re.compile(r"[0-9]+(?:[._+-][0-9A-Za-z]+)*(?![\s\S])")
+# A provenance statement that claims an externally pinned source has to carry something a reader can
+# compare with the upstream document: a dotted edition number, a dated revision or a named release
+# token. "Transcribed from the standard" carries none of those, so it is an assertion about a source
+# rather than a pin on one, and the record is refused with PROVENANCE_IMPRECISE instead of admitted.
+PROVENANCE_EDITION_RX = re.compile(
+    r"[0-9]+\.[0-9]+|[12][0-9]{3}-[0-9]{2}-[0-9]{2}|\b(?:release|edition|rev|r)\s*\.?[0-9]+", re.IGNORECASE)
 MEMBER_NAME_RX = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*(?![\s\S])")
 SOFT_VERSIONS = frozenset({"", "-", "*", "any", "auto", "current", "dev", "head", "latest", "main",
                            "master", "snapshot", "tbd", "trunk", "unknown", "unstable", "x"})
@@ -276,7 +289,12 @@ def hazard_walk(node: Any, where: str, claims: list[str], depth: int = 0) -> Non
                     f"{where} carries a retrieval target ({node[:80]!r}); this checker fetches nothing, so "
                     "an extension whose specification has to be downloaded, installed or looked up at "
                     "runtime has no bytes here whose semantics anyone could verify")
-        if EXECUTABLE_VALUE_RX.search(node) or CALL_SHAPE_RX.search(node):
+        # The test-pointer shape is masked out before the executable scan, and only that shape: see
+        # TEST_POINTER_RX. A pointer to a test that exists is a citation of a proof, and check_evidence
+        # demands the file, the prefix and the def; anything else that ends in a source suffix is still
+        # seen by the scan below and refused here.
+        scanned = TEST_POINTER_RX.sub(" ", node)
+        if EXECUTABLE_VALUE_RX.search(scanned) or CALL_SHAPE_RX.search(scanned):
             refusal(where, "EXECUTABLE_REFERENCE",
                     f"{where} names an executable or a call ({node[:80]!r}); a pinned validator is a "
                     "machine-readable schema and never code the record points at")
@@ -498,6 +516,46 @@ def pin_verified(pin: Any, where: str, what: str) -> dict[str, int | str]:
     return measured
 
 
+def criteria_identity(pin: Any, where: str) -> dict[str, int | str]:
+    """Re-hash the pinned criteria document, which is the one pin that does not live under ``extensions/``.
+
+    Every rule ``pin_verified`` holds an artifact to binds here unchanged: the closed pin shape, a
+    repository-relative POSIX path with no escaping or empty segment, an existing regular file measured
+    through the shared byte-identity reader under the same size ceiling, and a declared ``uri``,
+    ``sha256`` and optional ``size`` that agree with those bytes. What differs is only the first segment,
+    because the criteria are the specification and not the content it decides: a path that leaves
+    ``CRITERIA_PATH`` is refused with ``CRITERIA_DISAGREE`` rather than read, so the register cannot point
+    its own rulebook at a copy of itself.
+    """
+    declared = pin_shape(pin, where, "criteria")
+    rel_path = declared["path"]
+    if rel_path != CRITERIA_PATH:
+        refusal(where, "CRITERIA_DISAGREE",
+                f"the criteria pin names {rel_path!r}; the rules these verdicts are measured against are "
+                f"{CRITERIA_PATH}, and a register that verifies against another document decides nothing")
+    parts = PurePosixPath(rel_path).parts
+    if rel_path.startswith("/") or "\\" in rel_path or "\x00" in rel_path \
+            or any(part in ("", ".", "..") for part in parts):
+        refusal(where, "ARTIFACT_ESCAPE", f"{rel_path!r} is not a repository-relative POSIX path")
+    target = data_path(*parts)
+    if not target.is_file():
+        refusal(where, "ARTIFACT_ABSENT",
+                f"{rel_path} is pinned but absent, so the admission criteria every verdict rests on have no "
+                "bytes anyone could read")
+    measured = file_identity(target, MAX_ARTIFACT_BYTES, f"extensions: {rel_path}")
+    identity = ARTIFACT_URI_PREFIX + rel_path
+    if declared["uri"] != identity:
+        refusal(where, "DIGEST_DISAGREES",
+                f"criteria uri {declared['uri']!r} is not the identifier of the pinned bytes ({identity})")
+    if declared["sha256"] != measured["sha256"]:
+        refusal(where, "DIGEST_DISAGREES",
+                f"criteria sha256 {declared['sha256'][:16]}... does not match the bytes of {rel_path} "
+                f"({measured['sha256'][:16]}...); the register verifies against words that are no longer there")
+    if "size" in declared and declared["size"] != measured["size"]:
+        refusal(where, "DIGEST_DISAGREES", f"criteria size disagrees with {rel_path}")
+    return measured
+
+
 def version_admissible(rule: str, admitted_version: str, declared: str, where: str) -> None:
     """Apply one extension's own compatibility rule to a version a document names."""
     base = version_parts(admitted_version, where, "admitted version")
@@ -589,7 +647,7 @@ def load_register(path: Path | None = None) -> dict:
     if unsupported["informational"] != "PRESERVED":
         refusal(where, "REGISTER_SHAPE",
                 "an unadmitted informational payload is preserved as data; anything else here would make it "
-                "a source of policy truth (specification/core.md:84)")
+                "a source of policy truth (specification/core.md:85)")
     return document
 
 
@@ -683,7 +741,7 @@ def check_identity(record: Mapping[str, Any], register: Mapping[str, Any],
                    schemas: Sequence[dict], registry: Registry) -> None:
     """Versioned, namespaced identity: the key, the namespace under it, its owner, its version, its state.
 
-    A name alone is not registration (``specification/core.md:89``). The key has to satisfy the published
+    A name alone is not registration (``specification/core.md:95``). The key has to satisfy the published
     grammar, fall under exactly one namespace the register declares, agree with that declaration's owner and
     policy, carry a version the checker can decide compatibility against, and keep its declared state,
     basis, outstanding needs and refusals in one consistent set.
@@ -782,7 +840,7 @@ def check_artifacts(record: Mapping[str, Any], register: Mapping[str, Any],
     if not specification.startswith(SPECIFICATION_DIR + "/"):
         refusal(where, "SPECIFICATION_ABSENT",
                 f"{specification} is not a semantic specification inside the admitted tree; the public "
-                "semantic specification core.md:89 asks for is a document, not a name")
+                "semantic specification core.md:95 asks for is a document, not a name")
     if not record["schema"]["path"].startswith(SCHEMA_DIR + "/"):
         refusal(where, "SCHEMA_UNCHECKABLE",
                 f"{record['schema']['path']} is not a machine-readable schema inside the admitted tree")
@@ -863,6 +921,12 @@ def check_rights(record: Mapping[str, Any], register: Mapping[str, Any],
         refusal(where, "RIGHTS_UNNAMED",
                 f"redistribution {rights['redistribution']!r} is outside: " + ", ".join(REDISTRIBUTION))
     statement(rights["provenance"], where, "provenance")
+    if rights["redistribution"] == "EXTERNAL_SOURCE_PINNED" \
+            and not PROVENANCE_EDITION_RX.search(rights["provenance"]):
+        refusal(where, "PROVENANCE_IMPRECISE",
+                "a record that claims an externally pinned source has to say which edition it is pinned "
+                f"from, in a form a reader can compare with the upstream document; {rights['provenance'][:80]!r} "
+                "names a source and no edition, so the pin points at nothing anyone can locate")
     if rights["redistribution"] == "EXTERNAL_SOURCE_UNVERIFIED" \
             and "RIGHTS_EDITION_PROVENANCE" not in record["admission"]["outstanding"]:
         refusal(where, "RIGHTS_UNNAMED",
@@ -875,7 +939,7 @@ def check_compatibility(record: Mapping[str, Any], register: Mapping[str, Any],
                         schemas: Sequence[dict], registry: Registry) -> None:
     """The extension's own compatibility policy, and the one thing no policy is permitted to say.
 
-    Mission section 12 asks for extension compatibility rules; ``specification/core.md:84`` decides precedence,
+    Mission section 12 asks for extension compatibility rules; ``specification/core.md:85`` decides precedence,
     so a rule that overrides, relaxes or widens what the core and the profile oblige is refused whatever its
     version arithmetic says. An extension adds semantics or it is not admitted.
     """
@@ -972,7 +1036,7 @@ def check_vectors(record: Mapping[str, Any], register: Mapping[str, Any],
     """Re-run the pinned conformance vectors, and refuse if any declared expectation disagrees.
 
     This is the deterministic validation interface of mission section 12 and the negative-and-boundary test
-    need of ``specification/core.md:89``: the extension's own pinned schema is applied to pinned payloads, so
+    need of ``specification/core.md:95``: the extension's own pinned schema is applied to pinned payloads, so
     a record cannot claim a rule its vectors do not exercise in both directions, and a vector cannot claim a
     refusal the pinned schema no longer produces. Every rule needs an admitted case and a near-miss, because
     a rule that only ever succeeds proves nothing.
@@ -1316,7 +1380,7 @@ def assess(document: Mapping[str, Any], register: Mapping[str, Any] | None = Non
         if state == "INFORMATIONAL_UNADMITTED":
             outcome["reasons"].append({"extension": key, "code": "INFORMATIONAL_UNADMITTED",
                                        "detail": "the payload is preserved as data, satisfies nothing and "
-                                                 "changes no obligation (specification/core.md:84)"})
+                                                 "changes no obligation (specification/core.md:85)"})
     outcome["unknown_mandatory_semantics"] = "BLOCKED" if outcome["blocked"] else "NONE"
     return outcome
 
@@ -1431,10 +1495,7 @@ def verify_all(register: Mapping[str, Any] | None = None) -> dict[str, Any]:
             refusal(where, "STATE_DISAGREES", "the admitted state is not what the register lists")
         decisions[identity] = {field: decision[field] for field in DECISION_FIELDS}
     criteria = document["criteria"]
-    pin_verified(criteria, "extensions/register.json", "criteria")
-    if criteria["path"] != "specification/extensions.md":
-        refusal("extensions/register.json", "CRITERIA_DISAGREE",
-                "the criteria document this register verifies against is not the normative one")
+    criteria_identity(criteria, "extensions/register.json")
     if criteria["version"] != __version__:
         refusal("extensions/register.json", "CRITERIA_DISAGREE",
                 "the criteria document is pinned to a candidate version this build does not declare")

@@ -11,7 +11,7 @@
     "closed": {"const": true},
     "symbol": {
       "$ref": "https://zarc-labs.github.io/OAIF/schemas/3/interface.schema.json#/$defs/unit",
-      "description": "The code this composition introduces, under the published core unit-code grammar. A composition may introduce a code; it may not rename one the registry already carries, which is why the registry is a declared dependency of this record."
+      "description": "The code this composition introduces, under the published core unit-code grammar. A composition may introduce a code; it may not rename one a registry already carries, which is a question about that registry rather than one this schema can answer. The registry row in extensions/register.json is PROVISIONAL rather than admitted, so this record declares no dependency pin on it and states that as a limit of its own evidence."
     },
     "exponents": {
       "type": "object",
