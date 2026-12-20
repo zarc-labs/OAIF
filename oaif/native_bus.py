@@ -45,6 +45,10 @@ def canopen_sdo_u32(contract,p,value):
         stored=node.get_data(0x2000,0)
         if bytes(stored)!=(n^0x5A5A5A5A).to_bytes(4,"little"):
             fail("native","CANopen SDO download did not reach the object store")
+        measured("canopen_sdo_u32","the CiA 301 object store behind the local node, read back over the virtual channel",uploaded,
+            upload_matches_observation=uploaded==n,object_store_octets=len(bytes(stored)),
+            object_store_octet_hex=bytes(stored).hex(),
+            downloaded_object_value=int.from_bytes(bytes(stored),"little"),virtual_channel=channel)
         return _result(contract,p,uploaded)
     finally:
         client.disconnect()
@@ -118,6 +122,12 @@ def lin_ldf_signal_u32(contract,p,value):
         for outside in ([0,0,0,256],[0,0,0,-1],[1,2,3]):
             if not _refused(lambda outside=outside: frame.encode({"OAIFU32":outside})):
                 fail("native","LIN codec accepted the out-of-domain signal value %r"%(outside,))
+    measured("lin_ldf_signal_u32","the review LDF the pinned parser read back and the frame it coded from it",n,
+        ldf_protocol_version=str(network.get_protocol_version()),ldf_baudrate=network.get_baudrate(),
+        frame_identifier=frame.frame_id,frame_length_octets=frame.length,signal_width_bits=signal.width,
+        signal_bound_nodes=",".join(published),schedule_frame_name=entry.frame.name,
+        schedule_dispatch_milliseconds=int(entry.delay*1000),encoded_frame_octets=len(encoded),
+        encode_matches_authored_layout=encoded==bytes(payload))
     return _result(contract,p,n)
 
 _J1939_SINGLE=0x18FE0010
@@ -151,6 +161,8 @@ def j1939_tp_bam_u32(contract,p,value):
     import threading, time
     import can, j1939
     if j1939.__version__!="2.0.12":
+        blocked("j1939_tp_bam_u32","the can-j1939 release this interpreter resolved",
+                "can-j1939==2.0.12","the installed release is %s"%j1939.__version__)
         fail("native","the J1939 slice needs the pinned can-j1939 2.0.12, found %s"%j1939.__version__)
     head=[(n>>24)&255,(n>>16)&255,(n>>8)&255,n&255]
     short=bytearray(head)
@@ -215,4 +227,9 @@ def j1939_tp_bam_u32(contract,p,value):
         for ecu,ca in nodes:
             ca.stop()
             ecu.disconnect()
+    measured("j1939_tp_bam_u32","the PDU the peer ECU delivered and the frame census the passive tap took",n,
+        pinned_release=j1939.__version__,peer_priority=got[0][0],peer_parameter_group=got[0][1],
+        peer_source_address=got[0][2],peer_delivered_pdu_octets=len(got[0][3]),
+        multipage_frame_census=len(census),destination_filtered_deliveries=len(filtered),
+        frames_after_the_refused_oversize=len(raw))
     return _result(contract,p,n)
