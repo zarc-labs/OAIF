@@ -1,0 +1,107 @@
+# Verification evidence retention record
+
+Status: authored governance record, review only. This file is not an approval, a review, an
+attestation, a retention certificate or a release decision, and it records none; `release_eligibility`
+in `governance/baseline-3.0.0.json` stays `BLOCKED`. It states, for the external audit finding
+OAIF-QA-037 (verification evidence not retained or retrievable after the run's records expire),
+what the consolidated verdict run produces, which of it is retained where and for how long, and --
+in the section titled below -- what is not retained and what that means for reproducibility.
+
+## What the consolidated verdict run produces
+
+The required job `verify` in `.github/workflows/verify.yml` runs the consolidated suite and assembles
+a derived report bundle under the runner's temporary directory (outside the working tree on purpose:
+`oaif/baseline.py` refuses to pin uncommitted bytes, so evidence written inside the repository would
+fail the very freeze check it records). The bundle members, each named by the step whose command
+writes it:
+
+| Retained file | Producing step | What it is |
+| --- | --- | --- |
+| `baseline-verify.json` | Verify the frozen inventory through the CLI | the freeze inventory's own verification report for this commit |
+| `unittest-discover.log.raw` | Run the consolidated campaign and retain its record | the consolidated suite's console record, tee-ed live so a red campaign keeps the output that explains it |
+| `digest-index.json` | Assemble the durable verification evidence | the artifact digest index `python -m oaif digest-index` derives |
+| `site-record.json` | Assemble the durable verification evidence | the published-surface status record `python -m oaif.status` emits for `git rev-parse HEAD` |
+| `pip-freeze.txt` | Assemble the durable verification evidence | the run's resolved environment, the reproducible half of a hashless pin set |
+| `requirements-digests.txt` | Assemble the durable verification evidence | SHA-256 of `requirements.txt` and `requirements-verification.txt` as the run saw them |
+| `suite-census.json` | Assemble the durable verification evidence | the test-file and test-method census, derived with the `def test_` rule the suite publishes |
+| `unittest-discover.log` | Assemble the durable verification evidence | the console record with absolute runner paths replaced by `<RUNNER-PATH>` |
+| `evidence-manifest.json` | Assemble the durable verification evidence | the bundle's self-check: format `oaif.verification-evidence/1`, the commit and run id, per-file SHA-256, the required set, the missing set, `NO_APPROVAL_RECORDED` authority |
+| `evidence-retention.md` | Archive the retention contract with the evidence | this record, copied verbatim into the bundle so retained bytes travel with the terms that interpret them |
+
+The assemble step refuses an incomplete bundle: every file in its `required` list must exist non-empty
+or the step exits red, so an evidence success reported by the manifest is one the run actually produced.
+
+## Where the bundle is retained, and for how long
+
+- One upload step, "Publish the durable verification evidence", persists the whole evidence directory
+  as the run's artifact, guarded by `if: always()` so a failed leg still archives the record of the
+  failure, and by `if-no-files-found: error` so an empty bundle is an error rather than a silence.
+- The action is pinned to a commit, never a mutable tag:
+  `actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9` (annotated `v7.0.2` in the file).
+- Artifact name: `oaif-verification-evidence`
+- Retention window: 90 days, set by `retention-days: 90` on that step. GitHub can shorten a requested
+  window to the repository or organisation artifact-retention ceiling; that ceiling is a host setting
+  this tree neither carries nor claims, so 90 days is the workflow's request, not a guaranteed horizon.
+- Retrieval route: the finished run's artifacts page in this repository's Actions history, reachable
+  by anyone with read access to the repository, for the duration of the window.
+- Grant: creating the artifact needs the token's `actions` write scope, and GitHub resolves every
+  scope an explicit `permissions` block omits to `none`. This record's lane added `actions: write`
+  alongside `contents: read` because the workflow asked to publish evidence under a grant that could
+  not create it; the scope serves the upload step and nothing else in the job writes through the token
+  (the checkout persists no credential). Whether the upload leg of any specific historical run
+  succeeded or failed is a hosted fact; this campaign never executed this workflow on a hosted runner
+  and observed neither -- see the limits section.
+
+## What outlives the artifact window, in the source tree
+
+After the window expires the bundle is gone from the host, and the only surviving claims about a
+verdict are the ones committed. The freeze record `governance/baseline-3.0.0.json` carries:
+
+| Freeze field | Value |
+| --- | --- |
+| `last_settled_verdict_run` | 50559998390 |
+| `last_settled_verdict_tests` | 567 |
+| `last_settled_verdict_revision` | 86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4 |
+
+plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
+size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
+retention terms are themselves digest-pinned by the inventory they describe. The run id
+[50559998390](https://github.com/zarc-labs/OAIF/actions/runs/50559998390) and the revision
+`86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4` are cited here only as the settled provenance the freeze
+record already carries; this file measures nothing new about that run and re-derives nothing from it.
+
+## What is NOT retained
+
+- The artifact bytes past the retention window. Nothing mirrors them: there is no bucket, external
+  archive, second store or off-host copy declared anywhere in this repository, and this record does
+  not invent one. When the window closes, the console record, the resolved environment
+  (`pip-freeze.txt`), the per-run digests in `evidence-manifest.json` and the copy of this record
+  inside the bundle all become unretrievable from the host.
+- The exact resolved environment of a past run. The requirement pins are committed and their digests
+  travel in the bundle, but the bundle expires; after that the precise wheel versions a settled run
+  installed cannot be recovered from committed bytes, only re-derived by running the job again.
+- The raw campaign console output of a past run, past the same window: `governance/verification.md`
+  preserves quoted headline lines (`Ran N tests`, `OK`) for the runs it names, not full logs.
+- Any proof that the upload leg succeeded. The hosted run log is governed by repository and
+  organisation log retention, which this file does not set and will not state a value for; the
+  freeze record's `last_settled_verdict_*` fields describe a settled run's outcome, not the fate of
+  its artifact.
+
+Consequence for reproducibility, stated plainly: inside the window a reader can re-derive the
+reports from the retained bundle; outside it, a reader can re-run verification at any pinned
+revision and compare against the committed digests, but cannot retrieve the original bytes of the
+older verdict. Retention here bounds retrievability of derived evidence; it never substitutes for
+the source-controlled records, which are the durable half.
+
+## Limits of this record
+
+- This campaign never executed `.github/workflows/verify.yml` on a hosted runner. The archive and
+  publish steps are verified locally by YAML parse plus structural assertion only
+  (`tests/test_evidence_retention.py`); nothing here is a hosted observation, and the step has never
+  run on a runner to this campaign's knowledge.
+- A digest binds bytes, not identity (`specification/assurance.md`): the SHA-256 rows in
+  `evidence-manifest.json` and in the freeze record authenticate what was written, never that a
+  verdict was correct, reviewed or approved.
+- No retention obligation of `specification/assurance.md` is discharged by this file: the
+  qualification-record retention rules live in `tests/test_assurance_retention.py` and
+  `oaif/qualification.py`, and this record is about CI evidence, not about any evidence intake.

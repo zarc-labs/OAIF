@@ -36,7 +36,7 @@ import unittest
 from oaif.baseline import MANIFEST
 from oaif.catalog import ALL_PROFILES, PROFILE_GROUPS, entries, summary
 from oaif.contract import ROOT
-from oaif.native_pins import ONNXRUNTIME_SDK_INPUT
+from oaif.native_pins import ARROW_C_SDK_INPUT, FMI3_SDK_INPUT, ONNXRUNTIME_SDK_INPUT
 from oaif.qualification import CAMPAIGNS
 
 SPEC = ROOT / "specification" / "future-interoperability.md"
@@ -260,30 +260,70 @@ def requirement_pins():
     return pins
 
 
+HEADER_URL_RE = re.compile(r"raw\.githubusercontent\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/([^/'\"\s]+)/")
+HEADER_URL_PRODUCTS = {"apache/arrow": "arrow", "modelica/fmi-standard": "fmi"}
+HEADER_RECORD_SYMBOLS = {"arrow": "ARROW_C_SDK_INPUT", "fmi": "FMI3_SDK_INPUT",
+                         "onnxruntime": "ONNXRUNTIME_SDK_INPUT"}
+
+
+def flattened(text):
+    """The file with quoting and line continuation removed.
+
+    A URL is one value whether it is written on one YAML line or split across two, so a guard that
+    scans the raw text would miss the second spelling. Measured: the single-line form of this reader
+    passed an arm that put a release URL back into the workflow inside a folded literal.
+    """
+    return re.sub(r"[^A-Za-z0-9./_-]+", "", text)
+
+
 def header_input_tags():
     """The header releases the consolidated job actually fetches, keyed by product name.
 
-    Two different files own these values: the workflow fetches the Arrow and FMI headers from
-    upstream tags written into its own step, and the ONNX Runtime header comes from the single
-    record in ``oaif/native_pins.py`` that the workflow reads at run time. Governance prose quotes
-    all three, so the prose is compared with the fetch site rather than with itself.
+    ``oaif/native_pins.py`` carries one record per product and the workflow builds its fetch list
+    from those records at run time, so the record is the fetch site. The workflow is still read, in
+    both directions: it must consult each record, and it must not resurrect an upstream tag of its
+    own beside it. Governance prose quotes all three releases, so the prose is compared with that
+    site rather than with itself.
     """
     workflow = WORKFLOW.read_text(encoding="utf-8")
+    flat = flattened(workflow)
+    for product, symbol in HEADER_RECORD_SYMBOLS.items():
+        invariant(re.search(r"\b%s\b" % symbol, workflow),
+                  f"verify.yml no longer derives the {product} headers from {symbol}, so the record "
+                  "this gate compares the prose against is not the record the job fetches from")
+    inline = {}
+    for match in HEADER_URL_RE.finditer(flat):
+        product = HEADER_URL_PRODUCTS.get(f"{match.group(1)}/{match.group(2)}")
+        if product is not None:
+            inline[product] = match.group(3)
+    invariant(not inline,
+              f"verify.yml hardcodes its own header release for {sorted(inline)} while "
+              "oaif/native_pins.py also records it, so two places decide what the job fetches")
     tags = {}
-    for match in re.finditer(
-            r"raw\.githubusercontent\.com/[A-Za-z0-9_.-]+/([A-Za-z0-9_.-]+)/([^/'\"\s]+)/", workflow):
-        product = {"arrow": "arrow", "fmi-standard": "fmi"}.get(match.group(1).lower())
-        if product is None:
-            continue
-        invariant(product not in tags or tags[product] == match.group(2),
-                  f"the workflow fetches the {product} headers at two different tags")
-        tags[product] = match.group(2)
+    for product, record in (("arrow", ARROW_C_SDK_INPUT), ("fmi", FMI3_SDK_INPUT)):
+        for name, header in sorted(record["headers"].items()):
+            match = HEADER_URL_RE.search(header["url"])
+            invariant(match is not None,
+                      f"the {product} header {name} is not a raw GitHub release URL: {header['url']}")
+            invariant(HEADER_URL_PRODUCTS.get(f"{match.group(1)}/{match.group(2)}") == product,
+                      f"the {product} record fetches a header from "
+                      f"{match.group(1)}/{match.group(2)}, not from its own upstream")
+            invariant(product not in tags or tags[product] == match.group(3),
+                      f"the {product} headers are fetched at two different tags: "
+                      f"{tags.get(product)} and {match.group(3)}")
+            invariant(record["revision"] == match.group(3),
+                      f"the {product} record states revision {record['revision']!r} but fetches "
+                      f"{name} from {match.group(3)!r}")
+            tags[product] = match.group(3)
     onnx = ONNXRUNTIME_SDK_INPUT
     invariant(onnx["header_url"].count(f"/v{onnx['version']}/") >= 1,
               "the ONNX record's header URL does not name its own version")
+    invariant('ort["header_url"]' in workflow and 'ort["header_name"]' in workflow,
+              "verify.yml no longer reads the ONNX record's URL and header name, so the record is "
+              "not the thing the job fetches from")
     tags["onnxruntime"] = f"v{onnx['version']}"
     invariant(set(tags) == {"arrow", "fmi", "onnxruntime"},
-              f"the workflow fetches an unexpected header set: {sorted(tags)}")
+              f"the fetch site yields an unexpected header set: {sorted(tags)}")
     return tags
 
 
