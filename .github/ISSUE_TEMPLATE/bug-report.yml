@@ -1,0 +1,73 @@
+name: Bug report
+description: Report a defect in the OAIF 3.0.0 candidate. Suspected vulnerabilities must NOT be filed here; see SECURITY.md.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Identity fields mirror `.github/pull_request_template.md` and
+        `SUPPORT.md`.
+
+        **Known gap:** this repository records no maintainer mailbox, no on-call role and no response
+        SLA. Intake is the public issue tracker only, routed for review by `CODEOWNERS`
+        (`@zarc-labs/maintainers`).
+
+        **Security:** suspected vulnerabilities go through the repository's private vulnerability
+        reporting feature if available, or the maintainer contact channel published per
+        `SECURITY.md` — never through a public issue.
+  - type: input
+    id: contract-version
+    attributes:
+      label: Contract version
+      description: The candidate contract version the defect was observed on.
+      placeholder: 3.0.0
+    validations:
+      required: true
+  - type: input
+    id: source-digest
+    attributes:
+      label: Source digest or revision
+      description: The commit SHA or file SHA-256 the defect was observed on.
+      placeholder: commit SHA or sha256
+    validations:
+      required: true
+  - type: input
+    id: requirement-row
+    attributes:
+      label: Requirement or review row served
+      description: The `specification/requirements.md` row, `OAIF2-nnn` identifier or audit row this defect violates, if known.
+    validations:
+      required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: "One paragraph: the observed behaviour and what a reviewer should read first."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps and synthetic inputs
+      description: Steps and synthetic inputs only, per SUPPORT.md. No restricted supplier definitions, real vehicle data or secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What the specification or gate record says should happen, with the file and clause if known.
+    validations:
+      required: true
+  - type: checkboxes
+    id: intake-discipline
+    attributes:
+      label: Intake discipline
+      options:
+        - label: This report adds or implies no approval, qualification, release or consumer-cutover claim.
+          required: true
+        - label: All inputs are synthetic; no restricted supplier definitions, real vehicle data or secrets are included.
+          required: true
+        - label: This is not a suspected vulnerability; it is filed per SECURITY.md routing.
+          required: true

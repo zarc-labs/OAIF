@@ -1,0 +1,62 @@
+name: Conformance claim
+description: Submit or examine a conformance claim against the OAIF 3.0.0 candidate. This intake does not verify, qualify or approve any claim.
+title: "[conformance]: "
+labels: ["conformance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A conformance claim filed here is an unverified intake record, not evidence of conformance.
+        Nothing filed through this form is an approval, a qualification or an independent
+        verification; `governance/release-gates.json` remains the only gate record.
+
+        **Known gap:** this repository records no maintainer mailbox, no on-call role and no review
+        SLA for conformance claims. Review routing is `CODEOWNERS` (`@zarc-labs/maintainers`) on the
+        public issue tracker only.
+  - type: input
+    id: contract-version
+    attributes:
+      label: Contract version
+      description: The candidate contract version the claim is against.
+      placeholder: 3.0.0
+    validations:
+      required: true
+  - type: input
+    id: source-digest
+    attributes:
+      label: Source digest or revision
+      description: The commit SHA or file SHA-256 the claimed artefacts were produced from.
+      placeholder: commit SHA or sha256
+    validations:
+      required: true
+  - type: input
+    id: slice-under-claim
+    attributes:
+      label: Binding, slice or profile under claim
+      description: The catalog entry, slice or profile identifier the claim covers.
+      placeholder: e.g. profile name or catalog entry id
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps and synthetic inputs
+      description: Steps and synthetic inputs only, per SUPPORT.md. No restricted supplier definitions, real vehicle data or secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: claim-scope
+    attributes:
+      label: Claim scope and evidence
+      description: What exactly is claimed to conform, and what measured evidence exists. State the tool and method; do not claim independent verification from this repository.
+    validations:
+      required: true
+  - type: checkboxes
+    id: intake-discipline
+    attributes:
+      label: Intake discipline
+      options:
+        - label: This claim adds or implies no approval, qualification, release or consumer-cutover claim.
+          required: true
+        - label: All inputs are synthetic; no restricted supplier definitions, real vehicle data or secrets are included.
+          required: true
