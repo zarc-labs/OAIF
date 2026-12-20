@@ -78,13 +78,16 @@ name: OAIF candidate coverage report
 
 on:
   pull_request:
-    # The same base branches the consolidated verdict reads. No push trigger on purpose: this job is
-    # advisory, it gates nothing, and a push to a long-lived branch would spend runner minutes to
-    # inform no reviewer. `workflow_dispatch` covers an operator who wants the report against current
-    # images without opening a pull request. No run-on-completion trigger and no reusable-workflow
-    # call: `tests/test_cli_surface.py` refuses the former in every workflow in this directory, and a
-    # dispatch-only advisory wrapper must stay uncalled here.
-    branches: [pre-main, main]
+    # The same base branches the consolidated verdict reads -- `verify.yml:9` lists
+    # [3.0.0, pre-main, main], and this list has to carry all three. `pull_request.branches` filters on
+    # the BASE branch, so naming two of the three made every pull request against the release lane start
+    # no coverage report at all, which is where every lane of the current campaign lands. No push trigger
+    # on purpose: this job is advisory, it gates nothing, and a push to a long-lived branch would spend
+    # runner minutes to inform no reviewer. `workflow_dispatch` covers an operator who wants the report
+    # against current images without opening a pull request. No run-on-completion trigger and no
+    # reusable-workflow call: `tests/test_cli_surface.py` refuses the former in every workflow in this
+    # directory, and a dispatch-only advisory wrapper must stay uncalled here.
+    branches: [3.0.0, pre-main, main]
   workflow_dispatch:
 
 permissions:
@@ -108,14 +111,6 @@ jobs:
     # is visible in the log and in the artifact; what `continue-on-error` removes is the job's power to
     # decide a pull request. That is the point of this file.
     continue-on-error: true
-    env:
-      # Evidence lives outside the working tree, as in the verdict job: the freeze walk enumerates
-      # tracked paths, and a report written inside the tree would be data the run created about itself.
-      # `COVERAGE_FILE` and `COVERAGE_PROCESS_START` are process-wide so the subprocesses this suite
-      # starts write into the same data set as the parent run.
-      OAIF_COVERAGE: ${{ runner.temp }}/oaif-coverage
-      COVERAGE_FILE: ${{ runner.temp }}/oaif-coverage/.coverage
-      COVERAGE_PROCESS_START: ${{ github.workspace }}/.coveragerc
     defaults:
       run:
         # The documented `-eo pipefail` form, for the reason `verify.yml` records: the implicit Linux
@@ -129,6 +124,28 @@ jobs:
           # tracked module under `oaif/`. Those are read from git, so the strongest form of the binding
           # assertion needs the history the default clone would not carry.
           fetch-depth: 0
+      - name: Place the measurement outside the working tree
+        # Evidence lives outside the working tree, as in the verdict job: the freeze walk enumerates
+        # tracked paths, and a report written inside the tree would be data the run created about itself.
+        # `COVERAGE_FILE` and `COVERAGE_PROCESS_START` are process-wide so the subprocesses this suite
+        # starts write into the same data set as the parent run.
+        #
+        # These three names are exported through `$GITHUB_ENV` rather than declared in a job-level `env`
+        # block because the parser will not accept that. Measured 2026-12-20: `POST
+        # /actions/workflows/<id>/dispatches` on this file answers 422 "failed to parse workflow: (Line:
+        # 41, Col: 22): Unrecognized named-value: 'runner'", and the `runner` context is exactly what the
+        # temporary-directory path needs. A file that fails to parse runs no job at all, so the mistake
+        # cost this workflow every one of its 56 runs -- each `completed / failure` with 0 jobs, no log
+        # and no check run -- while still appearing to fire. `verify.yml:202` writes the same path in a
+        # step-level `env`, which does parse; `$RUNNER_TEMP` and `$GITHUB_WORKSPACE` are plain
+        # environment variables available to every step, so this step needs no expression at all.
+        run: |
+          {
+            echo "OAIF_COVERAGE=$RUNNER_TEMP/oaif-coverage"
+            echo "COVERAGE_FILE=$RUNNER_TEMP/oaif-coverage/.coverage"
+            echo "COVERAGE_PROCESS_START=$GITHUB_WORKSPACE/.coveragerc"
+          } >> "$GITHUB_ENV"
+
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           # The interpreter the consolidated verdict measures, so this report is the same platform's

@@ -29,6 +29,14 @@ import oaif
 from oaif import baseline, contract, status
 from oaif.contract import DATA_DIRS, InvalidContract, ROOT, data_path, repo_root
 
+# Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
+# puts only the repository root there. Every child process this module starts is routed
+# through this one bounded helper, so no probe can hang the campaign (OAIF-QA-020).
+try:
+    from probe_bounds import GIT_BOUND_SECONDS, check_output_bounded, run_bounded
+except ImportError:
+    from tests.probe_bounds import GIT_BOUND_SECONDS, check_output_bounded, run_bounded
+
 PYPROJECT = ROOT / "pyproject.toml"
 PACKAGE = ROOT / "oaif"
 # The functions that answer a repository data location. A read that reaches the tree any other
@@ -57,8 +65,8 @@ def fold(name):
 
 def tracked():
     """Every tracked repository-relative POSIX path."""
-    out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True)
-    return {p for p in out.stdout.decode("utf-8", "surrogateescape").split("\0") if p}
+    out = check_output_bounded(["git", "ls-files", "-z"], cwd=ROOT, bound=GIT_BOUND_SECONDS)
+    return {p for p in out.decode("utf-8", "surrogateescape").split("\0") if p}
 
 
 def metadata():
@@ -130,7 +138,7 @@ def root_joins(path):
 
 
 def init_repository(directory):
-    subprocess.run(["git", "init", "-q", str(directory)], check=True, capture_output=True)
+    check_output_bounded(["git", "init", "-q", str(directory)], bound=GIT_BOUND_SECONDS)
     return Path(directory)
 
 
@@ -356,11 +364,12 @@ class AuditableCensus(unittest.TestCase):
             outer = init_repository(Path(directory) / "outer")
             nested = outer / "lib" / "site-packages"
             nested.mkdir(parents=True)
-            probe = subprocess.run(["git", "ls-files", "-z"], cwd=nested, capture_output=True)
+            probe = run_bounded(["git", "ls-files", "-z"], cwd=nested, capture_output=True,
+                                bound=GIT_BOUND_SECONDS)
             self.assertEqual((probe.returncode, probe.stdout), (0, b""),
                              "positive control: git succeeds there and reports no paths")
-            prefix = subprocess.run(["git", "rev-parse", "--show-prefix"], cwd=nested,
-                                    capture_output=True).stdout
+            prefix = run_bounded(["git", "rev-parse", "--show-prefix"], cwd=nested,
+                                 capture_output=True, bound=GIT_BOUND_SECONDS).stdout
             self.assertTrue(prefix.strip(), "positive control: git reports the enclosing prefix")
             self.census_refusal(nested, "enclosing")
 
@@ -368,8 +377,8 @@ class AuditableCensus(unittest.TestCase):
         """A repository with nothing tracked is a real working tree and still attests no freeze."""
         with tempfile.TemporaryDirectory() as directory:
             root = init_repository(Path(directory) / "fresh")
-            prefix = subprocess.run(["git", "rev-parse", "--show-prefix"], cwd=root,
-                                    capture_output=True).stdout.strip()
+            prefix = run_bounded(["git", "rev-parse", "--show-prefix"], cwd=root,
+                                 capture_output=True, bound=GIT_BOUND_SECONDS).stdout.strip()
             self.assertEqual(prefix, b"", "the census must be taken at the top level of its tree")
             self.census_refusal(root, "no tracked paths")
 

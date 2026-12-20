@@ -15,7 +15,11 @@
 name: OAIF measured coverage report
 on:
   push:
-    branches: [pre-main, main]
+    # `verify.yml:9` reads [3.0.0, pre-main, main], and the release lane is where this candidate lives,
+    # so a list without it measured every merge except the ones that matter. `coverage-report.yml` binds
+    # its figure to the commit it ran on; on this branch the commits worth binding are the release-lane
+    # merges.
+    branches: [3.0.0, pre-main, main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,15 +38,37 @@ jobs:
         # The explicit -eo pipefail shell, as in the verdict job: an implicit `bash -e` reports
         # only a pipeline's last command, so a failing producer behind a pipe would pass.
         shell: bash
-    env:
-      # Measured outside the working tree on purpose. A coverage data file or a report written
-      # inside the repository would become an untracked path the freeze inventory in the verdict
-      # job refuses, and it would be measured as though it were part of the candidate.
-      OAIF_COVERAGE: ${{ runner.temp }}/oaif-coverage
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Measured 2026-12-20 on run 50669308550 (push to `3.0.0` at `1ff15d200`, job 156349460777):
+          # this job ran the campaign suite against the default shallow clone and five of its tests
+          # answered *absence* to questions about history. `git rev-parse HEAD^` exited 128; the frozen
+          # record's lineage derived as UNDETERMINED_HISTORY_ABSENT instead of the relation the record
+          # states; two revisions cited by the environment record came back as commits this repository
+          # "has no such commit for"; and the identifier comparison could not read the frozen baseline
+          # revision, which it refuses to treat as vacuous. None of those five is a defect in the
+          # candidate -- each is this checkout. The job is advisory, so the red never reached the run's
+          # colour: the report it published was measured over a suite that could not pass, and nothing
+          # in the artifact said so. `verify.yml:47` and `verify-coverage.yml:126` fetch full history for
+          # exactly this reason, and `test_cli_surface.py` now pins the rule, so a fourth suite-running
+          # job cannot be written without it.
+          fetch-depth: 0
+      - name: Place the measurement outside the working tree
+        # Measured outside the working tree on purpose. A coverage data file or a report written
+        # inside the repository would become an untracked path the freeze inventory in the verdict
+        # job refuses, and it would be measured as though it were part of the candidate.
+        #
+        # Exported through `$GITHUB_ENV` rather than declared in a job-level `env` block: this is the
+        # line GitHub's parser rejected. Measured 2026-12-20, `POST /actions/workflows/<id>/dispatches`
+        # on this file answers 422 "failed to parse workflow: (Line: 41, Col: 22): Unrecognized
+        # named-value: 'runner'. Located at position 1 within expression: runner.temp" -- line 41 was
+        # exactly the `OAIF_COVERAGE: ${{ runner.temp }}` row. A file that fails to parse starts no job,
+        # so all 11 of this workflow's runs were `completed / failure` with 0 jobs and no log, while the
+        # run rows made it look alive. `$RUNNER_TEMP` is set for every step, so the value needs no
+        # expression; `verify.yml:202` shows the step-level placement that does parse.
+        run: echo "OAIF_COVERAGE=$RUNNER_TEMP/oaif-coverage" >> "$GITHUB_ENV"
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           # The same interpreter the required verdict job pins, so the measured figure belongs to

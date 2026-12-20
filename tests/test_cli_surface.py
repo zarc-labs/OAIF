@@ -189,6 +189,113 @@ def portable_bullets(lines, opener, closer, shapes):
     return [re.sub(r"`([^`]*)`", r"\1", bullet).strip().strip('"').strip() for bullet in bullets]
 
 
+# Contexts GitHub's workflow parser refuses in a job-level ``env`` block. ``runner`` is measured, not
+# inferred from documentation: the dispatch endpoint answers 422 ``Unrecognized named-value: 'runner'``
+# for a file that uses it there, while the same value in a step-level ``env`` parses (``verify.yml:202``).
+# The list stays at what this repository has actually been refused for.
+JOB_ENV_REJECTED_CONTEXTS = ("runner",)
+
+
+def job_env_rejections(doc):
+    """(job, variable, context) for every job-level ``env`` value naming a context the parser rejects.
+
+    A workflow GitHub cannot parse starts no job and writes no log, so the failure looks like a red run
+    rather than a dead file; this reads the shape the parser objects to, from the parsed document.
+    """
+    rows = []
+    for job, body in (doc.get("jobs") or {}).items():
+        for var, value in ((body or {}).get("env") or {}).items():
+            for name in re.findall(r"\$\{\{\s*([A-Za-z_][A-Za-z0-9_-]*)\.", str(value)):
+                if name in JOB_ENV_REJECTED_CONTEXTS:
+                    rows.append((job, var, name))
+    return sorted(rows)
+
+
+SUITE_INVOCATION = "-m unittest"
+CHECKOUT_PREFIX = "actions/checkout@"
+FULL_HISTORY = "0"
+
+
+def suite_job_checkouts(docs):
+    """``(file, job, step-index, declared-fetch-depth)`` for every job in the tree that runs the suite.
+
+    A job that never invokes the suite is out of scope on purpose: `publish.yml:90` and
+    `verify-typing.yml:206` each read one commit through ``git rev-parse HEAD``, which a shallow clone
+    answers correctly, so a rule that flagged them would be a rule about nothing -- and a census with no
+    out-of-scope arm cannot tell "compliant" from "did not look".
+
+    The depth is read from the *parsed* ``with`` mapping, never from the file's text. Prose about
+    ``fetch-depth: 0`` inside a comment satisfies a grep and satisfies nothing else: measured writing
+    this, a regex census over the directory reported `verify-portable.yml` as carrying a second,
+    malformed depth value (``0``'), which is line 175 of that file -- a sentence inside a comment,
+    beside the real input on line 138. Only the parse distinguishes them.
+    """
+    rows = []
+    for name, doc in docs:
+        for job_id, job in sorted(((doc or {}).get("jobs") or {}).items()):
+            steps = (job or {}).get("steps") or []
+            if not any(SUITE_INVOCATION in str(step.get("run") or "") for step in steps):
+                continue
+            found = [index for index, step in enumerate(steps)
+                     if str(step.get("uses") or "").startswith(CHECKOUT_PREFIX)]
+            for index in found:
+                depth = (steps[index].get("with") or {}).get("fetch-depth")
+                rows.append((name, str(job_id), index, str(depth)))
+            if len(found) != 1:
+                rows.append((name, str(job_id), -1, f"checkout-steps={len(found)}"))
+    return rows
+
+
+PROBE_OWNER = "probe_bounds.py"
+CHILD_PROCESS_FUNCS = ("run", "Popen", "check_output", "check_call", "call")
+
+
+def unbounded_child_calls(*paths):
+    """(file, line, function) for every direct ``subprocess`` call with no readable bound.
+
+    ``tests/probe_bounds.py`` is excluded by name rather than by threshold: it is the one place the
+    unbounded primitive is implemented, so a census that flagged it would either force a second
+    helper or teach the reader that the refusal is decorative. A call that splats ``**options`` is
+    reported too -- a bound the checker cannot read is a bound it cannot pin.
+    """
+    rows = []
+    for target in paths:
+        if target.name == PROBE_OWNER:
+            continue
+        for node in ast.walk(ast.parse(target.read_text(encoding="utf-8"))):
+            if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+                continue
+            owner = node.func.value
+            if not isinstance(owner, ast.Name) or owner.id != "subprocess":
+                continue
+            if node.func.attr not in CHILD_PROCESS_FUNCS:
+                continue
+            if any(kw.arg == "timeout" for kw in node.keywords):
+                rows.append((target.name, node.lineno, "bounded"))
+                continue
+            hidden = " with **options" if any(kw.arg is None for kw in node.keywords) else ""
+            rows.append((target.name, node.lineno, node.func.attr + hidden))
+    return sorted(row for row in rows if row[2] != "bounded")
+
+
+def bounded_child_calls(*paths):
+    """The same census kept to the calls that do declare a bound, for the control that reads it."""
+    rows = []
+    for target in paths:
+        if target.name == PROBE_OWNER:
+            continue
+        for node in ast.walk(ast.parse(target.read_text(encoding="utf-8"))):
+            if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+                continue
+            owner = node.func.value
+            if not isinstance(owner, ast.Name) or owner.id != "subprocess":
+                continue
+            if node.func.attr in CHILD_PROCESS_FUNCS and any(kw.arg == "timeout"
+                                                             for kw in node.keywords):
+                rows.append((target.name, node.lineno, node.func.attr))
+    return sorted(rows)
+
+
 def stated_count(text):
     """A count the bullet states as "(13 modules)" or as a leading word, or None when it states none."""
     match = (re.search(r"\((\d+|[a-z]+)\s+modules?\)", text)
@@ -1127,6 +1234,155 @@ class CliSurface(unittest.TestCase):
                 other_triggers = doc["on"] if "on" in doc else doc[True]
                 self.assertNotIn("workflow_run", other_triggers,
                                  "a workflow_run trigger would couple two verdicts and can self-cancel")
+                self.assertEqual(job_env_rejections(doc), [],
+                                 f"{other.name} declares a job-level env value naming a context GitHub's "
+                                 "parser refuses there. The file then never runs: every event produces a "
+                                 "run row with 0 jobs, no log and no check run, which reads as a red "
+                                 "capability rather than as the dead file it is")
+        poisoned = {"jobs": {"coverage": {"env": {"OAIF_COVERAGE": "${{ runner.temp }}/oaif-coverage"}}}}
+        self.assertEqual(job_env_rejections(poisoned), [("coverage", "OAIF_COVERAGE", "runner")],
+                         "control: the arm above would not notice the exact shape that made two workflows "
+                         "in this directory fail to parse on every one of their runs")
+        self.assertGreaterEqual(len(list(REPO.glob("*.yml"))), 7,
+                                "control: the census this loop walks is not reading the directory, so an "
+                                "empty rejection list would prove nothing about these files")
+
+    def test_cli_every_suite_job_fetches_the_history_its_tests_read(self):
+        """Any job that runs the campaign suite must check the repository out with its full history.
+
+        Five tests ask git about ancestors, cited revisions and lineage relations. On a default checkout
+        those questions do not error -- they answer *absence*, which is the dangerous shape: `HEAD^` is
+        128, an ancestry relation is UNDETERMINED_HISTORY_ABSENT, and a commit a record names is "no such
+        commit". An advisory job that tolerates the resulting red still publishes its report, so
+        `coverage-report.yml` measured a suite that could not pass while its run stayed green. This
+        directory has now produced that class twice -- `job_env_rejections` is the other, where a
+        workflow that could not parse made 11 runs look alive -- and in both cases the instrument
+        reported an outcome it never measured.
+
+        Nothing structural stops a third suite-running job from being written the same way, so the shape
+        is pinned here rather than remembered in a comment.
+        """
+        docs = [(path.name, yaml.safe_load(path.read_text(encoding="utf-8")))
+                for path in sorted(REPO.glob("*.yml"))]
+        self.assertGreaterEqual(len(docs), 6, "the workflow census read no directory")
+        rows = suite_job_checkouts(docs)
+        self.assertGreaterEqual(len(rows), 4,
+                                "the suite census found too few suite-running jobs to be reading the "
+                                "directory, so an empty parse would certify the rule")
+        self.assertIn("coverage-report.yml", {row[0] for row in rows},
+                      "the measured-coverage job is the one this rule was written for, and it is no "
+                      "longer in the census")
+        unready = [row for row in rows if row[3] != FULL_HISTORY]
+        self.assertEqual(unready, [],
+                         "suite jobs checked out without full history: "
+                         + ", ".join(f"{name} job {job} step {step} fetch-depth={depth}"
+                                     for name, job, step, depth in unready))
+
+        with tempfile.TemporaryDirectory() as directory:
+            def census(stem, body):
+                target = Path(directory) / f"{stem}.yml"
+                target.write_text(body, encoding="utf-8")
+                return suite_job_checkouts([(target.name, yaml.safe_load(target.read_text(encoding="utf-8")))])
+
+            self.assertEqual(census("shallow", "jobs:\n  probe:\n    steps:\n"
+                                   "      - uses: actions/checkout@1\n"
+                                   "        with:\n          persist-credentials: false\n"
+                                   "      - run: python -m unittest discover -s tests\n"),
+                             [("shallow.yml", "probe", 0, "None")],
+                             "control: the census no longer refuses the shape it was written for")
+            self.assertEqual(census("deep", "jobs:\n  probe:\n    steps:\n"
+                                    "      - uses: actions/checkout@1\n"
+                                    "        with:\n          fetch-depth: 0\n"
+                                    "      - run: python -m unittest discover -s tests\n"),
+                             [("deep.yml", "probe", 0, "0")],
+                             "control: a real input is read, so the rule is about the checkout input")
+            self.assertEqual(census("prose", "jobs:\n  probe:\n    steps:\n"
+                                    "      # fetch-depth: 0\n"
+                                    "      - uses: actions/checkout@1\n"
+                                    "      - run: python -m unittest discover -s tests\n"),
+                             [("prose.yml", "probe", 0, "None")],
+                             "control: a comment naming the input does not satisfy the census, which "
+                             "reads the parsed mapping and not the file's text")
+            self.assertEqual(census("quiet", "jobs:\n  build:\n    steps:\n"
+                                    "      - uses: actions/checkout@1\n"
+                                    "      - run: git rev-parse HEAD\n"), [],
+                             "control: a job that does not run the suite stays out of scope, so the "
+                             "rule cannot pass by having looked at nothing")
+            self.assertEqual(census("twice", "jobs:\n  probe:\n    steps:\n"
+                                    "      - uses: actions/checkout@1\n"
+                                    "        with:\n          fetch-depth: 0\n"
+                                    "      - uses: actions/checkout@1\n"
+                                    "        with:\n          fetch-depth: 0\n"
+                                    "      - run: python -m unittest discover -s tests\n"),
+                             [("twice.yml", "probe", 0, "0"), ("twice.yml", "probe", 1, "0"),
+                              ("twice.yml", "probe", -1, "checkout-steps=2")],
+                             "control: a second checkout is reported alongside a sentinel rather than "
+                             "averaged, because the later one is the tree the suite actually sees")
+
+    def test_cli_no_probe_reaches_a_child_process_unbounded(self):
+        """Every child process this tree starts, in the suite and in the shipped code, is bounded.
+
+        OAIF-QA-020 asked for unbounded subprocess probes to be bounded, and the earlier pass routed
+        five modules through ``tests/probe_bounds.py`` while six more call sites and two in
+        ``oaif/baseline.py`` stayed bare. Nothing policed that, which is how a finding can be marked
+        delivered while the defect keeps accumulating: a hung probe inside the consolidated verdict
+        job presents as a job that hit its runner timeout, with no command named and no attribution,
+        and ``oaif/baseline.py`` is the module that walks the tree for the freeze record -- a git
+        stalled on an ``index.lock`` or on a credential prompt there is a stalled verdict, not a
+        refused one.
+
+        The census is over syntax, so it cannot be satisfied by a comment or by a count copied from
+        a document: every ``subprocess.<run|Popen|check_*>`` call in ``tests/*.py`` and ``oaif/*.py``
+        must carry a literal ``timeout=`` keyword or go through the helper. The exclusion of the
+        helper itself is then proven to be load-bearing rather than convenient, by the control below
+        that runs the census on the owner file and reports the primitive it does hold.
+        """
+        suite = sorted((ROOT / "tests").glob("*.py"))
+        shipped = sorted((ROOT / "oaif").glob("*.py"))
+        self.assertGreater(len(suite), 55, "the tests census read no suite")
+        self.assertGreater(len(shipped), 20, "the shipped-module census read no package")
+        self.assertIn((ROOT / "tests" / PROBE_OWNER), suite,
+                      "the bounded runner is no longer where the refusal says it is")
+        bare = unbounded_child_calls(*suite, *shipped)
+        self.assertEqual(bare, [],
+                         "child processes started without a declared bound: "
+                         + ", ".join(f"{name}:{line} subprocess.{func}()" for name, line, func in bare))
+        bounded = bounded_child_calls(*suite, *shipped)
+        self.assertGreaterEqual(len(bounded), 4,
+                                "the bounded-call census found too few calls to be reading the tree")
+
+        with tempfile.TemporaryDirectory() as directory:
+            stale = Path(directory) / "test_stale_probe.py"
+            stale.write_text('import subprocess\n'
+                             'subprocess.run(["git", "status"], capture_output=True)\n',
+                             encoding="utf-8")
+            self.assertEqual(unbounded_child_calls(stale),
+                             [("test_stale_probe.py", 2, "run")],
+                             "control: the census no longer refuses the shape it was written for")
+            splatted = Path(directory) / "test_splat_probe.py"
+            splatted.write_text('import subprocess\n'
+                                'OPTIONS = {"cwd": "."}\n'
+                                'subprocess.run(["git", "status"], **OPTIONS)\n',
+                                encoding="utf-8")
+            self.assertEqual(unbounded_child_calls(splatted),
+                             [("test_splat_probe.py", 3, "run with **options")],
+                             "control: a bound hidden behind **options is refused, not assumed")
+            direct = Path(directory) / "test_direct_probe.py"
+            direct.write_text('import subprocess\n'
+                              'subprocess.run(["git", "status"], timeout=30)\n',
+                              encoding="utf-8")
+            self.assertEqual(unbounded_child_calls(direct), [],
+                             "control: a literal bound is accepted, so the refusal is about the bound")
+            self.assertEqual(bounded_child_calls(direct),
+                             [("test_direct_probe.py", 2, "run")],
+                             "control: the bounded census can see the call it approves")
+            helper = ROOT / "tests" / PROBE_OWNER
+            self.assertIn("subprocess.Popen(", helper.read_text(encoding="utf-8"),
+                          "the helper no longer holds the primitive the exclusion exists for")
+            self.assertEqual(unbounded_child_calls(helper), [],
+                             "the helper is excluded by name, so the exclusion must not hide a "
+                             "second unbounded call site outside its own documented primitive")
+
 
     def test_cli_qualification_template_and_assess_execute(self):
         """The qualification pair round-trips through the CLI for a real catalog target.
