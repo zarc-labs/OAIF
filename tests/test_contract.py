@@ -1,6 +1,5 @@
 import copy
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -10,6 +9,13 @@ from oaif.contract import (MAX_DEPTH, MAX_TOKEN, RANGE_TOKEN_RX, ROOT, UNIT_RX, 
                            canonical, check_range, check_tree, check_unit, compare, digest, exact,
                            load, parse_yaml, read_local_schema, scan_json_depth, validate,
                            validate_binding)
+# The bounded runner is tried under both spellings: unittest discovery puts tests/ on the path,
+# while `python -m unittest tests.test_contract` puts only the repository root there. Every CLI
+# probe in this module goes through it so one documented bound governs it (OAIF-QA-020).
+try:
+    from probe_bounds import CLI_BOUND_SECONDS, ProbeTimeout, run_bounded
+except ImportError:
+    from tests.probe_bounds import CLI_BOUND_SECONDS, ProbeTimeout, run_bounded
 
 EX = ROOT / "examples"
 def fixture(name="temperature"):
@@ -52,7 +58,8 @@ class Positive(unittest.TestCase):
         self.assertEqual(compare(a,b)["status"],"DIFFERENT_ID")
     def test_cli(self):
         def run(*args):
-            return subprocess.run([sys.executable,"-m","oaif",*args],cwd=ROOT,capture_output=True,text=True)
+            return run_bounded([sys.executable,"-m","oaif",*args],cwd=ROOT,capture_output=True,
+                               text=True,bound=CLI_BOUND_SECONDS)
         for cmd in ("validate","normalize","card"):
             r=run(cmd,"examples/temperature.yaml")
             self.assertEqual(r.returncode,0,r.stderr)
@@ -60,6 +67,16 @@ class Positive(unittest.TestCase):
         self.assertEqual(run("binding","examples/temperature.yaml","examples/temperature.binding.json").returncode,0)
         self.assertEqual(run("compare","examples/temperature.yaml","examples/temperature.json").returncode,0)
         self.assertEqual(run("validate","does-not-exist.yaml").returncode,2)
+        # The bound is asserted rather than assumed: a probe that cannot finish has to be
+        # cancelled inside its documented bound and report the command and the bound it missed.
+        # Without this the runner could be inert and every assertion above would still pass.
+        stalled = [sys.executable,"-c","import time; time.sleep(600)"]
+        with self.assertRaises(ProbeTimeout) as overrun:
+            run_bounded(stalled,cwd=ROOT,capture_output=True,text=True,bound=1)
+        report = str(overrun.exception)
+        for claim in ("exceeded its 1s bound","import time; time.sleep(600)","child killed and reaped"):
+            with self.subTest(claim=claim):
+                self.assertIn(claim,report)
 
 class Rejections(unittest.TestCase):
     def refuse(self, d):
