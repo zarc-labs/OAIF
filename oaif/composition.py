@@ -616,6 +616,25 @@ def _quantity(facet: str, field: str, value, where: str) -> int:
                 f"{shape}")
 
 
+def _accumulated_bounds_rows(pinned: dict[str, dict], merged: list) -> list:
+    """One row per compared quantity facet: who declared it, who omitted it, what accumulated."""
+    rows = []
+    for facet, field, basis in merged:
+        values: dict[str, int] = {}
+        silent: list[str] = []
+        for alias, document in sorted(pinned.items()):
+            value = _facet(document, facet).get(field)
+            if value is None:
+                silent.append(alias)
+                continue
+            where = f"contracts.{alias}.facets.{facet}.{field}"
+            values[alias] = _quantity(facet, field, value, where)
+        rows.append({"facet": facet, "field": field, "basis": basis, "declared_by": values,
+                     "omitted_by": silent,
+                     "accumulated": (min if basis == CEILING_BASIS else max)(values.values())
+                     if values else None})
+    return rows
+
 def accumulate_obligations(pinned: dict[str, dict], classes: tuple[str, ...],
                            freshness: str, scopes: dict[str, str] | None = None) -> dict:
     """Merge the pinned facet declarations into the obligations the composition carries.
@@ -666,25 +685,11 @@ def accumulate_obligations(pinned: dict[str, dict], classes: tuple[str, ...],
     declared_classes = {alias: value for alias, document in sorted(pinned.items())
                         if (value := _facet(document, _TIMING).get(facet_field(_TIMING, "class")))
                         is not None}
-    rows = []
     merged = [(freshness, facet_field(freshness, "freshness_ns"), CEILING_BASIS)]
     merged += [(facet, field, CEILING_BASIS) for facet, field in CEILING_FIELDS
                if field != "freshness_ns"]
     merged += [(facet, field, REQUIREMENT_BASIS) for facet, field in REQUIREMENT_FIELDS]
-    for facet, field, basis in merged:
-        values: dict[str, int] = {}
-        silent: list[str] = []
-        for alias, document in sorted(pinned.items()):
-            value = _facet(document, facet).get(field)
-            if value is None:
-                silent.append(alias)
-                continue
-            where = f"contracts.{alias}.facets.{facet}.{field}"
-            values[alias] = _quantity(facet, field, value, where)
-        rows.append({"facet": facet, "field": field, "basis": basis, "declared_by": values,
-                     "omitted_by": silent,
-                     "accumulated": (min if basis == CEILING_BASIS else max)(values.values())
-                     if values else None})
+    rows = _accumulated_bounds_rows(pinned, merged)
 
     # ``state.mode`` and ``timing.class`` keep their own rows above; every other field the compared
     # facets require is listed as not assessed, with the reason the schema's own shape gives.
@@ -805,21 +810,8 @@ def _facets_of(document: dict) -> list[str]:
     return sorted(facets) if isinstance(facets, dict) else []
 
 
-def validate_composition(composition: dict, contracts: list[dict],
-                         model: dict | None = None) -> dict:
-    """Review a composition against its pinned contracts, and an optional member-level flow model.
-
-    ``model`` is the flow document ``oaif.composition_flows`` validates: member-to-member
-    dependencies, the transformations that cross them, the component boundaries that isolate them and
-    the end-to-end paths they compose. It is optional because the composition schema closes the
-    composition document, so the model arrives beside it rather than inside it, and the shipped
-    reviews carry none. Its absence is reported, never assumed: the result names every component seam
-    the model left unrelated in ``open_obligations``.
-    """
-    check_tree(composition)
-    structural(composition, "composition.schema.json")
-    pins = composition["contracts"]
-    components = composition["components"]
+def _supplied_documents(pins: dict, contracts: list) -> dict:
+    """The supplied documents keyed by pin identity, refusing anything but an exact match."""
     identities = [(p["id"], p["version"], p["sha256"]) for p in pins.values()]
     if len(set(identities)) != len(identities):
         fail("contracts", "exact contract may have only one alias")
@@ -839,6 +831,10 @@ def validate_composition(composition: dict, contracts: list[dict],
         documents[identity] = doc
     if supplied != set(identities):
         fail("contracts", "supply exactly the documents matching all pinned contracts")
+    return documents
+
+def _component_roles(components: dict, pins) -> tuple[set, set]:
+    """The roles every component declares, and the (component, contract) obligations it requires."""
     used = set()
     required = set()
     for name, component in components.items():
@@ -849,6 +845,10 @@ def validate_composition(composition: dict, contracts: list[dict],
         required.update((name, alias) for alias in component["requires"])
     if used != pins.keys():
         fail("contracts", "every pinned contract must have a component role")
+    return used, required
+
+def _resolved_connections(composition: dict, components: dict, pins) -> set:
+    """The (consumer, contract) pairs every connection resolves, refusing unknown or mismatched ends."""
     resolved = set()
     for edge in composition["connections"]:
         p, c, a = edge["provider"], edge["consumer"], edge["contract"]
@@ -857,6 +857,31 @@ def validate_composition(composition: dict, contracts: list[dict],
         if a not in components[p]["provides"] or a not in components[c]["requires"]:
             fail("connections", "connection must match provider and consumer roles")
         resolved.add((c, a))
+    return resolved
+
+def _check_component_seams(components, pinned, classes, freshness, claimed_facets):
+    for name, component in sorted(components.items()):
+        check_seam(name, component["requires"], component["provides"], pinned, classes, freshness,
+                   claimed_facets)
+
+def validate_composition(composition: dict, contracts: list[dict],
+                         model: dict | None = None) -> dict:
+    """Review a composition against its pinned contracts, and an optional member-level flow model.
+
+    ``model`` is the flow document ``oaif.composition_flows`` validates: member-to-member
+    dependencies, the transformations that cross them, the component boundaries that isolate them and
+    the end-to-end paths they compose. It is optional because the composition schema closes the
+    composition document, so the model arrives beside it rather than inside it, and the shipped
+    reviews carry none. Its absence is reported, never assumed: the result names every component seam
+    the model left unrelated in ``open_obligations``.
+    """
+    check_tree(composition)
+    structural(composition, "composition.schema.json")
+    pins = composition["contracts"]
+    components = composition["components"]
+    documents = _supplied_documents(pins, contracts)
+    used, required = _component_roles(components, pins)
+    resolved = _resolved_connections(composition, components, pins)
     # From here the review compares declarations, not identifiers. Every pinned contract is
     # already structurally and semantically valid on its own; these checks refuse the
     # incompatibilities that only appear when several declarations are composed.
@@ -895,9 +920,7 @@ def validate_composition(composition: dict, contracts: list[dict],
     claimed_facets = tuple(sorted({facet for profile in set(claimed)
                                    for facet in registry[profile]["required_facets"]}
                                   & set(COMPARED_FACETS)))
-    for name, component in sorted(components.items()):
-        check_seam(name, component["requires"], component["provides"], pinned, classes, freshness,
-                   claimed_facets)
+    _check_component_seams(components, pinned, classes, freshness, claimed_facets)
     # After the seams, so a pair of pins that meet at a component reports the specific directional
     # refusal there rather than a review-wide one here.
     accumulation = accumulate_obligations(pinned, classes, freshness, scopes)
