@@ -280,81 +280,126 @@ def parse_json(blob, where="wire"):
     except (ValueError,UnicodeError,RecursionError) as exc:
         raise InvalidContract(f"{where}: invalid JSON") from exc
 
-def decode(contract,p,blob:bytes) -> dict:
-    p=check_plan(contract,p)
-    if not isinstance(blob,bytes) or not PAYLOAD_MIN_OCTETS<=len(blob)<=PAYLOAD_MAX_OCTETS:
-        fail("wire",f"payload must contain {PAYLOAD_MIN_OCTETS}..{PAYLOAD_MAX_OCTETS} bytes")
-    profile=p["profile"]; occurrence=None
+def _declared_width_guard(profile,blob:bytes) -> None:
+    """Refuse a payload whose octet count contradicts the width basis this profile declares.
+
+    The two bases are exclusive by ``declared_slice_bounds``: a profile is either fixed-width or
+    capped, so at most one of these refusals can ever be reachable for a given profile.
+    """
     width=FIXED_WIDTH_OCTETS.get(profile)
     cap=MAX_WIDTH_OCTETS.get(profile)
     if width is not None and len(blob)!=width:
         fail("wire",f"{profile} is a fixed {width}-octet representation")
     if cap is not None and len(blob)>cap:
         fail("wire",f"{profile} exceeds its declared {cap}-octet representation width")
+
+def _read_decimal_scalar(profile,blob:bytes) -> int:
+    """Read the canonical unsigned decimal token a JSON-family or XML scalar profile carries."""
+    body=blob
+    if profile=="xml_u32":
+        if not blob.startswith(b"<value>") or not blob.endswith(b"</value>"):
+            fail("wire","unsupported XML scalar profile")
+        body=blob[7:-8]
+    if not DECIMAL.fullmatch(body): fail("wire","expected canonical unsigned decimal token")
+    n=int(body)
+    return n
+
+def _read_prefixed_integer(profile,blob:bytes) -> int:
+    """Read the CBOR/msgpack unsigned integer, which states its own width in its first octet."""
+    prefixes={0x18:1,0x19:2,0x1a:4} if profile=="cbor_u32" else {0xcc:1,0xcd:2,0xce:4}
+    first=blob[0]
+    if first < (24 if profile=="cbor_u32" else 128) and len(blob)==1: n=first
+    elif first in prefixes and len(blob)==prefixes[first]+1: n=int.from_bytes(blob[1:],"big")
+    else: fail("wire","unsupported or malformed integer encoding")
+    return n
+
+def _read_varint_scalar(profile,blob:bytes) -> int:
+    """Read the Protobuf field-1 varint, or the ZigZag Avro long the same varint carries."""
+    if profile=="protobuf_u32":
+        if blob[0]!=8 or len(blob)<2:fail("wire","expected one required varint field 1")
+        data=blob[1:]
+    else:
+        data=blob
+    n=0
+    for i,b in enumerate(data):
+        n|=(b&127)<<(7*i)
+        if bool(b&128)!=(i<len(data)-1):fail("wire","varint termination/trailing fields")
+    if profile=="avro_long_u32":
+        if n&1:fail("wire","negative Avro long outside uint32 domain")
+        n//=2
+    return n
+
+def _read_mqtt_envelope(p,profile,blob:bytes) -> int:
+    """Read the payload of the one synthetic topic this plan's member can name."""
+    topic=("oaif/synthetic/"+p["member"]).encode("ascii")
+    prefix=bytes([0x30,len(blob)-2]) if 2<=len(blob)<=declared_cap(profile) else b""
+    if not prefix or not blob.startswith(prefix+struct.pack(">H",len(topic))+topic):
+        fail("wire","unsupported MQTT topic, flags or remaining length")
+    payload=blob[4+len(topic):]
+    if not DECIMAL.fullmatch(payload):fail("wire","invalid MQTT payload")
+    n=int(payload)
+    return n
+
+def _read_coap_response(blob:bytes) -> int:
+    """Read the payload the fixed CoAP response context this slice emits is followed by."""
+    if not blob.startswith(bytes.fromhex("6145123401c132ff")):fail("wire","CoAP response context or format mismatch")
+    if not DECIMAL.fullmatch(blob[8:]):fail("wire","invalid CoAP payload")
+    n=int(blob[8:])
+    return n
+
+def _read_modbus_response(blob:bytes) -> int:
+    """Read the four register octets of the declared Modbus read-response PDU."""
+    if blob[:2]!=b"\x03\x04":
+        fail("wire","not the declared two-register read-response PDU")
+    n=int.from_bytes(blob[2:],"big")
+    return n
+
+def _read_cloud_event(p,blob:bytes) -> tuple[int, str]:
+    """Read one CloudEvents envelope, returning its value and the occurrence ID it carries.
+
+    Declared-representation gate. Object member order is not part of the JSON data model and
+    the independent peer emits the CloudEvents metadata order, so order stays non-semantic for
+    this profile. Framing is a different property: the slice declares compact separators and no
+    insignificant whitespace, so an indented or space-padded event is a format this declaration
+    does not name. Re-serialising the parsed object in the order it arrived reproduces exactly
+    the text this profile accepts, which refuses padded and escaped-form framing while leaving
+    order free. Duplicate names and trailing content are refused earlier, by the reader.
+    """
+    obj=parse_json(blob)
+    if not isinstance(obj,dict): fail("wire","event must be object")
+    occurrence=obj.get("id")
+    expected=event_header(p,occurrence)
+    if set(obj)!=set(expected)|{"data"} or any(obj[k]!=v for k,v in expected.items()):
+        fail("wire","event metadata or contract pin mismatch")
+    if json.dumps(obj,separators=(",",":"),ensure_ascii=False).encode("utf-8")!=blob:
+        fail("wire","noncanonical representation or trailing content")
+    n=obj["data"]
+    return n, occurrence
+
+def decode(contract,p,blob:bytes) -> dict:
+    p=check_plan(contract,p)
+    if not isinstance(blob,bytes) or not PAYLOAD_MIN_OCTETS<=len(blob)<=PAYLOAD_MAX_OCTETS:
+        fail("wire",f"payload must contain {PAYLOAD_MIN_OCTETS}..{PAYLOAD_MAX_OCTETS} bytes")
+    profile=p["profile"]; occurrence=None
+    _declared_width_guard(profile,blob)
     if profile in ("json_u32","http_openapi_u32","websocket_json_u32","xml_u32"):
-        body=blob
-        if profile=="xml_u32":
-            if not blob.startswith(b"<value>") or not blob.endswith(b"</value>"):
-                fail("wire","unsupported XML scalar profile")
-            body=blob[7:-8]
-        if not DECIMAL.fullmatch(body): fail("wire","expected canonical unsigned decimal token")
-        n=int(body)
+        n=_read_decimal_scalar(profile,blob)
     elif profile in ("cbor_u32","msgpack_u32"):
-        prefixes={0x18:1,0x19:2,0x1a:4} if profile=="cbor_u32" else {0xcc:1,0xcd:2,0xce:4}
-        first=blob[0]
-        if first < (24 if profile=="cbor_u32" else 128) and len(blob)==1: n=first
-        elif first in prefixes and len(blob)==prefixes[first]+1: n=int.from_bytes(blob[1:],"big")
-        else: fail("wire","unsupported or malformed integer encoding")
+        n=_read_prefixed_integer(profile,blob)
     elif profile in ("protobuf_u32","avro_long_u32"):
-        if profile=="protobuf_u32":
-            if blob[0]!=8 or len(blob)<2:fail("wire","expected one required varint field 1")
-            data=blob[1:]
-        else:
-            data=blob
-        n=0
-        for i,b in enumerate(data):
-            n|=(b&127)<<(7*i)
-            if bool(b&128)!=(i<len(data)-1):fail("wire","varint termination/trailing fields")
-        if profile=="avro_long_u32":
-            if n&1:fail("wire","negative Avro long outside uint32 domain")
-            n//=2
+        n=_read_varint_scalar(profile,blob)
     elif profile=="mqtt_publish_u32":
-        topic=("oaif/synthetic/"+p["member"]).encode("ascii")
-        prefix=bytes([0x30,len(blob)-2]) if 2<=len(blob)<=declared_cap(profile) else b""
-        if not prefix or not blob.startswith(prefix+struct.pack(">H",len(topic))+topic):
-            fail("wire","unsupported MQTT topic, flags or remaining length")
-        payload=blob[4+len(topic):]
-        if not DECIMAL.fullmatch(payload):fail("wire","invalid MQTT payload")
-        n=int(payload)
+        n=_read_mqtt_envelope(p,profile,blob)
     elif profile=="coap_read_u32":
-        if not blob.startswith(bytes.fromhex("6145123401c132ff")):fail("wire","CoAP response context or format mismatch")
-        if not DECIMAL.fullmatch(blob[8:]):fail("wire","invalid CoAP payload")
-        n=int(blob[8:])
+        n=_read_coap_response(blob)
     elif profile in ("tcp_u32_be","udp_u32_be"):
         n=int.from_bytes(blob,"big")
     elif profile=="can_payload_u32_le":
         n=int.from_bytes(blob,"little")
     elif profile=="modbus_read_u32":
-        if blob[:2]!=b"\x03\x04":
-            fail("wire","not the declared two-register read-response PDU")
-        n=int.from_bytes(blob[2:],"big")
+        n=_read_modbus_response(blob)
     elif profile=="cloudevents_u32":
-        obj=parse_json(blob)
-        if not isinstance(obj,dict): fail("wire","event must be object")
-        occurrence=obj.get("id")
-        expected=event_header(p,occurrence)
-        if set(obj)!=set(expected)|{"data"} or any(obj[k]!=v for k,v in expected.items()):
-            fail("wire","event metadata or contract pin mismatch")
-        # Declared-representation gate. Object member order is not part of the JSON data model and
-        # the independent peer emits the CloudEvents metadata order, so order stays non-semantic for
-        # this profile. Framing is a different property: the slice declares compact separators and no
-        # insignificant whitespace, so an indented or space-padded event is a format this declaration
-        # does not name. Re-serialising the parsed object in the order it arrived reproduces exactly
-        # the text this profile accepts, which refuses padded and escaped-form framing while leaving
-        # order free. Duplicate names and trailing content are refused earlier, by the reader.
-        if json.dumps(obj,separators=(",",":"),ensure_ascii=False).encode("utf-8")!=blob:
-            fail("wire","noncanonical representation or trailing content")
-        n=obj["data"]
+        n,occurrence=_read_cloud_event(p,blob)
     else: fail("profile","unsupported")
     if type(n) is not int or not 0<=n<=MAX_U32:
         fail("wire","uint32 out of range")
