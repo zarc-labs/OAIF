@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "8c8fdf942f391360916454609dab7553e886aa55",
-  "last_settled_verdict_run": 50659522854,
-  "last_settled_verdict_tests": 650,
-  "last_settled_verdict_revision": "33a4e3de7be08a52a4ea16dac89b3aaa7747414d",
+  "source_revision": "2f2a039a4a7ba5c0117da0c1ece4cda9f20acfa0",
+  "last_settled_verdict_run": 50674873050,
+  "last_settled_verdict_tests": 673,
+  "last_settled_verdict_revision": "9233bf59baa55e1c9a3b073c0540db7595dca875",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -679,7 +679,7 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "779fd069fd9ce760eb357f97c7a32790a049b52462e5f615acfffff286007b4e",
+      "sha256": "8dfd45761ed3cf78f77d7450b30c2978832cb7409e4f033529b6cd8df45da1e5",
       "size": 6170
     },
     {
