@@ -59,15 +59,15 @@ LIVENESS_TOKEN = re.compile(r"watchdog|heartbeat", re.I)
 
 # Citations whose *content*, not merely their line number, is load-bearing.
 LOAD_BEARING = {
-    "oaif/contract.py:854": "from .outcome import",
-    "oaif/native.py:695": "from .dds_types import",
-    "oaif/native.py:270": "from .wire import",
-    "oaif/__main__.py:143": "from .contract import",
-    "oaif/native.py:3687": "importlib.import_module",
+    "oaif/contract.py:860": "from .outcome import",
+    "oaif/native.py:268": "from .dds_types import",
+    "oaif/native_accelerator.py:90": "from .wire import",
+    "oaif/__main__.py:158": "from .contract import",
+    "oaif/native.py:326": "importlib.import_module",
     # specification/architecture.md's stated-limitation paragraph names this function as the
     # run-time edge the static reader cannot see. The document loop above bounds-checks citations
     # only, so without an entry here a shifted line number would pass silently.
-    "oaif/native.py:3684": "def _matter_import",
+    "oaif/native.py:323": "def _matter_import",
     "schemas/interface.schema.json:756": "monotonic",
     ".github/workflows/verify.yml:32": "timeout-minutes",
     ".github/workflows/publish.yml:62": "timeout-minutes",
@@ -369,7 +369,7 @@ class ArchitectureInventory(unittest.TestCase):
                          "a module-scope import cycle exists; break it at module scope or record it")
 
     def test_declared_nested_import_sites_are_the_only_nested_edges(self):
-        """The four documented breaks are the only nested imports, and each cited line holds one."""
+        """The six documented breaks are the only nested imports, and each cited line holds one."""
         documented = {(source, target, path, lineno)
                       for source, target, path, lineno in read_nested(self.text)}
         measured = {(source, target, f"oaif/{source}.py", lineno)
