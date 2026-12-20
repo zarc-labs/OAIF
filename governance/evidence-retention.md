@@ -64,15 +64,15 @@ verdict are the ones committed. The freeze record `governance/baseline-3.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 50659522854 |
-| `last_settled_verdict_tests` | 650 |
-| `last_settled_verdict_revision` | 33a4e3de7be08a52a4ea16dac89b3aaa7747414d |
+| `last_settled_verdict_run` | 50674873050 |
+| `last_settled_verdict_tests` | 673 |
+| `last_settled_verdict_revision` | 9233bf59baa55e1c9a3b073c0540db7595dca875 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
 retention terms are themselves digest-pinned by the inventory they describe. The run id
-[50659522854](https://github.com/zarc-labs/OAIF/actions/runs/50659522854) and the revision
-`33a4e3de7be08a52a4ea16dac89b3aaa7747414d` are cited here only as the settled provenance the freeze
+[50674873050](https://github.com/zarc-labs/OAIF/actions/runs/50674873050) and the revision
+`9233bf59baa55e1c9a3b073c0540db7595dca875` are cited here only as the settled provenance the freeze
 record already carries; this file measures nothing new about that run and re-derives nothing from it.
 That run measured the revision named, which is a strict ancestor of the revision the record pins, so
 the record states the relationship rather than claiming a verdict at the revision it pins; the
