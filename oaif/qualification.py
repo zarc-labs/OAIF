@@ -66,7 +66,7 @@ MONTH_DAYS = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 # under mypy 2.5.0 with ``--warn-unused-ignores`` is empty, and the job runs that flag so it stays
 # empty.
 
-def stamp(value, where):
+def stamp(value: Any, where: str) -> bool:
     """True when a calendar-valid RFC 3339 instant is recorded; absent evidence stays absent."""
     if value == NOT_RECORDED:
         return False
@@ -133,7 +133,7 @@ def civil_days(year: int, month: int, day: int) -> int:
     return era * 146097 + day_of_era - 719468
 
 
-def instant(value):
+def instant(value: Any) -> int:
     """Comparable seconds for an already-validated RFC 3339 instant."""
     match = STAMP_RX.match(value)
     if match is None:
@@ -150,12 +150,12 @@ def instant(value):
             + int(match[4]) * 3600 + int(match[5]) * 60 + min(int(match[6]), 59) - offset)
 
 
-def obligations():
+def obligations() -> set[str]:
     """The obligation identifiers this repository actually defines, read from the table."""
     return set(OBLIGATION_RX.findall(data_path(REQUIREMENTS_FILE).read_text(encoding="utf-8")))
 
 
-def authorised(value, where, artifacts, verified, approver):
+def authorised(value: dict[str, Any], where: str, artifacts: dict[str, Any], verified: list[str], approver: dict[str, Any]) -> bool:
     """True only when cited, verified bytes from an independent human authorise non-applicability.
 
     A NOT_APPLICABLE identity is a claim about the evidence, not a measurement of it, so
@@ -173,7 +173,7 @@ def authorised(value, where, artifacts, verified, approver):
     return token in verified
 
 
-def identified(value, where, waiver):
+def identified(value: dict[str, Any], where: str, waiver: bool) -> bool:
     """True when a mandated identity is recorded, or its non-applicability is authorised.
 
     specification/assurance.md:17 requires evidence that identifies the platform,
@@ -195,13 +195,13 @@ def identified(value, where, waiver):
     return True
 
 
-def observed(value, where):
+def observed(value: Any, where: str) -> Any:
     if value == NOT_RECORDED:
         fail(where, "unrecorded placeholder cannot stand in for an identified value")
     return value
 
 
-def template(target):
+def template(target: str) -> dict[str, Any]:
     entry = next((e for e in entries() if e["id"] == target), None)
     if entry is None:
         fail("qualification", "unknown technology target")
@@ -282,11 +282,11 @@ class HandleInfo(ctypes.Structure):
     )
 
 
-def kernel32():
+def kernel32() -> Any:
     """The few kernel32 entry points the intake needs, with signatures that survive 64-bit handles."""
     global _KERNEL32
     if _KERNEL32 is None:
-        api = ctypes.WinDLL("kernel32", use_last_error=True)
+        api = getattr(ctypes, "WinDLL")("kernel32", use_last_error=True)  # win32-only attribute; the checker pins --platform linux
         api.CreateFileW.restype = ctypes.c_void_p
         api.CreateFileW.argtypes = (ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32,
                                     ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32,
@@ -305,18 +305,18 @@ class _Artifact:
     object that was read rather than whatever the name happened to mean by then.
     """
 
-    def state(self):
+    def state(self) -> dict[str, int]:
         raise NotImplementedError
 
-    def read(self, size):
+    def read(self, size: int) -> bytes:
         raise NotImplementedError
 
-    def close(self):
+    def close(self) -> None:
         raise NotImplementedError
 
 
 class _PosixArtifact(_Artifact):
-    def __init__(self, path):
+    def __init__(self, path: str | Path) -> None:
         if not all(hasattr(os, flag) for flag in ("O_NONBLOCK", "O_NOFOLLOW")):
             fail("qualification", "secure artifact intake requires platform no-follow support")
         try:
@@ -330,24 +330,24 @@ class _PosixArtifact(_Artifact):
             self.close()
             fail("qualification", "invalid artifact type or size")
 
-    def _fstat(self):
+    def _fstat(self) -> os.stat_result:
         try:
             return os.fstat(self._stream.fileno())
         except OSError as exc:
             fail("qualification", f"artifact not readable: {exc.strerror}")
 
-    def state(self):
+    def state(self) -> dict[str, int]:
         info = self._fstat()
         return {"size": info.st_size, "write": info.st_mtime_ns}
 
-    def read(self, size):
+    def read(self, size: int) -> bytes:
         return self._stream.read(size)
 
-    def close(self):
+    def close(self) -> None:
         self._stream.close()
 
 
-def windows_refusal(info, file_type, described, handle):
+def windows_refusal(info: os.stat_result, file_type: int | None, described: dict[str, int] | None, handle: Any) -> str | None:
     """Why the Windows half must refuse this name, or ``None`` when the handle is the artifact.
 
     Split out because the decision is arithmetic over what the platform reports rather than over the
@@ -384,7 +384,7 @@ class _WindowsArtifact(_Artifact):
     planted between classification and read is a refusal rather than a read of the link's target.
     """
 
-    def __init__(self, path):
+    def __init__(self, path: str | Path) -> None:
         api = kernel32()
         try:
             info = os.lstat(path)
@@ -393,7 +393,7 @@ class _WindowsArtifact(_Artifact):
         handle = api.CreateFileW(str(path), _GENERIC_READ, _SHARE_READ, None, _OPEN_EXISTING,
                                  _OPEN_REPARSE_POINT | _SEQUENTIAL_SCAN, None)
         self._handle = handle
-        self._stream = None
+        self._stream: Any = None
         self._converted = False
         refusal = windows_refusal(info, api.GetFileType(handle) if handle else None,
                                   self._describe() if handle else None, handle)
@@ -402,13 +402,13 @@ class _WindowsArtifact(_Artifact):
             fail("qualification", refusal)
         try:
             import msvcrt
-            self._stream = os.fdopen(msvcrt.open_osfhandle(handle, os.O_RDONLY), "rb")
+            self._stream = os.fdopen(getattr(msvcrt, "open_osfhandle")(handle, os.O_RDONLY), "rb")
         except OSError as exc:
             self.close()
             fail("qualification", f"artifact not readable: {exc.strerror}")
         self._converted = True
 
-    def _describe(self):
+    def _describe(self) -> dict[str, int] | None:
         block = HandleInfo()
         if not kernel32().GetFileInformationByHandle(self._handle, ctypes.byref(block)):
             return None
@@ -417,16 +417,16 @@ class _WindowsArtifact(_Artifact):
                 "write": (block.write_high << 32) | block.write_low,
                 "index": (block.index_high << 32) | block.index_low}
 
-    def state(self):
+    def state(self) -> dict[str, int]:
         described = self._describe()
         if described is None:
             fail("qualification", "artifact changed during reading")
         return {"size": described["size"], "write": described["write"]}
 
-    def read(self, size):
+    def read(self, size: int) -> bytes:
         return self._stream.read(size)
 
-    def close(self):
+    def close(self) -> None:
         if self._converted:
             if self._stream is not None:
                 self._stream.close()
@@ -436,7 +436,7 @@ class _WindowsArtifact(_Artifact):
             self._handle = None
 
 
-def artifact_backend():
+def artifact_backend() -> type[_WindowsArtifact] | type[_PosixArtifact]:
     """The intake half this platform's primitives can honour.
 
     Named and read at call time rather than bound at import so the gate can drive each half on
@@ -471,7 +471,7 @@ def file_identity(path: str | Path) -> dict[str, Any]:
     return {"sha256": h.hexdigest(), "size": count}
 
 
-def contract_pin_state(report, verified, supplied):
+def contract_pin_state(report: dict[str, Any], verified: list[str], supplied: dict[str, str]) -> str:
     """RESOLVED only when the pinned contract's own bytes were verified and re-derived.
 
     The report's catalog pin is checked against the live catalog; the contract pin used
@@ -501,7 +501,7 @@ def contract_pin_state(report, verified, supplied):
     return RESOLVED
 
 
-def unresolved_binding_hashes(report, verified):
+def unresolved_binding_hashes(report: dict[str, Any], verified: list[str]) -> list[str]:
     """Each declared binding hash must cite the artifact bytes that carry it."""
     unresolved = []
     for entry in report["binding_hashes"]["entries"]:
@@ -519,7 +519,7 @@ def unresolved_binding_hashes(report, verified):
     return unresolved
 
 
-def retention_state(report):
+def retention_state(report: dict[str, Any]) -> str:
     """Report the recorded retention disposition and refuse a self-contradicting one.
 
     specification/assurance.md:15 requires provenance, scope and rollback for a release;
@@ -542,7 +542,7 @@ def retention_state(report):
     return RECORDED
 
 
-def trace_state(report, artifacts, verified):
+def trace_state(report: dict[str, Any], artifacts: dict[str, Any], verified: list[str]) -> tuple[str, list[str]]:
     """Report the recorded trace and refuse a trace that invents an obligation or a reviewer."""
     trace = report["trace"]
     if trace["state"] != RECORDED:
@@ -566,7 +566,7 @@ def trace_state(report, artifacts, verified):
     return RECORDED, gaps
 
 
-def assess(report, supplied=None):
+def assess(report: dict[str, Any], supplied: dict[str, str] | None = None) -> dict[str, Any]:
     check_tree(report)
     structural(report, "qualification.schema.json")
     expected = template(report["target_id"])

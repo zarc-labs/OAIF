@@ -214,7 +214,7 @@ def _run_wire(args: argparse.Namespace) -> int:
     print(json.dumps(result,sort_keys=True))
     return 0
 
-def _run_register_summary(args):
+def _run_register_summary(args: argparse.Namespace) -> int:
     record = register.build()
     if args.json:
         sys.stdout.write(register.serialise(record).decode("utf-8"))
@@ -231,7 +231,7 @@ def _run_register_summary(args):
           + ("" if args.all else " (complete rows omitted; --all lists every row)"))
     return 0
 
-def _run_register_build():
+def _run_register_build() -> int:
     counts = register.write()["counts"]
     print(json.dumps({"status": "REGISTER_WRITTEN", "records": counts["total"],
                       "gate_ready": counts["gate_ready"],
@@ -240,7 +240,7 @@ def _run_register_build():
                       "plan": register.PLAN_DOC}, sort_keys=True))
     return 0
 
-def _run_composition(args):
+def _run_composition(args: argparse.Namespace) -> int:
     if len(args.contracts) > pinned_contract_limit():
         raise InvalidContract("contracts: too many supplied contracts")
     result = validate_composition(load(args.composition), [load(p) for p in args.contracts],
@@ -248,14 +248,14 @@ def _run_composition(args):
     print(json.dumps(result, sort_keys=True))
     return 2 if result["unresolved"] else 0
 
-def _run_architecture_review(args):
+def _run_architecture_review(args: argparse.Namespace) -> int:
     if len(args.contracts) > pinned_contract_limit():
         raise InvalidContract("contracts: too many supplied contracts")
     pool = {digest(document): document for document in (load(path) for path in args.contracts)}
     print(json.dumps(review_deployment(load(args.deployment), pool), sort_keys=True))
     return 0
 
-def _run_inspect(args):
+def _run_inspect(args: argparse.Namespace) -> int:
     result = inspect(load(args.contract))
     print(json.dumps(result, sort_keys=True))
     return 2 if result["unadmitted_required_extensions"] else 0
