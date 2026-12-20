@@ -11,6 +11,7 @@ import ctypes as C
 from .contract import fail
 from .wire import checked_value
 from .native_ceremony import _result, check_plan
+from .native_evidence import measured
 
 
 def c_abi(contract,p,value,provider):
@@ -18,7 +19,13 @@ def c_abi(contract,p,value,provider):
     p=check_plan(contract,p,"c_abi_u32")
     n=checked_value(contract,p,value)
     provider.argtypes=[C.c_uint32];provider.restype=C.c_uint32
-    return _result(contract,p,provider(n))
+    answer=provider(n)
+    # What the call read back is the declared signature the fixture answered through and the Python
+    # object ctypes built from it, not the integer handed in: that identity is the whole claim.
+    measured("c_abi_u32","the approved in-process fixture's own uint32 return channel",answer,
+        declared_argument_count=len(provider.argtypes),declared_result_type=provider.restype.__name__,
+        returned_python_type=type(answer).__name__)
+    return _result(contract,p,answer)
 
 def dlpack_cpu(contract,p,value):
     """Actual NumPy DLPack exchange; borrowed read-only CPU memory, not GPU."""
@@ -31,6 +38,14 @@ def dlpack_cpu(contract,p,value):
     if consumer.shape!=(1,) or consumer.dtype!=np.dtype("uint32") or not np.shares_memory(producer,consumer):
         fail("native","DLPack shape/type/ownership mismatch")
     if consumer.flags.writeable:fail("native","borrowed observation must be read only")
+    # The borrowed buffer is the artifact: the device tuple the producer declared, the shape, element
+    # type and span the consumer reports, and whether the two really share one allocation are the
+    # readings that decided this leg could answer at all.
+    measured("dlpack_cpu_u32","the consumer's borrowed read-only view of the producer tensor",
+        int(consumer[0]),declared_dlpack_device=producer.__dlpack_device__(),
+        consumer_shape=consumer.shape,consumer_element_type=str(consumer.dtype),
+        consumer_octets=consumer.nbytes,shares_producer_memory=bool(np.shares_memory(producer,consumer)),
+        consumer_writeable=bool(consumer.flags.writeable))
     return _result(contract,p,int(consumer[0]))
 
 def automotive_frame(contract,p,value,provider):
@@ -55,6 +70,12 @@ def automotive_frame(contract,p,value,provider):
         expected=bytes.fromhex("02000000000102000000000288b5")+struct.pack(">I",n)+bytes(42)
         offset=14;endian="big"
     if data!=expected:fail("native","offline frame fixture differs from declared exact structure")
+    # The fixture's own reported length, the octets it wrote and where the widened field sits in them
+    # are what this leg measured; the integer it carried is only the last four of those octets.
+    measured(selected,"the offline native frame buffer the pinned fixture filled for "+selected,n,
+        fixture_reported_octets=used,frame_octets=len(data),declared_buffer_octets=len(out),
+        dissected_field_offset=offset,dissected_field_byte_order=endian,fixture_frame=data.hex(),
+        declared_structure_octets=len(expected))
     return _result(contract,p,int.from_bytes(data[offset:offset+4],endian))
 
 def fmi3_cs(contract,p,value,lib):
@@ -88,5 +109,12 @@ def fmi3_cs(contract,p,value,lib):
         if get(instance,C.byref(ref),1,C.byref(out),1)!=0:fail("native","FMI read failed")
         if terminate(instance)!=0:fail("native","FMI terminate failed")
         if get(instance,C.byref(ref),1,C.byref(out),1)!=3:fail("native","FMI fixture admitted post-terminate read")
+        # The fixture's own version string, the reference it bound, the point its step reported and the
+        # three flags it left are the lifecycle this slice read back; the variable value is one of them.
+        measured("fmi3_cs_u32","the trusted local FMI 3.0 co-simulation fixture instance's own read-back",
+            out.value,declared_version=version().decode("ascii"),bound_value_reference=ref.value,
+            step_last_communication_point=str(last.value),step_new_event=event.value,
+            step_terminated=stop.value,step_early_return=early.value,
+            read_channel_python_type=type(out.value).__name__)
         return _result(contract,p,out.value)
     finally:free(instance)

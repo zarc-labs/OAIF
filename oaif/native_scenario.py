@@ -9,6 +9,7 @@ independent, interoperability, hardware or approval claim.
 from __future__ import annotations
 from .contract import fail
 from .native_ceremony import _exchange_slice
+from .native_evidence import measured
 
 
 _SCENARIOGEN="0.16.7"
@@ -385,6 +386,16 @@ def _openscenario_exchange(n):
         stray=str(err)
     if stray!="starttrigger is not a valid TriggerType":
         fail("native",f"a plain string offered as the act start now reports {stray!r} rather than the reviewed type refusal")
+    # The document the model wrote and re-read is the artifact: how many octets and elements it holds in
+    # memory and on disk, what the reader reports for its version and header, where the observation landed
+    # as a coordinate and how wide the bundled schema it validated against is.
+    measured("openscenario_u32","the OpenSCENARIO document the pinned model wrote and parsed back",n,
+        in_memory_tree_octets=len(encoded),written_file_octets=len(raw),
+        re_parsed_tree_octets=len(rear),document_elements=len(list(head.iter())),
+        re_parsed_elements=len(list(again.iter())),declared_parameter_value=declaration["value"],
+        placed_world_x=position["x"],road_length_attribute=root.find("road").attrib.get("length"),
+        dissected_version=f"{roundtrip.version_major}.{roundtrip.version_minor}",
+        re_read_header=str(header_after),bundled_schema_octets=str(sizes.get("OpenSCENARIO_1_2.xsd")))
 
 def openscenario_u32(contract,p,value):
     """Author, validate and re-parse one OpenSCENARIO document carrying one observation through the pinned model."""

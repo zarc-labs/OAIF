@@ -9,6 +9,7 @@ independent, interoperability, hardware or approval claim.
 from __future__ import annotations
 from .contract import fail
 from .native_ceremony import _exchange_slice
+from .native_evidence import measured
 
 
 _OSI_TOOLS = "1.86.1"
@@ -393,6 +394,23 @@ def _osi_sensor_view_exchange(n):
                 fail("native", f"a double round trip reports {osi.Vector3d.FromString(fraction.SerializeToString()).x!r}")
             if osi.Vector3d.FromString(osi.Vector3d(x=1.0).SerializeToString()).SerializeToString()[0] != 9:
                 fail("native", "a double is no longer written as field one with the sixty-four-bit wire type")
+            # What the compiled description and the encoded records report is the observation here: the
+            # message and extension counts, the descriptor's own width, the octets the record occupies,
+            # how many participants the view carried and the identity that came back from them.
+            measured("osi_sensor_view_u32",
+                "the sensor view and record the compiled description encoded",n,
+                descriptor_messages=len(file.message_types_by_name),
+                descriptor_octets=len(file.serialized_pb),
+                published_extensions=len(file.extensions_by_name),
+                sensor_record_fields=len(osi.SensorData.DESCRIPTOR.fields),
+                sensor_view_fields=len(osi.SensorView.DESCRIPTOR.fields),
+                cycle_field_number=cycle.number,encoded_record_octets=len(blob),
+                varint_continuations=width,encoded_record=blob.hex(),
+                view_octets=len(view.SerializeToString()),
+                view_participants=len(view.traffic_participant),
+                round_tripped_identifier=view.id.name,
+                copied_view_kept_cycle=copy.cycle_count==n,
+                text_rendering_lines=len(as_text.splitlines()))
         finally:
             sys.path.remove(str(root))
             sys.modules.pop("osi_minimum_pb2", None)
