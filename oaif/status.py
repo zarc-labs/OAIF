@@ -331,7 +331,13 @@ def site_path_for_identity(artifact_id: str, file_name: str) -> str:
 def declared_identities() -> list[tuple[str, str, str]]:
     """(repository path, site path, identity) for every schema that declares an ``$id``."""
     found = []
-    for name in sorted(os.listdir(data_path(SCHEMA_DIR))):
+    try:
+        names = sorted(os.listdir(data_path(SCHEMA_DIR)))
+    except OSError as exc:
+        # The module's own convention for an unreadable path: a recorded refusal naming the
+        # directory and the operating-system reason, never an escaping traceback.
+        fail("status", f"{SCHEMA_DIR}/: not readable ({exc.strerror})")
+    for name in names:
         if not name.endswith(".json"):
             continue
         artifact_id = read_local_schema(name).get("$id")
@@ -439,7 +445,11 @@ def surface(candidate_version: str) -> tuple[list[dict[str, Any]], dict[str, byt
         return True
 
     for directory in (SCHEMA_DIR, SPEC_DIR):
-        for name in sorted(os.listdir(data_path(directory))):
+        try:
+            names = sorted(os.listdir(data_path(directory)))
+        except OSError as exc:
+            fail("status", f"{directory}/: not readable ({exc.strerror})")
+        for name in names:
             rel = f"{directory}/{name}"
             listed = repository_file(rel)
             if listed is None or not listed.is_file() or listed.is_symlink():
@@ -1030,7 +1040,11 @@ def verify_site(dest: str | Path, record: dict[str, Any], files: list[tuple[str,
         fail("status", f"{dest}: no built surface to check")
     expected = {rel: hashlib.sha256(raw).hexdigest() for rel, raw in files}
     present: dict[str, str] = {}
-    for path in sorted(out.rglob("*")):
+    try:
+        walked = sorted(out.rglob("*"))
+    except OSError as exc:
+        fail("status", f"{dest}: census not readable ({exc.strerror})")
+    for path in walked:
         rel = path.relative_to(out).as_posix()
         # Before any is_dir() test: a link is refused whatever it points at, so a symlinked
         # directory cannot hide its contents from the census the record claims to prove.
@@ -1038,7 +1052,11 @@ def verify_site(dest: str | Path, record: dict[str, Any], files: list[tuple[str,
             fail("status", f"{rel}: only regular files may be published")
         if path.is_dir():
             continue
-        present[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
+        try:
+            raw = path.read_bytes()
+        except OSError as exc:
+            fail("status", f"{rel}: not readable ({exc.strerror})")
+        present[rel] = hashlib.sha256(raw).hexdigest()
     missing, extra = sorted(set(expected) - set(present)), sorted(set(present) - set(expected))
     if missing or extra:
         fail("status", f"built surface mismatch: missing={missing} unexpected={extra}")
@@ -1075,7 +1093,22 @@ def main(argv: list[str] | None = None) -> int:
     except InvalidContract as exc:
         print(f"OAIF status generation refused: {exc}", file=sys.stderr)
         return 2
+    except OSError as exc:
+        # Every site this CLI touches is a filesystem path the caller or the repository
+        # supplied, so an unreadable directory, a write into a full or read-only destination
+        # and a census that cannot be walked are all reachable here. They are refusals like
+        # any other: the documented prefix on stderr and exit 2, never an interpreter
+        # traceback that buries the reason under frames.
+        print(f"OAIF status generation refused: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
+    # A refusal message quotes filesystem error text and caller-supplied paths, which the
+    # console's locale encoding may not be able to render; the record itself is written to
+    # sys.stdout.buffer as bytes and is unaffected. Reconfigure both text streams so a
+    # refusal can always be printed instead of raising UnicodeEncodeError from the message.
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     raise SystemExit(main())
