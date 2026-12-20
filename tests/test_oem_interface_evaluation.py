@@ -21,6 +21,7 @@ import json
 import unittest
 from pathlib import Path
 
+import oaif
 from oaif import catalog as catalog_module
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +30,10 @@ REGISTER_PATH = ROOT / "research" / "oem-interface-evaluation-2026-12-20" \
     / "oem-interface-evaluation.json"
 BUILDER_PATH = REGISTER_PATH.parent / "build_oem_interface_evaluation.py"
 CATALOG_PATH = ROOT / "bindings" / "catalog.json"
-MISSION_PATH = ROOT / "governance" / "missions" / "oaif-3.0.0-global-sdv-mission.md"
+# The mission document is named by the candidate version, so its path is composed from the
+# declared authority rather than restated: the suite holds no second version to drift.
+MISSION_DOC = f"governance/missions/oaif-{oaif.__version__}-global-sdv-mission.md"
+MISSION_PATH = ROOT / MISSION_DOC
 
 FAMILY_FORMAT = "oaif.oem-interface-evaluation/2026-12-20"
 ASSESSMENT_DATE = "2026-12-20"
@@ -103,8 +107,7 @@ class OemInterfaceEvaluation(unittest.TestCase):
         self.assertEqual(self.register["family_identity"], FAMILY_FORMAT)
         self.assertEqual(self.register["assessment_date"], ASSESSMENT_DATE)
         self.assertEqual(self.register["status"], "MEASURED_INTERFACE_EVALUATION")
-        self.assertEqual(self.register["mission_source"],
-                         "governance/missions/oaif-3.0.0-global-sdv-mission.md sections 5 and 9")
+        self.assertEqual(self.register["mission_source"], MISSION_DOC + " sections 5 and 9")
         self.assertTrue(MISSION_PATH.is_file(), f"missing {MISSION_PATH}")
         self.assertEqual(self.register["section_9_fields"], list(SECTION_9_FIELDS),
                          "the register must answer the eleven fields in the mission's order")
