@@ -26,8 +26,12 @@ PKG = ROOT / "oaif"
 # module-scope graph, so it is a declaration of the boundary the package already has rather than
 # an aspiration; the test below refuses an aspiration the tree does not meet.
 LAYERS = (
-    # Foundation: the refusal primitive, the vocabulary and the pinned layer record.
-    ("__init__", "contract", "native_pins"),
+    # Foundation: the refusal primitive, the vocabulary, the pinned layer record and the pinned
+    # profile data. ``profile_registry`` sits here because its only module-scope dependees are
+    # ``contract`` and ``native_pins``, both foundation, and its own docstring claims it is a leaf:
+    # it imports no execution module, so an edge into it cannot close a cycle. Every module that
+    # does import it -- ``catalog``, ``wire``, ``models``, ``native`` -- sits above.
+    ("__init__", "contract", "native_pins", "profile_registry"),
     # Names: the catalog, the outcome vocabulary and the review-value domain.
     ("catalog", "outcome", "value"),
     # Model and interchange: the freeze record, profiles, the member-kind vocabulary, the wire.
@@ -140,7 +144,7 @@ class LayerContract(unittest.TestCase):
         self.assertEqual(sorted(declared), module_names(),
                          "the declared layer contract no longer covers the package it declares")
         self.assertEqual(len(LAYERS), len(LAYER_NAMES), "a layer has no name")
-        self.assertEqual(len(module_names()), 20,
+        self.assertEqual(len(module_names()), 21,
                          "the package changed size; the layer contract must be re-declared")
 
     def test_lc_no_module_scope_import_crosses_a_layer_boundary(self):
