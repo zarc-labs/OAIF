@@ -1021,7 +1021,8 @@ def verify_trees() -> dict:
         if not directory.is_dir():
             fail("sdk", f"{slug}: no tree is committed under sdk/{slug}/")
         files = {path.name: path.read_bytes().decode("utf-8")
-                 for path in sorted(directory.iterdir()) if path.name != RECORD_NAME}
+                 for path in sorted(directory.iterdir())
+                 if path.is_file() and path.name != RECORD_NAME and path.name != "__pycache__"}
         record = json.loads((directory / RECORD_NAME).read_bytes().decode("utf-8"))
         results.append(verify_tree(slug, doc, value, files, record)["slug"])
     return {"status": "SDK_TREES_VERIFIED", "languages": len(results), "slugs": results}
