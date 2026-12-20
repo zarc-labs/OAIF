@@ -243,6 +243,8 @@ stale paragraph behind.
 | `GATE-production_qualification` | NOT_RUN | NOT_RUN |
 | `GATE-release_authorization` | NOT_GRANTED | NOT_RUN |
 | `GATE-rights_clearance` | NOT_RECORDED | NOT_RUN |
+| `GATE-security_and_trust_qualification` | NOT_RUN | NOT_RUN |
+| `GATE-supply_chain_integrity` | NOT_RUN | NOT_RUN |
 
 ## Acceptance criteria still open
 
@@ -254,14 +256,14 @@ stale paragraph behind.
   34 rows -- see each row's own `acceptance_gate` field.
 - `normal_behavior_verified`: 33 not satisfied, 0 not assessed
   33 rows -- see each row's own `acceptance_gate` field.
-- `refusal_behavior_verified`: 21 not satisfied, 0 not assessed
-  21 rows -- see each row's own `acceptance_gate` field.
+- `refusal_behavior_verified`: 22 not satisfied, 0 not assessed
+  22 rows -- see each row's own `acceptance_gate` field.
 - `dependencies_and_rights_documented`: 193 not satisfied, 0 not assessed
   193 rows -- see each row's own `acceptance_gate` field.
-- `documentation_matches_implementation`: 0 not satisfied, 473 not assessed
-  473 rows -- see each row's own `acceptance_gate` field.
+- `documentation_matches_implementation`: 0 not satisfied, 476 not assessed
+  476 rows -- see each row's own `acceptance_gate` field.
 
-157 rows state no implementation yet, so the criteria about behaviour are not
+159 rows state no implementation yet, so the criteria about behaviour are not
 applicable to them and their gate reads as a work item rather than a pass.
 
 `documentation_matches_implementation` is the criterion no checker in this repository can
@@ -275,12 +277,12 @@ assessed for every row, and no row is reported ready.
 | --- | --- |
 | STRUCTURALLY_VALIDATED | 0 |
 | SEMANTICALLY_VALIDATED | 73 |
-| REFERENCE_IMPLEMENTATION_EXECUTED | 104 |
+| REFERENCE_IMPLEMENTATION_EXECUTED | 105 |
 | INDEPENDENT_IMPLEMENTATION_VERIFIED | 0 |
 | NATIVE_TARGET_INTEROPERABILITY_VERIFIED | 0 |
 | PHYSICAL_HARDWARE_QUALIFIED | 0 |
 | INDEPENDENTLY_APPROVED | 0 |
-| UNDECLARED | 296 |
+| UNDECLARED | 298 |
 
 0 rows reach the rung an independent implementation provides and 0
 reach a native-target interchange. Both rungs belong to parties outside this repository,

@@ -12,7 +12,7 @@ Counts never include a row that names an external blocker. Mission section 20:
 
 | Domain | Total applicable obligations | Implemented | Integrated | Software verified | Independently verified | Hardware qualified | External blockers | Remaining |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Core semantics | 100 | 61 | 43 | 43 | 0 | 0 | 4 | 35 |
+| Core semantics | 101 | 62 | 44 | 44 | 0 | 0 | 4 | 35 |
 | Schema system | 7 | 4 | 3 | 3 | 0 | 0 | 1 | 2 |
 | Composition | 8 | 6 | 6 | 6 | 0 | 0 | 0 | 2 |
 | Compatibility | 6 | 3 | 3 | 3 | 0 | 0 | 0 | 3 |
@@ -33,7 +33,7 @@ Counts never include a row that names an external blocker. Mission section 20:
 | Programming languages | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Engineering tooling | 14 | 6 | 2 | 2 | 0 | 0 | 3 | 5 |
 | Simulation | 10 | 6 | 3 | 3 | 0 | 0 | 1 | 3 |
-| Safety assurance | 21 | 3 | 3 | 3 | 0 | 0 | 3 | 15 |
+| Safety assurance | 23 | 3 | 3 | 3 | 0 | 0 | 3 | 17 |
 | Trust and privacy | 8 | 2 | 2 | 2 | 0 | 0 | 4 | 2 |
 | SDK distribution | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | Repository quality | 19 | 2 | 2 | 2 | 0 | 0 | 0 | 17 |
@@ -44,8 +44,8 @@ Counts never include a row that names an external blocker. Mission section 20:
 | Research coverage | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | Governance and ecosystem | 7 | 3 | 3 | 3 | 0 | 0 | 3 | 1 |
 
-Across 473 records: 218 implemented,
-103 integrated, 104 software verified,
+Across 476 records: 219 implemented,
+104 integrated, 105 software verified,
 0 independently verified,
 0 hardware qualified,
 46 rows naming an external blocker.
@@ -54,7 +54,7 @@ Across 473 records: 218 implemented,
 
 | Record class | Rows |
 | --- | --- |
-| requirement | 104 |
+| requirement | 105 |
 | research_obligation | 80 |
 | interface_capability | 35 |
 | technology_target | 120 |
@@ -62,7 +62,7 @@ Across 473 records: 218 implemented,
 | language_sdk | 13 |
 | review_finding | 15 |
 | verification_activity | 20 |
-| qualification_obligation | 13 |
+| qualification_obligation | 15 |
 
 ## External blockers
 
@@ -80,12 +80,12 @@ Across 473 records: 218 implemented,
 | --- | --- |
 | STRUCTURALLY_VALIDATED | 0 |
 | SEMANTICALLY_VALIDATED | 73 |
-| REFERENCE_IMPLEMENTATION_EXECUTED | 104 |
+| REFERENCE_IMPLEMENTATION_EXECUTED | 105 |
 | INDEPENDENT_IMPLEMENTATION_VERIFIED | 0 |
 | NATIVE_TARGET_INTEROPERABILITY_VERIFIED | 0 |
 | PHYSICAL_HARDWARE_QUALIFIED | 0 |
 | INDEPENDENTLY_APPROVED | 0 |
-| UNDECLARED | 296 |
+| UNDECLARED | 298 |
 
 ## Acceptance criteria
 
@@ -94,19 +94,19 @@ where the criterion applies to it, so the columns do not sum to the record count
 
 | Criterion | Satisfied | Not satisfied | Not applicable | Not assessed |
 | --- | --- | --- | --- | --- |
-| requirement_documented | 473 | 0 | 0 | 0 |
-| semantics_specified | 137 | 179 | 157 | 0 |
-| implementation_exists | 296 | 20 | 157 | 0 |
-| integration_established | 282 | 34 | 157 | 0 |
-| normal_behavior_verified | 283 | 33 | 157 | 0 |
-| refusal_behavior_verified | 262 | 21 | 190 | 0 |
-| limitations_explicit | 473 | 0 | 0 | 0 |
-| evidence_reproducible | 316 | 0 | 157 | 0 |
-| dependencies_and_rights_documented | 280 | 193 | 0 | 0 |
-| catalog_scope_accurate | 193 | 0 | 280 | 0 |
-| documentation_matches_implementation | 0 | 0 | 0 | 473 |
+| requirement_documented | 476 | 0 | 0 | 0 |
+| semantics_specified | 138 | 179 | 159 | 0 |
+| implementation_exists | 297 | 20 | 159 | 0 |
+| integration_established | 283 | 34 | 159 | 0 |
+| normal_behavior_verified | 284 | 33 | 159 | 0 |
+| refusal_behavior_verified | 262 | 22 | 192 | 0 |
+| limitations_explicit | 476 | 0 | 0 | 0 |
+| evidence_reproducible | 317 | 0 | 159 | 0 |
+| dependencies_and_rights_documented | 283 | 193 | 0 | 0 |
+| catalog_scope_accurate | 193 | 0 | 283 | 0 |
+| documentation_matches_implementation | 0 | 0 | 0 | 476 |
 
-0 of 473 rows satisfy every applicable criterion. The
+0 of 476 rows satisfy every applicable criterion. The
 remaining rows are the work list, and `governance/external-qualification-plan.md` is what
 the register says stands between them and completion.
 
