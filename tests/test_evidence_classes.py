@@ -94,8 +94,6 @@ RECORDED_STATIC_MODULES = {
     "test_layer_contract.py":
         "the subject is the import graph, read as syntax trees; executing an import would not "
         "show whether the declared layering holds.",
-    "test_research_coverage_register.py":
-        "the subject is a register of declared non-claims in the repository text.",
     "test_traceability.py":
         "the subject is the obligation table and section 7 of core.md; the gate reads documents.",
 }

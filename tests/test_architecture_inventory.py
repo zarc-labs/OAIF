@@ -66,7 +66,8 @@ LOAD_BEARING = {
     "oaif/native.py:3609": "importlib.import_module",
     "schemas/interface.schema.json:756": "monotonic",
     ".github/workflows/verify.yml:26": "timeout-minutes",
-    ".github/workflows/publish.yml:48": "timeout-minutes",
+    ".github/workflows/publish.yml:62": "timeout-minutes",
+    ".github/workflows/publish.yml:267": "timeout-minutes",
     "oaif/status.py:109": "ROLE_VIEWS",
     "oaif/status.py:111": "VIEW_NAV",
 }
