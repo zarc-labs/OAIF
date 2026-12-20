@@ -107,7 +107,15 @@ The same model serves a bare-metal static scalar property, a real-time stream, a
 
 This section describes the implementation, which the sections above do not. It is **measured, not drawn**: the graph was derived by parsing every committed `oaif/*.py` with CPython's `ast` module and resolving `import` and `from ... import` statements to modules of this package. Statements at module scope give the dependency direction; statements nested inside a `def`, `async def` or `class` body are recorded separately, because they do not make the package cyclic at import time.
 
-Measured on the merged 3.0.0 tree at `9aacc69` on 2026-12-20: 53 `.py` files, being 52 named modules plus `oaif/__init__.py`; 175 distinct module-scope intra-package edges; 6 nested ones; 179 distinct any-depth edges. `tests/test_architecture_inventory.py` re-derives all of this from the committed tree and refuses a table that disagrees with the measurement in either direction: a dependee the code no longer imports fails, and an import the table does not list fails. These four counts are prose, not read by any test, so they are re-measured with the gate's own reader (`module_names()` and `measured_graph()` in `tests/test_architecture_inventory.py`) whenever the package changes size; the table and the nested-site list below are gated.
+Measured on the merged tree at `e350fc8` on 2026-12-20 with the gate's own reader: 53 `.py` files, being 52 named modules plus `oaif/__init__.py`; 176 distinct module-scope intra-package edges; 6 nested ones; 180 distinct any-depth edges, the last figure being a set of module-to-dependee pairs rather than a sum, because two nested pairs (`__main__` on `contract`, `native_accelerator` on `wire`) are also module-scope edges. `tests/test_architecture_inventory.py` re-derives all of this from the committed tree and refuses a table that disagrees with the measurement in either direction: a dependee the code no longer imports fails, and an import the table does not list fails. These four counts are prose, not read by any test, so they are re-measured with the gate's own reader whenever the package changes shape:
+
+```
+python -c "import sys; sys.path[:0]=['.','tests']; import test_architecture_inventory as t;\
+top,nested=t.measured_graph(); pairs={(m,d) for m,vs in top.items() for d in vs};\
+print(len(pairs),len(nested),len(pairs|{(m,d) for m,d,_ in nested}))"
+```
+
+The table and the nested-site list below are gated.
 
 **Stated limitation.** The reader is static. It cannot see an edge created at run time: `_matter_import` at `oaif/native.py:323` resolves pinned third-party codecs through `importlib.import_module` at `oaif/native.py:326`, and an edge reached through attribute lookup on a module object is likewise invisible. Edges into third-party packages are out of scope entirely. The counts above are of statements resolved to a module of this package, not of import statements, and `from . import x` counts once per submodule name rather than once per statement.
 
@@ -147,7 +155,7 @@ Every module of the package appears exactly once, with its layer and its permitt
 | `native` | L8 | `contract`, `native_abi`, `native_accelerator`, `native_bus`, `native_ceremony`, `native_column`, `native_description`, `native_device`, `native_diagnostics`, `native_evidence`, `native_industrial`, `native_measurement`, `native_middleware`, `native_osi`, `native_pins`, `native_ros2`, `native_rpc`, `native_scenario`, `native_serialization`, `native_transport`, `native_v2x`, `wire` |
 | `native_abi` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
 | `native_accelerator` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
-| `native_bus` | L7 | `contract`, `native_ceremony`, `wire` |
+| `native_bus` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
 | `native_ceremony` | L6 | `contract`, `native_evidence`, `native_pins`, `profile_registry`, `wire` |
 | `native_column` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
 | `native_description` | L7 | `contract`, `native_ceremony`, `native_evidence`, `wire` |
