@@ -865,12 +865,14 @@ class CliSurface(unittest.TestCase):
 
         workflow = yaml.safe_load(TYPING.read_text(encoding="utf-8"))
         scope = workflow["jobs"]["typing"]["env"]["TYPING_SCOPE"].split()
-        self.assertEqual(len(scope), 5, "the typed boundary is five modules; the census below is "
-                                        "written against that list, so it moves with it")
+        self.assertEqual(len(scope), 10, "the typed boundary is ten modules; the census below is "
+                                         "written against that list, so it moves with it")
         census = {name: ignore_directives(ROOT / name) for name in scope}
         self.assertEqual(census, {"oaif/value.py": ["operator"], "oaif/qualification.py": [],
                                   "oaif/payload.py": [], "oaif/vocabulary.py": [],
-                                  "oaif/artifacts.py": []},
+                                  "oaif/artifacts.py": [], "oaif/baseline.py": [],
+                                  "oaif/__main__.py": [], "oaif/digest_index.py": [],
+                                  "oaif/interop.py": [], "oaif/status_io.py": []},
                          "the only suppression the measured mypy run still needs is the range operand "
                          "in value.py; a new directive needs a cause the annotation does not supply, "
                          "and the job's --warn-unused-ignores refuses one that has no error behind it")

@@ -13,6 +13,7 @@ import re
 import stat
 import subprocess
 from pathlib import Path, PurePosixPath
+from typing import Any
 from . import __version__
 from .catalog import summary
 from .contract import ROOT, InvalidContract, data_path, fail, load, repo_root, structural
@@ -40,7 +41,7 @@ _HEX40 = re.compile(r"[0-9a-f]{40}")
 GIT_PROBE_SECONDS = 30
 
 
-def file_identity(path, limit=None, where="baseline"):
+def file_identity(path: str | Path, limit: int | None = None, where: str = "baseline") -> dict[str, Any]:
     """One exact-byte identity (SHA-256 of the read bytes plus that byte count).
 
     This is the single byte-identity implementation shared by the freeze walk
@@ -76,7 +77,7 @@ def file_identity(path, limit=None, where="baseline"):
     return {"sha256": hashlib.sha256(raw).hexdigest(), "size": len(raw)}
 
 
-def _git_rc(*args):
+def _git_rc(*args: str) -> int:
     """Exit status of a bounded read-only git call; a missing object is a status, never a crash."""
     try:
         return subprocess.run(["git", *args], cwd=repo_root(), capture_output=True,
@@ -87,21 +88,21 @@ def _git_rc(*args):
                          "question is refused instead of answered from a hung probe")
 
 
-def _commit_exists(revision):
+def _commit_exists(revision: object) -> bool:
     """True when this checkout can read the commit object, without concluding anything if not."""
     if not isinstance(revision, str) or not _HEX40.fullmatch(revision):
         return False
     return _git_rc("cat-file", "-e", revision + "^{commit}") == 0
 
 
-def _is_ancestor(earlier, later):
+def _is_ancestor(earlier: str, later: str) -> bool | None:
     """``None`` unless both commits are readable; otherwise git's own ancestor verdict."""
     if not _commit_exists(earlier) or not _commit_exists(later):
         return None
     return _git_rc("merge-base", "--is-ancestor", earlier, later) == 0
 
 
-def verdict_relation(verdict_revision, source_revision):
+def verdict_relation(verdict_revision: object, source_revision: object) -> str:
     """Derive what the cited run can legitimately attest, from the two revisions alone or from git.
 
     The equality is computable in any checkout; the ancestor and divergent readings need both commit
@@ -119,7 +120,7 @@ def verdict_relation(verdict_revision, source_revision):
     return RELATION_ANCESTOR if ancestor else RELATION_DIVERGENT
 
 
-def _refuse_unattesting_relation(relation, verdict_revision, source_revision):
+def _refuse_unattesting_relation(relation: str, verdict_revision: str, source_revision: str) -> None:
     """A run outside this lineage attests nothing about the frozen tree, so it cannot be cited."""
     if relation == RELATION_DIVERGENT:
         fail("baseline", f"cited verdict run settled on {verdict_revision}, which neither is nor "
@@ -127,7 +128,7 @@ def _refuse_unattesting_relation(relation, verdict_revision, source_revision):
                          "it")
 
 
-def recheck_verdict_relation(report):
+def recheck_verdict_relation(report: dict[str, Any]) -> dict[str, Any]:
     """Check the cited run's relationship to the frozen revision, and refuse what cannot attest it.
 
     Two readings are always available and are checked unconditionally: the equality the record
@@ -154,7 +155,7 @@ def recheck_verdict_relation(report):
     return {"relation": relation, "history_present": relation != RELATION_UNDETERMINED}
 
 
-def refuse_build_artifacts():
+def refuse_build_artifacts() -> None:
     """Refuse a tree whose importable bytes can differ from the attested tracked bytes.
 
     The freeze pins ``tracked_paths()`` only, so a ``build/``, ``dist/`` or ``*.egg-info/``
@@ -172,7 +173,7 @@ def refuse_build_artifacts():
                            "the importable set differ silently; remove them and re-run")
 
 
-def verify(report=None):
+def verify(report: dict[str, Any] | None = None) -> dict[str, Any]:
     refuse_build_artifacts()
     if report is None:
         report = load(data_path(MANIFEST))
@@ -222,7 +223,7 @@ def verify(report=None):
             "verdict_relation_rechecked": derived["history_present"]}
 
 
-def _git(*args):
+def _git(*args: str) -> bytes:
     try:
         return subprocess.run(["git", *args], cwd=repo_root(), check=True,
                               capture_output=True, timeout=GIT_PROBE_SECONDS).stdout
@@ -274,7 +275,8 @@ def tracked_paths() -> tuple[str, ...]:
     return paths
 
 
-def build(verdict_run, verdict_tests, verdict_revision, revision=None):
+def build(verdict_run: int, verdict_tests: int, verdict_revision: str,
+          revision: str | None = None) -> dict[str, Any]:
     """Rebuild the freeze manifest for the checked-out bytes.
 
     The cited verdict facts describe one settled hosted run, so all three must arrive from a
@@ -315,7 +317,7 @@ def build(verdict_run, verdict_tests, verdict_revision, revision=None):
             "counts": {key: counts[key] for key in COUNTS}, "files": files}
 
 
-def repository_target(declared, where="baseline"):
+def repository_target(declared: object, where: str = "baseline") -> Path:
     """Resolve one caller-supplied target to a path inside the repository, refusing every escape.
 
     Containment lives here, once, so a future consumer of the target shape cannot forget it: the
@@ -337,7 +339,8 @@ def repository_target(declared, where="baseline"):
     return data_path(*parts)
 
 
-def write(verdict_run, verdict_tests, verdict_revision, revision=None, out=None):
+def write(verdict_run: int, verdict_tests: int, verdict_revision: str,
+         revision: str | None = None, out: str | None = None) -> dict[str, Any]:
     manifest = build(verdict_run, verdict_tests, verdict_revision, revision)
     verify(manifest)
     target = repository_target(out or MANIFEST)

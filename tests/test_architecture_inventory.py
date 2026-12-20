@@ -62,7 +62,7 @@ LOAD_BEARING = {
     "oaif/contract.py:854": "from .outcome import",
     "oaif/native.py:695": "from .dds_types import",
     "oaif/native.py:270": "from .wire import",
-    "oaif/__main__.py:142": "from .contract import",
+    "oaif/__main__.py:143": "from .contract import",
     "oaif/native.py:3687": "importlib.import_module",
     # specification/architecture.md's stated-limitation paragraph names this function as the
     # run-time edge the static reader cannot see. The document loop above bounds-checks citations

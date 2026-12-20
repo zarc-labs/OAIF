@@ -1,5 +1,6 @@
 """Candidate CLI: python -m oaif --help."""
 import argparse
+from typing import Any
 import json
 import sys
 from .contract import InvalidContract, canonical, compare, digest, inspect, load, validate, validate_binding
@@ -11,11 +12,11 @@ from . import (artifacts, baseline, digest_index, interop, models, native, paylo
                 qualification)
 from . import __version__
 
-def safe_text(v):
+def safe_text(v: object) -> str:
     # Escape markup; the card can be rendered by a Markdown application.
     return str(v).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace("|","&#124;").replace("\n"," ")
 
-def card(doc):
+def card(doc: dict[str, Any]) -> None:
     print(f"# {safe_text(doc['id'])} — {safe_text(doc['version'])}")
     print("\n"+safe_text(doc["description"]))
     print("\n**Candidate contract digest:** `"+digest(doc)+"`")
@@ -27,7 +28,7 @@ def card(doc):
     print("\n## Full contract (generated view)\n\n"+json.dumps(doc,sort_keys=True,ensure_ascii=True,indent=2).replace("`","\\u0060").replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026").join(["```json\n","\n```"]))
     print("\nReview only. Runtime qualification not assessed.")
 
-def build_parser():
+def build_parser() -> tuple[argparse.ArgumentParser, argparse._SubParsersAction]:
     # The single place a subcommand is registered; tests/test_cli_surface.py derives the
     # expected surface from the modules and requires a branch for every registered command.
     parser = argparse.ArgumentParser(description=f"OAIF {__version__} candidate authoring checker")
@@ -78,7 +79,7 @@ def build_parser():
     return parser, sub
 
 
-def index_entries(record):
+def index_entries(record: dict[str, Any]) -> dict[str, Any]:
     # The projected fields every digest index entry carries. Guarding here keeps the
     # projection commands refusing a foreign document without a traceback, which is the
     # behaviour specification/engineering-guide.md promises for invalid input.
@@ -90,7 +91,7 @@ def index_entries(record):
         raise InvalidContract("digest-index: expected a record this tool emitted")
     return entries
 
-def _run_interop_review(args):
+def _run_interop_review(args: argparse.Namespace) -> int:
     """The offer / requirement / match commands: read the caller's records, print the review."""
     doc=validate(load(args.contract))
     if args.command=="offer":
@@ -103,14 +104,14 @@ def _run_interop_review(args):
     print(json.dumps(result,sort_keys=True))
     return 0 if result["matched"] or not args.require_match else 2
 
-def _run_review_artifact(args):
+def _run_review_artifact(args: argparse.Namespace) -> int:
     """The review-value / review-payload commands: structural intake of a review record."""
     if args.command=="review-value":
         print(json.dumps(artifacts.validate_review_value(load(args.document)),sort_keys=True));return 0
     doc=validate(load(args.contract)) if args.contract else None
     print(json.dumps(artifacts.validate_review_payload(load(args.envelope),doc),sort_keys=True));return 0
 
-def _run_digest_index(args):
+def _run_digest_index(args: argparse.Namespace) -> int:
     """The digest-index group: build the index, verify a record against the freeze, or project it."""
     if args.command=="digest-index":
         record=digest_index.build()
@@ -133,7 +134,7 @@ def _run_digest_index(args):
                       "catalog_sha256":digest_index.catalog_sha256(record),
                       "qualification_artifacts":digest_index.qualification_artifacts(record)},sort_keys=True));return 0
 
-def _run_payload(args):
+def _run_payload(args: argparse.Namespace) -> int:
     """The payload group: pack a value into the envelope, or unpack one and print it canonically."""
     doc=validate(load(args.contract))
     if args.command=="payload-pack":
@@ -146,7 +147,7 @@ def _run_payload(args):
         sys.stdout.buffer.write(canonical(payload.unpack(doc,raw))+b"\n")
     return 0
 
-def _run_qualification_assess(args):
+def _run_qualification_assess(args: argparse.Namespace) -> int:
     """Assess a qualification report against the artifact set the reviewer supplied on the command line."""
     supplied={}
     for item in args.artifact:
@@ -158,7 +159,7 @@ def _run_qualification_assess(args):
     print(json.dumps(result,sort_keys=True))
     return 0 if result["status"]=="EVIDENCE_PRESENT_REVIEW_REQUIRED" else 2
 
-def _run_model(args):
+def _run_model(args: argparse.Namespace) -> int:
     """The model group: plan a projection, export it, or assert an artifact is exactly it."""
     doc=validate(load(args.contract))
     if args.command=="model-plan":
@@ -177,7 +178,7 @@ def _run_model(args):
         except (OSError,UnicodeError) as exc:raise InvalidContract("artifact unreadable") from exc
     print(json.dumps(result,sort_keys=True));return 0
 
-def _run_wire(args):
+def _run_wire(args: argparse.Namespace) -> int:
     """The wire group: plan a slice, encode a value, decode an octet string, or emit the OpenAPI view."""
     doc = validate(load(args.contract))
     if args.command == "wire-plan":
@@ -198,7 +199,7 @@ def _run_wire(args):
     print(json.dumps(result,sort_keys=True))
     return 0
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> int:
     # ``argv`` is the argument list without the program name, and defaults to the process's own.
     # The suite drives this function in process, and reading only ``sys.argv`` left it no way to
     # say which command it meant except by rebinding a process global that every later test in the
