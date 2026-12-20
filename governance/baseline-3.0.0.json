@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "70aba3de4cdd967ce10c222dcc6f8b950d422740",
+  "source_revision": "1418375d27de5d679053aaef00306919b8071212",
   "last_settled_verdict_run": 50659522854,
   "last_settled_verdict_tests": 650,
   "last_settled_verdict_revision": "33a4e3de7be08a52a4ea16dac89b3aaa7747414d",
@@ -54,8 +54,8 @@
     },
     {
       "path": ".github/workflows/coverage-report.yml",
-      "sha256": "97500c9cf4a11c2481ca7abd11360bb297f9b85760cb6a9ec45b9b31df4d3226",
-      "size": 12823
+      "sha256": "08116901721b0af843d51f63a366e8699b385b833173bebb96d40ace1973c0e4",
+      "size": 14049
     },
     {
       "path": ".github/workflows/publish.yml",
@@ -69,8 +69,8 @@
     },
     {
       "path": ".github/workflows/verify-coverage.yml",
-      "sha256": "8a2f77ef9cc7716c4bb55c80b15ab84b4006e55d2d055718b3255f0a92df45cc",
-      "size": 50711
+      "sha256": "b93cef63ec51d2f48f97422fa89ef2a389b2f6a8f41b1bffafa5ea060b298f57",
+      "size": 52090
     },
     {
       "path": ".github/workflows/verify-portable.yml",
@@ -929,8 +929,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "638a7bd8f194b152e4f92c84cba7961166846489ce27fb18243542d73c17342e",
-      "size": 76964
+      "sha256": "25de17601f0544c5f6a5a19e402ce00bb7e2fda70fa73418f3c44b1d0184aec5",
+      "size": 79216
     },
     {
       "path": "tests/test_composition_semantics.py",
