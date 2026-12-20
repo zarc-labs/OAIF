@@ -459,7 +459,7 @@ class DigestIndexChecks(unittest.TestCase):
                                  (root / "index.json").stat().st_size)
             self.assertEqual((root / "index.json").read_bytes(), canonical_bytes(self.index))
             # An absolute destination lands where it was named and nowhere else. This is the shape
-            # ``.github/workflows/verify.yml:561`` uses for the durable evidence bundle, so the
+            # ``.github/workflows/verify.yml:763`` uses for the durable evidence bundle, so the
             # positive case is the production case: bytes at the named path, and the attested tree
             # unchanged by a write that was pointed outside it.
             inventory = sorted(str(p.relative_to(root)) for p in root.rglob("*"))
