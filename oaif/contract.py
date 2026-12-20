@@ -602,6 +602,23 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
                 check_unit(spec["unit"], f"types.{name}.unit")
             if "range" in spec:
                 check_range(spec["range"], spec["base"], f"types.{name}.range")
+        if spec["kind"] == "tensor" and spec.get("layout") == "opaque":
+            # OAIF-QA-002. specification/core.md section 3 says an opaque layout is binding-defined,
+            # so "a declaration naming no binding is not an admitted opaque layout". Nothing in the
+            # contract profile can name one: the tensor branch of $defs.namedType
+            # (schemas/interface.schema.json:295-364) carries kind, element, shape and layout under
+            # `additionalProperties: false`, and the interface document is closed the same way, so
+            # every opaque layout in an admitted contract is unbound by construction. The obligation
+            # is therefore enforced as the refusal core.md already names: the declaration itself is
+            # invalid, not merely unevaluable by a value document. Admitting a scoped pin needs the
+            # contract-side binding field another track owns, and nothing here pretends that field
+            # exists. A review value document keeps its own separate pinning obligation, which
+            # oaif/value.py still enforces for any contract that does reach a tensor traversal.
+            fail(f"types.{name}.layout",
+                 "opaque tensor layout requires an exact binding reference and this contract "
+                 "declares none; the contract profile gives a tensor declaration no binding field, "
+                 "so a binding-defined layout is refused pending that declaration rather than "
+                 "admitted as an opaque layout that binds nothing")
     def effect(m: dict) -> str:
         return m.get("effect", "read_only")
     for n, m in members.items():
