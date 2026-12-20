@@ -2,6 +2,11 @@
 
 This module owns 2 of the 50 native profiles: flatbuffers_table_u32, capnp_canonical_u32.
 
+Both slices hold the encoded artifact in hand, so both record the framing the pinned library produced:
+the table layout this slice unpacks independently of the SDK view, and the canonical and packed octet
+counts of the compiled Cap'n Proto message. The kept FlatBuffers release refusal is recorded as blocked
+beside the unchanged text, because a divergent SDK measured nothing about the pinned release.
+
 A pass here is a reference-implementation observation made on the host. It is not an
 independent, interoperability, hardware or approval claim.
 """
@@ -12,6 +17,7 @@ import tempfile
 from .contract import fail
 from .wire import checked_value
 from .native_ceremony import _FLATBUFFERS_SDK, _result, check_plan
+from .native_evidence import blocked, measured
 
 
 # The FlatBuffers SDK release this slice holds is evidence, not a dependency preference: the encoded
@@ -24,6 +30,9 @@ def flatbuffers_u32(contract,p,value):
     import struct
     p=check_plan(contract,p,"flatbuffers_table_u32");n=checked_value(contract,p,value)
     if __version__!=_FLATBUFFERS_SDK:
+        blocked("flatbuffers_table_u32","the pinned FlatBuffers Python SDK",
+            f"flatbuffers {_FLATBUFFERS_SDK}, the release this slice's encoded buffer was measured against",
+            f"this interpreter resolves {__version__}")
         fail("native",f"flatbuffers {_FLATBUFFERS_SDK} is the pinned SDK for this slice, "
                       f"this interpreter resolves {__version__}")
     b=Builder(64);b.ForceDefaults(True);b.StartObject(1)
@@ -45,6 +54,10 @@ def flatbuffers_u32(contract,p,value):
     if not o:fail("native","missing explicitly encoded value")
     result=t.Get(number_types.Uint32Flags,t.Pos+o)
     if result!=expected:fail("native","independent FlatBuffers check differs")
+    measured("flatbuffers_table_u32","the OAIF-identified FlatBuffers buffer this slice built",result,
+             encoded_octets=len(data),root_offset=root,vtable_offset=vt,
+             vtable_size=vs,object_size=os,field_offset=field,
+             independently_read_field=expected)
     return _result(contract,p,result)
 
 CAPNP_SCHEMA=("@0xde23b4eaaa4a1288;\n"
@@ -84,4 +97,7 @@ def capnp_canonical_u32(contract,p,value):
         fail("native","Cap'n Proto admitted a value beyond uint32")
     except capnp.KjException:
         pass
+    measured("capnp_canonical_u32","the canonical and packed frames of the compiled review schema",a,
+             canonical_frame_octets=len(frame),canonical_framing=frame.hex(),
+             packed_frame_octets=len(packed),packed_projection=b)
     return _result(contract,p,a)
