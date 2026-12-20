@@ -1567,6 +1567,28 @@ REFERENCE_PREFIX = "shared:"
 PUBLICATION_LIMIT = MAX_BYTES * 3 // 4
 
 
+def _reference_inside(value) -> str | None:
+    """A string at any depth of ``value`` that reads as a shared reference, or ``None``.
+
+    The reference form is what the encoder writes, so no value the register derives -- at any nesting
+    -- may already spell it. A list element holding one would survive interning and decode into a
+    second hop, which is a pointer a reader would never follow.
+    """
+    if isinstance(value, str):
+        return value if value.startswith(REFERENCE_PREFIX) else None
+    if isinstance(value, dict):
+        for item in value.values():
+            found = _reference_inside(item)
+            if found:
+                return found
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            found = _reference_inside(item)
+            if found:
+                return found
+    return None
+
+
 def _intern(field: str, sites: list) -> list:
     """Replace the value at each site by a reference; return one entry per distinct value.
 
@@ -1576,7 +1598,7 @@ def _intern(field: str, sites: list) -> list:
     texts, chosen = [], {}
     for container, key, row_id in sites:
         value = container[key]
-        if isinstance(value, str) and value.startswith(REFERENCE_PREFIX):
+        if _reference_inside(value):
             fail("register", f"{row_id}: {field} reads as a shared reference, a form this file "
                              "writes and no derived row may spell for itself")
         text = json.dumps(value, sort_keys=True)
@@ -1628,7 +1650,11 @@ def hydrate(record: dict) -> dict:
             fail("register", f"{row_id}: shared reference {value!r} names no {field!r} value the "
                              "register publishes")
         used[name].add(int(digits))
-        container[key] = items[int(digits)]
+        expanded = items[int(digits)]
+        if _reference_inside(expanded):
+            fail("register", f"{row_id}: {value!r} names a value that itself holds a shared "
+                             "reference; the register encodes one hop, not a chain")
+        container[key] = expanded
 
     for row in full["rows"]:
         for field in SHARED_FIELDS:

@@ -237,8 +237,8 @@ stale paragraph behind.
   14 rows -- see each row's own `acceptance_gate` field.
 - `dependencies_and_rights_documented`: 176 not satisfied, 0 not assessed
   176 rows -- see each row's own `acceptance_gate` field.
-- `documentation_matches_implementation`: 0 not satisfied, 441 not assessed
-  441 rows -- see each row's own `acceptance_gate` field.
+- `documentation_matches_implementation`: 0 not satisfied, 442 not assessed
+  442 rows -- see each row's own `acceptance_gate` field.
 
 173 rows state no implementation yet, so the criteria about behaviour are not
 applicable to them and their gate reads as a work item rather than a pass.
@@ -254,7 +254,7 @@ assessed for every row, and no row is reported ready.
 | --- | --- |
 | STRUCTURALLY_VALIDATED | 0 |
 | SEMANTICALLY_VALIDATED | 73 |
-| REFERENCE_IMPLEMENTATION_EXECUTED | 89 |
+| REFERENCE_IMPLEMENTATION_EXECUTED | 90 |
 | INDEPENDENT_IMPLEMENTATION_VERIFIED | 0 |
 | NATIVE_TARGET_INTEROPERABILITY_VERIFIED | 0 |
 | PHYSICAL_HARDWARE_QUALIFIED | 0 |

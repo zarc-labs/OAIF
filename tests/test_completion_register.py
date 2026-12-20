@@ -798,6 +798,13 @@ class PublishedEncoding(unittest.TestCase):
                 with self.assertRaises(InvalidContract) as caught:
                     register.hydrate(forged)
                 self.assertIn("names no", str(caught.exception))
+        with self.subTest(case="a shared entry that holds a second reference"):
+            forged = json.loads(register.serialise(self.record).decode("utf-8"))
+            name = sorted(forged["shared"])[0]
+            forged["shared"][name][0] = f"{register.REFERENCE_PREFIX}{name}/1"
+            with self.assertRaises(InvalidContract) as caught:
+                register.hydrate(forged)
+            self.assertIn("one hop", str(caught.exception))
         with self.subTest(case="a shared entry no row cites"):
             forged = json.loads(register.serialise(self.record).decode("utf-8"))
             forged["shared"]["source"].append("an entry nobody cites")
@@ -807,9 +814,13 @@ class PublishedEncoding(unittest.TestCase):
 
     def test_a_row_spelling_the_reference_form_is_refused_at_build(self):
         """An overlay cannot write a value the encoder would read back as a pointer."""
-        with self.assertRaises(InvalidContract) as caught:
-            tamper("requirement", source="shared:source/0")
-        self.assertIn("reads as a shared reference", str(caught.exception))
+        for field, poison in (("known_limitations", "shared:source/0"),
+                              ("remaining_dependencies", ["shared:source/0"])):
+            with self.subTest(field=field):
+                forged = tamper("requirement", **{field: poison})
+                with self.assertRaises(InvalidContract) as caught:
+                    register.serialise(forged)
+                self.assertIn("reads as a shared reference", str(caught.exception))
 
     def test_dashboard_tables_follow_the_authority_order(self):
         """Rendering the committed file returns the rendering the register produced, row for row."""
