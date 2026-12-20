@@ -13,11 +13,16 @@ that this register reads and cannot write.
 
 ## External blockers named by a row
 
-No row names an external blocker. Read that beside the next section, where 176
-rows still lack a recorded rights, access or feasibility determination. The register
-reports that gap through the gate rather than as a blocker nobody told it about. A
-blocker is entered in `governance/register-overlay.json` by whoever establishes it, and
-a row that names one leaves every completion count.
+- `EXTERNAL_SPECIFICATION_REQUIRED`: 34 row(s)
+  34 rows -- see each row's own `acceptance_gate` field.
+- `LICENSING_AUTHORIZATION_REQUIRED`: 13 row(s)
+  13 rows -- see each row's own `acceptance_gate` field.
+- `PHYSICAL_HARDWARE_REQUIRED`: 7 row(s)
+  `GSDV-06`, `GSDV-19`, `GSDV-21`, `GSDV-24`, `GSDV-28`, `GSDV-57`, `GSDV-66`
+- `INDEPENDENT_ASSESSMENT_REQUIRED`: 14 row(s)
+  14 rows -- see each row's own `acceptance_gate` field.
+- `OEM_OR_SUPPLIER_ACCESS_REQUIRED`: 3 row(s)
+  `GSDV-32`, `GSDV-69`, `GSDV-71`
 
 ## Rows awaiting a rights, access or feasibility determination
 

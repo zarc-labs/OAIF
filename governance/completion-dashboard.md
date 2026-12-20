@@ -12,43 +12,43 @@ Counts never include a row that names an external blocker. Mission section 20:
 
 | Domain | Total applicable obligations | Implemented | Integrated | Software verified | Independently verified | Hardware qualified | External blockers | Remaining |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Core semantics | 85 | 29 | 16 | 16 | 0 | 0 | 0 | 56 |
-| Schema system | 4 | 3 | 3 | 3 | 0 | 0 | 0 | 1 |
+| Core semantics | 85 | 29 | 16 | 16 | 0 | 0 | 4 | 52 |
+| Schema system | 4 | 3 | 3 | 3 | 0 | 0 | 1 | 0 |
 | Composition | 3 | 2 | 2 | 2 | 0 | 0 | 0 | 1 |
 | Compatibility | 5 | 3 | 3 | 3 | 0 | 0 | 0 | 2 |
 | Extension framework | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
-| Automotive platforms | 21 | 3 | 1 | 1 | 0 | 0 | 0 | 18 |
-| Automotive networks | 33 | 14 | 3 | 3 | 0 | 0 | 0 | 19 |
-| Diagnostics | 12 | 5 | 2 | 2 | 0 | 0 | 0 | 7 |
-| Commercial vehicles | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
-| Charging | 8 | 1 | 0 | 0 | 0 | 0 | 0 | 7 |
+| Automotive platforms | 21 | 3 | 1 | 1 | 0 | 0 | 7 | 11 |
+| Automotive networks | 33 | 14 | 3 | 3 | 0 | 0 | 3 | 16 |
+| Diagnostics | 12 | 5 | 2 | 2 | 0 | 0 | 1 | 6 |
+| Commercial vehicles | 4 | 0 | 0 | 0 | 0 | 0 | 2 | 2 |
+| Charging | 8 | 1 | 0 | 0 | 0 | 0 | 2 | 5 |
 | IoT | 10 | 5 | 2 | 2 | 0 | 0 | 0 | 5 |
-| Distributed middleware | 25 | 10 | 1 | 1 | 0 | 0 | 0 | 15 |
-| Cloud integration | 18 | 6 | 1 | 1 | 0 | 0 | 0 | 12 |
-| AI | 9 | 4 | 2 | 2 | 0 | 0 | 0 | 5 |
+| Distributed middleware | 25 | 10 | 1 | 1 | 0 | 0 | 1 | 14 |
+| Cloud integration | 18 | 6 | 1 | 1 | 0 | 0 | 3 | 9 |
+| AI | 9 | 4 | 2 | 2 | 0 | 0 | 2 | 3 |
 | Robotics | 4 | 3 | 2 | 2 | 0 | 0 | 0 | 1 |
 | HPC | 11 | 6 | 1 | 1 | 0 | 0 | 0 | 5 |
-| Accelerators | 6 | 2 | 2 | 2 | 0 | 0 | 0 | 4 |
-| Native ABI | 13 | 4 | 2 | 2 | 0 | 0 | 0 | 9 |
+| Accelerators | 6 | 2 | 2 | 2 | 0 | 0 | 1 | 3 |
+| Native ABI | 13 | 4 | 2 | 2 | 0 | 0 | 1 | 8 |
 | Programming languages | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 13 |
-| Engineering tooling | 14 | 6 | 2 | 2 | 0 | 0 | 0 | 8 |
-| Simulation | 10 | 6 | 3 | 3 | 0 | 0 | 0 | 4 |
-| Safety assurance | 21 | 3 | 3 | 3 | 0 | 0 | 0 | 18 |
-| Trust and privacy | 8 | 2 | 2 | 2 | 0 | 0 | 0 | 6 |
+| Engineering tooling | 14 | 6 | 2 | 2 | 0 | 0 | 3 | 5 |
+| Simulation | 10 | 6 | 3 | 3 | 0 | 0 | 1 | 3 |
+| Safety assurance | 21 | 3 | 3 | 3 | 0 | 0 | 3 | 15 |
+| Trust and privacy | 8 | 2 | 2 | 2 | 0 | 0 | 4 | 2 |
 | SDK distribution | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | Repository quality | 18 | 1 | 1 | 1 | 0 | 0 | 0 | 17 |
-| Vehicle data models | 12 | 4 | 2 | 2 | 0 | 0 | 0 | 8 |
+| Vehicle data models | 12 | 4 | 2 | 2 | 0 | 0 | 1 | 7 |
 | Industrial networks | 13 | 7 | 1 | 1 | 0 | 0 | 0 | 6 |
-| Timing and realtime | 5 | 3 | 2 | 2 | 0 | 0 | 0 | 2 |
-| Verification and conformance | 26 | 4 | 3 | 4 | 0 | 0 | 0 | 22 |
+| Timing and realtime | 5 | 3 | 2 | 2 | 0 | 0 | 1 | 1 |
+| Verification and conformance | 26 | 4 | 3 | 4 | 0 | 0 | 2 | 20 |
 | Research coverage | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
-| Governance and ecosystem | 7 | 3 | 3 | 3 | 0 | 0 | 0 | 4 |
+| Governance and ecosystem | 7 | 3 | 3 | 3 | 0 | 0 | 3 | 1 |
 
 Across 424 records: 145 implemented,
 71 integrated, 72 software verified,
 0 independently verified,
 0 hardware qualified,
-0 rows naming an external blocker.
+46 rows naming an external blocker.
 
 ## Records by class
 
@@ -68,11 +68,11 @@ Across 424 records: 145 implemented,
 
 | Blocker class | Rows |
 | --- | --- |
-| EXTERNAL_SPECIFICATION_REQUIRED | 0 |
-| LICENSING_AUTHORIZATION_REQUIRED | 0 |
-| PHYSICAL_HARDWARE_REQUIRED | 0 |
-| INDEPENDENT_ASSESSMENT_REQUIRED | 0 |
-| OEM_OR_SUPPLIER_ACCESS_REQUIRED | 0 |
+| EXTERNAL_SPECIFICATION_REQUIRED | 34 |
+| LICENSING_AUTHORIZATION_REQUIRED | 13 |
+| PHYSICAL_HARDWARE_REQUIRED | 7 |
+| INDEPENDENT_ASSESSMENT_REQUIRED | 14 |
+| OEM_OR_SUPPLIER_ACCESS_REQUIRED | 3 |
 
 ## Evidence ladder
 
