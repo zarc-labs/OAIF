@@ -5,18 +5,18 @@ import math
 import re
 from .contract import (PRIMITIVES, NUMERIC, INT_RX, DEC_RX, MAX_TOKEN, exact, check_range,
                        check_tree, fail, structural, validate)
+from .semantics import (PIN_FIELDS, PIN_ID, PIN_SHA, PIN_VERSION, check_boolean, check_pin,
+                        check_unit, refuse_exceptional)
 
 HEX = re.compile(r"[0-9a-f]*\Z")
 # Every float domain this profile admits, as (exponent bits, significand bits). The pair fixes
 # both the width of the stored bit pattern and, with the implicit-bias rule below, the exact
 # set of rational numbers the domain can name.
 FLOATS = {"float16": (5,10), "bfloat16": (8,7), "float32": (8,23), "float64": (11,52)}
-# Exact pin of the binding document that defines a layout, mirroring the reverse-domain
-# identifier, three-part version and SHA-256 vocabularies used by every other OAIF pin.
-PIN_FIELDS = ("id", "version", "sha256")
-PIN_ID = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){2,}\Z")
-PIN_VERSION = re.compile(r"(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})\Z")
-PIN_SHA = re.compile(r"[0-9a-f]{64}\Z")
+# Exact pin of the binding document that defines a layout. The grammars live in
+# oaif/semantics.py as the single authority for every identity claim in the candidate, so a
+# review-value pin and a contract pin can no longer drift apart; the names above stay
+# importable from this module for callers that resolve them here.
 
 def float_magnitude(e, m, bits):
     """Exact value of the finite magnitude `bits` at width (e, m), ignoring any sign bit.
@@ -112,14 +112,13 @@ def numeric_domain(typ, named):
 def check_binding_reference(document):
     """core.md section 3 makes an opaque tensor layout conditional on a binding-defined
     layout, so a review value document that selects one must name the exact binding that
-    defines it. Naming a binding never makes the value evaluable by this checker."""
-    ref = document.get("binding")
-    if not isinstance(ref, dict) or set(ref) != set(PIN_FIELDS) \
-            or not all(isinstance(ref[k], str) for k in PIN_FIELDS):
-        fail("$.binding", "opaque tensor layout requires an exact binding reference carrying id, version and sha256")
-    if not (PIN_ID.fullmatch(ref["id"]) and PIN_VERSION.fullmatch(ref["version"])
-            and PIN_SHA.fullmatch(ref["sha256"])):
-        fail("$.binding", "binding reference is not a canonical reverse-domain identifier, three-part version and lowercase SHA-256 pin")
+    defines it. Naming a binding never makes the value evaluable by this checker. The pin
+    grammar itself is oaif.semantics.check_pin; the wording below is this profile's."""
+    check_pin(document.get("binding"), "$.binding",
+              "opaque tensor layout requires an exact binding reference carrying id, "
+              "version and sha256",
+              "binding reference is not a canonical reverse-domain identifier, "
+              "three-part version and lowercase SHA-256 pin")
 
 def numeric_value(t, v, where):
     if not isinstance(v,str):
@@ -132,10 +131,9 @@ def numeric_value(t, v, where):
         sign=bits >> (e+m)
         exponent=(bits >> m) & ((1<<e)-1)
         fraction=bits & ((1<<m)-1)
-        if exponent == (1<<e)-1:
-            fail(where, "nonfinite float is outside this review profile")
-        if sign and exponent == 0 and fraction == 0:
-            fail(where, "negative zero is not admitted in this review representation")
+        # The admission policy for exceptional patterns is stated once, in oaif/semantics.py
+        # (NUMERIC_ADMISSION); refuse_exceptional applies it with this profile's wording.
+        refuse_exceptional(sign, exponent, fraction, e, where)
         magnitude=float_magnitude(e,m,bits & ((1<<(e+m))-1))
         return -magnitude if sign else magnitude
     if len(v)>MAX_TOKEN:
@@ -178,10 +176,10 @@ def validate_value(contract, document):
         if t in NUMERIC:
             return numeric_value(t,v,loc)
         if t=="unit":
-            if v is not None:fail(loc,"unit requires null")
+            check_unit(v,loc)
             return None
         if t=="bool":
-            if type(v) is not bool:fail(loc,"bool requires boolean")
+            check_boolean(v,loc)
             return None
         d=named[t];k=d["kind"]
         if k=="scalar":
