@@ -754,13 +754,17 @@ class CliSurface(unittest.TestCase):
                 def flush(self):
                     pass
 
-            argv, stream = sys.argv, sys.stdout
-            sys.argv = ["oaif", "inspect", str(EX / "external_observation.yaml")]
+            # Only the stdout rebind is a process global this case needs: the command arrives as
+            # ``argv``, so the suite no longer rewrites ``sys.argv`` for the duration of an
+            # assertion, which left every later test in the same interpreter dependent on this
+            # one's ``finally`` having run.
+            stream = sys.stdout
             sys.stdout = ClosedStdout()
             try:
-                self.assertEqual(cli.main(), 2, "a closed stdout was not reported as a refusal")
+                self.assertEqual(cli.main(["inspect", str(EX / "external_observation.yaml")]), 2,
+                                 "a closed stdout was not reported as a refusal")
             finally:
-                sys.argv, sys.stdout = argv, stream
+                sys.stdout = stream
 
 
 if __name__ == "__main__":
