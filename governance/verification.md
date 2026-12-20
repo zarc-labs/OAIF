@@ -100,7 +100,7 @@ qualification or a release decision.
 As derived on 2026-12-19 from the tree carrying this file: the candidate global catalog contains 103
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 30 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 551 test methods.
+the completion gate stays BLOCKED. The consolidated suite in this tree is 567 test methods.
 
 The last settled hosted verdicts are the pair at the audited revision
 `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434`: the `main` push,
@@ -441,6 +441,9 @@ it settles.
 | [50551865548](https://github.com/zarc-labs/OAIF/actions/runs/50551865548) | `b4fb8d9440deac82afd9fe97eddfcd5581a1009b` | push to `pre-main` (the merge commit of #275, the wave-1 remaining-work landing) | completed, conclusion `success`; the single gating job `155982539850` reports `Ran 551 tests in 93.885s` followed by `OK`, CPython 3.12.16 and Node `v22.23.5`, measured from that job's own log on 2026-12-20. |
 | [50551933233](https://github.com/zarc-labs/OAIF/actions/runs/50551933233) | `b4fb8d9440deac82afd9fe97eddfcd5581a1009b` | push to `main` (fast-forward promotion of the same revision) | completed, conclusion `success`; the single gating job `155982753847` reports `Ran 551 tests in 130.576s` followed by `OK`, CPython 3.12.16 and Node `v22.23.5`, measured from that job's own log on 2026-12-20. This is the settled verdict this branch's record cites as `last_settled_verdict_run`; the `pre-main` push of the same revision is the separate run in the row above; one run carries one trigger. |
 | [50551933189](https://github.com/zarc-labs/OAIF/actions/runs/50551933189) | `b4fb8d9440deac82afd9fe97eddfcd5581a1009b` | push to `main`, workflow `Publish OAIF candidate Pages surface` | completed, conclusion `success`; both its jobs (`155982753655` derive, `155982847094` deploy) settled `success`, and the published `status.json` was re-read from the live site on 2026-12-20 reporting `commit: b4fb8d9440deac82afd9fe97eddfcd5581a1009b`, `candidate_state: FROZEN_REVIEW_CANDIDATE`, `published.file_count: 125` over `published.total_bytes: 1841939` with `bindings.catalog_entries: 103`, `bindings.executable_slices: 73`, `bindings.planned_not_tested: 30`, `bindings.fully_qualified: 0`, `document_citations.published: 109` and `document_citations.not_published: 0`; this record publishes no approval of any kind |
+| [50553924545](https://github.com/zarc-labs/OAIF/actions/runs/50553924545) | `02753d8d63fcf219393ca31e1faf582eb343d764` | push to `main` (fast-forward promotion of #277), workflow `OAIF candidate verification` | completed, conclusion `success`; the single gating job `155988996277` reports `Ran 551 tests in 144.645s` followed by `OK`, read from that job's own log. This is the settled verdict the wave-2 freeze record cites as `last_settled_verdict_run`. One run carries one trigger. |
+| [50553923889](https://github.com/zarc-labs/OAIF/actions/runs/50553923889) | `02753d8d63fcf219393ca31e1faf582eb343d764` | push to `main`, workflow `Push on main` | completed, conclusion `success` across its four CodeQL analyze jobs (`javascript-typescript`, `python`, `actions`, `c-cpp`); it is the analysis surface for the same revision, not a second verdict. |
+| [50553924554](https://github.com/zarc-labs/OAIF/actions/runs/50553924554) | `02753d8d63fcf219393ca31e1faf582eb343d764` | push to `main`, workflow `Publish OAIF candidate Pages surface` | completed, conclusion `success`; the publication of the schema set and status surface for the same revision. |
 
 The `main` and `pre-main` tips at the time these rows were written are `e817861d088f`
 (the merge of #247, promoted by fast-forward) and `da2ad0d93604974a5d5b` (the merge of
@@ -628,3 +631,26 @@ verdict on its own bytes. Fourteen of the seventeen grouped dependency rows are 
 three that this tree's own pins refuse (mcp, flatbuffers and onnxruntime) are declined with the
 measured reason in `requirements-verification.txt`, and each is a migration rather than a bump.
 Nothing here is an approval, a qualification or a release decision.
+Recorded 2026-12-20, as another dated sibling: the wave-2 structural lane lands on this branch. It
+carries the native slice ceremony dispatcher folded into the wave-2 base, the schema sibling
+resolver, and the test fragility lane. `oaif/contract.py` no longer restates a schema body it could
+reference: one `referencing` registry is built per resolved tree, keyed on each committed file's own
+`$id`, and `structural()` validates through it, so a document that names a sibling is decided by the
+file that owns that body rather than by a copy that had widened `document.value` to any JSON value.
+The four schemas that repeated owned bodies now reference them, the internal `$defs` dedup is kept,
+and a missing sibling stays a refusal that names the file instead of a document validated against
+nothing. The gate admission is the narrower form: `referencing` is allowed for `oaif/contract.py`
+alone, not added to the global set. The test lane removes assertions that only held with `__debug__`
+on, binds the numeric domain gates to the schema that declares the domain, reads record identity
+from the surface that owns it, and gives every test module a standalone entry point.
+
+The suite census derives 567 methods for the tree carrying this file, sixteen more than the 551 that
+settled at `02753d8d63fcf219393ca31e1faf582eb343d764`, and the citation table now covers all 567.
+The freeze record cites that settled run because it is the last verdict that had concluded when this
+record was written; the runs this revision dispatches are described here as dispatched and are not
+cited as verification of these bytes. One part of the inherited work is deliberately absent: the
+native dependency-pin helpers left uncommitted in the test lane's worktree are archived as
+`rescue-F-uncommitted-2026-12-20.patch` and belong to the dependency migration lane, which is a
+migration and not a bump. `mcp`, `flatbuffers` and `onnxruntime` stay pinned for the reasons written
+in `requirements-verification.txt`. Nothing here is an approval, an admission, a qualification or a
+release decision; the gates in `governance/release-gates.json` are unchanged by this landing.
