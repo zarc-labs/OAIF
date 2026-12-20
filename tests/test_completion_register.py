@@ -768,6 +768,7 @@ class PublishedEncoding(unittest.TestCase):
         for row in self.committed["rows"]:
             values = [row.get(field) for field in register.SHARED_FIELDS]
             values.append(row["acceptance_gate"]["criteria"])
+            values.extend(row["acceptance_gate"].get(field) for field in register.SHARED_GATE_FIELDS)
             cited.update(value for value in values
                          if isinstance(value, str) and value.startswith(register.REFERENCE_PREFIX))
         for name, items in self.committed["shared"].items():

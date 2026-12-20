@@ -1602,6 +1602,7 @@ def summary(record: dict, domain: str | None = None, status: str | None = None,
 SHARED_FIELDS = ("acceptance_criteria", "evidence_provenance", "known_limitations", "next_action",
                  "remaining_dependencies", "source")
 SHARED_GATE = "acceptance_gate_criteria"
+SHARED_GATE_FIELDS = ("open", "package_reach", "ready")
 REFERENCE_PREFIX = "shared:"
 # The publisher's own bound is ``MAX_BYTES``; the register is refused at three quarters of it so a
 # growing record is caught while there is room to compact it, not at the page that fails to publish.
@@ -1655,10 +1656,13 @@ def deduplicate(record: dict) -> dict:
     compact = json.loads(json.dumps(record))
     rows = compact["rows"]
     shared: dict[str, list] = {}
-    for field in (*SHARED_FIELDS, SHARED_GATE):
+    for field in (*SHARED_FIELDS, SHARED_GATE, *SHARED_GATE_FIELDS):
         if field == SHARED_GATE:
             sites = [(row["acceptance_gate"], "criteria", row["id"]) for row in rows
                      if isinstance(row.get("acceptance_gate"), dict) and "criteria" in row["acceptance_gate"]]
+        elif field in SHARED_GATE_FIELDS:
+            sites = [(row["acceptance_gate"], field, row["id"]) for row in rows
+                     if isinstance(row.get("acceptance_gate"), dict) and field in row["acceptance_gate"]]
         else:
             sites = [(row, field, row["id"]) for row in rows if field in row]
         distinct = {json.dumps(container[key], sort_keys=True) for container, key, _ in sites}
@@ -1703,6 +1707,8 @@ def hydrate(record: dict) -> dict:
             expand(row, field, field, row.get("id", "a register row"))
         if isinstance(row.get("acceptance_gate"), dict):
             expand(row["acceptance_gate"], "criteria", SHARED_GATE, row.get("id", "a register row"))
+            for field in SHARED_GATE_FIELDS:
+                expand(row["acceptance_gate"], field, field, row.get("id", "a register row"))
     for name, items in shared.items():
         unused = sorted(set(range(len(items))) - used[name])
         if unused:
