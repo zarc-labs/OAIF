@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "b9d3a698efa9afc6e310f4758e70e8f65205832f",
+  "source_revision": "a3e38a819dcceb93c660da576e9aff89a63b898d",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -514,7 +514,7 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "40a69693b2701f8be8c305fb8b6462313189faafd1a967c51d192e62d94b090c",
+      "sha256": "9212aa1da86bd2d999d2e6c029cc8f10016aa85ea9bfe1f903cca146845ee335",
       "size": 127297
     },
     {
@@ -599,8 +599,18 @@
     },
     {
       "path": "oaif/status.py",
-      "sha256": "e0b0b3d1a3ce1ad77b90d761885627586fb99033dd054128ded2227441fdf519",
-      "size": 61303
+      "sha256": "a502299e25a7965f86195126a697e1914e1516cd488fa467c5f350bfdebeb72b",
+      "size": 24128
+    },
+    {
+      "path": "oaif/status_io.py",
+      "sha256": "9dbb59d2b2cf67d9ee07ce11f316b3172eef0124b03bea8f52b1f9755376094e",
+      "size": 17776
+    },
+    {
+      "path": "oaif/status_render.py",
+      "sha256": "3eb9b1dfcced229249b0e4ca65580301228451fc246432f918ea2f86e6b70a20",
+      "size": 28434
     },
     {
       "path": "oaif/value.py",
@@ -779,8 +789,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "6de33c5e363a6aa8eca7d571dd6ab0a34a0ac4e004746085f728bdbaed2ad58c",
-      "size": 44931
+      "sha256": "941362d796782560d7c4eb3792925c210246126908c9c55a71bf9edfe2e23962",
+      "size": 45090
     },
     {
       "path": "specification/review-values.md",
@@ -854,8 +864,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "be776cbeca86a49d52d449ce3fe7ce8708af9297b1c46cdd0520b98374013622",
-      "size": 48777
+      "sha256": "e84aacd49bffc057fd27f0fede1542551162d41678d8fae2d6f98576af0b092f",
+      "size": 50085
     },
     {
       "path": "tests/test_composition_semantics.py",
@@ -1034,8 +1044,8 @@
     },
     {
       "path": "tests/test_status.py",
-      "sha256": "dee121fad4e550d8e96983291f560a097727a848e62aec2df506e22abe8ea5d4",
-      "size": 49251
+      "sha256": "ada3fa2377a7aef4127664b7689e263ea7f038c19dd1161730f202d6a4d54993",
+      "size": 68092
     },
     {
       "path": "tests/test_traceability.py",
