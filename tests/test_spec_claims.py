@@ -36,6 +36,7 @@ import unittest
 from oaif.baseline import MANIFEST
 from oaif.catalog import ALL_PROFILES, PROFILE_GROUPS, entries, summary
 from oaif.contract import ROOT
+from oaif.native_pins import ONNXRUNTIME_SDK_INPUT
 from oaif.qualification import CAMPAIGNS
 
 SPEC = ROOT / "specification" / "future-interoperability.md"
@@ -45,9 +46,25 @@ QUALIFICATION_SCHEMA = ROOT / "schemas" / "qualification.schema.json"
 WIRE_SUITE = ROOT / "tests" / "test_wire_interop.py"
 BASELINE = ROOT / MANIFEST
 VERIFICATION = ROOT / "governance" / "verification.md"
+FREEZE_DOC = ROOT / "governance" / "design-freeze.md"
+WORKFLOW = ROOT / ".github" / "workflows" / "verify.yml"
 BINDINGS_DOC = ROOT / "bindings" / "README.md"
 ROOT_DOC = ROOT / "README.md"
 SNAPSHOT_HEADING = "## Current derived snapshot"
+
+# The two files an installer reads. A version quoted in governance prose is a claim about one of
+# these rows, so this is the only place the prose is allowed to be checked against.
+REQUIREMENT_FILES = ("requirements.txt", "requirements-verification.txt")
+PIN_ROW = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)==(\S+)$")
+PIN_QUOTE = re.compile(r"(?<![A-Za-z0-9._-])([A-Za-z0-9][A-Za-z0-9._-]*)==([0-9][A-Za-z0-9.]*)")
+# A release tag written the way an upstream tag is written, with the Arrow form spelled out.
+HEADER_TAG_CLAIM = re.compile(
+    r"(?<![A-Za-z0-9.\-_])(v\d+\.\d+\.\d+|apache-arrow-\d+\.\d+\.\d+)(?![A-Za-z0-9.\-])")
+PRODUCT_NEAR = re.compile(r"(?i)\b(onnx(?:runtime| runtime)?|arrow|fmi)\b")
+RUN_LINK = re.compile(r"actions/runs/(\d+)")
+FREEZE_CITATION = re.compile(r"[Tt]he freeze record (?:now )?cites (?:this run|`(\d{9,})`)")
+RAN_TESTS = re.compile(r"Ran (\d+) tests")
+ANY_TESTS = re.compile(r"(?<![A-Za-z0-9])(\d+) tests")
 
 # A paragraph may state a superseded count only if it says when that count was true.
 DATED = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b[0-9a-f]{7,40}\b|\b\d{9,}\b")
@@ -220,6 +237,128 @@ def suite_method_count() -> int:
     """
     return sum(len(TEST_DEF.findall(path.read_text(encoding="utf-8")))
                for path in sorted((ROOT / "tests").glob("test_*.py")))
+
+
+def requirement_pins():
+    """Every ``name==version`` row the two requirement files declare, keyed by normalised name.
+
+    This is the authority for a version quoted in governance prose: the prose describes what an
+    install resolves to, and only these rows say what is pinned. Comments are skipped because a
+    comment names a version it is arguing about, not one the file pins.
+    """
+    pins = {}
+    for name in REQUIREMENT_FILES:
+        for line in (ROOT / name).read_text(encoding="utf-8").splitlines():
+            match = PIN_ROW.match(line.strip())
+            if not match:
+                continue
+            key = match.group(1).lower().replace("_", "-")
+            invariant(key not in pins or pins[key] == match.group(2),
+                      f"{name} pins {key} at two different versions")
+            pins[key] = match.group(2)
+    invariant(len(pins) > 10, f"the requirement files yielded {len(pins)} pins; the reader is broken")
+    return pins
+
+
+def header_input_tags():
+    """The header releases the consolidated job actually fetches, keyed by product name.
+
+    Two different files own these values: the workflow fetches the Arrow and FMI headers from
+    upstream tags written into its own step, and the ONNX Runtime header comes from the single
+    record in ``oaif/native_pins.py`` that the workflow reads at run time. Governance prose quotes
+    all three, so the prose is compared with the fetch site rather than with itself.
+    """
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    tags = {}
+    for match in re.finditer(
+            r"raw\.githubusercontent\.com/[A-Za-z0-9_.-]+/([A-Za-z0-9_.-]+)/([^/'\"\s]+)/", workflow):
+        product = {"arrow": "arrow", "fmi-standard": "fmi"}.get(match.group(1).lower())
+        if product is None:
+            continue
+        invariant(product not in tags or tags[product] == match.group(2),
+                  f"the workflow fetches the {product} headers at two different tags")
+        tags[product] = match.group(2)
+    onnx = ONNXRUNTIME_SDK_INPUT
+    invariant(onnx["header_url"].count(f"/v{onnx['version']}/") >= 1,
+              "the ONNX record's header URL does not name its own version")
+    tags["onnxruntime"] = f"v{onnx['version']}"
+    invariant(set(tags) == {"arrow", "fmi", "onnxruntime"},
+              f"the workflow fetches an unexpected header set: {sorted(tags)}")
+    return tags
+
+
+def header_tag_claims(text):
+    """Every ``(line, product, tag)`` the record states as a fetched header release.
+
+    A tag is attributed to the product whose name precedes it most closely, because one bullet
+    lists all three headers; a tag with no product name near it is left alone rather than guessed
+    at, which is why the caller also requires the ONNX claim to be present at all.
+    """
+    claims = []
+    for line, unit in claim_units(text, 1):
+        if not re.search(r"(?i)\bheaders?\b", unit):
+            continue
+        for match in HEADER_TAG_CLAIM.finditer(unit):
+            nearby = PRODUCT_NEAR.findall(unit[max(0, match.start() - 90):match.start()])
+            if not nearby:
+                continue
+            word = nearby[-1].lower().split()[0]
+            claims.append((line, "onnxruntime" if word.startswith("onnx") else word, match.group(1)))
+    return claims
+
+
+def verification_ledger():
+    """The recorded-runs table of ``governance/verification.md`` as data, keyed by hosted run.
+
+    The ledger is the per-run record; the freeze summary compresses it. Reading it back as rows
+    rather than as prose is what lets one be compared with the other.
+    """
+    rows = {}
+    for number, line in enumerate(VERIFICATION.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.startswith("| ["):
+            continue
+        run = RUN_LINK.search(line)
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not run or len(cells) != 4:
+            continue
+        run_id = int(run.group(1))
+        invariant(run_id not in rows, f"the ledger records run {run_id} twice")
+        rows[run_id] = {"line": number, "revision": cells[1].strip("`"), "trigger": cells[2],
+                        "outcome": cells[3]}
+    invariant(len(rows) > 1, "the verification ledger has no rows to read")
+    return rows
+
+
+def ledger_test_count(row):
+    """The test count a single ledger row's own outcome cell asserts."""
+    match = RAN_TESTS.search(row["outcome"]) or ANY_TESTS.search(row["outcome"])
+    invariant(match is not None,
+              f"{VERIFICATION.relative_to(ROOT)}:{row['line']}: a ledger row names no test count")
+    return int(match.group(1))
+
+
+def design_freeze_landing_rows():
+    """The freeze summary's landed-revision table as ``(line, revision, runs cell, count cell)``."""
+    rows = []
+    for number, line in enumerate(FREEZE_DOC.read_text(encoding="utf-8").splitlines(), 1):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
+        if len(cells) == 3 and re.fullmatch(r"`[0-9a-f]{40}`", cells[0]):
+            rows.append((number, cells[0].strip("`"), cells[1], cells[2]))
+    invariant(len(rows) > 1, "the freeze summary table has no rows to read")
+    return rows
+
+
+def design_freeze_scope():
+    """The freeze document's scope table as label -> ``(line, status cell)``."""
+    table = {}
+    for number, line in enumerate(FREEZE_DOC.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 2 and cells[0] and not set(cells[0]) <= {"-", " "}:
+            table[cells[0]] = (number, cells[1])
+    invariant(len(table) > 1, "the freeze scope table has no rows to read")
+    return table
 
 
 class ProseGates(unittest.TestCase):
@@ -592,6 +731,132 @@ class DocumentationTrace(ProseGates):
                                  f"the {kind} table lists {len(listed)} profiles but the registry "
                                  f"derives {len(PROFILE_GROUPS[kind])}")
                 self.assertEqual(len(listed), len(set(listed)), f"the {kind} table repeats a profile")
+
+    def test_verification_record_figures_are_derived_from_the_tree(self):
+        """OAIF-QA-023/024: the figures the record asserts about this tree are measured, not kept.
+
+        The ledger and the design freeze are prose, and prose has no compiler: pull request #281
+        moved the ``mcp`` and ``onnxruntime`` rows and the quoted versions in the ledger stayed
+        where they were, a later landing superseded the run the record says it cites, and the
+        snapshot census sentence survived only because it happened to be current. Each check below
+        therefore reads an expectation from the file that owns the value -- the requirement pins,
+        the workflow's fetch step, ``oaif/native_pins.py``, ``governance/baseline-3.0.0.json``,
+        the catalog and the test-method census, and the per-run ledger -- and compares it with a
+        sentence in a different file. No check here reads a literal back against itself, so editing
+        the prose cannot make the gate agree with the prose by construction.
+        """
+        pins = requirement_pins()
+        ledger = verification_ledger()
+        record = json.loads(BASELINE.read_text(encoding="utf-8"))
+        documents = {"verification.md": VERIFICATION, "design-freeze.md": FREEZE_DOC}
+
+        quoted = 0
+        for label, path in documents.items():
+            for line, unit in claim_units(path.read_text(encoding="utf-8"), 1):
+                for match in PIN_QUOTE.finditer(unit):
+                    key = match.group(1).lower().replace("_", "-")
+                    quoted += 1
+                    with self.subTest(pin=f"{label}:{line} {key}"):
+                        self.assertIn(key, pins, f"{label}:{line} quotes {match.group(0)!r} as a pin, "
+                                    "but no requirement file has a row for that distribution; a "
+                                    "version written into the record must come from "
+                                    "requirements.txt or requirements-verification.txt")
+                        self.assertEqual(match.group(2), pins[key],
+                                         f"{label}:{line} quotes {key}=={match.group(2)} but "
+                                         f"the requirement files pin {key}=={pins[key]}. Move the "
+                                         "prose with the pin, in the same change, or stop quoting "
+                                         "a pin the files do not carry.")
+        self.assertGreaterEqual(quoted, 4, f"the record quotes {quoted} pins; the version claims "
+                                "this gate exists to check have been reworded away")
+
+        header_tags = header_input_tags()
+        stated = header_tag_claims(VERIFICATION.read_text(encoding="utf-8"))
+        self.assertTrue(any(product == "onnxruntime" for _, product, _ in stated),
+                        "the record no longer names the ONNX Runtime header release beside the "
+                        "word header, so there is nothing to compare with oaif/native_pins.py")
+        for line, product, tag in stated:
+            with self.subTest(header=f"{product}:{line}"):
+                self.assertIn(product, header_tags, f"verification.md:{line} attributes a header tag "
+                                    f"to {product!r}, which the consolidated job does not fetch")
+                self.assertEqual(tag, header_tags[product],
+                                 f"verification.md:{line} names the {product} header at {tag} but "
+                                 f"the tree fetches it at {header_tags[product]}; the prose and the "
+                                 "fetch site are one migration, not two")
+        self.assertEqual(pins["onnxruntime"], ONNXRUNTIME_SDK_INPUT["version"],
+                         "the ONNX record in oaif/native_pins.py and the requirement pin the CI "
+                         "install reads disagree, so neither of them can attest to the prose")
+
+        cited = record["last_settled_verdict_run"]
+        with self.subTest(cited_verdict=cited):
+            self.assertIn(cited, ledger, "the freeze record cites a run the per-run ledger does not "
+                          "record, so the evidence it names cannot be read from this tree")
+            row = ledger[cited]
+            self.assertEqual(ledger_test_count(row), record["last_settled_verdict_tests"],
+                             f"the freeze record cites {record['last_settled_verdict_tests']} tests "
+                             f"but its own ledger row for run {cited} records the count "
+                             f"{ledger_test_count(row)} at verification.md:{row['line']}")
+            self.assertEqual(row["revision"], record["last_settled_verdict_revision"],
+                             f"the ledger row for the cited run {cited} names a revision the freeze "
+                             "record does not cite")
+
+        citations = 0
+        for line, unit in claim_units(VERIFICATION.read_text(encoding="utf-8"), 1):
+            for match in FREEZE_CITATION.finditer(unit):
+                link = RUN_LINK.search(unit)
+                run = int(match.group(1) or (link and link.group(1)) or 0)
+                citations += 1
+                with self.subTest(citation=f"verification.md:{line}"):
+                    self.assertNotEqual(run, 0, f"verification.md:{line} says the freeze record cites "
+                                        "a run without naming one, so the sentence cannot be checked")
+                    self.assertEqual(run, cited, f"verification.md:{line} states in the present tense "
+                                     f"that the freeze record cites run {run}, but the record at "
+                                     f"{MANIFEST} cites "
+                                     f"{cited}. Date the sentence and name the revision it was true "
+                                     "of; do not delete the observation it recorded.")
+        self.assertGreaterEqual(citations, 1, "no present-tense citation of the freeze record remains "
+                                "in the ledger, so this check has nothing to hold the record to")
+
+        scope = design_freeze_scope()
+        for label, derived in (("Representative binding targets", self.surface["catalog_entries"]),
+                               ("Reference slices", self.surface["executable"]),
+                               ("Targets without executable reference slices", self.surface["planned"]),
+                               ("Independently fully qualified targets", self.surface["fully_qualified"])):
+            with self.subTest(freeze_scope=label):
+                line, cell = scope[label]
+                stated_count = re.match(r"\d+", cell)
+                self.assertIsNotNone(stated_count, f"design-freeze.md:{line}: {label!r} states no count")
+                self.assertEqual(int(stated_count.group(0)), derived,
+                                 f"design-freeze.md:{line} states {stated_count.group(0)} "
+                                 f"for {label!r} but the catalog derives {derived}; the frozen "
+                                 "surface and the live catalog disagree in prose")
+        breakdown = dict((name.lower(), int(value)) for value, name in re.findall(
+            r"(\d+)\s+(wire|model|native)", scope["Reference slices"][1]))
+        for kind, derived in self.surface["groups"].items():
+            with self.subTest(freeze_group=kind):
+                self.assertEqual(breakdown.get(kind.lower()), derived,
+                                 f"design-freeze.md:{scope['Reference slices'][0]} breaks the "
+                                 f"reference slices into {breakdown} but the profile registry "
+                                 f"derives {self.surface['groups']}")
+
+        for line, revision, runs_cell, count_cell in design_freeze_landing_rows():
+            named = [int(run) for run in re.findall(r"\b\d{9,}\b", runs_cell)]
+            counts = {int(value) for value in re.findall(r"\d+", count_cell)}
+            with self.subTest(freeze_row=line):
+                self.assertTrue(named, f"design-freeze.md:{line} names no hosted run")
+                self.assertTrue(counts, f"design-freeze.md:{line} names no test count")
+            for run in named:
+                with self.subTest(freeze_run=run):
+                    self.assertIn(run, ledger, f"design-freeze.md:{line} cites run {run} as evidence "
+                                    f"for {revision[:8]} but the per-run ledger in "
+                                    "governance/verification.md records no such run; add the row you "
+                                    "measured from that job's log, do not drop the summary")
+                    self.assertEqual(ledger[run]["revision"], revision,
+                                     f"design-freeze.md:{line} attributes run {run} to {revision} "
+                                     f"but its ledger row records {ledger[run]['revision']}")
+                    self.assertIn(ledger_test_count(ledger[run]), counts,
+                                  f"design-freeze.md:{line} reports {sorted(counts)} tests for run "
+                                  f"{run} while the ledger row reads "
+                                  f"{ledger_test_count(ledger[run])} from that job's own log")
 
 
 if __name__ == "__main__":
