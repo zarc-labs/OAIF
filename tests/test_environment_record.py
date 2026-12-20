@@ -134,7 +134,7 @@ CITATION_CLAIMS = {
     ("oaif/models.py", 260, 262): (PROJECTION_TOKEN, CONFORMANCE_KEY, NOT_ASSESSED),
     ("oaif/models.py", 140, 140): (SCOPE_TOKEN,),
     ("oaif/dds_types.py", 41, 41): (CONFORMANCE_KEY, NOT_ASSESSED),
-    ("oaif/baseline.py", 217, 217): ("release_eligibility", '"BLOCKED"'),
+    ("oaif/baseline.py", 218, 218): ("release_eligibility", '"BLOCKED"'),
 }
 # The model table is checked against the registry instead of against a fixed phrase, below.
 MODEL_TABLE_CITATION = ("bindings/README.md", 47, 56)
