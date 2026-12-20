@@ -63,11 +63,13 @@ def mpi_local_peer(contract,p,value):
             measured("mpi_openmpi_u32","the receiving local rank's own filled receive buffer",buf.value,
                 resolved_library=name,communicant_rank=rank.value,communicant_count=count.value,
                 buffer_octets=C.sizeof(buf),recovered_python_type=type(buf.value).__name__)
+            if buf.value!=n:fail("native","MPI loopback delivery differs from the observation")
             return _result(contract,p,buf.value)
         ok(lib.MPI_Recv(C.byref(buf),1,dtype,0,7,comm,None))
         measured("mpi_openmpi_u32","the sending local rank's own filled receive buffer",buf.value,
             resolved_library=name,communicant_rank=rank.value,communicant_count=count.value,
             buffer_octets=C.sizeof(buf),recovered_python_type=type(buf.value).__name__)
+        if buf.value!=n:fail("native","MPI peer delivery differs from the observation")
         _result(contract,p,buf.value)
         ok(lib.MPI_Send(C.byref(buf),1,dtype,0,8,comm))
         return None
@@ -120,4 +122,5 @@ def onnx_cpu(contract,p,value,runner,library,version_prefix):
             reported_text=r.stdout.strip(),reported_text_octets=len(r.stdout.strip()),
             reported_stderr_lines=len((r.stderr or "").strip().splitlines()),
             graph_output_named=b"OaifObservation" in artifact.read_bytes())
+        if d!=n:fail("native","ONNX Runtime identity output differs from the observation")
         return _result(contract,p,d)

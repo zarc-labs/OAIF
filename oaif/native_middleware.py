@@ -59,6 +59,7 @@ def zenoh_keyexpr_u32(contract,p,value):
     measured("zenoh_keyexpr_u32","the payload octets a local Zenoh subscriber took from its own publisher",
         received[0],samples_delivered=len(received),delivered_octets=octets[0],
         published_octets=len(carried),probed_endpoint_port=port)
+    if received[0]!=n:fail("native","Zenoh sample differs from the observation")
     return _result(contract,p,received[0])
 
 def opcua_variable_u32(contract,p,value):

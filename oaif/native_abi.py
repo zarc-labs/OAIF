@@ -25,6 +25,7 @@ def c_abi(contract,p,value,provider):
     measured("c_abi_u32","the approved in-process fixture's own uint32 return channel",answer,
         declared_argument_count=len(provider.argtypes),declared_result_type=provider.restype.__name__,
         returned_python_type=type(answer).__name__)
+    if answer!=n:fail("native","C ABI return differs from the observation")
     return _result(contract,p,answer)
 
 def dlpack_cpu(contract,p,value):
@@ -46,6 +47,7 @@ def dlpack_cpu(contract,p,value):
         consumer_shape=consumer.shape,consumer_element_type=str(consumer.dtype),
         consumer_octets=consumer.nbytes,shares_producer_memory=bool(np.shares_memory(producer,consumer)),
         consumer_writeable=bool(consumer.flags.writeable))
+    if int(consumer[0])!=n:fail("native","DLPack borrowed tensor differs from the observation")
     return _result(contract,p,int(consumer[0]))
 
 def automotive_frame(contract,p,value,provider):
@@ -116,5 +118,6 @@ def fmi3_cs(contract,p,value,lib):
             step_last_communication_point=str(last.value),step_new_event=event.value,
             step_terminated=stop.value,step_early_return=early.value,
             read_channel_python_type=type(out.value).__name__)
+        if out.value!=n:fail("native","FMI Co-Simulation read differs from the observation")
         return _result(contract,p,out.value)
     finally:free(instance)

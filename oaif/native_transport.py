@@ -183,7 +183,7 @@ def ocpp_j_data_u32(contract,p,value):
             fail("native","OCPP schema validation admitted a missing vendorId")
         except OCPPError:
             pass
-        return {"value":n,"port":port,"call_frame_octets":len(sent),"reply_frame_octets":len(received),
+        return {"value":int(reply.payload["data"]),"port":port,"call_frame_octets":len(sent),"reply_frame_octets":len(received),
                 "correlation_id":reply.unique_id,"transfer_status":reply.payload["status"],
                 "returned_data":reply.payload["data"]}
     answer=asyncio.run(asyncio.wait_for(exchange(),timeout=60))
@@ -193,4 +193,5 @@ def ocpp_j_data_u32(contract,p,value):
              reply_frame_octets=answer["reply_frame_octets"],
              correlation_id=answer["correlation_id"],transfer_status=answer["transfer_status"],
              returned_data=answer["returned_data"])
+    if answer["value"]!=n:fail("native","OCPP DataTransfer result differs from the observation")
     return _result(contract,p,answer["value"])

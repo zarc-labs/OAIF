@@ -93,6 +93,7 @@ def hdf5_roundtrip(contract,p,value):
             measured("hdf5_u32","the private HDF5 dataset this slice wrote and read back",out.value,
                      stored_type_equals_std_u32le=int(std_match),extent_rank=int(rank),
                      extent_length=int(dims[0]),file_octets=stored.stat().st_size)
+            if out.value!=n:fail("native","HDF5 dataset differs from the observation")
             return _result(contract,p,out.value)
         finally:
             if space is not None:lib.H5Sclose(space)
@@ -128,6 +129,7 @@ def arrow_c_data(contract,p,value,provider):
         measured("arrow_c_data_u32","the Arrow C data schema and array the local C producer filled",read,
                  schema_format=s.format.decode(),schema_name=s.name.decode(),
                  array_length=a.length,null_count=a.null_count,buffer_count=a.n_buffers)
+        if read!=n:fail("native","Arrow C data buffer differs from the observation")
         return _result(contract,p,read)
     finally:
         if a.release:a.release(C.byref(a))
@@ -152,6 +154,7 @@ def parquet_column_u32(contract,p,value):
                  physical_type=str(table.schema.field("observation").type),
                  row_count=table.num_rows,null_count=column.null_count,
                  file_octets=Path(path).stat().st_size)
+        if read!=n:fail("native","Parquet column value differs from the observation")
         return _result(contract,p,read)
 
 def mdf_channel_u32(contract,p,value):
@@ -174,4 +177,5 @@ def mdf_channel_u32(contract,p,value):
         measured("mdf_channel_u32","the ASAM MDF 4.10 measurement channel written and read back",read,
                  stored_datatype=np.dtype(channel.samples.dtype).name,channel_name=channel.name,
                  sample_count=len(channel.samples),file_octets=Path(path).stat().st_size)
+        if read!=n:fail("native","MDF channel sample differs from the observation")
         return _result(contract,p,read)

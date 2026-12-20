@@ -504,6 +504,19 @@ class NativeBindings(unittest.TestCase):
         ``dv`` or ``cu`` leaves a string that no longer names anything, and the refusal it produces
         then describes a call the file does not contain. Every reviewed out-of-domain case is now a
         real expression in a table row, so this guard is what keeps the property global.
+
+        The same reading of the file holds a second property of the same family, that a slice which
+        publishes what a transport, tool or library handed back has first compared it with what it
+        sent. A slice hands ``_result`` either the checked observation ``n`` -- then no delivery can
+        contradict it -- or some other expression, and that expression is only the same observation
+        if the leg ties it to ``n`` with a ``fail("native", ...)`` guard written before the hand-off.
+        A delivery-completeness check alone proves one value arrived, not that the observation
+        crossed intact, which is the whole reason a binding reference slice exists. The candidate set
+        comes from the ``_result`` sites in every module of the lane, so a leg added later is measured
+        on the day it is written and a guard deleted from one that is already there fails naming that
+        leg. The two
+        samples at the end are what make the pass mean the scan works: the same reader has to accept
+        the guard and miss its absence.
         """
         dynamic=[]
         for module,node in native_nodes():
@@ -511,6 +524,99 @@ class NativeBindings(unittest.TestCase):
             name=getattr(node.func,"id",None) or getattr(node.func,"attr",None)
             if name in ("eval","exec","compile"):dynamic.append((module,node.lineno,name))
         self.assertEqual(dynamic,[],f"expressions evaluated from text at {dynamic}")
+
+        def reads(node):
+            """The names an expression reads, dropping the callable of a plain call."""
+            got={n.id for n in ast.walk(node) if isinstance(n,ast.Name)}
+            for n in ast.walk(node):
+                if isinstance(n,ast.Call) and isinstance(n.func,ast.Name):got.discard(n.func.id)
+            return got
+
+        def bound(leg):
+            """Every name the leg binds itself, its parameters included."""
+            out={a.arg for a in (*leg.args.posonlyargs,*leg.args.args,*leg.args.kwonlyargs)}
+            for node in ast.walk(leg):
+                if isinstance(node,ast.Assign):targets=node.targets
+                elif isinstance(node,(ast.AugAssign,ast.AnnAssign,ast.NamedExpr,ast.For,
+                                     ast.comprehension)):targets=[node.target]
+                else:continue
+                for target in targets:
+                    out|={x.id for x in ast.walk(target) if isinstance(x,ast.Name)}
+            return out
+
+        def observation_names(leg,delivered):
+            """Names the leg binds from the checked observation, so a guard may tie to those."""
+            hot={"n"}
+            for _ in range(8):
+                moved=False
+                for node in ast.walk(leg):
+                    if not isinstance(node,ast.Assign) or len(node.targets)!=1:continue
+                    targets={x.id for x in ast.walk(node.targets[0])
+                             if isinstance(x,ast.Name)}-delivered
+                    if targets and not targets<=hot and reads(node.value)&hot:
+                        hot|=targets;moved=True
+                if not moved:break
+            return hot-delivered-{"n"}
+
+        def tied(leg,site):
+            """The delivered-value guard this result site has in front of it, or None."""
+            handed=site.args[2]
+            delivered=reads(handed)&bound(leg)-{"n"}
+            if isinstance(handed,ast.Name) and handed.id=="n":return "sent"
+            # A leg that hands over a value no local name holds got it from a call expression, so any
+            # name it bound itself counts; the guard then has to name the observation outright.
+            side=delivered or bound(leg)
+            hot=observation_names(leg,delivered)
+            wanted=hot|{"n"} if delivered else {"n"}
+            for node in ast.walk(leg):
+                if not isinstance(node,ast.If) or node.lineno>=site.lineno:continue
+                if not any(getattr(c.func,"id",None)=="fail" and len(c.args)>1
+                           and getattr(c.args[0],"value",None)=="native"
+                           for st in node.body for c in ast.walk(st)
+                           if isinstance(c,ast.Call) and c.args):continue
+                for comparison in (c for c in ast.walk(node.test) if isinstance(c,ast.Compare)):
+                    sides=[comparison.left]+list(comparison.comparators)
+                    for member in sides:
+                        others=set().union(*[reads(s) for s in sides if s is not member])
+                        if reads(member)&side and others&wanted:return ast.unparse(node.test)
+            return None
+
+        def scan(source):
+            """(unguarded sites, slices publishing a delivered value, slices publishing ``n``)."""
+            parsed=ast.parse(source)
+            unguarded=[];consumers=0;returned=0
+            for leg in (f for f in parsed.body if isinstance(f,ast.FunctionDef)):
+                for site in (c for c in ast.walk(leg) if isinstance(c,ast.Call)
+                             and getattr(c.func,"id",None)=="_result" and len(c.args)==3):
+                    guard=tied(leg,site)
+                    if guard=="sent":returned+=1
+                    elif guard is None:
+                        unguarded.append(f"{leg.name}:{site.lineno} hands _result "
+                                         f"{ast.unparse(site.args[2])} with no guard before it")
+                    else:consumers+=1
+            return unguarded,consumers,returned
+
+        unguarded=[];consumers=0;returned=0
+        for path in NATIVE_MODULES:
+            found=scan(path.read_text(encoding="utf-8"))
+            unguarded+=[f"{path.name}: {row}" for row in found[0]]
+            consumers+=found[1];returned+=found[2]
+        self.assertEqual(unguarded,[],f"delivered values published without an observation guard: {unguarded}")
+        # The controls: the reader has to see a guard when one is there and miss the leg when it is
+        # not, and both result shapes have to occur in the file it is reading.
+        guarded=('def leg(contract,p,value):\n'
+                 '    p=check_plan(contract,p,"x");n=checked_value(contract,p,value)\n'
+                 '    got=transport()\n'
+                 '    if got!=n:fail("native","delivered differs from the observation")\n'
+                 '    return _result(contract,p,got)\n')
+        naked=('def leg(contract,p,value):\n'
+               '    p=check_plan(contract,p,"x");n=checked_value(contract,p,value)\n'
+               '    got=transport()\n'
+               '    return _result(contract,p,got)\n')
+        self.assertEqual(scan(guarded)[0],[],"the reader misses a guard written in the house idiom")
+        self.assertEqual(len(scan(naked)[0]),1,"the reader accepts a delivered value it never compares")
+        self.assertTrue(consumers,"no slice publishes a delivered value, so the guard measures nothing")
+        self.assertTrue(returned,"no slice publishes the checked observation, so neither shape is read")
 
     def test_native_cuda_handle_wrapper_refusals_are_live_calls(self):
         """The six wrapper-domain cases the CUDA host slice reports on."""

@@ -58,6 +58,7 @@ def flatbuffers_u32(contract,p,value):
              encoded_octets=len(data),root_offset=root,vtable_offset=vt,
              vtable_size=vs,object_size=os,field_offset=field,
              independently_read_field=expected)
+    if result!=n:fail("native","FlatBuffers table field differs from the observation")
     return _result(contract,p,result)
 
 CAPNP_SCHEMA=("@0xde23b4eaaa4a1288;\n"
