@@ -189,6 +189,28 @@ def portable_bullets(lines, opener, closer, shapes):
     return [re.sub(r"`([^`]*)`", r"\1", bullet).strip().strip('"').strip() for bullet in bullets]
 
 
+# Contexts GitHub's workflow parser refuses in a job-level ``env`` block. ``runner`` is measured, not
+# inferred from documentation: the dispatch endpoint answers 422 ``Unrecognized named-value: 'runner'``
+# for a file that uses it there, while the same value in a step-level ``env`` parses (``verify.yml:202``).
+# The list stays at what this repository has actually been refused for.
+JOB_ENV_REJECTED_CONTEXTS = ("runner",)
+
+
+def job_env_rejections(doc):
+    """(job, variable, context) for every job-level ``env`` value naming a context the parser rejects.
+
+    A workflow GitHub cannot parse starts no job and writes no log, so the failure looks like a red run
+    rather than a dead file; this reads the shape the parser objects to, from the parsed document.
+    """
+    rows = []
+    for job, body in (doc.get("jobs") or {}).items():
+        for var, value in ((body or {}).get("env") or {}).items():
+            for name in re.findall(r"\$\{\{\s*([A-Za-z_][A-Za-z0-9_-]*)\.", str(value)):
+                if name in JOB_ENV_REJECTED_CONTEXTS:
+                    rows.append((job, var, name))
+    return sorted(rows)
+
+
 def stated_count(text):
     """A count the bullet states as "(13 modules)" or as a leading word, or None when it states none."""
     match = (re.search(r"\((\d+|[a-z]+)\s+modules?\)", text)
@@ -1127,6 +1149,18 @@ class CliSurface(unittest.TestCase):
                 other_triggers = doc["on"] if "on" in doc else doc[True]
                 self.assertNotIn("workflow_run", other_triggers,
                                  "a workflow_run trigger would couple two verdicts and can self-cancel")
+                self.assertEqual(job_env_rejections(doc), [],
+                                 f"{other.name} declares a job-level env value naming a context GitHub's "
+                                 "parser refuses there. The file then never runs: every event produces a "
+                                 "run row with 0 jobs, no log and no check run, which reads as a red "
+                                 "capability rather than as the dead file it is")
+        poisoned = {"jobs": {"coverage": {"env": {"OAIF_COVERAGE": "${{ runner.temp }}/oaif-coverage"}}}}
+        self.assertEqual(job_env_rejections(poisoned), [("coverage", "OAIF_COVERAGE", "runner")],
+                         "control: the arm above would not notice the exact shape that made two workflows "
+                         "in this directory fail to parse on every one of their runs")
+        self.assertGreaterEqual(len(list(REPO.glob("*.yml"))), 7,
+                                "control: the census this loop walks is not reading the directory, so an "
+                                "empty rejection list would prove nothing about these files")
 
     def test_cli_qualification_template_and_assess_execute(self):
         """The qualification pair round-trips through the CLI for a real catalog target.
