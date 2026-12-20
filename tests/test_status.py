@@ -506,7 +506,9 @@ class StatusRecordChecks(unittest.TestCase):
         self.assertEqual(gaps, [], "the directory gap was recorded while its files are now served")
         rows = [c for c in self.record["document_citations"]["published"]
                 if c.get("via_directory") == cited]
-        self.assertEqual(sorted(c["citation"] for c in rows), members)
+        # A member may be cited through the directory by several documents; each contributes one row.
+        # The invariant is that the cited members are exactly the served set, so compare as a set.
+        self.assertEqual(sorted({c["citation"] for c in rows}), members)
         self.assertTrue(any(c["cited_from"] == "bindings/README.md" for c in rows))
 
     def test_ps_cited_directory_publishes_tracked_members_at_every_depth(self):
