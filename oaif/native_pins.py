@@ -11,6 +11,13 @@ Each header input is a *pinned upstream revision*, so the record is keyed by not
 exact version it describes. A version bump is a migration of the whole row, and the gate in
 tests/test_native_bindings.py refuses a record whose version has stopped agreeing with the
 requirement pin the CI install reads, which is what keeps the row from being moved on its own.
+
+The Arrow C Data and FMI 3 records below carry the same discipline for the two native inputs that
+have no requirement row to couple to. They exist because those digests were written out twice — once
+in the workflow step that fetches and checksums them and once in the test that re-checks what the
+peer compiled against — and two hand-written copies of one digest agree only while nobody edits
+one. tests/test_native_additional.py reads them from here and refuses any restatement elsewhere in
+the tree that disagrees with the record.
 """
 
 # The ONNX Runtime public C API header the pinned wheel does not ship, and the library name the
@@ -49,4 +56,54 @@ ONNXRUNTIME_SDK_INPUT = {
     # library it loaded. Carried as a prefix rather than a release so the comparison stays inside
     # the patch series the wheel belongs to.
     "version_prefix": "1.32.",
+}
+
+# The Arrow C Data Interface header the arrow_c_data_u32 peer compiles against. Source: the
+# apache/arrow tag named by ``revision``. ``header_sha256`` and ``header_bytes`` were measured on
+# the fetched cpp/src/arrow/c/abi.h at that tag, on 2026-12-20: 7917 bytes over the digest below.
+#
+# This record is deliberately NOT keyed to the pyarrow requirement row. requirements-verification.txt
+# pins a pyarrow release, and the wheel does ship its own copy of this header, but the peer compiles
+# against the tag named here and never against the installed wheel, so the two move independently.
+# Coupling the record to the wheel version would name a source the slice does not read, which is the
+# same drift this module exists to refuse in the other direction. ``include_path`` is the location
+# under the include root the runner exports, because the peer is compiled with -I at that root and
+# the header is reached through it rather than by name.
+ARROW_C_DATA_HEADER_INPUT = {
+    "revision": "apache-arrow-18.1.0",
+    "header_name": "abi.h",
+    "include_path": "arrow/c/abi.h",
+    "header_url": ("https://raw.githubusercontent.com/apache/arrow/"
+                   "apache-arrow-18.1.0/cpp/src/arrow/c/abi.h"),
+    "header_sha256": "66885692a1e84c178820662cda2bf654b2fc2381b994ff0c01681bb6958a2d53",
+    "header_bytes": 7917,
+    "include_variable": "OAIF_ARROW_INCLUDE",
+}
+
+# The three FMI 3 header files the fmi3_cs_u32 peer compiles against. Source: the modelica/
+# fmi-standard tag named by ``revision``. Each digest and byte count below was measured on the
+# fetched header at that tag on 2026-12-20.
+#
+# These headers are a vendored specification surface, not a distribution: no requirement row names
+# them and no wheel carries them, so unlike the ONNX record there is no installed pin to couple
+# this to. The record is the whole of the authority, and it says so rather than borrowing a
+# version coupling it does not have.
+FMI3_HEADER_INPUT = {
+    "revision": "v3.0.2",
+    "url_base": "https://raw.githubusercontent.com/modelica/fmi-standard/v3.0.2/headers/",
+    "include_variable": "OAIF_FMI_INCLUDE",
+    "headers": {
+        "fmi3Functions.h": {
+            "sha256": "038358fb0209c3547fe8c6f03b80582960c93ce0a7d342b0d9348c8ce6137784",
+            "bytes": 16262,
+        },
+        "fmi3FunctionTypes.h": {
+            "sha256": "d247d1c5fbf58e32379f1d38e7f73990709e0501fc4a9b3901ce3f9638503a0f",
+            "bytes": 30058,
+        },
+        "fmi3PlatformTypes.h": {
+            "sha256": "1aa81efddeb84b0d9425f9226969525bd034cb63848c086b6696655179500616",
+            "bytes": 4251,
+        },
+    },
 }
