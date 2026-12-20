@@ -92,13 +92,13 @@ def RT_C(slug, shape, ident, value_format, document, mappings, refusals):
               "    if (size + 1 > cap) { return 0; }", "    memcpy(into, g_text + start, size);",
               "    into[size] = 0;", "    return 1;", "}", "",
               f"static int readback(const {rec} *rec) {{", "    char scratch[256];", "    g_at = 0;",
-              "    if (!expect(" + _cstr('{"format":"') + ")) { return 0; }",
+              "    if (!expect(" + _cstr('{"format":') + ")) { return 0; }",
               "    if (!quoted(scratch, sizeof scratch)",
               "        || strcmp(scratch, VALUE_FORMAT) != 0) { return 0; }",
-              "    if (!expect(" + _cstr('","type":"') + ")) { return 0; }",
+              "    if (!expect(" + _cstr(',"type":') + ")) { return 0; }",
               "    if (!quoted(scratch, sizeof scratch)",
               "        || strcmp(scratch, RECORD_NAME) != 0) { return 0; }",
-              "    if (!expect(" + _cstr('","value":{') + ")) { return 0; }"]
+              "    if (!expect(" + _cstr(',"value":{') + ")) { return 0; }"]
     for index, row in enumerate(shape["fields"]):
         field, carrier = row["field"], row["carrier"]
         lines.append("    if (!expect(" + _cstr(_key(index, field)) + ")) { return 0; }")
@@ -123,18 +123,18 @@ def RT_C(slug, shape, ident, value_format, document, mappings, refusals):
                       '        if (i && !expect(",")) { return 0; }',
                       "        if (!quoted(scratch, sizeof scratch)",
                       f"            || strcmp(scratch, rec->{field}_key[i]) != 0) {{ return 0; }}",
-                      '        if (!expect("\\":\\"")) { return 0; }',
+                      '        if (!expect(":")) { return 0; }',
                       "        if (!quoted(scratch, sizeof scratch)",
                       f"            || strcmp(scratch, rec->{field}_val[i]) != 0) {{ return 0; }}",
                       '    }', '    if (!expect("}")) { return 0; }']
         else:
-            lines += ['    if (!expect("{\\"tag\\":\\"")) { return 0; }',
+            lines += ['    if (!expect("{\\"tag\\":")) { return 0; }',
                       "    if (!quoted(scratch, sizeof scratch)",
                       f"        || strcmp(scratch, rec->{field}_tag) != 0) {{ return 0; }}",
-                      '    if (!expect("\\",\\"value\\":\\"")) { return 0; }',
+                      '    if (!expect(",\\"value\\":")) { return 0; }',
                       "    if (!quoted(scratch, sizeof scratch)",
                       f"        || strcmp(scratch, rec->{field}_value) != 0) {{ return 0; }}",
-                      '    if (!expect("\\"}")) { return 0; }']
+                      '    if (!expect("}")) { return 0; }']
     lines += ['    if (!expect("}}")) { return 0; }', "    return g_at == g_len ? 1 : 0;", "}", "",
               "static void report(const char *why) {",
               f'    fputs("OAIFSDK {slug} refused: ", stderr);', "    fputs(why, stderr);",
@@ -223,11 +223,11 @@ def RT_CPP(slug, shape, ident, value_format, document, mappings, refusals):
                       f'        rec.{field}.second + "\\"}}";']
     lines += ['    out += "}}";', "    return out;", "}", "",
               f"bool readback(const {name} &rec, const std::string &text) {{", "    Cursor cur{&text, 0};",
-              "    std::string scratch;", '    if (!expect(cur, "{\\"format\\":\\"")) { return false; }',
+              "    std::string scratch;", '    if (!expect(cur, "{\\"format\\":")) { return false; }',
               "    if (!quoted(cur, scratch) || scratch != VALUE_FORMAT) { return false; }",
-              '    if (!expect(cur, "\\",\\"type\\":\\"")) { return false; }',
+              '    if (!expect(cur, ",\\"type\\":")) { return false; }',
               "    if (!quoted(cur, scratch) || scratch != RECORD_NAME) { return false; }",
-              '    if (!expect(cur, "\\",\\"value\\":{")) { return false; }']
+              '    if (!expect(cur, ",\\"value\\":{")) { return false; }']
     for index, row in enumerate(shape["fields"]):
         field, carrier = row["field"], row["carrier"]
         key = '"' + _key(index, field).replace('"', '\\"') + '"'
@@ -250,18 +250,18 @@ def RT_CPP(slug, shape, ident, value_format, document, mappings, refusals):
                       '        if (i && !expect(cur, ",")) { return false; }',
                       "        if (!quoted(cur, scratch) || scratch != rec." + field +
                       f"[i].first) {{ return false; }}",
-                      '        if (!expect(cur, "\\":\\"")) { return false; }',
+                      '        if (!expect(cur, ":")) { return false; }',
                       "        if (!quoted(cur, scratch) || scratch != rec." + field +
                       f"[i].second) {{ return false; }}", "    }",
                       '    if (!expect(cur, "}")) { return false; }']
         else:
-            lines += ['    if (!expect(cur, "{\\"tag\\":\\"")) { return false; }',
+            lines += ['    if (!expect(cur, "{\\"tag\\":")) { return false; }',
                       "    if (!quoted(cur, scratch) || scratch != rec." + field +
                       ".first) { return false; }",
-                      '    if (!expect(cur, "\\",\\"value\\":\\"")) { return false; }',
+                      '    if (!expect(cur, ",\\"value\\":")) { return false; }',
                       "    if (!quoted(cur, scratch) || scratch != rec." + field +
                       ".second) { return false; }",
-                      '    if (!expect(cur, "\\"}")) { return false; }']
+                      '    if (!expect(cur, "}")) { return false; }']
     lines += ['    if (!expect(cur, "}}")) { return false; }', "    return cur.at == text.size();",
               "}", "", "void report(const char *why) {",
               f'    std::fprintf(stderr, "OAIFSDK {slug} refused: %s\\n", why);', "}", "", "}", "",
@@ -343,7 +343,7 @@ def RT_RUST(slug, shape, ident, value_format, document, mappings, refusals):
         else:
             lines += ["    out.push_str(\"{\\\"tag\\\":\\\"\");", f"    out.push_str(&rec.{field}.0);",
                       "    out.push_str(\"\\\",\\\"value\\\":\\\"\");",
-                      f"    out.push_str(&rec.{field}.1);", "    out.push_str(\"\\\"}}\");"]
+                      f"    out.push_str(&rec.{field}.1);", "    out.push_str(\"\\\"}\");"]
     lines += ['    out.push_str("}}");', "    out", "}", "",
               "fn expect(text: &str, at: &mut usize, lit: &str) -> bool {",
               "    if text[*at..].starts_with(lit) {", "        *at += lit.len();", "        return true;",
@@ -352,11 +352,11 @@ def RT_RUST(slug, shape, ident, value_format, document, mappings, refusals):
               "    let found = rest.find('\"')?;", "    *at += found + 1;",
               "    Some(rest[..found].to_string())", "}", "",
               f"fn readback(rec: &{name}, text: &str) -> bool {{", "    let mut at: usize = 0;",
-              '    if !expect(text, &mut at, "{\\"format\\":\\"") { return false; }',
+              '    if !expect(text, &mut at, "{\\"format\\":") { return false; }',
               "    if quoted(text, &mut at).as_deref() != Some(VALUE_FORMAT) { return false; }",
-              '    if !expect(text, &mut at, "\\",\\"type\\":\\"") { return false; }',
+              '    if !expect(text, &mut at, ",\\"type\\":") { return false; }',
               "    if quoted(text, &mut at).as_deref() != Some(RECORD_NAME) { return false; }",
-              '    if !expect(text, &mut at, "\\",\\"value\\":{") { return false; }']
+              '    if !expect(text, &mut at, ",\\"value\\":{") { return false; }']
     for index, row in enumerate(shape["fields"]):
         field, carrier = row["field"], row["carrier"]
         key = '"' + _key(index, field).replace('"', '\\"') + '"'
@@ -383,18 +383,18 @@ def RT_RUST(slug, shape, ident, value_format, document, mappings, refusals):
                       '        if index != 0 && !expect(text, &mut at, ",") { return false; }',
                       "        if quoted(text, &mut at).as_deref() != Some(pair.0.as_str()) {",
                       "            return false;", "        }",
-                      '        if !expect(text, &mut at, "\\":\\"") { return false; }',
+                      '        if !expect(text, &mut at, ":") { return false; }',
                       "        if quoted(text, &mut at).as_deref() != Some(pair.1.as_str()) {",
                       "            return false;", "        }", "    }",
                       '    if !expect(text, &mut at, "}") { return false; }']
         else:
-            lines += ['    if !expect(text, &mut at, "{\\"tag\\":\\"") { return false; }',
+            lines += ['    if !expect(text, &mut at, "{\\"tag\\":") { return false; }',
                       f"    if quoted(text, &mut at).as_deref() != Some(rec.{field}.0.as_str()) {{",
                       "        return false;", "    }",
-                      '    if !expect(text, &mut at, "\\",\\"value\\":\\"") { return false; }',
+                      '    if !expect(text, &mut at, ",\\"value\\":") { return false; }',
                       f"    if quoted(text, &mut at).as_deref() != Some(rec.{field}.1.as_str()) {{",
                       "        return false;", "    }",
-                      '    if !expect(text, &mut at, "\\"}") { return false; }']
+                      '    if !expect(text, &mut at, "}") { return false; }']
     lines += ['    if !expect(text, &mut at, "}}") { return false; }', "    at == text.len()", "}", "",
               "fn report(why: &str) -> ! {",
               f'    eprintln!("OAIFSDK {slug} refused: {{why}}");', "    exit(1);", "}", "", "fn main() {",
