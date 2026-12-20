@@ -54,7 +54,13 @@ def quic_datagram_u32(contract,p,value):
     import ssl
     with tempfile.TemporaryDirectory() as td:
         root=Path(td)
-        cert_path,key_path=_review_certificate(root)
+        try:
+            cert_path,key_path=_review_certificate(root)
+        except ImportError as exc:
+            blocked("quic_datagram_u32","a TLS pair for the QUIC handshake",
+                    "the cryptography distribution that issues the single-use review certificate",
+                    "%s: %s"%(type(exc).__name__,exc))
+            raise
         async def exchange():
             try:
                 from aioquic.asyncio import connect,serve
