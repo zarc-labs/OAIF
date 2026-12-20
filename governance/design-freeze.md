@@ -53,7 +53,7 @@ Future compatibility is an extensibility obligation, not a claim that unknown st
 
 ## Remaining qualification
 
-Use `python -m oaif binding-catalog --remaining` for the target-specific residual work. Use the evidence-intake workflow for every candidate binding. Evidence intake currently admits PASS, FAIL, NOT_RUN only; conditional not-applicable judgments require separate approved review policy. File intake fails closed on platforms without no-follow support. Independent evidence review, rights clearance, approved native and device environments, and appropriate performance, safety and security assessments are required before promotion. Consumer use in ZARC or other projects is not authorized by this freeze.
+Use `python -m oaif binding-catalog --remaining` for the target-specific residual work. Use the evidence-intake workflow for every candidate binding. Evidence intake currently admits PASS, FAIL, NOT_RUN only; conditional not-applicable judgments require separate approved review policy. File intake opens each artifact without following its name on both platform halves (POSIX flags, Windows reparse-point open plus handle checks) and fails closed on a platform with neither route. Independent evidence review, rights clearance, approved native and device environments, and appropriate performance, safety and security assessments are required before promotion. Consumer use in ZARC or other projects is not authorized by this freeze.
 
 No blanket claim of complete world coverage, proprietary OEM compatibility, or future conformance is made. The representative catalog is not an exhaustive registry of worldwide standards or OEM interfaces.
 

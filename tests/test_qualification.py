@@ -1,16 +1,40 @@
 import copy
 import hashlib
+import os
 import pathlib
+import stat
+import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 from jsonschema import Draft202012Validator
+from oaif import qualification
 from oaif.catalog import entries
 from oaif.contract import InvalidContract, read_local_schema
 from oaif.qualification import (CAMPAIGNS, IDENTITY_FIELDS, NOT_RECORDED, UNCORROBORATED,
                                 assess, template)
 
 FIXED_STAMP = "2000-01-01T00:00:00Z"  # fixture instant; these tests claim no real observation
+
+
+def link_onto(name, source, directory):
+    """A second name for bytes the intake must refuse to read through, on either platform.
+
+    The guarantee under test is that the artifact is read from the object the caller named, so the
+    fixture has to be a link rather than the file. POSIX makes that a symlink to the artifact.
+    Windows refuses an unprivileged file symlink (WinError 1314) but lets any user make a junction,
+    which is the same class of name: a reparse point whose handle does not describe the artifact. The
+    platform split is stated here instead of in a skipped test, because a skipped intake test is an
+    intake that was never measured.
+    """
+    link = pathlib.Path(name)
+    if os.name == "nt":
+        subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(directory)],
+                       capture_output=True, check=True)
+    else:
+        os.symlink(str(source), str(link))
+    return link
 
 
 def record(report):
@@ -94,8 +118,7 @@ class QualificationChecks(unittest.TestCase):
             self.assertEqual(outcome["self_attested_identities"], ["consumer", "producer"])
             with self.assertRaises(InvalidContract):
                 assess(report, {"unexpected":p})
-            symlink = p.with_name("link")
-            symlink.symlink_to(p)
+            symlink = link_onto(p.with_name("link"), p, pathlib.Path(directory))
             with self.assertRaises(InvalidContract):
                 assess(report, {"fixture":symlink})
             p.write_bytes(b"tampered test")
@@ -130,6 +153,190 @@ class QualificationChecks(unittest.TestCase):
         changed["artifacts"]["unused"] = {"sha256":"0"*64,"size":0}
         with self.assertRaises(InvalidContract):
             assess(changed)
+
+
+class SecureIntake(unittest.TestCase):
+    """Each guarantee the byte-identity intake claims, proved on the host that runs it.
+
+    A recorded ``sha256`` is only as honest as the open behind it: an intake that follows a symlink,
+    blocks on a device, or measures the name again after reading rather than the object it read turns
+    a fabricated artifact into verified evidence (specification/assurance.md:17). These cases read
+    real names off this filesystem instead of trusting either platform half, and the shared sequence
+    is additionally driven with a stand-in object so the disagreement and bound refusals are reached
+    with byte counts a real file would not supply. The Windows decision table is exercised as
+    arithmetic over reported attributes, so a Linux host runs those branches too rather than treating
+    them as untestable.
+    """
+
+    class Sequence:
+        """An artifact whose re-descriptions and reads are exactly what the case handed it."""
+
+        def __init__(self, states, chunks):
+            self.states = list(states)
+            self.chunks = list(chunks)
+            self.reads = []
+            self.closed = 0
+
+        def state(self):
+            return self.states.pop(0)
+
+        def read(self, size):
+            self.reads.append(size)
+            return self.chunks.pop(0) if self.chunks else b""
+
+        def close(self):
+            self.closed += 1
+
+    class Info:
+        """The part of an ``lstat`` result the intake consults, without needing a real one."""
+
+        def __init__(self, mode, ino=7, attributes=0, reparse_tag=0):
+            self.st_mode = mode
+            self.st_ino = ino
+            self.st_file_attributes = attributes
+            self.st_reparse_tag = reparse_tag
+
+    def drive(self, states, chunks, ceiling=qualification.MAX_EVIDENCE_BYTES):
+        """Run the shared sequence against a stand-in object, returning it for inspection."""
+        artifact = SecureIntake.Sequence(states, chunks)
+        with mock.patch.object(qualification, "artifact_backend", lambda: lambda path: artifact):
+            with mock.patch.object(qualification, "MAX_EVIDENCE_BYTES", ceiling):
+                return artifact, qualification.file_identity(pathlib.Path("named-by-the-caller"))
+
+    def refused(self, states, chunks, ceiling=qualification.MAX_EVIDENCE_BYTES):
+        artifact = SecureIntake.Sequence(states, chunks)
+        with mock.patch.object(qualification, "artifact_backend", lambda: lambda path: artifact):
+            with mock.patch.object(qualification, "MAX_EVIDENCE_BYTES", ceiling):
+                with self.assertRaises(InvalidContract) as caught:
+                    qualification.file_identity(pathlib.Path("named-by-the-caller"))
+        return artifact, str(caught.exception)
+
+    def test_intake_admits_only_the_named_regular_file(self):
+        content = b"artifact bytes"
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            plain = root / "artifact.bin"
+            plain.write_bytes(content)
+            self.assertEqual(qualification.file_identity(plain),
+                             {"sha256": hashlib.sha256(content).hexdigest(), "size": len(content)})
+            hard = root / "second-name.bin"
+            try:
+                os.link(plain, hard)
+            except OSError:
+                pass  # a filesystem without hard links cannot supply this name; the claim is not made
+            else:
+                self.assertEqual(qualification.file_identity(hard)["sha256"],
+                                 hashlib.sha256(content).hexdigest())
+
+    def test_intake_refuses_a_directory_a_device_and_a_second_name(self):
+        """The names an artifact cannot be, taken from the filesystem rather than from a mock."""
+        content = b"artifact bytes"
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            plain = root / "artifact.bin"
+            plain.write_bytes(content)
+            link = link_onto(root / "link", plain, root)
+            for label, target, reason in (("directory", root, "regular artifacts"),
+                                          ("device", os.devnull, "regular artifacts"),
+                                          ("reparse", link, "regular artifacts"),
+                                          ("absent", root / "absent.bin", "not readable")):
+                with self.subTest(name=label):
+                    with self.assertRaises(InvalidContract) as caught:
+                        qualification.file_identity(target)
+                    self.assertIn(reason, str(caught.exception))
+            self.assertEqual(qualification.file_identity(plain)["size"], len(content))
+
+    def test_intake_refuses_bytes_that_disagree_with_the_opened_object(self):
+        """The recheck compares the object, so a read that does not match its own description fails."""
+        states = [{"size": 6, "write": 1}, {"size": 6, "write": 1}]
+        artifact, outcome = self.drive(states, [b"abcdef"])
+        self.assertEqual(outcome, {"sha256": hashlib.sha256(b"abcdef").hexdigest(), "size": 6})
+        self.assertEqual(artifact.closed, 1, "the intake left the object open after reading it")
+        for label, before, after, chunks in (
+                ("grew during the read", {"size": 6, "write": 1}, {"size": 6, "write": 1},
+                 [b"abcdefgh"]),
+                ("shrank during the read", {"size": 6, "write": 1}, {"size": 6, "write": 1},
+                 [b"abc"]),
+                ("rewritten while read", {"size": 6, "write": 1}, {"size": 6, "write": 2},
+                 [b"abcdef"])):
+            with self.subTest(case=label):
+                artifact, message = self.refused([before, after], chunks)
+                self.assertIn("changed during reading", message)
+                self.assertEqual(artifact.closed, 1)
+
+    def test_intake_bounds_an_artifact_before_and_while_reading_it(self):
+        """A declared ceiling refuses a name without reading it, and growth past it refuses mid-read."""
+        artifact, message = self.refused([{"size": 40, "write": 1}, {"size": 40, "write": 1}],
+                                         [b"x"], ceiling=8)
+        self.assertIn("invalid artifact type or size", message)
+        self.assertEqual(artifact.reads, [], "the size bound read the artifact instead of refusing it")
+        artifact, message = self.refused([{"size": 8, "write": 1}, {"size": 8, "write": 1}],
+                                         [b"xxxx", b"xxxx", b"xxxx"], ceiling=8)
+        self.assertIn("exceeds size limit", message)
+        with tempfile.TemporaryDirectory() as directory:
+            plain = pathlib.Path(directory) / "artifact.bin"
+            plain.write_bytes(b"123456789")
+            with mock.patch.object(qualification, "MAX_EVIDENCE_BYTES", 8):
+                with self.assertRaises(InvalidContract):
+                    qualification.file_identity(plain)
+            plain.write_bytes(b"12345678")
+            with mock.patch.object(qualification, "MAX_EVIDENCE_BYTES", 8):
+                self.assertEqual(qualification.file_identity(plain)["size"], 8)
+
+    def test_windows_refusal_table_names_every_rejected_name(self):
+        """Each attribute combination the Windows half must reject, decided without a handle."""
+        regular = self.Info(stat.S_IFREG | 0o600)
+        described = {"file_attributes": 0x20, "size": 6, "write": 1, "index": 7}
+        self.assertIsNone(qualification.windows_refusal(regular, 1, described, 1234),
+                          "positive control: a regular disk artifact is refused by the table")
+        cases = (
+            ("symlink", self.Info(stat.S_IFLNK | 0o777), 1, described, 1234),
+            ("junction attributes", self.Info(stat.S_IFREG | 0o600, attributes=0x410), 1,
+             described, 1234),
+            ("reparse tag", self.Info(stat.S_IFREG | 0o600, reparse_tag=0xA0000003), 1,
+             described, 1234),
+            ("directory", self.Info(stat.S_IFDIR | 0o777), 1, described, 1234),
+            ("character device", regular, 2, described, 1234),
+            ("unknown type", regular, 0, described, 1234),
+            ("no handle", regular, None, described, None),
+            ("handle describes nothing", regular, 1, None, 1234),
+            ("handle reports a reparse point", regular, 1,
+             dict(described, file_attributes=0x400), 1234),
+            ("handle reports a directory", regular, 1,
+             dict(described, file_attributes=0x10), 1234),
+            ("handle is a different object", regular, 1, dict(described, index=8), 1234),
+        )
+        for label, info, file_type, state, handle in cases:
+            with self.subTest(name=label):
+                refusal = qualification.windows_refusal(info, file_type, state, handle)
+                self.assertIsNotNone(refusal, f"{label} is admitted as an artifact")
+                self.assertIn(refusal, ("only non-symlink regular artifacts allowed",
+                                        "invalid artifact type or size",
+                                        "artifact name and handle describe different objects"))
+        self.assertIsNone(qualification.windows_refusal(self.Info(stat.S_IFREG | 0o600, ino=0),
+                                                        1, described, 1234),
+                          "a filesystem reporting no file index must still admit the artifact")
+
+    def test_backend_selection_is_this_platform_half_only(self):
+        """Exactly one intake half runs here, and both halves keep the same three-part shape."""
+        backend = qualification.artifact_backend()
+        self.assertIn(backend, (qualification._WindowsArtifact, qualification._PosixArtifact))
+        self.assertEqual(backend is qualification._WindowsArtifact, os.name == "nt")
+        for half in (qualification._WindowsArtifact, qualification._PosixArtifact):
+            with self.subTest(half=half.__name__):
+                self.assertTrue(all(callable(getattr(half, verb, None))
+                                    for verb in ("state", "read", "close")))
+                self.assertTrue(issubclass(half, qualification._Artifact))
+        # Positive control: the half selected here is the one that actually reads on this host.
+        with tempfile.TemporaryDirectory() as directory:
+            plain = pathlib.Path(directory) / "artifact.bin"
+            plain.write_bytes(b"selected")
+            artifact = backend(plain)
+            try:
+                self.assertEqual(artifact.state()["size"], 8)
+                self.assertEqual(artifact.read(8), b"selected")
+            finally:
+                artifact.close()
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ contradictions between those records and never turns one into a claim of
 certification, accreditation, compliance, independent review, approval,
 acceptance, release eligibility or platform support (specification/assurance.md).
 """
+import ctypes
 import hashlib
 import os
 import re
@@ -203,32 +204,224 @@ def template(target):
     }
 
 
+# The intake has to refuse a link, refuse to block on a device, and re-describe the object it read.
+# POSIX offers one flag per guarantee and Windows offers neither, so each half below states the same
+# three guarantees through the primitives its platform actually exposes. Nothing here makes the
+# guarantee weaker on one platform than on the other: specification/assurance.md:17 counts the bytes
+# as evidence, so the measurement has to mean the same thing wherever it was taken.
+_DISK_FILE_TYPE = 1  # kernel32!GetFileType: FILE_TYPE_DISK
+_DIRECTORY_ATTRIBUTE = 0x10
+_REPARSE_ATTRIBUTE = 0x400
+_GENERIC_READ = 0x80000000
+_SHARE_READ = 0x1
+_OPEN_EXISTING = 3
+_OPEN_REPARSE_POINT = 0x00200000
+_SEQUENTIAL_SCAN = 0x08000000
+_READ_CHUNK = 1024 * 1024
+_KERNEL32 = None
+
+
+class HandleInfo(ctypes.Structure):
+    """``BY_HANDLE_FILE_INFORMATION`` as DWORDs, so the fields land where Windows puts them."""
+    _fields_ = (
+        ("file_attributes", ctypes.c_uint32),
+        ("create_low", ctypes.c_uint32), ("create_high", ctypes.c_uint32),
+        ("access_low", ctypes.c_uint32), ("access_high", ctypes.c_uint32),
+        ("write_low", ctypes.c_uint32), ("write_high", ctypes.c_uint32),
+        ("volume_serial", ctypes.c_uint32),
+        ("size_high", ctypes.c_uint32), ("size_low", ctypes.c_uint32),
+        ("number_of_links", ctypes.c_uint32),
+        ("index_high", ctypes.c_uint32), ("index_low", ctypes.c_uint32),
+    )
+
+
+def kernel32():
+    """The few kernel32 entry points the intake needs, with signatures that survive 64-bit handles."""
+    global _KERNEL32
+    if _KERNEL32 is None:
+        api = ctypes.WinDLL("kernel32", use_last_error=True)
+        api.CreateFileW.restype = ctypes.c_void_p
+        api.CreateFileW.argtypes = (ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32,
+                                    ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32,
+                                    ctypes.c_void_p)
+        api.CloseHandle.argtypes = (ctypes.c_void_p,)
+        api.GetFileInformationByHandle.argtypes = (ctypes.c_void_p, ctypes.POINTER(HandleInfo))
+        api.GetFileType.argtypes = (ctypes.c_void_p,)
+        _KERNEL32 = api
+    return _KERNEL32
+
+
+class _Artifact:
+    """Bytes from an object that was opened without following its name, plus its own size and time.
+
+    ``state`` describes the descriptor and never the path, so the recheck after the read compares the
+    object that was read rather than whatever the name happened to mean by then.
+    """
+
+    def state(self):
+        raise NotImplementedError
+
+    def read(self, size):
+        raise NotImplementedError
+
+    def close(self):
+        raise NotImplementedError
+
+
+class _PosixArtifact(_Artifact):
+    def __init__(self, path):
+        if not all(hasattr(os, flag) for flag in ("O_NONBLOCK", "O_NOFOLLOW")):
+            fail("qualification", "secure artifact intake requires platform no-follow support")
+        try:
+            if not stat.S_ISREG(os.lstat(path).st_mode):
+                fail("qualification", "only non-symlink regular artifacts allowed")
+            stream = os.fdopen(os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW), "rb")
+        except OSError as exc:
+            fail("qualification", f"artifact not readable: {exc.strerror}")
+        self._stream = stream
+        if not stat.S_ISREG(self._fstat().st_mode):
+            self.close()
+            fail("qualification", "invalid artifact type or size")
+
+    def _fstat(self):
+        try:
+            return os.fstat(self._stream.fileno())
+        except OSError as exc:
+            fail("qualification", f"artifact not readable: {exc.strerror}")
+
+    def state(self):
+        info = self._fstat()
+        return {"size": info.st_size, "write": info.st_mtime_ns}
+
+    def read(self, size):
+        return self._stream.read(size)
+
+    def close(self):
+        self._stream.close()
+
+
+def windows_refusal(info, file_type, described, handle):
+    """Why the Windows half must refuse this name, or ``None`` when the handle is the artifact.
+
+    Split out because the decision is arithmetic over what the platform reports rather than over the
+    handle itself: the reparse attribute and the file type come from two different calls, the object
+    query can fail on a name that opened, and the index is compared against what ``lstat`` said a
+    moment earlier. Kept as a function, every branch is reachable on a host that cannot open a
+    kernel32 handle at all, so the refusal table is not a claim only one operating system can test.
+    """
+    if getattr(info, "st_reparse_tag", 0) or getattr(info, "st_file_attributes", 0) & _REPARSE_ATTRIBUTE \
+            or stat.S_ISLNK(info.st_mode) or not stat.S_ISREG(info.st_mode):
+        return "only non-symlink regular artifacts allowed"
+    if handle is None or file_type != _DISK_FILE_TYPE:
+        # A junction, a directory and a device all report a type other than FILE_TYPE_DISK here,
+        # which is also the class of name that would block where POSIX uses O_NONBLOCK.
+        return "only non-symlink regular artifacts allowed"
+    if described is None:
+        return "invalid artifact type or size"
+    if described["file_attributes"] & (_REPARSE_ATTRIBUTE | _DIRECTORY_ATTRIBUTE):
+        return "only non-symlink regular artifacts allowed"
+    if info.st_ino and described["index"] != info.st_ino:
+        return "artifact name and handle describe different objects"
+    return None
+
+
+class _WindowsArtifact(_Artifact):
+    """The Windows half: a named no-follow open, then the object behind the handle is tested.
+
+    ``FILE_FLAG_OPEN_REPARSE_POINT`` asks the system to hand back the name's own object instead of
+    resolving it, and the handle is then required to be a disk file that reports neither the reparse
+    nor the directory attribute. That refuses a symlink, a junction, a directory, a named pipe and a
+    character device before a single byte is requested, which is also what ``O_NONBLOCK`` protects
+    against on POSIX; the flag itself has no Windows analogue and none is needed for the guarantee.
+    The file index the handle reports must equal the one ``lstat`` reported for the name, so a link
+    planted between classification and read is a refusal rather than a read of the link's target.
+    """
+
+    def __init__(self, path):
+        api = kernel32()
+        try:
+            info = os.lstat(path)
+        except OSError as exc:
+            fail("qualification", f"artifact not readable: {exc.strerror}")
+        handle = api.CreateFileW(str(path), _GENERIC_READ, _SHARE_READ, None, _OPEN_EXISTING,
+                                 _OPEN_REPARSE_POINT | _SEQUENTIAL_SCAN, None)
+        self._handle = handle
+        self._stream = None
+        self._converted = False
+        refusal = windows_refusal(info, api.GetFileType(handle) if handle else None,
+                                  self._describe() if handle else None, handle)
+        if refusal:
+            self.close()
+            fail("qualification", refusal)
+        try:
+            import msvcrt
+            self._stream = os.fdopen(msvcrt.open_osfhandle(handle, os.O_RDONLY), "rb")
+        except OSError as exc:
+            self.close()
+            fail("qualification", f"artifact not readable: {exc.strerror}")
+        self._converted = True
+
+    def _describe(self):
+        block = HandleInfo()
+        if not kernel32().GetFileInformationByHandle(self._handle, ctypes.byref(block)):
+            return None
+        return {"file_attributes": block.file_attributes,
+                "size": (block.size_high << 32) | block.size_low,
+                "write": (block.write_high << 32) | block.write_low,
+                "index": (block.index_high << 32) | block.index_low}
+
+    def state(self):
+        described = self._describe()
+        if described is None:
+            fail("qualification", "artifact changed during reading")
+        return {"size": described["size"], "write": described["write"]}
+
+    def read(self, size):
+        return self._stream.read(size)
+
+    def close(self):
+        if self._converted:
+            if self._stream is not None:
+                self._stream.close()
+                self._stream = None
+        elif self._handle is not None:
+            kernel32().CloseHandle(self._handle)
+            self._handle = None
+
+
+def artifact_backend():
+    """The intake half this platform's primitives can honour.
+
+    Named and read at call time rather than bound at import so the gate can drive each half on
+    either platform, and so a platform with no half of its own reaches a refusal instead of the
+    silent fallback an import-time constant would give.
+    """
+    return _WindowsArtifact if os.name == "nt" else _PosixArtifact
+
+
 def file_identity(path):
     # Explicit caller-supplied files only; never resolve paths from a report.
-    # Reject pipes/devices and links before reading, and recheck the descriptor.
-    if not all(hasattr(os, flag) for flag in ("O_NONBLOCK", "O_NOFOLLOW")):
-        fail("qualification", "secure artifact intake requires platform no-follow support")
+    # Reject links, devices and directories before reading, and recheck the opened object.
+    artifact = artifact_backend()(path)
     try:
-        if not stat.S_ISREG(os.lstat(path).st_mode):
-            fail("qualification", "only non-symlink regular artifacts allowed")
-        fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
-        with os.fdopen(fd, "rb") as stream:
-            info = os.fstat(stream.fileno())
-            if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_EVIDENCE_BYTES:
-                fail("qualification", "invalid artifact type or size")
-            h = hashlib.sha256()
-            count = 0
-            while chunk := stream.read(1024 * 1024):
-                count += len(chunk)
-                if count > MAX_EVIDENCE_BYTES:
-                    fail("qualification", "artifact exceeds size limit")
-                h.update(chunk)
-            after = os.fstat(stream.fileno())
-            if count != info.st_size or after.st_mtime_ns != info.st_mtime_ns:
-                fail("qualification", "artifact changed during reading")
-            return {"sha256": h.hexdigest(), "size": count}
+        before = artifact.state()
+        if before["size"] > MAX_EVIDENCE_BYTES:
+            fail("qualification", "invalid artifact type or size")
+        h = hashlib.sha256()
+        count = 0
+        while chunk := artifact.read(_READ_CHUNK):
+            count += len(chunk)
+            if count > MAX_EVIDENCE_BYTES:
+                fail("qualification", "artifact exceeds size limit")
+            h.update(chunk)
+        after = artifact.state()
     except OSError as exc:
         fail("qualification", f"artifact not readable: {exc.strerror}")
+    finally:
+        artifact.close()
+    if count != before["size"] or after["write"] != before["write"]:
+        fail("qualification", "artifact changed during reading")
+    return {"sha256": h.hexdigest(), "size": count}
 
 
 def contract_pin_state(report, verified, supplied):

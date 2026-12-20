@@ -363,8 +363,9 @@ class AssuranceEvidence(unittest.TestCase):
             with self.subTest(leap_second=refused):
                 with self.assertRaisesRegex(InvalidContract, "final second of a UTC day"):
                     assess(report)
-        # Last, because the artifact intake behind `measured` needs platform no-follow support and
-        # is therefore the only claim in this test a Windows host cannot reach.
+        # Last because it is the only claim here that reads bytes off the host: the intake behind
+        # `measured` opens the artifact without following its name, and each half of that guarantee
+        # is tested per platform in tests/test_qualification.py.
         report = full()
         report["timestamps"] = {"evidence_collected": "2024-02-29T00:00:00Z",
                                 "record_asserted": "2024-02-29T00:00:00Z"}
