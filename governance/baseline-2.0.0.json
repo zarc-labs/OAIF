@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/2.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "66b94c77d6316c548e64cbb629aeb86bbaf1e18a",
+  "source_revision": "660f1c0c5ad84537ba024e9c6cb46a06faf9bde5",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -24,8 +24,8 @@
     },
     {
       "path": ".github/dependabot.yml",
-      "sha256": "18334a694aec0c85a659e13f2f560742ad34117544688e12a15c68b9e228ef20",
-      "size": 4576
+      "sha256": "660187036726074c12346c72f86c8a4e3a8b5aa0e5272f7fefd7d61d068f7803",
+      "size": 4681
     },
     {
       "path": ".github/pull_request_template.md",
@@ -104,8 +104,8 @@
     },
     {
       "path": "conformance/manifest.json",
-      "sha256": "5fe2d57146dd2aba63ace03fdf8ed1c04b0805f606e530e4f96d34962a19d355",
-      "size": 7526
+      "sha256": "b39b23fb72551273202b7d9fd234f05c35700d2f71f9f0100117e2bdefae94c0",
+      "size": 7622
     },
     {
       "path": "conformance/vectors/OAIF-CAN-001.json",
