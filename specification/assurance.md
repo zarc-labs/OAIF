@@ -55,7 +55,7 @@ evidence was collected, and enumerates every campaign that did not run.
 It does not judge the rest, and says so instead of implying it. The exact immutable revision, the
 authorized decision, the rights review, the provenance of each toolchain and the rollback path in
 the Released row belong to the releasing authority's record in `governance/release-gates.json` and
-`governance/baseline-2.0.0.json`, which this repository keeps BLOCKED; the intake records `scope`
+`governance/baseline-3.0.0.json`, which this repository keeps BLOCKED; the intake records `scope`
 and refuses a stale catalog, and nothing more. Retention is stated as a rule rather than gated: an
 evidence record is append-only history pinned by digest, a superseded finding is corrected by a
 dated addition beside the original instead of a rewrite, and this repository asserts no retention

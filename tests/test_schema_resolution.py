@@ -241,7 +241,7 @@ class SchemaResolution(unittest.TestCase):
         # Positive control: the registry is a census of this checkout, not a wildcard that answers any
         # name, so an identity no committed file declares is refused rather than resolved.
         with self.assertRaises(Unretrievable) as caught:
-            registry.get_or_retrieve("https://zarc-labs.github.io/OAIF/schemas/2/absent.schema.json")
+            registry.get_or_retrieve("https://zarc-labs.github.io/OAIF/schemas/3/absent.schema.json")
         self.assertIsInstance(caught.exception.__cause__, InvalidContract)
 
     def test_sr_structural_resolves_a_sibling_without_touching_a_socket(self):

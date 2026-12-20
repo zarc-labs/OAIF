@@ -1,5 +1,5 @@
 {
-  "format": "oaif.composition/2.0.0",
+  "format": "oaif.composition/3.0.0",
   "id": "org.example.mixed_system",
   "version": "1.0.0",
   "description": "Synthetic heterogeneous integration review; no deployment or runtime approval.",

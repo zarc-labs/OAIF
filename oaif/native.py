@@ -103,7 +103,7 @@ def plan(contract,member,profile):
         fail("member","native slice requires read-only uint32 property")
     if contract.get("profiles") or contract.get("facets") or contract.get("required_extensions"):
         fail("contract","specialized semantics require separate admission")
-    return {"format":"oaif.native-plan/2.0.0","profile":profile,"profile_version":PROFILE_VERSION,
+    return {"format":f"oaif.native-plan/{PROFILE_VERSION}","profile":profile,"profile_version":PROFILE_VERSION,
             "contract":{"id":contract["id"],"version":contract["version"],"sha256":digest(contract)},
             "member":member,"technology":PROFILES[profile],"scope":"ONE_MEMBER_NATIVE_REVIEW_ONLY"}
 
@@ -118,7 +118,7 @@ def check_plan(contract,p,profile):
 def _result(contract,p,n):
     if type(n) is not int:fail("native","expected uint32 value")
     v=str(n);checked_value(contract,p,v)
-    return {"format":"oaif.value/2.0.0","member":p["member"],"value":v}
+    return {"format":f"oaif.value/{PROFILE_VERSION}","member":p["member"],"value":v}
 
 # The ceremony every pinned-library slice shared, held in one place. A folded slice declares only
 # the profile its plan must name; the exchange it runs is that profile's row in ``EXCHANGE_SLICES``

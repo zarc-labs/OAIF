@@ -364,8 +364,8 @@ class ProfileComposition(unittest.TestCase):
             check_dialect(registry_format, COMPOSITION_FORMAT, {"A": "oaif/1.4.0"}, DIALECT_AUTHORITY)
         with self.assertRaisesRegex(InvalidContract, "reference checker version"):
             check_dialect(registry_format, COMPOSITION_FORMAT, {"A": BARE_IDENTITY}, "1.9.9")
-        for lookalike in ("example.com/dialect/2", "oaifxyz/2.0.0", "oaif-x/2.0.0", "OAIF/2.0.0",
-                          "oaif./2.0.0"):
+        for lookalike in ("example.com/dialect/2", "oaifxyz/3.0.0", "oaif-x/3.0.0", "OAIF/3.0.0",
+                          "oaif./3.0.0"):
             with self.subTest(identity=lookalike), \
                  self.assertRaisesRegex(InvalidContract, "is not an OAIF identity"):
                 check_dialect(registry_format, lookalike, {"A": BARE_IDENTITY}, DIALECT_AUTHORITY)

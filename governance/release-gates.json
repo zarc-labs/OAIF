@@ -1,6 +1,6 @@
 {
-  "format": "oaif.release-gates/2",
-  "candidate_version": "2.0.0",
+  "format": "oaif.release-gates/3",
+  "candidate_version": "3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
   "gates": {
     "owner_design_direction": "RECORDED",

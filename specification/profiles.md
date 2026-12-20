@@ -1,4 +1,4 @@
-# Profiles and constraint facets — OAIF 2.0.0 candidate
+# Profiles and constraint facets — OAIF 3.0.0 candidate
 
 Profiles select obligations; they do not choose a runtime. Core constraints always apply. `schemas/profiles.json` is the candidate machine-readable profile list. Every selected profile requires all named facets; extra known facets may be specified voluntarily. No unknown profiles or facet keys. Multiple profiles accumulate requirements; contradictions are rejected, not resolved by precedence. Profile selection alone is not certification.
 

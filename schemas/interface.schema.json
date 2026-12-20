@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://zarc-labs.github.io/OAIF/schemas/2/interface.schema.json",
-  "title": "OAIF 2.0.0 candidate interface",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/interface.schema.json",
+  "title": "OAIF 3.0.0 candidate interface",
   "description": "Structure only; independent semantic validation required.",
   "$defs": {
     "name": {
@@ -1449,7 +1449,7 @@
   "type": "object",
   "properties": {
     "format": {
-      "const": "oaif/2.0.0"
+      "const": "oaif/3.0.0"
     },
     "id": {
       "type": "string",

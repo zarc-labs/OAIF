@@ -11,7 +11,7 @@ from .contract import (PRIMITIVES, InvalidContract, canonical, digest, fail,
                        read_local_schema, structural, unique_dict, validate)
 from .value import validate_value
 
-# Profile identity. Every reference slice in this candidate belongs to the OAIF 2.0.0
+# Profile identity. Every reference slice in this candidate belongs to the OAIF 3.0.0
 # candidate profile set, so the emitted ``profile_version`` is the declared candidate
 # version from ``oaif/__init__.py``, which is the single version authority. It is neither
 # the pinned contract's own ``version`` nor a version of the external technology, both of
@@ -186,7 +186,7 @@ def plan(contract: dict, member: str, profile: str) -> dict:
         fail("member", "requires read-only property")
     if scope == "event" and m["kind"] != "event":
         fail("member", "requires event")
-    return {"format":"oaif.wire-plan/2.0.0","profile":profile,"profile_version":PROFILE_VERSION,
+    return {"format":f"oaif.wire-plan/{PROFILE_VERSION}","profile":profile,"profile_version":PROFILE_VERSION,
             "contract":{"id":contract["id"],"version":contract["version"],"sha256":digest(contract)},
             "member":member,"technology":technology,
             "scope":"ONE_MEMBER_REVIEW_ONLY"}
@@ -201,7 +201,7 @@ def check_plan(contract: dict, p: dict) -> dict:
     return expected
 
 def checked_value(contract,p,value) -> int:
-    validate_value(contract,{"format":"oaif.value/2.0.0","member":p["member"],"value":value})
+    validate_value(contract,{"format":f"oaif.value/{PROFILE_VERSION}","member":p["member"],"value":value})
     return int(value)
 
 def varint(n):
@@ -376,7 +376,7 @@ def decode(contract,p,blob:bytes) -> dict:
     # gate above instead, so the exemption covers ordering and nothing else.
     if profile!="cloudevents_u32" and encode(contract,p,v)!=blob:
         fail("wire","noncanonical representation or trailing content")
-    r={"format":"oaif.value/2.0.0","member":p["member"],"value":v}
+    r={"format":f"oaif.value/{PROFILE_VERSION}","member":p["member"],"value":v}
     if occurrence is not None:
         return {"document":r,"event_id":occurrence,"source":event_header(p,occurrence)["source"]}
     return {"document":r}

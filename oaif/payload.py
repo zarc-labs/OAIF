@@ -1,4 +1,5 @@
 """Portable offline review-value envelope, unrelated to runtime transport."""
+from . import __version__
 from .contract import MAX_BYTES, canonical, digest, fail, scan_json_depth, structural, validate
 from .value import validate_value
 from .wire import parse_json
@@ -30,7 +31,7 @@ def resolve(declared, document):
 
 def pack(contract, document):
     validate_value(contract, document)
-    envelope = {"format": "oaif.review-payload/2.0.0", "contract": pin(contract), "document": document}
+    envelope = {"format": f"oaif.review-payload/{__version__}", "contract": pin(contract), "document": document}
     structural(envelope, "review-payload.schema.json")
     result = canonical(envelope)
     if len(result) > MAX_BYTES:

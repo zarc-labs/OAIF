@@ -8,7 +8,7 @@
 #
 # Why a proposal is red as-authored, and what "bounded cost" can honestly mean here. Both
 # requirement files and every action ref are themselves rows of
-# governance/baseline-2.0.0.json, so a requirements bump or an action-SHA bump changes a
+# governance/baseline-3.0.0.json, so a requirements bump or an action-SHA bump changes a
 # digest the freeze check compares and the run refuses. CONTRIBUTING.md records the landing
 # sequence: commit the dependency change, then regenerate the record from an earlier settled
 # run. Dependabot cannot perform that second step, and no automation in this repository may

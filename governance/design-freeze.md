@@ -1,4 +1,4 @@
-# OAIF 2.0.0 — controlled design baseline
+# OAIF 3.0.0 — controlled design baseline
 
 **Decision:** Owner-directed freeze of the complete clean-sheet review candidate, 2026-12-19. This is a fixed engineering reference point, **not an approved normative standard or production release**. No legacy support is required. Previous Git history remains intact.
 
@@ -10,7 +10,7 @@
 
 - One semantic contract, expressed in controlled YAML for people and deterministic JSON for machines; profiles and composition express specialized needs.
 - Specifications, all schemas and profile definitions, reference authoring checker, examples, binding catalog, requirements and verification trace, dependencies, tests, and governance.
-- Every tracked artifact is pinned by path, byte size and SHA-256 in [baseline-2.0.0.json](baseline-2.0.0.json). The manifest excludes itself; the exact Git commit/tree pins the manifest. The manifest is an integrity record, not a signature, and must be obtained from a trusted revision. CI verifies the full tracked file inventory and all hashes. Run `python -m oaif baseline-verify` to check the artifact bytes offline.
+- Every tracked artifact is pinned by path, byte size and SHA-256 in [baseline-3.0.0.json](baseline-3.0.0.json). The manifest excludes itself; the exact Git commit/tree pins the manifest. The manifest is an integrity record, not a signature, and must be obtained from a trusted revision. CI verifies the full tracked file inventory and all hashes. Run `python -m oaif baseline-verify` to check the artifact bytes offline.
 - Prior hosted CI evidence, one row per settled run, each figure read from that run's own job log. Each later change requires its own CI result; a prior run cannot attest to later changes.
 
 | Merged revision | Settled run(s) | Test methods reported |

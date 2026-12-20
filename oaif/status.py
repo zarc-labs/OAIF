@@ -81,7 +81,7 @@ from .contract import (InvalidContract, MAX_BYTES, canonical, data_path, fail, l
                        read_local_schema, repo_root)
 
 PAGES_BASE_URL = "https://zarc-labs.github.io/OAIF"
-SITE_FORMAT = "oaif.site-status/2"
+SITE_FORMAT = "oaif.site-status/" + __version__.split(".")[0]
 GATES_FILE = "governance/release-gates.json"
 GOVERNANCE_DIR = "governance"
 # The freeze manifest is named after the candidate version it freezes, the same convention

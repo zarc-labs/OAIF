@@ -1,6 +1,6 @@
 # Architecture and permanent design principles
 
-**OAIF 2.0.0 candidate · design specification · not admitted**
+**OAIF 3.0.0 candidate · design specification · not admitted**
 
 ## Purpose
 

@@ -10,6 +10,7 @@ import os
 import re
 import stat
 
+from . import __version__
 from .catalog import entries
 from .contract import InvalidContract, check_tree, data_path, digest, fail, load, structural
 from .payload import PIN_FIELDS, resolve
@@ -158,7 +159,7 @@ def template(target):
     if entry is None:
         fail("qualification", "unknown technology target")
     return {
-        "format": "oaif.qualification-report/2.0.0",
+        "format": f"oaif.qualification-report/{__version__}",
         "catalog_sha256": digest(load(data_path("bindings/catalog.json"))),
         "target_id": target,
         "target_version": None,

@@ -1,6 +1,6 @@
 """Freeze-record integrity recomputed from committed git objects, not from a checkout.
 
-``governance/baseline-2.0.0.json`` is the repository's own freeze record: one row
+``governance/baseline-3.0.0.json`` is the repository's own freeze record: one row
 per tracked file except the record itself, each row a ``(path, byte size,
 SHA-256)`` triple. ``tests/test_baseline.py`` already checks that record against
 the checked-out bytes through ``oaif.baseline.verify``; the checks here are the

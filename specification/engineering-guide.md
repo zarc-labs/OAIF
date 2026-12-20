@@ -32,8 +32,8 @@ registers nothing, connects nowhere and approves nothing.
 - `python -m oaif composition GRAPH CONTRACT...`: checks exact contract pins, declared roles and required edges offline; exit 2 for incomplete required connections or invalid graph. No deployment authority.
 
 ### Intake a review record without its contract
-- `python -m oaif review-value VALUE_DOCUMENT`: structural intake of one `oaif.value/2.0.0` document; schema, shape and identity only, with `type_resolution` and `value_semantics` reported as `NOT_ASSESSED`. Resolve the contract with `value` for semantics.
-- `python -m oaif review-payload ENVELOPE_DOCUMENT [CONTRACT]`: structural intake of one `oaif.review-payload/2.0.0` offline envelope plus its canonical 1 MiB byte bound; supplying the contract compares its exact pin and reports `contract_pin` `CHECKED`. Delivery and approval are `NOT_EXPRESSED` and `NOT_ASSESSED`.
+- `python -m oaif review-value VALUE_DOCUMENT`: structural intake of one `oaif.value/3.0.0` document; schema, shape and identity only, with `type_resolution` and `value_semantics` reported as `NOT_ASSESSED`. Resolve the contract with `value` for semantics.
+- `python -m oaif review-payload ENVELOPE_DOCUMENT [CONTRACT]`: structural intake of one `oaif.review-payload/3.0.0` offline envelope plus its canonical 1 MiB byte bound; supplying the contract compares its exact pin and reports `contract_pin` `CHECKED`. Delivery and approval are `NOT_EXPRESSED` and `NOT_ASSESSED`.
 
 ### Compare a provider offer with a consumer requirement
 These are the offline review inputs `specification/interoperability.md:5` describes. They are engineering inputs, never trusted advertisements, discovery entries or connection permission.
@@ -57,7 +57,7 @@ make which of those imposed the condition attributable. `selection` stays `NOT_P
 - `python -m oaif native-plan CONTRACT MEMBER PROFILE`: exact native review-slice plan; exercise adapters through the test campaign.
 
 ### Exchange a review value offline
-- `python -m oaif payload-pack CONTRACT VALUE`: canonical `oaif.review-payload/2.0.0` envelope bytes carrying a review value; optional exchange, no mandatory wire encoding.
+- `python -m oaif payload-pack CONTRACT VALUE`: canonical `oaif.review-payload/3.0.0` envelope bytes carrying a review value; optional exchange, no mandatory wire encoding.
 - `python -m oaif payload-unpack CONTRACT ENVELOPE`: recovers that value and refuses a noncanonical or mismatched envelope.
 
 ### Collect evidence and read coverage
@@ -71,7 +71,7 @@ make which of those imposed the condition attributable. `selection` stays `NOT_P
 - `python -m oaif digest-index-pins RECORD`: projects one index into the three shapes an author needs: `artifactRef` pins, the catalog canonical digest a qualification report must carry, and qualification-report-safe artifact identities.
 
 ### Check the controlled freeze
-- `python -m oaif baseline-verify`: re-hashes every tracked file against the freeze manifest at `governance/baseline-2.0.0.json` and refuses duplicate, absolute, symlinked, missing or changed artifacts; exit 2 on any drift. The consolidated CI job runs this command as its own step, and the manifest is an integrity record, not a signature.
+- `python -m oaif baseline-verify`: re-hashes every tracked file against the freeze manifest at `governance/baseline-3.0.0.json` and refuses duplicate, absolute, symlinked, missing or changed artifacts; exit 2 on any drift. The consolidated CI job runs this command as its own step, and the manifest is an integrity record, not a signature.
 - `python -m oaif baseline-build --prior-run RUN --prior-tests COUNT [--revision REV] [--out FILE]`: the manifest writer, run only as the final commit of a change and only against a measured settled verdict; a manifest that invents CI facts would attest to a verification that never happened. Never edit the manifest by hand.
 
 ### Run the campaign

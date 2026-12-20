@@ -14,9 +14,11 @@ import re
 import unittest
 from pathlib import Path
 
+import oaif
+
 ROOT = Path(__file__).resolve().parents[1]
 GATES_PATH = ROOT / "governance" / "release-gates.json"
-FORMAT = "oaif.release-gates/2"
+FORMAT = "oaif.release-gates/" + oaif.__version__.split(".")[0]
 STATUS = "FROZEN_REVIEW_CANDIDATE"
 EXPECTED_GATES = {
     "owner_design_direction": {"RECORDED", "NOT_RECORDED"},

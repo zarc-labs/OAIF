@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://zarc-labs.github.io/OAIF/schemas/2/composition.schema.json",
-  "title": "OAIF 2.0.0 candidate composition review",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/composition.schema.json",
+  "title": "OAIF 3.0.0 candidate composition review",
   "$defs": {
     "name": {
       "type": "string",
@@ -42,7 +42,7 @@
   "type": "object",
   "properties": {
     "format": {
-      "const": "oaif.composition/2.0.0"
+      "const": "oaif.composition/3.0.0"
     },
     "id": {
       "type": "string",

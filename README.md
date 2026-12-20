@@ -1,6 +1,6 @@
 # OAIF — Open Automotive Interface Framework
 
-**OAIF 2.0.0 · Frozen clean-sheet design candidate · Review only**
+**OAIF 3.0.0 · Frozen clean-sheet design candidate · Review only**
 
 [Controlled baseline and remaining qualification](governance/design-freeze.md).
 
@@ -14,7 +14,7 @@ OAIF is an automotive-first, open semantic interface framework for intelligent c
 **Specify · Discover · Connect · Verify · Evolve**
 
 ```yaml
-format: oaif/2.0.0
+format: oaif/3.0.0
 id: org.example.cabin_temperature
 version: "1.0.0"
 description: Reports the current cabin temperature.
@@ -80,7 +80,7 @@ list and the argument parser disagree, so a command cannot be added without docu
 The full test suite needs more than `requirements.txt`: it fails rather than skips when a
 prerequisite is missing.
 The suite also runs against the repository as committed: the freeze inventory in
-`governance/baseline-2.0.0.json` is compared with the tracked file list and with the bytes on disk, so
+`governance/baseline-3.0.0.json` is compared with the tracked file list and with the bytes on disk, so
 a dirty working tree, or a source export without Git history, fails those checks deliberately rather
 than accidentally. Regenerating that inventory after an intended change is described in
 [CONTRIBUTING.md](CONTRIBUTING.md). The expanded verification suite additionally requires Node.js 22 or
@@ -125,6 +125,6 @@ reference slices, not complete native protocol conformance, and 0 entries are fu
 103 targets remain in the qualification backlog. See the [global catalog](bindings/catalog.json)
 and the derived current snapshot in the [verification boundary](governance/verification.md).
 
-This is a proposed OAIF 2.0.0 baseline developed as a fresh design. It does not provide historical API support, migration shims or old release artifacts. Past tags and Git history are not rewritten. No existing product pin is changed. Publication, normative admission, external licensing clearance, independent review, interoperability qualification, product acceptance, safety certification and production readiness are **not established**. See [release gates](governance/release-gates.json).
+This is a proposed OAIF 3.0.0 baseline developed as a fresh design. It does not provide historical API support, migration shims or old release artifacts. Past tags and Git history are not rewritten. No existing product pin is changed. Publication, normative admission, external licensing clearance, independent review, interoperability qualification, product acceptance, safety certification and production readiness are **not established**. See [release gates](governance/release-gates.json).
 
 Eligible original new material is proposed under Apache-2.0; see [LICENSE](LICENSE). External material is referenced, not incorporated by implication.

@@ -7,7 +7,9 @@ from .value import validate_value
 from .composition import pinned_contract_limit, validate_composition
 from .wire import plan, encode, decode, openapi, PAYLOAD_MAX_OCTETS
 from .catalog import summary as binding_summary
-from . import models,native,qualification,payload,baseline,interop,artifacts,digest_index
+from . import (artifacts, baseline, digest_index, interop, models, native, payload,
+                qualification)
+from . import __version__
 
 def safe_text(v):
     # Escape markup; the card can be rendered by a Markdown application.
@@ -28,7 +30,7 @@ def card(doc):
 def build_parser():
     # The single place a subcommand is registered; tests/test_cli_surface.py derives the
     # expected surface from the modules and requires a branch for every registered command.
-    parser = argparse.ArgumentParser(description="OAIF 2.0.0 candidate authoring checker")
+    parser = argparse.ArgumentParser(description=f"OAIF {__version__} candidate authoring checker")
     sub = parser.add_subparsers(dest="command", required=True)
     for cmd in ("validate","inspect","normalize","card","compare","binding","value"):
         p = sub.add_parser(cmd)

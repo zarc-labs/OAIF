@@ -1,5 +1,5 @@
 {
-  "format": "oaif.value/2.0.0",
+  "format": "oaif.value/3.0.0",
   "type": "Record",
   "value": {
     "label": null,

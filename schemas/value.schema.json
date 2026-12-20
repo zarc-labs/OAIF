@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://zarc-labs.github.io/OAIF/schemas/2/value.schema.json",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/value.schema.json",
   "title": "OAIF review value document",
-  "description": "Structural shape of one oaif.value/2.0.0 portable review-value document. This schema resolves no type reference and applies no range or size rule declared by a contract; oaif/value.py does that against a validated contract.",
+  "description": "Structural shape of one oaif.value/3.0.0 portable review-value document. This schema resolves no type reference and applies no range or size rule declared by a contract; oaif/value.py does that against a validated contract.",
   "type": "object",
   "properties": {
     "format": {
-      "const": "oaif.value/2.0.0"
+      "const": "oaif.value/3.0.0"
     },
     "type": {
       "description": "Selection by primitive or local named type. Exactly one of type and member is present; supplying both is a different selection, not a refinement.",

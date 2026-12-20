@@ -9,7 +9,7 @@ Sign-off is a project requirement on every commit: each one in a pull request ca
 
 `.github/dependabot.yml` opens weekly `pip` and `github-actions` pull requests against
 `pre-main`. Such a pull request cannot land as-authored, and this is the gate working as
-designed rather than a defect in it: `governance/baseline-2.0.0.json` carries one
+designed rather than a defect in it: `governance/baseline-3.0.0.json` carries one
 `(path, size, sha256)` row per tracked file except itself, and `test_exact_frozen_inventory`
 requires those rows to equal the tracked inventory with matching bytes. A requirements bump
 or an action-SHA bump changes a pinned row, so the record is stale the moment the

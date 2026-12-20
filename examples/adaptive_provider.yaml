@@ -1,4 +1,4 @@
-format: oaif/2.0.0
+format: oaif/3.0.0
 id: org.example.synthetic_adaptive
 version: 1.0.0
 description: Declarative approved-only provider selection; no automatic deployment.

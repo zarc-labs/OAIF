@@ -22,7 +22,7 @@ AUTHORITY = oaif.__version__
 MAJOR = AUTHORITY.split(".")[0]
 
 # Identity token: oaif, optionally .<kind>, then /<version>. Anchored on the surrounding
-# quote so prose such as "format: oaif/2.0.0." cannot contribute a trailing delimiter.
+# quote so prose such as "format: oaif/3.0.0." cannot contribute a trailing delimiter.
 OAIF_IDENTITY = re.compile(r'"(oaif(?:\.[a-z][a-z0-9-]*)?/([0-9][0-9.]*))"')
 # A 1.x OAIF identity. The negative lookahead keeps 10.x and 1.0.0-alpha style tokens out
 # of the decision path; only a leading major version of 1 is treated as legacy.

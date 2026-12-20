@@ -12,7 +12,7 @@ should read first.
 
 # Freeze record
 
-Every tracked file except `governance/baseline-2.0.0.json` carries a
+Every tracked file except `governance/baseline-3.0.0.json` carries a
 `(path, size, sha256)` row in that manifest, so the record is stale the moment any tracked
 byte changes. Land the content first, then regenerate as the branch's last commit:
 

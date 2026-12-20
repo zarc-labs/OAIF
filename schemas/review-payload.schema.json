@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://zarc-labs.github.io/OAIF/schemas/2/review-payload.schema.json",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/review-payload.schema.json",
   "title": "OAIF offline exact-pinned review envelope",
   "type": "object",
   "properties": {
     "format": {
-      "const": "oaif.review-payload/2.0.0"
+      "const": "oaif.review-payload/3.0.0"
     },
     "contract": {
       "type": "object",

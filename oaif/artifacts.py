@@ -1,8 +1,8 @@
 """Contract-free structural intake of the spec-named review artifact classes.
 
 `specification/review-values.md` names two record dialects besides the contract
-itself: the `oaif.value/2.0.0` review value document and the contract-pinned
-`oaif.review-payload/2.0.0` offline envelope. `oaif/value.py` and `oaif/payload.py`
+itself: the `oaif.value/3.0.0` review value document and the contract-pinned
+`oaif.review-payload/3.0.0` offline envelope. `oaif/value.py` and `oaif/payload.py`
 already apply both schemas while resolving a contract; these entry points check a
 record on its own, for tools that hold a document but not its contract.
 
@@ -18,10 +18,11 @@ from typing import Any
 
 from .contract import (MAX_BYTES, canonical, check_tree, digest, fail,
                        structural)
+from . import __version__
 from .payload import pin
 
-REVIEW_VALUE_FORMAT = "oaif.value/2.0.0"
-REVIEW_PAYLOAD_FORMAT = "oaif.review-payload/2.0.0"
+REVIEW_VALUE_FORMAT = f"oaif.value/{__version__}"
+REVIEW_PAYLOAD_FORMAT = f"oaif.review-payload/{__version__}"
 # Names the structural schemas these entry points apply. The schema argument at each
 # structural() call site below is written as a string literal on purpose: tests/
 # test_artifact_classes.py discovers wiring with a regex over that literal and does not
@@ -36,7 +37,7 @@ REVIEW_MEDIA_TYPE = "application/json"
 
 
 def validate_review_value(document: dict[str, Any]) -> dict[str, Any]:
-    """Structure of an oaif.value/2.0.0 document; not a value or type check."""
+    """Structure of an oaif.value/3.0.0 document; not a value or type check."""
     check_tree(document)
     structural(document, "value.schema.json")
     encoded = canonical(document)

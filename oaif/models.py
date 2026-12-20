@@ -133,7 +133,7 @@ def plan(contract,member,profile):
         check_idl_identifier(member,where+".name")
     if profile=="wit_property_u32" and not re.fullmatch(r"[a-z][a-z0-9]*(?:_[a-z][a-z0-9]*)*",member):
         fail(where+".name","WIT projection requires lowercase name components")
-    return {"format":"oaif.model-plan/2.0.0","profile":profile,"profile_version":PROFILE_VERSION,
+    return {"format":f"oaif.model-plan/{PROFILE_VERSION}","profile":profile,"profile_version":PROFILE_VERSION,
             "contract":{"id":contract["id"],"version":contract["version"],"sha256":digest(contract)},
             "member":member,"technology":technology,"scope":"ONE_MEMBER_MODEL_REVIEW_ONLY"}
 

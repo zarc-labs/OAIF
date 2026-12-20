@@ -6,10 +6,11 @@ import re
 import stat
 import subprocess
 from pathlib import Path, PurePosixPath
+from . import __version__
 from .catalog import summary
 from .contract import ROOT, InvalidContract, data_path, fail, load, repo_root, structural
 
-MANIFEST = "governance/baseline-2.0.0.json"
+MANIFEST = f"governance/baseline-{__version__}.json"
 COUNTS = ("catalog_entries", "executable_slices", "wire_slices", "model_slices",
           "native_slices", "planned_not_tested", "fully_qualified")
 # The manifest excludes itself, so it is necessarily written after the run that settles the tree it
@@ -256,7 +257,7 @@ def build(verdict_run, verdict_tests, verdict_revision, revision=None):
         files.append({"path": entry, "sha256": identity["sha256"],
                       "size": identity["size"]})
     counts = summary()
-    return {"format": "oaif.baseline/2.0.0", "status": "FROZEN_REVIEW_CANDIDATE",
+    return {"format": f"oaif.baseline/{__version__}", "status": "FROZEN_REVIEW_CANDIDATE",
             "source_revision": revision, "last_settled_verdict_run": verdict_run,
             "last_settled_verdict_tests": verdict_tests,
             "last_settled_verdict_revision": verdict_revision,
