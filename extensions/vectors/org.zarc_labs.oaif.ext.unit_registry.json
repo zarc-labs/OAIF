@@ -69,24 +69,24 @@
       "id": "u-refuse-fractional-factor",
       "expect": "REFUSE_PAYLOAD",
       "rules": ["unit_factor_exact"],
-      "note": "A factor written as a decimal rather than as a rational pair. Refused rather than rounded, because 0.5 is exact in some readers and not in all, and a conversion whose result depends on the reader is not independently verifiable.",
+      "note": "A factor written as a quoted decimal instead of an integer pair. The pinned schema refuses a non-integer numerator by type, so this near-miss is refused rather than rounded: a factor that changes with the reader's floating-point semantics is not independently verifiable.",
       "payload": {
         "closed": true,
         "edition": "oaif.units.candidate.1",
         "dimensions": {"length": {"base_code": "m"}},
-        "units": {"halfmetre": {"base_code": "m", "dimension": "length", "factor": {"denominator": 1, "numerator": 0.5}, "relation": "MULTIPLY"}}
+        "units": {"halfmetre": {"base_code": "m", "dimension": "length", "factor": {"denominator": 1, "numerator": "0.5"}, "relation": "MULTIPLY"}}
       }
     },
     {
       "id": "u-refuse-factor-over-bound",
       "expect": "REFUSE_PAYLOAD",
       "rules": ["unit_conversion_exact"],
-      "note": "A factor whose numerator is above the largest integer a JSON number carries without ambiguity. The bound is what makes the arithmetic exact in every reader, so a factor outside it is refused even though it is an integer in shape.",
+      "note": "A factor whose numerator is an exact quantity above the largest integer a JSON number carries without ambiguity, written quoted because the loader of this repository refuses an unquoted token past its interoperable range. The pinned schema closes the numerator at that same bound and admits no type but the bounded integer, so the near-miss is refused even though every digit of it is an integer digit.",
       "payload": {
         "closed": true,
         "edition": "oaif.units.candidate.1",
         "dimensions": {"length": {"base_code": "m"}},
-        "units": {"yottametre": {"base_code": "m", "dimension": "length", "factor": {"denominator": 1, "numerator": 9007199254740992}, "relation": "MULTIPLY"}}
+        "units": {"yottametre": {"base_code": "m", "dimension": "length", "factor": {"denominator": 1, "numerator": "9007199254740992"}, "relation": "MULTIPLY"}}
       }
     }
   ]

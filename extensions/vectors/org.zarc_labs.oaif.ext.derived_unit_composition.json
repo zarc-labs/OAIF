@@ -46,11 +46,11 @@
       "id": "d-refuse-fractional-exponent",
       "expect": "REFUSE_PAYLOAD",
       "rules": ["derived_exponent_integral"],
-      "note": "A half exponent. A fractional power is not a composition over a registry, it is a new maths surface no reader outside this repository is obliged to share, so it is refused instead of evaluated.",
+      "note": "A half exponent written as a quoted decimal. The pinned schema requires every exponent to be an integer within minus one hundred twenty-eight to one hundred twenty-eight, so a fractional power is refused by type instead of evaluated: a new maths surface no reader outside this repository is obliged to share.",
       "payload": {
         "closed": true,
         "edition": "oaif.units.candidate.1",
-        "exponents": {"m": 0.5, "s": -1},
+        "exponents": {"m": "0.5", "s": -1},
         "scale": {"denominator": 1, "numerator": 1},
         "symbol": "sqrt_m"
       }
