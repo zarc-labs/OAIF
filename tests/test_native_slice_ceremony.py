@@ -1,13 +1,17 @@
 """Gate for the shared native slice ceremony folded out of twenty slices (audit item D1).
 
 A fold is inert only if every folded slice keeps its signature, its refusal categories and its
-result document, so this reads oaif/native.py back instead of trusting the declaration table. Each
+result document, so this reads the native lane back instead of trusting the declaration table. Each
 table row must name a live public slice that dispatches with exactly its own profile, the table
 plus the explicit slices must account for every slice that runs the plan ceremony, and no slice
 that is nothing but the ceremony may stay spelled out. The behavioural cases substitute a recorder
 for each pinned exchange, so the plan, value and result refusals of every folded profile are
 re-run on a host where no native library is installed, which is the only place the shared
 sequence can be compared with the per-slice sequence it replaced.
+
+The lane is a facade over per-domain modules since the 3.0.0 split, so the census below walks all
+of them. Reading only ``oaif/native.py`` would shrink this gate to the four slices that stay there
+while still reporting itself as covering fifty.
 """
 import ast
 import unittest
@@ -16,8 +20,7 @@ from oaif.artifacts import REVIEW_VALUE_FORMAT
 from oaif.contract import ROOT, load, InvalidContract
 from oaif import native
 
-SRC = (ROOT/"oaif"/"native.py").read_text(encoding="utf-8")
-TREE = ast.parse(SRC)
+NATIVE_MODULES = sorted((ROOT/"oaif").glob("native*.py"))
 DOC = load(ROOT/"examples/bindings/observation.yaml")
 VALUES = ("0", "1", "305419896", "4294967295")
 CEREMONY = ("check_plan", "checked_value", "_result", "_exchange_slice")
@@ -33,7 +36,16 @@ def name_of(call):
     return getattr(call.func, "id", None) if isinstance(call, ast.Call) else None
 
 
-MODULE_FUNCS = {node.name: node for node in TREE.body if isinstance(node, ast.FunctionDef)}
+# name -> (module, FunctionDef) for every module-level function across the lane. A name defined
+# twice is refused rather than silently attributed to whichever module sorted first.
+MODULE_FUNCS = {}
+for _path in NATIVE_MODULES:
+    for _node in ast.parse(_path.read_text(encoding="utf-8")).body:
+        if isinstance(_node, ast.FunctionDef):
+            if _node.name in MODULE_FUNCS:
+                raise AssertionError(f"{_node.name} is a module-level function in both "
+                                     f"{MODULE_FUNCS[_node.name][0]} and {_path.name}")
+            MODULE_FUNCS[_node.name] = (_path.name, _node)
 
 
 def statements(node):
@@ -50,14 +62,14 @@ def runs_ceremony(node):
 
 
 def slice_functions():
-    """Every module-level function in native.py that runs the plan ceremony."""
-    return {name: node for name, node in MODULE_FUNCS.items()
+    """Every module-level function in the native lane that runs the plan ceremony."""
+    return {name: node for (name, (_, node)) in MODULE_FUNCS.items()
             if name != "_exchange_slice" and runs_ceremony(node)}
 
 
 def dispatches(name):
     """True when the slice body is the single dispatcher call naming its own profile."""
-    node = MODULE_FUNCS[name]
+    node = MODULE_FUNCS[name][1]
     if [arg.arg for arg in node.args.args] != ["contract", "p", "value"]:
         return False
     body = statements(node)
@@ -106,10 +118,26 @@ def folded_profiles():
 
 class NativeSliceCeremony(unittest.TestCase):
     def stub_exchange(self, profile):
-        """Swap one row's pinned exchange for a recorder, restored whichever way the case ends."""
+        """Swap one row's pinned exchange for a recorder, restored whichever way the case ends.
+
+        The double does what a real exchange does, which is more than append: it records an
+        observation. ``_result`` refuses a value document that names nothing read back off an
+        artifact, so a double that only collected the integer would make this module measure the
+        ledger instead of the folded sequence it exists to pin. What it records is labelled a double,
+        because the honest claim here is about order and shape, not about any library's behaviour.
+        """
         seen = []
+        recorded = dict(native.RECORDS)
+
+        def exchange(n):
+            seen.append(n)
+            native.measured(profile, "test double standing in for the pinned exchange", n,
+                            double_carried_octets=len(n.to_bytes(4, "big")))
+
         self.addCleanup(native.EXCHANGE_SLICES.__setitem__, profile, native.EXCHANGE_SLICES[profile])
-        native.EXCHANGE_SLICES[profile] = seen.append
+        self.addCleanup(native.RECORDS.clear)
+        self.addCleanup(native.RECORDS.update, recorded)
+        native.EXCHANGE_SLICES[profile] = exchange
         return seen
 
     def test_native_ceremony_rows_name_live_owning_slices(self):
@@ -122,7 +150,7 @@ class NativeSliceCeremony(unittest.TestCase):
                 self.assertTrue(dispatches(profile), f"{profile} does not dispatch to its own row")
                 exchange = native.EXCHANGE_SLICES[profile]
                 self.assertIn(getattr(exchange, "__name__", ""), MODULE_FUNCS,
-                              "a row's exchange is not a function this module defines")
+                              "a row's exchange is not a function the native lane defines")
         slices = {name for name in slice_functions() if dispatches(name)}
         self.assertEqual(slices, set(native.EXCHANGE_SLICES),
                          "a slice dispatches to the ceremony without a row, or a row owns no slice")
@@ -191,7 +219,7 @@ class NativeSliceCeremony(unittest.TestCase):
 
     def test_native_ceremony_dispatcher_decides_nothing(self):
         """The shared sequence holds no branch of its own beyond the fail-closed row guard."""
-        node = MODULE_FUNCS["_exchange_slice"]
+        node = MODULE_FUNCS["_exchange_slice"][1]
         strays = [item for item in ast.walk(node)
                   if isinstance(item, (ast.Try, ast.For, ast.While, ast.With, ast.Raise, ast.Yield))]
         self.assertEqual(strays, [], "the ceremony dispatcher gained control flow of its own")

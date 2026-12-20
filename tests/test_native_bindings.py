@@ -11,6 +11,29 @@ from oaif import native
 EX=ROOT/"examples/bindings/observation.yaml"
 VALUES=("0","1","305419896","4294967295")
 
+# oaif/native.py is a facade over per-domain modules since the 3.0.0 split, so a whole-file guard
+# that parses only the facade keeps passing over a shrinking slice of the code it was written for.
+# Every structural guard below walks the set instead, and names the module in what it reports.
+NATIVE_MODULES=sorted((ROOT/"oaif").glob("native*.py"))
+
+def native_text():
+    """The native lane's source, concatenated in module-name order."""
+    return "".join(path.read_text(encoding="utf-8") for path in NATIVE_MODULES)
+
+def native_nodes():
+    """(module name, node) for every AST node the native lane defines."""
+    for path in NATIVE_MODULES:
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            yield path.name,node
+
+def native_functions():
+    """name -> (module, FunctionDef) for every module-level function in the lane."""
+    found={}
+    for path in NATIVE_MODULES:
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if isinstance(node,ast.FunctionDef):found.setdefault(node.name,(path.name,node))
+    return found
+
 def requirement_pin(distribution):
     """The exact version the review environment pins for a distribution, or None.
 
@@ -110,9 +133,8 @@ def refusal_rows(first_label):
     a table where a row is not two string constants and a zero-argument lambda, or where the call is
     not structurally the expression its own label names.
     """
-    tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
     tables=[]
-    for node in ast.walk(tree):
+    for _,node in native_nodes():
         if not isinstance(node,ast.For) or not isinstance(node.target,ast.Tuple):continue
         if [getattr(t,"id",None) for t in node.target.elts]!=["label","action","answer"]:continue
         if not isinstance(node.iter,ast.Tuple) or not node.iter.elts:continue
@@ -281,7 +303,7 @@ class NativeBindings(unittest.TestCase):
         that make the port real: the product reaches both server classes, the harness reaches both
         session mechanisms, and the MCP test method contains no skip of any kind.
         """
-        shipped=(ROOT/"oaif"/"native.py").read_text(encoding="utf-8")
+        shipped=native_text()
         for spelling in ("from mcp.server.mcpserver import MCPServer",
                          "from mcp.server.fastmcp import FastMCP"):
             with self.subTest(server_import=spelling):
@@ -403,18 +425,17 @@ class NativeBindings(unittest.TestCase):
         reports nothing: the guard swallows its own finding. Every such probe must call the
         report after the guarded block, as the LIN and A2A slices already do.
         """
-        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
         swallowed=[]
-        for node in ast.walk(tree):
+        for module,node in native_nodes():
             if not isinstance(node,ast.Try):continue
             catches=any(h.type is None for h in node.handlers) or any(
                 isinstance(h.type,ast.Name) and h.type.id in ("ValueError","Exception")
                 for h in node.handlers)
             if not catches:continue
             statements=[c for s in node.body for c in ast.walk(s)]
-            swallowed+=[c.lineno for c in statements if isinstance(c,ast.Call)
+            swallowed+=[(module,c.lineno) for c in statements if isinstance(c,ast.Call)
                         and getattr(c.func,"id",None)=="fail"]
-        self.assertEqual(swallowed,[],f"refusal reports swallowable by their own guard at lines {swallowed}")
+        self.assertEqual(swallowed,[],f"refusal reports swallowable by their own guard at {swallowed}")
 
     def test_native_handlers_never_catch_interpreter_signals(self):
         """No slice may swallow the exceptions that end a process.
@@ -425,15 +446,14 @@ class NativeBindings(unittest.TestCase):
         nothing happened. The two review threads that used to do this report ordinary errors and let
         the signal end the thread, which the slice then sees as a wedged or absent responder.
         """
-        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
         broad=[]
-        for node in ast.walk(tree):
+        for module,node in native_nodes():
             if not isinstance(node,ast.ExceptHandler) or node.type is None:continue
             named=[node.type] if isinstance(node.type,ast.Name) else (
                 list(node.type.elts) if isinstance(node.type,ast.Tuple) else [])
             if any(isinstance(n,ast.Name) and n.id=="BaseException" for n in named):
-                broad.append(node.lineno)
-        self.assertEqual(broad,[],f"handlers catching BaseException at lines {broad}")
+                broad.append((module,node.lineno))
+        self.assertEqual(broad,[],f"handlers catching BaseException at {broad}")
 
     def test_native_socket_binds_only_take_the_kernel_assigned_port(self):
         """Every raw socket the slices bind asks for a port instead of claiming one it probed.
@@ -445,10 +465,10 @@ class NativeBindings(unittest.TestCase):
         middleware that offers no public way to read its own assignment back, and this guard is
         what stops a new leg from re-introducing the probe-then-rebind shape.
         """
-        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
-        # Names the file assigns from some socket's own getsockname(), e.g. ``port=probe.getsockname()[1]``.
-        borrowed=set()
-        for node in ast.walk(tree):
+        # Names a module assigns from some socket's own getsockname(), e.g. ``port=probe.getsockname()[1]``.
+        # Scoped per module: ``borrowed`` is a name, and two files may reuse one for different things.
+        borrowed={module:set() for module,_ in native_nodes()}
+        for module,node in native_nodes():
             if not isinstance(node,ast.Assign) or len(node.targets)!=1:continue
             target=node.targets[0]
             if not isinstance(target,ast.Name):continue
@@ -456,24 +476,25 @@ class NativeBindings(unittest.TestCase):
             while isinstance(walk,ast.Subscript):walk=walk.value
             if isinstance(walk,ast.Call) and isinstance(walk.func,ast.Attribute) \
                     and walk.func.attr=="getsockname":
-                borrowed.add(target.id)
+                borrowed[module].add(target.id)
         probed=[]
-        for node in ast.walk(tree):
+        seen_bind=False
+        for module,node in native_nodes():
             if not isinstance(node,ast.Call) or not isinstance(node.func,ast.Attribute) \
                     or node.func.attr!="bind" or not node.args:continue
+            seen_bind=True
             port=node.args[0]
             if not isinstance(port,ast.Tuple) or len(port.elts)<2:continue
             slot=port.elts[1]
             if isinstance(slot,ast.Constant) and slot.value==0:continue
-            if isinstance(slot,ast.Name) and slot.id in borrowed:
-                probed.append((node.lineno,slot.id))
+            if isinstance(slot,ast.Name) and slot.id in borrowed[module]:
+                probed.append((module,node.lineno,slot.id))
                 continue
-            probed.append((node.lineno,ast.dump(slot)))
+            probed.append((module,node.lineno,ast.dump(slot)))
         self.assertEqual(probed,[],f"sockets bound to a port they did not reserve at {probed}")
         # The positive control: the guard reads real binds, so an unguarded ``bind(("127.0.0.1", 0))``
         # must be present for the empty list above to mean anything.
-        self.assertTrue(any(isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)
-                            and n.func.attr=="bind" for n in ast.walk(tree)),
+        self.assertTrue(seen_bind,
                         "no socket bind remains in the slices, so this guard measures nothing")
 
     def test_native_reports_no_pinned_expression_as_text(self):
@@ -484,12 +505,11 @@ class NativeBindings(unittest.TestCase):
         then describes a call the file does not contain. Every reviewed out-of-domain case is now a
         real expression in a table row, so this guard is what keeps the property global.
         """
-        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
         dynamic=[]
-        for node in ast.walk(tree):
+        for module,node in native_nodes():
             if not isinstance(node,ast.Call):continue
             name=getattr(node.func,"id",None) or getattr(node.func,"attr",None)
-            if name in ("eval","exec","compile"):dynamic.append((node.lineno,name))
+            if name in ("eval","exec","compile"):dynamic.append((module,node.lineno,name))
         self.assertEqual(dynamic,[],f"expressions evaluated from text at {dynamic}")
 
     def test_native_cuda_handle_wrapper_refusals_are_live_calls(self):
@@ -550,22 +570,22 @@ class NativeBindings(unittest.TestCase):
         handler now binds the exception and puts its class name in what it records, or it sits behind a
         BROKEN_PROBE handler that reports the names which can only mean the probe itself broke.
         """
-        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
         silent=[]
-        for node in ast.walk(tree):
+        broad_seen=False
+        for module,node in native_nodes():
             if not isinstance(node,ast.Try):continue
             for handler in node.handlers:
                 if not (isinstance(handler.type,ast.Name) and handler.type.id=="Exception"):continue
+                broad_seen=True
                 used=handler.name is not None and any(
                     isinstance(n,ast.Name) and n.id==handler.name
                     for statement in handler.body for n in ast.walk(statement))
                 guarded=any(h.type is not None and "BROKEN_PROBE" in ast.unparse(h.type)
                             for h in node.handlers if h is not handler)
-                if not (used or guarded):silent.append(handler.lineno)
-        self.assertEqual(silent,[],f"handlers discarding the exception they caught at lines {silent}")
+                if not (used or guarded):silent.append((module,handler.lineno))
+        self.assertEqual(silent,[],f"handlers discarding the exception they caught at {silent}")
         # Positive control: broad handlers exist, so an empty list above is a statement about them.
-        self.assertTrue(any(isinstance(h,ast.ExceptHandler) and isinstance(h.type,ast.Name)
-                            and h.type.id=="Exception" for h in ast.walk(tree)),
+        self.assertTrue(broad_seen,
                         "no broad handler remains in the slices, so this guard measures nothing")
 
     def test_native_library_presence_is_recorded_never_a_verdict(self):
@@ -578,11 +598,10 @@ class NativeBindings(unittest.TestCase):
         spellings, so the loader can resolve a library the layer then refuses to open. Presence is now
         recorded per profile under ENVIRONMENT and written into the drift message it would explain.
         """
-        tree=ast.parse((ROOT/"oaif"/"native.py").read_text(encoding="utf-8"))
-        functions={n.name:n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)}
+        functions=native_functions()
         recorded=[]
         for name in ("_cuda_host_bindings_exchange","_rocm_host_bindings_exchange"):
-            leg=functions[name]
+            module,leg=functions[name]
             called=[c for c in ast.walk(leg) if isinstance(c,ast.Call)
                     and getattr(c.func,"id",None)=="_loader_observation"]
             self.assertEqual(len(called),1,f"{name} records {len(called)} loader observations")
@@ -594,14 +613,14 @@ class NativeBindings(unittest.TestCase):
                         for c in ast.walk(node.test) if isinstance(c,ast.Call)):
                     recorded.append((name,node.lineno))
         self.assertEqual(recorded,[],f"library presence still decides an outcome at {recorded}")
-        helper=functions["_loader_observation"]
+        _,helper=functions["_loader_observation"]
         self.assertTrue(any(isinstance(c,ast.Call) and getattr(c.func,"attr",None)=="find_library"
                             for c in ast.walk(helper)),"the loader probe no longer asks the loader")
         written=[t for n in ast.walk(helper) if isinstance(n,ast.Assign)
                  for t in n.targets if isinstance(t,ast.Subscript)
                  and getattr(t.value,"id",None)=="ENVIRONMENT"]
         self.assertEqual(len(written),1,"the observation is not recorded under ENVIRONMENT")
-        self.assertIn("ENVIRONMENT",{getattr(t,"id",None) for n in ast.walk(tree)
+        self.assertIn("ENVIRONMENT",{getattr(t,"id",None) for _,n in native_nodes()
                                     if isinstance(n,ast.Assign) for t in n.targets})
 
 

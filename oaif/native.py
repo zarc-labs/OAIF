@@ -923,37 +923,6 @@ def _rocm_host_bindings_exchange(n):
 def rocm_host_bindings_u32(contract,p,value):
     """Encode and dissect one observation in the pinned HIP binding layer's host-side tables, which refuse every runtime-facing call."""
     return _exchange_slice(contract,p,value,"rocm_host_bindings_u32")
-# One row per native slice whose entire body is the shared ceremony: the profile -> the
-# pinned library's own exchange, called with the checked observation. This is the only place
-# a folded slice's exchange is stated, and ``_exchange_slice`` is the only holder of the
-# sequence, so adding a slice of this shape is one row plus a three-line signature instead of
-# a further restatement of plan checking, value checking and result construction. Each value
-# is a real reference to a function defined above, so a renamed exchange is an import-time
-# NameError rather than a row that silently dispatches to nothing.
-EXCHANGE_SLICES={
-    "a2a_jsonrpc_u32":_a2a_observation_exchange,
-    "amqp1_message_u32":_amqp_exchange,
-    "someip_message_u32":_someip_exchange,
-    "ethercat_dlpdu_u32":_ethercat_exchange,
-    "ptp_v2_timing_u32":_ptp_exchange,
-    "enip_tcp_cip_u32":_enip_exchange,
-    "profinet_dcp_rtc_u32":_profinet_exchange,
-    "ble_att_u32":_ble_att_exchange,
-    "odx_dop_u32":_odx_exchange,
-    "xcp_can_u32":_xcp_exchange,
-    "a2l_description_u32":_a2l_description_exchange,
-    "ais140_packet_u32":_ais140_exchange,
-    "tsn_8021q_frame_u32":_tsn_8021q_frame_exchange,
-    "matter_tlv_u32":_matter_exchange,
-    "cuda_host_bindings_u32":_cuda_host_bindings_exchange,
-    "rocm_host_bindings_u32":_rocm_host_bindings_exchange,
-    "ros2_cdr_u32":_ros2_cdr_exchange,
-    "franca_idl_u32":_franca_idl_exchange,
-    "osi_sensor_view_u32":_osi_sensor_view_exchange,
-    "openscenario_u32":_openscenario_exchange,
-}
-
-
 EXCHANGE_SLICES.update(
 # One row per native slice whose entire body is the shared ceremony: the profile -> the
 # pinned library's own exchange, called with the checked observation. ``oaif/native_ceremony.py``
@@ -962,6 +931,11 @@ EXCHANGE_SLICES.update(
 # plan checking, value checking and result construction. Each value is a real reference to a
 # function the import above resolved, so a renamed exchange is an import-time NameError rather than
 # a row that silently dispatches to nothing.
+#
+# ``update`` on the imported dictionary, never a rebinding of the name: ``native_ceremony`` reads the
+# object it created at module scope, so ``EXCHANGE_SLICES = {...}`` here would point this module's
+# name at a fresh dict while the dispatcher's stayed empty, and every folded slice would refuse with
+# "no pinned exchange is declared" while this file still read as a complete table.
     {
         "a2a_jsonrpc_u32":_a2a_observation_exchange,
         "amqp1_message_u32":_amqp_exchange,
