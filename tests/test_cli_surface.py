@@ -442,8 +442,11 @@ class CliSurface(unittest.TestCase):
                         "the consolidated test campaign left the required job")
         self.assertIsInstance(job["timeout-minutes"], int)
         # The consolidated run is the only verdict this repository has, so a second push to the same
-        # head must queue behind it rather than cancel it, and the job needs no write scope.
-        self.assertEqual(workflow["permissions"], {"contents": "read"})
+        # head must queue behind it rather than cancel it. The write scope is the one this job spends
+        # and no other: OAIF-QA-037 found the evidence artifact published -- or asked to be -- under a
+        # grant that could not create it, so `actions: write` is now part of the pinned least privilege
+        # and any further scope still turns this red.
+        self.assertEqual(workflow["permissions"], {"contents": "read", "actions": "write"})
         self.assertIs(workflow["concurrency"]["cancel-in-progress"], False,
                       "a cancelled required-check run leaves the branch with no verdict to merge on")
         self.assertIn("${{ github.ref }}", workflow["concurrency"]["group"],
