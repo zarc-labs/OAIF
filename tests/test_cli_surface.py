@@ -84,6 +84,167 @@ def module_names():
     return sorted(path.stem for path in PKG.glob("*.py"))
 
 
+PORTABLE = REPO / "verify-portable.yml"
+RUNTIME_PINS = ROOT / "requirements.txt"
+VERIFICATION_PINS = ROOT / "requirements-verification.txt"
+# ``from tests.probe_bounds import ...`` names the directory, not a distribution, and ``oaif`` is
+# this package. Neither is something a portable cell can be missing.
+FIRST_PARTY = {"oaif", "tests"}
+# The one import name in this suite that differs from the distribution pip installs.
+IMPORT_ALIAS = {"yaml": "pyyaml"}
+NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+                "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13,
+                "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18,
+                "nineteen": 19, "twenty": 20}
+HEADER_BULLET = (re.compile(r"#\s\*\s+(.*)"), re.compile(r"#\s{3,}(\S.*)"))
+SUMMARY_BULLET = (re.compile(r'echo\s+"-\s+(.*)'), re.compile(r'echo\s+"\s{2,}(\S.*)'))
+
+
+def dist_name(name):
+    name = name.lower().replace("_", "-")
+    return IMPORT_ALIAS.get(name, name)
+
+
+def requirement_names(path):
+    """The distributions one requirements file pins, read the way its install step reads it."""
+    names = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith(("#", "-")):
+            continue
+        match = EXACT_PIN.match(line)
+        name = match.group("name") if match else re.split(r"[<>=!;\[ ]", line, maxsplit=1)[0]
+        if name:
+            names.add(dist_name(name))
+    return names
+
+
+def import_roots(path):
+    """Every import root a module mentions, including the ones written inside its functions."""
+    roots = set()
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Import):
+            roots.update(alias.name.split(".")[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and not node.level and node.module:
+            roots.add(node.module.split(".")[0])
+    return roots
+
+
+def tests_import_roots():
+    return {path.stem: import_roots(path) for path in (ROOT / "tests").glob("*.py")}
+
+
+def beyond_runtime_pins(stem, imports, stdlib, runtime):
+    """Distributions this test module reaches that ``requirements.txt`` does not pin.
+
+    The walk crosses sibling test modules, because ``tests`` is not a package: a module that borrows
+    a helper from a sibling inherits that sibling's imports the moment ``discover`` imports the file,
+    which is how a module with no vendor import of its own can still be unrunnable in a cell.
+    """
+    stems, seen, stack, beyond = set(imports), {stem}, [stem], set()
+    while stack:
+        for root in imports[stack.pop()]:
+            if root in stems:
+                if root not in seen:
+                    seen.add(root)
+                    stack.append(root)
+            elif root not in stdlib and root not in FIRST_PARTY and dist_name(root) not in runtime:
+                beyond.add(dist_name(root))
+    return beyond
+
+
+def portable_module_loop(text):
+    """The ``for module in`` list of the job that runs it, read from that file."""
+    block = re.search(r"for module in (.*?)\n\s*done", text, re.S)
+    if not block:
+        raise AssertionError("verify-portable.yml no longer runs a ``for module in`` loop, so the "
+                             "matrix scope cannot be read; the gate parses the loop, never a copy")
+    return set(re.findall(r"\btest_[a-z0-9_]+\b", block.group(1)))
+
+
+def portable_bullets(lines, opener, closer, shapes):
+    """Bullet bodies of one exclusion block, each joined across its continuation lines."""
+    first = next((i for i, line in enumerate(lines) if opener in line), None)
+    if first is None:
+        raise AssertionError(f"verify-portable.yml no longer has a {opener!r} block; the exclusions "
+                             "it publishes are the other half of this scope")
+    start, carry = shapes
+    bullets, current = [], None
+    for raw in lines[first + 1:]:
+        line = raw.replace("\\`", "`").rstrip()
+        if closer and closer in line:
+            break
+        head, tail = start.match(line.strip()), carry.match(line.strip())
+        if head:
+            if current:
+                bullets.append(current)
+            current = head.group(1)
+        elif tail and current is not None:
+            current = current + " " + tail.group(1)
+        elif current:
+            bullets.append(current)
+            current = None
+    if current:
+        bullets.append(current)
+    return [re.sub(r"`([^`]*)`", r"\1", bullet).strip().strip('"').strip() for bullet in bullets]
+
+
+def stated_count(text):
+    """A count the bullet states as "(13 modules)" or as a leading word, or None when it states none."""
+    match = (re.search(r"\((\d+|[a-z]+)\s+modules?\)", text)
+             or re.match(r"(\d+|[A-Za-z]+)\s+\S+\s+modules?\b", text))
+    if not match:
+        return None
+    token = match.group(1)
+    return int(token) if token.isdigit() else NUMBER_WORDS.get(token.lower())
+
+
+def portable_scope(text, modules, imports, stdlib, runtime, verification):
+    """Measure the matrix's declared scope against the modules that exist.
+
+    Returns six name sets and one count pair, every one of them empty when the file accounts for
+    the tree exactly: stale loop entries, native-family modules the count sentence misstates, modules
+    run and declared at once, modules neither run nor declared, individually-declared modules that
+    are also in the loop, and individually-declared modules whose stated reason has no witness in
+    this tree. Nothing is compared with a literal copied into this file.
+    """
+    loop = portable_module_loop(text)
+    lines = text.splitlines()
+    summary = portable_bullets(lines, "### Not measured here", "### What a pass", SUMMARY_BULLET)
+    header = portable_bullets(lines, "Declared exclusions", "on:", HEADER_BULLET)
+    family = sorted(name for name in modules if name.startswith("test_native_"))
+    family_bullets = [bullet for bullet in summary if "test_native_*" in bullet]
+    excluded_family = [name for name in family if name not in loop]
+    stale = sorted(loop - set(modules))
+    double_booked = sorted(loop & set(excluded_family))
+    declared = {name for bullet in summary if "test_native_*" not in bullet
+                for name in re.findall(r"\btest_[a-z0-9_]+\b", bullet) if name in modules}
+    unaccounted = sorted(set(modules) - loop - set(excluded_family) - declared)
+    unsupported, count_claims = [], []
+    for label, bullets in (("summary", summary), ("header", header)):
+        bullet = [b for b in bullets if "test_native_*" in b]
+        count_claims.append((label, stated_count(bullet[0]) if bullet else None))
+        for name in sorted(declared - set(excluded_family)):
+            bullet = next(b for b in summary if "test_native_*" not in b and name in b)
+            reached = beyond_runtime_pins(name, imports, stdlib, runtime)
+            names = set(re.findall(r"[a-z_][a-z0-9_.]*", bullet))
+            paths = re.findall(r"(oaif/[a-z_]+\.py)", bullet)
+            present = {path for path in paths if (ROOT / path).is_file()}
+            symbols = {symbol for path in present
+                       for symbol in names if symbol in (ROOT / path).read_text(encoding="utf-8")}
+            if not (reached & verification or names & (verification - runtime) or symbols):
+                unsupported.append(name)
+    family_unsupported = []
+    for name in excluded_family:
+        text_of_module = (ROOT / "tests" / (name + ".py")).read_text(encoding="utf-8")
+        if not re.search(r"\bnative\.[A-Za-z_]", text_of_module):
+            family_unsupported.append(name)
+    return dict(loop=loop, summary=summary, header=header, stale=stale, declared=declared,
+                unaccounted=unaccounted, double_booked=double_booked, unsupported=unsupported,
+                family_unsupported=family_unsupported,
+                count_claims=count_claims, excluded_family=excluded_family, family=family)
+
+
 def site_secret_shapes():
     """The refusal set of tests/test_status.py, read from that file instead of restated here.
 
@@ -601,6 +762,98 @@ class CliSurface(unittest.TestCase):
             self.assertNotIn("--require-hashes", command,
                              "hash enforcement needs hashes the pin files do not carry")
             self.assertNotIn("--no-deps", command, "installing without dependencies would hide the drift")
+
+    def test_cli_portable_matrix_accounts_for_every_test_module(self):
+        """A test module must be run by the portable matrix or declared absent from it, never neither.
+
+        ``verify-portable.yml`` says its loop is "named rather than globbed, so adding a test module
+        cannot join the portable lane by accident". Measured, that protection ran one way only. The
+        matrix shipped at 48 modules with 31 listed and 17 declared; five lanes later the tree holds
+        more modules than the file accounts for, and a module can leave the portable scope silently
+        simply by never having entered it. `portable_scope` measures the whole bookkeeping, and each
+        expectation below is empty exactly when the file's declared scope and the modules on disk are
+        the same set.
+
+        Nothing here is a count copied from the workflow. The loop, both exclusion blocks, both
+        requirement files and the ``tests`` directory are read at run time, so the gate cannot agree
+        with the file by construction; the controls at the end perturb the file's text and show that
+        each of the five refusals is live.
+        """
+        imports = tests_import_roots()
+        modules = sorted(stem for stem in imports if stem.startswith("test_"))
+        stdlib, runtime = set(sys.stdlib_module_names), requirement_names(RUNTIME_PINS)
+        verification = requirement_names(VERIFICATION_PINS)
+        text = PORTABLE.read_text(encoding="utf-8")
+        scope = portable_scope(text, modules, imports, stdlib, runtime, verification)
+        loop, declared = scope["loop"], scope["declared"]
+
+        self.assertGreater(len(modules), 45, "the tests directory census is not reading the suite")
+        self.assertGreater(len(loop), 25, "the loop census is not reading the workflow")
+        self.assertGreater(len(verification - runtime), 20,
+                           "the two requirement files are being read as one, so nothing below can "
+                           "distinguish a runtime pin from a verification pin")
+        self.assertEqual(scope["stale"], [], "verify-portable.yml runs modules that tests/ does not "
+                         "hold; a deleted module leaves the loop stale and the scope overstates")
+        self.assertEqual(scope["unaccounted"], [], "these test modules are neither in the portable "
+                         "loop nor named in its declared exclusions: run them, or write the reason "
+                         "they are not measured here")
+        self.assertEqual(scope["double_booked"], [], "a module is both excluded by the native-family "
+                         "bullet and present in the loop, so the two statements cannot both be read")
+        self.assertEqual(scope["unsupported"], [], "these declared exclusions give no reason this "
+                         "tree can check: name a distribution only requirements-verification.txt "
+                         "pins, a sibling import that reaches one, or a refusal the cited module "
+                         "really contains")
+        self.assertEqual(scope["family_unsupported"], [], "these modules hide behind the "
+                         "``test_native_*`` exclusion without exercising ``native.`` anywhere, so "
+                         "they are not native slices and belong in the loop or in their own bullet")
+        for label, stated in scope["count_claims"]:
+            self.assertEqual(stated, len(scope["excluded_family"]),
+                             f"the {label} block states {stated} excluded native modules; the census "
+                             f"of ``test_native_*`` outside the loop is {len(scope['excluded_family'])}"
+                             f" - the scope moved and the prose did not")
+        self.assertIn("test_native_slice_ceremony", loop, "the exclusion block still names this "
+                      "module as the exception included in the loop, but the loop no longer runs it")
+
+        def cited(bullets):
+            """Test-module names a bullet cites as scope, ignoring the ones written as file paths."""
+            return {name for bullet in bullets
+                    for name in re.findall(r"\btest_[a-z0-9_]+\b",
+                                           re.sub(r"[\w/.-]*\.py", "", bullet))
+                    if name in set(modules)}
+
+        self.assertEqual(cited(scope["header"]), cited(scope["summary"]),
+                         "the file header and the run summary publish different exclusion lists; a "
+                         "reader of a run sees only the second")
+        for name in sorted(loop & set(modules)):
+            with self.subTest(module=name):
+                self.assertEqual(sorted(beyond_runtime_pins(name, imports, stdlib, runtime)), [],
+                                 f"{name} is in the portable loop but reaches a distribution "
+                                 "requirements.txt does not pin, so a cell that installs only that "
+                                 "file cannot run it")
+
+        removed = text.replace("            test_baseline \\\n", "")
+        self.assertIn("test_baseline", portable_scope(removed, modules, imports, stdlib, runtime,
+                                                      verification)["unaccounted"],
+                      "control: dropping a module from the loop must read as unaccounted")
+        invented = text.replace("            test_baseline \\\n",
+                                "            test_baseline \\\n            test_module_absent_here \\\n")
+        self.assertIn("test_module_absent_here",
+                      portable_scope(invented, modules, imports, stdlib, runtime,
+                                     verification)["stale"],
+                      "control: a loop entry naming no module on disk must read as stale")
+        miscounted = text.replace("Thirteen \\`test_native_*\\`", "Twelve \\`test_native_*\\`")
+        wrong = portable_scope(miscounted, modules, imports, stdlib, runtime, verification)
+        self.assertIn(("summary", 12), wrong["count_claims"],
+                      "control: a family count that disagrees with the census must be caught")
+        unproven = text.replace("\\`oaif/qualification.py\\` refuses secure artifact intake where "
+                                "\\`os.O_NOFOLLOW\\` is absent",
+                                "\\`oaif/elsewhere.py\\` declines these on a cold moon")
+        self.assertEqual(text.count("\\`oaif/qualification.py\\` refuses secure artifact intake where "
+                                    "\\`os.O_NOFOLLOW\\` is absent"), 1,
+                         "control anchor: the summary sentence this arm perturbs is not the one shipped")
+        self.assertIn("test_qualification", portable_scope(unproven, modules, imports, stdlib,
+                                                           runtime, verification)["unsupported"],
+                      "control: an exclusion whose reason names nothing real must be refused")
 
     def test_cli_dependabot_groups_updates_and_names_the_regeneration(self):
         """Dependabot proposals must arrive bounded, and only with keys the schema documents.
