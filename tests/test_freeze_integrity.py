@@ -27,7 +27,6 @@ something concrete about the checkout instead of passing silently.
 import hashlib
 import json
 import re
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path, PurePosixPath
@@ -38,6 +37,12 @@ from oaif import baseline, digest_index
 from oaif.baseline import COUNTS, MANIFEST, VERDICT_RELATIONS, file_identity
 from oaif.contract import MAX_BYTES, ROOT, InvalidContract, load, read_local_schema
 from oaif.digest_index import ARTIFACT_SET, read_artifact
+# Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
+# puts only the repository root there. The git probes below are bounded (OAIF-QA-020).
+try:
+    from probe_bounds import GIT_BOUND_SECONDS, check_output_bounded, run_bounded
+except ImportError:
+    from tests.probe_bounds import GIT_BOUND_SECONDS, check_output_bounded, run_bounded
 
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
@@ -63,13 +68,14 @@ def ledger_rows():
 
 def git(*args):
     """Run git plumbing in this repository and return stdout bytes."""
-    return subprocess.run(["git", *args], cwd=ROOT, check=True,
-                          capture_output=True).stdout
+    return check_output_bounded(["git", *args], cwd=ROOT, capture_output=True,
+                                bound=GIT_BOUND_SECONDS)
 
 
 def git_rc(*args):
     """Run git plumbing and return only its exit status."""
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True).returncode
+    return run_bounded(["git", *args], cwd=ROOT, capture_output=True,
+                       bound=GIT_BOUND_SECONDS).returncode
 
 
 def tracked_paths():
@@ -97,11 +103,12 @@ def object_digests(lookups):
     """
     names = sorted(lookups)
     payload = "".join(lookups[n] + "\n" for n in names).encode("utf-8")
-    stream = subprocess.Popen(["git", "cat-file", "--batch"], cwd=ROOT,
-                              stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                              stderr=subprocess.PIPE)
-    out, err = stream.communicate(payload)
-    if stream.returncode != 0:
+    # The payload is fed through the bounded runner: a bare communicate(payload, timeout=...)
+    # would leave a stalled cat-file unreaped, which is the stall OAIF-QA-020 is about.
+    done = run_bounded(["git", "cat-file", "--batch"], cwd=ROOT, input=payload,
+                       capture_output=True, bound=GIT_BOUND_SECONDS)
+    out, err = done.stdout, done.stderr
+    if done.returncode != 0:
         raise AssertionError(f"git cat-file --batch failed: {err.decode()[:200]}")
     cursor = 0
     results = {}
