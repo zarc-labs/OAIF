@@ -10,6 +10,7 @@ from __future__ import annotations
 from .contract import fail
 from .wire import checked_value
 from .native_ceremony import _dissected_as_message, _exchange_slice, _loopback_port, _result, _scapy_pinned, check_plan
+from .native_evidence import blocked, measured
 
 
 def zenoh_keyexpr_u32(contract,p,value):
@@ -29,21 +30,35 @@ def zenoh_keyexpr_u32(contract,p,value):
     config.insert_json5("scouting/multicast/enabled","false")
     session=zenoh.open(config)
     received=[]
+    octets=[]
     key="oaif/review/"+p["contract"]["sha256"]+"/"+p["member"]
+    # The callback keeps the octet count the sample carried as well as the decoded integer: the
+    # subscriber's own reading of how many bytes arrived is the delivery evidence, and the integer
+    # alone is what the slice was handed.
+    def take(sample):
+        body=bytes(sample.payload)
+        octets.append(len(body))
+        received.append(int.from_bytes(body,"little"))
     try:
-        subscriber=session.declare_subscriber(
-            key,lambda sample:received.append(
-                int.from_bytes(bytes(sample.payload),"little")))
+        subscriber=session.declare_subscriber(key,take)
         publisher=session.declare_publisher(key)
         try:
-            publisher.put(struct.pack("<I",n))
+            carried=struct.pack("<I",n)
+            publisher.put(carried)
             deadline=time.time()+10
             while not received and time.time()<deadline:time.sleep(0.02)
         finally:
             publisher.undeclare();subscriber.undeclare()
     finally:
         session.close()
-    if len(received)!=1:fail("native","Zenoh delivery did not complete exactly once")
+    if len(received)!=1:
+        blocked("zenoh_keyexpr_u32","the publication this session's own subscriber was to take",
+            "one sample delivered on the key expression",
+            "the subscriber took %d samples before the deadline"%len(received))
+        fail("native","Zenoh delivery did not complete exactly once")
+    measured("zenoh_keyexpr_u32","the payload octets a local Zenoh subscriber took from its own publisher",
+        received[0],samples_delivered=len(received),delivered_octets=octets[0],
+        published_octets=len(carried),probed_endpoint_port=port)
     return _result(contract,p,received[0])
 
 def opcua_variable_u32(contract,p,value):
@@ -69,10 +84,14 @@ def opcua_variable_u32(contract,p,value):
                 forward=int(await local.read_value())
                 await local.write_value(n)
                 backward=int(await remote.read_value())
-        return forward,backward
-    forward,backward=asyncio.run(asyncio.wait_for(exchange(),timeout=60))
+        # The port and the namespace index leave the exchange with the two read values: the index is
+        # the one the running server assigned to the review namespace, which nothing in the plan knows.
+        return forward,backward,port,index
+    forward,backward,port,namespace=asyncio.run(asyncio.wait_for(exchange(),timeout=60))
     if (forward,backward)!=(n,n):
         fail("native","OPC UA client/server exchange differs from the observation")
+    measured("opcua_variable_u32","the opc.tcp server's variable node read back across the loopback session",
+        forward,server_read_back=backward,namespace_index=namespace,probed_endpoint_port=port)
     return _result(contract,p,forward)
 
 _UAMQP="1.6.11"
@@ -88,6 +107,8 @@ def _amqp_exchange(n):
     import importlib.metadata as metadata
     from uamqp import Message,MessageBodyType
     if metadata.version("uamqp")!=_UAMQP:
+        blocked("amqp1_message_u32","the pinned uamqp AMQP 1.0 message codec","uamqp=="+_UAMQP,
+            "this host carries uamqp "+metadata.version("uamqp"))
         fail("native",f"uamqp {_UAMQP} is the pinned AMQP 1.0 implementation, found {metadata.version('uamqp')}")
     props={"oaif":"observation","profile":"amqp1_message_u32"}
     data=_amqp_bytes(Message(body=[[b"observation",n]],application_properties=props))
@@ -126,6 +147,14 @@ def _amqp_exchange(n):
         fail("native","the pinned codec accepted a plain dictionary header")
     except AttributeError:
         pass
+    # What the codec answered is the octet framing of each section it built: the same observation
+    # encoded as a data section, as an AmqpValue and as two sections, plus the two sizes whose
+    # ordering the guard above proved depends on the integer rather than on the framing.
+    measured("amqp1_message_u32","the uamqp codec's own encoded and re-dissected message sections",n,
+        data_section_octets=len(data),data_section_descriptor=data[:3].hex(),
+        amqp_value_octets=len(value),second_data_section_octets=len(sections),
+        widest_observation_octets=len(widest),zero_valued_observation_octets=len(narrowest),
+        application_properties_dissected=len(seen))
 
 def amqp1_message_u32(contract,p,value):
     """Encode and dissect one observation with the pinned AMQP 1.0 message codec."""
@@ -180,6 +209,13 @@ def _someip_exchange(n):
             fail("native",f"a {key} of {value} was accepted by the pinned model rather than refused")
     for cut in (6,12):
         if _dissected_as_message(SOMEIP,b[:cut],"srv_id",0x1234):fail("native",f"a {cut}-byte buffer was dissected as a SOME/IP message with its service identifier intact")
+    # The readings are the framing the model produced and the header it dissected back out of it: the
+    # length field the encoder wrote, the identifier octets it placed first, and the dissected header.
+    measured("someip_message_u32","the scapy SOME/IP model's own encoded and re-dissected message",n,
+        message_octets=len(b),declared_length_field=int.from_bytes(b[4:8],"big"),
+        identifier_octets=b[:4].hex(),dissected_header=list(head),
+        dissected_payload_sections=len(carried),conditional_block_octets=len(wide),
+        service_discovery_entry_octets=len(entry))
 
 def someip_message_u32(contract,p,value):
     """Encode and dissect one observation with the pinned AUTOSAR SOME/IP message model."""

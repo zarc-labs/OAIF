@@ -13,6 +13,7 @@ import tempfile
 from .contract import canonical, fail
 from .wire import PROFILE_VERSION, checked_value
 from .native_ceremony import BROKEN_PROBE, _exchange_slice, _executor, _result, check_plan
+from .native_evidence import blocked, measured
 
 
 def _mcp_server(name):
@@ -28,6 +29,12 @@ def _mcp_server(name):
         from mcp.server.mcpserver import MCPServer
     except ModuleNotFoundError as err:
         if err.name not in ("mcp.server.mcpserver", "mcp.server.mcpserver.server"):
+            # The one absence this module owns a raise for: the mcp distribution itself is not
+            # installed, so no server object exists to register a resource on. The refusal the caller
+            # sees is the original ModuleNotFoundError, unchanged; the ledger only gains the name of
+            # what was looked for.
+            blocked("mcp_resource_u32","the MCP SDK's high-level server object","the mcp distribution",
+                "neither mcp.server.mcpserver nor mcp.server.fastmcp is importable on this host")
             raise
         from mcp.server.fastmcp import FastMCP
         return FastMCP(name)
@@ -41,6 +48,14 @@ def mcp_resource(contract,p,value):
     @server.resource(uri,mime_type="application/json")
     def observation():
         return canonical(_result(contract,p,n)).decode("utf-8")
+    # The reading is the server class the installed release actually built and the address it took
+    # the resource at: which of MCPServer or FastMCP answers is a property of this host's mcp major,
+    # and the resource only exists because the SDK accepted the registration. It is recorded here
+    # rather than inside the callback because ``_result`` accounts for the observation before it
+    # builds the document, which the SDK only does when a client reads the resource.
+    measured("mcp_resource_u32","the read-only resource the installed MCP SDK registered on its server",
+        n,server_class=type(server).__name__,server_module=type(server).__module__,
+        resource_uri=uri,resource_uri_octets=len(uri))
     return server,uri
 
 GRPC_PROTO=(
@@ -62,8 +77,12 @@ def grpc_unary_u32(contract,p,value):
         root=Path(td)
         (root/"observation.proto").write_text(GRPC_PROTO,encoding="utf-8")
         from grpc_tools import protoc
-        if protoc.main(["oaif","-I",str(root),"--python_out="+str(root),
-                        "--grpc_python_out="+str(root),str(root/"observation.proto")])!=0:
+        generated=protoc.main(["oaif","-I",str(root),"--python_out="+str(root),
+                        "--grpc_python_out="+str(root),str(root/"observation.proto")])
+        if generated!=0:
+            blocked("grpc_unary_u32","the protoc front-end the pinned grpcio-tools ships",
+                "a generated observation_pb2 and observation_pb2_grpc pair",
+                "the compiler exited %d on the authored service"%generated)
             fail("native","gRPC service code generation failed")
         import grpc
         sys.path.insert(0,str(root))
@@ -77,7 +96,11 @@ def grpc_unary_u32(contract,p,value):
             # Bind whatever port the transport reserves instead of probing one: a probed number is
             # released the moment the probe closes, so another process can claim it before here.
             bound=server.add_insecure_port("127.0.0.1:0")
-            if not bound:fail("native","gRPC refused a loopback bind")
+            if not bound:
+                blocked("grpc_unary_u32","the gRPC server's loopback listener",
+                    "a port the kernel assigns to 127.0.0.1:0",
+                    "add_insecure_port answered %r instead of a bound port"%bound)
+                fail("native","gRPC refused a loopback bind")
             server.start()
             try:
                 with grpc.insecure_channel("127.0.0.1:%d"%bound) as channel:
@@ -85,6 +108,12 @@ def grpc_unary_u32(contract,p,value):
                     reply=pb2g.ObservationStub(channel).Read(
                         pb2.ObservationRequest(value=n),timeout=10)
                     if reply.value!=n:fail("native","gRPC reply differs")
+                    # ``bound`` is the number the kernel handed this listener, not one a probe released
+                    # beforehand, so it is a reading of the harness; the reply's own class is the stub
+                    # the codegen step built.
+                    measured("grpc_unary_u32","the unary reply the loopback service sent back on the port it was assigned",
+                        reply.value,bound_port=bound,reply_type=type(reply).__name__,
+                        proto_source_octets=len(GRPC_PROTO))
                     return _result(contract,p,reply.value)
             finally:
                 server.stop(0)
@@ -126,6 +155,12 @@ def graphql_scalar_u32(contract,p,value):
     invalid=graphql_sync(schema,"query($v:OaifUint32!){ observation { count } }",
                          variable_values={"v":"4294967296"},root_value={"observation":{"count":n}})
     if not invalid.errors:fail("native","GraphQL scalar admitted an out-of-domain value")
+    # The engine's own answers: the canonical decimal its serialize hook produced for the projection,
+    # and the message the same schema refused the out-of-domain variable with.
+    measured("graphql_scalar_u32","the execution result the schema's uint32 scalar serialized",
+        int(returned),serialized_form=returned,serialized_octets=len(returned),
+        scalar_type=type(scalar).__name__,execution_errors=len(result.errors),
+        out_of_domain_refusal=invalid.errors[0].message)
     return _result(contract,p,int(returned))
 
 _A2A_SDK="1.4.1"
@@ -195,7 +230,7 @@ def _a2a_artifacts(task):
     return [(a.name,[part.text for part in a.parts]) for a in task.artifacts]
 
 async def _a2a_exchange(n):
-    """Drive one observation through the pinned A2A client and server and keep the frames."""
+    """Drive one observation through the pinned A2A client and server, keep the frames and report the readings."""
     import importlib.metadata
     import json
     import httpx
@@ -208,6 +243,8 @@ async def _a2a_exchange(n):
     from starlette.applications import Starlette
     found=importlib.metadata.version("a2a-sdk")
     if found!=_A2A_SDK:
+        blocked("a2a_jsonrpc_u32","the pinned a2a-sdk JSON-RPC client and server","a2a-sdk=="+_A2A_SDK,
+            "this host carries a2a-sdk "+found)
         fail("native","the A2A slice needs the pinned a2a-sdk %s, found %s"%(_A2A_SDK,found))
     text=str(n)
     card=_a2a_card(TransportProtocol.JSONRPC.value)
@@ -296,13 +333,23 @@ async def _a2a_exchange(n):
             stranded=True
         if not stranded:
             fail("native","the pinned client negotiated a transport the agent does not serve")
+        # What the stack answered, read off the frames the tap counted and the documents the server
+        # published: the tap never existed before the exchange ran, so its count is the transport's own
+        # record, and the two task identifiers are the ones the pinned server minted.
+        return {"sdk_version":found,"frames_tapped":len(calls),
+                "refused_frames":len(calls)-before,"send_frame_octets":len(body),
+                "rpc_envelope":envelope.get("jsonrpc"),"agent_prompts_seen":len(agent.seen),
+                "card_http_status":discovery.status_code,"published_card_name":published.get("name"),
+                "distinct_task_ids":len({task.id,other.id})}
     finally:
         await client.aclose()
 
 def _a2a_observation_exchange(n):
     """Run the async A2A exchange from the synchronous slice, importing asyncio only for this."""
     import asyncio
-    asyncio.run(_a2a_exchange(n))
+    readings=asyncio.run(_a2a_exchange(n))
+    measured("a2a_jsonrpc_u32","the JSON-RPC frames the pinned A2A client and server exchanged in-process",
+        n,**readings)
 
 def a2a_jsonrpc_u32(contract,p,value):
     """Carry one observation through the pinned A2A JSON-RPC server and client inside one process."""
