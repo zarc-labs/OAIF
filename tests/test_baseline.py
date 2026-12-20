@@ -9,7 +9,6 @@ instead of being inferred from a field name.
 import copy
 import json
 import pathlib
-import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -18,6 +17,12 @@ from oaif.baseline import (COUNTS, MANIFEST, RELATION_ANCESTOR, RELATION_DIVERGE
                            RELATION_UNDETERMINED, VERDICT_RELATIONS, build, recheck_verdict_relation,
                            verify, verdict_relation, write)
 from oaif.contract import DATA_DIRS, ROOT, InvalidContract, load, read_local_schema, structural
+# Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
+# puts only the repository root there. The git probes below are bounded (OAIF-QA-020).
+try:
+    from probe_bounds import GIT_BOUND_SECONDS, check_output_bounded, run_bounded
+except ImportError:
+    from tests.probe_bounds import GIT_BOUND_SECONDS, check_output_bounded, run_bounded
 
 
 def resolver_root(directory):
@@ -46,12 +51,13 @@ BASELINE_FORMAT = read_local_schema("baseline.schema.json")["properties"]["forma
 
 def git_sha(*args):
     """One commit identifier this checkout can name, for a revision-pairing assertion."""
-    return subprocess.check_output(["git", *args], cwd=ROOT).decode().strip()
+    return check_output_bounded(["git", *args], cwd=ROOT,
+                                bound=GIT_BOUND_SECONDS).decode().strip()
 
 
 def git_status_text(*args):
     """Exit status and stdout of a read-only git call, for a shallow-clone honest branch."""
-    done = subprocess.run(["git", *args], cwd=ROOT, capture_output=True)
+    done = run_bounded(["git", *args], cwd=ROOT, capture_output=True, bound=GIT_BOUND_SECONDS)
     return done.returncode, done.stdout.decode().strip()
 
 
@@ -64,7 +70,8 @@ class BaselineChecks(unittest.TestCase):
         self.assertEqual(outcome["release_eligibility"], "BLOCKED")
         self.assertIn(outcome["verdict_revision_relation"], VERDICT_RELATIONS)
         self.assertIs(type(outcome["verdict_relation_rechecked"]), bool)
-        tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+        tracked = check_output_bounded(["git", "ls-files", "-z"], cwd=ROOT,
+                                       bound=GIT_BOUND_SECONDS).decode().split("\0")
         self.assertEqual(set(tracked) - {"", MANIFEST}, {e["path"] for e in report["files"]})
 
     def test_reject_modified_baseline_record(self):

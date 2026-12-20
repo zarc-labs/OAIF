@@ -2,9 +2,13 @@
 name: OAIF candidate verification
 on:
   pull_request:
-    branches: [pre-main, main]
+    # `3.0.0` is the release lane the candidate is being carried along, so a change proposing a
+    # fix there needs the same verdict as one proposing it on `pre-main`. Without it listed here,
+    # `pull_request.branches` filters on the base branch and a `3.0.0`-based pull request starts
+    # no run at all: it merges with no consolidated verdict behind it.
+    branches: [3.0.0, pre-main, main]
   push:
-    branches: [pre-main, main]
+    branches: [3.0.0, pre-main, main]
   workflow_dispatch:
 permissions:
   contents: read

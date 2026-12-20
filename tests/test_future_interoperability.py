@@ -1,7 +1,6 @@
 """Regression cases for extension boundaries and heterogeneous composition."""
 import copy
 import json
-import subprocess
 import sys
 import unittest
 from jsonschema import Draft202012Validator
@@ -10,6 +9,12 @@ from oaif.contract import (ROOT, InvalidContract, canonical, digest, inspect, lo
                            read_local_schema, validate, validate_binding)
 from oaif.composition import validate_composition
 from oaif.value import validate_value
+# Both spellings are tried because discovery and `python -m unittest tests.<mod>` put different
+# directories on the path. The CLI probes below are bounded (OAIF-QA-020).
+try:
+    from probe_bounds import CLI_BOUND_SECONDS, run_bounded
+except ImportError:
+    from tests.probe_bounds import CLI_BOUND_SECONDS, run_bounded
 
 EX = ROOT / "examples"
 def fixture(name):
@@ -93,14 +98,14 @@ class FutureInteroperability(unittest.TestCase):
         with self.assertRaisesRegex(InvalidContract,"conflicting digests"):
             validate_composition(graph,docs)
     def test_composition_cli(self):
-        r=subprocess.run([sys.executable,"-m","oaif","composition","examples/compositions/mixed_system.json",
+        r=run_bounded([sys.executable,"-m","oaif","composition","examples/compositions/mixed_system.json",
                           *["examples/"+n+".yaml" for n in ("embedded_speed","ai_perception","fleet_events","external_observation")]],
-                          cwd=ROOT, capture_output=True,text=True)
+                      cwd=ROOT, capture_output=True,text=True,bound=CLI_BOUND_SECONDS)
         self.assertEqual(r.returncode,0,r.stderr)
         self.assertEqual(json.loads(r.stdout)["status"],"VALID_REVIEW_GRAPH")
     def test_inspect_cli(self):
-        r=subprocess.run([sys.executable,"-m","oaif","inspect","examples/external_observation.yaml"],
-                         cwd=ROOT,capture_output=True,text=True)
+        r=run_bounded([sys.executable,"-m","oaif","inspect","examples/external_observation.yaml"],
+                      cwd=ROOT,capture_output=True,text=True,bound=CLI_BOUND_SECONDS)
         self.assertEqual(r.returncode,0,r.stderr)
         self.assertEqual(json.loads(r.stdout)["external_semantics"],"NOT_ASSESSED")
 
