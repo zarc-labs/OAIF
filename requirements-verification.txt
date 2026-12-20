@@ -64,7 +64,7 @@ python-dotenv==1.2.4
 click==8.5.1
 cffi==2.1.1
 pycparser==3.12
-flatbuffers==25.2.10
+flatbuffers==26.12.11
 # onnxruntime 1.32.0: the release the consolidated CI job's ONNX Runtime C API slice runs against.
 # Three test-environment facts move with this row as one unit and are written once, in
 # oaif/native_pins.py: the public header URL at the matching tag, its SHA-256, and the native library
