@@ -16,17 +16,10 @@ from .wire import MAX_U32,PROFILE_VERSION,parse_json
 # silently narrow which projections refuse a reserved identifier; tests/test_model_projection.py
 # compares the declared column with the prose in both directions instead, and names any profile
 # that joins one without the other.
-SLICES={
-    "vss_sensor_u32":("property","yaml",False,"COVESA VSS synthetic scalar sensor vspec"),
-    "ifex_event_u32":("event","yaml",True,"COVESA IFEX core event IDL documented field subset"),
-    "wot_property_u32":("property","json",False,"W3C WoT Thing Description 1.1"),
-    "asyncapi_event_u32":("event","json",False,"AsyncAPI 3.0.0"),
-    "dbc_signal_u32":("property","text",False,"DBC synthetic unsigned little-endian signal subset"),
-    "omg_idl_property_u32":("property","text",True,"OMG IDL readonly unsigned long attribute"),
-    "yang_leaf_u32":("property","text",False,"RFC 7950 YANG 1.1 config false unsigned leaf"),
-    "wit_property_u32":("property","text",False,"WIT component-model uint32 read function signature"),
-}
-FAMILIES=("yaml","json","text")
+# The table moved to the dependency leaf ``oaif/profile_registry.py`` (OAIF-QA-007), which is where
+# the catalogue reads it from; these bindings keep ``oaif.models.SLICES`` and ``oaif.models.FAMILIES``
+# the same objects this module's own guards have always resolved, and the rows are unchanged.
+from .profile_registry import MODEL_FAMILIES as FAMILIES, MODEL_PROFILES, MODEL_SLICES as SLICES
 
 def declared_slices() -> dict:
     """The slice table, refused if a row leaves the closed family set or mislabels its shape."""
@@ -42,7 +35,10 @@ def slice_view(column: int, accepted) -> frozenset:
     """The profiles whose declared column value is accepted, as a set the guards dispatch on."""
     return frozenset(name for name,row in declared_slices().items() if accepted(row[column]))
 
-PROFILES={name:(row[0],row[3]) for name,row in declared_slices().items()}
+# The published projection, bound to the registry leaf's single copy of it rather than a second
+# projection of the same rows: declared_slices() still guards the table at import below, and the
+# views built from it still dispatch on that guard.
+PROFILES = MODEL_PROFILES
 
 IDL_RESERVED = frozenset("""abstract annotation any attribute bitfield bitmask bitset boolean case char component connector const consumes context custom default double emits enum exception factory false finder fixed float getraises home import in inout interface local long manages map mirrorport module multiple native object octet oneway out port porttype primarykey private provides public publishes raises readonly sequence setraises short string struct supports switch true truncatable typedef typeid typeprefix unsigned union uses valuebase valuetype void wchar wstring observation oaifreview int8 uint8 int16 uint16 int32 uint32 int64 uint64 """.split())
 

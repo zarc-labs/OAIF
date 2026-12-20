@@ -68,6 +68,11 @@
       "size": 14493
     },
     {
+      "path": ".github/workflows/verify-typing.yml",
+      "sha256": "692d7ad2f46c42b54eeffc5715cc434b6b08e6d475fe369b44d633e134357a31",
+      "size": 11272
+    },
+    {
       "path": ".github/workflows/verify.yml",
       "sha256": "2c42db37b467ab79e08685407425386781620566a6379599332bfb20f26e0842",
       "size": 37744
@@ -574,8 +579,8 @@
     },
     {
       "path": "oaif/contract.py",
-      "sha256": "8448a79c647dfd7d0b479583600f93dff99fe032c078d6853968d5010daf859a",
-      "size": 52490
+      "sha256": "4944a728bcc1db85064651dce6bc5888b7bc060ff320018790b41e88eda61e50",
+      "size": 56500
     },
     {
       "path": "oaif/dds_types.py",
@@ -594,13 +599,13 @@
     },
     {
       "path": "oaif/models.py",
-      "sha256": "a5de1682b0a8869f4389d1cc3fd1315f25861fa32d0c5793fc822e8260bdbe6d",
-      "size": 17407
+      "sha256": "b2eae3744f12043d0f0ba501306252be29c479a0bb26856e211969d9048ebee4",
+      "size": 17225
     },
     {
       "path": "oaif/native.py",
-      "sha256": "bcc07a5e6d022de3975c35f865092f02ab7edae0dc839c48a6ef385af22bf2f0",
-      "size": 420268
+      "sha256": "c52b83b59504818dde2e8df6acb0fe5e1019635f3c7ed41469addae095daf92f",
+      "size": 414580
     },
     {
       "path": "oaif/native_pins.py",
@@ -618,6 +623,11 @@
       "size": 2498
     },
     {
+      "path": "oaif/profile_registry.py",
+      "sha256": "265c5f99ac65e12ef93345641e79f7a1f5b0e49168a82e4182ba0fef1a0e991c",
+      "size": 15447
+    },
+    {
       "path": "oaif/qualification.py",
       "sha256": "09fd440f9e25aa38b9b90ec077a7b031f6a1050c6c7e70aef2e83869011fb114",
       "size": 23761
@@ -629,8 +639,8 @@
     },
     {
       "path": "oaif/value.py",
-      "sha256": "677325a7ce73d22bf7bdf30fbd84bfcb09e3e96e4d61c10352ed24659d662cc9",
-      "size": 12351
+      "sha256": "80cf6b8f33051e06870dc766790c83c4a738b42edbc333625c46e94107d695c3",
+      "size": 14708
     },
     {
       "path": "oaif/vocabulary.py",
@@ -639,13 +649,13 @@
     },
     {
       "path": "oaif/wire.py",
-      "sha256": "4886946fb4f834d5510ed6188838ed4c294bc8908fbaadff226041e7fbabb68c",
-      "size": 21607
+      "sha256": "f3b27dc1124f48d4c33c79fb8a41bd5cb9df47d565c9f70e6de2caa99cc17d34",
+      "size": 21036
     },
     {
       "path": "pyproject.toml",
-      "sha256": "c7a72528b7cc365b539207d1bc6480323fb579b8c6a6d5faf63e67a88d5a07b5",
-      "size": 5353
+      "sha256": "779fd069fd9ce760eb357f97c7a32790a049b52462e5f615acfffff286007b4e",
+      "size": 6170
     },
     {
       "path": "requirements-verification.txt",
@@ -884,8 +894,8 @@
     },
     {
       "path": "tests/test_binding_catalog.py",
-      "sha256": "1147df79ee44e2ea230f80888c65b5c9bc935bdaca3c39b2d7011de68a238704",
-      "size": 28138
+      "sha256": "7453209af494873a6a28699e8eac5ca8c34c3ecce29f483ba980f41838e4c7d5",
+      "size": 34259
     },
     {
       "path": "tests/test_cli_surface.py",
@@ -1074,8 +1084,8 @@
     },
     {
       "path": "tests/test_schema_resolution.py",
-      "sha256": "b4c9ce564f8f7418dbeaefcdb72bfb09c90c1565f086cbe65c7449b0f593b884",
-      "size": 16914
+      "sha256": "76737d650e5f44c8dd593a5897a8bd22713ea7602ad423936d20d537b5bc0147",
+      "size": 29504
     },
     {
       "path": "tests/test_spec_claims.py",
