@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "d6f5f2a242a2709d387b8717ffdcbc829a3a20e4",
+  "source_revision": "e192197f9d4dbc1b8b2c91a6c3156ae5e00363b5",
   "last_settled_verdict_run": 50659522854,
   "last_settled_verdict_tests": 650,
   "last_settled_verdict_revision": "33a4e3de7be08a52a4ea16dac89b3aaa7747414d",
@@ -69,8 +69,8 @@
     },
     {
       "path": ".github/workflows/verify-coverage.yml",
-      "sha256": "d8ca5850a2d4da034808a834cc8fa4ebb03b9427b81bf9cd74091ce51088c366",
-      "size": 65631
+      "sha256": "bae4dea11df729da2667940224796371f387e60878115484ed1f65e06938baef",
+      "size": 66673
     },
     {
       "path": ".github/workflows/verify-portable.yml",
@@ -854,8 +854,8 @@
     },
     {
       "path": "tests/mutation_probe.py",
-      "sha256": "7f2dd0d0405ba7cf77d8cf61e7153fbbb076d5fdeafa222bec6367df31c5052a",
-      "size": 20011
+      "sha256": "1ef3834c6d858af8afec0d66e3a46ed49a775cd4d6b4b0581c4c69f1008206d7",
+      "size": 22267
     },
     {
       "path": "tests/peers/arrow_observation.c",

@@ -241,6 +241,17 @@ jobs:
           # limitation becomes a void row rather than a kill or a survival. Measured on the dev host:
           # 100.3s, 6 of 10 real mutants killed, 4 blind spots, 2 modules void.
           #
+          # What the void rule caught on the first hosted attempt, and what it cost. Job 156383333460 at
+          # `94991164` ran this step (the `if: always()` above did its job) and the probe refused: 9 modules
+          # void, 0 graded, 1.1s, every one of them `ModuleNotFoundError: No module named 'tests.
+          # test_payload'` -- on a host whose suite was fine. The copy's `tests` directory has no
+          # `__init__.py`, because the repository does not carry one, and a namespace portion loses to the
+          # first regular `tests` package later on `sys.path`, which the runner image installs. So the
+          # report published an empty matrix that read like a suite nobody tests. `copy_tree` now writes the
+          # marker into each copy and the source probe refuses when `tests` resolves outside the copy at all;
+          # measured with a shadowing `tests` package on `PYTHONPATH`, the parent probe grades 0 mutants in
+          # 8.1s and this one grades 10 in 89.2s, identical to its unshadowed run.
+          #
           # Two hazards are handled here rather than assumed away.
           #
           # `COVERAGE_PROCESS_START` is exported job-wide and an interpreter startup hook is installed, so a
