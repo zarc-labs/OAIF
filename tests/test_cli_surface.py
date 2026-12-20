@@ -981,14 +981,16 @@ class CliSurface(unittest.TestCase):
         self.assertEqual(len(scope), 10, "the typed boundary is ten modules; the census below is "
                                          "written against that list, so it moves with it")
         census = {name: ignore_directives(ROOT / name) for name in scope}
-        self.assertEqual(census, {"oaif/value.py": ["operator"], "oaif/qualification.py": [],
+        self.assertEqual(census, {"oaif/value.py": [], "oaif/qualification.py": [],
                                   "oaif/payload.py": [], "oaif/vocabulary.py": [],
                                   "oaif/artifacts.py": [], "oaif/baseline.py": [],
                                   "oaif/__main__.py": [], "oaif/digest_index.py": [],
                                   "oaif/interop.py": [], "oaif/status_io.py": []},
-                         "the only suppression the measured mypy run still needs is the range operand "
-                         "in value.py; a new directive needs a cause the annotation does not supply, "
-                         "and the job's --warn-unused-ignores refuses one that has no error behind it")
+                         "no typed module carries a suppression: the range operand in value.py that "
+                         "this pin recorded was retired together with the directive that suppressed it, "
+                         "and the census now refuses one appearing anywhere in the scope. A new "
+                         "directive needs a cause the annotation does not supply, and the job's "
+                         "--warn-unused-ignores refuses one that has no error behind it")
         # Read the flags off the command, not off the step. This step's comment block explains the
         # flag at length, so a substring test passes with the flag deleted from the invocation -- the
         # arm was run, and it is the reason the parser below exists.
