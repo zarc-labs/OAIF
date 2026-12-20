@@ -180,7 +180,8 @@ MUTANTS = (
     },
 )
 
-SOURCE_PROBE = "import oaif.payload; print('OAIF_SOURCE ' + oaif.payload.__file__)"
+SOURCE_PROBE = ("import oaif.payload, tests; print('OAIF_SOURCE ' + oaif.payload.__file__); "
+                "print('TESTS_PATH ' + list(tests.__path__)[0])")
 
 
 def checked(argv, **kwargs):
@@ -202,7 +203,22 @@ def tracked_files(cwd):
 
 
 def copy_tree(dest, files):
-    """A copy of tracked bytes only: no .git, no build/, no __pycache__, no installed egg-info."""
+    """A copy of tracked bytes only: no .git, no build/, no __pycache__, no installed egg-info.
+
+    ``tests/__init__.py`` is written into the copy because the repository carries none, and that absence
+    is not cosmetic. A directory with no ``__init__.py`` becomes a *namespace* portion, and a namespace
+    portion loses to the first *regular* package of the same name found later on ``sys.path`` -- even when
+    the namespace portion is first. Measured in a scratch tree with the two arrangements: with only the
+    copy present the dotted run passes, with a regular ``tests`` package added later on the path the same
+    command runs the OTHER package's test, and with a marker file in the copy the copy wins again. The
+    runner image installs distributions that ship a top-level ``tests`` package, so an unmarked copy
+    imports `tests` from site-packages and answers ``No module named 'tests.test_payload'`` for every
+    candidate -- which is what the hosted attempt at `94991164` did (job 156383333460, 2026-12-20): 9
+    modules void, 0 graded, 1.1 s, a host with a perfectly good suite reported as measuring nothing.
+
+    The marker is written to the copy only. The tracked tree keeps its namespace layout, so no
+    suite-count, discovery or import-root census in the repository sees this file.
+    """
     for rel in files:
         src = ROOT / rel
         if not src.is_file():
@@ -210,6 +226,12 @@ def copy_tree(dest, files):
         dst = dest / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
+    suite = dest / "tests"
+    if suite.is_dir() and not (suite / "__init__.py").exists():
+        marker = suite / "__init__.py"
+        marker.write_text("# written by tests/mutation_probe.py so this copy, not an installed "
+                          "distribution, owns the name `tests` in the child interpreter; "
+                          "see copy_tree for the measurement\n", encoding="utf-8")
 
 
 def trailer(done):
@@ -272,12 +294,18 @@ def main(argv):
                             bound=MODULE_BOUND, capture_output=True)
         shown = (where.stdout or b"").decode("utf-8", "replace").strip().splitlines()
         located = [line.split(" ", 1)[1] for line in shown if line.startswith("OAIF_SOURCE ")]
-        if not located:
+        suite_paths = [line.split(" ", 1)[1] for line in shown if line.startswith("TESTS_PATH ")]
+        if not located or not suite_paths:
             problems.append("the source-location probe printed no module path, so no mutation below "
                             "can be assumed to have been in scope")
         elif not Path(located[-1]).resolve().is_relative_to(probe.resolve()):
             problems.append(f"the child imports oaif from {located[-1]}, outside the mutated copy at "
                             f"{probe}, so every mutant would survive regardless of the suite")
+        elif not Path(suite_paths[-1]).resolve().is_relative_to(probe.resolve()):
+            problems.append(f"the child resolves the name `tests` to {suite_paths[-1]}, outside the "
+                            f"mutated copy at {probe}, so an installed distribution owns the suite's "
+                            "package name and every candidate module would be reported void on a host "
+                            "whose suite is fine")
 
         # --- preflight 2: which owner modules are green on THIS host -----------------------------
         clean = base / "clean"
