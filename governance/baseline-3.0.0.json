@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "e69c7057419e90742c2b9f36b43fe9a0f7b7c3f6",
+  "source_revision": "2f1d83805f095469ff9f6d0a070ff339e4724516",
   "last_settled_verdict_run": 50694391665,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "833f7f10480d9732f0c1c2c2d37532d46a919ddc",
@@ -669,8 +669,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "96657e39d7627a843a0806568c6c324de045634b8d40c5ea01324b0c97d56523",
-      "size": 8767
+      "sha256": "16d94768e2555faf8bbaaf149725b09a805fcf1513dec16460b6fdeb9c721ed7",
+      "size": 9153
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -694,8 +694,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "20ebbafdc33029c38e92609c7d6254a402a77f3ad9b2d37f3392cf25e151ed8c",
-      "size": 143666
+      "sha256": "f43f00b37b211eb6792bc5dc8e1aee65131ef2b34133979fdcd2d25f93ab44b0",
+      "size": 143673
     },
     {
       "path": "oaif/__init__.py",
