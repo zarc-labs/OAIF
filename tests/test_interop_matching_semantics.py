@@ -13,8 +13,13 @@ Every set asserted here is derived: the constants in ``oaif.interop`` are the on
 three match vocabularies are compared against the tables in ``specification/interoperability.md``
 and the ``$defs`` enums in both record schemas, and the two vocabularies a bound direction and a
 trust posture add are compared against the consumer schema and asserted absent from the offer
-schema, where a provider could otherwise decide how its own interval is measured. No member count
-is restated as a literal. The trust trigger is read out of ``schemas/profiles.json`` by facet,
+schema, where a provider could otherwise decide how its own interval is measured. Because no published
+schema describes the result envelope, the shape rules the same document states in prose -- a matched
+verdict carries no reason, a refused verdict carries one, every recorded detail belongs to a reason that
+was recorded, and the result status follows the matched list -- are asserted against the verdicts the
+matcher actually emits, and every emitted verdict is validated against those ``$defs`` enums rather than
+only compared with them. No member count is restated as a literal. The trust trigger is read out of
+``schemas/profiles.json`` by facet,
 never by profile name, and it is imposed by the pinned contract's declared profiles combined with
 the requirement's own, so an opt-out has to be a positive ``trust_posture`` declaration rather than
 an omitted field. A pass is a consistency result about this repository; it is not an independent
@@ -221,6 +226,11 @@ class InteropMatchingSemantics(unittest.TestCase):
         self.need = consumer_requirement(self.doc, profiles=[SECURE_PROFILE])
         self.unrecorded = provider_offer(self.doc, self.bind)
         self.referenced = provider_offer(self.doc, self.bind, qualification=dict(REFERENCED))
+        # The matcher keeps one record per offer ID and version, so an outcome carrying two verdicts is
+        # built from a second ID rather than from the two fixtures above, which differ only in their
+        # qualification block and would be refused as a duplicate submission.
+        self.second_unrecorded = provider_offer(self.doc, self.bind,
+                                                id="org.example.provider.offer.second")
 
     def review(self, need, offers, doc=None):
         subject = self.doc if doc is None else doc
@@ -420,6 +430,26 @@ class InteropMatchingSemantics(unittest.TestCase):
                 self.assertEqual(len(schema["$defs"]["match_reason"]["enum"]),
                                  len(set(schema["$defs"]["match_reason"]["enum"])),
                                  f"{name} repeats a reason member")
+        # Declared equality is only half of "one set": the published vocabulary must also admit what
+        # the checker actually produces. Every verdict in one real multi-candidate outcome is validated
+        # against each record schema's $defs, so a value the matcher emits that no published enum
+        # carries fails here even while the two declared sets still look equal to each other.
+        outcome = self.review(self.need, [self.referenced, self.second_unrecorded])
+        emitted = {"match_disposition": [c["disposition"] for c in outcome["candidates"]],
+                   "match_reason": sorted({r for c in outcome["candidates"] for r in c["reasons"]}),
+                   "match_status": [outcome["status"]]}
+        self.assertTrue(emitted["match_reason"],
+                        "the fixture outcome refused nothing, so the emitted-value check below "
+                        "would be vacuous")
+        for name in RECORD_SCHEMAS:
+            schema = read_local_schema(name)
+            for key, values in emitted.items():
+                validator = Draft202012Validator(schema["$defs"][key])
+                with self.subTest(schema=name, emitted=key):
+                    for value in values:
+                        self.assertTrue(validator.is_valid(value),
+                                        f"{name} $defs/{key} does not admit the value the matcher "
+                                        f"emitted: {value!r}")
 
     def test_im_bound_and_trust_posture_vocabularies_are_one_set_across_code_and_schemas(self):
         """The two closed sets this fix adds: code constants and consumer schema agree, the offer
@@ -465,6 +495,52 @@ class InteropMatchingSemantics(unittest.TestCase):
                         validator.validate(invented)
                     for member in schema["$defs"][key]["enum"]:
                         self.assertTrue(validator.is_valid(member), member)
+        # No published schema describes the result envelope, and specification/interoperability.md
+        # records that gap rather than inventing a record field. The consistency rules the same
+        # document states in prose -- a MATCHED verdict explains nothing, a REFUSED verdict explains
+        # itself, every explanation belongs to a reason that was recorded, and the reported status
+        # follows the matched list -- are therefore asserted here over one real multi-candidate
+        # outcome instead of being left to a consumer's reading of the tables. The rule only
+        # discriminates because both dispositions and both result shapes appear, which the
+        # assertions below check rather than assume.
+        drifted = provider_offer(self.doc, self.bind, id="org.example.provider.offer.third",
+                                 contract={"id": self.doc["id"], "version": "9.9.9",
+                                           "sha256": "3" * 64})
+        outcome = self.review(self.need, [self.referenced, self.second_unrecorded, drifted])
+        dispositions = {c["disposition"] for c in outcome["candidates"]}
+        self.assertEqual(dispositions, set(CANDIDATE_DISPOSITIONS),
+                         "the outcome no longer exercises both dispositions, so the shape rules "
+                         "below would pass against one disposition alone")
+        for candidate in outcome["candidates"]:
+            with self.subTest(offer=candidate["offer_id"]):
+                reasons, detail = candidate["reasons"], candidate["detail"]
+                self.assertTrue(set(reasons) <= set(REASONS),
+                                f"{candidate['offer_id']} is refused for an undeclared reason")
+                self.assertTrue(set(detail) <= set(reasons),
+                                f"{candidate['offer_id']} records a detail for "
+                                f"{sorted(set(detail) - set(reasons))}, which it does not report as a "
+                                "reason")
+                if candidate["disposition"] == MATCHED:
+                    self.assertEqual(reasons, [], "a MATCHED verdict carries a refusal reason")
+                    self.assertEqual(detail, {}, "a MATCHED verdict carries refusal detail")
+                else:
+                    self.assertTrue(reasons, "a REFUSED verdict records no reason at all")
+        self.assertEqual(sorted(outcome["matched"] + outcome["refused"]),
+                         sorted(c["offer_id"] for c in outcome["candidates"]),
+                         "a candidate is reported in neither partition, or in one that does not "
+                         "match its disposition")
+        self.assertFalse(set(outcome["matched"]) & set(outcome["refused"]),
+                         "one offer is reported as both matched and refused")
+        self.assertEqual(outcome["status"],
+                         MATCH_REVIEW_REQUIRED if outcome["matched"] else NO_OFFER_MATCHED,
+                         "the result status does not follow the matched list it reports")
+        self.assertNotIn(outcome["status"], dispositions,
+                         "a result status appears where a per-candidate disposition belongs")
+        # Positive control for the status rule: a second outcome whose every candidate is refused
+        # must report the other member, so the equality above cannot hold by coincidence of shape.
+        refused_only = self.review(self.need, [self.unrecorded])
+        self.assertEqual(refused_only["status"], NO_OFFER_MATCHED)
+        self.assertEqual(refused_only["matched"], [])
 
     def test_im_doc_records_the_refusal_state_the_code_emits(self):
         rows = doc_members(REASONS_HEADING)
