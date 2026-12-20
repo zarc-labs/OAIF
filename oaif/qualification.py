@@ -8,6 +8,7 @@ acceptance, release eligibility or platform support (specification/assurance.md)
 import hashlib
 import os
 import re
+import sys
 from pathlib import Path
 import stat
 from typing import Any
@@ -225,8 +226,17 @@ def template(target: str) -> dict[str, Any]:
 def file_identity(path: str | Path) -> dict[str, Any]:  # type: ignore[return]
     # Explicit caller-supplied files only; never resolve paths from a report.
     # Reject pipes/devices and links before reading, and recheck the descriptor.
-    if not all(hasattr(os, flag) for flag in ("O_NONBLOCK", "O_NOFOLLOW")):
-        fail("qualification", "secure artifact intake requires platform no-follow support")
+    # OAIF-QA-006: this guard is the whole platform boundary of the intake, so the refusal
+    # names the missing capability, the detected host and the remedy. It stays a raise: a
+    # host without no-follow opens is turned away, never served by a weaker read.
+    missing = tuple("os." + flag for flag in ("O_NONBLOCK", "O_NOFOLLOW") if not hasattr(os, flag))
+    if missing:
+        fail("qualification",
+             f"secure artifact intake requires {' and '.join(missing)} (no-follow secure open), "
+             f"absent on host platform {sys.platform}; the supported-platform matrix in "
+             f"governance/design-freeze.md is the boundary record, and a host joins it as "
+             f"measured only through passing intake assurance tests, so run intake on an "
+             f"admitted host or record no evidence here")
     try:
         if not stat.S_ISREG(os.lstat(path).st_mode):
             fail("qualification", "only non-symlink regular artifacts allowed")
