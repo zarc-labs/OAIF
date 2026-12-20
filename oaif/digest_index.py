@@ -111,6 +111,7 @@ ARTIFACT_SET: tuple[str, ...] = (
     "specification/interoperability.md",
     "specification/profiles.md",
     "specification/references.md",
+    "specification/extensions.md",
     "specification/requirements.md",
     "specification/review-values.md",
     "specification/semantics.md",
