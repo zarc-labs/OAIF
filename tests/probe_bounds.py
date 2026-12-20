@@ -1,4 +1,4 @@
-"""One bounded runner for the child processes this lane's tests start (OAIF-QA-020).
+"""One bounded runner for every child process this suite starts (OAIF-QA-020).
 
 An unbounded ``subprocess`` call makes a hung probe indistinguishable from a slow machine: the
 runner-level timeout kills the whole job and nothing names the command that hung. Every probe
@@ -24,6 +24,9 @@ import subprocess
 CLI_BOUND_SECONDS = 60
 # Plumbing probes read the index or a ref; they are bounded far tighter than the CLI.
 GIT_BOUND_SECONDS = 20
+# Creating a junction or a symlink is a metadata write: measured 0.031-0.040s per `mklink /J` on
+# this host class, so this bound carries ~500x headroom over the slowest observed creation.
+LINK_BOUND_SECONDS = 20
 # Extra wall time allowed to reap a child that was cancelled for overrunning its bound.
 CANCEL_GRACE_SECONDS = 5
 

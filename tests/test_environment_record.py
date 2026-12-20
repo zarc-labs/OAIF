@@ -51,6 +51,14 @@ from oaif.catalog import PROFILE_GROUPS, entries, summary
 from oaif.contract import ROOT, load
 from oaif import models
 
+# Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
+# puts only the repository root there. Every child process this module starts is routed
+# through this one bounded helper, so no probe can hang the campaign (OAIF-QA-020).
+try:
+    from probe_bounds import GIT_BOUND_SECONDS, run_bounded
+except ImportError:
+    from tests.probe_bounds import GIT_BOUND_SECONDS, run_bounded
+
 # The pin reader and the installed-version reader are already owned elsewhere; a fourth copy of either
 # would be exactly the second authority this lane is meant to remove.
 try:
@@ -126,7 +134,7 @@ CITATION_CLAIMS = {
     ("oaif/models.py", 260, 262): (PROJECTION_TOKEN, CONFORMANCE_KEY, NOT_ASSESSED),
     ("oaif/models.py", 140, 140): (SCOPE_TOKEN,),
     ("oaif/dds_types.py", 41, 41): (CONFORMANCE_KEY, NOT_ASSESSED),
-    ("oaif/baseline.py", 205, 205): ("release_eligibility", '"BLOCKED"'),
+    ("oaif/baseline.py", 217, 217): ("release_eligibility", '"BLOCKED"'),
 }
 # The model table is checked against the registry instead of against a fixed phrase, below.
 MODEL_TABLE_CITATION = ("bindings/README.md", 47, 56)
@@ -237,7 +245,8 @@ def classify(pinned, observed):
 
 def git(*args):
     """Read-only git plumbing, the same calls ``oaif/baseline.py`` uses for the same question."""
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    return run_bounded(["git", *args], cwd=ROOT, capture_output=True, text=True,
+                       bound=GIT_BOUND_SECONDS)
 
 
 def verification_pin_rows():

@@ -24,11 +24,18 @@ still published, not that any contract is qualified.
 """
 import json
 import re
-import subprocess
 import unittest
 from pathlib import Path
 
 import yaml
+
+# Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
+# puts only the repository root there. Every child process this module starts is routed
+# through this one bounded helper, so no probe can hang the campaign (OAIF-QA-020).
+try:
+    from probe_bounds import GIT_BOUND_SECONDS, run_bounded
+except ImportError:
+    from tests.probe_bounds import GIT_BOUND_SECONDS, run_bounded
 
 ROOT = Path(__file__).resolve().parents[1]
 GOVERNANCE = ROOT / "governance"
@@ -59,7 +66,8 @@ def frozen_record():
 
 def git(*args):
     """Read-only git plumbing; a missing object is a status the caller reports, never a crash."""
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True)
+    return run_bounded(["git", *args], cwd=ROOT, capture_output=True,
+                       bound=GIT_BOUND_SECONDS)
 
 
 def readable_paths(record):

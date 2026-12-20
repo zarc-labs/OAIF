@@ -14,6 +14,16 @@ except ImportError:
 # revision, the runner enforces that value, and the slice compares against it.
 from oaif.native_pins import ARROW_C_SDK_INPUT,FMI3_SDK_INPUT
 
+# Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
+# puts only the repository root there. Every child process this module starts is routed
+# through this one bounded helper, so no probe can hang the campaign (OAIF-QA-020).
+try:
+    from probe_bounds import (CLI_BOUND_SECONDS, GIT_BOUND_SECONDS,
+                              check_output_bounded, run_bounded)
+except ImportError:
+    from tests.probe_bounds import (CLI_BOUND_SECONDS, GIT_BOUND_SECONDS,
+                                    check_output_bounded, run_bounded)
+
 DOC=load(ROOT/"examples/bindings/observation.yaml")
 VALUES=("0","1","305419896","4294967295")
 NATIVE_HEADER_RECORDS=(ARROW_C_SDK_INPUT,FMI3_SDK_INPUT)
@@ -54,8 +64,8 @@ def _workflow_step(name):
 
 def _tracked_blobs():
     """Tracked repository-relative path -> bytes, the way the freeze walk and the ONNX gate read them."""
-    listed=subprocess.run(["git","ls-files","-z"],cwd=ROOT,capture_output=True,check=True)
-    tracked=[rel for rel in listed.stdout.decode("utf-8","surrogateescape").split("\0") if rel]
+    listed=check_output_bounded(["git","ls-files","-z"],cwd=ROOT,bound=GIT_BOUND_SECONDS)
+    tracked=[rel for rel in listed.decode("utf-8","surrogateescape").split("\0") if rel]
     return {rel:(ROOT/rel).read_bytes() for rel in tracked if (ROOT/rel).is_file()}
 
 def _holders(needle,blobs):
@@ -75,7 +85,8 @@ def _derived_rows(step):
     if len(bodies)!=1:
         raise AssertionError(f"the fetch step derives its header rows in {len(bodies)} places, "
                              "expected the one snippet reading oaif/native_pins.py")
-    outcome=subprocess.run([sys.executable,"-c",bodies[0]],cwd=ROOT,capture_output=True)
+    outcome=run_bounded([sys.executable,"-c",bodies[0]],cwd=ROOT,capture_output=True,
+                        bound=CLI_BOUND_SECONDS)
     if outcome.returncode!=0:
         raise AssertionError("the fetch step's row derivation refuses to run: "
                              +outcome.stderr.decode("utf-8","replace")[-400:])

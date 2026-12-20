@@ -211,6 +211,56 @@ def job_env_rejections(doc):
     return sorted(rows)
 
 
+PROBE_OWNER = "probe_bounds.py"
+CHILD_PROCESS_FUNCS = ("run", "Popen", "check_output", "check_call", "call")
+
+
+def unbounded_child_calls(*paths):
+    """(file, line, function) for every direct ``subprocess`` call with no readable bound.
+
+    ``tests/probe_bounds.py`` is excluded by name rather than by threshold: it is the one place the
+    unbounded primitive is implemented, so a census that flagged it would either force a second
+    helper or teach the reader that the refusal is decorative. A call that splats ``**options`` is
+    reported too -- a bound the checker cannot read is a bound it cannot pin.
+    """
+    rows = []
+    for target in paths:
+        if target.name == PROBE_OWNER:
+            continue
+        for node in ast.walk(ast.parse(target.read_text(encoding="utf-8"))):
+            if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+                continue
+            owner = node.func.value
+            if not isinstance(owner, ast.Name) or owner.id != "subprocess":
+                continue
+            if node.func.attr not in CHILD_PROCESS_FUNCS:
+                continue
+            if any(kw.arg == "timeout" for kw in node.keywords):
+                rows.append((target.name, node.lineno, "bounded"))
+                continue
+            hidden = " with **options" if any(kw.arg is None for kw in node.keywords) else ""
+            rows.append((target.name, node.lineno, node.func.attr + hidden))
+    return sorted(row for row in rows if row[2] != "bounded")
+
+
+def bounded_child_calls(*paths):
+    """The same census kept to the calls that do declare a bound, for the control that reads it."""
+    rows = []
+    for target in paths:
+        if target.name == PROBE_OWNER:
+            continue
+        for node in ast.walk(ast.parse(target.read_text(encoding="utf-8"))):
+            if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+                continue
+            owner = node.func.value
+            if not isinstance(owner, ast.Name) or owner.id != "subprocess":
+                continue
+            if node.func.attr in CHILD_PROCESS_FUNCS and any(kw.arg == "timeout"
+                                                             for kw in node.keywords):
+                rows.append((target.name, node.lineno, node.func.attr))
+    return sorted(rows)
+
+
 def stated_count(text):
     """A count the bullet states as "(13 modules)" or as a leading word, or None when it states none."""
     match = (re.search(r"\((\d+|[a-z]+)\s+modules?\)", text)
@@ -1161,6 +1211,71 @@ class CliSurface(unittest.TestCase):
         self.assertGreaterEqual(len(list(REPO.glob("*.yml"))), 7,
                                 "control: the census this loop walks is not reading the directory, so an "
                                 "empty rejection list would prove nothing about these files")
+
+    def test_cli_no_probe_reaches_a_child_process_unbounded(self):
+        """Every child process this tree starts, in the suite and in the shipped code, is bounded.
+
+        OAIF-QA-020 asked for unbounded subprocess probes to be bounded, and the earlier pass routed
+        five modules through ``tests/probe_bounds.py`` while six more call sites and two in
+        ``oaif/baseline.py`` stayed bare. Nothing policed that, which is how a finding can be marked
+        delivered while the defect keeps accumulating: a hung probe inside the consolidated verdict
+        job presents as a job that hit its runner timeout, with no command named and no attribution,
+        and ``oaif/baseline.py`` is the module that walks the tree for the freeze record -- a git
+        stalled on an ``index.lock`` or on a credential prompt there is a stalled verdict, not a
+        refused one.
+
+        The census is over syntax, so it cannot be satisfied by a comment or by a count copied from
+        a document: every ``subprocess.<run|Popen|check_*>`` call in ``tests/*.py`` and ``oaif/*.py``
+        must carry a literal ``timeout=`` keyword or go through the helper. The exclusion of the
+        helper itself is then proven to be load-bearing rather than convenient, by the control below
+        that runs the census on the owner file and reports the primitive it does hold.
+        """
+        suite = sorted((ROOT / "tests").glob("*.py"))
+        shipped = sorted((ROOT / "oaif").glob("*.py"))
+        self.assertGreater(len(suite), 55, "the tests census read no suite")
+        self.assertGreater(len(shipped), 20, "the shipped-module census read no package")
+        self.assertIn((ROOT / "tests" / PROBE_OWNER), suite,
+                      "the bounded runner is no longer where the refusal says it is")
+        bare = unbounded_child_calls(*suite, *shipped)
+        self.assertEqual(bare, [],
+                         "child processes started without a declared bound: "
+                         + ", ".join(f"{name}:{line} subprocess.{func}()" for name, line, func in bare))
+        bounded = bounded_child_calls(*suite, *shipped)
+        self.assertGreaterEqual(len(bounded), 4,
+                                "the bounded-call census found too few calls to be reading the tree")
+
+        with tempfile.TemporaryDirectory() as directory:
+            stale = Path(directory) / "test_stale_probe.py"
+            stale.write_text('import subprocess\n'
+                             'subprocess.run(["git", "status"], capture_output=True)\n',
+                             encoding="utf-8")
+            self.assertEqual(unbounded_child_calls(stale),
+                             [("test_stale_probe.py", 2, "run")],
+                             "control: the census no longer refuses the shape it was written for")
+            splatted = Path(directory) / "test_splat_probe.py"
+            splatted.write_text('import subprocess\n'
+                                'OPTIONS = {"cwd": "."}\n'
+                                'subprocess.run(["git", "status"], **OPTIONS)\n',
+                                encoding="utf-8")
+            self.assertEqual(unbounded_child_calls(splatted),
+                             [("test_splat_probe.py", 3, "run with **options")],
+                             "control: a bound hidden behind **options is refused, not assumed")
+            direct = Path(directory) / "test_direct_probe.py"
+            direct.write_text('import subprocess\n'
+                              'subprocess.run(["git", "status"], timeout=30)\n',
+                              encoding="utf-8")
+            self.assertEqual(unbounded_child_calls(direct), [],
+                             "control: a literal bound is accepted, so the refusal is about the bound")
+            self.assertEqual(bounded_child_calls(direct),
+                             [("test_direct_probe.py", 2, "run")],
+                             "control: the bounded census can see the call it approves")
+            helper = ROOT / "tests" / PROBE_OWNER
+            self.assertIn("subprocess.Popen(", helper.read_text(encoding="utf-8"),
+                          "the helper no longer holds the primitive the exclusion exists for")
+            self.assertEqual(unbounded_child_calls(helper), [],
+                             "the helper is excluded by name, so the exclusion must not hide a "
+                             "second unbounded call site outside its own documented primitive")
+
 
     def test_cli_qualification_template_and_assess_execute(self):
         """The qualification pair round-trips through the CLI for a real catalog target.
