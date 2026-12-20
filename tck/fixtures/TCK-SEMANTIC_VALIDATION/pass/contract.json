@@ -1,0 +1,1 @@
+{"description":"Technology Compatibility Kit reference contract.","format":"oaif/3.0.0","id":"org.oaif.tck.observation","members":{"v":{"access":"read","kind":"property","range":["0","120"],"type":"speed"}},"types":{"speed":{"base":"uint16","kind":"scalar","range":["0","120"]}},"version":"1.0.0"}
