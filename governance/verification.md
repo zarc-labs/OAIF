@@ -654,3 +654,37 @@ native dependency-pin helpers left uncommitted in the test lane's worktree are a
 migration and not a bump. `mcp`, `flatbuffers` and `onnxruntime` stay pinned for the reasons written
 in `requirements-verification.txt`. Nothing here is an approval, an admission, a qualification or a
 release decision; the gates in `governance/release-gates.json` are unchanged by this landing.
+Recorded 2026-12-20, as another dated sibling: the verdict this branch dispatched at
+`4697215d3563bb6f7829532f3f82d4bba1701cc7` was run `50557695989`, and it concluded `failure`. Its one
+job, `156000778151`, reports `Ran 567 tests in 106.806s` then `FAILED (failures=3, errors=1)`, read
+from that job's own log. Four assertions broke, and every one of them was the gate working, not the
+gate being wrong, so this record describes the defects instead of the branch being merged over them.
+
+The reference dedup removed the copy of the review value that the envelope restated, so
+`tests/test_artifact_classes.py` could no longer read `properties` off `document` and errored; the
+assertion is rewritten against the declaration that exists now, pinning that the document node owns
+no constraints beyond prose and the pointer and that every document `value.schema.json` refuses is
+refused through the envelope. The same removal exposed a second thing the old copy had hidden: three
+of that module's checks validate the envelope with a plain `Draft202012Validator`, and once the
+sibling became a `$ref` jsonschema resolved it by fetching the published identity from the site. The
+verdict therefore judged deployed bytes for those assertions, not the bytes under test; the helper now
+passes the committed registry, and running that module with `DeprecationWarning` as an error is silent,
+which is how the retrieval was found. The native ceremony fold moved each slice's refusal behind the
+`EXCHANGE_SLICES` table, so the by-name caller walk in `tests/test_binding_catalog.py` no longer saw
+that `_matter_exchange` is reached from `matter_tlv_u32`, and `MATTER` dropped out of the pinned set
+while `CUDA` and `ROCM` stayed through their by-name helper chains; the scan now reads a string-keyed
+table as a dispatch edge, and only for a literal some function body spells, so an orphan entry credits
+nothing and the row set it produces stays exactly the three the register declares. The new schema
+module spelled two full identities in its fixtures, which is the second authority
+`tests/test_version_authority.py` exists to refuse, and now reads them from `oaif.artifacts`.
+
+The repair lands on this branch. Nothing in this paragraph is a verdict: the run the repaired revision
+dispatches is described when it has concluded, and the freeze record continues to cite
+`50553924545` at `02753d8d63fcf219393ca31e1faf582eb343d764` as the last settled verdict, which is an
+ancestor of this revision. The suite census is unchanged at 567 methods; no test was added, removed or
+renamed to make these four pass. The five assertions that compared the envelope's copy of the review
+value field by field are gone, because the copy they read has been removed and they would now compare a
+file with itself; what replaces them is stronger in one direction and equal in the other, since a
+document the referenced schema must refuse is refused through the envelope and accepted only when the
+same registry admits it. No refusal case was dropped to obtain a green result, and no gate's threshold
+was moved.

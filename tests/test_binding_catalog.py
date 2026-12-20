@@ -48,7 +48,11 @@ SLICE_MODULES = ("native", "wire", "models")
 
 
 def _module_functions(tree):
-    """Function name -> (node, direct callees), plus the module's own string constants."""
+    """Function name -> (node, direct callees), plus the module's own string constants.
+
+    Also returns the profile literals a table dispatches to each function, since a ceremony table
+    routes a slice to its exchange by key rather than by a call that names it.
+    """
     funcs = {f.name: f for f in ast.walk(tree) if isinstance(f, ast.FunctionDef)}
     callees = {name: {n.func.id for n in ast.walk(f)
                       if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
@@ -60,7 +64,14 @@ def _module_functions(tree):
             for target in node.targets:
                 if isinstance(target, ast.Name):
                     consts[target.id] = node.value.value
-    return funcs, callees, consts
+    tables = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Dict):
+            for key, value in zip(node.keys, node.values):
+                if isinstance(key, ast.Constant) and isinstance(key.value, str) \
+                        and isinstance(value, ast.Name) and value.id in funcs:
+                    tables.setdefault(value.id, set()).add(key.value)
+    return funcs, callees, consts, tables
 
 
 def _pins_absence(fn, consts):
@@ -85,7 +96,7 @@ def absence_pinned_rows(rows):
     by_profile = {e["profile"]: e["id"] for e in rows if e["profile"]}
     found = set()
     for module in SLICE_MODULES:
-        funcs, callees, consts = _module_functions(
+        funcs, callees, consts, tables = _module_functions(
             ast.parse((ROOT / "oaif" / f"{module}.py").read_text(encoding="utf-8")))
         callers = {name: set() for name in funcs}
         for name, invoked in callees.items():
@@ -105,6 +116,16 @@ def absence_pinned_rows(rows):
                     if literal in by_profile:
                         found.add(by_profile[literal])
                 queue.extend(callers[current] - seen)
+            # A ceremony table routes by key, so the by-name caller walk above cannot see that
+            # _matter_exchange is reached from matter_tlv_u32. Attribute a table-dispatched pin to
+            # the row whose profile is its key, but only when some function body spells that literal,
+            # which is the call site that actually reaches the exchange. An orphan table entry with no
+            # slice naming its profile credits nothing.
+            for literal in tables.get(name, ()):
+                if literal in by_profile and any(
+                        any(node.value == literal for node in ast.walk(body)
+                            if isinstance(node, ast.Constant)) for body in funcs.values()):
+                    found.add(by_profile[literal])
     return found
 
 

@@ -21,6 +21,7 @@ from jsonschema import Draft202012Validator
 from referencing.exceptions import Unretrievable
 
 from oaif import contract
+from oaif.artifacts import REVIEW_PAYLOAD_FORMAT, REVIEW_VALUE_FORMAT
 from oaif.contract import (InvalidContract, ROOT, read_local_schema, schema_registry, structural)
 
 SCHEMA_DIR = ROOT / "schemas"
@@ -42,9 +43,9 @@ BODY_CONSTRAINTS = {"count": {"type": "integer", "minimum": 0, "maximum": 900719
                     "version": {"type": "string", "minLength": 1, "maxLength": 32,
                                 "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})"
                                            "\\.(0|[1-9][0-9]{0,8})(?![\\s\\S])"}}
-VALUE = {"format": "oaif.value/2.0.0", "type": "Reading", "value": "0"}
+VALUE = {"format": REVIEW_VALUE_FORMAT, "type": "Reading", "value": "0"}
 PIN = {"id": "com.example.observation", "version": "1.0.0", "sha256": "a" * 64}
-ENVELOPE = {"format": "oaif.review-payload/2.0.0", "contract": copy.deepcopy(PIN),
+ENVELOPE = {"format": REVIEW_PAYLOAD_FORMAT, "contract": copy.deepcopy(PIN),
             "document": copy.deepcopy(VALUE)}
 
 

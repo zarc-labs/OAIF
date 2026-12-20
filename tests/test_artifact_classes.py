@@ -15,7 +15,7 @@ from oaif.artifacts import (REVIEW_MEDIA_TYPE, REVIEW_PAYLOAD_FORMAT,
                             REVIEW_VALUE_SCHEMA, validate_review_payload,
                             validate_review_value)
 from oaif.contract import (MAX_BYTES, ROOT, InvalidContract, canonical, digest,
-                           load, read_local_schema)
+                           load, read_local_schema, schema_registry)
 from oaif.payload import pack, pin
 
 SCHEMA_DIR = ROOT / "schemas"
@@ -42,7 +42,9 @@ ENVELOPE = {"format": REVIEW_PAYLOAD_FORMAT, "contract": copy.deepcopy(PIN),
 
 
 def accepts(schema: dict, instance) -> bool:
-    return Draft202012Validator(schema).is_valid(instance)
+    # Without the committed registry a sibling $ref resolves over the network against the published
+    # site, so this gate would judge the deployed bytes instead of the ones under test.
+    return Draft202012Validator(schema, registry=schema_registry()).is_valid(instance)
 
 
 def schema_dialects():
@@ -81,11 +83,6 @@ def object_nodes(node, trail):
             yield from object_nodes(child, trail + "/" + str(key))
 
 
-def without_prose(node):
-    """A subschema with only its constraints, so two files may explain the same rule differently."""
-    return {key: value for key, value in node.items() if key != "description"}
-
-
 class ArtifactClassChecks(unittest.TestCase):
     def test_review_schemas_are_valid_and_self_consistent(self):
         for name, dialect in REVIEW_SCHEMAS.items():
@@ -100,28 +97,40 @@ class ArtifactClassChecks(unittest.TestCase):
                 for path, props, req in object_nodes(doc, "$"):
                     for field in req:
                         self.assertIn(field, props, f"{name}{path} requires undeclared {field!r}")
-        # The envelope restates the review value it wraps, so the two definitions must stay one set.
-        # A binding pin is the field an opaque layout must carry, and an envelope that refuses it
-        # while the value schema admits it would reject a document the checker accepted.
+        # The envelope wraps the review value by reference now, so the suite holds one body of
+        # constraints for both documents instead of two copies that can decide differently. The
+        # delegation is pinned twice: structurally, the document node owns no constraints of its own
+        # beyond prose and the pointer, and behaviourally, every document the value schema refuses is
+        # refused through the envelope too. A bare JSON number is the measured case, since the copy
+        # this reference replaced widened document.value to any value and admitted it.
         value = read_local_schema(REVIEW_VALUE_SCHEMA)
-        envelope = read_local_schema(REVIEW_PAYLOAD_SCHEMA)["properties"]["document"]
-        self.assertEqual(set(envelope["properties"]), set(value["properties"]))
-        for field in ("format", "type", "member", "binding"):
-            with self.subTest(field=field):
-                self.assertEqual(without_prose(envelope["properties"][field]),
-                                 without_prose(value["properties"][field]))
-        self.assertEqual(envelope["required"], value["required"])
-        self.assertEqual(envelope["oneOf"], value["oneOf"])
-        self.assertEqual(envelope["additionalProperties"], value["additionalProperties"])
-        # Hollow by design: the value's shape follows the selected type, which oaif/value.py enforces.
-        self.assertEqual(envelope["properties"]["value"], {})
+        payload = read_local_schema(REVIEW_PAYLOAD_SCHEMA)
+        document_node = payload["properties"]["document"]
+        self.assertEqual(set(document_node) - {"description"}, {"$ref"},
+                         "the envelope restates a review value body it could reference")
+        self.assertEqual(document_node["$ref"], REVIEW_VALUE_SCHEMA)
+        registry = schema_registry()
+        for rejected in ({"format": REVIEW_VALUE_FORMAT, "type": "Reading", "value": 0},
+                         {"format": REVIEW_VALUE_FORMAT, "type": "Reading"},
+                         {"type": "Reading", "value": "0"},
+                         {"format": REVIEW_VALUE_FORMAT, "type": "Reading", "value": "0",
+                          "unlisted": 1}):
+            with self.subTest(document=sorted(rejected)):
+                self.assertFalse(Draft202012Validator(value, registry=registry).is_valid(rejected),
+                                 "the value schema itself stopped refusing this document, so the "
+                                 "comparison below proves nothing")
+                sealed = {"format": REVIEW_PAYLOAD_FORMAT, "contract": copy.deepcopy(PIN),
+                          "document": rejected}
+                self.assertFalse(
+                    Draft202012Validator(payload, registry=registry).is_valid(sealed),
+                    f"the envelope accepted {sorted(rejected)} that value.schema.json refuses")
         document = {"format": REVIEW_VALUE_FORMAT, "type": "Image", "value": [[1, 2], [3, 4]],
                     "binding": copy.deepcopy(PIN)}
         wrapped = {"format": REVIEW_PAYLOAD_FORMAT, "contract": copy.deepcopy(PIN),
                    "document": document}
         with self.subTest(document="opaque layout carrying its binding pin"):
-            Draft202012Validator(value).validate(document)
-            Draft202012Validator(read_local_schema(REVIEW_PAYLOAD_SCHEMA)).validate(wrapped)
+            Draft202012Validator(value, registry=registry).validate(document)
+            Draft202012Validator(payload, registry=registry).validate(wrapped)
 
     def test_every_committed_schema_stays_self_consistent(self):
         for path in sorted(SCHEMA_DIR.glob("*.schema.json")):
