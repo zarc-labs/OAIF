@@ -88,6 +88,11 @@ RECORDED_STATIC_MODULES = {
         "the subject is this classifier: the evidence classes of the suite are read as syntax "
         "trees, so the module that counts the classes is itself counted as static. That is not an "
         "excuse for a gap, it is the classification applied to its own reader.",
+    "test_evidence_retention.py":
+        "the subject is the retention contract itself: the workflow YAML is parsed as a document, "
+        "the record is read as prose and the freeze record's three provenance fields are read as "
+        "JSON. The module imports no subprocess and invokes no checker CLI, so there is no runtime "
+        "behaviour to exercise; it can only show that the contract and the workflow still agree.",
     "test_identifier_stability.py":
         "the subject is the freeze record and the published identifier inventory, read through "
         "git; there is no runtime behaviour to exercise.",
