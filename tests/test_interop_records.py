@@ -145,9 +145,11 @@ class InteropRecords(unittest.TestCase):
         broken["contract"]["sha256"] = "0" * 64
         with self.assertRaises(InvalidContract):
             validate_offer(broken, self.doc)
-        # Both pins must disagree with the contract in exactly one field. "3.0.0" here is not the
-        # candidate version: the fixture contract declares 1.0.0, so any other string would do. It
-        # stays a literal so that a release cannot quietly make the "wrong version" probe correct.
+        # Both pins must disagree with the contract in exactly one field. The version here is
+        # an arbitrary token chosen to differ from the fixture contract's own "1.0.0"; it is
+        # deliberately not read from the candidate authority, because a probe derived from the
+        # released version would silently become a correct pin on the next release and would
+        # then refuse nothing.
         for pin in ({"id": "org.example.other", "version": "1.0.0", "sha256": digest(self.doc)},
                     {"id": self.doc["id"], "version": "3.0.0", "sha256": digest(self.doc)}):
             broken = offer(self.doc, self.bind, contract=pin)

@@ -6,7 +6,7 @@
   "contract": {
     "id": "org.example.cabin_temperature",
     "version": "1.0.0",
-    "sha256": "aa8a6ea7aef95749215713ea8e322f894f0a59082eae647356cb52f6d09fad03"
+    "sha256": "496316193dac6dbb886ddeeb39a16c6898bb10b45c52f14c8d3ed0146c844314"
   },
   "technology": "Unimplemented example mapping",
   "technology_version": "proposal",

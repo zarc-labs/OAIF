@@ -23,7 +23,13 @@ MAJOR = AUTHORITY.split(".")[0]
 
 # Identity token: oaif, optionally .<kind>, then /<version>. Anchored on the surrounding
 # quote so prose such as "format: oaif/3.0.0." cannot contribute a trailing delimiter.
-OAIF_IDENTITY = re.compile(r'"(oaif(?:\.[a-z][a-z0-9-]*)?/([0-9][0-9.]*))"')
+# One identity site seen from the source rather than from the emitted bytes: the version
+# segment is either written out or is an interpolation. The identity cascade turned every
+# emitted form into the second shape, which a quoted-literal regex cannot see at all.
+IDENTITY_SLOT = re.compile(r"(oaif(?:\.[a-z][a-z0-9-]*)?/)([0-9][0-9.]*|\{[^{}]+\})")
+# The only names a derived identity may read. Anything else lets a module bind the candidate
+# identity to a value the package never declared.
+AUTHORITY_NAMES = frozenset({"__version__", "PROFILE_VERSION"})
 # A 1.x OAIF identity. The negative lookahead keeps 10.x and 1.0.0-alpha style tokens out
 # of the decision path; only a leading major version of 1 is treated as legacy.
 LEGACY_IDENTITY = re.compile(r"oaif(?:\.[a-z][a-z0-9-]*)?/1(?![0-9])")
@@ -55,6 +61,18 @@ VERSION_PROBES = {
 }
 
 
+def docstring_nodes(tree):
+    """id() of every string that opens a module, class or function body."""
+    documented = set()
+    for node in ast.walk(tree):
+        body = getattr(node, "body", None)
+        if isinstance(body, list) and body and isinstance(body[0], ast.Expr) \
+                and isinstance(body[0].value, ast.Constant) \
+                and isinstance(body[0].value.value, str):
+            documented.add(id(body[0].value))
+    return documented
+
+
 def version_literals(path):
     """Quoted strings in a test module that spell the full candidate version, docstrings excluded.
 
@@ -62,13 +80,7 @@ def version_literals(path):
     authority, so only value positions are censused.
     """
     tree = ast.parse(path.read_text(encoding="utf-8"))
-    documentation = set()
-    for node in ast.walk(tree):
-        body = getattr(node, "body", None)
-        if isinstance(body, list) and body and isinstance(body[0], ast.Expr) \
-                and isinstance(body[0].value, ast.Constant) \
-                and isinstance(body[0].value.value, str):
-            documentation.add(id(body[0].value))
+    documentation = docstring_nodes(tree)
     found = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant) and isinstance(node.value, str) \
@@ -81,6 +93,56 @@ def restatements():
     """file -> the quoted version spellings it holds, for every module under tests/."""
     return {path.name: tuple(version_literals(path)) for path in sorted(TESTS_DIR.glob("*.py"))}
 
+
+
+def identity_expressions(source):
+    """Every oaif-namespace identity a module source writes, as (identity, slot, form, names).
+
+    ``form`` is ``"literal"`` when the version segment is written into the source and
+    ``"derived"`` when it comes from an interpolation or an added expression, in which case
+    ``slot`` is the expression text and ``names`` the identifiers it reads. Rendering walks the
+    syntax tree so an f-string, a concatenation and a plain constant are all three visible.
+    Docstrings are skipped for the reason ``version_literals`` gives: prose may name a release,
+    only a value a checker compares is a second authority.
+    """
+    tree = ast.parse(source)
+    documented = docstring_nodes(tree)
+
+    def render(node):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return node.value
+        if isinstance(node, ast.JoinedStr):
+            return "".join(
+                value.value if isinstance(value, ast.Constant)
+                else "{" + ast.unparse(value.value) + "}"
+                for value in node.values
+            )
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            left, right = render(node.left), render(node.right)
+            return left + right if left is not None and right is not None else None
+        return None
+
+    found, seen = [], set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and id(node) in documented:
+            continue
+        text = render(node)
+        if text is None or text in seen:
+            continue
+        seen.add(text)
+        for prefix, slot in IDENTITY_SLOT.findall(text):
+            if not slot.startswith("{"):
+                found.append((prefix + slot, slot, "literal", frozenset()))
+                continue
+            expression = slot[1:-1]
+            try:
+                body = ast.parse(expression, mode="eval")
+            except SyntaxError:
+                found.append((prefix + slot, expression, "derived", frozenset()))
+                continue
+            names = frozenset(n.id for n in ast.walk(body) if isinstance(n, ast.Name))
+            found.append((prefix + slot, expression, "derived", names))
+    return found
 
 
 def identity_strings(document):
@@ -241,18 +303,63 @@ class VersionAuthority(unittest.TestCase):
         for name in ("models.py", "native.py"):
             source = (ROOT / "oaif" / name).read_text(encoding="utf-8")
             self.assertIn("PROFILE_VERSION", source)
-            self.assertNotIn('"' + AUTHORITY + '"', source)
+            # The hazard this guards is a plan module hard-coding the identity it is meant to
+            # derive, so the check reads identity sites rather than quoted substrings. A bare
+            # substring test also fired on oaif/models.py's AsyncAPI document version, which is
+            # an external standard number that merely happens to read like the candidate; that
+            # value now has its own name, ASYNCAPI_SPEC_VERSION, and is refused here if it is
+            # ever bound to the authority, because an external revision must not move on a
+            # version bump.
+            expressions = identity_expressions(source)
+            self.assertTrue(expressions, f"{name} writes no oaif identity to gate")
+            for value, _slot, form, _names in expressions:
+                self.assertEqual(form, "derived", f"{name} hard-codes the identity {value}")
+        self.assertNotIn('"asyncapi":"', (ROOT / "oaif" / "models.py").read_text(encoding="utf-8"))
+        self.assertIn(models.ASYNCAPI_SPEC_VERSION, models.PROFILES["asyncapi_event_u32"][1])
 
     def test_emitted_format_literals_in_code_match_authority(self):
-        """Every quoted oaif-namespace identity written by the checker is the candidate one."""
+        """Every identity the checker writes carries the candidate version.
+
+        Rewritten 2026-12-20, not relaxed. The previous form scanned the source text for a
+        quoted ``oaif.<kind>/<digits>`` token, and the identity cascade replaced every such
+        token with an f-string, so the scan returned nothing and the only surviving assertion
+        was the positive control below. A probe that cannot see the shape the implementation
+        now emits is not a gate.
+        """
         found = 0
         for path in sorted((ROOT / "oaif").glob("*.py")):
-            source = path.read_text(encoding="utf-8")
-            for value, version in OAIF_IDENTITY.findall(source):
-                with self.subTest(identity=value, module=path.name):
-                    self.assertIn(version, (AUTHORITY, MAJOR), value)
+            expressions = identity_expressions(path.read_text(encoding="utf-8"))
+            for value, slot, form, names in expressions:
+                with self.subTest(identity=value, module=path.name, form=form):
+                    if form == "literal":
+                        self.assertIn(slot, (AUTHORITY, MAJOR), value)
+                    else:
+                        self.assertTrue(names, f"{value} interpolates no readable expression")
+                        self.assertFalse(
+                            names - AUTHORITY_NAMES,
+                            f"{value} is derived from {sorted(names)}, which the package "
+                            "does not declare as the candidate identity",
+                        )
                     found += 1
-        self.assertGreater(found, 0, "no emitted format identity literal found to gate")
+        self.assertGreater(found, 0, "no emitted format identity found to gate")
+
+    def test_derived_identity_sites_are_not_zero(self):
+        """Positive control for the rewritten gate: the derived form is really what ships.
+
+        Without this, a future edit back to literals would leave
+        test_emitted_format_literals_in_code_match_authority counting only literals and the
+        derived branch would go unexercised, which is the failure mode that hid this gap.
+        """
+        derived = {
+            path.name: [e for e in identity_expressions(path.read_text(encoding="utf-8"))
+                        if e[2] == "derived"]
+            for path in sorted((ROOT / "oaif").glob("*.py"))
+        }
+        carriers = sorted(name for name, rows in derived.items() if rows)
+        self.assertTrue(carriers, "no oaif module derives an identity from the authority")
+        for name in ("wire.py", "models.py", "native.py", "artifacts.py", "payload.py",
+                     "baseline.py", "digest_index.py", "qualification.py"):
+            self.assertIn(name, carriers, f"{name} no longer derives its emitted identity")
 
     def test_checked_in_artifacts_carry_the_authority(self):
         """Catalog rows and stored plan artifacts must not lag the implementation."""

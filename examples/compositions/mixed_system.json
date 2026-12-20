@@ -7,22 +7,22 @@
     "Speed": {
       "id": "org.example.bench_wheel_speed",
       "version": "1.0.0",
-      "sha256": "b52e6c7563361118fbf346f2c8326c93e4cb4848a75152fe530dbae7aec8aefc"
+      "sha256": "46dde647843da65aa0b3cb88d8cdb14991ed93a235d375f0374effe22938e529"
     },
     "Perception": {
       "id": "org.example.synthetic_detection",
       "version": "1.0.0",
-      "sha256": "c3b60578bdddcf7da0d78b103b3d6fec3f0f99947e339de5d98f3a7cf5cb0dd4"
+      "sha256": "771f685e9e5d142f1cefcb68181564a9e5b8621c4e02560a7787d623638aa776"
     },
     "Fleet": {
       "id": "org.example.fleet_events",
       "version": "1.0.0",
-      "sha256": "997a402658ba4638b05189a1cb9d7af2a899a306e76a49fce9575d89b03dec14"
+      "sha256": "9ad66026140bedc1839004bf6bc5dfb2ba4465ec84f7105d5f293adda157dfe2"
     },
     "External": {
       "id": "org.example.external_observation",
       "version": "1.0.0",
-      "sha256": "f5754a2cdfb2caf75f5eeeace854ac036549872101019ce6d9c361839a25498b"
+      "sha256": "0afaa0310ec331e5a0b1bf8159ed0c839e43d1b744f0e8f0b8471da7661ac738"
     }
   },
   "components": {

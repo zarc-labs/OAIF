@@ -74,7 +74,7 @@ it installs it, and is the authority for reproducing the consolidated verdict.
   (`node --version`, a global `WebSocket`, `cc --version`, `mpirun --version`), then
   `python -m unittest discover -s tests -v`. The suite has no skips; a missing
   prerequisite fails the run rather than passing it.
-- Freeze integrity: `governance/baseline-2.0.0.json` pins every tracked artifact except
+- Freeze integrity: `governance/baseline-3.0.0.json` pins every tracked artifact except
   itself by path, byte size and SHA-256, and `tests/test_baseline.py` fails the run when any
   tracked file changes without its row being re-derived, or when the inventory stops matching
   `git ls-files`. Editing any file in this repository, including this one, therefore requires

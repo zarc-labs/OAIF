@@ -55,6 +55,12 @@ IDL_PROFILES = slice_view(2, lambda flag: flag)
 YAML_PROFILES = slice_view(1, lambda family: family=="yaml")
 JSON_PROFILES = slice_view(1, lambda family: family=="json")
 TEXT_PROFILES = slice_view(1, lambda family: family=="text")
+# The AsyncAPI specification revision the projection emits. It is an external standard
+# number, not an OAIF identity: bumping the candidate version must not move it, and
+# tests/test_version_authority.py refuses a model module that writes an oaif-namespaced
+# identity as a literal for any reason.
+ASYNCAPI_SPEC_VERSION = "3.0.0"
+
 # The owner of the projection byte bound. No JSON Schema states it because it bounds the text a
 # caller hands the checker, not a document the checker validates, so it belongs here rather than in
 # a schema; every caller imports it, and tests/test_profile_vocabulary.py refuses a second module
@@ -165,7 +171,7 @@ def native_object(contract,p):
             readOnly=True,observable=False,forms=[{"href":"https://example.invalid/oaif/"+name,
                 "contentType":"application/json","op":"readproperty"}])}}
     if profile=="asyncapi_event_u32":
-        return {"asyncapi":"3.0.0","info":{"title":contract["id"],"version":contract["version"]},
+        return {"asyncapi":ASYNCAPI_SPEC_VERSION,"info":{"title":contract["id"],"version":contract["version"]},
             "channels":{name:{"address":name,"messages":{"observation":{"name":"observation",
                 "contentType":"application/json","payload":schema}}}},
             "operations":{"sendObservation":{"action":"send","channel":{"$ref":"#/channels/"+name},

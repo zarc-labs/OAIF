@@ -5,7 +5,7 @@
   "contract": {
     "id": "org.example.wire_observation",
     "version": "1.0.0",
-    "sha256": "4964737d97b5caaec665d6aae0b31da6e8339c22a0d124573c8409649ed23225"
+    "sha256": "bb09a9f938e3fd0e1eb853f7debed1a9a564b00d9d90690d7383b9cd431fe256"
   },
   "member": "count",
   "technology": "DBC synthetic unsigned little-endian signal subset",
