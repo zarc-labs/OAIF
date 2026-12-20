@@ -419,3 +419,16 @@ def RT_RUST(slug, shape, ident, value_format, document, mappings, refusals):
 
 
 ROUNDTRIPS = {"c": RT_C, "cpp": RT_CPP, "rust": RT_RUST}
+
+
+def describe() -> list[str]:
+    """The static round-trip emitters this module carries, by dialect key."""
+    return sorted(ROUNDTRIPS)
+
+
+if __name__ == "__main__":
+    # Standalone entry point, spelled `python -m oaif.sdk_static` in the engineering guide: it
+    # lists the three compiled static targets whose byte cursors live here. Listing names is the
+    # whole claim; nothing here compiles or runs any of them.
+    for name in describe():
+        print(name)
