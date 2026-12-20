@@ -327,7 +327,7 @@ class StatusRecordChecks(unittest.TestCase):
         self.assertNotIn("bindings/requirements.txt", self.paths)
         self.assertNotIn("specification/tests/test_spec_claims.py", self.paths)
         # Prose that merely looks like a path publishes nothing and is not logged as a gap.
-        for shape in ("opc.tcp", "127.0.0.1", "message/send", "onnxruntime==1.21.0", "artifact.sha256"):
+        for shape in ("opc.tcp", "127.0.0.1", "message/send", "onnxruntime==1.32.0", "artifact.sha256"):
             self.assertNotIn(shape, self.paths, f"{shape} is prose, not a citation")
         self.assertEqual(self.record["document_citations"]["not_published"], [],
                          "every citation in the published surface now resolves")

@@ -6,21 +6,33 @@
 # here; the resolved set recorded in CI run 50424937942 was coloredlogs 15.0.1,
 # humanfriendly 10.1, mpmath 1.3.0, sympy 1.14.0, together with the packaging 26.4 and
 # protobuf 7.37.1 already present in the runner environment.
-# mcp 1.30.0: all five open advisories on this package publish a 1.x row fixed by
-# 1.30.0 (GHSA-84m7-p3x7-pcfv, GHSA-rwrf-2pqf-9j8j, GHSA-5h93-6whr-6q8j,
-# GHSA-w4fh-qvv9-3v23, GHSA-qx49-fqc8-xw99). Their 2.x rows need 2.2.0 and do not
-# apply to a 1.x pin. 1.30.0 declares exactly the same requires_dist as 1.29.0.
-# Declined rows from the 2026-12-20 grouped update, each measured against this tree rather than
-# assumed: mcp 2.3.0 turns mcp/server/fastmcp.py into a module that raises ModuleNotFoundError on
-# import, and oaif/native.py:205 plus tests/test_native_bindings.py:80 import through it, so the
-# MCP slice cannot run until it is ported to mcp.server.mcpserver.MCPServer. flatbuffers 26.12.11
-# collides with the equality pin at oaif/native.py:324, which refuses any SDK other than 25.2.10.
-# onnxruntime 1.32.0 collides with the v1.21.0 header and the libonnxruntime.so.1.21* glob in
-# .github/workflows/verify.yml:121-124. Each is a migration, not a bump, and is tracked as one.
+# mcp 2.3.0: the five open advisories on this package publish a 1.x row fixed by 1.30.0 and a 2.x
+# row fixed by 2.2.0 (GHSA-84m7-p3x7-pcfv, GHSA-rwrf-2pqf-9j8j, GHSA-5h93-6whr-6q8j,
+# GHSA-w4fh-qvv9-3v23, GHSA-qx49-fqc8-xw99); 2.3.0 is above that 2.x bound. Taking it was a port
+# rather than a bump: 2.x renames FastMCP to mcp.server.mcpserver.MCPServer and removes
+# mcp.shared.memory.create_connected_server_and_client_session, so oaif/native.py now builds the
+# server either major offers and the test drives the same initialize, list, read and list-tools
+# round trip through whichever mechanism the installed major provides. 2.3.0 declares
+# mcp-types==2.3.0 as one release pair with itself, pinned below for the same reason pydantic and
+# pydantic-core are pinned together. It declares no httpx, httpx-sse, pydantic-settings or
+# python-dotenv; those rows are not re-derived by this migration and stay pinned as recorded, and
+# the workflow's pins step keeps requiring every named row to be installed.
+# Outcome of the three migrations the 2026-12-20 grouped update declined, each measured against this
+# tree rather than assumed. mcp 2.3.0 and onnxruntime 1.32.0 above are taken. flatbuffers 26.12.11 is
+# declined again and stays declined: the equality guard in oaif/native.py holds 25.2.10 because that
+# release is the recorded evidence of the slice's encoded buffer, so replacing the pin is an owner
+# decision and not a dependency bump. The refusal is not an API break: 26.12.11 was measured against
+# every call that slice makes -- Builder(64), ForceDefaults, StartObject, PrependUint32Slot,
+# EndObject, Finish with a file_identifier, Output, table.Table, Table.Offset, Table.Get with
+# number_types.Uint32Flags and util.BufferHasIdentifier -- and produced a byte-identical twenty-byte
+# buffer to 25.2.10 for the same observation, with the same vtable and root offsets.
 -r requirements.txt
 numpy==2.5.5
 websockets==17.4
-mcp==1.30.0
+mcp==2.3.0
+# mcp-types is not an independent choice: mcp 2.3.0 declares mcp-types==2.3.0, one release pair, so
+# pinning the row alone would leave an environment pip cannot build.
+mcp-types==2.3.0
 anyio==4.16.0
 httpx==0.29.0
 httpcore==1.0.9
@@ -39,7 +51,7 @@ starlette==1.10.0
 typing-extensions==4.16.0
 # typing-inspection moves with the pydantic pair above rather than independently: pydantic 2.14.4
 # declares typing-inspection>=0.4.4, so the 0.4.3 row left by the 2.13.4 set makes pip report
-# ResolutionImpossible against the mcp 1.30.0 and pydantic-settings 2.15.0 rows below it. 0.4.5 is
+# ResolutionImpossible against the mcp 2.3.0 and pydantic-settings 2.15.0 rows below it. 0.4.5 is
 # the current release and satisfies every lower bound in this file (mcp >=0.4.1,
 # pydantic-settings >=0.4.0).
 typing-inspection==0.4.5
@@ -53,11 +65,15 @@ click==8.5.1
 cffi==2.1.1
 pycparser==3.12
 flatbuffers==25.2.10
-# onnxruntime 1.21.0: this is the version the consolidated CI job needs for the
-# ONNX Runtime C API slice (the pinned public header is v1.21.0 and the native
-# library glob is libonnxruntime.so.1.21*). It was previously an inline step-only
-# install, which left the documented install path unable to run that test.
-onnxruntime==1.21.0
+# onnxruntime 1.32.0: the release the consolidated CI job's ONNX Runtime C API slice runs against.
+# Three test-environment facts move with this row as one unit and are written once, in
+# oaif/native_pins.py: the public header URL at the matching tag, its SHA-256, and the native library
+# glob the wheel's capi directory carries. The workflow step fetches and verifies them from that
+# record, the slice's test compares the header it compiled against to the same digest, and
+# test_native_onnxruntime_header_record_is_the_one_digest_source fails if the record stops naming this
+# release or if a second copy of the digest appears anywhere in the tree. The header is downloaded for
+# the run and is never shipped with OAIF.
+onnxruntime==1.32.0
 pyarrow==26.0.1
 grpcio==1.86.1
 grpcio-tools==1.86.1
