@@ -29,6 +29,17 @@ CLAIMS = {"APPROVED", "APPROVE", "GRANTED", "ACCEPTED", "ACCEPT", "CERTIFIED", "
           "QUALIFIED", "CONFORMANT", "COMPLIANT", "REVIEWED", "AUTHORIZED", "AUTHORISED",
           "ADMITTED", "ADOPTED", "PASSED", "SUCCESSFUL", "RELEASED", "SHIPPED", "YES", "OK"}
 SECRET_SHAPES = (b"-----BEGIN", b"ghp_", b"github_pat_", b"gho_", b"xox", b"Authorization: Bearer")
+# The publication boundary OAIF-QA-038 asks for: the surface the publisher uploads must itself carry
+# this candidate's provenance and qualification state, so unapproved material cannot be rendered as
+# normative even when every digest still matches. These names mirror the guard step in
+# .github/workflows/publish.yml; a decision value the repository never granted is refused here.
+BOUNDARY_STEP = "Refuse to publish a surface that does not declare its own candidate state"
+SEPARATION_GATES = ("normative_admission", "release_authorization", "production_qualification",
+                    "consumer_cutover", "independent_review", "rights_clearance")
+DECISION_WORDS = ("APPROVED", "APPROVE", "GRANTED", "GRANT", "ACCEPTED", "ACCEPT", "CERTIFIED",
+                  "AUTHORIZED", "AUTHORISED", "ADMITTED", "ADOPTED", "RELEASED", "SHIPPED",
+                  "QUALIFIED", "REVIEWED", "CONFORMANT", "COMPLIANT", "PASSED", "SUCCESSFUL")
+OPEN_GATE = re.compile(r"\ANOT_\w+\Z")
 
 
 def string_values(node):
@@ -40,6 +51,83 @@ def string_values(node):
     elif isinstance(node, list):
         for value in node:
             yield from string_values(value)
+
+
+def repository_decision_values(gates):
+    """The settled values the repository itself publishes, so a derived page may render them.
+
+    The engineers view renders each conformance vector's expected outcome (``ACCEPT``/``REFUSE``).
+    Those words state what an implementation must do with an input, not what anyone decided about
+    this release, so they are not approval claims. Deriving the exemption from the committed corpus
+    keeps it true when a vector changes, which a hand-maintained word list would not.
+    """
+    values = set(gates.values())
+    for path in sorted((ROOT / "conformance" / "vectors").glob("*.json")):
+        outcome = json.loads(path.read_text(encoding="utf-8")).get("outcome")
+        if isinstance(outcome, str):
+            values.add(outcome)
+    return values
+
+
+def boundary_problems(site, revision):
+    """Audit a written surface for candidate provenance; return every reason to refuse to upload it.
+
+    This reads the bytes on disk -- the artifact ``actions/upload-pages-artifact`` would publish --
+    rather than the generator's in-memory blobs, because a generator that stopped rendering the
+    candidate banner still produces a surface byte-consistent with its own record, and no digest
+    check can see that a state declaration went missing.
+    """
+    site = Path(site)
+    problems = []
+    record = json.loads((site / status.STATUS_FILE).read_text(encoding="utf-8"))
+    committed = json.loads((ROOT / "governance" / "release-gates.json").read_text(encoding="utf-8"))
+    served = json.loads((site / "governance" / "release-gates.json").read_text(encoding="utf-8"))
+    if record["commit"] != revision:
+        problems.append(f"surface names {record['commit']}, the run resolved {revision}")
+    if record["candidate_state"] != committed["status"]:
+        problems.append(f"candidate state {record['candidate_state']!r} is not the committed "
+                        f"{committed['status']!r}")
+    if record["candidate_version"] != committed["candidate_version"]:
+        problems.append("candidate version is not the committed one")
+    if served != committed:
+        problems.append("the served gate record is not the committed gate record")
+    if record["gates"] != committed["gates"]:
+        problems.append("the published gates are not the committed gate values verbatim")
+    for name in SEPARATION_GATES:
+        value = committed["gates"].get(name)
+        if not (OPEN_GATE.match(value or "") or value == "BLOCKED"):
+            problems.append(f"gate {name} is {value!r}, so this is no longer a candidate surface")
+    this = record["this_record"]
+    if this["human_decision"] != "NONE_RECORDED":
+        problems.append(f"the record states a human decision: {this['human_decision']!r}")
+    if this["verification_verdict"] != "NOT_EVALUATED_BY_THIS_RECORD":
+        problems.append(f"the record evaluates the hosted verdict: {this['verification_verdict']!r}")
+    pages = sorted(p.relative_to(site).as_posix() for p in site.rglob("*.html") if p.is_file())
+    if "index.html" not in pages:
+        problems.append("the built surface has no landing page")
+    index = (site / "index.html").read_text(encoding="utf-8")
+    for name, value in sorted(committed["gates"].items()):
+        if OPEN_GATE.match(value) or value == "BLOCKED":
+            if f"<td><code>{name}</code></td><td>{value}</td>" not in index:
+                problems.append(f"gate {name}={value} is not rendered on the landing page")
+    allowed = repository_decision_values(committed["gates"])
+    for rel in pages + [status.STATUS_FILE]:
+        raw = (site / rel).read_text(encoding="utf-8")
+        for token, label in ((record["candidate_state"], "candidate state"),
+                             (revision, "published revision"),
+                             (record["candidate_version"], "candidate version"),
+                             (this["human_decision"], "no human decision"),
+                             (this["verification_verdict"], "verdict not evaluated")):
+            if token not in raw:
+                problems.append(f"{rel} does not carry its {label} ({token!r})")
+        if "candidate" not in raw:
+            problems.append(f"{rel} never says it is a candidate")
+        for word in DECISION_WORDS:
+            if word in allowed:
+                continue
+            if f">{word}<" in raw or f'"{word}"' in raw:
+                problems.append(f"{rel} presents {word} as a decision value")
+    return problems
 
 
 class StatusRecordChecks(unittest.TestCase):
@@ -361,6 +449,32 @@ class StatusRecordChecks(unittest.TestCase):
             site = Path(tmp) / "site"
             status.write_site(site, self.files)
             self.assertEqual(status.verify_site(site, self.record, self.files), len(self.files))
+            # OAIF-QA-038: a digest check proves the bytes match the record, not that the record and
+            # its pages still declare the candidate state. Audit the rendered artifact itself, because
+            # the candidate banner is a single span and a generator regression could drop it while
+            # leaving every SHA-256 self-consistent.
+            self.assertEqual(boundary_problems(site, COMMIT), [],
+                             "the built surface does not prove its own candidate state")
+            index = site / "index.html"
+            truthful = index.read_bytes()
+            self.assertEqual(truthful.count(b"FROZEN_REVIEW_CANDIDATE"), 1,
+                             "the landing page carries more than one candidate state banner")
+            index.write_bytes(truthful
+                              .replace(b"FROZEN_REVIEW_CANDIDATE", b"RELEASE_READY")
+                              .replace(b"<td><code>release_authorization</code></td><td>NOT_GRANTED</td>",
+                                       b"<td><code>release_authorization</code></td><td>GRANTED</td>"))
+            problems = boundary_problems(site, COMMIT)
+            self.assertTrue(any("candidate state" in p for p in problems),
+                            f"a surface with no candidate banner was accepted: {problems}")
+            self.assertTrue(any("release_authorization" in p for p in problems),
+                            f"a surface that softened a gate row was accepted: {problems}")
+            self.assertTrue(any("presents GRANTED as a decision value" in p for p in problems),
+                            f"a surface rendering an ungranted decision was accepted: {problems}")
+            with self.assertRaises(InvalidContract):
+                status.verify_site(site, self.record, self.files)
+            index.write_bytes(truthful)
+            self.assertEqual(boundary_problems(site, COMMIT), [],
+                             "the audit did not clear once the banner was restored")
             (site / "status.json").write_bytes(b"{}")
             with self.assertRaises(InvalidContract):
                 status.verify_site(site, self.record, self.files)
@@ -416,6 +530,14 @@ class StatusRecordChecks(unittest.TestCase):
                 self.assertIn(this["generated_by"], page)
                 self.assertIn(self.record["commit"], page)
                 self.assertIn("What this record does not assert", page)
+                # OAIF-QA-038: the limits alone are not enough. A reader on one audience page must be
+                # told which candidate that page belongs to, so the qualification state is asserted
+                # per page instead of only on the landing page.
+                self.assertIn(self.record["candidate_state"], page,
+                              f"{name} omits the candidate state this surface was derived from")
+                self.assertIn(self.record["candidate_version"], page,
+                              f"{name} omits the candidate version")
+                self.assertIn("candidate", page, f"{name} never says it is a candidate")
                 for statement in this["records_no"]:
                     self.assertIn(statement, page, f"the view drops the limit {statement!r}")
 
@@ -598,7 +720,7 @@ class PublishWorkflowChecks(unittest.TestCase):
         for required in ("Resolve the published revision", "Generate the surface from committed state",
                          "Require byte-identical regeneration",
                          "Report the canonical identities being published",
-                         "Deploy to GitHub Pages"):
+                         BOUNDARY_STEP, "Deploy to GitHub Pages"):
             self.assertIn(required, names)
 
     def test_required_verdict_job_is_untouched(self):
@@ -644,6 +766,29 @@ class PublishWorkflowChecks(unittest.TestCase):
         self.assertEqual(len(uploads), 1)
         self.assertNotIn(uploads[0], (".", "./", "", "schemas", "specification"))
         self.assertIn("SITE", uploads[0].upper())
+        # OAIF-QA-038: the boundary audit only means something if it inspects the exact directory that
+        # is uploaded, after it is written, and before anything leaves the job. An audit of some other
+        # path, or one ordered after the upload step, would publish an unaudited surface.
+        steps = self.workflow["jobs"]["build"]["steps"]
+        names = [step.get("name") for step in steps]
+        built = [i for i, step in enumerate(steps)
+                 if step.get("uses", "").startswith("actions/upload-pages-artifact")]
+        self.assertEqual(len(built), 1)
+        guard = names.index(BOUNDARY_STEP)
+        self.assertLess(guard, built[0], "the surface is uploaded before its candidate state is audited")
+        audited = steps[guard]["env"]["OAIF_SITE"]
+        self.assertEqual(audited, uploads[0], "the audit reads a different directory than it uploads")
+        body = steps[guard]["run"]
+        # The audit must be a refusal, not a report: it reads the bytes on disk and exits non-zero.
+        for obligation in ("site.rglob", "raise SystemExit", "committed[\"gates\"]",
+                           "record[\"commit\"]", "committed[\"status\"]"):
+            self.assertIn(obligation, body, f"the boundary audit no longer checks {obligation}")
+        for gate in SEPARATION_GATES:
+            self.assertIn(gate, body, f"the audit lets the surface publish {gate} as settled")
+        self.assertIn("NONE_RECORDED", body)
+        self.assertIn("NOT_EVALUATED_BY_THIS_RECORD", body)
+        self.assertIn("GITHUB_STEP_SUMMARY", body,
+                      "the audited candidate state is not recorded on the run itself")
 
 if __name__ == "__main__":
     unittest.main()

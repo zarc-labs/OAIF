@@ -3,7 +3,13 @@
 # could not be installed at all, so every consumer had to vendor this tree).
 #
 # What this file makes true: `pip install .` resolves the `oaif` package and the pinned review-tool
-# dependencies this repository already declares, so the checker can be imported by name.
+# dependencies this repository already declares, so `import oaif` succeeds and reading
+# `oaif.__version__` answers. It does not make the checker importable by name: `oaif.contract`
+# calls load_profile_registry() at module scope (oaif/contract.py:417), which resolves repository
+# data through repo_root(), so the precondition fires at import -- before argparse -- and
+# `import oaif.contract` and `python -m oaif --help` both refuse in an installed wheel whose
+# site-packages directory is not beside the data directories. The supported usage is a full
+# repository checkout.
 #
 # What it deliberately does not claim: that an installed wheel can run the candidate's own verdicts.
 # The freeze walk, the digest index and the published surface read repository content -- the
@@ -16,14 +22,37 @@
 # missing file. tests/test_packaging.py proves the declared set and the in-package data set agree,
 # so a future file placed inside the package without a declaration fails that gate.
 #
-# CI is not changed by this file: both hosted jobs install with `-r requirements.txt` and run the
-# checker from the checkout, so nothing here is exercised by a build until a build step exists.
+# CI as of this revision (base 41c7443, 2026-12-20): the hosted jobs install their pinned
+# requirements files (verify.yml via `-r requirements-verification.txt`, which itself pulls
+# `-r requirements.txt`; publish.yml via `-r requirements.txt`) and run the checker from the
+# checkout. No workflow step at this commit builds or installs this project, so the installed
+# behaviour recorded above is not exercised by any build here. A later build step would supersede
+# this sentence and must re-verify it, not inherit it.
 
 [build-system]
-# 77.0.0 is the first setuptools with PEP 639 license expressions, and >=66.1.0 is what adds
-# `file`-directive sources to the sdist. Unbounded above on purpose: requirements.txt is this
-# repository's pinned surface, and a second pin list here would be a second authority.
-requires = ["setuptools>=77"]
+# Pinned, not floored (audit item OAIF-QA-025: this row read `setuptools>=77`). A floor leaves the
+# build environment unbounded in principle and drifting in practice. Measured on this tree: the
+# floor resolves to 84.2.1 today, and the wheel that backend answers with differs from the one
+# 78.1.0 answers with in two member payloads -- the `Generator:` line in dist-info/WHEEL, and the
+# dist-info/RECORD digest of that file -- so two environments an interval apart do not build the
+# same artifact. 78.1.0 is the release the measurements behind this change were made with.
+# The previous note named 77.0.0 as the first setuptools with PEP 639 license expressions. 77.0.0
+# was never published: the 77 line on the Python Package Index starts at 77.0.1, which is the lowest
+# release measured against this file to answer with `Metadata-Version: 2.4` and the
+# `License-Expression: Apache-2.0` this metadata declares. requirements.txt stays the one dependency
+# authority: tests/test_packaging.py holds every row here to an exact pin that names none of the
+# distributions pinned there, so a toolchain pin cannot grow into a second list to reconcile.
+# What the pin does not buy is byte-identical archives, and it would be a lie to imply otherwise.
+# Two builds of this tree 16 seconds apart on one interpreter and one setuptools agree on all 25
+# wheel member payloads and still differ in 10 bytes: 5 ZIP date_time fields, each written twice,
+# once in the local header and once in the central directory. Fixing SOURCE_DATE_EPOCH makes those
+# two wheels byte-identical. It does not make the sdists identical -- setuptools writes each sdist
+# member's mtime from os.stat and carries no SOURCE_DATE_EPOCH path at all, so the 7 entries it
+# generates during the build, the 4 directory entries and the gzip header keep recording wall-clock;
+# 84.2.1 behaves the same way, so that is not a question of choosing a newer pin. No hosted job
+# builds this tree and no artifact digest is frozen anywhere in it, so this is a documented boundary
+# rather than a claim: the wheel is reproducible under a fixed epoch, the sdist is not.
+requires = ["setuptools==78.1.0"]
 build-backend = "setuptools.build_meta"
 
 [project]

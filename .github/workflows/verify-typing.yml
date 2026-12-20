@@ -1,0 +1,192 @@
+# SPDX-License-Identifier: Apache-2.0
+name: OAIF typed-boundary check
+
+# What this workflow is (audit finding OAIF-QA-013, "Typing").
+#
+# Before this file the repository declared no static type check anywhere: ``mypy``, ``pyright``,
+# ``coverage`` and ``pytest-cov`` appear in no workflow and not in ``pyproject.toml``, so the return
+# annotations a reader found were an unmeasured convention. The register row said 176 functions in
+# ``oaif/native.py`` lack return annotations, and that the core AST path finds 250 of 420 missing.
+# Both figures are real; neither is closed here. This job establishes the mechanism, applied to the
+# two modules that can pass today, and records the rest as declared scope rather than as silence.
+#
+# What this workflow is NOT, stated so a reader cannot infer more than it measures.
+#
+# * It is not the required verdict context. That is the single job named "Required consolidated
+#   verification verdict" in ``.github/workflows/verify.yml``, whose job list, step order and
+#   evidence artifact are untouched here. This is a separate file because
+#   ``tests/test_cli_surface.py::CliSurface.test_cli_ci_step_runs_the_frozen_inventory_check``
+#   pins ``verify.yml`` to exactly one job; a second job inside that file would break a deliberate
+#   assertion rather than a bug.
+# * A green run here qualifies nothing. It records that two modules type-checked under one named
+#   mypy version at one commit. It is not a release artifact, carries no approval, and no
+#   ``governance`` record may cite it as evidence of a settled verdict.
+# * It does not claim the repository is typed. The scope below is the whole claim, and it is two
+#   files out of ``oaif/``.
+#
+# SCOPE -- typed today, and refused out of it.
+#
+# * ``oaif/value.py``   -- 13 defs, all annotated at HEAD of this lane (was 13 missing).
+# * ``oaif/qualification.py`` -- 14 defs, all annotated (was 14 missing).
+#
+# DELIBERATELY OUT OF SCOPE, with the reason. These are reported, not hidden: the exclusion list is
+# printed into the run summary by the last step so a reader of a run sees the boundary and the owner.
+#
+# * ``oaif/native.py`` -- 176 defs with no return annotation at the base of this lane. Owned by the
+#   open native-correctness lane (#296), which is editing that file now; annotating it here would
+#   collide. It is the bulk of the register row and it stays open.
+# * ``oaif/catalog.py`` -- 6 defs, all missing. Being refactored by the QA-007 lane.
+# * ``oaif/contract.py`` -- owned by the QA-002 lane. Its ``fail`` is declared ``-> None`` although
+#   its body only ever raises, which is the single cause of every ``type: ignore`` in the two scoped
+#   modules; when QA-002 lands ``NoReturn`` those suppressions become redundant and this job still
+#   passes unchanged.
+# * ``oaif/models.py``, ``oaif/payload.py``, ``oaif/profile_registry.py``, ``oaif/wire.py``,
+#   ``oaif/native_pins.py``, ``oaif/artifacts.py``, ``oaif/status.py``, ``oaif/__main__.py`` and the
+#   rest of ``oaif/`` -- not in this lane's file list. ``oaif/status.py`` needs nothing: measured at
+#   the base of this lane it has 35 defs with 0 missing return annotations, so it is excluded by
+#   ownership rather than by defect.
+#
+# Why the checker is installed inline rather than from a requirements file.
+#
+# The published third-party inventory censuses the pins in ``requirements.txt`` and
+# ``requirements-verification.txt`` in both directions and quotes the resulting counts, and the
+# QA-036 lane is strengthening that gate right now. Adding a row to either file while that is open
+# turns that gate red at merge and invalidates a published SBOM component count. So the pin lives
+# here instead, at an exact version, and both requirement files are deliberately untouched by this
+# lane. The trade-off is stated plainly: mypy's own transitive dependencies are not pinned by this
+# job, which is why the step below records ``pip freeze`` into the log so every run states the exact
+# environment it measured. Nothing about this job is a supply-chain claim.
+#
+# The pin was checked against the index, not assumed: ``mypy==2.5.0`` is published (2026-12-16) and
+# declares ``requires_python >= 3.10``, which the interpreter selected below satisfies.
+#
+# The interpreter is ``'3.12.16'``, the single value ``verify.yml`` and ``publish.yml`` already
+# declare, because ``tests/test_packaging.py`` and ``tests/test_status.py`` read that agreement. This
+# job adds no second value to the tree.
+
+on:
+  pull_request:
+    # ``3.0.0`` is named so this job governs the same base set as ``verify.yml``, which is where this
+    # campaign's lanes integrate. The no-``push`` reasoning stands: this is not a required context, so a
+    # push to a long-lived branch would spend runner queues to inform no reviewer.
+    #
+    # Recorded rather than assumed, because it bounds what any run of this file can claim: GitHub
+    # registers workflows from the default branch, so a file introduced on a lane branch has no
+    # execution path at all until it reaches ``main``. Measured at PR-open -- ``GET
+    # /actions/workflows/verify-typing.yml/runs`` returned HTTP 404 (unregistered), ``gh workflow run``
+    # returned HTTP 404 for the same reason, and the file is absent from the repository's workflow
+    # listing -- while ``verify.yml`` opened a ``pull_request`` run within seconds. Trigger lists
+    # therefore do not create this job's first run; a promotion of ``3.0.0`` to ``main`` does.
+    branches: [3.0.0, pre-main, main]
+  workflow_dispatch:
+
+permissions:
+  # The job reads the tree and reports. It writes nothing, needs no token beyond the default read,
+  # and declares no reusable-workflow call.
+  contents: read
+
+concurrency:
+  # Keyed on ``github.ref`` with a group string that is not the verdict's (``verify.yml`` uses
+  # ``oaif-verify-${{ github.ref }}``), so this job can neither join nor displace that queue.
+  # Cancellation is on: nothing is required of this run, so a superseded one only returns minutes.
+  # No ``workflow_call`` trigger is declared, so ``github.workflow`` never resolves to a caller's
+  # name here, and no key uses it.
+  group: oaif-verify-typing-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typing:
+    name: Typed public boundaries
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        # The documented ``-eo pipefail`` form, matching the choice ``verify.yml`` records: without
+        # pipefail a failing producer behind the ``tee`` below would report only tee's status, and
+        # the gate would pass on a red check.
+        shell: bash
+    env:
+      MYPY_VERSION: '2.5.0'
+      # The scope is one list, read by every step that needs it, so the printed boundary and the
+      # checked boundary cannot drift apart.
+      TYPING_SCOPE: oaif/value.py oaif/qualification.py
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.16'
+
+      - name: Record the commit under test and the declared scope
+        run: |
+          echo "commit under test: ${GITHUB_SHA}"
+          git rev-parse HEAD
+          echo "scope:"
+          for path in ${TYPING_SCOPE}; do
+            # Fail closed on a scope entry that stops existing: a renamed or deleted file would
+            # otherwise leave mypy with fewer inputs and a greener report.
+            if [ ! -f "${path}" ]; then
+              echo "scope entry is missing from the tree: ${path}" >&2
+              exit 1
+            fi
+            echo "  ${path}"
+          done
+          # The exclusions are printed as part of the record, so a run states what it did not check.
+          echo "out of scope (declared, with owner):"
+          echo "  oaif/native.py -- 176 defs unannotated; lane #296 owns the file"
+          echo "  oaif/catalog.py -- being refactored; lane QA-007 owns the file"
+          echo "  oaif/contract.py -- fail() -> NoReturn is lane QA-002's change"
+
+      - name: Install the pinned checker inline
+        run: |
+          python -m pip install --disable-pip-version-check "mypy==${MYPY_VERSION}"
+          python -m mypy --version
+          # No ``--no-deps`` and no hash enforcement: mypy needs its own dependencies to resolve the
+          # declarations it reads, and the reason is recorded in the header comment.
+          python -m pip freeze
+
+      - name: Type-check the declared scope
+        run: |
+          LOG="${RUNNER_TEMP}/mypy.log"
+          # ``--disallow-untyped-defs`` is what makes this a typed-boundary gate rather than a
+          # suggestion: every definition in scope must carry a full signature, and a partially
+          # annotated one is refused too. Measured against the base of this lane, this flag reports
+          # exactly 27 errors -- the 13 in oaif/value.py and the 14 in oaif/qualification.py -- so
+          # the gate is known to be able to fail for the reason it exists to catch.
+          # ``--follow-imports=silent`` keeps the claim honest at the boundary: modules reached from
+          # the scope are read for their types but their own errors are not reported here, because
+          # their owners have not opted in yet. Without it this job would report the unannotated
+          # surface it explicitly declines to govern.
+          # ``--platform linux`` and ``--python-version 3.12`` remove the host from the answer: the
+          # check depends on neither the runner's os-module attribute set nor the local interpreter.
+          # errexit is held off for exactly this pipeline so the refusal is reported with its status
+          # rather than ending the step from inside the shell; the assertion is re-raised below.
+          set +e
+          # shellcheck disable=SC2086 -- the scope is a deliberate word-split list, echoed above.
+          python -m mypy \
+            --python-version 3.12 \
+            --platform linux \
+            --follow-imports silent \
+            --disallow-untyped-defs \
+            --show-error-codes \
+            --cache-dir "${RUNNER_TEMP}/mypy-cache" \
+            ${TYPING_SCOPE} 2>&1 | tee "${LOG}"
+          status="${PIPESTATUS[0]}"
+          set -e
+          if [ "${status}" -ne 0 ]; then
+            echo "mypy refused the declared scope (exit ${status})" >&2
+            exit "${status}"
+          fi
+          # Fail closed on a vacuous pass: assert the checker itself counted the scope it was given.
+          # A green run over one file would otherwise read exactly like a green run over two, which is
+          # how a silently dropped scope entry becomes a passing job. Both summary wordings are
+          # covered ("no issues found in N source files", and the error form's "(checked N ...").
+          checked="$(grep -oE '[0-9]+ source files?' "${LOG}" | grep -oE '^[0-9]+' | tail -n 1)"
+          expected="$(echo ${TYPING_SCOPE} | wc -w | tr -d ' ')"
+          echo "mypy reported ${checked:-0} checked files against a declared scope of ${expected}"
+          if [ "${checked:-0}" != "${expected}" ]; then
+            echo "the type check did not cover the declared scope" >&2
+            exit 1
+          fi

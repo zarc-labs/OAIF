@@ -2,9 +2,13 @@
 name: OAIF candidate verification
 on:
   pull_request:
-    branches: [pre-main, main]
+    # `3.0.0` is the release lane the candidate is being carried along, so a change proposing a
+    # fix there needs the same verdict as one proposing it on `pre-main`. Without it listed here,
+    # `pull_request.branches` filters on the base branch and a `3.0.0`-based pull request starts
+    # no run at all: it merges with no consolidated verdict behind it.
+    branches: [3.0.0, pre-main, main]
   push:
-    branches: [pre-main, main]
+    branches: [3.0.0, pre-main, main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -207,6 +211,347 @@ jobs:
           # Tee, not redirect: the campaign's console record is what a reader needs after the
           # retention window of the log itself, and pipefail keeps the step red when unittest is.
           python -m unittest discover -s tests -v 2>&1 | tee "$OAIF_EVIDENCE/unittest-discover.log.raw"
+      # OAIF-QA-035. Everything between the campaign line above and the evidence assembly below
+      # exercises what this repository builds, because until these steps existed the required job
+      # only ever imported the checkout. The two steps are deliberately last-but-one: the suite
+      # verdict is already recorded and teed before they run, so a slow or broken build cannot mask
+      # it, and both precede the evidence assembly and upload, which are `if: always()`, so a red
+      # smoke still publishes the campaign record. Their output is discarded rather than uploaded:
+      # the evidence route is one artifact by contract (tests/test_cli_surface.py), and nothing here
+      # widens it.
+      - name: Build the wheel and sdist at the checked-out revision
+        env:
+          # Outside the working tree, as the evidence root is. setuptools writes build/ and an
+          # egg-info directory into the directory it builds from, and keeping the produced archives
+          # out of the tracked tree keeps this step from changing what the freeze record describes.
+          OAIF_PKG_SMOKE: ${{ runner.temp }}/oaif-package
+        run: |
+          # `build` is not pinned in requirements-verification.txt and is not assumed to exist here,
+          # so the archives come from the PEP 517 hooks this project already declares in pyproject.
+          # They are called in a separate interpreter holding exactly what [build-system].requires
+          # names -- read from the file, not restated, so a bump there moves this install -- because
+          # that bound is a real precondition rather than decoration: PEP 639 license expressions in
+          # this metadata need setuptools 77, and the interpreter this job audits has no pinned
+          # setuptools at all. No build tool is installed into that audited environment; the pin
+          # guard above measures it and these steps leave it untouched.
+          rm -rf "$OAIF_PKG_SMOKE"
+          mkdir -p "$OAIF_PKG_SMOKE/dist" "$OAIF_PKG_SMOKE/consumer"
+          echo "OAIF packaging smoke builds at commit $(git rev-parse HEAD)"
+          python -m venv "$OAIF_PKG_SMOKE/build-env"
+          # Unquoted on purpose: the value is a whitespace-separated argument list of requirements.
+          backend="$(python -c 'import tomllib; print(" ".join(tomllib.load(open("pyproject.toml", "rb"))["build-system"]["requires"]))')"
+          if [ -z "$backend" ]; then
+            echo "OAIF pyproject.toml declares no build-system requires to build with" >&2
+            exit 1
+          fi
+          "$OAIF_PKG_SMOKE/build-env/bin/python" -m pip install --quiet --disable-pip-version-check $backend
+          "$OAIF_PKG_SMOKE/build-env/bin/python" - "$OAIF_PKG_SMOKE/dist" <<'PY'
+          import os
+          import sys
+          from setuptools import build_meta
+          # Bound before either hook runs: setuptools' legacy commands rewrite sys.argv as they
+          # parse it, so a second hook asked for sys.argv[1] afterwards receives a stale token and
+          # writes its archive somewhere else. Measured locally, where that put the sdist in the
+          # source tree instead of the distribution directory.
+          target = os.path.abspath(sys.argv[1])
+          for hook in (build_meta.build_wheel, build_meta.build_sdist):
+              name = hook(target)
+              built = os.path.join(target, name)
+              if not os.path.isfile(built):
+                  raise SystemExit(f"OAIF backend hook {hook.__name__} returned {name!r} but wrote "
+                                   f"nothing into {target}; PEP 517 requires the artifact in the "
+                                   f"directory the caller passed")
+              print("OAIF built", built)
+          PY
+          # Gate in the workflow rather than in a test file: this lane owns no test, and an artifact
+          # that quietly ships a data directory or drifts from the commit has to make this step
+          # non-zero by itself. Every expectation is read from the checkout -- the version from
+          # oaif/__init__.py, the dependency set from requirements.txt, the data directories from
+          # oaif/contract.py, the module inventory from git -- so this refuses without restating a
+          # second authority for any of them.
+          python - "$PWD" "$OAIF_PKG_SMOKE/dist" <<'PY'
+          """Fail closed when the built distribution is not the committed package scope.
+
+          Audit item OAIF-QA-035: nothing in the required job built the project, so the wheel and
+          the source archive were never measured against the tree they were cut from.
+          """
+          import ast
+          import hashlib
+          import re
+          import subprocess
+          import sys
+          import tarfile
+          import zipfile
+          from pathlib import Path
+
+          root, dist = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+          PIN = re.compile(r"\A(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)\s*==\s*(?P<version>[^;\s]+)")
+          failures = []
+
+
+          def want(condition, message):
+              if not condition:
+                  failures.append(message)
+
+
+          def module_level(name, path):
+              tree = ast.parse(path.read_text(encoding="utf-8"))
+              for node in tree.body:
+                  if isinstance(node, ast.Assign) and any(
+                          getattr(target, "id", "") == name for target in node.targets):
+                      return ast.literal_eval(node.value)
+              return None
+
+
+          version = module_level("__version__", root / "oaif" / "__init__.py")
+          want(version is not None, "oaif/__init__.py declares no __version__ at module level")
+          data_dirs = module_level("DATA_DIRS", root / "oaif" / "contract.py") or ()
+          want(bool(data_dirs), "oaif/contract.py declares no DATA_DIRS at module level")
+          pins = []
+          for line in (root / "requirements.txt").read_text(encoding="utf-8").splitlines():
+              line = line.split("#", 1)[0].strip()
+              if not line:
+                  continue
+              match = PIN.match(line)
+              want(match is not None, f"requirements.txt line is not an exact pin: {line}")
+              if match:
+                  pins.append(f"{match.group('name')}=={match.group('version')}")
+          listed = subprocess.run(["git", "ls-files", "-z", "oaif"], cwd=root, capture_output=True)
+          want(listed.returncode == 0, f"git ls-files failed: {listed.stderr.decode(errors='replace')}")
+          tracked = {p for p in listed.stdout.decode("utf-8", "surrogateescape").split("\0") if p}
+          want(bool(tracked), "git tracked no oaif/ modules in the checkout")
+
+          wheels, sdists = sorted(dist.glob("*.whl")), sorted(dist.glob("*.tar.gz"))
+          want(len(wheels) == 1, f"expected exactly one built wheel, found {[w.name for w in wheels]}")
+          want(len(sdists) == 1, f"expected exactly one built sdist, found {[s.name for s in sdists]}")
+          if failures:
+              print("\n".join(f"OAIF built artifact: {f}" for f in failures), file=sys.stderr)
+              sys.exit(1)
+          whl, sdc = wheels[0], sdists[0]
+          want(whl.name == f"oaif-{version}-py3-none-any.whl",
+               f"wheel is not bound to the declared version {version}: {whl.name}")
+          want(sdc.name == f"oaif-{version}.tar.gz",
+               f"sdist is not bound to the declared version {version}: {sdc.name}")
+
+          with zipfile.ZipFile(whl) as archive:
+              members = archive.namelist()
+              info = f"oaif-{version}.dist-info"
+              package = sorted(n for n in members if n.startswith("oaif/"))
+              stray = sorted(n for n in members if not n.startswith(("oaif/", f"{info}/")))
+              want(not stray, f"wheel carries members outside the package and dist-info: {stray}")
+              non_source = [n for n in package if not n.endswith(".py")]
+              want(not non_source, f"wheel ships non-source files inside the package: {non_source}")
+              want(set(package) == tracked,
+                   f"wheel package modules differ from the tracked tree: missing "
+                   f"{sorted(tracked - set(package))}, extra {sorted(set(package) - tracked)}")
+              shipped = sorted({n.split("/")[0] for n in members} & set(data_dirs))
+              want(not shipped,
+                   f"wheel ships candidate data directories it declares no package data for: {shipped}")
+              for record in ("METADATA", "RECORD"):
+                  want(f"{info}/{record}" in members, f"wheel carries no {info}/{record}")
+              metadata = archive.read(f"{info}/METADATA").decode("utf-8")
+              top_level = archive.read(f"{info}/top_level.txt").decode("utf-8").split()
+              want(top_level == ["oaif"],
+                   f"wheel top_level.txt is not the single oaif package: {top_level}")
+              # Byte equality against the commit rather than the working tree: this job certifies the
+              # artifact a reader could rebuild from this revision, so a dirty checkout cannot pass
+              # as commit-bound.
+              for name in package:
+                  blob = subprocess.run(["git", "show", f"HEAD:{name}"], cwd=root, capture_output=True)
+                  want(blob.returncode == 0, f"the wheel ships {name}, which HEAD does not track")
+                  want(blob.stdout == archive.read(name),
+                       f"wheel member {name} is not the bytes HEAD:{name} carries")
+
+          header = {}
+          for line in metadata.splitlines():
+              if ":" in line and not line.startswith(" "):
+                  key, _, value = line.partition(":")
+                  header.setdefault(key.strip(), []).append(value.strip())
+          want(header.get("Name") == ["OAIF"], f"METADATA Name is not OAIF: {header.get('Name')}")
+          want(header.get("Version") == [version],
+               f"METADATA Version {header.get('Version')} is not the declared {version}")
+          want(header.get("Requires-Dist", []) == pins,
+               "METADATA Requires-Dist is not requirements.txt's pin set: "
+               f"{header.get('Requires-Dist')} against {pins}")
+          floor = header.get("Requires-Python", [])
+          want(floor and floor[0].startswith(">="),
+               f"METADATA declares no lower interpreter bound: {floor}")
+
+          with tarfile.open(sdc) as archive:
+              files = {n.split("/", 1)[1] for n in archive.getnames() if "/" in n}
+              shipped = sorted({n.split("/")[0] for n in files} & set(data_dirs))
+              want(not shipped,
+                   f"sdist ships candidate data directories the wheel does not: {shipped}")
+              want("oaif/__init__.py" in files, "sdist carries no oaif/__init__.py")
+              shipped_modules = sum(1 for n in files if n.startswith("oaif/"))
+              want(shipped_modules == len(tracked),
+                   f"sdist ships {shipped_modules} oaif/ members against {len(tracked)} tracked")
+              # The metadata build reads requirements.txt, so an archive that omits it is a tarball
+              # that looks installable and cannot be built by anyone but this checkout.
+              for required in ("pyproject.toml", "requirements.txt", "PKG-INFO"):
+                  want(required in files,
+                       f"sdist omits {required}, so its own metadata cannot be rebuilt from it")
+
+          if failures:
+              print(f"OAIF built artifact gate found {len(failures)} problem(s):", file=sys.stderr)
+              print("\n".join(f"  - {f}" for f in failures), file=sys.stderr)
+              sys.exit(1)
+          print(f"OAIF built artifacts agree with the commit: {len(package)} package modules "
+                f"byte-identical to HEAD, {len(pins)} declared requirements, no candidate data "
+                f"directory shipped")
+          for artifact in (whl, sdc):
+              digest = hashlib.sha256(artifact.read_bytes()).hexdigest()
+              print(f"OAIF artifact identity (discarded, not uploaded): {artifact.name} "
+                    f"{artifact.stat().st_size} bytes sha256 {digest}")
+          PY
+          # setuptools leaves these in the directory it built from. Both are gitignored and neither
+          # can reach the freeze inventory, which enumerates `git ls-files`; removing them keeps the
+          # tree the steps below read exactly as the checkout action left it.
+          rm -rf build *.egg-info
+      - name: Install each artifact in a throwaway environment and smoke the installed scope
+        env:
+          OAIF_PKG_SMOKE: ${{ runner.temp }}/oaif-package
+        run: |
+          cat > "$OAIF_PKG_SMOKE/smoke_installed.py" <<'PY'
+          """Smoke the scope an installed OAIF distribution legitimately supports.
+
+          Audit item OAIF-QA-035: the required job tested the checkout, never an install. This runs
+          under an interpreter that installed one built artifact and has no repository content to
+          lean on, so it measures the two claims that describe that layout. The import surface is
+          real: `import oaif` answers from the environment that installed the artifact, at the
+          version the artifact declares, with no help from the checkout. And every command that
+          validates repository content refuses rather than reporting a verdict, naming the
+          directories the distribution deliberately does not ship. oaif/contract.py's `repo_root` is
+          what makes that refusal true, and tests/test_packaging.py is what pins its wording; a pass
+          here proves the installed layout actually reaches it.
+
+          The refusal is asserted as non-zero exit, no success token, and a message naming what is
+          absent. It is deliberately not asserted as a specific exit code, so this still holds if the
+          CLI grows a curated refusal for this case instead of surfacing the resolver's during
+          import.
+          """
+          import ast
+          import os
+          import subprocess
+          import sys
+          import sysconfig
+          from importlib import metadata
+          from pathlib import Path
+
+          label, artifact, checkout, workdir = (sys.argv[1], Path(sys.argv[2]),
+                                                Path(sys.argv[3]).resolve(), Path(sys.argv[4]).resolve())
+          NEEDLE = "the OAIF data directories are absent beside this package"
+          # Tokens that would mean a command answered a verdict instead of refusing.
+          SUCCESS = ("FROZEN_REVIEW_CANDIDATE", "INDEX_WRITTEN", '"status": "MATCH"', "NO_TRACKED")
+          PROBES = (
+              ["baseline-verify"],
+              ["baseline-build", "--verdict-run", "1", "--verdict-tests", "1",
+               "--verdict-revision", "0" * 40],
+              ["digest-index"],
+              ["binding-catalog"],
+              ["validate", "absent-contract.yaml"],
+          )
+          failures = []
+
+
+          def want(condition, message):
+              if not condition:
+                  failures.append(message)
+
+
+          import oaif
+
+          loaded = Path(oaif.__file__).resolve()
+          purelib = Path(sysconfig.get_paths()["purelib"]).resolve()
+          want(loaded.is_relative_to(purelib),
+               f"this interpreter resolved oaif from {loaded}, not from the environment that "
+               f"installed the {label} ({purelib})")
+          want(not loaded.is_relative_to(checkout),
+               f"the installed smoke leaked the checkout onto the import path: oaif resolved to "
+               f"{loaded} inside {checkout}")
+          declared = metadata.version("OAIF")
+          want(declared == oaif.__version__,
+               f"installed distribution version {declared} disagrees with oaif.__version__ "
+               f"{oaif.__version__}")
+          want(artifact.name == f"oaif-{declared}-py3-none-any.whl"
+               or artifact.name == f"oaif-{declared}.tar.gz",
+               f"installed artifact {artifact.name} is not the canonical pure wheel or sdist name "
+               f"for the distribution version {declared} this interpreter reports")
+
+          source = loaded.parent / "contract.py"
+          want(source.is_file(), f"the installed package carries no {source}")
+          data_dirs = ()
+          if source.is_file():
+              for node in ast.parse(source.read_text(encoding="utf-8")).body:
+                  if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "DATA_DIRS"
+                                                          for t in node.targets):
+                      data_dirs = tuple(ast.literal_eval(node.value))
+          want(bool(data_dirs), "the installed contract.py no longer declares DATA_DIRS at module level")
+          # The distribution ships code only. This is that boundary measured from the installed layout
+          # rather than from an archive listing, and it is the precondition that makes the refusals
+          # below the correct behaviour instead of a defect.
+          beside = loaded.parent.parent
+          present = [name for name in data_dirs if (beside / name).is_dir()]
+          want(not present,
+               f"the installed package unexpectedly resolves candidate data beside itself: {present}")
+
+          child_env = dict(os.environ)
+          # Nothing inherited may hand the child the checkout: the probe must reach the resolver
+          # through the installed layout, which is the only arrangement this step is about.
+          child_env.pop("PYTHONPATH", None)
+          for probe in PROBES:
+              outcome = subprocess.run([sys.executable, "-m", "oaif", *probe], cwd=workdir,
+                                       env=child_env, capture_output=True, text=True, timeout=180)
+              combined = outcome.stdout + outcome.stderr
+              joined = " ".join(probe)
+              want(outcome.returncode != 0,
+                   f"python -m oaif {joined} reported success ({outcome.returncode}) from an "
+                   f"installed package with no repository content")
+              for token in SUCCESS:
+                  want(token not in outcome.stdout,
+                       f"python -m oaif {joined} printed a verdict token {token!r} outside a "
+                       f"repository")
+              want(bool(combined.strip()), f"python -m oaif {joined} refused with no explanation")
+              want(NEEDLE in combined,
+                   f"python -m oaif {joined} did not state why it cannot run: {combined[:400]!r}")
+              unnamed = [name for name in data_dirs if name not in combined]
+              want(not unnamed, f"python -m oaif {joined} refuses without naming {unnamed}")
+
+          if failures:
+              print(f"OAIF installed {label} smoke found {len(failures)} problem(s):", file=sys.stderr)
+              print("\n".join(f"  - {failure}" for failure in failures), file=sys.stderr)
+              sys.exit(1)
+          print(f"OAIF installed {label} smoke: {artifact.name} resolved oaif {oaif.__version__} at "
+                f"{loaded}; {len(data_dirs)} data directories absent; {len(PROBES)} commands refused "
+                f"informatively with no verdict printed")
+          PY
+          wheels=("$OAIF_PKG_SMOKE"/dist/*.whl)
+          sdists=("$OAIF_PKG_SMOKE"/dist/*.tar.gz)
+          checkout="$PWD"
+          # Two interpreters, not one reused: the wheel leg proves the built archive installs and the
+          # sdist leg proves the archive rebuilds into an installable wheel from its own contents.
+          # Measured locally, this step plus the build above costs a little over two minutes, which is
+          # the price of this lane inside the job's ten-minute ceiling; it sits after the campaign so
+          # the suite verdict is already recorded and teed before any of it runs.
+          smoke() {
+            local kind="$1" artifact="$2"
+            local venv="$OAIF_PKG_SMOKE/env-$kind"
+            python -m venv "$venv"
+            # A full dependency install, not a shortcut around it: what matters is that the metadata
+            # the built artifact carries is enough for pip to resolve the closure a consumer gets,
+            # and for the sdist that also means rebuilding the wheel from the archive alone.
+            "$venv/bin/python" -m pip install --quiet --disable-pip-version-check "$artifact"
+            # Run from a directory that is not the checkout, so an import that quietly resolved to
+            # the tree this job cloned fails the smoke instead of passing it.
+            ( cd "$OAIF_PKG_SMOKE/consumer" && "$venv/bin/python" "$OAIF_PKG_SMOKE/smoke_installed.py" \
+                "$kind" "$artifact" "$checkout" "$OAIF_PKG_SMOKE/consumer" )
+          }
+          smoke wheel "${wheels[0]}"
+          smoke sdist "${sdists[0]}"
+          # Nothing here is kept: the evidence route of this job is one artifact by contract, and a
+          # third-party wheel closure is not this repository's evidence of anything.
+          rm -rf "$OAIF_PKG_SMOKE"
+          echo "OAIF installed-package smoke complete: wheel and sdist built, installed, and refused"
       - name: Assemble the durable verification evidence
         if: always()
         env:
