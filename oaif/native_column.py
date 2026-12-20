@@ -2,6 +2,10 @@
 
 This module owns 4 of the 50 native profiles: hdf5_u32, arrow_c_data_u32, parquet_column_u32, mdf_channel_u32.
 
+Every one of these artifacts is a file or a struct the slice itself produced, so each records what it
+read back off it -- a stored type, an extent, an on-disk octet count -- to ``oaif/native_evidence.py``,
+and the HDF5 leg records the loader refusal it raises when no serial library is present.
+
 A pass here is a reference-implementation observation made on the host. It is not an
 independent, interoperability, hardware or approval claim.
 """
@@ -9,10 +13,14 @@ independent, interoperability, hardware or approval claim.
 from __future__ import annotations
 from pathlib import Path
 import ctypes as C
+# ``ctypes.util`` is a submodule, so importing ctypes alone leaves no ``util`` attribute on it and the
+# loader probe below would die with an AttributeError before it could report an absent HDF5 library.
+import ctypes.util
 import tempfile
 from .contract import fail
 from .wire import checked_value
 from .native_ceremony import _result, check_plan
+from .native_evidence import blocked, measured
 
 
 def _hdf5():
@@ -23,7 +31,11 @@ def _hdf5():
     for soname in ("hdf5_serial","hdf5"):
         name=C.util.find_library(soname)
         if name:break
-    if not name:raise RuntimeError("native HDF5 serial library unavailable under hdf5_serial or hdf5")
+    if not name:
+        blocked("hdf5_u32","the native HDF5 serial library",
+                "a library the platform loader resolves under hdf5_serial or hdf5",
+                "the file this slice writes and reads back cannot be created without it")
+        raise RuntimeError("native HDF5 serial library unavailable under hdf5_serial or hdf5")
     lib=C.CDLL(name);hid=C.c_int64;size=C.c_uint64
     def sig(symbol,ret,args):
         f=getattr(lib,symbol);f.restype=ret;f.argtypes=args;return f
@@ -54,7 +66,8 @@ def hdf5_roundtrip(contract,p,value):
     std=hid.in_dll(lib,"H5T_STD_U32LE_g").value
     native=hid.in_dll(lib,"H5T_NATIVE_UINT_g").value
     with tempfile.TemporaryDirectory() as td:
-        path=str(Path(td)/"observation.h5").encode()
+        stored=Path(td)/"observation.h5"
+        path=str(stored).encode()
         fid=_ok(lib.H5Fcreate(path,2,0,0))
         sid=did=None
         try:
@@ -69,13 +82,17 @@ def hdf5_roundtrip(contract,p,value):
         try:
             did=_ok(lib.H5Dopen2(fid,b"observation",0))
             typ=_ok(lib.H5Dget_type(did));space=_ok(lib.H5Dget_space(did))
-            if lib.H5Tequal(typ,std)!=1 or lib.H5Sget_simple_extent_ndims(space)!=1:
+            std_match=lib.H5Tequal(typ,std);rank=lib.H5Sget_simple_extent_ndims(space)
+            if std_match!=1 or rank!=1:
                 fail("native","unexpected HDF5 type or rank")
             dims=(size*1)()
             if lib.H5Sget_simple_extent_dims(space,dims,None)!=1 or dims[0]!=1:
                 fail("native","unexpected HDF5 extent")
             out=C.c_uint()
             _ok(lib.H5Dread(did,native,0,0,0,C.byref(out)))
+            measured("hdf5_u32","the private HDF5 dataset this slice wrote and read back",out.value,
+                     stored_type_equals_std_u32le=int(std_match),extent_rank=int(rank),
+                     extent_length=int(dims[0]),file_octets=stored.stat().st_size)
             return _result(contract,p,out.value)
         finally:
             if space is not None:lib.H5Sclose(space)
@@ -107,7 +124,11 @@ def arrow_c_data(contract,p,value,provider):
             fail("native","unexpected Arrow array")
         if not a.release or not s.release or not a.buffers or a.buffers[0] or not a.buffers[1]:
             fail("native","unexpected Arrow buffers or ownership")
-        return _result(contract,p,C.cast(a.buffers[1],C.POINTER(C.c_uint32))[0])
+        read=C.cast(a.buffers[1],C.POINTER(C.c_uint32))[0]
+        measured("arrow_c_data_u32","the Arrow C data schema and array the local C producer filled",read,
+                 schema_format=s.format.decode(),schema_name=s.name.decode(),
+                 array_length=a.length,null_count=a.null_count,buffer_count=a.n_buffers)
+        return _result(contract,p,read)
     finally:
         if a.release:a.release(C.byref(a))
         if s.release:s.release(C.byref(s))
@@ -126,7 +147,12 @@ def parquet_column_u32(contract,p,value):
         column=table.column("observation")
         if table.num_rows!=1 or column.null_count:
             fail("native","unexpected Parquet row count or null")
-        return _result(contract,p,column[0].as_py())
+        read=column[0].as_py()
+        measured("parquet_column_u32","the one-row uint32 Parquet column file written and read back",read,
+                 physical_type=str(table.schema.field("observation").type),
+                 row_count=table.num_rows,null_count=column.null_count,
+                 file_octets=Path(path).stat().st_size)
+        return _result(contract,p,read)
 
 def mdf_channel_u32(contract,p,value):
     """Write and read one ASAM MDF measurement file through the pinned implementation."""
@@ -144,4 +170,8 @@ def mdf_channel_u32(contract,p,value):
         if np.dtype(channel.samples.dtype).name not in ("uint32","uint64"):
             fail("native","unexpected MDF channel data type")
         if len(channel.samples)!=1:fail("native","unexpected MDF sample count")
-        return _result(contract,p,int(channel.samples[0]))
+        read=int(channel.samples[0])
+        measured("mdf_channel_u32","the ASAM MDF 4.10 measurement channel written and read back",read,
+                 stored_datatype=np.dtype(channel.samples.dtype).name,channel_name=channel.name,
+                 sample_count=len(channel.samples),file_octets=Path(path).stat().st_size)
+        return _result(contract,p,read)

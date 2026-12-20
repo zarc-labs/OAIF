@@ -2,6 +2,12 @@
 
 This module owns 3 of the 50 native profiles: etsi_its_cam_uper_u32, sae_j2735_bsm_uper_u32, ais140_packet_u32.
 
+Each of the three holds a codec's own output in hand, so each records that output rather than the
+observation it encoded: the UPER and BER octet counts and the framing the pinned compiler produced, and
+for the AIS-140 leg the dissected field count, the checksum the parser derived and the shapes its own
+data frames and figures reported. A pinned release the interpreter does not resolve is recorded as
+blocked beside the unchanged refusal.
+
 A pass here is a reference-implementation observation made on the host. It is not an
 independent, interoperability, hardware or approval claim.
 """
@@ -10,6 +16,7 @@ from __future__ import annotations
 from .contract import fail
 from .wire import checked_value
 from .native_ceremony import _exchange_slice, _refused, _result, check_plan
+from .native_evidence import blocked, measured
 
 
 _ETSITS_ASN="""ItsPduHeader DEFINITIONS AUTOMATIC TAGS ::= BEGIN
@@ -47,17 +54,26 @@ _J2735_VECTORS={0:"6000000000fffffd00003ffff800020001",
                 305419896:"6012345678fffffd00003ffff800020001",
                 4294967295:"60fffffffffffffd00003ffff800020001"}
 
-def _asn_compile(text,variant):
+def _asn_compile(text,variant,profile):
     """Use only the pinned compiler release the byte vectors were measured against."""
-    import asn1tools
+    try:
+        import asn1tools
+    except ImportError as exc:
+        blocked(profile,"the pinned ASN.1 compiler","the asn1tools distribution this slice encodes with",
+                "%s: %s"%(type(exc).__name__,exc))
+        raise
     if getattr(asn1tools,"__version__",None)!="0.169.0":
+        blocked(profile,"the pinned ASN.1 compiler",
+                "asn1tools 0.169.0, the release every UPER and BER byte vector here was measured against",
+                "this interpreter resolves %s"%getattr(asn1tools,"__version__","no version attribute"))
         fail("native","the pinned ASN.1 compiler release is not 0.169.0")
     return asn1tools.compile_string(text,variant)
 
 def etsi_its_cam_uper_u32(contract,p,value):
     """Carry one observation as an ETSI ITS CAM station identifier in UPER and BER framing."""
     p=check_plan(contract,p,"etsi_its_cam_uper_u32");n=checked_value(contract,p,value)
-    uper=_asn_compile(_ETSITS_ASN,"uper");ber=_asn_compile(_ETSITS_ASN,"ber")
+    uper=_asn_compile(_ETSITS_ASN,"uper","etsi_its_cam_uper_u32")
+    ber=_asn_compile(_ETSITS_ASN,"ber","etsi_its_cam_uper_u32")
     def message(station,sub=None):
         collision={"cause":7,"path":[{"lon":-5678,"lat":1234},{"lon":5,"lat":6}]}
         if sub is not None:
@@ -67,7 +83,8 @@ def etsi_its_cam_uper_u32(contract,p,value):
     frames=uper.encode("ItsPdu",observation)
     if n in _ETSITS_VECTORS and frames.hex()!=_ETSITS_VECTORS[n]:
         fail("native","ETSI ITS UPER framing differs from the pinned byte vector")
-    if uper.decode("ItsPdu",frames)!=observation:
+    read_back=uper.decode("ItsPdu",frames)
+    if read_back!=observation:
         fail("native","ETSI ITS UPER roundtrip differs from the observation")
     explicit=message(n,3)
     explicit_frames=uper.encode("ItsPdu",explicit)
@@ -82,12 +99,17 @@ def etsi_its_cam_uper_u32(contract,p,value):
         fail("native","ETSI ITS UPER decoder accepted a truncated message")
     if not _refused(lambda: uper.encode("ItsPdu",message(-1))):
         fail("native","ETSI ITS compiler accepted a negative station identifier")
+    measured("etsi_its_cam_uper_u32","the UPER and BER framings asn1tools built for this station identifier",n,
+             uper_octets=len(frames),ber_octets=len(ber_frames),
+             optional_sub_cause_octets=len(explicit_frames),uper_framing=frames.hex(),
+             ber_framing=ber_frames.hex(),decoded_station_id=read_back["cam"]["stationID"])
     return _result(contract,p,n)
 
 def sae_j2735_bsm_uper_u32(contract,p,value):
     """Carry one observation as a J2735 station identifier inside a BSM choice alternative."""
     p=check_plan(contract,p,"sae_j2735_bsm_uper_u32");n=checked_value(contract,p,value)
-    uper=_asn_compile(_J2735_ASN,"uper");ber=_asn_compile(_J2735_ASN,"ber")
+    uper=_asn_compile(_J2735_ASN,"uper","sae_j2735_bsm_uper_u32")
+    ber=_asn_compile(_J2735_ASN,"ber","sae_j2735_bsm_uper_u32")
     def message(station):
         return ("bsm",{"cnt":96,"id":station,"route":4194303,
                        "pts":[{"lon":-131072,"lat":131071},{"lon":0,"lat":1}]})
@@ -95,7 +117,8 @@ def sae_j2735_bsm_uper_u32(contract,p,value):
     frames=uper.encode("DsrcMsg",observation)
     if n in _J2735_VECTORS and frames.hex()!=_J2735_VECTORS[n]:
         fail("native","SAE J2735 UPER framing differs from the pinned byte vector")
-    if uper.decode("DsrcMsg",frames)!=observation:
+    read_back=uper.decode("DsrcMsg",frames)
+    if read_back!=observation:
         fail("native","SAE J2735 UPER roundtrip differs from the observation")
     if uper.decode("DsrcMsg",uper.encode("DsrcMsg",("unknown",None)))!=("unknown",None):
         fail("native","SAE J2735 unfavoured choice alternative does not survive the codec")
@@ -108,6 +131,10 @@ def sae_j2735_bsm_uper_u32(contract,p,value):
         fail("native","SAE J2735 UPER decoder reproduced BER framing")
     if not _refused(lambda: uper.decode("DsrcMsg",frames[:-1])):
         fail("native","SAE J2735 UPER decoder accepted a truncated message")
+    measured("sae_j2735_bsm_uper_u32","the UPER and BER framings asn1tools built for this station identifier",n,
+             uper_octets=len(frames),ber_octets=len(ber_frames),uper_framing=frames.hex(),
+             ber_framing=ber_frames.hex(),decoded_choice=read_back[0],
+             decoded_station_id=read_back[1]["id"],decoded_point_count=len(read_back[1]["pts"]))
     return _result(contract,p,n)
 
 _AIS140="1.0.0"
@@ -115,8 +142,16 @@ _AIS140="1.0.0"
 def _ais140_pinned():
     """Refuse any ais140-parser other than the pinned AIS-140 sentence parser."""
     import importlib.metadata as metadata
-    found=metadata.version("ais140-parser")
+    try:
+        found=metadata.version("ais140-parser")
+    except metadata.PackageNotFoundError as exc:
+        blocked("ais140_packet_u32","the pinned AIS-140 sentence parser",
+                "the ais140-parser distribution this slice dissects its sentence with",str(exc))
+        raise
     if found!=_AIS140:
+        blocked("ais140_packet_u32","the pinned AIS-140 sentence parser",
+            "the ais140-parser release every header table and refusal text here was measured against",
+            "this interpreter resolves %s"%found)
         fail("native",f"ais140-parser {_AIS140} is the pinned AIS-140 sentence parser, found {found}")
 
 # The reviewed thirty-five field tracking sentence. Position 33 is the cell-identity field,
@@ -376,7 +411,8 @@ def _ais140_exchange(n):
         fail("native",f"the helper now derives {example.calculate_checksum(_AIS140_EXAMPLE)} for the parser's own example sentence rather than the measured 22, which the 68 the example carries already contradicts")
     frames=parser.parse_packets([body+"*"+cs])
     kpi=km.AIS140KPI(frames[0])
-    if kpi.total_devices()!=1:
+    devices=kpi.total_devices()
+    if devices!=1:
         fail("native",f"the device count for the observation packet is {kpi.total_devices()} rather than one")
     if float(kpi.average_speed())!=48.5:
         fail("native",f"the average speed over the reviewed sentence is {float(kpi.average_speed())} rather than 48.5")
@@ -443,6 +479,12 @@ def _ais140_exchange(n):
     repeat=parser.parse_packets([body+"*00",body.replace(",100,",",101,",1)+"*00"])[0]
     if tuple(repeat.shape)!=(2,35) or km.AIS140KPI(repeat).total_devices()!=1:
         fail("native",f"two sentences from one device identity now yield shape {tuple(repeat.shape)} and the count {km.AIS140KPI(repeat).total_devices()}")
+    measured("ais140_packet_u32","the AIS-140 tracking sentence this slice dissected with the pinned parser",n,
+             sentence_octets=len(body),parser_checksum=cs,
+             dissected_field_count=len(observation),dissected_cell_id=observation["cell_id"],
+             distinct_packet_types=len(set(seen)),kpi_device_count=devices,
+             location_frame_shape=tuple(places.shape),
+             derived_tracking_columns=len(kpi.tracking_df.columns))
 
 def ais140_packet_u32(contract,p,value):
     """Encode and dissect one observation as the cell identity of an AIS-140 tracking sentence through the pinned parser."""
