@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "1418375d27de5d679053aaef00306919b8071212",
+  "source_revision": "66b0002d882487e03516aa6c0a26cf7bf82b10cd",
   "last_settled_verdict_run": 50659522854,
   "last_settled_verdict_tests": 650,
   "last_settled_verdict_revision": "33a4e3de7be08a52a4ea16dac89b3aaa7747414d",
@@ -559,7 +559,7 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "b03bd837ca0299c443d3ac8b7f6aa962437869c7ab55970b838a62c106dd61b9",
+      "sha256": "bc884568af5a3f7dc6c38f322d44180e5873b4d8791cfa1c50d6bb6a06e86e87",
       "size": 151226
     },
     {
@@ -579,8 +579,8 @@
     },
     {
       "path": "oaif/baseline.py",
-      "sha256": "52e08450d4e1d330a2fffb55c50c41da6233a4d8b45f813c79dcb395ffacbc76",
-      "size": 19630
+      "sha256": "a0cfefa8301f77b5c2bbcedf21c81157d6be279f75dd7b6540f25874f6c0af37",
+      "size": 20869
     },
     {
       "path": "oaif/catalog.py",
@@ -839,8 +839,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "555671d2301630da665f3bbfdcac7f7e16cc3775489b13fd3b42aa687b29202f",
-      "size": 62072
+      "sha256": "443e676de84aeb437b3f29cab0ac667167cc92433382ab5569cff3ccb16973b8",
+      "size": 62125
     },
     {
       "path": "specification/review-values.md",
@@ -889,8 +889,8 @@
     },
     {
       "path": "tests/probe_bounds.py",
-      "sha256": "1a2b3cf2c5dcbc8bcf4a8c080a758583ebe445b9fef6d6593d2d2ea96f22b1d9",
-      "size": 6695
+      "sha256": "e3a049f832d08df446188117c08be3a5455023d5a0455ab17ecc7044e6cd2b27",
+      "size": 6902
     },
     {
       "path": "tests/test_architecture_inventory.py",
@@ -929,8 +929,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "25de17601f0544c5f6a5a19e402ce00bb7e2fda70fa73418f3c44b1d0184aec5",
-      "size": 79216
+      "sha256": "365e144e899d24c21c2f1d8d90a5169d1e85c04a37735947932db00b9baad647",
+      "size": 86037
     },
     {
       "path": "tests/test_composition_semantics.py",
@@ -964,13 +964,13 @@
     },
     {
       "path": "tests/test_digest_index.py",
-      "sha256": "10a353d5a019ded0c03a9b3e162927012b1127d482aeb9b84cd57ac90cff0534",
-      "size": 41516
+      "sha256": "86cc184044cba50a319730df9d0f63400d386b2ec87d62a847ca8a73e4b8aaae",
+      "size": 41940
     },
     {
       "path": "tests/test_environment_record.py",
-      "sha256": "598dd3efe59787efdde643ec1c03bcdacc8e713b21dfdf8407348486f0ba7ab6",
-      "size": 47969
+      "sha256": "9bf4edafff3ae24eac865599199dab386cead6f2ee9730675be656e3a79a9529",
+      "size": 48434
     },
     {
       "path": "tests/test_evidence_classes.py",
@@ -999,8 +999,8 @@
     },
     {
       "path": "tests/test_identifier_stability.py",
-      "sha256": "c294924c5b5db2bc1c915916c6b28ad359b0942c718c4a26d5c8485a6ca00141",
-      "size": 9585
+      "sha256": "b7b8ad16b3a8fd390d467b4c24d858bbbd567f9134ba6d46c6cc6c2cc6860518",
+      "size": 10032
     },
     {
       "path": "tests/test_interop_matching_semantics.py",
@@ -1034,8 +1034,8 @@
     },
     {
       "path": "tests/test_native_additional.py",
-      "sha256": "c7a60eeb7b3e1de6a130e0570c545d508bb13bc0cb02adfabaaf5cda75d334e5",
-      "size": 13445
+      "sha256": "ea99be8f54a59a6f94eaadee7988b39cbcf44fe5e1585d1aa425311e76470786",
+      "size": 14055
     },
     {
       "path": "tests/test_native_ais140_packet.py",
@@ -1044,8 +1044,8 @@
     },
     {
       "path": "tests/test_native_bindings.py",
-      "sha256": "91feb4b6037a65c2b52d824dd26422a9c1bf8facef04c34fca7c00d575288543",
-      "size": 84230
+      "sha256": "025f44cfd782d35563aaa836aa75eeb8f4e5a41cafd70510936158810e280716",
+      "size": 84660
     },
     {
       "path": "tests/test_native_cuda_host_bindings.py",
@@ -1104,8 +1104,8 @@
     },
     {
       "path": "tests/test_packaging.py",
-      "sha256": "e52ecd5fb771904627426c60569326c6920da6a2c9106c077093eb418d4588f3",
-      "size": 23808
+      "sha256": "72e277d94b3afb21a71ad5599c4e86b73c16db717f5c5a29296863b8c3909dc5",
+      "size": 24353
     },
     {
       "path": "tests/test_payload.py",
