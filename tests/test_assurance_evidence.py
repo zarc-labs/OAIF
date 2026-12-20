@@ -337,7 +337,8 @@ class AssuranceEvidence(unittest.TestCase):
     def test_malformed_timestamp_is_refused(self):
         for bad in ("2026-13-01T00:00:00Z", "2026-01-32T00:00:00Z", "2026-01-01 00:00:00Z",
                     "2026-01-01T00:00:00", "2026-01-01T24:00:00Z", "2026-01-01T00:00:00+25:00",
-                    "yesterday", "", "2026-01-01T00:00:00.5", "2026-1-01T00:00:00Z"):
+                    "yesterday", "", "2026-01-01T00:00:00.5", "2026-01-01T00:00:00.1234567Z",
+                    "2026-1-01T00:00:00Z"):
             report = full()
             report["timestamps"]["evidence_collected"] = bad
             with self.subTest(stamp=bad):

@@ -294,6 +294,23 @@ class InteropRecords(unittest.TestCase):
                         "2026-06-01T00:00:00.1234567890Z"):
             with self.subTest(malformed=instant), self.assertRaises(InvalidContract):
                 validate_offer(record, self.doc, as_of=instant)
+        # Audit PYP-10: these two modules once parsed an instant with separate grammars and could
+        # disagree. Both now call qualification.parse_instant, so they cannot disagree on any
+        # string both grammars match: with no leap second the floor and refuse policies denote the
+        # same instant, and a fraction past the six digits both comparisons retain is refused.
+        from oaif.qualification import parse_instant
+        for instant in ("2026-06-01T02:00:00+02:00", "2026-05-31T22:00:00-02:00",
+                        "2026-06-01T00:00:00.123Z", "2026-06-01t00:00:00z"):
+            with self.subTest(agrees=instant):
+                self.assertEqual(parse_instant(instant, where="qualification", leap_second="floor"),
+                                 parse_instant(instant, where="interop", leap_second="refuse"))
+        for malformed in ("2026-06-01T02:00:00+2:00", "2026-06-01T00:00:00+0200",
+                          "2026-06-01T00:00:00.1234567890Z", "2026-06-01T00:00:00.1234567Z"):
+            with self.subTest(refused=malformed):
+                with self.assertRaises(InvalidContract):
+                    parse_instant(malformed, where="qualification", leap_second="floor")
+                with self.assertRaises(InvalidContract):
+                    parse_instant(malformed, where="interop", leap_second="refuse")
 
     def test_qualification_evidence_is_identified_never_resolved(self):
         referenced = offer(self.doc, self.bind, qualification={
