@@ -155,13 +155,13 @@ class CompletionRegisterTests(unittest.TestCase):
     def test_planned_targets_are_never_counted_as_implemented(self):
         """Mission section 5: an untested catalog entry is not an implementation.
 
-        This is the specific inflation the register could otherwise lend itself to. 30 planned
+        This is the specific inflation the register could otherwise lend itself to. 47 planned
         targets sit in the same table as 73 executable slices, and a count that treated the catalog
-        as uniform would report 103 implemented technologies.
+        as uniform would report 120 implemented technologies.
         """
         catalog = load(CATALOG)["entries"]
         planned = {f"TARGET-{e['id']}" for e in catalog if e["state"] != "EXECUTABLE_SLICE"}
-        self.assertEqual(len(planned), 30)
+        self.assertEqual(len(planned), 47)
         for row in rows_of(self.record, "technology_target"):
             with self.subTest(row=row["id"]):
                 if row["id"] in planned:

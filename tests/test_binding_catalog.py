@@ -231,8 +231,8 @@ class QualificationBacklog(unittest.TestCase):
         self.assertEqual(counts["executable_and_unqualified"], len(executable))
         # The audited current values: a merged slice moves them, and the derived prose snapshot in
         # governance/verification.md plus bindings/README.md moves with it or test_spec_claims fails.
-        self.assertEqual(counts, {"remaining": 30, "implementation_backlog": 30,
-                                  "qualification_backlog": 103, "executable_and_unqualified": 73})
+        self.assertEqual(counts, {"remaining": 47, "implementation_backlog": 47,
+                                  "qualification_backlog": 120, "executable_and_unqualified": 73})
         self.assertEqual(counts["implementation_backlog"] + counts["executable_and_unqualified"],
                          counts["qualification_backlog"])
 
