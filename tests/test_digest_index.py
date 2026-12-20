@@ -505,21 +505,34 @@ class DigestIndexChecks(unittest.TestCase):
                         write(self.index, target, root=root)
             self.assertEqual(sorted(p.name for p in (root / "governance").iterdir()), [],
                              "a refused target wrote a file anyway")
-            # Where the two rules part company, and in which direction: an empty target is not a
-            # refusal for the freeze writer, which substitutes its own default manifest path, and a
-            # dot segment or a trailing separator is admitted by its shape rule and reaches the
-            # filesystem, where one writes and one fails. The digest-index writer refuses all of
-            # them. Each direction is asserted rather than assumed, so closing the asymmetry in one
-            # shared implementation stays visible work and not a silent difference between them.
+            # The two writers now share one destination rule, and this block records that closure
+            # rather than the difference it used to be. ``baseline.write`` resolves its target
+            # through ``repository_target``, the single containment rule both records are held to,
+            # and that rule refuses the same shapes this module refuses: a dot segment, a trailing
+            # separator, an empty segment. The one shape that is still not a refusal for the freeze
+            # writer is the empty target, because ``out or MANIFEST`` substitutes the default
+            # manifest path before the rule ever sees it -- a default, not a caller escape.
+            # Each direction is asserted rather than assumed, so the closure stays visible work and
+            # not a silent agreement between them.
             with self.assertRaises(InvalidContract):
                 write(self.index, "", root=root)
             redirected_writer("")
             self.assertTrue(root.joinpath(*MANIFEST.split("/")).is_file(),
                             "the freeze writer's default target did not land where it says")
-            redirected_writer("governance/./index.json")
-            self.assertTrue((root / "governance" / "index.json").is_file())
-            with self.assertRaises(OSError):
+            landed_default = sorted(p.name for p in (root / "governance").iterdir())
+            # A dot segment used to be admitted by the freeze writer's shape rule and reached the
+            # filesystem; ``repository_target`` refuses it as an unnormalized target.
+            with self.assertRaises(InvalidContract):
+                redirected_writer("governance/./index.json")
+            # A trailing separator used to be admitted and fail at the filesystem with ``OSError``;
+            # it is now a contract refusal, so the writer refuses it before any byte is attempted.
+            with self.assertRaises(InvalidContract):
                 redirected_writer("governance/")
+            # The purpose this block keeps: a refused target writes nothing. Only the admitted
+            # default manifest path landed, so the two refusals above left no file behind.
+            self.assertEqual(sorted(p.name for p in (root / "governance").iterdir()),
+                             landed_default, "a refused target wrote a file anyway")
+            self.assertFalse((root / "governance" / "index.json").exists())
             for target in ("", "governance/./index.json", "governance//index.json", "governance/"):
                 with self.subTest(target=repr(target)):
                     with self.assertRaises(InvalidContract):

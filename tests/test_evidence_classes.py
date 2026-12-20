@@ -29,6 +29,17 @@ import re
 import unittest
 from pathlib import Path
 
+# Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
+# puts only the repository root there. The classifier fixtures live outside this module because
+# the traceability census reads tests/test_*.py as raw text and reads a `def test_` inside a
+# string literal as a definition the loader can never collect.
+try:
+    from evidence_class_samples import (BEHAVIOURAL_SAMPLE, DELEGATED_SAMPLE, EMPTY_SAMPLE,
+                                        REFUSAL_SAMPLE, STATIC_SAMPLE)
+except ImportError:
+    from tests.evidence_class_samples import (BEHAVIOURAL_SAMPLE, DELEGATED_SAMPLE, EMPTY_SAMPLE,
+                                              REFUSAL_SAMPLE, STATIC_SAMPLE)
+
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ROOT / "tests"
 PACKAGE = ROOT / "oaif"
@@ -69,6 +80,10 @@ RECORDED_REASONS = {
 #: change-detector with no behavioural claim, which is a deliberate choice for a gate whose
 #: subject is the repository's own text; it is recorded so the class split can be read.
 RECORDED_STATIC_MODULES = {
+    "test_architecture_inventory.py":
+        "the subject is the reference-tool module inventory, the measured import graph and the "
+        "published citations, all read as document text and syntax trees; there is no runtime "
+        "behaviour to exercise.",
     "test_evidence_classes.py":
         "the subject is this classifier: the evidence classes of the suite are read as syntax "
         "trees, so the module that counts the classes is itself counted as static. That is not an "
@@ -91,6 +106,9 @@ RECORDED_STATIC_MODULES = {
 #: added, while still refusing a module nobody has considered.
 NON_CLAIM_MODULES = {
     "__main__.py": "CLI-internal renderers reached through the command, never by direct call.",
+    "baseline.py": "the freeze-target containment rule and the build-artifact refusal it shares "
+                   "with every freeze call, reached through build, verify and write, never by "
+                   "direct call.",
     "catalog.py": "a backlog row renderer whose output is asserted through the catalog command.",
     "composition.py": "facet and seam helpers whose behaviour is asserted through composition.",
     "contract.py": "private-by-spelling validators reachable only through the public checkers.",
@@ -289,7 +307,7 @@ def public_functions():
     return found
 
 
-def test_surface():
+def identifier_surface():
     """The identifier tokens that appear anywhere under ``tests/``, peers included."""
     tokens = set()
     for path in sorted(TESTS.rglob("*")):
@@ -300,49 +318,8 @@ def test_surface():
 
 def unreferenced_functions():
     """``[(module, function)]`` for public functions no test file names, in package order."""
-    surface = test_surface()
+    surface = identifier_surface()
     return [(module, name) for module, name in public_functions() if name not in surface]
-
-
-BEHAVIOURAL_SAMPLE = """
-import unittest
-from oaif.value import validate_value
-class Sample(unittest.TestCase):
-    def test_calls_the_checker(self):
-        validate_value(None, None)
-"""
-
-STATIC_SAMPLE = """
-import unittest
-from pathlib import Path
-class Sample(unittest.TestCase):
-    def test_reads_the_document(self):
-        self.assertEqual(Path("specification/core.md").read_text(encoding="utf-8"), "")
-"""
-
-DELEGATED_SAMPLE = """
-import unittest
-from oaif.value import validate_value
-def check():
-    validate_value(None, None)
-class Sample(unittest.TestCase):
-    def test_via_a_helper(self):
-        check()
-"""
-
-REFUSAL_SAMPLE = """
-class Sample(unittest.TestCase):
-    def test_via_a_refusal_helper(self):
-        refuse()
-def refuse():
-    raise AssertionError("expected a refusal")
-"""
-
-EMPTY_SAMPLE = """
-class Sample(unittest.TestCase):
-    def test_checks_nothing(self):
-        pass
-"""
 
 
 class EvidenceClasses(unittest.TestCase):
@@ -437,7 +414,7 @@ class EvidenceClasses(unittest.TestCase):
         because those were the audit's specific finding and their coverage is what backs the
         conformance corpus.
         """
-        surface = test_surface()
+        surface = identifier_surface()
         self.assertGreater(len(surface), 500, "the reference surface was read as empty")
         self.assertIn("validate_value", surface, "the reader cannot see a name it must see")
         # Positive control on coverage: a decoder the peer programs alone implement must be in the
