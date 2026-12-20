@@ -6,6 +6,29 @@ The contract declares meaning. A binding declares exactly how a target technolog
 
 A deployment chooses a verified provider/binding and records that choice, source digest, configuration, policy and observed evidence. Static deployments may resolve entirely at build time. For discovery, a separately authorized implementation uses policy-constrained matching; it refuses unavailable or incompatible mandatory capabilities. A dynamic configuration is a new bounded decision inside the approved envelope, not a modification of the immutable interface. Handle state ownership, interruptions, stale data and rollback before switching providers.
 
+### Review pipeline view
+
+The path from an authored contract to a recorded verdict, drawn from what `oaif/contract.py` and `oaif/interop.py` actually do. Every stage refuses rather than degrades: a refusal produces no verdict, and no stage downstream re-admits a document an earlier stage refused.
+
+```mermaid
+flowchart TD
+    A["authored contract — controlled YAML or JSON (load, parse_yaml)"] --> B["bounded-input and depth guards (check_tree, scan_json_depth)"]
+    B -->|refusal| X["InvalidContract — the document is refused; no verdict is recorded"]
+    B --> C["structural validation against the published schema (structural)"]
+    C -->|refusal| X
+    C --> D["semantic validation — identity, type references, exact bounds, units, profile registry, facet rules (validate)"]
+    D -->|refusal| X
+    D --> E["canonical bytes — sorted-key compact UTF-8 JSON (canonical)"]
+    E --> F["SHA-256 of the canonical bytes (digest)"]
+    F --> G["contract pin — id, version, sha256"]
+    G --> H["binding review record pins the pin (binding.schema.json)"]
+    G --> I["provider offer / consumer requirement pin the pin (provider-offer.schema.json, consumer-requirement.schema.json)"]
+    H --> J["validate_binding verdict: REQUIRED_MAPPING_BLOCKED or REVIEW_REQUIRED — a pin mismatch or an incoherent record is refused instead"]
+    I --> K["match_offers verdict: per candidate MATCHED or REFUSED; result MATCH_REVIEW_REQUIRED or NO_OFFER_MATCHED"]
+```
+
+The digest binds bytes, not identity: a re-derivation that agrees proves the bytes and the digest match, and proves nothing about the contract's fitness, the binding's behavior or the honesty of whoever produced the artifact (`specification/assurance.md`).
+
 ## Binding review record
 
 `schemas/binding.schema.json` defines a review artifact. Its contract reference includes ID, version and exact normalized SHA-256. Every source member has one mapping entry including a target identifier (a reference to one or more endpoints/fields in the pinned binding design, not necessarily a simple name), status (exact, conditional, lossy, unsupported), assumptions and evidence references. A mapping with no target is unsupported. Exact and conditional classifications are proposals until independently tested; conditional mappings identify assumptions; lossy mappings enumerate lost semantics. Implementation admission MUST reject unsupported or lossy required semantics; an optional feature can be omitted only if the approved contract explicitly permits it. The draft checker verifies correspondence, digest, member coverage and classification fields, not wire equivalence. It reports `REQUIRED_MAPPING_BLOCKED` when a required member is unsupported or lossy, and otherwise `REVIEW_REQUIRED`; degraded optional members are listed explicitly and not eligible for execution as conforming members. The record's validity is distinct from mapping eligibility; the binding command exits successfully for a structurally valid negative review record. Consumers MUST read the disposition, never infer connection permission from an exit code or presence of evidence references.
@@ -55,6 +78,54 @@ Read the [existing/future coverage review](future-interoperability.md) for a cro
 
 ## Provider offer matching review and its closed vocabulary
 
+### Profile and facet view
+
+Every profile the registry declares, and the facets it requires, derived from `schemas/profiles.json` — the registry the checker reads rather than restates, and the source `oaif/interop.py` derives its trust-bearing set from by facet, never by profile name.
+
+```mermaid
+flowchart LR
+    f_adaptation[adaptation] --> p_adaptive[adaptive]
+    f_agent[agent] --> p_agent[agent]
+    f_ai[ai] --> p_ai[ai]
+    f_compute[compute] --> p_accelerated[accelerated]
+    f_compute --> p_hpc[hpc]
+    f_delivery[delivery] --> p_asynchronous[asynchronous]
+    f_delivery --> p_cloud[cloud]
+    f_delivery --> p_distributed[distributed]
+    f_delivery --> p_iot[iot]
+    f_delivery --> p_streaming[streaming]
+    f_diagnostics[diagnostics] --> p_diagnostics[diagnostics]
+    f_distribution[distribution] --> p_adaptive
+    f_distribution --> p_cloud
+    f_distribution --> p_distributed
+    f_distribution --> p_iot
+    f_resource[resource] --> p_accelerated
+    f_resource --> p_ai
+    f_resource --> p_embedded[embedded]
+    f_resource --> p_hpc
+    f_resource --> p_iot
+    f_resource --> p_realtime[realtime]
+    f_robotics[robotics] --> p_robotics[robotics]
+    f_safety[safety] --> p_safety[safety]
+    f_simulation[simulation] --> p_simulation[simulation]
+    f_state[state] --> p_stateful[stateful]
+    f_state --> p_stateless[stateless]
+    f_timing[timing] --> p_realtime
+    f_timing --> p_robotics
+    f_timing --> p_safety
+    f_timing --> p_simulation
+    f_trust[trust] --> p_adaptive
+    f_trust --> p_agent
+    f_trust --> p_cloud
+    f_trust --> p_distributed
+    f_trust --> p_safety
+    f_trust --> p_secure[secure]
+    classDef trustBearing stroke:#b91c1c,stroke-width:2px
+    class p_adaptive,p_agent,p_cloud,p_distributed,p_safety,p_secure trustBearing
+```
+
+Three facts the edges do not carry, all read from the same registry: `realtime` and `safety` are the only profiles flagged `critical_path`; `stateful` and `stateless` each declare `conflicts_with` the other; and `streaming` additionally requires a `stream` member. The profiles outlined above are the trust-bearing set — a contract or requirement declaring any of them turns the offer's qualification evidence into a mandatory matching condition in the flow below.
+
 `oaif.interop.match_offers` is the offline review half of the discovery sentence above. The caller
 supplies the requirement, the candidate offers, the pinned contract, the binding review records and
 the evaluation instant; the checker reads no clock, resolves no URI, registers nothing and selects
@@ -97,6 +168,60 @@ Checks run in one fixed order and a contract identity mismatch short-circuits th
 for that candidate: `CONTRACT_*` then `VALIDITY_*`, `IDENTITY_MISMATCH`, `QUALIFICATION_UNRECORDED`,
 `BINDING_UNVERIFIED`, `MAPPING_BLOCKED`, `MAPPING_INCOMPATIBLE`, `CAPABILITY_UNSUPPORTED`,
 `OPERATING_BOUNDS_EXCEEDED`, `BOUND_UNIT_MISMATCH`.
+
+The same order drawn as the decision flow `oaif/interop.py` implements. Two details the prose above
+implies but a reader can miss: only the contract-pin check short-circuits — every later check runs
+and its reason accumulates, so one candidate can carry several reasons — and a binding record that
+is structurally present but semantically refused counts as `BINDING_UNVERIFIED` for that candidate
+alone, never as a refusal of the whole report.
+
+```mermaid
+flowchart TD
+    S["match_offers — requirement, offers, contract, bindings, as_of"] --> G["whole-report gates: tree-depth guards, consumer-requirement schema, requirement pin equals the pinned contract, capability, effect, profile and bounds coherence"]
+    G -->|any gate refuses| X["InvalidContract — the whole report is refused; no candidate disposition is produced"]
+    G -->|passes| O["per offer, sorted by id, version, digest: structural check, one record per id and version, binding pool keyed by id, version, digest"]
+    O --> C{"offer.contract pin equals the pinned contract on id, version and sha256?"}
+    C -->|no| RC["REFUSED with CONTRACT_ID_MISMATCH, CONTRACT_VERSION_MISMATCH or CONTRACT_DIGEST_MISMATCH — remaining checks skipped for this candidate"]
+    C -->|yes| V{"is as_of within the offer validity interval, valid_from to valid_to?"}
+    V -->|before valid_from| VP["accumulate VALIDITY_PENDING"]
+    V -->|after valid_to| VE["accumulate VALIDITY_EXPIRED"]
+    V -->|inside| I
+    VP --> I{"requirement.providers non-empty, and offer provider listed?"}
+    VE --> I
+    I -->|policy set but provider absent| IM["accumulate IDENTITY_MISMATCH, detail names the offered provider"]
+    I -->|listed, or no policy| Q{"trust-bearing profiles in contract-union-requirement set (posture DERIVED), and offer.qualification.state not REFERENCED?"}
+    IM --> Q
+    Q -->|condition imposed and unmet| QU["accumulate QUALIFICATION_UNRECORDED, detail names the imposing profiles"]
+    Q -->|no condition, or evidence REFERENCED| B{"binding pool holds the offered binding pin, and validate_binding accepts the record?"}
+    QU --> B
+    B -->|absent or refused| BU["accumulate BINDING_UNVERIFIED"]
+    B -->|accepted| MB{"disposition REQUIRED_MAPPING_BLOCKED?"}
+    MB -->|yes| MBL["accumulate MAPPING_BLOCKED, detail names the unsupported or lossy required members"]
+    MB -->|no| MI{"every relied member classified within requirement.mappings?"}
+    MBL --> MI
+    MI -->|no| MIN["accumulate MAPPING_INCOMPATIBLE, detail names the members"]
+    MI -->|yes| CAP
+    BU --> CAP{"mandatory capabilities advertised, and no advertised capability classified unsupported or lossy in the accepted binding record?"}
+    MIN --> CAP
+    CAP -->|unmet names exist| CAPR["accumulate CAPABILITY_UNSUPPORTED, detail names them"]
+    CAP -->|all met| BO
+    CAPR --> BO{"per requested bound key, in sorted order: key offered, unit identical, and interval satisfying the declared relation — covers, within or equal?"}
+    BO -->|key missing or direction unmet| BOR["accumulate OPERATING_BOUNDS_EXCEEDED, detail names the keys"]
+    BO -->|unit differs| BOM["accumulate BOUND_UNIT_MISMATCH, detail names the keys"]
+    BOR --> D{"no accumulated reasons?"}
+    BOM --> D
+    BO -->|all met| D
+    D -->|yes| M["candidate disposition MATCHED — never connection permission, never proof of redundancy or failover readiness"]
+    D -->|no| R["candidate disposition REFUSED with every accumulated reason"]
+    M --> ST{"any candidate MATCHED?"}
+    R --> ST
+    ST -->|yes| SR["result status MATCH_REVIEW_REQUIRED — evidence resolution, runtime conformance and deployment eligibility remain open"]
+    ST -->|no| SN["result status NO_OFFER_MATCHED — proves nothing about offers that were not supplied"]
+```
+
+The result always reports `qualification_evidence` `NOT_VERIFIED`, `selection` `NOT_PERFORMED`,
+`runtime_conformance` `NOT_ASSESSED` and `deployment_eligibility` `NOT_ASSESSED`, whatever the
+candidates did: the checker resolves nothing and selects nothing.
 
 ### Declared matching vocabularies
 
