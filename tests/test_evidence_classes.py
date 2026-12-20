@@ -121,9 +121,53 @@ NON_CLAIM_MODULES = {
     "composition.py": "facet and seam helpers whose behaviour is asserted through composition.",
     "contract.py": "private-by-spelling validators reachable only through the public checkers.",
     "digest_index.py": "artifact path and URI helpers exercised through the digest index command.",
+    "extensions.py": "the hazard walk, the artifact and schema readers, the ten declared checks and the "
+                     "decision view they feed -- exercised through admit, diagnose and verify_all, never by "
+                     "direct call. The version, payload and report-render rules hang off assess and this "
+                     "module's ``--check`` CLI, neither of which a test drives against an extension "
+                     "register. No row here is ADMITTED, and no admission, approval or rights clearance is "
+                     "claimed by any of these names.",
     "models.py": "restricted-model projection helpers exercised through the model projections.",
     "native.py": "a model identity helper reached through the native binding surface.",
+    "native_accelerator.py": "the fixed ONNX identity graph the ``onnx_cpu`` slice writes for its peer, "
+                             "reached only through that slice's plan-and-value ceremony, never by direct "
+                             "call; the native test that runs it fails before the slice on a host without "
+                             "the exported runtime root, a resolved library and a compiler. A "
+                             "reference-implementation observation on the host is all either claims: no "
+                             "accelerator, hardware, interoperability or independent result.",
     "qualification.py": "date and hash helpers exercised through the qualification report.",
+    "register.py": "the readers the master register is derived from -- the tracked-file test, the "
+                   "specification-pointer, defined-test and imported-name censuses, the module-path and "
+                   "exercise tables, the capability-matrix reader, the slice-name rule and the record "
+                   "deduplicator -- exercised through build, derived_rows, package_reach, profile_tests "
+                   "and serialise that the completion-register test drives, never by direct call. What "
+                   "they derive is a work list, not an admission: an unrecorded row reads "
+                   "NOT_IMPLEMENTED/NOT_RUN and no helper here raises a disposition on its own.",
+    "sdk.py": "the child-type and review-value-spelling helpers reached through ``resolve`` and "
+              "``build_tree``, which the SDK test runs over every mission language and compares to the "
+              "committed bytes; the all-language build, reached only through this module's own ``build`` "
+              "CLI branch -- the entry point a manifest field names as a string and no test in this tree "
+              "executes; and two names nothing in the tree calls at all, one projecting a table the "
+              "language census test reads directly, one documenting a node bound the static C emitter "
+              "never asks it for. None of the five is claimed as a compiled or executed SDK.",
+    "sdk_emitters.py": "the declaration and round-trip emitters, and the two script-form programs the "
+                       "dialect table hands to the round-trip dispatcher, exercised through the tree "
+                       "build the SDK test regenerates byte for byte, never by direct call. The emitted "
+                       "program is what the manifest pins; no claim here is that a generated tree "
+                       "compiles, passes its own type checker, or agrees with a native implementation.",
+    "sdk_static.py": "the C, C++ and Rust round-trip emitters, selected by dialect key from the static "
+                     "table the round-trip dispatcher resolves, exercised through the tree build the SDK "
+                     "test regenerates byte for byte, never by direct call. The scan the SDK test performs "
+                     "restates the committed scanner's cursor walk in Python rather than compiling it, so "
+                     "nothing here is claimed as a built or run static target.",
+    "semantics.py": "the fixed-point fraction and token rules and the quaternion normalisation the "
+                    "rotation rule reduces to, exercised through the named rules that call them, never "
+                    "by direct call. Two more are recorded because nothing reaches them at all: the "
+                    "out-of-reach accessor hands out a copy of a table the census test reads through the "
+                    "module attribute, and the capability-matrix shape rule has no driver in this tree -- "
+                    "``specification/semantics.md`` section 11 cites ``tests/test_capability_matrix.py``, "
+                    "which the tree does not contain -- so the matrix shape is asserted nowhere and no "
+                    "claim is made here that it is.",
     "status.py": "the status-site view builders; owned by another remediation lane and recorded "
                  "here as a deliberate non-claim rather than edited from this lane.",
     "status_io.py": "the publication census and repository-addressing helpers -- the directory "
@@ -134,6 +178,16 @@ NON_CLAIM_MODULES = {
     "status_render.py": "the page builders behind the role views that no test names directly, and "
                         "their shared shell and cell helpers, exercised through the built surface "
                         "the surface test writes and reads back, never by direct call.",
+    "tck.py": "the kit-part, fixture and canonical-byte readers, the external-rung rule and the "
+              "case-input selector reached through kit_file, check_fixtures, check_case, load_side, "
+              "observation and execute; the eighteen case checks the named dispatch table hands to "
+              "run_side; and the one-case entry the published ``python -m oaif.tck case`` command "
+              "reaches, which the TCK test runs as a peer -- exercised through those, never by direct "
+              "call. None of it buys a rung the module refuses: a report's ``rungs_reached`` stays a "
+              "prefix of the first three evidence levels, the four external rungs stay listed as "
+              "unreachable from inside this tree, and an activity naming a second implementation, a "
+              "native target or an executing system stays ``activity_closed: false`` however both of "
+              "its sides behaved.",
     "value.py": "numeric helpers exercised through the value checker.",
     "vocabulary.py": "pointer and token helpers exercised through the vocabulary surface.",
 }

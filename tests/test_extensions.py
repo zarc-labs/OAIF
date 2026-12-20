@@ -210,6 +210,13 @@ class ExtensionRecords(unittest.TestCase):
         self.assertTrue(set(X.REQUIRED_CLAIMS) <= set(decision["not_a_claim_about"]))
         self.assertIn("RIGHTS_EDITION_PROVENANCE", decision["outstanding"])
         self.assertIn("INDEPENDENT_REVIEW", decision["outstanding"])
+        # ``pin_for`` is the only route by which a contract may declare an extension satisfied, and this
+        # candidate admits no row: its whole reachable behaviour here is the refusal, so the refusal is
+        # asserted rather than inferred from the register's state. An identity the register does not list
+        # refuses differently, which is what keeps a typo from reading as an unadmitted extension.
+        self.assertEqual(refused(lambda: X.pin_for(document, UNIT)), "STATE_NOT_ADMITTED")
+        self.assertEqual(refused(lambda: X.pin_for(document, UNIT.replace(".unit_registry", ".absent"))),
+                         "UNLISTED_EXTENSION")
 
     def test_derived_record_exercises_each_rule_in_both_directions(self):
         document = register()

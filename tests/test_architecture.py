@@ -20,7 +20,7 @@ from oaif.architecture import (ARCHITECTURE_CLASSES, BOUNDARIES, COVERAGE_BASES,
                                DEPLOYMENT_FORMAT, HOSTABLE, MAX_COMPONENTS, MISSION_CLASSES,
                                REVIEW_STAGES, SUBSTRATES, add_component, check_class_surface,
                                class_persistence, coverage, digest, empty_deployment, known_class,
-                               review)
+                               placeable_classes, review)
 from oaif.catalog import NOT_ASSESSED
 from oaif.contract import InvalidContract, ROOT, data_path, load, read_local_schema
 
@@ -100,7 +100,23 @@ class ArchitectureClasses(unittest.TestCase):
                          "a class outside the mission list leaked into the mission surface")
 
     def test_class_surface_is_coherent(self):
+        """A coherent table is one an author can actually build against, so the build is asserted.
+
+        ``check_class_surface`` says the table can constrain anything, and the sibling method below is
+        what proves it can also refuse. That is still a statement about a table. The consequence the
+        coverage rows rest on is that every class the table admits can be placed, through the same
+        authoring helpers a real deployment uses, on every substrate the class itself declares -- so
+        the placement census is read back and counted against the published table, not trusted because
+        the check returned.
+        """
         check_class_surface()
+        census = placeable_classes()
+        self.assertEqual(census["classes"], len(MISSION_CLASSES),
+                         "a mission class the table admits cannot be placed as a root component")
+        declared = sum(len(ARCHITECTURE_CLASSES[name]["substrate"]) for name in MISSION_CLASSES)
+        self.assertEqual(census["placements"], declared,
+                         f"the census placed {census['placements']} placements against the "
+                         f"{declared} class/substrate pairs the published table declares")
 
     def test_class_surface_refuses_an_unhostable_placement(self):
         """Positive control: the surface check reads the hosting relation, not the table's length."""
