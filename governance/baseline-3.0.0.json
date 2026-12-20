@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "369ad7d425e2c53af20cf484beaf69403dc9f885",
+  "source_revision": "de678642b026f862fd46e335418e1a33bc93a82f",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -839,8 +839,8 @@
     },
     {
       "path": "tests/test_conformance_vectors.py",
-      "sha256": "1d1e414e19520f171adc743d335de13710869272d47da5f29cb0922c64288713",
-      "size": 12383
+      "sha256": "35bcfb8dba1ef8d52f3535b7c5ab8f737952f5719780ee90bf30bff1fba72674",
+      "size": 15846
     },
     {
       "path": "tests/test_contract.py",
