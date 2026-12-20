@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "097edfd726897b0631b76015db1517fa1bcbfd06",
+  "source_revision": "fb0badf5284dece81e0d113f0511fdad124392a7",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -638,6 +638,21 @@
       "size": 24708
     },
     {
+      "path": "research/third-party-inventory-2026-12-20/README.md",
+      "sha256": "d8833c67755d96a38ce748430f996720e604699425f2ea5b83530c6298914c72",
+      "size": 9785
+    },
+    {
+      "path": "research/third-party-inventory-2026-12-20/build_third_party_inventory.py",
+      "sha256": "36fb5744741dc348f1a66c200200f1262893c8fd63c7db26c3890b129ee604e8",
+      "size": 21019
+    },
+    {
+      "path": "research/third-party-inventory-2026-12-20/third-party-inventory.cdx.json",
+      "sha256": "be032158d9cf9691c9fbd24358f1e4b970342b4862ff0beee20d7793bc1e9f7f",
+      "size": 215190
+    },
+    {
       "path": "schemas/README.md",
       "sha256": "79481edb2cbd6d84b2deb9b9235fc3492deeee1aa1a9a29ea79129ae38fa76ae",
       "size": 3273
@@ -999,8 +1014,8 @@
     },
     {
       "path": "tests/test_research_coverage_register.py",
-      "sha256": "e46e4e550b8f903b050d63eb6720b9436ee7810c4468ae706f9b24044ff2d5b3",
-      "size": 5139
+      "sha256": "b1c2b9ceb237b1bb03b5bec75ce643dd8aaa370c847d820924a36aabf24fe65a",
+      "size": 16896
     },
     {
       "path": "tests/test_schema_resolution.py",
