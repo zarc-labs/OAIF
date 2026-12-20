@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "f7e0b15aa891d19ca5597146dc2b59e527cbb2b5",
+  "source_revision": "4cf592ba824fdf42fbaff5675550372af7c8531d",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -534,8 +534,8 @@
     },
     {
       "path": "oaif/catalog.py",
-      "sha256": "ef0e6d57c2d41894c6b7401640978d488f2e9b9bfc18d521fdb6cb7fa8a9e037",
-      "size": 7313
+      "sha256": "0a1476c99353f0f60e2d36ae46d8c6eada33d19d8fc21d63a5beab0a9d00e0e3",
+      "size": 8151
     },
     {
       "path": "oaif/composition.py",
@@ -564,13 +564,13 @@
     },
     {
       "path": "oaif/models.py",
-      "sha256": "a5de1682b0a8869f4389d1cc3fd1315f25861fa32d0c5793fc822e8260bdbe6d",
-      "size": 17407
+      "sha256": "b2eae3744f12043d0f0ba501306252be29c479a0bb26856e211969d9048ebee4",
+      "size": 17225
     },
     {
       "path": "oaif/native.py",
-      "sha256": "d0329e0c20ada81c06c0b7c2c5b3783bcb9e91645cbfb1f8bdd618f86686e2d3",
-      "size": 419150
+      "sha256": "00cc89bd850c68962155a9699beebde337d2195d56e8a6260ebf1c0f82c8c4b8",
+      "size": 413462
     },
     {
       "path": "oaif/native_pins.py",
@@ -586,6 +586,11 @@
       "path": "oaif/payload.py",
       "sha256": "52cb58ba0409e7717002f5c06276f0c4052511e1d90b704cbac86fca8a1e4199",
       "size": 2498
+    },
+    {
+      "path": "oaif/profile_registry.py",
+      "sha256": "265c5f99ac65e12ef93345641e79f7a1f5b0e49168a82e4182ba0fef1a0e991c",
+      "size": 15447
     },
     {
       "path": "oaif/qualification.py",
@@ -609,8 +614,8 @@
     },
     {
       "path": "oaif/wire.py",
-      "sha256": "4886946fb4f834d5510ed6188838ed4c294bc8908fbaadff226041e7fbabb68c",
-      "size": 21607
+      "sha256": "f3b27dc1124f48d4c33c79fb8a41bd5cb9df47d565c9f70e6de2caa99cc17d34",
+      "size": 21036
     },
     {
       "path": "pyproject.toml",
@@ -824,8 +829,8 @@
     },
     {
       "path": "tests/test_binding_catalog.py",
-      "sha256": "1147df79ee44e2ea230f80888c65b5c9bc935bdaca3c39b2d7011de68a238704",
-      "size": 28138
+      "sha256": "7453209af494873a6a28699e8eac5ca8c34c3ecce29f483ba980f41838e4c7d5",
+      "size": 34259
     },
     {
       "path": "tests/test_cli_surface.py",
