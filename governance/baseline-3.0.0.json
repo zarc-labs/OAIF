@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "f7e0b15aa891d19ca5597146dc2b59e527cbb2b5",
+  "source_revision": "e076d90302a21c7df40de70150c33decd7c66060",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -734,8 +734,8 @@
     },
     {
       "path": "specification/engineering-guide.md",
-      "sha256": "ee06b85a7ff53a49a8fbd7e370e4a06bf21fe5bd798f62e4aa54e2687d23f503",
-      "size": 14762
+      "sha256": "1c68fd21665f09d35843bd7b525cb80c75c24ab9e848e651bfc8306db64c1fa8",
+      "size": 14844
     },
     {
       "path": "specification/future-interoperability.md",
@@ -829,8 +829,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "bde2ce61ba7ae1f7a5831ba46d0188d486b6ec9426f0775abf9845f461445130",
-      "size": 46590
+      "sha256": "2985dcd3bf70a054031830b9e81ea44ed8b9bc0ff4757d57dd2e57c5c28e1810",
+      "size": 48480
     },
     {
       "path": "tests/test_composition_semantics.py",
