@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "1f266f103561a67df96841572121049b8469ec68",
+  "source_revision": "f186bc3b975733faf08ffefce1afa516212c8484",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "fd0e10dd7231571e0496d45ec2cf23e841022d51cce29b96e05ec3b8d52be84d",
-      "size": 16069
+      "sha256": "2c1378dfa1950ef99d5ac6699b1d6db5b15328a12ea73c8ea71b4f2e1a00aab2",
+      "size": 17606
     },
     {
       "path": ".gitignore",
@@ -498,6 +498,11 @@
       "size": 5883
     },
     {
+      "path": "governance/evidence-retention.md",
+      "sha256": "4869945676b22d6daf6b3f2ca2d1b68314ac5dfe44e8088262acaccc9797d2c6",
+      "size": 8334
+    },
+    {
       "path": "governance/missions/oaif-3.0.0-global-sdv-mission.md",
       "sha256": "817bfdf906f23e81dcbcd0c1f0c3dd8ecafb66d645c6d2c66d430a55716c390c",
       "size": 25646
@@ -509,7 +514,7 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "21d706e4c4ea794e26675de998ee6970670141f48b712ae948c4df835e9ba32f",
+      "sha256": "66a157095e4c55480db8895b07ba34be3158aa5289be375048e22ae8f8742c28",
       "size": 118137
     },
     {
@@ -759,8 +764,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "f30a98c8ecfa81018d74590522e2447266d3d7151b974f3e728cee860b02a037",
-      "size": 44871
+      "sha256": "e9cf645e09c83da92a3b16bd2c42ad942477e76a5746058d8d12c6f1e2753e42",
+      "size": 45218
     },
     {
       "path": "specification/review-values.md",
@@ -829,8 +834,8 @@
     },
     {
       "path": "tests/test_cli_surface.py",
-      "sha256": "bde2ce61ba7ae1f7a5831ba46d0188d486b6ec9426f0775abf9845f461445130",
-      "size": 46590
+      "sha256": "a17104af4a4631ede709d73f1ddea63aac881119a7e1271830312e7694615165",
+      "size": 46880
     },
     {
       "path": "tests/test_composition_semantics.py",
@@ -861,6 +866,11 @@
       "path": "tests/test_digest_index.py",
       "sha256": "f30672bc316859e7bf91680d69a59ded83f345a47470703f9cf0b0773f158f39",
       "size": 21938
+    },
+    {
+      "path": "tests/test_evidence_retention.py",
+      "sha256": "9e117673492171a9074a35f382189c143d5f463650d090b04cd6b00858b2c777",
+      "size": 12755
     },
     {
       "path": "tests/test_freeze_integrity.py",
