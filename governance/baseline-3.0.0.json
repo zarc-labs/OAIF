@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "5eb51ce80d1e5347d215dd4dd83a905a61d732af",
+  "source_revision": "b9fc12c577c0d153da5669695007c0c158ea7a5f",
   "last_settled_verdict_run": 50559998390,
   "last_settled_verdict_tests": 567,
   "last_settled_verdict_revision": "86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4",
@@ -499,8 +499,8 @@
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "3b1770c387925171f5fc8adc7dbe0ba702c3fb1b6a74e7583c37ed359a7880cc",
-      "size": 641835
+      "sha256": "189e54c2be92aedffc0c5669ca21d3a0eb34e44a4abcf069b40ae044f74b3586",
+      "size": 641915
     },
     {
       "path": "governance/design-freeze.md",
@@ -514,8 +514,8 @@
     },
     {
       "path": "governance/register-overlay.json",
-      "sha256": "b6fb155ddcd6ca409c6196f03804471b5d6692683f215f238ac9231e7d418bbd",
-      "size": 22689
+      "sha256": "832ebe824581ba9a542e1254fbb973899e262edc4dd4f5e5f7c5e4dfef22a779",
+      "size": 22323
     },
     {
       "path": "governance/release-gates.json",
@@ -609,8 +609,8 @@
     },
     {
       "path": "oaif/register.py",
-      "sha256": "c2574a4b8dcd9e944b6764922eb7946dfc04f1a7923eaa12a169c60176a8502c",
-      "size": 50404
+      "sha256": "d4fa9663eb0d93353b31390aa130e45f434ac5be9989ddac51161ba9b952093b",
+      "size": 53243
     },
     {
       "path": "oaif/status.py",
@@ -754,8 +754,8 @@
     },
     {
       "path": "specification/engineering-guide.md",
-      "sha256": "1f62b3bb50a9392830ad07a299b2000d101ee3977b97bb750d7377e4a42dc867",
-      "size": 15806
+      "sha256": "c217c89b5a6b3ecb15255ae8b9b734a1e70c4f22f51e47bf1fe176d784549571",
+      "size": 15833
     },
     {
       "path": "specification/future-interoperability.md",
@@ -779,8 +779,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "3896c0a0470a8321f78e0049d70b7d16cf69a8dbf534a15eb2254f893d35349e",
-      "size": 47113
+      "sha256": "f2c5e833d4a39104073a8db2a4e6f27472b2708639d2b840cbc6e36f040e2876",
+      "size": 47179
     },
     {
       "path": "specification/review-values.md",
@@ -854,8 +854,8 @@
     },
     {
       "path": "tests/test_completion_register.py",
-      "sha256": "0b80d6e78097f1fbfc03312db0409b5b8cd1c05b05233199f6c1c7d877c50b75",
-      "size": 30093
+      "sha256": "852f9368468a65d98db1bceded02de4e58ce5e9842962b3f34587dec30aa5efe",
+      "size": 31670
     },
     {
       "path": "tests/test_composition_semantics.py",
