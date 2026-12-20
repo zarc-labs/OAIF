@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "c6d76e483ec072338e18e5b4f19b92b80ecaeead",
+  "source_revision": "4a6b43b01f7c2a8401b54cab1ffbdf7090cffc61",
   "last_settled_verdict_run": 50634870685,
   "last_settled_verdict_tests": 578,
   "last_settled_verdict_revision": "0efd636efe4adaa2799dbc3036db0096b6576fdc",
@@ -84,8 +84,8 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "a43e8ddbe0945b13c44a2efc048fa73390502abf3434aa3f547a8e9575b8d71c",
-      "size": 50083
+      "sha256": "098b6f709a0ab0c9f3604d78c74e5861da9cd6afe9a311fe0fd866123bf07abf",
+      "size": 51206
     },
     {
       "path": ".gitignore",
@@ -749,8 +749,8 @@
     },
     {
       "path": "oaif/contract.py",
-      "sha256": "f84af883b098559734a6989862febb3b918910e92f3b7e70fb943845e60702c5",
-      "size": 62344
+      "sha256": "9fc6ceed2d36a3bea6996f57877a0bfe094d4b5ab63481a1f55134b3cf3186a9",
+      "size": 62877
     },
     {
       "path": "oaif/dds_types.py",
@@ -759,7 +759,7 @@
     },
     {
       "path": "oaif/digest_index.py",
-      "sha256": "05fb8575df89edeeb04c7c9f7fcdc28d39ed05f6f60a6089e7eb691f165247a4",
+      "sha256": "3993c2cd16afb01a17c8e0e0ba99bd455cebcbd99b2c2e0748d821520c6123ac",
       "size": 31725
     },
     {
@@ -964,8 +964,8 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "00233729bf1fb33428696bc3d62a6feb9c24c2bbfd5ffcbf2f13782b64b50e70",
-      "size": 6921
+      "sha256": "6a6d2983cf15cb8c4ebd377838df1a7fff6e72a075a65d6489a7624b02d79a4c",
+      "size": 6871
     },
     {
       "path": "requirements-verification.txt",
@@ -1269,7 +1269,7 @@
     },
     {
       "path": "specification/architecture.md",
-      "sha256": "6a4a173ba1cdc9f4e518534f2568bf48a9528afec49cedbfdc5f8789c1acd336",
+      "sha256": "2ea739688af206d453dc3b345327bff50dc6efb52086332bb70e8287bfa5832c",
       "size": 28324
     },
     {
@@ -1729,7 +1729,7 @@
     },
     {
       "path": "tests/test_architecture_inventory.py",
-      "sha256": "65594665e0fb749e3128c29c974d39ffe9f9e94eb8c137e3bfc5b57c445a8a0e",
+      "sha256": "6e11b9778585f7aee269381cdd7f7d0e69ec8f9ed088cd98caee4d825ef065c3",
       "size": 28221
     },
     {
@@ -1819,7 +1819,7 @@
     },
     {
       "path": "tests/test_digest_index.py",
-      "sha256": "b66bcc1e00033f633300057963fd7f9c3d4bd7dca38277574f400cb482d78208",
+      "sha256": "1baf4c7c27284743c0d0cd8095d8e84d054e1b7fcc5cbbacd5d0fdeaedb6fac3",
       "size": 41940
     },
     {
