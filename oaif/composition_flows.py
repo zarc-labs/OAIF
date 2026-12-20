@@ -2,7 +2,7 @@
 
 OAIF-002. The composition document pins contracts and names which roles a component plays, but it
 says nothing about *which member of a contract feeds which member of the next*: the graph in
-``specification/architecture.md:36`` is a review graph of contracts, and a review that inferred a
+``specification/architecture.md:21`` is a review graph of contracts, and a review that inferred a
 flow from contract order would be inventing structure the author never declared. So this module
 defines the shape of an explicit flow model, enforces it, and refuses the near-misses.
 
@@ -59,6 +59,11 @@ ENTRY_KEYS = {
 # One key may be absent: a dependency that stays inside one subsystem states no boundary. Every
 # other key of every section is required, and the flow endpoint object names exactly these two.
 OPTIONAL_KEYS = frozenset({("dependencies", "boundary")})
+# The singular noun each section's entry is called in a refusal. Truncating the "s" would print
+# "dependencie" and "boundarie" in a reason sentence a reader is meant to act on, so the nouns are
+# declared next to the key sets they describe.
+ENTRY_NOUN = {"dependencies": "dependency", "transformations": "transformation",
+              "boundaries": "boundary", "paths": "path"}
 ENDPOINT_KEYS = ("contract", "member")
 # The state facet is the one this module compares across a dependency, because OAIF-001 made the
 # state discipline scoped: a crossing of two disciplines is exactly the hand-off a reader must see.
@@ -96,11 +101,11 @@ def _entry_keys(entry: dict, section: str, where: str) -> None:
                      if (section, key) not in OPTIONAL_KEYS and key not in entry)
     if unknown:
         fail(where, "declares key(s) " + ", ".join(repr(key) for key in unknown)
-             + f"; a flow model {section[:-1]} states only " + ", ".join(declared))
+             + f"; a flow model {ENTRY_NOUN[section]} states only " + ", ".join(declared))
     if missing:
         fail(where, "omits key(s) " + ", ".join(repr(key) for key in missing)
-             + f"; every flow model {section[:-1]} states them, because an absent field here reads "
-               "as an obligation nobody declared")
+             + f"; every flow model {ENTRY_NOUN[section]} states them, because an absent field here "
+               "reads as an obligation nobody declared")
 
 
 def _endpoint(value, pinned: dict, where: str) -> tuple[str, str]:
@@ -162,7 +167,7 @@ def check_model(model, pinned: dict, components: dict, *, where: str = "model") 
             _entry_keys(entry, section, origin)
             identifier = _named(entry["id"], origin + ".id")
             if identifier in by_id:
-                fail(origin, f"repeats the {section[:-1]} identifier {identifier!r}")
+                fail(origin, f"repeats the {ENTRY_NOUN[section]} identifier {identifier!r}")
             by_id[identifier] = {"id": identifier, **entry, "origin": origin}
         normalized[section] = by_id
     dependencies = normalized["dependencies"]
@@ -194,7 +199,11 @@ def check_model(model, pinned: dict, components: dict, *, where: str = "model") 
         dependency["cited"] = _reference_list(dependency["transformations"], transformations,
                                              "transformation", origin + ".transformations",
                                              allow_empty=True)
-        boundary = dependency["boundary"]
+        # ``boundary`` is the one optional key of a dependency (OPTIONAL_KEYS): a dependency that
+        # stays inside one subsystem states no boundary, and the normalised entry carries the key
+        # only when the author wrote it. Reading it with the dict index would raise KeyError -- an
+        # unwrapped traceback, not a refusal -- for exactly the shape the docstring allows.
+        boundary = dependency.get("boundary")
         if boundary is None:
             dependency["boundary_id"] = None
         else:
