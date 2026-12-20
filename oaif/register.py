@@ -259,6 +259,14 @@ REQUIREMENT_DOMAIN = {
     # the programme rather than on the interface model, so their obligations sit with the programme.
     "OAIF2-070": "Governance and ecosystem", "OAIF2-071": "Governance and ecosystem",
     "OAIF2-072": "Governance and ecosystem",
+    # The mission section 7 semantic core: identity, value domains, fixed-point arithmetic, time,
+    # pose, quality, validity, lifecycle rulings and evolution. Named here even though the default
+    # for an unlisted id is Core semantics, so the mapping says what these rows are rather than
+    # leaving their domain to a fallback the reader has to know about.
+    "OAIF2-073": "Core semantics", "OAIF2-074": "Core semantics", "OAIF2-075": "Core semantics",
+    "OAIF2-076": "Core semantics", "OAIF2-077": "Core semantics", "OAIF2-078": "Core semantics",
+    "OAIF2-079": "Core semantics", "OAIF2-080": "Core semantics", "OAIF2-081": "Core semantics",
+    "OAIF2-082": "Core semantics", "OAIF2-083": "Core semantics", "OAIF2-084": "Core semantics",
 }
 IMPLEMENTED_SET = ("IMPLEMENTED", "INTEGRATED", "SOFTWARE_VERIFIED", "INDEPENDENTLY_VERIFIED")
 INTEGRATED_SET = ("INTEGRATED", "INTEROPERABILITY_VERIFIED")
