@@ -74,19 +74,31 @@ tree limits; then the six rules above.
    document. An implementation that only reads RFC 8259 JSON may skip those two knowingly; the
    canonicalisation they assert is the same, and the JSON-reader vectors cover it.
 
-## Regenerating
+## Reproducing the expected values
 
-Expected values are not hand-computed. They are produced by this repository's own canonicaliser,
-which the CLI exposes:
+Nothing in this repository writes the corpus. The 35 vector documents and `manifest.json` are
+authored inputs, and the interesting part of each one — which input to exercise, and what the
+vector is called — is deliberately chosen by a person. What is mechanical is an `ACCEPT` vector's
+`expected` block and the byte form of every corpus file, and both are executed rather than
+described:
 
-```
-python -m oaif normalize CONTRACT
-```
+- `tests/test_conformance_vectors.py::test_every_accept_vector_regenerates_to_its_pinned_digest`
+  reads each vector's own `input`, passes it through the reference reader and canonicaliser, and
+  fails unless the result is byte-identical to `expected.canonical_hex`, hashes to
+  `expected.sha256` and measures `expected.octets`. A hand-computed or stale expected value fails
+  the suite. The module writes no files, so what is forced is refusal, not rewriting.
+- `test_conformance_corpus_ships_only_plain_json_documents` requires each corpus document's own
+  bytes to equal its canonical form plus one LF, so a corpus file is written in the representation
+  it exists to specify and re-emitting it through any conformant canonicaliser reproduces it.
+  `manifest.json`'s `digest_input` records the same convention: one LF delimits the file, and the
+  digest input is those bytes without it.
 
-That writes the canonical bytes followed by one LF as a file delimiter; the digest input is those
-bytes without the LF. The corpus writer is `tests/test_conformance_vectors.py`: it fails if a
-shipped value no longer matches what the checker emits, so regeneration is forced rather than
-trusted.
+`python -m oaif normalize CONTRACT` is the CLI's canonicaliser for **contract documents**, and it
+is not a corpus regeneration command. `oaif/__main__.py` validates its argument as an interface
+contract before emitting anything, so pointed at a vector file it exits 2 with
+`OAIF validation refused: $: 'description' is a required property`. Use the test module above to
+reproduce an expected value; use `normalize` to canonicalise a contract you are about to cite as a
+vector's `tracked_file` input.
 
 ## Layout
 

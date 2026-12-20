@@ -19,13 +19,27 @@ name: Publish OAIF candidate Pages surface
 # verification verdict ("Required consolidated verification verdict" in
 # .github/workflows/verify.yml) is NOT evaluated by this workflow and a green verdict
 # would not admit anything normative either; that limitation is published in status.json.
-# What this workflow does gate on is integrity: `python -m oaif baseline-verify` runs before
-# the surface is built, so a freeze manifest that no longer matches the bytes being published
-# stops the publication instead of being presented as this candidate's inventory.
+# What this workflow does gate on is integrity and its own boundary. `python -m oaif
+# baseline-verify` runs before the surface is built, so a freeze manifest that no longer matches
+# the bytes being published stops the publication instead of being presented as this candidate's
+# inventory. "Refuse to publish a surface that does not declare its own candidate state" then
+# audits the built artifact on disk -- the exact bytes about to be uploaded -- and refuses to
+# publish unless every generated page names this candidate's state, the committed gate values
+# survive verbatim into the rendered pages, and the surface carries no affirmative decision. A
+# digest check alone could never catch this: a generator that stopped rendering the candidate
+# banner would still produce a self-consistent, digest-correct surface.
+#
+# The boundary is one-directional on purpose. This job publishes a *candidate* surface only, so it
+# refuses to run at all once the committed gate record reports an approved or granted state: a
+# normative release needs its own separate, explicitly authorised publication path rather than
+# falling out of the same push-to-main trigger. Refusing here records no decision about any gate and
+# approves nothing; it just keeps the two publication kinds from sharing one unguarded route.
 #
 # Residual gap, stated rather than hidden: this workflow is not itself a required check,
 # so a direct push to main publishes whatever main carries at that revision, and any
 # job-level gate would only be self-reported. Repository settings are not changed here.
+# The guard below does close one piece of that: it ties the artifact's declared revision to the
+# revision the checkout resolved, so the published record cannot name some other commit.
 # The generated record embeds the interpreter version, so byte-identical regeneration below
 # holds within one toolchain; a later interpreter produces a different toolchain line and the
 # same repository bytes.
@@ -123,6 +137,124 @@ jobs:
           assert toolchain["python_version"] == platform.python_version(), toolchain
           assert toolchain["python_version_banner"] == "Python " + platform.python_version()
           print("generator", toolchain["python_version_banner"])
+          PY
+      - name: Refuse to publish a surface that does not declare its own candidate state
+        env:
+          OAIF_COMMIT: ${{ steps.revision.outputs.commit }}
+          OAIF_SITE: ${{ runner.temp }}/oaif-site
+        # Audit the built artifact, not the generator's in-memory idea of it. Every expected value is
+        # read from the checkout this run published, so a surface that softened a gate value, dropped
+        # a candidate banner, or claimed the verification verdict cannot be uploaded. This refuses
+        # unapproved material being rendered as normative; it decides nothing and approves nothing.
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, re, sys
+
+          site = pathlib.Path(os.environ["OAIF_SITE"])
+          revision = os.environ["OAIF_COMMIT"]
+          record = json.loads((site / "status.json").read_text(encoding="utf-8"))
+          # The gate record is read three ways: from the checkout, from the built surface, and from
+          # the published record. All three must agree or the published copy is not the committed one.
+          committed = json.loads(pathlib.Path("governance/release-gates.json").read_text(encoding="utf-8"))
+          served = json.loads((site / "governance" / "release-gates.json").read_text(encoding="utf-8"))
+          unresolved = re.compile(r"\ANOT_\w+\Z")
+          # A decision this candidate surface may never present as settled. An affirmative value here
+          # belongs to a separate, explicitly authorised normative release, not to this route.
+          separation = ("normative_admission", "release_authorization", "production_qualification",
+                        "consumer_cutover", "independent_review", "rights_clearance")
+          affirmative = ("APPROVED", "APPROVE", "GRANTED", "GRANT", "ACCEPTED", "ACCEPT", "CERTIFIED",
+                         "AUTHORIZED", "AUTHORISED", "ADMITTED", "ADOPTED", "RELEASED", "SHIPPED",
+                         "QUALIFIED", "REVIEWED", "CONFORMANT", "COMPLIANT", "PASSED", "SUCCESSFUL")
+          # Vocabulary the repository itself publishes is fair game on a derived page: the conformance
+          # corpus renders each vector's expected outcome, and those words describe what an
+          # implementation must do, not what anybody decided about this release. Carrying them is not
+          # a governance claim, so the scan below exempts exactly the values the committed corpus
+          # declares instead of hard-coding a word list that would silently rot.
+          derived = {value for value in committed["gates"].values()}
+          for vector in sorted(pathlib.Path("conformance/vectors").glob("*.json")):
+              outcome = json.loads(vector.read_text(encoding="utf-8")).get("outcome")
+              if isinstance(outcome, str):
+                  derived.add(outcome)
+
+          def refuse(detail):
+              print(f"OAIF publication boundary refused: {detail}", file=sys.stderr)
+              raise SystemExit(2)
+
+          if not re.fullmatch(r"[0-9a-f]{40}", revision or ""):
+              refuse(f"resolved revision {revision!r} is not a 40-hex object id")
+          # Provenance must be bound to this checkout, not merely self-declared by the record.
+          if record["commit"] != revision:
+              refuse(f"surface names {record['commit']}, this run resolved {revision}")
+          if record["candidate_state"] != committed["status"]:
+              refuse(f"candidate state {record['candidate_state']!r} is not the committed "
+                     f"{committed['status']!r}")
+          if record["candidate_version"] != committed["candidate_version"]:
+              refuse("candidate version is not the committed one")
+          if served != committed:
+              refuse("the served gate record is not the committed gate record")
+          if record["gates"] != committed["gates"]:
+              refuse("the published gates are not the committed gate values verbatim")
+          for name in separation:
+              value = committed["gates"].get(name)
+              if not (unresolved.match(value or "") or value == "BLOCKED"):
+                  refuse(f"gate {name} is {value!r}, so this is no longer a candidate surface; "
+                         "publish an approved release through a separate normative path")
+          this = record["this_record"]
+          if this["human_decision"] != "NONE_RECORDED":
+              refuse(f"the record states a human decision: {this['human_decision']!r}")
+          if this["verification_verdict"] != "NOT_EVALUATED_BY_THIS_RECORD":
+              refuse(f"the record evaluates the hosted verdict: {this['verification_verdict']!r}")
+          for omitted in ("normative admission", "production qualification", "release authorization"):
+              if omitted not in this["records_no"]:
+                  refuse(f"the record no longer disclaims {omitted!r}")
+
+          pages = sorted(p.relative_to(site).as_posix() for p in site.rglob("*.html") if p.is_file())
+          if "index.html" not in pages:
+              refuse("the built surface has no landing page to carry the candidate state")
+          index = (site / "index.html").read_text(encoding="utf-8")
+          for name, value in sorted(committed["gates"].items()):
+              if unresolved.match(value) or value == "BLOCKED":
+                  if f"<td><code>{name}</code></td><td>{value}</td>" not in index:
+                      refuse(f"gate {name}={value} is not rendered on the landing page")
+          # Visibility is per page, not per surface: a reader who lands on one audience page must
+          # still be told what state that page belongs to.
+          for rel in pages + ["status.json"]:
+              raw = (site / rel).read_text(encoding="utf-8")
+              for token, label in ((record["candidate_state"], "candidate state"),
+                                   (revision, "published revision"),
+                                   (record["candidate_version"], "candidate version"),
+                                   (this["human_decision"], "no human decision"),
+                                   (this["verification_verdict"], "verdict not evaluated")):
+                  if token not in raw:
+                      refuse(f"{rel} does not carry its {label} ({token!r})")
+              if "candidate" not in raw:
+                  refuse(f"{rel} never says it is a candidate")
+              for word in affirmative:
+                  if word in derived:
+                      continue
+                  if f">{word}<" in raw or f'"{word}"' in raw:
+                      refuse(f"{rel} presents {word} as a decision value")
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              opened = open(summary, "a", encoding="utf-8")
+              opened.write(
+                  "## Published surface: candidate state audit\n\n"
+                  f"- revision: `{revision}`\n"
+                  f"- candidate version: `{record['candidate_version']}`\n"
+                  f"- candidate state: `{record['candidate_state']}`\n"
+                  f"- unresolved gates published verbatim: "
+                  f"{sum(1 for v in record['gates'].values() if unresolved.match(v) or v == 'BLOCKED')}"
+                  f" of {len(record['gates'])}\n"
+                  f"- release authorization: `{record['gates']['release_authorization']}`; "
+                  f"normative admission: `{record['gates']['normative_admission']}`; "
+                  f"global binding completion: `{record['gates']['global_binding_completion']}`\n"
+                  f"- hosted verification verdict: `{this['verification_verdict']}`; "
+                  f"human decision: `{this['human_decision']}`\n"
+                  f"- pages audited: {len(pages) + 1}\n\n"
+                  "Nothing above is an approval, a qualification or a release decision.\n")
+              opened.close()
+          print(f"surface declares {record['candidate_state']} at {revision} "
+                f"across {len(pages) + 1} published files; no affirmative decision found")
           PY
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
