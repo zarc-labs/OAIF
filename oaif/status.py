@@ -451,7 +451,22 @@ def main(argv: list[str] | None = None) -> int:
     except InvalidContract as exc:
         print(f"OAIF status generation refused: {exc}", file=sys.stderr)
         return 2
+    except OSError as exc:
+        # Every site this CLI touches is a filesystem path the caller or the repository
+        # supplied, so an unreadable directory, a write into a full or read-only destination
+        # and a census that cannot be walked are all reachable here. They are refusals like
+        # any other: the documented prefix on stderr and exit 2, never an interpreter
+        # traceback that buries the reason under frames.
+        print(f"OAIF status generation refused: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
+    # A refusal message quotes filesystem error text and caller-supplied paths, which the
+    # console's locale encoding may not be able to render; the record itself is written to
+    # sys.stdout.buffer as bytes and is unaffected. Reconfigure both text streams so a
+    # refusal can always be printed instead of raising UnicodeEncodeError from the message.
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     raise SystemExit(main())

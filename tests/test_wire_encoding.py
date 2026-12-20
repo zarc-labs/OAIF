@@ -271,7 +271,7 @@ class WireEncoding(unittest.TestCase):
                                    "effect": "logical_write"}
         doc["facets"] = copy.deepcopy(TRUST_FACET)
         # The contract must be conformant before the wire refusal is interesting, and an
-        # effectful member requires an attributable audit trail (oaif/contract.py:432).
+        # effectful member requires an attributable audit trail (oaif/contract.py:701).
         doc["facets"]["trust"]["audit"] = True
         validate(doc)  # a conformant contract whose property the wire slice must not exercise
         for access in ("write", "readwrite"):

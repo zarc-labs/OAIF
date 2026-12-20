@@ -26,8 +26,9 @@
         "type": "object",
         "properties": {
           "id": {
+            "description": "One technology identifier of the register. The pattern is a whole-value match in the house form: it opens with ^ and closes with a negative lookahead on any further character, so a value carrying a trailing newline or any other suffix is refused rather than matched as a substring. tests/test_artifact_classes.py refuses a pattern in this tree that is neither in that form nor listed as a declared partial.",
             "type": "string",
-            "pattern": "^[A-Z0-9-]+$",
+            "pattern": "^[A-Z0-9-]+(?![\\s\\S])",
             "maxLength": 80
           },
           "name": {
@@ -46,6 +47,7 @@
             }
           },
           "reference": {
+            "description": "A declared partial, not a whole-value match, and the one pattern in this tree that is: it states the scheme a publisher reference must carry and nothing else. No URI grammar, host rule, path shape or reachability is claimed here, and oaif/catalog.py reads the value through to the published backlog row without validating it further, so this schema is the whole of the gate on it. Tightening it to a whole-value URI grammar would be a normative change to a published schema and is not made; tests/test_artifact_classes.py pins this location as the declared partial and refuses the whitelist if the description that records it is removed.",
             "type": "string",
             "pattern": "^https://",
             "maxLength": 4096

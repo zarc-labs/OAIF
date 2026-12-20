@@ -92,7 +92,13 @@ def committed_file_names(directory: str) -> list[str]:
     a schema whose ``$id`` must be served, a document whose citations must resolve -- and that
     decision should not require reaching into the tree.
     """
-    return sorted(os.listdir(data_path(directory)))
+    try:
+        return sorted(os.listdir(data_path(directory)))
+    except OSError as exc:
+        # The module's own convention for an unreadable path: a recorded refusal naming the
+        # directory and the operating-system reason, never an escaping traceback. Both census
+        # callers enumerate through here, so one guard covers every listing the surface makes.
+        fail("status", f"{directory}/: not readable ({exc.strerror})")
 
 
 def committed_schema(name: str) -> dict[str, Any]:
@@ -325,7 +331,11 @@ def verify_site(dest: str | Path, record: dict[str, Any], files: list[tuple[str,
         fail("status", f"{dest}: no built surface to check")
     expected = {rel: hashlib.sha256(raw).hexdigest() for rel, raw in files}
     present: dict[str, str] = {}
-    for path in sorted(out.rglob("*")):
+    try:
+        walked = sorted(out.rglob("*"))
+    except OSError as exc:
+        fail("status", f"{dest}: census not readable ({exc.strerror})")
+    for path in walked:
         rel = path.relative_to(out).as_posix()
         # Before any is_dir() test: a link is refused whatever it points at, so a symlinked
         # directory cannot hide its contents from the census the record claims to prove.
@@ -333,7 +343,11 @@ def verify_site(dest: str | Path, record: dict[str, Any], files: list[tuple[str,
             fail("status", f"{rel}: only regular files may be published")
         if path.is_dir():
             continue
-        present[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
+        try:
+            raw = path.read_bytes()
+        except OSError as exc:
+            fail("status", f"{rel}: not readable ({exc.strerror})")
+        present[rel] = hashlib.sha256(raw).hexdigest()
     missing, extra = sorted(set(expected) - set(present)), sorted(set(present) - set(expected))
     if missing or extra:
         fail("status", f"built surface mismatch: missing={missing} unexpected={extra}")

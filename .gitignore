@@ -1,6 +1,11 @@
 __pycache__/
 *.py[cod]
 .venv/
+# Build shapes the freeze record never attests: the inventory walk enumerates `git ls-files`,
+# so these paths stay outside the pinned set -- but an interpreter importing from a tree that
+# carries them can read bytes no record pins. `baseline.verify` and `baseline.build` therefore
+# refuse to run while any of them sits at the root, and `baseline-verify` names its
+# TRACKED_FILES_ONLY scope, so the attested set and the importable set cannot differ silently.
 build/
 dist/
 *.egg-info/

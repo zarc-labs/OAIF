@@ -30,3 +30,32 @@ Whether a dependency may move at all is a separate question from how the record 
 The tree is a frozen review candidate (`release_authorization: NOT_GRANTED`,
 `status: FROZEN_REVIEW_CANDIDATE`), so accepting an update is an owner decision under freeze
 change control; opening the pull request is not acceptance of it.
+
+## Public and private surface
+
+The public surface of OAIF is what this repository gates and documents: the `python -m oaif`
+subcommands (`tests/test_cli_surface.py` fails when the parser and the engineering-guide inventory
+disagree), the published schema documents, the specification documents and the example set).
+
+The `oaif` Python package is **private to the CLI**. It is an authoring and reference checker —
+`oaif/__init__.py` describes it as "OAIF candidate reference authoring checker, not a runtime" —
+and it is not a supported import API. No module declares `__all__`, there is no `py.typed` marker
+and no published API reference exists, so the Python-level public surface is undefined by
+declaration, not by accident. Tests and sibling modules import the package heavily (an AST census
+on 2026-12-20 at revision `41c7443` counted 66 import statements referencing `oaif.contract`
+across the test suite and the package itself, absolute and relative forms); that
+is internal coupling between the checker and its own tests, and any name in it may change between
+revisions without notice. The modules that encode normative semantics — `oaif/contract.py`,
+`oaif/vocabulary.py`, `oaif/wire.py`, `oaif/interop.py` and `oaif/qualification.py` — are internal
+by declaration; no normative module is public-by-accident, and none should be imported by a
+consumer on the strength of this paragraph's silence about it.
+
+Because the package is internal, there is no Sphinx API reference to maintain, and the
+documentation convention is instead: every module carries a module docstring, and a module that
+encodes normative semantics cites the specification lines it implements in that docstring — the
+module docstring of `oaif/interop.py` is the model. Function-level docstring coverage is uneven and
+no automated coverage gate exists; the measured residual (public-function docstrings, same AST
+census, same revision) is `contract.py` 7 of 32, `wire.py` 7 of 19, `native.py` 49 of 94 and
+`__main__.py` 0 of 5. Closing that gap is a recorded residual for the module owners, not an
+accomplished convention, and declaring `__all__` per module is a separate hardening step that has
+not been taken: zero of the package's modules declare one.

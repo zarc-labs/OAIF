@@ -29,6 +29,8 @@ EXPECTED_GATES = {
     "external_binding_qualification": {"COMPLETE", "NOT_RUN"},
     "hardware_and_runtime_qualification": {"COMPLETE", "NOT_RUN"},
     "production_qualification": {"COMPLETE", "NOT_RUN"},
+    "security_and_trust_qualification": {"COMPLETE", "NOT_RUN"},
+    "supply_chain_integrity": {"COMPLETE", "NOT_RUN"},
     "release_authorization": {"GRANTED", "NOT_GRANTED"},
     "consumer_cutover": {"AUTHORIZED", "NOT_AUTHORIZED"},
     "binding_reference_slice_campaign": {"LOCAL_PASS", "LOCAL_FAIL", "NOT_RUN"},
@@ -45,6 +47,8 @@ ADMISSION_POSITIVE = {
     "external_binding_qualification": "COMPLETE",
     "hardware_and_runtime_qualification": "COMPLETE",
     "production_qualification": "COMPLETE",
+    "security_and_trust_qualification": "COMPLETE",
+    "supply_chain_integrity": "COMPLETE",
     "release_authorization": "GRANTED",
     "consumer_cutover": "AUTHORIZED",
 }
@@ -59,6 +63,8 @@ PRESERVED = {
     "external_binding_qualification": "NOT_RUN",
     "hardware_and_runtime_qualification": "NOT_RUN",
     "production_qualification": "NOT_RUN",
+    "security_and_trust_qualification": "NOT_RUN",
+    "supply_chain_integrity": "NOT_RUN",
     "release_authorization": "NOT_GRANTED",
     "consumer_cutover": "NOT_AUTHORIZED",
     "binding_reference_slice_campaign": "LOCAL_PASS",
@@ -113,7 +119,8 @@ class ReleaseGates(unittest.TestCase):
         doc = gates_doc()
         self.assertLessEqual({"format", "candidate_version", "status", "gates"}, set(doc),
                              "required top-level keys missing")
-        self.assertLessEqual(set(doc), {"format", "candidate_version", "status", "gates", "decisions"},
+        self.assertLessEqual(set(doc), {"format", "candidate_version", "status", "gates",
+                                        "gate_state_provenance", "gate_evidence", "decisions"},
                              "unexpected top-level keys; decisions is only lawful with a real record")
         if "decisions" in doc:
             self.assertIsInstance(doc["decisions"], dict)
@@ -121,11 +128,52 @@ class ReleaseGates(unittest.TestCase):
         self.assertEqual(doc["status"], STATUS, "status may change only by owner decision record")
         self.assertRegex(doc["candidate_version"], r"^\d+\.\d+\.\d+$")
         gates = doc["gates"]
-        self.assertEqual(set(gates), set(EXPECTED_GATES), "gate key set drifted from the 13 recorded gates")
+        self.assertEqual(set(gates), set(EXPECTED_GATES), "gate key set drifted from the recorded gates")
         for name, value in gates.items():
             with self.subTest(gate=name):
                 self.assertIsInstance(value, str)
                 self.assertTrue(value)
+        # CI-10: the register must say outright that its expected states are self-attested,
+        # in the same style the freeze record uses for its own verdict_at_source_revision
+        # limitation, so a reviewer can see which gate claims move claim-and-check together.
+        provenance = doc.get("gate_state_provenance")
+        self.assertIsInstance(provenance, dict,
+                              "release-gates.json must carry a gate_state_provenance note")
+        self.assertIs(provenance.get("self_attested"), True,
+                      "the self-attestation limitation must be stated, not implied")
+        self.assertIs(provenance.get("external_pinned_record"), False,
+                      "an externally pinned record does not exist; claiming one would be false")
+        self.assertIn("tests/test_release_gates.py", provenance.get("expected_states_pinned_by", ""),
+                      "the note must name the in-tree module that pins the expected states")
+        self.assertIn("self-attested", provenance.get("limitation", ""),
+                      "the note must name the self-attestation limitation")
+        # GOV-04: every gate carries an evidence/owner entry; a withheld gate names its
+        # planned method or records the absence outright; an evidence path must exist.
+        evidence = doc.get("gate_evidence")
+        self.assertIsInstance(evidence, dict, "release-gates.json must carry a gate_evidence map")
+        self.assertEqual(set(evidence), set(gates),
+                         "every gate must have exactly one evidence/owner entry, no more and no fewer")
+        for name, entry in evidence.items():
+            with self.subTest(gate=name):
+                self.assertIsInstance(entry, dict)
+                ref = entry.get("evidence")
+                self.assertTrue(ref is None or (isinstance(ref, str) and ref),
+                                f"{name}: evidence must be a path or null")
+                if ref is not None:
+                    path = ROOT / ref
+                    self.assertTrue(path.is_file() and path.is_relative_to(ROOT),
+                                    f"{name}: evidence path {ref!r} does not exist in the tree")
+                self.assertIsInstance(entry.get("owner"), str)
+                self.assertTrue(entry["owner"].strip(), f"{name}: gate evidence lacks an owner")
+                method = entry.get("planned_method")
+                if gates[name].startswith("NOT_"):
+                    self.assertIsInstance(method, str,
+                                          f"{name}: a withheld gate must name its planned method "
+                                          "or record that none exists")
+                    self.assertTrue(method.strip(), f"{name}: planned_method is empty")
+                else:
+                    self.assertTrue(method is None or isinstance(method, str),
+                                    f"{name}: planned_method must be null or a string")
 
     def test_release_gates_candidate_version(self):
         init = (ROOT / "oaif" / "__init__.py").read_text(encoding="utf-8")

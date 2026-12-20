@@ -11,6 +11,7 @@ import re
 import sys
 from pathlib import Path
 import stat
+from datetime import datetime, timezone
 from typing import Any
 
 from . import __version__
@@ -48,7 +49,7 @@ REQUIREMENTS_FILE = "specification/requirements.md"
 OBLIGATION_RX = re.compile(r"^\|\s*(OAIF2-[0-9]{3})\s*\|", re.M)
 STAMP_RX = re.compile(
     r"^([0-9]{4})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])[Tt]"
-    r"([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]|60)(?:\.[0-9]+)?"
+    r"([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]|60)(?:\.[0-9]{1,6})?"
     r"([Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])\Z")
 MONTH_DAYS = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 
@@ -91,6 +92,36 @@ def stamp(value: Any, where: str) -> bool:
         if divmod(hour * 60 + minute - offset, 1440)[1] != 23 * 60 + 59:
             fail(where, "a leap second is only admissible as the final second of a UTC day")
     return True
+
+
+def parse_instant(value: Any, *, where: str, leap_second: str = "refuse") -> datetime:
+    """The one RFC 3339 instant grammar, shared so qualification and interop cannot disagree.
+
+    Audit PYP-10: these two modules used to parse an instant with separate grammars, so one
+    could accept a string the other refused. The grammar here is the strict qualification form
+    with the fraction capped at the six digits both comparisons retain. ``leap_second`` makes
+    the policy for a recorded second of 60 explicit instead of an accident of two
+    implementations: ``refuse`` rejects it, because a datetime cannot represent a leap second
+    and interop compares validity intervals against a real instant, while ``floor`` compares it
+    as the second it annotates, which qualification evidence timestamps may legitimately carry
+    (RFC 3339 section 5.6; stamp() has already confirmed it is the final second of a UTC day).
+    Returns a UTC-aware datetime.
+    """
+    match = STAMP_RX.match(value) if isinstance(value, str) else None
+    if match is None:
+        fail(where, "expected an instant of the form YYYY-MM-DDThh:mm:ss[.ffffff] carrying "
+                    "a UTC designator or a numeric offset")
+    if match[6] == "60":
+        if leap_second == "refuse":
+            fail(where, "not a real instant")
+        # The strict grammar admits 60 only in the seconds field, so this is that field.
+        value = value.replace(":60", ":59", 1)
+    try:
+        moment = (datetime.fromisoformat(value[:-1] + "+00:00") if value[-1] in "Zz"
+                  else datetime.fromisoformat(value))
+    except ValueError:
+        fail(where, "not a real instant")
+    return moment.astimezone(timezone.utc)
 
 
 def civil_days(year: int, month: int, day: int) -> int:

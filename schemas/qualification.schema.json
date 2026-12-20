@@ -242,6 +242,7 @@
     },
     "failures": {
       "type": "array",
+      "minItems": 0,
       "maxItems": 256,
       "items": {
         "$ref": "#/$defs/failure"
@@ -249,6 +250,7 @@
     },
     "not_run_checks": {
       "type": "array",
+      "minItems": 0,
       "maxItems": 256,
       "items": {
         "$ref": "#/$defs/not_run_check"

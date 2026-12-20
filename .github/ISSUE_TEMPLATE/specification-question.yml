@@ -1,0 +1,55 @@
+name: Specification question
+description: Ask a question about the OAIF 3.0.0 candidate specification. Identity fields mirror .github/pull_request_template.md and SUPPORT.md.
+title: "[spec]: "
+labels: ["specification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the question. Per `SUPPORT.md`, include the identity fields below; do not share
+        restricted supplier definitions, real vehicle data or secrets.
+
+        **Known gap:** this repository records no maintainer mailbox, no on-call role and no response
+        SLA. Intake is the public issue tracker only, routed for review by `CODEOWNERS`
+        (`@zarc-labs/maintainers`). Suspected vulnerabilities must never be filed here; use the
+        private vulnerability reporting feature or the maintainer contact channel named in
+        `SECURITY.md`.
+  - type: input
+    id: contract-version
+    attributes:
+      label: Contract version
+      description: The candidate contract version this question is about.
+      placeholder: 3.0.0
+    validations:
+      required: true
+  - type: input
+    id: source-digest
+    attributes:
+      label: Source digest or revision
+      description: The commit SHA or file SHA-256 the question was read against.
+      placeholder: commit SHA or sha256 of the specification file
+    validations:
+      required: true
+  - type: input
+    id: requirement-row
+    attributes:
+      label: Requirement or review row served
+      description: The `specification/requirements.md` row, `OAIF2-nnn` identifier or audit row this question concerns, if any.
+    validations:
+      required: false
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: "One paragraph: what the specification says, where, and what is unclear."
+    validations:
+      required: true
+  - type: checkboxes
+    id: intake-discipline
+    attributes:
+      label: Intake discipline
+      options:
+        - label: This question adds or implies no approval, qualification, release or consumer-cutover claim.
+          required: true
+        - label: No restricted supplier definitions, real vehicle data or secrets are included.
+          required: true

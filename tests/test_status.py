@@ -11,6 +11,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from posixpath import dirname, join, normpath
+from unittest import mock
 
 import yaml
 
@@ -649,6 +650,44 @@ class StatusRecordChecks(unittest.TestCase):
         with self.assertRaises(InvalidContract):
             status.write_site(ROOT / "_site", self.files)
         self.assertFalse((ROOT / "_site").exists())
+        # An unreadable path is a recorded refusal at every census site, never an escaping
+        # OSError. Four sites convert, the way the module's own lstat site already did: the
+        # schema listing, the specification listing, the built-surface walk and the per-file
+        # read. All four now live in oaif/status_io.py, so the patches target that module.
+        # The specification listing is denied by name rather than globally: a global denial is
+        # already satisfied by the schema listing the surface takes first, so the block would
+        # prove the first site twice and never reach the second one.
+        denied = PermissionError(13, "denied")
+        real_listdir = os.listdir
+
+        def deny_specification(path, *args, **kwargs):
+            if Path(path).name == status_io.SPEC_DIR:
+                raise denied
+            return real_listdir(path, *args, **kwargs)
+
+        with mock.patch.object(status_io.os, "listdir", side_effect=denied):
+            with self.assertRaises(InvalidContract) as ctx:
+                status.declared_identities()
+            self.assertIn("schemas/: not readable", str(ctx.exception))
+        with mock.patch.object(status_io.os, "listdir", side_effect=deny_specification):
+            with self.assertRaises(InvalidContract) as ctx:
+                status.surface(self.record["candidate_version"])
+            self.assertIn("specification/: not readable", str(ctx.exception))
+        with tempfile.TemporaryDirectory() as tmp:
+            walked = Path(tmp) / "site"
+            walked.mkdir()
+            with mock.patch.object(Path, "rglob", side_effect=denied):
+                with self.assertRaises(InvalidContract) as ctx:
+                    status.verify_site(walked, self.record, self.files)
+            self.assertIn("census not readable", str(ctx.exception))
+        with tempfile.TemporaryDirectory() as tmp:
+            unreadable = Path(tmp) / "site"
+            unreadable.mkdir()
+            (unreadable / "one.bin").write_bytes(b"x")
+            with mock.patch.object(Path, "read_bytes", side_effect=denied):
+                with self.assertRaises(InvalidContract) as ctx:
+                    status.verify_site(unreadable, self.record, self.files)
+            self.assertIn("one.bin: not readable", str(ctx.exception))
 
 
     def test_role_views_are_generated_and_declared(self):
@@ -958,6 +997,17 @@ class StatusCliChecks(unittest.TestCase):
         bad = self.run_cli("--commit", "not-a-revision")
         self.assertEqual(bad.returncode, 2)
         self.assertIn("refused", bad.stderr)
+        # A filesystem error is a refusal, never a traceback: --site naming a file where the
+        # surface must be a directory is tamper-driven and reachable on every host. The
+        # documented prefix stays on stderr and the exit code stays 2.
+        with tempfile.TemporaryDirectory() as tmp:
+            not_a_dir = Path(tmp) / "not-a-dir"
+            not_a_dir.write_bytes(b"x")
+            refused = self.run_cli("--commit", COMMIT, "--site", str(not_a_dir))
+            self.assertEqual(refused.returncode, 2, refused.stderr)
+            self.assertTrue(refused.stderr.startswith("OAIF status generation refused:"),
+                            refused.stderr)
+            self.assertNotIn("Traceback", refused.stderr)
 
 
 class PublishWorkflowChecks(unittest.TestCase):

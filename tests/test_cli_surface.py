@@ -612,13 +612,21 @@ class CliSurface(unittest.TestCase):
             self.assertEqual(reported["approval"], "NOT_ASSESSED")
 
     def test_cli_digest_index_build_verify_and_pins_execute(self):
-        with tempfile.TemporaryDirectory() as directory:
-            record = Path(directory) / "index.json"
-            written = run_cli("digest-index", "--out", record)
+        # A RELATIVE ``--out`` routes through ``digest_index.record_target``, so it is held to a
+        # normalized repository-relative POSIX path: the CLI passes no ``root``, which resolves to
+        # the real repository tree, so such a record can only land inside it. The target is therefore
+        # one untracked repo-root filename -- invisible to the freeze gates, which walk ``git
+        # ls-files`` -- and it is removed in ``finally`` so a crash cannot leave a stray file behind.
+        # The absolute spelling, which is what the CI evidence step uses, is asserted at the end.
+        out = "audit-cli-surface-index.json"
+        absolute = str(Path(tempfile.gettempdir()) / "audit-cli-surface-absolute.json")
+        written_record = ROOT / out
+        try:
+            written = run_cli("digest-index", "--out", out)
             self.assertEqual(written.returncode, 0, written.stderr)
             report = json.loads(written.stdout)
             self.assertEqual(report["status"], "INDEX_WRITTEN")
-            self.assertEqual(report["bytes"], record.stat().st_size)
+            self.assertEqual(report["bytes"], written_record.stat().st_size)
             self.assertTrue(report["coverage"]["artifact_count"] > 1)
             emitted = run_cli("digest-index")
             self.assertEqual(emitted.returncode, 0, emitted.stderr)
@@ -627,14 +635,14 @@ class CliSurface(unittest.TestCase):
             self.assertEqual(index["approval"], "NOT_ASSESSED")
             self.assertEqual(index["index_sha256"], report["index_sha256"],
                              "two builds of the same working tree produced different indices")
-            verified = run_cli("digest-index-verify", record)
+            verified = run_cli("digest-index-verify", out)
             self.assertEqual(verified.returncode, 0, verified.stderr)
             checked = json.loads(verified.stdout)
             self.assertEqual(checked["status"], "MATCH")
             self.assertEqual(checked["approval"], "NOT_ASSESSED")
             self.assertEqual(checked["freeze_agreement"]["status"], "AGREE",
                              "the digest index and the freeze inventory disagree")
-            projected = run_cli("digest-index-pins", record)
+            projected = run_cli("digest-index-pins", out)
             self.assertEqual(projected.returncode, 0, projected.stderr)
             pins = json.loads(projected.stdout)
             self.assertEqual(len(pins["pins"]), index["artifact_count"])
@@ -645,6 +653,36 @@ class CliSurface(unittest.TestCase):
             self.assertEqual(len(pins["catalog_sha256"]), 64)
             self.assertTrue(pins["qualification_artifacts"])
             self.assertTrue(all(len(key) <= 64 for key in pins["qualification_artifacts"]))
+            # An absolute ``--out`` is a destination, not an escape. This is the spelling
+            # ``.github/workflows/verify.yml`` uses to place the record in the run's evidence
+            # directory beside the site record and the pip freeze, so the CLI is exercised the way
+            # its only production caller calls it: the named path holds the bytes it reports.
+            Path(absolute).unlink(missing_ok=True)
+            placed = run_cli("digest-index", "--out", absolute)
+            self.assertEqual(placed.returncode, 0, placed.stderr)
+            placement = json.loads(placed.stdout)
+            self.assertEqual(placement["status"], "INDEX_WRITTEN")
+            self.assertEqual(Path(absolute).stat().st_size, placement["bytes"])
+            self.assertEqual(placement["index_sha256"], index["index_sha256"],
+                             "the same tree produced two indices through two destinations")
+            reread = run_cli("digest-index-verify", absolute)
+            self.assertEqual(reread.returncode, 0, reread.stderr)
+            self.assertEqual(json.loads(reread.stdout)["status"], "MATCH")
+            # The refusal the change of rule did not remove: a relative ``--out`` that tries to leave
+            # the tree is a validation failure before any byte is attempted, stated as a contract
+            # violation and not a traceback, and nothing lands outside the checkout.
+            escaped = run_cli("digest-index", "--out", "../audit-cli-surface-escape.json")
+            self.assertEqual(escaped.returncode, 2, escaped.stderr)
+            self.assertIn("OAIF validation refused:", escaped.stderr)
+            self.assertIn("must be normalized and inside the repository", escaped.stderr)
+            self.assertNotIn("Traceback", escaped.stderr)
+            self.assertEqual(escaped.stdout, "")
+            self.assertFalse((ROOT.parent / "audit-cli-surface-escape.json").exists(),
+                             "a traversal --out wrote outside the repository")
+        finally:
+            if written_record.exists():
+                written_record.unlink()
+            Path(absolute).unlink(missing_ok=True)
 
     def test_cli_baseline_verify_runs_through_the_cli(self):
         outcome = run_cli("baseline-verify")
@@ -1120,8 +1158,12 @@ class CliSurface(unittest.TestCase):
                     self.assertEqual(refused.stdout, "")
             # The write side is unwrapped (load() turns a missing *input* into a validation refusal
             # first): an unopenable --out and a closed stdout must state a reason, not a traceback.
-            unwritable = run_cli("digest-index", "--out",
-                                 str(Path(directory) / "absent-dir" / "index.json"))
+            # The target is repository-relative because ``record_target`` refuses an absolute one at
+            # validation, before any I/O is attempted; a relative path under a directory that does
+            # not exist passes the shape rule and the link rule (``_refuse_non_local_component``
+            # returns silently on an absent component, since a missing read belongs to the reader),
+            # so it reaches ``write_bytes`` and produces the I/O refusal this case is about.
+            unwritable = run_cli("digest-index", "--out", "absent-dir/index.json")
             self.assertEqual(unwritable.returncode, 2, unwritable.stderr)
             self.assertIn("OAIF I/O refused:", unwritable.stderr)
             self.assertNotIn("Traceback", unwritable.stderr)

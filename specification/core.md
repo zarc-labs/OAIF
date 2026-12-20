@@ -169,5 +169,26 @@ Each row of [candidate requirements and verification trace](requirements.md) is 
 - OAIF2-067 — The specification MUST state every obligation identifier of the trace table as one clause here, using only the verbs section 1 declares, MUST support each identifier with evidence written for that identifier rather than only with a shared sweep, and an implementation MUST NOT claim conformance to an identifier this register does not state.
 - OAIF2-068 — The candidate MUST publish the declared canonical representation as a machine-readable derivation corpus readable without importing this implementation, every accepted vector MUST carry the canonical bytes and their digest and MUST regenerate to them, and every refused vector MUST keep refusing for the reason it records. An implementation that reproduces the corpus MAY state that it reproduces this canonicalisation, and MUST NOT state that the corpus qualifies, certifies or approves it.
 - OAIF2-069 — A register of external technology-evaluation targets MUST record each requirement link as either resolved by a binding that carries it or as explicitly unmapped, and MUST NOT report a figure as a current-tree count when it was pre-declared by hand. Recording a target as unmapped MUST NOT be presented as closing it.
+- OAIF2-070 — The architecture description of the reference tool MUST account for every module of the package exactly once, and no module MAY be listed twice.
+- OAIF2-071 — Every documented permitted dependee MUST equal the module-scope import graph measured from the committed tree, and an inventory row that names a dependee the code does not import MUST be treated as drift.
+- OAIF2-072 — The module-scope import graph of the package MUST be acyclic, and a cycle MAY be broken only at module scope or recorded as a measured exception.
+- OAIF2-073 — Every nested intra-package import MUST appear in the declared nested-import table, and each cited line MUST still hold the import it names.
+- OAIF2-074 — An import MUST NOT point from a lower declared layer to a higher one, and a same-layer edge MUST remain permitted.
+- OAIF2-075 — A documented dependee that the code does not import MUST be refused by the inventory comparator rather than ignored.
+- OAIF2-076 — A real dependee, or a whole module, missing from the documented inventory MUST be refused, so drift MUST NOT hide by omission.
+- OAIF2-077 — The architecture description MUST state its bounded-execution non-claim, and the package MUST import no concurrency or resource module at module scope and declare no resource ceiling.
+- OAIF2-078 — The description MUST delegate liveness rather than claim it, MUST record that no owner disposition exists, and the package and its schemas MUST carry no liveness primitive or monotonic-clock call.
+- OAIF2-079 — Every role view the published surface declares MUST have a viewpoints row naming a generator the status module defines, and a table missing one of them MUST be refused.
+- OAIF2-080 — Every path-and-line citation in the architecture and reference documents MUST resolve to a file with that many lines, and a load-bearing citation MUST still carry the token it was read for.
+- OAIF2-081 — Every external reference entry MUST name an edition its own cited entry points support or record the edition as not verified, and an edition recalled from memory MUST be refused.
+- OAIF2-082 — The reference register MUST NOT cite a clause of an external standard whose text is not held in this repository.
+- OAIF2-083 — Every defined test method MUST be classified exactly once as behavioural or static, and the two counts MUST be reported separately so a method that reads text is never counted as evidence that code runs.
+- OAIF2-084 — A test method whose transitive body carries no assertion site MUST record the reason and the place its assertion lives, and a stale reason MUST be refused.
+- OAIF2-085 — Every public package capability MUST be named by some test or sit in a module recorded as a deliberate non-claim, and a canonical-encoding primitive that loses its naming MUST be refused.
+- OAIF2-086 — An identifier the frozen baseline published MUST still be published at HEAD, and a rename or a drop MUST be refused before any re-pin launders it.
+- OAIF2-087 — Every specification and example file that carries a published identifier MUST be pinned in the freeze record, and an unpinned identifier file MUST be reported as outside the detector's coverage.
+- OAIF2-088 — The declared layer contract MUST cover every package module exactly once and MUST name every layer, and a change in package size MUST force re-declaration.
+- OAIF2-089 — A module-scope import MUST NOT cross a declared layer boundary upward, and a module outside every declared layer MUST be refused.
+- OAIF2-090 — No non-campaign module MUST reach the campaign slice through the module-scope graph, and the campaign vendor adapter MUST stay behind a function-local import.
 
 A conformance claim is a claim against this register. An implementation making one MUST name the identifiers it meets, the evidence for each, and the identifiers it does not; naming no exclusion is itself a claim that needs evidence. This register does not make any implementation conformant, and no tool in this repository evaluates a claim made against it.

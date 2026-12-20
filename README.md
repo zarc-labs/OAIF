@@ -11,7 +11,9 @@
 
 OAIF is an automotive-first, open semantic interface framework for intelligent cyber-physical systems. A customer, OEM, supplier, architect, developer, test engineer or AI tool should be able to work with the same contract without needing the same engineering tools or runtime.
 
-**Specify · Discover · Connect · Verify · Evolve**
+**Specify · Validate · Bind · Freeze · Evolve**
+
+Each verb maps to a command or record that exists in this tree: `validate` and `normalize` (semantic authoring checks), `binding-catalog`, `wire-plan`, `model-plan` and `native-plan` (binding review records), `baseline-verify` (the freeze manifest), and `compare`, `offer`, `requirement` and `match` (evolution review). The tool deliberately does not advertise discovery or connection: the candidate defines binding review records, not a discovery wire protocol or automatic runtime deployment tool (see [Interoperability](specification/interoperability.md)). Its own output states the same boundary: `card` prints `Review only. Runtime qualification not assessed.`, and `binding-catalog` reports `qualification: NOT_ASSESSED_BY_REFERENCE_TOOL` with `completion: BLOCKED`.
 
 ```yaml
 format: oaif/3.0.0
@@ -46,6 +48,7 @@ optional standards-based bindings; no mandatory runtime, middleware, OS, program
 | [Requirements and trace](specification/requirements.md) | Scope and verification obligations |
 | [Standards research](specification/references.md) | Existing approaches, applicability and licensing boundaries |
 | [Governance](governance/README.md) | Approval, release, ownership and adoption gates |
+| [Terminology](specification/interoperability.md#terminology) | The corpus's terms of art, defined as this repository uses them |
 
 ## Use locally
 

@@ -56,12 +56,33 @@ so they cannot silently disagree; it does not replace ``baseline.verify()``. Bot
 modules measure bytes through the one shared implementation
 ``baseline.file_identity()``, so an index entry and a freeze row for the same path
 are the same measurement rather than two approximations of it.
+
+Two policies this module owns, because both are read off a path rather than off a
+document:
+
+- **Containment.** Every path this module *digests* goes through ``record_target()``: a
+  normalized repository-relative POSIX path inside the tree it attests, with every component
+  from that tree down ``lstat``-ed and refused when it is a symbolic link, a junction or a
+  mount point. ``baseline.file_identity()`` refuses a symlinked leaf and nothing refused the
+  directories on the way to one, so the rule is now one rule over the whole walk rather than a
+  check at the far end of it. A destination the record is *written to* is held by ``output_target``
+  to the same rule when it is relative, and honoured outright when the caller names an absolute
+  location, because the CI evidence bundle lives outside the checkout and containment of a path
+  the operator spelled out attests nothing about this tree.
+- **Collation.** Every sort that precedes a digest goes through ``sort_paths()``:
+  Unicode NFC of the path, then the path itself as the tie-breaker. A name written
+  in either normalisation form therefore lands at the same place in the order, which
+  is what makes the index order a property of the declared rule and not of whichever
+  form the producer's editor happened to save.
 """
 from __future__ import annotations
 
 import os
+import re
+import stat
+import unicodedata
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Iterable, Mapping, Sequence
 
 from . import __version__
 from .baseline import MANIFEST as BASELINE_MANIFEST, file_identity
@@ -115,6 +136,10 @@ ARTIFACT_SET: tuple[str, ...] = (
 )
 
 CATALOG_ARTIFACT = "bindings/catalog.json"
+# The written rule for every pre-hash sort, stated here and applied by ``sort_paths``. NFC rather
+# than NFKC: it composes what a name spells, it does not fold compatibility characters, so a name
+# is ordered by the characters it contains and not by a decomposition nobody wrote.
+COLLATION = "unicode NFC of the path, then the path as the tie-breaker"
 
 
 def tree_root(root: Path | str | None = None) -> Path:
@@ -128,20 +153,162 @@ def tree_root(root: Path | str | None = None) -> Path:
     return repo_root() if root is None else Path(root)
 
 
+# Windows reports a junction, a mount point and a symlink alike as a reparse point and never sets
+# the symlink bit ``stat`` carries, so ``S_ISLNK`` alone is blind to every link on that platform.
+# The attribute is read where the platform declares it and contributes nothing where it does not.
+_REPARSE_POINT = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
+
+
+def _refuse_non_local_component(path: Path, root: Path, where: str) -> None:
+    """One containment rule for every component of a path the digester walks through.
+
+    ``baseline.file_identity`` refuses a symlinked *leaf*; nothing refused a symlinked *directory*
+    on the way to one, so a tree could carry ``specification`` as a link into somewhere else and
+    every artifact under it would be digested and reported as though it were this repository's. The
+    same rule now covers the whole walk: each component from ``root`` down is ``lstat``-ed and
+    refused when it is a symbolic link, a junction or a mount point, and a path that is not under
+    ``root`` at all is refused before any byte is read. A component that is absent ends the walk,
+    because the reader downstream reports the missing read and this is a link rule and not a
+    presence rule.
+
+    Stated limit: this walks the tree the caller named and nothing above it, and on a platform
+    where a link cannot be created it can only attest what ``lstat`` reports there -- the same
+    limit ``baseline.file_identity`` carries for its own leaf check.
+    """
+    try:
+        relative = path.relative_to(root)
+    except ValueError:
+        fail(where, f"{path} is not inside the tree this index attests")
+    current = root
+    for part in relative.parts:
+        current = current / part
+        try:
+            info = os.lstat(current)
+        except FileNotFoundError:
+            return
+        except OSError as exc:
+            fail(where, f"{part} cannot be inspected: {exc.strerror}")
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & _REPARSE_POINT:
+            fail(where, f"{part} is a symbolic link, junction or mount point: the digest index "
+                        "attests one tree and follows no link inside it")
+
+
+def _repository_relative_parts(target: str | Path, where: str) -> tuple[str, ...]:
+    """The path shape every source in this module, and every relative destination, is held to.
+
+    One implementation, so a read and a relative write cannot be given different rules: an absolute
+    path, a Windows separator, an empty segment or an unnormalized segment would address something
+    outside the tree the index attests, so it is refused rather than joined.
+    """
+    if not isinstance(target, str):
+        try:
+            target = os.fspath(target)
+        except TypeError as exc:
+            fail(where, f"target is not a path: {exc}")
+        if not isinstance(target, str):
+            fail(where, "target must be a string path")
+    if not target or os.path.isabs(target) or "\\" in target:
+        fail(where, "must be a repository-relative POSIX path")
+    parts = target.split("/")
+    if any(part in ("", ".", "..") for part in parts):
+        fail(where, "must be normalized and inside the repository")
+    return tuple(parts)
+
+
+def record_target(target: str | Path, root: Path | str | None = None) -> Path:
+    """A path inside the tree this index attests, held to one rule for reads and writes alike.
+
+    ``oaif/baseline.py`` ``write`` holds the freeze-manifest destination to a normalized
+    repository-relative POSIX path; this module's reader already held every artifact path it digests
+    to that shape through ``artifact_file``. A target resolved through here is therefore joined to
+    the tree and every component walked for links, which is what makes a relative destination
+    unable to name something the index does not attest.
+    """
+    where = f"digest-index: {target}"
+    base = tree_root(root)
+    path = base.joinpath(*_repository_relative_parts(target, where))
+    _refuse_non_local_component(path, base, where)
+    return path
+
+
+# A destination is absolute by SHAPE, not by the host's ``os.path.isabs``, so one string classifies
+# the same way on every cell of ``.github/workflows/verify-portable.yml``: a POSIX root, a Windows
+# drive root, or a UNC root. A bare ``C:x`` is deliberately absent -- it is drive-relative, not a
+# root -- and a POSIX host cannot honour either of the last two, which ``output_target`` refuses
+# rather than writing a file whose name contains a colon and a backslash.
+_ABSOLUTE_DESTINATION = re.compile(r"^(/|[A-Za-z]:[\\/]|\\\\[^\\/]+[/\\])")
+
+
+def output_target(target: str | Path, root: Path | str | None = None) -> Path:
+    """Where ``write`` may put a record: inside the tree, or where the caller names outright.
+
+    A relative target keeps ``record_target``'s rule whole -- normalized, no traversal, walked for
+    links from the tree down -- because a relative destination is an instruction about THIS tree and
+    an unnormalized one would attest bytes the index never measured.
+
+    An absolute target is a different kind of statement. It names a filesystem location the caller
+    chose, and containment has nothing left to protect there: refusing it does not stop a write
+    outside the tree, it only stops the write the operator asked for. The record's identity is held
+    by the paths it *contains*, and those still go through ``record_target`` on every read and
+    through ``build``'s own refusal of an escaping artifact. So an absolute destination is honoured
+    as given, and its ancestors are not link-walked: the tree the index attests is not involved, and
+    the standard locations for run evidence are themselves reached through links on some platforms.
+
+    The one consumer that decides this is ``.github/workflows/verify.yml:561``, which assembles the
+    durable evidence bundle into ``${{ runner.temp }}/oaif-evidence`` beside the ``site-record.json``,
+    ``pip-freeze.txt`` and ``requirements-digests.txt`` written by the same step. That bundle is
+    uploaded as an artifact and never committed, so a destination forced inside the checkout would
+    put an untracked record into the tree mid-verification to satisfy a rule about committed records
+    that do not exist here: no digest index is tracked (``git ls-files`` carries
+    ``oaif/digest_index.py`` and ``tests/test_digest_index.py`` and no index). The freeze manifest
+    keeps the strict rule because ``governance/baseline-3.0.0.json`` IS committed bytes; this is an
+    asserted asymmetry between two writers with two different outputs, not a shared rule gone quiet.
+    """
+    where = f"digest-index: {target}"
+    if not isinstance(target, str):
+        try:
+            target = os.fspath(target)
+        except TypeError as exc:
+            fail(where, f"target is not a path: {exc}")
+        if not isinstance(target, str):
+            fail(where, "target must be a string path")
+    if not target:
+        fail(where, "must be a repository-relative POSIX path or an absolute path")
+    if _ABSOLUTE_DESTINATION.match(target):
+        if not target.startswith("/") and os.name != "nt":
+            fail(where, "a Windows-style destination cannot be honoured on this platform")
+        return Path(target)
+    return record_target(target, root)
+
+
+def _collation_key(rel_path: str) -> tuple[str, str]:
+    return unicodedata.normalize("NFC", rel_path), rel_path
+
+
+def sort_paths(paths: Iterable[str]) -> tuple[str, ...]:
+    """The one ordering every pre-hash sort in this module uses: ``COLLATION``, stated once.
+
+    Raw code-point collation orders a name by the characters it holds, so ``e`` + COMBINING ACUTE
+    ACCENT sorts before ``f`` while the same name written precomposed sorts after it: two producers
+    of the same index could order one artifact set differently and each produce a different
+    ``index_sha256`` for identical bytes. Normalizing first makes the order a property of the
+    declared rule. The recorded key is never rewritten -- the path the artifact is called on disk
+    is what the record names -- and two names that normalize to one string stay distinct because
+    the raw path breaks the tie, so the order stays total rather than collapsing.
+    """
+    return tuple(sorted(paths, key=_collation_key))
+
+
 def artifact_file(rel_path: str, root: Path | str | None = None) -> Path:
     """One artifact's path under ``root``, from a validated repository-relative POSIX path.
 
     The shape rules are the ones ``read_artifact`` declared, moved to where the join happens:
     an absolute path, a Windows separator or an unnormalized segment would read a file outside
-    the tree the index attests, so it is refused rather than joined and hashed.
+    the tree the index attests, so it is refused rather than joined and hashed. Every component of
+    the joined path is walked for links by ``record_target``, so the leaf rule and the ancestor
+    rule are one rule.
     """
-    where = f"digest-index: {rel_path}"
-    if not rel_path or os.path.isabs(rel_path) or "\\" in rel_path:
-        fail(where, "artifact must be a repository-relative POSIX path")
-    parts = rel_path.split("/")
-    if any(part in ("", ".", "..") for part in parts):
-        fail(where, "artifact path must be normalized and inside the repository")
-    return tree_root(root).joinpath(*parts)
+    return record_target(rel_path, root)
 
 
 def discover(root: Path | str | None = None) -> tuple[str, ...]:
@@ -152,7 +319,12 @@ def discover(root: Path | str | None = None) -> tuple[str, ...]:
              for path in directory.glob(pattern)]
     if (base / CATALOG_ARTIFACT).is_file():
         found.append(CATALOG_ARTIFACT)
-    return tuple(sorted(found))
+    # A glob reports what the directory holds, not what this tree may be trusted to read: a
+    # directory reached through a link is listed exactly as eagerly as a real one. Each candidate
+    # is held to the one containment rule before it is reported as an indexed path.
+    for rel in found:
+        record_target(rel, root)
+    return tuple(sort_paths(found))
 
 
 def artifact_uri(rel_path: str) -> str:
@@ -223,7 +395,7 @@ def build(artifacts: Sequence[str] = ARTIFACT_SET,
         "identity_rule": "sha256 of exact artifact bytes",
         "canonical_rule": "oaif canonical json sha256; " + NOT_CANONICAL + " when not an oaif json object",
         "artifact_count": len(declared),
-        "artifacts": {rel: artifact_entry(rel, root) for rel in sorted(declared)},
+        "artifacts": {rel: artifact_entry(rel, root) for rel in sort_paths(declared)},
         "revision": NOT_RECORDED,
         "producer": "oaif.reference-tool",
         "approval": NOT_ASSESSED,
@@ -278,11 +450,11 @@ def baseline_agreement(record: Mapping[str, Any],
     manifest = load(artifact_file(BASELINE_MANIFEST, root))
     frozen = {entry["path"]: entry for entry in manifest["files"]}
     indexed = set(record["artifacts"])
-    compared = sorted(indexed & set(frozen))
-    diverged = sorted(path for path in compared
-                      if record["artifacts"][path]["sha256"] != frozen[path]["sha256"]
-                      or record["artifacts"][path]["size"] != frozen[path]["size"])
-    absent = sorted(indexed - set(frozen))
+    compared = list(sort_paths(indexed & set(frozen)))
+    diverged = list(sort_paths(path for path in compared
+                               if record["artifacts"][path]["sha256"] != frozen[path]["sha256"]
+                               or record["artifacts"][path]["size"] != frozen[path]["size"]))
+    absent = list(sort_paths(indexed - set(frozen)))
     status = ("NOT_COMPARABLE" if not compared else
               "DIVERGENT" if diverged else
               "STALE_FREEZE" if absent else "AGREE")
@@ -343,12 +515,16 @@ def verify(record: Mapping[str, Any], root: Path | str | None = None,
         fail("digest-index", "index has no artifacts map")
     changed: list[str] = []
     unreadable: list[str] = []
-    for rel in sorted(artifacts, key=str):
-        expected = artifacts[rel]
-        # The record is caller-supplied bytes, and a projected field read off a scalar entry is an
-        # AttributeError, not the refusal this command documents. Shape is checked before use.
+    # The record is caller-supplied bytes, and a projected field read off a scalar entry is an
+    # AttributeError, not the refusal this command documents. Shape is checked before use, and it
+    # is checked before the collation sorts the keys: a sort key is a string operation, so a key
+    # that is not a path string would surface as a TypeError from the ordering rather than as the
+    # refusal this command owes the caller.
+    for rel, expected in artifacts.items():
         if not isinstance(rel, str) or not isinstance(expected, dict):
             fail("digest-index", f"index entry {rel!r} is not a named object")
+    for rel in sort_paths(artifacts):
+        expected = artifacts[rel]
         try:
             actual = artifact_entry(rel, root)
         except InvalidContract:
@@ -357,8 +533,8 @@ def verify(record: Mapping[str, Any], root: Path | str | None = None,
         if any(expected.get(field) != actual[field]
                for field in ("uri", "version", "sha256", "size", "media_type", "canonical_sha256")):
             changed.append(rel)
-    listed = sorted(artifacts)
-    declared_sorted = sorted(declared)
+    listed = list(sort_paths(artifacts))
+    declared_sorted = list(sort_paths(declared))
     if record.get("artifact_count") != len(artifacts):
         problems.append("artifact_count")
     if listed != declared_sorted:
@@ -395,8 +571,21 @@ def canonical_bytes(record: Mapping[str, Any]) -> bytes:
     return canonical(dict(record)) + b"\n"
 
 
-def write(record: Mapping[str, Any], target: str | Path) -> int:
-    path = Path(target)
+def write(record: Mapping[str, Any], target: str | Path,
+          root: Path | str | None = None) -> int:
+    """Persist the record at a destination resolved by ``output_target``.
+
+    The writer used to join whatever the caller handed it, so a relative traversal reached outside
+    the tree. It now refuses one: a relative target goes through ``record_target`` -- normalized,
+    inside the tree being attested, every component walked for links -- and an absolute target is
+    honoured as the operator named it, because a destination outside the tree is not a claim about
+    the tree's identity. ``root`` names the tree a relative target is resolved against and defaults
+    to the tree this tool is allowed to read.
+
+    The rule that binds what the record MEANS is untouched: every path the index digests still
+    answers ``_repository_relative_parts``, so an entry cannot name bytes the tree does not carry.
+    """
+    path = output_target(target, root)
     data = canonical_bytes(record)
     path.write_bytes(data)
     return len(data)
@@ -410,8 +599,8 @@ def summary(record: Mapping[str, Any]) -> dict[str, Any]:
         group = rel.split("/")[0]
         by_group[group] = by_group.get(group, 0) + 1
     return {"format": FORMAT, "artifact_count": len(artifacts),
-            "groups": {k: by_group[k] for k in sorted(by_group)},
-            "non_canonical_paths": sorted(k for k, v in artifacts.items()
-                                          if v["canonical_sha256"] == NOT_CANONICAL),
+            "groups": {k: by_group[k] for k in sort_paths(by_group)},
+            "non_canonical_paths": list(sort_paths(k for k, v in artifacts.items()
+                                                   if v["canonical_sha256"] == NOT_CANONICAL)),
             "revision": record.get("revision", NOT_RECORDED),
             "approval": NOT_ASSESSED, "content_review": NOT_ASSESSED}

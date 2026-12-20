@@ -87,6 +87,7 @@
       "additionalProperties": false
     },
     "files": {
+      "description": "Every tracked file the freeze pins. This is a declared exception to the bound-every-collection rule and the reason is recorded here: the width of this manifest is the repository's own file count, no measurement in this tree states a ceiling for it, and a hand-chosen cap would refuse legitimate growth rather than drift. tests/test_artifact_classes.py pins this location as the declared exception, so a new unbounded collection elsewhere in the schema tree is refused rather than added quietly.",
       "type": "array",
       "minItems": 1,
       "items": {
