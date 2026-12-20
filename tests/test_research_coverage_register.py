@@ -1,17 +1,20 @@
-"""Gate the global-SDV coverage register against the requirement register it cites.
+"""Gate the research registers against the sources they claim to cover.
 
-The research directory publishes a de-facto clause register: every row of
-``coverage-obligations.csv`` names requirement IDs. Before this gate those IDs
-resolved to nothing in the tree and no test read the file, so the column could
-drift silently while still looking like traceability. This suite makes the link
-mechanical: a cited ID must exist, an absent counterpart must be said out loud,
-and the counts the directory's own README publishes must match the rows.
+The research directory publishes de-facto registers: every row of
+``coverage-obligations.csv`` names requirement IDs, and every component of
+``third-party-inventory.cdx.json`` names a pinned third-party dependency. Before these gates
+both columns resolved to nothing in the tree and no test read either file, so they could drift
+silently while still looking like traceability or like a dependency inventory. This suite makes
+both links mechanical: a cited ID must exist, a declared pin must be listed and a listed
+component must be declared, and the counts each directory's own README publishes must match.
 
-It asserts resolvability only. It does not claim any row is satisfied, mapped
-correctly in substance, approved or verified; the README records the links as
-topical trace leads and this file keeps that disclosure present.
+It asserts resolvability and coverage only. It does not claim any obligation row is satisfied,
+mapped correctly in substance, approved or verified; it does not clear a single dependency for
+use; and it requires the inventory to say out loud which upstreams named no license terms. The
+READMEs keep those disclosures present.
 """
 import csv
+import json
 import re
 import unittest
 
@@ -28,6 +31,22 @@ UNMAPPED = "UNMAPPED"
 COLUMN = "related_candidate_requirements"
 ID_FIELD = re.compile(r"^OAIF2-\d{3}$")
 
+# The third-party inventory (OAIF-QA-036, inventory half). Its authoritative source is the
+# pair of requirement files, so coverage is checkable from committed bytes alone: no network,
+# no PyPI snapshot, no installed distribution.
+INVENTORY = (ROOT / "research" / "third-party-inventory-2026-12-20"
+             / "third-party-inventory.cdx.json")
+INVENTORY_README = INVENTORY.parent / "README.md"
+PIN_FILES = ("requirements.txt", "requirements-verification.txt")
+PIN_LINE = re.compile(r"\A([A-Za-z0-9][A-Za-z0-9._-]*)==([^\s;#]+)\Z")
+# Every row of the inventory must carry this. A pass here means no rights disposition was
+# recorded; it can never mean one was cleared.
+NO_RIGHTS = "NOT_RECORDED"
+NO_RIGHTS_KEY = "oaif:inventory:rights-status"
+TERMS_DESIGNATED = "DESIGNATION-RECORDED"
+# Which CycloneDX scope each install path earns, and the file that earns it.
+SCOPES = {"requirements.txt": "required", "requirements-verification.txt": "excluded"}
+
 
 def _rows():
     with CSV_PATH.open(newline="", encoding="utf-8") as handle:
@@ -38,6 +57,60 @@ def _register_ids():
     """Every requirement ID the current register actually defines."""
     text = REQUIREMENTS_PATH.read_text(encoding="utf-8")
     return set(re.findall(r"\bOAIF2-\d{3}\b", text))
+
+
+def _normalized(name: str) -> str:
+    """PEP 503 normalisation, which is the key the index and the inventory both use."""
+    return re.sub("[-_.]+", "-", name).lower()
+
+
+def _declared_pins():
+    """Every install path's pin set, plus the non-pin lines that had to be skipped.
+
+    The second half is the point of returning it: ``requirements-verification.txt`` carries an
+    ``-r requirements.txt`` include, and an include line counted as a dependency overstates
+    coverage by one. A skipped line that is neither a comment nor an option is a pin this
+    parser failed to see, so the caller must be able to say what every skipped line was.
+    """
+    declared: dict[str, dict[tuple[str, str], int]] = {}
+    options: dict[str, list[str]] = {}
+    for rel in PIN_FILES:
+        path = ROOT / rel
+        pins: dict[tuple[str, str], int] = {}
+        skipped: list[str] = []
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            text = line.strip()
+            if not text or text.startswith("#"):
+                continue
+            match = PIN_LINE.match(text)
+            if match is None:
+                skipped.append(text)
+                continue
+            key = (_normalized(match.group(1)), match.group(2))
+            if key in pins:
+                skipped.append(f"duplicate pin {text} at line {number}")
+                continue
+            pins[key] = number
+        declared[rel] = pins
+        options[rel] = skipped
+    return declared, options
+
+
+def _properties(component: dict) -> dict[str, str]:
+    return {item["name"]: item["value"] for item in component.get("properties", [])}
+
+
+def _readme_figures():
+    """The counts and unresolved names this directory's README publishes."""
+    text = " ".join(INVENTORY_README.read_text(encoding="utf-8").split())
+    claim = re.search(
+        r"The inventory carries \*\*(\d+)\*\* components \(\*\*(\d+)\*\* from `requirements\.txt`, "
+        r"\*\*(\d+)\*\* from `requirements-verification\.txt`\); \*\*(\d+)\*\* name an upstream "
+        r"license designation, \*\*(\d+)\*\* do not \(([A-Za-z0-9.,\s*`-]+)\)\.", text)
+    if claim is None:
+        return None
+    names = tuple(sorted(re.findall(r"`([A-Za-z0-9._-]+)`", claim.group(6))))
+    return [int(claim.group(i)) for i in range(1, 6)], names
 
 
 class ResearchCoverageRegister(unittest.TestCase):
@@ -68,7 +141,14 @@ class ResearchCoverageRegister(unittest.TestCase):
         self.assertEqual(sum(1 for r in rows if r[COLUMN].strip() == UNMAPPED), int(stated.group(1)))
 
     def test_every_requirement_link_resolves_or_is_unmapped(self):
-        """No row may cite an identifier the current register does not define."""
+        """No row may cite an identifier the source set does not define, in either register.
+
+        The same rule governs the two registers this directory publishes. A clause row may name
+        only an ID `specification/requirements.md` defines. A dependency component may name only a
+        pin the requirement files declare -- and every pin must be named, so an omission surfaces
+        as a failure rather than as a shorter document. Where the source says nothing, the row must
+        carry the sentinel rather than a blank or an inference.
+        """
         ids = _register_ids()
         self.assertGreater(len(ids), 60, "the requirement register did not load as expected")
         unmapped = 0
@@ -88,6 +168,119 @@ class ResearchCoverageRegister(unittest.TestCase):
                 unmapped += 1
         self.assertGreater(unmapped, 0,
                            "every row mapped: an absent counterpart is now being hidden")
+
+        # ---- the third-party inventory: exact coverage of the declared pin set ----
+        declared, skipped = _declared_pins()
+        for rel in PIN_FILES:
+            self.assertEqual([line for line in skipped[rel] if not line.startswith("-r ")], [],
+                             f"{rel} holds a non-comment line that is neither a name==version pin "
+                             "nor an include option; the pin census cannot be trusted")
+        pins = {key: rel for rel, rows in declared.items() for key in rows}
+
+        self.assertTrue(INVENTORY.is_file(), f"the committed inventory is missing: {INVENTORY}")
+        bom = json.loads(INVENTORY.read_text(encoding="utf-8"))
+        self.assertEqual(bom.get("bomFormat"), "CycloneDX")
+        self.assertEqual(bom.get("version"), 1)
+        # An empty dependency graph would assert "these dependencies have no dependencies",
+        # which this repository never measured. Absence is the honest encoding.
+        self.assertNotIn("dependencies", bom,
+                         "a dependency graph key appeared in a document that resolves nothing")
+        components = bom["components"]
+        self.assertTrue(components, "an empty component list would pass coverage vacuously")
+
+        listed: dict[tuple[str, str], dict] = {}
+        for component in components:
+            props = _properties(component)
+            key = (props.get("oaif:pin:normalized-name"), component.get("version"))
+            self.assertNotIn(key, listed, f"{key[0]}=={key[1]} is listed twice")
+            listed[key] = component
+        # Both directions of the set difference, named rather than counted: a pin that quietly
+        # dropped out of the inventory is the failure mode this whole record exists to prevent.
+        self.assertEqual(sorted(f"{n}=={v}" for n, v in set(pins) - set(listed)), [],
+                         "declared pins missing from the inventory")
+        self.assertEqual(sorted(f"{n}=={v}" for n, v in set(listed) - set(pins)), [],
+                         "inventory components that no requirement file declares")
+        self.assertEqual(len(components), len(pins), "the component count moved off the pin count")
+
+        meta = _properties({"properties": bom["metadata"]["properties"]})
+        self.assertEqual(meta["oaif:inventory:component-count"], str(len(components)))
+        for rel in PIN_FILES:
+            self.assertEqual(meta[f"oaif:pin:{rel}"], str(len(declared[rel])),
+                             f"the inventory miscounts the pins {rel} declares")
+            self.assertEqual(sum(1 for c in listed.values()
+                                 if _properties(c)["oaif:pin:source"] == rel),
+                             len(declared[rel]))
+        # One snapshot record per component, plus the unversioned latest aliases that are not
+        # dependencies. The arithmetic is checkable from the document itself.
+        fingerprinted = int(meta["oaif:snapshot:fingerprinted-records"])
+        self.assertEqual(fingerprinted, len(components),
+                         "a component was inventoried with no snapshot record behind it")
+        self.assertEqual(int(meta["oaif:snapshot:record-count"]),
+                         fingerprinted + int(meta["oaif:snapshot:alias-records"]),
+                         "the snapshot census does not account for every record file")
+
+        unresolved = []
+        for key, component in sorted(listed.items()):
+            name, version = key
+            with self.subTest(component=name):
+                props = _properties(component)
+                # Every row is scoped, and scoped to the file that actually declares it.
+                source = props["oaif:pin:source"]
+                self.assertIn(source, PIN_FILES, f"{name} claims an unknown pin file {source!r}")
+                self.assertEqual(component["scope"], SCOPES[source],
+                                 f"{name} in {source} carries a scope its install path does not earn")
+                line = int(props["oaif:pin:line"])
+                text = (ROOT / source).read_text(encoding="utf-8").splitlines()[line - 1].strip()
+                self.assertEqual(text, f"{component['name']}=={version}",
+                                 f"{name} cites {source}:{line}, which no longer says that")
+                self.assertEqual(props["oaif:pin:normalized-name"], name)
+                self.assertEqual(component["purl"], f"pkg:pypi/{name}@{version}")
+                # No row may state, imply or forward a rights determination.
+                self.assertEqual(props[NO_RIGHTS_KEY], NO_RIGHTS,
+                                 f"{name} carries a rights disposition, which is the owner's to record")
+                # The license entry is the recorded value or nothing; never a paraphrase.
+                raw = props["oaif:pypi:license-raw"]
+                self.assertEqual(len(component["licenses"]), 1, f"{name} lists several license choices")
+                entry = component["licenses"][0]
+                if raw == NO_RIGHTS:
+                    self.assertEqual(entry, {"license": {"name": NO_RIGHTS}},
+                                     f"{name} claims license terms while recording none")
+                    self.assertNotEqual(props["oaif:pypi:license-terms-status"], TERMS_DESIGNATED)
+                    unresolved.append(name)
+                else:
+                    self.assertEqual(props["oaif:pypi:license-terms-status"], TERMS_DESIGNATED)
+                    if "expression" in entry:
+                        self.assertEqual(entry["expression"], raw,
+                                         f"{name}: the expression is not the recorded designation")
+                        self.assertEqual(props["oaif:pypi:license-signal"], "license-expression")
+                    else:
+                        license_ = entry["license"]
+                        self.assertEqual(license_["name"], raw,
+                                         f"{name}: the license name is not the recorded designation")
+                        self.assertEqual(license_.get("acknowledgement"), "declared",
+                                         f"{name}: a copied designation lost its declared marker")
+        # The gap is stated, counted and named -- in the document and in the README, both ways round.
+        self.assertTrue(unresolved,
+                        "every dependency now reports license terms: an unquoted gap has been closed "
+                        "by assertion rather than by evidence")
+        designated = len(components) - len(unresolved)
+        figures = _readme_figures()
+        self.assertIsNotNone(
+            figures, "the README stopped publishing the component, per-file and license figures "
+                     "this gate checks, or stopped naming the unresolved dependencies")
+        counts, names = figures
+        self.assertEqual(counts, [len(components), len(declared[PIN_FILES[0]]),
+                                  len(declared[PIN_FILES[1]]), designated, len(unresolved)],
+                         "the README's published inventory figures moved away from the document")
+        self.assertEqual(names, tuple(unresolved),
+                         "the README no longer names the dependencies with no quotable license terms")
+        self.assertEqual(
+            sum(int(part.split("=")[1]) for part in
+                meta["oaif:inventory:license-signal-census"].split("; ")), len(components),
+            "the license signal census does not account for every component")
+        self.assertIn("not a rights clearance", INVENTORY_README.read_text(encoding="utf-8"))
+        self.assertEqual(meta[NO_RIGHTS_KEY], NO_RIGHTS)
+        self.assertEqual(_properties(bom["metadata"]["component"])[NO_RIGHTS_KEY], NO_RIGHTS)
 
     def test_readme_pre_declares_figures_are_not_current_tree_counts(self):
         """The disclosure that this record measures an older baseline must not be deleted."""
