@@ -27,7 +27,9 @@ from pathlib import Path
 import yaml
 
 from oaif import __main__ as cli
-from oaif.contract import ROOT, digest, load, validate
+from oaif import __version__ as CANDIDATE_VERSION
+from oaif.baseline import MANIFEST
+from oaif.contract import ROOT, digest, load, read_local_schema, validate
 
 PKG = ROOT / "oaif"
 GUIDE = ROOT / "specification" / "engineering-guide.md"
@@ -49,6 +51,21 @@ REGEN_LABEL_PREFIX = "freeze-manifest-"
 EXACT_PIN = re.compile(r"\A(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)"
                        r"(?:\s*\[[^]]*\])?\s*==\s*(?P<version>[^;\s]+)(?:\s*;.*)?\Z")
 START, END, AS_OF = "2026-01-01T00:00:00Z", "2026-12-31T00:00:00Z", "2026-06-01T00:00:00Z"
+# Every identity this file asserts or constructs is read from the surface that declares it, so no
+# copy of the candidate version lives here. The record-class labels are the ``format`` const of each
+# structural schema; the digest index label is composed from the package authority, which is the
+# independent expectation a CLI run must meet (the emitter's own constant would agree with it whatever
+# the checker emitted). tests/test_version_authority.py binds schema consts and package code to the
+# same authority, so a release moves every one of these together or a gate goes red.
+def record_format(schema):
+    return read_local_schema(schema)["properties"]["format"]["const"]
+
+
+BINDING_FORMAT = record_format("binding.schema.json")
+OFFER_FORMAT = record_format("provider-offer.schema.json")
+REQUIREMENT_FORMAT = record_format("consumer-requirement.schema.json")
+QUALIFICATION_FORMAT = record_format("qualification.schema.json")
+DIGEST_INDEX_FORMAT = "oaif.digest-index/" + CANDIDATE_VERSION
 # Modules whose undispatched public functions are deliberate: they need a live target
 # environment and the guide routes the engineer to the test campaign instead of a subcommand.
 # The anchor sentence is asserted by test_cli_native_campaign_exemption_stays_documented, so an
@@ -75,7 +92,11 @@ def site_secret_shapes():
         if isinstance(node, ast.Assign) and any(
                 getattr(target, "id", "") == "SECRET_SHAPES" for target in node.targets):
             shapes = [ast.literal_eval(element) for element in node.value.elts]
-            assert shapes, "the published-shape guard lost its set"
+            # A bare ``assert`` is compiled away by ``python -O``, which would hand the caller an
+            # empty refusal set and turn every scan below it into a pass. Raise explicitly so the
+            # precondition holds whatever the optimisation level of the interpreter is.
+            if not shapes:
+                raise AssertionError("the published-shape guard lost its set")
             return shapes
     raise AssertionError("tests/test_status.py no longer defines SECRET_SHAPES at module level")
 
@@ -186,13 +207,13 @@ def review_records():
                       if member.get("availability") == "optional")
     effects = sorted({member.get("effect", "read_only") for member in doc["members"].values()})
     pin = {"id": doc["id"], "version": doc["version"], "sha256": digest(doc)}
-    binding = {"format": "oaif.binding/2.0.0", "id": "org.example.cli_surface_binding",
+    binding = {"format": BINDING_FORMAT, "id": "org.example.cli_surface_binding",
                "version": "1.0.0", "status": "review_only", "contract": pin,
                "technology": "synthetic unverified target", "technology_version": "synthetic",
                "members": {name: {"target": f"synthetic:{name}", "classification": "exact",
                                   "assumptions": [], "losses": [], "evidence_refs": ["synthetic:review"]}
                            for name in doc["members"]}}
-    offer = {"format": "oaif.provider-offer/2.0.0", "id": "org.example.cli_surface_offer",
+    offer = {"format": OFFER_FORMAT, "id": "org.example.cli_surface_offer",
              "version": "1.0.0", "status": "review_only", "contract": pin,
              "binding": {"id": binding["id"], "version": binding["version"],
                          "sha256": digest(binding)},
@@ -202,7 +223,7 @@ def review_records():
                           {"name": "synthetic", "version": "0", "source_sha256": "1" * 64}},
              "qualification": {"state": "NOT_RECORDED", "report_sha256": None, "refs": []},
              "valid_from": START, "valid_to": END}
-    need = {"format": "oaif.consumer-requirement/2.0.0", "id": "org.example.cli_surface_requirement",
+    need = {"format": REQUIREMENT_FORMAT, "id": "org.example.cli_surface_requirement",
             "version": "1.0.0", "status": "review_only", "contract": pin, "capabilities": optional,
             "mappings": ["exact"], "bounds": {"freshness": {"unit": "ms", "range": ["0", "200"]}},
             "security": {"profiles": [], "effects": effects},
@@ -351,7 +372,7 @@ class CliSurface(unittest.TestCase):
             emitted = run_cli("digest-index")
             self.assertEqual(emitted.returncode, 0, emitted.stderr)
             index = json.loads(emitted.stdout)
-            self.assertEqual(index["format"], "oaif.digest-index/2.0.0")
+            self.assertEqual(index["format"], DIGEST_INDEX_FORMAT)
             self.assertEqual(index["approval"], "NOT_ASSESSED")
             self.assertEqual(index["index_sha256"], report["index_sha256"],
                              "two builds of the same working tree produced different indices")
@@ -566,7 +587,7 @@ class CliSurface(unittest.TestCase):
                     self.assertTrue(label.strip(), "an empty label is dropped by the platform")
         # The premise the grouping answers must stay measurable, not remembered: the freeze record
         # carries a row for each pinned surface, so a bump really does stale it.
-        manifest = json.loads((ROOT / "governance" / "baseline-2.0.0.json").read_text(encoding="utf-8"))
+        manifest = json.loads((ROOT / MANIFEST).read_text(encoding="utf-8"))
         rows = {row["path"] for row in manifest["files"]}
         for surface in ("requirements.txt", "requirements-verification.txt"):
             self.assertIn(surface, rows, f"{surface} left the freeze inventory, so F3's premise is stale")
@@ -649,7 +670,7 @@ class CliSurface(unittest.TestCase):
             self.assertEqual(made.returncode, 0, made.stderr)
             template = json.loads(made.stdout)
             self.assertEqual(template["target_id"], target)
-            self.assertEqual(template["format"], "oaif.qualification-report/2.0.0")
+            self.assertEqual(template["format"], QUALIFICATION_FORMAT)
             report.write_text(made.stdout, encoding="utf-8")
             assessed = run_cli("qualification-assess", report)
             self.assertEqual(assessed.returncode, 2, assessed.stdout)

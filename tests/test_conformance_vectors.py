@@ -207,17 +207,27 @@ class Blocker:
 sys.meta_path.insert(0, Blocker())
 root = pathlib.Path(sys.argv[1])
 manifest = json.loads((root / "conformance" / "manifest.json").read_bytes().decode("utf-8"))
+# No bare ``assert`` may carry a check here. This reader runs in its own interpreter, so a
+# ``python -O`` or PYTHONOPTIMIZE in the environment would compile its assertions away and the
+# parent would still see exit 0 and the expected count: a green corpus gate that verified nothing.
+if sys.flags.optimize:
+    raise SystemExit("the corpus reader must run unoptimized or its checks are not compiled in")
 checked = 0
 for entry in manifest["vectors"]:
     raw = (root / "conformance" / entry["path"]).read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == entry["sha256"], entry["vector"]
+    if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
+        raise SystemExit("digest drift in " + entry["vector"])
     vector = json.loads(raw.decode("utf-8"))
     if vector["outcome"] == "ACCEPT":
         blob = vector["expected"]["canonical_hex"]
-        assert bytes.fromhex(blob).decode("utf-8") == vector["expected"]["canonical_text"]
-        assert hashlib.sha256(bytes.fromhex(blob)).hexdigest() == vector["expected"]["sha256"]
+        if bytes.fromhex(blob).decode("utf-8") != vector["expected"]["canonical_text"]:
+            raise SystemExit("canonical hex does not decode to the text in " + vector["vector"])
+        if hashlib.sha256(bytes.fromhex(blob)).hexdigest() != vector["expected"]["sha256"]:
+            raise SystemExit("canonical byte digest mismatch in " + vector["vector"])
     checked += 1
-assert checked == manifest["counts"]["total"]
+if checked != manifest["counts"]["total"]:
+    raise SystemExit("the manifest counts " + str(manifest["counts"]["total"])
+                     + " vectors but " + str(checked) + " were read")
 try:
     import oaif
     raise SystemExit("oaif was importable inside the blocked reader")

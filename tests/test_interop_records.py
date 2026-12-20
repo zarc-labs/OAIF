@@ -18,6 +18,14 @@ START = "2026-01-01T00:00:00Z"
 END = "2026-12-31T00:00:00Z"
 OPTIONAL = "diagnostic_note"
 REQUIRED = "observation"
+# Each record class declares its own identity once, as the ``format`` const of its structural
+# schema, and tests/test_version_authority.py binds every schema const to oaif.__version__. Reading
+# the label back from the schema keeps this fixture honest on a release instead of restating the
+# version here, where a stale copy would only ever be caught by the schema refusing it at runtime.
+BINDING_FORMAT = read_local_schema("binding.schema.json")["properties"]["format"]["const"]
+OFFER_FORMAT = read_local_schema("provider-offer.schema.json")["properties"]["format"]["const"]
+REQUIREMENT_FORMAT = (read_local_schema("consumer-requirement.schema.json")
+                      ["properties"]["format"]["const"])
 
 
 def contract():
@@ -26,7 +34,7 @@ def contract():
 
 def binding(doc, **changes):
     record = {
-        "format": "oaif.binding/2.0.0",
+        "format": BINDING_FORMAT,
         "id": "org.example.external_observation_binding",
         "version": "1.0.0",
         "status": "review_only",
@@ -47,7 +55,7 @@ def binding(doc, **changes):
 
 def offer(doc, bind, **changes):
     record = {
-        "format": "oaif.provider-offer/2.0.0",
+        "format": OFFER_FORMAT,
         "id": "org.example.provider.offer",
         "version": "1.0.0",
         "status": "review_only",
@@ -70,7 +78,7 @@ def offer(doc, bind, **changes):
 
 def requirement(doc, **changes):
     record = {
-        "format": "oaif.consumer-requirement/2.0.0",
+        "format": REQUIREMENT_FORMAT,
         "id": "org.example.consumer.requirement",
         "version": "1.0.0",
         "status": "review_only",
@@ -137,6 +145,9 @@ class InteropRecords(unittest.TestCase):
         broken["contract"]["sha256"] = "0" * 64
         with self.assertRaises(InvalidContract):
             validate_offer(broken, self.doc)
+        # Both pins must disagree with the contract in exactly one field. "2.0.0" here is not the
+        # candidate version: the fixture contract declares 1.0.0, so any other string would do. It
+        # stays a literal so that a release cannot quietly make the "wrong version" probe correct.
         for pin in ({"id": "org.example.other", "version": "1.0.0", "sha256": digest(self.doc)},
                     {"id": self.doc["id"], "version": "2.0.0", "sha256": digest(self.doc)}):
             broken = offer(self.doc, self.bind, contract=pin)

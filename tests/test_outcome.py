@@ -30,6 +30,10 @@ class Vocabulary(unittest.TestCase):
     def test_code_equals_specification(self):
         self.assertEqual(list(CATEGORIES), spec_categories())
     def test_count(self):
+        # 12 is kept as a literal on purpose. test_code_equals_specification already binds the code
+        # list to the list parsed from specification/core.md, so an edit that removes a category from
+        # both halves the vocabulary and keeps that gate green; this figure is the only tripwire for
+        # that coordinated shrink. Deriving it from either side would make the check tautological.
         self.assertEqual(len(spec_categories()), 12)
         self.assertEqual(len(CATEGORIES), 12)
         self.assertEqual(len(OUTCOMES), len(CATEGORIES))

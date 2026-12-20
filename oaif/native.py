@@ -112,6 +112,23 @@ def _result(contract,p,n):
     v=str(n);checked_value(contract,p,v)
     return {"format":"oaif.value/2.0.0","member":p["member"],"value":v}
 
+# The ceremony every pinned-library slice shared, held in one place. A folded slice declares only
+# the profile its plan must name; the exchange it runs is that profile's row in ``EXCHANGE_SLICES``
+# at the end of this module. The sequence is the one the folded slices already had, in the same
+# order: refuse a plan that is not the exact one for this profile, refuse a value the contract's
+# member range refuses, hand the checked integer to the pinned library's own exchange, then return
+# the observation as a value document. No outcome vocabulary moves: ``check_plan`` still refuses
+# under plan, member and contract, ``checked_value`` and ``_result`` still refuse under native, and
+# this function decides nothing of its own. tests/test_native_slice_ceremony.py proves each row is
+# a live public slice that dispatches here, and re-runs the plan, value and result refusals of every
+# folded slice against the texts the per-slice ceremony produced before the fold.
+def _exchange_slice(contract,p,value,profile):
+    exchange=EXCHANGE_SLICES.get(profile)
+    if exchange is None:fail("native","no pinned exchange is declared for profile "+profile)
+    p=check_plan(contract,p,profile);n=checked_value(contract,p,value)
+    exchange(n)
+    return _result(contract,p,n)
+
 def c_abi(contract,p,value,provider):
     """Call an already approved in-process fixture function, not an arbitrary DLL path."""
     p=check_plan(contract,p,"c_abi_u32")
@@ -1598,12 +1615,14 @@ async def _a2a_exchange(n):
     finally:
         await client.aclose()
 
-def a2a_jsonrpc_u32(contract,p,value):
-    """Carry one observation through the pinned A2A JSON-RPC server and client inside one process."""
-    p=check_plan(contract,p,"a2a_jsonrpc_u32");n=checked_value(contract,p,value)
+def _a2a_observation_exchange(n):
+    """Run the async A2A exchange from the synchronous slice, importing asyncio only for this."""
     import asyncio
     asyncio.run(_a2a_exchange(n))
-    return _result(contract,p,n)
+
+def a2a_jsonrpc_u32(contract,p,value):
+    """Carry one observation through the pinned A2A JSON-RPC server and client inside one process."""
+    return _exchange_slice(contract,p,value,"a2a_jsonrpc_u32")
 
 _UAMQP="1.6.11"
 
@@ -1659,9 +1678,7 @@ def _amqp_exchange(n):
 
 def amqp1_message_u32(contract,p,value):
     """Encode and dissect one observation with the pinned AMQP 1.0 message codec."""
-    p=check_plan(contract,p,"amqp1_message_u32");n=checked_value(contract,p,value)
-    _amqp_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"amqp1_message_u32")
 
 
 _SCAPY="2.8.0"
@@ -1756,9 +1773,7 @@ def _someip_exchange(n):
 
 def someip_message_u32(contract,p,value):
     """Encode and dissect one observation with the pinned AUTOSAR SOME/IP message model."""
-    p=check_plan(contract,p,"someip_message_u32");n=checked_value(contract,p,value)
-    _someip_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"someip_message_u32")
 
 def _ethercat_exchange(n):
     """Carry one observation through the pinned EtherCAT datagram model and dissect it again."""
@@ -1823,9 +1838,7 @@ def _ethercat_exchange(n):
 
 def ethercat_dlpdu_u32(contract,p,value):
     """Encode and dissect one observation with the pinned EtherCAT datagram model."""
-    p=check_plan(contract,p,"ethercat_dlpdu_u32");n=checked_value(contract,p,value)
-    _ethercat_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"ethercat_dlpdu_u32")
 
 
 def _ptp_exchange(n):
@@ -1881,9 +1894,7 @@ def _ptp_exchange(n):
 
 def ptp_v2_timing_u32(contract,p,value):
     """Encode and dissect one observation with the pinned IEEE 1588 PTPv2 message model."""
-    p=check_plan(contract,p,"ptp_v2_timing_u32");n=checked_value(contract,p,value)
-    _ptp_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"ptp_v2_timing_u32")
 
 
 def _enip_exchange(n):
@@ -1938,9 +1949,7 @@ def _enip_exchange(n):
 
 def enip_tcp_cip_u32(contract,p,value):
     """Encode and dissect one observation with the pinned EtherNet/IP and CIP item model."""
-    p=check_plan(contract,p,"enip_tcp_cip_u32");n=checked_value(contract,p,value)
-    _enip_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"enip_tcp_cip_u32")
 
 
 def _profinet_exchange(n):
@@ -2043,9 +2052,7 @@ def _profinet_exchange(n):
 
 def profinet_dcp_rtc_u32(contract,p,value):
     """Encode and dissect one observation with the pinned PROFINET IO and DCP models."""
-    p=check_plan(contract,p,"profinet_dcp_rtc_u32");n=checked_value(contract,p,value)
-    _profinet_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"profinet_dcp_rtc_u32")
 
 
 def _ble_att_exchange(n):
@@ -2178,9 +2185,7 @@ def _ble_att_exchange(n):
 
 def ble_att_u32(contract,p,value):
     """Encode and dissect one observation with the pinned Bluetooth attribute protocol model."""
-    p=check_plan(contract,p,"ble_att_u32");n=checked_value(contract,p,value)
-    _ble_att_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"ble_att_u32")
 
 _ODXTOOLS="11.8.0"
 
@@ -2355,9 +2360,7 @@ def _odx_exchange(n):
 
 def odx_dop_u32(contract,p,value):
     """Encode and dissect one observation with the pinned ODX diagnostic object model."""
-    p=check_plan(contract,p,"odx_dop_u32");n=checked_value(contract,p,value)
-    _odx_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"odx_dop_u32")
 
 _XCP="0.31.0"
 
@@ -2587,9 +2590,7 @@ def _xcp_exchange(n):
 
 def xcp_can_u32(contract,p,value):
     """Encode and dissect one observation with the pinned XCP model and its CAN transport framing."""
-    p=check_plan(contract,p,"xcp_can_u32");n=checked_value(contract,p,value)
-    _xcp_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"xcp_can_u32")
 
 _A2LMODEL = "0.0.2"
 
@@ -2991,11 +2992,9 @@ def _a2l_description_exchange(n):
         fail("native", f"a missing description file now reports {missing!r} rather than the operating system's own message")
 
 
-def a2l_description_u32(contract, p, value):
+def a2l_description_u32(contract,p,value):
     """Parse, write and re-parse one A2L description carrying the observation in its addresses."""
-    p = check_plan(contract, p, "a2l_description_u32"); n = checked_value(contract, p, value)
-    _a2l_description_exchange(n)
-    return _result(contract, p, n)
+    return _exchange_slice(contract,p,value,"a2l_description_u32")
 
 
 # The AIS-140 slice carries one observation through the pinned parser's sentence framing, header
@@ -3340,9 +3339,7 @@ def _ais140_exchange(n):
 
 def ais140_packet_u32(contract,p,value):
     """Encode and dissect one observation as the cell identity of an AIS-140 tracking sentence through the pinned parser."""
-    p=check_plan(contract,p,"ais140_packet_u32");n=checked_value(contract,p,value)
-    _ais140_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"ais140_packet_u32")
 
 
 # The TSN slice adds no pin block of its own. It reuses the _SCAPY constant and the
@@ -3533,9 +3530,7 @@ def _tsn_8021q_frame_exchange(n):
 
 def tsn_8021q_frame_u32(contract,p,value):
     """Encode and dissect one observation as an IEEE 802.1Q priority tag, an 802.1ah backbone tag and an IEEE 802.1AB LLDP bridge TLV chain."""
-    p=check_plan(contract,p,"tsn_8021q_frame_u32");n=checked_value(contract,p,value)
-    _tsn_8021q_frame_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"tsn_8021q_frame_u32")
 
 
 _MATTER="2025.7.0"
@@ -3764,9 +3759,7 @@ def _matter_exchange(n):
 
 def matter_tlv_u32(contract,p,value):
     """Encode and dissect one observation with the pinned Matter TLV codec and its generated cluster model."""
-    p=check_plan(contract,p,"matter_tlv_u32");n=checked_value(contract,p,value)
-    _matter_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"matter_tlv_u32")
 
 
 # The CUDA host-binding slice below pins only cuda-bindings, through _CUDA_BINDINGS and the guard
@@ -3990,9 +3983,7 @@ def _cuda_host_bindings_exchange(n):
 
 def cuda_host_bindings_u32(contract,p,value):
     """Encode and dissect one observation in the pinned CUDA binding layer's host-side tables, which refuse every device-facing call."""
-    p=check_plan(contract,p,"cuda_host_bindings_u32");n=checked_value(contract,p,value)
-    _cuda_host_bindings_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"cuda_host_bindings_u32")
 
 
 # The ROCm host-binding slice pins both distributions of the same release: _ROCM_BINDINGS is checked
@@ -4196,9 +4187,7 @@ def _rocm_host_bindings_exchange(n):
 
 def rocm_host_bindings_u32(contract,p,value):
     """Encode and dissect one observation in the pinned HIP binding layer's host-side tables, which refuse every runtime-facing call."""
-    p=check_plan(contract,p,"rocm_host_bindings_u32");n=checked_value(contract,p,value)
-    _rocm_host_bindings_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"rocm_host_bindings_u32")
 
 
 # The ROS 2 slice drives rosbags alone: one interface definition is parsed, its generated Python
@@ -4577,11 +4566,9 @@ def _ros2_cdr_exchange(n):
         fail("native", f"a module declaration with no body now reports {lonely}; the measured parser refuses it")
 
 
-def ros2_cdr_u32(contract, p, value):
+def ros2_cdr_u32(contract,p,value):
     """Encode and dissect one observation with the pinned ROS 2 typestore and its CDR framing."""
-    p = check_plan(contract, p, "ros2_cdr_u32"); n = checked_value(contract, p, value)
-    _ros2_cdr_exchange(n)
-    return _result(contract, p, n)
+    return _exchange_slice(contract,p,value,"ros2_cdr_u32")
 
 
 # The Franca IDL slice depends on nothing this module does not already provide: fail, _refused,
@@ -4907,11 +4894,9 @@ def _franca_idl_exchange(n):
         if absent!=[]:
             fail("native",f"scanning a directory that does not exist now returns {len(absent)} files; the measured scan answers with an empty list rather than a refusal")
 
-def franca_idl_u32(contract, p, value):
+def franca_idl_u32(contract,p,value):
     """Carry one observation through the pinned Franca IDL parser: version block, members, literals and refusals."""
-    p=check_plan(contract,p,"franca_idl_u32");n=checked_value(contract,p,value)
-    _franca_idl_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"franca_idl_u32")
 
 
 # The OSI slice introduces no new dependency: it uses the pinned grpcio-tools compiler and protobuf
@@ -5307,11 +5292,9 @@ def _osi_sensor_view_exchange(n):
             sys.modules.pop("osi_minimum_pb2", None)
 
 
-def osi_sensor_view_u32(contract, p, value):
+def osi_sensor_view_u32(contract,p,value):
     """Encode, dissect and re-render one observation through the pinned simulation-interface message model."""
-    p = check_plan(contract, p, "osi_sensor_view_u32"); n = checked_value(contract, p, value)
-    _osi_sensor_view_exchange(n)
-    return _result(contract, p, n)
+    return _exchange_slice(contract,p,value,"osi_sensor_view_u32")
 
 
 _SCENARIOGEN="0.16.7"
@@ -5691,6 +5674,34 @@ def _openscenario_exchange(n):
 
 def openscenario_u32(contract,p,value):
     """Author, validate and re-parse one OpenSCENARIO document carrying one observation through the pinned model."""
-    p=check_plan(contract,p,"openscenario_u32");n=checked_value(contract,p,value)
-    _openscenario_exchange(n)
-    return _result(contract,p,n)
+    return _exchange_slice(contract,p,value,"openscenario_u32")
+
+# One row per native slice whose entire body is the shared ceremony: the profile -> the
+# pinned library's own exchange, called with the checked observation. This is the only place
+# a folded slice's exchange is stated, and ``_exchange_slice`` is the only holder of the
+# sequence, so adding a slice of this shape is one row plus a three-line signature instead of
+# a further restatement of plan checking, value checking and result construction. Each value
+# is a real reference to a function defined above, so a renamed exchange is an import-time
+# NameError rather than a row that silently dispatches to nothing.
+EXCHANGE_SLICES={
+    "a2a_jsonrpc_u32":_a2a_observation_exchange,
+    "amqp1_message_u32":_amqp_exchange,
+    "someip_message_u32":_someip_exchange,
+    "ethercat_dlpdu_u32":_ethercat_exchange,
+    "ptp_v2_timing_u32":_ptp_exchange,
+    "enip_tcp_cip_u32":_enip_exchange,
+    "profinet_dcp_rtc_u32":_profinet_exchange,
+    "ble_att_u32":_ble_att_exchange,
+    "odx_dop_u32":_odx_exchange,
+    "xcp_can_u32":_xcp_exchange,
+    "a2l_description_u32":_a2l_description_exchange,
+    "ais140_packet_u32":_ais140_exchange,
+    "tsn_8021q_frame_u32":_tsn_8021q_frame_exchange,
+    "matter_tlv_u32":_matter_exchange,
+    "cuda_host_bindings_u32":_cuda_host_bindings_exchange,
+    "rocm_host_bindings_u32":_rocm_host_bindings_exchange,
+    "ros2_cdr_u32":_ros2_cdr_exchange,
+    "franca_idl_u32":_franca_idl_exchange,
+    "osi_sensor_view_u32":_osi_sensor_view_exchange,
+    "openscenario_u32":_openscenario_exchange,
+}
