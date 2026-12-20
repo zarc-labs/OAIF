@@ -19,13 +19,13 @@
 # the workflow's pins step keeps requiring every named row to be installed.
 # Outcome of the three migrations the 2026-12-20 grouped update declined, each measured against this
 # tree rather than assumed. mcp 2.3.0 and onnxruntime 1.32.0 above are taken. flatbuffers 26.12.11 is
-# declined again and stays declined: the equality guard in oaif/native.py holds 25.2.10 because that
+# declined again and stays declined: the equality guard in oaif/native_serialization.py holds 25.2.10 because that
 # release is the recorded evidence of the slice's encoded buffer, so replacing the pin is an owner
 # decision and not a dependency bump. The refusal is not an API break: 26.12.11 was measured against
 # every call that slice makes -- Builder(64), ForceDefaults, StartObject, PrependUint32Slot,
 # EndObject, Finish with a file_identifier, Output, table.Table, Table.Offset, Table.Get with
 # number_types.Uint32Flags and util.BufferHasIdentifier -- and produced a byte-identical twenty-byte
-# buffer to 25.2.10 for the same observation, with the same vtable and root offsets.
+# buffer to 25.2.10 for the same observation, with the same vtable and root offsets. Dependabot group cee4f69 later moved the flatbuffers row below to 26.12.11 without moving this paragraph, the guard or any derived register; that row is restored to 25.2.10 here and the decline above is what stands.
 # Import-site census measured 2026-12-20 on this revision: each of the 70 pin rows was searched
 # for an import site across oaif/ and tests/ and for a justification comment in this file. 42
 # rows carry an import site, 15 more carry a recorded reason above (mcp-types, httpx-sse,
@@ -60,8 +60,8 @@ pydantic-core==2.50.5
 # PyJWT: no import site measured in oaif/ or tests/ and no consumer recorded anywhere in this tree; kept as a resolved-set row under the verify.yml pin guard, and whether it can be deleted is unproven here -- an owner decision, not a silent removal.
 PyJWT==2.15.1
 cryptography==51.0.1
-# python-multipart: no import site measured in oaif/ or tests/ and no consumer recorded anywhere in this tree; kept as a resolved-set row under the verify.yml pin guard, and whether it can be deleted is unproven here -- an owner decision, not a silent removal.
-python-multipart==0.0.36
+# python-multipart: no import site measured in oaif/ or tests/ and no consumer recorded anywhere in this tree; kept as a resolved-set row under the verify.yml pin guard, and whether it can be deleted is unproven here -- an owner decision, not a silent removal. Dependabot group cee4f69 moved this row to 0.0.36 without re-measuring the 2026-12-20 Python Package Index snapshot that research/third-party-inventory-2026-12-20/third-party-inventory.cdx.json fingerprints one row per pin, so the row is restored to 0.0.34 and the inventory states what was measured against it. No advisory reaches 0.0.34: every python-multipart fix in the Open Source Vulnerabilities database is at or below 0.0.31, read 2026-12-20, so restoring the row costs nothing in exposure.
+python-multipart==0.0.34
 # sse-starlette: no import site measured in oaif/ or tests/ and no consumer recorded anywhere in this tree; the mcp header block above does not claim it either way; kept as a resolved-set row under the verify.yml pin guard, and whether it can be deleted is unproven here -- an owner decision, not a silent removal.
 sse-starlette==4.0.1
 starlette==1.10.0
@@ -89,7 +89,7 @@ click==8.5.1
 cffi==2.1.1
 # pycparser: no import site measured in oaif/ or tests/; resolved-set row kept under the verify.yml pin guard -- it is a transitive requirement of the cffi row above, and dropping the pin would leave it unpinned and free to drift.
 pycparser==3.12
-flatbuffers==26.12.11
+flatbuffers==25.2.10
 # onnxruntime 1.32.0: the release the consolidated CI job's ONNX Runtime C API slice runs against.
 # Three test-environment facts move with this row as one unit and are written once, in
 # oaif/native_pins.py: the public header URL at the matching tag, its SHA-256, and the native library
