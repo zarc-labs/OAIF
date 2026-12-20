@@ -38,12 +38,24 @@ def select(kind, value):
     return {"format": REVIEW_VALUE_FORMAT, "type": kind, "value": value}
 
 
-def refuse(fn, *, where=None):
-    """Assert the checker refuses with InvalidContract, never an unhandled exception type."""
+def refuse(fn, *, where):
+    """Assert the checker refuses, and that it refuses where `where` says it must.
+
+    ``where`` is mandatory. It used to be an optional keyword, so a call that omitted it
+    accepted a refusal from *any* guard: a boundary refused by the length bound passed a case
+    that meant to pin the range bound, and the negative evidence said nothing about which rule
+    fired. Omitting it is now a ``TypeError`` at the call site rather than a silent widening.
+
+    The value is the prefix ``oaif.contract.fail`` builds (``"<where>: <message>"``), so a call
+    pins either the JSON location (``"$.value"``, which also matches every nested location under
+    it) or the location plus the reason clause (``"$.value: negative zero"``). Prefer the longer
+    form whenever one guard is the only one that may fire; fall back to the location alone only
+    where the case legitimately spans several refusals, and say so at the call site.
+    """
     try:
         fn()
     except InvalidContract as exc:
-        if where is not None and not str(exc).startswith(where):
+        if not str(exc).startswith(where):
             raise AssertionError(f"{where} expected in {exc!s}")
         return str(exc)
     raise AssertionError("expected InvalidContract")
@@ -68,7 +80,12 @@ class NumericBounds(unittest.TestCase):
                     self.assertIsNone(validate_value(self.temperature, select(kind, token)))
             for token in (str(low - 1), str(high + 1), str(low) + "0"):
                 with self.subTest(kind=kind, past_edge=token):
-                    refuse(lambda: validate_value(self.temperature, select(kind, token)))
+                    # Two guards may legitimately fire here: str(low)+"0" is "00" on every
+                    # unsigned width, which the canonical-integer rule refuses before the range
+                    # rule is reached, while the past-edge tokens reach the range rule. The
+                    # location is what this case pins; the reason family is per-token.
+                    refuse(lambda: validate_value(self.temperature, select(kind, token)),
+                           where="$.value")
 
     def test_vb_float_widths_signed_zero_and_nonfinite(self):
         finite = {"float16": ("7bff", "0000", "0001", "fbff"),
@@ -98,7 +115,10 @@ class NumericBounds(unittest.TestCase):
                            where="$.value: nonfinite float")
             for wrong in (patterns[0] + "0", patterns[0][:-1], patterns[0].upper(), "0" * 3, ""):
                 with self.subTest(kind=kind, malformed=wrong):
-                    refuse(lambda: validate_value(self.temperature, select(kind, wrong)))
+                    # Every malformed token below fails the width rule before any of the others,
+                    # so the location is pinned and the reason names the width in the message.
+                    refuse(lambda: validate_value(self.temperature, select(kind, wrong)),
+                           where="$.value")
 
     def test_vb_float_bit_patterns_decode_to_exact_rationals(self):
         vectors = {("float16", "7bff"): Fraction(65504), ("float16", "0001"): Fraction(2) ** -24,
@@ -148,18 +168,23 @@ class NumericBounds(unittest.TestCase):
         # A decimal differing from 0.1 only beyond binary64 precision is still out of range.
         # Any float coercion would round both endpoints to the same value and admit it.
         with self.subTest(decimal_beyond_binary64=True):
-            refuse(lambda: validate_value(exact, select("Near", "0.10000000000000000000000000000001")))
-            refuse(lambda: validate_value(exact, select("Near", "0.10000000000000002")))
+            refuse(lambda: validate_value(exact, select("Near", "0.10000000000000000000000000000001")),
+                   where="$.value: numeric value outside declared range")
+            refuse(lambda: validate_value(exact, select("Near", "0.10000000000000002")),
+                   where="$.value: numeric value outside declared range")
         # 1/3 is strictly greater than the sixteen-digit decimal endpoint; a float comparison
         # erases the difference, so the endpoint must stay an exact mathematical limit.
         with self.subTest(rational_endpoint_exactness=True):
             self.assertIsNone(validate_value(exact, select("Third", "1/3")))
             self.assertIsNone(validate_value(exact, select("Sixteen", "1/4")))
-            refuse(lambda: validate_value(exact, select("Sixteen", "1/3")))
+            refuse(lambda: validate_value(exact, select("Sixteen", "1/3")),
+                   where="$.value: numeric value outside declared range")
         # A rational selection never accepts a decimal token, and a decimal never a fraction.
         with self.subTest(lexical_domains_are_disjoint=True):
-            refuse(lambda: validate_value(exact, select("Third", "0.3333333333333333")))
-            refuse(lambda: validate_value(exact, select("Near", "1/10")))
+            refuse(lambda: validate_value(exact, select("Third", "0.3333333333333333")),
+                   where="$.value: rational requires canonical integer or reduced fraction")
+            refuse(lambda: validate_value(exact, select("Near", "1/10")),
+                   where="$.value: decimal requires canonical decimal string")
         self.assertEqual(numeric_value("decimal", "0.1", "$.value"), Fraction(1, 10))
         self.assertNotEqual(numeric_value("decimal", "0.1", "$.value"), Fraction(0.1))
         self.assertEqual(numeric_value("rational", "1/3", "$.value"), Fraction(1, 3))
@@ -175,15 +200,21 @@ class NumericBounds(unittest.TestCase):
             with self.subTest(kind=kind, oversized=len(token)):
                 refuse(lambda: validate_value(self.temperature, select(kind, token)),
                        where="$.value: numeric value string too long")
-        # Exactly at the bound the token reaches the numeric domain check instead.
-        refuse(lambda: validate_value(self.temperature, select("uint64", "9" * 80)))
+        # Exactly at the bound the token reaches the numeric domain check instead, where the
+        # width rule answers before the declared range does.
+        refuse(lambda: validate_value(self.temperature, select("uint64", "9" * 80)),
+               where="$.value: range not representable by uint64")
 
     def test_vb_negative_zero_refused_in_every_numeric_domain(self):
         for kind in ("decimal", "rational", "int8", "int16", "int32", "int64",
                      "uint8", "uint16", "uint32", "uint64"):
             for token in ("-0", "-0.0", "-0/3"):
                 with self.subTest(kind=kind, token=token):
-                    refuse(lambda: validate_value(self.temperature, select(kind, token)))
+                    # "-0" is not a canonical integer, "-0.0" is not a canonical rational and
+                    # "-0/3" is not reduced, so three lexical rules refuse before any zero rule
+                    # is reached. The location is what this case pins.
+                    refuse(lambda: validate_value(self.temperature, select(kind, token)),
+                           where="$.value")
         for kind, width in (("float16", 4), ("bfloat16", 4), ("float32", 8), ("float64", 16)):
             with self.subTest(kind=kind, signed_zero=True):
                 refuse(lambda: validate_value(self.temperature,
@@ -413,19 +444,27 @@ class NumericBounds(unittest.TestCase):
                                                      "range": ["0", "10"]}
         # 0.100000001 sits between the declared limit and the float32 value the widening admits, so
         # admitting it on a non-float domain would mean the grid had leaked into the lexical domains.
-        between = ("0.100000001", "100000001/1000000000")
-        for name in ("DecimalBound", "RationalBound", "DecimalBoundR", "RationalBoundR"):
-            for token in between:
-                if ("/" in token) != (name.endswith("BoundR")):
-                    continue
+        # Both tokens are asserted against all four bound types. The previous filter kept only
+        # the pair whose lexical form matched the declared base, so two of the four rows were
+        # lexical refusals that never reached the range rule this comment describes; the grid
+        # below asserts every pairing and names the guard that answers it.
+        lexical = {"decimal": "decimal requires canonical decimal string",
+                   "rational": "rational requires canonical integer or reduced fraction"}
+        between = (("0.100000001", "decimal"), ("100000001/1000000000", "rational"))
+        for name, base in (("DecimalBound", "decimal"), ("RationalBound", "rational"),
+                           ("DecimalBoundR", "decimal"), ("RationalBoundR", "rational")):
+            for token, family in between:
                 with self.subTest(type=name, token=token):
-                    refuse(lambda: validate_value(contract, select(name, token)))
+                    refuse(lambda: validate_value(contract, select(name, token)),
+                           where="$.value: " + (lexical[base] if family != base
+                                                else "numeric value outside declared range"))
         self.assertIsNone(validate_value(contract, select("DecimalBound", "0.1")))
         self.assertIsNone(validate_value(contract, select("RationalBoundR", "1/10")))
         for width in (8, 16, 32, 64):
             with self.subTest(int_width=width):
                 self.assertIsNone(validate_value(contract, select("Int" + str(width), "10")))
-                refuse(lambda: validate_value(contract, select("Int" + str(width), "11")))
+                refuse(lambda: validate_value(contract, select("Int" + str(width), "11")),
+                       where="$.value: numeric value outside declared range")
         # Derived statement of the same rule: the endpoints of a non-float range are returned
         # exactly as declared, while the float domains are the only ones that move.
         for base in ("decimal", "rational", "int8", "int16", "int32", "int64",
@@ -471,44 +510,73 @@ class StructuralBounds(unittest.TestCase):
         # A required nullable field still cannot be absent: null is a value, not an omission.
         required_nullable = self.with_field("label", required=True)
         self.assertIsNone(validate_value(required_nullable, self.record_value(label=None)))
-        refuse(lambda: validate_value(required_nullable, self.record_value(label=Ellipsis)))
+        refuse(lambda: validate_value(required_nullable, self.record_value(label=Ellipsis)),
+               where="$.value: record has unknown or missing required field")
         # An optional field whose type is not nullable may be absent but never carries null.
         optional_bytes = self.with_field("blob", required=False)
         self.assertIsNone(validate_value(optional_bytes, self.record_value(blob=Ellipsis)))
         for value in (None, 0, True, "ab c", "abc"):
             with self.subTest(non_nullable=value):
-                refuse(lambda: validate_value(self.structured, self.record_value(blob=value)))
+                refuse(lambda: validate_value(self.structured, self.record_value(blob=value)),
+                       where="$.value.blob: expected bounded lowercase hexadecimal octets")
         # Absence implies no default for a union or a list either.
         for field in ("items", "fixed", "metadata", "variant"):
             with self.subTest(required_field=field):
-                refuse(lambda: validate_value(self.structured, self.record_value(**{field: Ellipsis})))
-                refuse(lambda: validate_value(self.structured, self.record_value(**{field: None})))
+                refuse(lambda: validate_value(self.structured, self.record_value(**{field: Ellipsis})),
+                       where="$.value: record has unknown or missing required field")
+                # Each of these refuses one level down, at the field's own location, and the
+                # guard that fires depends on the declared kind (list, map or union).
+                refuse(lambda: validate_value(self.structured, self.record_value(**{field: None})),
+                       where="$.value")
 
     def test_vb_fabricated_structural_members_are_refused(self):
-        fabricated = [select("Health", "warm"), select("Health", 0), select("Health", True),
-                     select("Health", None), select("Health", "OK"),
-                     select("NopeDeclaredType", "0"), select("nope", "0"), select("", "0")]
-        for document in fabricated:
+        # Two guards answer fabrications and they answer differently: an undeclared *type* is
+        # refused by the type lookup at ``$.type``, while a declared type carrying a value its
+        # domain does not hold is refused at ``$.value``. The loop used to assert only that some
+        # InvalidContract fired, so either answer satisfied it.
+        for document in (select("Health", "warm"), select("Health", True),
+                         select("Health", None), select("Health", "OK")):
             with self.subTest(fabricated=document["value"]):
-                refuse(lambda: validate_value(self.fleet, document))
+                refuse(lambda: validate_value(self.fleet, document),
+                       where="$.value: unknown enum symbol")
+        for document in (select("Health", 0),):
+            # A JSON number is refused by the structural schema before the enum rule is reached.
+            with self.subTest(fabricated=document["value"]):
+                refuse(lambda: validate_value(self.fleet, document), where="value:")
+        for document in (select("NopeDeclaredType", "0"), select("nope", "0")):
+            with self.subTest(fabricated=document["type"]):
+                refuse(lambda: validate_value(self.fleet, document), where="$.type: unknown type")
+        with self.subTest(fabricated=""):
+            refuse(lambda: validate_value(self.fleet, select("", "0")), where="type:")
         for variant in ({"tag": "nope", "value": "1/3"}, {"tag": "reading"},
                         {"tag": "reading", "value": "1/3", "extra": 1}, {"tag": 0, "value": "1/3"},
                         {"value": "1/3"}, {"tag": "Reading", "value": "1/3"}, "reading",
                         ["reading", "1/3"]):
             with self.subTest(union=variant):
-                refuse(lambda: validate_value(self.structured, self.record_value(variant=variant)))
+                refuse(lambda: validate_value(self.structured, self.record_value(variant=variant)),
+                       where="$.value.variant: union requires known tag and exactly one value")
         for fields in ({"unknown": 1}, {}, ["not", "a", "map"]):
             with self.subTest(record=fields):
-                refuse(lambda: validate_value(self.structured, select("Record", fields)))
-        for member in ("nope", "uint8", "temperature", ""):
+                refuse(lambda: validate_value(self.structured, select("Record", fields)),
+                       where="$.value")
+        for member in ("nope", "uint8", "temperature"):
             with self.subTest(member=member):
                 refuse(lambda: validate_value(self.fleet,
                                               {"format": REVIEW_VALUE_FORMAT, "member": member,
-                                               "value": "ok"}))
+                                               "value": "ok"}),
+                       where="$.member: unknown member")
+        with self.subTest(member=""):
+            # The empty name never reaches the member lookup: the schema's identifier pattern
+            # refuses it first, at the ``member`` location rather than at ``$.member``.
+            refuse(lambda: validate_value(self.fleet,
+                                          {"format": REVIEW_VALUE_FORMAT, "member": "",
+                                           "value": "ok"}),
+                   where="member:")
         # Operations and actions are not review-value selections; their declared types are.
         refuse(lambda: validate_value(fixture("stateful_config"),
                                       {"format": REVIEW_VALUE_FORMAT, "member": "set_mode",
-                                       "value": "standard"}))
+                                       "value": "standard"}),
+               where="$.member: select type for request/action values")
 
     def test_vb_declared_size_bounds_are_inclusive(self):
         bounds = (("Label", "x" * 64, "x" * 65), ("Blob", "ab" * 128, "ab" * 129),
@@ -517,21 +585,29 @@ class StructuralBounds(unittest.TestCase):
             with self.subTest(kind=kind, edge=True):
                 self.assertIsNone(validate_value(self.structured, select(kind, edge)))
             with self.subTest(kind=kind, past=True):
-                refuse(lambda: validate_value(self.structured, select(kind, past)))
+                # Four kinds, four bounds: text bytes, hex octets, sequence length and array
+                # length. The location is pinned; the reason clause is per-kind.
+                refuse(lambda: validate_value(self.structured, select(kind, past)),
+                       where="$.value")
         # UTF-8 byte length, not code-point count, bounds text and map keys.
         emoji = "\U0001f600"
         self.assertIsNone(validate_value(self.structured, select("Label", emoji * 16)))
-        refuse(lambda: validate_value(self.structured, select("Label", emoji * 17)))
+        refuse(lambda: validate_value(self.structured, select("Label", emoji * 17)),
+               where="$.value: text exceeds UTF-8 byte limit or is not text")
         self.assertIsNone(validate_value(self.structured, select("Metadata", {"k" * 16: "a"})))
-        refuse(lambda: validate_value(self.structured, select("Metadata", {"k" * 17: "a"})))
+        refuse(lambda: validate_value(self.structured, select("Metadata", {"k" * 17: "a"})),
+               where="$.value: map key exceeds byte limit")
         refuse(lambda: validate_value(self.structured,
-                                      select("Metadata", {emoji + "k" * 13: "a"})))
+                                      select("Metadata", {emoji + "k" * 13: "a"})),
+               where="$.value: map key exceeds byte limit")
         self.assertIsNone(validate_value(self.structured,
                                          select("Metadata", {str(n): "a" for n in range(4)})))
         refuse(lambda: validate_value(self.structured,
-                                      select("Metadata", {str(n): "a" for n in range(5)})))
+                                      select("Metadata", {str(n): "a" for n in range(5)})),
+               where="$.value: expected bounded object map")
         # Exact array length, empty sequence and every tensor axis bound.
-        refuse(lambda: validate_value(self.structured, select("Fixed", ["0"] * 2)))
+        refuse(lambda: validate_value(self.structured, select("Fixed", ["0"] * 2)),
+               where="$.value: array/sequence length violation")
         self.assertIsNone(validate_value(self.structured, select("List", [])))
         for shape, data in ((([2, 0], []), ([2, 2], ["0"] * 4), ([2, 1], ["0"] * 2))):
             with self.subTest(shape=shape):
@@ -541,11 +617,14 @@ class StructuralBounds(unittest.TestCase):
                             ([1, 2], ["0"] * 2), ([True, 2], ["0"] * 4), ([2, 2], ["256"] * 4),
                             ([2], ["0"] * 4), ([2, 2, 1], ["0"] * 4)):
             with self.subTest(refused=shape):
+                # Axis bound, rank and data count all answer here depending on the shape.
                 refuse(lambda: validate_value(self.perception,
-                                              select("Image", {"shape": shape, "data": data})))
+                                              select("Image", {"shape": shape, "data": data})),
+                       where="$.value")
         for tensor in ({"shape": [2, 2]}, {"data": ["0"] * 4}, {}, "00", [["0"]]):
             with self.subTest(tensor=tensor):
-                refuse(lambda: validate_value(self.perception, select("Image", tensor)))
+                refuse(lambda: validate_value(self.perception, select("Image", tensor)),
+                       where="$.value: tensor requires shape and flat data arrays")
 
 
 class ReviewValueContract(unittest.TestCase):
@@ -604,7 +683,10 @@ class ReviewValueContract(unittest.TestCase):
                        dict(good, version="1.0"), dict(good, sha256="A" * 64),
                        dict(good, sha256="a" * 63), dict(good, id=None), [], None, 1):
             with self.subTest(forged=forged):
-                refuse(lambda: validate_value(opaque, dict(select("Image", value), binding=forged)))
+                # The structural schema refuses every one of these at the ``binding`` location,
+                # whichever sub-rule it is; ``check_binding_reference`` is never reached.
+                refuse(lambda: validate_value(opaque, dict(select("Image", value), binding=forged)),
+                       where="binding")
         # A reference attached to a selection with no layout obligation is refused too.
         for contract, document in ((self.perception, dict(select("Image", value), binding=good)),
                                    (self.temperature, dict(select("float32", "41a00000"),
@@ -625,26 +707,38 @@ class ReviewValueContract(unittest.TestCase):
 
     def test_vb_value_schema_refuses_unquoted_structural_numbers(self):
         validator = Draft202012Validator(self.schema)
+        # Two guards answer an unquoted number, not one: a float is refused by the structural
+        # reader at ``source`` before the schema is consulted, while an integer reaches the
+        # schema's type rule at ``value``. Asserting only "some InvalidContract" let either
+        # stand in for the other, so each case now names the location that answered it.
+        lexical = {1: "value:", 1.5: "source:", -0: "value:", 0: "value:"}
         for value in (1, 1.5, -0, 0):
             document = {"format": REVIEW_VALUE_FORMAT, "type": "uint8", "value": value}
             with self.subTest(number=value):
                 self.assertFalse(validator.is_valid(document),
                                  "a review value must be a quoted exact string, not a JSON number")
-                refuse(lambda: validate_review_value(document))
+                refuse(lambda: validate_review_value(document), where=lexical[value])
         for value in ("1", True, None, "3c00", {}, [], "0x1f"):
             document = {"format": REVIEW_VALUE_FORMAT, "type": "uint8", "value": value}
             with self.subTest(allowed=value):
                 self.assertTrue(validator.is_valid(document))
-        for key in ({"member": "temperature "}, {"type": "uint8", "member": "temperature"},
-                    {"type": ""},
-                    {"type": "uint8 "}, {"type": "1uint"}, {"type": "u" * 81},
-                    {"binding": {"id": "org.example.b", "version": "1.0", "sha256": "a" * 64}},
-                    {"unknown": 1}):
+        # The second key of a oneOf branch and an unknown property are both root-level schema
+        # failures; a malformed identifier is refused at that identifier's own location. The
+        # expected location is stated per case rather than assumed to be one guard.
+        for key, where in (({"member": "temperature "}, "member:"),
+                           ({"type": "uint8", "member": "temperature"}, "$:"),
+                           ({"type": ""}, "type:"),
+                           ({"type": "uint8 "}, "type:"),
+                           ({"type": "1uint"}, "type:"),
+                           ({"type": "u" * 81}, "type:"),
+                           ({"binding": {"id": "org.example.b", "version": "1.0",
+                                         "sha256": "a" * 64}}, "$:"),
+                           ({"unknown": 1}, "$:")):
             document = {"format": REVIEW_VALUE_FORMAT, "value": "1"}
             document.update(key)
             with self.subTest(refused=key):
                 self.assertFalse(validator.is_valid(document))
-                refuse(lambda: validate_review_value(document))
+                refuse(lambda: validate_review_value(document), where=where)
 
 
 if __name__ == "__main__":

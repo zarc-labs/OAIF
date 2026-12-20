@@ -13,7 +13,8 @@ import threading
 import unittest
 from jsonschema import Draft202012Validator
 from oaif.contract import ROOT, InvalidContract, load
-from oaif.wire import PROFILES, plan, encode, decode, openapi
+from oaif.wire import (PROFILES, EVENT_ID_MAX_LENGTH, MAX_WIDTH_OCTETS, cbor, declared_cap,
+                       decode, encode, event_header, msgpack, openapi, parse_json, plan, varint)
 
 EX = ROOT/"examples/bindings"
 VALUES=[0,1,23,24,127,128,255,256,65535,65536,0x12345678,2147483648,4294967295]
@@ -87,6 +88,31 @@ class WireInterop(unittest.TestCase):
         for profile,n,expected in cases:
             with self.subTest(profile=profile,n=n):
                 self.assertEqual(encode(self.doc,self.p(profile),str(n)).hex(),expected)
+        # The canonical-encoding primitives the vectors above are built from are asserted in
+        # their own right, not only through the profile that happens to call them. Each one is
+        # checked against the exact bytes a published vector records, and then against the
+        # encoder that consumes it over the whole sampled domain, so a primitive that drifted
+        # from the encoder it backs cannot stay green behind a passing profile test.
+        for n,expected in ((0,"00"),(127,"7f"),(128,"8001"),(4294967295,"ffffffff0f")):
+            with self.subTest(primitive="varint",n=n):
+                self.assertEqual(varint(n).hex(),expected)
+        for n,expected in ((23,"17"),(24,"1818"),(1000,"1903e8"),(4294967295,"1affffffff")):
+            with self.subTest(primitive="cbor",n=n):
+                self.assertEqual(cbor(n).hex(),expected)
+        for n,expected in ((127,"7f"),(128,"cc80"),(65536,"ce00010000"),(4294967295,"ceffffffff")):
+            with self.subTest(primitive="msgpack",n=n):
+                self.assertEqual(msgpack(n).hex(),expected)
+        for profile,primitive in (("cbor_u32",cbor),("msgpack_u32",msgpack),
+                                  ("protobuf_u32",lambda n: b"\x08"+varint(n)),
+                                  ("avro_long_u32",lambda n: varint(n*2))):
+            for n in VALUES:
+                with self.subTest(primitive_profile=profile,n=n):
+                    self.assertEqual(encode(self.doc,self.p(profile),str(n)),primitive(n))
+        # A capped profile's declared width is the bound the encoder enforces, read from the
+        # schema rather than restated here, so the primitive and the bound move together.
+        self.assertEqual(sorted(MAX_WIDTH_OCTETS),
+                         ["avro_long_u32","cbor_u32","mqtt_publish_u32","msgpack_u32","protobuf_u32"],
+                         "the capped-width basis in wire-plan.schema.json changed")
     def test_refuse_malformed_and_noncanonical(self):
         cases={
             "json_u32":[b"01",b"-1",b"1.0",b"4294967296",b"true",b"0 "],
@@ -110,6 +136,30 @@ class WireInterop(unittest.TestCase):
             for b in blobs+[b"",b"x"*2049]:
                 with self.subTest(profile=profile,blob=b[:20]),self.assertRaises(InvalidContract):
                     decode(self.doc,self.p(profile),b)
+        # The two primitives the decode path reaches for are asserted directly, each with the
+        # near-miss beside the acceptance case: the reader refuses what the schema forbids and
+        # names the module that asked, and the width-cap reader refuses a profile whose declared
+        # width basis is not a cap rather than returning a lookup failure.
+        self.assertEqual(parse_json(b"4294967295"),4294967295)
+        for blob,reason in ((b'{"a":1,"a":2}',"wire: duplicate key"),
+                            (b"1.5","wire: non-integer JSON number"),
+                            (b"NaN","wire: non-integer JSON number"),
+                            (b"1e3","wire: non-integer JSON number"),
+                            (b"\xff","wire: invalid JSON"),
+                            (b"","wire: invalid JSON")):
+            with self.subTest(blob=blob),self.assertRaises(InvalidContract) as caught:
+                parse_json(blob)
+            self.assertTrue(str(caught.exception).startswith(reason),str(caught.exception))
+        # ``where`` names the reading module, so a refusal keeps the rule that fired and does
+        # not collapse into the generic "invalid JSON" the caller would otherwise see.
+        with self.assertRaises(InvalidContract) as caught:
+            parse_json(b"\xff",where="coap_read_u32")
+        self.assertEqual(str(caught.exception),"coap_read_u32: invalid JSON")
+        self.assertEqual(declared_cap("mqtt_publish_u32"),MAX_WIDTH_OCTETS["mqtt_publish_u32"])
+        for profile in sorted(set(PROFILES)-set(MAX_WIDTH_OCTETS)):
+            with self.subTest(uncapped=profile),self.assertRaises(InvalidContract) as caught:
+                declared_cap(profile)
+            self.assertIn("no capped width basis",str(caught.exception))
     def test_exact_pin_range_unsupported(self):
         p=self.p("protobuf_u32")
         d=copy.deepcopy(self.doc);d["description"]="Changed"
@@ -132,6 +182,18 @@ class WireInterop(unittest.TestCase):
         for key,bad in (("source","urn:wrong:source"),("dataschema","urn:wrong:schema"),("data",True),("specversion","0.3")):
             obj=json.loads(good);obj[key]=bad
             with self.subTest(key=key),self.assertRaises(InvalidContract):decode(self.doc,p,json.dumps(obj).encode())
+        # The context builder is the one place the occurrence identity is assembled, so it is
+        # asserted as the whole header the encoder embeds, and its refusals are asserted as
+        # refusals rather than inferred from the encoder's.
+        header=event_header(p,"evt1")
+        self.assertEqual({k:v for k,v in json.loads(good).items() if k!="data"},header)
+        self.assertEqual(header["source"],"urn:oaif:"+p["contract"]["id"])
+        self.assertEqual(header["type"],p["contract"]["id"]+"."+p["member"])
+        self.assertEqual(header["dataschema"],"urn:oaif:sha256:"+p["contract"]["sha256"])
+        for bad in ("","bad id!","x"*(EVENT_ID_MAX_LENGTH+1),None,1,["evt1"]):
+            with self.subTest(event_id=bad),self.assertRaises(InvalidContract) as caught:
+                event_header(p,bad)
+            self.assertTrue(str(caught.exception).startswith("event_id:"),str(caught.exception))
     def test_http_actual_loopback_openapi_peer(self):
         p=self.p("http_openapi_u32")
         api=openapi(self.doc,p)
