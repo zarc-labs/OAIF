@@ -12,7 +12,7 @@ Counts never include a row that names an external blocker. Mission section 20:
 
 | Domain | Total applicable obligations | Implemented | Integrated | Software verified | Independently verified | Hardware qualified | External blockers | Remaining |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Core semantics | 73 | 34 | 16 | 16 | 0 | 0 | 4 | 35 |
+| Core semantics | 85 | 46 | 28 | 28 | 0 | 0 | 4 | 35 |
 | Schema system | 7 | 4 | 3 | 3 | 0 | 0 | 1 | 2 |
 | Composition | 4 | 2 | 2 | 2 | 0 | 0 | 0 | 2 |
 | Compatibility | 6 | 3 | 3 | 3 | 0 | 0 | 0 | 3 |
@@ -44,8 +44,8 @@ Counts never include a row that names an external blocker. Mission section 20:
 | Research coverage | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | Governance and ecosystem | 7 | 3 | 3 | 3 | 0 | 0 | 3 | 1 |
 
-Across 424 records: 153 implemented,
-71 integrated, 72 software verified,
+Across 436 records: 165 implemented,
+83 integrated, 84 software verified,
 0 independently verified,
 0 hardware qualified,
 46 rows naming an external blocker.
@@ -54,7 +54,7 @@ Across 424 records: 153 implemented,
 
 | Record class | Rows |
 | --- | --- |
-| requirement | 72 |
+| requirement | 84 |
 | research_obligation | 80 |
 | interface_capability | 35 |
 | technology_target | 103 |
@@ -80,7 +80,7 @@ Across 424 records: 153 implemented,
 | --- | --- |
 | STRUCTURALLY_VALIDATED | 0 |
 | SEMANTICALLY_VALIDATED | 73 |
-| REFERENCE_IMPLEMENTATION_EXECUTED | 72 |
+| REFERENCE_IMPLEMENTATION_EXECUTED | 84 |
 | INDEPENDENT_IMPLEMENTATION_VERIFIED | 0 |
 | NATIVE_TARGET_INTEROPERABILITY_VERIFIED | 0 |
 | PHYSICAL_HARDWARE_QUALIFIED | 0 |
@@ -94,19 +94,19 @@ where the criterion applies to it, so the columns do not sum to the record count
 
 | Criterion | Satisfied | Not satisfied | Not applicable | Not assessed |
 | --- | --- | --- | --- | --- |
-| requirement_documented | 424 | 0 | 0 | 0 |
-| semantics_specified | 105 | 146 | 173 | 0 |
-| implementation_exists | 251 | 0 | 173 | 0 |
-| integration_established | 250 | 1 | 173 | 0 |
-| normal_behavior_verified | 251 | 0 | 173 | 0 |
-| refusal_behavior_verified | 237 | 14 | 173 | 0 |
-| limitations_explicit | 424 | 0 | 0 | 0 |
-| evidence_reproducible | 251 | 0 | 173 | 0 |
-| dependencies_and_rights_documented | 248 | 176 | 0 | 0 |
-| catalog_scope_accurate | 176 | 0 | 248 | 0 |
-| documentation_matches_implementation | 0 | 0 | 0 | 424 |
+| requirement_documented | 436 | 0 | 0 | 0 |
+| semantics_specified | 117 | 146 | 173 | 0 |
+| implementation_exists | 263 | 0 | 173 | 0 |
+| integration_established | 262 | 1 | 173 | 0 |
+| normal_behavior_verified | 263 | 0 | 173 | 0 |
+| refusal_behavior_verified | 249 | 14 | 173 | 0 |
+| limitations_explicit | 436 | 0 | 0 | 0 |
+| evidence_reproducible | 263 | 0 | 173 | 0 |
+| dependencies_and_rights_documented | 260 | 176 | 0 | 0 |
+| catalog_scope_accurate | 176 | 0 | 260 | 0 |
+| documentation_matches_implementation | 0 | 0 | 0 | 436 |
 
-0 of 424 rows satisfy every applicable criterion. The
+0 of 436 rows satisfy every applicable criterion. The
 remaining rows are the work list, and `governance/external-qualification-plan.md` is what
 the register says stands between them and completion.
 
