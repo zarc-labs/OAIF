@@ -1657,7 +1657,8 @@ def deduplicate(record: dict) -> dict:
     shared: dict[str, list] = {}
     for field in (*SHARED_FIELDS, SHARED_GATE):
         if field == SHARED_GATE:
-            sites = [(row["acceptance_gate"], "criteria", row["id"]) for row in rows]
+            sites = [(row["acceptance_gate"], "criteria", row["id"]) for row in rows
+                     if isinstance(row.get("acceptance_gate"), dict) and "criteria" in row["acceptance_gate"]]
         else:
             sites = [(row, field, row["id"]) for row in rows if field in row]
         distinct = {json.dumps(container[key], sort_keys=True) for container, key, _ in sites}
