@@ -1,0 +1,282 @@
+# SPDX-License-Identifier: Apache-2.0
+name: OAIF SDK round-trip compile
+
+# What this workflow is.
+#
+# The SDK generator (``python -m oaif.sdk build``) emits thirteen language trees under ``sdk/``, and
+# every manifest in those trees carries ``toolchain.status: GENERATED_NOT_COMPILED`` with
+# ``measured_on_this_host: false``. That posture is deliberate and is pinned by
+# ``tests/test_sdk.py::SdkContract::test_no_tree_states_a_build_fact``: the generator states no build
+# fact, because generating bytes is not compiling them, and ``verify_tree`` refuses a manifest that
+# claims a host measurement the generator does not make. This workflow does not change that posture.
+# It supplies the measurement the posture defers to: it installs a real native toolchain on a runner,
+# compiles the C, C++ and Rust round-trip programs with the exact ``toolchain.compile_commands`` each
+# manifest pins, runs the resulting binaries, and checks that each program prints the canonical
+# ``oaif/3.0.0`` review-value bytes its manifest pins. The dated measurement of a green run of this
+# file is the record; the manifests keep saying ``GENERATED_NOT_COMPILED`` because at the moment they
+# are generated, no compilation has happened on the host that generated them.
+#
+# What this workflow is NOT, stated so a reader cannot infer more than it measures.
+#
+# * It is not the required context. Branch protection reads the single job named "Required
+#   consolidated verification verdict" in ``.github/workflows/verify.yml``. That job, its trigger
+#   set, its step order and its evidence artifact are untouched by this file, and the assertion
+#   ``tests/test_cli_surface.py::CliSurface.test_cli_ci_step_runs_the_frozen_inventory_check`` keeps
+#   ``verify.yml`` at exactly one job. This file is a second workflow precisely because that gate is
+#   deliberate: a second job inside ``verify.yml`` would break it. Nothing here is required of a pull
+#   request, and no merge depends on it.
+# * A green run here proves buildability on this runner image at this date. It proves nothing about
+#   conformance, portability, or qualification. The bytes a compiled program prints are the bytes the
+#   manifest pins, which is a round-trip integrity fact about the generated program -- not a claim
+#   that the OAIF contract is implemented, that the tree builds on another platform or toolchain
+#   version, or that anything is approved for release. No ``governance`` record may cite a run of this
+#   file as evidence of a settled verdict, and ``qualification_state`` is not touched here.
+# * It compiles three of the thirteen trees. C (gcc), C++ (g++) and Rust (rustc) are the trees whose
+#   toolchains this job installs. The other ten trees (Python, Java, Kotlin, C#, JavaScript,
+#   TypeScript, Go, Swift, WebAssembly, Wit/WASI) are generated and manifest-verified like the rest,
+#   but their compilers and runtimes are not installed here and their outcome is unknown, not
+#   negative. ``python -m oaif.sdk verify`` below checks all thirteen trees' committed bytes against
+#   their manifests; only the three named trees are compiled and executed.
+# * It uses the manifest's pinned compiler command verbatim, including the Rust limb's ``rustc``
+#   (not ``cargo``): the manifests declare ``rustc --edition 2021 -D warnings``, and substituting a
+#   different driver would measure something the repository does not declare.
+
+on:
+  pull_request:
+    # The same base branches the portable matrix reads (``verify-portable.yml``), because a compile
+    # gate that skips the release lane while its comment claims parity measures nothing.
+    # ``pull_request.branches`` filters on the BASE branch, so this runs for every pull request
+    # proposing a change to ``3.0.0``, ``pre-main`` or ``main``.
+    # Deliberately no ``push`` trigger: this is an advisory measurement, not a gate, and a push to a
+    # long-lived branch with no reviewer would spend a native-toolchain queue to inform nobody.
+    # ``workflow_dispatch`` covers an operator asking for a compile sweep against current images.
+    branches: [3.0.0, pre-main, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Keyed on ``github.ref`` alone, and with a group name that is neither the verdict's
+  # (``oaif-verify-${{ github.ref }}``) nor the portable matrix's (``oaif-verify-portable-...``):
+  # GitHub queues runs per exact group string, so this workflow can neither join nor displace either
+  # of their queues. Cancellation is on here and off in the verdict on purpose: the verdict must not
+  # be cancelled because branch protection needs a settled success to merge on, whereas a superseded
+  # compile run carries no such dependency -- nothing is required of it, so cancelling the stale one
+  # only returns runner minutes. This file declares no ``workflow_call`` trigger, so it is never
+  # invoked as a reusable child workflow, which is the case where ``github.workflow`` resolves to the
+  # caller's name and a blanket child group can self-cancel an unrelated run.
+  group: oaif-verify-sdk-compile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sdk-compile:
+    name: Compile and run the C, C++ and Rust round-trip trees
+    # The consolidated verdict and the portable matrix both run ubuntu-24.04, so that image is the
+    # control: the same platform the required verdict measures, with the native toolchains this job
+    # adds. A named runner image rather than ``-latest``, so moving the platform is a reviewable edit.
+    runs-on: ubuntu-24.04
+    # The measured wall time of generate + verify + three compiles is a few minutes; the ceiling is
+    # generous because a cold apt resolution and a cold pip resolution must not be able to sit on a
+    # hung subprocess for the half hour the portable matrix allows.
+    timeout-minutes: 20
+    defaults:
+      run:
+        # Required so every run block below uses the documented ``-eo pipefail`` form, matching the
+        # choice ``verify.yml`` records for the same reason: a step reports only the last command's
+        # status, so a failing producer behind a pipe would pass.
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # No ``fetch-depth: 0`` here, unlike the suite-running jobs: this job reads no git history.
+          # It regenerates the SDK trees from the working tree and diffs them against the committed
+          # bytes, which a default shallow checkout supplies. The suite-job census
+          # (``test_cli_every_suite_job_fetches_the_history_its_tests_read``) does not include this
+          # job because no step below runs the campaign suite.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          # ``requirements.txt`` is the only input this job installs; the generator and the checker
+          # are pure Python over repository content and need no vendor SDK. The cache is keyed on
+          # that file alone, so a change to it rebuilds the cache.
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+      - name: Install native toolchains (Ubuntu package repository)
+        # build-essential supplies gcc and g++; rustc supplies the Rust driver. The install is not
+        # allowed to pass silently: if the package manager cannot provision a toolchain, this step
+        # exits non-zero and the job is red, which is the only honest outcome -- a job that could not
+        # compile and reported success would be the instrument reporting an outcome it never measured,
+        # the failure mode ``job_env_rejections`` and the coverage-report census were written for.
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends build-essential rustc
+      - name: Require and record the toolchain identities
+        # The names below are the first token of each manifest's ``toolchain.compile_commands``; if a
+        # name is not on PATH after the install above, the job fails here naming the missing tool,
+        # rather than letting a later step fail with a less specific error. The versions are recorded
+        # into the run summary so every green run states which compiler measured it.
+        run: |
+          for tool in gcc g++ rustc; do
+            command -v "$tool" >/dev/null 2>&1 || {
+              echo "::error title=missing toolchain::required toolchain '$tool' is not available on this runner"
+              exit 1
+            }
+          done
+          {
+            echo "## SDK round-trip compile toolchains"
+            echo
+            echo "- Interpreter: \`$(python -V 2>&1)\`"
+            echo "- C: \`$(gcc --version | sed -n '1p')\`"
+            echo "- C++: \`$(g++ --version | sed -n '1p')\`"
+            echo "- Rust: \`$(rustc --version)\`"
+            echo "- Runner: ubuntu-24.04"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - run: python -m pip install -r requirements.txt
+      - name: Require the installed set to be self-consistent
+        # ``pip check`` only: the consolidated verdict is where the resolved environment is compared
+        # against every pin and hashed into the evidence artifact. This job installs one file and
+        # does not pretend to authenticate it.
+        run: python -m pip check
+      - name: Regenerate the SDK trees and refuse drift
+        # The generator must reproduce the committed trees byte for byte. A green compile of trees
+        # that differ from what the generator emits would measure a state the repository does not
+        # carry, so the diff gate runs first and fails loudly on drift.
+        run: |
+          python -m oaif.sdk build
+          git diff --exit-code -- sdk/ || {
+            echo "::error title=SDK drift::the committed sdk/ trees are not what 'python -m oaif.sdk build' generates"
+            exit 1
+          }
+      - name: Verify all thirteen trees against their manifests
+        # The checker's own integrity path over every tree, including the ten this job does not
+        # compile: committed bytes against pinned octets and digests, and the round-trip digest
+        # against the canonical review value. It refuses a manifest claiming a host-measured
+        # toolchain, which is the gate this workflow deliberately does not weaken.
+        run: python -m oaif.sdk verify
+      - name: Compile and run the C, C++ and Rust round-trip programs
+        # Each tree is compiled with the exact ``toolchain.compile_commands`` its manifest pins (the
+        # ``$OUT`` placeholder substituted with a temporary binary path), the binary is executed, and
+        # its ``OAIFSDK <language> <hex> <octets>`` line is checked against the canonical
+        # ``oaif/3.0.0`` review value and the manifest's own ``round_trip`` pin. Any missing
+        # toolchain, non-zero compile or run exit, malformed line, language mismatch, or digest
+        # mismatch fails the job. The measurement table is written into the run summary before the
+        # exit, so a red run still records what was and was not measured.
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import subprocess
+          import sys
+          import tempfile
+          from pathlib import Path
+
+          from oaif import contract
+
+          ROOT = Path.cwd()
+          value = json.loads((ROOT / "examples/values/structured.json").read_text(encoding="utf-8"))
+          expected = contract.canonical(value)
+          expected_octets = len(expected)
+
+          LINE = re.compile(r"\AOAIFSDK (?P<lang>\S+) (?P<hex>[0-9a-f]+) (?P<octets>\d+)\Z")
+          TREES = (("C", "C"), ("C_PLUS", "C++"), ("RUST", "Rust"))
+          failures = []
+          measured = []
+
+          for slug, language in TREES:
+              tree = ROOT / "sdk" / slug
+              manifest = json.loads((tree / "manifest.json").read_text(encoding="utf-8"))
+              command_template = manifest["toolchain"]["compile_commands"]
+              tool = command_template[0]
+              if shutil.which(tool) is None:
+                  failures.append(f"{slug}: toolchain '{tool}' is not on PATH")
+                  continue
+              with tempfile.TemporaryDirectory() as work:
+                  out = os.path.join(work, "oaif_roundtrip_bin")
+                  command = [out if part == "$OUT" else part for part in command_template]
+                  compile_result = subprocess.run(command, cwd=tree, capture_output=True, text=True)
+                  if compile_result.returncode != 0:
+                      failures.append(
+                          f"{slug}: '{' '.join(command)}' exited {compile_result.returncode}\n"
+                          f"{compile_result.stderr.strip()}")
+                      continue
+                  run_result = subprocess.run([out], capture_output=True, text=True)
+                  if run_result.returncode != 0:
+                      failures.append(
+                          f"{slug}: binary exited {run_result.returncode}\n"
+                          f"{run_result.stderr.strip()}")
+                      continue
+                  match = LINE.search(run_result.stdout.strip())
+                  if match is None:
+                      failures.append(f"{slug}: no OAIFSDK line on stdout: {run_result.stdout!r}")
+                      continue
+                  if match.group("lang") != language:
+                      failures.append(
+                          f"{slug}: language label {match.group('lang')!r} is not {language!r}")
+                      continue
+                  try:
+                      printed = bytes.fromhex(match.group("hex"))
+                  except ValueError:
+                      failures.append(f"{slug}: the printed hex is not valid hexadecimal")
+                      continue
+                  octets = int(match.group("octets"))
+                  if len(printed) != octets:
+                      failures.append(
+                          f"{slug}: printed {octets} octets but {len(printed)} bytes decode from its hex")
+                      continue
+                  if printed != expected:
+                      failures.append(
+                          f"{slug}: the printed bytes are not the canonical review value "
+                          f"({expected_octets} octets)")
+                      continue
+                  if octets != expected_octets or octets != manifest["round_trip"]["octets"]:
+                      failures.append(f"{slug}: printed octets {octets} != canonical {expected_octets}")
+                      continue
+                  digest = hashlib.sha256(printed).hexdigest()
+                  if digest != manifest["round_trip"]["sha256"]:
+                      failures.append(
+                          f"{slug}: the printed bytes are not the manifest round_trip pin "
+                          f"({manifest['round_trip']['sha256']})")
+                      continue
+                  measured.append((language, tool, octets, digest))
+
+          lines = ["## SDK round-trip compile measurement", ""]
+          if measured:
+              lines.append("- Compiled and executed:")
+              for language, tool, octets, digest in measured:
+                  lines.append(f"  - {language} ({tool}): {octets} octets, digest {digest}")
+          if failures:
+              lines.append("- FAILURES:")
+              for failure in failures:
+                  lines.append(f"  - {failure}")
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as handle:
+                  handle.write("\n".join(lines) + "\n")
+          for line in lines:
+              print(line)
+
+          if failures:
+              sys.exit(1)
+          PY
+      - name: State the boundary of a green run
+        # Written even when the compile step above is red: the boundary statement is the part a
+        # reader needs in order to read a result -- green or red -- correctly.
+        if: always()
+        run: |
+          {
+            echo "### What a pass on this job does not establish"
+            echo
+            echo "A green run records that the C, C++ and Rust round-trip programs compiled with the"
+            echo "manifest-pinned toolchains on this ubuntu-24.04 runner at this date and printed the"
+            echo "canonical review-value bytes their manifests pin. That is buildability and round-trip"
+            echo "integrity of the generated programs. It is not conformance, not portability to any"
+            echo "other platform or toolchain version, not a qualification, and not a release"
+            echo "authorization. The required consolidated verdict is the single job of that name in"
+            echo "\`.github/workflows/verify.yml\`; the ten SDK trees this job does not compile stay at"
+            echo "their manifest posture. No \`\`governance\`\` record may cite this run as a settled verdict."
+          } >> "$GITHUB_STEP_SUMMARY"

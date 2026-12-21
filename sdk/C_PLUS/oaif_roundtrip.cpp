@@ -54,22 +54,22 @@ std::string render(const Record &rec) {
     out += "\"" + rec.blob + "\"";
     out += ",\"fixed\":";
     for (std::size_t i = 0; i < rec.fixed.size(); ++i) {
-        if (i) { out += ","; }
-        out += (i ? "" : "[") + "\"" + rec.fixed[i] + "\"";
+        if (i) { out += ","; } else { out += "["; }
+        out += "\"" + rec.fixed[i] + "\"";
     }
     out += rec.fixed.empty() ? "[]" : "]";
     out += ",\"items\":";
     for (std::size_t i = 0; i < rec.items.size(); ++i) {
-        if (i) { out += ","; }
-        out += (i ? "" : "[") + "\"" + rec.items[i] + "\"";
+        if (i) { out += ","; } else { out += "["; }
+        out += "\"" + rec.items[i] + "\"";
     }
     out += rec.items.empty() ? "[]" : "]";
     out += ",\"label\":";
     out += rec.label ? "\"" + *rec.label + "\"" : "null";
     out += ",\"metadata\":";
     for (std::size_t i = 0; i < rec.metadata.size(); ++i) {
-        if (i) { out += ","; }
-        out += (i ? "" : "{") + "\"" + rec.metadata[i].first + "\"":\"" + rec.{field}[i].second + "\"";
+        if (i) { out += ","; } else { out += "{"; }
+        out += "\"" + rec.metadata[i].first + "\":\"" + rec.metadata[i].second + "\"";
     }
     out += rec.metadata.empty() ? "{}" : "}";
     out += ",\"variant\":";

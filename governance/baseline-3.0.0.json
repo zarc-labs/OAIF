@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "6278eadf0c8974fc228a4b4971f2111e4b3a0e26",
+  "source_revision": "e486ef0a32f670ecb9ffda7b69ea8174d0f6ce00",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -76,6 +76,11 @@
       "path": ".github/workflows/verify-portable.yml",
       "sha256": "3f4b558332dfd41587ea65e1b71ce74986449f6bdcd2a039cb079cd8d7bb4d0e",
       "size": 17969
+    },
+    {
+      "path": ".github/workflows/verify-sdk-compile.yml",
+      "sha256": "14c932a978415c438f4932fe7d9a9204124869fa69fb1f0d12563cb7fd4b8b9e",
+      "size": 17200
     },
     {
       "path": ".github/workflows/verify-typing.yml",
@@ -919,8 +924,8 @@
     },
     {
       "path": "oaif/sdk_static.py",
-      "sha256": "a151cd08aa33e663a35f6c78226391ca9f7ade40b07e611e8a109b6172fb72b6",
-      "size": 28084
+      "sha256": "2e03fd9af56376ea679271ba75c1d81136faea2f0b8e70e9f1b87287f75bcaf2",
+      "size": 28055
     },
     {
       "path": "oaif/semantics.py",
@@ -1169,7 +1174,7 @@
     },
     {
       "path": "sdk/C_PLUS/manifest.json",
-      "sha256": "3f8a1102542ab7ca7b18c4a7caf263d03b07a7315f70720955a6e7bee6e28806",
+      "sha256": "843c48f1f29887b797cc3bd72ee06d4bcddf1b07f62f78e13eb81cacc811ff15",
       "size": 4335
     },
     {
@@ -1179,8 +1184,8 @@
     },
     {
       "path": "sdk/C_PLUS/oaif_roundtrip.cpp",
-      "sha256": "5c13d39e5e2754b04164a6a85010826e2bc7acf5f4b1f633faf340afe20669e3",
-      "size": 6553
+      "sha256": "987874df6362ac52ee66613a4357d994503d9c2b428d85d9dd1571a8b96a7b27",
+      "size": 6565
     },
     {
       "path": "sdk/C_SHARP/OaifContract.cs",
@@ -1254,7 +1259,7 @@
     },
     {
       "path": "sdk/RUST/manifest.json",
-      "sha256": "14370e7c38c9649b9f02ae9faf93b0e84c4109603940c4762f60183f88f6b0ad",
+      "sha256": "89a32e02e0d8eb08658791546163463d886dbcb0bc05d19ed44a694d4c5eb018",
       "size": 4135
     },
     {
@@ -1264,8 +1269,8 @@
     },
     {
       "path": "sdk/RUST/oaif_roundtrip.rs",
-      "sha256": "05b633eabdde95e72c87124b9622ed27a35345ca9c6aec38d1e6336209e13d91",
-      "size": 6908
+      "sha256": "0b996ef912436c5412f7705c14af4cd25fa254f1841f7189c1b9ed988ebfa840",
+      "size": 6875
     },
     {
       "path": "sdk/SWIFT/OaifContract.swift",

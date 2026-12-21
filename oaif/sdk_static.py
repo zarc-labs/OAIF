@@ -209,14 +209,14 @@ def RT_CPP(slug, shape, ident, value_format, document, mappings, refusals):
             lines += [f"    out += rec.{field} ? \"\\\"\" + *rec.{field} + \"\\\"\" : \"null\";"]
         elif carrier == "string_list":
             lines += [f"    for (std::size_t i = 0; i < rec.{field}.size(); ++i) {{",
-                      '        if (i) { out += ","; }',
-                      f'        out += (i ? "" : "[") + "\\"" + rec.{field}[i] + "\\"";', "    }",
+                      '        if (i) { out += ","; } else { out += "["; }',
+                      f'        out += "\\"" + rec.{field}[i] + "\\"";', "    }",
                       f'    out += rec.{field}.empty() ? "[]" : "]";']
         elif carrier == "string_map":
             lines += [f"    for (std::size_t i = 0; i < rec.{field}.size(); ++i) {{",
-                      '        if (i) { out += ","; }',
-                      f'        out += (i ? "" : "{{") + "\\"" + rec.{field}[i].first +'
-                      ' "\\"":\\"" + rec.{field}[i].second + "\\"";', "    }",
+                      '        if (i) { out += ","; } else { out += "{"; }',
+                      f'        out += "\\"" + rec.{field}[i].first + "\\":\\"" +'
+                      f' rec.{field}[i].second + "\\"";', "    }",
                       f'    out += rec.{field}.empty() ? "{{}}" : "}}";']
         else:
             lines += [f'    out += "{{\\"tag\\":\\"" + rec.{field}.first + "\\",\\"value\\":\\"" +',
@@ -312,7 +312,7 @@ def RT_RUST(slug, shape, ident, value_format, document, mappings, refusals):
     name = shape["record"]
     octets = len(document.encode("utf-8"))
     lines = _spine(slug, shape, ident, value_format, "//")
-    lines += ["", '#[allow(dead_code, clippy::all)]', 'include!("oaif_contract.rs");', "",
+    lines += ["", 'include!("oaif_contract.rs");', "",
               "use std::process::exit;", "", f"const RENDER_LEN: usize = {octets};", "",
               "fn within(size: usize, bound: usize) -> bool {", "    size <= bound", "}", "",
               f"fn render(rec: &{name}) -> String {{", "    let mut out = String::new();",
