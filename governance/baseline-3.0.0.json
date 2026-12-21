@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "271c25ca4d016c270140ab26b6af946a1dd73216",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -1008,6 +1008,11 @@
       "size": 101581
     },
     {
+      "path": "research/gsdv-47-obligation-refinement-draft-2026-12-21.md",
+      "sha256": "74cc244879a03adb2b0d101015ebecb273105f270d2cb92717ea777d6e66e353",
+      "size": 6674
+    },
+    {
       "path": "research/oem-interface-evaluation-2026-12-20/build_oem_interface_evaluation.py",
       "sha256": "fe124f9c496b1f6354e1f7a5ce4c2fd4f48566f97b3217e865861998268a2ed0",
       "size": 102189
@@ -1026,6 +1031,11 @@
       "path": "research/regional-standards-tcsae-ais-2026-12-21.md",
       "sha256": "0e69b4157e22309a5ea7f4d915c3e9216eceacdc2661ece0dbeca6b673d8a57d",
       "size": 25479
+    },
+    {
+      "path": "research/safety-attribute-vocabulary-draft-2026-12-21.md",
+      "sha256": "baea0a6d797a9e69642807eb5138bf8ec1e3a87337898eb66d57f22420e95408",
+      "size": 13845
     },
     {
       "path": "research/standards-body-alignment-2026-12-21.md",
