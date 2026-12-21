@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "d4466f7ad63f89f6020232c5597ef19f1814ef77",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -981,6 +981,11 @@
       "path": "research/catalog-test-inventory-2026-12-21.md",
       "sha256": "18dfd28cfece4a24ed383199656af17d25c1106a3692538152f9bbc8566a6d14",
       "size": 6057
+    },
+    {
+      "path": "research/covesa-uservices-viss-kuksa-mapping-2026-12-21.md",
+      "sha256": "50990ebbe8fc1256805869f6e36357b1212f7fa0e4789d521424550d22a8560d",
+      "size": 20086
     },
     {
       "path": "research/dlt-exclusion-disposition-2026-12-21.md",
