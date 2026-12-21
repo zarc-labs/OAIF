@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "09f3b047581b320fe0f7a7bbbd9c8e3a8092bbc1",
+  "source_revision": "f5449bf26c5c511b18da57bc768d7f0c04d7d541",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -1016,6 +1016,11 @@
       "path": "research/reference-audit-2026-12-20.md",
       "sha256": "6cc9ffabdf8bfc8582490ec3030b09d76ada0a242b695e8b7bd9b4099b3f77f6",
       "size": 56935
+    },
+    {
+      "path": "research/regional-standards-tcsae-ais-2026-12-21.md",
+      "sha256": "0e69b4157e22309a5ea7f4d915c3e9216eceacdc2661ece0dbeca6b673d8a57d",
+      "size": 25479
     },
     {
       "path": "research/third-party-inventory-2026-12-20/README.md",
