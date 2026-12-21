@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "6c90f9a86de91f281c5aebb22e749c8ef91e673f",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -1008,6 +1008,11 @@
       "size": 101581
     },
     {
+      "path": "research/normative-admission-readiness-2026-12-21.md",
+      "sha256": "44c1a77eba287ae614747a3dc20b196715b33d880dc3e5efb34df0980c81eda8",
+      "size": 30066
+    },
+    {
       "path": "research/oem-interface-evaluation-2026-12-20/build_oem_interface_evaluation.py",
       "sha256": "fe124f9c496b1f6354e1f7a5ce4c2fd4f48566f97b3217e865861998268a2ed0",
       "size": 102189
@@ -1016,6 +1021,11 @@
       "path": "research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
       "sha256": "05a5d2087ccb97259e4eea194446fb8a83b5609d58c1382e5e65868092d59330",
       "size": 342150
+    },
+    {
+      "path": "research/qualification-campaign-plan-2026-12-21.md",
+      "sha256": "f2126884f35b356d578c902b0d9b6e51c68db348f5622e67334e73a4d897a740",
+      "size": 13568
     },
     {
       "path": "research/reference-audit-2026-12-20.md",
