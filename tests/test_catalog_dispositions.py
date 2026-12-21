@@ -1,14 +1,19 @@
-"""Disposition locks for the two dated records under ``research/`` recorded 2026-12-21.
+"""Disposition locks for the dated records under ``research/`` recorded 2026-12-21.
 
 ``research/dlt-exclusion-disposition-2026-12-21.md`` records DLT as a deliberate exclusion with no
 catalogue row, and ``research/catalog-test-inventory-2026-12-21.md`` records the measured
 test-coverage classification of every ``bindings/catalog.json`` row, including the FlexRay/FIBEX
-row's name-only disposition (decision D-05). These locks hold the measurements the records rest
-on, so a future change cannot silently reverse a recorded decision: landing an implementation or
-admitting a row must move the catalogue row, the catalogue census and the dated record together.
-Every absence asserted here runs a positive control in the same block, because an empty probe
-result is only a measurement when the same probe is shown to find what exists. This module names
-the technologies it locks, so the tests-surface scans below exclude it by name and say so.
+row's name-only disposition (decision D-05). ``research/sovd-attribution-amendment-2026-12-21.md``
+records the drafted SOVD attribution amendment — ISO 17978 and Eclipse OpenSOVD naming for the
+``SOVD`` row, filed as issue #344 — as a draft beside the OTX/SOVD slice plan in
+``research/otx-sovd-slice-plan-2026-12-21.md``, which this module does not lock: the plan admits
+no slice, and the inventory lock below already trips if either diagnostic row moves state. These
+locks hold the measurements the records rest on, so a future change cannot silently reverse a
+recorded decision: landing an implementation or admitting a row must move the catalogue row, the
+catalogue census and the dated record together. Every absence asserted here runs a positive
+control in the same block, because an empty probe result is only a measurement when the same probe
+is shown to find what exists. This module names the technologies it locks, so the tests-surface
+scans below exclude it by name and say so.
 """
 
 import json
@@ -22,6 +27,7 @@ from oaif.contract import ROOT
 CATALOG = ROOT / "bindings" / "catalog.json"
 DLT_RECORD = ROOT / "research" / "dlt-exclusion-disposition-2026-12-21.md"
 INVENTORY_RECORD = ROOT / "research" / "catalog-test-inventory-2026-12-21.md"
+AMENDMENT_RECORD = ROOT / "research" / "sovd-attribution-amendment-2026-12-21.md"
 PROVENANCE = "DELEGATED_AGENT_DECISIONS_2026-12-21"
 SELF = Path(__file__).name
 
@@ -154,6 +160,40 @@ class InventoryClassificationLock(unittest.TestCase):
                         "inventory record")
         for rid in sorted(loose_zero):
             self.assertIn(rid, inventory, f"{rid} dropped out of the inventory record's list")
+
+
+class SovdAttributionLock(unittest.TestCase):
+    """The SOVD attribution amendment is drafted, not landed: the frozen row keeps the measured
+    absence until a superseding record lands it."""
+
+    def test_sovd_attribution_is_drafted_not_landed(self):
+        row = next(e for e in entries() if e["id"] == "SOVD")
+        self.assertEqual(row["state"], "PLANNED_NOT_TESTED",
+                         "the SOVD row moved state; the attribution amendment record, the slice "
+                         "plan and the catalogue census must move with it")
+        self.assertEqual(row["evidence_basis"], "NO_SLICE_RECORDED")
+        self.assertIsNone(row["profile"])
+        self.assertIsNone(row["exercise_kind"])
+        # The measured attribution gap, with the control in the same block: the probe form finds
+        # SOME/IP and ISO 15118 in the same file, so the empty 17978/OpenSOVD result is a
+        # measurement and not a probe that reads nothing.
+        catalog = CATALOG.read_text(encoding="utf-8")
+        gap = re.compile(r"\b(?:17978|opensovd)\b", re.I)
+        control = re.compile(r"\b(?:SOME/IP|15118)\b")
+        self.assertEqual(gap.findall(catalog), [],
+                         "the SOVD attribution landed in the catalogue; the drafted amendment "
+                         "must be superseded by a landed record and this lock moved with it")
+        self.assertTrue(control.search(catalog),
+                        "the control probe found nothing, so the absence above proves nothing "
+                        "about the probe")
+        # The drafted record stays committed, carries its provenance and names what it amends.
+        self.assertTrue(AMENDMENT_RECORD.is_file(),
+                        "the SOVD attribution amendment record is missing")
+        record = AMENDMENT_RECORD.read_text(encoding="utf-8")
+        self.assertIn(PROVENANCE, record, "the amendment record lost its provenance header")
+        self.assertIn("Named next action", record, "the amendment record lost its next action")
+        self.assertIn("17978", record, "the amendment record no longer names ISO 17978")
+        self.assertIn("OpenSOVD", record, "the amendment record no longer names Eclipse OpenSOVD")
 
 
 if __name__ == "__main__":

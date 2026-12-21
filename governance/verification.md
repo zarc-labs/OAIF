@@ -98,10 +98,10 @@ to be re-derived in the same change. Nothing here is an independent review, an a
 qualification or a release decision.
 
 As derived on 2026-12-20 from the tree carrying this file, and re-derived on 2026-12-21 when the
-disposition tranche landed: the candidate global catalog contains 120
+disposition and SOVD attribution tranches landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 928 test methods,
+the completion gate stays BLOCKED. The consolidated suite in this tree is 929 test methods,
 counted by the same `def test_` rule `tests/test_spec_claims.py` gates this sentence with, so the
 figure moves with the suite instead of drifting from it.
 
