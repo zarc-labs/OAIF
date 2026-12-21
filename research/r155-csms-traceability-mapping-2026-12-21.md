@@ -179,4 +179,7 @@ EOF
 
 Expected at `9540a15`: R155 → 0, 155 → 0, SOME/IP → 6, ISO 15118 → 5,
 zzznotatechnology → 0, entries → 120, baseline rows → 415,
-gate_ready → 0, independently_verified → 0, QUALIFIED → 0.
+gate_ready → 0, independently_verified → 0, QUALIFIED → 0. Re-running the same block at the
+tip of this tranche's branch yields baseline rows → 416 (the republish adds one pinned file,
+this note itself; a freeze manifest cannot pin its own future bytes). All other figures hold
+at either revision.
