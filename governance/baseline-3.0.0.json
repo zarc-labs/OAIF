@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "2f1d83805f095469ff9f6d0a070ff339e4724516",
-  "last_settled_verdict_run": 50694391665,
+  "source_revision": "d8ef1284af1ffd060796198545332bb93b1752f4",
+  "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
-  "last_settled_verdict_revision": "833f7f10480d9732f0c1c2c2d37532d46a919ddc",
+  "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -664,13 +664,13 @@
     },
     {
       "path": "governance/design-freeze.md",
-      "sha256": "1858a5c6b4f216cd11a8c34405437e463789de1f6cf81ac4910cc48b2fac4309",
-      "size": 8528
+      "sha256": "498a9fab838ef11bb88b765f163dd06bb02714f5df7294b36de136304ee740f6",
+      "size": 8634
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "16d94768e2555faf8bbaaf149725b09a805fcf1513dec16460b6fdeb9c721ed7",
-      "size": 9153
+      "sha256": "baf3f55074ffb7ccdd22572f95e3332b68e731a6549a845dee8087cc9a4c27b9",
+      "size": 9482
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -694,8 +694,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "f43f00b37b211eb6792bc5dc8e1aee65131ef2b34133979fdcd2d25f93ab44b0",
-      "size": 143673
+      "sha256": "1b8e8e095676751137bba5d6bcd6750612cc8c25704ffcf179bc5508bb021fe9",
+      "size": 147124
     },
     {
       "path": "oaif/__init__.py",
