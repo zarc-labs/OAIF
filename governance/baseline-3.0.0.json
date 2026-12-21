@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "f12b0fab2b6d20c177c3b14cda9afa21e0743cd1",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -1016,6 +1016,11 @@
       "path": "research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
       "sha256": "05a5d2087ccb97259e4eea194446fb8a83b5609d58c1382e5e65868092d59330",
       "size": 342150
+    },
+    {
+      "path": "research/planned-row-binding-scope-drafts-2026-12-21.md",
+      "sha256": "4ffcdd4495adc034b256898211aaf0dce4a7a00d9bfd2261b73768aa7efe7544",
+      "size": 24184
     },
     {
       "path": "research/reference-audit-2026-12-20.md",
