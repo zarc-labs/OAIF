@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "d472915346cef247e8845310a3b8bcd3ceaaacea",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -1046,6 +1046,11 @@
       "path": "research/third-party-inventory-2026-12-20/third-party-inventory.cdx.json",
       "sha256": "d8063eed91fa231862449a81f104caf9ecf4329e33490d6102e7ff17e3ceeb67",
       "size": 215213
+    },
+    {
+      "path": "research/update-lifecycle-interface-semantics-2026-12-21.md",
+      "sha256": "5c0f26edfb16cdbe421adcc7e2afccfaa76a175af129b441a65c6fbc50b1edff",
+      "size": 15898
     },
     {
       "path": "schemas/README.md",
