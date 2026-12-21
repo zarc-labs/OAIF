@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "307aa3f1ace87766a6045800a19ff90f15d60941",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -976,6 +976,26 @@
       "path": "requirements.txt",
       "sha256": "034be3d9459b186e25d901a6926e22fa1689929b6e145147a0441bdba57b02fb",
       "size": 233
+    },
+    {
+      "path": "research/ai-hpc-platform-probes-2026-12-21.md",
+      "sha256": "07c514b504c3ab89c947bb844ebda8877d484822fcbc03e6796b4be694517553",
+      "size": 7147
+    },
+    {
+      "path": "research/ai-hpc-slice-design-opencl-2026-12-21.md",
+      "sha256": "5f8553088c4f71285fab4633281aeed36da0af29c79b2be4c8bd176f15d0cdd9",
+      "size": 7477
+    },
+    {
+      "path": "research/ai-hpc-slice-design-sycl-2026-12-21.md",
+      "sha256": "4442e6c2d714556113ed0ea14c2fa1cb23399a4368db93c6c705b8703141c333",
+      "size": 6482
+    },
+    {
+      "path": "research/ai-hpc-slice-design-vulkan-2026-12-21.md",
+      "sha256": "27f6b818f7648f05c77bec807a80a2ff9574603e73574059d486fcaef552b75a",
+      "size": 6840
     },
     {
       "path": "research/catalog-test-inventory-2026-12-21.md",
