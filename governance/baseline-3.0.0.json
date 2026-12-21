@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "e50e94be0f8852b157f7411e4ca0944faae84b5e",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -1006,6 +1006,11 @@
       "path": "research/global-sdv-coverage-2026-12-18/dispositions.md",
       "sha256": "088d5c39a84dff05c17f6c691f0b9dce7b3d3af05aade275bdc654e9865b2814",
       "size": 101581
+    },
+    {
+      "path": "research/global-sdv-coverage-2026-12-18/refine-existing-drafts-2026-12-21.md",
+      "sha256": "59b1d1da1b331e888fcd01473d5c2cd0b32462c59f7d6f15486d8d303e7aa5c7",
+      "size": 38272
     },
     {
       "path": "research/oem-interface-evaluation-2026-12-20/build_oem_interface_evaluation.py",
