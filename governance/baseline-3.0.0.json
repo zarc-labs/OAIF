@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "d8ef1284af1ffd060796198545332bb93b1752f4",
+  "source_revision": "09f3b047581b320fe0f7a7bbbd9c8e3a8092bbc1",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -74,8 +74,8 @@
     },
     {
       "path": ".github/workflows/verify-portable.yml",
-      "sha256": "5b74e15e99a6762be9037860e3b464ebeb8bd50450c2bac77d50337262b3b859",
-      "size": 17929
+      "sha256": "3f4b558332dfd41587ea65e1b71ce74986449f6bdcd2a039cb079cd8d7bb4d0e",
+      "size": 17969
     },
     {
       "path": ".github/workflows/verify-typing.yml",
@@ -659,8 +659,8 @@
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "26904ca31391d88e141f48ae398cdbdbbec20e20c2a91635520d542651e6d45e",
-      "size": 783999
+      "sha256": "3f3e8cbecdd90cd460a4e5ed7ba6f558e9a8cda131775f6c291efdf51a75e248",
+      "size": 784341
     },
     {
       "path": "governance/design-freeze.md",
@@ -694,8 +694,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "1b8e8e095676751137bba5d6bcd6750612cc8c25704ffcf179bc5508bb021fe9",
-      "size": 147124
+      "sha256": "05920e96cb585c9fe305b606fc22a1bd53642235734667a957d8aba4741f7065",
+      "size": 147190
     },
     {
       "path": "oaif/__init__.py",
@@ -976,6 +976,16 @@
       "path": "requirements.txt",
       "sha256": "034be3d9459b186e25d901a6926e22fa1689929b6e145147a0441bdba57b02fb",
       "size": 233
+    },
+    {
+      "path": "research/catalog-test-inventory-2026-12-21.md",
+      "sha256": "18dfd28cfece4a24ed383199656af17d25c1106a3692538152f9bbc8566a6d14",
+      "size": 6057
+    },
+    {
+      "path": "research/dlt-exclusion-disposition-2026-12-21.md",
+      "sha256": "77c160d5c22dc3a7e5a25184df159810ca3e9d86c25171abe890eac839504a26",
+      "size": 5372
     },
     {
       "path": "research/global-sdv-coverage-2026-12-18/README.md",
@@ -1314,8 +1324,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "f9df9e5657b83c2c21aebb574dcb7058c3741a02740f5c88d64a2058ab493354",
-      "size": 98006
+      "sha256": "ab771b7c5ecd7abae4dd24aad5ca8154503f0839363938b66732f0630dcee88c",
+      "size": 98780
     },
     {
       "path": "specification/review-values.md",
@@ -1761,6 +1771,11 @@
       "path": "tests/test_canonicalisation_differential.py",
       "sha256": "b985a45e805b676f665ec0cedf3eeb3625c79d4843cbfbfd43f25140ca77d1a9",
       "size": 47554
+    },
+    {
+      "path": "tests/test_catalog_dispositions.py",
+      "sha256": "8b33856f842bf31a212f5f69f78d96596a0fc129fb620db070fc9d248c632175",
+      "size": 8841
     },
     {
       "path": "tests/test_cli_surface.py",
