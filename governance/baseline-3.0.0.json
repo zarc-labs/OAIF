@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "d24e131d7b7de381edb0b0649250abcbca822eba",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -983,6 +983,11 @@
       "size": 6057
     },
     {
+      "path": "research/dds-tsn-mapping-note-2026-12-21.md",
+      "sha256": "b2e8fab7d943de075f5db5bce760f2678355e8428b527e19bb69e457193ffe5a",
+      "size": 7898
+    },
+    {
       "path": "research/dlt-exclusion-disposition-2026-12-21.md",
       "sha256": "77c160d5c22dc3a7e5a25184df159810ca3e9d86c25171abe890eac839504a26",
       "size": 5372
@@ -1016,6 +1021,11 @@
       "path": "research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
       "sha256": "05a5d2087ccb97259e4eea194446fb8a83b5609d58c1382e5e65868092d59330",
       "size": 342150
+    },
+    {
+      "path": "research/opc-ua-fx-tracking-2026-12-21.md",
+      "sha256": "ee38682d209ae2151aaf0cb1f72b9756f590a90e130d19c2cfeeb03896e11e6c",
+      "size": 8056
     },
     {
       "path": "research/reference-audit-2026-12-20.md",
