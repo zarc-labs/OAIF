@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "1d4c6e78867a5d43148b75030eb731783cae760b",
+  "source_revision": "983f716cc123ebf221c5d25a5d6f9b8e289d007c",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -1454,8 +1454,8 @@
     },
     {
       "path": "specification/architecture.md",
-      "sha256": "2ea739688af206d453dc3b345327bff50dc6efb52086332bb70e8287bfa5832c",
-      "size": 28324
+      "sha256": "16af2807e4078191f0989788c696aceb57863c14aacdcd9365e819863bbe4a10",
+      "size": 28466
     },
     {
       "path": "specification/assurance.md",
@@ -1914,8 +1914,8 @@
     },
     {
       "path": "tests/test_architecture_inventory.py",
-      "sha256": "6e11b9778585f7aee269381cdd7f7d0e69ec8f9ed088cd98caee4d825ef065c3",
-      "size": 28221
+      "sha256": "425a823c9573b0c094c0765e0fddce10e01299984f8d07faae2f860181b230f6",
+      "size": 28222
     },
     {
       "path": "tests/test_artifact_classes.py",
