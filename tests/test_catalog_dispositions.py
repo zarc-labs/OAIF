@@ -135,12 +135,16 @@ class InventoryClassificationLock(unittest.TestCase):
                          "an executable slice lost its literal test reference")
         # WIT-WASI is exercised through the registry iteration, not a literal: the iteration line
         # is the coverage, and the sibling literal beside it is the control proving the scan reads
-        # the file.
-        self.assertIn("wit_property_u32", models.PROFILES)
+        # the file. The profile id is read from the catalogue row and never spelled in this module:
+        # this file is part of the tree the completion register's exercise census walks, and a
+        # profile id written here would become the exercise evidence that census looks for -- the
+        # hazard tests/test_completion_register.py documents for itself and states here by rule.
+        wit = next(e for e in rows if e["id"] == "WIT-WASI")
+        self.assertIn(wit["profile"], models.PROFILES)
         bindings = texts["test_model_bindings.py"]
         self.assertIn("for profile,(kind,_) in models.PROFILES.items()", bindings)
         self.assertIn("ifex_event_u32", bindings)
-        self.assertNotIn("wit_property_u32", bindings)
+        self.assertNotIn(wit["profile"], bindings)
         # The loose tier's never-mentioned rows stay planned targets and stay named in the record.
         loose_zero = {e["id"] for e in rows if not referenced(e, texts, loose=True)}
         inventory = INVENTORY_RECORD.read_text(encoding="utf-8")
