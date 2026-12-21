@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "9e7fccf443e0c83623263f651eb13c29fbedf042",
+  "source_revision": "8da5d91a29ac2b4583f476f0a5ca415e55a8ae14",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -983,9 +983,54 @@
       "size": 233
     },
     {
+      "path": "research/ai-hpc-platform-probes-2026-12-21.md",
+      "sha256": "07c514b504c3ab89c947bb844ebda8877d484822fcbc03e6796b4be694517553",
+      "size": 7147
+    },
+    {
+      "path": "research/ai-hpc-slice-design-opencl-2026-12-21.md",
+      "sha256": "5f8553088c4f71285fab4633281aeed36da0af29c79b2be4c8bd176f15d0cdd9",
+      "size": 7477
+    },
+    {
+      "path": "research/ai-hpc-slice-design-sycl-2026-12-21.md",
+      "sha256": "4442e6c2d714556113ed0ea14c2fa1cb23399a4368db93c6c705b8703141c333",
+      "size": 6482
+    },
+    {
+      "path": "research/ai-hpc-slice-design-vulkan-2026-12-21.md",
+      "sha256": "27f6b818f7648f05c77bec807a80a2ff9574603e73574059d486fcaef552b75a",
+      "size": 6840
+    },
+    {
+      "path": "research/arxml-binding-drafts-2026-12-21.md",
+      "sha256": "d478d8fa0de20baab333ba198f81772bf5b55cb43afade6395d4c8930b9dfc99",
+      "size": 14773
+    },
+    {
+      "path": "research/asam-family-gap-draft-2026-12-21.md",
+      "sha256": "5567e5c1564a8aa18646bdb3eefb1a0b8e17e77bdae7184977348be0686fea4a",
+      "size": 18978
+    },
+    {
+      "path": "research/binding-depth-model-2026-12-21.md",
+      "sha256": "c261030a7a6346b72561587c45487a2ad77a236db2ab397555364a3dcd344a85",
+      "size": 26576
+    },
+    {
       "path": "research/catalog-test-inventory-2026-12-21.md",
       "sha256": "18dfd28cfece4a24ed383199656af17d25c1106a3692538152f9bbc8566a6d14",
       "size": 6057
+    },
+    {
+      "path": "research/covesa-uservices-viss-kuksa-mapping-2026-12-21.md",
+      "sha256": "50990ebbe8fc1256805869f6e36357b1212f7fa0e4789d521424550d22a8560d",
+      "size": 20086
+    },
+    {
+      "path": "research/dds-tsn-mapping-note-2026-12-21.md",
+      "sha256": "b2e8fab7d943de075f5db5bce760f2678355e8428b527e19bb69e457193ffe5a",
+      "size": 7898
     },
     {
       "path": "research/dlt-exclusion-disposition-2026-12-21.md",
@@ -996,6 +1041,11 @@
       "path": "research/eclipse-platform-mapping-2026-12-21.md",
       "sha256": "b9b49fc7d830ef49d6bf61ecaea411c833912132fc629844ce96fce67366bf90",
       "size": 15780
+    },
+    {
+      "path": "research/flexray-isobus-slice-plan-2026-12-21.md",
+      "sha256": "e5fe2d57d6d17deff17d494ac2dbb5bdfa0e07a7df7c723f5377d740942c529f",
+      "size": 17250
     },
     {
       "path": "research/global-sdv-coverage-2026-12-18/README.md",
@@ -1013,6 +1063,31 @@
       "size": 101581
     },
     {
+      "path": "research/global-sdv-coverage-2026-12-18/refine-existing-drafts-2026-12-21.md",
+      "sha256": "59b1d1da1b331e888fcd01473d5c2cd0b32462c59f7d6f15486d8d303e7aa5c7",
+      "size": 38272
+    },
+    {
+      "path": "research/gsdv-47-obligation-refinement-draft-2026-12-21.md",
+      "sha256": "74cc244879a03adb2b0d101015ebecb273105f270d2cb92717ea777d6e66e353",
+      "size": 6674
+    },
+    {
+      "path": "research/gsdv-new-requirement-drafts-2026-12-21.md",
+      "sha256": "f8bcf528b5a64eff3fbf74a42775ff31886897b04878321a8300959074dbf596",
+      "size": 32281
+    },
+    {
+      "path": "research/independent-conformance-program-design-2026-12-21.md",
+      "sha256": "964db62debb5726dd75c08d25defc923806ac154418d0fcde083c3188fabb545",
+      "size": 24842
+    },
+    {
+      "path": "research/normative-admission-readiness-2026-12-21.md",
+      "sha256": "44c1a77eba287ae614747a3dc20b196715b33d880dc3e5efb34df0980c81eda8",
+      "size": 30066
+    },
+    {
       "path": "research/oem-interface-evaluation-2026-12-20/build_oem_interface_evaluation.py",
       "sha256": "fe124f9c496b1f6354e1f7a5ce4c2fd4f48566f97b3217e865861998268a2ed0",
       "size": 102189
@@ -1023,9 +1098,29 @@
       "size": 342150
     },
     {
+      "path": "research/opc-ua-fx-tracking-2026-12-21.md",
+      "sha256": "ee38682d209ae2151aaf0cb1f72b9756f590a90e130d19c2cfeeb03896e11e6c",
+      "size": 8056
+    },
+    {
       "path": "research/otx-sovd-slice-plan-2026-12-21.md",
       "sha256": "13631fa846de870f40801bc26355feb00e70b0159649e1488069dfe6e3cd0021",
       "size": 5844
+    },
+    {
+      "path": "research/planned-row-binding-scope-drafts-2026-12-21.md",
+      "sha256": "4ffcdd4495adc034b256898211aaf0dce4a7a00d9bfd2261b73768aa7efe7544",
+      "size": 24184
+    },
+    {
+      "path": "research/qualification-campaign-plan-2026-12-21.md",
+      "sha256": "f2126884f35b356d578c902b0d9b6e51c68db348f5622e67334e73a4d897a740",
+      "size": 13568
+    },
+    {
+      "path": "research/r155-csms-traceability-mapping-2026-12-21.md",
+      "sha256": "7ad156b69274d61898b978fe707c05f527432f24678c798e69b5c5ff459ab7f1",
+      "size": 13670
     },
     {
       "path": "research/reference-audit-2026-12-20.md",
@@ -1041,6 +1136,16 @@
       "path": "research/regional-standards-tcsae-ais-2026-12-21.md",
       "sha256": "0e69b4157e22309a5ea7f4d915c3e9216eceacdc2661ece0dbeca6b673d8a57d",
       "size": 25479
+    },
+    {
+      "path": "research/safety-attribute-vocabulary-draft-2026-12-21.md",
+      "sha256": "baea0a6d797a9e69642807eb5138bf8ec1e3a87337898eb66d57f22420e95408",
+      "size": 13845
+    },
+    {
+      "path": "research/soafee-deployment-interface-scoping-2026-12-21.md",
+      "sha256": "69219a1ecccbca310a54da327be8f0a37ebd2ab1e3040261ae805bb614736fef",
+      "size": 13014
     },
     {
       "path": "research/sovd-attribution-amendment-2026-12-21.md",
@@ -1086,6 +1191,21 @@
       "path": "research/third-party-inventory-2026-12-20/third-party-inventory.cdx.json",
       "sha256": "d8063eed91fa231862449a81f104caf9ecf4329e33490d6102e7ff17e3ceeb67",
       "size": 215213
+    },
+    {
+      "path": "research/update-lifecycle-interface-semantics-2026-12-21.md",
+      "sha256": "5c0f26edfb16cdbe421adcc7e2afccfaa76a175af129b441a65c6fbc50b1edff",
+      "size": 15898
+    },
+    {
+      "path": "research/wot-td2-binding-registry-tracking-2026-12-21.md",
+      "sha256": "30dcc799729b2bc70bc47aa97807374ce7ab0f6d3c90121a0b658d1d7d2b6ef5",
+      "size": 10877
+    },
+    {
+      "path": "research/wot-td2-oaif-mapping-draft-2026-12-21.md",
+      "sha256": "44460d76042c5bfbd3a26b43a81e83d9ba1c07ac62f6cd525ce253c2fcab6f23",
+      "size": 7498
     },
     {
       "path": "schemas/README.md",
