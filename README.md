@@ -134,7 +134,7 @@ OAIF describes public contracts; ZARC is a candidate reference runtime and engin
 The binding catalog derives 73 executable reference slices across 120 technology targets, split
 15 wire, 8 restricted model and 50 native API/ABI. They are deliberately narrow and are tested as
 reference slices, not complete native protocol conformance, and 0 entries are fully qualified: all
-103 targets remain in the qualification backlog. See the [global catalog](bindings/catalog.json)
+120 targets remain in the qualification backlog. See the [global catalog](bindings/catalog.json)
 and the derived current snapshot in the [verification boundary](governance/verification.md).
 
 This is a proposed OAIF 3.0.0 baseline developed as a fresh design. It does not provide historical API support, migration shims or old release artifacts. Past tags and Git history are not rewritten. No existing product pin is changed. Publication, normative admission, external licensing clearance, independent review, interoperability qualification, product acceptance, safety certification and production readiness are **not established**. See [release gates](governance/release-gates.json).
