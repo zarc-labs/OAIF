@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "5030002924a7499660425f53f52cddb9b91dfc50",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -976,6 +976,11 @@
       "path": "requirements.txt",
       "sha256": "034be3d9459b186e25d901a6926e22fa1689929b6e145147a0441bdba57b02fb",
       "size": 233
+    },
+    {
+      "path": "research/arxml-binding-drafts-2026-12-21.md",
+      "sha256": "d478d8fa0de20baab333ba198f81772bf5b55cb43afade6395d4c8930b9dfc99",
+      "size": 14773
     },
     {
       "path": "research/catalog-test-inventory-2026-12-21.md",
