@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "5393978c8c4572ee8045e0178286e77f2b365064",
+  "source_revision": "09f3b047581b320fe0f7a7bbbd9c8e3a8092bbc1",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -74,8 +74,8 @@
     },
     {
       "path": ".github/workflows/verify-portable.yml",
-      "sha256": "5b74e15e99a6762be9037860e3b464ebeb8bd50450c2bac77d50337262b3b859",
-      "size": 17929
+      "sha256": "3f4b558332dfd41587ea65e1b71ce74986449f6bdcd2a039cb079cd8d7bb4d0e",
+      "size": 17969
     },
     {
       "path": ".github/workflows/verify-typing.yml",
@@ -659,8 +659,8 @@
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "366b9ea74e3fc1ba5e0256524a67bd036be22696422646678450d50043e0ebf1",
-      "size": 784146
+      "sha256": "3f3e8cbecdd90cd460a4e5ed7ba6f558e9a8cda131775f6c291efdf51a75e248",
+      "size": 784341
     },
     {
       "path": "governance/design-freeze.md",
@@ -1324,8 +1324,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "f9df9e5657b83c2c21aebb574dcb7058c3741a02740f5c88d64a2058ab493354",
-      "size": 98006
+      "sha256": "ab771b7c5ecd7abae4dd24aad5ca8154503f0839363938b66732f0630dcee88c",
+      "size": 98780
     },
     {
       "path": "specification/review-values.md",
