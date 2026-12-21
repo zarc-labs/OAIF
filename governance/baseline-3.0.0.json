@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "4b5953028974b05f4471738cadf2e7e18498fe94",
+  "source_revision": "9e7fccf443e0c83623263f651eb13c29fbedf042",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -664,8 +664,8 @@
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "3f3e8cbecdd90cd460a4e5ed7ba6f558e9a8cda131775f6c291efdf51a75e248",
-      "size": 784341
+      "sha256": "de1e06de67897dbe56dcabf99c50471d5cc978b17f7da8b550545ff9362e3647",
+      "size": 784429
     },
     {
       "path": "governance/design-freeze.md",
@@ -699,8 +699,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "05920e96cb585c9fe305b606fc22a1bd53642235734667a957d8aba4741f7065",
-      "size": 147190
+      "sha256": "144f01c0ee99ab2d01ba7a5ae0f844b4e0e5df6c46c522845bd670177a58f90b",
+      "size": 147212
     },
     {
       "path": "oaif/__init__.py",
@@ -1023,6 +1023,11 @@
       "size": 342150
     },
     {
+      "path": "research/otx-sovd-slice-plan-2026-12-21.md",
+      "sha256": "13631fa846de870f40801bc26355feb00e70b0159649e1488069dfe6e3cd0021",
+      "size": 5844
+    },
+    {
       "path": "research/reference-audit-2026-12-20.md",
       "sha256": "6cc9ffabdf8bfc8582490ec3030b09d76ada0a242b695e8b7bd9b4099b3f77f6",
       "size": 56935
@@ -1036,6 +1041,11 @@
       "path": "research/regional-standards-tcsae-ais-2026-12-21.md",
       "sha256": "0e69b4157e22309a5ea7f4d915c3e9216eceacdc2661ece0dbeca6b673d8a57d",
       "size": 25479
+    },
+    {
+      "path": "research/sovd-attribution-amendment-2026-12-21.md",
+      "sha256": "58d560584b5d48496a0401f215bdceada52e5b488ac24a163706570a9cb1cc02",
+      "size": 5934
     },
     {
       "path": "research/spec-gap-drafts-2026-12-21/README.md",
@@ -1369,8 +1379,8 @@
     },
     {
       "path": "specification/requirements.md",
-      "sha256": "ab771b7c5ecd7abae4dd24aad5ca8154503f0839363938b66732f0630dcee88c",
-      "size": 98780
+      "sha256": "c7d043fc468b0305763859f42d1ab66e643c689bf19c229b31724c846756303a",
+      "size": 99125
     },
     {
       "path": "specification/review-values.md",
@@ -1819,8 +1829,8 @@
     },
     {
       "path": "tests/test_catalog_dispositions.py",
-      "sha256": "8b33856f842bf31a212f5f69f78d96596a0fc129fb620db070fc9d248c632175",
-      "size": 8841
+      "sha256": "efda2dec7fc979c7859363356b6febf9f0f85ff34048b04b811e0e1fff701df7",
+      "size": 11556
     },
     {
       "path": "tests/test_cli_surface.py",
