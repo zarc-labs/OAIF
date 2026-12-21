@@ -26,7 +26,7 @@ assessed by the checker.
 A second workflow exists and gates nothing: `.github/workflows/shared-free-quality-review.yml`
 is a `workflow_dispatch`-only caller of the organization's shared read-only advisory review,
 pinned by commit to
-`zarc-labs/.github/.github/workflows/shared-free-quality-review.yml@c274b6b43efcc26043f8bc4026ad30e547c53c19`
+`zarc-labs/.github/.github/workflows/shared-free-quality-review.yml@bdde780e70b84889f577b91e06fbb768715ab2cb`
 with `permissions: contents: read`. It writes a job summary and counts findings without failing, so
 it cannot influence the consolidated verdict above, and no release or protection requirement depends
 on it. It carries no claim of independent review, admission, qualification or release authorization.

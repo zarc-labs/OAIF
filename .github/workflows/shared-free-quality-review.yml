@@ -4,7 +4,10 @@ name: Shared free quality review
 # OAIF-DISPATCH-ONLY: deliberate on-demand advisory entry point. Nothing in this repository calls
 # this file and no trigger in it fires automatically. Its single job delegates to the organisation's
 # reusable advisory review, pinned by commit to
-# zarc-labs/.github/.github/workflows/shared-free-quality-review.yml@c274b6b43efcc26043f8bc4026ad30e547c53c19,
+# zarc-labs/.github/.github/workflows/shared-free-quality-review.yml@bdde780e70b84889f577b91e06fbb768715ab2cb,
+# advanced on 2026-12-21 from c274b6b43efcc26043f8bc4026ad30e547c53c19 because the organisation
+# workflow's only step changed its checkout action from v4.2.2 to v7.0.1 and the older pin meant
+# that fix reached no execution; measured, the range moves exactly one line of callable surface.
 # and the delegation grants permissions: contents: read with no with block and no secrets block, so
 # the wrapper hands the organisation-side review neither an input nor a credential surface.
 #
@@ -35,4 +38,4 @@ permissions:
 
 jobs:
   quality:
-    uses: zarc-labs/.github/.github/workflows/shared-free-quality-review.yml@c274b6b43efcc26043f8bc4026ad30e547c53c19
+    uses: zarc-labs/.github/.github/workflows/shared-free-quality-review.yml@bdde780e70b84889f577b91e06fbb768715ab2cb
