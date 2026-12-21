@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "ad287dc0786d2244940a314e5c51fb70cd38831a",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -976,6 +976,11 @@
       "path": "requirements.txt",
       "sha256": "034be3d9459b186e25d901a6926e22fa1689929b6e145147a0441bdba57b02fb",
       "size": 233
+    },
+    {
+      "path": "research/binding-depth-model-2026-12-21.md",
+      "sha256": "c261030a7a6346b72561587c45487a2ad77a236db2ab397555364a3dcd344a85",
+      "size": 26576
     },
     {
       "path": "research/catalog-test-inventory-2026-12-21.md",
