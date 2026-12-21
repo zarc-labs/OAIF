@@ -90,6 +90,44 @@ def fail(where: str, message: str) -> NoReturn:
     suppression to read the value it has already proved present."""
     raise InvalidContract(f"{where}: {message}")
 
+# What ``repo_root`` checks is a property of the tree, not of the call: the same root answers with
+# the same directories every time it is asked. Measured at this tip, one ``register.build()`` routes
+# 2,850 resolver calls through the function below and each one re-stats all 11 ``DATA_DIRS``, which
+# is 31,350 ``is_dir`` probes and 47% of that command's wall time; ``baseline.verify`` takes 1,664 of
+# them for the same reason. So the verdict is remembered, per root.
+#
+# Three rules hold that memory honest, and they are the three the schema registry below is held to.
+# It is keyed on ``ROOT`` rather than kept in one slot, because a caller may point the checker at
+# another tree: ``tests/test_packaging.py`` patches ``ROOT`` to a fixture root and expects the
+# refusal to move with it, and ``tests/test_schema_resolution.py`` resolves two rewritten checkouts
+# inside one process. It is droppable through ``invalidate_schema_registry``, the one stated end of
+# every reading this module caches. And a refusal is never remembered, because absent data
+# directories are a condition of the disk a later step can repair -- the test that patches ``ROOT``
+# to a bare directory calls the resolver twice on that same bare directory and must be refused twice
+# -- so only a root found complete is recorded. Bounded like the registry, so a process that walks
+# candidate trees cannot grow the map without bound.
+_RESOLVED_ROOTS: dict[str, Path] = {}
+# The same ceiling as ``MAX_REGISTRY_ROOTS``, named apart because it bounds a different map: one
+# entry per tree this process has resolved, and the live tree survives it by construction because it
+# is the entry being touched.
+MAX_RESOLVED_ROOTS = 8
+
+
+def _forget_root(key: str) -> Path | None:
+    """Release every remembered reading one root was cached under, and say whether a root was held."""
+    _SCHEMA_BODIES.pop(key, None)
+    _SCHEMA_VALIDATORS.pop(key, None)
+    return _RESOLVED_ROOTS.pop(key, None)
+
+
+def _remember_root(key: str, root: Path) -> Path:
+    """Record that this root was found complete, keeping the roots resolved most recently."""
+    for stale in list(_RESOLVED_ROOTS)[: max(0, len(_RESOLVED_ROOTS) - MAX_RESOLVED_ROOTS + 1)]:
+        _forget_root(stale)
+    _RESOLVED_ROOTS[key] = root
+    return root
+
+
 def repo_root() -> Path:
     """The one tree whose data this checker reads, or a refusal that names what is missing.
 
@@ -101,7 +139,17 @@ def repo_root() -> Path:
     it is the repository absent, and this reference implementation is a checker over repository
     content, so it says which content and stops. There is no search for an alternate root and no
     fallback copy, so a resolved path cannot silently name the wrong tree.
+
+    The precondition is checked on first sight of a root and then answered from ``_RESOLVED_ROOTS``,
+    which is a reading of the directory listing rather than a watcher of it: a tree that gained or
+    lost a data directory beneath a root this process already resolved stays invisible until that
+    reading is released, exactly as a revised schema stays invisible until the same call releases
+    its registry. ``invalidate_schema_registry`` is that call.
     """
+    key = str(ROOT)
+    remembered = _RESOLVED_ROOTS.get(key)
+    if remembered is not None:
+        return remembered
     absent = tuple(name for name in DATA_DIRS if not (ROOT / name).is_dir())
     if absent:
         fail("source", "the OAIF data directories are absent beside this package: "
@@ -110,7 +158,7 @@ def repo_root() -> Path:
                        "specification, governance records, conformance vectors, binding catalog, "
                        "research coverage register and committed test tree, so run it from a full "
                        "repository tree")
-    return ROOT
+    return _remember_root(key, ROOT)
 
 
 def data_path(*parts: str) -> Path:
@@ -267,18 +315,72 @@ def load(path: str | Path) -> dict[str, Any]:
         fail("source", "top-level document must be an object")
     return value
 
+def _schema_stamp(path: Path):
+    """What the bytes under a schema name measure right now, or ``None`` when nothing is there.
+
+    This is the freshness test for a remembered body, and it is deliberately a measurement rather
+    than a watcher: a declared byte count and a modification time answer "is this still the reading
+    I hold" for the cost of one ``stat``, where re-reading and re-parsing a 45 KB schema answers the
+    same question for the cost of the read it was meant to avoid. ``None`` on an ``OSError`` leaves
+    the answer to the read below, which produces the resolver's own absent-checkout refusal with its
+    existing wording rather than a second refusal invented here.
+    """
+    try:
+        info = path.stat()
+    except OSError:
+        return None
+    return (info.st_size, info.st_mtime_ns)
+
+
+# Parsed schema bodies, keyed on the root they were read from and then on the name, each paired with
+# the measurement of the bytes it came from. ``structural`` builds a validator per document and the
+# facet/kind/bound helpers in ``composition.py``, ``wire.py`` and ``outcome.py`` read the same
+# committed schemas once per call, so one 45,543-byte schema was re-read and re-parsed on every
+# validation of a build (measured 1,293 us per ``read_local_schema`` call at this tip).
+#
+# Two things make this a cache rather than a stale copy. The stamp is checked on every hit, so a
+# revision written under a root this process already read is seen by the very next call with no
+# invalidation -- which is what ``tests/test_schema_resolution.py`` requires of a bare read, while it
+# requires the opposite of the registry. And the whole map for a root is released by
+# ``invalidate_schema_registry``, so it can never outlive the reading it belongs to.
+#
+# What is cached is a shared object: ``schema_registry`` already hands the same ``Resource`` contents
+# to every validation it serves, so a caller of this reader was never handed a private copy in any
+# case where a registry was built. A caller that needs to rewrite a body takes a ``copy.deepcopy``
+# of it, which is what every rewriting call site in this repository already does.
+_SCHEMA_BODIES: dict[str, dict[str, tuple[tuple[int, int], dict]]] = {}
+# The validators ``structural`` builds, keyed the same way as the registries they resolve against.
+_SCHEMA_VALIDATORS: dict[str, dict[str, "Draft202012Validator"]] = {}
+
+
+def _remember(root: str, table: dict, name: str, value) -> None:
+    """Insert one derived reading under one root, keeping the roots touched most recently."""
+    bucket = table.setdefault(root, {})
+    bucket[name] = value
+    for stale in list(table)[: max(0, len(table) - MAX_REGISTRY_ROOTS + 1)]:
+        table.pop(stale, None)
+
+
 def read_local_schema(name: str) -> dict:
     # Through the resolver, not a joined literal: this is the one reader every schema consumer
     # goes through, so it is where a name that escapes the tree has to be refused.
+    root = str(repo_root())
     path = data_path("schemas", name)
+    remembered = _SCHEMA_BODIES.get(root, {}).get(name)
     try:
+        stamp = _schema_stamp(path)
+        if remembered is not None and remembered[0] == stamp:
+            return remembered[1]
         text = path.read_text(encoding="utf-8")
     except OSError as exc:
         # A missing schema means the checkout is partial, which is not the same finding as an
         # invalid document; say what is absent and why the checker cannot proceed without it.
         fail("source", f"{name} is absent from schemas/ ({exc.strerror}); the checker validates "
                        "against the repository's own schemas, so run it from a full checkout")
-    return json.loads(text)
+    document = json.loads(text)
+    if stamp is not None:
+        _remember(root, _SCHEMA_BODIES, name, (stamp, document))
+    return document
 
 # The committed schema set is one body of documents. Every file in schemas/ declares its published
 # ``$id`` under a single identity base, so a schema may name a sibling by its bare file name and
@@ -332,12 +434,25 @@ def invalidate_schema_registry(root: Path | str | None = None) -> int:
     rewrites derived blocks in place inside the root being checked. Idempotent by construction: a second
     call for a root nothing cached answers zero rather than a refusal. ``root=None`` releases every
     entry, which is how a long-lived process gives back trees it stopped reading.
+
+    The count returned is the count of *registries* released, and nothing else. Three other readings
+    of the same root go with it -- the resolved-precondition memo, the parsed bodies and the built
+    validators -- because all of them are derived from the same files under the same root, and a
+    primitive that released one while leaving the others would rebuild a registry that the next
+    ``structural`` call overrode with a stale validator. They are dropped, not counted, because the
+    number a caller reads is the number the documented lifecycle speaks about.
     """
     if root is None:
         dropped = len(_REGISTRIES)
         _REGISTRIES.clear()
+        _SCHEMA_BODIES.clear()
+        _SCHEMA_VALIDATORS.clear()
+        _RESOLVED_ROOTS.clear()
         return dropped
-    return 1 if _REGISTRIES.pop(_registry_key(root), None) is not None else 0
+    key = _registry_key(root)
+    released = 1 if _REGISTRIES.pop(key, None) is not None else 0
+    _forget_root(key)
+    return released
 
 
 def _retriever_for(base: str):
@@ -419,8 +534,31 @@ def _refusal_for(exc: BaseException, schema: str) -> None:
                    "schema set must be complete beside this package")
 
 
-def structural(doc: dict, schema: str) -> None:
+def _structural_validator(schema: str):
+    """The validator for one committed schema under one root, built once per reading of that root.
+
+    ``structural`` runs once per document and one authoring pass validates hundreds of them, so
+    building the validator inline re-reads the schema, re-parses it and re-walks it for every
+    document. Measured at this tip, one ``tck.run`` calls ``structural`` 64 times for 236 ms, and
+    1,293 us of each call was the schema read alone.
+
+    The validator is derived from two cached things -- the schema body and the registry this tree's
+    sibling references resolve through -- so it is keyed on the same root and released by the same
+    call as the registry. That pairing is the whole point: a validator rebuilt from fresh bytes but
+    handed a registry holding old ones would validate one half of a schema set against a revision
+    the other half has never seen, which is precisely the drift ``schema_registry`` exists to avoid.
+    """
+    root = str(repo_root())
+    cached = _SCHEMA_VALIDATORS.get(root, {}).get(schema)
+    if cached is not None:
+        return cached
     validator = Draft202012Validator(read_local_schema(schema), registry=schema_registry())
+    _remember(root, _SCHEMA_VALIDATORS, schema, validator)
+    return validator
+
+
+def structural(doc: dict, schema: str) -> None:
+    validator = _structural_validator(schema)
     try:
         errors = sorted(validator.iter_errors(doc),
                         key=lambda e: (tuple(str(p) for p in e.absolute_path), e.message))

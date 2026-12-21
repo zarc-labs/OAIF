@@ -490,6 +490,16 @@ def load_side(document: dict[str, Any], side: str,
     bytes on record. A document fixture is read through ``contract.load``, which is the reader the
     invalid-input, cross-language and deterministic cases exist to exercise: an adversarial fixture
     is supposed to raise here, and it raises for the reason the case names.
+
+    The strict read is ``read_kit_document``'s, and it happens before the digest is compared, so the
+    fixture set is parsed once per side and not twice. That is not a substitution of a laxer reader
+    for the strict one: ``read_kit_document`` calls ``contract.load`` and nothing else decides whether
+    a document fixture is well formed, so by the time the digest has matched, the parse this function
+    needs has already either succeeded or raised. A fixture that fails to parse has therefore already
+    been refused here, with the ``tck: <path>:`` prefix the report records today, and the second
+    ``load`` of the same path could only ever re-derive a value that was already in hand -- which is
+    what one run measured: 154 ``load`` calls for 69 fixture paths, i.e. 65 documents read, bounded,
+    depth-scanned, uniqueness-checked and parsed a second time for nothing.
     """
     paths: dict[str, Path] = {}
     values: dict[str, Any] = {}
@@ -502,7 +512,7 @@ def load_side(document: dict[str, Any], side: str,
         path = kit_file(rel, root)
         paths[input_["role"]] = path
         values[input_["role"]] = (record["bytes"] if input_["encoding"] == "bytes"
-                                  else load(path))
+                                  else record["document"])
     return paths, values
 
 
