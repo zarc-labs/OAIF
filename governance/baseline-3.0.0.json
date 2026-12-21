@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "f5449bf26c5c511b18da57bc768d7f0c04d7d541",
+  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -988,6 +988,11 @@
       "size": 5372
     },
     {
+      "path": "research/eclipse-platform-mapping-2026-12-21.md",
+      "sha256": "b9b49fc7d830ef49d6bf61ecaea411c833912132fc629844ce96fce67366bf90",
+      "size": 15780
+    },
+    {
       "path": "research/global-sdv-coverage-2026-12-18/README.md",
       "sha256": "2c89d8d61ebc9f93f8e8ffad8533a5ee327494c4d75ab3f966d6ee84d17fae66",
       "size": 22883
@@ -1021,6 +1026,11 @@
       "path": "research/regional-standards-tcsae-ais-2026-12-21.md",
       "sha256": "0e69b4157e22309a5ea7f4d915c3e9216eceacdc2661ece0dbeca6b673d8a57d",
       "size": 25479
+    },
+    {
+      "path": "research/standards-body-alignment-2026-12-21.md",
+      "sha256": "05dc36ab8ca0af2175cc2106c1c16a1e06df6272d58a181a2e0252dc9968040d",
+      "size": 15177
     },
     {
       "path": "research/third-party-inventory-2026-12-20/README.md",
