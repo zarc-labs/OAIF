@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "f1a6dbb082d0cc67f7434155139d0ddf008946fd",
+  "source_revision": "1d4c6e78867a5d43148b75030eb731783cae760b",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
