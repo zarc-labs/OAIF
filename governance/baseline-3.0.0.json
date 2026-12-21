@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "c0763b1b36cbaabe5d7bac95696cf11f820d9cc6",
+  "source_revision": "afe0d9bf511921c935974148ce79b26daebd8e5b",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -64,8 +64,8 @@
     },
     {
       "path": ".github/workflows/shared-free-quality-review.yml",
-      "sha256": "168c3161c50f177c99d59ce639200574ed6ef708f1e8a8bcadf1d327e8fb25d4",
-      "size": 2552
+      "sha256": "f0ec11fa8c697759869e571a48694af3151d26b68eb4372059a6030094dccced",
+      "size": 2842
     },
     {
       "path": ".github/workflows/verify-coverage.yml",
@@ -699,7 +699,7 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "144f01c0ee99ab2d01ba7a5ae0f844b4e0e5df6c46c522845bd670177a58f90b",
+      "sha256": "941d0e6d5eb9d8d806fc4caa457efb5b5ca9455c2930d646ccdb31893d53bd54",
       "size": 147212
     },
     {
