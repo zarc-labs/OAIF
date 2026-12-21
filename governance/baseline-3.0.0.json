@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "9f66d9f970eb475d5c115c63046bd8ef782ee5ee",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -976,6 +976,11 @@
       "path": "requirements.txt",
       "sha256": "034be3d9459b186e25d901a6926e22fa1689929b6e145147a0441bdba57b02fb",
       "size": 233
+    },
+    {
+      "path": "research/asam-family-gap-draft-2026-12-21.md",
+      "sha256": "5567e5c1564a8aa18646bdb3eefb1a0b8e17e77bdae7184977348be0686fea4a",
+      "size": 18978
     },
     {
       "path": "research/catalog-test-inventory-2026-12-21.md",
