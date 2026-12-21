@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "f0d344ca0654f3259b84dabb88609d1a1018ed95",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -991,6 +991,11 @@
       "path": "research/eclipse-platform-mapping-2026-12-21.md",
       "sha256": "b9b49fc7d830ef49d6bf61ecaea411c833912132fc629844ce96fce67366bf90",
       "size": 15780
+    },
+    {
+      "path": "research/flexray-isobus-slice-plan-2026-12-21.md",
+      "sha256": "e5fe2d57d6d17deff17d494ac2dbb5bdfa0e07a7df7c723f5377d740942c529f",
+      "size": 17250
     },
     {
       "path": "research/global-sdv-coverage-2026-12-18/README.md",
