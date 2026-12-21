@@ -10,7 +10,6 @@
 // tests/test_sdk.py requires that hexadecimal to decode to the bytes whose
 // sha256 manifest.json pinned from oaif.contract.canonical.
 
-#[allow(dead_code, clippy::all)]
 include!("oaif_contract.rs");
 
 use std::process::exit;
