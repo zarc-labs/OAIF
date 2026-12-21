@@ -737,7 +737,13 @@ class DocumentationTrace(ProseGates):
                   ("executable reference slices", self.surface["executable"], "executable total", 2),
                   ("wire", self.surface["groups"]["WIRE"], "wire group", 1),
                   ("restricted model", self.surface["groups"]["MODEL"], "model group", 1),
-                  ("native API/ABI", self.surface["groups"]["NATIVE"], "native group", 1)]
+                  ("native API/ABI", self.surface["groups"]["NATIVE"], "native group", 1),
+                  # The backlog sentence is a present-tense claim about the live catalog and it was
+                  # ungated: rewriting it to the superseded 103 left this suite green, which is how
+                  # the same figure went stale in the binding program README. It is derived from the
+                  # same partition ``python -m oaif binding-catalog --remaining`` prints.
+                  ("targets remain in the qualification backlog", self.surface["qualification_backlog"],
+                   "qualification backlog", 1)]
         for tail, derived, label, times in claims:
             with self.subTest(claim=label):
                 self.region_claim(tail, derived, label, text, 1, ROOT_DOC, occurrences=times)
@@ -746,7 +752,12 @@ class DocumentationTrace(ProseGates):
         text = BINDINGS_DOC.read_text(encoding="utf-8")
         claims = [("technology targets", self.surface["catalog_entries"], "catalog total"),
                   ("executable reference slices", self.surface["executable"], "executable total"),
-                  ("planned/not-tested targets", self.surface["planned"], "planned total")]
+                  ("planned/not-tested targets", self.surface["planned"], "planned total"),
+                  # ``oaif.qualification.template`` refuses any target that is not a catalog entry id,
+                  # so the template census is exactly the catalog population: one template per entry.
+                  # This sentence carried the superseded 103 with no check against it until now.
+                  ("qualification templates", self.surface["catalog_entries"],
+                   "qualification template census")]
         for tail, derived, label in claims:
             with self.subTest(claim=label):
                 self.region_claim(tail, derived, label, text, 1, BINDINGS_DOC)
