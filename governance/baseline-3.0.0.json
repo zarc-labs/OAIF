@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "9b8ae505eca1697218ef959cdc5b9d550e454cb6",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -1026,6 +1026,11 @@
       "path": "research/regional-standards-tcsae-ais-2026-12-21.md",
       "sha256": "0e69b4157e22309a5ea7f4d915c3e9216eceacdc2661ece0dbeca6b673d8a57d",
       "size": 25479
+    },
+    {
+      "path": "research/soafee-deployment-interface-scoping-2026-12-21.md",
+      "sha256": "69219a1ecccbca310a54da327be8f0a37ebd2ab1e3040261ae805bb614736fef",
+      "size": 13014
     },
     {
       "path": "research/standards-body-alignment-2026-12-21.md",
