@@ -168,10 +168,13 @@ Confirmed from the tree at the pinned revision:
 - Residual consumability gaps the program must close before commissioning (design findings, not
   defects to fix here): (i) no published report shape (§5 is a draft of one); (ii) no versioned
   corpus-identity URI — today identity is "the manifest digest at a revision", which works but is
-  informal; (iii) the escape-stance vectors (`OAIF-CAN-005`…`009`, `013`) compensate for
-  `core.md` not naming U+003C/U+003E/U+0026/U+007F/U+2028/U+2029 in text — an independent
-  implementer reading only the normative text would miss the stance; the vectors are the
-  executable record, and the program should note that a spec-text amendment is an owner act.
+  informal; (iii) the escape-stance vectors (`OAIF-CAN-005`…`009`, `013`) were recorded here as
+  compensating for `core.md` not naming U+003C/U+003E/U+0026/U+007F/U+2028/U+2029 in text. That
+  premise is superseded: `core.md` §2 has stated the stance normatively since the 2026-12-19
+  amendment (949d0c5) — those code points are emitted raw and an implementation MUST NOT apply
+  HTML-safe escaping or escape the two line separators — so a reader of the normative text alone
+  finds it. Corrected 2026-12-21; the vectors remain the executable record, and commissioning any
+  part of this program remains an owner act.
 
 ## 7. Candidate independent-implementer classes per binding family (limb c)
 

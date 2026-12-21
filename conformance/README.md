@@ -46,9 +46,10 @@ The escaping row is the one a second implementation is most likely to get wrong.
 Go's `encoding/json` HTML-escapes by default, rewriting U+003C, U+003E and U+0026 as their
 six-character Unicode escape forms: a reverse solidus, a lower-case `u`, then `003c`, `003e` or
 `0026`. A Go canonicaliser using the default encoder therefore emits different bytes, and so a
-different digest, for any contract containing one of them. `specification/core.md`
-does not currently name these characters, nor U+007F, U+2028 or U+2029; until it does, these
-vectors are the executable record of the stance. Vectors `OAIF-CAN-005` through `OAIF-CAN-009`
+different digest, for any contract containing one of them. `specification/core.md` §2 names them:
+U+007F, U+2028, U+2029, `<`, `>` and `&` are emitted as raw UTF-8, and an implementation
+MUST NOT apply HTML-safe escaping or escape the two line separators. These vectors are the
+executable record of that normative stance. Vectors `OAIF-CAN-005` through `OAIF-CAN-009`
 and `OAIF-CAN-013` pin it.
 
 The reading pipeline an ACCEPT vector assumes, in order: strict JSON or restricted-YAML read

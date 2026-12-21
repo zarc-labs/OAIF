@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "8da5d91a29ac2b4583f476f0a5ca415e55a8ae14",
+  "source_revision": "6f13e182df7eb2a3ecb9148072e1d824a08a5dff",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -124,7 +124,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "d0c09754529e6e8370c9384cc54f76d8b203b1f654034b16bd1a8f3ff61636f3",
+      "sha256": "8f871e615a6159fc2d7ec190f8aa8e0c0e10c4621b70edaf8e22ed52cdbf5600",
       "size": 10160
     },
     {
@@ -154,8 +154,8 @@
     },
     {
       "path": "conformance/README.md",
-      "sha256": "3b85a39a2e27c2686079eda7bed0461b81fa96b4d4284a914702e8fc3ac8cb26",
-      "size": 7053
+      "sha256": "b9a4abfda6dd8aec32e5427a866c8656e1ee594f83073c1f26e50c959550fe3c",
+      "size": 7151
     },
     {
       "path": "conformance/manifest.json",
@@ -1079,8 +1079,8 @@
     },
     {
       "path": "research/independent-conformance-program-design-2026-12-21.md",
-      "sha256": "964db62debb5726dd75c08d25defc923806ac154418d0fcde083c3188fabb545",
-      "size": 24842
+      "sha256": "819902d8e05032f2c7fd65d9011fea7939c8462fd148283b6b5275b0d86f4151",
+      "size": 25104
     },
     {
       "path": "research/normative-admission-readiness-2026-12-21.md",
