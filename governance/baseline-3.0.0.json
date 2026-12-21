@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/3.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "ef67627bdb223504d13cdf5c7089b34f4f66c870",
+  "source_revision": "342e88ec97b9a79763abf5ce8bac1bca3de32295",
   "last_settled_verdict_run": 50700709095,
   "last_settled_verdict_tests": 925,
   "last_settled_verdict_revision": "1d35c55d7d7e8ced61033ea1fce37e3ffc903cad",
@@ -1046,6 +1046,16 @@
       "path": "research/third-party-inventory-2026-12-20/third-party-inventory.cdx.json",
       "sha256": "d8063eed91fa231862449a81f104caf9ecf4329e33490d6102e7ff17e3ceeb67",
       "size": 215213
+    },
+    {
+      "path": "research/wot-td2-binding-registry-tracking-2026-12-21.md",
+      "sha256": "30dcc799729b2bc70bc47aa97807374ce7ab0f6d3c90121a0b658d1d7d2b6ef5",
+      "size": 10877
+    },
+    {
+      "path": "research/wot-td2-oaif-mapping-draft-2026-12-21.md",
+      "sha256": "44460d76042c5bfbd3a26b43a81e83d9ba1c07ac62f6cd525ce253c2fcab6f23",
+      "size": 7498
     },
     {
       "path": "schemas/README.md",
