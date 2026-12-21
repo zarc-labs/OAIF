@@ -81,7 +81,12 @@ subcommands, with what each one proves and what it refuses, is maintained in the
 list and the argument parser disagree, so a command cannot be added without documenting it.
 
 The full test suite needs more than `requirements.txt`: it fails rather than skips when a
-prerequisite is missing.
+prerequisite is missing. The one exception is the native header legs: the four CI-exported header
+roots (`OAIF_ORT_INCLUDE`, `OAIF_ORT_LIB`, `OAIF_ARROW_INCLUDE`, `OAIF_FMI_INCLUDE`) are inputs
+the consolidated CI job downloads, verifies and exports, so off-CI those legs skip with a recorded
+reason naming the missing variable and the workflow step that produces it, rather than failing as
+if a slice were broken. The skip is visible in the suite output and counted as a skip, never a
+silent pass; in CI the variables are exported and the legs run.
 The suite also runs against the repository as committed: the freeze inventory in
 `governance/baseline-3.0.0.json` is compared with the tracked file list and with the bytes on disk, so
 a dirty working tree, or a source export without Git history, fails those checks deliberately rather
@@ -97,9 +102,13 @@ Python part:
 python -m pip install -r requirements-verification.txt   # pinned versions, no hashes
 # Debian/Ubuntu native prerequisites (distribution-default versions)
 sudo apt-get install -y --no-install-recommends build-essential libhdf5-dev openmpi-bin libopenmpi-dev
-# Then point the suite at the checksum-verified upstream headers exactly as
-# .github/workflows/verify.yml downloads and exports them: OAIF_ORT_INCLUDE,
-# OAIF_ORT_LIB, OAIF_ARROW_INCLUDE, OAIF_FMI_INCLUDE.
+# Fetch and verify the same pinned upstream headers the CI job downloads -- the
+# "Acquire pinned ONNX Runtime SDK test inputs" and "Acquire pinned Arrow C and FMI 3 test
+# headers" steps of .github/workflows/verify.yml -- then source the export lines it prints
+# (OAIF_ORT_INCLUDE, OAIF_ORT_LIB, OAIF_ARROW_INCLUDE, OAIF_FMI_INCLUDE). The cache directory
+# defaults to the system temp directory; --root DIR picks another. Without these exports the
+# native header legs skip with the reason above; with them they execute.
+python tools/native_headers.py
 python -m unittest discover -s tests -v
 ```
 
