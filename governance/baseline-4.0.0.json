@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "a7c6830f9c011ab2b44c5498c720df6c51caf225",
+  "source_revision": "fc1a1297669ae1e5c54c4a0738b8d7d278dfa02c",
   "last_settled_verdict_run": 50914001603,
   "last_settled_verdict_tests": 929,
   "last_settled_verdict_revision": "ecc5732910b31f8d948769e92dbae208250ad9d4",
@@ -304,8 +304,8 @@
     },
     {
       "path": "collection-4.0.0/dialect4/README.md",
-      "sha256": "4e96b5c32d0eefd780cd347c3a1a614b8ac403448a06b51f58f831cddf3dd2d4",
-      "size": 7018
+      "sha256": "37575beb634ba8ed9d485a00831059a4cdafe0a40e7570a579c3d667de06d17b",
+      "size": 7516
     },
     {
       "path": "collection-4.0.0/dialect4/bindings.py",
@@ -334,8 +334,8 @@
     },
     {
       "path": "collection-4.0.0/dialect4/conformance.py",
-      "sha256": "bde73941d2203d9ad8da40188e5a68ce23f2635869c14a697da6a7a0e6970493",
-      "size": 5398
+      "sha256": "c10e27aa3268c63b8d37ec66f481cf114d10ea7c2254de34b64d42665e791a2a",
+      "size": 5894
     },
     {
       "path": "collection-4.0.0/dialect4/contracts/ecosystem_01.json",
@@ -479,8 +479,8 @@
     },
     {
       "path": "collection-4.0.0/dialect4/model.py",
-      "sha256": "d1020afa82af1a4de1c5bd5b594847bbe72e6c5b24b7d5d6e3bd46f2f18dbe14",
-      "size": 13631
+      "sha256": "37f18ea60b9408291bff393d1e044c6b431843ad8b9a11554775fb4c9edbbc49",
+      "size": 14244
     },
     {
       "path": "collection-4.0.0/dialect4/project.py",
@@ -489,13 +489,13 @@
     },
     {
       "path": "collection-4.0.0/dialect4/schema.json",
-      "sha256": "89462ec8a2645425a49bc16c42c57bc2c97001a93a24a47b6f9e3673c09af56c",
-      "size": 13814
+      "sha256": "3b5af2ee3a3f2ccdebb888c9cccc8b08b77a080a2be8cbf38ef67f51430d8f94",
+      "size": 14106
     },
     {
       "path": "collection-4.0.0/dialect4/sdk-js-runtime.mjs",
-      "sha256": "269c6733f8f5be74728a005df3d0993f43595d65c6facde83a85a2159981860e",
-      "size": 3993
+      "sha256": "f844bea22d2f993dbd4e7cdcc64f341f4b91c63b46f21bb4b2bb2e97de54058c",
+      "size": 4156
     },
     {
       "path": "collection-4.0.0/dialect4/sdk.py",
@@ -514,8 +514,8 @@
     },
     {
       "path": "collection-4.0.0/dialect4/test_dialect4.py",
-      "sha256": "7241ef64da366a4a2d3bc6e339b74669ac800e169cc3fddf270d4e4e4f46078a",
-      "size": 10317
+      "sha256": "a084db920cf752ebcdb775fc8080b5592df80ceb377a587556b2a4c46d4938dd",
+      "size": 12815
     },
     {
       "path": "collection-4.0.0/manifest.json",
