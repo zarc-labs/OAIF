@@ -1,4 +1,4 @@
-"""Materialize the independent OAIF 4.0.0 study conformance corpus."""
+"""Materialize the independent OAIF 4.0.0 conformance corpora."""
 import argparse
 from pathlib import Path
 
@@ -6,22 +6,31 @@ from conformance import corpus, verify
 from model import Contract, read_json
 
 HERE = Path(__file__).resolve().parent
-TARGET = HERE / "conformance-corpus.jsonl"
+TARGETS = {
+    "study-contract.json": "conformance-corpus.jsonl",
+    "engineering-contract.json": "engineering-conformance-corpus.jsonl",
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    contract = Contract(read_json(HERE / "study-contract.json"))
-    content = corpus(contract)
-    count = verify(contract, content)
-    if args.check:
-        if not TARGET.is_file() or TARGET.read_bytes() != content.encode("utf-8"):
-            raise SystemExit("conformance corpus drift")
-    else:
-        TARGET.write_bytes(content.encode("utf-8"))
-    print(f"{count} portable conformance cases; {'verified' if args.check else 'generated'}")
+    total = 0
+    for source, target in TARGETS.items():
+        contract = Contract(read_json(HERE / source))
+        content = corpus(contract)
+        count = verify(contract, content)
+        total += count
+        path = HERE / target
+        if args.check:
+            if not path.is_file() or path.read_bytes() != content.encode("utf-8"):
+                raise SystemExit(f"conformance corpus drift: {target}")
+        else:
+            path.write_bytes(content.encode("utf-8"))
+        print(f"{count} portable conformance cases for {source}; "
+              f"{'verified' if args.check else 'generated'}")
+    print(f"{total} cases across {len(TARGETS)} declarations")
 
 
 if __name__ == "__main__":

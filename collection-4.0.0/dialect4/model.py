@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import re
+import string
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -71,6 +72,162 @@ def canonical(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
+SYNTAX_NAME = re.compile(r"[a-z][a-z0-9_]*\Z")
+SYNTAX_FORMAT = "oaif.syntax-classes/4.0.0"
+SYNTAX_VOCABULARY = Path(__file__).resolve().parent / "syntax-classes.json"
+
+_vocabulary = None
+_alphabets = {}
+_parts = {}
+
+
+def syntax_alphabet(name):
+    """Declared order, so a constructed witness is deterministic and readable."""
+    cached = _alphabets.get(name)
+    if cached is not None:
+        return cached
+    vocabulary = syntax_vocabulary()
+    require(name in vocabulary["alphabet_vocabulary"], "unknown syntax alphabet")
+    ordered = []
+    for low, high in vocabulary["alphabet_vocabulary"][name]:
+        for code in range(ord(low), ord(high) + 1):
+            char = chr(code)
+            if char not in ordered:
+                ordered.append(char)
+    _alphabets[name] = tuple(ordered)
+    return _alphabets[name]
+
+
+def syntax_vocabulary():
+    """The closed identifier-syntax vocabulary; loaded once and cached."""
+    global _vocabulary
+    if _vocabulary is None:
+        document = read_json(SYNTAX_VOCABULARY)
+        require(document.get("format") == SYNTAX_FORMAT, "wrong syntax vocabulary format")
+        require(isinstance(document.get("classes"), dict) and document["classes"], "empty syntax vocabulary")
+        require(isinstance(document.get("alphabet_vocabulary"), dict), "missing syntax alphabets")
+        _vocabulary = document
+    return _vocabulary
+
+
+def _syntax_parts(class_name):
+    """Expand a class into matcher parts with character sets resolved."""
+    require(isinstance(class_name, str) and bool(SYNTAX_NAME.fullmatch(class_name)), "invalid syntax class name")
+    cached = _parts.get(class_name)
+    if cached is not None:
+        return cached
+    definition = syntax_vocabulary()["classes"].get(class_name)
+    require(definition is not None, "unknown identifier syntax class")
+    parts = []
+    for part in definition["parts"]:
+        if "literal" in part:
+            require(isinstance(part["literal"], str), "invalid syntax literal")
+            parts.append(("literal", part["literal"]))
+        elif "alphabet" in part:
+            parts.append(("run", frozenset(syntax_alphabet(part["alphabet"])), part["min"], part["max"]))
+        else:
+            spec = part["segmented"]
+            parts.append(("segmented", frozenset(syntax_alphabet(spec["alphabet"])), spec["min"], spec["max"],
+                          spec["separator"], spec["count_min"], spec["count_max"]))
+    _parts[class_name] = parts
+    return parts
+
+
+def syntax_sample(class_name):
+    """Shortest deterministic witness the class admits."""
+    out = []
+    for part in syntax_vocabulary()["classes"][class_name]["parts"]:
+        if "literal" in part:
+            out.append(part["literal"])
+        elif "alphabet" in part:
+            out.append(syntax_alphabet(part["alphabet"])[0] * part["min"])
+        else:
+            spec = part["segmented"]
+            out.append(spec["separator"].join(
+                syntax_alphabet(spec["alphabet"])[0] * spec["min"] for _ in range(spec["count_min"])))
+    return "".join(out)
+
+
+def syntax_outside_alphabet(class_name):
+    """A character this class refuses while the wider vocabulary admits, so a negative
+    witness isolates the class instead of merely falling outside every alphabet."""
+    definition = syntax_vocabulary()["classes"][class_name]
+    forbidden = set()
+    for part in definition["parts"]:
+        if "literal" in part:
+            forbidden.update(part["literal"])
+        elif "alphabet" in part:
+            forbidden.update(syntax_alphabet(part["alphabet"]))
+        else:
+            forbidden.update(syntax_alphabet(part["segmented"]["alphabet"]))
+            forbidden.update(part["segmented"]["separator"])
+    for char in string.ascii_lowercase + "!\"#$%&'()*+,;<>?@[\\]^`{|}~\u00e9":
+        if char not in forbidden:
+            return char
+    raise ModelError("no character outside the class alphabet")
+
+
+def syntax_matches(class_name, value):
+    """True when the value satisfies the class shape and the whole value is consumed."""
+    parts = _syntax_parts(class_name)
+    pos = 0
+    length = len(value)
+    for part in parts:
+        if part[0] == "literal":
+            text = part[1]
+            if value[pos:pos + len(text)] != text:
+                return False
+            pos += len(text)
+        elif part[0] == "run":
+            _, allowed, low, high = part
+            run = 0
+            while pos + run < length and run < high and value[pos + run] in allowed:
+                run += 1
+            if not low <= run <= high:
+                return False
+            pos += run
+        else:
+            _, allowed, low, high, separator, count_low, count_high = part
+            segments = 0
+            trailing = False
+            while True:
+                run = 0
+                while pos + run < length and run < high and value[pos + run] in allowed:
+                    run += 1
+                if not low <= run <= high:
+                    break
+                segments += 1
+                pos += run
+                trailing = False
+                if pos >= length:
+                    break
+                if value[pos] != separator:
+                    break
+                trailing = True
+                pos += 1
+            if trailing and pos == length:
+                return False
+            if not count_low <= segments <= count_high:
+                return False
+            if pos != length:
+                return False
+    return pos == length
+
+
+def syntax_max_code_points(class_name):
+    """Widest value the class can produce; a derived ceiling, not a policy."""
+    total = 0
+    for part in _syntax_parts(class_name):
+        if part[0] == "literal":
+            total += len(part[1])
+        elif part[0] == "run":
+            total += part[3]
+        else:
+            _, _, _, high, separator, _, count_high = part
+            total += count_high * high + (count_high - 1) * len(separator)
+    return total
+
+
 class Contract:
     """Immutable-by-copy 4.0 contract and independent semantic checker."""
 
@@ -101,7 +258,7 @@ class Contract:
             form = d.get("form")
             children = []
             if form in ("text", "octets"):
-                keys(d, ("form", "limit"), ("min_length", "min_chars", "max_chars") if form == "text" else ())
+                keys(d, ("form", "limit"), ("min_length", "min_chars", "max_chars", "syntax") if form == "text" else ())
                 require(type(d["limit"]) is int and 1 <= d["limit"] <= 1048576, "invalid byte limit")
                 if "min_length" in d:
                     require(type(d["min_length"]) is int and 0 <= d["min_length"] <= d["limit"], "invalid text minimum")
@@ -112,6 +269,8 @@ class Contract:
                     low = d.get("min_chars", 0)
                     high = min(d.get("max_chars", d["limit"]), d["limit"])
                     require(low <= high and d.get("min_length", 0) <= 4 * high, "inconsistent text bounds")
+                    if "syntax" in d:
+                        _syntax_parts(d["syntax"])
             elif form == "enum":
                 keys(d, ("form", "symbols"))
                 symbols = d["symbols"]
@@ -127,10 +286,12 @@ class Contract:
                 if "unit" in d:
                     require(isinstance(d["unit"], str) and d["unit"].strip() == d["unit"] and 0 < len(d["unit"]) <= 80, "invalid unit label")
             elif form == "list":
-                keys(d, ("form","element","limit"), ("min_length",))
+                keys(d, ("form","element","limit"), ("min_length", "unique"))
                 require(type(d["limit"]) is int and 1 <= d["limit"] <= 4096, "list limit")
                 if "min_length" in d:
                     require(type(d["min_length"]) is int and 0 <= d["min_length"] <= d["limit"], "invalid list minimum")
+                if "unique" in d:
+                    require(type(d["unique"]) is bool, "unique must be boolean")
                 children.append(d["element"])
             elif form == "array":
                 keys(d, ("form","element","length"))
@@ -226,14 +387,21 @@ class Contract:
             elif form == "text":
                 require(type(v) is str and d.get("min_length", 0) <= len(v.encode("utf-8")) <= d["limit"], "bounded UTF-8 text required")
                 require(d.get("min_chars", 0) <= len(v) <= d.get("max_chars", d["limit"]), "text character bound")
+                if "syntax" in d:
+                    require(syntax_matches(d["syntax"], v), "identifier syntax violated")
             elif form == "octets":
                 require(type(v) is str and len(v) % 2 == 0 and bool(re.fullmatch(r"[a-f0-9]*", v)) and len(v)//2 <= d["limit"], "bounded lowercase octets required")
             elif form == "enum":
                 require(type(v) is str and v in d["symbols"], "unknown enum symbol")
             elif form == "list":
                 require(type(v) is list and d.get("min_length", 0) <= len(v) <= d["limit"], "list bound exceeded")
+                seen = set() if d.get("unique") else None
                 for item in v:
                     self._validate(d["element"], item)
+                    if seen is not None:
+                        key = canonical(item)
+                        require(key not in seen, "duplicate list element")
+                        seen.add(key)
             elif form == "array":
                 require(type(v) is list and len(v) == d["length"], "array length mismatch")
                 for item in v:

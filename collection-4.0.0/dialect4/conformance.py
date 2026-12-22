@@ -4,9 +4,74 @@ from __future__ import annotations
 import copy
 import json
 
-from model import Contract, ModelError, canonical
+from model import (Contract, ModelError, canonical, syntax_alphabet, syntax_outside_alphabet,
+                   syntax_sample, syntax_vocabulary)
 
 CORPUS_FORMAT = "oaif.conformance-corpus/4.0.0"
+
+
+def _base_encode(index, alphabet, length):
+    base = len(alphabet)
+    digits = []
+    value = index
+    while value:
+        digits.append(alphabet[value % base])
+        value //= base
+    digits.append(alphabet[0] * (length - len(digits)))
+    text = "".join(reversed(digits))
+    if len(text) > length:
+        raise ModelError("syntax witness cannot encode the index")
+    return text
+
+
+def _vary_syntax(class_name, index):
+    """A distinct conforming witness, derived deterministically from the class shape."""
+    parts = syntax_vocabulary()["classes"][class_name]["parts"]
+    variable = [i for i, part in enumerate(parts) if "alphabet" in part or "segmented" in part]
+    if not variable:
+        raise ModelError("a fully literal class admits only one witness")
+    target = variable[-1]
+    width = len(str(index)) + 1
+    out = []
+    for position, part in enumerate(parts):
+        if "literal" in part:
+            out.append(part["literal"])
+        elif position == target and "alphabet" in part:
+            alphabet = syntax_alphabet(part["alphabet"])
+            length = max(part["min"], min(part["max"], width))
+            out.append(_base_encode(index, alphabet, length))
+        elif position == target:
+            spec = part["segmented"]
+            length = max(spec["min"], min(spec["max"], width))
+            segments = [syntax_alphabet(spec["alphabet"])[0] * spec["min"]] * spec["count_min"]
+            segments[-1] = _base_encode(index, syntax_alphabet(spec["alphabet"]), length)
+            out.append(spec["separator"].join(segments))
+        elif "alphabet" in part:
+            out.append(syntax_alphabet(part["alphabet"])[0] * part["min"])
+        else:
+            spec = part["segmented"]
+            out.append(spec["separator"].join(
+                syntax_alphabet(spec["alphabet"])[0] * spec["min"] for _ in range(spec["count_min"])))
+    return "".join(out)
+
+
+def _unique_elements(contract, type_name, count):
+    """Distinct witnesses for a unique collection; the element must be text or enum to vary."""
+    spec = contract.declaration()["types"][type_name]
+    if spec["form"] == "enum":
+        symbols = list(spec["symbols"])
+        if count > len(symbols):
+            raise ModelError("unique collection needs more distinct enum symbols than declared")
+        return symbols[:count]
+    if spec["form"] != "text":
+        raise ModelError("unique collection needs a text or enum element to vary")
+    values = []
+    for index in range(count):
+        if "syntax" in spec:
+            values.append(_vary_syntax(spec["syntax"], index))
+        else:
+            values.append(("sample" + "x" * max(0, spec.get("min_length", 0) - 6))[:spec["limit"]] + str(index))
+    return values
 
 
 def sample(contract: Contract, type_name: str):
@@ -18,6 +83,8 @@ def sample(contract: Contract, type_name: str):
     spec = doc["types"][type_name]
     form = spec["form"]
     if form == "text":
+        if "syntax" in spec:
+            return syntax_sample(spec["syntax"])
         if "min_chars" not in spec and "max_chars" not in spec:
             return ("sample" + "x" * max(0, spec.get("min_length", 0) - 6))[:spec["limit"]]
         # Construct a witness in the intersection of scalar-count and byte-count bounds.
@@ -33,7 +100,10 @@ def sample(contract: Contract, type_name: str):
     if form == "enum":
         return next(iter(spec["symbols"]))
     if form == "list":
-        return [sample(contract, spec["element"]) for _ in range(max(1, spec.get("min_length", 0)))]
+        count = max(1, spec.get("min_length", 0))
+        if spec.get("unique"):
+            return _unique_elements(contract, spec["element"], count)
+        return [sample(contract, spec["element"]) for _ in range(count)]
     if form == "array":
         return [sample(contract, spec["element"])] * spec["length"]
     if form == "nullable":
@@ -65,11 +135,16 @@ def invalid(contract: Contract, type_name: str, valid):
         return {"tag": "__unknown__", "value": {}}
     if form == "enum":
         return "__unknown__"
+    if form == "list" and spec.get("unique"):
+        values = _unique_elements(contract, spec["element"], max(2, spec.get("min_length", 0)))
+        return values[:-1] + [values[0]]
     if form in ("list", "array", "map"):
         return "wrong-container"
     if form == "nullable":
         return {"__invalid__": True}
     if form == "text":
+        if "syntax" in spec:
+            return syntax_outside_alphabet(spec["syntax"]) * max(1, spec.get("min_chars", 0), spec.get("min_length", 0))
         return "x" * (spec["limit"] + 1)
     if form == "octets":
         return "0"

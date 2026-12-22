@@ -25,6 +25,7 @@ class LayoutTests(unittest.TestCase):
             "README.md", "REVIEW-2026-12-22.md", "review-census-2f2a57f.csv",
             "manifest.json", "standards-crosswalk.json", "authoring.py",
             "validate.py", "test_authoring.py", "run_checks.py", "test_layout.py",
+            "generate_engineering.py",
             "study/README.md", "study/contract.json", "study/example-summary.json",
             "test_fixtures/source_study/cli.py", "test_fixtures/source_study/engine.py",
             "test_fixtures/source_study/test_study.py", "test_fixtures/dialect4/behavior.py",
@@ -36,6 +37,11 @@ class LayoutTests(unittest.TestCase):
             "dialect4/generate_conformance.py", "dialect4/conformance.py",
             "dialect4/check_contracts.py",
             "dialect4/conformance-corpus.jsonl",
+            "dialect4/syntax-classes.json",
+            "dialect4/engineering-contract.json",
+            "dialect4/engineering-conformance-corpus.jsonl",
+            "dialect4/engineering-document-mapping.json",
+            "dialect4/test_engineering.py",
             "dialect4/bindings.py", "dialect4/file_formats.py",
             "dialect4/sdk.py", "dialect4/sdk-js-runtime.mjs",
             "dialect4/test_dialect4.py",
@@ -84,6 +90,14 @@ class LayoutTests(unittest.TestCase):
             self.assertEqual(len(projected["interactions"]), entry["member_count"])
         study = read("dialect4/study-contract.json")
         self.assertEqual((study["format"], study["revision"]), (FORMAT, REVISION))
+        vocabulary = read("dialect4/syntax-classes.json")
+        self.assertEqual(vocabulary["format"], "oaif.syntax-classes/4.0.0")
+        self.assertEqual(vocabulary["revision"], REVISION)
+        mapping = read("dialect4/engineering-document-mapping.json")
+        self.assertEqual(mapping["format"], "oaif.collection.engineering-document-mapping/4.0.0")
+        self.assertEqual(mapping["revision"], REVISION)
+        engineering = read("dialect4/engineering-contract.json")
+        self.assertEqual((engineering["format"], engineering["revision"]), (FORMAT, REVISION))
 
     def test_cli_version(self):
         result = subprocess.run(

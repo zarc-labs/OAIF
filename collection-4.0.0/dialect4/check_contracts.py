@@ -35,10 +35,17 @@ def check():
     require(fixture == corpus(declaration).encode("utf-8"), "study corpus drift")
     study_cases = verify(declaration, fixture.decode("utf-8"))
     require((members, cases, study_cases) == (410, 820, 34), "collection case census mismatch")
-    return len(listed), members, cases, study_cases
+    engineering = read_json(HERE / "engineering-contract.json")
+    schema.validate(engineering)
+    engineering_contract = Contract(engineering)
+    engineering_fixture = (HERE / "engineering-conformance-corpus.jsonl").read_bytes()
+    require(engineering_fixture == corpus(engineering_contract).encode("utf-8"), "engineering corpus drift")
+    engineering_cases = verify(engineering_contract, engineering_fixture.decode("utf-8"))
+    return len(listed), members, cases, study_cases, engineering_cases
 
 
 if __name__ == "__main__":
-    documents, members, cases, study_cases = check()
+    documents, members, cases, study_cases, engineering_cases = check()
     print(f"OAIF 4.0.0 portable contract check: {documents} indexed declarations, "
-          f"{members} members, {cases + study_cases} value cases; no provider execution.")
+          f"{members} members, {cases + study_cases + engineering_cases} value cases; "
+          f"no provider execution.")

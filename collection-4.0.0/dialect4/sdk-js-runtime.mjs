@@ -12,6 +12,54 @@ function numeric(v,t) {
 function leq(a,b) { return a[0]*b[1] <= b[0]*a[1]; }
 function object(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
 function owns(v,k) { return Object.hasOwn(v,k); }
+function canonicalValue(v) {
+  if (v === null || typeof v === "string" || typeof v === "boolean") return JSON.stringify(v);
+  if (Array.isArray(v)) return "[" + v.map(canonicalValue).join(",") + "]";
+  return "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + canonicalValue(v[k])).join(",") + "}";
+}
+const alphabetCache = new Map();
+function syntaxChars(name) {
+  if (alphabetCache.has(name)) return alphabetCache.get(name);
+  const spec = syntaxClasses.alphabet_vocabulary[name];
+  need(Array.isArray(spec), "unknown syntax alphabet");
+  const out = [];
+  for (const [low, high] of spec) for (let c = low.charCodeAt(0); c <= high.charCodeAt(0); c++) out.push(String.fromCharCode(c));
+  alphabetCache.set(name, new Set(out));
+  return alphabetCache.get(name);
+}
+export function syntaxMatches(name, value) {
+  const cls = syntaxClasses.classes[name];
+  need(cls, "unknown identifier syntax class");
+  let pos = 0;
+  for (const part of cls.parts) {
+    if (part.literal !== undefined) {
+      if (value.slice(pos, pos + part.literal.length) !== part.literal) return false;
+      pos += part.literal.length;
+    } else if (part.alphabet !== undefined) {
+      const allowed = syntaxChars(part.alphabet);
+      let run = 0;
+      while (pos + run < value.length && run < part.max && allowed.has(value[pos + run])) run++;
+      if (run < part.min || run > part.max) return false;
+      pos += run;
+    } else {
+      const s = part.segmented, allowed = syntaxChars(s.alphabet);
+      let segments = 0, trailing = false;
+      for (;;) {
+        let run = 0;
+        while (pos + run < value.length && run < s.max && allowed.has(value[pos + run])) run++;
+        if (run < s.min || run > s.max) break;
+        segments++; pos += run; trailing = false;
+        if (pos >= value.length) break;
+        if (value[pos] !== s.separator) break;
+        trailing = true; pos += 1;
+      }
+      if (trailing && pos === value.length) return false;
+      if (segments < s.count_min || segments > s.count_max) return false;
+      if (pos !== value.length) return false;
+    }
+  }
+  return pos === value.length;
+}
 export function validateValue(t,v) {
   if (t === "bool") need(typeof v === "boolean","boolean required");
   else if (["uint32","uint64","int32","int64","rational"].includes(t)) numeric(v,t);
@@ -22,12 +70,17 @@ export function validateValue(t,v) {
         need(typeof v==="string", "text required");
         const bytes=new TextEncoder().encode(v).length, chars=[...v].length;
         need(bytes>=(d.min_length??0) && bytes<=d.limit, "text bound");
-        need(chars>=(d.min_chars??0) && chars<=(d.max_chars??d.limit), "text character bound"); break;
+        need(chars>=(d.min_chars??0) && chars<=(d.max_chars??d.limit), "text character bound");
+        if (d.syntax !== undefined) need(syntaxMatches(d.syntax, v), "identifier syntax violated");
+        break;
       }
       case "octets": need(typeof v==="string" && v.length%2===0 && /^[a-f0-9]*$(?![\s\S])/.test(v) && v.length/2<=d.limit,"octet bound"); break;
       case "enum": need(typeof v==="string" && owns(d.symbols,v),"enum"); break;
       case "number": { const x=numeric(v,d.representation); need(leq(numeric(d.bounds[0],d.representation),x)&&leq(x,numeric(d.bounds[1],d.representation)),"range"); break; }
-      case "list": need(Array.isArray(v)&&v.length>=(d.min_length??0)&&v.length<=d.limit,"list bound"); v.forEach(x=>validateValue(d.element,x)); break;
+      case "list": { need(Array.isArray(v)&&v.length>=(d.min_length??0)&&v.length<=d.limit,"list bound");
+        const seen = d.unique ? new Set() : null;
+        v.forEach(x=>{ validateValue(d.element,x); if (seen) { const k=canonicalValue(x); need(!seen.has(k),"duplicate list element"); seen.add(k); } });
+        break; }
       case "array": need(Array.isArray(v)&&v.length===d.length,"array length"); v.forEach(x=>validateValue(d.element,x)); break;
       case "nullable": if(v!==null) validateValue(d.element,v);break;
       case "map": need(object(v)&&Object.keys(v).length<=d.limit,"map bound"); for(const [k,x] of Object.entries(v)) { const length=new TextEncoder().encode(k).length; need(length>0&&length<=d.key_limit,"map key bound"); validateValue(d.element,x); } break;

@@ -1,0 +1,3563 @@
+{
+  "census": {
+    "distinct_patterns": 26,
+    "documents": 12,
+    "field_paths": 297,
+    "unbounded_list_fields": 29,
+    "unbounded_text_fields": 51,
+    "unconstrained_fields": 127,
+    "unique_items_fields": 25
+  },
+  "disposition_vocabulary": {
+    "NOT_APPLICABLE": "the source declares no constraint of this kind",
+    "OPEN": "an owner, standards or domain decision is required before a mapping can be fixed",
+    "PRESERVED": "the source constraint is faithfully expressible in the independent dialect",
+    "REPRESENTATIONAL": "the dialect must declare a bound the source does not; recorded, not agreed"
+  },
+  "documents": {
+    "case": {
+      "$id": "zarc.case/1.0.0",
+      "fields": {
+        "(root)": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/case_id": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "H0-01",
+              "H0-02",
+              "H0-03",
+              "H0-04"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/change_case": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/expected_affected": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/expected_affected[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/expected_held_evidence": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/expected_held_evidence[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/expected_invalidated_evidence": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/expected_invalidated_evidence[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/expected_inventory": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/expected_preserved_evidence": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/expected_preserved_evidence[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/expected_unaffected": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/expected_unaffected[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/expected_unresolved": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/expected_unresolved[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/limits": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/limits/host": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/limits/network": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/limits/workspace_access": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/permission_case": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/permission_case/denial_reason": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/permission_case/denied_role": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/permission_case/forbidden_value": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/permission_case/permitted_role": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/permission_case/protected_field": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "zarc.case/1.0.0"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/stimuli": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/stimuli[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/stimuli[]/description": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/stimuli[]/expected": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/stimuli[]/expected/forbidden_codes": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/stimuli[]/expected/forbidden_codes[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/stimuli[]/expected/required_codes": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/stimuli[]/expected/required_codes[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/stimuli[]/expected/required_warnings": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/stimuli[]/expected/required_warnings[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/stimuli[]/expected/verdict": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "PASS",
+              "FAIL"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/stimuli[]/mutation": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/stimuli[]/mutation/op": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "corrupt_bytes",
+              "delete_pointer",
+              "set_pointer",
+              "append_pointer"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/stimuli[]/mutation/path": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/stimuli[]/mutation/pointer": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/stimuli[]/stimulus_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "type": "string"
+          },
+          "syntax_class": "role_name",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/title": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/trace": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/trace[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^ZARC-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "zarc_issue_reference",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/workspace": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        }
+      }
+    },
+    "change-request": {
+      "$id": "zarc.change-request/1.0.0",
+      "fields": {
+        "(root)": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/authority": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/change_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^CR-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "change_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/changes": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/changes[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/changes[]/attribute": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "syntax_class": "attribute_name",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/changes[]/from_unit": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/changes[]/from_value": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/changes[]/subject_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^ITM-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "item_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/changes[]/to_unit": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/changes[]/to_value": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/from_revision": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/rationale": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "zarc.change-request/1.0.0"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/to_revision": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        }
+      }
+    },
+    "conformance": {
+      "$id": "zarc.conformance/1.0.0",
+      "fields": {
+        "(root)": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/configuration_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^CFG-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "configuration_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/declaration_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^CD-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "declaration_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/deviations": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/deviations[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/deviations[]/approved": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "type": "boolean"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/deviations[]/description": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/deviations[]/deviation_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^DEV-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "deviation_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/deviations[]/owner": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/disposition": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "DECLARED",
+              "TESTED",
+              "INDEPENDENTLY_EVIDENCED",
+              "CERTIFIED"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence_ids": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/evidence_ids[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/level": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "C0",
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/limitations": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/limitations[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/product_revision": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/profiles": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/profiles[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/requirement_set": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "zarc.conformance/1.0.0"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/scope": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/verdicts": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/verdicts[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/verdicts[]/claim": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/verdicts[]/evidence_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/verdicts[]/verdict": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "INCONCLUSIVE",
+              "MISSING"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        }
+      }
+    },
+    "design": {
+      "$id": "zarc.design/1.0.0",
+      "fields": {
+        "(root)": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/designs": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/designs[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/designs[]/component_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^CMP-[0-9]{3}$",
+            "type": "string"
+          },
+          "syntax_class": "component_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/designs[]/description": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/designs[]/design_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^DES-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "design_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/designs[]/interface_ids": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/designs[]/interface_ids[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^INT-[0-9]{3}$",
+            "type": "string"
+          },
+          "syntax_class": "interface_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/designs[]/requirement_ids": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/designs[]/requirement_ids[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "zarc.design/1.0.0"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        }
+      }
+    },
+    "evidence": {
+      "$id": "zarc.evidence/1.0.0",
+      "fields": {
+        "(root)": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/artifact_sha256": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "syntax_class": "sha256_digest",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/evidence[]/configuration_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^CFG-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "configuration_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/evidence[]/evidence_class": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "SUPPLIER_RECORD",
+              "SYNTHETIC_HOST",
+              "SIL",
+              "HIL",
+              "PHYSICAL",
+              "INDEPENDENT"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/evidence_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^EVD-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "evidence_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/evidence[]/invalidated": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "type": "boolean"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/producer": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/producer/organization": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/producer/tool": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/producer/version": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/result_state": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "SKIPPED",
+              "UNAVAILABLE",
+              "PARTIAL"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/scope": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/scope/configuration_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^CFG-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "configuration_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/evidence[]/scope/requirement_ids": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/evidence[]/scope/requirement_ids[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/source_verdict": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/validity": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/validity/declared_bound": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/validity/invalidation_triggers": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/evidence[]/validity/invalidation_triggers[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/verification_ids": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/evidence[]/verification_ids[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "zarc.evidence/1.0.0"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        }
+      }
+    },
+    "exchange-package": {
+      "$id": "zarc.exchange-package/1.0.0",
+      "fields": {
+        "(root)": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/artifacts": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/artifacts[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/artifacts[]/artifact_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^ART-[A-Z0-9_-]+$",
+            "type": "string"
+          },
+          "syntax_class": "artifact_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/artifacts[]/bytes": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "integer"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/artifacts[]/media_type": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "application/json",
+              "text/markdown"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/artifacts[]/path": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/artifacts[]/role": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "inventory",
+              "validation",
+              "traceability",
+              "impact",
+              "view",
+              "audit",
+              "source_evidence",
+              "change_request",
+              "conformance",
+              "schema",
+              "readme"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/artifacts[]/sha256": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "syntax_class": "sha256_digest",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/configuration_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^CFG-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "configuration_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/conformance": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/conformance/declaration_artifact": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/conformance/declaration_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/conformance/evidence_ids": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/conformance/evidence_ids[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/conformance/level": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "C0",
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/conformance/verdicts": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/conformance/verdicts[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/created_utc": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/decisions": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/decisions[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/decisions[]/authority": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/decisions[]/decision_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^DEC-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "decision_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/decisions[]/scope": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/decisions[]/state": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "NOT_RECORDED",
+              "ACCEPTED",
+              "REJECTED",
+              "DEFERRED"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/artifact_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^ART-[A-Z0-9_-]+$",
+            "type": "string"
+          },
+          "syntax_class": "artifact_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/evidence[]/claimed": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "type": "boolean"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/evidence_class": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "SUPPLIER_RECORD",
+              "SYNTHETIC_HOST",
+              "SIL",
+              "HIL",
+              "PHYSICAL",
+              "INDEPENDENT"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/evidence_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^EVD-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "evidence_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/evidence[]/reason": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/evidence[]/result_state": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "SKIPPED",
+              "UNAVAILABLE",
+              "PARTIAL",
+              "HELD",
+              "INVALIDATED",
+              "RETAINED"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/exit": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/exit/dependencies": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/exit/native_workflow_preserved": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "type": "boolean"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/exit/rollback": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/exit/source_modified": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "type": "boolean"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/generator": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/generator/name": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/generator/version": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/integrity": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/integrity/canonicalisation": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "RFC8785-like sorted-key UTF-8 compact JSON"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/integrity/digest_algorithm": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "sha256"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/limitations": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/limitations[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/open_items": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/open_items[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/open_items[]/item_id": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/open_items[]/kind": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "REQUIREMENT",
+              "VERIFICATION",
+              "EVIDENCE"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/open_items[]/reason": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/package_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^PKG-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "package_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/requirement_set": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "zarc.exchange-package/1.0.0"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema_registry": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema_registry[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema_registry[]/schema_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema_registry[]/sha256": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "syntax_class": "sha256_digest",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/scope": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/scope/disclosure": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/scope/profile": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/scope/source_authority": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/scope/workspace_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^WS-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "workspace_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/source_manifest_sha256": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "syntax_class": "sha256_digest",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        }
+      }
+    },
+    "inventory": {
+      "$id": "zarc.inventory/1.0.0",
+      "fields": {
+        "(root)": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/authority": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^SUP-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "supplier_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/facts": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/facts[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/facts[]/attribute": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "syntax_class": "attribute_name",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/facts[]/authority": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^SUP-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "supplier_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/facts[]/authority_kind": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "source",
+              "derived"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/facts[]/derived_from": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/facts[]/derived_from[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^FACT-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "fact_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/facts[]/fact_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^FACT-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "fact_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/facts[]/note": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/facts[]/optional_status": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/facts[]/revision": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/facts[]/sensitivity": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "public",
+              "contract",
+              "restricted"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/facts[]/subject_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^ITM-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "item_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/facts[]/unit": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/facts[]/value": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/facts[]/value_type": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "number",
+              "integer",
+              "string",
+              "boolean"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/inventory_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^INV-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "inventory_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/items": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/items[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/items[]/category": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/items[]/item_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^ITM-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "item_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/items[]/name": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/items[]/owner": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/revision": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "zarc.inventory/1.0.0"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        }
+      }
+    },
+    "needs": {
+      "$id": "zarc.needs/1.0.0",
+      "fields": {
+        "(root)": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/needs": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/needs[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/needs[]/need_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^NEED-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "need_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/needs[]/owner": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/needs[]/statement": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "zarc.needs/1.0.0"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        }
+      }
+    },
+    "permissions": {
+      "$id": "zarc.permissions/1.0.0",
+      "fields": {
+        "(root)": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/audit": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/audit/reason_codes": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/audit/reason_codes[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/audit/record_visibility": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/default_visibility": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "deny"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/field_classification": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/field_classification[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/field_classification[]/attribute": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "syntax_class": "attribute_name",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/field_classification[]/sensitivity": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "public",
+              "contract",
+              "restricted"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/field_classification[]/subject_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^ITM-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "item_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/roles": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/roles[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/roles[]/allowed_sensitivities": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/roles[]/allowed_sensitivities[]": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "public",
+              "contract",
+              "restricted"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/roles[]/role": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "type": "string"
+          },
+          "syntax_class": "role_name",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/schema": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "zarc.permissions/1.0.0"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        }
+      }
+    },
+    "requirements": {
+      "$id": "zarc.requirements/1.0.0",
+      "fields": {
+        "(root)": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/requirements": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/requirements[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/requirements[]/clause_ids": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/requirements[]/clause_ids[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/requirements[]/configuration_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^CFG-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "configuration_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/requirements[]/design_ids": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/requirements[]/design_ids[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/requirements[]/need_ids": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/requirements[]/need_ids[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/requirements[]/owner": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/requirements[]/profile": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/requirements[]/requirement_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^REQ-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "requirement_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/requirements[]/statement": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/requirements[]/verification_ids": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/requirements[]/verification_ids[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "zarc.requirements/1.0.0"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        }
+      }
+    },
+    "verification": {
+      "$id": "zarc.verification/1.0.0",
+      "fields": {
+        "(root)": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "zarc.verification/1.0.0"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/verifications": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/verifications[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/verifications[]/applicability": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "KNOWN",
+              "UNKNOWN",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/verifications[]/configuration_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^CFG-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "configuration_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/verifications[]/depends_on": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/verifications[]/depends_on[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^[A-Z0-9-]+\\.[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "syntax_class": "dependency_reference",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/verifications[]/evidence_ids": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/verifications[]/evidence_ids[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/verifications[]/method": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "Test",
+              "Analysis",
+              "Inspection",
+              "Review",
+              "Demonstration"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/verifications[]/requirement_ids": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/verifications[]/requirement_ids[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/verifications[]/status": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "NOT RUN",
+              "PASS",
+              "FAIL",
+              "BLOCKED"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/verifications[]/verification_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^VER-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "verification_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        }
+      }
+    },
+    "workspace": {
+      "$id": "zarc.workspace/1.0.0",
+      "fields": {
+        "(root)": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/active_revision": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/baseline_revision": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/configuration_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^CFG-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "configuration_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/created_utc": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/files": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/files[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/files[]/path": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+            "type": "string"
+          },
+          "syntax_class": "workspace_path",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/files[]/role": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "inventory",
+              "needs",
+              "requirements",
+              "design",
+              "verification",
+              "evidence",
+              "permissions",
+              "change_request",
+              "conformance"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/files[]/schema": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^zarc\\.[a-z-]+/[0-9]+\\.[0-9]+\\.[0-9]+$",
+            "type": "string"
+          },
+          "syntax_class": "schema_reference",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/files[]/sha256": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "syntax_class": "sha256_digest",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/profiles": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/profiles[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/requirement_set": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/revisions": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": true
+        },
+        "/revisions[]": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/schema": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "const": "zarc.workspace/1.0.0"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/source_authority": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/sources": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/sources[]": {
+          "agreed_bound": null,
+          "bound_disposition": "NOT_APPLICABLE",
+          "source_constraints": {
+            "type": "object"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/sources[]/organization": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/sources[]/owner": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/sources[]/revision": {
+          "agreed_bound": "OPEN",
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/sources[]/role": {
+          "agreed_bound": null,
+          "bound_disposition": "PRESERVED",
+          "source_constraints": {
+            "enum": [
+              "supplier",
+              "tier",
+              "recipient"
+            ]
+          },
+          "syntax_class": null,
+          "syntax_disposition": "NOT_APPLICABLE",
+          "unique": false
+        },
+        "/sources[]/source_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^SUP-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "supplier_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        },
+        "/workspace_id": {
+          "agreed_bound": null,
+          "bound_disposition": "REPRESENTATIONAL",
+          "source_constraints": {
+            "pattern": "^WS-[A-Z0-9-]+$",
+            "type": "string"
+          },
+          "syntax_class": "workspace_id",
+          "syntax_disposition": "PRESERVED",
+          "unique": false
+        }
+      }
+    }
+  },
+  "format": "oaif.collection.engineering-document-mapping/4.0.0",
+  "purpose": "Field-level mapping from the twelve ordinary engineering document schemas to the independent OAIF 4.0.0 dialect, with an explicit disposition per field.",
+  "revision": "4.0.0",
+  "source_authority": {
+    "measured_at": "2026-12-22",
+    "repositories": [
+      "zarc-labs/ZARC",
+      "zarc-labs/ZARC-Studio"
+    ],
+    "schemas": {
+      "case": {
+        "$id": "zarc.case/1.0.0",
+        "byte_identical": true,
+        "required": [
+          "schema",
+          "case_id",
+          "title",
+          "trace",
+          "workspace"
+        ],
+        "studio_blob": "1f03944a062df0488f3e8c4dfa73861f35b57cda",
+        "title": "H0 acceptance case manifest",
+        "zarc_blob": "1f03944a062df0488f3e8c4dfa73861f35b57cda"
+      },
+      "change-request": {
+        "$id": "zarc.change-request/1.0.0",
+        "byte_identical": true,
+        "required": [
+          "schema",
+          "change_id",
+          "from_revision",
+          "to_revision",
+          "authority",
+          "rationale",
+          "changes"
+        ],
+        "studio_blob": "47e4c03a6ba968d15441d94aaec9eabe12ecbe50",
+        "title": "Controlled engineering change declaration",
+        "zarc_blob": "47e4c03a6ba968d15441d94aaec9eabe12ecbe50"
+      },
+      "conformance": {
+        "$id": "zarc.conformance/1.0.0",
+        "byte_identical": true,
+        "required": [
+          "schema",
+          "declaration_id",
+          "level",
+          "product_revision",
+          "configuration_id",
+          "profiles",
+          "requirement_set",
+          "scope",
+          "disposition",
+          "evidence_ids",
+          "verdicts",
+          "deviations",
+          "limitations"
+        ],
+        "studio_blob": "559cdd946567c53f2bedc4756e23659bdc8481e9",
+        "title": "Machine-readable conformance declaration",
+        "zarc_blob": "559cdd946567c53f2bedc4756e23659bdc8481e9"
+      },
+      "design": {
+        "$id": "zarc.design/1.0.0",
+        "byte_identical": true,
+        "required": [
+          "schema",
+          "designs"
+        ],
+        "studio_blob": "5ec8546c6f1ef4d29a7f0741fbf3824496f9327c",
+        "title": "Design allocations",
+        "zarc_blob": "5ec8546c6f1ef4d29a7f0741fbf3824496f9327c"
+      },
+      "evidence": {
+        "$id": "zarc.evidence/1.0.0",
+        "byte_identical": true,
+        "required": [
+          "schema",
+          "evidence"
+        ],
+        "studio_blob": "b8eaa4997babd7924fe00042a042efde5a665bd1",
+        "title": "Source evidence records",
+        "zarc_blob": "b8eaa4997babd7924fe00042a042efde5a665bd1"
+      },
+      "exchange-package": {
+        "$id": "zarc.exchange-package/1.0.0",
+        "byte_identical": true,
+        "required": [
+          "schema",
+          "package_id",
+          "created_utc",
+          "generator",
+          "configuration_id",
+          "requirement_set",
+          "scope",
+          "source_manifest_sha256",
+          "schema_registry",
+          "artifacts",
+          "conformance",
+          "evidence",
+          "decisions",
+          "open_items",
+          "limitations",
+          "exit",
+          "integrity"
+        ],
+        "studio_blob": "276a4961591da123608ae447278a9d6438f510c4",
+        "title": "ZARC H0 exchange package manifest",
+        "zarc_blob": "276a4961591da123608ae447278a9d6438f510c4"
+      },
+      "inventory": {
+        "$id": "zarc.inventory/1.0.0",
+        "byte_identical": true,
+        "required": [
+          "schema",
+          "inventory_id",
+          "revision",
+          "authority",
+          "items",
+          "facts"
+        ],
+        "studio_blob": "de733ac719bfe051e6f94a8def50bc7c2a2e52d7",
+        "title": "Versioned engineering inventory",
+        "zarc_blob": "de733ac719bfe051e6f94a8def50bc7c2a2e52d7"
+      },
+      "needs": {
+        "$id": "zarc.needs/1.0.0",
+        "byte_identical": true,
+        "required": [
+          "schema",
+          "needs"
+        ],
+        "studio_blob": "fb3fb9d2dcfa2f4e09bed8fb1d0bcacd1845100e",
+        "title": "Stakeholder needs",
+        "zarc_blob": "fb3fb9d2dcfa2f4e09bed8fb1d0bcacd1845100e"
+      },
+      "permissions": {
+        "$id": "zarc.permissions/1.0.0",
+        "byte_identical": true,
+        "required": [
+          "schema",
+          "default_visibility",
+          "roles",
+          "field_classification",
+          "audit"
+        ],
+        "studio_blob": "199c6aee1b8ad14f20065ad0f279ce47c3d09682",
+        "title": "Disclosure rules for synthetic views",
+        "zarc_blob": "199c6aee1b8ad14f20065ad0f279ce47c3d09682"
+      },
+      "requirements": {
+        "$id": "zarc.requirements/1.0.0",
+        "byte_identical": true,
+        "required": [
+          "schema",
+          "requirements"
+        ],
+        "studio_blob": "bee4160a66fbaa9b10ae4fc5ec94abf70aac3998",
+        "title": "Requirement catalog with allocation links",
+        "zarc_blob": "bee4160a66fbaa9b10ae4fc5ec94abf70aac3998"
+      },
+      "verification": {
+        "$id": "zarc.verification/1.0.0",
+        "byte_identical": true,
+        "required": [
+          "schema",
+          "verifications"
+        ],
+        "studio_blob": "129c3e5da7c8f8cca27d7e068f76902fc4bd67bc",
+        "title": "Verification definitions and dependency declarations",
+        "zarc_blob": "129c3e5da7c8f8cca27d7e068f76902fc4bd67bc"
+      },
+      "workspace": {
+        "$id": "zarc.workspace/1.0.0",
+        "byte_identical": true,
+        "required": [
+          "schema",
+          "workspace_id",
+          "configuration_id",
+          "requirement_set",
+          "profiles",
+          "created_utc",
+          "source_authority",
+          "revisions",
+          "baseline_revision",
+          "active_revision",
+          "sources",
+          "files"
+        ],
+        "studio_blob": "7f7c893f3040c99983e8ecbc12007db19ba6262e",
+        "title": "ZARC H0 supplier workspace manifest",
+        "zarc_blob": "7f7c893f3040c99983e8ecbc12007db19ba6262e"
+      }
+    }
+  },
+  "status": "DRAFT_REPRESENTATIONAL"
+}

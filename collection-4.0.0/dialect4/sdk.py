@@ -2,7 +2,7 @@
 import keyword
 import json
 from pathlib import Path
-from model import Contract, ModelError, require, canonical
+from model import Contract, ModelError, require, canonical, syntax_vocabulary
 
 
 def python_sdk(contract: Contract):
@@ -58,9 +58,17 @@ def python_sdk(contract: Contract):
 
 def javascript_sdk(contract: Contract):
     doc = contract.declaration()
+    vocabulary = syntax_vocabulary()
+    used = sorted({spec["syntax"] for spec in doc["types"].values()
+                   if spec["form"] == "text" and "syntax" in spec})
+    payload = {
+        "alphabet_vocabulary": vocabulary["alphabet_vocabulary"],
+        "classes": {name: {"parts": vocabulary["classes"][name]["parts"]} for name in used},
+    }
     # Generated local descriptor and exact-value checker; no transport.
     return ("// Generated OAIF 4.0.0 declaration; no network or device binding.\n"
             "export const declaration = " + canonical(doc) + ";\n"
+            "export const syntaxClasses = " + canonical(payload) + ";\n"
             "export function interaction(name) {\n"
             "  if (!Object.hasOwn(declaration.interactions, name)) throw new Error('unknown interaction');\n"
             "  return structuredClone(declaration.interactions[name]);\n"

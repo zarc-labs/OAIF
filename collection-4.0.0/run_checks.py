@@ -20,6 +20,7 @@ CHECKS = (
     ("portable conformance corpus", "dialect4/generate_conformance.py", ("--check",), False),
     ("independent dialect", "dialect4/test_dialect4.py", (), False),
     ("independent behavior", "dialect4/test_behavior.py", (), False),
+    ("engineering identifier equivalence", "dialect4/test_engineering.py", (), False),
 )
 
 
