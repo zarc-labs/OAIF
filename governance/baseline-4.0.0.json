@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "a81e73e65359426a320d4afcd69efca0e4cbb983",
+  "source_revision": "a459c4a2b935967c748376c036b1318a2ff467ee",
   "last_settled_verdict_run": 50914001603,
   "last_settled_verdict_tests": 929,
   "last_settled_verdict_revision": "ecc5732910b31f8d948769e92dbae208250ad9d4",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/README.md",
-      "sha256": "8bd3f85e18baf36e402ddaf968e52ee20b9c0ca111406e0224456061ae450dbf",
-      "size": 1967
+      "sha256": "48df340bcd6419b53198ebcc7c4b018243afd04b8489a0b3a172dcb7af0add27",
+      "size": 2402
     },
     {
       "path": ".github/dependabot.yml",
@@ -164,8 +164,8 @@
     },
     {
       "path": "collection-4.0.0/README.md",
-      "sha256": "7ad882925a7eaaba3715d3125a006dc6ee7652bfc7c62ad82e64eea3160bcaa2",
-      "size": 10696
+      "sha256": "1d59449b8cb816fa1661aa29c89a61e4cdb264c458e3658bc189a65a6e6687a3",
+      "size": 11208
     },
     {
       "path": "collection-4.0.0/REVIEW-2026-12-22.md",
@@ -316,6 +316,11 @@
       "path": "collection-4.0.0/dialect4/bindings.py",
       "sha256": "4bde4dbfe362d757807ae5fecf3232fa3590a8915b828da3bb66ce9cb1c63693",
       "size": 1776
+    },
+    {
+      "path": "collection-4.0.0/dialect4/check_contracts.py",
+      "sha256": "082252950c6cde7494c65f9b57ac1d62588a060d5a1012382104940265784af7",
+      "size": 2146
     },
     {
       "path": "collection-4.0.0/dialect4/cli.py",
@@ -534,8 +539,8 @@
     },
     {
       "path": "collection-4.0.0/run_checks.py",
-      "sha256": "e09801309fbf809d5fb62af763aaf30f2bd6ef09ce3ec55f5bba67256e796321",
-      "size": 1944
+      "sha256": "39004bc90a66ec3663a7f901f3d014856a909b1c519b1485a2bca15b37df865e",
+      "size": 2026
     },
     {
       "path": "collection-4.0.0/standards-crosswalk.json",
@@ -579,8 +584,8 @@
     },
     {
       "path": "collection-4.0.0/test_layout.py",
-      "sha256": "3277b10c2a9c27025b204df35fab6d2664cf607155095a29d4977b0e7899f5b5",
-      "size": 4532
+      "sha256": "a9cc1416e9bc7ebf455f569f721a9f633df333eb2fc475b611667b44fcb8a84f",
+      "size": 4575
     },
     {
       "path": "collection-4.0.0/trace/ecosystem.json",
@@ -1166,6 +1171,11 @@
       "path": "governance/completion-register.json",
       "sha256": "d008100a40cdc056a10c5f38e4a492cf07f01a96b0aa1e6e223ebb54c61a5d45",
       "size": 785119
+    },
+    {
+      "path": "governance/contract-only-scope.md",
+      "sha256": "5c26c452446bdc024be927c5268960d38305034006d952ca2091d60c0333e033",
+      "size": 3797
     },
     {
       "path": "governance/design-freeze.md",
