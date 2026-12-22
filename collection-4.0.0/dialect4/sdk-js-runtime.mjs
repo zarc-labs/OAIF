@@ -18,11 +18,11 @@ export function validateValue(t,v) {
   else {
     need(owns(declaration.types,t),"unresolved type"); const d=declaration.types[t];
     switch (d.form) {
-      case "text": need(typeof v==="string" && new TextEncoder().encode(v).length<=d.limit,"text bound"); break;
+      case "text": need(typeof v==="string" && new TextEncoder().encode(v).length>=(d.min_length??0) && new TextEncoder().encode(v).length<=d.limit,"text bound"); break;
       case "octets": need(typeof v==="string" && v.length%2===0 && /^[a-f0-9]*$(?![\s\S])/.test(v) && v.length/2<=d.limit,"octet bound"); break;
       case "enum": need(typeof v==="string" && owns(d.symbols,v),"enum"); break;
       case "number": { const x=numeric(v,d.representation); need(leq(numeric(d.bounds[0],d.representation),x)&&leq(x,numeric(d.bounds[1],d.representation)),"range"); break; }
-      case "list": need(Array.isArray(v)&&v.length<=d.limit,"list bound"); v.forEach(x=>validateValue(d.element,x)); break;
+      case "list": need(Array.isArray(v)&&v.length>=(d.min_length??0)&&v.length<=d.limit,"list bound"); v.forEach(x=>validateValue(d.element,x)); break;
       case "array": need(Array.isArray(v)&&v.length===d.length,"array length"); v.forEach(x=>validateValue(d.element,x)); break;
       case "nullable": if(v!==null) validateValue(d.element,v);break;
       case "map": need(object(v)&&Object.keys(v).length<=d.limit,"map bound"); for(const [k,x] of Object.entries(v)) { const length=new TextEncoder().encode(k).length; need(length>0&&length<=d.key_limit,"map key bound"); validateValue(d.element,x); } break;

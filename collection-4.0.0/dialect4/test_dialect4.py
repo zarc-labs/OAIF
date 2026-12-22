@@ -97,6 +97,46 @@ class DialectTests(unittest.TestCase):
             with self.assertRaises(ModelError):
                 Contract(d)
 
+    def test_minimum_cardinality(self):
+        doc = {
+            "format": "oaif/4.0.0", "identity": "org.example.engineering.cardinality",
+            "revision": "4.0.0", "purpose": "Bounded engineering document fields",
+            "types": {
+                "Statement": {"form": "text", "min_length": 2, "limit": 8},
+                "Needs": {"form": "list", "element": "Statement", "min_length": 2, "limit": 3},
+            },
+            "interactions": {"needs": {"interaction": "observation", "value": "Needs",
+                                       "availability": "optional", "purpose": "Example needs document"}},
+        }
+        self.schema.validate(doc)
+        c = Contract(doc)
+        examples = [(["ab", "cd"], True), (["ab", "cd", "ef"], True),
+                    (["a", "cd"], False), (["ab"], False), ([], False),
+                    (["ab", "cd", "ef", "gh"], False), (["123456789", "ab"], False),
+                    (["\u00e9", "ab"], True)]
+        for value, valid in examples:
+            if valid:
+                c.observation("needs", value)
+            else:
+                with self.assertRaises(ModelError):
+                    c.observation("needs", value)
+        for name, minimum in [("Statement", 9), ("Needs", 4), ("Needs", True), ("Statement", -1)]:
+            invalid = copy.deepcopy(doc)
+            invalid["types"][name]["min_length"] = minimum
+            with self.assertRaises(ModelError):
+                Contract(invalid)
+        self.assertEqual(verify(c, corpus(c)), 2)
+        node = shutil.which("node")
+        self.assertIsNotNone(node, "Node is required for ECMAScript SDK evidence")
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            (path / "contract.mjs").write_text(javascript_sdk(c), encoding="utf-8")
+            script = "import {validateObservation} from './contract.mjs';\n"
+            script += "const cases = " + json.dumps(examples) + ";\n"
+            script += "for (const [value, expected] of cases) { let accepted=true; try { validateObservation('needs', value); } catch { accepted=false; } if (accepted!==expected) throw new Error('cardinality mismatch'); }"
+            (path / "test.mjs").write_text(script, encoding="utf-8")
+            subprocess.run([node, str(path / "test.mjs")], capture_output=True, text=True, check=True)
+
     def test_loss_refusal(self):
         d=read_json(self.paths[0])
         d["profiles"]=["unknown"]

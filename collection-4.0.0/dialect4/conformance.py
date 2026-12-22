@@ -18,7 +18,7 @@ def sample(contract: Contract, type_name: str):
     spec = doc["types"][type_name]
     form = spec["form"]
     if form == "text":
-        return "sample"[:spec["limit"]]
+        return ("sample" + "x" * max(0, spec.get("min_length", 0) - 6))[:spec["limit"]]
     if form == "octets":
         return "00"
     if form == "number":
@@ -26,7 +26,7 @@ def sample(contract: Contract, type_name: str):
     if form == "enum":
         return next(iter(spec["symbols"]))
     if form == "list":
-        return [sample(contract, spec["element"])]
+        return [sample(contract, spec["element"]) for _ in range(max(1, spec.get("min_length", 0)))]
     if form == "array":
         return [sample(contract, spec["element"])] * spec["length"]
     if form == "nullable":

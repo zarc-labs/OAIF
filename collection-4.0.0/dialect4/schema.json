@@ -32,6 +32,11 @@
               "form": {
                 "const": "text"
               },
+              "min_length": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1048576
+              },
               "limit": {
                 "type": "integer",
                 "minimum": 1,
@@ -125,6 +130,11 @@
             "properties": {
               "form": {
                 "const": "list"
+              },
+              "min_length": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4096
               },
               "element": {
                 "type": "string",

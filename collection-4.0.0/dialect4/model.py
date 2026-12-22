@@ -101,8 +101,10 @@ class Contract:
             form = d.get("form")
             children = []
             if form in ("text", "octets"):
-                keys(d, ("form", "limit"))
+                keys(d, ("form", "limit"), ("min_length",) if form == "text" else ())
                 require(type(d["limit"]) is int and 1 <= d["limit"] <= 1048576, "invalid byte limit")
+                if "min_length" in d:
+                    require(type(d["min_length"]) is int and 0 <= d["min_length"] <= d["limit"], "invalid text minimum")
             elif form == "enum":
                 keys(d, ("form", "symbols"))
                 symbols = d["symbols"]
@@ -118,8 +120,10 @@ class Contract:
                 if "unit" in d:
                     require(isinstance(d["unit"], str) and d["unit"].strip() == d["unit"] and 0 < len(d["unit"]) <= 80, "invalid unit label")
             elif form == "list":
-                keys(d, ("form","element","limit"))
+                keys(d, ("form","element","limit"), ("min_length",))
                 require(type(d["limit"]) is int and 1 <= d["limit"] <= 4096, "list limit")
+                if "min_length" in d:
+                    require(type(d["min_length"]) is int and 0 <= d["min_length"] <= d["limit"], "invalid list minimum")
                 children.append(d["element"])
             elif form == "array":
                 keys(d, ("form","element","length"))
@@ -213,13 +217,13 @@ class Contract:
                 low, high = (number(z, d["representation"]) for z in d["bounds"])
                 require(low <= x <= high, "number outside bounds")
             elif form == "text":
-                require(type(v) is str and len(v.encode("utf-8")) <= d["limit"], "bounded UTF-8 text required")
+                require(type(v) is str and d.get("min_length", 0) <= len(v.encode("utf-8")) <= d["limit"], "bounded UTF-8 text required")
             elif form == "octets":
                 require(type(v) is str and len(v) % 2 == 0 and bool(re.fullmatch(r"[a-f0-9]*", v)) and len(v)//2 <= d["limit"], "bounded lowercase octets required")
             elif form == "enum":
                 require(type(v) is str and v in d["symbols"], "unknown enum symbol")
             elif form == "list":
-                require(type(v) is list and len(v) <= d["limit"], "list bound exceeded")
+                require(type(v) is list and d.get("min_length", 0) <= len(v) <= d["limit"], "list bound exceeded")
                 for item in v:
                     self._validate(d["element"], item)
             elif form == "array":
