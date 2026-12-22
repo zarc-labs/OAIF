@@ -18,7 +18,14 @@ def sample(contract: Contract, type_name: str):
     spec = doc["types"][type_name]
     form = spec["form"]
     if form == "text":
-        return ("sample" + "x" * max(0, spec.get("min_length", 0) - 6))[:spec["limit"]]
+        if "min_chars" not in spec and "max_chars" not in spec:
+            return ("sample" + "x" * max(0, spec.get("min_length", 0) - 6))[:spec["limit"]]
+        # Construct a witness in the intersection of scalar-count and byte-count bounds.
+        minimum_bytes = spec.get("min_length", 0)
+        count = max(spec.get("min_chars", 0), (minimum_bytes + 3) // 4)
+        extra = max(0, minimum_bytes - count)
+        full, remainder = divmod(extra, 3)
+        return "\U0001f600" * full + ("x\u00e9\u20ac"[remainder] if remainder else "") + "x" * (count - full - bool(remainder))
     if form == "octets":
         return "00"
     if form == "number":

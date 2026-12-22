@@ -101,10 +101,17 @@ class Contract:
             form = d.get("form")
             children = []
             if form in ("text", "octets"):
-                keys(d, ("form", "limit"), ("min_length",) if form == "text" else ())
+                keys(d, ("form", "limit"), ("min_length", "min_chars", "max_chars") if form == "text" else ())
                 require(type(d["limit"]) is int and 1 <= d["limit"] <= 1048576, "invalid byte limit")
                 if "min_length" in d:
                     require(type(d["min_length"]) is int and 0 <= d["min_length"] <= d["limit"], "invalid text minimum")
+                if form == "text":
+                    for key in ("min_chars", "max_chars"):
+                        if key in d:
+                            require(type(d[key]) is int and 0 <= d[key] <= 1048576, "invalid character bound")
+                    low = d.get("min_chars", 0)
+                    high = min(d.get("max_chars", d["limit"]), d["limit"])
+                    require(low <= high and d.get("min_length", 0) <= 4 * high, "inconsistent text bounds")
             elif form == "enum":
                 keys(d, ("form", "symbols"))
                 symbols = d["symbols"]
@@ -218,6 +225,7 @@ class Contract:
                 require(low <= x <= high, "number outside bounds")
             elif form == "text":
                 require(type(v) is str and d.get("min_length", 0) <= len(v.encode("utf-8")) <= d["limit"], "bounded UTF-8 text required")
+                require(d.get("min_chars", 0) <= len(v) <= d.get("max_chars", d["limit"]), "text character bound")
             elif form == "octets":
                 require(type(v) is str and len(v) % 2 == 0 and bool(re.fullmatch(r"[a-f0-9]*", v)) and len(v)//2 <= d["limit"], "bounded lowercase octets required")
             elif form == "enum":

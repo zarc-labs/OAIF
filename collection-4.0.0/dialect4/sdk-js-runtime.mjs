@@ -18,7 +18,12 @@ export function validateValue(t,v) {
   else {
     need(owns(declaration.types,t),"unresolved type"); const d=declaration.types[t];
     switch (d.form) {
-      case "text": need(typeof v==="string" && new TextEncoder().encode(v).length>=(d.min_length??0) && new TextEncoder().encode(v).length<=d.limit,"text bound"); break;
+      case "text": {
+        need(typeof v==="string", "text required");
+        const bytes=new TextEncoder().encode(v).length, chars=[...v].length;
+        need(bytes>=(d.min_length??0) && bytes<=d.limit, "text bound");
+        need(chars>=(d.min_chars??0) && chars<=(d.max_chars??d.limit), "text character bound"); break;
+      }
       case "octets": need(typeof v==="string" && v.length%2===0 && /^[a-f0-9]*$(?![\s\S])/.test(v) && v.length/2<=d.limit,"octet bound"); break;
       case "enum": need(typeof v==="string" && owns(d.symbols,v),"enum"); break;
       case "number": { const x=numeric(v,d.representation); need(leq(numeric(d.bounds[0],d.representation),x)&&leq(x,numeric(d.bounds[1],d.representation)),"range"); break; }

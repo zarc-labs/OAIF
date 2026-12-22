@@ -135,6 +135,47 @@ class DialectTests(unittest.TestCase):
             (path / "test.mjs").write_text(script, encoding="utf-8")
             subprocess.run([node, str(path / "test.mjs")], capture_output=True, text=True, check=True)
 
+    def test_unicode_character_cardinality(self):
+        doc = {
+            "format": "oaif/4.0.0", "identity": "org.example.engineering.unicode_length",
+            "revision": "4.0.0", "purpose": "Unicode engineering document labels",
+            "types": {"Label": {"form": "text", "min_length": 6, "limit": 8,
+                                "min_chars": 2, "max_chars": 2}},
+            "interactions": {"label": {"interaction": "observation", "value": "Label",
+                                       "availability": "optional", "purpose": "Example label"}},
+        }
+        self.schema.validate(doc)
+        c = Contract(doc)
+        examples = [("\U0001f600\u00e9", True), ("\u20ac\u20ac", True),
+                    ("\U0001f600\U0001f600", True), ("ab", False),
+                    ("\U0001f600", False), ("\u00e9\u00e9\u00e9", False),
+                    ("\u20ac\u20ac\u20ac", False)]
+        for value, valid in examples:
+            if valid:
+                c.observation("label", value)
+            else:
+                with self.assertRaises(ModelError):
+                    c.observation("label", value)
+        self.assertEqual(verify(c, corpus(c)), 2)
+        for changes in ({"min_chars": 3}, {"max_chars": 1}, {"limit": 5}, {"max_chars": True}, {"min_chars": -1}):
+            invalid = copy.deepcopy(doc)
+            invalid["types"]["Label"].update(changes)
+            with self.assertRaises(ModelError):
+                Contract(invalid)
+        empty = copy.deepcopy(doc)
+        empty["types"]["Label"] = {"form": "text", "limit": 8, "max_chars": 0}
+        self.assertEqual(verify(Contract(empty), corpus(Contract(empty))), 2)
+        node = shutil.which("node")
+        self.assertIsNotNone(node, "Node is required for ECMAScript SDK evidence")
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            (path / "contract.mjs").write_text(javascript_sdk(c), encoding="utf-8")
+            script = "import {validateObservation} from './contract.mjs';\n"
+            script += "const cases = " + json.dumps(examples) + ";\n"
+            script += "for (const [value, expected] of cases) { let accepted=true; try { validateObservation('label', value); } catch { accepted=false; } if (accepted!==expected) throw new Error('character cardinality mismatch'); }"
+            (path / "test.mjs").write_text(script, encoding="utf-8")
+            subprocess.run([node, str(path / "test.mjs")], capture_output=True, text=True, check=True)
+
     def test_loss_refusal(self):
         d=read_json(self.paths[0])
         d["profiles"]=["unknown"]
