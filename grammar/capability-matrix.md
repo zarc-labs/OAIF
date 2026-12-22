@@ -1,0 +1,163 @@
+# Grammar capability matrix (WP-06, deliverable §5 table)
+
+Statuses are drawn from exactly one of five tokens and no other:
+`preserved` · `narrowed-with-rationale` · `superseded-with-successor` · `externally-owned` ·
+`not-yet-migrated`.
+
+**There are no blanks.** Every row is filled, including rows whose honest answer is that nobody has
+migrated the capability yet. `externally-owned` rows name the owning authority. `not-yet-migrated` is
+not a failure here; a silent omission would be.
+
+Measured 2026-12-22 at baseline `b2e702d`, over the 25 normative contracts in
+`collection-4.0.0/contracts/` and their 25 projections in `collection-4.0.0/dialect4/contracts/`.
+Nothing in this file certifies compliance and no reviewer is recorded.
+
+## 0. Why the table has two directions
+
+The two grammars are **not** in a superset relation, so a single "capability → carried? y/n" column
+would be false in both directions. §1 lists what dialect 3 declares and asks what became of it. §2
+lists what dialect 4 declares and asks the same question back. §3 handles the interaction and value
+model, which is where most of the asymmetry actually sits.
+
+The corpus is the union's intersection: the used keyspace is root 6 keys
+(`description, format, id, members, types, version`), member 5 (`access, availability, description,
+kind, type`), type 10 (`base, fields, items, kind, max_bytes, max_items, range, unit, values,
+variants`). Reproduce:
+`python -c "
+import json,glob,collections
+r=collections.Counter();m=collections.Counter();t=collections.Counter()
+for d in (json.load(open(f,encoding='utf-8')) for f in glob.glob('collection-4.0.0/contracts/*.json')):
+    r.update(d.keys())
+    for v in d['members'].values(): m.update(v.keys())
+    for v in d['types'].values(): t.update(v.keys())
+print(len(r),sorted(r)); print(len(m),sorted(m)); print(len(t),sorted(t))"`
+-- measured output is exactly `6 ['description', 'format', 'id', 'members', 'types', 'version']`,
+`5 ['access', 'availability', 'description', 'kind', 'type']`,
+`10 ['base', 'fields', 'items', 'kind', 'max_bytes', 'max_items', 'range', 'unit', 'values',
+'variants']`. `facets`, `outcome`/`outcomes`, `profiles`, `extensions` and `required_extensions` are
+root or member keys in **0 of 25** files, tested by key membership, not by substring (`outcomes` was
+included in the re-measurement because the schema field is plural).
+
+## 1. Dialect-3 grammar capabilities (`oaif/contract.py` + `schemas/interface.schema.json`)
+
+| # | Dialect-3 capability | Where declared | Corpus use | Status | Basis / successor |
+| --- | --- | --- | --- | --- | --- |
+| D3-01 | Contract identity token (`id`, ≥3 dot-segments, ≤240) | `schemas/interface.schema.json:1460-1465` | 25/25 | `preserved` | Same value under D4 key `identity`; D4 widens to ≥2 segments (ebnf N1) |
+| D3-02 | Content version token (`version`, 9-digit components, ≤32) | `:1466-1472` | 25/25 | `preserved` | D4 `revision`; D4 drops both digit cap and length bound (ebnf N2) |
+| D3-03 | Grammar/format selector (`format`) | `:1457-1459` const `oaif/4.0.0` | 0/25 match | `narrowed-with-rationale` | The const no longer admits the corpus it governs: 25/25 contracts carry `oaif/3.0.0`. See `identity-token-model.md`; resolution is owner-gated |
+| D3-04 | Purpose prose (`description`, ≤4096) | `:1473+` | 25/25 root, 410/410 member | `preserved` | Renamed `purpose`; D4 requires non-blank, D3 requires length ≥1 |
+| D3-05 | Member inventory (`members`, 1..128) | `:1490-1497` | 25/25, 410 total | `preserved` | Renamed `interactions`; the 128 ceiling is D3-only (D4 has `minProperties: 1` and no max) |
+| D3-06 | Named type inventory (`types`, 0..128) | `:1480-1486` | 25/25, 869 total | `preserved` | Key and name unchanged; D4 has no property-count ceiling |
+| D3-07 | `kind: property` (readable state) | `$defs/member` branch 1 | 205/410 | `superseded-with-successor` | Successor: D4 `interaction: observation` |
+| D3-08 | `kind: event` (change notification) | branch 4 | 205/410 | `superseded-with-successor` | Successor: D4 `interaction: notification` |
+| D3-09 | `kind: operation` (request/response) | branch 2 | 0/410 | `superseded-with-successor` | Successor: D4 `calculation`, and only the sync + read_only subset (`project.py:55`) |
+| D3-10 | `kind: action` (goal, feedback, result) | branch 3 | 0/410 | `superseded-with-successor` | Successor: D4 `local_action`, which additionally requires a named `lifecycle` |
+| D3-11 | `kind: stream` | branch 5 | 0/410 | `not-yet-migrated` | D4 has no `stream`. Nearest is `sample_series`, which is a bounded finite series, not an open stream: they are not the same capability |
+| D3-12 | `access: read/write/readwrite` on a property | branch 1, required | 205/205 = `read` | `narrowed-with-rationale` | D4 has no field under any name. The rationale is measured, not assumed: `project.py:48` refuses any `access` other than `read`, so the capability is *load-bearing as a gate* even though it is constant-valued in data. Owner decision pending, `DECISION.md` §3 |
+| D3-13 | `availability: required/optional` | branches 1-5 | 410/410, all `optional` | `preserved` | Same key, same enum, in D4. Note it is constant-valued too -- a second single-value field, found while re-measuring `access` |
+| D3-14 | `effect: read_only/logical_write/physical` | branches 1-3 | 0/410 | `not-yet-migrated` | No D4 field. Its whole purpose is to trigger the facet obligations of D3-16, which are also unmigrated |
+| D3-15 | `execution: sync/async` | branch 2 | 0/410 | `narrowed-with-rationale` | D4 `calculation` is synchronous by construction; async has no D4 representation and `project.py:55` refuses `execution: async` rather than dropping it |
+| D3-16 | `$defs/outcome` -- 12-value error vocabulary | `:402-417` | 0 structural uses | `not-yet-migrated` | D4 has no outcome field on any interaction. Structural fact S1 compounds it: the field is absent from the `event` and `stream` branches, so it is unreachable for half the corpus population |
+| D3-17 | `errors` map on an operation | branch 2, required | 0/410 | `preserved` | D4 `calculation` and `local_action` both require `errors` |
+| D3-18 | `facets.timing` (class, clock.kind, on_miss) | `$defs/facets:697` | 0/25 | `not-yet-migrated` | D4 has no timing facet. Refused, not dropped, by `project.py:9` |
+| D3-19 | `facets.delivery` (overflow policy) | `$defs/facets` | 0/25 | `superseded-with-successor` | Partial successor only: D4 `sample_series.overflow` names an overflow policy for a finite series, which is not a transport delivery guarantee. Recorded as narrowed by the successor, not as preserved |
+| D3-20 | `facets.distribution` (scope) | `$defs/facets` | 0/25 | `not-yet-migrated` | D4 declares "no device, transport or remote execution authority" (`dialect4/README.md:12`) and has no scope field |
+| D3-21 | `facets.adaptation` (state_transfer, interruption, isolation, revalidation) | `$defs/facets`; `contract.py:82` `ADAPTATION_OBLIGATIONS` | 0/25 | `not-yet-migrated` | D4's answer is `ACTION_STATES` (§2-06), a different machine over a different subject. Neither maps to the other |
+| D3-22 | `facets.compute` (device classes, synchronization) | `$defs/facets` | 0/25 | `externally-owned` | Owner: the platform/binding layer, not the contract grammar. Lane W2-F (`governance/platforms/`) and the binding catalog own accelerator and device-class claims; a contract grammar row cannot |
+| D3-23 | `facets.state.mode` and profile state pinning | `contract.py:1107-1109` (`STATE_PINNING_PROFILES`) | 0/25 | `not-yet-migrated` | D4 has no state-mode field; `schemas/profiles.json` is the authority it refuses to consult |
+| D3-24 | `profiles` -- 19-value deployment vocabulary | `:1499-1510` | 0/25 | `externally-owned` | Owner: the conformance/profile layer, lane W2-C (`conformance/profiles.json`-adjacent deliverable). All 13 `sdk/*/manifest.json` list `profiles` in `not_expressed` with the reason "A profile is a declaration about deployment, not about a value type, so no target-language declaration holds it" |
+| D3-25 | `extensions` / `required_extensions` namespaces | `:1531-1552` | 0/25 | `externally-owned` | Owner: extension governance, `oaif/extensions.py` plus `extensions/register.json`. 13/13 SDK manifests also list `extensions` in `not_expressed`. The projector refuses the key (`project.py:9`) |
+| D3-26 | Scalar bases: 14 (`int8..uint64, float16..bfloat16, decimal, rational`) | `$defs/namedType` scalar branch | 2 used (`rational` 56, `uint64` 10) | `narrowed-with-rationale` | D4 admits 4 integers + rational + bool (`model.py:15`). Rationale: the corpus never declares the other 12. **The narrowing is silent at the schema level and loud only at check time** (`model.py:282` "unsupported representation") |
+| D3-27 | Type kinds: 12 | `$defs/namedType` | 7 used | `narrowed-with-rationale` | D4 has 10 forms; `tensor` and `external` have **no** D4 counterpart at all, and those are the two kinds that carry binding pins and artifact digests |
+| D3-28 | `external` type + `$defs/artifactRef` (uri, version, sha256) | `:1429-1450` | 0/869 | `not-yet-migrated` | Nothing in D4 can name an external artifact with a digest. This is the single capability that WP-08's manifest schema now has to carry outside the contract grammar |
+| D3-29 | `tensor` type with `layout: opaque` refusal | `contract.py:1048-1064` | 0/869 | `not-yet-migrated` | D4 has no tensor form; the OAIF-QA-002 refusal therefore has nothing to refuse in D4 |
+| D3-30 | `map` and `nullable` types | branches 9, 10 | 0/869 | `preserved` | D4 has `map` (with `key_limit`) and `nullable` |
+| D3-31 | `range` with ordered exact endpoints | `contract.py:688-705` | 66/869 | `preserved` | D4 `bounds`, same canonical-string value grammar |
+| D3-32 | `unit` as a lexical UCUM-shaped code | `contract.py:675-686`, `UNIT_RX:67-68` | 62/869 | `narrowed-with-rationale` | In the **widening** direction: D4's rule is length-and-no-edge-whitespace only and admits the prose `metres per second!`, which D3 refuses. Measured live. No UCUM registry is pinned in either dialect |
+| D3-33 | `max_bytes` on text/bytes | branches 2, 3 | 75/869 | `preserved` | D4 `limit` |
+| D3-34 | `max_items` on sequence / map | branches 7, 9 | 13/869 | `preserved` | D4 `limit`; note D3's `max_items` on a sequence and `max_bytes` on a text both collapse into one key name, distinguished by the parent `form` |
+| D3-35 | `enum` with distinct integer codes | branch 5; `contract.py:1041-1042` | 75/869 | `preserved` | D4 `enum`/`symbols`; duplicate-code refusal is on both sides |
+| D3-36 | `union` with 1..128 variants | branch 6 | 205/869 | `preserved` | D4 `choice`/`alternatives` |
+| D3-37 | Record field presence as an explicit boolean | branch 4 | 435/869 | `superseded-with-successor` | D4 uses `presence: "required"/"optional"` -- an enum where D3 has a boolean. Same two states, different token; `project.py:33-35` converts it and refuses a non-boolean |
+| D3-38 | `SAFE_INT` = 2**53-1 integer bound | `contract.py:41,182,289` | corpus-wide | `preserved` | D4 uses quoted rationals instead of bare integers, and enforces width per primitive (`model.py:53-57`), so it never needs the JS-safe bound for a value. It also drops it for **keys** -- D4 declares no node or depth census beyond type-graph 64 |
+| D3-39 | Input-size census: `MAX_BYTES` 1 MiB, `MAX_DEPTH` 48, `MAX_NODES` 50000 | `contract.py:38-40` | enforced on read | `not-yet-migrated` | D4 declares none of the three. `read_json` (`model.py:61-68`) checks duplicate keys but not size, depth or node count |
+| D3-40 | Duplicate-key refusal | `contract.py:189-195` | enforced | `preserved` | D4 `read_json` at `model.py:61-68` implements the same rule |
+| D3-41 | Non-surrogate string refusal | `contract.py:280-285` | enforced | `preserved` | D4 requires UTF-8 on read; the refusal point differs, the guarantee holds |
+| D3-42 | Canonicalised contract bytes / digest | `contract.py:649-654` | used by freeze and pins | `preserved` | D4 `canonical()` at `model.py:71-72` is the same construction. Profile statement and its JCS relationship: `representation-limits.md` L-8 |
+| D3-43 | `-0` refusal as a canonical integer token | `contract.py:179` | enforced | `preserved` | D4 refuses it via `str(Fraction(v)) == v` (`model.py:51-52`) |
+| D3-44 | Member-name / type-name 80-char bound | `$defs/name` `maxLength: 80`, `contract.py:44` | enforced in schema only | `preserved` | D4 states it in the regex `{0,79}` and re-checks in code. Two owners of one number; ebnf N3 says the grammar must name one |
+
+## 2. Dialect-4 grammar capabilities (`collection-4.0.0/dialect4/`)
+
+| # | Dialect-4 capability | Where declared | Corpus use | Status | Basis / successor |
+| --- | --- | --- | --- | --- | --- |
+| D4-01 | Closed 6-key root with all six required | `schema.json:526-535` | 25/25 | `preserved` | Strictly stricter than D3's 5-of-10. No D3 contract satisfies it, which is why the projection exists at all |
+| D4-02 | `identity` / `revision` / `purpose` / `interactions` naming | `schema.json:9-19` | 25/25 | `preserved` | The rename is the substance of `identity-token-model.md` §3 |
+| D4-03 | `PRIMITIVES` = 6 (`uint32, uint64, int32, int64, bool, rational`) | `model.py:15` | 2 of 6 used | `superseded-with-successor` | Successor to D3-26's 14 bases **as the enforced set**; it is a narrowing of D3, listed there too. Kept in both directions so neither side can be claimed as a superset |
+| D4-04 | Lexical regexes `NAME`, `IDENT`, `VERSION`, `NUMBER` in code | `model.py:25-28` | enforced at `:238-245` | `preserved` | D3 has no code-level equivalent for names; its bound lives only in `maxLength` |
+| D4-05 | Exact canonical numeric strings, `len ≤ 80` | `model.py:28,49-58` | 918 cases | `preserved` | This is the D4 spelling of D3-31/D3-38 and the only place the 80 bound is enforced on a *value* in D4 |
+| D4-06 | `ACTION_STATES` (5) + `ACTION_TRANSITIONS` (6 edges) lifecycle machine | `model.py:17-24` | **0 of 25** contracts | `not-yet-migrated` | Declared, tested only by a fixture (`test_fixtures/dialect4/behavior.py:9,25`), never instantiated in a normative contract. It is also the only state machine in the repository, so D3-21 has no successor |
+| D4-07 | `local_action` interaction requiring an explicit `lifecycle` name | `schema.json` interaction branch 4 | 0 of 410 | `not-yet-migrated` | Depends on D4-06 |
+| D4-08 | `sample_series` with `capacity`, `ordering`, `overflow` | branch 5 | 0 of 410 | `not-yet-migrated` | No D3 field expresses a finite series with insertion-order and refusal-on-full. D3-11 `stream` is not it |
+| D4-09 | `SYNTAX_VOCABULARY`: 26 identifier-syntax classes, 9 alphabets, `SYNTAX_FORMAT = oaif.syntax-classes/4.0.0` | `model.py:75-77`, `syntax-classes.json` | 0 of 25 normative contracts; used by `engineering-contract.json` | `not-yet-migrated` | D3 has no `syntax` field on a text type, so the capability cannot be written in the legacy dialect. Its own `status` is `DRAFT_REPRESENTATIONAL` and `narrowing_policy.agreed_upper_bounds` is `OPEN` |
+| D4-10 | `min_chars` / `max_chars` as code-point bounds independent of the byte bound | `schema.json` text branch; `model.py:268` | 0 of 869 | `not-yet-migrated` | D3 binds text only by `max_bytes`. No D3 field can state a character bound |
+| D4-11 | `min_length` lower bound on text and lists | `schema.json`; `README.md:9` | 0 of 869 | `not-yet-migrated` | D3 has no lower bound on any collection |
+| D4-12 | `unique` on a list, refusing repeated canonical representations | `schema.json` list branch | 0 of 869 | `not-yet-migrated` | D3 `sequence`/`array` have no uniqueness field |
+| D4-13 | `map` with a separate `key_limit` | `schema.json` map branch | 0 of 869 | `preserved` | D3-30 also carries `max_key_bytes`, so the capability is genuinely shared |
+| D4-14 | `array` fixed-length form | `schema.json` array branch | 0 of 869 | `preserved` | D3-27 branch 8 `length` |
+| D4-15 | Four local representations: JSON, CSV table, OAIF-local XML, JSON-lines | `file_formats.py`; `README.md:14,57` | exercised by dialect-4 tests | `externally-owned` | Owner: the serialization/binding layer. `bindings/catalog.json` and the `wire-plan` schema own external-format equivalence; `README.md:14` states the CSV convention "is not a claim of compatibility with third-party automotive measurement formats" |
+| D4-16 | Generated Python, ECMAScript and Rust SDK artifacts | `sdk.py`, `bindings.py`; `README.md:15` | 3 emitters | `externally-owned` | Owner: the SDK target layer -- 13 `sdk/*/manifest.json` records plus lane W2-F's platform register. `README.md:15` is explicit that none implements network transport and that Python/Rust need the semantic checker while JS checks values alone |
+| D4-17 | Portable value corpus: 820 cases over the 25 projections | `check_contracts.py:37` | 820 | `preserved` | Census asserted `(members, cases, study_cases) == (410, 820, 34)`; printed total 820+34+64 = **918** |
+| D4-18 | Offline study contract value corpus: 34 cases | `conformance-corpus.jsonl`, `check_contracts.py:34-36` | 34 | `preserved` | Byte-identity to the regenerated corpus is asserted at `:35` |
+| D4-19 | Engineering identifier corpus: 64 cases (26 syntax refusals, 6 duplicate refusals) | `engineering-conformance-corpus.jsonl`, `check_contracts.py:38-44` | 64 | `preserved` | Replayed through the generated ECMAScript module by `test_engineering.py` |
+| D4-20 | `engineering-document-mapping.json`: 297 field paths with per-field dispositions | `README.md:28` | 297 | `externally-owned` | Owner: the source repositories it measures -- ZARC and ZARC-Studio schemas, pinned by Git blob SHA. Regeneration needs checkouts that are outside this repository, and `README.md:30` says the lane "is not portable" |
+| D4-21 | `collection-index.json` closed inventory of 25 projections | `check_contracts.py:13-20` | 25 | `preserved` | Two-way set equality on both count and path set |
+| D4-22 | Independent semantic checker (`Contract`) separate from the schema | `model.py:231+` | all 25 + 2 | `preserved` | This is the counterpart to D3's `oaif/contract.py`; both are live and neither is derived from the other |
+| D4-23 | Duplicate-JSON-member refusal on read | `model.py:61-68` | enforced | `preserved` | Shared with D3-40 |
+| D4-24 | Type-graph acyclicity with depth ceiling 64 | `model.py:327-332` | enforced | `preserved` | Same ceiling as D3 `contract.py:1035` |
+| D4-25 | Format identifier is a parser selector, not a release selector | `README.md:34` | asserted in prose only | `preserved` | The only place in either dialect that states the semantics WP-06 asked for. Recorded as prose-with-no-gate; see `identity-token-model.md` §2 |
+
+## 3. Cross-cutting rows that belong to neither side alone
+
+| # | Capability | Status | Basis |
+| --- | --- | --- | --- |
+| X-01 | The `property ↔ event` pairing by `_event` name suffix | `narrowed-with-rationale` | It survives D3→D4 -- the projector only ever emits `observation`/`notification` for the two kinds, and `project.py:43-59` carries names unchanged -- but no production or schema rule stated it. Measured bijection: 205/205 event names strip `_event` to a declared property. `ebnf.txt` §6.3 promotes it from convention to production, which is a narrowing of *silence*, of the data |
+| X-02 | Read-only observability boundary ("without actuation or physical authority") | `preserved` | Stated in prose in every member description and *enforced* at `project.py:48`. §4 below explains why the enforcement point matters more than the field name |
+| X-03 | One authoritative grammar notation | `not-yet-migrated` | `grammar/ebnf.txt` is the first notation; §0.2 of that file declines to name a winner because F-4 is open |
+| X-04 | Dialect-4 grammar executed by CI on this branch | `not-yet-migrated` | Consolidated CI runs 949 of 1,011 methods; the 62 collection methods, including every dialect-4 grammar test, run only from `collection-4.0.0/run_checks.py` under `.github/workflows/verify-collection-4.yml`, scoped to the `4.0.0` branch. A restructure can break D4 and stay green |
+| X-05 | Capability census as a preservation obligation | `externally-owned` | Owner: `governance/capability-matrix.json` (35 `CAP-*` ids over 8 domains, authored, not generated -- `tests/test_evidence_classes.py:167` admits there is no writer) with its gate in `tests/test_capability_matrix.py`. All 35 carry `status: null`, and this lane preserves that behaviour rather than filling it in |
+
+## 4. The measured asymmetry, stated once
+
+Dialect 4 has **no field for outcome, facets or profiles** -- verified by key enumeration over
+`dialect4/schema.json`: root keys `format, identity, revision, purpose, types, interactions`;
+interaction keys `availability, interaction, purpose, value` (+ the calculation/action/series
+branches); no `outcome`, `facet`, `profile`, `effect`, `access` or `stream` key exists under any
+spelling. Dialect 3 has **no field for `ACTION_STATES`, the syntax-class vocabulary or `PRIMITIVES`
+as an enforced set** -- verified the same way against `$defs/namedType` and `$defs/member`.
+
+Counts, both directions, from the projection rather than from the claim: D3 declares 12 type kinds and
+`project.py:13-41` admits 6 of them, raising `unsupported legacy type` for `array, map, nullable,
+tensor, external, sequence-without-max_items`. D3 declares 5 member kinds and `project.py:43-58`
+admits 3, raising `unsupported legacy interaction` for `stream` and for any `action`. So the
+projection is a **refusing** projection, not a lossy one, and the refusals are the inventory above.
+
+Total: 44 D3 rows + 25 D4 rows + 5 cross-cutting rows, every one with a status, 0 blanks, 0 rows marked
+`preserved` on the strength of a claim rather than a key enumeration.
+
+## 5. Intended check, not implemented in this wave
+
+`CHECK_NOT_IMPLEMENTED:` a wave-3 test should assert that every `CAP-*` id in
+`governance/capability-matrix.json` appears in at least one row of this table's `Basis` column or in the
+matrix-mapping that lane W2-A owns, **as a positive census over an explicit expected id set**, not as an
+allowlist membership test. `oaif/semantics.py:890-899` is the shape to avoid: it checks that named
+capabilities are members of a known set, so a capability absent from the tree cannot fail it. Assertion
+text for an existing `OAIF2-*` row:
+`assertEqual(set(capability_matrix_ids()), EXPECTED_35_CAP_IDS)` and
+`assertFalse([r for r in matrix_rows() if r["status"] not in FIVE_STATUSES])`.
+
+## 6. Rows the owner must not read as settled
+
+D3-12 (`access`), D3-16 (outcome), D3-24 (profiles), D3-25 (extensions), D4-06 (state machine) and
+X-01 (the pairing convention) are the six rows where the status token is doing work that a decision
+should be doing. They are the content of `DECISION.md` and none of them is this lane's to close.

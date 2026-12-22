@@ -1,0 +1,243 @@
+# Contract identity and the token model (WP-06)
+
+What `format` means relative to `version`, measured at `b2e702d` rather than asserted. This file also
+carries the D3↔D4 field correspondence table and states whether `kind: property|event` survives the
+rename. No claim here resolves fork F-4; `DECISION.md` does not exist to be agreed with, it exists to
+be decided on.
+
+## 1. The two fields answer different questions, and no normative document says which is which
+
+There are exactly three candidate meanings for `format` in circulation, each stated somewhere and each
+incompatible with at least one other:
+
+| Reading | Statement | Where it is held | Consequence if adopted |
+| --- | --- | --- | --- |
+| **F-a. parser selector** | "The format identifier is `oaif/4.0.0`; contract revisions are separate metadata and must not be used to select the parser." | `collection-4.0.0/dialect4/README.md:34` | A `format` value is a program version. Two grammars with one token is then a *lie*, not a disagreement -- and the live token collision is exactly that (F-4) |
+| **F-b. schema identity** | `format` is a `const` that the structural schema itself asserts | `schemas/interface.schema.json:1457-1459` (`const "oaif/4.0.0"`); `collection-4.0.0/dialect4/schema.json:6-8` (`const "oaif/4.0.0"`) | Every document of a class carries the same literal, so the field carries zero information within a corpus -- and the D3 schema's own corpus violates it 25/25 (§2) |
+| **F-c. release lineage** | `format` names the OAIF release the document was authored against | implied by `oaif/contract.py` accepting `oaif/3.0.0` input at `collection-4.0.0/dialect4/project.py:10` | Then `version` inside the same object is redundant or contradictory -- and it is contradictory 25/25 times |
+
+**What the grammar must state, and does not.** `oaif/contract.py` never names `format` outside the
+schema, so the Python checker enforces the value only through JSON Schema. Under reading F-a a parser
+must dispatch on `format` and must *not* read `version`; under F-c it must do the opposite, because
+`version` is the content and `format` the lineage. Both readings are live in the same repository. This
+is the gap `grammar/ebnf.txt` §1 refuses to close on the lane's own authority.
+
+`version`/`revision` is narrower and closer to agreement: in both dialects it is the *contract's own*
+semver content revision, and the projection carries it unchanged as a value (`project.py:11` maps
+`version` → `revision`). The disagreement there is only in the lexical bound (`ebnf.txt` N2).
+
+## 2. The disagreement is measured, and it is worse than "three generations"
+
+| Emitter or consumer | Token it states | Measured at this baseline |
+| --- | --- | --- |
+| The 25 normative contracts (`collection-4.0.0/contracts/*.json`) | `format: "oaif/3.0.0"` **and** `version: "4.0.0"` in the same object | 25/25 for `oaif/3.0.0`; 25/25 for `4.0.0`. Reproduce: `python -c "import json,glob,collections;ds=[json.load(open(f,encoding='utf-8')) for f in glob.glob('collection-4.0.0/contracts/*.json')];print(collections.Counter(d['format'] for d in ds),collections.Counter(d['version'] for d in ds))"` |
+| The dialect-4 projection | `format: "oaif/4.0.0"`, `revision: "4.0.0"` | 25/25 each |
+| **`schemas/interface.schema.json`, the D3 schema itself** | `properties.format.const = "oaif/4.0.0"` | 1 declaration |
+| **`collection-4.0.0/dialect4/schema.json`** | `properties.format.const = "oaif/4.0.0"` | 1 declaration, **the same token, disjoint required set** |
+| ZARC's pin | `oaif/2.0.0` | cross-repository; `SECONDARY_ONLY` -- known from the owner's directive text, not from the primary source, which is not available in this environment. Acquisition owner: the ownership/platform lane (W2-D/W2-F), which is the lane that holds a cross-repository pin register |
+| ZARC-Studio's pin | `oaif/2.0.0` | `SECONDARY_ONLY`, same acquisition owner |
+
+### 2.1 The measurement that sharpens the finding
+
+Running the D3 schema over the D3 corpus produces **exactly one error in every file, and it is the
+format const**:
+
+```
+python -c "
+import json,glob
+from jsonschema import Draft202012Validator
+s=json.load(open('schemas/interface.schema.json',encoding='utf-8'))
+v=Draft202012Validator(s)
+bad=[(f,sorted({e.message for e in v.iter_errors(json.load(open(f,encoding='utf-8'))})) for f in glob.glob('collection-4.0.0/contracts/*.json')]
+print(sum(1 for _,m in bad if m), '/25 files rejected;', {m for _,m in bad})"
+# 25 /25 files rejected; [["'oaif/4.0.0' was expected"]]
+```
+
+So the schema that is *named after* the corpus's dialect rejects 25 of 25 files, on one token, and on
+nothing else. Every structural assertion in `interface.schema.json` -- identity shape, member grammar,
+all twelve type branches, the 80-character bound -- holds for all 410 members and 869 types. The
+corpus is a dialect-3 corpus that a dialect-3-shaped schema describes perfectly except for the one
+field whose job is to say which schema applies.
+
+**This is F-4 stated at its most concrete.** It is not a documentation drift problem; it is that the
+`format` field, read as a selector (F-a), currently selects a schema that rejects the document.
+
+### 2.2 And no consumer reads either emitter
+
+Both known external consumers pin a third token (`oaif/2.0.0`) that neither emitter emits. So the
+three-generation statement in the prior assessment understates it: generation 3 emits, generation 4
+projects, and generation 2 consumes. Whether ZARC and ZARC-Studio truly read `format` or merely store
+it is `SECONDARY_ONLY` from here -- nothing in this repository observes them.
+
+## 3. Field correspondence across the D3 → D4 rename
+
+The whole rename is six root keys and four member keys. Verified by projection code, not by inference:
+`collection-4.0.0/dialect4/project.py:9-59` is the only mapping that exists, and it is a closed key
+list, so anything not in this table is **refused**, not dropped (§5).
+
+### 3.1 Root
+
+| Dialect 3 key | Dialect 4 key | Value relation | Status |
+| --- | --- | --- | --- |
+| `id` | `identity` | identical string | 1:1 |
+| `version` | `revision` | identical string | 1:1 |
+| `description` | `purpose` | identical string | 1:1 |
+| `members` | `interactions` | same key names inside; count preserved (410 → 410) | 1:1 |
+| `types` | `types` | same key names; count preserved (869 → 869) | 1:1 |
+| `format` | `format` | **not** identical: `oaif/3.0.0` → `oaif/4.0.0`, hard-coded by `project.py:10-11` | rewritten |
+| `profiles`, `facets`, `extensions`, `required_extensions` | — | no target key | refused at `project.py:9` |
+
+### 3.2 Member
+
+| Dialect 3 field | Dialect 4 field | Relation |
+| --- | --- | --- |
+| `kind` | `interaction` | renamed **and** its vocabulary is remapped (§4) |
+| `description` | `purpose` | renamed; D4 falls back to the member name when absent (`project.py:45`) -- an implicit default that `dialect4/README.md:7` claims the dialect does not have |
+| `type` | `value` | renamed, same type reference |
+| `availability` | `availability` | unchanged |
+| `access` | — | **no target key**; read as a gate at `project.py:48` and then discarded |
+| `unit`, `range` (member level) | — | no target key on an interaction; D4 carries them only on a `number` type |
+| `effect`, `execution`, `outcomes`, `input`, `output`, `feedback`, `errors` (operation) | partially | `operation` maps only when `execution == "sync"` and `effect == "read_only"` (`project.py:55`), producing `calculation` with `request`/`result`/`errors` |
+
+### 3.3 Type level
+
+| D3 | D4 | Relation |
+| --- | --- | --- |
+| `kind` | `form` | renamed |
+| `max_bytes` (text/bytes) | `limit` | renamed; D4 `limit` also absorbs D3 `max_items`, so one D4 key covers two D3 keys, distinguished by `form` |
+| `max_items` (sequence) | `limit` | as above |
+| `items` | `element` | renamed |
+| `values` (enum codes) | `symbols` | renamed |
+| `variants` | `alternatives` | renamed |
+| `fields[].required` (boolean) | `fields[].presence` (`"required"`/`"optional"`) | boolean → enum, converted at `project.py:33-35`, which refuses a non-boolean |
+| `base` | `representation` | renamed; the **value set** narrows from 14 to 6 |
+| `range` | `bounds` | renamed |
+| `unit` | `unit` | unchanged name, **weaker rule** (D3 lexical UCUM-shaped vs D4 length + no edge whitespace) |
+| `array`, `map`, `nullable`, `tensor`, `external` | — | refused: `unsupported legacy type` |
+
+Arity is preserved on all seven shapes the corpus uses -- measured as identical per-shape counts across
+the two trees: `fields` 435, `variants`/`alternatives` 205, `max_bytes`/`limit` 75, `values`/`symbols`
+75, `base`+`range`+`unit` 62, `items`/`element`+`max_items` 13, `base`+`range` 4.
+
+## 4. Does `kind: property|event` survive the rename? Yes -- and the pairing rule must be stated
+
+**Measured answer: the semantics survive as a clean bijection; the *rule* that produces the pairing
+survives as nothing at all.**
+
+Cross-tab over all 410 members, from the projection output rather than from the source:
+
+| D3 `kind` | D4 `interaction` | count |
+| --- | --- | --- |
+| `property` | `observation` | **205** |
+| `event` | `notification` | **205** |
+| any other pair | — | **0** |
+
+Reproduce:
+`python -c "
+import json,glob,os,collections
+print(collections.Counter((a['members'][k]['kind'],json.load(open('collection-4.0.0/dialect4/contracts/'+os.path.basename(f),encoding='utf-8'))['interactions'][k]['interaction']) for f in glob.glob('collection-4.0.0/contracts/*.json') for a in [json.load(open(f,encoding='utf-8'))] for k in a['members']))"`
+-- `Counter({('property', 'observation'): 205, ('event', 'notification'): 205})`, no third key.
+
+The two name-sets are identical per file (`set(members) == set(interactions)`, 0 names missing
+corpus-wide), so the mapping is name-preserving as well as count-preserving.
+
+### 4.1 The half of the semantics that does not survive
+
+The property/event pair is **generated by a naming convention**, not by a declaration. Measured over the
+25 contracts: 205/205 event member names end in the literal `_event`, and 205/205 of those strip to a
+name that is a declared `kind: property` member in the same document. Zero exceptions, zero unpaired
+members. Reproduce with the loop in `grammar/ebnf.txt` §6.3.
+
+So the semantic content "every observable property has an optional change notification for the same
+value" is carried three ways and enforced once:
+
+1. In the **name**, by the `_event` suffix -- a convention no schema or checker reads.
+2. In the **`access` field**, present on the 205 properties and structurally forbidden on the 205
+   events (`$defs/member` gives the `event` branch no `access`; `project.py:51` passes only
+   `kind, type` for an event).
+3. In the **description prose** of every event member: "Optional change observation for *X*; no delivery
+   or timing guarantee."
+
+Nothing states that (2) and (3) must follow (1). A contract may name a member `lamps_event` with
+`kind: property` and the whole stack -- schema, `oaif/contract.py`, `project.py`, `Contract` -- accepts
+it. **A grammar must state the pairing rule rather than imply it, and `grammar/ebnf.txt` §6.3 now states
+it as a production**, which is a change in kind, not a transcription: the rule was previously only an
+observable regularity of data.
+
+### 4.2 Two further measured facts about the surviving mapping
+
+- The property half carries `access: read`; the event half carries no `access`. Read-observability is
+  therefore asserted on the pollable member and disclaimed on the pushed one, even though a notification
+  is equally non-actuating. If `access` is deleted (option in `DECISION.md` §3), the asymmetry disappears
+  along with the only machine-readable form of the boundary; if it is kept, the grammar should put it on
+  events too or state why a push needs no read-only declaration.
+- The event description is not derived from the property description; both are free prose of up to 4096
+  characters and they agree only because an author wrote them to. `project.py:45` supplies the member
+  name as the fallback for a missing `purpose`, which means the projection can invent a purpose string
+  that the source contract never stated.
+
+## 5. Where the correspondence is *not* lossless, and what would make it silently so
+
+The rename is lossless on the used keyspace. It is **unprovable** on the declared-but-unused keyspace,
+and the honest version of that sentence is stronger than the prior assessment's:
+
+- Loss is *not* silent for the four unused root keys. `project.py:9` calls `keys(doc, (...six...))`,
+  which requires the key set to be exactly the six, so a contract adding `facets`, `profiles`,
+  `extensions` or `required_extensions` raises `unknown or missing key` and
+  `generate_collection.py` fails to emit. The projection **refuses**. Corrects the prior claim, which
+  said such a contract "would silently lose it in the projection, and no gate would fire".
+- Loss *is* unaddressed in the other direction and on two specific fields. (i) `access`: the projector
+  reads it and then drops it (`project.py:48`), so the D4 document is mute about writability. Any
+  consumer that needs the boundary must re-read the D3 source. (ii) The 12 unused D3 scalar bases and
+  the 5 unused D3 type kinds: they are refused rather than misrepresented, which is the correct
+  behaviour, but a refusal is only a guarantee while nothing needs the capability.
+
+So the identity model's real risk is not that a field is dropped in transit. It is that a field is
+**dropped by definition** -- `access`, `outcomes`, `effect`, `unit`-on-member, the 128 ceilings -- and
+both dialects go on validating their own documents, so no gate can see the absence.
+
+## 6. Collation and normalisation of identity -- what this lane's schema says
+
+No document anywhere in this repository states whether contract **identity** comparison is
+normalisation-aware. The only written collation rule is about **paths**: `oaif/digest_index.py:145`
+declares `COLLATION = "unicode NFC of the path, then the path as the tie-breaker"`, applied by
+`sort_paths` at `:288`, and `tests/test_digest_index.py:318-331` pins it as a *sort* rule with an
+explicit near-miss showing that raw ordering differs by normalisation form.
+
+That precedent is a rule for ordering a set of paths before hashing. It is not an equality rule, and it
+is not a rule for identity strings. WP-08's manifest schema therefore has to say something, and this
+lane's statement is:
+
+1. **Contract identity comparison is exact code-point equality on the declared token, not
+   normalisation-aware equality.** The grammars already make this safe by construction: D3 `id`
+   (`interface.schema.json:1460-1465`) and D4 `identity` (`model.py:26`) both restrict to
+   `[a-z0-9_.]`, an ASCII class in which NFC, NFD, NFC-casefold and raw code-point equality coincide.
+   There is therefore no character in the admitted identity alphabet for which the question has a
+   second answer.
+2. **The rule is stated so that it stays true if the alphabet is ever widened.** If a future grammar
+   admits non-ASCII in an identifier, point 1 stops being vacuous, and the grammar must then decide the
+   question rather than inherit the digest index's sort rule as if it answered it. `schemas/
+   contract-manifest.schema.json` keeps identifiers ASCII-only for exactly this reason.
+3. **Sorting is a separate rule and stays NFC-then-token**, matching `oaif/digest_index.py:145`, so
+   identity ordering in a manifest matches the digest index ordering.
+4. `NOT_VERIFIED` is recorded rather than glossed: no gate today asserts 1 or 3 for contract manifests,
+   because no manifest exists yet.
+
+## 7. What this file cannot decide
+
+Whether `format` means F-a, F-b or F-c is the owner's call, because the three readings imply different
+answers to whether the 25 contracts are mislabelled or the D3 schema is. `DECISION.md` §2 prices the
+branches; it does not pick one. Fork F-4 is the owner's, not this lane's.
+
+## 8. Intended check, not implemented in this wave
+
+`CHECK_NOT_IMPLEMENTED:` wave 3 should assert that exactly one structural schema declares any given
+`format` const -- i.e. `assertEqual(len(pairs), len(dict(pairs)))` over
+`(properties.format.const, filename)` for every committed schema, which is the assertion
+`tests/test_artifact_classes.py:367` already makes inside `tests/` but which does **not** extend to
+`collection-4.0.0/dialect4/schema.json`, because `tests/` has no knowledge of the collection tree
+(verified negative: searching `tests/*.py` for `run_checks`, `collection-4.0.0` or `dialect4` returns
+nothing but the unrelated assurance field `not_run_checks`). That missing scope is why two schemas can
+declare `oaif/4.0.0` with disjoint required sets and CI stays green. Assertion text for an existing
+`OAIF2-*` row:
+`assertNoDuplicateFormatConst(SCHEMA_DIRS + [COLLECTION_DIALECT4])`.
