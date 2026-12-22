@@ -21,8 +21,7 @@ import json
 import unittest
 from pathlib import Path
 
-import oaif
-from oaif import catalog as catalog_module
+from oaif import catalog as catalog_module, register as register_module, sdk as sdk_module
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
@@ -30,9 +29,13 @@ REGISTER_PATH = ROOT / "research" / "oem-interface-evaluation-2026-12-20" \
     / "oem-interface-evaluation.json"
 BUILDER_PATH = REGISTER_PATH.parent / "build_oem_interface_evaluation.py"
 CATALOG_PATH = ROOT / "bindings" / "catalog.json"
-# The mission document is named by the candidate version, so its path is composed from the
-# declared authority rather than restated: the suite holds no second version to drift.
-MISSION_DOC = f"governance/missions/oaif-{oaif.__version__}-global-sdv-mission.md"
+# The mission document's filename names the mission that authored it, not the candidate version
+# this branch carries, so the path is read from the product's own declaration rather than composed
+# from the authority. Composing it from ``__version__`` would demand renaming a historical artifact
+# on every bump: 30 tracked files cite that filename, 21 of them digest-pinned TCK cases and the
+# kit register. Two product modules declare it independently and nothing tied them together, so
+# their agreement is asserted here as well.
+MISSION_DOC = register_module.MISSION_DOC
 MISSION_PATH = ROOT / MISSION_DOC
 
 FAMILY_FORMAT = "oaif.oem-interface-evaluation/2026-12-20"
@@ -108,6 +111,9 @@ class OemInterfaceEvaluation(unittest.TestCase):
         self.assertEqual(self.register["assessment_date"], ASSESSMENT_DATE)
         self.assertEqual(self.register["status"], "MEASURED_INTERFACE_EVALUATION")
         self.assertEqual(self.register["mission_source"], MISSION_DOC + " sections 5 and 9")
+        self.assertEqual(register_module.MISSION_DOC, sdk_module.MISSION_DOC,
+                         "two product modules declare the mission document independently; if they "
+                         "drift, the register names one path while the SDK reads another")
         self.assertTrue(MISSION_PATH.is_file(), f"missing {MISSION_PATH}")
         self.assertEqual(self.register["section_9_fields"], list(SECTION_9_FIELDS),
                          "the register must answer the eleven fields in the mission's order")

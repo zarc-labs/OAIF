@@ -46,11 +46,11 @@ on:
     # The same base branches the portable matrix reads (``verify-portable.yml``), because a compile
     # gate that skips the release lane while its comment claims parity measures nothing.
     # ``pull_request.branches`` filters on the BASE branch, so this runs for every pull request
-    # proposing a change to ``3.0.0``, ``pre-main`` or ``main``.
+    # proposing a change to ``4.0.0``, ``pre-main`` or ``main``.
     # Deliberately no ``push`` trigger: this is an advisory measurement, not a gate, and a push to a
     # long-lived branch with no reviewer would spend a native-toolchain queue to inform nobody.
     # ``workflow_dispatch`` covers an operator asking for a compile sweep against current images.
-    branches: [3.0.0, pre-main, main]
+    branches: [4.0.0, pre-main, main]
   workflow_dispatch:
 
 permissions:

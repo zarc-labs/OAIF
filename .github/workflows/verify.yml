@@ -2,13 +2,13 @@
 name: OAIF candidate verification
 on:
   pull_request:
-    # `3.0.0` is the release lane the candidate is being carried along, so a change proposing a
+    # `4.0.0` is the release lane the candidate is being carried along, so a change proposing a
     # fix there needs the same verdict as one proposing it on `pre-main`. Without it listed here,
-    # `pull_request.branches` filters on the base branch and a `3.0.0`-based pull request starts
+    # `pull_request.branches` filters on the base branch and a `4.0.0`-based pull request starts
     # no run at all: it merges with no consolidated verdict behind it.
-    branches: [3.0.0, pre-main, main]
+    branches: [4.0.0, pre-main, main]
   push:
-    branches: [3.0.0, pre-main, main]
+    branches: [4.0.0, pre-main, main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -387,8 +387,8 @@ jobs:
               # candidate data: the test tree, named by oaif/contract.py's SUITE_DIR. setuptools puts
               # that tree in every sdist it builds, and that is the archive's purpose -- it is the
               # artifact a reviewer runs the suite from -- so the suite is exempted here and nowhere
-              # else. Measured on this branch: setuptools 84.2.1 stages 68 tests/ members and no other
-              # DATA_DIRS member into oaif-3.0.0/, and the same census held at 78.1.0 (48 members),
+              # else. Measured at 3.0.0: setuptools 84.2.1 stages 68 tests/ members and no other
+              # DATA_DIRS member into the archive root, and the same census held at 78.1.0 (48 members),
               # which is why the rule only began to fire once 22abf52 joined "tests" to DATA_DIRS
               # rather than when the build backend moved. Every other member still refuses below.
               shipped = sorted(({n.split("/")[0] for n in files} & set(data_dirs)) - {suite_dir})

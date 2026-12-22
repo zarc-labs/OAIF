@@ -15,11 +15,11 @@
 name: OAIF measured coverage report
 on:
   push:
-    # `verify.yml:9` reads [3.0.0, pre-main, main], and the release lane is where this candidate lives,
+    # `verify.yml:9` reads [4.0.0, pre-main, main], and the release lane is where this candidate lives,
     # so a list without it measured every merge except the ones that matter. `coverage-report.yml` binds
     # its figure to the commit it ran on; on this branch the commits worth binding are the release-lane
     # merges.
-    branches: [3.0.0, pre-main, main]
+    branches: [4.0.0, pre-main, main]
   workflow_dispatch:
 permissions:
   contents: read

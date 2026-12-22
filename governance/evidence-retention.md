@@ -64,15 +64,15 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 50700709095 |
-| `last_settled_verdict_tests` | 925 |
-| `last_settled_verdict_revision` | 1d35c55d7d7e8ced61033ea1fce37e3ffc903cad |
+| `last_settled_verdict_run` | 50914001603 |
+| `last_settled_verdict_tests` | 929 |
+| `last_settled_verdict_revision` | ecc5732910b31f8d948769e92dbae208250ad9d4 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
 retention terms are themselves digest-pinned by the inventory they describe. The run id
-[50700709095](https://github.com/zarc-labs/OAIF/actions/runs/50700709095) and the revision
-`1d35c55d7d7e8ced61033ea1fce37e3ffc903cad` are cited here only as the settled provenance the freeze
+[50914001603](https://github.com/zarc-labs/OAIF/actions/runs/50914001603) and the revision
+`ecc5732910b31f8d948769e92dbae208250ad9d4` are cited here only as the settled provenance the freeze
 record already carries; this file measures nothing new about that run and re-derives nothing from it.
 Moved on 2026-12-21 by the re-pin that landed the typed-boundary tranche: the table and the sentence
 above then read `last_settled_verdict_run` 50634870685, `last_settled_verdict_tests` 578 and the
@@ -81,7 +81,11 @@ integration rather than the newest one, and `governance/verification.md` records
 again on 2026-12-21 by the re-pin that landed the #340 promotion: between that promotion and this
 re-pin the three cells above read `last_settled_verdict_run` 50694391665, `last_settled_verdict_tests`
 925 and the revision `833f7f10480d9732f0c1c2c2d37532d46a919ddc`, which is the settled `main` verdict
-of the #339 landing.
+of the #339 landing. Moved again on 2026-12-22 by the re-pin that carried the 4.0.0 migration: between
+that promotion and this re-pin the three cells above read `last_settled_verdict_run` 50700709095,
+`last_settled_verdict_tests` 925 and the revision `1d35c55d7d7e8ced61033ea1fce37e3ffc903cad`, which
+is the settled `main` verdict of the #340 promotion rather than the newest one, and
+`governance/verification.md` records both rows.
 
 ## What is NOT retained
 
