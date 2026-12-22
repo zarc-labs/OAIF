@@ -64,15 +64,15 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51123251324 |
-| `last_settled_verdict_tests` | 929 |
-| `last_settled_verdict_revision` | 39b6931298fab1b97776254d23f3fc291a7804f3 |
+| `last_settled_verdict_run` | 51150357615 |
+| `last_settled_verdict_tests` | 949 |
+| `last_settled_verdict_revision` | 81dcfe4cd57a99a23e3a548b4f051dbd324d9d36 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
 retention terms are themselves digest-pinned by the inventory they describe. The run id
-[51123251324](https://github.com/zarc-labs/OAIF/actions/runs/51123251324) and the revision
-`39b6931298fab1b97776254d23f3fc291a7804f3` are cited here only as the settled provenance the freeze
+[51150357615](https://github.com/zarc-labs/OAIF/actions/runs/51150357615) and the revision
+`81dcfe4cd57a99a23e3a548b4f051dbd324d9d36` are cited here only as the settled provenance the freeze
 record already carries; this file measures nothing new about that run and re-derives nothing from it.
 Moved on 2026-12-21 by the re-pin that landed the typed-boundary tranche: the table and the sentence
 above then read `last_settled_verdict_run` 50634870685, `last_settled_verdict_tests` 578 and the
@@ -102,6 +102,13 @@ commit that no gate required moving them and the older citation was already a st
 the lineage; this re-pin moves them, because the run it now names settled on the revision the frozen
 tree descends from. Nothing about the older cited
 run is re-measured here, and its row in `governance/verification.md` stands as recorded.
+Moved again on 2026-12-22 by the re-pin that transcribes the candidate-ledger row for `81dcfe4c`: until
+that re-pin the three cells above read `last_settled_verdict_run` 51123251324,
+`last_settled_verdict_tests` 929 and the revision
+`39b6931298fab1b97776254d23f3fc291a7804f3`, which is the settled `main` verdict of the manifest-citation
+and clause-correction re-pin, and `governance/verification.md` records both rows. The test count moved
+because the capability-matrix gate added twenty test methods to the suite; 949 is what each newly cited
+run's own job log reports, not a figure re-derived here.
 
 ## What is NOT retained
 
