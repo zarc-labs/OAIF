@@ -1,0 +1,693 @@
+{
+  "authored": {
+    "actor": "DELEGATED_AGENT",
+    "approver": "NOT_RECORDED",
+    "date": "2026-12-22",
+    "lane": "W2-D",
+    "note": "Agent-authored work is not an independent review. Person slots stay VACANT or NOT_RECORDED by design; roles are the deliverable, names are not.",
+    "oaif_baseline_revision": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
+    "oaif_baseline_tree": "cada58fe07b6675ecc0a62ed484e6395e2adfae9",
+    "reviewer": "NOT_RECORDED"
+  },
+  "authority_basis": {
+    "consequence": "The repository records a responsibility split (OAIF describes, ZARC executes, Studio authors and visualises, neither may hold a duplicate authority) and it records that ZARC still holds present product contract authority. It does not record the directive's sole-owner claim. Until the owner amends specification/architecture.md, OAIF's ownership of the shared contracts is a stated intent, not a committed position. That amendment is an owner act and is listed in acquisition-register.md as AR-01.",
+    "directive_claim": "Work-package 10 of the owner's directive states that OAIF is the sole authoritative owner of the shared application and engineering contracts used by ZARC and ZARC Studio.",
+    "directive_claim_source_status": "SECONDARY_ONLY — known from the owner's directive text, not from any artifact readable in this environment. No file in this repository states it: measured with grep -rn 'sole authorit|authoritative owner|owner of the' specification governance, returning no matches at this revision.",
+    "in_repo_position_actually_recorded": [
+      {
+        "path": "specification/architecture.md:24",
+        "says": "Layer table: 'ZARC-Studio or other tools | Author, visualize, simulate, compare, generate and verify | Independent duplicate authority' — an independent duplicate authority is listed as NOT Studio's responsibility."
+      },
+      {
+        "path": "specification/architecture.md:23",
+        "says": "Layer table: 'ZARC or other implementation | Execute, schedule, communicate, enforce authority, resource management and fallback | Changing the contract'."
+      },
+      {
+        "path": "specification/architecture.md:26",
+        "says": "'ZARC retains present product contract authority until a separately approved cutover and compatibility verification; this repository is independently consumable.'"
+      },
+      {
+        "path": "specification/architecture.md:28",
+        "says": "Single source, multiple views: 'The source definition uses one contract identity, members and type graph … A generated view is bound to the source digest and version and cannot modify that source silently.'"
+      }
+    ],
+    "measured_counter_evidence": "Both consumers pin OAIF at revision 932cdee7d47ff94adbf844ca27daca90bb932a30 and format token oaif/2.0.0, while this repository's own release authority is 4.0.0 (oaif/__init__.py:2) and its contracts declare oaif/3.0.0 and oaif/4.0.0. The shared-contract population actually in force at the two consumers is therefore NOT the population this repository currently authors. See OWN-ZARC-PIN and OWN-STUDIO-PIN."
+  },
+  "counts": {
+    "assertion": "No external body in this register is recorded as having been read. No recommendation number, clause, API count or document title is asserted for any of them. 5 of 16 rows carry a revision read from a local repository object in this session: the two consumer pins, Studio's generated SDK manifest, OAIF's own sdk/ manifests, and the collection's dual-grammar identity census.",
+    "command": "python -c \"import json;d=json.load(open('governance/ownership/register.json',encoding='utf-8'));s=[e['current_authoritative_revision']['source_status'] for e in d['entries']];print(len(d['entries']),sum(x.startswith('OBTAINED_AT') for x in s),sum(x.startswith('NOT_OBTAINED') for x in s),sum(x.startswith('SECONDARY_ONLY') for x in s))\"",
+    "entries": 16,
+    "entries_with_a_TBD_field": 0,
+    "entries_with_source_status_OBTAINED_AT": 5,
+    "entries_with_source_status_leading_NOT_OBTAINED": 6,
+    "entries_with_source_status_leading_SECONDARY_ONLY": 5,
+    "entries_without_a_named_owning_role": 0,
+    "entries_without_a_required_by_date": 0,
+    "estate_and_in_repo_entries_verified_locally": 5,
+    "external_body_entries": 11
+  },
+  "entries": [
+    {
+      "acquisition": {
+        "document": "COVESA VSS specification, a pinned release tag plus its attribute-definition table",
+        "owning_role": "REGIONAL_STANDARDS_LIAISON",
+        "required_by": "2027-01-15",
+        "second_role": "RIGHTS_AND_LICENSING_OWNER",
+        "tier": "T2"
+      },
+      "body": "COVESA",
+      "classification": "PUBLIC_REFERENCE",
+      "consumers": [
+        "OWN-ZARC-PIN",
+        "OWN-STUDIO-PIN (vendored examples only)"
+      ],
+      "current_authoritative_revision": {
+        "reason": "No VSS edition or commit is pinned anywhere in this repository. The three in-repo anchors all refuse the claim: bindings/catalog.json:230 is qualification_state NOT_ASSESSED_BY_REFERENCE_TOOL, specification/references.md:15 is Edition NOT_VERIFIED, collection-4.0.0/standards-crosswalk.json family VSS is public_edition_evidence 'unversioned public overview'.",
+        "source_status": "NOT_OBTAINED",
+        "value": "NOT_OBTAINED"
+      },
+      "id": "OWN-COVESA-VSS",
+      "interface_identity": "EXTERNAL — COVESA VSS. No OAIF contract identity carries a VSS signal tree; VSS is referenced as a taxonomy, never embedded.",
+      "migration_status": "IN_RESEARCH_ONLY",
+      "outstanding_semantic_gaps": [
+        "No pinned VSS edition, so no unit, datatype or availability-declaration correspondence can be asserted either way.",
+        "The collection models read-observable state only: access is constant-valued 'read' across all 205 property members and the contracts disclaim actuation. VSS's own actuation attributes therefore have no OAIF carrier. Recorded as fork F-7 in the wave-2 design, not decided here.",
+        "bindings/catalog.json:247 VISS row and specification/references.md carry no VISS entry (measured: grep -c 'VISS' specification/references.md -> 0), so the service layer has no reference anchor even though the catalog row exists."
+      ],
+      "producers": [
+        "COLLECTION_OWNER (tags, crosswalk entry, references.md row)"
+      ],
+      "proposed_oaif_contract": "No new contract identity. The correct carrier already exists: 81 of the 205 trace features are tagged standards_families VSS, spread over 12 of 25 contracts, and 8 of those contracts carry VSS on every one of their features. VSS-facing semantics stay as tags plus crosswalk entries until a pinned edition exists.",
+      "representation_differences": "NOT_OBTAINED — a VSS-vs-OAIF attribute comparison needs the pinned VSS specification text. What is measurable here: OAIF's dialect-3 member keyspace is access/availability/description/kind/type (measured over all 25 contracts) and VSS's attribute set could not be enumerated from anything in this environment.",
+      "source_repository": "https://github.com/COVESA/vehicle_signal_specification (catalog row reference; the row was not fetched in this session)",
+      "surface": "Vehicle Signal Specification (VSS) — signal taxonomy and its attribute vocabulary"
+    },
+    {
+      "acquisition": {
+        "document": "COVESA VISS specification, pinned version, plus the uServices access-mode definitions",
+        "owning_role": "REGIONAL_STANDARDS_LIAISON",
+        "required_by": "2027-01-31",
+        "tier": "T3"
+      },
+      "body": "COVESA",
+      "classification": "PUBLIC_REFERENCE",
+      "consumers": [
+        "research/covesa-uservices-viss-kuksa-mapping-2026-12-21.md (in-repo mapping draft only)"
+      ],
+      "current_authoritative_revision": {
+        "reason": "bindings/catalog.json:247 carries the row at qualification_state NOT_ASSESSED_BY_REFERENCE_TOOL and research/covesa-uservices-viss-kuksa-mapping-2026-12-21.md exists, but no VISS edition is pinned and no VISS row exists in specification/references.md.",
+        "source_status": "NOT_OBTAINED",
+        "value": "NOT_OBTAINED"
+      },
+      "id": "OWN-COVESA-VISS",
+      "interface_identity": "EXTERNAL — COVESA VISS.",
+      "migration_status": "NOT_STARTED",
+      "outstanding_semantic_gaps": [
+        "Zero of 120 catalog rows is past NOT_ASSESSED_BY_REFERENCE_TOOL, so VISS has no measured binding at all.",
+        "VISS error/permission vocabulary has no OAIF carrier: dialect 4 has no outcome field and dialect 3's $defs/outcome is declared but used zero times as a structural key (measured across the 25 contracts)."
+      ],
+      "producers": [
+        "EXTERNAL_BINDING_QUALIFICATION_OWNER"
+      ],
+      "proposed_oaif_contract": "None authored. VISS is a transport/service surface; OAIF's own position is that a binding record maps a contract to a representation and creates no implicit equivalent semantics (specification/architecture.md:21).",
+      "representation_differences": "NOT_OBTAINED — needs the VISS edition text.",
+      "source_repository": "https://github.com/COVESA/vehicle-information-service-specification (catalog row reference, not fetched in this session)",
+      "surface": "VISS — vehicle information service specification over WebSocket/HTTP"
+    },
+    {
+      "acquisition": {
+        "document": "COVESA-JASPAR memorandum of understanding, dated and signed copy; then the Yoriito vehicle API deliverable index with its licence terms",
+        "owning_role": "REGIONAL_STANDARDS_LIAISON",
+        "required_by": "2027-01-15",
+        "second_role": "RIGHTS_AND_LICENSING_OWNER",
+        "tier": "T2"
+      },
+      "body": "COVESA and JASPAR",
+      "classification": "PUBLIC_REFERENCE",
+      "consumers": [
+        "OWN-JAPAN-OSDVI"
+      ],
+      "current_authoritative_revision": {
+        "reason": "The MoU is not mentioned in any file in this repository; the term appears nowhere (measured: grep -rin 'memorandum|MoU' against the tracked tree returns no COVESA-JASPAR pairing). Yoriito itself has a catalog row and a references.md row, both unversioned. The catalog row's own recorded ground is that yoriito, jaspar, yoriito-server, yoriito-client, vehicle-api and vapi all returned not-found against the Python Package Index, and that while yoriito.dev states the project is promoted by JASPAR, the licence attached to the individual API deliverables was not readable from any page obtained — bindings/catalog.json:364.",
+        "source_status": "NOT_OBTAINED for the MoU; SECONDARY_ONLY for Yoriito's existence, whose publisher page was read by an earlier campaign and quoted in the catalog row but not re-fetched in this session.",
+        "value": "NOT_OBTAINED"
+      },
+      "id": "OWN-COVESA-JASPAR-MOU",
+      "interface_identity": "EXTERNAL — a memorandum between two bodies, plus the Yoriito vehicle API surface.",
+      "migration_status": "NOT_STARTED",
+      "outstanding_semantic_gaps": [
+        "No MoU text, so its scope cannot be stated: whether it is a process understanding, a technical-alignment understanding or a licence arrangement is unknown here.",
+        "Yoriito deliverable licences are explicitly NOT_RECORDED in the catalog row; the rights_clearance gate is NOT_RECORDED repo-wide, so no Yoriito-derived structure may be copied into a contract.",
+        "JASPAR has no crosswalk family (measured: 31 families, none matching JASPAR or Yoriito)."
+      ],
+      "producers": [
+        "COLLECTION_OWNER"
+      ],
+      "proposed_oaif_contract": "None. No contract identity may be created for a document nobody in this environment has opened.",
+      "representation_differences": "NOT_OBTAINED. The only structural statement available is OAIF-side: the Yoriito row's own qualification text asks for VSS value, availability and metadata semantics, which are exactly the three member attributes OAIF does carry (availability, description, type) — a coincidence of vocabulary, not a mapping.",
+      "source_repository": "https://yoriito.dev/ (bindings/catalog.json:352 reference) and https://www.covesa.global/ for the MoU (the MoU has no in-repo reference at all)",
+      "surface": "The COVESA-JASPAR memorandum of understanding, and the JASPAR Yoriito vehicle API it is associated with"
+    },
+    {
+      "acquisition": {
+        "document": "CAAM SDV atomic-service API catalogue, with edition identifier, publication date and access terms",
+        "owning_role": "REGIONAL_STANDARDS_LIAISON",
+        "required_by": "2027-01-31",
+        "tier": "T3"
+      },
+      "body": "CAAM (China Association of Automobile Manufacturers)",
+      "classification": "PUBLIC_REFERENCE",
+      "consumers": [
+        "research/global-sdv-coverage-2026-12-18 (the 54-leg coverage survey, which names China CAICV/CATARC/SAC at README.md:31 but not CAAM)"
+      ],
+      "current_authoritative_revision": {
+        "reason": "CAAM appears in zero tracked files (measured: grep -ril CAAM . excluding .git -> 0 files). The figure 501 is available only from the owner's directive text and was not verified against any primary or secondary source in this environment.",
+        "source_status": "SECONDARY_ONLY — known only from the owner's directive text. The count 501 is recorded here as a claim to be verified, never as a measurement. No API count, service name or clause number may be entered in this row until the catalogue is read.",
+        "value": "NOT_OBTAINED"
+      },
+      "id": "OWN-CAAM-ATOMIC-501",
+      "interface_identity": "EXTERNAL — CAAM SDV atomic-service API set.",
+      "migration_status": "NOT_STARTED",
+      "outstanding_semantic_gaps": [
+        "No pinned catalogue, no edition, no language of publication, no rights position. All four are prerequisites for even a reference entry.",
+        "Whether the 501 figure counts services, operations or documents is undetermined; the register must not pick a reading."
+      ],
+      "producers": [
+        "REGIONAL_STANDARDS_LIAISON"
+      ],
+      "proposed_oaif_contract": "None authored.",
+      "representation_differences": "NOT_OBTAINED. Nearest measured in-repo neighbour: research/regional-standards-tcsae-ais-2026-12-21.md drafts a T/CSAE 305-2023 catalogue row-proposal and records that CSAE has zero hits in bindings/catalog.json today.",
+      "source_repository": "NOT_OBTAINED — no URL for this catalogue exists anywhere in this repository.",
+      "surface": "SDV atomic-service API catalogue, recorded in the owner's directive as 501 atomic services"
+    },
+    {
+      "acquisition": {
+        "document": "CAAM SDV device-abstraction API catalogue, with edition, date and access terms",
+        "owning_role": "REGIONAL_STANDARDS_LIAISON",
+        "required_by": "2027-01-31",
+        "tier": "T3"
+      },
+      "body": "CAAM",
+      "classification": "PUBLIC_REFERENCE",
+      "consumers": [],
+      "current_authoritative_revision": {
+        "reason": "Same measurement as OWN-CAAM-ATOMIC-501: zero in-repo occurrences of CAAM. The figure 343 is directive text only.",
+        "source_status": "SECONDARY_ONLY — known only from the owner's directive text; the count 343 is unverified.",
+        "value": "NOT_OBTAINED"
+      },
+      "id": "OWN-CAAM-DEVICE-ABSTRACTION-343",
+      "interface_identity": "EXTERNAL — CAAM device-abstraction API set.",
+      "migration_status": "NOT_STARTED",
+      "outstanding_semantic_gaps": [
+        "Cannot state whether CAAM device abstraction and OAIF bindings are competitors, complements or unrelated without the catalogue.",
+        "No crosswalk family for CAAM or for any China SDV API group; the China leg today rests on GB/T charging and LTE-V2X rows (GBT-CHARGING, CHINA-LTE-V2X) plus the undrafted T/CSAE proposal."
+      ],
+      "producers": [
+        "REGIONAL_STANDARDS_LIAISON",
+        "EXTERNAL_BINDING_QUALIFICATION_OWNER"
+      ],
+      "proposed_oaif_contract": "None authored. A device-abstraction surface is the closest external analogue to OAIF's own binding layer (specification/architecture.md:21: a binding record maps a contract to a particular representation/transport/API), which makes this the highest-value row in this register and also the one with the least evidence.",
+      "representation_differences": "NOT_OBTAINED. OAIF-side measured shape only: 120 catalog rows across 5 layers, every one at NOT_ASSESSED_BY_REFERENCE_TOOL.",
+      "source_repository": "NOT_OBTAINED — no URL exists in this repository.",
+      "surface": "SDV device-abstraction API catalogue, recorded in the owner's directive as 343 device-abstraction APIs"
+    },
+    {
+      "acquisition": {
+        "document": "The body's own charter or membership page plus any published technical output, and an explicit statement of whether Open SDV Initiative, OSDVI and the SDV Alliance are the same entity",
+        "owning_role": "REGIONAL_STANDARDS_LIAISON",
+        "required_by": "2027-02-28",
+        "tier": "T4"
+      },
+      "body": "SDV Alliance / open-SDV industry grouping",
+      "classification": "PUBLIC_REFERENCE",
+      "consumers": [],
+      "current_authoritative_revision": {
+        "reason": "The string 'Open SDV' has zero in-repo occurrences (measured: grep -ril 'Open SDV' . -> 0 files). 'OSDVI' has exactly one occurrence: research/global-sdv-coverage-2026-12-18/README.md:31 lists it among standards and industry institutions, and README.md:51 records the Japan Mobility DX API standardization leg as 'JASPAR, OSDVI and industry collaboration' against https://www.mobilitydx.go.jp/en/journal/009/. That is the entire in-repo evidence. The name used in the owner's directive and the token recorded in the survey may or may not be the same body; this register does not merge them.",
+        "source_status": "SECONDARY_ONLY — known from the owner's directive text and from one survey table cell. The ~60-company figure is directive text and was not verified.",
+        "value": "NOT_OBTAINED"
+      },
+      "id": "OWN-OPEN-SDV-INITIATIVE",
+      "interface_identity": "EXTERNAL — an industry body, not an interface artifact. It owns no machine-readable surface OAIF could align to.",
+      "migration_status": "NOT_STARTED",
+      "outstanding_semantic_gaps": [
+        "Identity ambiguity: the directive says Open SDV Initiative, the survey says OSDVI, and the separate standards-body tracker says SDV Alliance with zero catalog rows and zero references.md entries (research/standards-body-alignment-2026-12-21.md, SDV Alliance section). Three names, no evidence they are three things or one.",
+        "research/standards-body-alignment-2026-12-21.md records for the SDV Alliance: 'Co-founded by AUTOSAR, COVESA, Eclipse SDV and SOAFEE' and 'None measured: zero catalog rows name the SDV Alliance'. If that is the directive's body, the ownership question is about participation, not contracts."
+      ],
+      "producers": [
+        "REGIONAL_STANDARDS_LIAISON"
+      ],
+      "proposed_oaif_contract": "None. Membership size and interface ownership are unrelated quantities and neither is measurable here.",
+      "representation_differences": "NOT_APPLICABLE — no interface surface is available to compare. Recorded as NOT_OBTAINED rather than NOT_APPLICABLE in the acquisition register so the row stays open.",
+      "source_repository": "NOT_OBTAINED",
+      "surface": "The cross-body SDV standardisation grouping named in the owner's directive as the Open SDV Initiative, recorded in the directive as around 60 companies"
+    },
+    {
+      "acquisition": {
+        "document": "The ITU-T SG21 SDV Recommendation at its published edition, plus the companion Technical Report, from the ITU-T Recommendation database",
+        "owning_role": "REGIONAL_STANDARDS_LIAISON",
+        "required_by": "2027-01-15",
+        "tier": "T2"
+      },
+      "body": "ITU-T SG21 (ETRI-led, per the owner's directive)",
+      "classification": "PUBLIC_REFERENCE",
+      "consumers": [],
+      "current_authoritative_revision": {
+        "reason": "The token ITU occurs exactly once in the entire repository and once only: inside a citation-detection regex at tests/test_interop_matching_semantics.py:96, DESIGNATOR = re.compile(r\"\\b(ISO|SAE|IEEE|IEC|ITU|GB/T|J)(\\s*-?\\s*\\d[\\w.]*)\"). Measured with grep -rEn '\\bITU\\b|ITU-T|SG21|\\bETRI\\b' over the tracked tree, which returns that single line. There is no catalog row, no references.md row and no crosswalk family for ITU-T.",
+        "source_status": "SECONDARY_ONLY — known entirely from the owner's directive text. No recommendation number, clause, requirement identifier or title is recorded in this register, because none was read. The 2026 date and the ETRI leadership are directive text as well.",
+        "value": "NOT_OBTAINED"
+      },
+      "id": "OWN-ITU-T-SG21-SDV",
+      "interface_identity": "EXTERNAL — an ITU-T Recommendation. Number not recorded, because it was not read.",
+      "migration_status": "NOT_STARTED",
+      "outstanding_semantic_gaps": [
+        "The repository has zero ITU-T footprint, so alignment is unmeasurable rather than measured-as-absent; the distinction matters for any later gate.",
+        "The directive's claim that OAIF offers 'one authoritative grammar' cannot be positioned against an international standard until that standard's requirement structure is read."
+      ],
+      "producers": [
+        "REGIONAL_STANDARDS_LIAISON"
+      ],
+      "proposed_oaif_contract": "None authored. See itu-t-alignment.md for the bucket-level scaffold and the specific question each bucket must answer against the primary text.",
+      "representation_differences": "NOT_OBTAINED.",
+      "source_repository": "NOT_OBTAINED",
+      "surface": "SDV recommendation covering service core functions, service management, in-vehicle and out-of-vehicle connectivity, plus technical requirements and a technical report"
+    },
+    {
+      "acquisition": {
+        "document": "AUTOSAR CAPI specification, pinned release, plus the access and licence terms for it",
+        "owning_role": "RIGHTS_AND_LICENSING_OWNER",
+        "required_by": "2027-01-31",
+        "second_role": "COLLECTION_OWNER",
+        "tier": "T3"
+      },
+      "body": "AUTOSAR",
+      "classification": "PUBLIC_REFERENCE",
+      "consumers": [],
+      "current_authoritative_revision": {
+        "reason": "CAPI has zero occurrences in specification/references.md (measured: grep -c CAPI -> 0), zero crosswalk families, and no bindings/catalog.json row. The word CAPI appears in 86 files but only through substring collisions inside unrelated identifiers; the sole genuine AUTOSAR CAPI mention is the survey row at README.md:73.",
+        "source_status": "NOT_OBTAINED — nobody has opened it. That the AUTOSAR body itself is well covered in-tree (5 catalog rows, crosswalk family AUTOSAR) does not extend to CAPI and must not be read as if it did.",
+        "value": "NOT_OBTAINED"
+      },
+      "id": "OWN-AUTOSAR-CAPI",
+      "interface_identity": "EXTERNAL — AUTOSAR CAPI specification set.",
+      "migration_status": "NOT_STARTED",
+      "outstanding_semantic_gaps": [
+        "'Executable authority' is a directive phrase with no definition in this repository. Nothing in governance/ or specification/ defines the term, so what would have to be true for CAPI to hold it is itself an open question.",
+        "AUTOSAR licensing gates this row absolutely: the crosswalk records rights NOT_RECORDED for family AUTOSAR and the survey records that AUTOSAR documents are licensed, so a CAPI structure may not be transcribed into a contract even after it is read."
+      ],
+      "producers": [
+        "COLLECTION_OWNER",
+        "EXTERNAL_BINDING_QUALIFICATION_OWNER"
+      ],
+      "proposed_oaif_contract": "None authored. If CAPI is to be treated as an executable authority for some domain, the admission path already exists and is owner-only: a new bindings/catalog.json row plus a crosswalk family, both refused by the frozen byte surface at this revision.",
+      "representation_differences": "NOT_OBTAINED. Measured OAIF-side position only: specification/architecture.md:21 makes a binding record the place where a contract maps onto a particular API, so CAPI-facing work belongs in bindings/, not in the contract collection.",
+      "source_repository": "https://www.autosar.org/capi — recorded at research/global-sdv-coverage-2026-12-18/README.md:73 (row S37, type 'Standards initiative', role 'Common adaptive implementation research lead'). That is the only in-repo URL for CAPI and the page was not fetched in this session.",
+      "surface": "CAPI (Common Adaptive API) — named in the owner's directive as an executable authority"
+    },
+    {
+      "acquisition": {
+        "document": "Eclipse S-CORE 1.0 release artifacts: the data model and uProtocol specifications, each pinned by edition, URI and SHA-256",
+        "owning_role": "EXTERNAL_BINDING_QUALIFICATION_OWNER",
+        "required_by": "2027-01-15",
+        "tier": "T2"
+      },
+      "body": "Eclipse Foundation / Eclipse SDV Working Group",
+      "classification": "PUBLIC_REFERENCE",
+      "consumers": [],
+      "current_authoritative_revision": {
+        "reason": "The catalog row is PLANNED with evidence_basis NO_SLICE_RECORDED (research/eclipse-platform-mapping-2026-12-21.md:56 tabulates it) and references.md:19 records Edition NOT_VERIFIED. The survey-derived statement in research/eclipse-platform-mapping-2026-12-21.md:23-26 — VDA-initiated MoU in June 2025 by 11 automakers, S-CORE 0.5 alpha/beta in 2025, S-CORE 1.0 released 2026 — is explicitly sourced to an industry survey, not to an Eclipse artifact, and this register does not promote it. It was not re-verified in this session.",
+        "source_status": "NOT_OBTAINED for the specification; SECONDARY_ONLY for its existence, from the owner's directive and the in-repo survey record.",
+        "value": "NOT_OBTAINED"
+      },
+      "id": "OWN-ECLIPSE-SCORE",
+      "interface_identity": "EXTERNAL — Eclipse S-CORE artifact set (uProtocol, data model, core services, transport bindings).",
+      "migration_status": "IN_RESEARCH_ONLY",
+      "outstanding_semantic_gaps": [
+        "S-CORE has no crosswalk family (measured against all 31), so the collection cannot currently tag a feature as S-CORE-facing.",
+        "research/eclipse-platform-mapping-2026-12-21.md:225 states the record makes no S-CORE, Ankaios, Kuksa, iceoryx, Leda, Pullpiri or SDV-LVL adoption or endorsement claim; this register upholds that.",
+        "'Middleware authority' is undefined in-repo, as with CAPI."
+      ],
+      "producers": [
+        "COLLECTION_OWNER",
+        "EXTERNAL_BINDING_QUALIFICATION_OWNER"
+      ],
+      "proposed_oaif_contract": "None new. The in-repo mapping draft already proposes the shape and marks it a draft: research/eclipse-platform-mapping-2026-12-21.md:142-157 'S-CORE -> OAIF (draft)', which states S-CORE's service/API surface would map to OAIF interface members and lists the open admission questions as which artifacts are stable enough to pin by edition, URI and SHA-256.",
+      "representation_differences": "NOT_OBTAINED. OAIF-side measured shape for the comparison: dialect 3 declares profiles (19 values) and facets (timing/delivery/distribution/adaptation/compute) as $ref-reachable, and uses none of them across the 25 contracts; dialect 4 has no field for either. Any S-CORE-facing QoS comparison would need to say which of those two carriers it means.",
+      "source_repository": "https://eclipse.dev/score/ (bindings/catalog.json:298 reference; specification/references.md:19 row)",
+      "surface": "Eclipse S-CORE — named in the owner's directive as the middleware authority"
+    },
+    {
+      "acquisition": {
+        "document": "ASAM SOVD schema specification at a pinned version, and ISO 17978 (confirm the exact part number and whether -3 exists as a published part)",
+        "owning_role": "RIGHTS_AND_LICENSING_OWNER",
+        "required_by": "2027-01-31",
+        "second_role": "REGIONAL_STANDARDS_LIAISON",
+        "tier": "T3"
+      },
+      "body": "ASAM and ISO (with Eclipse OpenSOVD as the open implementation)",
+      "classification": "PUBLIC_REFERENCE",
+      "consumers": [],
+      "current_authoritative_revision": {
+        "reason": "bindings/catalog.json:717 is PLANNED. research/sovd-attribution-amendment-2026-12-21.md:22 records a measured probe: \"Probe `17978` -> 0 hits. Positive control: `SOME/IP` -> 6 hits in the same file\", and :26 records that the SOVD row 'names neither ISO 17978 nor Eclipse OpenSOVD'. research/otx-sovd-slice-plan-2026-12-21.md:73-75 states Eclipse OpenSOVD is the live open implementation of ISO 17978 and that AB-10's finding is 'the open implementation exists; OAIF maps neither ISO 17978 nor OpenSOVD'. All of that is in-repo secondary text; the ISO document was not opened.",
+        "source_status": "NOT_OBTAINED for both the ASAM SOVD schemas and ISO 17978.",
+        "value": "NOT_OBTAINED"
+      },
+      "id": "OWN-SOVD-ISO17978",
+      "interface_identity": "EXTERNAL — ASAM SOVD schema set and the ISO 17978 series.",
+      "migration_status": "NOT_STARTED",
+      "outstanding_semantic_gaps": [
+        "The directive names 'ISO 17978-3'. Nothing in this repository names a part: the four in-repo occurrences all say ISO 17978 with no part number (measured: grep -rn '17978' -> research/eclipse-platform-mapping-2026-12-21.md:28, research/otx-sovd-slice-plan-2026-12-21.md:24,73,75, research/sovd-attribution-amendment-2026-12-21.md:22,38). Whether -3 exists, and what it covers, is unresolved and no part-level claim is made here.",
+        "The attribution gap is drafted but not landed per research/otx-sovd-slice-plan-2026-12-21.md:87, so even the naming is unconfirmed.",
+        "SOVD has no crosswalk family, so a diagnostic-facing feature cannot be tagged today.",
+        "The closest in-repo diagnostic contract is measured rather than assumed: collection-4.0.0/contracts/vehicle_lifecycle_01.json member oem_independent_diagnostic_service_abstraction_za_n09, described as 'Read-only diagnostic observation abstraction, code/status/history metadata, OEM-neutral adapters and provenance; rights-cleared descriptions; avoid arbitrary vehicle operations.' That is the natural seam an ISO 17978 or ASAM SOVD comparison would attach to, and nothing in it currently claims any diagnostic-standard equivalence."
+      ],
+      "producers": [
+        "COLLECTION_OWNER",
+        "RIGHTS_AND_LICENSING_OWNER"
+      ],
+      "proposed_oaif_contract": "None authored. The crosswalk already carries UDS (family UDS, 'ISO 14229 and ISO 13400', parts and editions not verified) and ASAMMCD; SOVD is absent from the crosswalk entirely, which is itself the finding.",
+      "representation_differences": "NOT_OBTAINED.",
+      "source_repository": "https://www.asam.net/standards/detail/sovd/ (bindings/catalog.json:717 reference)",
+      "surface": "SOVD service-oriented vehicle diagnostics, and ISO 17978 — named in the owner's directive as the diagnostic authority"
+    },
+    {
+      "acquisition": {
+        "document": "Catena-X CX-0158 standard document at a pinned version, and the OpenChain Automotive SBOM Framework document, plus AIAG's North America Hub statement",
+        "owning_role": "COMPONENT_METADATA_OWNER",
+        "required_by": "2027-01-31",
+        "second_role": "RIGHTS_AND_LICENSING_OWNER",
+        "tier": "T3"
+      },
+      "body": "Catena-X Automotive Data Ecosystem / IDTA, with AIAG for the North America leg",
+      "classification": "PUBLIC_REFERENCE",
+      "consumers": [
+        "sbom-decision.md"
+      ],
+      "current_authoritative_revision": {
+        "reason": "CX-0158 has zero in-repo occurrences (measured: grep -ril 'CX-0158' . -> 0 files), as does OpenChain (grep -ril 'OpenChain' . -> 0 files). 'SBOM' has two occurrences, both refusals rather than content: governance/missions/oaif-3.0.0-global-sdv-mission.md:775 lists 'SBOM generation' as mission scope, and research/global-sdv-coverage-2026-12-18/dispositions.md:565 records for GSDV-50 'No SBOM, vulnerability-response or incident-status semantics; ISO/SAE 21434 not held; no authorised build pipeline'.",
+        "source_status": "SECONDARY_ONLY — known from the owner's directive text. The document numbers and framework name are recorded as claims; no CX-0158 requirement, OpenChain clause or field list is asserted anywhere in this register.",
+        "value": "NOT_OBTAINED"
+      },
+      "id": "OWN-CATENA-CX0158",
+      "interface_identity": "EXTERNAL — a value-chain standard and a framework, both outside OAIF's authorship.",
+      "migration_status": "NOT_STARTED",
+      "outstanding_semantic_gaps": [
+        "IDTA/AAS has zero catalog rows and zero references.md entries (recorded at research/standards-body-alignment-2026-12-21.md, IDTA section), so the semantic substrate CX-0158 sits on is itself unmapped in-tree.",
+        "AIAG is named only in an institution list; whether it owns a North America SBOM hub, and under what terms OAIF could reference it, is unverified.",
+        "The single nearest in-repo carrier is one member of one contract: collection-4.0.0/contracts/emerging_02.json member reusable_portable_automotive_component_ecosystem_em_n18, whose type TEMN18Data (emerging_02.json:577-597) fields are component_package (Id), capability_requirements (Labels), license_ref (Id) and compatibility. Measured with python -c \"import json;d=json.load(open('collection-4.0.0/contracts/emerging_02.json',encoding='utf-8'));print(sorted(d['types']['TEMN18Data']['fields']))\". It has no package-identity, version-range or transitive-edge field, so it is a seam for a future revisit rather than a family. See sbom-decision.md."
+      ],
+      "producers": [
+        "COMPONENT_METADATA_OWNER"
+      ],
+      "proposed_oaif_contract": "None. WP-16 is decided as a documented exclusion: SBOM interfaces are referenced, not redefined. See sbom-decision.md.",
+      "representation_differences": "NOT_OBTAINED. In-repo adjacency that was measured rather than assumed: three of the 25 contracts carry component and passport semantics — collection-4.0.0/contracts/ecosystem_02.json:448, engineering_twin_04.json:905 and vehicle_semantics_03.json:483 — and all three hedge it ('aligned with authorized Catena-X/AAS models', 'map Catena-X-compatible test data', 'align Catena-X/AAS mappings where rights permit'). vehicle_semantics_03 also carries component_id, component_revision, component_package and component_ref fields, and vehicle_lifecycle_01 carries a dependencies member. None of that is SBOM-adjacent enough to build a family on: grep for sbom and bill-of-materials over contracts and trace returns 0 files, and the only 'BOM' hit is a hardware cost comparison at engineering_twin_02.json:870.",
+      "source_repository": "NOT_OBTAINED — no CX-0158 reference exists in-tree. Catena-X appears in exactly three contract descriptions and one survey institution list; AIAG appears only in the survey's institution list at research/global-sdv-coverage-2026-12-18/README.md:31.",
+      "surface": "CX-0158 (automated creation and exchange of software component information / SBOM) and the OpenChain Automotive SBOM framework"
+    },
+    {
+      "acquisition": {
+        "decision_owner": "COLLECTION_OWNER",
+        "document": "No external document needed. What is needed is an owner decision: whether wave 2 retargets ZARC's pin from 932cdee toward the 4.0.0 collection, which is ZARC's act and not this lane's.",
+        "owning_role": "CONSUMER_ESTATE_OWNER_ZARC",
+        "required_by": "2026-12-31",
+        "tier": "T1"
+      },
+      "body": "zarc-labs/ZARC",
+      "classification": "SHARED_CONTRACT",
+      "consumers": [
+        "CONSUMER_ESTATE_OWNER_ZARC"
+      ],
+      "current_authoritative_revision": {
+        "re_measured_against_recorded_claim": "The recorded state ('ZARC pins oaif/2.0.0 at 932cdee') RE-VERIFIES. Two corrections to how that claim is usually quoted: (1) ZARC holds TWO pin records for the same upstream candidate at this HEAD — docs/governance/oaif-2-0-0-candidate-pin.json (schema zarc.oaif-candidate-pin/1, contract_format oaif/2.0.0, 26 artifacts, the record Studio names as authority) and docs/oaif-2.0.0-candidate-pin.json (schema oaif.consumer-review-pin/2, no contract_format field, its own format token manifest_format oaif.baseline/2.0.0). The governance record is the authority; the docs-root record is the one labelled as governing live consumption. (2) The pin's staleness block measured 130 commits behind upstream main on 2026-12-19; re-measured in this session against the wave-2 baseline it is 1015 commits behind, measured with git rev-list --count 932cdee..b2e702d. 932cdee is a strict ancestor of the baseline (git merge-base --is-ancestor returns true) and declares __version__ 2.0.0 (git show 932cdee:oaif/__init__.py), versus 4.0.0 at the baseline (oaif/__init__.py:2).",
+        "source_status": "OBTAINED_AT=/c/workspace/ZARC@aaae1b10 — read from the committed object with git show HEAD:docs/governance/oaif-2-0-0-candidate-pin.json, not from the working tree",
+        "value": "OAIF 932cdee7d47ff94adbf844ca27daca90bb932a30, candidate_version 2.0.0, declared contract_format oaif/2.0.0, status CANDIDATE_NOT_AUTHORIZED"
+      },
+      "id": "OWN-ZARC-PIN",
+      "interface_identity": "SHARED — contract_format oaif/2.0.0 at OAIF revision 932cdee7d47ff94adbf844ca27daca90bb932a30.",
+      "migration_status": "PINNED_AT_CONSUMER",
+      "outstanding_semantic_gaps": [
+        "ZARC's pin authorises nothing: normative_admission NOT_APPROVED, release_authorization NOT_GRANTED, consumer_cutover NOT_AUTHORIZED, rights_clearance NOT_RECORDED, carried verbatim from OAIF's own governance/release-gates.json at 932cdee.",
+        "The pin's upstream_counts (catalog_entries 103, native_slices 25, wire_slices 15, model_slices 8, executable_slices 48, planned_not_tested 55) describe the 2.0.0 tree and are not this repository's numbers; the baseline measures 120 catalog rows and 50 native slices. Any cross-repo inventory that mixes the two is wrong.",
+        "Two ZARC-side pin records for one candidate, and two ZARC-side governance docs at HEAD naming the same candidate, remain unreconciled in the estate."
+      ],
+      "producers": [
+        "COLLECTION_OWNER"
+      ],
+      "proposed_oaif_contract": "No new contract. The ownership statement this row supports is about revision, not identity: OAIF cannot be the sole authoritative owner of the contracts in force at ZARC while ZARC is pinned two major grammars back, because the 25 collection identities at the baseline exist only at 4.0.0 and 3.0.0 tokens, and the 2.0.0 tree's contract population is the 13 examples enumerated in the pin's contract_digests block.",
+      "representation_differences": "Measured at the pin: ZARC vendors schemas/, specification/, examples/, bindings/ and governance/ under docs/upstream/oaif-2.0.0 and explicitly refuses to vendor oaif/ and tests/ — vendor_excludes with the reason 'Upstream reference implementation and its private unit tests are not vendored, so ZARC cannot inherit a duplicated validator or depend on the upstream authoring framework at runtime'. That is the private/public split already operating in practice, and classification.md codifies it.",
+      "source_repository": "C:/workspace/ZARC, branch pre-main, HEAD aaae1b10675ec16f3176cd98f393c5fce9062a19 (measured with git rev-parse HEAD)",
+      "surface": "ZARC's pin of the OAIF contract surface — verifiable locally, and the load-bearing entry in this register"
+    },
+    {
+      "acquisition": {
+        "document": "None external. The estate needs one named owner decision on which single record holds the pin, and the retirement of the duplicate.",
+        "owning_role": "CONSUMER_ESTATE_OWNER_STUDIO",
+        "required_by": "2026-12-31",
+        "tier": "T1"
+      },
+      "body": "zarc-labs/ZARC-Studio",
+      "classification": "SHARED_CONTRACT",
+      "consumers": [
+        "CONSUMER_ESTATE_OWNER_STUDIO"
+      ],
+      "current_authoritative_revision": {
+        "note": "Studio also carries docs/oaif-2.0.0-candidate-pin.json (schema zarc-studio.oaif200-candidate-pin/1) which restates the same 13 release gates verbatim and names its own second copy at docs/oaif-2.0.0-candidate-reference.json, with a test requiring the two agree.",
+        "re_measured_against_recorded_claim": "The recorded state ('Studio pins oaif/2.0.0') RE-VERIFIES, and the revision matches ZARC's exactly. Studio is explicit that it holds no authority: its consumer pin declares authority.pin_repository zarc-labs/ZARC with authority.pin_path docs/governance/oaif-2-0-0-candidate-pin.json and 'Editing this file is NOT a route to consumer cutover'. Verified in this session that the cited path EXISTS at ZARC HEAD, which it did not on the date Studio's candidate-pin was authored: ZARC's docs/oaif-2.0.0-candidate-pin.json records the same path as state_at_measurement OPEN_PR_NOT_MERGED arriving on ZARC PR #1535. The dangling citation is now closed.",
+        "source_status": "OBTAINED_AT=/c/workspace/ZARC-Studio@2c2f0e13 — read with git show HEAD:docs/oaif-2-0-0-consumer-pin.json and git show HEAD:docs/oaif-2.0.0-candidate-pin.json",
+        "value": "OAIF 932cdee7d47ff94adbf844ca27daca90bb932a30, candidate_version 2.0.0, contract_format oaif/2.0.0"
+      },
+      "id": "OWN-STUDIO-PIN",
+      "interface_identity": "SHARED — contract_format oaif/2.0.0 at the same OAIF revision 932cdee7d47ff94adbf844ca27daca90bb932a30.",
+      "migration_status": "PINNED_AT_CONSUMER",
+      "outstanding_semantic_gaps": [
+        "Studio's status is DERIVED and reads CANDIDATE_NOT_AUTHORIZED; studio_adoption_claim is recorded as FORBIDDEN in its own reference record.",
+        "Three copies of the same upstream gate block exist across the estate (ZARC vendored bytes, Studio candidate-pin, Studio reference record) and the estate's own evidence vocabulary rates their agreement AGREEMENT_NOT_INDEPENDENT (bindings/catalog.json's companion record docs/governance/oaif-200-format-token-coverage-2026-12-19.json evidence_legend). Ownership of a shared contract cannot rest on transcription agreement."
+      ],
+      "producers": [
+        "COLLECTION_OWNER"
+      ],
+      "proposed_oaif_contract": "None. Studio's proper surface is authoring and visualisation; specification/architecture.md:24 lists independent duplicate authority as not its responsibility.",
+      "representation_differences": "Measured: Studio's vendored subset is examples/oaif-2.0.0/ carrying bindings/, examples/, schemas/ and index.json only — its own record states 43 files with no governance/ directory — so Studio cannot re-measure OAIF's gate bytes offline and says so. ZARC's vendored subset is 5 prefixes and 26 artifacts. The two consumers therefore hold different subsets of the same pinned revision, which is a representation difference inside the estate, not a theoretical one.",
+      "source_repository": "C:/workspace/ZARC-Studio, branch main, HEAD 2c2f0e1344e95c3869cbfe4859127544c7c69b78, worktree clean (git status --porcelain empty)",
+      "surface": "Studio's derived pin of the OAIF contract surface"
+    },
+    {
+      "acquisition": {
+        "document": "None external.",
+        "owning_role": "CONSUMER_ESTATE_OWNER_STUDIO",
+        "required_by": "2027-01-15",
+        "tier": "T2"
+      },
+      "body": "zarc-labs/ZARC-Studio",
+      "classification": "GENERATED_MIRROR",
+      "consumers": [
+        "Studio end users consuming the shipped SDK"
+      ],
+      "current_authoritative_revision": {
+        "source_status": "OBTAINED_AT=/c/workspace/ZARC-Studio@2c2f0e13",
+        "value": "Studio revision 9d2ba59bff723613b5c2c098caac795b609a3f26, generated 2026-12-22, generatedFrom 'commit date of revision 9d2ba59bff…; reproducible, not a build timestamp'"
+      },
+      "id": "OWN-STUDIO-SDK-MIRROR",
+      "interface_identity": "MIRROR — zarc-studio-sdk, version 3.0.1, revision 9d2ba59bff723613b5c2c098caac795b609a3f26.",
+      "migration_status": "PINNED_AT_CONSUMER",
+      "outstanding_semantic_gaps": [
+        "Whether the vendored contract bytes inside Studio's sdk/ track OAIF 2.0.0 or a later revision was not established in this session; the pin records establish the OAIF side, not the byte provenance of every mirror file. Recorded as an open item rather than asserted.",
+        "No OAIF-side gate currently detects a hand edit in a sibling's generated tree; that is a wave-3 question and is noted for W2-A/W2-G rather than solved here."
+      ],
+      "producers": [
+        "CONSUMER_ESTATE_OWNER_STUDIO"
+      ],
+      "proposed_oaif_contract": "None. sdk/ is a generated-and-shipped artifact directory; it carries a contracts/ leg with VENDOR_ROOT and dialectGap exports, meaning it reproduces OAIF-adjacent bytes rather than authoring them.",
+      "representation_differences": "Measured: sdk/sdk-manifest.json schema 1 declares publicModules as an explicit allowlist of paths and export names, so the shipped surface is a declared subset rather than the repository tree. Its contracts/contract-package.mjs exports include VENDOR_ROOT, admitDeliveryRecord, checkSchemaKeywords and dialectGap.",
+      "source_repository": "C:/workspace/ZARC-Studio, path sdk/, read with git show HEAD:sdk/sdk-manifest.json",
+      "surface": "Studio's shipped sdk/ directory"
+    },
+    {
+      "acquisition": {
+        "document": "None external.",
+        "owning_role": "COLLECTION_OWNER",
+        "required_by": "2026-12-31",
+        "tier": "T1"
+      },
+      "body": "zarc-labs/OAIF",
+      "classification": "GENERATED_MIRROR",
+      "consumers": [
+        "OWN-STUDIO-SDK-MIRROR (separate artifact; Studio's sdk/ is not this tree's output)"
+      ],
+      "current_authoritative_revision": {
+        "source_status": "OBTAINED_AT=/c/workspace/oaif-w2-d@b2e702d",
+        "value": "b2e702d79866ad94709fb7c55e52c2c57d22b25c"
+      },
+      "id": "OWN-OAIF-SDK-GENERATION",
+      "interface_identity": "INTERNAL-DERIVED — format oaif.sdk/4.0.0 on all 13 manifests.",
+      "migration_status": "OWNER_DECISION_REQUIRED",
+      "outstanding_semantic_gaps": [
+        "Fork F-2 in the wave-2 design: re-emit all 13 trees from the 25 collection contracts, or keep the single-contract demo and re-declare its scope. This row records the current state honestly so the fork is decided on fact.",
+        "Because 13 of 13 trees derive from one example contract, no SDK tree currently represents any of the 25 shared contract identities. An ownership claim that OAIF supplies shared contract representations to the estate is not evidenced by this directory."
+      ],
+      "producers": [
+        "COLLECTION_OWNER"
+      ],
+      "proposed_oaif_contract": "None. This row exists to record a measured refutation, because it constrains what any later ownership claim may say: 0 of 13 sdk/*/manifest.json reference collection-4.0.0/ (grep -l 'collection-4.0.0' sdk/*/manifest.json | wc -l -> 0), and all 13 declare contract.source examples/structured_data.yaml with contract.id org.example.structured_data. oaif/sdk.py:49 sets SOURCE_CONTRACT = \"examples/structured_data.yaml\". The SDK trees are therefore NOT contract-derived from the collection.",
+      "representation_differences": "Measured from sdk/PYTHON/manifest.json: generator.entry_point 'python -m oaif.sdk build', declared_constructs 13, losses and not_expressed arrays disclosing int16 bounds and the profiles and facets limbs, toolchain.status GENERATED_NOT_COMPILED with measured_on_this_host false.",
+      "source_repository": "C:/workspace/oaif-w2-d, path sdk/",
+      "surface": "OAIF's own sdk/ directory, 13 language trees"
+    },
+    {
+      "acquisition": {
+        "document": "None external. Needs the fork F-4 decision.",
+        "owning_role": "COLLECTION_OWNER",
+        "required_by": "2026-12-31",
+        "tier": "T1"
+      },
+      "body": "zarc-labs/OAIF",
+      "classification": "SHARED_CONTRACT",
+      "consumers": [
+        "OWN-ZARC-PIN",
+        "OWN-STUDIO-PIN"
+      ],
+      "current_authoritative_revision": {
+        "measurement": "25 identities, format oaif/3.0.0, 410 members; 25 identities, format oaif/4.0.0, 410 interactions; identity set intersection 25, symmetric difference 0.",
+        "source_status": "OBTAINED_AT=/c/workspace/oaif-w2-d@b2e702d",
+        "value": "b2e702d79866ad94709fb7c55e52c2c57d22b25c"
+      },
+      "id": "OWN-COLLECTION-GRAMMAR-SPLIT",
+      "interface_identity": "SHARED — 25 contract identities, each published twice.",
+      "migration_status": "OWNER_DECISION_REQUIRED",
+      "outstanding_semantic_gaps": [
+        "An external body asked to adopt 'the OAIF contract' would be shown one identity with two incompatible normative documents and no declared winner. Every external row in this register inherits that gap.",
+        "Fork F-4 as written ('demote dialect4 to a projection') was measured to be unviable; the design reopened it. This row records the ownership consequence, not a resolution."
+      ],
+      "producers": [
+        "COLLECTION_OWNER"
+      ],
+      "proposed_oaif_contract": "Not this lane's to decide. Recorded because it determines what 'the OAIF contract' means in every other row of this register: there is no single answer until fork F-4 is settled.",
+      "representation_differences": "Measured: both dialects declare the same 25 ids and the same 410-entry population, and the two schemas declare disjoint required key sets and const format tokens. Dialect 4 carries a 5-state action lifecycle and 6 transitions with no outcome, facet or profile field; dialect 3 carries outcome, facets and profiles with no lifecycle.",
+      "source_repository": "C:/workspace/oaif-w2-d, paths collection-4.0.0/contracts/ and collection-4.0.0/dialect4/contracts/",
+      "surface": "The shared contract collection's own identity, across its two grammars"
+    }
+  ],
+  "format": "oaif.ownership.register/1",
+  "legend": {
+    "classification": {
+      "GENERATED_MIRROR": "Bytes reproduced from another repository's authority by a declared generator; never hand-edited, never an authority.",
+      "PRIVATE_IMPLEMENTATION_DETAIL": "Stays in the repository that authored it; OAIF must not absorb it, and the originating repository must not republish it as a contract.",
+      "PUBLIC_REFERENCE": "Externally published by another body; OAIF may describe and reference it, never restate its normative text.",
+      "SHARED_CONTRACT": "An interface identity OAIF authors and at least one sibling repository consumes under a pinned revision."
+    },
+    "migration_status": {
+      "IN_RESEARCH_ONLY": "The collection carries trace features and a crosswalk entry, and the crosswalk itself refuses normative equivalence.",
+      "NOT_STARTED": "No contract in the collection carries the shape this external surface describes.",
+      "OWNER_DECISION_REQUIRED": "Movement is blocked on an owner act, not on engineering work.",
+      "PINNED_AT_CONSUMER": "A sibling repository pins a concrete OAIF revision for this surface."
+    },
+    "required_by_tiers": "required_by values are planning deadlines authored by this record on 2026-12-22, tiered by what they unblock: T1 2026-12-31 unblocks a wave-3 check; T2 2027-01-15 unblocks a register row's external columns; T3 2027-01-31 unblocks a crosswalk admission proposal; T4 2027-02-28 is a positioning input with no downstream blocker. They are not commitments by any human and no human has agreed to them.",
+    "role_holders": "Every role above is VACANT as to a person. Person slots are NOT_RECORDED; no name or handle is inferable from this register. Appointment is AWAITING_OWNER_APPOINTMENT.",
+    "roles": {
+      "COLLECTION_OWNER": "Admits, revises and retires contract identities in the collection; owns specification/references.md rows and collection-4.0.0/standards-crosswalk.json. The only role this repository already names: 'owner' appears 22 times across governance and specification prose, measured with grep -rhon 'owner' governance/*.md specification/*.md | wc -l.",
+      "COMPONENT_METADATA_OWNER": "Decides WP-16; holds the SBOM and dependency-metadata boundary. See sbom-decision.md.",
+      "CONSUMER_ESTATE_OWNER_STUDIO": "Holds ZARC-Studio's derived pin and its vendored mirror policy.",
+      "CONSUMER_ESTATE_OWNER_ZARC": "Holds ZARC's pin of OAIF. ZARC's own record names the role, not a person: docs/governance/oaif-2-0-0-candidate-pin.json consumers.zarc.role = 'cross-repo authority holder'.",
+      "EXTERNAL_BINDING_QUALIFICATION_OWNER": "Drives bindings/catalog.json rows from NOT_ASSESSED_BY_REFERENCE_TOOL to a measured state.",
+      "REGIONAL_STANDARDS_LIAISON": "Acquires and reads regional primary texts (China, Japan, Korea, India, EU) and records what they say. Does not decide admission.",
+      "RIGHTS_AND_LICENSING_OWNER": "Holds the rights_clearance gate, which governance/release-gates.json records as NOT_RECORDED."
+    },
+    "source_status": {
+      "NOT_OBTAINED": "No attempt, or an attempt that returned nothing. The row names the document that must be acquired and the role that must acquire it.",
+      "OBTAINED_AT": "The named artifact was fetched and read in this session; the row also carries the URL it was read from. No external row in this register carries this value.",
+      "SECONDARY_ONLY": "The body's existence and general subject are known from the owner's directive text or from an in-repo secondary record; the primary document was not opened. Nothing in such a row may be read as describing the document's content."
+    }
+  },
+  "measurement_context": {
+    "bindings_catalog": {
+      "command": "python -c \"import json;print(len(json.load(open('bindings/catalog.json',encoding='utf-8'))['entries']))\"",
+      "entries": 120,
+      "path_correction": "The entries live at the top-level key entries, not root.entries. Measured: the document's sorted top-level keys are ['entries','format','scope']. The wave-2 brief describes them as '120 entries under root.entries'; the count 120 is confirmed, the path is not.",
+      "precedent_for_refusal": "bindings/catalog.json:1761 records that the Korean TTA ITS evidence 'could not be obtained by any route' and declines to author anything from it. This register follows that precedent.",
+      "qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL on 120 of 120 (measured in this session; the wave-2 brief states the same figure)."
+    },
+    "normative_contracts": {
+      "command": "ls collection-4.0.0/contracts/*.json | wc -l",
+      "format_tokens": {
+        "note": "Measured: the same 25 identity strings are published twice — collection-4.0.0/contracts/ declares format oaif/3.0.0 on all 25 and collection-4.0.0/dialect4/contracts/ declares format oaif/4.0.0 on all 25. Set intersection of the identity strings is 25, symmetric difference is 0. There is no single current format token for a collection contract identity.",
+        "oaif/3.0.0": 25,
+        "oaif/4.0.0": 25
+      },
+      "interactions_dialect4": {
+        "command": "python -c \"import json,glob;print(sum(len(json.load(open(p,encoding='utf-8'))['interactions']) for p in glob.glob('collection-4.0.0/dialect4/contracts/*.json')))\"",
+        "value": 410
+      },
+      "members_dialect3": {
+        "command": "python -c \"import json,glob;print(sum(len(json.load(open(p,encoding='utf-8'))['members']) for p in glob.glob('collection-4.0.0/contracts/*.json')))\"",
+        "value": 410
+      },
+      "value": 25
+    },
+    "note": "Every count below was measured in this session at the baseline revision. The command is printed with the figure so any reader can re-derive it.",
+    "sdk_trees": {
+      "authority_line": "oaif/sdk.py:49 SOURCE_CONTRACT = \"examples/structured_data.yaml\"",
+      "command": "ls sdk/ | wc -l",
+      "conclusion": "The SDK trees are not contract-derived from the collection. See classification.md.",
+      "declared_source": "13 of 13 declare contract.id org.example.structured_data and contract.source examples/structured_data.yaml; 13 of 13 declare generator.entry_point 'python -m oaif.sdk build' and format oaif.sdk/4.0.0. Measured with python -c \"import json,glob,collections;print([collections.Counter(json.load(open(p,encoding='utf-8'))['contract']['source'] for p in glob.glob('sdk/*/manifest.json'))])\".",
+      "directories": 13,
+      "manifests": 13,
+      "manifests_referencing_collection_4_0_0": {
+        "command": "grep -l 'collection-4.0.0' sdk/*/manifest.json | wc -l",
+        "value": 0
+      },
+      "no_hand_edit_rule": "oaif/sdk.py:879 emits 'Do not edit: manifest.json pins the digest of this file, so a hand edit is' — the tree already carries the rule against hand editing."
+    },
+    "sibling_estate": {
+      "OAIF_head": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
+      "ZARC_Studio_head": "2c2f0e1344e95c3869cbfe4859127544c7c69b78",
+      "ZARC_Studio_head_branch": "main",
+      "ZARC_Studio_worktree": "clean (git status --porcelain returns nothing)",
+      "ZARC_head": "aaae1b10675ec16f3176cd98f393c5fce9062a19",
+      "ZARC_head_branch": "pre-main",
+      "ZARC_head_command": "git -C /c/workspace/ZARC rev-parse HEAD",
+      "ZARC_worktree": "5 untracked paths, 0 tracked modifications (git status --porcelain); the pins below were read from HEAD objects, not the working tree, so the untracked files cannot have influenced them.",
+      "read_only_statement": "Every sibling read in this session used git rev-parse, git ls-tree, git ls-files, git grep or git show. No write command was issued in any sibling repository."
+    },
+    "standards_crosswalk": {
+      "command": "python -c \"import json;print(len(json.load(open('collection-4.0.0/standards-crosswalk.json',encoding='utf-8'))['families']))\"",
+      "conformance": "NOT_ASSESSED on 31 of 31",
+      "edition_policy_verbatim": "Public catalogue/document descriptions only, rolling portals not pinned normative editions. Verify licensed requirements, rights, jurisdiction, exact semantic differences, loss/refusal and independent evidence before admitting any binding.",
+      "families": 31,
+      "families_absent": [
+        "CAAM",
+        "JASPAR",
+        "Yoriito",
+        "ITU-T",
+        "Eclipse S-CORE",
+        "SOVD",
+        "ISO 17978",
+        "Catena-X",
+        "IDTA AAS",
+        "AUTOSAR CAPI"
+      ],
+      "families_absent_command": "python -c \"import json;f=set(json.load(open('collection-4.0.0/standards-crosswalk.json',encoding='utf-8'))['families']);print([k for k in ['CAAM','JASPAR','YORIITO','ITU','SCORE','SOVD','CATENA','CAPI'] if not any(k in x.upper() for x in f)])\"",
+      "rights": "NOT_RECORDED on 31 of 31",
+      "significance": "The four external bodies this lane was asked to register — CAAM, JASPAR, ITU-T SG21, Eclipse S-CORE, plus SOVD/ISO 17978, AUTOSAR CAPI and Catena-X — have no crosswalk family at all. Only their catalog rows or research mentions exist. That is the real starting state of the ownership work."
+    },
+    "trace_records": {
+      "command": "python -c \"import json,glob;print(sum(len(json.load(open(p,encoding='utf-8'))['items']) for p in glob.glob('collection-4.0.0/trace/*.json')))\"",
+      "files": 13,
+      "format": "oaif.collection.trace/4.0.0 on all 13 files",
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE on 205 of 205 items. Measured with python -c \"import json,glob,collections;c=collections.Counter();[c.update(i['standard_mapping_status'] for i in json.load(open(p,encoding='utf-8'))['items']) for p in glob.glob('collection-4.0.0/trace/*.json')];print(c)\". The collection therefore already disclaims normative equivalence with every external standard it tags. No row in this register may assert equivalence the collection disclaims.",
+      "status": "DRAFT on all 13 files",
+      "value": 205
+    },
+    "tracked_files": {
+      "command": "git ls-files | wc -l",
+      "value": 560
+    }
+  },
+  "not_claimed": [
+    "No row asserts that OAIF conforms to, is endorsed by, or is superseded by any external body named here.",
+    "No row records a reviewer, approver, sign-off or human agreement date. required_by values are planning deadlines authored by this record on 2026-12-22.",
+    "No row transfers authority, authorises a cutover, or retires a pin.",
+    "No row states that any collection contract is correct, complete or interoperable with anything.",
+    "The external columns are fillable by a one-line edit to each entry's current_authoritative_revision.value plus source_status; the absence is stated in a field a check can assert on, not hidden in prose."
+  ],
+  "record_class": "Revision-pinned cross-repository ownership register. Every row states what is known, from where, and what must be acquired before the row can say anything more. A row whose external fields read NOT_OBTAINED is reporting the honest state of this environment, not an omission. No row in this file is an approval, an adoption, a qualification, a rights determination or a cutover authorisation, and none can be read as one.",
+  "status": "RESEARCH_ONLY_NOT_AUTHORITY_TRANSFER"
+}
