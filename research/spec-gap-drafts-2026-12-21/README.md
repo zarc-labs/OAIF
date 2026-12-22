@@ -86,7 +86,7 @@ is a deliberate design property and is left as it is:
 | `tests/test_release_gates.py:215-216` | the `assertNotIn("agent", record["actor"].lower())` constraint (:215) and its message "an agent-authored record is not an independent human approval" (:216); issue #363 cites :215 |
 | `tests/test_interop_matching_semantics.py:419-431` | the enum one-set invariant assertions |
 | `research/global-sdv-coverage-2026-12-18/coverage-obligations.csv:47` | GSDV-46 row |
-| `schemas/interface.schema.json:756` | the `monotonic` ordering kind (a value-series ordering, not a clock) |
+| `schemas/interface.schema.json:754` | the `monotonic` ordering kind (a value-series ordering, not a clock) |
 | `README.md:14-16` | Specify · Validate · Bind · Freeze · Evolve and the no-discovery boundary |
 | `oaif/interop.py:71-77` | match constants and the three closed sets |
 | `oaif/interop.py:78-83` | the `REASONS` tuple (13 members) |

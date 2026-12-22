@@ -74,7 +74,7 @@ Three honest gaps inside these rows, before anyone maps them to a cloud:
 ## 4. Candidate contracts, declared with existing carriers only
 
 The instruction is right that instantiating an existing field is cheaper than adding one:
-`$defs/facets.distribution` (`schemas/interface.schema.json:1060`) already enumerates
+`$defs/facets.distribution` (`schemas/interface.schema.json:1058`) already enumerates
 `scope ∈ {local, vehicle, edge, cloud, federated}` with `connectivity ∈ {connected, intermittent, offline}`,
 `discovery ∈ {static, startup, dynamic}` and `partition ∈ {reject, local_fallback, store_forward}`, and the
 limb is **fully validated in the checker** (`oaif/semantics.py`, `oaif/composition_dimensions.py`) and used by

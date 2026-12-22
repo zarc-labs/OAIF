@@ -39,7 +39,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
        Enforcing pattern: ^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*){2,}(?![\s\S]), minLength 1,
        maxLength 240. *)
     <d3-contract-id> ::= <ident-segment> "." <ident-segment> "." <d3-contract-id-tail>
-    <- TRACE: schemas/interface.schema.json:1460-1465 (properties.id)
+    <- TRACE: schemas/interface.schema.json:1458-1465 (properties.id)
 
     (* D4, key `identity`: at least TWO segments, NO length bound.
        Enforcing pattern: ^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$ ; and again in code, where the
@@ -58,7 +58,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
 
     <d3-version> ::= <numeric-component> "." <numeric-component> "." <numeric-component>
     (* each component: 0 | [1-9][0-9]{0,8} -- at most 9 digits; whole token maxLength 32. *)
-    <- TRACE: schemas/interface.schema.json:1466-1472 (properties.version)
+    <- TRACE: schemas/interface.schema.json:1464-1472 (properties.version)
 
     <d4-revision> ::= <numeric-component> "." <numeric-component> "." <numeric-component>
     (* each component: 0 | [1-9][0-9]* -- NO digit cap, NO overall length bound. *)
@@ -195,7 +195,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
     <lower-hex-digit> ::= "0" | ... | "9" | "a" | ... | "f"
     (* Lowercase only. Uppercase hex is refused, which is a normalisation decision the grammar makes
        rather than inherits: see `grammar/representation-limits.md` L-11. *)
-    <- TRACE: schemas/interface.schema.json:1429-1450 ($defs/artifactRef: uri, version and sha256 all
+    <- TRACE: schemas/interface.schema.json:1427-1450 ($defs/artifactRef: uri, version and sha256 all
               required, pattern ^[0-9a-f]{64}(?![\s\S]), additionalProperties false);
               conformance/manifest.json normalization_rules entry "sha256-lowercase-hex";
               collection-4.0.0/dialect4/syntax-classes.json class "sha256_digest"
@@ -404,7 +404,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
     is a root field, not a member field: a member whose declared effect is not read_only requires an
     explicit `trust` facet, a `physical` effect additionally requires `safety` and `timing` facets, and
     an `action` or `execution: async` member requires a `delivery` facet. Facets default to absent.
-    <- TRACE: oaif/contract.py:1093-1100 (the three facet obligations and
+    <- TRACE: oaif/contract.py:1095-1100 (the three facet obligations and
               _check_required_facets(profiles, facets)); oaif/contract.py:1013-1014
               (facets = doc.get("facets", {}); profiles = set(doc.get("profiles", [])))
 
@@ -483,7 +483,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
                      5 required: format, id, version, description, members; additionalProperties false *)
     <d4-root> ::= (* exactly 6 declared keys, all 6 required: format, identity, revision, purpose,
                      types, interactions; additionalProperties false *)
-    <- TRACE: schemas/interface.schema.json:1455-1472 (type object, properties block) and
+    <- TRACE: schemas/interface.schema.json:1453-1472 (type object, properties block) and
               :1573-1581 (required list, additionalProperties false);
               collection-4.0.0/dialect4/schema.json:526-535 -- UNCHECKED-CITATION
 

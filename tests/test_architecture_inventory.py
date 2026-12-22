@@ -72,7 +72,7 @@ LOAD_BEARING = {
     # run-time edge the static reader cannot see. The document loop above bounds-checks citations
     # only, so without an entry here a shifted line number would pass silently.
     "oaif/native.py:323": "def _matter_import",
-    "schemas/interface.schema.json:756": "monotonic",
+    "schemas/interface.schema.json:754": "monotonic",
     ".github/workflows/verify.yml:32": "timeout-minutes",
     ".github/workflows/publish.yml:62": "timeout-minutes",
     ".github/workflows/publish.yml:267": "timeout-minutes",

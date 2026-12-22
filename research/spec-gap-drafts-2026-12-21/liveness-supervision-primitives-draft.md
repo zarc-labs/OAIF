@@ -18,7 +18,7 @@ qualification or approval claim is made.
 
 > **Liveness: delegated, not provided.** Liveness is not a primitive of this model. No watchdog,
 > heartbeat or monotonic-clock primitive exists anywhere in the reference package or in any
-> committed schema. The `monotonic` value at `schemas/interface.schema.json:756` is an ordering
+> committed schema. The `monotonic` value at `schemas/interface.schema.json:754` is an ordering
 > kind for a value series, not a clock, and the wall-clock reads in `oaif/native.py` and the native
 > slices bound a test run only. Liveness, health supervision, watchdog policy, degraded state and
 > recovery reporting live in the implementing system and in that system's own assurance case,
@@ -51,7 +51,7 @@ The draft builds on committed structure rather than inventing parallel vocabular
   diagnostics-profile contracts to correlate access and state privacy-relevant data. No closed
   vocabulary governs `health_semantics` today: it is prose.
 - **The only time-adjacent vocabulary is an ordering kind.** The `monotonic` value at
-  `schemas/interface.schema.json:756` is one of four value-series ordering kinds
+  `schemas/interface.schema.json:754` is one of four value-series ordering kinds
   (`monotonic`, `utc`, `simulation`, `external`). Per `specification/architecture.md:212` it is
   "an ordering kind for a value series, not a clock". The draft reuses it only to name the time
   base a *declared interval* is read against, and says so explicitly wherever it appears.
@@ -89,7 +89,7 @@ execution, no recovery automation.** A reader must not infer liveness support fr
 
 Six primitives, matching the six nouns of GSDV-46's obligation text. Each is a declaration shape;
 proposed enum members are marked as draft and are open to owner revision. All would live beside
-the existing `diagnostics` facet (`schemas/interface.schema.json:1399`) or as members of a review
+the existing `diagnostics` facet (`schemas/interface.schema.json:1397`) or as members of a review
 record — owner decision at admission.
 
 ### 4.1 Heartbeat observation declaration (`heartbeat`)
@@ -99,7 +99,7 @@ What the declaring system states about an observation it expects its counterpart
 | Field | Draft shape | Meaning |
 | --- | --- | --- |
 | `period` | a bound in the existing bounds grammar | the declared expected observation interval |
-| `time_base` | enum, reusing the four ordering kinds at `schemas/interface.schema.json:756` (`monotonic`, `utc`, `simulation`, `external`) | which existing series-ordering semantics the declared interval is read against. **Not a clock primitive**: the ordering kind names the base, and declares nothing about how any clock behaves (`specification/architecture.md:212`) |
+| `time_base` | enum, reusing the four ordering kinds at `schemas/interface.schema.json:754` (`monotonic`, `utc`, `simulation`, `external`) | which existing series-ordering semantics the declared interval is read against. **Not a clock primitive**: the ordering kind names the base, and declares nothing about how any clock behaves (`specification/architecture.md:212`) |
 | `expected_by` | member or profile reference | which declared member's liveness the observation concerns |
 
 Non-claim: the declaration states an expectation for review. OAIF emits no heartbeat, waits on
@@ -114,7 +114,7 @@ Proposed members (draft): `HEALTHY`, `DEGRADED`, `FAULTED`, `UNKNOWN`.
 Rules drafted: a record classifying health uses only these members; `UNKNOWN` is the honest default
 when no observation is declared; a classification is a statement in a reviewed document, never a
 measurement OAIF took. The existing prose slot `diagnostics.health_semantics`
-(`schemas/interface.schema.json:1402`) would remain valid; the vocabulary would structure what is
+(`schemas/interface.schema.json:1400`) would remain valid; the vocabulary would structure what is
 today free text, and admission would decide whether the prose slot is retired, kept, or bound to
 the vocabulary — an owner act, not made here.
 

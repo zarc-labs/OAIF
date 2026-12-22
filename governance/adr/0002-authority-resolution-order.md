@@ -13,7 +13,7 @@ two documents that disagree right now.
 
 The disagreement is not hypothetical. Measured at this baseline:
 
-* `schemas/interface.schema.json:1458` and `collection-4.0.0/dialect4/schema.json:7` both declare
+* `schemas/interface.schema.json:1456` and `collection-4.0.0/dialect4/schema.json:7` both declare
   `const "oaif/4.0.0"`, with `required` sets `['format','id','version','description','members']` and
   `['format','identity','revision','purpose','types','interactions']`. No document satisfies both and no
   artifact declares a winner. Dialect 4 is a second complete grammar, not a schema variant:

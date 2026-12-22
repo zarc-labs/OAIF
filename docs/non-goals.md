@@ -98,7 +98,7 @@ contract and none of their manifests claims a build
   "**Bounded execution: no claim is made**" — no memory ceiling, CPU budget, scheduler setting, cgroup limit
   or `ulimit` is declared anywhere — and "**Liveness: delegated, not provided**" — no watchdog, heartbeat or
   monotonic-clock primitive exists in the reference package or in any committed schema. The `monotonic`
-  token at `schemas/interface.schema.json:756` is an ordering kind for a value series, not a clock. Those
+  token at `schemas/interface.schema.json:754` is an ordering kind for a value series, not a clock. Those
   concerns "live in the implementing system and in that system's own assurance case, outside this
   repository", and the record notes that "no reader may infer" resource consumption from anything here.
 - **Safety, trust and privacy adjudication.** They are specified as declared obligations with evidence

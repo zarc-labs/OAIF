@@ -72,7 +72,7 @@ the current state as "candidate awaiting release" would overstate it.
 
 | Criterion | Met? | Evidence |
 | --- | --- | --- |
-| D1 one identity, one meaning | **not met** | `schemas/interface.schema.json:1458` and `collection-4.0.0/dialect4/schema.json:7` both declare `const "oaif/4.0.0"` with disjoint `required` sets; both rows are marked suspended in `governance/normative-status.json`; fork F-4 open |
+| D1 one identity, one meaning | **not met** | `schemas/interface.schema.json:1456` and `collection-4.0.0/dialect4/schema.json:7` both declare `const "oaif/4.0.0"` with disjoint `required` sets; both rows are marked suspended in `governance/normative-status.json`; fork F-4 open |
 | D2 structure authority exists | met (with a gap) | 15 `*.schema.json` + `schemas/profiles.json` carry `normative` rows; the gap is that dialect 4 has no field for `$defs/outcome`, `facets` or `profiles`, so one structure has two authorities |
 | D3 obligations traceable | **met** | `python -m unittest tests.test_traceability` → "Ran 10 tests … OK"; census `949` methods across `70` `tests/test_*.py` modules, all cited by name |
 | D4 bytes frozen | **met at baseline, red after this lane's commit** | `python -m oaif baseline-verify` → `files_verified: 559`, exit 0 before this lane added files; the new un-pinned paths are expected per C-2b and are reported, not repaired |

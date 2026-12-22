@@ -71,7 +71,7 @@ premises of the issue body were reproduced as stated above.
 
 | Carrier | Location | Fields / behaviour |
 | --- | --- | --- |
-| `facets.safety` | `schemas/interface.schema.json:1017` | `context`, `assumptions`, `failure_response`, `evidence_ref` — all four required, all prose/locator; the schema's own description states the facet is "a documentation record" and asserts no analysis, assurance level, qualification or approval |
+| `facets.safety` | `schemas/interface.schema.json:1015` | `context`, `assumptions`, `failure_response`, `evidence_ref` — all four required, all prose/locator; the schema's own description states the facet is "a documentation record" and asserts no analysis, assurance level, qualification or approval |
 | `facets.trust` | `schemas/interface.schema.json` | `identity`, `policy_ref`, `integrity`, `confidentiality`, `audit`, `revocation` |
 | `facets.ai.uncertainty` | `schemas/interface.schema.json` | free-text uncertainty declaration (named in the GSDV-48 disposition as a nearest carrier) |
 | `facets.simulation.scenario_ref` | `schemas/interface.schema.json` | free-text scenario locator (GSDV-48 disposition) |

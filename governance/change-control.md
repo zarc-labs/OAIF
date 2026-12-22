@@ -201,7 +201,7 @@ agent raising a CR is not a decision on it.
 | `actor` | DELEGATED_AGENT |
 | `class` | conflict (interface-breaking by consequence) |
 | `affected_paths` | `schemas/interface.schema.json`, `collection-4.0.0/dialect4/schema.json`, `collection-4.0.0/dialect4/model.py`, `specification/core.md`, `specification/requirements.md` |
-| `trigger` | Measured at baseline: `schemas/interface.schema.json:1458` and `collection-4.0.0/dialect4/schema.json:7` both declare `const "oaif/4.0.0"`; the first requires `['format','id','version','description','members']`, the second `['format','identity','revision','purpose','types','interactions']`. Neither grammar is a superset of the other. |
+| `trigger` | Measured at baseline: `schemas/interface.schema.json:1456` and `collection-4.0.0/dialect4/schema.json:7` both declare `const "oaif/4.0.0"`; the first requires `['format','id','version','description','members']`, the second `['format','identity','revision','purpose','types','interactions']`. Neither grammar is a superset of the other. |
 | `proposal` | Do not pick a winner in wave 2. Both claims are SUSPENDED for conformance effect under `governance/authority-model.md` §5.3; the owner decides which identity the token carries, or issues a union grammar and declares the loss or carrier for each side's unique capability (`$defs/outcome`, `facets`, `profiles` on one side; `ACTION_STATES`/`ACTION_TRANSITIONS`, `PRIMITIVES`, the syntax-class vocabulary on the other). |
 | `impact` | normative: stated · structural: breaking · compatibility: breaking · tooling: stated · rights: none |
 | `duplicate_of` | (empty) |

@@ -672,7 +672,7 @@ def recovery_persistence(paths: dict[str, Path], values: dict[str, Any]) -> tupl
 
 
 def effect_declaration(paths: dict[str, Path], values: dict[str, Any]) -> tuple[dict, list[str]]:
-    """Concurrency: a writable member states its effect, or the declaration is ambiguous."""
+    """Concurrency: the pass side is readable-only; fork F-7 left no writable access to declare."""
     document = validate(values["contract"])
     effects = {name: member.get("effect", "undeclared")
                for name, member in sorted(document["members"].items())}

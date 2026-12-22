@@ -166,8 +166,6 @@ def plan(contract: dict, member: str, profile: str) -> dict:
         fail("member", "wire slice carries only " + "/".join(WIRE_KINDS) + " members")
     if m.get("type") != WIRE_TYPE:
         fail("member", f"wire slice implements only {WIRE_TYPE} observations")
-    if m["kind"] == "property" and m["access"] != "read":
-        fail("member", "wire exercise is read-only")
     if contract.get("profiles") or contract.get("facets") or contract.get("required_extensions"):
         fail("contract", "wire exercise does not assess specialized facets or mandatory extensions")
     scope, technology = PROFILES[profile]

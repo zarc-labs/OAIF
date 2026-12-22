@@ -68,7 +68,7 @@ Common member fields: kind, optional description, optional availability (require
 
 | Kind | Required fields | Observable behavior |
 | --- | --- | --- |
-| property | type, access | Read returns a value or error; write is a request to change state, not evidence that the physical effect completed; access read/write/readwrite, effect mandatory when writable |
+| property | type, access | Read returns a value or error; access is `const "read"` as of 2026-12-23 under owner fork F-7. It formerly admitted `read`/`write`/`readwrite` with an effect mandatory when writable, and that wording is kept here as the superseded position: a runtime that executes a contract may offer writes, which is the runtime's claim, and an effect declared on a property must be `read_only` |
 | operation | input, output, execution, effect, errors | One typed request and terminal typed output or declared error; sync caller awaits terminal outcome, async returns acceptance/handle semantics and later terminal outcome |
 | action | input, output, feedback, effect, errors | Long-duration goal, typed progress, terminal success/failure/cancellation; distinct acceptance/rejection and completion |
 | event | type | Notification of a fact, no implied request/result, correlation if applicable |

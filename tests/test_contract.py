@@ -136,7 +136,7 @@ class Rejections(unittest.TestCase):
         d=fixture("adaptive_provider");d["facets"]["adaptation"]["mode"]="static";self.refuse(d)
     def test_trust_and_effects(self):
         d=fixture();d["members"]["temperature"]["access"]="write";self.refuse(d)
-        d["members"]["temperature"]["effect"]="logical_write";self.refuse(d)
+        d=fixture();d["members"]["temperature"]["effect"]="logical_write";self.refuse(d)
         d=fixture("stateful_config");d["members"]["set_mode"]["effect"]="physical";self.refuse(d)
         d=fixture("stateful_config");d["facets"]["trust"]["integrity"]=False;self.refuse(d)
         d=fixture("agent_catalog");d["members"]["describe"]["effect"]="logical_write";self.refuse(d)

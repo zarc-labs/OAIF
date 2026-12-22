@@ -16,8 +16,8 @@
     "dialect4_projection": "NONE_UNPROJECTABLE_TODAY",
     "relocation_blocker": "DATA_DIRS_LOCK_AND_SCHEMA_OWNERSHIP",
     "carriers_reused_not_duplicated": [
-      "schemas/interface.schema.json:697 $defs/facets",
-      "schemas/interface.schema.json:976 $defs/facets.properties.trust",
+      "schemas/interface.schema.json:695 $defs/facets",
+      "schemas/interface.schema.json:974 $defs/facets.properties.trust",
       "schemas/interface.schema.json:402 $defs/outcome",
       "schemas/profiles.json profiles.secure.required_facets"
     ],

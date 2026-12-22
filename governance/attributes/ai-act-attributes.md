@@ -88,7 +88,7 @@ needs the contract to say so. That is a locator function, and it is drafted.
 
 | Group | Fields | Reuse / new | Honest note |
 | --- | --- | --- | --- |
-| model metadata | — | **REUSE `facets.ai`** (`schemas/interface.schema.json:1176`): `model_format`, `model_ref`, `model_version`, `artifact_sha256`, `intended_use`, `uncertainty`, `fallback` | Do not duplicate. The blocker is populating it with a real artifact, not designing it |
+| model metadata | — | **REUSE `facets.ai`** (`schemas/interface.schema.json:1174`): `model_format`, `model_ref`, `model_version`, `artifact_sha256`, `intended_use`, `uncertainty`, `fallback` | Do not duplicate. The blocker is populating it with a real artifact, not designing it |
 | training-data provenance | `dataset_ref`, `dataset_revision`, `rights_basis` ∈ `licensed` \| `synthetic` \| `public` \| `NOT_RECORDED`, `dataclass_note`, `held_by` ∈ `provider` \| `deployer` \| `not_recorded` | **NEW, locator-only** | OAIF holds no dataset and must not appear to. `rights_basis` exists because `governance/release-gates.json` keeps `rights_clearance: NOT_RECORDED` |
 | human-oversight hook | `hook` ∈ `not_applicable` \| `required_elsewhere` \| `declared_in_contract`, `hook_ref`, `capability_to_stop`, `escalation_role` | **NEW** | `hook: declared_in_contract` is deliberately unreachable today: `hook` requires a member of `kind: action` to point at, and the corpus contains **0** action members. The schema states this in its own description so nobody later mistakes the field for coverage |
 | accuracy / robustness evidence | `metric_family`, `reported_value`, `test_condition`, `evidence_ref` | **NEW, locator-only** | Four strings naming somebody else's measurement; no verdict token exists in this proposal |

@@ -445,11 +445,9 @@
               "uniqueItems": false
             },
             "access": {
-              "enum": [
-                "read",
-                "write",
-                "readwrite"
-              ]
+              "const": "read",
+              "$comment": "Narrowed on 2026-12-23 from enum [read, write, readwrite] under owner fork F-7: 205 of 205 property members in the committed corpus already declare read, and OAIF describes contract surface rather than granting write authority.",
+              "description": "The only access this grammar declares. A runtime that executes a contract may offer writes; that is the runtime's claim, not this document's."
             },
             "effect": {
               "enum": [

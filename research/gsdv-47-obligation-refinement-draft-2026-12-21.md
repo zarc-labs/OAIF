@@ -34,7 +34,7 @@ referenced here only as anchors; neither row is edited.
 
 ## 2. Current in-tree carriers the refinement must compose with (measured)
 
-- `facets.safety` (`schemas/interface.schema.json:1017`): required `context`, `assumptions`,
+- `facets.safety` (`schemas/interface.schema.json:1015`): required `context`, `assumptions`,
   `failure_response`, `evidence_ref` — prose/locators; the schema states the facet asserts no
   analysis, assurance level or approval.
 - `oaif/contract.py:957-958`: a physical-effect member without `safety`+`timing` facets is refused;

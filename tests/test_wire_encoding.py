@@ -267,20 +267,20 @@ class WireEncoding(unittest.TestCase):
 
     def test_we_refuses_writable_property_and_unknown_member(self):
         doc = copy.deepcopy(self.doc)
-        doc["members"]["count"] = {"kind": "property", "type": "uint32", "access": "write",
-                                   "effect": "logical_write"}
+        doc["members"]["count"] = {"kind": "property", "type": "uint32", "access": "read"}
         doc["facets"] = copy.deepcopy(TRUST_FACET)
         # The contract must be conformant before the wire refusal is interesting, and an
         # effectful member requires an attributable audit trail (oaif/contract.py:701).
         doc["facets"]["trust"]["audit"] = True
         validate(doc)  # a conformant contract whose property the wire slice must not exercise
+        # Owner fork F-7 narrowed property access to const "read" and removed the non-read guard
+        # this test exercised: plan() validates first, so a writable property is refused outright.
         for access in ("write", "readwrite"):
             writable = copy.deepcopy(doc)
             writable["members"]["count"]["access"] = access
-            validate(writable)
             with self.subTest(access=access):
-                self.refused(wire.plan, writable, "count", "json_u32", where="member",
-                             phrase="wire exercise is read-only")
+                self.refused(wire.plan, writable, "count", "json_u32",
+                             phrase="access: 'read' was expected")
         for member in ("nope", "", "count ", "Count", "count2", None, 1, True, ["count"], {},
                        object()):
             with self.subTest(member=member):

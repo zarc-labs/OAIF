@@ -96,7 +96,7 @@ Two consequences OAIF can state and one it cannot:
 - It can state that a hard obligation is admissible on a zone controller and **not** on the HPC above it
   without a reservation. That is a real, checkable rule (`oaif/architecture.py:593`).
 - It can state the uplink-loss obligation *as data*: `adaptation.state_transfer ∈ {none, carry_forward,
-  reinitialize, reconcile}` (`schemas/interface.schema.json:1102`) and `distribution.partition ∈ {reject,
+  reinitialize, reconcile}` (`schemas/interface.schema.json:1100`) and `distribution.partition ∈ {reject,
   local_fallback, store_forward}` (`:1060`) are the only fields that mean "the uplink went away".
   `examples/adaptive_provider.yaml` is the one in-repo document that sets `partition: local_fallback` with
   `adaptation.mode: approved_only` — illustrative, not normative.

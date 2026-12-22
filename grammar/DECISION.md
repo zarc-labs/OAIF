@@ -16,7 +16,7 @@ reserved to the owner, and they are separable from F-4.
 
 | Fact | Measurement |
 | --- | --- |
-| Two schemas declare the same `format` const | `schemas/interface.schema.json:1457-1459` and `collection-4.0.0/dialect4/schema.json:6-8`, both `const "oaif/4.0.0"` |
+| Two schemas declare the same `format` const | `schemas/interface.schema.json:1455-1459` and `collection-4.0.0/dialect4/schema.json:6-8`, both `const "oaif/4.0.0"` |
 | Their required key sets are disjoint | D3 `:1573-1578` requires `format, id, version, description, members`; D4 `:526-533` requires `format, identity, revision, purpose, types, interactions`. No document can satisfy both |
 | The D3 schema rejects its own corpus | 25 of 25 files in collection-4.0.0/contracts/ fail `interface.schema.json`, on one error only: `'oaif/4.0.0' was expected`. Every other assertion holds. Command and output in `identity-token-model.md` §2.1 |
 | Neither grammar is a superset | D4 has no key for `outcome`, `facets`, `profiles`, `effect`, `access`, `stream`, `tensor`, `external` -- verified by substring over `dialect4/schema.json`: all eight absent. D3 has no field for `ACTION_STATES`, the syntax-class `syntax` reference, `min_chars`/`max_chars`, `min_length`, or `unique` |
@@ -109,6 +109,12 @@ narrower than it looks and is genuinely about §5's boundary, not about a field:
   boundary that cannot be violated, and `contract.py:1091-1092` (the writable-property branch) becomes
   unreachable code that wave 3 removes. This is honest: it keeps the check and stops implying a
   capability OAIF does not claim.
+
+  Implemented 2026-12-23. The narrowing reached one guard this list did not name: `oaif/wire.py`
+  refused a non-read property with "wire exercise is read-only", and that branch was already dead
+  before the schema changed, because `plan()` validates the contract at `oaif/wire.py:157` before it
+  reads a member, so no document it accepts can carry a writable access. It is gone too, and the test
+  that exercised it now asserts refusal at the grammar instead.
 - If the owner intends OAIF ever to model writable interfaces, then `access` must be **carried into
   dialect 4 under a named field** and the "no actuation" prose must be revised, because the two cannot
   both stand. That is a §5 boundary change, not a grammar change.

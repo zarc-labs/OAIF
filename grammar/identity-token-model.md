@@ -13,7 +13,7 @@ incompatible with at least one other:
 | Reading | Statement | Where it is held | Consequence if adopted |
 | --- | --- | --- | --- |
 | **F-a. parser selector** | "The format identifier is `oaif/4.0.0`; contract revisions are separate metadata and must not be used to select the parser." | `collection-4.0.0/dialect4/README.md:34` | A `format` value is a program version. Two grammars with one token is then a *lie*, not a disagreement -- and the live token collision is exactly that (F-4) |
-| **F-b. schema identity** | `format` is a `const` that the structural schema itself asserts | `schemas/interface.schema.json:1457-1459` (`const "oaif/4.0.0"`); `collection-4.0.0/dialect4/schema.json:6-8` (`const "oaif/4.0.0"`) | Every document of a class carries the same literal, so the field carries zero information within a corpus -- and the D3 schema's own corpus violates it 25/25 (§2) |
+| **F-b. schema identity** | `format` is a `const` that the structural schema itself asserts | `schemas/interface.schema.json:1455-1459` (`const "oaif/4.0.0"`); `collection-4.0.0/dialect4/schema.json:6-8` (`const "oaif/4.0.0"`) | Every document of a class carries the same literal, so the field carries zero information within a corpus -- and the D3 schema's own corpus violates it 25/25 (§2) |
 | **F-c. release lineage** | `format` names the OAIF release the document was authored against | implied by `oaif/contract.py` accepting `oaif/3.0.0` input at `collection-4.0.0/dialect4/project.py:10` | Then `version` inside the same object is redundant or contradictory -- and it is contradictory 25/25 times |
 
 **What the grammar must state, and does not.** `oaif/contract.py` never names `format` outside the
@@ -210,7 +210,7 @@ lane's statement is:
 
 1. **Contract identity comparison is exact code-point equality on the declared token, not
    normalisation-aware equality.** The grammars already make this safe by construction: D3 `id`
-   (`interface.schema.json:1460-1465`) and D4 `identity` (`model.py:26`) both restrict to
+   (`interface.schema.json:1458-1465`) and D4 `identity` (`model.py:26`) both restrict to
    `[a-z0-9_.]`, an ASCII class in which NFC, NFD, NFC-casefold and raw code-point equality coincide.
    There is therefore no character in the admitted identity alphabet for which the question has a
    second answer.

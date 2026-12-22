@@ -26,7 +26,7 @@ repository does not own. That gap is measurable, not theoretical:
 
 | Measured at baseline | Where |
 | --- | --- |
-| Two schema documents declare the same identity token `const "oaif/4.0.0"` | `schemas/interface.schema.json:1458`, `collection-4.0.0/dialect4/schema.json:7` |
+| Two schema documents declare the same identity token `const "oaif/4.0.0"` | `schemas/interface.schema.json:1456`, `collection-4.0.0/dialect4/schema.json:7` |
 | Their `required` sets are disjoint: `['format','id','version','description','members']` versus `['format','identity','revision','purpose','types','interactions']` | same two lines |
 | No document names a winner, and no file in the tree satisfies both `required` sets | fork F-4, reopened 2026-12-22 |
 | `governance/capability-matrix.json` and `governance/architecture-coverage.json` are authored inputs with no writer anywhere in the tree | `oaif/register.py:77` reads the matrix; the repo admits the class of problem at `tests/test_evidence_classes.py:167` |
