@@ -46,15 +46,30 @@
 | `833f7f10480d9732f0c1c2c2d37532d46a919ddc` | run 50694394714 (`pre-main`), 50694391665 (`main`) | 925 |
 | `1d35c55d7d7e8ced61033ea1fce37e3ffc903cad` | run 50700720878 (`pre-main`), 50700709095 (`main`) | 925 |
 | `39b6931298fab1b97776254d23f3fc291a7804f3` | run 51123251356 (`pre-main`), 51123251324 (`main`, attempt 2) | 929 |
+| `81dcfe4cd57a99a23e3a548b4f051dbd324d9d36` | run 51148981359 (`pre-main`), 51150357615 (`main`) | 949 |
 
-Two bounds on the row above, stated rather than left to be inferred. First, this table is not
-continuous: the landed revisions between `1d35c55d` and this candidate settled on hosted CI
+Two bounds on the `39b69312` row, stated rather than left to be inferred. First, this table is not
+continuous: the landed revisions between `1d35c55d` and that revision settled on hosted CI
 but were not transcribed here as they landed, so that sequence lives in `git log` and in the
 freeze manifest's `source_revision` and `last_settled_verdict_*` fields rather than in this
 table. Second, run `51123251324` is recorded at attempt 2 because attempt 1 terminated
 `cancelled` when the job reached its `timeout-minutes: 10` ceiling during a stalled
 dependency-install step; the attempt named above completed the same commit, and 929 is the
 test-method count that attempt's own log reports.
+
+Three bounds on the `81dcfe4c` row, the candidate this record now describes. The 949 figure is 929
+plus the twenty tests of `tests/test_capability_matrix.py`, and each cited run reports it from its own
+job log: `Ran 949 tests in 250.581s` then `OK` on `pre-main`, `Ran 949 tests in 251.604s` then `OK` on
+`main`, both on CPython 3.12.16 and Node `v22.23.5`. Second, the freeze manifest committed at that
+revision pins `source_revision` `7655defe769832cbecb73f7ee8384d3afffc9af1` and cites run `51123251324`
+at `39b6931298fab1b97776254d23f3fc291a7804f3` as `last_settled_verdict_run`, so the runs named in the
+row settled on the commit that carries the manifest rather than on the revision that manifest freezes;
+`verdict_at_source_revision` is `false` and `verdict_revision_relation` is
+`STRICT_ANCESTOR_OF_FROZEN_REVISION` for that reason, which is the lag `governance/verification.md`
+documents as design rather than drift. Third, the re-pin that transcribes this row lands after this
+commit by necessity -- `oaif/baseline.py:298` refuses to pin uncommitted bytes -- so the newest
+revision on the lane is again absent from this table, and its identity is readable from
+`governance/baseline-4.0.0.json` and `git log` rather than from the row above.
 
 ## What is not frozen as qualified
 
