@@ -7,7 +7,7 @@ under the owner delegation of 2026-12-21, filed as OAIF issue #344. No human rev
 decision-maker is named or implied anywhere in this record.
 
 This record drafts one attribution correction for the `SOVD` catalogue row. It does not land it:
-`bindings/catalog.json` is a frozen byte surface pinned by `governance/baseline-3.0.0.json`, and
+`bindings/catalog.json` is a frozen byte surface pinned by `governance/baseline-4.0.0.json`, and
 the estate's established route for catalogue-adjacent decisions at this revision is the dated
 record plus its lock — the disposition tranche of 2026-12-21 (`wave4/catalog-dispositions`, merged
 as #342) — not a direct row edit.
@@ -64,7 +64,7 @@ it qualifies.
 
 ## Why this record and not a catalogue edit
 
-`bindings/catalog.json` is a frozen byte surface: `governance/baseline-3.0.0.json` pins its
+`bindings/catalog.json` is a frozen byte surface: `governance/baseline-4.0.0.json` pins its
 `sha256`, and any edit is a change to a published frozen surface that must arrive with the freeze
 manifest republished as the last commit. The disposition tranche of 2026-12-21 recorded exactly
 this reasoning for keeping the catalogue untouched and locking recorded dispositions in

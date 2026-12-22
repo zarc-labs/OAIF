@@ -17,7 +17,7 @@ name: Shared free quality review
 # repositories of the organisation -- zarc-labs/ZARC, zarc-labs/ZARC-Studio and this one -- carry
 # this same dispatch-only wrapper at this same pinned revision, and the implementation lives once,
 # in zarc-labs/.github. Within OAIF the only in-tree references are this file's own uses line, one
-# digest row in governance/baseline-3.0.0.json and the record in governance/verification.md that
+# digest row in governance/baseline-4.0.0.json and the record in governance/verification.md that
 # the workflow gates nothing, which is a declared dormant entry point, not an orphan.
 #
 # Wiring it to a trigger would buy runner minutes and no gating, and that is measured at the

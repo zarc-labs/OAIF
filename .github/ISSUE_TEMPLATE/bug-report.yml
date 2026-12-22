@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a defect in the OAIF 3.0.0 candidate. Suspected vulnerabilities must NOT be filed here; see SECURITY.md.
+description: Report a defect in the OAIF 4.0.0 candidate. Suspected vulnerabilities must NOT be filed here; see SECURITY.md.
 title: "[bug]: "
 labels: ["bug"]
 body:

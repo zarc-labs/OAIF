@@ -73,7 +73,7 @@ keywords = ["conformance", "automotive", "specification", "verification"]
 classifiers = ["Programming Language :: Python :: 3"]
 # The version and the dependency set are dynamic, and both are read from the one place this
 # repository already keeps them. `oaif/__init__.py` is the single declared version authority
-# (tests/test_version_authority.py gates it), so restating 3.0.0 here would create a second one.
+# (tests/test_version_authority.py gates it), so restating 4.0.0 here would create a second one.
 # requirements.txt is the only dependency list (tests/test_release_gates.py gates its pin set),
 # so importing it keeps metadata and the reviewed install path from drifting apart. Its comment
 # line and blank lines are excluded by the `file` directive, and each remaining line is PEP 508.

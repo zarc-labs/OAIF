@@ -54,7 +54,7 @@ name: OAIF typed-boundary check
 # ``4d8fd95`` -- the same flags, the same AST rule, re-run before the scope line was edited:
 #
 # * ``oaif/baseline.py`` -- 14 defs; 13 signature gaps closed here, 0 errors under these flags after.
-#   It is the freeze walker: every byte-identity and lineage claim in ``governance/baseline-3.0.0.json``
+#   It is the freeze walker: every byte-identity and lineage claim in ``governance/baseline-4.0.0.json``
 #   passes through it, so it is a public boundary in the sense this gate exists for, not a leaf.
 # * ``oaif/__main__.py`` -- 12 defs; 12 signature gaps closed here, 0 after. It is the CLI surface the
 #   spec's commands are written against, and it was the largest single block of unannotated defs that

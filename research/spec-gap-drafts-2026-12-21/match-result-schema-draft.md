@@ -63,13 +63,13 @@ Everything below was read from the committed tree at the base revision; nothing 
 
 A proposed `schemas/match-result.schema.json` (draft shape only — **not committed here**) describing
 the document `match_offers` already emits. Dialect identity follows every other schema in
-`schemas/`: a `format` const of `oaif/3.0.0`.
+`schemas/`: a `format` const of `oaif/4.0.0`.
 
 ### 3.1 Result level
 
 | Field | Type | Semantics | Source of truth |
 | --- | --- | --- | --- |
-| `format` | const `oaif/3.0.0` | schema-dialect identity, as every schema here declares | existing convention |
+| `format` | const `oaif/4.0.0` | schema-dialect identity, as every schema here declares | existing convention |
 | `status` | enum `$defs/match_status` | whole-set result status; never selects, authorizes or qualifies | `oaif/interop.py:73-74,76` |
 | `as_of` | instant string | the explicit evaluation instant the verdict was computed at | `match_offers` parameter |
 | `requirement_sha256` | 64-hex | digest of the canonical requirement bytes the verdict answers | `match_offers` |
@@ -112,7 +112,7 @@ below, not made here.
 
 Structural rules (a violation refuses the document; OAIF refuses, never degrades):
 
-1. `format` is exactly `oaif/3.0.0`.
+1. `format` is exactly `oaif/4.0.0`.
 2. `status`, every `disposition` and every `reasons` member is inside the published enum sets; a
    fabricated member (`EVIDENCE_MISSING`, `CONDITIONALLY_ACCEPTED`, `MATCH_CONFIRMED` — the three
    the existing test fabricates at `tests/test_interop_matching_semantics.py:486`) is refused.

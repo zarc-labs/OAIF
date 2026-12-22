@@ -1,12 +1,12 @@
 {
-  "format": "oaif.release-gates/3",
-  "candidate_version": "3.0.0",
+  "format": "oaif.release-gates/4",
+  "candidate_version": "4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
   "gate_state_provenance": {
     "self_attested": true,
     "external_pinned_record": false,
     "expected_states_pinned_by": "tests/test_release_gates.py (EXPECTED_GATES, ADMISSION_POSITIVE, PRESERVED)",
-    "limitation": "Every gate state in this file is enforced only by expected-value dicts in tests/test_release_gates.py, in the same editable tree, so a single commit can move both the claim and the check together. This is the same class of limitation the freeze record itself declares (verdict_at_source_revision: false in governance/baseline-3.0.0.json): a signed or externally pinned gate record does not exist yet, and producing one is an owner act that is still outstanding. Until such a record exists, every gate claim here is self-attested."
+    "limitation": "Every gate state in this file is enforced only by expected-value dicts in tests/test_release_gates.py, in the same editable tree, so a single commit can move both the claim and the check together. This is the same class of limitation the freeze record itself declares (verdict_at_source_revision: false in governance/baseline-4.0.0.json): a signed or externally pinned gate record does not exist yet, and producing one is an owner act that is still outstanding. Until such a record exists, every gate claim here is self-attested."
   },
   "gates": {
     "owner_design_direction": "RECORDED",
@@ -97,7 +97,7 @@
       "planned_method": null
     },
     "design_baseline_freeze": {
-      "evidence": "governance/baseline-3.0.0.json",
+      "evidence": "governance/baseline-4.0.0.json",
       "owner": "@zarc-labs/maintainers (review routing per CODEOWNERS); the freeze decision is recorded as owner-directed in governance/design-freeze.md",
       "planned_method": null
     }

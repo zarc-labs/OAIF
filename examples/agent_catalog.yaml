@@ -1,4 +1,4 @@
-format: oaif/3.0.0
+format: oaif/4.0.0
 id: org.example.agent_catalog
 version: 1.0.0
 description: Read-only synthetic capability catalog for authorized tools.

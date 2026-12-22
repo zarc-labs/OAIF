@@ -1,5 +1,5 @@
 {
-  "format": "oaif.extension-vectors/3.0.0",
+  "format": "oaif.extension-vectors/4.0.0",
   "extension": "org.example.oaif.ext.validator_delegate",
   "version": "1.0.0",
   "cases": [

@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/architecture-deployment.schema.json",
-  "title": "OAIF 3.0.0 candidate SDV architecture deployment",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/4/architecture-deployment.schema.json",
+  "title": "OAIF 4.0.0 candidate SDV architecture deployment",
   "description": "A statement of which SDV architecture classes a deployment places its components on, which substrate each one runs on and how they are nested. It describes assumptions only: nothing here admits a runtime, measures a device or grants an authorization.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "id", "owner", "components"],
   "properties": {
     "format": {
-      "const": "oaif.architecture-deployment/3.0.0"
+      "const": "oaif.architecture-deployment/4.0.0"
     },
     "id": {
       "type": "string",

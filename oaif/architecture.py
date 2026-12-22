@@ -26,7 +26,7 @@ from .composition import state_modes, timing_class_order
 from .contract import check_tree, data_path, digest, fail, load, structural
 
 # Every artifact class this module emits carries the candidate identity, derived from the one version
-# authority: an emitted document that reads as a 1.x artifact in a 3.0.0 candidate is a second,
+# authority: an emitted document that reads as a 1.x artifact in a 4.0.0 candidate is a second,
 # contradictory version statement (tests/test_version_authority.py refuses it outright).
 DEPLOYMENT_FORMAT = f"oaif.architecture-deployment/{__version__}"
 REVIEW_FORMAT = f"oaif.architecture-review/{__version__}"

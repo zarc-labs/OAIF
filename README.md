@@ -1,6 +1,6 @@
 # OAIF — Open Automotive Interface Framework
 
-**OAIF 3.0.0 · Frozen clean-sheet design candidate · Review only**
+**OAIF 4.0.0 · Frozen clean-sheet design candidate · Review only**
 
 [Controlled baseline and remaining qualification](governance/design-freeze.md).
 
@@ -16,7 +16,7 @@ OAIF is an automotive-first, open semantic interface framework for intelligent c
 Each verb maps to a command or record that exists in this tree: `validate` and `normalize` (semantic authoring checks), `binding-catalog`, `wire-plan`, `model-plan` and `native-plan` (binding review records), `baseline-verify` (the freeze manifest), and `compare`, `offer`, `requirement` and `match` (evolution review). The tool deliberately does not advertise discovery or connection: the candidate defines binding review records, not a discovery wire protocol or automatic runtime deployment tool (see [Interoperability](specification/interoperability.md)). Its own output states the same boundary: `card` prints `Review only. Runtime qualification not assessed.`, and `binding-catalog` reports `qualification: NOT_ASSESSED_BY_REFERENCE_TOOL` with `completion: BLOCKED`.
 
 ```yaml
-format: oaif/3.0.0
+format: oaif/4.0.0
 id: org.example.cabin_temperature
 version: "1.0.0"
 description: Reports the current cabin temperature.
@@ -88,7 +88,7 @@ reason naming the missing variable and the workflow step that produces it, rathe
 if a slice were broken. The skip is visible in the suite output and counted as a skip, never a
 silent pass; in CI the variables are exported and the legs run.
 The suite also runs against the repository as committed: the freeze inventory in
-`governance/baseline-3.0.0.json` is compared with the tracked file list and with the bytes on disk, so
+`governance/baseline-4.0.0.json` is compared with the tracked file list and with the bytes on disk, so
 a dirty working tree, or a source export without Git history, fails those checks deliberately rather
 than accidentally. Regenerating that inventory after an intended change is described in
 [CONTRIBUTING.md](CONTRIBUTING.md). The expanded verification suite additionally requires Node.js 22 or
@@ -137,6 +137,6 @@ reference slices, not complete native protocol conformance, and 0 entries are fu
 120 targets remain in the qualification backlog. See the [global catalog](bindings/catalog.json)
 and the derived current snapshot in the [verification boundary](governance/verification.md).
 
-This is a proposed OAIF 3.0.0 baseline developed as a fresh design. It does not provide historical API support, migration shims or old release artifacts. Past tags and Git history are not rewritten. No existing product pin is changed. Publication, normative admission, external licensing clearance, independent review, interoperability qualification, product acceptance, safety certification and production readiness are **not established**. See [release gates](governance/release-gates.json).
+This is a proposed OAIF 4.0.0 baseline developed as a fresh design. It does not provide historical API support, migration shims or old release artifacts. Past tags and Git history are not rewritten. No existing product pin is changed. Publication, normative admission, external licensing clearance, independent review, interoperability qualification, product acceptance, safety certification and production readiness are **not established**. See [release gates](governance/release-gates.json).
 
 Eligible original new material is proposed under Apache-2.0; see [LICENSE](LICENSE). External material is referenced, not incorporated by implication.

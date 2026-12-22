@@ -85,7 +85,7 @@ What a report received through the intake above will get:
 - A recorded disposition in the advisory, stating which revision of this tree the
   finding was checked against, rather than a silent close.
 - If a finding is confirmed and changes this repository, the change lands as a
-  commit and the freeze manifest `governance/baseline-3.0.0.json` is re-pinned, so
+  commit and the freeze manifest `governance/baseline-4.0.0.json` is re-pinned, so
   a reporter can compare the pinned SHA-256 and byte count of any file named in the
   report instead of taking the response's word for it.
 - Where a finding is not confirmed, the advisory says whether it was not
@@ -94,7 +94,7 @@ What a report received through the intake above will get:
 What this project does **not** claim:
 
 - **No response-time SLA is asserted, and none can be.**
-  `governance/release-gates.json` records candidate `3.0.0` as
+  `governance/release-gates.json` records candidate `4.0.0` as
   `FROZEN_REVIEW_CANDIDATE` with `production_qualification: NOT_RUN` and
   `release_authorization: NOT_GRANTED`; 10 of its 13 gates are `NOT_*` or
   `BLOCKED`. A triage window would describe a supported product that does not

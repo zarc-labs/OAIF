@@ -5,9 +5,9 @@
 // drift the checker refuses rather than a change it accepts.
 //
 // Contract  : org.example.structured_data 1.0.0
-// Digest    : 3a306163179db209f9005b3f997e92465ed9070b5b0a750743936f02a50915dc
+// Digest    : 560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05
 // Source    : examples/structured_data.yaml
-// Format    : oaif.sdk/3.0.0
+// Format    : oaif.sdk/4.0.0
 // Note      : Plain Kotlin against the JDK. No round-trip program: this host has no kotlinc.
 //
 // Carried exactly   : 9 declared constructs
@@ -18,12 +18,12 @@
 //   LOSSY   map [types.Metadata]: key byte bound and item ceiling are checks
 //   LOSSY   rational [a declared member or type]: exact pair; word bounded by check
 //   LOSSY   uint8 [a declared member or type]: no unsigned byte in the published vocabulary
-const val contractFormat: String = "oaif/3.0.0"
+const val contractFormat: String = "oaif/4.0.0"
 const val contractId: String = "org.example.structured_data"
-const val contractSha256: String = "3a306163179db209f9005b3f997e92465ed9070b5b0a750743936f02a50915dc"
+const val contractSha256: String = "560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05"
 const val contractVersion: String = "1.0.0"
 const val recordName: String = "Record"
-const val valueFormat: String = "oaif.value/3.0.0"
+const val valueFormat: String = "oaif.value/4.0.0"
 
 // Blob: bytes -- max_bytes 128
 typealias Blob = String

@@ -54,7 +54,7 @@ Crosswalk anchors (`specification/references.md` at the same revision): `:32` "J
 (the `:32`/`:33` hits are the positive controls run in the same probe block, so the empty result
 is a measurement and not a probe that reads nothing).
 
-In-tree Rust peer measured: `sdk/RUST/manifest.json` carries `format` `oaif.sdk/3.0.0`, slug
+In-tree Rust peer measured: `sdk/RUST/manifest.json` carries `format` `oaif.sdk/4.0.0`, slug
 `RUST`, `declared_constructs` 13, `toolchain.name` `rustc` with
 `compile_commands` `["rustc","--edition","2021","-D","warnings","-o","$OUT","oaif_roundtrip.rs"]`,
 `toolchain.status` `GENERATED_NOT_COMPILED` and `measured_on_this_host` false. `ls sdk/*.json`
@@ -221,7 +221,7 @@ and adds no obligation row.
   evidence is recorded.
 - **Public spec anchor.** The Rustonomicon FFI chapter, `doc.rust-lang.org/nomicon/ffi.html` (row
   audit measured http 200 at 62470 bytes; the Nomicon is an unversioned book, so the edition is the
-  fetched page) plus the Rust SDK emitter contract `oaif.sdk/3.0.0` (in-tree, `sdk/RUST/manifest.json`).
+  fetched page) plus the Rust SDK emitter contract `oaif.sdk/4.0.0` (in-tree, `sdk/RUST/manifest.json`).
 - **Evidence path.** `sdk/RUST/manifest.json` (measured fields quoted above); the catalog row's
   probe prose at `:1455` (no rustc/cargo/rustup in the pinned container); issue #350's note that
   the Rust SDK tree is the in-tree peer.
@@ -278,7 +278,7 @@ and adds no obligation row.
 | `FMS` | model-level SPN/scaling mapping (blocked draft) | none public — registration-gated; no edition named | rights/access + hardware (CAN bus/simulator) |
 | `YORIITO` | none — tracker row | none — edition/licence unreadable | external (JASPAR commercial/licence) |
 | `AIDL` | model-level interface + frozen-version mapping | AIDL language + Stable AIDL (source.android.com, fetched 2026-12-21; no numbered edition) | toolchain (`aidl` compiler) for stub legs; Binder runtime deferred |
-| `RUST-FFI` | model-level manifest assessment; CI compile lane drafted | Nomicon FFI chapter (fetched-page edition) + `oaif.sdk/3.0.0` emitter | toolchain (no rustc in pinned env); CI-only compile proof |
+| `RUST-FFI` | model-level manifest assessment; CI compile lane drafted | Nomicon FFI chapter (fetched-page edition) + `oaif.sdk/4.0.0` emitter | toolchain (no rustc in pinned env); CI-only compile proof |
 | `LORAWAN` | none — tracker row, `PHYSICAL_HARDWARE_REQUIRED` | none — member material; no edition named | rights/membership + physical hardware |
 | `LWM2M` | model-level object/resource mapping | LwM2M v1.2.2 (June 2024, OMA releases page, fetched 2026-12-21) | spec-document licence unverified; client/server runtime deferred |
 

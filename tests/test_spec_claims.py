@@ -7,7 +7,7 @@ native API/ABI slices across three revisions, each hand-updated and none gated.
 
 This suite parses the prose at test time and compares each derivable claim with
 ``oaif.catalog.PROFILE_GROUPS`` / ``ALL_PROFILES`` and the binding catalog, and requires the
-freeze record in ``governance/baseline-3.0.0.json`` to state the same numbers, so prose, code
+freeze record in ``governance/baseline-4.0.0.json`` to state the same numbers, so prose, code
 and the owner's freeze cannot each be true on their own. On failure it names the file, the line
 and both values. Measurement trap that the parser guards
 against: a pattern like ``[a-z]+ native API/ABI slices`` matches "five" inside
@@ -231,7 +231,7 @@ def suite_method_count() -> int:
     """The number of test methods ``python -m unittest discover -s tests`` collects.
 
     The suite publishes this figure in ``governance/verification.md`` and in
-    ``governance/baseline-3.0.0.json``, so it is derived here rather than hand-kept: discovery
+    ``governance/baseline-4.0.0.json``, so it is derived here rather than hand-kept: discovery
     collects one method per ``def test_``, subtests do not add to it, and ``tests/peers`` is not a
     package, so its helper modules are never collected.
     """
@@ -791,7 +791,7 @@ class DocumentationTrace(ProseGates):
         where they were, a later landing superseded the run the record says it cites, and the
         snapshot census sentence survived only because it happened to be current. Each check below
         therefore reads an expectation from the file that owns the value -- the requirement pins,
-        the workflow's fetch step, ``oaif/native_pins.py``, ``governance/baseline-3.0.0.json``,
+        the workflow's fetch step, ``oaif/native_pins.py``, ``governance/baseline-4.0.0.json``,
         the catalog and the test-method census, and the per-run ledger -- and compares it with a
         sentence in a different file. No check here reads a literal back against itself, so editing
         the prose cannot make the gate agree with the prose by construction.

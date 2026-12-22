@@ -55,7 +55,7 @@
       "kind": "ARTIFACT",
       "note": "The pinned cases that exercise each declared rule in both directions.",
       "path": "extensions/vectors/org.zarc_labs.oaif.ext.diagnostics_coding.json",
-      "sha256": "69157e6ed04cdae0d02df0b60abd3517db1be670c268b12c304531623a26e5c5",
+      "sha256": "6ea8ece694376bf16714328b52edb393c13b25e2771f56b2157d6fdfc0c61a4a",
       "size": 3858,
       "uri": "oaif:artifact/extensions/vectors/org.zarc_labs.oaif.ext.diagnostics_coding.json",
       "version": "1.0.0"
@@ -84,7 +84,7 @@
       "pointer": "tests/test_extensions.py::test_diagnostics_record_keeps_the_rights_need_outstanding"
     }
   ],
-  "format": "oaif.extension-record/3.0.0",
+  "format": "oaif.extension-record/4.0.0",
   "id": "org.zarc_labs.oaif.ext.diagnostics_coding",
   "limitations": [
     "It says nothing about what a recipient does with a code: a payload carrying a remedy, a handler, a retry policy or an escalation route is refused by the closed shape rather than interpreted.",
@@ -171,7 +171,7 @@
     "vectors": {
       "media_type": "application/json",
       "path": "extensions/vectors/org.zarc_labs.oaif.ext.diagnostics_coding.json",
-      "sha256": "69157e6ed04cdae0d02df0b60abd3517db1be670c268b12c304531623a26e5c5",
+      "sha256": "6ea8ece694376bf16714328b52edb393c13b25e2771f56b2157d6fdfc0c61a4a",
       "size": 3858,
       "uri": "oaif:artifact/extensions/vectors/org.zarc_labs.oaif.ext.diagnostics_coding.json",
       "version": "1.0.0"

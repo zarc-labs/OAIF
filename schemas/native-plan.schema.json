@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/native-plan.schema.json",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/4/native-plan.schema.json",
   "title": "OAIF exact single-member candidate native plan",
   "type": "object",
   "properties": {
     "format": {
-      "const": "oaif.native-plan/3.0.0"
+      "const": "oaif.native-plan/4.0.0"
     },
     "profile": {
       "enum": [
@@ -62,7 +62,7 @@
       ]
     },
     "profile_version": {
-      "const": "3.0.0"
+      "const": "4.0.0"
     },
     "contract": {
       "type": "object",

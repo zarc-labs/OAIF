@@ -1,5 +1,5 @@
 {
-  "format": "oaif.register-overlay/3.0.0",
+  "format": "oaif.register-overlay/4.0.0",
   "purpose": "The only hand-authored dispositions in the master completion register. Identity, title, source, evidence and next action stay derived by oaif/register.py; this file states what no file in the repository can state on its own: whether a thing is finished, what is outstanding, and what to do next.",
   "records": {
     "binding": {

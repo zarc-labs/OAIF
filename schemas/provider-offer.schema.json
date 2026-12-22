@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/provider-offer.schema.json",
-  "title": "OAIF 3.0.0 candidate provider offer",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/4/provider-offer.schema.json",
+  "title": "OAIF 4.0.0 candidate provider offer",
   "description": "Engineering input record identifying an exact contract, binding, optional capability subset, operating bounds, identity, qualification evidence and validity interval; not a trusted advertisement, discovery entry or deployment authorization.",
   "$defs": {
     "name": {
@@ -118,7 +118,7 @@
   "type": "object",
   "properties": {
     "format": {
-      "const": "oaif.provider-offer/3.0.0"
+      "const": "oaif.provider-offer/4.0.0"
     },
     "id": {
       "type": "string",

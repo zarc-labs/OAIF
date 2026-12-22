@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/baseline.schema.json",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/4/baseline.schema.json",
   "title": "Owner-directed candidate freeze integrity manifest",
   "$defs": {
     "count": {
@@ -13,7 +13,7 @@
   "type": "object",
   "properties": {
     "format": {
-      "const": "oaif.baseline/3.0.0"
+      "const": "oaif.baseline/4.0.0"
     },
     "status": {
       "const": "FROZEN_REVIEW_CANDIDATE"

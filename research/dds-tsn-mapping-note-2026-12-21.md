@@ -7,7 +7,7 @@ at `9540a15524f90bdb5ca38d59b2279185bed06eec` (origin/pre-main). Filed as OAIF i
 ("Contract-to-network binding standards: DDS-TSN mapping note + OPC UA FX tracking"), gap-study
 finding AB-07. This note is a **DRAFT**; admission of any catalog row or crosswalk entry is an
 **owner-gated act**. No catalog row was added, changed or admitted here; `bindings/catalog.json`
-and `governance/baseline-3.0.0.json` are untouched by this note's content commit.
+and `governance/baseline-4.0.0.json` are untouched by this note's content commit.
 
 ## Naming correction (recorded per DoD)
 

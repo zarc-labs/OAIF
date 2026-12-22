@@ -7,7 +7,7 @@ Status: **research record plus one DRAFT row-proposal**, authored 2026-12-21 in 
 filed as OAIF issue #358. It records two regional-leg assessments (gap report AB-12 and AB-13) with
 fresh dated fetch evidence, and drafts a `T/CSAE 305-2023` catalogue row-proposal for owner
 admission. No catalogue edit, no slice edit, no status change and no qualification claim is made
-here. `bindings/catalog.json` is a frozen byte surface pinned by `governance/baseline-3.0.0.json`;
+here. `bindings/catalog.json` is a frozen byte surface pinned by `governance/baseline-4.0.0.json`;
 admission of any row below is owner-only.
 
 ## What this record is not
@@ -113,7 +113,7 @@ oaif.oem-interface-evaluation/2026-12-20, record OEMIF-CN-PASSENGER-OEM ..." [..
 "vehicle_data"`, `"regions": ["India"]`, `"reference":
 "https://morth.gov.in/sites/default/files/ASI/14201910518PMAIS-140_0.pdf"`, `"state":
 "EXECUTABLE_SLICE"`, `"evidence_basis": "HOST_BINDING_ONLY"`, `"profile": "ais140_packet_u32"`,
-`"profile_version": "3.0.0"`, `"qualification": "Obtain the rights-cleared AIS-140 specification
+`"profile_version": "4.0.0"`, `"qualification": "Obtain the rights-cleared AIS-140 specification
 text and qualify a conformant packet encoder and backend exchange against an approved telematics
 device and the official test harness; no device or server approval is implied by this slice."`,
 `"qualification_state": "NOT_ASSESSED_BY_REFERENCE_TOOL"`, `"exercise_kind": "NATIVE"`. The scope's
@@ -305,7 +305,7 @@ construction subject matter that would not serve an interface-spec leg regardles
 ## 5. Repository-state note
 
 This record adds one new tracked file (`research/regional-standards-tcsae-ais-2026-12-21.md`).
-`governance/baseline-3.0.0.json` pins a sha256 per tracked file and is republished by a governance
+`governance/baseline-4.0.0.json` pins a sha256 per tracked file and is republished by a governance
 step after a research tranche lands (the established pattern: a research commit followed by a
 "governance: republish the freeze manifest" commit). This record's branch does not and must not
 edit that manifest; until the orchestrator's republish settles this tranche, the freeze record and

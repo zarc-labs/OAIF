@@ -32,7 +32,7 @@ with:
 ```
 python -c "import json;d=json.load(open('governance/release-gates.json'));print(d['gates'])"
 python -c "import json,collections;d=json.load(open('bindings/catalog.json'));print(collections.Counter(e['qualification_state'] for e in d['entries']))"
-python -c "import json;d=json.load(open('governance/baseline-3.0.0.json'));print(d['counts'],d['gate_state_provenance'] if 'gate_state_provenance' in d else '')"
+python -c "import json;d=json.load(open('governance/baseline-4.0.0.json'));print(d['counts'],d['gate_state_provenance'] if 'gate_state_provenance' in d else '')"
 ```
 
 - 15 release gates (`governance/release-gates.json`): 7 `NOT_RUN`
@@ -46,7 +46,7 @@ python -c "import json;d=json.load(open('governance/baseline-3.0.0.json'));print
   "a signed or externally pinned gate record does not exist yet".
 - Catalog: 120 entries, `qualification_state: NOT_ASSESSED_BY_REFERENCE_TOOL` on all 120;
   73 `EXECUTABLE_SLICE` (15 wire, 50 native, 8 model), 47 `PLANNED_NOT_TESTED`;
-  `fully_qualified: 0` in `governance/baseline-3.0.0.json`.
+  `fully_qualified: 0` in `governance/baseline-4.0.0.json`.
 - Completion register (476 rows): evidence ladder
   `STRUCTURALLY_VALIDATED 0, SEMANTICALLY_VALIDATED 73, REFERENCE_IMPLEMENTATION_EXECUTED
   105, INDEPENDENT_IMPLEMENTATION_VERIFIED 0, NATIVE_TARGET_INTEROPERABILITY_VERIFIED 0,

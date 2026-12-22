@@ -45,7 +45,7 @@
       "kind": "ARTIFACT",
       "note": "The closed shape that refuses an offset, a rounding mode and a fractional exponent.",
       "path": "extensions/schemas/derived-unit.schema.json",
-      "sha256": "3bf75f04b616063c8120601a0417462c00dc6f5ed3c09518d4afd38ec4ef2466",
+      "sha256": "06448444e540c12a939f6c9e8a1337f62107ead1b05eed1e726c11a6bf5faef8",
       "size": 2745,
       "uri": "oaif:artifact/extensions/schemas/derived-unit.schema.json",
       "version": "1.0.0"
@@ -54,7 +54,7 @@
       "kind": "ARTIFACT",
       "note": "The pinned cases that exercise each declared rule in both directions.",
       "path": "extensions/vectors/org.zarc_labs.oaif.ext.derived_unit_composition.json",
-      "sha256": "ef2b6bb5eea730911b2a06e1c10045f0c5742ab8e5b327df4600b6a3b08e8bc8",
+      "sha256": "4eab8ca872243566ce57f9ecf50d51d84fa52f3dc2f6b398beb4a4a29f113cbb",
       "size": 3659,
       "uri": "oaif:artifact/extensions/vectors/org.zarc_labs.oaif.ext.derived_unit_composition.json",
       "version": "1.0.0"
@@ -83,7 +83,7 @@
       "pointer": "tests/test_extensions.py::test_derived_record_exercises_each_rule_in_both_directions"
     }
   ],
-  "format": "oaif.extension-record/3.0.0",
+  "format": "oaif.extension-record/4.0.0",
   "id": "org.zarc_labs.oaif.ext.derived_unit_composition",
   "limitations": [
     "It composes codes a registry declares; it cannot turn a code it introduces into a dimension, and it does not reconcile two spellings of one physical quantity.",
@@ -104,7 +104,7 @@
   "schema": {
     "media_type": "application/json",
     "path": "extensions/schemas/derived-unit.schema.json",
-    "sha256": "3bf75f04b616063c8120601a0417462c00dc6f5ed3c09518d4afd38ec4ef2466",
+    "sha256": "06448444e540c12a939f6c9e8a1337f62107ead1b05eed1e726c11a6bf5faef8",
     "size": 2745,
     "uri": "oaif:artifact/extensions/schemas/derived-unit.schema.json",
     "version": "1.0.0"
@@ -167,7 +167,7 @@
     "vectors": {
       "media_type": "application/json",
       "path": "extensions/vectors/org.zarc_labs.oaif.ext.derived_unit_composition.json",
-      "sha256": "ef2b6bb5eea730911b2a06e1c10045f0c5742ab8e5b327df4600b6a3b08e8bc8",
+      "sha256": "4eab8ca872243566ce57f9ecf50d51d84fa52f3dc2f6b398beb4a4a29f113cbb",
       "size": 3659,
       "uri": "oaif:artifact/extensions/vectors/org.zarc_labs.oaif.ext.derived_unit_composition.json",
       "version": "1.0.0"

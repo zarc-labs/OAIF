@@ -12,7 +12,7 @@ name: OAIF SDK round-trip compile
 # It supplies the measurement the posture defers to: it installs a real native toolchain on a runner,
 # compiles the C, C++ and Rust round-trip programs with the exact ``toolchain.compile_commands`` each
 # manifest pins, runs the resulting binaries, and checks that each program prints the canonical
-# ``oaif/3.0.0`` review-value bytes its manifest pins. The dated measurement of a green run of this
+# ``oaif/4.0.0`` review-value bytes its manifest pins. The dated measurement of a green run of this
 # file is the record; the manifests keep saying ``GENERATED_NOT_COMPILED`` because at the moment they
 # are generated, no compilation has happened on the host that generated them.
 #
@@ -159,7 +159,7 @@ jobs:
         # Each tree is compiled with the exact ``toolchain.compile_commands`` its manifest pins (the
         # ``$OUT`` placeholder substituted with a temporary binary path), the binary is executed, and
         # its ``OAIFSDK <language> <hex> <octets>`` line is checked against the canonical
-        # ``oaif/3.0.0`` review value and the manifest's own ``round_trip`` pin. Any missing
+        # ``oaif/4.0.0`` review value and the manifest's own ``round_trip`` pin. Any missing
         # toolchain, non-zero compile or run exit, malformed line, language mismatch, or digest
         # mismatch fails the job. The measurement table is written into the run summary before the
         # exit, so a red run still records what was and was not measured.

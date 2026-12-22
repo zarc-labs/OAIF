@@ -39,11 +39,11 @@ SYCL's binding surface is a **C++ implementation**, not a loadable C library, so
 OpenCL/Vulkan there is no host-API tier that ctypes can drive. The designable-now surface
 is exactly the one every OAIF native slice shares:
 
-- **Contract**: the shared pinned `examples/bindings/observation.yaml` (`oaif/3.0.0`),
+- **Contract**: the shared pinned `examples/bindings/observation.yaml` (`oaif/4.0.0`),
   member `count` — one read-only `uint32` property; no new contract.
-- **Plan document**: `oaif.native-plan/3.0.0` via `native.plan(DOC, "count",
+- **Plan document**: `oaif.native-plan/4.0.0` via `native.plan(DOC, "count",
   "sycl_device_u32")` with the standard `contract`/`member`/`technology`/`scope` fields.
-- **Value document**: `oaif.value/3.0.0` selecting `count`; exact quoted decimal string
+- **Value document**: `oaif.value/4.0.0` selecting `count`; exact quoted decimal string
   in `0…4294967295`.
 - **Schema-level assertions**: the plan/value shapes validate against the existing schemas
   once the profile enum member lands; this is testable on any host with no SYCL toolchain —

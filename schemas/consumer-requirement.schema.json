@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/consumer-requirement.schema.json",
-  "title": "OAIF 3.0.0 candidate consumer requirement",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/4/consumer-requirement.schema.json",
+  "title": "OAIF 4.0.0 candidate consumer requirement",
   "description": "Engineering input record identifying the expected contract, compatible mappings, mandatory capabilities, security policy and target-specific performance or availability needs; not a discovery request, authorization or deployment decision.",
   "$defs": {
     "name": {
@@ -131,7 +131,7 @@
   "type": "object",
   "properties": {
     "format": {
-      "const": "oaif.consumer-requirement/3.0.0"
+      "const": "oaif.consumer-requirement/4.0.0"
     },
     "id": {
       "type": "string",

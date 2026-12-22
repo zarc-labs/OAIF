@@ -7,7 +7,7 @@ sketches**, authored 2026-12-21 in branch `gap/issue-352-asam-family` at
 `9540a15524f90bdb5ca38d59b2279185bed06eec` (origin/pre-main at branch creation). Filed as OAIF
 issue #352 ("ASAM family completion: ODS, OpenLABEL, OpenCRG catalog rows + binding drafts").
 This record admits nothing: `bindings/catalog.json` is a frozen byte surface pinned by
-`governance/baseline-3.0.0.json`, catalog extension is an owner act (freeze-manifest event), and
+`governance/baseline-4.0.0.json`, catalog extension is an owner act (freeze-manifest event), and
 `specification/core.md:5` places RFC 2119 terms under "subject to normative approval". No
 licence-encumbered bytes are committed here; only public bibliographic facts (name, family,
 publisher role) are referenced, sourced from the industry survey and the repository's own dated
@@ -263,7 +263,7 @@ verification for such a future slice is repo-parses plus PR CI, never a local bu
    desired, promotes a row's state only after a real slice exists — the gate refuses unsupported
    states by design.
 3. Any row admission or slice addition changes tracked files, so the freeze manifest must be
-   republished (`governance/baseline-3.0.0.json`, campaign-status re-measure, republish as LAST
+   republished (`governance/baseline-4.0.0.json`, campaign-status re-measure, republish as LAST
    commit) — never by direct edit.
 
 This tranche changes no catalog state, no baseline status field and no gated file; it adds one

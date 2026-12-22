@@ -1,5 +1,5 @@
 {
-  "format": "oaif.composition/3.0.0",
+  "format": "oaif.composition/4.0.0",
   "id": "org.example.mixed_system",
   "version": "1.0.0",
   "description": "Synthetic heterogeneous integration review; no deployment or runtime approval.",
@@ -7,22 +7,22 @@
     "Speed": {
       "id": "org.example.bench_wheel_speed",
       "version": "1.0.0",
-      "sha256": "46dde647843da65aa0b3cb88d8cdb14991ed93a235d375f0374effe22938e529"
+      "sha256": "914de337db4ebe05aed3600fbb461f3beadc786a975f886199d3475fb9372cb3"
     },
     "Perception": {
       "id": "org.example.synthetic_detection",
       "version": "1.0.0",
-      "sha256": "771f685e9e5d142f1cefcb68181564a9e5b8621c4e02560a7787d623638aa776"
+      "sha256": "49a3bf0b769defd34546d7246cfbea629ee0857d14c70b827053443587688a3a"
     },
     "Fleet": {
       "id": "org.example.fleet_events",
       "version": "1.0.0",
-      "sha256": "9ad66026140bedc1839004bf6bc5dfb2ba4465ec84f7105d5f293adda157dfe2"
+      "sha256": "855651a7ec400f7d2146ab57f0ceb8fa8666e8bd102386ae5b2e3c63d177cacf"
     },
     "External": {
       "id": "org.example.external_observation",
       "version": "1.0.0",
-      "sha256": "0afaa0310ec331e5a0b1bf8159ed0c839e43d1b744f0e8f0b8471da7661ac738"
+      "sha256": "55d944e3dc8a986d4b424c0f22eee280f52ae12592beff196fd9c61043d1dc69"
     }
   },
   "components": {

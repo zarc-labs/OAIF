@@ -54,7 +54,7 @@ repositories independently agree on the absence.
 
 ## Why this record and not a catalogue row
 
-`bindings/catalog.json` is a frozen byte surface: `governance/baseline-3.0.0.json` pins its
+`bindings/catalog.json` is a frozen byte surface: `governance/baseline-4.0.0.json` pins its
 `sha256`, and its state vocabulary (`schemas/binding-catalog.schema.json`) allows exactly
 `EXECUTABLE_SLICE` and `PLANNED_NOT_TESTED`. Recording DLT as `PLANNED_NOT_TESTED` would claim a
 planned implementation-and-test campaign, which contradicts this decision: DLT is excluded, not

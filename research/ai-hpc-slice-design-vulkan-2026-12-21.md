@@ -32,11 +32,11 @@ the catalog row update — freeze-manifest republish as the LAST commit.
 
 ## Contract and value shape (software-only tier — concrete)
 
-- **Contract**: the shared pinned `examples/bindings/observation.yaml` (`oaif/3.0.0`),
+- **Contract**: the shared pinned `examples/bindings/observation.yaml` (`oaif/4.0.0`),
   member `count` — one read-only `uint32` property; no new contract.
-- **Plan document**: `oaif.native-plan/3.0.0` via `native.plan(DOC, "count",
+- **Plan document**: `oaif.native-plan/4.0.0` via `native.plan(DOC, "count",
   "vulkan_compute_u32")` with the standard `contract`/`member`/`technology`/`scope` fields.
-- **Value document**: `oaif.value/3.0.0` selecting `count`; exact quoted decimal string
+- **Value document**: `oaif.value/4.0.0` selecting `count`; exact quoted decimal string
   in `0…4294967295`.
 - **Tier A exercise (loader-level, software-only surface)**: drive `vulkan-1.dll` /
   `libvulkan.so` exactly as the probe did — `vkCreateInstance` (zero layers, zero

@@ -41,7 +41,7 @@ Census at the same revision:
   `specification/requirements.md`; none normatively admitted — RFC 2119 terms in
   `specification/core.md:5` are "subject to normative approval", and
   `governance/release-gates.json` records `normative_admission: NOT_APPROVED`.
-- Freeze manifest: `governance/baseline-3.0.0.json`, 415 pinned rows (issue #359 recorded 412
+- Freeze manifest: `governance/baseline-4.0.0.json`, 415 pinned rows (issue #359 recorded 412
   at `6724cbac`; the manifest has since been republished over later tranches), status
   `FROZEN_REVIEW_CANDIDATE`, `source_revision: ef67627bdb223504d13cdf5c7089b34f4f66c870`.
 - Completion register: `governance/completion-register.json` evidence ladder (counts block):
@@ -94,7 +94,7 @@ any Approval Authority or Technical Service. No row is a compliance mapping.
 
 | R155 evidence duty (public-summary level) | OAIF adjacent artifact | Adjacency, and its hard limit |
 | --- | --- | --- |
-| Configuration control of the assessed design; documented baseline | Freeze manifest `governance/baseline-3.0.0.json` (415 path/size/SHA-256 pins) + `python -m oaif baseline-verify` | Same shape: a deterministic, reproducible, drift-refusing inventory pinned to a revision. Limit: the manifest is "an integrity record, not a signature" (`governance/design-freeze.md`) and its status is `FROZEN_REVIEW_CANDIDATE` — a review candidate, not an assessed type. |
+| Configuration control of the assessed design; documented baseline | Freeze manifest `governance/baseline-4.0.0.json` (415 path/size/SHA-256 pins) + `python -m oaif baseline-verify` | Same shape: a deterministic, reproducible, drift-refusing inventory pinned to a revision. Limit: the manifest is "an integrity record, not a signature" (`governance/design-freeze.md`) and its status is `FROZEN_REVIEW_CANDIDATE` — a review candidate, not an assessed type. |
 | Reproducibility of what was assessed | OAIF2-052 (`specification/core.md:154`): a frozen inventory record MUST be reproducible from the tracked bytes it names and MUST be written only by its declared generator | Same refusal discipline (digest disagreement ⇒ refusal). Limit: an OAIF candidate obligation, not normatively admitted. |
 | Change-management / impact analysis on the assessed design | OAIF2-026 (`specification/core.md:128`): conservative change classification reporting `NOT_PROVEN` rather than inferring undemonstrated compatibility; the Evolve verb's `compare`/`offer`/`requirement`/`match` review records | Same shape: every change classified, nothing auto-approved. Limit: review records, not an assessed change-approval process. |
 | Verification activities evidenced per artifact | `governance/verification.md` per-run ledger; consolidated CI verdicts (freeze manifest cites settled run 50700709095, 925 test methods, revision `1d35c55d`); completion-register `verification_status` ladder | Same shape: claims bound to named runs and revisions. Limit: `INDEPENDENTLY_VERIFIED: 0` — every verification in the ladder is author-side; R155-type assessment requires authority-side verification, which OAIF has none of. |
@@ -169,7 +169,7 @@ for t in ('R155', '155', 'SOME/IP', 'ISO 15118', 'zzznotatechnology'):
 print('entries:', len(cat['entries']))
 r = open('specification/references.md', encoding='utf-8').read()
 print('references.md R155 ->', r.count('R155'))
-bm = json.load(open('governance/baseline-3.0.0.json', encoding='utf-8'))
+bm = json.load(open('governance/baseline-4.0.0.json', encoding='utf-8'))
 print('baseline rows:', len(bm['files']), 'status:', bm['status'])
 cr = json.load(open('governance/completion-register.json', encoding='utf-8'))
 c = cr['counts']

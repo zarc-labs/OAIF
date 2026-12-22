@@ -5,9 +5,9 @@
 // drift the checker refuses rather than a change it accepts.
 //
 // Contract  : org.example.structured_data 1.0.0
-// Digest    : 3a306163179db209f9005b3f997e92465ed9070b5b0a750743936f02a50915dc
+// Digest    : 560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05
 // Source    : examples/structured_data.yaml
-// Format    : oaif.sdk/3.0.0
+// Format    : oaif.sdk/4.0.0
 // Note      : Node 22+ strips the annotations and runs the file; a separate type check needs tsc, which this host does not have, and the manifest records that.
 //
 // Carried exactly   : 7 declared constructs
@@ -22,12 +22,12 @@
 //   LOSSY   uint8 [a declared member or type]: the declared uint8 word is carried as bigint and bounded by check
 import { Buffer } from "node:buffer";
 export {};
-export const contractFormat: string = "oaif/3.0.0";
+export const contractFormat: string = "oaif/4.0.0";
 export const contractId: string = "org.example.structured_data";
-export const contractSha256: string = "3a306163179db209f9005b3f997e92465ed9070b5b0a750743936f02a50915dc";
+export const contractSha256: string = "560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05";
 export const contractVersion: string = "1.0.0";
 export const recordName: string = "Record";
-export const valueFormat: string = "oaif.value/3.0.0";
+export const valueFormat: string = "oaif.value/4.0.0";
 
 // Blob: bytes -- max_bytes 128
 export type Blob = string;

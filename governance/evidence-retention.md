@@ -4,7 +4,7 @@ Status: authored governance record, review only. This file is not an approval, a
 attestation, a retention certificate or a release decision, and it records none. The `BLOCKED`
 disposition is the `release_eligibility` field that `assess()` in `oaif/qualification.py` and
 `verify()` in `oaif/baseline.py` put in the in-memory reports they return; the freeze manifest
-`governance/baseline-3.0.0.json` carries no such key -- an earlier sentence here named it in that
+`governance/baseline-4.0.0.json` carries no such key -- an earlier sentence here named it in that
 artifact, and this correction records that the artifact does not hold it -- and the disposition
 field that record does carry is `status`, whose value read from the frozen bytes is
 `FROZEN_REVIEW_CANDIDATE`. It states, for the external audit finding
@@ -60,7 +60,7 @@ or the step exits red, so an evidence success reported by the manifest is one th
 ## What outlives the artifact window, in the source tree
 
 After the window expires the bundle is gone from the host, and the only surviving claims about a
-verdict are the ones committed. The freeze record `governance/baseline-3.0.0.json` carries:
+verdict are the ones committed. The freeze record `governance/baseline-4.0.0.json` carries:
 
 | Freeze field | Value |
 | --- | --- |

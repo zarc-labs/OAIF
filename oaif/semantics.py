@@ -694,7 +694,7 @@ def check_validity_token(token, where="validity"):
 
 
 # ---------------------------------------------------------------------------
-# What OAIF 3.0.0 cannot state (mission items: service instance identity;
+# What OAIF 4.0.0 cannot state (mission items: service instance identity;
 # vehicle, ECU and zone identity; hardware and software applicability evidence;
 # memory lifecycle; subscription lifecycle; cancellation; and, within the
 # asynchronous work item, the lifetime of a runtime handle). Named here so the

@@ -5,9 +5,9 @@
 ;; drift the checker refuses rather than a change it accepts.
 ;;
 ;; Contract  : org.example.structured_data 1.0.0
-;; Digest    : 3a306163179db209f9005b3f997e92465ed9070b5b0a750743936f02a50915dc
+;; Digest    : 560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05
 ;; Source    : examples/structured_data.yaml
-;; Format    : oaif.sdk/3.0.0
+;; Format    : oaif.sdk/4.0.0
 ;; Note      : WebAssembly text format. The core value model carries i32, i64, f32 and v128 only: no string, list, map, nullable or record type exists, so the contract's structured declarations cannot be declared and every such construct is refused by name. No wat assembler exists on this host, so the module is not assembled or run.
 ;;
 ;; Carried exactly   : 1 declared constructs
@@ -28,12 +28,12 @@
 ;;   REFUSED primitive rational [the contract's member or type declarations]: a rational is two integers, and wasm has no aggregate value type to carry a pair through a signature without an interface type
 (module $oaif_sdk
   (memory (export "memory") 1)
-  ;; CONTRACT_FORMAT = "oaif/3.0.0"
+  ;; CONTRACT_FORMAT = "oaif/4.0.0"
   ;; CONTRACT_ID = "org.example.structured_data"
-  ;; CONTRACT_SHA256 = "3a306163179db209f9005b3f997e92465ed9070b5b0a750743936f02a50915dc"
+  ;; CONTRACT_SHA256 = "560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05"
   ;; CONTRACT_VERSION = "1.0.0"
   ;; RECORD_NAME = "Record"
-  ;; VALUE_FORMAT = "oaif.value/3.0.0"
+  ;; VALUE_FORMAT = "oaif.value/4.0.0"
 
   ;; Blob: bytes -- max_bytes 128
 

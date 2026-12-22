@@ -10,7 +10,7 @@
     "edition": {"enum": ["oaif.units.candidate.1"]},
     "closed": {"const": true},
     "symbol": {
-      "$ref": "https://zarc-labs.github.io/OAIF/schemas/3/interface.schema.json#/$defs/unit",
+      "$ref": "https://zarc-labs.github.io/OAIF/schemas/4/interface.schema.json#/$defs/unit",
       "description": "The code this composition introduces, under the published core unit-code grammar. A composition may introduce a code; it may not rename one a registry already carries, which is a question about that registry rather than one this schema can answer. The registry row in extensions/register.json is PROVISIONAL rather than admitted, so this record declares no dependency pin on it and states that as a limit of its own evidence."
     },
     "exponents": {
@@ -18,7 +18,7 @@
       "description": "The power of each base code in this composition. Absent means exponent zero, so the map is finite and its census is checkable. Half an exponent is refused: a fractional power is not a decidable composition of a unit registry, it is a new maths surface.",
       "minProperties": 1,
       "maxProperties": 32,
-      "propertyNames": {"$ref": "https://zarc-labs.github.io/OAIF/schemas/3/interface.schema.json#/$defs/unit"},
+      "propertyNames": {"$ref": "https://zarc-labs.github.io/OAIF/schemas/4/interface.schema.json#/$defs/unit"},
       "additionalProperties": {"type": "integer", "minimum": -128, "maximum": 128}
     },
     "scale": {"$ref": "#/$defs/factor"}

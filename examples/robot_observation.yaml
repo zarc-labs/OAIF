@@ -1,4 +1,4 @@
-format: oaif/3.0.0
+format: oaif/4.0.0
 id: org.example.robot_pose
 version: 1.0.0
 description: Synthetic robot pose observation, not an actuation interface.

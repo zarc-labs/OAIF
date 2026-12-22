@@ -238,9 +238,9 @@ gate markings are explicit:
   and/or new tracked slice/test files, so each phase's tranche ends with the
   freeze-manifest republish as its **LAST commit**: re-measure the concurrent
   re-measure campaign first, then
-  `python -m oaif baseline-build --verdict-run <settled-run> --verdict-tests <N> --verdict-revision <rev> --revision $(git rev-parse HEAD) --out governance/baseline-3.0.0.json`,
+  `python -m oaif baseline-build --verdict-run <settled-run> --verdict-tests <N> --verdict-revision <rev> --revision $(git rev-parse HEAD) --out governance/baseline-4.0.0.json`,
   then `python -m oaif baseline-verify` must pass, then commit the manifest.
-  `governance/baseline-3.0.0.json` is never hand-edited. `oaif/qualification.py`,
+  `governance/baseline-4.0.0.json` is never hand-edited. `oaif/qualification.py`,
   `oaif/value.py`, `tests/test_architecture_inventory.py` and
   `tests/test_digest_index.py` stay untouched in every phase.
 - **Count-move rule (every catalog-touching phase):** if a registry count

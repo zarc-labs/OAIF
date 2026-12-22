@@ -22,7 +22,7 @@
       "description": "The units this registry declares, keyed by unit code. Keying is deliberate: a code is then declared once by construction, which a list of objects cannot say in JSON Schema and a prose rule cannot be checked by a stranger's validator.",
       "minProperties": 1,
       "maxProperties": 512,
-      "propertyNames": {"$ref": "https://zarc-labs.github.io/OAIF/schemas/3/interface.schema.json#/$defs/unit"},
+      "propertyNames": {"$ref": "https://zarc-labs.github.io/OAIF/schemas/4/interface.schema.json#/$defs/unit"},
       "additionalProperties": {"$ref": "#/$defs/unit"}
     }
   },
@@ -32,7 +32,7 @@
       "additionalProperties": false,
       "required": ["base_code"],
       "properties": {
-        "base_code": {"$ref": "https://zarc-labs.github.io/OAIF/schemas/3/interface.schema.json#/$defs/unit"}
+        "base_code": {"$ref": "https://zarc-labs.github.io/OAIF/schemas/4/interface.schema.json#/$defs/unit"}
       }
     },
     "factor": {
@@ -50,7 +50,7 @@
       "additionalProperties": false,
       "required": ["base_code", "dimension", "factor", "relation"],
       "properties": {
-        "base_code": {"$ref": "https://zarc-labs.github.io/OAIF/schemas/3/interface.schema.json#/$defs/unit"},
+        "base_code": {"$ref": "https://zarc-labs.github.io/OAIF/schemas/4/interface.schema.json#/$defs/unit"},
         "dimension": {"enum": ["electric_current", "length", "luminous_intensity", "mass", "time", "thermodynamic_temperature"]},
         "relation": {"enum": ["MULTIPLY", "DIVIDE"]},
         "factor": {"$ref": "#/$defs/factor"}

@@ -5,9 +5,9 @@
 // drift the checker refuses rather than a change it accepts.
 //
 // Contract  : org.example.structured_data 1.0.0
-// Digest    : 3a306163179db209f9005b3f997e92465ed9070b5b0a750743936f02a50915dc
+// Digest    : 560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05
 // Source    : examples/structured_data.yaml
-// Format    : oaif.sdk/3.0.0
+// Format    : oaif.sdk/4.0.0
 // Note      : Plain C# with no package reference. No round-trip program: this host has no dotnet.
 //
 // Carried exactly   : 9 declared constructs
@@ -24,12 +24,12 @@ namespace Oaif.Sdk
 {
     public static class OaifContract
     {
-    public const string CONTRACT_FORMAT = "oaif/3.0.0";
+    public const string CONTRACT_FORMAT = "oaif/4.0.0";
     public const string CONTRACT_ID = "org.example.structured_data";
-    public const string CONTRACT_SHA256 = "3a306163179db209f9005b3f997e92465ed9070b5b0a750743936f02a50915dc";
+    public const string CONTRACT_SHA256 = "560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05";
     public const string CONTRACT_VERSION = "1.0.0";
     public const string RECORD_NAME = "Record";
-    public const string VALUE_FORMAT = "oaif.value/3.0.0";
+    public const string VALUE_FORMAT = "oaif.value/4.0.0";
 
     // Blob: bytes -- max_bytes 128
 

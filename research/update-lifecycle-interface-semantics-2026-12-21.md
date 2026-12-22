@@ -141,7 +141,7 @@ of them.
 | **Specify** | authoring grammar, `validate`/`normalize` | The interface metadata an update manifest consumes (software identity, version, component declarations) is authored as explicit contract semantics rather than free-text version strings; the R156 traceability chain requirement → interface → implementation (survey Layer 4) corresponds to identity/version being explicit, reviewable contract fields. | OAIF does not specify update packages or mandate any manifest format. |
 | **Validate** | semantic authoring checks | Validated interface metadata is the *input* an update-manifest consumer would draw on. | OAIF does not validate update packages, signatures or installations; validation here is review-time semantics only. |
 | **Bind** | `binding-catalog`, `wire-plan`, `model-plan`, `native-plan`; pin exact schema/selector/format/version/bounds (`future-interoperability.md` step 2) | Uptane's director/repository/targets delegation is a distribution-time trust chain; OAIF's Bind is a review-time record that pins exact artifacts so nothing unnamed passes silently. Both refuse unnamed artifacts — Uptane via signed delegation, OAIF via pinned review records. | Not an equivalence: Uptane operates at runtime distribution, OAIF offline at review. No Uptane edition is held (blocker). |
-| **Freeze** | `baseline-verify`, `governance/baseline-3.0.0.json` (immutable pinned revision) | The issue guidance's offline analogue of update staging: a frozen baseline is a known-good immutable state, comparable in *role* to a staged, verified update state — but it freezes a design baseline, not a rollout. | OAIF's freeze is not a deployment staging mechanism; no rollout, activation or cutover semantics are proposed. |
+| **Freeze** | `baseline-verify`, `governance/baseline-4.0.0.json` (immutable pinned revision) | The issue guidance's offline analogue of update staging: a frozen baseline is a known-good immutable state, comparable in *role* to a staged, verified update state — but it freezes a design baseline, not a rollout. | OAIF's freeze is not a deployment staging mechanism; no rollout, activation or cutover semantics are proposed. |
 | **Evolve** | `future-interoperability.md:48`; `compare`/`offer`/`requirement`/`match` | Where the update-lifecycle evidence obligations land (section 4.1). Every Evolve of an update-relevant contract repeats mapping and qualification for affected pairs, and its evidence packet carries the GSDV-45 obligations. | Evolve publishes reviewable contract change; it never authorizes deployment, release admission, certification or cutover (OAIF2-030; `release_authorization: NOT_GRANTED`). |
 
 ### 4.1 The Evolve verb's evidence obligations (focus of this record)
@@ -204,7 +204,7 @@ guidance item (b)):
 - An update manifest references software versions/components (survey Layer 3 relevance note). In
   OAIF's review vocabulary, the anchor form for such a reference is the contract pin: contract id +
   version + digest of the normalized model, at a pinned repository revision — the same immutability
-  property the freeze manifest gives `governance/baseline-3.0.0.json`.
+  property the freeze manifest gives `governance/baseline-4.0.0.json`.
 - Consequence for drafting: an inventory entry that cites an OAIF contract pin is reviewable — the
   cited bytes are fixed, the revision is fixed, and a mismatch is a refusal, not a silent pass.
   An inventory entry that cites a free-text version string is not reviewable in this sense.

@@ -3,7 +3,7 @@ name: Publish OAIF candidate Pages surface
 # Publishes only things derived from the repository at one exact commit by oaif/status.py:
 # the machine-readable schemas under schemas/ and under the versioned path each schema's own
 # $id addresses, so the declared canonical identities such as
-# https://zarc-labs.github.io/OAIF/schemas/3/interface.schema.json stop being a 404; the
+# https://zarc-labs.github.io/OAIF/schemas/4/interface.schema.json stop being a 404; the
 # candidate specification markdown; the governance records the published record cites as its
 # own provenance (governance/release-gates.json and the freeze manifest), so a reader can
 # check the "copied verbatim" claim instead of taking it on trust; every repository file an

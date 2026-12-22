@@ -118,7 +118,7 @@ the missing half is a **published report shape** that a plain-JSON scorer can ve
   "corpus": {
     "manifest_sha256": "<sha256 of conformance/manifest.json bytes as shipped>",
     "profile": "oaif-canonical-json/1",
-    "profile_version": "3.0.0",
+    "profile_version": "4.0.0",
     "revision": "<repository revision the corpus was read at>"
   },
   "results": [

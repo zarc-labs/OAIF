@@ -307,11 +307,11 @@ single meaning. The root README references this section.
   Which sense is meant is decided by context; the qualification sense is the normative one.
 - **candidate** — the status of this repository's baseline: `FROZEN_REVIEW_CANDIDATE`, published as
   `candidate_state` (`governance/design-freeze.md`, `governance/verification.md`). A proposed
-  OAIF 3.0.0 baseline under review, not an approved normative standard or production release; a
+  OAIF 4.0.0 baseline under review, not an approved normative standard or production release; a
   candidate asserts nothing about itself as qualified.
 - **freeze** — two linked artifacts: the owner-directed freeze decision of 2026-12-19 that makes
   the tree a fixed engineering reference point (`governance/design-freeze.md`), and the freeze
-  manifest `governance/baseline-3.0.0.json`, which pins one `(path, size, sha256)` row per tracked
+  manifest `governance/baseline-4.0.0.json`, which pins one `(path, size, sha256)` row per tracked
   file. Changes travel through freeze change control with a regenerated manifest; the manifest
   attests tracked files only, and a freeze grants no release authorization.
 - **model artifact** — the tree uses this phrase in three distinct senses and it has no single

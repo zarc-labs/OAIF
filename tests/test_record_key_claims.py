@@ -2,7 +2,7 @@
 
 This finding was discovered by the integrator during lane acceptance; it is not one of the thirty-nine
 audited findings. Two governance records asserted ``release_eligibility`` "in
-`governance/baseline-3.0.0.json`". Read as JSON, the frozen manifest has no such top-level key and the
+`governance/baseline-4.0.0.json`". Read as JSON, the frozen manifest has no such top-level key and the
 string appears nowhere in its payload; the same is true of `governance/release-gates.json`. The
 disposition is emitted only by in-memory report builders -- `verify()` in `oaif/baseline.py` and
 `assess()` in `oaif/qualification.py`. The claim was truthful about the disposition and false about its

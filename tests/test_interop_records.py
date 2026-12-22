@@ -151,7 +151,7 @@ class InteropRecords(unittest.TestCase):
         # released version would silently become a correct pin on the next release and would
         # then refuse nothing.
         for pin in ({"id": "org.example.other", "version": "1.0.0", "sha256": digest(self.doc)},
-                    {"id": self.doc["id"], "version": "3.0.0", "sha256": digest(self.doc)}):
+                    {"id": self.doc["id"], "version": "4.0.0", "sha256": digest(self.doc)}):
             broken = offer(self.doc, self.bind, contract=pin)
             with self.subTest(pin=pin), self.assertRaises(InvalidContract):
                 validate_offer(broken, self.doc)
@@ -374,7 +374,7 @@ class InteropRecords(unittest.TestCase):
         pending = offer(self.doc, self.bind, valid_from="2026-09-01T00:00:00Z")
         digest_changed = offer(self.doc, self.bind)
         digest_changed["contract"]["sha256"] = "0" * 64
-        version_changed = offer(self.doc, self.bind, contract={"id": self.doc["id"], "version": "3.0.0",
+        version_changed = offer(self.doc, self.bind, contract={"id": self.doc["id"], "version": "4.0.0",
                                                               "sha256": digest(self.doc)})
         id_changed = offer(self.doc, self.bind, contract={"id": "org.example.other", "version": self.doc["version"],
                                                           "sha256": digest(self.doc)})

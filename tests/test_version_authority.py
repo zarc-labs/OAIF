@@ -22,7 +22,7 @@ AUTHORITY = oaif.__version__
 MAJOR = AUTHORITY.split(".")[0]
 
 # Identity token: oaif, optionally .<kind>, then /<version>. Anchored on the surrounding
-# quote so prose such as "format: oaif/3.0.0." cannot contribute a trailing delimiter.
+# quote so prose such as "format: oaif/4.0.0." cannot contribute a trailing delimiter.
 # One identity site seen from the source rather than from the emitted bytes: the version
 # segment is either written out or is an interpolation. The identity cascade turned every
 # emitted form into the second shape, which a quoted-literal regex cannot see at all.

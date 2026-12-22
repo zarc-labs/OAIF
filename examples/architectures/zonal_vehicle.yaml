@@ -7,7 +7,7 @@
 # container runs on the HPC beside them, the twin model lives on the operator's edge, and a charger
 # reaches off-board. Each of those placements is a claim the checker can refuse: the same ECU placed
 # on the zone's POSIX side, where no partition exists, is a contradiction the review does not accept.
-format: oaif.architecture-deployment/3.0.0
+format: oaif.architecture-deployment/4.0.0
 id: org.example.zonal_vehicle
 owner: Example Fleet Engineering
 notes: >-
@@ -22,7 +22,7 @@ components:
     architecture: distributed_ecu
     substrate: rtos
     inside: zone_front
-    contract: 46dde647843da65aa0b3cb88d8cdb14991ed93a235d375f0374effe22938e529
+    contract: 914de337db4ebe05aed3600fbb461f3beadc786a975f886199d3475fb9372cb3
   - name: camera_node
     architecture: distributed_ecu
     substrate: bare_metal
@@ -59,7 +59,7 @@ components:
     architecture: digital_twin
     substrate: container
     inside: edge
-    contract: 3e3c15226a440651facc6f16b03990f7922cfc121967b613ae9441d743762f69
+    contract: 593bdcea5dcff1a25d7d5964ef130d69256aee3fe3116df199896993616dcdc5
     reservation: >-
       The twin replays recorded samples for an offline study; its soft timing obligation is carried by
       the recording, not by a live path, so no actuation depends on the model keeping up.

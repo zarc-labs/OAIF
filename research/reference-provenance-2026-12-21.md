@@ -173,11 +173,11 @@ under ISSUE-25.
 ## Upgrades considered and declined
 
 * `specification/references.md` was **not edited**. The file is digest-pinned:
-  `governance/baseline-3.0.0.json` carries its row (`sha256 06d4e13e…`, size 11123), and the freeze
+  `governance/baseline-4.0.0.json` carries its row (`sha256 06d4e13e…`, size 11123), and the freeze
   gate that CI runs (`python -m oaif baseline-verify`, step in `.github/workflows/verify.yml`) reads
   that manifest. `grep -rl references.md .github/` names no workflow file directly and `tools/` does
   not exist, but the pin is real: the manifest pins every tracked file. The pin-regeneration
-  procedure (`oaif baseline-build`) writes `governance/baseline-3.0.0.json`, which this finding was
+  procedure (`oaif baseline-build`) writes `governance/baseline-4.0.0.json`, which this finding was
   instructed never to edit and does not own; the neighbour audit of 2026-12-20 set the precedent of
   listing the re-pin as integrator work. The task's own fallback therefore applies: the file is left
   untouched and the findings are recorded solely here.
@@ -246,7 +246,7 @@ rows are attributions, not editions. The rate-limit row is a measurement limit, 
 
 Listed, not done. Those files are single-writer or derived, and this finding does not own them.
 
-1. `governance/baseline-3.0.0.json` — this finding adds one tracked file
+1. `governance/baseline-4.0.0.json` — this finding adds one tracked file
    (`research/reference-provenance-2026-12-21.md`), so the freeze inventory no longer equals the
    tracked inventory until the manifest is re-pinned. Expected measured failure after the commit:
    `python -m unittest tests.test_baseline` and `python -m oaif baseline-verify` refuse with

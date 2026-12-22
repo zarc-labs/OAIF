@@ -13,7 +13,7 @@ a placeholder.
 
 **oaif_roundtrip.<ext>** -- the byte proof. Emitted only for the targets whose toolchain this host was
 measured to have, because an unrun program is a claim nobody checked. It builds the published review
-value through the declarations, renders the canonical `oaif.value/3.0.0` document, reads the rendered
+value through the declarations, renders the canonical `oaif.value/4.0.0` document, reads the rendered
 bytes back into a record, compares them field by field, applies each declared bound, shows a
 violation being refused, and prints the rendered bytes as hexadecimal on one line:
 
@@ -29,6 +29,7 @@ and a node outside that class is refused by oaif/sdk.py rather than approximated
 """
 from __future__ import annotations
 
+from . import __version__
 from .sdk import CARRIERS, _check_literal, _decl_lines, _header, _identity, fail
 
 
@@ -311,7 +312,7 @@ DIALECTS: dict[str, dict] = {
     },
     "WIT/WASI": {
         "file": "oaif_contract.wit", "comment": "//",
-        "prelude": ["package oaif:structured@3.0.0;", "", "interface review {"],
+        "prelude": [f"package oaif:structured@{__version__};", "", "interface review {"],
         "constant": lambda name, value: f'    // {name} = "{value}"',
         "bound": lambda name, bound: (f"    // {name} = {bound} (the idl carries no ceiling)"
                                      if bound is not None else "    // no ceiling declared"),

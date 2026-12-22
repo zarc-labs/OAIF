@@ -45,7 +45,7 @@
       "kind": "ARTIFACT",
       "note": "The machine-readable surface every vector in this set is re-run against.",
       "path": "extensions/schemas/unit-registry.schema.json",
-      "sha256": "439e726a850d998296f117c3a1275a7b60e11bea1e7e04c2a32083f48d1d542b",
+      "sha256": "6e838eb97f7a70d9981a0c77edb8dda16233d1770ea4d2b7287458db15ecd96f",
       "size": 3977,
       "uri": "oaif:artifact/extensions/schemas/unit-registry.schema.json",
       "version": "1.0.0"
@@ -54,7 +54,7 @@
       "kind": "ARTIFACT",
       "note": "The pinned cases that exercise each declared rule in both directions.",
       "path": "extensions/vectors/org.zarc_labs.oaif.ext.unit_registry.json",
-      "sha256": "6d69b1fca2cddc628d0266d026677b7ce14d4a4d203bd3426b3f3862c420c43a",
+      "sha256": "40fb283544e40ad3385b52e65d3c740f53047861f0dd5a0f5cf8d459f8927bc1",
       "size": 5149,
       "uri": "oaif:artifact/extensions/vectors/org.zarc_labs.oaif.ext.unit_registry.json",
       "version": "1.0.0"
@@ -94,7 +94,7 @@
       "pointer": "tests/test_extensions.py::test_register_lists_no_admitted_row_and_keeps_the_policy_blocked"
     }
   ],
-  "format": "oaif.extension-record/3.0.0",
+  "format": "oaif.extension-record/4.0.0",
   "id": "org.zarc_labs.oaif.ext.unit_registry",
   "limitations": [
     "It assigns no dimension to a code this table does not declare, so two contracts naming different spellings of one physical quantity stay different, exactly as the core states.",
@@ -116,7 +116,7 @@
   "schema": {
     "media_type": "application/json",
     "path": "extensions/schemas/unit-registry.schema.json",
-    "sha256": "439e726a850d998296f117c3a1275a7b60e11bea1e7e04c2a32083f48d1d542b",
+    "sha256": "6e838eb97f7a70d9981a0c77edb8dda16233d1770ea4d2b7287458db15ecd96f",
     "size": 3977,
     "uri": "oaif:artifact/extensions/schemas/unit-registry.schema.json",
     "version": "1.0.0"
@@ -246,7 +246,7 @@
     "vectors": {
       "media_type": "application/json",
       "path": "extensions/vectors/org.zarc_labs.oaif.ext.unit_registry.json",
-      "sha256": "6d69b1fca2cddc628d0266d026677b7ce14d4a4d203bd3426b3f3862c420c43a",
+      "sha256": "40fb283544e40ad3385b52e65d3c740f53047861f0dd5a0f5cf8d459f8927bc1",
       "size": 5149,
       "uri": "oaif:artifact/extensions/vectors/org.zarc_labs.oaif.ext.unit_registry.json",
       "version": "1.0.0"

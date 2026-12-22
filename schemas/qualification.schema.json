@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/qualification.schema.json",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/4/qualification.schema.json",
   "title": "OAIF offline qualification evidence intake",
   "description": "Evidence intake only. No property of this record attests certification, accreditation, compliance, independent review, approval, acceptance, release eligibility or platform support; specification/assurance.md requires the identified evidence and the reference checker never infers a claim from it. A quoted contract or binding digest is unresolved evidence until the bytes it names are declared, supplied and re-derived in the same assessment.",
   "type": "object",
   "properties": {
     "format": {
-      "const": "oaif.qualification-report/3.0.0"
+      "const": "oaif.qualification-report/4.0.0"
     },
     "catalog_sha256": {
       "type": "string",

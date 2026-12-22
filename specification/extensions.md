@@ -323,7 +323,7 @@ gate record that holds them continues to read `NOT_RUN`, `NOT_RECORDED`, `NOT_GR
 ## 12. What is outstanding here, and what would close it
 
 No extension is `ADMITTED` by this candidate, and that is the honest state of the evidence rather than a
-placeholder: `specification/core.md` section 3 states that no unit registry is admitted by the OAIF 3.0.0
+placeholder: `specification/core.md` section 3 states that no unit registry is admitted by the OAIF 4.0.0
 candidate and that the edition and code set of the external authority it names as a candidate are not
 pinned here, and `specification/references.md` states that no full-text licensed standard is reproduced in
 this repository. A `PROVISIONAL` row is therefore what a reader can verify today: the shape, the

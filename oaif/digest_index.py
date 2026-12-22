@@ -1,4 +1,4 @@
-"""Canonical digest index over the normative OAIF 3.0.0 specification artifacts.
+"""Canonical digest index over the normative OAIF 4.0.0 specification artifacts.
 
 This module answers one narrow question: which exact bytes does the reference
 tool's normative definition consist of, and can that be re-checked offline.
@@ -46,7 +46,7 @@ emits byte-compatible entries (``qualification_artifacts()``) so an index entry
 can be declared as a qualification artifact identity verbatim.
 
 Relationship to the freeze inventory (``oaif/baseline.py``, ``OAIF2-052``): that
-module is the whole-repository drift gate over ``governance/baseline-3.0.0.json``
+module is the whole-repository drift gate over ``governance/baseline-4.0.0.json``
 and stays the authority for which bytes are frozen. This index covers only the
 normative specification artifacts and adds the two things a freeze record does
 not express: the schema-defined ``artifactRef`` pin (``uri`` + ``version`` +
@@ -264,7 +264,7 @@ def output_target(target: str | Path, root: Path | str | None = None) -> Path:
     put an untracked record into the tree mid-verification to satisfy a rule about committed records
     that do not exist here: no digest index is tracked (``git ls-files`` carries
     ``oaif/digest_index.py`` and ``tests/test_digest_index.py`` and no index). The freeze manifest
-    keeps the strict rule because ``governance/baseline-3.0.0.json`` IS committed bytes; this is an
+    keeps the strict rule because ``governance/baseline-4.0.0.json`` IS committed bytes; this is an
     asserted asymmetry between two writers with two different outputs, not a shared rule gone quiet.
     """
     where = f"digest-index: {target}"
@@ -437,7 +437,7 @@ def baseline_agreement(record: Mapping[str, Any],
 
     ``oaif/baseline.py`` (``OAIF2-052``, "Freeze exact candidate artifacts, detect
     file drift and preserve release blocks") already hashes every tracked file in
-    ``governance/baseline-3.0.0.json``. This index is not a second authority over
+    ``governance/baseline-4.0.0.json``. This index is not a second authority over
     those bytes: it is the specification-artifact view that adds what the freeze
     record cannot carry — the ``{uri, version, sha256}`` pin shape of
     ``schemas/interface.schema.json`` ``$defs.artifactRef`` and the canonical-JSON

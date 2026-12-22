@@ -63,7 +63,7 @@ is a deliberate design property and is left as it is:
 - For the match-result draft: coordination with `tests/test_interop_matching_semantics.py`, whose
   enum-equality assertions would have to include any new schema consumer, and the full suite.
 - For the decision-register draft: creation of the register file itself and its first entries, plus
-  a freeze-manifest republish (the manifest pins every tracked file; `governance/baseline-3.0.0.json`
+  a freeze-manifest republish (the manifest pins every tracked file; `governance/baseline-4.0.0.json`
   is outside this record's edit scope).
 - A freeze-manifest republish for this record's own files, as the landing act after the drafts merge.
 

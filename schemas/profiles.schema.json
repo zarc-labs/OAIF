@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/profiles.schema.json",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/4/profiles.schema.json",
   "title": "OAIF contract profile registry",
   "description": "Structural gate over schemas/profiles.json, the one declaration of the contract profile vocabulary. The registry was the only schema-tree artifact without a validator of its own: a renamed or misspelled row, a row with no required facet, or a row carrying a key no rule reads could not be refused before the first contract that selected it. This schema closes the shape; oaif/contract.py closes the cross-entry rules JSON Schema cannot express, because no keyword compares one property name with another entry's value.",
   "type": "object",
@@ -8,11 +8,11 @@
     "$id": {
       "description": "The registry is a published artifact, so it declares the identity it is served under. Pinning it here means a copy cannot be renamed and still validate.",
       "type": "string",
-      "const": "https://zarc-labs.github.io/OAIF/schemas/3/profiles.json"
+      "const": "https://zarc-labs.github.io/OAIF/schemas/4/profiles.json"
     },
     "format": {
       "description": "The registry's own dialect identity. oaif/composition.py reads it and refuses a composition whose dialect resolves to a different major, so this label is a check and not a comment. It carries a full version for the same reason every other artifact here does: a bare major cannot be digested, published or cited unambiguously.",
-      "const": "oaif.profiles/3.0.0"
+      "const": "oaif.profiles/4.0.0"
     },
     "core": {
       "description": "specification/core.md declares that the core constraints apply whether or not a profile is selected, so the registry states that the core is implicit rather than listing it as a selectable profile.",

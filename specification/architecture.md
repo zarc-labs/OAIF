@@ -1,6 +1,6 @@
 # Architecture and permanent design principles
 
-**OAIF 3.0.0 candidate · design principles, layers and reference-tool architecture description · not admitted**
+**OAIF 4.0.0 candidate · design principles, layers and reference-tool architecture description · not admitted**
 
 ## Purpose
 

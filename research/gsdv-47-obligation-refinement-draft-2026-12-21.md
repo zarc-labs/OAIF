@@ -88,7 +88,7 @@ SHOULD obligation language is introduced by this draft):
   acceptance evidence ("independent safety review against applicable ISO 26262 work products")
   remains `INDEPENDENT_ASSESSMENT_REQUIRED` and unrun.
 - It does not edit `coverage-obligations.csv`, `dispositions.md`, `extensions/register.json`,
-  `bindings/catalog.json` or `governance/baseline-3.0.0.json`.
+  `bindings/catalog.json` or `governance/baseline-4.0.0.json`.
 - It does not resolve GSDV-48 (SOTIF stays deferred, needs evidence) or GSDV-50 (TARA-on-interfaces
   stays unmapped); it only shares the locator discipline with them.
 

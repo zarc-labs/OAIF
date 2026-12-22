@@ -34,8 +34,8 @@ registers nothing, connects nowhere and approves nothing.
 - `python -m oaif architecture-coverage`: prints the per-class coverage summary read from `governance/architecture-coverage.json`: the state counts, the group counts, and each class rebuilt as a root component on every substrate it presupposes and reviewed, so `placeable` counts what the checker can actually describe rather than what the table lists. `approval` is `NOT_GRANTED`. A row claiming an exercised architecture without a device citation is a refusal, so the summary reports what OAIF has described and never what a vehicle has done.
 
 ### Intake a review record without its contract
-- `python -m oaif review-value VALUE_DOCUMENT`: structural intake of one `oaif.value/3.0.0` document; schema, shape and identity only, with `type_resolution` and `value_semantics` reported as `NOT_ASSESSED`. Resolve the contract with `value` for semantics.
-- `python -m oaif review-payload ENVELOPE_DOCUMENT [CONTRACT]`: structural intake of one `oaif.review-payload/3.0.0` offline envelope plus its canonical 1 MiB byte bound; supplying the contract compares its exact pin and reports `contract_pin` `CHECKED`. Delivery and approval are `NOT_EXPRESSED` and `NOT_ASSESSED`.
+- `python -m oaif review-value VALUE_DOCUMENT`: structural intake of one `oaif.value/4.0.0` document; schema, shape and identity only, with `type_resolution` and `value_semantics` reported as `NOT_ASSESSED`. Resolve the contract with `value` for semantics.
+- `python -m oaif review-payload ENVELOPE_DOCUMENT [CONTRACT]`: structural intake of one `oaif.review-payload/4.0.0` offline envelope plus its canonical 1 MiB byte bound; supplying the contract compares its exact pin and reports `contract_pin` `CHECKED`. Delivery and approval are `NOT_EXPRESSED` and `NOT_ASSESSED`.
 
 ### Compare a provider offer with a consumer requirement
 These are the offline review inputs `specification/interoperability.md:5` describes. They are engineering inputs, never trusted advertisements, discovery entries or connection permission.
@@ -59,7 +59,7 @@ make which of those imposed the condition attributable. `selection` stays `NOT_P
 - `python -m oaif native-plan CONTRACT MEMBER PROFILE`: exact native review-slice plan; exercise adapters through the test campaign.
 
 ### Exchange a review value offline
-- `python -m oaif payload-pack CONTRACT VALUE`: canonical `oaif.review-payload/3.0.0` envelope bytes carrying a review value; optional exchange, no mandatory wire encoding.
+- `python -m oaif payload-pack CONTRACT VALUE`: canonical `oaif.review-payload/4.0.0` envelope bytes carrying a review value; optional exchange, no mandatory wire encoding.
 - `python -m oaif payload-unpack CONTRACT ENVELOPE`: recovers that value and refuses a noncanonical or mismatched envelope.
 
 ### Collect evidence and read coverage
@@ -73,7 +73,7 @@ make which of those imposed the condition attributable. `selection` stays `NOT_P
 - `python -m oaif digest-index-pins RECORD`: projects one index into the three shapes an author needs: `artifactRef` pins, the catalog canonical digest a qualification report must carry, and qualification-report-safe artifact identities.
 
 ### Check the controlled freeze
-- `python -m oaif baseline-verify`: re-hashes every tracked file against the freeze manifest at `governance/baseline-3.0.0.json` and refuses duplicate, absolute, symlinked, missing or changed artifacts; exit 2 on any drift. The consolidated CI job runs this command as its own step, and the manifest is an integrity record, not a signature.
+- `python -m oaif baseline-verify`: re-hashes every tracked file against the freeze manifest at `governance/baseline-4.0.0.json` and refuses duplicate, absolute, symlinked, missing or changed artifacts; exit 2 on any drift. The consolidated CI job runs this command as its own step, and the manifest is an integrity record, not a signature.
 - `python -m oaif baseline-build --verdict-run RUN --verdict-tests COUNT --verdict-revision REV [--revision REV] [--out FILE]`: the manifest writer, run only as the final commit of a change and only against a measured settled verdict; all three verdict flags are required precisely because a manifest that invents CI facts would attest to a verification that never happened. Never edit the manifest by hand.
 - `python -m oaif register-summary [--domain D] [--status S] [--all] [--json]`: the completion register as a work list. The default omits rows already reported complete, `--domain` and `--status` filter to one dashboard domain or implementation state and refuse a value the register does not use, and `--json` writes the whole machine-readable register. It reports measured reach only: it admits no release and qualifies no binding.
 - `python -m oaif register-verify`: re-derives the register, the dashboard and the qualification plan from the tree and refuses a committed copy that has drifted, a row that claims completion while naming an external blocker, an integration status the section 21 gate contradicts, and a disposition that grants this repository independent verification of itself; exit 2 on any of them.

@@ -1,12 +1,12 @@
 {
-  "format": "oaif.binding/3.0.0",
+  "format": "oaif.binding/4.0.0",
   "id": "org.example.temperature_review",
   "version": "1.0.0",
   "status": "review_only",
   "contract": {
     "id": "org.example.cabin_temperature",
     "version": "1.0.0",
-    "sha256": "496316193dac6dbb886ddeeb39a16c6898bb10b45c52f14c8d3ed0146c844314"
+    "sha256": "7a203548dbf8fc28fa9ab77718b322252332049b6b25d84e181f083daef555a0"
   },
   "technology": "Unimplemented example mapping",
   "technology_version": "proposal",

@@ -40,13 +40,13 @@ in one owner-admitted change set:
 
 Modeled exactly on the executable ai_hpc native slices (ONNX/DLPack/CUDA/ROCm):
 
-- **Contract**: the shared pinned `examples/bindings/observation.yaml` (`oaif/3.0.0`),
+- **Contract**: the shared pinned `examples/bindings/observation.yaml` (`oaif/4.0.0`),
   member `count` — one read-only `uint32` property. No new contract is needed; every
   existing native slice already rides this shape.
-- **Plan document**: `oaif.native-plan/3.0.0` via `native.plan(DOC, "count",
+- **Plan document**: `oaif.native-plan/4.0.0` via `native.plan(DOC, "count",
   "opencl_device_u32")`, carrying `contract` pin (id/version/sha256), `member`,
   `technology` and `scope: ONE_MEMBER_NATIVE_REVIEW_ONLY`.
-- **Value document**: `oaif.value/3.0.0` selecting `count`; the value is the exact quoted
+- **Value document**: `oaif.value/4.0.0` selecting `count`; the value is the exact quoted
   decimal string in `0…4294967295` (the campaign's deliberate common semantic domain).
 - **Assertions**: the slice function returns the plan; the test asserts
   `fn(DOC, p, v)["value"] == v` over `("0", "1", "305419896", "4294967295")` (the CUDA

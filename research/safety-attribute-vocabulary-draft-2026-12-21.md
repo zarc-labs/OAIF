@@ -170,7 +170,7 @@ Illustrative sketch (documentation only — not a schema, not a register row, no
 - GSDV-48 stays `RECORDED_DEFERRED_NEEDS_EVIDENCE`; this draft contributes only the locator sketch
   for its two nearest fields, not a SOTIF mapping.
 - No catalog row may carry safety attributes without an owner act (frozen byte surface;
-  `governance/baseline-3.0.0.json` is off-limits to direct agent edit; the freeze-manifest republish
+  `governance/baseline-4.0.0.json` is off-limits to direct agent edit; the freeze-manifest republish
   is the branch's last commit and adds no catalog content).
 - `normative_admission` is `NOT_APPROVED` (`governance/release-gates.json`); RFC 2119 terms in
   `specification/core.md:5` are "subject to normative approval". This draft therefore uses SHALL /

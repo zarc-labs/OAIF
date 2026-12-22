@@ -11,7 +11,7 @@ from .contract import (PRIMITIVES, InvalidContract, canonical, digest, fail,
                        read_local_schema, structural, unique_dict, validate)
 from .value import validate_value
 
-# Profile identity. Every reference slice in this candidate belongs to the OAIF 3.0.0
+# Profile identity. Every reference slice in this candidate belongs to the OAIF 4.0.0
 # candidate profile set, so the emitted ``profile_version`` is the declared candidate
 # version from ``oaif/__init__.py``, which is the single version authority. It is neither
 # the pinned contract's own ``version`` nor a version of the external technology, both of

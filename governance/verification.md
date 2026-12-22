@@ -74,7 +74,7 @@ it installs it, and is the authority for reproducing the consolidated verdict.
   (`node --version`, a global `WebSocket`, `cc --version`, `mpirun --version`), then
   `python -m unittest discover -s tests -v`. The suite has no skips; a missing
   prerequisite fails the run rather than passing it.
-- Freeze integrity: `governance/baseline-3.0.0.json` pins every tracked artifact except
+- Freeze integrity: `governance/baseline-4.0.0.json` pins every tracked artifact except
   itself by path, byte size and SHA-256, and `tests/test_baseline.py` fails the run when any
   tracked file changes without its row being re-derived, or when the inventory stops matching
   `git ls-files`. Editing any file in this repository, including this one, therefore requires
@@ -829,7 +829,7 @@ change records that gap rather than inventing rows for it.
 Nothing here is an approval, an admission, a qualification or a release decision, and no gate
 changes state. The `BLOCKED` disposition is the `release_eligibility` field that `verify()` in
 `oaif/baseline.py` puts in the in-memory report it returns; the freeze manifest
-`governance/baseline-3.0.0.json` carries no such key -- a sentence this campaign wrote named it
+`governance/baseline-4.0.0.json` carries no such key -- a sentence this campaign wrote named it
 there, and this correction records that the named artifact does not hold it -- and the disposition
 field that record does carry is `status`, whose value read from the frozen bytes is
 `FROZEN_REVIEW_CANDIDATE`.

@@ -421,7 +421,7 @@ verified.
 
 Listed, not done. Those files are single-writer or derived, and this finding does not own them.
 
-1. `governance/baseline-3.0.0.json` - the freeze manifest pins every tracked file, so `bindings/catalog.json`,
+1. `governance/baseline-4.0.0.json` - the freeze manifest pins every tracked file, so `bindings/catalog.json`,
    `bindings/README.md`, `specification/references.md` and the two new files move its digests. Re-pin after
    the merge, in the same order the manifest was written before.
 2. `governance/completion-register.json` and `governance/completion-dashboard.md` - derived from the

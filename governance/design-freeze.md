@@ -1,4 +1,4 @@
-# OAIF 3.0.0 — controlled design baseline
+# OAIF 4.0.0 — controlled design baseline
 
 **Decision:** Owner-directed freeze of the complete clean-sheet review candidate, 2026-12-19. This is a fixed engineering reference point, **not an approved normative standard or production release**. No legacy support is required. Previous Git history remains intact.
 
@@ -10,7 +10,7 @@
 
 - One semantic contract, expressed in controlled YAML for people and deterministic JSON for machines; profiles and composition express specialized needs.
 - Specifications, all schemas and profile definitions, reference authoring checker, examples, binding catalog, requirements and verification trace, dependencies, tests, and governance.
-- Every tracked artifact is pinned by path, byte size and SHA-256 in [baseline-3.0.0.json](baseline-3.0.0.json). The manifest excludes itself; the exact Git commit/tree pins the manifest. The manifest is an integrity record, not a signature, and must be obtained from a trusted revision. CI verifies the full tracked file inventory and all hashes. Run `python -m oaif baseline-verify` to check the artifact bytes offline.
+- Every tracked artifact is pinned by path, byte size and SHA-256 in [baseline-4.0.0.json](baseline-4.0.0.json). The manifest excludes itself; the exact Git commit/tree pins the manifest. The manifest is an integrity record, not a signature, and must be obtained from a trusted revision. CI verifies the full tracked file inventory and all hashes. Run `python -m oaif baseline-verify` to check the artifact bytes offline.
 - Prior hosted CI evidence for the landed revisions listed below: one row per landed revision, naming the settled runs recorded for it and reading each figure from that run's own job log. The table is a summary of the landings it enumerates, not one row per settled run — measured on 2026-12-20, `governance/verification.md` holds settled in-lineage push runs that have no row of its own either, so neither document is exhaustive and the per-run ledger there is the fuller record. Each later change requires its own CI result; a prior run cannot attest to later changes.
 
 | Merged revision | Settled run(s) | Test methods reported |

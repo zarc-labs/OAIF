@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/binding.schema.json",
-  "title": "OAIF 3.0.0 candidate binding review",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/4/binding.schema.json",
+  "title": "OAIF 4.0.0 candidate binding review",
   "$defs": {
     "name": {
       "type": "string",
@@ -33,7 +33,7 @@
   "type": "object",
   "properties": {
     "format": {
-      "const": "oaif.binding/3.0.0"
+      "const": "oaif.binding/4.0.0"
     },
     "id": {
       "$ref": "#/$defs/id"

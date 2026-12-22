@@ -48,7 +48,7 @@
       "kind": "ARTIFACT",
       "note": "The coding-table cases this refused record still pins, so the refusal names one defect.",
       "path": "extensions/vectors/org.example.oaif.ext.validator_delegate.json",
-      "sha256": "43a05fa4e12b9ec8226750e781cbd8c76cc836654c0820fcba0c33ace4718f32",
+      "sha256": "07218e910f722b5be10ceb596a948deced46ef7a6019b931f53082a69b9c4861",
       "size": 3166,
       "uri": "oaif:artifact/extensions/vectors/org.example.oaif.ext.validator_delegate.json",
       "version": "1.0.0"
@@ -71,7 +71,7 @@
       "pointer": "tests/test_extensions.py::test_refused_record_still_refuses_as_the_register_lists"
     }
   ],
-  "format": "oaif.extension-record/3.0.0",
+  "format": "oaif.extension-record/4.0.0",
   "id": "org.example.oaif.ext.validator_delegate",
   "limitations": [
     "The record is refused content and demonstrates nothing about any extension a publisher distributes.",
@@ -152,7 +152,7 @@
     "vectors": {
       "media_type": "application/json",
       "path": "extensions/vectors/org.example.oaif.ext.validator_delegate.json",
-      "sha256": "43a05fa4e12b9ec8226750e781cbd8c76cc836654c0820fcba0c33ace4718f32",
+      "sha256": "07218e910f722b5be10ceb596a948deced46ef7a6019b931f53082a69b9c4861",
       "size": 3166,
       "uri": "oaif:artifact/extensions/vectors/org.example.oaif.ext.validator_delegate.json",
       "version": "1.0.0"

@@ -1,6 +1,6 @@
 {
-  "$id": "https://zarc-labs.github.io/OAIF/schemas/3/profiles.json",
-  "format": "oaif.profiles/3.0.0",
+  "$id": "https://zarc-labs.github.io/OAIF/schemas/4/profiles.json",
+  "format": "oaif.profiles/4.0.0",
   "core": "implicit",
   "profiles": {
     "embedded": {

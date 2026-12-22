@@ -482,7 +482,7 @@
       "timing_ceiling": "best_effort"
     }
   ],
-  "format": "oaif.architecture-coverage/3.0.0",
+  "format": "oaif.architecture-coverage/4.0.0",
   "note": "Derived from oaif/architecture.py. A row records what the reference tool can do with the class today, never what a product does with it.",
   "status": "CANDIDATE_DESIGN_ONLY"
 }

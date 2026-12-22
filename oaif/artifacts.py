@@ -1,8 +1,8 @@
 """Contract-free structural intake of the spec-named review artifact classes.
 
 `specification/review-values.md` names two record dialects besides the contract
-itself: the `oaif.value/3.0.0` review value document and the contract-pinned
-`oaif.review-payload/3.0.0` offline envelope. `oaif/value.py` and `oaif/payload.py`
+itself: the `oaif.value/4.0.0` review value document and the contract-pinned
+`oaif.review-payload/4.0.0` offline envelope. `oaif/value.py` and `oaif/payload.py`
 already apply both schemas while resolving a contract; these entry points check a
 record on its own, for tools that hold a document but not its contract.
 
@@ -38,7 +38,7 @@ REVIEW_MEDIA_TYPE = "application/json"
 
 
 def validate_review_value(document: dict[str, Any]) -> dict[str, Any]:
-    """Structure of an oaif.value/3.0.0 document; not a value or type check."""
+    """Structure of an oaif.value/4.0.0 document; not a value or type check."""
     check_tree(document)
     structural(document, REVIEW_VALUE_SCHEMA)
     encoded = canonical(document)
