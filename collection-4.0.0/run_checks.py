@@ -25,7 +25,7 @@ CHECKS = (
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--oaif-root", type=Path, default=HERE.parent,
-                        help="reference checkout (default: repository containing the collection)")
+                        help="pinned OAIF 3.0.0 source-validator checkout; defaults to the repository root for exported development trees")
     args = parser.parse_args()
     root = args.oaif_root.resolve()
     for label, script, options, needs_root in CHECKS:

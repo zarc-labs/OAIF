@@ -19,7 +19,7 @@ With Python 3.12 and Node.js installed, run from the repository root:
 
 ```sh
 python -m pip install -r requirements.txt
-python collection-4.0.0/run_checks.py
+python collection-4.0.0/run_checks.py --oaif-root /path/to/oaif-main-ecc57329
 ```
 
-The [historical root README](../README.md) and 3.0.0 baseline remain unchanged; their package version, examples, specifications and earlier test records must not be read as 4.0.0 conformance evidence. The 4.0.0 source collection and separate grammar are retained alongside that dependency while the new interface programme is being realized. Domain-specific behavior, native technology bindings, production SDKs and independent qualification are not yet complete.
+The source-collection check uses the exact OAIF main revision `ecc5732910b31f8d948769e92dbae208250ad9d4` because those source declarations retain the 3.0.0 grammar before projection. The workflow checks out that revision without persisted credentials. Its package version, examples, specifications and earlier test records must not be read as 4.0.0 conformance evidence. Domain-specific behavior, native technology bindings, production SDKs and independent qualification are not yet complete.
