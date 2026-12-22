@@ -64,15 +64,15 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51084604495 |
+| `last_settled_verdict_run` | 51123251324 |
 | `last_settled_verdict_tests` | 929 |
-| `last_settled_verdict_revision` | 18b0aedf71011e3960977990b67c4b274e286060 |
+| `last_settled_verdict_revision` | 39b6931298fab1b97776254d23f3fc291a7804f3 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
 retention terms are themselves digest-pinned by the inventory they describe. The run id
-[51084604495](https://github.com/zarc-labs/OAIF/actions/runs/51084604495) and the revision
-`18b0aedf71011e3960977990b67c4b274e286060` are cited here only as the settled provenance the freeze
+[51123251324](https://github.com/zarc-labs/OAIF/actions/runs/51123251324) and the revision
+`39b6931298fab1b97776254d23f3fc291a7804f3` are cited here only as the settled provenance the freeze
 record already carries; this file measures nothing new about that run and re-derives nothing from it.
 Moved on 2026-12-21 by the re-pin that landed the typed-boundary tranche: the table and the sentence
 above then read `last_settled_verdict_run` 50634870685, `last_settled_verdict_tests` 578 and the
@@ -93,6 +93,15 @@ dispatched at `ba001f4e1bd1524ddfc68f42eb0a5d1c5bc9d67e` fail. Until this re-pin
 read `last_settled_verdict_run` 50914001603, `last_settled_verdict_tests` 929 and the revision
 `ecc5732910b31f8d948769e92dbae208250ad9d4`, which is the settled `main` verdict of the 4.0.0
 migration re-pin rather than the newest one, and `governance/verification.md` records its row.
+Moved again on 2026-12-22 by the re-pin over the capability-matrix gate: until that re-pin the three
+cells above read `last_settled_verdict_run` 51084604495, `last_settled_verdict_tests` 929 and the
+revision `18b0aedf71011e3960977990b67c4b274e286060`, which is the settled `4.0.0` verdict of the
+engineering-identifier re-pin, and `governance/verification.md` records both rows. The re-pin that
+promoted `39b69312` to `main` left those three cells where they were, on the ground recorded in that
+commit that no gate required moving them and the older citation was already a strict ancestor inside
+the lineage; this re-pin moves them, because the run it now names settled on the revision the frozen
+tree descends from. Nothing about the older cited
+run is re-measured here, and its row in `governance/verification.md` stands as recorded.
 
 ## What is NOT retained
 
