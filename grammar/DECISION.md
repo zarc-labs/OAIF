@@ -1,0 +1,189 @@
+# Grammar reconciliation decision (WP-06)
+
+**Status: `AWAITING_OWNER_DECISION`.**
+
+This file does not pick a winner. Fork F-4 -- two live, mutually unsatisfiable structural grammars
+carrying one identity token -- is the owner's to close, and a grammar lane that silently chose a dialect
+would be the exact failure §8's "must not silently disappear" obligation forbids. What follows prices
+each branch with measured losses so the decision can be made on numbers, and records what each branch
+destroys.
+
+Sections 1-2 present the two candidate resolutions. Section 3 and 4 are the two structural decisions
+this lane *was* asked to draft: `access`, and the declared-but-unused surface. They are drafted, not
+reserved to the owner, and they are separable from F-4.
+
+## 1. The measured conflict
+
+| Fact | Measurement |
+| --- | --- |
+| Two schemas declare the same `format` const | `schemas/interface.schema.json:1457-1459` and `collection-4.0.0/dialect4/schema.json:6-8`, both `const "oaif/4.0.0"` |
+| Their required key sets are disjoint | D3 `:1573-1578` requires `format, id, version, description, members`; D4 `:526-533` requires `format, identity, revision, purpose, types, interactions`. No document can satisfy both |
+| The D3 schema rejects its own corpus | 25 of 25 files in `collection-4.0.0/contracts/` fail `interface.schema.json`, on one error only: `'oaif/4.0.0' was expected`. Every other assertion holds. Command and output in `identity-token-model.md` §2.1 |
+| Neither grammar is a superset | D4 has no key for `outcome`, `facets`, `profiles`, `effect`, `access`, `stream`, `tensor`, `external` -- verified by substring over `dialect4/schema.json`: all eight absent. D3 has no field for `ACTION_STATES`, the syntax-class `syntax` reference, `min_chars`/`max_chars`, `min_length`, or `unique` |
+| Neither is verified where the other is | Consolidated CI runs 949 of 1,011 methods; all 62 collection methods, including every dialect-4 grammar test, run only from `.github/workflows/verify-collection-4.yml`, scoped to the `4.0.0` branch. Nothing on `recon/*` executes the D4 grammar |
+| The duplicate-const gate does not span the two trees | `tests/test_artifact_classes.py:367` asserts "two schemas declare one format dialect" but enumerates only `schemas/*.schema.json`, and `tests/` has no knowledge of `collection-4.0.0/` (verified negative) |
+
+## 2. The two candidate resolutions
+
+### Option U -- union grammar: one authoritative grammar whose key space is the union
+
+One grammar declares all 6 D3 root keys plus the D4 renames, 12 type constructs plus D4's 4 extra
+type-level capabilities, 5 member kinds, `ACTION_STATES`, `PRIMITIVES` as an *additional* enforced set
+alongside the 14 bases, the syntax-class vocabulary, and the outcome/facet/profile surface. Both existing
+schemas become documented projections of it, each with its own distinct `format` token.
+
+| Loss / cost | Measured content |
+| --- | --- |
+| Corpus migration | All **25** normative contracts must change key names (`id`→ also `identity`, `version`→ also `revision`, `description`→ also `purpose`, `members`→ also `interactions`) or the grammar must accept two spellings of one fact permanently, which is a grammar with an unresolved synonym layer |
+| Checker migration | `oaif/contract.py` and `collection-4.0.0/dialect4/model.py` are two independent semantic checkers (869 types, 410 members vs. 5 primitives rules). A union grammar needs one checker to grow the other's rules or a third to be written. Both are on the critical path of wave 1's lane 1, which is editing `oaif/contract.py` **right now** |
+| Collection inventory breakage | `collection-4.0.0/test_layout.py:24-49` is a closed inventory with two-way set equality over 46 named paths + 25 contracts + 13 traces + 25 projections. Any new file the union needs inside `collection-4.0.0/` breaks it (constraint C-4). Adding one outside it breaks nothing but splits the grammar's home across two trees |
+| Freeze re-pin | 559 file digests in the freeze manifest move |
+| Capability risk | **Lowest.** No row of `capability-matrix.md` becomes `superseded-with-successor` by deletion; all 44 + 25 + 5 rows survive |
+| Conformance risk | The 918 value cases (820 + 34 + 64, asserted at `check_contracts.py:37`) all re-derive, but `generate_collection.py --check` compares byte-for-byte against the current emitter, so the union requires the emitter to be rewritten before the check can pass. That is a code change, which this wave is forbidden to make |
+| Semantic cost | A union of two grammars that disagree about whether an unbounded identity is legal (L-14), whether a unit is lexical or free text (L-16), and whether inventories are capped (L-12) is not a merge -- it is the conflict, hoisted. Each of those three needs its own ruling inside the union, so the union defers rather than removes F-4 |
+
+### Option P -- pick one dialect and declare the other a projection
+
+Two sub-branches, because "pick one" has two directions and their losses are not symmetric.
+
+#### Option P3 -- dialect 3 is authoritative; dialect 4 becomes a documented projection with its own token
+
+| Loss | Measured content |
+| --- | --- |
+| D4-only capabilities | **7 capabilities become inexpressible in the normative grammar**: the `ACTION_STATES`/`ACTION_TRANSITIONS` machine (5 states, 6 edges, `model.py:17-24`); the 26-class syntax vocabulary with 9 alphabets and its soundness/comeliness witness programme; `min_chars`/`max_chars` code-point bounds; `min_length` lower bounds; `unique` list uniqueness; the four local representations (JSON, CSV, OAIF-XML, JSON-lines, `file_formats.py`); and the 6-value `PRIMITIVES` set as an *enforced* rather than merely *enumerated* bound. None has a D3 field. Corpus instantiation today: **0 of 25 contracts** for the first five, so the loss is of declared capacity, not of written content |
+| Executable material | The collection's 62 test methods, 3 SDK emitters and the 918-case value corpus all target D4 shapes. Redirecting them at D3 is a rewrite, not a rename |
+| Value semantics | D3 admits **no** general exact-rational *value* syntax on the wire the way D4 does: D4's `NUMBER` + `str(Fraction(v)) == v` (`model.py:49-58`) is a stronger canonical-value rule than D3's endpoint-scoped `exact()` (`contract.py:656-673`), which governs range endpoints and review values, not every numeric position |
+| Gain | `oaif/contract.py` is already wired into the reference checker, the schemas registry and `DATA_DIRS`; the 25 contracts are already D3; and the D3 grammar is the wider one on types (12 vs 10 forms) and on declared interaction kinds (5 vs 5, but with `stream` present only in D3) |
+
+#### Option P4 -- dialect 4 is authoritative; dialect 3 becomes the legacy input to a refusing projector
+
+| Loss | Measured content |
+| --- | --- |
+| D3-only capabilities | **6 capability groups are destroyed**, and two of them are *used*: `kind: stream` (0 uses); member-level `unit`/`range` (used by D3's member branches, 0 of 410 instantiated); the 12-value outcome vocabulary (0 uses); the whole `facets` grammar across 6 axes (0 uses); `profiles`, 19 values (0 uses); `extensions`/`required_extensions` (0 uses); `external` + `$defs/artifactRef` (0 uses -- but it is the **only** construct in either grammar that can name an external artifact with a digest, which is exactly what WP-08 needs and what L-9 records); `tensor` with `layout: opaque` (0 uses); 12 of 14 scalar bases (0 uses); the 1 MiB / depth-48 / 50 000-node input census (**in use** on every read); the 1..128 inventory ceilings (**in use**) |
+| Security-relevant loss | The input census is the DoS floor. D4 `read_json` (`model.py:61-68`) checks duplicate keys and nothing else. Adopting D4 as authoritative removes the only byte, depth and node bound on untrusted input, and no gate would notice, because D4's tests do not measure it |
+| Identity widening | D4 `identity` and `revision` have no length bound (L-14, L-15), so the "authoritative" grammar becomes the *looser* one in three places: identifiers, revisions, unit labels (L-16) |
+| Consumer reality | Both known external consumers pin `oaif/2.0.0`, which neither dialect emits. Choosing D4 does not move a consumer closer to the installed pins |
+| Gain | A schema with all six root keys required (D3 requires five, so `types` is optional in D3 and mandatory in D4 -- D4 is stricter on completeness); lexical rules enforced in code rather than only in `maxLength` (ebnf N3); `purpose` required non-blank; exact rationals as the universal numeric value form |
+
+### What is true of every branch
+
+1. **No branch is free.** P3 deletes 7 declared D4 capabilities; P4 deletes the input census plus 6
+   capability groups including the only external-artifact reference construct; U defers three rulings
+   and requires an emitter rewrite that this wave may not perform.
+2. **The counts are all zero except in two places.** 0 of 25 contracts use `facets`, `outcome`,
+   `profiles`, `extensions`, `ACTION_STATES`, `stream`, `tensor`, `external`, or any scalar base other
+   than `rational`/`uint64`. The non-zero exceptions, which are what actually breaks on decision day,
+   are: the D3 input census (used on every read), the 1..128 ceilings (used), the 918 value cases
+   (D4), the 62 collection tests (D4), and the three SDK emitters (D4).
+3. **Any branch that changes a contract file collides with wave 1 lane 1** (16 modified modules,
+   including `oaif/contract.py`) and with constraint C-2b (un-pinned until the wave's final re-pin).
+   This is a scheduling fact about the decision, not an argument against it.
+
+## 3. Drafted decision 1 -- `access` is CARRIED, not deleted
+
+The prior assessment recommended deleting `access` and promoting read-only observability into a prose
+rule of `grammar/`. **This lane drafts the opposite, because the measurement contradicts the premise.**
+The premise was that a field whose only legal value is `read` is "documentation disguised as data". Two
+code paths say otherwise.
+
+1. `access` is not decorative; it is an enforced precondition at two live sites.
+   `oaif/contract.py:1088-1092` *subscripts* `m["access"]` for every `kind: property` member -- a
+   property that omits it raises inside Python rather than failing as a grammar error -- and the schema
+   makes it one of three required keys on the property branch. `project.py:48` then reads it again and
+   refuses the projection with `writable properties not projected` for any value other than `read`.
+   So the field is the **only machine-readable form of the actuation boundary** in either grammar.
+2. Deleting it converts a checked boundary into an unchecked sentence. The contracts already carry the
+   prose -- "without actuation or physical authority", "no unlock commands", "never command or infer
+   deployment" -- and prose is not enforced by either checker. A `grammar/` rule that says "OAIF models
+   read-observable state only" would have no refusal behind it until wave 3 writes one, and the field it
+   replaced would already be gone.
+
+**Draft position: carry `access`, and give it a dialect-4 successor key.** The recommended shape is the
+minimum that makes the projection structurally lossless rather than accidentally lossless: an explicit
+presence on D4 `observation` and `notification` interactions. The *decision the owner must take* is
+narrower than it looks and is genuinely about §5's boundary, not about a field:
+
+- If OAIF contracts model read-observable state only -- which is what 205/205 values and the disclaimer
+  prose assert -- then `access` should be **carried as a constant and narrowed to `const "read"`** in
+  both dialects, and its 3-value enum in `interface.schema.json` deleted. The field then states a
+  boundary that cannot be violated, and `contract.py:1091-1092` (the writable-property branch) becomes
+  unreachable code that wave 3 removes. This is honest: it keeps the check and stops implying a
+  capability OAIF does not claim.
+- If the owner intends OAIF ever to model writable interfaces, then `access` must be **carried into
+  dialect 4 under a named field** and the "no actuation" prose must be revised, because the two cannot
+  both stand. That is a §5 boundary change, not a grammar change.
+
+What this lane explicitly refuses to do is recommend deletion, having measured that two checkers read
+the field. `availability` is the genuine constant-valued field -- 410/410 `optional` in both dialects --
+and it is the better candidate for a `const` narrowing on the same reasoning. It is not proposed for
+removal either, because D4 uses `availability` on all five interaction branches.
+
+## 4. Drafted decision 2 -- the declared-but-unused surface is RESERVED with an expiry, in three tiers
+
+`facets`, `$defs/outcome` and `profiles` are declared, `$ref`-reachable from a contract, instantiated by
+**0 of 25** contracts, and have **no** dialect-4 field. The three available dispositions do not apply
+equally, so this drafts a tiered answer rather than one token.
+
+| Tier | Surface | Disposition | Reasoning |
+| --- | --- | --- | --- |
+| **A. Reserved with a stated expiry** | `facets.timing`, `facets.delivery`, `facets.adaptation`, `$defs/outcome`, `profiles` | `reserved` | Each names a real obligation the mission's activities need (timing class, overflow policy, state transfer, error semantics, deployment profile) and the repository's own capability matrix cannot drop them. But a reservation with no clock is how a schema accumulates 12-value vocabularies nobody instantiates. Proposal: reserved for one release cycle, and a reserved construct that has **no conformance case and no contract instantiation** at the end of it is withdrawn under `grammar/lifecycle.md`'s removal rule. The expiry makes the state falsifiable |
+| **B. Withdrawn** | `kind: stream`, `tensor`, the 12 unused scalar bases (`int8`, `int16`, `uint8`, `uint16`, `float16`, `float32`, `float64`, `bfloat16`, `decimal` as a *base*, and their `PRIMITIVES` mirror) | `withdrawn` | 0 uses, and each is either replaced by a construct both dialects do share (`sample_series` for a finite stream of typed samples; `record` for a shaped tensor of declared elements) or is a precision claim OAIF explicitly disclaims (`float16`/`bfloat16` as *contract* types conflict with the exact-value model, which refuses non-integer numeric tokens outright -- `conformance/vectors/OAIF-REF-004.json`). Withdrawal here is the honest version of "capacity that implies more than it says" |
+| **C. Normative-and-unused only where a conformance case exists** | `extensions`, `required_extensions` | `reserved`, **not** `normative-and-unused` | The alternative requires "a conformance case that exercises it", and measured there is none: `governance/completion-register.json` has **0 rows with `record_class: contract`**, and 475 of 476 rows carry `qualification_status: NOT_RUN`. Declaring these normative-and-unused would assert coverage that the register refutes |
+
+`external` + `$defs/artifactRef` is deliberately **not** in any tier: it is unused, but it is the only
+external-reference construct in either grammar, and WP-08 needs its semantics. It is kept and its role
+moves into the contract manifest, which is the reconciliation L-9 points at.
+
+Three notes on why this is a draft and not a closure:
+- Tier A's expiry depends on `grammar/lifecycle.md`, which is this lane's WP-09 deliverable, and that
+  document's own honest finding is that **no removal is currently executable for conformance reasons**
+  (0 contract-class register rows, 475/476 `NOT_RUN`). So the expiry is real only if WP-09's gate is
+  built. Say so plainly rather than implying a working ratchet.
+- The projection already gives the strongest available answer: `project.py:9` **refuses** `facets`,
+  `profiles`, `extensions` and `required_extensions` as unknown keys. So the surface is not silently
+  droppable, contrary to the prior assessment. What remains is not a silent-loss risk but a
+  **dead-capacity** question, which is a governance decision about the specification, not a projection
+  bug.
+- Tier B withdrawal touches `oaif/contract.py:70-72` `PRIMITIVES`, `references()` at `:707-716` and the
+  `$defs/namedType` branches -- all read-only to this lane and all being edited concurrently. Drafting
+  is the limit of what this wave can do.
+
+## 5. Corrections this reconciliation had to make to its own prior analysis
+
+`grammar-07-assessment.md` and `semantics-05-preservation.md` were right about the two-grammar discovery
+and the asymmetry. Three of their load-bearing sentences are contradicted by measurement at this baseline
+and are corrected here, because §5's branch prices depend on them.
+
+| ID | Prior claim | Measured at `b2e702d` | Effect |
+| --- | --- | --- | --- |
+| R-1 | "No document can satisfy both [schemas]" -- stated as a required-set disagreement only | Sharper: the D3 schema rejects **25/25** of its own corpus, on the `format` const alone, and passes on everything else | F-4 is not a theoretical incompatibility; the schema is currently wrong about the files it is named after. Raises the priority and lowers the ambiguity of what to fix |
+| R-2 | "A single contract adding `facets.timing` would silently lose it in the projection, and no gate would fire" | A gate does fire: `project.py:9` applies a closed six-key set and raises `unknown or missing key`; `generate_collection.py --check` compares bytes and would fail | The declared-but-unused surface is a dead-capacity problem, **not** a silent-loss problem. Changes §4's framing and removes the urgency argument for withdrawing `facets` |
+| R-3 | "option 2 [delete `access`] is the correct reading"; a constant-valued field is "documentation disguised as data" | `access` is read and enforced at `contract.py:1088-1092` and `project.py:48` | Deleting it would remove the only enforced actuation boundary. §3 drafts the opposite position |
+
+## 6. Recommendation to the owner, stated as a question with a cost per answer
+
+There is one low-cost step that is independent of F-4 and unblocks four other wave-2 lanes: **split the
+`format` token from the release version and give each grammar its own identifier.** That is the only
+change that makes R-1 false without choosing a dialect, and it is expressible as a `const` edit in two
+schema files plus the 25 contract files. It is not this lane's to perform: it touches `schemas/` beyond
+its one owned file, `collection-4.0.0/` (blocked by C-4) and `oaif/` (owned by wave 1 lane 1).
+
+The remaining question, in the owner's terms: **is OAIF's normative grammar the one that is wired into
+the reference checker and the packaging contract (D3), or the one that is executable, self-checking in
+code, and has an emitter plus a 918-case value corpus behind it (D4)?** P3 keeps the first and loses 7
+declared capabilities. P4 keeps the second and loses the input census plus the only external-reference
+construct. U loses nothing today and inherits three unresolved rulings plus an emitter rewrite.
+
+`AWAITING_OWNER_DECISION` on §2 (F-4, all three branches). Drafted and ready for ratification on §3 and
+§4.
+
+## 7. Intended checks, not implemented in this wave
+
+`CHECK_NOT_IMPLEMENTED:`
+1. `assertNoDuplicateFormatConst([schemas, collection-4.0.0/dialect4])` -- the F-4 detector, which
+   `tests/test_artifact_classes.py:367` almost is, except that its directory list excludes the
+   collection. Joins the existing `OAIF2-*` row that already governs schema/declared-dialect agreement.
+2. `assertFalse([d for d in contracts if not interface_schema.is_valid(d)])` -- would currently fail
+   25/25 and is the exact measure of R-1; it should be enabled only after F-4 closes.
+3. `assertEqual(set(access_values()), {"read"})` -- pins the §3 constant so a future writable property
+   cannot appear without an owner decision, and would make `DECISION.md` §3's first bullet checkable.
