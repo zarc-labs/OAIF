@@ -1,0 +1,309 @@
+# Authority model and normative classification
+
+**Status of this document:** informative about status, normative about the resolution rule. See
+section 1.3.
+**Recorded:** 2026-12-22, actor `DELEGATED_AGENT`, baseline `b2e702d79866ad94709fb7c55e52c2c57d22b25c`.
+**Review status:** `NOT_RECORDED`. No human reviewer, approver or sign-off exists for any statement
+here, and an agent-authored classification is not an independent review. Nothing in this file
+admits anything: `governance/release-gates.json` records `normative_admission: NOT_APPROVED` and
+`independent_review: NOT_RUN`, and this document changes neither value.
+
+## 1. Why this file exists
+
+The repository already states the two halves of the problem and never joins them.
+
+* `specification/core.md:5` — "The authoritative candidate structure is
+  `schemas/interface.schema.json`, with semantics in this document and the profiles document; the
+  reference checker is not a substitute for the specification. Any contradiction blocks admission
+  until resolved."
+* `governance/README.md` — "The specification, schemas and machine-readable profile registry
+  describe the candidate; the checker and examples are reference authoring artifacts. A discrepancy
+  blocks admission."
+
+Both sentences name a problem and both stop at "blocks". Neither says which artifact wins, what a
+reader does in the meantime, or what happens when the disagreement is with a document this
+repository does not own. That gap is measurable, not theoretical:
+
+| Measured at baseline | Where |
+| --- | --- |
+| Two schema documents declare the same identity token `const "oaif/4.0.0"` | `schemas/interface.schema.json:1458`, `collection-4.0.0/dialect4/schema.json:7` |
+| Their `required` sets are disjoint: `['format','id','version','description','members']` versus `['format','identity','revision','purpose','types','interactions']` | same two lines |
+| No document names a winner, and no file in the tree satisfies both `required` sets | fork F-4, reopened 2026-12-22 |
+| `governance/capability-matrix.json` and `governance/architecture-coverage.json` are authored inputs with no writer anywhere in the tree | `oaif/register.py:77` reads the matrix; the repo admits the class of problem at `tests/test_evidence_classes.py:167` |
+| All 35 `CAP-*` entries in the capability matrix carry `status: null` | `python -c "import json;m=json.load(open('governance/capability-matrix.json'));print(len(m['capabilities']),sum(v['status'] is None for v in m['capabilities'].values()))"` → `35 35` |
+
+Reproduce the disjointness yourself:
+
+```
+python -c "import json;print(json.load(open('schemas/interface.schema.json'))['required']); \
+print(json.load(open('collection-4.0.0/dialect4/schema.json'))['required'])"
+```
+
+### 1.3 What this document is
+
+Section 2 through section 6 are **normative in form** — they use MUST/MUST NOT to state how a
+reader resolves a disagreement — and section 6's register plus section 7's divergences are **informative
+records** of a classification no human has approved. This split is deliberate: a classification
+that has not been reviewed cannot bind anyone, while the rule for resolving a conflict is useless
+if it too can be disregarded. A future CCB decision may change section 2–6; only a decision under
+`governance/change-control.md` may change the register rows in section 6.
+
+## 2. The four statuses
+
+Each status is defined by what it permits an author to write and what it forbids, not by the
+directory a file sits in.
+
+### 2.1 `normative`
+
+Permits: RFC 2119 / RFC 8174 obligation keywords addressed to an implementer (`specification/core.md:5`
+adopts that vocabulary "subject to normative approval"); statements of what a conforming document
+must contain; structural constraints a validator enforces; refusal conditions.
+
+Forbids: carrying an obligation that no register row can cite a basis for; being silent about its
+own status; depending on a term that `governance/terminology.md` records as unapproved (that file
+states the rule); stating a MUST whose only support is a generated or executable artifact — see
+section 4.
+
+A `normative` row is **proposed normative** until `normative_admission` moves. Today every one of
+the 30 `normative` rows in `governance/normative-status.json` is proposed.
+
+### 2.2 `informative`
+
+Permits: description, illustration, registers of measured state, generated projections, test
+evidence, tooling, governance records, example fixtures.
+
+Forbids: originating an obligation. If an informative document needs to say MUST, it quotes a
+normative document and names it at the point of use; an unattributed MUST in an informative
+document is a defect and is corrected by removing the keyword or by promoting the document with a
+change request.
+
+Requires: the informative banner, section 3.
+
+### 2.3 `rationale`
+
+Permits: argument, alternatives considered, non-goals, design history, measured refusals, open
+questions. `research/` (45 rows) and `specification/architecture.md` hold this status.
+
+Forbids: being cited as the reason a conformance claim is true. Rationale may explain why an
+obligation exists; it cannot establish that one does. A rationale document MAY state "no obligation
+follows from this section" and that statement is itself not an obligation.
+
+### 2.4 `historical`
+
+Permits: evidence of what was true at a named revision or date — `governance/baseline-4.0.0.json`
+(one digest row per tracked file at one commit), `governance/design-freeze.md`, the 21 test modules
+the reconstruction retires (`disposition: ARCHIVE` or `SUPERSEDE` in the migration ledger).
+
+Forbids: editing. A historical row is append-only; a correction is a dated addition beside the
+original, never a rewrite (the rule `specification/assurance.md` already states for evidence
+records). It also forbids being read as live identity: the `3.0.0` in
+`governance/missions/oaif-3.0.0-global-sdv-mission.md` is part of a historical mission identifier,
+not a current version claim, and this repository must not rewrite history to make it one.
+
+## 3. Required banner text
+
+The banner is the whole of an informative document's status claim; a reader who never opens the
+register must still be able to tell what they are holding. The exact strings below are the only
+accepted forms.
+
+Informative:
+
+> **Informative.** This document states no obligation of its own and grants no conformance claim.
+> Any MUST, MUST NOT, SHOULD or MAY appearing in it is quoted from a normative document named at
+> the point of use. Where it describes a rule, the rule's authority is that document and not this
+> one. Where it reports a status, that status is a record and not an approval.
+
+Rationale:
+
+> **Rationale.** This document explains why things are as they are. It states no obligation, and no
+> conformance claim may rest on it. An alternative recorded here is not a permitted choice.
+
+Historical:
+
+> **Historical record.** This document records a state that held at a named revision or date. It is
+> append-only; a later correction is added beside the original with its own date rather than
+> replacing it. It states no present obligation.
+
+Normative documents carry no banner; their status is asserted by a row in
+`governance/normative-status.json`, because a document declaring itself normative in its own prose
+is circular.
+
+## 4. Authority for each artifact class
+
+| Artifact class | Rank | Basis |
+| --- | --- | --- |
+| Admitted external executable standard, via a declared mapping | 0 | section 5.4 only |
+| Normative prose (`specification/*.md`, 11 rows) | 1 | it is the only place obligations are written |
+| JSON Schema (`schemas/*.schema.json`, `schemas/profiles.json`, 16 rows) | 1 for structure, 2 for meaning | `specification/core.md:5` names it the authoritative *candidate structure* |
+| Authored governance record | 3 | reports state; `status: null` in the capability matrix is the model behaviour |
+| Generated artifact (`sdk/`, `governance/completion-register.json`, `governance/completion-dashboard.md`, projections) | 4 | restates a declaration; it can be wrong and cannot be right about meaning |
+| Executable/reference checker (`oaif/`) and tests (`tests/`) | 5 | `specification/core.md:5`, `governance/README.md` |
+| Example fixtures (`examples/`, `collection-4.0.0/test_fixtures/`) | 6 | labelled non-normative at `collection-4.0.0/README.md:14` |
+| Rationale, research, historical | no rank | never resolve anything |
+
+## 5. The resolution rule for disagreement
+
+This is the operative section.
+
+### 5.1 Prose versus schema: split by question, not by rank
+
+Structural validity is decided by the schema. Semantic obligation is decided by the prose.
+
+* A schema that accepts a document the prose forbids is **under-specified**, and the prose governs:
+  the document does not conform. The schema is a necessary condition, never a sufficient one.
+* A schema that refuses a document the prose requires is **over-constrained**, and the prose
+  governs; the schema is a defect raised against it.
+* Where the prose requires something no schema can express (ordering dependence, cross-document
+  invariants, the "deterministic interpretation" a registered extension needs per
+  `specification/core.md:95`), the gap is recorded as a limitation in the clause that needs it. It
+  is not read away by the absence of a constraint, and it is not silently promoted to "permitted".
+
+### 5.2 Generated and executable artifacts never win
+
+A generated file that disagrees with the declaration it restates is a defect in the generator, not
+a second authority. `oaif/vocabulary.py` implements exactly this stance for the profile blocks it
+owns: it regenerates the restatement and refuses a target whose committed bytes are not already its
+own canonical form (`oaif/vocabulary.py:212`). The same rule generalises: a disagreement between a
+committed artifact and its source is resolved by regenerating the artifact or by fixing the source,
+never by letting the artifact's bytes stand as evidence of intent.
+
+Tool output is evidence that a run happened. It is not the acceptance criterion. `oaif/outcome.py`
+and the refusal census exist to show this: the refusal is the normative result, the diagnostic is
+not (`specification/core.md:89`).
+
+### 5.3 Two in-tree claimants to one identity token
+
+Where two documents both claim the same identity token and neither is declared the winner — the
+measured F-4 case — the rule is **suspension, not precedence**:
+
+1. Both claims are suspended from conformance effect. Neither is operative. The register records the
+   suspension in each row's `basis` (`schemas/interface.schema.json`,
+   `collection-4.0.0/dialect4/schema.json`).
+2. The disagreement is opened as a CR of class `conflict` under `governance/change-control.md` and
+   blocks admission, which is what `specification/core.md:5` and `governance/README.md` already
+   say a discrepancy does.
+3. No reader may repair the suspension by preference, by recency, by which one a tool implements, or
+   by which one has more bytes. Only a CCB decision naming the surviving identity closes it.
+4. While suspended, an implementation MAY conform to either shape only by stating which, and MAY NOT
+   claim conformance to "the `oaif/4.0.0` format", because that token currently has two
+   incompatible readings.
+
+Suspension was chosen over picking a winner because picking either existing artifact now carries a
+declared semantic loss: dialect 4 is a second complete grammar with `ACTION_STATES` and
+`ACTION_TRANSITIONS` at `collection-4.0.0/dialect4/model.py`, a vocabulary disjoint from dialect 3's
+`$defs/outcome`, `facets` and `profiles`. Demoting it destroys capability; promoting it destroys the
+interface schema named at `specification/core.md:5`. Note that this citation is to a
+non-allowlisted path prefix — see section 8.
+
+### 5.4 An external executable-standard authority
+
+External documents (AUTOSAR CAPI, Eclipse S-CORE, ITU-T, ISO, ASAM, UNECE, a national body) have **no
+direct authority in OAIF at all**, and this is not a shortfall but the design:
+
+* An external document overrides OAIF prose only through a **declared, pinned, admitted mapping** —
+  a row in `specification/references.md` carrying an edition provenance of `(url)` or
+  `(catalogue YYYY-MM-DD)`, plus an alignment obligation stated in a normative document, plus the
+  rights entry the same file demands of a version-bearing binding record.
+* Absent such a mapping, an external standard is a **conflict to be dispositioned**, never a silent
+  override. The repository's own register shows why: nearly every entry that would matter here reads
+  `NOT_VERIFIED` — AUTOSAR, Eclipse S-CORE, ASAM, ISO 26262, ISO 21448, ISO/SAE 21434 among them —
+  and `specification/references.md` states plainly that "No licensed standard's text was read in
+  producing this register, and no clause-level citation appears in it."
+* A conflict with an admitted external authority is resolved in favour of the external document for
+  the **mapped interface only**, and the CR that records it must name the edition. It never resolves
+  questions outside that mapping's declared scope.
+* When the mapping's edition cannot be verified, the row stays `NOT_VERIFIED`. `bindings/catalog.json`
+  sets the standard to follow: its Korean TTA row (around `:1761`) declines to author a grammar on a
+  national standard nobody opened, on the ground that doing so "would present an unverified
+  structural equivalence as a Korean profile this repository has never opened."
+
+## 6. Register
+
+`governance/normative-status.json` is keyed by the 560 paths tracked at the baseline revision —
+reproduce with `git ls-files | wc -l` → `560`. Each row carries `status`, `basis` and
+`review_status`, and every `review_status` reads `NOT_RECORDED`.
+
+Counts, reproducible with
+`python -c "import json;print(json.load(open('governance/normative-status.json'))['counts'])"`:
+
+| status | rows |
+| --- | --- |
+| normative | 30 |
+| informative | 460 |
+| rationale | 46 |
+| historical | 24 |
+| **total** | **560** |
+
+The 30 normative rows are: 11 in `specification/`, 16 in `schemas/` (15 `*.schema.json` plus
+`schemas/profiles.json`; `schemas/README.md` is the one `informative` row in that tree), `LICENSE`,
+`NOTICE`, and `collection-4.0.0/dialect4/schema.json` — the last recorded as an unresolved rival
+claimant under section 5.3, not as a winner. Reproduce the per-area split with:
+
+```
+python -c "import json,collections;d=json.load(open('governance/normative-status.json'))['rows']; \
+print(collections.Counter((k.split('/')[0] if '/' in k else '(root)',v['status']) for k,v in d.items()))"
+```
+
+Rules R1–R16 and the per-path overrides are in `governance/adr/derive-normative-status.py`, which
+wrote the file; rerunning it reproduces the bytes and `--check` reports divergence without writing.
+The register consumes the migration ledger's `disposition` and `artifact_class` columns, so a row
+cannot silently contradict its own disposition: all 21 `ARCHIVE`/`SUPERSEDE` paths are `historical`,
+and every `REGENERATE` path is `informative`.
+
+### 6.1 This lane's own files, classified here rather than in the register
+
+The register is keyed to the 560 paths tracked at the baseline revision. The fourteen files wave 2 lane
+W2-A adds were untracked when it was derived, and a register that classified its own output could not be
+reproduced from a clean checkout (see `governance/adr/0005-register-derivation.md`). They are recorded
+here, and a wave-3 re-derivation must place them in the register under the same statuses:
+
+| Path | Status | Basis |
+| --- | --- | --- |
+| `governance/authority-model.md` | normative (process), self-declared at §1.3 | the resolution rule; `review_status` `NOT_RECORDED` |
+| `governance/change-control.md` | normative (process), proposed | CR and gate rules; unratifiable until a board exists |
+| `governance/decision-model.md` | informative | role definitions; every person slot `VACANT` |
+| `governance/terminology.md` | informative record, normative workflow | §1 keeps definitions in `specification/interoperability.md` |
+| `governance/ipr-policy.md` | informative | not legal advice; `rights_clearance` stays `NOT_RECORDED` |
+| `governance/tool-qualification.md` | informative | it qualifies nothing; §1 disclaims safety value |
+| `governance/maturity-model.md` | informative | assessment, not admission |
+| `governance/normative-status.json` | informative | a derived record; no row is reviewed |
+| `governance/adr/0001`–`0005` (five records) | historical | dated records of decisions taken 2026-12-22 by `DELEGATED_AGENT`, each `Proposed`, none ratified |
+| `governance/adr/derive-normative-status.py` | informative | the derivation itself; it fixes no meaning |
+
+`git ls-files | wc -l` after this commit returns `574`: 560 tracked at baseline plus these fourteen.
+
+## 7. Divergences from the migration ledger, declared
+
+The ledger's `reason` column calls ten of the twelve `specification/*.md` files normative prose
+(nine verbatim, `specification/core.md` as "Normative core prose"); this register agrees for all ten.
+It diverges on one: `specification/architecture.md`, whose ledger row describes it by content
+("Holds the resource/liveness non-claims … the explicit refusal at :241") rather than as normative
+prose, is classified `rationale` here. That is the only disagreement, and it is recorded here rather
+than left implicit.
+
+Two further points where this register declines to over-claim:
+
+* `specification/requirements.md` rows are labelled "Proposed obligation" by that file itself, and
+  the register's `normative` status does not promote them.
+* The claim at `tests/test_evidence_classes.py:167` that `tests/test_capability_matrix.py` "the tree
+  does not contain" is false at this baseline: the file exists and holds 22 test methods
+  (`grep -c "def test_" tests/test_capability_matrix.py` → `22`). This is a defect in an informative
+  governance record, and it is exactly the failure mode this document exists to name: prose about an
+  executable artifact that the artifact contradicts.
+
+## 8. What this file does not do
+
+It classifies; it does not admit, approve, release or qualify. It adds no obligation to
+`specification/requirements.md` and no row to `governance/completion-register.json`. It implements
+no check: the intended assertion — that every tracked path appears exactly once in
+`governance/normative-status.json`, that every `review_status` is `NOT_RECORDED`, and that any two
+documents declaring the same `const` identity token with disjoint `required` sets are both marked
+suspended — is recorded as `CHECK_NOT_IMPLEMENTED` for wave 3, joining the existing `OAIF2-*`
+traceability rows rather than creating a new obligation row.
+
+One structural limit is worth naming here because it will hide a future defect:
+`tests/test_architecture_inventory.py:42` recognises a `path:line` citation only when its first
+segment is one of `oaif, schemas, tests, specification, governance, research, bindings, conformance,
+.github`. Citations to `collection-4.0.0/…`, `docs/…`, `sdk/…`, `examples/…`, `tck/…` or
+`extensions/…` — including section 5.3's citation of `collection-4.0.0/dialect4/model.py`, which is
+load-bearing — are not rejected, they are simply never checked. Record it as a defect for wave 3.

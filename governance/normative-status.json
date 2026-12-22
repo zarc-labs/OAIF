@@ -1,0 +1,2828 @@
+{
+  "actor": "DELEGATED_AGENT",
+  "baseline_revision": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
+  "counts": {
+    "informative": 460,
+    "normative": 30,
+    "historical": 24,
+    "rationale": 46,
+    "rows": 560
+  },
+  "format": "oaif.normative-status/4.0.0",
+  "generated_by": "governance/adr/derive-normative-status.py",
+  "limitations": [
+    "Every review_status is NOT_RECORDED: no human review, approval or sign-off exists for any row, and an agent-authored classification is not an independent review.",
+    "The key set is the 560 paths tracked at the baseline revision. The files this lane adds are classified in governance/authority-model.md section 6.1 instead, because they were untracked when the register was derived and a register must not cite its own output.",
+    "Two rows carry SUSPENDED status in their basis (schemas/interface.schema.json and collection-4.0.0/dialect4/schema.json). The suspension is a rule, not a winner; fork F-4 stays open.",
+    "No automated check reads this register in wave 2 by design. The intended assertion is recorded in the wave-2 report as CHECK_NOT_IMPLEMENTED."
+  ],
+  "recorded_on": "2026-12-22",
+  "rows": {
+    ".coveragerc": {
+      "basis": "R16; ledger PRESERVE/repository-config -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".gitattributes": {
+      "basis": "R16; ledger PRESERVE/repository-config -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/ISSUE_TEMPLATE/bug-report.yml": {
+      "basis": "R15; ledger PRESERVE/ci-template -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/ISSUE_TEMPLATE/conformance-claim.yml": {
+      "basis": "R15; ledger PRESERVE/ci-template -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/ISSUE_TEMPLATE/specification-question.yml": {
+      "basis": "R15; ledger PRESERVE/ci-template -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/README.md": {
+      "basis": "R15; ledger MIGRATE/ci-template -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/dependabot.yml": {
+      "basis": "R15; ledger PRESERVE/ci-template -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/pull_request_template.md": {
+      "basis": "R15; ledger PRESERVE/ci-template -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/workflows/coverage-report.yml": {
+      "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/workflows/publish.yml": {
+      "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/workflows/shared-free-quality-review.yml": {
+      "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/workflows/verify-collection-4.yml": {
+      "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/workflows/verify-coverage.yml": {
+      "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/workflows/verify-portable.yml": {
+      "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/workflows/verify-sdk-compile.yml": {
+      "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/workflows/verify-typing.yml": {
+      "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".github/workflows/verify.yml": {
+      "basis": "R15; ledger MIGRATE/ci-workflow -- CI process artifact; it enforces, it does not oblige an implementer",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    ".gitignore": {
+      "basis": "R16; ledger PRESERVE/repository-config -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "CODEOWNERS": {
+      "basis": "R16; ledger PRESERVE/repository-config -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "CODE_OF_CONDUCT.md": {
+      "basis": "R16; ledger PRESERVE/markdown-document -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "CONTRIBUTING.md": {
+      "basis": "R16; ledger PRESERVE/markdown-document -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "LICENSE": {
+      "basis": "R16; authoritative for rights and for the Apache-2.0 patent grant at :73 and its litigation termination at :85; it states no interface conformance condition and its authority is legal, not normative-for-conformance",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "NOTICE": {
+      "basis": "R16; the recorded rights position of the test-time inputs, with NOT_RECORDED used where this tree holds no licence fact; not a conformance authority",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "README.md": {
+      "basis": "R16; ledger MIGRATE/markdown-document -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "SECURITY.md": {
+      "basis": "R16; ledger PRESERVE/markdown-document -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "SUPPORT.md": {
+      "basis": "R16; ledger PRESERVE/markdown-document -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "bindings/README.md": {
+      "basis": "R14; ledger MIGRATE/markdown-document -- mapping register",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "bindings/catalog.json": {
+      "basis": "R14; register of 120 mapping targets, all qualification_state NOT_ASSESSED_BY_REFERENCE_TOOL and DEVICE_EXERCISED absent (the value is legal at schemas/binding-catalog.schema.json:63 and used 0 times); a register of state, not a source of obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "build_records.py": {
+      "basis": "R12; ledger PRESERVE/python-source -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/README.md": {
+      "basis": "R14; ledger MIGRATE/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/REVIEW-2026-12-22.md": {
+      "basis": "R14; ledger PRESERVE/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/authoring.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/ecosystem_01.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/ecosystem_02.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/emerging_01.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/emerging_02.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/engineering_twin_01.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/engineering_twin_02.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/engineering_twin_03.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/engineering_twin_04.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/foundation_oa_01.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/foundation_oa_02.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/foundation_st_01.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/foundation_st_02.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/foundation_x_01.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/foundation_za_01.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/foundation_za_02.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/vehicle_domain_01.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/vehicle_domain_02.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/vehicle_domain_03.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/vehicle_domain_04.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/vehicle_lifecycle_01.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/vehicle_lifecycle_02.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/vehicle_lifecycle_03.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/vehicle_semantics_01.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/vehicle_semantics_02.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/contracts/vehicle_semantics_03.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/README.md": {
+      "basis": "R14; ledger MIGRATE/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/bindings.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/check_contracts.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/cli.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/collection-index.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/conformance-corpus.jsonl": {
+      "basis": "R14; ledger REGENERATE/conformance-corpus -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/conformance.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/ecosystem_01.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/ecosystem_02.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/emerging_01.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/emerging_02.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/engineering_twin_01.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/engineering_twin_02.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/engineering_twin_03.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/engineering_twin_04.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/foundation_oa_01.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/foundation_oa_02.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/foundation_st_01.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/foundation_st_02.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/foundation_x_01.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/foundation_za_01.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/foundation_za_02.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/vehicle_domain_01.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/vehicle_domain_02.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/vehicle_domain_03.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/vehicle_domain_04.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/vehicle_lifecycle_01.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/vehicle_lifecycle_02.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/vehicle_lifecycle_03.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/vehicle_semantics_01.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/vehicle_semantics_02.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/contracts/vehicle_semantics_03.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/engineering-conformance-corpus.jsonl": {
+      "basis": "R14; ledger MIGRATE/conformance-corpus -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/engineering-contract.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/engineering-document-mapping.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/file_formats.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/generate_collection.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/generate_conformance.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/model.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/project.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/schema.json": {
+      "basis": "R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- declares const \"oaif/4.0.0\" at :7 with required ['format','identity','revision','purpose','types','interactions'], disjoint from schemas/interface.schema.json; an unresolved rival claimant to the same identity token, suspended with it -- governance/authority-model.md section 5",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "collection-4.0.0/dialect4/sdk-js-runtime.mjs": {
+      "basis": "R14; ledger MIGRATE/language-representation -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/sdk.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/study-contract.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/syntax-classes.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/test_behavior.py": {
+      "basis": "R14; ledger MIGRATE/python-test-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/test_dialect4.py": {
+      "basis": "R14; ledger MIGRATE/python-test-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/dialect4/test_engineering.py": {
+      "basis": "R14; ledger MIGRATE/python-test-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/generate_engineering.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/manifest.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/review-census-2f2a57f.csv": {
+      "basis": "R14; ledger PRESERVE/record-tabulation -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/run_checks.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/standards-crosswalk.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/study/README.md": {
+      "basis": "R14; ledger MIGRATE/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/study/contract.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/study/example-summary.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/test_authoring.py": {
+      "basis": "R14; ledger MIGRATE/python-test-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/test_fixtures/README.md": {
+      "basis": "R14; ledger MIGRATE/markdown-document -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/test_fixtures/dialect4/behavior.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/test_fixtures/dialect4/study_provider.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/test_fixtures/source_study/cli.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/test_fixtures/source_study/engine.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/test_fixtures/source_study/test_study.py": {
+      "basis": "R14; ledger MIGRATE/python-test-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/test_fixtures/study_math.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/test_layout.py": {
+      "basis": "R14; ledger MIGRATE/python-test-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/trace/ecosystem.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/trace/emerging.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/trace/engineering_twin.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/trace/foundation_oa.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/trace/foundation_st.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/trace/foundation_x.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/trace/foundation_za.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/trace/vehicle_domain_01.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/trace/vehicle_domain_02.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/trace/vehicle_domain_03.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/trace/vehicle_domain_04.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/trace/vehicle_lifecycle.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/trace/vehicle_semantics.json": {
+      "basis": "R14; ledger MIGRATE/json-record -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "collection-4.0.0/validate.py": {
+      "basis": "R14; ledger MIGRATE/authoring-tool-module -- candidate contract collection; its own README:3 states 'Development branch; not a frozen or normative release'",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/README.md": {
+      "basis": "R14; ledger MIGRATE/markdown-document -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/manifest.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-001.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-002.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-003.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-004.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-005.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-006.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-007.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-008.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-009.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-010.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-011.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-012.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-013.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-014.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-015.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-016.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-017.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-018.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-019.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-020.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-021.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-CAN-022.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-REF-001.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-REF-002.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-REF-003.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-REF-004.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-REF-005.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-REF-006.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-REF-007.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-REF-008.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-REF-009.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-REF-010.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-REF-011.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-REF-012.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/vectors/OAIF-REF-013.json": {
+      "basis": "R14; ledger MIGRATE/conformance-vector -- portable vector or index; the clause that binds it is not yet authored",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/README.md": {
+      "basis": "R14; ledger PRESERVE/markdown-document -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/adaptive_provider.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/agent_catalog.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/ai_perception.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/architectures/zonal_vehicle.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/fmi-modelDescription.xml": {
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/asyncapi_event_u32.json": {
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/asyncapi_event_u32.plan.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/dbc_signal_u32.dbc": {
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/dbc_signal_u32.plan.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/ifex_event_u32.plan.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/ifex_event_u32.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/omg_idl_property_u32.idl": {
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/omg_idl_property_u32.plan.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/vss_sensor_u32.plan.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/vss_sensor_u32.vspec": {
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/wit_property_u32.plan.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/wit_property_u32.wit": {
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/wot_property_u32.json": {
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/wot_property_u32.plan.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/yang_leaf_u32.plan.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/models/yang_leaf_u32.yang": {
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/observation.avsc": {
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/observation.fbs": {
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/observation.proto": {
+      "basis": "R14; ledger PRESERVE/language-representation -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/observation.protobuf.plan.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/bindings/observation.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/compositions/mixed_system.json": {
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/embedded_speed.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/external_observation.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/fleet_events.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/iot_offline.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/robot_observation.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/safety_observation.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/simulator.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/stateful_config.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/structured_data.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/temperature.binding.json": {
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/temperature.json": {
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/temperature.yaml": {
+      "basis": "R14; ledger PRESERVE/example-fixture -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/values/structured.json": {
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "examples/values/temperature.json": {
+      "basis": "R14; ledger PRESERVE/json-record -- illustrative fixture; collection-4.0.0/README.md:14 labels the fixtures non-normative",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/records/org.example.oaif.ext.validator_delegate.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/records/org.zarc_labs.oaif.ext.derived_unit_composition.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/records/org.zarc_labs.oaif.ext.diagnostics_coding.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/records/org.zarc_labs.oaif.ext.unit_registry.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/register.json": {
+      "basis": "R14; ledger REGENERATE/json-record -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/schemas/derived-unit.schema.json": {
+      "basis": "R14; ledger PRESERVE/json-schema -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/schemas/diagnostics-code.schema.json": {
+      "basis": "R14; ledger PRESERVE/json-schema -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/schemas/record.schema.json": {
+      "basis": "R14; ledger PRESERVE/json-schema -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/schemas/register.schema.json": {
+      "basis": "R14; ledger PRESERVE/json-schema -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/schemas/unit-registry.schema.json": {
+      "basis": "R14; ledger PRESERVE/json-schema -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/schemas/vectors.schema.json": {
+      "basis": "R14; ledger PRESERVE/json-schema -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/specifications/delegated-validator.md": {
+      "basis": "R14; ledger PRESERVE/markdown-document -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/specifications/derived-unit.md": {
+      "basis": "R14; ledger PRESERVE/markdown-document -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/specifications/diagnostics-coding.md": {
+      "basis": "R14; ledger PRESERVE/markdown-document -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/specifications/unit-registry.md": {
+      "basis": "R14; ledger PRESERVE/markdown-document -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/vectors/org.example.oaif.ext.validator_delegate.json": {
+      "basis": "R14; ledger PRESERVE/json-record -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/vectors/org.zarc_labs.oaif.ext.derived_unit_composition.json": {
+      "basis": "R14; ledger PRESERVE/json-record -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/vectors/org.zarc_labs.oaif.ext.diagnostics_coding.json": {
+      "basis": "R14; ledger PRESERVE/json-record -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "extensions/vectors/org.zarc_labs.oaif.ext.unit_registry.json": {
+      "basis": "R14; ledger PRESERVE/json-record -- extension register and admission payloads",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/README.md": {
+      "basis": "R10; ledger PRESERVE/markdown-document -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/architecture-coverage.json": {
+      "basis": "R10; AUTHORED INPUT with no writer in the tree (loaded by oaif/architecture.py); its own 'approval' and 'status' fields carry no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/baseline-4.0.0.json": {
+      "basis": "R8; the freeze manifest: one (path, size, sha256) row per tracked file pinned to one named revision (oaif/baseline.py:21); it attests bytes at a date and fixes no meaning",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "governance/capability-matrix.json": {
+      "basis": "R10; AUTHORED INPUT with no writer in the tree (oaif/register.py:77 reads it); 35 CAP ids over 8 domains, every one carrying status: null, so it describes coverage without claiming any -- preserved behaviour",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/completion-dashboard.md": {
+      "basis": "R10; ledger REGENERATE/markdown-document -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/completion-register.json": {
+      "basis": "R10; ledger REGENERATE/governance-record -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/contract-only-scope.md": {
+      "basis": "R10; ledger MIGRATE/markdown-document -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/design-freeze.md": {
+      "basis": "R8; ledger PRESERVE/markdown-document -- a dated governance record of one revision's state",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "governance/evidence-retention.md": {
+      "basis": "R10; ledger PRESERVE/markdown-document -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/external-qualification-plan.md": {
+      "basis": "R10; ledger PRESERVE/markdown-document -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/missions/oaif-3.0.0-global-sdv-mission.md": {
+      "basis": "R10; ledger PRESERVE/markdown-document -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/register-overlay.json": {
+      "basis": "R10; ledger PRESERVE/governance-record -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/release-gates.json": {
+      "basis": "R10; ledger PRESERVE/governance-record -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/verification.md": {
+      "basis": "R8; ledger PRESERVE/markdown-document -- a dated governance record of one revision's state",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "oaif/__init__.py": {
+      "basis": "R12; ledger MIGRATE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/__main__.py": {
+      "basis": "R12; ledger MIGRATE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/architecture.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/artifacts.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/baseline.py": {
+      "basis": "R12; ledger MIGRATE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/catalog.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/composition.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/composition_dimensions.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/composition_flows.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/composition_scopes.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/contract.py": {
+      "basis": "R12; ledger MIGRATE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/dds_types.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/digest_index.py": {
+      "basis": "R12; ledger EXTERNALIZE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/extensions.py": {
+      "basis": "R12; ledger MIGRATE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/interop.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/models.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_abi.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_accelerator.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_bus.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_ceremony.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_column.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_description.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_device.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_diagnostics.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_evidence.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_industrial.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_measurement.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_middleware.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_osi.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_pins.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_ros2.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_rpc.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_scenario.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_serialization.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_transport.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/native_v2x.py": {
+      "basis": "R12; ledger EXTERNALIZE (PENDING OWNER DECISION F-1)/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/outcome.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/payload.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/profile_registry.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/qualification.py": {
+      "basis": "R12; ledger CONSOLIDATE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/register.py": {
+      "basis": "R12; ledger MIGRATE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/sdk.py": {
+      "basis": "R12; ledger MIGRATE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/sdk_emitters.py": {
+      "basis": "R12; ledger MIGRATE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/sdk_static.py": {
+      "basis": "R12; ledger MIGRATE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/semantics.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/status.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/status_io.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/status_render.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/tck.py": {
+      "basis": "R12; ledger MIGRATE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/value.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/vocabulary.py": {
+      "basis": "R12; ledger MIGRATE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "oaif/wire.py": {
+      "basis": "R12; ledger PRESERVE/python-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "pyproject.toml": {
+      "basis": "R16; ledger PRESERVE/packaging-config -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "requirements-verification.txt": {
+      "basis": "R16; ledger PRESERVE/record-tabulation -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "requirements.txt": {
+      "basis": "R16; ledger PRESERVE/record-tabulation -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "research/ai-hpc-platform-probes-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/ai-hpc-slice-design-opencl-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/ai-hpc-slice-design-sycl-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/ai-hpc-slice-design-vulkan-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/arxml-binding-drafts-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/asam-family-gap-draft-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/binding-depth-model-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/catalog-test-inventory-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/covesa-uservices-viss-kuksa-mapping-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/dds-tsn-mapping-note-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/dlt-exclusion-disposition-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/eclipse-platform-mapping-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/flexray-isobus-slice-plan-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/global-sdv-coverage-2026-12-18/README.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/global-sdv-coverage-2026-12-18/coverage-obligations.csv": {
+      "basis": "R11; ledger PRESERVE/record-tabulation -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/global-sdv-coverage-2026-12-18/dispositions.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/global-sdv-coverage-2026-12-18/refine-existing-drafts-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/gsdv-47-obligation-refinement-draft-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/gsdv-new-requirement-drafts-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/independent-conformance-program-design-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/normative-admission-readiness-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/oem-interface-evaluation-2026-12-20/build_oem_interface_evaluation.py": {
+      "basis": "R11; ledger PRESERVE/python-source -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json": {
+      "basis": "R11; ledger PRESERVE/research-record -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/opc-ua-fx-tracking-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/otx-sovd-slice-plan-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/planned-row-binding-scope-drafts-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/qualification-campaign-plan-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/r155-csms-traceability-mapping-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/reference-audit-2026-12-20.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/reference-provenance-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/regional-standards-tcsae-ais-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/safety-attribute-vocabulary-draft-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/soafee-deployment-interface-scoping-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/sovd-attribution-amendment-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/spec-gap-drafts-2026-12-21/README.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/spec-gap-drafts-2026-12-21/decision-register-draft.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/spec-gap-drafts-2026-12-21/liveness-supervision-primitives-draft.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/spec-gap-drafts-2026-12-21/match-result-schema-draft.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/standards-body-alignment-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/third-party-inventory-2026-12-20/README.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/third-party-inventory-2026-12-20/build_third_party_inventory.py": {
+      "basis": "R11; ledger PRESERVE/python-source -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/third-party-inventory-2026-12-20/third-party-inventory.cdx.json": {
+      "basis": "R11; ledger PRESERVE/research-record -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/update-lifecycle-interface-semantics-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/wot-td2-binding-registry-tracking-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "research/wot-td2-oaif-mapping-draft-2026-12-21.md": {
+      "basis": "R11; ledger PRESERVE/markdown-document -- dated design rationale and derivation input; it states no obligation",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "schemas/README.md": {
+      "basis": "R16; ledger MIGRATE/markdown-document -- repository configuration or policy at the tree root",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "schemas/architecture-deployment.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/baseline.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/binding-catalog.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/binding.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/composition.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/consumer-requirement.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/interface.schema.json": {
+      "basis": "R4; named the authoritative candidate structure by specification/core.md:5, but SUSPENDED for the 'oaif/4.0.0' identity token: :1458 declares const \"oaif/4.0.0\" with required ['format','id','version','description','members'], disjoint from collection-4.0.0/dialect4/schema.json:7; fork F-4 is unresolved and no document names a winner -- see governance/authority-model.md section 5",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/model-plan.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/native-plan.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/profiles.json": {
+      "basis": "R5; ledger MIGRATE/json-record -- the machine-readable profile registry the checker reads",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/profiles.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/provider-offer.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/qualification.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/review-payload.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/value.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "schemas/wire-plan.schema.json": {
+      "basis": "R4; ledger PRESERVE/json-schema -- structural authority for the shape it declares",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "sdk/C/manifest.json": {
+      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/C/oaif_contract.h": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/C/oaif_roundtrip.c": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/C_PLUS/manifest.json": {
+      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/C_PLUS/oaif_contract.hpp": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/C_PLUS/oaif_roundtrip.cpp": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/C_SHARP/OaifContract.cs": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/C_SHARP/manifest.json": {
+      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/GO/manifest.json": {
+      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/GO/oaif_contract.go": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/JAVA/OaifContract.java": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/JAVA/manifest.json": {
+      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/JAVASCRIPT/manifest.json": {
+      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/JAVASCRIPT/oaif_contract.mjs": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/JAVASCRIPT/oaif_roundtrip.mjs": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/KOTLIN/OaifContract.kt": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/KOTLIN/manifest.json": {
+      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/PYTHON/manifest.json": {
+      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/PYTHON/oaif_contract.py": {
+      "basis": "R14; ledger REGENERATE/python-source -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/PYTHON/oaif_roundtrip.py": {
+      "basis": "R14; ledger REGENERATE/python-source -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/RUST/manifest.json": {
+      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/RUST/oaif_contract.rs": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/RUST/oaif_roundtrip.rs": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/SWIFT/OaifContract.swift": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/SWIFT/manifest.json": {
+      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/TYPESCRIPT/manifest.json": {
+      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/TYPESCRIPT/oaif_contract.ts": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/TYPESCRIPT/oaif_roundtrip.ts": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/WEBASSEMBLY/manifest.json": {
+      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/WEBASSEMBLY/oaif_contract.wat": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/WIT_WASI/manifest.json": {
+      "basis": "R14; ledger REGENERATE/generated-language-manifest -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "sdk/WIT_WASI/oaif_contract.wit": {
+      "basis": "R14; ledger REGENERATE/language-representation -- generated language representation; regenerated, not edited",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "specification/architecture.md": {
+      "basis": "R3-EXCEPTION; an ISO/IEC/IEEE 42010 architecture description whose own :241 refuses to model a decision register; it explains and disclaims, it does not oblige",
+      "review_status": "NOT_RECORDED",
+      "status": "rationale"
+    },
+    "specification/assurance.md": {
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "specification/core.md": {
+      "basis": "R3; states the resolution rule this register depends on at specification/core.md:5 ('the reference checker is not a substitute for the specification'; 'Any contradiction blocks admission until resolved')",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "specification/engineering-guide.md": {
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "specification/extensions.md": {
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "specification/future-interoperability.md": {
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "specification/interoperability.md": {
+      "basis": "R3; the in-tree term authority -- its '## Terminology' section at :282 is the seed of governance/terminology.md",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "specification/profiles.md": {
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "specification/references.md": {
+      "basis": "R3; normative for what an implementation may claim about conformance and for the edition provenance rule; NOT_VERIFIED is a finding, not a placeholder",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "specification/requirements.md": {
+      "basis": "R1; ledger PRESERVE/markdown-document -- the obligation register the traceability gate reads",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "specification/review-values.md": {
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "specification/semantics.md": {
+      "basis": "R3; ledger PRESERVE/markdown-document -- candidate normative prose; normative_admission is NOT_APPROVED in governance/release-gates.json, so it is proposed, not admitted",
+      "review_status": "NOT_RECORDED",
+      "status": "normative"
+    },
+    "tck/cases/TCK-BINDING_CONFORMANCE.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-BOUNDARY_CONDITIONS.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-CONCURRENCY.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-CROSS_IMPLEMENTATION_INTEROPERABILITY.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-CROSS_LANGUAGE_INTERCHANGE.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-DEFENSIVE_AUTHORIZATION_BEHAVIOR.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-DETERMINISTIC_RESULTS.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-INTERRUPTED_INTERACTIONS.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-INVALID_INPUTS.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-NATIVE_TECHNOLOGY_INTEGRATION.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-PERFORMANCE_MEASUREMENT.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-PRECISION_PRESERVATION.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-RECOVERY_BEHAVIOR.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-RESOURCE_CONSTRAINTS.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-ROUND_TRIP_PRESERVATION.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-SCHEMA_CONFORMANCE.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-SEMANTIC_VALIDATION.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-STATE_TRANSITIONS.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-TIME_DOMAINS.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/cases/TCK-VERSION_EVOLUTION.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-BINDING_CONFORMANCE/pass/binding.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-BINDING_CONFORMANCE/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-BINDING_CONFORMANCE/refusal/stale-contract-pin.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-BOUNDARY_CONDITIONS/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-BOUNDARY_CONDITIONS/pass/endpoint.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-BOUNDARY_CONDITIONS/refusal/past-endpoint.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-CONCURRENCY/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-CONCURRENCY/refusal/write-without-effect.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-CROSS_IMPLEMENTATION_INTEROPERABILITY/pass/claim.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-CROSS_IMPLEMENTATION_INTEROPERABILITY/pass/record.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-CROSS_IMPLEMENTATION_INTEROPERABILITY/refusal/claim.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-CROSS_LANGUAGE_INTERCHANGE/pass/record.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-CROSS_LANGUAGE_INTERCHANGE/refusal/wide-integer-quantity.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-DEFENSIVE_AUTHORIZATION_BEHAVIOR/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-DEFENSIVE_AUTHORIZATION_BEHAVIOR/refusal/read-only-agent-exposes-effect.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-DETERMINISTIC_RESULTS/pass/record.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-DETERMINISTIC_RESULTS/refusal/declaration-order.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-INTERRUPTED_INTERACTIONS/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-INTERRUPTED_INTERACTIONS/refusal/reject-under-outage.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-INVALID_INPUTS/pass/document.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-INVALID_INPUTS/refusal/duplicate-key.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-NATIVE_TECHNOLOGY_INTEGRATION/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-NATIVE_TECHNOLOGY_INTEGRATION/refusal/reserved-identifier.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-PERFORMANCE_MEASUREMENT/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-PERFORMANCE_MEASUREMENT/pass/value.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-PERFORMANCE_MEASUREMENT/refusal/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-PRECISION_PRESERVATION/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-PRECISION_PRESERVATION/pass/value.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-PRECISION_PRESERVATION/refusal/unreduced-rational.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-RECOVERY_BEHAVIOR/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-RECOVERY_BEHAVIOR/refusal/restore-without-persistence.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-RESOURCE_CONSTRAINTS/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-RESOURCE_CONSTRAINTS/refusal/dynamic-allocation.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-ROUND_TRIP_PRESERVATION/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-ROUND_TRIP_PRESERVATION/pass/envelope.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-ROUND_TRIP_PRESERVATION/pass/value.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-ROUND_TRIP_PRESERVATION/refusal/spaced-envelope.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-SCHEMA_CONFORMANCE/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-SCHEMA_CONFORMANCE/refusal/unknown-member-kind.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-SEMANTIC_VALIDATION/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-SEMANTIC_VALIDATION/refusal/widened-member-range.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-STATE_TRANSITIONS/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-STATE_TRANSITIONS/refusal/ambiguous-transition.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-TIME_DOMAINS/pass/contract.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-TIME_DOMAINS/refusal/clock-domain-mismatch.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-VERSION_EVOLUTION/pass/contract-1.0.0.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-VERSION_EVOLUTION/pass/contract-1.1.0.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/fixtures/TCK-VERSION_EVOLUTION/refusal/semantics-under-old-pin.json": {
+      "basis": "R14; ledger PRESERVE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tck/kit.json": {
+      "basis": "R14; ledger MIGRATE/tck-case-or-fixture -- executable conformance material; it demonstrates, it does not define",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/evidence_class_samples.py": {
+      "basis": "R13; ledger PRESERVE/test-support-helper -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/mutation_probe.py": {
+      "basis": "R13; ledger PRESERVE/test-support-helper -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/peers/arrow_observation.c": {
+      "basis": "R7; ledger ARCHIVE/interop-evidence-program -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/peers/automotive_abi.c": {
+      "basis": "R7; ledger ARCHIVE/interop-evidence-program -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/peers/fmi_observation.c": {
+      "basis": "R7; ledger ARCHIVE/interop-evidence-program -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/peers/mpi_observation.py": {
+      "basis": "R7; ledger ARCHIVE/interop-evidence-program -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/peers/observation.c": {
+      "basis": "R13; ledger PRESERVE/interop-evidence-program -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/peers/observation.mjs": {
+      "basis": "R13; ledger PRESERVE/interop-evidence-program -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/peers/onnx_observation.c": {
+      "basis": "R7; ledger ARCHIVE/interop-evidence-program -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/probe_bounds.py": {
+      "basis": "R13; ledger PRESERVE/test-support-helper -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_architecture.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_architecture_inventory.py": {
+      "basis": "R13; ledger REGENERATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_artifact_classes.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_assurance_evidence.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_assurance_retention.py": {
+      "basis": "R13; ledger CONSOLIDATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_baseline.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_binding_catalog.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_canonicalisation_differential.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_capability_matrix.py": {
+      "basis": "R13; ledger REGENERATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_catalog_dispositions.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_cli_surface.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_completion_register.py": {
+      "basis": "R13; ledger REGENERATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_composition_dimensions.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_composition_flows.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_composition_scopes.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_composition_semantics.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_conformance_vectors.py": {
+      "basis": "R13; ledger REGENERATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_contract.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_contract_facets.py": {
+      "basis": "R7; ledger SUPERSEDE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_contract_semantics.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_dds_semantics.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_digest_index.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_environment_record.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_evidence_classes.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_evidence_retention.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_extensions.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_freeze_integrity.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_function_length.py": {
+      "basis": "R13; ledger CONSOLIDATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_future_interoperability.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_identifier_stability.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_interop_matching_semantics.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_interop_records.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_layer_contract.py": {
+      "basis": "R13; ledger CONSOLIDATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_model_bindings.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_model_projection.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_native_a2l_description.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_native_additional.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_native_ais140_packet.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_native_bindings.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_native_cuda_host_bindings.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_native_franca_idl.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_native_matter_tlv.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_native_openscenario.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_native_osi_sensor_view.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_native_rocm_host_bindings.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_native_ros2_cdr.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_native_slice_ceremony.py": {
+      "basis": "R13; ledger CONSOLIDATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_native_stack_bindings.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_native_tsn_8021q_frame.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_oem_interface_evaluation.py": {
+      "basis": "R13; ledger REGENERATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_outcome.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_packaging.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_payload.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_profile_vocabulary.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_qualification.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_record_key_claims.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_release_gates.py": {
+      "basis": "R13; ledger REGENERATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_research_coverage_register.py": {
+      "basis": "R7; ledger ARCHIVE/specification-test-module -- retired by the reconstruction, retained as a dated record",
+      "review_status": "NOT_RECORDED",
+      "status": "historical"
+    },
+    "tests/test_schema_resolution.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_sdk.py": {
+      "basis": "R13; ledger REGENERATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_semantics.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_spec_claims.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_status.py": {
+      "basis": "R13; ledger REGENERATE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_tck.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_traceability.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_value.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_value_bounds.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_version_authority.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_wire_encoding.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tests/test_wire_interop.py": {
+      "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/native_headers.py": {
+      "basis": "R12; ledger MIGRATE/authoring-tool-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    }
+  },
+  "status_vocabulary": [
+    "historical",
+    "informative",
+    "normative",
+    "rationale"
+  ]
+}
