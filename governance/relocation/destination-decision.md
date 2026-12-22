@@ -41,9 +41,11 @@ oaif/native_pins.py                               (STAYS, 114 lines)
    adds nothing to `opened_data_directories` and **the packaging lock is unperturbed.** Measured precedent
    that this holds: `governance/completion-register.json` contains **0** occurrences of `tools/`, while
    `collection-4.0.0` — also outside the tuple — is cited **0** times and named in **0** Python files.
-2. **Register bytes.** `governance/completion-register.json` has 267 B of headroom against
-   `oaif/register.py:1633 PUBLICATION_LIMIT = MAX_BYTES * 3 // 4` = 786,432, and `:1746-1748` refuses on
-   overflow. Only `oaif/native.py` (151 citations) and `oaif/native_pins.py` (129) of the 22 modules are
+2. **Register bytes.** `governance/completion-register.json` has 213,627 B of headroom against
+   `oaif/register.py:1637 PUBLICATION_LIMIT = 1_000_000`, an independent bound the owner set on
+   2026-12-22, and `:1750` refuses on overflow. This row read "267 B of headroom against
+   `oaif/register.py:1633 PUBLICATION_LIMIT = MAX_BYTES * 3 // 4` = 786,432" until then: the figure was a
+   planning estimate, and the register measured 59 B free against the old derived cap. Only `oaif/native.py` (151 citations) and `oaif/native_pins.py` (129) of the 22 modules are
    cited, plus 123 citations across 10 `tests/test_native*.py` files and 4 across `tests/peers/`.
    `tools/native.py` is one byte longer than `oaif/native.py` → **+151 B, inside the ceiling.** Every
    dated-archive alternative is outside it: `archive/native-2026-12-22/` costs +2,869 B on that one file

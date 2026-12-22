@@ -12,7 +12,7 @@ nothing here is built, pinned or published by this lane, and no reviewer or rele
 | A3 | **Conformance corpus** | `conformance/manifest.json` + 35 `conformance/vectors/*.json`; `tck/` 20 cases + 48 fixtures; `collection-4.0.0/dialect4/conformance-corpus.jsonl` 34 records | `oaif/tck.py`, `collection-4.0.0/dialect4/check_contracts.py:37` |
 | A4 | **Generated representations** | `sdk/` 13 language trees, each `manifest.json` + representation file(s) | `oaif/sdk.py`, entry point `python -m oaif.sdk build` |
 | A5 | **Freeze manifest** | `governance/baseline-4.0.0.json`: `format, status, source_revision, last_settled_verdict_run/tests/revision, verdict_at_source_revision, verdict_revision_relation, counts, files[559]` | `oaif/baseline.py`; name derived at `oaif/baseline.py:21` |
-| A6 | **Completion register / dashboard** | `governance/completion-register.json` 476 rows, 786,165 B; `governance/completion-dashboard.md` | `oaif/register.py`, `PUBLICATION_LIMIT` at `:1633` |
+| A6 | **Completion register / dashboard** | `governance/completion-register.json` 476 rows, 786,373 B; `governance/completion-dashboard.md` | `oaif/register.py`, `PUBLICATION_LIMIT` at `:1637` |
 | A7 | **Release gate record** | `governance/release-gates.json`: 15 gates, `candidate_version 4.0.0`, `gate_state_provenance.self_attested = true`, `external_pinned_record = false` | `tests/test_release_gates.py` |
 | A8 | **Changelog** | **ABSENT** — no `CHANGELOG.md` at the baseline | none; created by lane 4 |
 | A9 | **Wheel + sdist** | exactly one of each, built per revision | `.github/workflows/verify.yml:329-330,336-338` |
@@ -127,7 +127,7 @@ Recommended posture, which is what the tree already supports:
 | Ceiling | Value | Measured position |
 | --- | --- | --- |
 | `oaif/contract.py:38 MAX_BYTES` | 1,048,576 | the per-artifact bound; imported by `oaif/artifacts.py:19`, `oaif/payload.py:4`, `oaif/digest_index.py:89` |
-| `oaif/register.py:1633 PUBLICATION_LIMIT = MAX_BYTES * 3 // 4` | 786,432 | register is 786,165 → **267 B free**; `:1746-1748` refuses on overflow |
+| `oaif/register.py:1637 PUBLICATION_LIMIT = 1_000_000` | 1,000,000 | register is 786,373 → **213,627 B free**; `:1750` refuses on overflow. Measured 2026-12-22 after the owner decoupled the bound from `MAX_BYTES`; this row formerly read `= MAX_BYTES * 3 // 4` = 786,432 with "267 B free", a figure the register never had (it had 59 B) |
 | Tracked tree | 10,101,237 B / 560 files | baseline-01-reference.md:37 |
 
 Two consequences for WP-19 specifically: (a) the release manifest cannot grow by adding rows — it can only

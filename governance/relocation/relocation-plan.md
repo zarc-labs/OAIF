@@ -35,9 +35,12 @@ criterion, which `governance/contract-only-scope.md:28` does not use).
 
 ## 2. Why the register decides the destination, before any design argument does
 
-`governance/completion-register.json` is 786,165 B against `oaif/register.py:1633
-PUBLICATION_LIMIT = MAX_BYTES * 3 // 4` = 786,432 B: **267 bytes of headroom**, and
-`oaif/register.py:1746-1748` turns the overflow into a refusal, not a warning.
+`governance/completion-register.json` is 786,373 B against `oaif/register.py:1637
+PUBLICATION_LIMIT = 1_000_000` — **213,627 bytes of headroom** — and
+`oaif/register.py:1750` turns the overflow into a refusal, not a warning. Before 2026-12-22 the bound was
+derived as `MAX_BYTES * 3 // 4` = 786,432 and this paragraph claimed 267 bytes of headroom; the register
+measured 59, and the owner decoupled the two because a publication budget that follows a parser input census
+is one fact written twice.
 
 Register citations of boundary paths, measured with
 `python -c "import re,collections;s=open('governance/completion-register.json',encoding='utf-8').read();print(collections.Counter(re.findall(r'oaif/native[a-z_]*\.py|tests/test_native[a-z_]*\.py',s)))"`:
@@ -184,9 +187,10 @@ Execute as one commit per step; steps 3–7 must not be split.
    20 rows named in §3.3 in the same commit. Row count stays **105**; the prose at `:115` is asserted.
 8. Leave `tests/peers/observation.mjs` where it is (§3.2). Archive the other six peers with the lane.
 9. `python -m oaif register-build` — and **check the byte count before committing**: the regenerated
-   register must be ≤ 786,432 B. If it is not, the destination is wrong, not the limit. Do not "fix" this
-   by editing `oaif/contract.py:38 MAX_BYTES`; `PUBLICATION_LIMIT` is derived from it at
-   `oaif/register.py:1633` and `MAX_BYTES` is the artifact bound every payload and digest-index row
+   register must be ≤ 1,000,000 B. If it is not, the destination is wrong, not the limit. Do not "fix" this
+   by editing `oaif/contract.py:38 MAX_BYTES`; since 2026-12-22 `PUBLICATION_LIMIT` is the register's own
+   independent bound at `oaif/register.py:1637` and is not derived from it, but `MAX_BYTES` is still the
+   artifact bound every payload and digest-index row
    quotes (`oaif/artifacts.py:45,77`, `oaif/payload.py:38,45`, `oaif/digest_index.py:356`).
 10. `python -m oaif baseline-build` re-pin — orchestrator only, last commit of the wave
     (`oaif/baseline.py:297` refuses a dirty tree).

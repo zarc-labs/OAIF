@@ -1628,9 +1628,13 @@ SHARED_FIELDS = ("acceptance_criteria", "evidence_provenance", "known_limitation
 SHARED_GATE = "acceptance_gate_criteria"
 SHARED_GATE_FIELDS = ("open", "package_reach", "ready")
 REFERENCE_PREFIX = "shared:"
-# The publisher's own bound is ``MAX_BYTES``; the register is refused at three quarters of it so a
-# growing record is caught while there is room to compact it, not at the page that fails to publish.
-PUBLICATION_LIMIT = MAX_BYTES * 3 // 4
+# The register's publication bound is its own authority, an independent literal rather than a
+# derivation. It used to be `MAX_BYTES * 3 // 4`, which made the parser's input census and the
+# register's capacity one fact written twice: raising or lowering a bound meant to stop an untrusted
+# document silently changed how much engineering record this publisher could carry. The value stays
+# below `oaif/contract.py:38 MAX_BYTES` (1,048,576) so a register this publisher accepts remains
+# readable by this repository's own parser; `tests/test_completion_register.py` asserts that ordering.
+PUBLICATION_LIMIT = 1_000_000
 
 
 def _reference_inside(value) -> str | None:
@@ -1745,10 +1749,11 @@ def serialise(record: dict) -> bytes:
     payload = canonical(deduplicate(record)) + b"\n"
     if len(payload) > PUBLICATION_LIMIT:
         fail("register", f"the completion register encodes to {len(payload)} bytes, past the "
-                         f"{PUBLICATION_LIMIT} byte limit set at three quarters of the "
-                         f"{MAX_BYTES} byte bound the site publisher applies to every document "
-                         "(oaif/status.py:read_published); the register has to state what its rows "
-                         "share instead of repeating it per row")
+                         f"{PUBLICATION_LIMIT} byte limit this publisher sets for the register alone "
+                         f"(the parser's input census at oaif/contract.py:38 is {MAX_BYTES} bytes, and "
+                         "this bound is deliberately kept below it so a register that publishes can "
+                         "still be read back). The register has to state what its rows share instead of "
+                         "repeating it per row")
     return payload
 
 
