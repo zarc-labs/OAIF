@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "93f83da01573c80384614d2b67beb931e3cae220",
-  "last_settled_verdict_run": 50914001603,
+  "source_revision": "6d67c7890ada7842510565451002da508867c94c",
+  "last_settled_verdict_run": 51084604495,
   "last_settled_verdict_tests": 929,
-  "last_settled_verdict_revision": "ecc5732910b31f8d948769e92dbae208250ad9d4",
+  "last_settled_verdict_revision": "18b0aedf71011e3960977990b67c4b274e286060",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -304,8 +304,8 @@
     },
     {
       "path": "collection-4.0.0/dialect4/README.md",
-      "sha256": "78cc6749ea9aa4c5a195637cc812496d041b420f729b39694930ae6f3b5e2193",
-      "size": 11636
+      "sha256": "9d8682636a429f5438e80bcc9fc1d5b02856ecd8c7d86fbf61c7c5ccb8ce55fd",
+      "size": 11801
     },
     {
       "path": "collection-4.0.0/dialect4/bindings.py",
