@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "07bb44c7a80178fd3a8a994af2f7bb3b24ed8921",
+  "source_revision": "87fea17aa4ea1b484e4cd95d89c0124e83ddf4d3",
   "last_settled_verdict_run": 50914001603,
   "last_settled_verdict_tests": 929,
   "last_settled_verdict_revision": "ecc5732910b31f8d948769e92dbae208250ad9d4",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/README.md",
-      "sha256": "2400fb24edcb88ebce091f03ebc36437d44c0dfe80dfa1f834ed70d76bfa13b4",
-      "size": 1898
+      "sha256": "8bd3f85e18baf36e402ddaf968e52ee20b9c0ca111406e0224456061ae450dbf",
+      "size": 1967
     },
     {
       "path": ".github/dependabot.yml",
@@ -74,8 +74,8 @@
     },
     {
       "path": ".github/workflows/verify-collection-4.yml",
-      "sha256": "3f014e825f7920d2f3b9f3a1542dddc704e26a0d21667ccdcce4f48c360298f7",
-      "size": 690
+      "sha256": "d5e2ad8e51f559535b4b76d13075e1a801ba1eb762ab2f66319dbad70c4f9da6",
+      "size": 1040
     },
     {
       "path": ".github/workflows/verify-coverage.yml",
@@ -164,8 +164,8 @@
     },
     {
       "path": "collection-4.0.0/README.md",
-      "sha256": "b41a7ab27f3d108d9e935ce676104c8c210d988c66ff9c1d4fe69b0c2a0bc7ae",
-      "size": 9923
+      "sha256": "eee913a8e73d3ba14a6d6bbfea7f3f09910684e0253bed83d385ae626c51fc76",
+      "size": 10301
     },
     {
       "path": "collection-4.0.0/REVIEW-2026-12-22.md",
@@ -534,8 +534,8 @@
     },
     {
       "path": "collection-4.0.0/run_checks.py",
-      "sha256": "03b392b74723c063984b2b8f7308bc1d3c805a191bc088dcaf549eba54c574ef",
-      "size": 1903
+      "sha256": "e09801309fbf809d5fb62af763aaf30f2bd6ef09ce3ec55f5bba67256e796321",
+      "size": 1944
     },
     {
       "path": "collection-4.0.0/standards-crosswalk.json",
