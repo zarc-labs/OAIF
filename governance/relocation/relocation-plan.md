@@ -138,14 +138,16 @@ fact that should decide the destination, and it is not in the WP-21 text.
     2 in `native_accelerator.py`; 0 in `references.md`) silently stop being resolved, and the check reports green
     while verifying less than it did. Widen the allowlist in the same commit as the move, or the relocation
     degrades a normative gate without any signal.
-11. **The governance prose gate is non-recursive too.** `tests/test_environment_record.py:638-647` walks
-    `(ROOT / "governance").glob("*.md")` — top level only, plus `bindings/README.md` (`BINDINGS`) and
-    `VERIFICATION` — and refuses a line containing `native_tool_conformance` without `NOT_ASSESSED` on the same
-    line, and `QUALIFIED_BY_DECISION_RECORD` anywhere in those files. This lane's five files sit in
-    `governance/relocation/` and are therefore outside the walk today; they were still checked against both
-    rules and pass. The same is true of any `governance/<subdir>/*.md` written by this wave, so wave 3 should
-    either widen the glob to `rglob` (and re-check the subdirectory prose) or state that nested governance
-    documents are ungoverned by design.
+11. **The governance prose gate is non-recursive too.** `tests/test_environment_record.py:638-643` walks
+    `(ROOT / "governance").glob("*.md")` — top level only, plus `bindings/README.md` — and refuses any line
+    naming the native-tool-conformance key without its unassessed qualifier on the same line; `:645-649` walks
+    the same set (plus `VERIFICATION`) and refuses the presence of the decision-record qualification token that
+    no external tool produced. Both constants are declared at `:111-112`. This lane's five files sit in
+    `governance/relocation/` and are therefore outside the walk today — they were still written to satisfy both
+    rules, and this paragraph deliberately paraphrases the second token instead of quoting it, because quoting
+    it is what the rule refuses. The same is true of any `governance/<subdir>/*.md` written by this wave, so
+    wave 3 should either widen the glob to `rglob` (and re-check the subdirectory prose) or state that nested
+    governance documents are ungoverned by design.
 
 ## 4. Ordered execution for wave 3
 
