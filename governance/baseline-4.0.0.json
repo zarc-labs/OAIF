@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "fc1a1297669ae1e5c54c4a0738b8d7d278dfa02c",
+  "source_revision": "93f83da01573c80384614d2b67beb931e3cae220",
   "last_settled_verdict_run": 50914001603,
   "last_settled_verdict_tests": 929,
   "last_settled_verdict_revision": "ecc5732910b31f8d948769e92dbae208250ad9d4",
@@ -164,8 +164,8 @@
     },
     {
       "path": "collection-4.0.0/README.md",
-      "sha256": "580a034fb1f7264f956e5b29af71bea3c2c9e3866352f4b9828fcb6ab7947d4e",
-      "size": 11400
+      "sha256": "366c1295690fc0914ab293e738dea7a1a9e47b2c6829666da274899b22935eaf",
+      "size": 12612
     },
     {
       "path": "collection-4.0.0/REVIEW-2026-12-22.md",
@@ -304,8 +304,8 @@
     },
     {
       "path": "collection-4.0.0/dialect4/README.md",
-      "sha256": "37575beb634ba8ed9d485a00831059a4cdafe0a40e7570a579c3d667de06d17b",
-      "size": 7516
+      "sha256": "78cc6749ea9aa4c5a195637cc812496d041b420f729b39694930ae6f3b5e2193",
+      "size": 11636
     },
     {
       "path": "collection-4.0.0/dialect4/bindings.py",
@@ -314,8 +314,8 @@
     },
     {
       "path": "collection-4.0.0/dialect4/check_contracts.py",
-      "sha256": "082252950c6cde7494c65f9b57ac1d62588a060d5a1012382104940265784af7",
-      "size": 2146
+      "sha256": "fe9f62d19aa45e5dd6e0ea5de64dead3679e0ab660d931efb47dace4d1d5998b",
+      "size": 2650
     },
     {
       "path": "collection-4.0.0/dialect4/cli.py",
@@ -334,8 +334,8 @@
     },
     {
       "path": "collection-4.0.0/dialect4/conformance.py",
-      "sha256": "c10e27aa3268c63b8d37ec66f481cf114d10ea7c2254de34b64d42665e791a2a",
-      "size": 5894
+      "sha256": "af0a3561608893e8d718d49e43be4c1b21cc6adb725ebca1ed7c16651878ce2c",
+      "size": 9265
     },
     {
       "path": "collection-4.0.0/dialect4/contracts/ecosystem_01.json",
@@ -463,6 +463,21 @@
       "size": 13998
     },
     {
+      "path": "collection-4.0.0/dialect4/engineering-conformance-corpus.jsonl",
+      "sha256": "0d81466007240c8e2766b1cd865446c4d3361405cced21b8c89529503dc84be7",
+      "size": 13805
+    },
+    {
+      "path": "collection-4.0.0/dialect4/engineering-contract.json",
+      "sha256": "2cfec91fdd4bcdc930d51bba82070e68146a506b13e79d17befc358013876a59",
+      "size": 13636
+    },
+    {
+      "path": "collection-4.0.0/dialect4/engineering-document-mapping.json",
+      "sha256": "280b5af9ff96bf06509ba136b643f89616651d390de300437d220cc0bd744a9a",
+      "size": 108939
+    },
+    {
       "path": "collection-4.0.0/dialect4/file_formats.py",
       "sha256": "220d930ffcb0f16270c4dc4f8ae3d62eeff479f1a8f83be91159f77c6238e462",
       "size": 3062
@@ -474,13 +489,13 @@
     },
     {
       "path": "collection-4.0.0/dialect4/generate_conformance.py",
-      "sha256": "8967bb1a12411d07ffebeb5f812d59c48239e77cd0ece9ea1ff65b5bfae29e49",
-      "size": 921
+      "sha256": "aaaff10d3c86d3b3c128d4a176e77a81e5358f996f2a5655603073c4f4c116d3",
+      "size": 1243
     },
     {
       "path": "collection-4.0.0/dialect4/model.py",
-      "sha256": "37f18ea60b9408291bff393d1e044c6b431843ad8b9a11554775fb4c9edbbc49",
-      "size": 14244
+      "sha256": "64ae9dd5c8fd54207359bbe9167f9b754a6a536e99668f0ae37256632802655a",
+      "size": 20829
     },
     {
       "path": "collection-4.0.0/dialect4/project.py",
@@ -489,23 +504,28 @@
     },
     {
       "path": "collection-4.0.0/dialect4/schema.json",
-      "sha256": "3b5af2ee3a3f2ccdebb888c9cccc8b08b77a080a2be8cbf38ef67f51430d8f94",
-      "size": 14106
+      "sha256": "e865f56cc128f09998a03bc854ee76e3f1c69fde606b5b8a26ceec95cb10964a",
+      "size": 14307
     },
     {
       "path": "collection-4.0.0/dialect4/sdk-js-runtime.mjs",
-      "sha256": "f844bea22d2f993dbd4e7cdcc64f341f4b91c63b46f21bb4b2bb2e97de54058c",
-      "size": 4156
+      "sha256": "fdf0cd39264ad93687d04790de098b2f04cb3a93cecd1ca9e6680f20a369fdc4",
+      "size": 6548
     },
     {
       "path": "collection-4.0.0/dialect4/sdk.py",
-      "sha256": "442f4b79b0a390b9df180174a956ee9f478c6f8016c3277bacf0ad9798259920",
-      "size": 7140
+      "sha256": "bde6049628f2ba69ebd95792912b8a7785c35246e7f21646b4f9454ef86e769e",
+      "size": 7586
     },
     {
       "path": "collection-4.0.0/dialect4/study-contract.json",
       "sha256": "757fbf87c94693c6b185621d5b20fe1525a5f16e26eb7addf7c794a2641bb96a",
       "size": 7802
+    },
+    {
+      "path": "collection-4.0.0/dialect4/syntax-classes.json",
+      "sha256": "31085b5b4a56cdd0a4f53b5d8c5081515ef7ba1ab609440beef10e4990fbc5c9",
+      "size": 19243
     },
     {
       "path": "collection-4.0.0/dialect4/test_behavior.py",
@@ -516,6 +536,16 @@
       "path": "collection-4.0.0/dialect4/test_dialect4.py",
       "sha256": "a084db920cf752ebcdb775fc8080b5592df80ceb377a587556b2a4c46d4938dd",
       "size": 12815
+    },
+    {
+      "path": "collection-4.0.0/dialect4/test_engineering.py",
+      "sha256": "4b868864fa11edfea80c674d0ea2581826821851d5be700910836ce7b27c6379",
+      "size": 17466
+    },
+    {
+      "path": "collection-4.0.0/generate_engineering.py",
+      "sha256": "fdf945e160a945add619c4666b637199f5880b184198e97bbc9ba593c1aeda88",
+      "size": 14692
     },
     {
       "path": "collection-4.0.0/manifest.json",
@@ -529,8 +559,8 @@
     },
     {
       "path": "collection-4.0.0/run_checks.py",
-      "sha256": "fdc18d651c871c2d76f2f34e0439978c52f5ad8bad91fedebce9a57d2453b9c0",
-      "size": 2303
+      "sha256": "fdea28107ba8b3e85d0d9f0437cd1797b522ecd35ddf0f078fb8e008417b7c92",
+      "size": 2390
     },
     {
       "path": "collection-4.0.0/standards-crosswalk.json",
@@ -594,8 +624,8 @@
     },
     {
       "path": "collection-4.0.0/test_layout.py",
-      "sha256": "832ba2f6f5c3476f2e64faeb0eb3ec0b618807268f812031317f59ad5d993118",
-      "size": 4748
+      "sha256": "3e3a493c3cd4b250261d80b67e4cb0f7520dd85fde39a08f513a5c819781c5e1",
+      "size": 5620
     },
     {
       "path": "collection-4.0.0/trace/ecosystem.json",
@@ -1184,8 +1214,8 @@
     },
     {
       "path": "governance/contract-only-scope.md",
-      "sha256": "a8ca354b03ddd4ed704660b7061036e985745c73a604542ddb9959cb67d674a7",
-      "size": 4394
+      "sha256": "90a6f8a6bff457e65b3b6c3045eac9337bfd5093b58d998d2028d6f886ec5c9d",
+      "size": 5256
     },
     {
       "path": "governance/design-freeze.md",
