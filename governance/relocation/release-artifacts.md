@@ -7,7 +7,7 @@ nothing here is built, pinned or published by this lane, and no reviewer or rele
 
 | # | Artifact | Contents at baseline | Authority that fixes it |
 | --- | --- | --- | --- |
-| A1 | **Specification bundle** | `specification/` 12 markdown files (architecture, assurance, core, engineering-guide, extensions, future-interoperability, interoperability, profiles, references, requirements, review-values, semantics) | `governance/design-freeze.md`; obligation rows `specification/requirements.md:1-115` |
+| A1 | **Specification bundle** | specification/ 12 markdown files (architecture, assurance, core, engineering-guide, extensions, future-interoperability, interoperability, profiles, references, requirements, review-values, semantics) | `governance/design-freeze.md`; obligation rows `specification/requirements.md:1-115` |
 | A2 | **Schemas** | 15 `*.schema.json` + `profiles.json` + `README.md` in `schemas/` | byte-locked by 560 digest pins; `schemas/interface.schema.json` is the dialect-3 authority |
 | A3 | **Conformance corpus** | `conformance/manifest.json` + 35 `conformance/vectors/*.json`; `tck/` 20 cases + 48 fixtures; `collection-4.0.0/dialect4/conformance-corpus.jsonl` 34 records | `oaif/tck.py`, `collection-4.0.0/dialect4/check_contracts.py:37` |
 | A4 | **Generated representations** | `sdk/` 13 language trees, each `manifest.json` + representation file(s) | `oaif/sdk.py`, entry point `python -m oaif.sdk build` |

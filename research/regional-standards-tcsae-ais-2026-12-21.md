@@ -54,7 +54,7 @@ All seven matching lines were read individually. Five belong to the single `INDI
 text pointing at "the listed AIS-140 target". One (line 1727) is a substring false positive:
 `CAISC` inside the `CHINA-LTE-V2X` scope contains the run `AIS`. A word-level Python extraction of
 row `id`/`name` fields returns exactly one row: `INDIA-AIS140`. There is no other AIS row, and at
-the base revision no AIS-158 or AIS-169 mention exists anywhere in `specification/`, `research/` or
+the base revision no AIS-158 or AIS-169 mention exists anywhere in specification/, research/ or
 the register (a re-probe after this record was written finds those tokens only inside this file).
 
 The prescribed repo-wide surface probe from the issue:

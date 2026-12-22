@@ -169,7 +169,7 @@ against a target, so the classification remains an authored claim, not a measure
 ## 6. Bridge and gateway patterns
 
 No bridge, gateway, translator or routing construct exists as data. Measured: `grep -ric "gateway"` over
-`collection-4.0.0/contracts/` matches only prose in `description` fields, and no key named gateway, bridge
+collection-4.0.0/contracts/ matches only prose in `description` fields, and no key named gateway, bridge
 or route appears in the used keyspace (root `description, format, id, members, types, version`; member
 `access, availability, description, kind, type`; type `base, fields, items, kind, max_bytes, max_items,
 range, unit, values, variants`). What exists instead:

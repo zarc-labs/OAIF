@@ -37,10 +37,10 @@ oaif/native_pins.py                               (STAYS, 114 lines)
    governance, research, schemas, sdk, specification, tck, tests`. `tools/` is absent, and
    `tests/test_packaging.py:218-226` only compares that tuple against directories that `oaif/*.py` names
    as a tracked-path literal (`tests/test_packaging.py:101-126` walks `PACKAGE.glob("*.py")`). Since the
-   archived lane is source-only and no surviving `oaif/` module names a file under `tools/`, the move
+   archived lane is source-only and no surviving oaif/ module names a file under `tools/`, the move
    adds nothing to `opened_data_directories` and **the packaging lock is unperturbed.** Measured precedent
    that this holds: `governance/completion-register.json` contains **0** occurrences of `tools/`, while
-   `collection-4.0.0` — also outside the tuple — is cited **0** times and named in **0** Python files.
+   collection-4.0.0 — also outside the tuple — is cited **0** times and named in **0** Python files.
 2. **Register bytes.** `governance/completion-register.json` has 267 B of headroom against
    `oaif/register.py:1633 PUBLICATION_LIMIT = MAX_BYTES * 3 // 4` = 786,432, and `:1746-1748` refuses on
    overflow. Only `oaif/native.py` (151 citations) and `oaif/native_pins.py` (129) of the 22 modules are
@@ -77,7 +77,7 @@ every reference-tool gate in the repository.** Measured:
 - `specification/architecture.md`'s "### Module inventory" currently carries **53 rows for the 53 `oaif/*.py`
   modules; 21 of them are `native*`** and `dds_types` is the 22nd (`L7`, dependee `models`).
   `test_inventory_covers_every_module_exactly_once:342-354` asserts the row set equals `module_names()`, so the
-  move deletes 21 normative rows from a `specification/` file — the directory this wave may not edit.
+  move deletes 21 normative rows from a specification/ file — the directory this wave may not edit.
 - Two of the six rows in the nested-import table are boundary edges (`oaif/native.py:268`,
   `oaif/native_accelerator.py:90`), and `:381` synthesises the measured path as `f"oaif/{source}.py"`, so a
   nested site that lands in `tools/` cannot be expressed in the table at all without changing the reader.
@@ -89,7 +89,7 @@ every reference-tool gate in the repository.** Measured:
 
 The honest reading is that `tools/` is cheap precisely because nothing looks there. If the owner accepts this
 destination, wave 3 must ship the §5 gate with its scan rooted at the **destination** directory alongside
-`oaif/`, plus the `specification/architecture.md` and `tests/test_architecture_inventory.py` amendments above,
+oaif/, plus the `specification/architecture.md` and `tests/test_architecture_inventory.py` amendments above,
 or the relocation converts 7,100 lines from "verified, and wrongly inside the contract" to "unverified, and
 quietly outside the reference-tool census". That trade is the owner's to make, not this lane's to assume.
 
@@ -118,7 +118,7 @@ quietly outside the reference-tool census". That trade is the owner's to make, n
 - Folding `tck/` under `conformance/` edits `oaif/contract.py:36`, the `ast.literal_eval` assertion at
   `.github/workflows/verify.yml:302-313,688-691`, `tck/kit.json`'s format strings and every fixture
   digest — and `tck/` is cited 60 times in the register on top of that. Expensive, cosmetic, deferred.
-- Renaming `collection-4.0.0/` → `contracts/` is nearly free of *packaging* coupling: 0 register
+- Renaming collection-4.0.0/ → `contracts/` is nearly free of *packaging* coupling: 0 register
   occurrences, 0 Python files contain the literal path (all uses are `HERE = Path(__file__).resolve().parent`),
   and no test asserts the directory name. Its cost is a different one entirely —
   `collection-4.0.0/test_layout.py:24-49` is a closed inventory of 46 named paths plus 25 contracts, 13

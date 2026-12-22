@@ -21,7 +21,7 @@ identifier and its own change trigger.
 | 5 | Conformance profile identity | `oaif.wire.PROFILE_VERSION`, bound from `GRAMMAR_IDENTITY` and re-exported by `oaif.models`, `oaif.native`, `oaif.profile_registry` and `oaif.register` | the profile set a slice conforms to changes |
 | 6 | Interface contract version | each contract document's own `version` field | that contract changes, and never because OAIF released |
 | 7 | External technology version | named pins that are other parties' numbers: `oaif.models.ASYNCAPI_SPEC_VERSION`, `oaif.profile_registry.FLATBUFFERS_SDK_VERSION`, `oaif.profile_registry.ONNXRUNTIME_SDK_SERIES`, `oaif.native_pins.ONNXRUNTIME_SDK_INPUT` | the upstream release is re-reviewed, and never on an OAIF bump |
-| 8 | Historical record version | identifiers frozen inside dated records: `v1.0.0` and `v3.0.0` mentions, the mission file name `governance/missions/oaif-3.0.0-global-sdv-mission.md`, `research/` rows | never; rewriting one falsifies the record that holds it |
+| 8 | Historical record version | identifiers frozen inside dated records: `v1.0.0` and `v3.0.0` mentions, the mission file name `governance/missions/oaif-3.0.0-global-sdv-mission.md`, research/ rows | never; rewriting one falsifies the record that holds it |
 
 Categories 1 and 2 share a value because a freeze record is addressed to the candidate it attests. They
 are listed separately because they are edited separately: the address is a file name a reader cites, and
@@ -35,7 +35,7 @@ name the same dialect. Category 3 is the declaration and categories 4 and 5 are 
 `oaif/__init__.py` declares two constants and no more: `__version__` for the release category and
 `GRAMMAR_IDENTITY` for the grammar category, with `GRAMMAR_MAJOR` derived from the second. Every other
 version value in the package is either read from one of those two or names something that is not OAIF's
-number at all. Nothing else in `oaif/` binds `__version__` or `GRAMMAR_IDENTITY`;
+number at all. Nothing else in oaif/ binds `__version__` or `GRAMMAR_IDENTITY`;
 `tests/test_version_authority.py` counts the declaration sites and refuses a second one.
 
 The two constants are written separately, not derived from one another, on purpose. A patch release
@@ -80,7 +80,7 @@ every derived identity site to survive it character for character.
    trees (`python -m oaif.sdk build`), the dialect-four projection
    (`python collection-4.0.0/dialect4/generate_collection.py`) and the
    governance records (`python -m oaif register-build`, `python -m oaif baseline-build`); the remainder
-   is hand-authored in `tck/`, `examples/`, `schemas/`, `conformance/`, `extensions/` and `specification/`.
+   is hand-authored in `tck/`, `examples/`, `schemas/`, `conformance/`, `extensions/` and specification/.
 
 A grammar change is meant to be expensive and visible. What the split removes is the cost of a release
 that changes no grammar, not the review a grammar change needs.

@@ -187,7 +187,7 @@ proposal text only — each is a draft catalog-row candidate, owner-gated.
   (out-of-domain, noncanonical, trailing-data refusals) but no slice declares
   an `errors` dictionary or an `outcomes` list.
 - Deepening adds (draft): error/outcome declaration profiles tied to the
-  GSDV-09 REFINE_EXISTING drafts (`research/global-sdv-coverage-2026-12-18/`),
+  GSDV-09 REFINE_EXISTING drafts (research/global-sdv-coverage-2026-12-18/),
   starting with the outcome vocabulary's already-pinned categories as the
   closed set — no new outcome category may be invented in a slice; wire codes,
   retries, correlation and deadline handling stay binding-side per

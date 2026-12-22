@@ -16,7 +16,7 @@ will later mistake for an authority.
 | **Independently authored normative spec** | A human or a delegated agent wrote the bytes *as the thing itself*; the file's own document declares it is what a checker validates against, and no generator in the tree can reproduce it. | The role that owns the artifact, through change control | It is the authority | `specification/architecture.md`, `specification/core.md`, `schemas/interface.schema.json`, the 25 files under `collection-4.0.0/contracts/` |
 | **Generated projection** | A declared generator entry point in this repository reproduces it byte-for-byte from a named source contract, and a digest pins it. | Nobody; you change the source and regenerate | Derived from its source, never independent | `sdk/*/manifest.json` and its representation files, 13 of 13 declaring `generator.entry_point` = `python -m oaif.sdk build` |
 | **Mirrored copy in a consuming repository** | Bytes reproduced from *another* repository's pinned revision, carried so the consumer can work offline. It has a pin, a digest and a vendor manifest pointing outward. | The consumer, only by re-vendoring from a new pinned revision | Upstream holds authority; the copy holds none | `C:\workspace\ZARC` → `docs/upstream/oaif-2.0.0/`, 5 prefixes, 26 artifacts, pinned to OAIF `932cdee` |
-| **Private implementation detail** | The artifact exists to make one repository's build, tests or runtime work, and its correctness is only meaningful inside that repository. | Its originating repository, freely | Its originating repository, exclusively | `oaif/` the reference checker and `tests/`, both named in ZARC's pin as `vendor_excludes` |
+| **Private implementation detail** | The artifact exists to make one repository's build, tests or runtime work, and its correctness is only meaningful inside that repository. | Its originating repository, freely | Its originating repository, exclusively | oaif/ the reference checker and `tests/`, both named in ZARC's pin as `vendor_excludes` |
 
 ### 1.1 The discriminator, stated as a question you can actually ask
 
@@ -56,7 +56,7 @@ grep -n 'SOURCE_CONTRACT' oaif/sdk.py                    -> 49, and 883, 935, 99
 ```
 
 `oaif/sdk.py:49` reads `SOURCE_CONTRACT = "examples/structured_data.yaml"`. Zero of 13 SDK manifests
-mention `collection-4.0.0/` and all 13 name a single `org.example.*` demo contract. Therefore:
+mention collection-4.0.0/ and all 13 name a single `org.example.*` demo contract. Therefore:
 
 - **The 13 SDK trees are projections of one example contract, not representations of the 25 shared
   contracts.** No consumer obtaining `sdk/RUST/` or `sdk/JAVA/` receives anything derived from the
@@ -93,9 +93,9 @@ git -C /c/workspace/ZARC show HEAD:docs/governance/oaif-2-0-0-candidate-pin.json
 
 Three consequences OAIF must honour:
 
-1. **The reference checker is OAIF's private detail.** `oaif/` is 53 tracked files
+1. **The reference checker is OAIF's private detail.** oaif/ is 53 tracked files
    (`git ls-files oaif | wc -l` → 53 at this baseline) and 21 of them are the native campaign the
-   design quarantines. A consumer that copies `oaif/` gets a validator it cannot maintain and a
+   design quarantines. A consumer that copies oaif/ gets a validator it cannot maintain and a
    runtime dependency on the upstream authoring framework. ZARC's pin already refuses it. OAIF must
    not accept a contribution whose premise is that a consumer forked the checker, and must not treat
    a consumer's differing checker as a contract divergence.
@@ -109,8 +109,8 @@ Three consequences OAIF must honour:
    made this commitment, and OAIF's side of it is to not ask ZARC to move that code upstream.
 
 The inverse also binds OAIF: `governance/completion-register.json`,
-`governance/baseline-4.0.0.json` and `research/` are OAIF's authoring and evidence machinery. They are
-not the shared contract. A consumer that vendors `governance/` — as ZARC's `vendor_prefixes` currently
+`governance/baseline-4.0.0.json` and research/ are OAIF's authoring and evidence machinery. They are
+not the shared contract. A consumer that vendors governance/ — as ZARC's `vendor_prefixes` currently
 does — is vendoring a directory that mixes shared authority (`release-gates.json`) with private
 records (the 786,165-byte register and the 559-digest freeze manifest, measured at
 `ls -l governance/completion-register.json`). Recording that as a defect against the vendor list, not
@@ -145,7 +145,7 @@ public surface module by module. Therefore:
   surface and a pinned `revision`.
 - **Studio's `sdk/` is not the same artifact class as Studio's vendored OAIF subset.** The pin records
   its vendored subset at `docs/upstream/…` / `examples/oaif-2.0.0/` (43 files, per its own record, with
-  no `governance/` directory) — an outward-facing mirror of another repository. `sdk/` is a generated
+  no governance/ directory) — an outward-facing mirror of another repository. `sdk/` is a generated
   *product* artifact of Studio itself. Conflating the two would put Studio's shipped SDK under OAIF's
   authority, which nothing supports.
 - **The same class applies to generated output inside OAIF**: the collection's 25 `dialect4/` copies,
@@ -176,9 +176,9 @@ in wave 3, joined to existing `OAIF2-*` obligation rows rather than adding new o
    {`OBTAINED_AT=…`, `SECONDARY_ONLY`, `NOT_OBTAINED`}, a named `owning_role`, and a `required_by`
    date; and requires every `OBTAINED_AT=` value to resolve to a real commit object reachable in the
    named sibling checkout. This is what stops the register decaying into plausible prose.
-4. **Private detail stays private.** *Assertion:* no file under `oaif/` or `tests/` is cited as the
-   *authority* for a contract's meaning anywhere in `specification/`, `schemas/` or
-   `collection-4.0.0/`. Prose may point at a checker for mechanics; authority must point at the
+4. **Private detail stays private.** *Assertion:* no file under oaif/ or `tests/` is cited as the
+   *authority* for a contract's meaning anywhere in specification/, `schemas/` or
+   collection-4.0.0/. Prose may point at a checker for mechanics; authority must point at the
    specification.
 
 ## 6. Two limitations of this document, stated plainly
@@ -186,7 +186,7 @@ in wave 3, joined to existing `OAIF2-*` obligation rows rather than adding new o
 - **Citations to `collection-4.0.0/…` are not machine-checked.** `tests/test_architecture_inventory.py:42-43`
   `CITATION` only recognises a `path:line` form whose first segment is one of
   `oaif, schemas, tests, specification, governance, research, bindings, conformance, .github`.
-  A citation into `collection-4.0.0/` is silently unchecked. Recorded as a wave-3 defect; where this
+  A citation into collection-4.0.0/ is silently unchecked. Recorded as a wave-3 defect; where this
   file's load-bearing claims could be anchored to an allowlisted prefix they were, and where they
   could not — as with the 25 contracts — they are not, and are marked by the command printed next to
   them instead.

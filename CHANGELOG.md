@@ -5,7 +5,7 @@ statement below is derived from Git objects and hosted records that a reader can
 commands are listed at the bottom of this file.
 
 This file records releases and the content waiting to become one. Design rationale belongs in
-`specification/`, decision records in `GOVERNANCE.md`, and the measured position of every open gap
+specification/, decision records in `GOVERNANCE.md`, and the measured position of every open gap
 in `docs/known-limitations.md`.
 
 ## Conventions
@@ -34,7 +34,7 @@ approved normative standard or production release".
 
 ### Added
 
-- An independent offline contract grammar and its own SDK trees under `collection-4.0.0/dialect4/`,
+- An independent offline contract grammar and its own SDK trees under collection-4.0.0/dialect4/,
   reached by `python collection-4.0.0/dialect4/check_contracts.py` without the historical
   reference validator (`a7c6830`).
 - A portable contract-only verification boundary, separating the checks that run from a checkout

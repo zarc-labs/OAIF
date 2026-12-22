@@ -27,7 +27,7 @@ A classification scheme was needed for the register. The options genuinely avail
 
 **B: `normative`, `informative`, `rationale`, `historical`, keyed per tracked path.**
 
-* `rationale` is separate because `research/` is 45 of the 560 paths and the target architecture treats
+* `rationale` is separate because research/ is 45 of the 560 paths and the target architecture treats
   it as a *live derivation input* that register rows generate from, not as an archive and not as a
   description of what an implementation must do. A binary scheme would have to call it `informative`
   and lose the distinction that matters most in a dispute: "this describes the rule" versus "this argues
@@ -56,5 +56,5 @@ A classification scheme was needed for the register. The options genuinely avail
   `governance/adr/derive-normative-status.py --check` exists so the cost is a rerun rather than a drift
   nobody notices.
 * A `CHECK_NOT_IMPLEMENTED` is recorded for wave 3: that every tracked path appears exactly once, that
-  every `review_status` is `NOT_RECORDED`, and that no `normative` row lives outside `specification/`,
+  every `review_status` is `NOT_RECORDED`, and that no `normative` row lives outside specification/,
   `schemas/`, the two rights records and the declared-suspension exception.

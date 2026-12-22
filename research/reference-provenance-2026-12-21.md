@@ -228,7 +228,7 @@ rows are attributions, not editions. The rate-limit row is a measurement limit, 
 ## What this finding does not claim
 
 * It does not claim that any binding, slice, state or qualification value moved. Nothing in
-  `bindings/catalog.json`, `oaif/`, `tests/` or `governance/` was touched;
+  `bindings/catalog.json`, oaif/, `tests/` or governance/ was touched;
   `specification/references.md` is byte-identical to the base commit.
 * It does not claim that any of the 13 `VERIFIED-EDITION` readings is the edition an admitted
   binding should pin; it claims only what each source said on 2026-12-21.

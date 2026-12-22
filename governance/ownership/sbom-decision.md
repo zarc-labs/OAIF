@@ -87,7 +87,7 @@ pattern and needs no change.
 Positive:
 
 1. No new contract identity, no new crosswalk family, no new catalog row. `bindings/catalog.json` and
-   `collection-4.0.0/` are frozen byte surfaces at this baseline and
+   collection-4.0.0/ are frozen byte surfaces at this baseline and
    `collection-4.0.0/test_layout.py:24-49` enforces a closed inventory with two-way set equality, so
    adding files inside the collection would break it. The exclusion costs nothing in digests.
 2. The GSDV-50 finding at `research/global-sdv-coverage-2026-12-18/dispositions.md:565` stays accurate.
@@ -124,8 +124,8 @@ Negative, and stated rather than minimized:
 
 ## Compliance and intended check
 
-`CHECK_NOT_IMPLEMENTED` — *Assertion:* no file under `collection-4.0.0/contracts/` or
-`collection-4.0.0/dialect4/contracts/` introduces a member or type whose name matches
+`CHECK_NOT_IMPLEMENTED` — *Assertion:* no file under collection-4.0.0/contracts/ or
+collection-4.0.0/dialect4/contracts/ introduces a member or type whose name matches
 `(^|_)(sbom|bill_of_materials|software_bom)(_|$)`, and any member carrying a `*_ref` field naming an
 external component standard also carries a `description` that names the external owner. *Would pass
 today* on the first half (0 occurrences) and *would fail* on the second half for the three

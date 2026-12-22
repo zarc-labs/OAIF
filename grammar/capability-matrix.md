@@ -9,7 +9,7 @@ migrated the capability yet. `externally-owned` rows name the owning authority. 
 not a failure here; a silent omission would be.
 
 Measured 2026-12-22 at baseline `b2e702d`, over the 25 normative contracts in
-`collection-4.0.0/contracts/` and their 25 projections in `collection-4.0.0/dialect4/contracts/`.
+collection-4.0.0/contracts/ and their 25 projections in collection-4.0.0/dialect4/contracts/.
 Nothing in this file certifies compliance and no reviewer is recorded.
 
 ## 0. Why the table has two directions
@@ -87,7 +87,7 @@ included in the re-measurement because the schema field is plural).
 | D3-43 | `-0` refusal as a canonical integer token | `contract.py:179` | enforced | `preserved` | D4 refuses it via `str(Fraction(v)) == v` (`model.py:51-52`) |
 | D3-44 | Member-name / type-name 80-char bound | `$defs/name` `maxLength: 80`, `contract.py:44` | enforced in schema only | `preserved` | D4 states it in the regex `{0,79}` and re-checks in code. Two owners of one number; ebnf N3 says the grammar must name one |
 
-## 2. Dialect-4 grammar capabilities (`collection-4.0.0/dialect4/`)
+## 2. Dialect-4 grammar capabilities (collection-4.0.0/dialect4/)
 
 | # | Dialect-4 capability | Where declared | Corpus use | Status | Basis / successor |
 | --- | --- | --- | --- | --- | --- |

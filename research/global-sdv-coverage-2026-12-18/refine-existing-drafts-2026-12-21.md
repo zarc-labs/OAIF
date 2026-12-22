@@ -33,7 +33,7 @@ carries 105 OAIF2 rows, all still proposed and unadmitted).
 ## Global admission note (applies to every entry below)
 
 Each entry is a **proposed** obligation-text delta only. `specification/requirements.md`,
-`specification/core.md` §7, `governance/` records and every obligation status are untouched
+`specification/core.md` §7, governance/ records and every obligation status are untouched
 and MUST NOT be edited on the strength of this document. Admission of any requirement change,
 any status flip, and any gate record is an owner-only act: `tests/test_release_gates.py`
 refuses an agent-authored decision record (`assertNotIn("agent", record["actor"].lower())`),
@@ -612,5 +612,5 @@ here). Structural blockers per row, taken from the CSV bracket tags:
 No admission, conformance, qualification, certification or acceptance is claimed anywhere in
 this document. All 105 OAIF2 register rows remain proposed and unadmitted. No
 reviewer/approver/signer/review-date identity is recorded. This document edits no
-`specification/` file, no `governance/` record and no obligation status; it proposes text and
+specification/ file, no governance/ record and no obligation status; it proposes text and
 the owner decides.

@@ -4,10 +4,10 @@ Authored 2026-12-22 against baseline `b2e702d79866ad94709fb7c55e52c2c57d22b25c` 
 Companion register: `governance/relocation/relocation-register.csv` (99 rows, built by
 `C:\workspace\oaif-recon\build_relocation-04.py`).
 
-**This document plans a move. It does not perform one.** No file in `oaif/`, `tests/`, `tools/`,
-`collection-4.0.0/` or `specification/` was touched by this lane, and none may be moved before WP-21
+**This document plans a move. It does not perform one.** No file in oaif/, `tests/`, `tools/`,
+collection-4.0.0/ or specification/ was touched by this lane, and none may be moved before WP-21
 executes in wave 3. The reason is a scheduling fact, not a design preference: wave 1's lane 1 holds
-16 modified modules in `oaif/` — including `oaif/__init__.py`, `oaif/register.py`, `oaif/tck.py`,
+16 modified modules in oaif/ — including `oaif/__init__.py`, `oaif/register.py`, `oaif/tck.py`,
 `oaif/sdk.py` — plus `specification/requirements.md` and `tests/test_version_authority.py`, uncommitted
 in a different worktree. A relocation now edits the same lines and destroys that work.
 
@@ -49,12 +49,12 @@ Register citations of boundary paths, measured with
 | 10 of the 14 `tests/test_native*.py` | 123 |
 | **total** | **403** |
 
-The other 11 modules, all 7 peers and `collection-4.0.0` are cited **zero** times: they move for free.
+The other 11 modules, all 7 peers and collection-4.0.0 are cited **zero** times: they move for free.
 Per-citation byte delta = `len(destination) − len(source)`. Against the 267 B ceiling:
 
 | Destination root | `oaif/native.py` | 10 test files | Total | Verdict |
 | --- | --- | --- | --- | --- |
-| stay in `oaif/`, `tests/` | 0 | 0 | **0 B** | fits |
+| stay in oaif/, `tests/` | 0 | 0 | **0 B** | fits |
 | `tools/` (6) | +151 | +123 | **+274 B** | **refused by 7 B** |
 | `docs/` (5) | 0 | −123 | **−123 B** | fits, wrong semantics |
 | `contracts/` (10) | +755 | +492 | +1,247 B | refused |
@@ -72,7 +72,7 @@ fact that should decide the destination, and it is not in the WP-21 text.
    through `ast.literal_eval`, and `tests/test_packaging.py:218-226` asserts
    `set(DATA_DIRS) == opened_data_directories(tracked())`. `opened_data_directories`
    (`tests/test_packaging.py:101-126`) only counts a directory that `oaif/*.py` names as a string literal
-   equal to a tracked path. Consequence: **any destination is safe for this lock only while no `oaif/`
+   equal to a tracked path. Consequence: **any destination is safe for this lock only while no oaif/
    module names a file inside it.** A new top-level directory is therefore admissible for archived,
    never-imported content, and inadmissible for anything the package reads back.
 2. **Pages gate, not a file move.** `tests/test_status.py:527-533` asserts
@@ -105,24 +105,24 @@ fact that should decide the destination, and it is not in the WP-21 text.
 7. **Import closure.** `oaif/native.py:25-224` imports all 20 `native_*` modules, plus `contract` and
    `wire`; every `native_*` module imports `native_ceremony` and `native_evidence`; `native_ceremony:20`
    imports `profile_registry` (authoring-side). The 21 modules are one strongly connected unit against
-   `oaif/` — they move as a block or not at all.
+   oaif/ — they move as a block or not at all.
 8. **The wheel.** `tests/test_packaging.py:307` pins `packages == ["oaif"]` and the release-artifact gate
-   refuses wheel members outside `oaif/` + `dist-info`. An archived lane is therefore **source-only**:
+   refuses wheel members outside oaif/ + `dist-info`. An archived lane is therefore **source-only**:
    after the move it is not installed, not importable from `oaif`, and not reachable by
    `unittest discover -s tests` (`.github/workflows/verify.yml:213`). Consolidated CI coverage falls from
    949 collected methods to **859**. This is the cost the destination decision must state, not hide.
-9. **The architecture inventory is 40% boundary, and its reader hard-codes `oaif/`.** Measured at `b2e702d`:
+9. **The architecture inventory is 40% boundary, and its reader hard-codes oaif/.** Measured at `b2e702d`:
    `specification/architecture.md` "### Module inventory" carries **53 rows for 53 `oaif/*.py` modules** and
    **21 of those rows are `native*`** (`dds_types` is row 22, at `L7`, dependee `models`); the boundary spans
    declared layers **L1, L2, L6, L7, L8**. Four assertions in `tests/test_architecture_inventory.py` move with
    them, none of which is a byte-count check the relocation can satisfy by renaming alone:
    `test_inventory_covers_every_module_exactly_once:342-354` compares the row set to `module_names()`
    (`:88-90`, non-recursive `PACKAGE.glob("*.py")`), so **21 rows must be deleted from a
-   `specification/` file in the same commit or the gate goes red**;
+   specification/ file in the same commit or the gate goes red**;
    `test_inventory_dependee_sets_match_the_measured_graph:356-362` compares the documented dependee sets to
    the measured intra-`oaif` graph, so every surviving module that imported a native module loses a dependee;
    `test_declared_nested_import_sites_are_the_only_nested_edges:375-390` builds the measured tuples as
-   `f"oaif/{source}.py"` at **`:381`** — a nested site that lands outside `oaif/` is inexpressible in the
+   `f"oaif/{source}.py"` at **`:381`** — a nested site that lands outside oaif/ is inexpressible in the
    table, and two of the six documented sites are boundary ones (`native → dds_types` at `oaif/native.py:268`,
    `native_accelerator → wire` at `oaif/native_accelerator.py:90`);
    `test_cited_paths_and_lines_resolve:481-499` iterates `LOAD_BEARING`, whose **4 of 14 keys are boundary
@@ -153,7 +153,7 @@ fact that should decide the destination, and it is not in the WP-21 text.
 
 Execute as one commit per step; steps 3–7 must not be split.
 
-0. **Wait.** Confirm lane 1's `oaif/` and `specification/` work is committed and merged into the recon
+0. **Wait.** Confirm lane 1's oaif/ and specification/ work is committed and merged into the recon
    branch, and re-measure every count in §1–§3 against the new baseline. This plan's numbers are pinned
    to `b2e702d` and expire the moment the tree moves.
 1. Land the boundary check of §5 **first, while it can still pass vacuously on a declared exemption list**,
@@ -163,7 +163,7 @@ Execute as one commit per step; steps 3–7 must not be split.
    filename. Keep `oaif/native_pins.py` out of it for the reason in §3.4.
 3. Create the destination directory (one new top-level directory, `NOT_RECORDED` for owner approval —
    see `destination-decision.md`) and `git mv` the 21 `oaif/native*.py` except `native_pins.py`, plus
-   `oaif/dds_types.py`, into it, preserving the `oaif/` subpath shape so per-citation deltas stay small.
+   `oaif/dds_types.py`, into it, preserving the oaif/ subpath shape so per-citation deltas stay small.
 4. Rewrite the moved modules' relative edges: `.contract`, `.wire`, `.profile_registry`, `.models` become
    absolute `oaif.*`; `.native_*` stay relative inside the relocated package. Do **not** copy
    `native_pins.py`: instead move the `ONNXRUNTIME_SDK_INPUT` / `ARROW_C_SDK_INPUT` / `FMI3_SDK_INPUT`
@@ -176,8 +176,8 @@ Execute as one commit per step; steps 3–7 must not be split.
 6. Update `tests/test_layer_contract.py:28-49` `LAYERS` (drop 21 members, keep `native_pins` at L0) and
    delete the now-satisfied exemptions at `tests/test_release_gates.py:231,236-239`. In the same commit edit
    `specification/architecture.md` (21 inventory rows + their dependee cells + any nested row, per §3.9) and
-   `tests/test_architecture_inventory.py` (`LOAD_BEARING` keys `:61-85`, the hard-coded `oaif/` prefix at
-   `:381`, and the `CITATION` allowlist at `:42-43`, per §3.10) — a `specification/` prose edit and a `tests/`
+   `tests/test_architecture_inventory.py` (`LOAD_BEARING` keys `:61-85`, the hard-coded oaif/ prefix at
+   `:381`, and the `CITATION` allowlist at `:42-43`, per §3.10) — a specification/ prose edit and a `tests/`
    edit, both lane-1-owned content, so this step cannot be done by the relocation lane alone.
 7. Update `specification/requirements.md`: for each relocated method either keep it under `tests/` (the
    recommended disposition — 10 of the 14 native suites have no reason to move) or cite it into the
@@ -228,7 +228,7 @@ than restated, so the exemption set is itself an assertion target rather than a 
 same body must run over the **destination** root as well, because nothing under `tools/` (or any other new
 top-level directory) is scanned by a single existing gate: `tests/test_architecture_inventory.py:88-90,134,304,436`
 and `tests/test_layer_contract.py:79-81` are all non-recursive over `PACKAGE = ROOT / "oaif"`, and a `grep`
-of `tests/*.py` for a `tools/` scan returns nothing. A gate that only ever looks at `oaif/` proves the
+of `tests/*.py` for a `tools/` scan returns nothing. A gate that only ever looks at oaif/ proves the
 boundary is clean **by exiting its field of view**, which is the failure mode this whole plan is written to
 avoid.
 

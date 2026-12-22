@@ -22,7 +22,7 @@ Three measured disconnects make this a gap rather than a relabelling exercise:
 2. `grep -rn "OAIF-CAN" specification/requirements.md | wc -l` → **0**. No statement cites a vector; no
    case file under `tck/cases/` names a vector either.
 3. The 14 §12 area labels are **SECONDARY_ONLY**: searching the 14 labels as written across
-   `specification/`, `governance/`, `conformance/`, `research/` and `tck/` yields hits for only 2 of them
+   specification/, governance/, `conformance/`, research/ and `tck/` yields hits for only 2 of them
    (`value representation`, `version compatibility`). Reproduce with
    `git grep -niI "unicode representation" b2e702d | wc -l` → 0. Counts are taken against the baseline
    commit `b2e702d` and not against the working tree, because this very document is one of the files that
@@ -164,7 +164,7 @@ against a rule the register has never written. Closing one requires a normative 
 2. **Every new case needs a statement, and today cannot carry one.** The reverse rule is what the map
    actually needs, and it is blocked mechanically: `oaif/tck.py:97` is a closed 13-field set, so a case
    file with a `statements` field is refused as an unknown field. **Proposed**, since this lane may not
-   edit `oaif/`: add one field to `CASE_FIELDS`, one validation that every element resolves to a §7
+   edit oaif/: add one field to `CASE_FIELDS`, one validation that every element resolves to a §7
    bullet, and one register-wide assertion that the set of cited ids equals the set of activities. Until
    that lands, direction B stays CANDIDATE and no ICS may claim a statement from a kit pass.
 3. **Adding to the kit is a four-way coupling.** A bullet, a check, a digest pin and a matched refusal
@@ -226,7 +226,7 @@ every one with `conformance: NOT_ASSESSED` and `rights: NOT_RECORDED`.
 
 1. For every `TCK-*` case id, exactly one §7 identifier is cited by the case record. Assertion wanted:
    `sorted(cited_ids_per_case) == sorted(case_ids)`, joining the existing `OAIF2-095` row. It requires the
-   `statements` field proposed in §5.2, so this check is blocked on an `oaif/` edit, not on authoring.
+   `statements` field proposed in §5.2, so this check is blocked on an oaif/ edit, not on authoring.
 2. No `test_tck_*` method name appears in a `specification/requirements.md` evidence column other than
    the rows for `OAIF2-094` and `OAIF2-095` unless a case cites that identifier. This is the merge rule of
    §5.1 pointed at the direction that currently has 103 unbridged rows.

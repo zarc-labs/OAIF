@@ -206,7 +206,7 @@ carry no force until an owner admits them:
 ## 7. Non-goals and what admission would require
 
 Non-goals: everything in §3's non-goal list; any suggestion that OAIF provides supervision; any
-discovery, wire or runtime artifact; any edit to `oaif/` code.
+discovery, wire or runtime artifact; any edit to oaif/ code.
 
 Admission would require, as owner acts: specification text and `$defs` enums for the six
 vocabularies; a decision on the fate of the prose `diagnostics.health_semantics` slot

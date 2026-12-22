@@ -15,19 +15,19 @@ OAIF is an interface and contract specification, not an implementation platform.
 
 ## Repository disposition at the current development stage
 
-The contract-only lane is the materialized independent 4.0.0 declarations, schema, value checker and fixtures in `collection-4.0.0/dialect4/`. Its standalone check requires Python and the existing JSON Schema library only. It deliberately does not import the source-dialect service, invoke a provider, compile a native SDK or require a legacy checkout. It is not a hardware or application qualification.
+The contract-only lane is the materialized independent 4.0.0 declarations, schema, value checker and fixtures in collection-4.0.0/dialect4/. Its standalone check requires Python and the existing JSON Schema library only. It deliberately does not import the source-dialect service, invoke a provider, compile a native SDK or require a legacy checkout. It is not a hardware or application qualification.
 
 | Area | Disposition |
 | --- | --- |
-| `schemas/`, `specification/`, `examples/`, `conformance/`, `tck/` | Candidate contract/reference material; reconcile dialect authorities before normative admission |
+| `schemas/`, specification/, `examples/`, `conformance/`, `tck/` | Candidate contract/reference material; reconcile dialect authorities before normative admission |
 | `bindings/` | Declarative mapping inventory; retain without implying implementation qualification |
-| `collection-4.0.0/contracts/` and `trace/` | Preserved source declarations and trace evidence; not the independent 4.0.0 dialect |
-| `collection-4.0.0/study/` | Preserved source-dialect declaration and synthetic example only |
-| `collection-4.0.0/test_fixtures/` | All local study reference providers and behavior examples; non-normative test-only code, not part of portable contract verification |
+| collection-4.0.0/contracts/ and `trace/` | Preserved source declarations and trace evidence; not the independent 4.0.0 dialect |
+| collection-4.0.0/study/ | Preserved source-dialect declaration and synthetic example only |
+| collection-4.0.0/test_fixtures/ | All local study reference providers and behavior examples; non-normative test-only code, not part of portable contract verification |
 | `sdk/` | Representation examples and language-specific evidence, not required for contract authoring |
 | `oaif/native*.py`, `tests/peers/`, native integration suites and `requirements-verification.txt` | Inherited technology-specific verification implementation; outside the contract-only lane, retained pending separate relocation and dependency review |
-| `governance/`, `research/`, historical review records | Preserve evidence and scope limitations |
-| `oaif/` outside `oaif/native*.py` (32 modules) and `tests/` outside the native and peer suites | The contract-only core: value and semantics rules, schema materialization, CLI, registers and their gates. In the lane; the portable check re-implements its own subset independently in `collection-4.0.0/dialect4/` rather than importing this package |
+| governance/, research/, historical review records | Preserve evidence and scope limitations |
+| oaif/ outside `oaif/native*.py` (32 modules) and `tests/` outside the native and peer suites | The contract-only core: value and semantics rules, schema materialization, CLI, registers and their gates. In the lane; the portable check re-implements its own subset independently in collection-4.0.0/dialect4/ rather than importing this package |
 | `.github/` (workflows, issue and pull-request templates, `dependabot.yml`) | Repository-hosting material, not contract content. Gated: workflow citations are pinned in `tests/test_architecture_inventory.py`, pin coverage in `tests/test_cli_surface.py` |
 | `extensions/` (record schema, records, register) | Extension framework reference material; declarative records only, no executable extension |
 | `tools/` | Single repository-local helper (`tools/native_headers.py`), outside the contract-only lane and outside the portable check |

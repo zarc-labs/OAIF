@@ -94,7 +94,7 @@ states "No row implies production certification."
 `oaif/sdk.py:49` sets `SOURCE_CONTRACT = "examples/structured_data.yaml"`. Every one of the 13 trees
 under `sdk/` — C, C++, C#, Go, Java, JavaScript, Kotlin, Python, Rust, Swift, TypeScript, WebAssembly,
 WIT/WASI — names `org.example.structured_data` as its contract in its manifest. **0 of 13 manifests
-reference the contract collection.** The reverse holds too: the string `collection-4.0.0` appears 0
+reference the contract collection.** The reverse holds too: the string collection-4.0.0 appears 0
 times anywhere under `sdk/`.
 
 Each manifest carries `declared_constructs: 13`. Across the 13 trees there are 160 mapping rows:
@@ -140,7 +140,7 @@ plus structural assertion only.
 
 ## 7. The third-party dependency inventory is not reproducible from a checkout
 
-`research/third-party-inventory-2026-12-20/` answers the inventory half of audit finding OAIF-QA-036.
+research/third-party-inventory-2026-12-20/ answers the inventory half of audit finding OAIF-QA-036.
 Its generator, `build_third_party_inventory.py`, requires `--cache CACHE`, a directory of PyPI JSON API
 records — and its own README states: "The snapshot is **not** committed, and neither is the free text
 inside it." No such cache exists anywhere in the tree. Running the generator from a fresh checkout
@@ -214,7 +214,7 @@ keeping it:
 
 A reconstructed ADR set would look like completeness and be fabrication, so the gap is carried open.
 Decisions are readable in `specification/architecture.md` and in the dated records under
-`governance/`; they are not individually numbered, dated, titled or statused.
+governance/; they are not individually numbered, dated, titled or statused.
 
 **Shows:** `specification/architecture.md:241`; absence of any ADR directory.
 
@@ -254,7 +254,7 @@ Measured at this revision:
 
 - `oaif/native*.py` is 21 modules totalling 7,100 lines.
 - `tests/peers/` is 655 lines across seven peers.
-- `oaif/` is 53 `.py` files, so the quarantined modules are a substantial share of the package.
+- oaif/ is 53 `.py` files, so the quarantined modules are a substantial share of the package.
 
 `governance/contract-only-scope.md:41` then refuses to let the table above read as completion: "The
 strict whole-repository boundary is **not yet satisfied**: retained integration code and
@@ -306,7 +306,7 @@ These are recorded because a green check that cannot fail is worse than a missin
   positive control at `:186-188` probes the function, not the reader, so it does not catch this.
 - `tests/test_cli_surface.py:83-84` builds `module_names()` from `PKG.glob("*.py")`, which is
   non-recursive, and the consuming test at `:699-711` sets no floor on the resulting census. A
-  subpackage under `oaif/` would be invisible to it, and an empty glob would not fail.
+  subpackage under oaif/ would be invisible to it, and an empty glob would not fail.
 - `tests/test_version_authority.py` scans only `IDENTITY_TREES = ("oaif", "schemas", "bindings",
   "examples", "governance")`. Root-level and `docs/` files fall outside the scan, so version-bearing
   prose added at the repository root — including `CHANGELOG.md` and this file — is ungated by that
