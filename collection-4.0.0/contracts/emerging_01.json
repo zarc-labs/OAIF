@@ -1,0 +1,854 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.emerging_01",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional emerging observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Labels": {
+      "kind": "sequence",
+      "items": "Label",
+      "max_items": 128
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "Measure_W_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "W"
+    },
+    "TEMN01Data": {
+      "kind": "record",
+      "fields": {
+        "compute_topology_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "interconnect_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "thermal_budget_w": {
+          "type": "Measure_W_Nonnegative",
+          "required": true
+        },
+        "benchmark_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TEMN01Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN01Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN01Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN01Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_W_h_Signed": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "-1000000000000000000",
+        "1000000000000000000"
+      ],
+      "unit": "W.h"
+    },
+    "TEMN02Data": {
+      "kind": "record",
+      "fields": {
+        "grid_service_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "energy_exchange_wh": {
+          "type": "Measure_W_h_Signed",
+          "required": true
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "feasibility": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TEMN02Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN02Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN02Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN02Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_ns_uint64": {
+      "kind": "scalar",
+      "base": "uint64",
+      "unit": "ns",
+      "range": [
+        "0",
+        "18446744073709551615"
+      ]
+    },
+    "TEMN03Data": {
+      "kind": "record",
+      "fields": {
+        "bearer_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "coverage_state": {
+          "type": "State",
+          "required": true
+        },
+        "estimated_latency_ns": {
+          "type": "Measure_ns_uint64",
+          "required": true
+        },
+        "handover_evidence_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TEMN03Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN03Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN03Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN03Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TEMN04Data": {
+      "kind": "record",
+      "fields": {
+        "robot_capability_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "task_category": {
+          "type": "Label",
+          "required": true
+        },
+        "simulated_handoff_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "assessment": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TEMN04Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN04Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN04Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN04Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_J_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "J"
+    },
+    "TEMN05Data": {
+      "kind": "record",
+      "fields": {
+        "accelerator_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "workload_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "energy_estimate_j": {
+          "type": "Measure_J_Nonnegative",
+          "required": true
+        },
+        "benchmark_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TEMN05Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN05Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN05Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN05Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TEMN06Data": {
+      "kind": "record",
+      "fields": {
+        "spatial_interface_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "interaction_modalities": {
+          "type": "Labels",
+          "required": true
+        },
+        "accessibility_review_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "feasibility": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TEMN06Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN06Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN06Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN06Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_W_h_kg_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "W.h/kg"
+    },
+    "TEMN07Data": {
+      "kind": "record",
+      "fields": {
+        "chemistry_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "measurement_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "energy_density_wh_per_kg": {
+          "type": "Measure_W_h_kg_Nonnegative",
+          "required": true
+        },
+        "feasibility": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TEMN07Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN07Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN07Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN07Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TEMN08Data": {
+      "kind": "record",
+      "fields": {
+        "charging_modality": {
+          "type": "Label",
+          "required": true
+        },
+        "alignment_readiness": {
+          "type": "State",
+          "required": true
+        },
+        "compatibility_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TEMN08Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN08Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN08Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN08Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TEMN09Data": {
+      "kind": "record",
+      "fields": {
+        "power_domain_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "resource_budget_w": {
+          "type": "Measure_W_Nonnegative",
+          "required": true
+        },
+        "simulated_policy_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TEMN09Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN09Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN09Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN09Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_bit_s_uint64": {
+      "kind": "scalar",
+      "base": "uint64",
+      "unit": "bit/s",
+      "range": [
+        "0",
+        "18446744073709551615"
+      ]
+    },
+    "TEMN10Data": {
+      "kind": "record",
+      "fields": {
+        "link_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "nominal_bandwidth_bps": {
+          "type": "Measure_bit_s_uint64",
+          "required": true
+        },
+        "availability": {
+          "type": "State",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TEMN10Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN10Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN10Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN10Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "chiplet_and_heterogeneous_compute_qualification_em_n01": {
+      "kind": "property",
+      "description": "Chiplet and heterogeneous compute qualification. Describe modular compute topologies, independent resource and thermal budgets, compatibility metadata and experimentally measurable integration constraints.",
+      "type": "TEMN01Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "chiplet_and_heterogeneous_compute_qualification_em_n01_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN01Observation",
+      "availability": "optional"
+    },
+    "vehicle_to_grid_energy_infrastructure_research_em_n02": {
+      "kind": "property",
+      "description": "Vehicle-to-grid energy infrastructure research. Model coordinated energy services, session constraints, grid signals and consumer preferences with independent electrical safety boundaries.",
+      "type": "TEMN02Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "vehicle_to_grid_energy_infrastructure_research_em_n02_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN02Observation",
+      "availability": "optional"
+    },
+    "satellite_and_terrestrial_connectivity_profiles_em_n03": {
+      "kind": "property",
+      "description": "Satellite and terrestrial connectivity profiles. Define bearer-independent availability, latency, cost and roaming semantics including intermittent satellite coverage and terrestrial handover.",
+      "type": "TEMN03Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "satellite_and_terrestrial_connectivity_profiles_em_n03_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN03Observation",
+      "availability": "optional"
+    },
+    "vehicle_and_service_robot_collaboration_em_n04": {
+      "kind": "property",
+      "description": "Vehicle and service robot collaboration. Define bounded task handoffs between vehicles, service robots and facilities with explicit capabilities, permissions and human supervision.",
+      "type": "TEMN04Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "vehicle_and_service_robot_collaboration_em_n04_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN04Observation",
+      "availability": "optional"
+    },
+    "neuromorphic_computing_feasibility_em_n05": {
+      "kind": "property",
+      "description": "Neuromorphic computing feasibility. Investigate event-driven accelerator workloads, hardware-neutral adapters and accuracy/energy/latency tradeoffs for non-safety-critical workloads.",
+      "type": "TEMN05Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "neuromorphic_computing_feasibility_em_n05_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN05Observation",
+      "availability": "optional"
+    },
+    "spatial_and_immersive_cockpit_research_em_n06": {
+      "kind": "property",
+      "description": "Spatial and immersive cockpit research. Prototype non-driving immersive interfaces, spatial accessibility, device profiles and interaction evaluation.",
+      "type": "TEMN06Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "spatial_and_immersive_cockpit_research_em_n06_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN06Observation",
+      "availability": "optional"
+    },
+    "solid_state_and_future_battery_chemistry_profiles_em_n07": {
+      "kind": "property",
+      "description": "Solid-state and future battery chemistry profiles. Extend chemistry-neutral battery descriptions with material and measurement provenance, operating envelopes and emerging chemistry metadata.",
+      "type": "TEMN07Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "solid_state_and_future_battery_chemistry_profiles_em_n07_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN07Observation",
+      "availability": "optional"
+    },
+    "automated_and_wireless_charging_interoperability_em_n08": {
+      "kind": "property",
+      "description": "Automated and wireless charging interoperability. Model charging modality, alignment readiness, session authorization and explicit unavailable or incompatible outcomes.",
+      "type": "TEMN08Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "automated_and_wireless_charging_interoperability_em_n08_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN08Observation",
+      "availability": "optional"
+    },
+    "software_defined_electrical_power_distribution_research_em_n09": {
+      "kind": "property",
+      "description": "Software-defined electrical power distribution research. Model configurable power-domain policies, resource budgets and independent protective boundaries in a virtual electrical network.",
+      "type": "TEMN09Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "software_defined_electrical_power_distribution_research_em_n09_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN09Observation",
+      "availability": "optional"
+    },
+    "optical_in_vehicle_communication_profiles_em_n10": {
+      "kind": "property",
+      "description": "Optical in-vehicle communication profiles. Describe optical link capabilities, bandwidth, latency, environmental constraints, redundancy and diagnostic data.",
+      "type": "TEMN10Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "optical_in_vehicle_communication_profiles_em_n10_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN10Observation",
+      "availability": "optional"
+    }
+  }
+}

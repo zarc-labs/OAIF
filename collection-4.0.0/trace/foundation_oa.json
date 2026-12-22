@@ -1,0 +1,570 @@
+{
+  "format": "oaif.collection.trace/4.0.0",
+  "status": "DRAFT",
+  "items": [
+    {
+      "id": "FUT-WP-OA-01",
+      "title": "General semantic type and payload bindings",
+      "repo": "OAIF",
+      "number": 399,
+      "url": "https://github.com/zarc-labs/OAIF/issues/399",
+      "scope": "Deliver general semantic type and payload bindings as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** OA-001–003, OA-014; O-01, O-03, O-15\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** oaif/value.py; oaif/contract.py; governance/capability-matrix.json",
+      "related": "",
+      "source_acceptance": "- [ ] Round-trip nested and boundary-value fixtures across ≥2 independent target implementations; validate dimensional conversions and incompatible units; reject overflow, invalid shapes, incompatible optionality and unsupported mandatory mappings.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_oa_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_oa_01",
+      "member": "general_semantic_type_and_payload_bindings_fut_wp_oa_01",
+      "event": "general_semantic_type_and_payload_bindings_fut_wp_oa_01_event",
+      "data_type": "TFUTWPOA01Data",
+      "field_semantics": {
+        "semantic_type_ref": {
+          "type": "Id",
+          "meaning": "semantic type ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "payload_schema_ref": {
+          "type": "Id",
+          "meaning": "payload schema ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "canonical_digest": {
+          "type": "Digest",
+          "meaning": "canonical digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "value_domain": {
+          "type": "Label",
+          "meaning": "value domain",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-OA-02",
+      "title": "Service, actions, property and outcome contracts",
+      "repo": "OAIF",
+      "number": 402,
+      "url": "https://github.com/zarc-labs/OAIF/issues/402",
+      "scope": "Deliver service, actions, property and outcome contracts as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** OA-004–005, OA-007; O-11–12\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** oaif/contract.py; oaif/outcome.py; oaif/wire.py",
+      "related": "",
+      "source_acceptance": "- [ ] Test success, error, cancellation, timeout, invalid state and denied effects against native peers; document observable behavior and every unsupported mode.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_oa_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_oa_01",
+      "member": "service_actions_property_and_outcome_contracts_fut_wp_oa_02",
+      "event": "service_actions_property_and_outcome_contracts_fut_wp_oa_02_event",
+      "data_type": "TFUTWPOA02Data",
+      "field_semantics": {
+        "service_ref": {
+          "type": "Id",
+          "meaning": "service ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "interaction_kind": {
+          "type": "Label",
+          "meaning": "interaction kind",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "outcome_profile": {
+          "type": "Label",
+          "meaning": "outcome profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "contract_revision": {
+          "type": "Id",
+          "meaning": "contract revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-OA-03",
+      "title": "Streaming, timing and QoS interoperability",
+      "repo": "OAIF",
+      "number": 403,
+      "url": "https://github.com/zarc-labs/OAIF/issues/403",
+      "scope": "Deliver streaming, timing and qos interoperability as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** OA-006, OA-009; O-09, O-16\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** oaif/contract.py; specification/assurance.md",
+      "related": "",
+      "source_acceptance": "- [ ] Exercise gaps, reorder, overload, expiry and bounded queues; measure end-to-end timing with uncertainty for declared profiles, independently repeat on a native peer.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_oa_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_oa_01",
+      "member": "streaming_timing_and_qos_interoperability_fut_wp_oa_03",
+      "event": "streaming_timing_and_qos_interoperability_fut_wp_oa_03_event",
+      "data_type": "TFUTWPOA03Data",
+      "field_semantics": {
+        "stream_ref": {
+          "type": "Id",
+          "meaning": "stream ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "delivery_profile": {
+          "type": "Label",
+          "meaning": "delivery profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "freshness_ns": {
+          "type": "Measure_ns_uint64",
+          "meaning": "freshness ns",
+          "unit": "ns",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "latency_budget_ns": {
+          "type": "Measure_ns_uint64",
+          "meaning": "latency budget ns",
+          "unit": "ns",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-OA-04",
+      "title": "State, lifecycle and compatibility negotiation",
+      "repo": "OAIF",
+      "number": 404,
+      "url": "https://github.com/zarc-labs/OAIF/issues/404",
+      "scope": "Deliver state, lifecycle and compatibility negotiation as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** OA-008, OA-011; O-04, O-12, O-29\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** oaif/contract.py; oaif/interop.py",
+      "related": "",
+      "source_acceptance": "- [ ] Demonstrate compatible and incompatible version pairs; round-trip state, restart and rollback in an admitted simulation; prove no silent downgrade or loss.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_oa_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_oa_01",
+      "member": "state_lifecycle_and_compatibility_negotiation_fut_wp_oa_04",
+      "event": "state_lifecycle_and_compatibility_negotiation_fut_wp_oa_04_event",
+      "data_type": "TFUTWPOA04Data",
+      "field_semantics": {
+        "contract_ref": {
+          "type": "Id",
+          "meaning": "contract ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "state_model_ref": {
+          "type": "Id",
+          "meaning": "state model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "compatibility": {
+          "type": "State",
+          "meaning": "compatibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "lifecycle_stage": {
+          "type": "Label",
+          "meaning": "lifecycle stage",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-OA-05",
+      "title": "Provider discovery and composition contracts",
+      "repo": "OAIF",
+      "number": 401,
+      "url": "https://github.com/zarc-labs/OAIF/issues/401",
+      "scope": "Deliver provider discovery and composition contracts as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** OA-010, OA-015; O-05, O-20, O-28\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** oaif/interop.py; specification/interoperability.md",
+      "related": "",
+      "source_acceptance": "- [ ] Test independent discovery participants in an isolated test environment; stale, incompatible and untrusted offers fail closed; verify composed contracts preserve required behavior.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_oa_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_oa_01",
+      "member": "provider_discovery_and_composition_contracts_fut_wp_oa_05",
+      "event": "provider_discovery_and_composition_contracts_fut_wp_oa_05_event",
+      "data_type": "TFUTWPOA05Data",
+      "field_semantics": {
+        "provider_ref": {
+          "type": "Id",
+          "meaning": "provider ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "capability_refs": {
+          "type": "Labels",
+          "meaning": "capability refs",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "composition_ref": {
+          "type": "Id",
+          "meaning": "composition ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "match_status": {
+          "type": "State",
+          "meaning": "match status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-OA-06",
+      "title": "Native format import/export and semantic mapping",
+      "repo": "OAIF",
+      "number": 400,
+      "url": "https://github.com/zarc-labs/OAIF/issues/400",
+      "scope": "Deliver native format import/export and semantic mapping as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** OA-012, OA-015; O-02, O-07\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** oaif/models.py; bindings/catalog.json",
+      "related": "",
+      "source_acceptance": "- [ ] Use legally authorized third-party fixture files and native tools; round-trip or report exact semantic loss; reject unsafe/unrepresentable mandatory semantics.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_oa_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_oa_01",
+      "member": "native_format_import_export_and_semantic_mapping_fut_wp_oa_06",
+      "event": "native_format_import_export_and_semantic_mapping_fut_wp_oa_06_event",
+      "data_type": "TFUTWPOA06Data",
+      "field_semantics": {
+        "source_format": {
+          "type": "Label",
+          "meaning": "source format",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "target_format": {
+          "type": "Label",
+          "meaning": "target format",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "mapping_ref": {
+          "type": "Id",
+          "meaning": "mapping ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "loss_assessment": {
+          "type": "State",
+          "meaning": "loss assessment",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-OA-07",
+      "title": "Multilingual SDK and code generation",
+      "repo": "OAIF",
+      "number": 405,
+      "url": "https://github.com/zarc-labs/OAIF/issues/405",
+      "scope": "Deliver multilingual sdk and code generation as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** OA-013; O-06, O-08\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** bindings/README.md; oaif/models.py",
+      "related": "",
+      "source_acceptance": "- [ ] Generate and build representative client/provider bindings in multiple language families; reproducible output and independent build tests; invalid generated contracts refused.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_oa_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_oa_01",
+      "member": "multilingual_sdk_and_code_generation_fut_wp_oa_07",
+      "event": "multilingual_sdk_and_code_generation_fut_wp_oa_07_event",
+      "data_type": "TFUTWPOA07Data",
+      "field_semantics": {
+        "language_profile": {
+          "type": "Label",
+          "meaning": "language profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "sdk_revision": {
+          "type": "Id",
+          "meaning": "sdk revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "generated_artifact_digest": {
+          "type": "Digest",
+          "meaning": "generated artifact digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "verification_ref": {
+          "type": "Id",
+          "meaning": "verification ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-OA-08",
+      "title": "Complete global binding catalogue",
+      "repo": "OAIF",
+      "number": 406,
+      "url": "https://github.com/zarc-labs/OAIF/issues/406",
+      "scope": "Deliver complete global binding catalogue as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** OA-018; O-30\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** bindings/catalog.json; existing #373, #349, #353",
+      "related": "",
+      "source_acceptance": "- [ ] Inventory every catalogue ID; implement and exercise each legally feasible profile; record exact rights/spec/access/hardware blocker for each remaining one without counting it complete.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_oa_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_oa_01",
+      "member": "complete_global_binding_catalogue_fut_wp_oa_08",
+      "event": "complete_global_binding_catalogue_fut_wp_oa_08_event",
+      "data_type": "TFUTWPOA08Data",
+      "field_semantics": {
+        "technology_target": {
+          "type": "Label",
+          "meaning": "technology target",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "binding_profile": {
+          "type": "Id",
+          "meaning": "binding profile",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "reference_slice_ref": {
+          "type": "Id",
+          "meaning": "reference slice ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "qualification": {
+          "type": "State",
+          "meaning": "qualification",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-OA-09",
+      "title": "Independent native conformance and physical qualification",
+      "repo": "OAIF",
+      "number": 407,
+      "url": "https://github.com/zarc-labs/OAIF/issues/407",
+      "scope": "Deliver independent native conformance and physical qualification as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** OA-016–017, OA-019–020; O-18, O-21\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** governance/external-qualification-plan.md; existing #362, #366",
+      "related": "",
+      "source_acceptance": "- [ ] Publish exact peer/toolchain/target versions, test verdicts and refusal cases; independent evidence for each target; no full qualification claim for blocked targets.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_oa_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_oa_01",
+      "member": "independent_native_conformance_and_physical_qualification_fut_wp_oa_09",
+      "event": "independent_native_conformance_and_physical_qualification_fut_wp_oa_09_event",
+      "data_type": "TFUTWPOA09Data",
+      "field_semantics": {
+        "target_profile": {
+          "type": "Id",
+          "meaning": "target profile",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "independent_lab_ref": {
+          "type": "Id",
+          "meaning": "independent lab ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "evidence_digest": {
+          "type": "Digest",
+          "meaning": "evidence digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "qualification": {
+          "type": "State",
+          "meaning": "qualification",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-OA-10",
+      "title": "Formal semantic contract and knowledge graph",
+      "repo": "OAIF",
+      "number": 409,
+      "url": "https://github.com/zarc-labs/OAIF/issues/409",
+      "scope": "Deliver formal semantic contract and knowledge graph as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** FT-001–003, FT-004; O-03, O-22\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** specification/core.md; specification/future-interoperability.md",
+      "related": "",
+      "source_acceptance": "- [ ] Define formal semantics and invariants; show independent model validators agree on valid and contradictory compositions; version graph and mappings with provenance.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_oa_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_oa_01",
+      "member": "formal_semantic_contract_and_knowledge_graph_fut_wp_oa_10",
+      "event": "formal_semantic_contract_and_knowledge_graph_fut_wp_oa_10_event",
+      "data_type": "TFUTWPOA10Data",
+      "field_semantics": {
+        "semantic_graph_ref": {
+          "type": "Id",
+          "meaning": "semantic graph ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "rule_set_ref": {
+          "type": "Id",
+          "meaning": "rule set ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "proof_evidence_ref": {
+          "type": "Id",
+          "meaning": "proof evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "verification": {
+          "type": "State",
+          "meaning": "verification",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-OA-11",
+      "title": "Embodied AI, humanoid and accelerator contracts",
+      "repo": "OAIF",
+      "number": 408,
+      "url": "https://github.com/zarc-labs/OAIF/issues/408",
+      "scope": "Deliver embodied ai, humanoid and accelerator contracts as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** FT-005–006; O-10, O-13, O-17, O-19, O-23–26\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** specification/profiles.md; examples/robot_observation.yaml",
+      "related": "",
+      "source_acceptance": "- [ ] Publish domain profiles with bounded simulation examples and conformance vectors; validate units, limits, uncertainty, data ownership and refusal of unspecified capabilities.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_oa_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_oa_02",
+      "member": "embodied_ai_humanoid_and_accelerator_contracts_fut_wp_oa_11",
+      "event": "embodied_ai_humanoid_and_accelerator_contracts_fut_wp_oa_11_event",
+      "data_type": "TFUTWPOA11Data",
+      "field_semantics": {
+        "embodiment_profile": {
+          "type": "Id",
+          "meaning": "embodiment profile",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "model_ref": {
+          "type": "Id",
+          "meaning": "model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "accelerator_profile": {
+          "type": "Label",
+          "meaning": "accelerator profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "assurance_ref": {
+          "type": "Id",
+          "meaning": "assurance ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-OA-12",
+      "title": "Digital twin, assurance and evolution contracts",
+      "repo": "OAIF",
+      "number": 410,
+      "url": "https://github.com/zarc-labs/OAIF/issues/410",
+      "scope": "Deliver digital twin, assurance and evolution contracts as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** FT-007; O-14, O-27, O-29–30\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** specification/assurance.md; specification/future-interoperability.md",
+      "related": "",
+      "source_acceptance": "- [ ] Demonstrate versioned twin exchanges, change-impact trace and incompatible evolution refusal; distinguish assurance evidence from certification; normative admission only through established authority.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_oa_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_oa_02",
+      "member": "digital_twin_assurance_and_evolution_contracts_fut_wp_oa_12",
+      "event": "digital_twin_assurance_and_evolution_contracts_fut_wp_oa_12_event",
+      "data_type": "TFUTWPOA12Data",
+      "field_semantics": {
+        "twin_ref": {
+          "type": "Id",
+          "meaning": "twin ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "contract_revision": {
+          "type": "Id",
+          "meaning": "contract revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "assurance_case_ref": {
+          "type": "Id",
+          "meaning": "assurance case ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "evolution_status": {
+          "type": "State",
+          "meaning": "evolution status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    }
+  ]
+}

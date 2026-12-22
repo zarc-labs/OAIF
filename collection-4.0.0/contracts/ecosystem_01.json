@@ -1,0 +1,804 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.ecosystem_01",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional ecosystem observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Digest": {
+      "kind": "bytes",
+      "max_bytes": 32
+    },
+    "Labels": {
+      "kind": "sequence",
+      "items": "Label",
+      "max_items": 128
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TXRN01Data": {
+      "kind": "record",
+      "fields": {
+        "passport_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "vehicle_pseudonym": {
+          "type": "Id",
+          "required": true
+        },
+        "hardware_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "software_digest": {
+          "type": "Digest",
+          "required": true
+        }
+      }
+    },
+    "TXRN01Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN01Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN01Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN01Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TXRN02Data": {
+      "kind": "record",
+      "fields": {
+        "application_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "required_capabilities": {
+          "type": "Labels",
+          "required": true
+        },
+        "compatible_profiles": {
+          "type": "Labels",
+          "required": true
+        },
+        "portability": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TXRN02Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN02Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN02Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN02Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TXRN03Data": {
+      "kind": "record",
+      "fields": {
+        "identity_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "identity_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "lifecycle_stage": {
+          "type": "Label",
+          "required": true
+        },
+        "trust_assessment_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TXRN03Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN03Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN03Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN03Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TXRN04Data": {
+      "kind": "record",
+      "fields": {
+        "requirement_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "production_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "field_evidence_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "trace_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TXRN04Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN04Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN04Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN04Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TXRN05Data": {
+      "kind": "record",
+      "fields": {
+        "variant_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "component_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility_ruleset": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TXRN05Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN05Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN05Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN05Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TXRN06Data": {
+      "kind": "record",
+      "fields": {
+        "replacement_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "capability_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        },
+        "verification_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TXRN06Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN06Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN06Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN06Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TXRN07Data": {
+      "kind": "record",
+      "fields": {
+        "change_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "affected_contract_refs": {
+          "type": "Labels",
+          "required": true
+        },
+        "impact_assessment_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "review_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TXRN07Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN07Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN07Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN07Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TXRN08Data": {
+      "kind": "record",
+      "fields": {
+        "collaboration_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "artifact_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "participant_roles": {
+          "type": "Labels",
+          "required": true
+        },
+        "review_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TXRN08Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN08Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN08Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN08Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TXRN09Data": {
+      "kind": "record",
+      "fields": {
+        "graph_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "ontology_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "relation_category": {
+          "type": "Label",
+          "required": true
+        },
+        "provenance_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TXRN09Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN09Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN09Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN09Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TXRN10Data": {
+      "kind": "record",
+      "fields": {
+        "market_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "applicability_ruleset": {
+          "type": "Id",
+          "required": true
+        },
+        "assessment": {
+          "type": "State",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TXRN10Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN10Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN10Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN10Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "software_defined_vehicle_passport_xr_n01": {
+      "kind": "property",
+      "description": "Software-defined vehicle passport. Integrate hardware/software/configuration identities, component passport data, evidence and lifecycle state; OAIF schemas, ZARC lifecycle records and Studio views.",
+      "type": "TXRN01Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "software_defined_vehicle_passport_xr_n01_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN01Observation",
+      "availability": "optional"
+    },
+    "oem_independent_vehicle_application_portability_xr_n02": {
+      "kind": "property",
+      "description": "OEM-independent vehicle application portability. Portable application capability contracts and conformance profiles spanning approved virtual manufacturer/platform representations without proprietary claims.",
+      "type": "TXRN02Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "oem_independent_vehicle_application_portability_xr_n02_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN02Observation",
+      "availability": "optional"
+    },
+    "digital_vehicle_identity_throughout_lifecycle_xr_n03": {
+      "kind": "property",
+      "description": "Digital vehicle identity throughout lifecycle. Consistent scoped vehicle/component identity, as-designed/as-built/as-serviced linkage, versioning and privacy-preserving records.",
+      "type": "TXRN03Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "digital_vehicle_identity_throughout_lifecycle_xr_n03_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN03Observation",
+      "availability": "optional"
+    },
+    "engineering_to_factory_to_field_traceability_xr_n04": {
+      "kind": "property",
+      "description": "Engineering-to-factory-to-field traceability. Connect interface contracts, requirements, build, end-of-line result, field observation and service evidence via exact revision IDs.",
+      "type": "TXRN04Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "engineering_to_factory_to_field_traceability_xr_n04_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN04Observation",
+      "availability": "optional"
+    },
+    "automatic_vehicle_variant_compatibility_assessment_xr_n05": {
+      "kind": "property",
+      "description": "Automatic vehicle variant compatibility assessment. OAIF option constraints, ZARC compatibility evaluator and Studio configurator for vehicle product line changes.",
+      "type": "TXRN05Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "automatic_vehicle_variant_compatibility_assessment_xr_n05_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN05Observation",
+      "availability": "optional"
+    },
+    "verified_hardware_replacement_interoperability_xr_n06": {
+      "kind": "property",
+      "description": "Verified hardware replacement interoperability. Component identity, capability and compatibility contracts, controlled replacement planning and virtual validation across manufacturers/variants.",
+      "type": "TXRN06Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "verified_hardware_replacement_interoperability_xr_n06_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN06Observation",
+      "availability": "optional"
+    },
+    "continuous_software_update_impact_analysis_xr_n07": {
+      "kind": "property",
+      "description": "Continuous software update impact analysis. Trace component dependencies, variants, safety assumptions, feature availability, tests and lifecycle impact before simulated rollout.",
+      "type": "TXRN07Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "continuous_software_update_impact_analysis_xr_n07_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN07Observation",
+      "availability": "optional"
+    },
+    "distributed_supplier_engineering_collaboration_xr_n08": {
+      "kind": "property",
+      "description": "Distributed supplier engineering collaboration. Versioned cross-tier contract and evidence exchange, selective disclosure, provenance, independent recipient review and workflow handoff.",
+      "type": "TXRN08Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "distributed_supplier_engineering_collaboration_xr_n08_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN08Observation",
+      "availability": "optional"
+    },
+    "automotive_digital_knowledge_graph_xr_n09": {
+      "kind": "property",
+      "description": "Automotive digital knowledge graph. Connect components, interfaces, software, variants, requirements, measurements and lifecycle evidence through versioned semantic identities.",
+      "type": "TXRN09Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "automotive_digital_knowledge_graph_xr_n09_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN09Observation",
+      "availability": "optional"
+    },
+    "regional_vehicle_market_applicability_engine_xr_n10": {
+      "kind": "property",
+      "description": "Regional vehicle-market applicability engine. Maintain versioned jurisdiction/vehicle-category/standards applicability and evidence obligations, distinguishing legal vs voluntary vs contractual scope. Advisory only.",
+      "type": "TXRN10Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "regional_vehicle_market_applicability_engine_xr_n10_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN10Observation",
+      "availability": "optional"
+    }
+  }
+}

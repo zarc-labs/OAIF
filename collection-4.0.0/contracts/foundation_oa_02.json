@@ -1,0 +1,203 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.foundation_oa_02",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional foundation oa observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPOA11Data": {
+      "kind": "record",
+      "fields": {
+        "embodiment_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "accelerator_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "assurance_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPOA11Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPOA11Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPOA11Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPOA11Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPOA12Data": {
+      "kind": "record",
+      "fields": {
+        "twin_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "contract_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "assurance_case_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "evolution_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPOA12Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPOA12Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPOA12Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPOA12Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "embodied_ai_humanoid_and_accelerator_contracts_fut_wp_oa_11": {
+      "kind": "property",
+      "description": "Embodied AI, humanoid and accelerator contracts. Deliver embodied ai, humanoid and accelerator contracts as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** FT-005–006; O-10, O-13, O-17, O-19, O-23–26\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** specification/profiles.md; examples/robot_observation.yaml",
+      "type": "TFUTWPOA11Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "embodied_ai_humanoid_and_accelerator_contracts_fut_wp_oa_11_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPOA11Observation",
+      "availability": "optional"
+    },
+    "digital_twin_assurance_and_evolution_contracts_fut_wp_oa_12": {
+      "kind": "property",
+      "description": "Digital twin, assurance and evolution contracts. Deliver digital twin, assurance and evolution contracts as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** FT-007; O-14, O-27, O-29–30\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** specification/assurance.md; specification/future-interoperability.md",
+      "type": "TFUTWPOA12Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "digital_twin_assurance_and_evolution_contracts_fut_wp_oa_12_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPOA12Observation",
+      "availability": "optional"
+    }
+  }
+}

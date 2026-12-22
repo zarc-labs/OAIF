@@ -1,0 +1,831 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_01",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional vehicle lifecycle observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Digest": {
+      "kind": "bytes",
+      "max_bytes": 32
+    },
+    "Labels": {
+      "kind": "sequence",
+      "items": "Label",
+      "max_items": 128
+    },
+    "Fraction": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1"
+      ],
+      "unit": "1"
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TZAN01Data": {
+      "kind": "record",
+      "fields": {
+        "power_domain_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_state": {
+          "type": "Label",
+          "required": true
+        },
+        "dependent_domains": {
+          "type": "Labels",
+          "required": true
+        },
+        "transition_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TZAN01Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN01Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN01Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN01Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_ns_uint64": {
+      "kind": "scalar",
+      "base": "uint64",
+      "unit": "ns",
+      "range": [
+        "0",
+        "18446744073709551615"
+      ]
+    },
+    "Measure_W_h_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "W.h"
+    },
+    "TZAN02Data": {
+      "kind": "record",
+      "fields": {
+        "wake_reason": {
+          "type": "Label",
+          "required": true
+        },
+        "predicted_window_ns": {
+          "type": "Measure_ns_uint64",
+          "required": true
+        },
+        "confidence": {
+          "type": "Fraction",
+          "required": true
+        },
+        "energy_budget_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "required": true
+        }
+      }
+    },
+    "TZAN02Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN02Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN02Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN02Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN03Data": {
+      "kind": "record",
+      "fields": {
+        "node_id": {
+          "type": "Id",
+          "required": true
+        },
+        "dependencies": {
+          "type": "Labels",
+          "required": true
+        },
+        "startup_phase": {
+          "type": "Label",
+          "required": true
+        },
+        "readiness": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TZAN03Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN03Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN03Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN03Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN04Data": {
+      "kind": "record",
+      "fields": {
+        "campaign_id": {
+          "type": "Id",
+          "required": true
+        },
+        "component_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        },
+        "validation_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TZAN04Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN04Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN04Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN04Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN05Data": {
+      "kind": "record",
+      "fields": {
+        "configuration_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "expected_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "consistency": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TZAN05Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN05Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN05Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN05Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN06Data": {
+      "kind": "record",
+      "fields": {
+        "vehicle_pseudonym": {
+          "type": "Id",
+          "required": true
+        },
+        "hardware_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "software_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "configuration_digest": {
+          "type": "Digest",
+          "required": true
+        }
+      }
+    },
+    "TZAN06Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN06Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN06Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN06Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN07Data": {
+      "kind": "record",
+      "fields": {
+        "component_id": {
+          "type": "Id",
+          "required": true
+        },
+        "supported_revisions": {
+          "type": "Labels",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        },
+        "assessment_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TZAN07Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN07Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN07Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN07Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN08Data": {
+      "kind": "record",
+      "fields": {
+        "replacement_id": {
+          "type": "Id",
+          "required": true
+        },
+        "component_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        },
+        "provisioning_evidence_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TZAN08Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN08Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN08Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN08Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN09Data": {
+      "kind": "record",
+      "fields": {
+        "diagnostic_family": {
+          "type": "Label",
+          "required": true
+        },
+        "diagnostic_code": {
+          "type": "Label",
+          "required": true
+        },
+        "observed_severity": {
+          "type": "Label",
+          "required": true
+        },
+        "availability": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TZAN09Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN09Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN09Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN09Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN10Data": {
+      "kind": "record",
+      "fields": {
+        "subsystem": {
+          "type": "Label",
+          "required": true
+        },
+        "health": {
+          "type": "State",
+          "required": true
+        },
+        "observation_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "last_observed_ns": {
+          "type": "Measure_ns_uint64",
+          "required": true
+        }
+      }
+    },
+    "TZAN10Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN10Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN10Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN10Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "vehicle_wide_power_state_coordination_za_n01": {
+      "kind": "property",
+      "description": "Vehicle-wide power-state coordination. Versioned power-state model across ECUs and providers, dependencies, wake/sleep windows and independent safety constraints; simulate heterogeneous nodes.",
+      "type": "TZAN01Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "vehicle_wide_power_state_coordination_za_n01_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN01Observation",
+      "availability": "optional"
+    },
+    "predictive_vehicle_wake_up_and_sleep_management_za_n02": {
+      "kind": "property",
+      "description": "Predictive vehicle wake-up and sleep management. Forecast service demand using authorized historical/synthetic patterns; power budget, wake latency, user availability and deterministic fallback.",
+      "type": "TZAN02Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "predictive_vehicle_wake_up_and_sleep_management_za_n02_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN02Observation",
+      "availability": "optional"
+    },
+    "vehicle_wide_startup_sequencing_and_dependency_management_za_n03": {
+      "kind": "property",
+      "description": "Vehicle-wide startup sequencing and dependency management. Dependency graph, boot ordering, readiness, timeouts, resource arbitration, degraded modes and startup evidence.",
+      "type": "TZAN03Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "vehicle_wide_startup_sequencing_and_dependency_management_za_n03_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN03Observation",
+      "availability": "optional"
+    },
+    "coordinated_multi_ecu_software_update_orchestration_za_n04": {
+      "kind": "property",
+      "description": "Coordinated multi-ECU software update orchestration. Declarative campaign graph, dependency and compatibility checks, staged simulation, atomic/rollback intent, approval and evidence; align AUTOSAR UCM/Uptane principles.",
+      "type": "TZAN04Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "coordinated_multi_ecu_software_update_orchestration_za_n04_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN04Observation",
+      "availability": "optional"
+    },
+    "vehicle_wide_software_configuration_consistency_za_n05": {
+      "kind": "property",
+      "description": "Vehicle-wide software configuration consistency. Compare exact installed component manifests with approved vehicle variant baseline and compatibility constraints; preserve observations separately from expectations.",
+      "type": "TZAN05Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "vehicle_wide_software_configuration_consistency_za_n05_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN05Observation",
+      "availability": "optional"
+    },
+    "per_vehicle_software_configuration_fingerprint_za_n06": {
+      "kind": "property",
+      "description": "Per-vehicle software configuration fingerprint. Canonical identity of resolved component/configuration versions and scoped software/hardware manifests; privacy-preserving identifier with exact provenance.",
+      "type": "TZAN06Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "per_vehicle_software_configuration_fingerprint_za_n06_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN06Observation",
+      "availability": "optional"
+    },
+    "long_term_software_and_hardware_compatibility_management_za_n07": {
+      "kind": "property",
+      "description": "Long-term software and hardware compatibility management. Lifecycle support windows, compatibility matrices, dependency end-of-life, migration plans, variant policy and maintained test profiles.",
+      "type": "TZAN07Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "long_term_software_and_hardware_compatibility_management_za_n07_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN07Observation",
+      "availability": "optional"
+    },
+    "controlled_replacement_ecu_provisioning_za_n08": {
+      "kind": "property",
+      "description": "Controlled replacement ECU provisioning. Authorized replacement workflow model, component identity, compatibility check, configuration transfer, consent and audit evidence; simulated provisioning only initially.",
+      "type": "TZAN08Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "controlled_replacement_ecu_provisioning_za_n08_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN08Observation",
+      "availability": "optional"
+    },
+    "oem_independent_diagnostic_service_abstraction_za_n09": {
+      "kind": "property",
+      "description": "OEM-independent diagnostic service abstraction. Read-only diagnostic observation abstraction, code/status/history metadata, OEM-neutral adapters and provenance; rights-cleared descriptions; avoid arbitrary vehicle operations.",
+      "type": "TZAN09Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "oem_independent_diagnostic_service_abstraction_za_n09_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN09Observation",
+      "availability": "optional"
+    },
+    "continuous_vehicle_health_assessment_za_n10": {
+      "kind": "property",
+      "description": "Continuous vehicle health assessment. Combine bounded observations, diagnostic status, freshness, known limitations and component health indicators with reproducible assessment rules.",
+      "type": "TZAN10Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "continuous_vehicle_health_assessment_za_n10_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN10Observation",
+      "availability": "optional"
+    }
+  }
+}

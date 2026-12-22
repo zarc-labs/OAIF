@@ -1,0 +1,355 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.foundation_st_02",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional foundation st observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Digest": {
+      "kind": "bytes",
+      "max_bytes": 32
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPST11Data": {
+      "kind": "record",
+      "fields": {
+        "design_candidate": {
+          "type": "Id",
+          "required": true
+        },
+        "model_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "evaluation_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "human_review": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPST11Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPST11Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPST11Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPST11Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPST12Data": {
+      "kind": "record",
+      "fields": {
+        "collaboration_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "variant_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "deployment_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "review_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPST12Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPST12Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPST12Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPST12Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPST13Data": {
+      "kind": "record",
+      "fields": {
+        "replay_manifest": {
+          "type": "Digest",
+          "required": true
+        },
+        "analysis_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "review_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPST13Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPST13Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPST13Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPST13Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPST14Data": {
+      "kind": "record",
+      "fields": {
+        "platform_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "xr_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "delivery_artifact_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "verification_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPST14Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPST14Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPST14Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPST14Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "ai_assisted_engineering_and_design_exploration_fut_wp_st_11": {
+      "kind": "property",
+      "description": "AI-assisted engineering and design exploration. Deliver ai-assisted engineering and design exploration as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P2 (proposed; owner may reprioritize)\n**Feature coverage:** S-13–14, S-17–18, S-33, S-36, FT-023–024, FT-026–027\n**Audit baseline:** [ZARC-Studio remote main at 2026-12-22](https://github.com/zarc-labs/ZARC-Studio/tree/fa0444b7fe961452581d42aa6e1ffef66db2dd36)\n**Evidence / existing work:** core/assistant-policy.mjs; docs/ai-provider-contract.md",
+      "type": "TFUTWPST11Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "ai_assisted_engineering_and_design_exploration_fut_wp_st_11_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPST11Observation",
+      "availability": "optional"
+    },
+    "collaboration_variants_and_multidomain_deployment_fut_wp_st_12": {
+      "kind": "property",
+      "description": "Collaboration, variants and multidomain deployment. Deliver collaboration, variants and multidomain deployment as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P2 (proposed; owner may reprioritize)\n**Feature coverage:** ST-024; S-26, S-32, S-38–39\n**Audit baseline:** [ZARC-Studio remote main at 2026-12-22](https://github.com/zarc-labs/ZARC-Studio/tree/fa0444b7fe961452581d42aa6e1ffef66db2dd36)\n**Evidence / existing work:** collaboration/collaboration.mjs; existing #874",
+      "type": "TFUTWPST12Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "collaboration_variants_and_multidomain_deployment_fut_wp_st_12_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPST12Observation",
+      "availability": "optional"
+    },
+    "replay_analysis_and_engineering_evidence_lifecycle_fut_wp_st_13": {
+      "kind": "property",
+      "description": "Replay, analysis and engineering evidence lifecycle. Deliver replay, analysis and engineering evidence lifecycle as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P2 (proposed; owner may reprioritize)\n**Feature coverage:** S-04, S-07, S-24–25, S-29, S-35, S-40\n**Audit baseline:** [ZARC-Studio remote main at 2026-12-22](https://github.com/zarc-labs/ZARC-Studio/tree/fa0444b7fe961452581d42aa6e1ffef66db2dd36)\n**Evidence / existing work:** evidence/; existing #885; docs/verification.md",
+      "type": "TFUTWPST13Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "replay_analysis_and_engineering_evidence_lifecycle_fut_wp_st_13_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPST13Observation",
+      "availability": "optional"
+    },
+    "cross_platform_delivery_and_xr_engineering_fut_wp_st_14": {
+      "kind": "property",
+      "description": "Cross-platform delivery and XR engineering. Deliver cross-platform delivery and xr engineering as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P2 (proposed; owner may reprioritize)\n**Feature coverage:** ST-023, ST-025; S-26\n**Audit baseline:** [ZARC-Studio remote main at 2026-12-22](https://github.com/zarc-labs/ZARC-Studio/tree/fa0444b7fe961452581d42aa6e1ffef66db2dd36)\n**Evidence / existing work:** docs/platform-support-declaration.json; existing #877/#888",
+      "type": "TFUTWPST14Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "cross_platform_delivery_and_xr_engineering_fut_wp_st_14_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPST14Observation",
+      "availability": "optional"
+    }
+  }
+}

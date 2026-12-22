@@ -1,0 +1,853 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.engineering_twin_01",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional engineering twin observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Labels": {
+      "kind": "sequence",
+      "items": "Label",
+      "max_items": 128
+    },
+    "Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ]
+    },
+    "Fraction": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1"
+      ],
+      "unit": "1"
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TSTN01Data": {
+      "kind": "record",
+      "fields": {
+        "configuration_id": {
+          "type": "Id",
+          "required": true
+        },
+        "variant_id": {
+          "type": "Id",
+          "required": true
+        },
+        "selected_options": {
+          "type": "Labels",
+          "required": true
+        },
+        "validation": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TSTN01Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN01Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN01Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN01Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN02Data": {
+      "kind": "record",
+      "fields": {
+        "architecture_a": {
+          "type": "Id",
+          "required": true
+        },
+        "architecture_b": {
+          "type": "Id",
+          "required": true
+        },
+        "comparison_metrics": {
+          "type": "Labels",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN02Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN02Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN02Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN02Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_m_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "m"
+    },
+    "TSTN03Data": {
+      "kind": "record",
+      "fields": {
+        "layout_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "harness_length_m": {
+          "type": "Measure_m_Nonnegative",
+          "required": true
+        },
+        "component_count": {
+          "type": "uint32",
+          "required": true
+        },
+        "constraint_result": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TSTN03Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN03Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN03Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN03Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN04Data": {
+      "kind": "record",
+      "fields": {
+        "harness_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "connector_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "validation_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "result": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TSTN04Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN04Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN04Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN04Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_V_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "V"
+    },
+    "Measure_W_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "W"
+    },
+    "TSTN05Data": {
+      "kind": "record",
+      "fields": {
+        "network_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "nominal_voltage_v": {
+          "type": "Measure_V_Nonnegative",
+          "required": true
+        },
+        "estimated_load_w": {
+          "type": "Measure_W_Nonnegative",
+          "required": true
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN05Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN05Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN05Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN05Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_W_h_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "W.h"
+    },
+    "TSTN06Data": {
+      "kind": "record",
+      "fields": {
+        "pack_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "cell_count": {
+          "type": "uint32",
+          "required": true
+        },
+        "capacity_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "required": true
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN06Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN06Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN06Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN06Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN07Data": {
+      "kind": "record",
+      "fields": {
+        "cycle_count": {
+          "type": "uint32",
+          "required": true
+        },
+        "capacity_retention": {
+          "type": "Fraction",
+          "required": true
+        },
+        "aging_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN07Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN07Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN07Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN07Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN08Data": {
+      "kind": "record",
+      "fields": {
+        "motor_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "inverter_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "estimated_efficiency": {
+          "type": "Fraction",
+          "required": true
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN08Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN08Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN08Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN08Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN09Data": {
+      "kind": "record",
+      "fields": {
+        "powertrain_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "drive_cycle_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "estimated_consumption": {
+          "type": "Nonnegative",
+          "required": true
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN09Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN09Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN09Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN09Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN10Data": {
+      "kind": "record",
+      "fields": {
+        "chassis_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "suspension_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "scenario_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "validation": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TSTN10Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN10Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN10Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN10Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "virtual_vehicle_product_configurator_st_n01": {
+      "kind": "property",
+      "description": "Virtual vehicle product configurator. Model vehicle variants, powertrains, packages, capabilities, constraints and architecture implications using OAIF contracts.",
+      "type": "TSTN01Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "virtual_vehicle_product_configurator_st_n01_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN01Observation",
+      "availability": "optional"
+    },
+    "vehicle_architecture_comparison_across_generations_st_n02": {
+      "kind": "property",
+      "description": "Vehicle architecture comparison across generations. Visual side-by-side ECU/zonal topology, services, networking, compute, wiring, resources and change impact.",
+      "type": "TSTN02Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "vehicle_architecture_comparison_across_generations_st_n02_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN02Observation",
+      "availability": "optional"
+    },
+    "automatic_ecu_placement_and_wiring_harness_optimization_st_n03": {
+      "kind": "property",
+      "description": "Automatic ECU placement and wiring harness optimization. Constrained design-space exploration for ECU placement, cable length, topology, mass, cost and approved electrical rules; advisory only.",
+      "type": "TSTN03Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "automatic_ecu_placement_and_wiring_harness_optimization_st_n03_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN03Observation",
+      "availability": "optional"
+    },
+    "electrical_wiring_and_connector_validation_st_n04": {
+      "kind": "property",
+      "description": "Electrical wiring and connector validation. Model connector pinouts, net continuity, direction, voltage class, current budget and compatible mating metadata; no physical wiring instructions.",
+      "type": "TSTN04Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "electrical_wiring_and_connector_validation_st_n04_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN04Observation",
+      "availability": "optional"
+    },
+    "v_12_v_24_v_48_v_and_high_voltage_network_modeling_st_n05": {
+      "kind": "property",
+      "description": "12 V, 24 V, 48 V and high-voltage network modeling. Virtual voltage domains, loads, topology, power conversion and isolation boundaries using safety assumptions and model provenance.",
+      "type": "TSTN05Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "v_12_v_24_v_48_v_and_high_voltage_network_modeling_st_n05_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN05Observation",
+      "availability": "optional"
+    },
+    "battery_cell_module_and_pack_simulation_st_n06": {
+      "kind": "property",
+      "description": "Battery cell, module and pack simulation. Hierarchical pack models, SOC/SOH state, thermal and electrical properties, parameter bounds and fidelity levels.",
+      "type": "TSTN06Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "battery_cell_module_and_pack_simulation_st_n06_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN06Observation",
+      "availability": "optional"
+    },
+    "battery_aging_and_charging_cycle_simulation_st_n07": {
+      "kind": "property",
+      "description": "Battery aging and charging cycle simulation. Model cycling and calendar-aging assumptions, workload, temperature and estimated degradation, with uncertainty.",
+      "type": "TSTN07Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "battery_aging_and_charging_cycle_simulation_st_n07_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN07Observation",
+      "availability": "optional"
+    },
+    "electric_motor_and_inverter_simulation_st_n08": {
+      "kind": "property",
+      "description": "Electric motor and inverter simulation. Virtual motor/inverter energy and efficiency maps, operating modes, interfaces and thermal/resource observations.",
+      "type": "TSTN08Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "electric_motor_and_inverter_simulation_st_n08_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN08Observation",
+      "availability": "optional"
+    },
+    "hybrid_and_conventional_powertrain_simulation_st_n09": {
+      "kind": "property",
+      "description": "Hybrid and conventional powertrain simulation. Model engine and hybrid modes, fuel/energy use, transmission and mode-transition observations via OAIF.",
+      "type": "TSTN09Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "hybrid_and_conventional_powertrain_simulation_st_n09_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN09Observation",
+      "availability": "optional"
+    },
+    "multibody_chassis_and_suspension_simulation_st_n10": {
+      "kind": "property",
+      "description": "Multibody chassis and suspension simulation. Parameterized vehicle mass, joints, suspension, tire/contact assumptions, kinematics and model fidelity.",
+      "type": "TSTN10Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "multibody_chassis_and_suspension_simulation_st_n10_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN10Observation",
+      "availability": "optional"
+    }
+  }
+}

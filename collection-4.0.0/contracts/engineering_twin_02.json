@@ -1,0 +1,830 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.engineering_twin_02",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional engineering twin observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Digest": {
+      "kind": "bytes",
+      "max_bytes": 32
+    },
+    "Labels": {
+      "kind": "sequence",
+      "items": "Label",
+      "max_items": 128
+    },
+    "Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ]
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TSTN11Data": {
+      "kind": "record",
+      "fields": {
+        "tire_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "road_surface_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "friction_estimate": {
+          "type": "Nonnegative",
+          "required": true
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN11Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN11Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN11Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN11Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN12Data": {
+      "kind": "record",
+      "fields": {
+        "cockpit_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "display_profiles": {
+          "type": "Labels",
+          "required": true
+        },
+        "interaction_profiles": {
+          "type": "Labels",
+          "required": true
+        },
+        "evaluation_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN12Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN12Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN12Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN12Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_W_h_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "W.h"
+    },
+    "TSTN13Data": {
+      "kind": "record",
+      "fields": {
+        "thermal_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "zone_count": {
+          "type": "uint32",
+          "required": true
+        },
+        "estimated_energy_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "required": true
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN13Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN13Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN13Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN13Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN14Data": {
+      "kind": "record",
+      "fields": {
+        "component_candidate": {
+          "type": "Id",
+          "required": true
+        },
+        "cost_estimate": {
+          "type": "Nonnegative",
+          "required": true
+        },
+        "currency": {
+          "type": "Label",
+          "required": true
+        },
+        "qualification_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN14Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN14Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN14Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN14Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN15Data": {
+      "kind": "record",
+      "fields": {
+        "factory_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "process_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "measurement_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "verification": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TSTN15Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN15Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN15Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN15Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN16Data": {
+      "kind": "record",
+      "fields": {
+        "odd_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "environment_classes": {
+          "type": "Labels",
+          "required": true
+        },
+        "scenario_constraints": {
+          "type": "Labels",
+          "required": true
+        },
+        "validation": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TSTN16Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN16Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN16Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN16Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN17Data": {
+      "kind": "record",
+      "fields": {
+        "odd_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "covered_scenarios": {
+          "type": "uint32",
+          "required": true
+        },
+        "target_scenarios": {
+          "type": "uint32",
+          "required": true
+        },
+        "coverage_evidence": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN17Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN17Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN17Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN17Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN18Data": {
+      "kind": "record",
+      "fields": {
+        "sensor_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "sensor_kind": {
+          "type": "Label",
+          "required": true
+        },
+        "scenario_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "sample_manifest": {
+          "type": "Digest",
+          "required": true
+        }
+      }
+    },
+    "TSTN18Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN18Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN18Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN18Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_m_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "m"
+    },
+    "TSTN19Data": {
+      "kind": "record",
+      "fields": {
+        "sensor_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "calibration_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "alignment_error_m": {
+          "type": "Measure_m_Nonnegative",
+          "required": true
+        },
+        "verification": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TSTN19Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN19Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN19Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN19Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN20Data": {
+      "kind": "record",
+      "fields": {
+        "scenario_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "weather_class": {
+          "type": "Label",
+          "required": true
+        },
+        "visibility_m": {
+          "type": "Measure_m_Nonnegative",
+          "required": true
+        },
+        "road_surface": {
+          "type": "Label",
+          "required": true
+        }
+      }
+    },
+    "TSTN20Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN20Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN20Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN20Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "tire_and_road_interaction_modeling_st_n11": {
+      "kind": "property",
+      "description": "Tire and road interaction modeling. Tire and surface model variants, contact parameters, ambient conditions and observable uncertainty; no road-driving control claim.",
+      "type": "TSTN11Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "tire_and_road_interaction_modeling_st_n11_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN11Observation",
+      "availability": "optional"
+    },
+    "virtual_cockpit_and_infotainment_testing_st_n12": {
+      "kind": "property",
+      "description": "Virtual cockpit and infotainment testing. Simulate cockpit capabilities, display/audio availability, navigation prompts, accessibility and occupant preferences with data-source labeling.",
+      "type": "TSTN12Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "virtual_cockpit_and_infotainment_testing_st_n12_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN12Observation",
+      "availability": "optional"
+    },
+    "whole_vehicle_climate_and_thermal_simulation_st_n13": {
+      "kind": "property",
+      "description": "Whole-vehicle climate and thermal simulation. Multi-zone cabin, HVAC, ambient, battery/powertrain heat and energy coupling through admissible model interfaces.",
+      "type": "TSTN13Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "whole_vehicle_climate_and_thermal_simulation_st_n13_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN13Observation",
+      "availability": "optional"
+    },
+    "hardware_selection_and_cost_optimization_st_n14": {
+      "kind": "property",
+      "description": "Hardware selection and cost optimization. Compare authorized component catalogues, compute/memory/energy requirements, BOM and lifecycle support; model cost assumptions explicitly.",
+      "type": "TSTN14Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "hardware_selection_and_cost_optimization_st_n14_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN14Observation",
+      "availability": "optional"
+    },
+    "virtual_manufacturing_and_end_of_line_validation_st_n15": {
+      "kind": "property",
+      "description": "Virtual manufacturing and end-of-line validation. Create virtual factory test fixtures, as-built identity, measurement sequence, calibration and evidence handoff.",
+      "type": "TSTN15Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "virtual_manufacturing_and_end_of_line_validation_st_n15_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN15Observation",
+      "availability": "optional"
+    },
+    "operational_design_domain_visual_editor_st_n16": {
+      "kind": "property",
+      "description": "Operational design domain visual editor. Visual authoring of ODD attributes, environmental, road, geography and conditions using pinned OpenODD-style profile and OAIF contract.",
+      "type": "TSTN16Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "operational_design_domain_visual_editor_st_n16_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN16Observation",
+      "availability": "optional"
+    },
+    "automated_odd_coverage_analysis_st_n17": {
+      "kind": "property",
+      "description": "Automated ODD coverage analysis. Map scenario observations to ODD partitions, coverage metrics, uncertainty and unmet combinations; avoid false completeness.",
+      "type": "TSTN17Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "automated_odd_coverage_analysis_st_n17_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN17Observation",
+      "availability": "optional"
+    },
+    "virtual_camera_radar_lidar_and_ultrasonic_laboratories_st_n18": {
+      "kind": "property",
+      "description": "Virtual camera, radar, LiDAR and ultrasonic laboratories. Parameterized virtual sensing for synthetic scenes, calibration metadata, resolution/range/fidelity and source provenance.",
+      "type": "TSTN18Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "virtual_camera_radar_lidar_and_ultrasonic_laboratories_st_n18_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN18Observation",
+      "availability": "optional"
+    },
+    "sensor_calibration_and_alignment_evaluation_st_n19": {
+      "kind": "property",
+      "description": "Sensor calibration and alignment evaluation. Model sensor intrinsics/extrinsics, coordinate transforms, timing alignment and calibration uncertainty across synthetic sensors.",
+      "type": "TSTN19Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "sensor_calibration_and_alignment_evaluation_st_n19_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN19Observation",
+      "availability": "optional"
+    },
+    "weather_visibility_and_road_condition_modeling_st_n20": {
+      "kind": "property",
+      "description": "Weather, visibility and road condition modeling. Parameterized virtual precipitation, light, fog, visibility, surfaces and condition metadata with explicit model scope.",
+      "type": "TSTN20Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "weather_visibility_and_road_condition_modeling_st_n20_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN20Observation",
+      "availability": "optional"
+    }
+  }
+}

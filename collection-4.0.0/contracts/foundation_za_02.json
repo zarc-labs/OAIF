@@ -1,0 +1,355 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.foundation_za_02",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional foundation za observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Digest": {
+      "kind": "bytes",
+      "max_bytes": 32
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPZA11Data": {
+      "kind": "record",
+      "fields": {
+        "execution_provider": {
+          "type": "Id",
+          "required": true
+        },
+        "sdk_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "portability_evidence_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA11Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA11Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA11Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA11Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPZA12Data": {
+      "kind": "record",
+      "fields": {
+        "legacy_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "zonal_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "migration_case_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA12Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA12Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA12Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA12Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPZA13Data": {
+      "kind": "record",
+      "fields": {
+        "trust_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "lifecycle_policy_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "algorithm_family": {
+          "type": "Label",
+          "required": true
+        },
+        "review_evidence_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA13Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA13Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA13Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA13Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPZA14Data": {
+      "kind": "record",
+      "fields": {
+        "test_environment": {
+          "type": "Label",
+          "required": true
+        },
+        "execution_case_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "evidence_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "qualification": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA14Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA14Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA14Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA14Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "portable_execution_providers_and_developer_sdk_fut_wp_za_11": {
+      "kind": "property",
+      "description": "Portable execution providers and developer SDK. Deliver portable execution providers and developer sdk as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** ZA-017, ZA-023–024; Z-31–32\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC-TEC-010/011; ZARC-ADOPT-035/020",
+      "type": "TFUTWPZA11Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "portable_execution_providers_and_developer_sdk_fut_wp_za_11_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA11Observation",
+      "availability": "optional"
+    },
+    "legacy_and_zonal_coexistence_with_staged_integration_fut_wp_za_12": {
+      "kind": "property",
+      "description": "Legacy and zonal coexistence with staged integration. Deliver legacy and zonal coexistence with staged integration as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** ZA-019; X-01\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC-INT-003; ZARC-ADOPT-044",
+      "type": "TFUTWPZA12Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "legacy_and_zonal_coexistence_with_staged_integration_fut_wp_za_12_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA12Observation",
+      "availability": "optional"
+    },
+    "trust_secure_lifecycle_and_cryptographic_agility_fut_wp_za_13": {
+      "kind": "property",
+      "description": "Trust, secure lifecycle and cryptographic agility. Deliver trust, secure lifecycle and cryptographic agility as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** ZA-021; Z-28–30, Z-39\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC-ASR-014; ZARC-SEC-001.1",
+      "type": "TFUTWPZA13Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "trust_secure_lifecycle_and_cryptographic_agility_fut_wp_za_13_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA13Observation",
+      "availability": "optional"
+    },
+    "sil_hil_execution_evidence_and_qualification_fut_wp_za_14": {
+      "kind": "property",
+      "description": "SIL/HIL, execution evidence and qualification. Deliver sil/hil, execution evidence and qualification as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** ZA-025; Z-40; FT-028\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC-ADOPT-052; docs/traceability/reports/traceability-metrics.md",
+      "type": "TFUTWPZA14Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "sil_hil_execution_evidence_and_qualification_fut_wp_za_14_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA14Observation",
+      "availability": "optional"
+    }
+  }
+}

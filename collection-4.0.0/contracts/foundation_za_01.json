@@ -1,0 +1,826 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.foundation_za_01",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional foundation za observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Digest": {
+      "kind": "bytes",
+      "max_bytes": 32
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPZA01Data": {
+      "kind": "record",
+      "fields": {
+        "compute_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "accelerator_kind": {
+          "type": "Label",
+          "required": true
+        },
+        "workload_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "benchmark_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA01Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA01Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA01Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA01Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_ns_uint64": {
+      "kind": "scalar",
+      "base": "uint64",
+      "unit": "ns",
+      "range": [
+        "0",
+        "18446744073709551615"
+      ]
+    },
+    "TFUTWPZA02Data": {
+      "kind": "record",
+      "fields": {
+        "schedule_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "criticality_class": {
+          "type": "Label",
+          "required": true
+        },
+        "deadline_ns": {
+          "type": "Measure_ns_uint64",
+          "required": true
+        },
+        "verification_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA02Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA02Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA02Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA02Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_W_h_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "W.h"
+    },
+    "Measure_W_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "W"
+    },
+    "TFUTWPZA03Data": {
+      "kind": "record",
+      "fields": {
+        "resource_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "energy_budget_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "required": true
+        },
+        "thermal_budget_w": {
+          "type": "Measure_W_Nonnegative",
+          "required": true
+        },
+        "assessment_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA03Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA03Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA03Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA03Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPZA04Data": {
+      "kind": "record",
+      "fields": {
+        "model_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "dataset_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "benchmark_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "evaluation": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA04Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA04Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA04Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA04Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPZA05Data": {
+      "kind": "record",
+      "fields": {
+        "supervision_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "adaptation_case_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "assurance_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "review_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA05Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA05Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA05Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA05Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPZA06Data": {
+      "kind": "record",
+      "fields": {
+        "communication_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "redundancy_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "time_source_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "availability": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA06Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA06Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA06Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA06Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPZA07Data": {
+      "kind": "record",
+      "fields": {
+        "component_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "composition_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "state_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA07Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA07Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA07Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA07Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPZA08Data": {
+      "kind": "record",
+      "fields": {
+        "recovery_case_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "replay_manifest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observed_outcome": {
+          "type": "State",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA08Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA08Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA08Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA08Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPZA09Data": {
+      "kind": "record",
+      "fields": {
+        "edge_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "cloud_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "privacy_assessment_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "coordination_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA09Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA09Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA09Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA09Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPZA10Data": {
+      "kind": "record",
+      "fields": {
+        "robot_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "coordination_case": {
+          "type": "Id",
+          "required": true
+        },
+        "simulated_observation_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "assurance_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPZA10Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPZA10Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPZA10Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPZA10Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "heterogeneous_compute_and_portable_accelerators_fut_wp_za_01": {
+      "kind": "property",
+      "description": "Heterogeneous compute and portable accelerators. Deliver heterogeneous compute and portable accelerators as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** ZA-001–003; Z-02, Z-08, Z-22; FT-008–010\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC-SYS-009; ZARC-PL-018; ZARC-RT-029",
+      "type": "TFUTWPZA01Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "heterogeneous_compute_and_portable_accelerators_fut_wp_za_01_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA01Observation",
+      "availability": "optional"
+    },
+    "deterministic_real_time_scheduling_and_mixed_criticality_fut_wp_za_02": {
+      "kind": "property",
+      "description": "Deterministic real-time scheduling and mixed criticality. Deliver deterministic real-time scheduling and mixed criticality as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** ZA-009–012, ZA-015; Z-01, Z-03–04, Z-38\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC-ASR-002; ZARC-RT-009/022/024; ZARC-OUT-004",
+      "type": "TFUTWPZA02Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "deterministic_real_time_scheduling_and_mixed_criticality_fut_wp_za_02_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA02Observation",
+      "availability": "optional"
+    },
+    "power_thermal_and_resource_aware_adaptive_execution_fut_wp_za_03": {
+      "kind": "property",
+      "description": "Power, thermal and resource-aware adaptive execution. Deliver power, thermal and resource-aware adaptive execution as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** ZA-016, ZA-022; Z-05–07, Z-12; FT-012–013\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC-ENG-028; ZARC-ASR-013; ZARC-ADOPT-053",
+      "type": "TFUTWPZA03Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "power_thermal_and_resource_aware_adaptive_execution_fut_wp_za_03_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA03Observation",
+      "availability": "optional"
+    },
+    "ai_model_lifecycle_evaluation_and_benchmarks_fut_wp_za_04": {
+      "kind": "property",
+      "description": "AI model lifecycle, evaluation and benchmarks. Deliver ai model lifecycle, evaluation and benchmarks as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** ZA-004–006, ZA-008; Z-19–20, Z-36; FT-015\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC-ADOPT-057/067/068/070",
+      "type": "TFUTWPZA04Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "ai_model_lifecycle_evaluation_and_benchmarks_fut_wp_za_04_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA04Observation",
+      "availability": "optional"
+    },
+    "deterministic_supervision_of_ai_and_safe_adaptation_fut_wp_za_05": {
+      "kind": "property",
+      "description": "Deterministic supervision of AI and safe adaptation. Deliver deterministic supervision of ai and safe adaptation as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** ZA-007; Z-21, Z-26–27; FT-011\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC-ADOPT-069; ZARC-ADOPT-054",
+      "type": "TFUTWPZA05Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "deterministic_supervision_of_ai_and_safe_adaptation_fut_wp_za_05_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA05Observation",
+      "availability": "optional"
+    },
+    "resilient_communication_redundant_networking_and_time_fut_wp_za_06": {
+      "kind": "property",
+      "description": "Resilient communication, redundant networking and time. Deliver resilient communication, redundant networking and time as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** ZA-013–014; Z-15, Z-33\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC-ADOPT-015; ZARC-NET-010",
+      "type": "TFUTWPZA06Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "resilient_communication_redundant_networking_and_time_fut_wp_za_06_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA06Observation",
+      "availability": "optional"
+    },
+    "service_composition_state_and_component_substitution_fut_wp_za_07": {
+      "kind": "property",
+      "description": "Service composition, state and component substitution. Deliver service composition, state and component substitution as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** ZA-020; Z-09, Z-14, Z-17; X-09\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC-ASR-030; ZARC-R3-CH-03",
+      "type": "TFUTWPZA07Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "service_composition_state_and_component_substitution_fut_wp_za_07_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA07Observation",
+      "availability": "optional"
+    },
+    "reliability_recovery_and_replay_fut_wp_za_08": {
+      "kind": "property",
+      "description": "Reliability, recovery and replay. Deliver reliability, recovery and replay as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** Z-10–13, Z-34\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC integration status; candidate runtime",
+      "type": "TFUTWPZA08Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "reliability_recovery_and_replay_fut_wp_za_08_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA08Observation",
+      "availability": "optional"
+    },
+    "edge_cloud_coordination_and_privacy_preserving_intelligence_fut_wp_za_09": {
+      "kind": "property",
+      "description": "Edge–cloud coordination and privacy-preserving intelligence. Deliver edge–cloud coordination and privacy-preserving intelligence as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** Z-16, Z-18, Z-35–36; FT-010–011\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC-ADOPT-029.1; ZARC-ADOPT-054",
+      "type": "TFUTWPZA09Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "edge_cloud_coordination_and_privacy_preserving_intelligence_fut_wp_za_09_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA09Observation",
+      "availability": "optional"
+    },
+    "embodied_ai_and_multi_robot_coordination_fut_wp_za_10": {
+      "kind": "property",
+      "description": "Embodied AI and multi-robot coordination. Deliver embodied ai and multi-robot coordination as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P1 (proposed; owner may reprioritize)\n**Feature coverage:** ZA-018; Z-23–25, Z-37; FT-014\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC-CON-027; OAIF robotics profiles",
+      "type": "TFUTWPZA10Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "embodied_ai_and_multi_robot_coordination_fut_wp_za_10_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPZA10Observation",
+      "availability": "optional"
+    }
+  }
+}

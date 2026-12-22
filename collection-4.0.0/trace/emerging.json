@@ -1,0 +1,852 @@
+{
+  "format": "oaif.collection.trace/4.0.0",
+  "status": "DRAFT",
+  "items": [
+    {
+      "id": "EM-N01",
+      "title": "Chiplet and heterogeneous compute qualification",
+      "repo": "ZARC",
+      "number": 1708,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1708",
+      "scope": "Describe modular compute topologies, independent resource and thermal budgets, compatibility metadata and experimentally measurable integration constraints.",
+      "related": "OA-N25, ST-N14.",
+      "source_acceptance": "Compare two simulated chiplet topologies using reproducible workloads; record latency, bandwidth, power, thermal limits and unsupported hardware assumptions.",
+      "path": "contracts/emerging_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_01",
+      "member": "chiplet_and_heterogeneous_compute_qualification_em_n01",
+      "event": "chiplet_and_heterogeneous_compute_qualification_em_n01_event",
+      "data_type": "TEMN01Data",
+      "field_semantics": {
+        "compute_topology_ref": {
+          "type": "Id",
+          "meaning": "compute topology ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "interconnect_profile": {
+          "type": "Label",
+          "meaning": "interconnect profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "thermal_budget_w": {
+          "type": "Measure_W_Nonnegative",
+          "meaning": "thermal budget w",
+          "unit": "W",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "benchmark_ref": {
+          "type": "Id",
+          "meaning": "benchmark ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N02",
+      "title": "Vehicle-to-grid energy infrastructure research",
+      "repo": "ZARC",
+      "number": 1707,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1707",
+      "scope": "Model coordinated energy services, session constraints, grid signals and consumer preferences with independent electrical safety boundaries.",
+      "related": "OA-N07, ZA-N17.",
+      "source_acceptance": "Simulate grid import/export requests with consent, limits, disconnected operation and accounting; document feasibility and standards gaps without energizing equipment.",
+      "path": "contracts/emerging_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_01",
+      "member": "vehicle_to_grid_energy_infrastructure_research_em_n02",
+      "event": "vehicle_to_grid_energy_infrastructure_research_em_n02_event",
+      "data_type": "TEMN02Data",
+      "field_semantics": {
+        "grid_service_ref": {
+          "type": "Id",
+          "meaning": "grid service ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "energy_exchange_wh": {
+          "type": "Measure_W_h_Signed",
+          "meaning": "energy exchange wh",
+          "unit": "W.h",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "meaning": "simulation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "feasibility": {
+          "type": "State",
+          "meaning": "feasibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N03",
+      "title": "Satellite and terrestrial connectivity profiles",
+      "repo": "OAIF",
+      "number": 440,
+      "url": "https://github.com/zarc-labs/OAIF/issues/440",
+      "scope": "Define bearer-independent availability, latency, cost and roaming semantics including intermittent satellite coverage and terrestrial handover.",
+      "related": "ZA-N21.",
+      "source_acceptance": "Validate synthetic bearer switching, degraded connectivity, expiry and unavailable service; document provider-specific mapping limitations.",
+      "path": "contracts/emerging_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_01",
+      "member": "satellite_and_terrestrial_connectivity_profiles_em_n03",
+      "event": "satellite_and_terrestrial_connectivity_profiles_em_n03_event",
+      "data_type": "TEMN03Data",
+      "field_semantics": {
+        "bearer_profile": {
+          "type": "Label",
+          "meaning": "bearer profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "coverage_state": {
+          "type": "State",
+          "meaning": "coverage state",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "estimated_latency_ns": {
+          "type": "Measure_ns_uint64",
+          "meaning": "estimated latency ns",
+          "unit": "ns",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "handover_evidence_ref": {
+          "type": "Id",
+          "meaning": "handover evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N04",
+      "title": "Vehicle and service robot collaboration",
+      "repo": "ZARC",
+      "number": 1711,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1711",
+      "scope": "Define bounded task handoffs between vehicles, service robots and facilities with explicit capabilities, permissions and human supervision.",
+      "related": "OA-N01, ST-N31.",
+      "source_acceptance": "Demonstrate two simulated agents exchanging a service task, rejecting mismatched capabilities and halting safely upon lost communication.",
+      "path": "contracts/emerging_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_01",
+      "member": "vehicle_and_service_robot_collaboration_em_n04",
+      "event": "vehicle_and_service_robot_collaboration_em_n04_event",
+      "data_type": "TEMN04Data",
+      "field_semantics": {
+        "robot_capability_ref": {
+          "type": "Id",
+          "meaning": "robot capability ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "task_category": {
+          "type": "Label",
+          "meaning": "task category",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "simulated_handoff_ref": {
+          "type": "Id",
+          "meaning": "simulated handoff ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "assessment": {
+          "type": "State",
+          "meaning": "assessment",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N05",
+      "title": "Neuromorphic computing feasibility",
+      "repo": "ZARC",
+      "number": 1709,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1709",
+      "scope": "Investigate event-driven accelerator workloads, hardware-neutral adapters and accuracy/energy/latency tradeoffs for non-safety-critical workloads.",
+      "related": "ST-N22.",
+      "source_acceptance": "Provide reproducible simulated or authorized-lab comparison with conventional compute, including reproducibility and unsupported claims register.",
+      "path": "contracts/emerging_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_01",
+      "member": "neuromorphic_computing_feasibility_em_n05",
+      "event": "neuromorphic_computing_feasibility_em_n05_event",
+      "data_type": "TEMN05Data",
+      "field_semantics": {
+        "accelerator_profile": {
+          "type": "Label",
+          "meaning": "accelerator profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "workload_ref": {
+          "type": "Id",
+          "meaning": "workload ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "energy_estimate_j": {
+          "type": "Measure_J_Nonnegative",
+          "meaning": "energy estimate j",
+          "unit": "J",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "benchmark_ref": {
+          "type": "Id",
+          "meaning": "benchmark ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N06",
+      "title": "Spatial and immersive cockpit research",
+      "repo": "ZARC-Studio",
+      "number": 946,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/946",
+      "scope": "Prototype non-driving immersive interfaces, spatial accessibility, device profiles and interaction evaluation.",
+      "related": "OA-N15, ST-N12.",
+      "source_acceptance": "Evaluate three virtual cockpit layouts for accessibility, distraction risk and degraded input; document limitations without claiming driving approval.",
+      "path": "contracts/emerging_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_01",
+      "member": "spatial_and_immersive_cockpit_research_em_n06",
+      "event": "spatial_and_immersive_cockpit_research_em_n06_event",
+      "data_type": "TEMN06Data",
+      "field_semantics": {
+        "spatial_interface_ref": {
+          "type": "Id",
+          "meaning": "spatial interface ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "interaction_modalities": {
+          "type": "Labels",
+          "meaning": "interaction modalities",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "accessibility_review_ref": {
+          "type": "Id",
+          "meaning": "accessibility review ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "feasibility": {
+          "type": "State",
+          "meaning": "feasibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N07",
+      "title": "Solid-state and future battery chemistry profiles",
+      "repo": "OAIF",
+      "number": 441,
+      "url": "https://github.com/zarc-labs/OAIF/issues/441",
+      "scope": "Extend chemistry-neutral battery descriptions with material and measurement provenance, operating envelopes and emerging chemistry metadata.",
+      "related": "OA-N05, OA-N06.",
+      "source_acceptance": "Represent conventional and synthetic future chemistry packs with unknown-value handling and no chemistry-specific assumptions; validate compatibility.",
+      "path": "contracts/emerging_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_01",
+      "member": "solid_state_and_future_battery_chemistry_profiles_em_n07",
+      "event": "solid_state_and_future_battery_chemistry_profiles_em_n07_event",
+      "data_type": "TEMN07Data",
+      "field_semantics": {
+        "chemistry_profile": {
+          "type": "Label",
+          "meaning": "chemistry profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "measurement_ref": {
+          "type": "Id",
+          "meaning": "measurement ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "energy_density_wh_per_kg": {
+          "type": "Measure_W_h_kg_Nonnegative",
+          "meaning": "energy density wh per kg",
+          "unit": "W.h/kg",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "feasibility": {
+          "type": "State",
+          "meaning": "feasibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N08",
+      "title": "Automated and wireless charging interoperability",
+      "repo": "OAIF",
+      "number": 444,
+      "url": "https://github.com/zarc-labs/OAIF/issues/444",
+      "scope": "Model charging modality, alignment readiness, session authorization and explicit unavailable or incompatible outcomes.",
+      "related": "OA-N07, ZA-N14.",
+      "source_acceptance": "Validate simulated wired, wireless and automated charging capability exchanges; map standards gaps and independent safety constraints.",
+      "path": "contracts/emerging_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_01",
+      "member": "automated_and_wireless_charging_interoperability_em_n08",
+      "event": "automated_and_wireless_charging_interoperability_em_n08_event",
+      "data_type": "TEMN08Data",
+      "field_semantics": {
+        "charging_modality": {
+          "type": "Label",
+          "meaning": "charging modality",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "alignment_readiness": {
+          "type": "State",
+          "meaning": "alignment readiness",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "compatibility_ref": {
+          "type": "Id",
+          "meaning": "compatibility ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "meaning": "simulation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N09",
+      "title": "Software-defined electrical power distribution research",
+      "repo": "ZARC",
+      "number": 1713,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1713",
+      "scope": "Model configurable power-domain policies, resource budgets and independent protective boundaries in a virtual electrical network.",
+      "related": "ZA-N01, ZA-N12, ST-N05.",
+      "source_acceptance": "Demonstrate simulated load prioritization and isolated failure behavior under bounded budgets; retain independent physical protection as a prerequisite.",
+      "path": "contracts/emerging_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_01",
+      "member": "software_defined_electrical_power_distribution_research_em_n09",
+      "event": "software_defined_electrical_power_distribution_research_em_n09_event",
+      "data_type": "TEMN09Data",
+      "field_semantics": {
+        "power_domain_ref": {
+          "type": "Id",
+          "meaning": "power domain ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "resource_budget_w": {
+          "type": "Measure_W_Nonnegative",
+          "meaning": "resource budget w",
+          "unit": "W",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "simulated_policy_ref": {
+          "type": "Id",
+          "meaning": "simulated policy ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "meaning": "evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N10",
+      "title": "Optical in-vehicle communication profiles",
+      "repo": "OAIF",
+      "number": 442,
+      "url": "https://github.com/zarc-labs/OAIF/issues/442",
+      "scope": "Describe optical link capabilities, bandwidth, latency, environmental constraints, redundancy and diagnostic data.",
+      "related": "OA-N01.",
+      "source_acceptance": "Validate transport-neutral contracts for copper and optical synthetic endpoints and record physical-layer validation gaps.",
+      "path": "contracts/emerging_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_01",
+      "member": "optical_in_vehicle_communication_profiles_em_n10",
+      "event": "optical_in_vehicle_communication_profiles_em_n10_event",
+      "data_type": "TEMN10Data",
+      "field_semantics": {
+        "link_profile": {
+          "type": "Label",
+          "meaning": "link profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "nominal_bandwidth_bps": {
+          "type": "Measure_bit_s_uint64",
+          "meaning": "nominal bandwidth bps",
+          "unit": "bit/s",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "availability": {
+          "type": "State",
+          "meaning": "availability",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "meaning": "evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N11",
+      "title": "Regional V2X interoperability mapping",
+      "repo": "OAIF",
+      "number": 445,
+      "url": "https://github.com/zarc-labs/OAIF/issues/445",
+      "scope": "Model regional technology and policy applicability, versioned message semantic mappings and supported/unsupported capabilities.",
+      "related": "OA-N19, XR-N10.",
+      "source_acceptance": "Compare at least three regional profiles against documented editions; reject incompatible profiles and retain a traceable applicability matrix.",
+      "path": "contracts/emerging_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_02",
+      "member": "regional_v2x_interoperability_mapping_em_n11",
+      "event": "regional_v2x_interoperability_mapping_em_n11_event",
+      "data_type": "TEMN11Data",
+      "field_semantics": {
+        "region_profile": {
+          "type": "Label",
+          "meaning": "region profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "message_profile": {
+          "type": "Label",
+          "meaning": "message profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "applicability": {
+          "type": "State",
+          "meaning": "applicability",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "standards_ref": {
+          "type": "Id",
+          "meaning": "standards ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N12",
+      "title": "6G and future network capability research",
+      "repo": "OAIF",
+      "number": 443,
+      "url": "https://github.com/zarc-labs/OAIF/issues/443",
+      "scope": "Define technology-neutral network capability, coverage, QoS uncertainty, intermittency and service portability semantics.",
+      "related": "EM-N03.",
+      "source_acceptance": "Simulate conventional, future and unavailable bearer profiles; document speculative assumptions and measurable validation gates.",
+      "path": "contracts/emerging_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_02",
+      "member": "v_6g_and_future_network_capability_research_em_n12",
+      "event": "v_6g_and_future_network_capability_research_em_n12_event",
+      "data_type": "TEMN12Data",
+      "field_semantics": {
+        "network_profile": {
+          "type": "Label",
+          "meaning": "network profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "qos_assessment_ref": {
+          "type": "Id",
+          "meaning": "qos assessment ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "coverage_state": {
+          "type": "State",
+          "meaning": "coverage state",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "feasibility": {
+          "type": "State",
+          "meaning": "feasibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N13",
+      "title": "Modular replaceable vehicle compute",
+      "repo": "ZARC",
+      "number": 1712,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1712",
+      "scope": "Model compute module identity, capability negotiation, resource compatibility and lifecycle transition procedures.",
+      "related": "ZA-N08, XR-N06.",
+      "source_acceptance": "Demonstrate compatible and incompatible virtual module replacement with provenance and explicit rollback of simulated lifecycle data.",
+      "path": "contracts/emerging_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_02",
+      "member": "modular_replaceable_vehicle_compute_em_n13",
+      "event": "modular_replaceable_vehicle_compute_em_n13_event",
+      "data_type": "TEMN13Data",
+      "field_semantics": {
+        "compute_module_ref": {
+          "type": "Id",
+          "meaning": "compute module ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "capability_profile": {
+          "type": "Id",
+          "meaning": "capability profile",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "compatibility": {
+          "type": "State",
+          "meaning": "compatibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "migration_evidence_ref": {
+          "type": "Id",
+          "meaning": "migration evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N14",
+      "title": "AI-assisted semiconductor selection",
+      "repo": "ZARC-Studio",
+      "number": 948,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/948",
+      "scope": "Compare vetted component metadata, performance/power/cost tradeoffs and qualification evidence with human-reviewed recommendations.",
+      "related": "ST-N14, XR-N12.",
+      "source_acceptance": "Produce repeatable rankings on a synthetic component dataset, document uncertainty, missing data and rationale; no automatic purchasing or qualification claims.",
+      "path": "contracts/emerging_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_02",
+      "member": "ai_assisted_semiconductor_selection_em_n14",
+      "event": "ai_assisted_semiconductor_selection_em_n14_event",
+      "data_type": "TEMN14Data",
+      "field_semantics": {
+        "component_candidate": {
+          "type": "Id",
+          "meaning": "component candidate",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "model_ref": {
+          "type": "Id",
+          "meaning": "model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "ranking_evidence_ref": {
+          "type": "Id",
+          "meaning": "ranking evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "human_review": {
+          "type": "State",
+          "meaning": "human review",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N15",
+      "title": "Robotic inspection and quality workbench",
+      "repo": "ZARC-Studio",
+      "number": 947,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/947",
+      "scope": "Model manufacturing inspection tasks, sensor evidence, calibration provenance and human review of findings.",
+      "related": "ST-N15, ST-N29.",
+      "source_acceptance": "Evaluate a simulated inspection dataset with known ground truth, confidence, false-positive/negative measurements and traceable review decisions.",
+      "path": "contracts/emerging_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_02",
+      "member": "robotic_inspection_and_quality_workbench_em_n15",
+      "event": "robotic_inspection_and_quality_workbench_em_n15_event",
+      "data_type": "TEMN15Data",
+      "field_semantics": {
+        "inspection_model_ref": {
+          "type": "Id",
+          "meaning": "inspection model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "quality_metric": {
+          "type": "Label",
+          "meaning": "quality metric",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "confidence": {
+          "type": "Fraction",
+          "meaning": "confidence",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        },
+        "evaluation_ref": {
+          "type": "Id",
+          "meaning": "evaluation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N16",
+      "title": "Accessible multimodal vehicle interaction",
+      "repo": "OAIF",
+      "number": 446,
+      "url": "https://github.com/zarc-labs/OAIF/issues/446",
+      "scope": "Define modality-independent interaction capabilities, accessibility preferences, feedback, consent and fallback semantics.",
+      "related": "OA-N14, OA-N15.",
+      "source_acceptance": "Validate voice, touch and visual synthetic clients plus unavailable modalities; preserve user choice and privacy.",
+      "path": "contracts/emerging_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_02",
+      "member": "accessible_multimodal_vehicle_interaction_em_n16",
+      "event": "accessible_multimodal_vehicle_interaction_em_n16_event",
+      "data_type": "TEMN16Data",
+      "field_semantics": {
+        "interaction_modality": {
+          "type": "Label",
+          "meaning": "interaction modality",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "accessibility_profile": {
+          "type": "Label",
+          "meaning": "accessibility profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "fallback_profile": {
+          "type": "Label",
+          "meaning": "fallback profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "consent_ref": {
+          "type": "Id",
+          "meaning": "consent ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N17",
+      "title": "Long-lifecycle cryptographic agility contracts",
+      "repo": "OAIF",
+      "number": 447,
+      "url": "https://github.com/zarc-labs/OAIF/issues/447",
+      "scope": "Define versioned algorithm identifiers, migration metadata, compatibility and safe deprecation policy for authorized defensive lifecycle use.",
+      "related": "OA-N25, XR-N03.",
+      "source_acceptance": "Test synthetic compatibility transitions, unsupported algorithm rejection, algorithm-independent contracts and standards traceability; no operational keys or third-party access.",
+      "path": "contracts/emerging_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_02",
+      "member": "long_lifecycle_cryptographic_agility_contracts_em_n17",
+      "event": "long_lifecycle_cryptographic_agility_contracts_em_n17_event",
+      "data_type": "TEMN17Data",
+      "field_semantics": {
+        "algorithm_family": {
+          "type": "Label",
+          "meaning": "algorithm family",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "policy_revision": {
+          "type": "Id",
+          "meaning": "policy revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "compatibility": {
+          "type": "State",
+          "meaning": "compatibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "review_evidence_ref": {
+          "type": "Id",
+          "meaning": "review evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "EM-N18",
+      "title": "Reusable portable automotive component ecosystem",
+      "repo": "ZARC",
+      "number": 1714,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1714",
+      "scope": "Define reusable component packaging, capability declarations, lifecycle compatibility, license and evidence metadata across vehicle variants.",
+      "related": "XR-N02, XR-N13.",
+      "source_acceptance": "Demonstrate a benign reference component reused in three simulated configurations with compatibility checks and documented constraints.",
+      "path": "contracts/emerging_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.emerging_02",
+      "member": "reusable_portable_automotive_component_ecosystem_em_n18",
+      "event": "reusable_portable_automotive_component_ecosystem_em_n18_event",
+      "data_type": "TEMN18Data",
+      "field_semantics": {
+        "component_package": {
+          "type": "Id",
+          "meaning": "component package",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "capability_requirements": {
+          "type": "Labels",
+          "meaning": "capability requirements",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "license_ref": {
+          "type": "Id",
+          "meaning": "license ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "compatibility": {
+          "type": "State",
+          "meaning": "compatibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    }
+  ]
+}

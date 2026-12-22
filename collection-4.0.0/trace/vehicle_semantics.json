@@ -1,0 +1,1211 @@
+{
+  "format": "oaif.collection.trace/4.0.0",
+  "status": "DRAFT",
+  "items": [
+    {
+      "id": "OA-N01",
+      "title": "Universal vehicle capability catalogue",
+      "repo": "OAIF",
+      "number": 415,
+      "url": "https://github.com/zarc-labs/OAIF/issues/415",
+      "scope": "Versioned capabilities by vehicle class, powertrain, commercial/passenger use, optional functions and provider availability; crosswalk VSS and existing domain profiles.",
+      "related": "OA-05, OA-10, OA-12.",
+      "source_acceptance": "Represent three distinct vehicle classes with independent catalogue consumers; validate stable identities, extension namespaces, optionality and unsupported-capability refusal.",
+      "path": "contracts/vehicle_semantics_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_01",
+      "member": "universal_vehicle_capability_catalogue_oa_n01",
+      "event": "universal_vehicle_capability_catalogue_oa_n01_event",
+      "data_type": "TOAN01Data",
+      "field_semantics": {
+        "vehicle_class": {
+          "type": "Label",
+          "meaning": "vehicle class",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "powertrain": {
+          "type": "Label",
+          "meaning": "powertrain",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "capabilities": {
+          "type": "Labels",
+          "meaning": "capabilities",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "provider_profiles": {
+          "type": "Labels",
+          "meaning": "provider profiles",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N02",
+      "title": "Complete vehicle configuration semantic interoperability",
+      "repo": "OAIF",
+      "number": 421,
+      "url": "https://github.com/zarc-labs/OAIF/issues/421",
+      "scope": "Contract for vehicle composition, ECUs, services, variant constraints, component identities and configuration dependencies; distinguish as-designed and as-built.",
+      "related": "OA-05, OA-06, OA-10.",
+      "source_acceptance": "Round-trip two different valid vehicle configurations through independent tools; reject missing dependencies and incompatible component revisions without silent loss.",
+      "path": "contracts/vehicle_semantics_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_01",
+      "member": "complete_vehicle_configuration_semantic_interoperability_oa_n02",
+      "event": "complete_vehicle_configuration_semantic_interoperability_oa_n02_event",
+      "data_type": "TOAN02Data",
+      "field_semantics": {
+        "configuration_id": {
+          "type": "Id",
+          "meaning": "configuration id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "variant_id": {
+          "type": "Id",
+          "meaning": "variant id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "option_codes": {
+          "type": "Labels",
+          "meaning": "option codes",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "configuration_digest": {
+          "type": "Digest",
+          "meaning": "configuration digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N03",
+      "title": "Vehicle option, feature and variant contracts",
+      "repo": "OAIF",
+      "number": 417,
+      "url": "https://github.com/zarc-labs/OAIF/issues/417",
+      "scope": "Model selectable options, dependencies, exclusions, market applicability, feature availability, configurable limits and immutable version identifiers.",
+      "related": "OA-04, OA-10.",
+      "source_acceptance": "Generate valid and invalid variant fixtures; prove constraint evaluation agrees across independent consumers and records rejected combinations.",
+      "path": "contracts/vehicle_semantics_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_01",
+      "member": "vehicle_option_feature_and_variant_contracts_oa_n03",
+      "event": "vehicle_option_feature_and_variant_contracts_oa_n03_event",
+      "data_type": "TOAN03Data",
+      "field_semantics": {
+        "feature_id": {
+          "type": "Id",
+          "meaning": "feature id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "requires": {
+          "type": "Labels",
+          "meaning": "requires",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "excludes": {
+          "type": "Labels",
+          "meaning": "excludes",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "applicability": {
+          "type": "Label",
+          "meaning": "applicability",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N04",
+      "title": "Automotive functional-domain interface profiles",
+      "repo": "OAIF",
+      "number": 419,
+      "url": "https://github.com/zarc-labs/OAIF/issues/419",
+      "scope": "Enumerate vehicle domains, roles, observations, actions, units, timing and safety assumptions across body, chassis, powertrain, energy, comfort and diagnostics.",
+      "related": "OA-08, OA-09, OA-11.",
+      "source_acceptance": "Publish a coverage matrix and sample contracts per declared domain; validate interoperability and explicit unsupported domains rather than overstating coverage.",
+      "path": "contracts/vehicle_semantics_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_01",
+      "member": "automotive_functional_domain_interface_profiles_oa_n04",
+      "event": "automotive_functional_domain_interface_profiles_oa_n04_event",
+      "data_type": "TOAN04Data",
+      "field_semantics": {
+        "domain": {
+          "type": "Label",
+          "meaning": "domain",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "profile_id": {
+          "type": "Id",
+          "meaning": "profile id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "mandatory_capabilities": {
+          "type": "Labels",
+          "meaning": "mandatory capabilities",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "unsupported_capabilities": {
+          "type": "Labels",
+          "meaning": "unsupported capabilities",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N05",
+      "title": "Modular battery cell, module and pack interfaces",
+      "repo": "OAIF",
+      "number": 422,
+      "url": "https://github.com/zarc-labs/OAIF/issues/422",
+      "scope": "Hierarchical battery identifiers, voltage/current/temperature/SOC observations, topology, quality, operating constraints and telemetry provenance; no actuation authorization.",
+      "related": "OA-01, OA-11.",
+      "source_acceptance": "Validate representative cell/module/pack models and aggregate units, missing measurements and inconsistent limits; trace to authorized battery may only proceed through admitted profiles.",
+      "path": "contracts/vehicle_semantics_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_01",
+      "member": "modular_battery_cell_module_and_pack_interfaces_oa_n05",
+      "event": "modular_battery_cell_module_and_pack_interfaces_oa_n05_event",
+      "data_type": "TOAN05Data",
+      "field_semantics": {
+        "chemistry": {
+          "type": "Label",
+          "meaning": "chemistry",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "cell_count": {
+          "type": "uint32",
+          "meaning": "cell count",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "module_count": {
+          "type": "uint32",
+          "meaning": "module count",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "nominal_energy_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "meaning": "nominal energy wh",
+          "unit": "W.h",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "pack_voltage_v": {
+          "type": "Measure_V_Nonnegative",
+          "meaning": "pack voltage v",
+          "unit": "V",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N06",
+      "title": "Battery state-of-health and remaining-life data contracts",
+      "repo": "OAIF",
+      "number": 418,
+      "url": "https://github.com/zarc-labs/OAIF/issues/418",
+      "scope": "SoH definitions, estimation method/model identity, uncertainty, time horizon, use conditions, degradation indicators and source provenance.",
+      "related": "OA-11, OA-12.",
+      "source_acceptance": "Exchange two synthetic estimator outputs with distinct confidence and validity; prove incompatible definitions and invalid uncertainty are rejected; distinguish estimate from measurement.",
+      "path": "contracts/vehicle_semantics_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_01",
+      "member": "battery_state_of_health_and_remaining_life_data_contracts_oa_n06",
+      "event": "battery_state_of_health_and_remaining_life_data_contracts_oa_n06_event",
+      "data_type": "TOAN06Data",
+      "field_semantics": {
+        "state_of_health": {
+          "type": "Fraction",
+          "meaning": "state of health",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        },
+        "remaining_cycles": {
+          "type": "uint32",
+          "meaning": "remaining cycles",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "estimated_remaining_days": {
+          "type": "uint32",
+          "meaning": "estimated remaining days",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "estimate_method": {
+          "type": "Label",
+          "meaning": "estimate method",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N07",
+      "title": "Bidirectional charging and vehicle-to-grid contracts",
+      "repo": "OAIF",
+      "number": 420,
+      "url": "https://github.com/zarc-labs/OAIF/issues/420",
+      "scope": "State, requested/observed energy transfer, roles, capability, availability, session, units, authorization and external constraints; reference applicable ISO 15118 profile.",
+      "related": "OA-02, OA-08, OA-09.",
+      "source_acceptance": "Document pinned editions and rights; demonstrate independent simulated EV/EVSE exchange of both directions and incompatible/unauthorized transition refusal; physical qualification separately gated.",
+      "path": "contracts/vehicle_semantics_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_01",
+      "member": "bidirectional_charging_and_vehicle_to_grid_contracts_oa_n07",
+      "event": "bidirectional_charging_and_vehicle_to_grid_contracts_oa_n07_event",
+      "data_type": "TOAN07Data",
+      "field_semantics": {
+        "session_id": {
+          "type": "Id",
+          "meaning": "session id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "direction": {
+          "type": "Label",
+          "meaning": "direction",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "import_energy_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "meaning": "import energy wh",
+          "unit": "W.h",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "export_energy_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "meaning": "export energy wh",
+          "unit": "W.h",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "availability": {
+          "type": "State",
+          "meaning": "availability",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N08",
+      "title": "Charging station, energy provider and mobility-service interoperability",
+      "repo": "OAIF",
+      "number": 416,
+      "url": "https://github.com/zarc-labs/OAIF/issues/416",
+      "scope": "Crosswalk charging station identity, tariffs, session lifecycle, energy provider roles, availability, metering and consent; profile OCPP/OCPI/ISO 15118 where applicable.",
+      "related": "OA-06, OA-08.",
+      "source_acceptance": "Round-trip synthetic sessions across independently authored representations; preserve tariff units and provenance; report unsupported fields and reject contradictory session states.",
+      "path": "contracts/vehicle_semantics_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_01",
+      "member": "charging_station_energy_provider_and_mobility_service_interoperab_oa_n08",
+      "event": "charging_station_energy_provider_and_mobility_service_interoperab_oa_n08_event",
+      "data_type": "TOAN08Data",
+      "field_semantics": {
+        "station_id": {
+          "type": "Id",
+          "meaning": "station id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "service_provider_id": {
+          "type": "Id",
+          "meaning": "service provider id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "connector_profiles": {
+          "type": "Labels",
+          "meaning": "connector profiles",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "service_availability": {
+          "type": "State",
+          "meaning": "service availability",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N09",
+      "title": "Hydrogen fuel-cell and energy-storage profiles",
+      "repo": "OAIF",
+      "number": 425,
+      "url": "https://github.com/zarc-labs/OAIF/issues/425",
+      "scope": "Contract for hydrogen storage and fuel-cell status, consumption, stack temperature, power output, safety assumptions and availability; include other storage profiles via extensions.",
+      "related": "OA-11, OA-12.",
+      "source_acceptance": "Validate simulated fuel-cell and energy storage observations and limits; unsupported technologies fail explicitly, with external qualification and safety responsibilities documented.",
+      "path": "contracts/vehicle_semantics_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_01",
+      "member": "hydrogen_fuel_cell_and_energy_storage_profiles_oa_n09",
+      "event": "hydrogen_fuel_cell_and_energy_storage_profiles_oa_n09_event",
+      "data_type": "TOAN09Data",
+      "field_semantics": {
+        "storage_capacity_kg": {
+          "type": "Measure_kg_Nonnegative",
+          "meaning": "storage capacity kg",
+          "unit": "kg",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "fuel_remaining_kg": {
+          "type": "Measure_kg_Nonnegative",
+          "meaning": "fuel remaining kg",
+          "unit": "kg",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "stack_health": {
+          "type": "Fraction",
+          "meaning": "stack health",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        },
+        "technology": {
+          "type": "Label",
+          "meaning": "technology",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N10",
+      "title": "Unified ICE, hybrid and electric powertrain contracts",
+      "repo": "OAIF",
+      "number": 428,
+      "url": "https://github.com/zarc-labs/OAIF/issues/428",
+      "scope": "Mode, torque and speed observations, energy/fuel consumption, efficiency and powertrain type abstractions; profile-specific limits and quality semantics.",
+      "related": "OA-01, OA-11.",
+      "source_acceptance": "Map one ICE, hybrid and BEV synthetic powertrain without erasing mode-specific behavior; independently validate units and forbidden/incompatible mappings.",
+      "path": "contracts/vehicle_semantics_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_01",
+      "member": "unified_ice_hybrid_and_electric_powertrain_contracts_oa_n10",
+      "event": "unified_ice_hybrid_and_electric_powertrain_contracts_oa_n10_event",
+      "data_type": "TOAN10Data",
+      "field_semantics": {
+        "powertrain_kind": {
+          "type": "Label",
+          "meaning": "powertrain kind",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "available_energy_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "meaning": "available energy wh",
+          "unit": "W.h",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "observed_power_w": {
+          "type": "Measure_W_Signed",
+          "meaning": "observed power w",
+          "unit": "W",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "efficiency": {
+          "type": "Fraction",
+          "meaning": "efficiency",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N11",
+      "title": "Steering, braking and suspension capability descriptions",
+      "repo": "OAIF",
+      "number": 423,
+      "url": "https://github.com/zarc-labs/OAIF/issues/423",
+      "scope": "Read-only capability, status, calibration, feedback, timing and constraint definitions for chassis functions; separate authority and safety allocation from declarations.",
+      "related": "OA-02, OA-03, OA-11.",
+      "source_acceptance": "Validate simulations for steering/brake/suspension observations and unsupported commands; show declared safety and timing constraints cannot be omitted from required mappings.",
+      "path": "contracts/vehicle_semantics_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_02",
+      "member": "steering_braking_and_suspension_capability_descriptions_oa_n11",
+      "event": "steering_braking_and_suspension_capability_descriptions_oa_n11_event",
+      "data_type": "TOAN11Data",
+      "field_semantics": {
+        "subsystem": {
+          "type": "Label",
+          "meaning": "subsystem",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "observed_mode": {
+          "type": "Label",
+          "meaning": "observed mode",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "capability_limits_ref": {
+          "type": "Id",
+          "meaning": "capability limits ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "health": {
+          "type": "State",
+          "meaning": "health",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N12",
+      "title": "Tire, wheel and road-surface observation contracts",
+      "repo": "OAIF",
+      "number": 426,
+      "url": "https://github.com/zarc-labs/OAIF/issues/426",
+      "scope": "Tire identity, pressure, temperature, wear, speed, road surface classification, confidence, coordinate frame and freshness.",
+      "related": "OA-01, OA-11.",
+      "source_acceptance": "Exchange synthetic tire and road observations across two representations; validate dimensional units, uncertain surface classification and stale data handling.",
+      "path": "contracts/vehicle_semantics_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_02",
+      "member": "tire_wheel_and_road_surface_observation_contracts_oa_n12",
+      "event": "tire_wheel_and_road_surface_observation_contracts_oa_n12_event",
+      "data_type": "TOAN12Data",
+      "field_semantics": {
+        "wheel_position": {
+          "type": "Label",
+          "meaning": "wheel position",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "pressure_kpa": {
+          "type": "Measure_kPa_Nonnegative",
+          "meaning": "pressure kpa",
+          "unit": "kPa",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "tread_depth_mm": {
+          "type": "Measure_mm_Nonnegative",
+          "meaning": "tread depth mm",
+          "unit": "mm",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "road_condition": {
+          "type": "Label",
+          "meaning": "road condition",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N13",
+      "title": "Cabin comfort, climate and thermal-zone interfaces",
+      "repo": "OAIF",
+      "number": 430,
+      "url": "https://github.com/zarc-labs/OAIF/issues/430",
+      "scope": "Zone topology, temperature/humidity, occupant preference, HVAC status, power budgets, capability and comfort constraints; optional features clearly modeled.",
+      "related": "OA-01, OA-02.",
+      "source_acceptance": "Round-trip single- and multi-zone profiles and validate units, unavailable equipment and conflicting requests in a virtual environment.",
+      "path": "contracts/vehicle_semantics_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_02",
+      "member": "cabin_comfort_climate_and_thermal_zone_interfaces_oa_n13",
+      "event": "cabin_comfort_climate_and_thermal_zone_interfaces_oa_n13_event",
+      "data_type": "TOAN13Data",
+      "field_semantics": {
+        "zone_id": {
+          "type": "Id",
+          "meaning": "zone id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "temperature_c": {
+          "type": "Measure_Cel_Signed",
+          "meaning": "temperature c",
+          "unit": "Cel",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "humidity": {
+          "type": "Fraction",
+          "meaning": "humidity",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        },
+        "comfort_mode": {
+          "type": "Label",
+          "meaning": "comfort mode",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N14",
+      "title": "Driver and occupant monitoring data contracts",
+      "repo": "OAIF",
+      "number": 427,
+      "url": "https://github.com/zarc-labs/OAIF/issues/427",
+      "scope": "Occupancy, attention-related estimates, quality, timestamps, consent, retention, purpose limitation and explicit uncertainty; avoid unnecessary biometric information.",
+      "related": "OA-11, OA-12.",
+      "source_acceptance": "Use synthetic non-personal fixtures; validate missing/uncertain observations and denied data use, without claiming detection performance or enabling physical authority.",
+      "path": "contracts/vehicle_semantics_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_02",
+      "member": "driver_and_occupant_monitoring_data_contracts_oa_n14",
+      "event": "driver_and_occupant_monitoring_data_contracts_oa_n14_event",
+      "data_type": "TOAN14Data",
+      "field_semantics": {
+        "occupant_zone": {
+          "type": "Label",
+          "meaning": "occupant zone",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "assessment": {
+          "type": "State",
+          "meaning": "assessment",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "confidence": {
+          "type": "Fraction",
+          "meaning": "confidence",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        },
+        "consent_ref": {
+          "type": "Id",
+          "meaning": "consent ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N15",
+      "title": "Infotainment and cockpit service interoperability",
+      "repo": "OAIF",
+      "number": 429,
+      "url": "https://github.com/zarc-labs/OAIF/issues/429",
+      "scope": "Service capabilities for media metadata, navigation prompts, display/audio availability, accessibility preferences and user session lifecycle; separation from safety-relevant authority.",
+      "related": "OA-02, OA-04.",
+      "source_acceptance": "Demonstrate independent simulated cockpit services with availability changes; retain accessibility semantics, validate permission constraints and refuse unsupported functions.",
+      "path": "contracts/vehicle_semantics_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_02",
+      "member": "infotainment_and_cockpit_service_interoperability_oa_n15",
+      "event": "infotainment_and_cockpit_service_interoperability_oa_n15_event",
+      "data_type": "TOAN15Data",
+      "field_semantics": {
+        "interaction_modality": {
+          "type": "Label",
+          "meaning": "interaction modality",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "locale": {
+          "type": "Label",
+          "meaning": "locale",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "accessibility_profiles": {
+          "type": "Labels",
+          "meaning": "accessibility profiles",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "content_capabilities": {
+          "type": "Labels",
+          "meaning": "content capabilities",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N16",
+      "title": "Automated-driving operational design domain contracts",
+      "repo": "OAIF",
+      "number": 424,
+      "url": "https://github.com/zarc-labs/OAIF/issues/424",
+      "scope": "Machine-readable ODD attributes, environmental/geographic boundaries, confidence and status; align applicable OpenODD and scenario taxonomy without claiming safety.",
+      "related": "OA-10, OA-11, OA-12.",
+      "source_acceptance": "Validate ODD examples, boundary and unknown classifications using independent evaluator fixtures; export/import selected authorized profile with explicit semantic loss.",
+      "path": "contracts/vehicle_semantics_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_02",
+      "member": "automated_driving_operational_design_domain_contracts_oa_n16",
+      "event": "automated_driving_operational_design_domain_contracts_oa_n16_event",
+      "data_type": "TOAN16Data",
+      "field_semantics": {
+        "odd_id": {
+          "type": "Id",
+          "meaning": "odd id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "road_classes": {
+          "type": "Labels",
+          "meaning": "road classes",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "weather_conditions": {
+          "type": "Labels",
+          "meaning": "weather conditions",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "speed_limit_mps": {
+          "type": "Measure_m_s_Nonnegative",
+          "meaning": "speed limit mps",
+          "unit": "m/s",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "coverage_ref": {
+          "type": "Id",
+          "meaning": "coverage ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N17",
+      "title": "Perception object confidence and uncertainty semantics",
+      "repo": "OAIF",
+      "number": 431,
+      "url": "https://github.com/zarc-labs/OAIF/issues/431",
+      "scope": "Object identity, classification distribution, timestamp, coordinate frame, uncertainty/covariance, observation provenance and quality for camera/radar/LiDAR-independent records.",
+      "related": "OA-01, OA-03, OA-11.",
+      "source_acceptance": "Exchange synthetic objects from two provider models; validate dimensions, confidence bounds, timestamp/freshness and unknown classifications; reject incompatible coordinate frames.",
+      "path": "contracts/vehicle_semantics_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_02",
+      "member": "perception_object_confidence_and_uncertainty_semantics_oa_n17",
+      "event": "perception_object_confidence_and_uncertainty_semantics_oa_n17_event",
+      "data_type": "TOAN17Data",
+      "field_semantics": {
+        "observation_class": {
+          "type": "Label",
+          "meaning": "observation class",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "confidence": {
+          "type": "Fraction",
+          "meaning": "confidence",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        },
+        "uncertainty_ref": {
+          "type": "Id",
+          "meaning": "uncertainty ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "model_revision": {
+          "type": "Id",
+          "meaning": "model revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "validity": {
+          "type": "State",
+          "meaning": "validity",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N18",
+      "title": "Map, localization and positioning interoperability",
+      "repo": "OAIF",
+      "number": 432,
+      "url": "https://github.com/zarc-labs/OAIF/issues/432",
+      "scope": "Map version/coverage, reference frames, localization estimate, uncertainty and freshness; crosswalk authorized map and positioning formats.",
+      "related": "OA-01, OA-06, OA-10.",
+      "source_acceptance": "Transform test coordinate frames and compare mapped synthetic positions within declared tolerances; refuse unavailable transforms and stale/inconsistent map IDs.",
+      "path": "contracts/vehicle_semantics_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_02",
+      "member": "map_localization_and_positioning_interoperability_oa_n18",
+      "event": "map_localization_and_positioning_interoperability_oa_n18_event",
+      "data_type": "TOAN18Data",
+      "field_semantics": {
+        "coordinate_frame": {
+          "type": "Id",
+          "meaning": "coordinate frame",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "map_revision": {
+          "type": "Id",
+          "meaning": "map revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "position_accuracy_m": {
+          "type": "Measure_m_Nonnegative",
+          "meaning": "position accuracy m",
+          "unit": "m",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "position_source": {
+          "type": "Label",
+          "meaning": "position source",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N19",
+      "title": "Vehicle-to-infrastructure and cooperative mobility contracts",
+      "repo": "OAIF",
+      "number": 435,
+      "url": "https://github.com/zarc-labs/OAIF/issues/435",
+      "scope": "Interface profiles for infrastructure status, advisories, participant identity, location, time, provenance and confidence; regional standards versioning; observational only until admitted.",
+      "related": "OA-03, OA-08.",
+      "source_acceptance": "Use isolated synthetic participants and documented protocol profiles; validate stale/untrusted/unsupported input handling, no real infrastructure access or control claims.",
+      "path": "contracts/vehicle_semantics_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_02",
+      "member": "vehicle_to_infrastructure_and_cooperative_mobility_contracts_oa_n19",
+      "event": "vehicle_to_infrastructure_and_cooperative_mobility_contracts_oa_n19_event",
+      "data_type": "TOAN19Data",
+      "field_semantics": {
+        "regional_profile": {
+          "type": "Label",
+          "meaning": "regional profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "cooperative_service": {
+          "type": "Label",
+          "meaning": "cooperative service",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "message_family": {
+          "type": "Label",
+          "meaning": "message family",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "interoperability": {
+          "type": "State",
+          "meaning": "interoperability",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N20",
+      "title": "Manufacturing and end-of-line measurement contracts",
+      "repo": "OAIF",
+      "number": 434,
+      "url": "https://github.com/zarc-labs/OAIF/issues/434",
+      "scope": "Production measurement identity, target unit configuration, fixture, calibration, units, test outcome, uncertainty and provenance; distinguish test from acceptance.",
+      "related": "OA-12, OA-18.",
+      "source_acceptance": "Exchange synthetic end-of-line results between two tool representations; enforce serial/configuration linkage, missing calibration refusal and exact evidence identity.",
+      "path": "contracts/vehicle_semantics_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_02",
+      "member": "manufacturing_and_end_of_line_measurement_contracts_oa_n20",
+      "event": "manufacturing_and_end_of_line_measurement_contracts_oa_n20_event",
+      "data_type": "TOAN20Data",
+      "field_semantics": {
+        "station_id": {
+          "type": "Id",
+          "meaning": "station id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "measurement_name": {
+          "type": "Label",
+          "meaning": "measurement name",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "measurement_value": {
+          "type": "Signed",
+          "meaning": "measurement value",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "measurement_unit": {
+          "type": "Label",
+          "meaning": "measurement unit",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "result": {
+          "type": "State",
+          "meaning": "result",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N21",
+      "title": "Maintenance, repair and component replacement contracts",
+      "repo": "OAIF",
+      "number": 438,
+      "url": "https://github.com/zarc-labs/OAIF/issues/438",
+      "scope": "Service action description, repair history, parts compatibility, diagnostic evidence, authorization, warranty status and lifecycle provenance.",
+      "related": "OA-04, OA-12.",
+      "source_acceptance": "Model component replacement for different vehicle variants; reject incompatible revision and incomplete evidence; maintain repair history and authorizations across independent fixtures.",
+      "path": "contracts/vehicle_semantics_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_03",
+      "member": "maintenance_repair_and_component_replacement_contracts_oa_n21",
+      "event": "maintenance_repair_and_component_replacement_contracts_oa_n21_event",
+      "data_type": "TOAN21Data",
+      "field_semantics": {
+        "maintenance_case_id": {
+          "type": "Id",
+          "meaning": "maintenance case id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "component_id": {
+          "type": "Id",
+          "meaning": "component id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "service_category": {
+          "type": "Label",
+          "meaning": "service category",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "service_status": {
+          "type": "State",
+          "meaning": "service status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N22",
+      "title": "Calibration and production configuration interchange",
+      "repo": "OAIF",
+      "number": 436,
+      "url": "https://github.com/zarc-labs/OAIF/issues/436",
+      "scope": "Typed parameter values, bounds, scaling, units, calibration revision, hardware/software applicability and exact source; map authorized automotive formats.",
+      "related": "OA-01, OA-06.",
+      "source_acceptance": "Round-trip representative calibration datasets and validate units, range limits and incompatible variant refusal; preserve provenance and report mapping loss.",
+      "path": "contracts/vehicle_semantics_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_03",
+      "member": "calibration_and_production_configuration_interchange_oa_n22",
+      "event": "calibration_and_production_configuration_interchange_oa_n22_event",
+      "data_type": "TOAN22Data",
+      "field_semantics": {
+        "calibration_id": {
+          "type": "Id",
+          "meaning": "calibration id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "configuration_digest": {
+          "type": "Digest",
+          "meaning": "configuration digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "measurement_ref": {
+          "type": "Id",
+          "meaning": "measurement ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "validation": {
+          "type": "State",
+          "meaning": "validation",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N23",
+      "title": "Vehicle software entitlement and feature lifecycle descriptions",
+      "repo": "OAIF",
+      "number": 437,
+      "url": "https://github.com/zarc-labs/OAIF/issues/437",
+      "scope": "Feature scope, subscription/ownership/expiry state, eligibility, entitlement provenance, offline availability and allowed configuration; distinguish safety functions from discretionary features.",
+      "related": "OA-04, OA-12.",
+      "source_acceptance": "Validate lifecycle contracts for activation, expiry and unavailable authority in synthetic tests; prove no hidden entitlement overrides required vehicle functionality.",
+      "path": "contracts/vehicle_semantics_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_03",
+      "member": "vehicle_software_entitlement_and_feature_lifecycle_descriptions_oa_n23",
+      "event": "vehicle_software_entitlement_and_feature_lifecycle_descriptions_oa_n23_event",
+      "data_type": "TOAN23Data",
+      "field_semantics": {
+        "feature_id": {
+          "type": "Id",
+          "meaning": "feature id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "entitlement_state": {
+          "type": "State",
+          "meaning": "entitlement state",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "valid_until_ns": {
+          "type": "Measure_ns_uint64",
+          "meaning": "valid until ns",
+          "unit": "ns",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "entitlement_ref": {
+          "type": "Id",
+          "meaning": "entitlement ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N24",
+      "title": "Digital battery and component passport interfaces",
+      "repo": "OAIF",
+      "number": 433,
+      "url": "https://github.com/zarc-labs/OAIF/issues/433",
+      "scope": "Product/component identity, composition, lifecycle and sustainability data, visibility policy and evidence; align Catena-X/AAS mappings where rights permit.",
+      "related": "OA-06, OA-08, OA-12.",
+      "source_acceptance": "Export/import a synthetic battery and replacement component passport; preserve provenance, reference identity and access policy; document unsupported fields and independent peer status.",
+      "path": "contracts/vehicle_semantics_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_03",
+      "member": "digital_battery_and_component_passport_interfaces_oa_n24",
+      "event": "digital_battery_and_component_passport_interfaces_oa_n24_event",
+      "data_type": "TOAN24Data",
+      "field_semantics": {
+        "passport_id": {
+          "type": "Id",
+          "meaning": "passport id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "component_id": {
+          "type": "Id",
+          "meaning": "component id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "lifecycle_stage": {
+          "type": "Label",
+          "meaning": "lifecycle stage",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "passport_digest": {
+          "type": "Digest",
+          "meaning": "passport digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "OA-N25",
+      "title": "Software, hardware and component provenance contracts",
+      "repo": "OAIF",
+      "number": 439,
+      "url": "https://github.com/zarc-labs/OAIF/issues/439",
+      "scope": "Artifact and part identities, revision, supplier claims, manufacturing and software lineage, evidence digests and trusted issuer references; differentiate integrity from authenticity.",
+      "related": "OA-09, OA-12.",
+      "source_acceptance": "Validate multi-tier synthetic records; detect mismatched identities and missing evidence, demonstrate independent round-trip, and separate signed provenance from self-asserted data.",
+      "path": "contracts/vehicle_semantics_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_semantics_03",
+      "member": "software_hardware_and_component_provenance_contracts_oa_n25",
+      "event": "software_hardware_and_component_provenance_contracts_oa_n25_event",
+      "data_type": "TOAN25Data",
+      "field_semantics": {
+        "artifact_id": {
+          "type": "Id",
+          "meaning": "artifact id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "component_id": {
+          "type": "Id",
+          "meaning": "component id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "artifact_digest": {
+          "type": "Digest",
+          "meaning": "artifact digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "provenance_ref": {
+          "type": "Id",
+          "meaning": "provenance ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    }
+  ]
+}

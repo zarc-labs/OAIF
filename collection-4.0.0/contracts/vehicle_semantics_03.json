@@ -1,0 +1,438 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.vehicle_semantics_03",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional vehicle semantics observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Digest": {
+      "kind": "bytes",
+      "max_bytes": 32
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TOAN21Data": {
+      "kind": "record",
+      "fields": {
+        "maintenance_case_id": {
+          "type": "Id",
+          "required": true
+        },
+        "component_id": {
+          "type": "Id",
+          "required": true
+        },
+        "service_category": {
+          "type": "Label",
+          "required": true
+        },
+        "service_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TOAN21Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN21Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN21Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN21Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TOAN22Data": {
+      "kind": "record",
+      "fields": {
+        "calibration_id": {
+          "type": "Id",
+          "required": true
+        },
+        "configuration_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "measurement_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "validation": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TOAN22Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN22Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN22Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN22Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_ns_uint64": {
+      "kind": "scalar",
+      "base": "uint64",
+      "unit": "ns",
+      "range": [
+        "0",
+        "18446744073709551615"
+      ]
+    },
+    "TOAN23Data": {
+      "kind": "record",
+      "fields": {
+        "feature_id": {
+          "type": "Id",
+          "required": true
+        },
+        "entitlement_state": {
+          "type": "State",
+          "required": true
+        },
+        "valid_until_ns": {
+          "type": "Measure_ns_uint64",
+          "required": true
+        },
+        "entitlement_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TOAN23Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN23Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN23Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN23Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TOAN24Data": {
+      "kind": "record",
+      "fields": {
+        "passport_id": {
+          "type": "Id",
+          "required": true
+        },
+        "component_id": {
+          "type": "Id",
+          "required": true
+        },
+        "lifecycle_stage": {
+          "type": "Label",
+          "required": true
+        },
+        "passport_digest": {
+          "type": "Digest",
+          "required": true
+        }
+      }
+    },
+    "TOAN24Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN24Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN24Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN24Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TOAN25Data": {
+      "kind": "record",
+      "fields": {
+        "artifact_id": {
+          "type": "Id",
+          "required": true
+        },
+        "component_id": {
+          "type": "Id",
+          "required": true
+        },
+        "artifact_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "provenance_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TOAN25Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN25Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN25Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN25Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "maintenance_repair_and_component_replacement_contracts_oa_n21": {
+      "kind": "property",
+      "description": "Maintenance, repair and component replacement contracts. Service action description, repair history, parts compatibility, diagnostic evidence, authorization, warranty status and lifecycle provenance.",
+      "type": "TOAN21Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "maintenance_repair_and_component_replacement_contracts_oa_n21_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN21Observation",
+      "availability": "optional"
+    },
+    "calibration_and_production_configuration_interchange_oa_n22": {
+      "kind": "property",
+      "description": "Calibration and production configuration interchange. Typed parameter values, bounds, scaling, units, calibration revision, hardware/software applicability and exact source; map authorized automotive formats.",
+      "type": "TOAN22Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "calibration_and_production_configuration_interchange_oa_n22_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN22Observation",
+      "availability": "optional"
+    },
+    "vehicle_software_entitlement_and_feature_lifecycle_descriptions_oa_n23": {
+      "kind": "property",
+      "description": "Vehicle software entitlement and feature lifecycle descriptions. Feature scope, subscription/ownership/expiry state, eligibility, entitlement provenance, offline availability and allowed configuration; distinguish safety functions from discretionary features.",
+      "type": "TOAN23Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "vehicle_software_entitlement_and_feature_lifecycle_descriptions_oa_n23_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN23Observation",
+      "availability": "optional"
+    },
+    "digital_battery_and_component_passport_interfaces_oa_n24": {
+      "kind": "property",
+      "description": "Digital battery and component passport interfaces. Product/component identity, composition, lifecycle and sustainability data, visibility policy and evidence; align Catena-X/AAS mappings where rights permit.",
+      "type": "TOAN24Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "digital_battery_and_component_passport_interfaces_oa_n24_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN24Observation",
+      "availability": "optional"
+    },
+    "software_hardware_and_component_provenance_contracts_oa_n25": {
+      "kind": "property",
+      "description": "Software, hardware and component provenance contracts. Artifact and part identities, revision, supplier claims, manufacturing and software lineage, evidence digests and trusted issuer references; differentiate integrity from authenticity.",
+      "type": "TOAN25Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "software_hardware_and_component_provenance_contracts_oa_n25_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN25Observation",
+      "availability": "optional"
+    }
+  }
+}

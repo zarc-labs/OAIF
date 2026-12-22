@@ -1,0 +1,288 @@
+{
+  "format": "oaif.collection.trace/4.0.0",
+  "status": "DRAFT",
+  "items": [
+    {
+      "id": "FUT-WP-X-01",
+      "title": "OAIF 3.x compatibility and consumer migration",
+      "repo": "ZARC",
+      "number": 1654,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1654",
+      "scope": "Deliver oaif 3.x compatibility and consumer migration as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** X-01, X-03, X-10, X-12; FT-030\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** OAIF ecc5732; ZARC 655ee67; Studio fa0444b",
+      "related": "",
+      "source_acceptance": "- [ ] Record exact three commits; prove semantic compatibility and explicit losses across version fixtures and actual consumers; pass exact-main integration; no silent pin advancement or unauthorized normative admission.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_x_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_x_01",
+      "member": "oaif_3_x_compatibility_and_consumer_migration_fut_wp_x_01",
+      "event": "oaif_3_x_compatibility_and_consumer_migration_fut_wp_x_01_event",
+      "data_type": "TFUTWPX01Data",
+      "field_semantics": {
+        "consumer_ref": {
+          "type": "Id",
+          "meaning": "consumer ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "source_contract_revision": {
+          "type": "Id",
+          "meaning": "source contract revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "target_contract_revision": {
+          "type": "Id",
+          "meaning": "target contract revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "migration_status": {
+          "type": "State",
+          "meaning": "migration status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-X-02",
+      "title": "Continuous design-to-runtime verification and digital thread",
+      "repo": "ZARC",
+      "number": 1656,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1656",
+      "scope": "Deliver continuous design-to-runtime verification and digital thread as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** X-02, X-05, X-07, X-15–16; FT-003, FT-028\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC master RTM; Studio requirements trace; OAIF completion register",
+      "related": "",
+      "source_acceptance": "- [ ] Demonstrate end-to-end trace for one vehicle and one robot simulated profile; reproduce evidence and catch stale/incorrect links; all source, toolchain and model revisions pinned.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_x_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_x_01",
+      "member": "continuous_design_to_runtime_verification_and_digital_thread_fut_wp_x_02",
+      "event": "continuous_design_to_runtime_verification_and_digital_thread_fut_wp_x_02_event",
+      "data_type": "TFUTWPX02Data",
+      "field_semantics": {
+        "design_ref": {
+          "type": "Id",
+          "meaning": "design ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "runtime_evidence_ref": {
+          "type": "Id",
+          "meaning": "runtime evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "trace_digest": {
+          "type": "Digest",
+          "meaning": "trace digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "verification": {
+          "type": "State",
+          "meaning": "verification",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-X-03",
+      "title": "Portable formal assurance and independent interoperability",
+      "repo": "ZARC",
+      "number": 1655,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1655",
+      "scope": "Deliver portable formal assurance and independent interoperability as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** X-06, X-10, X-17; FT-029\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** OAIF qualification plan; ZARC C0/NOT RUN; Studio known limitations",
+      "related": "",
+      "source_acceptance": "- [ ] Two independently authored participants exchange a scoped component/evidence bundle; independently repeat tests, trace assumptions, record refusals and rights; no certification based on internal tests.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_x_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_x_01",
+      "member": "portable_formal_assurance_and_independent_interoperability_fut_wp_x_03",
+      "event": "portable_formal_assurance_and_independent_interoperability_fut_wp_x_03_event",
+      "data_type": "TFUTWPX03Data",
+      "field_semantics": {
+        "assurance_case_ref": {
+          "type": "Id",
+          "meaning": "assurance case ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "interop_profile": {
+          "type": "Id",
+          "meaning": "interop profile",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "independent_evidence_ref": {
+          "type": "Id",
+          "meaning": "independent evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "qualification": {
+          "type": "State",
+          "meaning": "qualification",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-X-04",
+      "title": "Universal composable vehicle, robot and industrial architecture",
+      "repo": "ZARC",
+      "number": 1658,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1658",
+      "scope": "Deliver universal composable vehicle, robot and industrial architecture as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** X-03–04, X-08–09, X-11–13, X-18; FT-030\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** OAIF architecture; ZARC non-automotive profiles; Studio twin",
+      "related": "",
+      "source_acceptance": "- [ ] Deliver three reference virtual profiles sharing OAIF semantics and ZARC execution with Studio models; measure portability, explicitly bound adaptation and refuse unsupported domains; physical claims separately authorized.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_x_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_x_01",
+      "member": "universal_composable_vehicle_robot_and_industrial_architecture_fut_wp_x_04",
+      "event": "universal_composable_vehicle_robot_and_industrial_architecture_fut_wp_x_04_event",
+      "data_type": "TFUTWPX04Data",
+      "field_semantics": {
+        "system_class": {
+          "type": "Label",
+          "meaning": "system class",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "architecture_ref": {
+          "type": "Id",
+          "meaning": "architecture ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "composition_ref": {
+          "type": "Id",
+          "meaning": "composition ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "compatibility": {
+          "type": "State",
+          "meaning": "compatibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-X-05",
+      "title": "Cross-platform AI, accelerator and engineering intelligence",
+      "repo": "ZARC",
+      "number": 1657,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1657",
+      "scope": "Deliver cross-platform ai, accelerator and engineering intelligence as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** X-14, X-19–20; FT-011, FT-024, FT-026\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** OAIF AI profiles; ZARC inference and benchmarks; Studio assistant policy",
+      "related": "",
+      "source_acceptance": "- [ ] Run reproducible model/workload evaluation across declared providers; show independent resource tradeoffs and deterministic supervision; document assumptions and unsupported providers.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_x_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_x_01",
+      "member": "cross_platform_ai_accelerator_and_engineering_intelligence_fut_wp_x_05",
+      "event": "cross_platform_ai_accelerator_and_engineering_intelligence_fut_wp_x_05_event",
+      "data_type": "TFUTWPX05Data",
+      "field_semantics": {
+        "model_ref": {
+          "type": "Id",
+          "meaning": "model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "compute_profile": {
+          "type": "Id",
+          "meaning": "compute profile",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "engineering_evaluation_ref": {
+          "type": "Id",
+          "meaning": "engineering evaluation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "portability": {
+          "type": "State",
+          "meaning": "portability",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "FUT-WP-X-06",
+      "title": "Competitive benchmark and future-technology coverage governance",
+      "repo": "ZARC",
+      "number": 1659,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1659",
+      "scope": "Deliver competitive benchmark and future-technology coverage governance as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** X-10, X-15, X-18–20; FT-029–030\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** 22 Dec 2026 audit; three pinned repositories",
+      "related": "",
+      "source_acceptance": "- [ ] Publish evidence-based matrix with comparable scope, version, metrics and source links; classify verified gaps vs speculative opportunities; no unsupported superiority claims; review coverage of all WP IDs and maintain a status register.\n- [ ] Every listed feature ID is individually dispositioned with its source/test/evidence references, or an explicit owner-approved scoped deferral and remaining blocker. An external blocker is not a pass.\n- [ ] Positive, negative, boundary and regression tests pass for the admitted scope; record exact commit, toolchain, configuration, commands, results and any NOT RUN tests. No invented measurements or blanket success claims.\n- [ ] Documentation, architecture/requirements links and capability matrices agree with implementation; supported profiles and limitations are published.\n- [ ] Independent review/qualification, rights, hardware and safety approvals are separately recorded where applicable; no production, certification or physical qualification claim inferred from internal CI.\n- [ ] Cross-repository consumers are validated where affected, using immutable baseline pins and reviewed migrations.",
+      "path": "contracts/foundation_x_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.foundation_x_01",
+      "member": "competitive_benchmark_technology_coverage_governance_fut_wp_x_06",
+      "event": "competitive_benchmark_technology_coverage_governance_fut_wp_x_06_event",
+      "data_type": "TFUTWPX06Data",
+      "field_semantics": {
+        "benchmark_family": {
+          "type": "Label",
+          "meaning": "benchmark family",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "coverage_register_ref": {
+          "type": "Id",
+          "meaning": "coverage register ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "meaning": "evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "assessment": {
+          "type": "State",
+          "meaning": "assessment",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,809 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.engineering_twin_04",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional engineering twin observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Labels": {
+      "kind": "sequence",
+      "items": "Label",
+      "max_items": 128
+    },
+    "Fraction": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1"
+      ],
+      "unit": "1"
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TSTN31Data": {
+      "kind": "record",
+      "fields": {
+        "workshop_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "service_case_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "component_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "review_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TSTN31Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN31Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN31Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN31Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN32Data": {
+      "kind": "record",
+      "fields": {
+        "repair_document_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "component_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "document_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "applicability": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TSTN32Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN32Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN32Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN32Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN33Data": {
+      "kind": "record",
+      "fields": {
+        "measurement_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "calibration_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "unit_symbol": {
+          "type": "Label",
+          "required": true
+        },
+        "verification_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN33Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN33Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN33Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN33Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN34Data": {
+      "kind": "record",
+      "fields": {
+        "original_component_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "replacement_component_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        },
+        "assessment_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN34Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN34Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN34Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN34Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN35Data": {
+      "kind": "record",
+      "fields": {
+        "rollout_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "simulated_fleet_count": {
+          "type": "uint32",
+          "required": true
+        },
+        "rollout_stage": {
+          "type": "Label",
+          "required": true
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN35Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN35Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN35Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN35Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN36Data": {
+      "kind": "record",
+      "fields": {
+        "recall_case_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "affected_variant_refs": {
+          "type": "Labels",
+          "required": true
+        },
+        "estimated_asset_count": {
+          "type": "uint32",
+          "required": true
+        },
+        "analysis_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN36Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN36Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN36Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN36Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN37Data": {
+      "kind": "record",
+      "fields": {
+        "cohort_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "failure_category": {
+          "type": "Label",
+          "required": true
+        },
+        "aggregate_count": {
+          "type": "uint32",
+          "required": true
+        },
+        "analysis_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN37Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN37Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN37Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN37Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN38Data": {
+      "kind": "record",
+      "fields": {
+        "passport_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "lifecycle_event_refs": {
+          "type": "Labels",
+          "required": true
+        },
+        "component_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "trace_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN38Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN38Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN38Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN38Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN39Data": {
+      "kind": "record",
+      "fields": {
+        "material_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "component_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "recovery_fraction": {
+          "type": "Fraction",
+          "required": true
+        },
+        "assessment_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN39Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN39Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN39Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN39Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TSTN40Data": {
+      "kind": "record",
+      "fields": {
+        "training_case": {
+          "type": "Id",
+          "required": true
+        },
+        "competency_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "assessment_result": {
+          "type": "State",
+          "required": true
+        },
+        "training_record_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TSTN40Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TSTN40Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TSTN40Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TSTN40Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "virtual_service_workshop_st_n31": {
+      "kind": "property",
+      "description": "Virtual service workshop. Visual diagnostic and service workflow over read-only authorized synthetic vehicle data, component replacement planning and traceable history.",
+      "type": "TSTN31Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "virtual_service_workshop_st_n31_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN31Observation",
+      "availability": "optional"
+    },
+    "interactive_vehicle_repair_documentation_st_n32": {
+      "kind": "property",
+      "description": "Interactive vehicle repair documentation. Versioned part/location visualization, service-plan references, model applicability, approved documentation lineage and accessible instructions restricted to authorized materials.",
+      "type": "TSTN32Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "interactive_vehicle_repair_documentation_st_n32_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN32Observation",
+      "availability": "optional"
+    },
+    "diagnostic_measurement_and_calibration_workbench_st_n33": {
+      "kind": "property",
+      "description": "Diagnostic measurement and calibration workbench. Read-only virtual diagnostics, measurement visualization, parameter/configuration comparison, scaling/units and authorized import formats.",
+      "type": "TSTN33Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "diagnostic_measurement_and_calibration_workbench_st_n33_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN33Observation",
+      "availability": "optional"
+    },
+    "component_replacement_compatibility_checker_st_n34": {
+      "kind": "property",
+      "description": "Component replacement compatibility checker. Compare candidate parts, software profiles, interface contracts, electrical compatibility descriptions, variants and service constraints.",
+      "type": "TSTN34Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "component_replacement_compatibility_checker_st_n34_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN34Observation",
+      "availability": "optional"
+    },
+    "fleet_software_rollout_simulation_st_n35": {
+      "kind": "property",
+      "description": "Fleet software rollout simulation. Model virtual fleet groups, versions, compatibility, staged campaigns, availability, interruption and recovery outcomes without connecting to real vehicles.",
+      "type": "TSTN35Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "fleet_software_rollout_simulation_st_n35_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN35Observation",
+      "availability": "optional"
+    },
+    "vehicle_recall_impact_analysis_st_n36": {
+      "kind": "property",
+      "description": "Vehicle recall impact analysis. Graph of affected vehicle variants, components, software revisions and lifecycle records, with uncertainty and simulated scope estimation.",
+      "type": "TSTN36Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "vehicle_recall_impact_analysis_st_n36_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN36Observation",
+      "availability": "optional"
+    },
+    "warranty_and_failure_pattern_analysis_st_n37": {
+      "kind": "property",
+      "description": "Warranty and failure-pattern analysis. Advisory analysis on authorized deidentified/synthetic service data, failure patterns, component lineage and quality metrics.",
+      "type": "TSTN37Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "warranty_and_failure_pattern_analysis_st_n37_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN37Observation",
+      "availability": "optional"
+    },
+    "battery_passport_and_component_lifecycle_visualization_st_n38": {
+      "kind": "property",
+      "description": "Battery passport and component lifecycle visualization. Visualize versioned product passport identity, origin, state, service/reuse and provenance with access controls; map Catena-X-compatible test data.",
+      "type": "TSTN38Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "battery_passport_and_component_lifecycle_visualization_st_n38_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN38Observation",
+      "availability": "optional"
+    },
+    "vehicle_dismantling_and_recycling_planning_st_n39": {
+      "kind": "property",
+      "description": "Vehicle dismantling and recycling planning. Virtual component/material inventory, disassembly planning metadata, reuse/recycling options, provenance and authorized information; no physical hazardous dismantling instructions.",
+      "type": "TSTN39Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "vehicle_dismantling_and_recycling_planning_st_n39_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN39Observation",
+      "availability": "optional"
+    },
+    "automotive_technician_training_environment_st_n40": {
+      "kind": "property",
+      "description": "Automotive technician training environment. Interactive virtual lab for diagnostic reasoning, architecture, signal observation and educational service scenarios with accessible feedback.",
+      "type": "TSTN40Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "automotive_technician_training_environment_st_n40_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TSTN40Observation",
+      "availability": "optional"
+    }
+  }
+}

@@ -1,0 +1,711 @@
+{
+  "format": "oaif.collection.trace/4.0.0",
+  "status": "DRAFT",
+  "items": [
+    {
+      "id": "XR-N01",
+      "title": "Software-defined vehicle passport",
+      "repo": "ZARC",
+      "number": 1698,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1698",
+      "scope": "Integrate hardware/software/configuration identities, component passport data, evidence and lifecycle state; OAIF schemas, ZARC lifecycle records and Studio views.",
+      "related": "OA-N24, OA-N25, ZA-N24, ST-N38.",
+      "source_acceptance": "Demonstrate a synthetic vehicle passport through production, update, replacement and retirement; exact identity, provenance and visibility tests across all three repos.",
+      "path": "contracts/ecosystem_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_01",
+      "member": "software_defined_vehicle_passport_xr_n01",
+      "event": "software_defined_vehicle_passport_xr_n01_event",
+      "data_type": "TXRN01Data",
+      "field_semantics": {
+        "passport_ref": {
+          "type": "Id",
+          "meaning": "passport ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "vehicle_pseudonym": {
+          "type": "Id",
+          "meaning": "vehicle pseudonym",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "hardware_digest": {
+          "type": "Digest",
+          "meaning": "hardware digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "software_digest": {
+          "type": "Digest",
+          "meaning": "software digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N02",
+      "title": "OEM-independent vehicle application portability",
+      "repo": "ZARC",
+      "number": 1696,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1696",
+      "scope": "Portable application capability contracts and conformance profiles spanning approved virtual manufacturer/platform representations without proprietary claims.",
+      "related": "OA-N01, ZA-N05, FUT-WP-X-01.",
+      "source_acceptance": "Run same bounded reference application across two independently implemented virtual targets; compare behavior/resource evidence and disclose unsupported semantics.",
+      "path": "contracts/ecosystem_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_01",
+      "member": "oem_independent_vehicle_application_portability_xr_n02",
+      "event": "oem_independent_vehicle_application_portability_xr_n02_event",
+      "data_type": "TXRN02Data",
+      "field_semantics": {
+        "application_ref": {
+          "type": "Id",
+          "meaning": "application ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "required_capabilities": {
+          "type": "Labels",
+          "meaning": "required capabilities",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "compatible_profiles": {
+          "type": "Labels",
+          "meaning": "compatible profiles",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "portability": {
+          "type": "State",
+          "meaning": "portability",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N03",
+      "title": "Digital vehicle identity throughout lifecycle",
+      "repo": "ZARC",
+      "number": 1695,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1695",
+      "scope": "Consistent scoped vehicle/component identity, as-designed/as-built/as-serviced linkage, versioning and privacy-preserving records.",
+      "related": "OA-N02, OA-N25, ZA-N06, ZA-N24.",
+      "source_acceptance": "Trace synthetic identities through lifecycle changes and replacement; reject collisions, mismatch, missing provenance and unauthorized sharing.",
+      "path": "contracts/ecosystem_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_01",
+      "member": "digital_vehicle_identity_throughout_lifecycle_xr_n03",
+      "event": "digital_vehicle_identity_throughout_lifecycle_xr_n03_event",
+      "data_type": "TXRN03Data",
+      "field_semantics": {
+        "identity_ref": {
+          "type": "Id",
+          "meaning": "identity ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "identity_revision": {
+          "type": "Id",
+          "meaning": "identity revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "lifecycle_stage": {
+          "type": "Label",
+          "meaning": "lifecycle stage",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "trust_assessment_ref": {
+          "type": "Id",
+          "meaning": "trust assessment ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N04",
+      "title": "Engineering-to-factory-to-field traceability",
+      "repo": "ZARC",
+      "number": 1694,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1694",
+      "scope": "Connect interface contracts, requirements, build, end-of-line result, field observation and service evidence via exact revision IDs.",
+      "related": "OA-N20, ZA-N24, ST-N15, FUT-WP-X-02.",
+      "source_acceptance": "Demonstrate full synthetic lifecycle with linked, reproducible evidence; no trace gaps silently accepted and no assumed physical verification.",
+      "path": "contracts/ecosystem_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_01",
+      "member": "engineering_to_factory_to_field_traceability_xr_n04",
+      "event": "engineering_to_factory_to_field_traceability_xr_n04_event",
+      "data_type": "TXRN04Data",
+      "field_semantics": {
+        "requirement_ref": {
+          "type": "Id",
+          "meaning": "requirement ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "production_ref": {
+          "type": "Id",
+          "meaning": "production ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "field_evidence_ref": {
+          "type": "Id",
+          "meaning": "field evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "trace_status": {
+          "type": "State",
+          "meaning": "trace status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N05",
+      "title": "Automatic vehicle variant compatibility assessment",
+      "repo": "ZARC",
+      "number": 1697,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1697",
+      "scope": "OAIF option constraints, ZARC compatibility evaluator and Studio configurator for vehicle product line changes.",
+      "related": "OA-N03, ZA-N05, ST-N01.",
+      "source_acceptance": "Validate representative variants including missing/conflicting options, compare independent evaluator results and produce reproducible compatibility decision evidence.",
+      "path": "contracts/ecosystem_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_01",
+      "member": "automatic_vehicle_variant_compatibility_assessment_xr_n05",
+      "event": "automatic_vehicle_variant_compatibility_assessment_xr_n05_event",
+      "data_type": "TXRN05Data",
+      "field_semantics": {
+        "variant_ref": {
+          "type": "Id",
+          "meaning": "variant ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "component_ref": {
+          "type": "Id",
+          "meaning": "component ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "compatibility_ruleset": {
+          "type": "Id",
+          "meaning": "compatibility ruleset",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "compatibility": {
+          "type": "State",
+          "meaning": "compatibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N06",
+      "title": "Verified hardware replacement interoperability",
+      "repo": "ZARC",
+      "number": 1693,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1693",
+      "scope": "Component identity, capability and compatibility contracts, controlled replacement planning and virtual validation across manufacturers/variants.",
+      "related": "OA-N21, ZA-N08, ST-N34.",
+      "source_acceptance": "Demonstrate synthetic replacement in two architecture profiles with positive/negative compatibility and evidence history; physical installation and qualification separate.",
+      "path": "contracts/ecosystem_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_01",
+      "member": "verified_hardware_replacement_interoperability_xr_n06",
+      "event": "verified_hardware_replacement_interoperability_xr_n06_event",
+      "data_type": "TXRN06Data",
+      "field_semantics": {
+        "replacement_ref": {
+          "type": "Id",
+          "meaning": "replacement ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "capability_profile": {
+          "type": "Id",
+          "meaning": "capability profile",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "compatibility": {
+          "type": "State",
+          "meaning": "compatibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "verification_ref": {
+          "type": "Id",
+          "meaning": "verification ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N07",
+      "title": "Continuous software update impact analysis",
+      "repo": "ZARC",
+      "number": 1699,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1699",
+      "scope": "Trace component dependencies, variants, safety assumptions, feature availability, tests and lifecycle impact before simulated rollout.",
+      "related": "ZA-N04, ZA-N05, ST-N35, FUT-WP-X-02.",
+      "source_acceptance": "Given a pinned synthetic update, enumerate affected services/variants/tests and compare expected impacts; reject unknown dependencies without claiming acceptance.",
+      "path": "contracts/ecosystem_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_01",
+      "member": "continuous_software_update_impact_analysis_xr_n07",
+      "event": "continuous_software_update_impact_analysis_xr_n07_event",
+      "data_type": "TXRN07Data",
+      "field_semantics": {
+        "change_ref": {
+          "type": "Id",
+          "meaning": "change ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "affected_contract_refs": {
+          "type": "Labels",
+          "meaning": "affected contract refs",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "impact_assessment_ref": {
+          "type": "Id",
+          "meaning": "impact assessment ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "review_status": {
+          "type": "State",
+          "meaning": "review status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N08",
+      "title": "Distributed supplier engineering collaboration",
+      "repo": "ZARC",
+      "number": 1701,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1701",
+      "scope": "Versioned cross-tier contract and evidence exchange, selective disclosure, provenance, independent recipient review and workflow handoff.",
+      "related": "OA-N25, ZA-N23, FUT-WP-X-03.",
+      "source_acceptance": "Two synthetic supplier participants exchange versioned interface/evidence packages, verify trace and access boundaries, report unsupported profiles; rights/approval separate.",
+      "path": "contracts/ecosystem_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_01",
+      "member": "distributed_supplier_engineering_collaboration_xr_n08",
+      "event": "distributed_supplier_engineering_collaboration_xr_n08_event",
+      "data_type": "TXRN08Data",
+      "field_semantics": {
+        "collaboration_ref": {
+          "type": "Id",
+          "meaning": "collaboration ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "artifact_digest": {
+          "type": "Digest",
+          "meaning": "artifact digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "participant_roles": {
+          "type": "Labels",
+          "meaning": "participant roles",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "review_status": {
+          "type": "State",
+          "meaning": "review status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N09",
+      "title": "Automotive digital knowledge graph",
+      "repo": "ZARC",
+      "number": 1700,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1700",
+      "scope": "Connect components, interfaces, software, variants, requirements, measurements and lifecycle evidence through versioned semantic identities.",
+      "related": "OA-N02, OA-N25, ST-N02, FUT-WP-X-02.",
+      "source_acceptance": "Import synthetic vehicle and supplier records, answer predefined cross-domain queries, detect conflicting identities/links and preserve source provenance.",
+      "path": "contracts/ecosystem_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_01",
+      "member": "automotive_digital_knowledge_graph_xr_n09",
+      "event": "automotive_digital_knowledge_graph_xr_n09_event",
+      "data_type": "TXRN09Data",
+      "field_semantics": {
+        "graph_ref": {
+          "type": "Id",
+          "meaning": "graph ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "ontology_revision": {
+          "type": "Id",
+          "meaning": "ontology revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "relation_category": {
+          "type": "Label",
+          "meaning": "relation category",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "provenance_ref": {
+          "type": "Id",
+          "meaning": "provenance ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N10",
+      "title": "Regional vehicle-market applicability engine",
+      "repo": "ZARC",
+      "number": 1703,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1703",
+      "scope": "Maintain versioned jurisdiction/vehicle-category/standards applicability and evidence obligations, distinguishing legal vs voluntary vs contractual scope. Advisory only.",
+      "related": "OA-N03, ZA-N05, ST-N30, FUT-WP-X-06.",
+      "source_acceptance": "Validate synthetic regional configurations against pinned authoritative references and reviewer-defined rules; distinguish unresolved applicability, no automatic legal approval.",
+      "path": "contracts/ecosystem_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_01",
+      "member": "regional_vehicle_market_applicability_engine_xr_n10",
+      "event": "regional_vehicle_market_applicability_engine_xr_n10_event",
+      "data_type": "TXRN10Data",
+      "field_semantics": {
+        "market_profile": {
+          "type": "Label",
+          "meaning": "market profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "applicability_ruleset": {
+          "type": "Id",
+          "meaning": "applicability ruleset",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "assessment": {
+          "type": "State",
+          "meaning": "assessment",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "meaning": "evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N11",
+      "title": "Supplier sustainability and product passport integration",
+      "repo": "ZARC",
+      "number": 1704,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1704",
+      "scope": "Structured sustainability, component lifecycle and provenance exchange aligned with authorized Catena-X/AAS models; no unsupported environmental claims.",
+      "related": "OA-N24, ZA-N24, ST-N38.",
+      "source_acceptance": "Exchange synthetic multi-tier passport records, preserve provenance and units, identify missing data/rights and report boundaries; independent review.",
+      "path": "contracts/ecosystem_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_02",
+      "member": "supplier_sustainability_and_product_passport_integration_xr_n11",
+      "event": "supplier_sustainability_and_product_passport_integration_xr_n11_event",
+      "data_type": "TXRN11Data",
+      "field_semantics": {
+        "sustainability_passport": {
+          "type": "Id",
+          "meaning": "sustainability passport",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "material_profile": {
+          "type": "Label",
+          "meaning": "material profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "assessment_boundary": {
+          "type": "Label",
+          "meaning": "assessment boundary",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "meaning": "evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N12",
+      "title": "Evidence-based supplier component comparison",
+      "repo": "ZARC",
+      "number": 1702,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1702",
+      "scope": "Compare declared capabilities, cost, resource usage, maintenance and verification evidence across comparable profiles with explicit noncomparability.",
+      "related": "ZA-N23, ST-N14, FUT-WP-X-06.",
+      "source_acceptance": "Evaluate two synthetic supplier packages under same metrics and workload; reproduce comparison, flag missing evidence and no unsupported ranking or acceptance.",
+      "path": "contracts/ecosystem_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_02",
+      "member": "evidence_based_supplier_component_comparison_xr_n12",
+      "event": "evidence_based_supplier_component_comparison_xr_n12_event",
+      "data_type": "TXRN12Data",
+      "field_semantics": {
+        "supplier_candidate": {
+          "type": "Id",
+          "meaning": "supplier candidate",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "comparison_metrics": {
+          "type": "Labels",
+          "meaning": "comparison metrics",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "meaning": "evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "review_status": {
+          "type": "State",
+          "meaning": "review status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N13",
+      "title": "Open vehicle capability marketplace",
+      "repo": "ZARC",
+      "number": 1706,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1706",
+      "scope": "Catalogue discoverable versioned components and service profiles, provenance, compatibility, rights and evidence; declarative only until owner-approved extension policy.",
+      "related": "OA-N01, OA-N25, ZA-N05, FUT-WP-X-05.",
+      "source_acceptance": "Discover simulated supplier profiles and filter compatibility; fail closed for absent evidence, unsupported license or incompatible contracts; no autonomous deployment or executable untrusted packages.",
+      "path": "contracts/ecosystem_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_02",
+      "member": "open_vehicle_capability_marketplace_xr_n13",
+      "event": "open_vehicle_capability_marketplace_xr_n13_event",
+      "data_type": "TXRN13Data",
+      "field_semantics": {
+        "capability_ref": {
+          "type": "Id",
+          "meaning": "capability ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "provider_profile": {
+          "type": "Id",
+          "meaning": "provider profile",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "license_ref": {
+          "type": "Id",
+          "meaning": "license ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "admission": {
+          "type": "State",
+          "meaning": "admission",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N14",
+      "title": "Engineering cost-of-change prediction",
+      "repo": "ZARC",
+      "number": 1705,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1705",
+      "scope": "Estimate design, software, integration, retest, supply and repair impacts for architecture/model changes under explicit assumptions.",
+      "related": "ST-N02, ST-N14, XR-N07.",
+      "source_acceptance": "Compare two pinned vehicle design alternatives with reproducible cost/effort model; measure sensitivity and list uncertainty; no invented supplier price or savings claim.",
+      "path": "contracts/ecosystem_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_02",
+      "member": "engineering_cost_of_change_prediction_xr_n14",
+      "event": "engineering_cost_of_change_prediction_xr_n14_event",
+      "data_type": "TXRN14Data",
+      "field_semantics": {
+        "change_ref": {
+          "type": "Id",
+          "meaning": "change ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "estimated_cost": {
+          "type": "Nonnegative",
+          "meaning": "estimated cost",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "currency": {
+          "type": "Label",
+          "meaning": "currency",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "assumption_ref": {
+          "type": "Id",
+          "meaning": "assumption ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "XR-N15",
+      "title": "Long-term software evolution planning",
+      "repo": "ZARC",
+      "number": 1710,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1710",
+      "scope": "Roadmap and compatibility/migration evidence across multiple software/hardware generations, support dates, replacement and end-of-life scenarios.",
+      "related": "ZA-N07, ZA-N25, ST-N39.",
+      "source_acceptance": "Demonstrate lifecycle model for two vehicle generations, detect incompatible dependency changes and support gaps; validate against approved schedules and immutable pins.",
+      "path": "contracts/ecosystem_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.ecosystem_02",
+      "member": "long_term_software_evolution_planning_xr_n15",
+      "event": "long_term_software_evolution_planning_xr_n15_event",
+      "data_type": "TXRN15Data",
+      "field_semantics": {
+        "architecture_revision": {
+          "type": "Id",
+          "meaning": "architecture revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "compatibility_window_ref": {
+          "type": "Id",
+          "meaning": "compatibility window ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "migration_evidence_ref": {
+          "type": "Id",
+          "meaning": "migration evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "evolution_status": {
+          "type": "State",
+          "meaning": "evolution status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    }
+  ]
+}

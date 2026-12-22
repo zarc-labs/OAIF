@@ -1,0 +1,661 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.emerging_02",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional emerging observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Labels": {
+      "kind": "sequence",
+      "items": "Label",
+      "max_items": 128
+    },
+    "Fraction": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1"
+      ],
+      "unit": "1"
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TEMN11Data": {
+      "kind": "record",
+      "fields": {
+        "region_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "message_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "applicability": {
+          "type": "State",
+          "required": true
+        },
+        "standards_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TEMN11Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN11Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN11Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN11Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TEMN12Data": {
+      "kind": "record",
+      "fields": {
+        "network_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "qos_assessment_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "coverage_state": {
+          "type": "State",
+          "required": true
+        },
+        "feasibility": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TEMN12Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN12Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN12Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN12Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TEMN13Data": {
+      "kind": "record",
+      "fields": {
+        "compute_module_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "capability_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        },
+        "migration_evidence_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TEMN13Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN13Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN13Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN13Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TEMN14Data": {
+      "kind": "record",
+      "fields": {
+        "component_candidate": {
+          "type": "Id",
+          "required": true
+        },
+        "model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "ranking_evidence_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "human_review": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TEMN14Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN14Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN14Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN14Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TEMN15Data": {
+      "kind": "record",
+      "fields": {
+        "inspection_model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "quality_metric": {
+          "type": "Label",
+          "required": true
+        },
+        "confidence": {
+          "type": "Fraction",
+          "required": true
+        },
+        "evaluation_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TEMN15Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN15Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN15Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN15Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TEMN16Data": {
+      "kind": "record",
+      "fields": {
+        "interaction_modality": {
+          "type": "Label",
+          "required": true
+        },
+        "accessibility_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "fallback_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "consent_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TEMN16Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN16Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN16Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN16Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TEMN17Data": {
+      "kind": "record",
+      "fields": {
+        "algorithm_family": {
+          "type": "Label",
+          "required": true
+        },
+        "policy_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        },
+        "review_evidence_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TEMN17Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN17Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN17Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN17Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TEMN18Data": {
+      "kind": "record",
+      "fields": {
+        "component_package": {
+          "type": "Id",
+          "required": true
+        },
+        "capability_requirements": {
+          "type": "Labels",
+          "required": true
+        },
+        "license_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TEMN18Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TEMN18Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TEMN18Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TEMN18Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "regional_v2x_interoperability_mapping_em_n11": {
+      "kind": "property",
+      "description": "Regional V2X interoperability mapping. Model regional technology and policy applicability, versioned message semantic mappings and supported/unsupported capabilities.",
+      "type": "TEMN11Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "regional_v2x_interoperability_mapping_em_n11_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN11Observation",
+      "availability": "optional"
+    },
+    "v_6g_and_future_network_capability_research_em_n12": {
+      "kind": "property",
+      "description": "6G and future network capability research. Define technology-neutral network capability, coverage, QoS uncertainty, intermittency and service portability semantics.",
+      "type": "TEMN12Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "v_6g_and_future_network_capability_research_em_n12_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN12Observation",
+      "availability": "optional"
+    },
+    "modular_replaceable_vehicle_compute_em_n13": {
+      "kind": "property",
+      "description": "Modular replaceable vehicle compute. Model compute module identity, capability negotiation, resource compatibility and lifecycle transition procedures.",
+      "type": "TEMN13Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "modular_replaceable_vehicle_compute_em_n13_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN13Observation",
+      "availability": "optional"
+    },
+    "ai_assisted_semiconductor_selection_em_n14": {
+      "kind": "property",
+      "description": "AI-assisted semiconductor selection. Compare vetted component metadata, performance/power/cost tradeoffs and qualification evidence with human-reviewed recommendations.",
+      "type": "TEMN14Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "ai_assisted_semiconductor_selection_em_n14_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN14Observation",
+      "availability": "optional"
+    },
+    "robotic_inspection_and_quality_workbench_em_n15": {
+      "kind": "property",
+      "description": "Robotic inspection and quality workbench. Model manufacturing inspection tasks, sensor evidence, calibration provenance and human review of findings.",
+      "type": "TEMN15Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "robotic_inspection_and_quality_workbench_em_n15_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN15Observation",
+      "availability": "optional"
+    },
+    "accessible_multimodal_vehicle_interaction_em_n16": {
+      "kind": "property",
+      "description": "Accessible multimodal vehicle interaction. Define modality-independent interaction capabilities, accessibility preferences, feedback, consent and fallback semantics.",
+      "type": "TEMN16Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "accessible_multimodal_vehicle_interaction_em_n16_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN16Observation",
+      "availability": "optional"
+    },
+    "long_lifecycle_cryptographic_agility_contracts_em_n17": {
+      "kind": "property",
+      "description": "Long-lifecycle cryptographic agility contracts. Define versioned algorithm identifiers, migration metadata, compatibility and safe deprecation policy for authorized defensive lifecycle use.",
+      "type": "TEMN17Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "long_lifecycle_cryptographic_agility_contracts_em_n17_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN17Observation",
+      "availability": "optional"
+    },
+    "reusable_portable_automotive_component_ecosystem_em_n18": {
+      "kind": "property",
+      "description": "Reusable portable automotive component ecosystem. Define reusable component packaging, capability declarations, lifecycle compatibility, license and evidence metadata across vehicle variants.",
+      "type": "TEMN18Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "reusable_portable_automotive_component_ecosystem_em_n18_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TEMN18Observation",
+      "availability": "optional"
+    }
+  }
+}

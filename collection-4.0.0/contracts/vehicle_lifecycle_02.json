@@ -1,0 +1,845 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_02",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional vehicle lifecycle observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Labels": {
+      "kind": "sequence",
+      "items": "Label",
+      "max_items": 128
+    },
+    "Fraction": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1"
+      ],
+      "unit": "1"
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TZAN11Data": {
+      "kind": "record",
+      "fields": {
+        "component_id": {
+          "type": "Id",
+          "required": true
+        },
+        "remaining_service_days": {
+          "type": "uint32",
+          "required": true
+        },
+        "wear_fraction": {
+          "type": "Fraction",
+          "required": true
+        },
+        "confidence": {
+          "type": "Fraction",
+          "required": true
+        }
+      }
+    },
+    "TZAN11Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN11Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN11Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN11Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_V_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "V"
+    },
+    "Measure_W_h_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "W.h"
+    },
+    "TZAN12Data": {
+      "kind": "record",
+      "fields": {
+        "voltage_domain": {
+          "type": "Label",
+          "required": true
+        },
+        "observed_voltage_v": {
+          "type": "Measure_V_Nonnegative",
+          "required": true
+        },
+        "energy_budget_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "required": true
+        },
+        "load_state": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TZAN12Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN12Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN12Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN12Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN13Data": {
+      "kind": "record",
+      "fields": {
+        "energy_budget_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "required": true
+        },
+        "aging_estimate": {
+          "type": "Fraction",
+          "required": true
+        },
+        "optimization_goal": {
+          "type": "Label",
+          "required": true
+        },
+        "assessment_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TZAN13Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN13Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN13Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN13Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN14Data": {
+      "kind": "record",
+      "fields": {
+        "session_id": {
+          "type": "Id",
+          "required": true
+        },
+        "charge_state": {
+          "type": "Label",
+          "required": true
+        },
+        "delivered_energy_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "required": true
+        },
+        "session_result": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TZAN14Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN14Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN14Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN14Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN15Data": {
+      "kind": "record",
+      "fields": {
+        "trip_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "thermal_zone": {
+          "type": "Id",
+          "required": true
+        },
+        "estimated_energy_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "required": true
+        },
+        "readiness": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TZAN15Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN15Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN15Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN15Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_W_h_km_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "W.h/km"
+    },
+    "Measure_km_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "km"
+    },
+    "TZAN16Data": {
+      "kind": "record",
+      "fields": {
+        "trip_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "consumption_wh_per_km": {
+          "type": "Measure_W_h_km_Nonnegative",
+          "required": true
+        },
+        "estimated_range_km": {
+          "type": "Measure_km_Nonnegative",
+          "required": true
+        },
+        "estimate_confidence": {
+          "type": "Fraction",
+          "required": true
+        }
+      }
+    },
+    "TZAN16Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN16Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN16Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN16Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN17Data": {
+      "kind": "record",
+      "fields": {
+        "energy_provider": {
+          "type": "Id",
+          "required": true
+        },
+        "renewable_fraction": {
+          "type": "Fraction",
+          "required": true
+        },
+        "grid_service": {
+          "type": "Label",
+          "required": true
+        },
+        "service_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TZAN17Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN17Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN17Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN17Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN18Data": {
+      "kind": "record",
+      "fields": {
+        "feature_id": {
+          "type": "Id",
+          "required": true
+        },
+        "entitlement_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "entitlement_status": {
+          "type": "State",
+          "required": true
+        },
+        "policy_revision": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TZAN18Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN18Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN18Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN18Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN19Data": {
+      "kind": "record",
+      "fields": {
+        "preference_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "portable_categories": {
+          "type": "Labels",
+          "required": true
+        },
+        "consent_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TZAN19Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN19Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN19Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN19Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TZAN20Data": {
+      "kind": "record",
+      "fields": {
+        "data_category": {
+          "type": "Label",
+          "required": true
+        },
+        "consent_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "purpose_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "sharing_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TZAN20Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TZAN20Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TZAN20Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TZAN20Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "component_wear_and_remaining_useful_life_estimation_za_n11": {
+      "kind": "property",
+      "description": "Component wear and remaining-useful-life estimation. Advisory estimators with model provenance, condition inputs, confidence and maintenance thresholds for named components.",
+      "type": "TZAN11Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "component_wear_and_remaining_useful_life_estimation_za_n11_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN11Observation",
+      "availability": "optional"
+    },
+    "intelligent_low_voltage_electrical_energy_management_za_n12": {
+      "kind": "property",
+      "description": "Intelligent low-voltage electrical energy management. Model 12/24/48V resource budgets, service priorities, standby demand, load availability and approved constraints; simulation first.",
+      "type": "TZAN12Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "intelligent_low_voltage_electrical_energy_management_za_n12_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN12Observation",
+      "availability": "optional"
+    },
+    "battery_aging_aware_energy_optimization_za_n13": {
+      "kind": "property",
+      "description": "Battery aging-aware energy optimization. Advisory models of SOC, SoH, charging history, thermal behavior and trade-offs; bounded policy and calibration provenance.",
+      "type": "TZAN13Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "battery_aging_aware_energy_optimization_za_n13_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN13Observation",
+      "availability": "optional"
+    },
+    "integrated_charging_session_management_za_n14": {
+      "kind": "property",
+      "description": "Integrated charging session management. Versioned session observation and state model integrating admitted EV/EVSE provider interfaces, charging availability, meter results and energy constraints.",
+      "type": "TZAN14Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "integrated_charging_session_management_za_n14_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN14Observation",
+      "availability": "optional"
+    },
+    "trip_aware_vehicle_thermal_preconditioning_za_n15": {
+      "kind": "property",
+      "description": "Trip-aware vehicle thermal preconditioning. Advisory energy/comfort forecast using authorized trip and ambient context; scheduled thermal simulation with bounded policy.",
+      "type": "TZAN15Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "trip_aware_vehicle_thermal_preconditioning_za_n15_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN15Observation",
+      "availability": "optional"
+    },
+    "vehicle_energy_consumption_optimization_za_n16": {
+      "kind": "property",
+      "description": "Vehicle energy consumption optimization. Integrate route, mode, load, auxiliary demand and energy budgets across vehicle types; compare optimization policies under approved constraints.",
+      "type": "TZAN16Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "vehicle_energy_consumption_optimization_za_n16_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN16Observation",
+      "availability": "optional"
+    },
+    "authorized_renewable_energy_and_grid_integration_za_n17": {
+      "kind": "property",
+      "description": "Authorized renewable-energy and grid integration. Model externally supplied renewable availability, grid constraints, session priorities, metering and consent; evaluate virtual V2G energy decisions.",
+      "type": "TZAN17Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "authorized_renewable_energy_and_grid_integration_za_n17_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN17Observation",
+      "availability": "optional"
+    },
+    "vehicle_feature_activation_and_entitlement_lifecycle_za_n18": {
+      "kind": "property",
+      "description": "Vehicle feature activation and entitlement lifecycle. Versioned feature entitlement observations, approved change lifecycle, offline state, expiry, consent and independent safety-function availability.",
+      "type": "TZAN18Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "vehicle_feature_activation_and_entitlement_lifecycle_za_n18_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN18Observation",
+      "availability": "optional"
+    },
+    "personalization_portability_between_vehicles_za_n19": {
+      "kind": "property",
+      "description": "Personalization portability between vehicles. Opt-in portable preferences with schema, supported capability mapping, retention, user identity separation and explicit nonportable attributes.",
+      "type": "TZAN19Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "personalization_portability_between_vehicles_za_n19_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN19Observation",
+      "availability": "optional"
+    },
+    "consent_aware_vehicle_data_sharing_za_n20": {
+      "kind": "property",
+      "description": "Consent-aware vehicle data sharing. Purpose, scope, user authorization, retention and data-minimization policy; local-first testable access decisions and audit records.",
+      "type": "TZAN20Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "consent_aware_vehicle_data_sharing_za_n20_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TZAN20Observation",
+      "availability": "optional"
+    }
+  }
+}

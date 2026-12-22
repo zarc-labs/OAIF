@@ -1,0 +1,874 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.vehicle_semantics_02",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional vehicle semantics observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Labels": {
+      "kind": "sequence",
+      "items": "Label",
+      "max_items": 128
+    },
+    "Signed": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "-1000000000000000000",
+        "1000000000000000000"
+      ]
+    },
+    "Fraction": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1"
+      ],
+      "unit": "1"
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TOAN11Data": {
+      "kind": "record",
+      "fields": {
+        "subsystem": {
+          "type": "Label",
+          "required": true
+        },
+        "observed_mode": {
+          "type": "Label",
+          "required": true
+        },
+        "capability_limits_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "health": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TOAN11Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN11Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN11Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN11Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_kPa_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "kPa"
+    },
+    "Measure_mm_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "mm"
+    },
+    "TOAN12Data": {
+      "kind": "record",
+      "fields": {
+        "wheel_position": {
+          "type": "Label",
+          "required": true
+        },
+        "pressure_kpa": {
+          "type": "Measure_kPa_Nonnegative",
+          "required": true
+        },
+        "tread_depth_mm": {
+          "type": "Measure_mm_Nonnegative",
+          "required": true
+        },
+        "road_condition": {
+          "type": "Label",
+          "required": true
+        }
+      }
+    },
+    "TOAN12Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN12Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN12Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN12Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_Cel_Signed": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "-1000000000000000000",
+        "1000000000000000000"
+      ],
+      "unit": "Cel"
+    },
+    "TOAN13Data": {
+      "kind": "record",
+      "fields": {
+        "zone_id": {
+          "type": "Id",
+          "required": true
+        },
+        "temperature_c": {
+          "type": "Measure_Cel_Signed",
+          "required": true
+        },
+        "humidity": {
+          "type": "Fraction",
+          "required": true
+        },
+        "comfort_mode": {
+          "type": "Label",
+          "required": true
+        }
+      }
+    },
+    "TOAN13Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN13Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN13Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN13Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TOAN14Data": {
+      "kind": "record",
+      "fields": {
+        "occupant_zone": {
+          "type": "Label",
+          "required": true
+        },
+        "assessment": {
+          "type": "State",
+          "required": true
+        },
+        "confidence": {
+          "type": "Fraction",
+          "required": true
+        },
+        "consent_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TOAN14Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN14Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN14Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN14Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TOAN15Data": {
+      "kind": "record",
+      "fields": {
+        "interaction_modality": {
+          "type": "Label",
+          "required": true
+        },
+        "locale": {
+          "type": "Label",
+          "required": true
+        },
+        "accessibility_profiles": {
+          "type": "Labels",
+          "required": true
+        },
+        "content_capabilities": {
+          "type": "Labels",
+          "required": true
+        }
+      }
+    },
+    "TOAN15Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN15Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN15Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN15Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_m_s_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "m/s"
+    },
+    "TOAN16Data": {
+      "kind": "record",
+      "fields": {
+        "odd_id": {
+          "type": "Id",
+          "required": true
+        },
+        "road_classes": {
+          "type": "Labels",
+          "required": true
+        },
+        "weather_conditions": {
+          "type": "Labels",
+          "required": true
+        },
+        "speed_limit_mps": {
+          "type": "Measure_m_s_Nonnegative",
+          "required": true
+        },
+        "coverage_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TOAN16Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN16Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN16Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN16Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TOAN17Data": {
+      "kind": "record",
+      "fields": {
+        "observation_class": {
+          "type": "Label",
+          "required": true
+        },
+        "confidence": {
+          "type": "Fraction",
+          "required": true
+        },
+        "uncertainty_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "model_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "validity": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TOAN17Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN17Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN17Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN17Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "Measure_m_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "m"
+    },
+    "TOAN18Data": {
+      "kind": "record",
+      "fields": {
+        "coordinate_frame": {
+          "type": "Id",
+          "required": true
+        },
+        "map_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "position_accuracy_m": {
+          "type": "Measure_m_Nonnegative",
+          "required": true
+        },
+        "position_source": {
+          "type": "Label",
+          "required": true
+        }
+      }
+    },
+    "TOAN18Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN18Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN18Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN18Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TOAN19Data": {
+      "kind": "record",
+      "fields": {
+        "regional_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "cooperative_service": {
+          "type": "Label",
+          "required": true
+        },
+        "message_family": {
+          "type": "Label",
+          "required": true
+        },
+        "interoperability": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TOAN19Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN19Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN19Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN19Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TOAN20Data": {
+      "kind": "record",
+      "fields": {
+        "station_id": {
+          "type": "Id",
+          "required": true
+        },
+        "measurement_name": {
+          "type": "Label",
+          "required": true
+        },
+        "measurement_value": {
+          "type": "Signed",
+          "required": true
+        },
+        "measurement_unit": {
+          "type": "Label",
+          "required": true
+        },
+        "result": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TOAN20Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TOAN20Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TOAN20Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TOAN20Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "steering_braking_and_suspension_capability_descriptions_oa_n11": {
+      "kind": "property",
+      "description": "Steering, braking and suspension capability descriptions. Read-only capability, status, calibration, feedback, timing and constraint definitions for chassis functions; separate authority and safety allocation from declarations.",
+      "type": "TOAN11Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "steering_braking_and_suspension_capability_descriptions_oa_n11_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN11Observation",
+      "availability": "optional"
+    },
+    "tire_wheel_and_road_surface_observation_contracts_oa_n12": {
+      "kind": "property",
+      "description": "Tire, wheel and road-surface observation contracts. Tire identity, pressure, temperature, wear, speed, road surface classification, confidence, coordinate frame and freshness.",
+      "type": "TOAN12Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "tire_wheel_and_road_surface_observation_contracts_oa_n12_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN12Observation",
+      "availability": "optional"
+    },
+    "cabin_comfort_climate_and_thermal_zone_interfaces_oa_n13": {
+      "kind": "property",
+      "description": "Cabin comfort, climate and thermal-zone interfaces. Zone topology, temperature/humidity, occupant preference, HVAC status, power budgets, capability and comfort constraints; optional features clearly modeled.",
+      "type": "TOAN13Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "cabin_comfort_climate_and_thermal_zone_interfaces_oa_n13_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN13Observation",
+      "availability": "optional"
+    },
+    "driver_and_occupant_monitoring_data_contracts_oa_n14": {
+      "kind": "property",
+      "description": "Driver and occupant monitoring data contracts. Occupancy, attention-related estimates, quality, timestamps, consent, retention, purpose limitation and explicit uncertainty; avoid unnecessary biometric information.",
+      "type": "TOAN14Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "driver_and_occupant_monitoring_data_contracts_oa_n14_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN14Observation",
+      "availability": "optional"
+    },
+    "infotainment_and_cockpit_service_interoperability_oa_n15": {
+      "kind": "property",
+      "description": "Infotainment and cockpit service interoperability. Service capabilities for media metadata, navigation prompts, display/audio availability, accessibility preferences and user session lifecycle; separation from safety-relevant authority.",
+      "type": "TOAN15Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "infotainment_and_cockpit_service_interoperability_oa_n15_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN15Observation",
+      "availability": "optional"
+    },
+    "automated_driving_operational_design_domain_contracts_oa_n16": {
+      "kind": "property",
+      "description": "Automated-driving operational design domain contracts. Machine-readable ODD attributes, environmental/geographic boundaries, confidence and status; align applicable OpenODD and scenario taxonomy without claiming safety.",
+      "type": "TOAN16Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "automated_driving_operational_design_domain_contracts_oa_n16_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN16Observation",
+      "availability": "optional"
+    },
+    "perception_object_confidence_and_uncertainty_semantics_oa_n17": {
+      "kind": "property",
+      "description": "Perception object confidence and uncertainty semantics. Object identity, classification distribution, timestamp, coordinate frame, uncertainty/covariance, observation provenance and quality for camera/radar/LiDAR-independent records.",
+      "type": "TOAN17Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "perception_object_confidence_and_uncertainty_semantics_oa_n17_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN17Observation",
+      "availability": "optional"
+    },
+    "map_localization_and_positioning_interoperability_oa_n18": {
+      "kind": "property",
+      "description": "Map, localization and positioning interoperability. Map version/coverage, reference frames, localization estimate, uncertainty and freshness; crosswalk authorized map and positioning formats.",
+      "type": "TOAN18Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "map_localization_and_positioning_interoperability_oa_n18_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN18Observation",
+      "availability": "optional"
+    },
+    "vehicle_to_infrastructure_and_cooperative_mobility_contracts_oa_n19": {
+      "kind": "property",
+      "description": "Vehicle-to-infrastructure and cooperative mobility contracts. Interface profiles for infrastructure status, advisories, participant identity, location, time, provenance and confidence; regional standards versioning; observational only until admitted.",
+      "type": "TOAN19Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "vehicle_to_infrastructure_and_cooperative_mobility_contracts_oa_n19_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN19Observation",
+      "availability": "optional"
+    },
+    "manufacturing_and_end_of_line_measurement_contracts_oa_n20": {
+      "kind": "property",
+      "description": "Manufacturing and end-of-line measurement contracts. Production measurement identity, target unit configuration, fixture, calibration, units, test outcome, uncertainty and provenance; distinguish test from acceptance.",
+      "type": "TOAN20Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "manufacturing_and_end_of_line_measurement_contracts_oa_n20_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TOAN20Observation",
+      "availability": "optional"
+    }
+  }
+}

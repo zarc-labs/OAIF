@@ -1,0 +1,1886 @@
+{
+  "format": "oaif.collection.trace/4.0.0",
+  "status": "DRAFT",
+  "items": [
+    {
+      "id": "ST-N01",
+      "title": "Virtual vehicle product configurator",
+      "repo": "ZARC-Studio",
+      "number": 907,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/907",
+      "scope": "Model vehicle variants, powertrains, packages, capabilities, constraints and architecture implications using OAIF contracts.",
+      "related": "ST-03, ST-12.",
+      "source_acceptance": "Configure three distinct virtual vehicles; detect conflicting options, export/import reproducible configuration, trace all choices to specs.",
+      "path": "contracts/engineering_twin_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_01",
+      "member": "virtual_vehicle_product_configurator_st_n01",
+      "event": "virtual_vehicle_product_configurator_st_n01_event",
+      "data_type": "TSTN01Data",
+      "field_semantics": {
+        "configuration_id": {
+          "type": "Id",
+          "meaning": "configuration id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "variant_id": {
+          "type": "Id",
+          "meaning": "variant id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "selected_options": {
+          "type": "Labels",
+          "meaning": "selected options",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "validation": {
+          "type": "State",
+          "meaning": "validation",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N02",
+      "title": "Vehicle architecture comparison across generations",
+      "repo": "ZARC-Studio",
+      "number": 906,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/906",
+      "scope": "Visual side-by-side ECU/zonal topology, services, networking, compute, wiring, resources and change impact.",
+      "related": "ST-03, ST-11.",
+      "source_acceptance": "Compare pinned legacy and future architecture models with aligned metrics and explicit unknowns; generate reproducible difference report.",
+      "path": "contracts/engineering_twin_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_01",
+      "member": "vehicle_architecture_comparison_across_generations_st_n02",
+      "event": "vehicle_architecture_comparison_across_generations_st_n02_event",
+      "data_type": "TSTN02Data",
+      "field_semantics": {
+        "architecture_a": {
+          "type": "Id",
+          "meaning": "architecture a",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "architecture_b": {
+          "type": "Id",
+          "meaning": "architecture b",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "comparison_metrics": {
+          "type": "Labels",
+          "meaning": "comparison metrics",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "meaning": "evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N03",
+      "title": "Automatic ECU placement and wiring harness optimization",
+      "repo": "ZARC-Studio",
+      "number": 911,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/911",
+      "scope": "Constrained design-space exploration for ECU placement, cable length, topology, mass, cost and approved electrical rules; advisory only.",
+      "related": "ST-03, ST-11.",
+      "source_acceptance": "Compare candidate layouts against baseline with reproducible constraints and objectives; reject physically or logically infeasible candidates; report assumptions.",
+      "path": "contracts/engineering_twin_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_01",
+      "member": "automatic_ecu_placement_and_wiring_harness_optimization_st_n03",
+      "event": "automatic_ecu_placement_and_wiring_harness_optimization_st_n03_event",
+      "data_type": "TSTN03Data",
+      "field_semantics": {
+        "layout_ref": {
+          "type": "Id",
+          "meaning": "layout ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "harness_length_m": {
+          "type": "Measure_m_Nonnegative",
+          "meaning": "harness length m",
+          "unit": "m",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "component_count": {
+          "type": "uint32",
+          "meaning": "component count",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "constraint_result": {
+          "type": "State",
+          "meaning": "constraint result",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N04",
+      "title": "Electrical wiring and connector validation",
+      "repo": "ZARC-Studio",
+      "number": 909,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/909",
+      "scope": "Model connector pinouts, net continuity, direction, voltage class, current budget and compatible mating metadata; no physical wiring instructions.",
+      "related": "ST-03, ST-08.",
+      "source_acceptance": "Validate synthetic harness netlists including open/mismatch/over-budget test cases; maintain source provenance and precise errors; physical design review separate.",
+      "path": "contracts/engineering_twin_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_01",
+      "member": "electrical_wiring_and_connector_validation_st_n04",
+      "event": "electrical_wiring_and_connector_validation_st_n04_event",
+      "data_type": "TSTN04Data",
+      "field_semantics": {
+        "harness_ref": {
+          "type": "Id",
+          "meaning": "harness ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "connector_profile": {
+          "type": "Label",
+          "meaning": "connector profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "validation_ref": {
+          "type": "Id",
+          "meaning": "validation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "result": {
+          "type": "State",
+          "meaning": "result",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N05",
+      "title": "12 V, 24 V, 48 V and high-voltage network modeling",
+      "repo": "ZARC-Studio",
+      "number": 910,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/910",
+      "scope": "Virtual voltage domains, loads, topology, power conversion and isolation boundaries using safety assumptions and model provenance.",
+      "related": "ST-03, ST-04.",
+      "source_acceptance": "Simulated power balance and voltage-domain consistency checked for representative low/high-voltage variants; invalid connection excluded; bench qualification separate.",
+      "path": "contracts/engineering_twin_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_01",
+      "member": "v_12_v_24_v_48_v_and_high_voltage_network_modeling_st_n05",
+      "event": "v_12_v_24_v_48_v_and_high_voltage_network_modeling_st_n05_event",
+      "data_type": "TSTN05Data",
+      "field_semantics": {
+        "network_ref": {
+          "type": "Id",
+          "meaning": "network ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "nominal_voltage_v": {
+          "type": "Measure_V_Nonnegative",
+          "meaning": "nominal voltage v",
+          "unit": "V",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "estimated_load_w": {
+          "type": "Measure_W_Nonnegative",
+          "meaning": "estimated load w",
+          "unit": "W",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "meaning": "simulation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N06",
+      "title": "Battery cell, module and pack simulation",
+      "repo": "ZARC-Studio",
+      "number": 908,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/908",
+      "scope": "Hierarchical pack models, SOC/SOH state, thermal and electrical properties, parameter bounds and fidelity levels.",
+      "related": "ST-03, ST-04.",
+      "source_acceptance": "Reproduce benchmark simulated charge/discharge curves against declared reference, validate topology and energy balance, report measurement and calibration limitations.",
+      "path": "contracts/engineering_twin_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_01",
+      "member": "battery_cell_module_and_pack_simulation_st_n06",
+      "event": "battery_cell_module_and_pack_simulation_st_n06_event",
+      "data_type": "TSTN06Data",
+      "field_semantics": {
+        "pack_model_ref": {
+          "type": "Id",
+          "meaning": "pack model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "cell_count": {
+          "type": "uint32",
+          "meaning": "cell count",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "capacity_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "meaning": "capacity wh",
+          "unit": "W.h",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "meaning": "simulation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N07",
+      "title": "Battery aging and charging cycle simulation",
+      "repo": "ZARC-Studio",
+      "number": 915,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/915",
+      "scope": "Model cycling and calendar-aging assumptions, workload, temperature and estimated degradation, with uncertainty.",
+      "related": "ST-04, ST-10.",
+      "source_acceptance": "Replay pinned synthetic duty cycles and compare model outputs; establish evaluation error and sensitivity against authorized data if available, no lifetime guarantee.",
+      "path": "contracts/engineering_twin_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_01",
+      "member": "battery_aging_and_charging_cycle_simulation_st_n07",
+      "event": "battery_aging_and_charging_cycle_simulation_st_n07_event",
+      "data_type": "TSTN07Data",
+      "field_semantics": {
+        "cycle_count": {
+          "type": "uint32",
+          "meaning": "cycle count",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "capacity_retention": {
+          "type": "Fraction",
+          "meaning": "capacity retention",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        },
+        "aging_model_ref": {
+          "type": "Id",
+          "meaning": "aging model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "meaning": "simulation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N08",
+      "title": "Electric motor and inverter simulation",
+      "repo": "ZARC-Studio",
+      "number": 916,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/916",
+      "scope": "Virtual motor/inverter energy and efficiency maps, operating modes, interfaces and thermal/resource observations.",
+      "related": "ST-03, ST-04.",
+      "source_acceptance": "Compare named simulated operating points with reference model, measure power/energy balance and disclose unmodeled behavior and invalid parameters.",
+      "path": "contracts/engineering_twin_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_01",
+      "member": "electric_motor_and_inverter_simulation_st_n08",
+      "event": "electric_motor_and_inverter_simulation_st_n08_event",
+      "data_type": "TSTN08Data",
+      "field_semantics": {
+        "motor_model_ref": {
+          "type": "Id",
+          "meaning": "motor model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "inverter_model_ref": {
+          "type": "Id",
+          "meaning": "inverter model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "estimated_efficiency": {
+          "type": "Fraction",
+          "meaning": "estimated efficiency",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "meaning": "simulation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N09",
+      "title": "Hybrid and conventional powertrain simulation",
+      "repo": "ZARC-Studio",
+      "number": 919,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/919",
+      "scope": "Model engine and hybrid modes, fuel/energy use, transmission and mode-transition observations via OAIF.",
+      "related": "ST-03, ST-04.",
+      "source_acceptance": "Run representative repeatable cycles for ICE and hybrid models; test invalid transitions/parameters; compare metrics and fidelity limits.",
+      "path": "contracts/engineering_twin_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_01",
+      "member": "hybrid_and_conventional_powertrain_simulation_st_n09",
+      "event": "hybrid_and_conventional_powertrain_simulation_st_n09_event",
+      "data_type": "TSTN09Data",
+      "field_semantics": {
+        "powertrain_model_ref": {
+          "type": "Id",
+          "meaning": "powertrain model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "drive_cycle_ref": {
+          "type": "Id",
+          "meaning": "drive cycle ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "estimated_consumption": {
+          "type": "Nonnegative",
+          "meaning": "estimated consumption",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "meaning": "simulation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N10",
+      "title": "Multibody chassis and suspension simulation",
+      "repo": "ZARC-Studio",
+      "number": 912,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/912",
+      "scope": "Parameterized vehicle mass, joints, suspension, tire/contact assumptions, kinematics and model fidelity.",
+      "related": "ST-03, ST-04.",
+      "source_acceptance": "Run bounded non-control simulations with reproducible reference trajectories and numerical tolerances; report unstable/unsupported configurations and physical-correlation gap.",
+      "path": "contracts/engineering_twin_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_01",
+      "member": "multibody_chassis_and_suspension_simulation_st_n10",
+      "event": "multibody_chassis_and_suspension_simulation_st_n10_event",
+      "data_type": "TSTN10Data",
+      "field_semantics": {
+        "chassis_model_ref": {
+          "type": "Id",
+          "meaning": "chassis model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "suspension_model_ref": {
+          "type": "Id",
+          "meaning": "suspension model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "scenario_ref": {
+          "type": "Id",
+          "meaning": "scenario ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "validation": {
+          "type": "State",
+          "meaning": "validation",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N11",
+      "title": "Tire and road interaction modeling",
+      "repo": "ZARC-Studio",
+      "number": 917,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/917",
+      "scope": "Tire and surface model variants, contact parameters, ambient conditions and observable uncertainty; no road-driving control claim.",
+      "related": "ST-03, ST-04.",
+      "source_acceptance": "Compare reproducible simulated surface conditions against declared tire model/reference data, report sensitivity and out-of-domain behavior.",
+      "path": "contracts/engineering_twin_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_02",
+      "member": "tire_and_road_interaction_modeling_st_n11",
+      "event": "tire_and_road_interaction_modeling_st_n11_event",
+      "data_type": "TSTN11Data",
+      "field_semantics": {
+        "tire_model_ref": {
+          "type": "Id",
+          "meaning": "tire model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "road_surface_ref": {
+          "type": "Id",
+          "meaning": "road surface ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "friction_estimate": {
+          "type": "Nonnegative",
+          "meaning": "friction estimate",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "meaning": "simulation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N12",
+      "title": "Virtual cockpit and infotainment testing",
+      "repo": "ZARC-Studio",
+      "number": 918,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/918",
+      "scope": "Simulate cockpit capabilities, display/audio availability, navigation prompts, accessibility and occupant preferences with data-source labeling.",
+      "related": "ST-03, ST-14.",
+      "source_acceptance": "Demonstrate repeatable cockpit workflows, accessibility and unsupported service fallback; validate separation from safety-critical authority.",
+      "path": "contracts/engineering_twin_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_02",
+      "member": "virtual_cockpit_and_infotainment_testing_st_n12",
+      "event": "virtual_cockpit_and_infotainment_testing_st_n12_event",
+      "data_type": "TSTN12Data",
+      "field_semantics": {
+        "cockpit_model_ref": {
+          "type": "Id",
+          "meaning": "cockpit model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "display_profiles": {
+          "type": "Labels",
+          "meaning": "display profiles",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "interaction_profiles": {
+          "type": "Labels",
+          "meaning": "interaction profiles",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "evaluation_ref": {
+          "type": "Id",
+          "meaning": "evaluation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N13",
+      "title": "Whole-vehicle climate and thermal simulation",
+      "repo": "ZARC-Studio",
+      "number": 914,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/914",
+      "scope": "Multi-zone cabin, HVAC, ambient, battery/powertrain heat and energy coupling through admissible model interfaces.",
+      "related": "ST-04, ST-11.",
+      "source_acceptance": "Reproduce named thermal scenarios and energy balance; compare parameters with reference, report uncertainty and missing fidelity.",
+      "path": "contracts/engineering_twin_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_02",
+      "member": "whole_vehicle_climate_and_thermal_simulation_st_n13",
+      "event": "whole_vehicle_climate_and_thermal_simulation_st_n13_event",
+      "data_type": "TSTN13Data",
+      "field_semantics": {
+        "thermal_model_ref": {
+          "type": "Id",
+          "meaning": "thermal model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "zone_count": {
+          "type": "uint32",
+          "meaning": "zone count",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "estimated_energy_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "meaning": "estimated energy wh",
+          "unit": "W.h",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "meaning": "simulation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N14",
+      "title": "Hardware selection and cost optimization",
+      "repo": "ZARC-Studio",
+      "number": 913,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/913",
+      "scope": "Compare authorized component catalogues, compute/memory/energy requirements, BOM and lifecycle support; model cost assumptions explicitly.",
+      "related": "ST-11, ST-12.",
+      "source_acceptance": "Generate reproducible trade-offs across at least two comparable configurations, validate constraints and missing price/availability; no invented quotations.",
+      "path": "contracts/engineering_twin_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_02",
+      "member": "hardware_selection_and_cost_optimization_st_n14",
+      "event": "hardware_selection_and_cost_optimization_st_n14_event",
+      "data_type": "TSTN14Data",
+      "field_semantics": {
+        "component_candidate": {
+          "type": "Id",
+          "meaning": "component candidate",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "cost_estimate": {
+          "type": "Nonnegative",
+          "meaning": "cost estimate",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "currency": {
+          "type": "Label",
+          "meaning": "currency",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "qualification_ref": {
+          "type": "Id",
+          "meaning": "qualification ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N15",
+      "title": "Virtual manufacturing and end-of-line validation",
+      "repo": "ZARC-Studio",
+      "number": 920,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/920",
+      "scope": "Create virtual factory test fixtures, as-built identity, measurement sequence, calibration and evidence handoff.",
+      "related": "ST-05, ST-13.",
+      "source_acceptance": "Simulate fabricated unit with normal and failed checks, export reproducible results linked to unit/configuration identities; no physical factory evidence claim.",
+      "path": "contracts/engineering_twin_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_02",
+      "member": "virtual_manufacturing_and_end_of_line_validation_st_n15",
+      "event": "virtual_manufacturing_and_end_of_line_validation_st_n15_event",
+      "data_type": "TSTN15Data",
+      "field_semantics": {
+        "factory_model_ref": {
+          "type": "Id",
+          "meaning": "factory model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "process_ref": {
+          "type": "Id",
+          "meaning": "process ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "measurement_ref": {
+          "type": "Id",
+          "meaning": "measurement ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "verification": {
+          "type": "State",
+          "meaning": "verification",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N16",
+      "title": "Operational design domain visual editor",
+      "repo": "ZARC-Studio",
+      "number": 924,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/924",
+      "scope": "Visual authoring of ODD attributes, environmental, road, geography and conditions using pinned OpenODD-style profile and OAIF contract.",
+      "related": "ST-06, ST-07.",
+      "source_acceptance": "Create, validate and round-trip two ODD models; refuse ambiguous/unsupported conditions; link ODD to scenario definitions without safety claim.",
+      "path": "contracts/engineering_twin_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_02",
+      "member": "operational_design_domain_visual_editor_st_n16",
+      "event": "operational_design_domain_visual_editor_st_n16_event",
+      "data_type": "TSTN16Data",
+      "field_semantics": {
+        "odd_model_ref": {
+          "type": "Id",
+          "meaning": "odd model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "environment_classes": {
+          "type": "Labels",
+          "meaning": "environment classes",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "scenario_constraints": {
+          "type": "Labels",
+          "meaning": "scenario constraints",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "validation": {
+          "type": "State",
+          "meaning": "validation",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N17",
+      "title": "Automated ODD coverage analysis",
+      "repo": "ZARC-Studio",
+      "number": 921,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/921",
+      "scope": "Map scenario observations to ODD partitions, coverage metrics, uncertainty and unmet combinations; avoid false completeness.",
+      "related": "ST-06, ST-13.",
+      "source_acceptance": "Evaluate fixture scenario corpus against explicit partitions, report missing/unknown cases and stable denominator, reproduce coverage from pinned data.",
+      "path": "contracts/engineering_twin_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_02",
+      "member": "automated_odd_coverage_analysis_st_n17",
+      "event": "automated_odd_coverage_analysis_st_n17_event",
+      "data_type": "TSTN17Data",
+      "field_semantics": {
+        "odd_ref": {
+          "type": "Id",
+          "meaning": "odd ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "covered_scenarios": {
+          "type": "uint32",
+          "meaning": "covered scenarios",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "target_scenarios": {
+          "type": "uint32",
+          "meaning": "target scenarios",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "coverage_evidence": {
+          "type": "Id",
+          "meaning": "coverage evidence",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N18",
+      "title": "Virtual camera, radar, LiDAR and ultrasonic laboratories",
+      "repo": "ZARC-Studio",
+      "number": 922,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/922",
+      "scope": "Parameterized virtual sensing for synthetic scenes, calibration metadata, resolution/range/fidelity and source provenance.",
+      "related": "ST-01, ST-04, ST-10.",
+      "source_acceptance": "Produce reproducible simulated outputs for four sensor classes, compare against declared reference and report differences, no assertion of physical sensor equivalence.",
+      "path": "contracts/engineering_twin_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_02",
+      "member": "virtual_camera_radar_lidar_and_ultrasonic_laboratories_st_n18",
+      "event": "virtual_camera_radar_lidar_and_ultrasonic_laboratories_st_n18_event",
+      "data_type": "TSTN18Data",
+      "field_semantics": {
+        "sensor_model_ref": {
+          "type": "Id",
+          "meaning": "sensor model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "sensor_kind": {
+          "type": "Label",
+          "meaning": "sensor kind",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "scenario_ref": {
+          "type": "Id",
+          "meaning": "scenario ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "sample_manifest": {
+          "type": "Digest",
+          "meaning": "sample manifest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N19",
+      "title": "Sensor calibration and alignment evaluation",
+      "repo": "ZARC-Studio",
+      "number": 927,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/927",
+      "scope": "Model sensor intrinsics/extrinsics, coordinate transforms, timing alignment and calibration uncertainty across synthetic sensors.",
+      "related": "ST-04, ST-10.",
+      "source_acceptance": "Measure transform/alignment errors on known ground-truth fixtures, test invalid/inconsistent calibration and stale clock data; physical calibration separately validated.",
+      "path": "contracts/engineering_twin_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_02",
+      "member": "sensor_calibration_and_alignment_evaluation_st_n19",
+      "event": "sensor_calibration_and_alignment_evaluation_st_n19_event",
+      "data_type": "TSTN19Data",
+      "field_semantics": {
+        "sensor_model_ref": {
+          "type": "Id",
+          "meaning": "sensor model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "calibration_ref": {
+          "type": "Id",
+          "meaning": "calibration ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "alignment_error_m": {
+          "type": "Measure_m_Nonnegative",
+          "meaning": "alignment error m",
+          "unit": "m",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "verification": {
+          "type": "State",
+          "meaning": "verification",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N20",
+      "title": "Weather, visibility and road condition modeling",
+      "repo": "ZARC-Studio",
+      "number": 925,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/925",
+      "scope": "Parameterized virtual precipitation, light, fog, visibility, surfaces and condition metadata with explicit model scope.",
+      "related": "ST-01, ST-06.",
+      "source_acceptance": "Run repeatable scene variants with seeded parameters and metadata; demonstrate effect on virtual observation, compare fidelity limits, no real-weather equivalence claim.",
+      "path": "contracts/engineering_twin_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_02",
+      "member": "weather_visibility_and_road_condition_modeling_st_n20",
+      "event": "weather_visibility_and_road_condition_modeling_st_n20_event",
+      "data_type": "TSTN20Data",
+      "field_semantics": {
+        "scenario_ref": {
+          "type": "Id",
+          "meaning": "scenario ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "weather_class": {
+          "type": "Label",
+          "meaning": "weather class",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "visibility_m": {
+          "type": "Measure_m_Nonnegative",
+          "meaning": "visibility m",
+          "unit": "m",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "road_surface": {
+          "type": "Label",
+          "meaning": "road surface",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N21",
+      "title": "Geographically diverse traffic and road scenario libraries",
+      "repo": "ZARC-Studio",
+      "number": 926,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/926",
+      "scope": "Rights-cleared or generated road/traffic scenario templates across regions, road types and environmental conditions; versioned classifications.",
+      "related": "ST-06, ST-08.",
+      "source_acceptance": "Publish reproducible labelled scenarios from multiple synthetic region profiles, report coverage and assumptions; check valid import and licensing metadata.",
+      "path": "contracts/engineering_twin_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_03",
+      "member": "geographically_diverse_traffic_and_road_scenario_libraries_st_n21",
+      "event": "geographically_diverse_traffic_and_road_scenario_libraries_st_n21_event",
+      "data_type": "TSTN21Data",
+      "field_semantics": {
+        "scenario_library_ref": {
+          "type": "Id",
+          "meaning": "scenario library ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "region_profile": {
+          "type": "Label",
+          "meaning": "region profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "scenario_count": {
+          "type": "uint32",
+          "meaning": "scenario count",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "license_ref": {
+          "type": "Id",
+          "meaning": "license ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N22",
+      "title": "Perception model performance comparison",
+      "repo": "ZARC-Studio",
+      "number": 923,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/923",
+      "scope": "Authorized offline model evaluation on synthetic/recorded labelled data; metrics accuracy, latency, memory, uncertainty and comparable workload.",
+      "related": "ST-10, ST-11.",
+      "source_acceptance": "Run two admissible models or reference algorithms on the same pinned fixture set; reproducible metrics and documented limitations, no unqualified safety result.",
+      "path": "contracts/engineering_twin_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_03",
+      "member": "perception_model_performance_comparison_st_n22",
+      "event": "perception_model_performance_comparison_st_n22_event",
+      "data_type": "TSTN22Data",
+      "field_semantics": {
+        "model_a": {
+          "type": "Id",
+          "meaning": "model a",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "model_b": {
+          "type": "Id",
+          "meaning": "model b",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "metric_name": {
+          "type": "Label",
+          "meaning": "metric name",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "evaluation_ref": {
+          "type": "Id",
+          "meaning": "evaluation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N23",
+      "title": "Synthetic sensor uncertainty modeling",
+      "repo": "ZARC-Studio",
+      "number": 928,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/928",
+      "scope": "Model noise, uncertainty, missing observations and timing variation in a documented synthetic provider; seeded sampling and provenance.",
+      "related": "ST-04, ST-10.",
+      "source_acceptance": "Reproduce deterministic seeded test runs, validate distribution/units and known missing-data cases; evaluate limits against reference data where allowed.",
+      "path": "contracts/engineering_twin_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_03",
+      "member": "synthetic_sensor_uncertainty_modeling_st_n23",
+      "event": "synthetic_sensor_uncertainty_modeling_st_n23_event",
+      "data_type": "TSTN23Data",
+      "field_semantics": {
+        "sensor_model_ref": {
+          "type": "Id",
+          "meaning": "sensor model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "uncertainty_model_ref": {
+          "type": "Id",
+          "meaning": "uncertainty model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "random_seed": {
+          "type": "uint64",
+          "meaning": "random seed",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "sample_manifest": {
+          "type": "Digest",
+          "meaning": "sample manifest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N24",
+      "title": "Automated scenario exploration and coverage measurement",
+      "repo": "ZARC-Studio",
+      "number": 929,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/929",
+      "scope": "Bounded virtual scenario variation, deterministic seeds, constraints, coverage reporting and trace to declared ODD objectives; no adversarial real-world control.",
+      "related": "ST-06, ST-13.",
+      "source_acceptance": "Run reproducible scenario corpus with explicit bounds, classify coverage and excluded cases, detect duplicate and untested partitions; record metrics.",
+      "path": "contracts/engineering_twin_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_03",
+      "member": "automated_scenario_exploration_and_coverage_measurement_st_n24",
+      "event": "automated_scenario_exploration_and_coverage_measurement_st_n24_event",
+      "data_type": "TSTN24Data",
+      "field_semantics": {
+        "scenario_family": {
+          "type": "Id",
+          "meaning": "scenario family",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "exploration_seed": {
+          "type": "uint64",
+          "meaning": "exploration seed",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "covered_cases": {
+          "type": "uint32",
+          "meaning": "covered cases",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "coverage_ref": {
+          "type": "Id",
+          "meaning": "coverage ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N25",
+      "title": "Validation of driver interaction and handover behavior",
+      "repo": "ZARC-Studio",
+      "number": 930,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/930",
+      "scope": "Synthetic HMI and driver interaction scenarios, timing, accessibility, attention assumptions and clear system-mode transitions; no real driving use.",
+      "related": "ST-06, ST-12.",
+      "source_acceptance": "Test virtual handover workflow and missed/unknown response states, evaluate against declared criteria, report human-factors study/physical qualification external gates.",
+      "path": "contracts/engineering_twin_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_03",
+      "member": "validation_of_driver_interaction_and_handover_behavior_st_n25",
+      "event": "validation_of_driver_interaction_and_handover_behavior_st_n25_event",
+      "data_type": "TSTN25Data",
+      "field_semantics": {
+        "interaction_scenario": {
+          "type": "Id",
+          "meaning": "interaction scenario",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "human_review_ref": {
+          "type": "Id",
+          "meaning": "human review ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "handover_outcome": {
+          "type": "State",
+          "meaning": "handover outcome",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "observation_ref": {
+          "type": "Id",
+          "meaning": "observation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N26",
+      "title": "Simulation result correlation across independent providers",
+      "repo": "ZARC-Studio",
+      "number": 931,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/931",
+      "scope": "Standardized observation adapters and time/frame alignment for two simulation providers, numerical comparison and fidelity evidence.",
+      "related": "ST-04, ST-13.",
+      "source_acceptance": "Reproduce selected scenario across two independently authored providers, calculate discrepancy with thresholds and explicit uncomparable dimensions.",
+      "path": "contracts/engineering_twin_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_03",
+      "member": "simulation_result_correlation_across_independent_providers_st_n26",
+      "event": "simulation_result_correlation_across_independent_providers_st_n26_event",
+      "data_type": "TSTN26Data",
+      "field_semantics": {
+        "provider_a": {
+          "type": "Id",
+          "meaning": "provider a",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "provider_b": {
+          "type": "Id",
+          "meaning": "provider b",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "correlation_metric": {
+          "type": "Label",
+          "meaning": "correlation metric",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "correlation_ref": {
+          "type": "Id",
+          "meaning": "correlation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N27",
+      "title": "Automated-driving evidence workbench",
+      "repo": "ZARC-Studio",
+      "number": 932,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/932",
+      "scope": "Link ODD, scenarios, software revision, simulation inputs, metrics, review evidence and explicit acceptance boundaries.",
+      "related": "ST-07, ST-13.",
+      "source_acceptance": "Generate traceable evidence package from pinned virtual runs with unresolved and NOT RUN cases; verify integrity and reviewer separation; no ADS qualification claim.",
+      "path": "contracts/engineering_twin_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_03",
+      "member": "automated_driving_evidence_workbench_st_n27",
+      "event": "automated_driving_evidence_workbench_st_n27_event",
+      "data_type": "TSTN27Data",
+      "field_semantics": {
+        "evidence_package": {
+          "type": "Id",
+          "meaning": "evidence package",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "odd_ref": {
+          "type": "Id",
+          "meaning": "odd ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "scenario_manifest": {
+          "type": "Digest",
+          "meaning": "scenario manifest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "review_status": {
+          "type": "State",
+          "meaning": "review status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N28",
+      "title": "Virtual factory commissioning",
+      "repo": "ZARC-Studio",
+      "number": 933,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/933",
+      "scope": "Model virtual production station, sequencing, fixture identities, component assembly status and data exchange.",
+      "related": "ST-03, ST-13.",
+      "source_acceptance": "Demonstrate representative virtual commissioning flow; report timing, mismatched parts, unavailable fixture and evidence outputs.",
+      "path": "contracts/engineering_twin_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_03",
+      "member": "virtual_factory_commissioning_st_n28",
+      "event": "virtual_factory_commissioning_st_n28_event",
+      "data_type": "TSTN28Data",
+      "field_semantics": {
+        "factory_model_ref": {
+          "type": "Id",
+          "meaning": "factory model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "commissioning_case": {
+          "type": "Id",
+          "meaning": "commissioning case",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "virtual_result": {
+          "type": "State",
+          "meaning": "virtual result",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "meaning": "evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N29",
+      "title": "End-of-line vehicle test workbench",
+      "repo": "ZARC-Studio",
+      "number": 935,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/935",
+      "scope": "Configurable simulated checks, measurement units, fixture and calibration records, verdict rules and report export.",
+      "related": "ST-05, ST-13.",
+      "source_acceptance": "Execute normal/failure synthetic tests and missing calibration refusal, produce unit-specific reproducible report; hardware results require authorized bench.",
+      "path": "contracts/engineering_twin_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_03",
+      "member": "end_of_line_vehicle_test_workbench_st_n29",
+      "event": "end_of_line_vehicle_test_workbench_st_n29_event",
+      "data_type": "TSTN29Data",
+      "field_semantics": {
+        "test_station_ref": {
+          "type": "Id",
+          "meaning": "test station ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "test_case_ref": {
+          "type": "Id",
+          "meaning": "test case ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "measurement_ref": {
+          "type": "Id",
+          "meaning": "measurement ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "result": {
+          "type": "State",
+          "meaning": "result",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N30",
+      "title": "Vehicle configuration validation before delivery",
+      "repo": "ZARC-Studio",
+      "number": 934,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/934",
+      "scope": "Compare intended, as-built and installed software/parts configuration, variant constraints, measurement references and readiness evidence.",
+      "related": "ST-12, ST-13.",
+      "source_acceptance": "Use simulated vehicle acceptance dataset, detect mismatched component/option and missing test record, export explicit unresolved items without false approval.",
+      "path": "contracts/engineering_twin_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_03",
+      "member": "vehicle_configuration_validation_before_delivery_st_n30",
+      "event": "vehicle_configuration_validation_before_delivery_st_n30_event",
+      "data_type": "TSTN30Data",
+      "field_semantics": {
+        "vehicle_config_digest": {
+          "type": "Digest",
+          "meaning": "vehicle config digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "validation_ruleset": {
+          "type": "Id",
+          "meaning": "validation ruleset",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "validation_ref": {
+          "type": "Id",
+          "meaning": "validation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "result": {
+          "type": "State",
+          "meaning": "result",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N31",
+      "title": "Virtual service workshop",
+      "repo": "ZARC-Studio",
+      "number": 936,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/936",
+      "scope": "Visual diagnostic and service workflow over read-only authorized synthetic vehicle data, component replacement planning and traceable history.",
+      "related": "ST-05, ST-12.",
+      "source_acceptance": "Complete representative virtual diagnosis and repair-planning flow, handle missing/incompatible data and preserve provenance; no real vehicle control.",
+      "path": "contracts/engineering_twin_04.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_04",
+      "member": "virtual_service_workshop_st_n31",
+      "event": "virtual_service_workshop_st_n31_event",
+      "data_type": "TSTN31Data",
+      "field_semantics": {
+        "workshop_model_ref": {
+          "type": "Id",
+          "meaning": "workshop model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "service_case_ref": {
+          "type": "Id",
+          "meaning": "service case ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "component_ref": {
+          "type": "Id",
+          "meaning": "component ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "review_status": {
+          "type": "State",
+          "meaning": "review status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N32",
+      "title": "Interactive vehicle repair documentation",
+      "repo": "ZARC-Studio",
+      "number": 937,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/937",
+      "scope": "Versioned part/location visualization, service-plan references, model applicability, approved documentation lineage and accessible instructions restricted to authorized materials.",
+      "related": "ST-08, ST-12.",
+      "source_acceptance": "Link synthetic parts/variant to appropriate documentation and reproduce revisions, flag unavailable or incompatible references; no unsupported physical procedure guidance.",
+      "path": "contracts/engineering_twin_04.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_04",
+      "member": "interactive_vehicle_repair_documentation_st_n32",
+      "event": "interactive_vehicle_repair_documentation_st_n32_event",
+      "data_type": "TSTN32Data",
+      "field_semantics": {
+        "repair_document_ref": {
+          "type": "Id",
+          "meaning": "repair document ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "component_ref": {
+          "type": "Id",
+          "meaning": "component ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "document_revision": {
+          "type": "Id",
+          "meaning": "document revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "applicability": {
+          "type": "State",
+          "meaning": "applicability",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N33",
+      "title": "Diagnostic measurement and calibration workbench",
+      "repo": "ZARC-Studio",
+      "number": 939,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/939",
+      "scope": "Read-only virtual diagnostics, measurement visualization, parameter/configuration comparison, scaling/units and authorized import formats.",
+      "related": "ST-05, ST-13.",
+      "source_acceptance": "Round-trip permitted synthetic diagnostic and calibration files, accurately display units and reference identities, report unsupported fields; no live ECU writes.",
+      "path": "contracts/engineering_twin_04.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_04",
+      "member": "diagnostic_measurement_and_calibration_workbench_st_n33",
+      "event": "diagnostic_measurement_and_calibration_workbench_st_n33_event",
+      "data_type": "TSTN33Data",
+      "field_semantics": {
+        "measurement_ref": {
+          "type": "Id",
+          "meaning": "measurement ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "calibration_ref": {
+          "type": "Id",
+          "meaning": "calibration ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "unit_symbol": {
+          "type": "Label",
+          "meaning": "unit symbol",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "verification_ref": {
+          "type": "Id",
+          "meaning": "verification ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N34",
+      "title": "Component replacement compatibility checker",
+      "repo": "ZARC-Studio",
+      "number": 938,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/938",
+      "scope": "Compare candidate parts, software profiles, interface contracts, electrical compatibility descriptions, variants and service constraints.",
+      "related": "ST-03, ST-12.",
+      "source_acceptance": "Validate compatible and incompatible synthetic replacements with evidence-linked decisions, identify unresolved capability or physical constraints; no blanket interchangeability claim.",
+      "path": "contracts/engineering_twin_04.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_04",
+      "member": "component_replacement_compatibility_checker_st_n34",
+      "event": "component_replacement_compatibility_checker_st_n34_event",
+      "data_type": "TSTN34Data",
+      "field_semantics": {
+        "original_component_ref": {
+          "type": "Id",
+          "meaning": "original component ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "replacement_component_ref": {
+          "type": "Id",
+          "meaning": "replacement component ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "compatibility": {
+          "type": "State",
+          "meaning": "compatibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "assessment_ref": {
+          "type": "Id",
+          "meaning": "assessment ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N35",
+      "title": "Fleet software rollout simulation",
+      "repo": "ZARC-Studio",
+      "number": 943,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/943",
+      "scope": "Model virtual fleet groups, versions, compatibility, staged campaigns, availability, interruption and recovery outcomes without connecting to real vehicles.",
+      "related": "ST-06, ST-12.",
+      "source_acceptance": "Simulate success, incompatible target, interruption and rollback; compare rollout metrics and evidence, no live deployment authority.",
+      "path": "contracts/engineering_twin_04.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_04",
+      "member": "fleet_software_rollout_simulation_st_n35",
+      "event": "fleet_software_rollout_simulation_st_n35_event",
+      "data_type": "TSTN35Data",
+      "field_semantics": {
+        "rollout_model_ref": {
+          "type": "Id",
+          "meaning": "rollout model ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "simulated_fleet_count": {
+          "type": "uint32",
+          "meaning": "simulated fleet count",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "rollout_stage": {
+          "type": "Label",
+          "meaning": "rollout stage",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "simulation_ref": {
+          "type": "Id",
+          "meaning": "simulation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N36",
+      "title": "Vehicle recall impact analysis",
+      "repo": "ZARC-Studio",
+      "number": 941,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/941",
+      "scope": "Graph of affected vehicle variants, components, software revisions and lifecycle records, with uncertainty and simulated scope estimation.",
+      "related": "ST-12, ST-13.",
+      "source_acceptance": "Run synthetic recall analysis with known impacted/nonimpacted units, detect ambiguous lineage, report uncertainty and reproducible counts; no recall/legal determination.",
+      "path": "contracts/engineering_twin_04.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_04",
+      "member": "vehicle_recall_impact_analysis_st_n36",
+      "event": "vehicle_recall_impact_analysis_st_n36_event",
+      "data_type": "TSTN36Data",
+      "field_semantics": {
+        "recall_case_ref": {
+          "type": "Id",
+          "meaning": "recall case ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "affected_variant_refs": {
+          "type": "Labels",
+          "meaning": "affected variant refs",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "estimated_asset_count": {
+          "type": "uint32",
+          "meaning": "estimated asset count",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "analysis_ref": {
+          "type": "Id",
+          "meaning": "analysis ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N37",
+      "title": "Warranty and failure-pattern analysis",
+      "repo": "ZARC-Studio",
+      "number": 942,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/942",
+      "scope": "Advisory analysis on authorized deidentified/synthetic service data, failure patterns, component lineage and quality metrics.",
+      "related": "ST-11, ST-13.",
+      "source_acceptance": "Evaluate known synthetic trends, false positives and sample limitations; reproduce analysis and preserve privacy, avoid unjustified warranty conclusions.",
+      "path": "contracts/engineering_twin_04.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_04",
+      "member": "warranty_and_failure_pattern_analysis_st_n37",
+      "event": "warranty_and_failure_pattern_analysis_st_n37_event",
+      "data_type": "TSTN37Data",
+      "field_semantics": {
+        "cohort_ref": {
+          "type": "Id",
+          "meaning": "cohort ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "failure_category": {
+          "type": "Label",
+          "meaning": "failure category",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "aggregate_count": {
+          "type": "uint32",
+          "meaning": "aggregate count",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "analysis_ref": {
+          "type": "Id",
+          "meaning": "analysis ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N38",
+      "title": "Battery passport and component lifecycle visualization",
+      "repo": "ZARC-Studio",
+      "number": 940,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/940",
+      "scope": "Visualize versioned product passport identity, origin, state, service/reuse and provenance with access controls; map Catena-X-compatible test data.",
+      "related": "ST-07, ST-12.",
+      "source_acceptance": "Round-trip synthetic passports, link components to lifecycle events and evidence, display missing and restricted data without invented sustainability claims.",
+      "path": "contracts/engineering_twin_04.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_04",
+      "member": "battery_passport_and_component_lifecycle_visualization_st_n38",
+      "event": "battery_passport_and_component_lifecycle_visualization_st_n38_event",
+      "data_type": "TSTN38Data",
+      "field_semantics": {
+        "passport_ref": {
+          "type": "Id",
+          "meaning": "passport ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "lifecycle_event_refs": {
+          "type": "Labels",
+          "meaning": "lifecycle event refs",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "component_ref": {
+          "type": "Id",
+          "meaning": "component ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "trace_ref": {
+          "type": "Id",
+          "meaning": "trace ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N39",
+      "title": "Vehicle dismantling and recycling planning",
+      "repo": "ZARC-Studio",
+      "number": 945,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/945",
+      "scope": "Virtual component/material inventory, disassembly planning metadata, reuse/recycling options, provenance and authorized information; no physical hazardous dismantling instructions.",
+      "related": "ST-08, ST-12.",
+      "source_acceptance": "Generate traceable synthetic end-of-life inventory, flag missing material data and incompatible reuse, compare estimates under stated assumptions; safety/legal review separate.",
+      "path": "contracts/engineering_twin_04.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_04",
+      "member": "vehicle_dismantling_and_recycling_planning_st_n39",
+      "event": "vehicle_dismantling_and_recycling_planning_st_n39_event",
+      "data_type": "TSTN39Data",
+      "field_semantics": {
+        "material_profile": {
+          "type": "Label",
+          "meaning": "material profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "component_ref": {
+          "type": "Id",
+          "meaning": "component ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "recovery_fraction": {
+          "type": "Fraction",
+          "meaning": "recovery fraction",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        },
+        "assessment_ref": {
+          "type": "Id",
+          "meaning": "assessment ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ST-N40",
+      "title": "Automotive technician training environment",
+      "repo": "ZARC-Studio",
+      "number": 944,
+      "url": "https://github.com/zarc-labs/ZARC-Studio/issues/944",
+      "scope": "Interactive virtual lab for diagnostic reasoning, architecture, signal observation and educational service scenarios with accessible feedback.",
+      "related": "ST-14, existing educational mode #888.",
+      "source_acceptance": "Deliver reproducible learning modules with synthetic data, assessment criteria and reset, keyboard/accessibility checks and clear non-qualification boundary.",
+      "path": "contracts/engineering_twin_04.json",
+      "contract_id": "org.zarc_labs.oaif.collection.engineering_twin_04",
+      "member": "automotive_technician_training_environment_st_n40",
+      "event": "automotive_technician_training_environment_st_n40_event",
+      "data_type": "TSTN40Data",
+      "field_semantics": {
+        "training_case": {
+          "type": "Id",
+          "meaning": "training case",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "competency_ref": {
+          "type": "Id",
+          "meaning": "competency ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "assessment_result": {
+          "type": "State",
+          "meaning": "assessment result",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "training_record_ref": {
+          "type": "Id",
+          "meaning": "training record ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    }
+  ]
+}

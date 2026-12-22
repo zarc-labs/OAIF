@@ -1,0 +1,438 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.ecosystem_02",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional ecosystem observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Labels": {
+      "kind": "sequence",
+      "items": "Label",
+      "max_items": 128
+    },
+    "Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ]
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TXRN11Data": {
+      "kind": "record",
+      "fields": {
+        "sustainability_passport": {
+          "type": "Id",
+          "required": true
+        },
+        "material_profile": {
+          "type": "Label",
+          "required": true
+        },
+        "assessment_boundary": {
+          "type": "Label",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TXRN11Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN11Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN11Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN11Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TXRN12Data": {
+      "kind": "record",
+      "fields": {
+        "supplier_candidate": {
+          "type": "Id",
+          "required": true
+        },
+        "comparison_metrics": {
+          "type": "Labels",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "review_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TXRN12Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN12Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN12Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN12Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TXRN13Data": {
+      "kind": "record",
+      "fields": {
+        "capability_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "provider_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "license_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "admission": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TXRN13Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN13Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN13Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN13Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TXRN14Data": {
+      "kind": "record",
+      "fields": {
+        "change_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "estimated_cost": {
+          "type": "Nonnegative",
+          "required": true
+        },
+        "currency": {
+          "type": "Label",
+          "required": true
+        },
+        "assumption_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TXRN14Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN14Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN14Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN14Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TXRN15Data": {
+      "kind": "record",
+      "fields": {
+        "architecture_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility_window_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "migration_evidence_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "evolution_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TXRN15Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TXRN15Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TXRN15Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TXRN15Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "supplier_sustainability_and_product_passport_integration_xr_n11": {
+      "kind": "property",
+      "description": "Supplier sustainability and product passport integration. Structured sustainability, component lifecycle and provenance exchange aligned with authorized Catena-X/AAS models; no unsupported environmental claims.",
+      "type": "TXRN11Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "supplier_sustainability_and_product_passport_integration_xr_n11_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN11Observation",
+      "availability": "optional"
+    },
+    "evidence_based_supplier_component_comparison_xr_n12": {
+      "kind": "property",
+      "description": "Evidence-based supplier component comparison. Compare declared capabilities, cost, resource usage, maintenance and verification evidence across comparable profiles with explicit noncomparability.",
+      "type": "TXRN12Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "evidence_based_supplier_component_comparison_xr_n12_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN12Observation",
+      "availability": "optional"
+    },
+    "open_vehicle_capability_marketplace_xr_n13": {
+      "kind": "property",
+      "description": "Open vehicle capability marketplace. Catalogue discoverable versioned components and service profiles, provenance, compatibility, rights and evidence; declarative only until owner-approved extension policy.",
+      "type": "TXRN13Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "open_vehicle_capability_marketplace_xr_n13_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN13Observation",
+      "availability": "optional"
+    },
+    "engineering_cost_of_change_prediction_xr_n14": {
+      "kind": "property",
+      "description": "Engineering cost-of-change prediction. Estimate design, software, integration, retest, supply and repair impacts for architecture/model changes under explicit assumptions.",
+      "type": "TXRN14Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "engineering_cost_of_change_prediction_xr_n14_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN14Observation",
+      "availability": "optional"
+    },
+    "long_term_software_evolution_planning_xr_n15": {
+      "kind": "property",
+      "description": "Long-term software evolution planning. Roadmap and compatibility/migration evidence across multiple software/hardware generations, support dates, replacement and end-of-life scenarios.",
+      "type": "TXRN15Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "long_term_software_evolution_planning_xr_n15_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TXRN15Observation",
+      "availability": "optional"
+    }
+  }
+}

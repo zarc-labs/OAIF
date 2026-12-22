@@ -1,0 +1,1181 @@
+{
+  "format": "oaif.collection.trace/4.0.0",
+  "status": "DRAFT",
+  "items": [
+    {
+      "id": "ZA-N01",
+      "title": "Vehicle-wide power-state coordination",
+      "repo": "ZARC",
+      "number": 1669,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1669",
+      "scope": "Versioned power-state model across ECUs and providers, dependencies, wake/sleep windows and independent safety constraints; simulate heterogeneous nodes.",
+      "related": "ZA-02, ZA-03, ZA-07.",
+      "source_acceptance": "Demonstrate deterministic state transitions across three simulated ECUs; unavailable dependency and denied transition produce bounded explicit outcomes; no physical authority.",
+      "path": "contracts/vehicle_lifecycle_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_01",
+      "member": "vehicle_wide_power_state_coordination_za_n01",
+      "event": "vehicle_wide_power_state_coordination_za_n01_event",
+      "data_type": "TZAN01Data",
+      "field_semantics": {
+        "power_domain_id": {
+          "type": "Id",
+          "meaning": "power domain id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "observed_state": {
+          "type": "Label",
+          "meaning": "observed state",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "dependent_domains": {
+          "type": "Labels",
+          "meaning": "dependent domains",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "transition_status": {
+          "type": "State",
+          "meaning": "transition status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N02",
+      "title": "Predictive vehicle wake-up and sleep management",
+      "repo": "ZARC",
+      "number": 1674,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1674",
+      "scope": "Forecast service demand using authorized historical/synthetic patterns; power budget, wake latency, user availability and deterministic fallback.",
+      "related": "ZA-03, ZA-05.",
+      "source_acceptance": "Compare fixed-policy and predictive simulation on identical workload; measure energy and latency, exercise missing predictor and fail-safe fallback; bound false wakeups.",
+      "path": "contracts/vehicle_lifecycle_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_01",
+      "member": "predictive_vehicle_wake_up_and_sleep_management_za_n02",
+      "event": "predictive_vehicle_wake_up_and_sleep_management_za_n02_event",
+      "data_type": "TZAN02Data",
+      "field_semantics": {
+        "wake_reason": {
+          "type": "Label",
+          "meaning": "wake reason",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "predicted_window_ns": {
+          "type": "Measure_ns_uint64",
+          "meaning": "predicted window ns",
+          "unit": "ns",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "confidence": {
+          "type": "Fraction",
+          "meaning": "confidence",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        },
+        "energy_budget_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "meaning": "energy budget wh",
+          "unit": "W.h",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N03",
+      "title": "Vehicle-wide startup sequencing and dependency management",
+      "repo": "ZARC",
+      "number": 1672,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1672",
+      "scope": "Dependency graph, boot ordering, readiness, timeouts, resource arbitration, degraded modes and startup evidence.",
+      "related": "ZA-02, ZA-07, ZA-08.",
+      "source_acceptance": "Run virtual multi-ECU boot with deterministic startup sequence and timed dependencies; test dependency cycles, missing services, timeouts and controlled recovery.",
+      "path": "contracts/vehicle_lifecycle_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_01",
+      "member": "vehicle_wide_startup_sequencing_and_dependency_management_za_n03",
+      "event": "vehicle_wide_startup_sequencing_and_dependency_management_za_n03_event",
+      "data_type": "TZAN03Data",
+      "field_semantics": {
+        "node_id": {
+          "type": "Id",
+          "meaning": "node id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "dependencies": {
+          "type": "Labels",
+          "meaning": "dependencies",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "startup_phase": {
+          "type": "Label",
+          "meaning": "startup phase",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "readiness": {
+          "type": "State",
+          "meaning": "readiness",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N04",
+      "title": "Coordinated multi-ECU software update orchestration",
+      "repo": "ZARC",
+      "number": 1671,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1671",
+      "scope": "Declarative campaign graph, dependency and compatibility checks, staged simulation, atomic/rollback intent, approval and evidence; align AUTOSAR UCM/Uptane principles.",
+      "related": "ZA-06, ZA-07, ZA-13.",
+      "source_acceptance": "Use simulated ECUs to test compatible campaign, interruption, failed component and rollback; retain signed/provenance checks and owner authorization boundaries; no live deployment.",
+      "path": "contracts/vehicle_lifecycle_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_01",
+      "member": "coordinated_multi_ecu_software_update_orchestration_za_n04",
+      "event": "coordinated_multi_ecu_software_update_orchestration_za_n04_event",
+      "data_type": "TZAN04Data",
+      "field_semantics": {
+        "campaign_id": {
+          "type": "Id",
+          "meaning": "campaign id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "component_revision": {
+          "type": "Id",
+          "meaning": "component revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "compatibility": {
+          "type": "State",
+          "meaning": "compatibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "validation_ref": {
+          "type": "Id",
+          "meaning": "validation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N05",
+      "title": "Vehicle-wide software configuration consistency",
+      "repo": "ZARC",
+      "number": 1670,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1670",
+      "scope": "Compare exact installed component manifests with approved vehicle variant baseline and compatibility constraints; preserve observations separately from expectations.",
+      "related": "ZA-07, ZA-12.",
+      "source_acceptance": "Detect inconsistent versions and incompatible dependencies across simulated ECUs; prove consistent configurations accepted and unexplained drift reported without auto-changing systems.",
+      "path": "contracts/vehicle_lifecycle_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_01",
+      "member": "vehicle_wide_software_configuration_consistency_za_n05",
+      "event": "vehicle_wide_software_configuration_consistency_za_n05_event",
+      "data_type": "TZAN05Data",
+      "field_semantics": {
+        "configuration_digest": {
+          "type": "Digest",
+          "meaning": "configuration digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "expected_revision": {
+          "type": "Id",
+          "meaning": "expected revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "observed_revision": {
+          "type": "Id",
+          "meaning": "observed revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "consistency": {
+          "type": "State",
+          "meaning": "consistency",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N06",
+      "title": "Per-vehicle software configuration fingerprint",
+      "repo": "ZARC",
+      "number": 1673,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1673",
+      "scope": "Canonical identity of resolved component/configuration versions and scoped software/hardware manifests; privacy-preserving identifier with exact provenance.",
+      "related": "ZA-13, ZA-14.",
+      "source_acceptance": "Generate reproducible fingerprints for equivalent configurations; demonstrate changed dependency changes identity, mismatch/refusal, and no secret or unnecessary personal data in fingerprints.",
+      "path": "contracts/vehicle_lifecycle_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_01",
+      "member": "per_vehicle_software_configuration_fingerprint_za_n06",
+      "event": "per_vehicle_software_configuration_fingerprint_za_n06_event",
+      "data_type": "TZAN06Data",
+      "field_semantics": {
+        "vehicle_pseudonym": {
+          "type": "Id",
+          "meaning": "vehicle pseudonym",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "hardware_digest": {
+          "type": "Digest",
+          "meaning": "hardware digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "software_digest": {
+          "type": "Digest",
+          "meaning": "software digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "configuration_digest": {
+          "type": "Digest",
+          "meaning": "configuration digest",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N07",
+      "title": "Long-term software and hardware compatibility management",
+      "repo": "ZARC",
+      "number": 1668,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1668",
+      "scope": "Lifecycle support windows, compatibility matrices, dependency end-of-life, migration plans, variant policy and maintained test profiles.",
+      "related": "ZA-07, ZA-11, ZA-12.",
+      "source_acceptance": "Evaluate candidate component revisions across two simulated vehicle generations and incompatible combinations; versioned maintenance evidence and explicitly unsupported targets.",
+      "path": "contracts/vehicle_lifecycle_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_01",
+      "member": "long_term_software_and_hardware_compatibility_management_za_n07",
+      "event": "long_term_software_and_hardware_compatibility_management_za_n07_event",
+      "data_type": "TZAN07Data",
+      "field_semantics": {
+        "component_id": {
+          "type": "Id",
+          "meaning": "component id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "supported_revisions": {
+          "type": "Labels",
+          "meaning": "supported revisions",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "compatibility": {
+          "type": "State",
+          "meaning": "compatibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "assessment_ref": {
+          "type": "Id",
+          "meaning": "assessment ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N08",
+      "title": "Controlled replacement ECU provisioning",
+      "repo": "ZARC",
+      "number": 1677,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1677",
+      "scope": "Authorized replacement workflow model, component identity, compatibility check, configuration transfer, consent and audit evidence; simulated provisioning only initially.",
+      "related": "ZA-07, ZA-12, ZA-13.",
+      "source_acceptance": "Simulate compatible/incompatible replacement, denied authority, failed transfer and rollback; preserve original configuration records; physical provisioning requires separate approval.",
+      "path": "contracts/vehicle_lifecycle_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_01",
+      "member": "controlled_replacement_ecu_provisioning_za_n08",
+      "event": "controlled_replacement_ecu_provisioning_za_n08_event",
+      "data_type": "TZAN08Data",
+      "field_semantics": {
+        "replacement_id": {
+          "type": "Id",
+          "meaning": "replacement id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "component_profile": {
+          "type": "Label",
+          "meaning": "component profile",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "compatibility": {
+          "type": "State",
+          "meaning": "compatibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "provisioning_evidence_ref": {
+          "type": "Id",
+          "meaning": "provisioning evidence ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N09",
+      "title": "OEM-independent diagnostic service abstraction",
+      "repo": "ZARC",
+      "number": 1680,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1680",
+      "scope": "Read-only diagnostic observation abstraction, code/status/history metadata, OEM-neutral adapters and provenance; rights-cleared descriptions; avoid arbitrary vehicle operations.",
+      "related": "ZA-12, ZA-14.",
+      "source_acceptance": "Exercise independently authored synthetic diagnostic providers; verify normalized results, unsupported code handling and permission refusal; no real-vehicle authority.",
+      "path": "contracts/vehicle_lifecycle_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_01",
+      "member": "oem_independent_diagnostic_service_abstraction_za_n09",
+      "event": "oem_independent_diagnostic_service_abstraction_za_n09_event",
+      "data_type": "TZAN09Data",
+      "field_semantics": {
+        "diagnostic_family": {
+          "type": "Label",
+          "meaning": "diagnostic family",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "diagnostic_code": {
+          "type": "Label",
+          "meaning": "diagnostic code",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "observed_severity": {
+          "type": "Label",
+          "meaning": "observed severity",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "availability": {
+          "type": "State",
+          "meaning": "availability",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N10",
+      "title": "Continuous vehicle health assessment",
+      "repo": "ZARC",
+      "number": 1682,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1682",
+      "scope": "Combine bounded observations, diagnostic status, freshness, known limitations and component health indicators with reproducible assessment rules.",
+      "related": "ZA-08, ZA-14.",
+      "source_acceptance": "Run synthetic normal/degraded/missing sensor cases; compare expected health results, report uncertainty and false alarms; distinguish advisory assessment from safety verdict.",
+      "path": "contracts/vehicle_lifecycle_01.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_01",
+      "member": "continuous_vehicle_health_assessment_za_n10",
+      "event": "continuous_vehicle_health_assessment_za_n10_event",
+      "data_type": "TZAN10Data",
+      "field_semantics": {
+        "subsystem": {
+          "type": "Label",
+          "meaning": "subsystem",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "health": {
+          "type": "State",
+          "meaning": "health",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "observation_ref": {
+          "type": "Id",
+          "meaning": "observation ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "last_observed_ns": {
+          "type": "Measure_ns_uint64",
+          "meaning": "last observed ns",
+          "unit": "ns",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N11",
+      "title": "Component wear and remaining-useful-life estimation",
+      "repo": "ZARC",
+      "number": 1676,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1676",
+      "scope": "Advisory estimators with model provenance, condition inputs, confidence and maintenance thresholds for named components.",
+      "related": "ZA-04, ZA-08.",
+      "source_acceptance": "Benchmark synthetic/authorized historical degradation datasets against predefined baseline; report error, confidence and missing-data behavior; no unverified maintenance guarantees.",
+      "path": "contracts/vehicle_lifecycle_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_02",
+      "member": "component_wear_and_remaining_useful_life_estimation_za_n11",
+      "event": "component_wear_and_remaining_useful_life_estimation_za_n11_event",
+      "data_type": "TZAN11Data",
+      "field_semantics": {
+        "component_id": {
+          "type": "Id",
+          "meaning": "component id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "remaining_service_days": {
+          "type": "uint32",
+          "meaning": "remaining service days",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "wear_fraction": {
+          "type": "Fraction",
+          "meaning": "wear fraction",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        },
+        "confidence": {
+          "type": "Fraction",
+          "meaning": "confidence",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N12",
+      "title": "Intelligent low-voltage electrical energy management",
+      "repo": "ZARC",
+      "number": 1681,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1681",
+      "scope": "Model 12/24/48V resource budgets, service priorities, standby demand, load availability and approved constraints; simulation first.",
+      "related": "ZA-03, ZA-05.",
+      "source_acceptance": "Compare fixed and adaptive allocation under representative virtual loads; demonstrate overload and missing observation refusal, deterministic independent protection constraints.",
+      "path": "contracts/vehicle_lifecycle_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_02",
+      "member": "intelligent_low_voltage_electrical_energy_management_za_n12",
+      "event": "intelligent_low_voltage_electrical_energy_management_za_n12_event",
+      "data_type": "TZAN12Data",
+      "field_semantics": {
+        "voltage_domain": {
+          "type": "Label",
+          "meaning": "voltage domain",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "observed_voltage_v": {
+          "type": "Measure_V_Nonnegative",
+          "meaning": "observed voltage v",
+          "unit": "V",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "energy_budget_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "meaning": "energy budget wh",
+          "unit": "W.h",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "load_state": {
+          "type": "State",
+          "meaning": "load state",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N13",
+      "title": "Battery aging-aware energy optimization",
+      "repo": "ZARC",
+      "number": 1675,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1675",
+      "scope": "Advisory models of SOC, SoH, charging history, thermal behavior and trade-offs; bounded policy and calibration provenance.",
+      "related": "ZA-03, ZA-04, ZA-05.",
+      "source_acceptance": "Compare simulated duty cycles against baseline using energy, temperature and aging metric; document model limits, validate uncertainty and require physical evidence for vehicle claims.",
+      "path": "contracts/vehicle_lifecycle_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_02",
+      "member": "battery_aging_aware_energy_optimization_za_n13",
+      "event": "battery_aging_aware_energy_optimization_za_n13_event",
+      "data_type": "TZAN13Data",
+      "field_semantics": {
+        "energy_budget_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "meaning": "energy budget wh",
+          "unit": "W.h",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "aging_estimate": {
+          "type": "Fraction",
+          "meaning": "aging estimate",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        },
+        "optimization_goal": {
+          "type": "Label",
+          "meaning": "optimization goal",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "assessment_ref": {
+          "type": "Id",
+          "meaning": "assessment ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N14",
+      "title": "Integrated charging session management",
+      "repo": "ZARC",
+      "number": 1678,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1678",
+      "scope": "Versioned session observation and state model integrating admitted EV/EVSE provider interfaces, charging availability, meter results and energy constraints.",
+      "related": "ZA-06, ZA-09, ZA-12.",
+      "source_acceptance": "Run isolated simulated sessions with interruption, unsupported capability, invalid state and metering mismatch; document applicable standards and qualification gates.",
+      "path": "contracts/vehicle_lifecycle_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_02",
+      "member": "integrated_charging_session_management_za_n14",
+      "event": "integrated_charging_session_management_za_n14_event",
+      "data_type": "TZAN14Data",
+      "field_semantics": {
+        "session_id": {
+          "type": "Id",
+          "meaning": "session id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "charge_state": {
+          "type": "Label",
+          "meaning": "charge state",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "delivered_energy_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "meaning": "delivered energy wh",
+          "unit": "W.h",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "session_result": {
+          "type": "State",
+          "meaning": "session result",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N15",
+      "title": "Trip-aware vehicle thermal preconditioning",
+      "repo": "ZARC",
+      "number": 1679,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1679",
+      "scope": "Advisory energy/comfort forecast using authorized trip and ambient context; scheduled thermal simulation with bounded policy.",
+      "related": "ZA-03, ZA-05.",
+      "source_acceptance": "Compare baseline and forecast-driven simulated trips on identical weather/route assumptions; measure energy and comfort score; missing schedule/consent fallback and no physical authority.",
+      "path": "contracts/vehicle_lifecycle_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_02",
+      "member": "trip_aware_vehicle_thermal_preconditioning_za_n15",
+      "event": "trip_aware_vehicle_thermal_preconditioning_za_n15_event",
+      "data_type": "TZAN15Data",
+      "field_semantics": {
+        "trip_ref": {
+          "type": "Id",
+          "meaning": "trip ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "thermal_zone": {
+          "type": "Id",
+          "meaning": "thermal zone",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "estimated_energy_wh": {
+          "type": "Measure_W_h_Nonnegative",
+          "meaning": "estimated energy wh",
+          "unit": "W.h",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "readiness": {
+          "type": "State",
+          "meaning": "readiness",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N16",
+      "title": "Vehicle energy consumption optimization",
+      "repo": "ZARC",
+      "number": 1687,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1687",
+      "scope": "Integrate route, mode, load, auxiliary demand and energy budgets across vehicle types; compare optimization policies under approved constraints.",
+      "related": "ZA-03, ZA-08.",
+      "source_acceptance": "Benchmark representative synthetic cycles with reproducible metrics for energy, timing and constraints; disclose assumptions and worst-case regression; no driving control claim.",
+      "path": "contracts/vehicle_lifecycle_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_02",
+      "member": "vehicle_energy_consumption_optimization_za_n16",
+      "event": "vehicle_energy_consumption_optimization_za_n16_event",
+      "data_type": "TZAN16Data",
+      "field_semantics": {
+        "trip_ref": {
+          "type": "Id",
+          "meaning": "trip ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "consumption_wh_per_km": {
+          "type": "Measure_W_h_km_Nonnegative",
+          "meaning": "consumption wh per km",
+          "unit": "W.h/km",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "estimated_range_km": {
+          "type": "Measure_km_Nonnegative",
+          "meaning": "estimated range km",
+          "unit": "km",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "estimate_confidence": {
+          "type": "Fraction",
+          "meaning": "estimate confidence",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N17",
+      "title": "Authorized renewable-energy and grid integration",
+      "repo": "ZARC",
+      "number": 1685,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1685",
+      "scope": "Model externally supplied renewable availability, grid constraints, session priorities, metering and consent; evaluate virtual V2G energy decisions.",
+      "related": "ZA-06, ZA-09.",
+      "source_acceptance": "Simulate home/grid scenarios with authorized test data, invalid/missing constraint refusal and metered balance; physical power transfer qualification and permissions separate.",
+      "path": "contracts/vehicle_lifecycle_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_02",
+      "member": "authorized_renewable_energy_and_grid_integration_za_n17",
+      "event": "authorized_renewable_energy_and_grid_integration_za_n17_event",
+      "data_type": "TZAN17Data",
+      "field_semantics": {
+        "energy_provider": {
+          "type": "Id",
+          "meaning": "energy provider",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "renewable_fraction": {
+          "type": "Fraction",
+          "meaning": "renewable fraction",
+          "unit": "1",
+          "interpretation": "Exact fraction in [0,1]; not calibrated probability unless separately evidenced."
+        },
+        "grid_service": {
+          "type": "Label",
+          "meaning": "grid service",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "service_status": {
+          "type": "State",
+          "meaning": "service status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N18",
+      "title": "Vehicle feature activation and entitlement lifecycle",
+      "repo": "ZARC",
+      "number": 1684,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1684",
+      "scope": "Versioned feature entitlement observations, approved change lifecycle, offline state, expiry, consent and independent safety-function availability.",
+      "related": "ZA-07, ZA-13.",
+      "source_acceptance": "Test synthetic valid, expired, missing and incompatible entitlements; no entitlement can override required safety/service constraints; immutable history and denied changes.",
+      "path": "contracts/vehicle_lifecycle_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_02",
+      "member": "vehicle_feature_activation_and_entitlement_lifecycle_za_n18",
+      "event": "vehicle_feature_activation_and_entitlement_lifecycle_za_n18_event",
+      "data_type": "TZAN18Data",
+      "field_semantics": {
+        "feature_id": {
+          "type": "Id",
+          "meaning": "feature id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "entitlement_ref": {
+          "type": "Id",
+          "meaning": "entitlement ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "entitlement_status": {
+          "type": "State",
+          "meaning": "entitlement status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        },
+        "policy_revision": {
+          "type": "Id",
+          "meaning": "policy revision",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N19",
+      "title": "Personalization portability between vehicles",
+      "repo": "ZARC",
+      "number": 1683,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1683",
+      "scope": "Opt-in portable preferences with schema, supported capability mapping, retention, user identity separation and explicit nonportable attributes.",
+      "related": "ZA-07, ZA-09.",
+      "source_acceptance": "Transfer synthetic preferences between two vehicle profiles; validate partial support/consent revocation, conflicts and no transfer of prohibited identifiers.",
+      "path": "contracts/vehicle_lifecycle_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_02",
+      "member": "personalization_portability_between_vehicles_za_n19",
+      "event": "personalization_portability_between_vehicles_za_n19_event",
+      "data_type": "TZAN19Data",
+      "field_semantics": {
+        "preference_profile": {
+          "type": "Id",
+          "meaning": "preference profile",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "portable_categories": {
+          "type": "Labels",
+          "meaning": "portable categories",
+          "unit": null,
+          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+        },
+        "consent_ref": {
+          "type": "Id",
+          "meaning": "consent ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "compatibility": {
+          "type": "State",
+          "meaning": "compatibility",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N20",
+      "title": "Consent-aware vehicle data sharing",
+      "repo": "ZARC",
+      "number": 1688,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1688",
+      "scope": "Purpose, scope, user authorization, retention and data-minimization policy; local-first testable access decisions and audit records.",
+      "related": "ZA-09, ZA-13.",
+      "source_acceptance": "Exercise synthetic consent grant/revoke/expiry, incompatible purpose and missing authorization; verify scoped data outputs and reproducible policy records. No legal-compliance claim.",
+      "path": "contracts/vehicle_lifecycle_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_02",
+      "member": "consent_aware_vehicle_data_sharing_za_n20",
+      "event": "consent_aware_vehicle_data_sharing_za_n20_event",
+      "data_type": "TZAN20Data",
+      "field_semantics": {
+        "data_category": {
+          "type": "Label",
+          "meaning": "data category",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "consent_ref": {
+          "type": "Id",
+          "meaning": "consent ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "purpose_ref": {
+          "type": "Id",
+          "meaning": "purpose ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "sharing_status": {
+          "type": "State",
+          "meaning": "sharing status",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N21",
+      "title": "Offline-capable fleet lifecycle management",
+      "repo": "ZARC",
+      "number": 1690,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1690",
+      "scope": "Virtual fleet identity, configuration, updates, intermittent communications and bounded state reconciliation; independent authority and local availability.",
+      "related": "ZA-09, ZA-14.",
+      "source_acceptance": "Simulate disconnected and reconnected fleets, ordered/repeated events, stale state and conflicted configuration; measure reconciliation and refusal with no live fleet access.",
+      "path": "contracts/vehicle_lifecycle_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_03",
+      "member": "offline_capable_fleet_lifecycle_management_za_n21",
+      "event": "offline_capable_fleet_lifecycle_management_za_n21_event",
+      "data_type": "TZAN21Data",
+      "field_semantics": {
+        "fleet_scope": {
+          "type": "Id",
+          "meaning": "fleet scope",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "queued_records": {
+          "type": "uint32",
+          "meaning": "queued records",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "last_sync_ns": {
+          "type": "Measure_ns_uint64",
+          "meaning": "last sync ns",
+          "unit": "ns",
+          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+        },
+        "connectivity": {
+          "type": "State",
+          "meaning": "connectivity",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N22",
+      "title": "Privacy-preserving fleet quality analytics",
+      "repo": "ZARC",
+      "number": 1686,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1686",
+      "scope": "Aggregate approved synthetic/recorded quality metrics, minimize identifiable data and retain lineage, uncertainty and coverage; no surveillance or re-identification.",
+      "related": "ZA-04, ZA-09.",
+      "source_acceptance": "Compare results against ground-truth synthetic aggregates; test insufficient sample/denied access, demonstrate data minimization and explicit accuracy limits.",
+      "path": "contracts/vehicle_lifecycle_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_03",
+      "member": "privacy_preserving_fleet_quality_analytics_za_n22",
+      "event": "privacy_preserving_fleet_quality_analytics_za_n22_event",
+      "data_type": "TZAN22Data",
+      "field_semantics": {
+        "cohort_ref": {
+          "type": "Id",
+          "meaning": "cohort ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "metric_name": {
+          "type": "Label",
+          "meaning": "metric name",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "aggregate_count": {
+          "type": "uint32",
+          "meaning": "aggregate count",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "privacy_review_ref": {
+          "type": "Id",
+          "meaning": "privacy review ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N23",
+      "title": "Supplier component performance monitoring",
+      "repo": "ZARC",
+      "number": 1689,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1689",
+      "scope": "Versioned supplier metrics, timing/resource/reliability observations, comparable workload context and provenance without unsupported ranking claims.",
+      "related": "ZA-08, ZA-14.",
+      "source_acceptance": "Evaluate two simulated providers under identical workload and compare measured latency/resource results; report missing data and noncomparable profiles.",
+      "path": "contracts/vehicle_lifecycle_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_03",
+      "member": "supplier_component_performance_monitoring_za_n23",
+      "event": "supplier_component_performance_monitoring_za_n23_event",
+      "data_type": "TZAN23Data",
+      "field_semantics": {
+        "supplier_id": {
+          "type": "Id",
+          "meaning": "supplier id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "component_family": {
+          "type": "Label",
+          "meaning": "component family",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "quality_metric": {
+          "type": "Label",
+          "meaning": "quality metric",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "assessment_ref": {
+          "type": "Id",
+          "meaning": "assessment ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N24",
+      "title": "Manufacturing-to-field configuration continuity",
+      "repo": "ZARC",
+      "number": 1691,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1691",
+      "scope": "Bind production unit configuration, end-of-line evidence, service/updates, replacement history and field observations in a scoped lifecycle record.",
+      "related": "ZA-08, ZA-12, ZA-14.",
+      "source_acceptance": "Demonstrate one virtual vehicle from factory baseline through update and repair; verify immutable history, identifiers and mismatched evidence refusal.",
+      "path": "contracts/vehicle_lifecycle_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_03",
+      "member": "manufacturing_to_field_configuration_continuity_za_n24",
+      "event": "manufacturing_to_field_configuration_continuity_za_n24_event",
+      "data_type": "TZAN24Data",
+      "field_semantics": {
+        "production_config": {
+          "type": "Digest",
+          "meaning": "production config",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "field_config": {
+          "type": "Digest",
+          "meaning": "field config",
+          "unit": null,
+          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+        },
+        "trace_ref": {
+          "type": "Id",
+          "meaning": "trace ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "consistency": {
+          "type": "State",
+          "meaning": "consistency",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    },
+    {
+      "id": "ZA-N25",
+      "title": "End-of-service and vehicle decommissioning management",
+      "repo": "ZARC",
+      "number": 1692,
+      "url": "https://github.com/zarc-labs/ZARC/issues/1692",
+      "scope": "Model retirement, data disposition, credential/identity retirement records, component reuse eligibility and evidence; authorization and legal obligations separately assessed.",
+      "related": "ZA-13, ZA-14.",
+      "source_acceptance": "Test synthetic decommission workflow and retained/removed records against approved policy, incomplete disposition refusal; no real destructive operation or legal determination.",
+      "path": "contracts/vehicle_lifecycle_03.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_lifecycle_03",
+      "member": "end_of_service_and_vehicle_decommissioning_management_za_n25",
+      "event": "end_of_service_and_vehicle_decommissioning_management_za_n25_event",
+      "data_type": "TZAN25Data",
+      "field_semantics": {
+        "asset_id": {
+          "type": "Id",
+          "meaning": "asset id",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "retirement_stage": {
+          "type": "Label",
+          "meaning": "retirement stage",
+          "unit": null,
+          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+        },
+        "disposition_ref": {
+          "type": "Id",
+          "meaning": "disposition ref",
+          "unit": null,
+          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+        },
+        "completion": {
+          "type": "State",
+          "meaning": "completion",
+          "unit": null,
+          "interpretation": "Reported assessment state, not independent evidence of correctness."
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Domain vocabulary/units and value semantics review",
+        "Independent binding and runtime behavior evidence",
+        "Feature-specific acceptance on referenced work package; not closed by this collection"
+      ]
+    }
+  ]
+}

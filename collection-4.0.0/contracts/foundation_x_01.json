@@ -1,0 +1,503 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.foundation_x_01",
+  "version": "4.0.0",
+  "description": "OAIF 4.0.0 provisional foundation x observation contracts; read-only declarative data, not runtime authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Digest": {
+      "kind": "bytes",
+      "max_bytes": 32
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPX01Data": {
+      "kind": "record",
+      "fields": {
+        "consumer_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "source_contract_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "target_contract_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "migration_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPX01Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPX01Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPX01Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPX01Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPX02Data": {
+      "kind": "record",
+      "fields": {
+        "design_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "runtime_evidence_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "trace_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "verification": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPX02Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPX02Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPX02Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPX02Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPX03Data": {
+      "kind": "record",
+      "fields": {
+        "assurance_case_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "interop_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "independent_evidence_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "qualification": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPX03Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPX03Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPX03Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPX03Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPX04Data": {
+      "kind": "record",
+      "fields": {
+        "system_class": {
+          "type": "Label",
+          "required": true
+        },
+        "architecture_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "composition_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "compatibility": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPX04Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPX04Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPX04Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPX04Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPX05Data": {
+      "kind": "record",
+      "fields": {
+        "model_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "compute_profile": {
+          "type": "Id",
+          "required": true
+        },
+        "engineering_evaluation_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "portability": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPX05Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPX05Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPX05Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPX05Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    },
+    "TFUTWPX06Data": {
+      "kind": "record",
+      "fields": {
+        "benchmark_family": {
+          "type": "Label",
+          "required": true
+        },
+        "coverage_register_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "assessment": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TFUTWPX06Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TFUTWPX06Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TFUTWPX06Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TFUTWPX06Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        }
+      }
+    }
+  },
+  "members": {
+    "oaif_3_x_compatibility_and_consumer_migration_fut_wp_x_01": {
+      "kind": "property",
+      "description": "OAIF 3.x compatibility and consumer migration. Deliver oaif 3.x compatibility and consumer migration as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** X-01, X-03, X-10, X-12; FT-030\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** OAIF ecc5732; ZARC 655ee67; Studio fa0444b",
+      "type": "TFUTWPX01Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "oaif_3_x_compatibility_and_consumer_migration_fut_wp_x_01_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPX01Observation",
+      "availability": "optional"
+    },
+    "continuous_design_to_runtime_verification_and_digital_thread_fut_wp_x_02": {
+      "kind": "property",
+      "description": "Continuous design-to-runtime verification and digital thread. Deliver continuous design-to-runtime verification and digital thread as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** X-02, X-05, X-07, X-15–16; FT-003, FT-028\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC master RTM; Studio requirements trace; OAIF completion register",
+      "type": "TFUTWPX02Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "continuous_design_to_runtime_verification_and_digital_thread_fut_wp_x_02_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPX02Observation",
+      "availability": "optional"
+    },
+    "portable_formal_assurance_and_independent_interoperability_fut_wp_x_03": {
+      "kind": "property",
+      "description": "Portable formal assurance and independent interoperability. Deliver portable formal assurance and independent interoperability as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** X-06, X-10, X-17; FT-029\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** OAIF qualification plan; ZARC C0/NOT RUN; Studio known limitations",
+      "type": "TFUTWPX03Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "portable_formal_assurance_and_independent_interoperability_fut_wp_x_03_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPX03Observation",
+      "availability": "optional"
+    },
+    "universal_composable_vehicle_robot_and_industrial_architecture_fut_wp_x_04": {
+      "kind": "property",
+      "description": "Universal composable vehicle, robot and industrial architecture. Deliver universal composable vehicle, robot and industrial architecture as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** X-03–04, X-08–09, X-11–13, X-18; FT-030\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** OAIF architecture; ZARC non-automotive profiles; Studio twin",
+      "type": "TFUTWPX04Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "universal_composable_vehicle_robot_and_industrial_architecture_fut_wp_x_04_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPX04Observation",
+      "availability": "optional"
+    },
+    "cross_platform_ai_accelerator_and_engineering_intelligence_fut_wp_x_05": {
+      "kind": "property",
+      "description": "Cross-platform AI, accelerator and engineering intelligence. Deliver cross-platform ai, accelerator and engineering intelligence as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** X-14, X-19–20; FT-011, FT-024, FT-026\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** OAIF AI profiles; ZARC inference and benchmarks; Studio assistant policy",
+      "type": "TFUTWPX05Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "cross_platform_ai_accelerator_and_engineering_intelligence_fut_wp_x_05_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPX05Observation",
+      "availability": "optional"
+    },
+    "competitive_benchmark_technology_coverage_governance_fut_wp_x_06": {
+      "kind": "property",
+      "description": "Competitive benchmark and future-technology coverage governance. Deliver competitive benchmark and future-technology coverage governance as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** X-10, X-15, X-18–20; FT-029–030\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** 22 Dec 2026 audit; three pinned repositories",
+      "type": "TFUTWPX06Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "competitive_benchmark_technology_coverage_governance_fut_wp_x_06_event": {
+      "kind": "event",
+      "description": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "type": "TFUTWPX06Observation",
+      "availability": "optional"
+    }
+  }
+}
