@@ -1,4 +1,4 @@
-"""Executable cooperative study and bounded synthetic sample series.
+"""Non-normative fixtures for cooperative study and bounded synthetic sample series.
 
 These are caller-driven, in-memory engineering primitives, not vehicle control,
 runtime transport, hardware scheduling or deployment mechanisms.

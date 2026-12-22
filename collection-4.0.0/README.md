@@ -9,8 +9,9 @@
 | `contracts/` | 25 source contracts (3.0.0 grammar, 4.0.0 contract revision) |
 | `trace/`, `manifest.json` | Feature inventory, trace and source paths |
 | `standards-crosswalk.json` | Research-only technology and standards mapping |
-| `study/` | Source-dialect offline reference study and tests |
-| [`dialect4/`](dialect4/README.md) | Independent 4.0.0 grammar, schema, projections, offline providers, portable conformance corpus, representations and SDK emitters |
+| `study/` | Source-dialect study declaration and synthetic example |
+| [`dialect4/`](dialect4/README.md) | Independent 4.0.0 grammar, schema, projections, portable conformance corpus, representations and SDK emitters |
+| [`test_fixtures/`](test_fixtures/README.md) | Non-normative reference implementations, used only for regression |
 | `authoring.py`, `validate.py` | Catalogue and source collection verification |
 | `run_checks.py`, `test_layout.py` | Unified verification entry point and structural/version checks |
 | `REVIEW-2026-12-22.md`, `review-census-2f2a57f.csv` | Dated source-tree review evidence, retained as historical records |
@@ -19,7 +20,7 @@ The repository root now declares version 4.0.0, while this collection retains th
 
 ## Architecture
 
-OAIF is an interface and contract specification. Simulation environments and application runtimes are external consumers. The local implementations in `study/` and `dialect4/` are non-normative reference fixtures for testing the declarations, not vehicle software or a simulation lab. Portable conformance cases can be exported for an external virtual lab without a runtime dependency on OAIF.
+OAIF is an interface and contract specification. Simulation environments and application runtimes are external consumers. The local implementations in `test_fixtures/` are non-normative reference fixtures for testing the declarations, not vehicle software or a simulation lab. Portable conformance cases can be exported for an external virtual lab without a runtime dependency on OAIF.
 
 Run `python collection-4.0.0/dialect4/check_contracts.py` for an independent contract-only check using Python and the existing JSON Schema dependency. It checks the materialized declarations and 854 value cases without an implementation provider or native SDK. The full development suite remains separate.
 

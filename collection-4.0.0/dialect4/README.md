@@ -11,7 +11,7 @@ This development increment is a **separate grammar**, not a version-number subst
 - The explicit projection admits the precise declaration subset present in the 25 collection documents and refuses unknown legacy keys, profiles, facets, write operations and other unsupported constructs. Projection proves representation only, not equality of application-specific semantic profiles or independently qualified bindings.
 - JSON preserves exact representation. The local CSV table convention uses sorted struct field headers, a JSON value in each present cell, and a blank cell for absence; it is not a claim of compatibility with third-party automotive measurement formats.
 - Python SDK generates TypedDict and type aliases; tagged choices remain dictionary representations pending a richer emitter. JavaScript SDK exports the declaration, interaction lookup and an independent offline exact-value checker using BigInt arithmetic. Rust SDK generation emits dependency-free structs, enums, aliases and interaction descriptors and is compiled by the regression suite. Python and Rust representations require the semantic checker; JavaScript performs value checking against the emitted declaration. None implements network transport.
-- The independent study contract exposes four local arithmetic calculations through the 4.0 public request/result checker, reusing the existing tested computation functions. The prior cooperative action is not silently projected; its separate 4.0 counterpart is explicitly declared and executed by behavior.py.
+- The independent study contract declares four arithmetic calculation interfaces and a cooperative action. Their non-normative test providers reside in `../test_fixtures/dialect4/`; the authoring checker does not execute them.
 
 ## Commands
 
@@ -36,7 +36,7 @@ The tests require the existing JSON Schema dependency, Node and Rust, and exerci
 
 ## Cooperative studies, sample series and additional file representations
 
-`behavior.py` executes the independent 4.0 study action using caller-driven steps and typed feedback. Start only from idle; terminal success, failure and cancellation are distinct; result is exposed only on success; terminal reset returns to idle. The finite sample series accepts typed synthetic records in insertion order, returns paged immutable-by-copy views, refuses overflow and append after close, and reports the end condition explicitly. No scheduling or transport guarantee is implied.
+The `../test_fixtures/dialect4/behavior.py` reference fixture exercises the declared independent 4.0 action with caller-driven steps and typed feedback. Start only from idle; terminal success, failure and cancellation are distinct; result is exposed only on success; terminal reset returns to idle. The finite sample series accepts typed synthetic records in insertion order, returns paged immutable-by-copy views, refuses overflow and append after close, and reports the end condition explicitly. No scheduling or transport guarantee is implied.
 
 `file_formats.py` provides an OAIF-local XML tree and JSON-lines representation alongside JSON and CSV. XML represents exact string values without numeric conversion; JSON-lines preserves one declared value per line. These are local representation adapters, not external standard or OEM binding claims.
 

@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "test_fixtures" / "dialect4"))
 
 from jsonschema import Draft202012Validator
 from model import Contract, ModelError, read_json

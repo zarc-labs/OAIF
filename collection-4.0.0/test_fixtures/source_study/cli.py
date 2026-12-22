@@ -29,7 +29,7 @@ def read_request(path: Path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--oaif-root", type=Path, default=HERE.parent.parent)
+    parser.add_argument("--oaif-root", type=Path, default=HERE.parent.parent.parent)
     parser.add_argument("operation", choices=("convert", "summarize", "compare", "coverage", "analyze_batch"))
     parser.add_argument("request", type=Path)
     args = parser.parse_args(argv)

@@ -14,7 +14,7 @@ CHECKS = (
     ("layout and versions", "test_layout.py", (), False),
     ("portable contract declarations", "dialect4/check_contracts.py", (), False),
     ("source collection", "validate.py", (), True),
-    ("source study", "study/test_study.py", (), True),
+    ("source study reference fixture", "test_fixtures/source_study/test_study.py", (), True),
     ("catalogue", "test_authoring.py", (), False),
     ("projection regeneration", "dialect4/generate_collection.py", ("--check",), False),
     ("portable conformance corpus", "dialect4/generate_conformance.py", ("--check",), False),

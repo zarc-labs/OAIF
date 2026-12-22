@@ -22,7 +22,8 @@ The contract-only lane is the materialized independent 4.0.0 declarations, schem
 | `schemas/`, `specification/`, `examples/`, `conformance/`, `tck/` | Candidate contract/reference material; reconcile dialect authorities before normative admission |
 | `bindings/` | Declarative mapping inventory; retain without implying implementation qualification |
 | `collection-4.0.0/contracts/` and `trace/` | Preserved source declarations and trace evidence; not the independent 4.0.0 dialect |
-| `collection-4.0.0/study/` and local provider/behavior modules | Non-normative reference fixtures only; not part of portable contract verification |
+| `collection-4.0.0/study/` | Preserved source-dialect declaration and synthetic example only |
+| `collection-4.0.0/test_fixtures/` | All local study reference providers and behavior examples; non-normative test-only code, not part of portable contract verification |
 | `sdk/` | Representation examples and language-specific evidence, not required for contract authoring |
 | `oaif/native*.py`, `tests/peers/`, native integration suites and `requirements-verification.txt` | Inherited technology-specific verification implementation; outside the contract-only lane, retained pending separate relocation and dependency review |
 | `governance/`, `research/`, historical review records | Preserve evidence and scope limitations |

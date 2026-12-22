@@ -8,7 +8,7 @@ if len(sys.argv) > 2 and sys.argv[1] == "--oaif-root":
     sys.path.insert(0, sys.argv[2])
     del sys.argv[1:3]
 else:
-    sys.path.insert(0, str(HERE.parent.parent))
+    sys.path.insert(0, str(HERE.parent.parent.parent))
 from engine import BatchStudy, StudyError, StudyService
 
 

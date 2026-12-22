@@ -1,4 +1,4 @@
-"""OAIF 4.0.0 offline study reference implementation.
+"""Non-normative source-dialect reference fixture for regression tests.
 
 All interactions operate on caller-supplied synthetic data. No network,
 hardware, deployment, automotive control, or external service is involved.
@@ -60,7 +60,7 @@ class StudyService:
     """Typed reference provider for the independently declared study contract."""
 
     def __init__(self) -> None:
-        self.contract = load(HERE / "contract.json")
+        self.contract = load(HERE.parent.parent / "study" / "contract.json")
         validate(self.contract)
 
     def check(self, typ: str, data: Any, error: str = "invalid_input") -> None:
