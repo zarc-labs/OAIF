@@ -184,6 +184,95 @@
           "presence": "required"
         }
       }
+    },
+    "StudyCase": {
+      "form": "struct",
+      "fields": {
+        "label": {
+          "type": "Label",
+          "presence": "required"
+        },
+        "data": {
+          "type": "SummaryInput",
+          "presence": "required"
+        }
+      }
+    },
+    "Cases": {
+      "form": "list",
+      "element": "StudyCase",
+      "limit": 32
+    },
+    "StudyResult": {
+      "form": "struct",
+      "fields": {
+        "label": {
+          "type": "Label",
+          "presence": "required"
+        },
+        "summary": {
+          "type": "Summary",
+          "presence": "required"
+        }
+      }
+    },
+    "Results": {
+      "form": "list",
+      "element": "StudyResult",
+      "limit": 32
+    },
+    "Progress": {
+      "form": "struct",
+      "fields": {
+        "completed": {
+          "type": "uint32",
+          "presence": "required"
+        },
+        "total": {
+          "type": "uint32",
+          "presence": "required"
+        }
+      }
+    },
+    "Axes": {
+      "form": "array",
+      "element": "int32",
+      "length": 3
+    },
+    "MaybeQuantity": {
+      "form": "nullable",
+      "element": "Quantity"
+    },
+    "NamedQuantities": {
+      "form": "map",
+      "element": "Quantity",
+      "limit": 8,
+      "key_limit": 64
+    },
+    "SyntheticPoint": {
+      "form": "struct",
+      "fields": {
+        "index": {
+          "type": "uint32",
+          "presence": "required"
+        },
+        "offset": {
+          "type": "int64",
+          "presence": "required"
+        },
+        "axes": {
+          "type": "Axes",
+          "presence": "required"
+        },
+        "estimate": {
+          "type": "MaybeQuantity",
+          "presence": "required"
+        },
+        "metrics": {
+          "type": "NamedQuantities",
+          "presence": "required"
+        }
+      }
     }
   },
   "interactions": {
@@ -226,6 +315,27 @@
       "errors": {
         "study_error": "StudyError"
       }
+    },
+    "analyze_batch": {
+      "interaction": "local_action",
+      "goal": "Cases",
+      "result": "Results",
+      "feedback": "Progress",
+      "errors": {
+        "study_error": "StudyError"
+      },
+      "availability": "required",
+      "purpose": "Cooperative offline study of exact sample summaries; no background execution.",
+      "lifecycle": "cooperative_study_v1"
+    },
+    "sample_history": {
+      "interaction": "sample_series",
+      "sample": "SyntheticPoint",
+      "capacity": 32,
+      "ordering": "insertion",
+      "overflow": "reject",
+      "availability": "required",
+      "purpose": "Bounded local history of synthetic engineering points; no physical sensor or transport."
     }
   }
 }

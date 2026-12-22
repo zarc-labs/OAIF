@@ -9,7 +9,7 @@ def python_sdk(contract: Contract):
     doc = contract.declaration()
     types = doc["types"]
     def ref(t):
-        return {"uint32":"str","uint64":"str","rational":"str","bool":"bool"}.get(t, t)
+        return {"uint32":"str","uint64":"str","int32":"str","int64":"str","rational":"str","bool":"bool"}.get(t, t)
     for t in types:
         require(not keyword.iskeyword(t) and t not in {"TypedDict","Literal","NotRequired","TypeAlias","Annotated","str","bool","list","dict","object"}, "Python SDK incompatible identifier")
     lines = ["# Generated from an OAIF 4.0.0 contract; representation aliases, not runtime validation.",
@@ -21,7 +21,7 @@ def python_sdk(contract: Contract):
             return
         d = types[t]
         f = d["form"]
-        if f == "list":
+        if f in ("list","array","nullable","map"):
             emit(d["element"])
         if f == "struct":
             for item in d["fields"].values():
@@ -37,8 +37,12 @@ def python_sdk(contract: Contract):
                     typ = f"NotRequired[{typ}]"
                 entries.append(f"{k!r}: {typ}")
             lines.append(f"{t} = TypedDict({t!r}, {{{', '.join(entries)}}})")
-        elif f == "list":
+        elif f in ("list","array"):
             lines.append(f"{t}: TypeAlias = list[{ref(d['element'])}]")
+        elif f == "nullable":
+            lines.append(f"{t}: TypeAlias = {ref(d['element'])} | None")
+        elif f == "map":
+            lines.append(f"{t}: TypeAlias = dict[str, {ref(d['element'])}]")
         elif f == "enum":
             lines.append(f"{t}: TypeAlias = Literal[{', '.join(repr(k) for k in d['symbols'])}]")
         elif f == "choice":

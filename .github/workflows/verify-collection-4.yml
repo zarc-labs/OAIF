@@ -25,3 +25,4 @@ jobs:
       - run: python collection-4.0.0/test_authoring.py
       - run: python collection-4.0.0/dialect4/generate_collection.py --check
       - run: python collection-4.0.0/dialect4/test_dialect4.py
+      - run: python collection-4.0.0/dialect4/test_behavior.py

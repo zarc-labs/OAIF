@@ -96,7 +96,9 @@
                 "enum": [
                   "rational",
                   "uint32",
-                  "uint64"
+                  "uint64",
+                  "int32",
+                  "int64"
                 ]
               },
               "bounds": {
@@ -204,6 +206,75 @@
             "required": [
               "form",
               "alternatives"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "form": {
+                "const": "array"
+              },
+              "element": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,79}$"
+              },
+              "length": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4096
+              }
+            },
+            "required": [
+              "form",
+              "element",
+              "length"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "form": {
+                "const": "nullable"
+              },
+              "element": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,79}$"
+              }
+            },
+            "required": [
+              "form",
+              "element"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "form": {
+                "const": "map"
+              },
+              "element": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,79}$"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4096
+              },
+              "key_limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1024
+              }
+            },
+            "required": [
+              "form",
+              "element",
+              "limit",
+              "key_limit"
             ],
             "additionalProperties": false
           }
@@ -320,6 +391,104 @@
               "request",
               "result",
               "errors"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "interaction": {
+                "const": "local_action"
+              },
+              "goal": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,79}$"
+              },
+              "result": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,79}$"
+              },
+              "feedback": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,79}$"
+              },
+              "errors": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,79}$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,79}$"
+                }
+              },
+              "lifecycle": {
+                "const": "cooperative_study_v1"
+              },
+              "availability": {
+                "enum": [
+                  "required",
+                  "optional"
+                ]
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "interaction",
+              "goal",
+              "result",
+              "feedback",
+              "errors",
+              "lifecycle",
+              "availability",
+              "purpose"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "interaction": {
+                "const": "sample_series"
+              },
+              "sample": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,79}$"
+              },
+              "capacity": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4096
+              },
+              "ordering": {
+                "const": "insertion"
+              },
+              "overflow": {
+                "const": "reject"
+              },
+              "availability": {
+                "enum": [
+                  "required",
+                  "optional"
+                ]
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "interaction",
+              "sample",
+              "capacity",
+              "ordering",
+              "overflow",
+              "availability",
+              "purpose"
             ],
             "additionalProperties": false
           }

@@ -11,7 +11,16 @@ from pathlib import Path
 from typing import Any
 
 FORMAT = "oaif/4.0.0"
-PRIMITIVES = {"uint32", "uint64", "bool", "rational"}
+PRIMITIVES = {"uint32", "uint64", "int32", "int64", "bool", "rational"}
+
+ACTION_STATES = ("idle", "running", "succeeded", "failed", "cancelled")
+ACTION_TRANSITIONS = {
+    "idle": {"start": "running"},
+    "running": {"complete": "succeeded", "fail": "failed", "cancel": "cancelled"},
+    "succeeded": {"reset": "idle"},
+    "failed": {"reset": "idle"},
+    "cancelled": {"reset": "idle"},
+}
 NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]{0,79}\Z")
 IDENT = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+\Z")
 VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\Z")
@@ -42,6 +51,9 @@ def number(value, primitive="rational"):
     require(str(result) == value, "noncanonical number")
     if primitive in {"uint32", "uint64"}:
         require(result.denominator == 1 and 0 <= result < 2 ** int(primitive[4:]), "unsigned integer bound")
+    if primitive in {"int32", "int64"}:
+        width = int(primitive[3:])
+        require(result.denominator == 1 and -(2**(width-1)) <= result < 2**(width-1), "signed integer bound")
     return result
 
 
@@ -109,6 +121,17 @@ class Contract:
                 keys(d, ("form","element","limit"))
                 require(type(d["limit"]) is int and 1 <= d["limit"] <= 4096, "list limit")
                 children.append(d["element"])
+            elif form == "array":
+                keys(d, ("form","element","length"))
+                require(type(d["length"]) is int and 1 <= d["length"] <= 4096, "array length")
+                children.append(d["element"])
+            elif form == "nullable":
+                keys(d, ("form","element"))
+                children.append(d["element"])
+            elif form == "map":
+                keys(d, ("form","element","limit","key_limit"))
+                require(type(d["limit"]) is int and 1 <= d["limit"] <= 4096 and type(d["key_limit"]) is int and 1 <= d["key_limit"] <= 1024, "map limits")
+                children.append(d["element"])
             elif form == "struct":
                 keys(d, ("form","fields"))
                 require(type(d["fields"]) is dict and bool(d["fields"]), "empty struct")
@@ -153,6 +176,20 @@ class Contract:
                 for key, typ in d["errors"].items():
                     require(name(key), "invalid error name")
                     self._ref(typ)
+            elif form == "local_action":
+                keys(d, ("interaction","goal","result","feedback","errors","availability","purpose","lifecycle"))
+                for field in ("goal","result","feedback"):
+                    self._ref(d[field])
+                require(type(d["errors"]) is dict, "action errors must be mapping")
+                for key, typ in d["errors"].items():
+                    require(name(key), "invalid action error name")
+                    self._ref(typ)
+                require(d["lifecycle"] == "cooperative_study_v1", "unknown action lifecycle")
+            elif form == "sample_series":
+                keys(d, ("interaction","sample","capacity","ordering","overflow","availability","purpose"))
+                self._ref(d["sample"])
+                require(type(d["capacity"]) is int and 1 <= d["capacity"] <= 4096, "invalid series capacity")
+                require(d["ordering"] == "insertion" and d["overflow"] == "reject", "unsupported series policy")
             else:
                 raise ModelError("unsupported interaction")
             require(d["availability"] in ("required","optional"), "invalid availability")
@@ -185,6 +222,18 @@ class Contract:
                 require(type(v) is list and len(v) <= d["limit"], "list bound exceeded")
                 for item in v:
                     self._validate(d["element"], item)
+            elif form == "array":
+                require(type(v) is list and len(v) == d["length"], "array length mismatch")
+                for item in v:
+                    self._validate(d["element"], item)
+            elif form == "nullable":
+                if v is not None:
+                    self._validate(d["element"], v)
+            elif form == "map":
+                require(type(v) is dict and len(v) <= d["limit"], "map bound exceeded")
+                for k, item in v.items():
+                    require(type(k) is str and 0 < len(k.encode("utf-8")) <= d["key_limit"], "map key bound")
+                    self._validate(d["element"], item)
             elif form == "struct":
                 fields = d["fields"]
                 required = {k for k,f in fields.items() if f["presence"] == "required"}
@@ -210,3 +259,14 @@ class Contract:
         d = self._members.get(interaction)
         require(d is not None and d["interaction"] == "calculation", "not a calculation")
         return self.value(d["result"], value)
+
+    def action_value(self, interaction, phase, value):
+        d = self._members.get(interaction)
+        require(d is not None and d["interaction"] == "local_action", "not a local action")
+        require(phase in ("goal","feedback","result"), "unknown action phase")
+        return self.value(d[phase], value)
+
+    def series_sample(self, interaction, value):
+        d = self._members.get(interaction)
+        require(d is not None and d["interaction"] == "sample_series", "not a sample series")
+        return self.value(d["sample"], value)

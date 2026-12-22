@@ -62,3 +62,5 @@ python collection-4.0.0/test_authoring.py
 ## Independent 4.0 offline dialect
 
 See [dialect4/README.md](dialect4/README.md) for the separate 4.0 grammar, checker, schema, materialized structural projection of all existing observations/events, local JSON/CSV representation adapters, Python/JavaScript SDK emitters and four local calculations with typed request/result checking. The prior 3.0-dialect collection and action are retained for comparison. These files are a development candidate, not full behavioral interoperability or qualification.
+
+The independent 4.0 dialect now includes explicit cooperative study actions, bounded sample series, extended data types and local XML/JSON-lines representation adapters. See the [behavior and file representation tests](dialect4/test_behavior.py). No transport qualification or domain runtime authority is implied.

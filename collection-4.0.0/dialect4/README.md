@@ -5,13 +5,13 @@ This development increment is a **separate grammar**, not a version-number subst
 ## Semantics
 
 - A document identifies format, global identity, revision and purpose, and defines named types and interactions. Closed keys; no implicit defaults in this dialect.
-- Types: exact rational/unsigned integer strings, booleans, bounded UTF-8 text, bounded lowercase hex octets, symbolic enums with distinct codes, bounded lists, closed records (explicit required/optional presence), and tagged choices. A bounded type graph must be acyclic.
+- Types: exact rational/signed and unsigned integer strings, booleans, bounded UTF-8 text, bounded lowercase hex octets, symbolic enums with distinct codes, bounded lists, fixed arrays, nullable types, bounded maps, closed records (explicit required/optional presence), and tagged choices. A bounded type graph must be acyclic.
 - Numeric bounds use exact rationals with canonical reduced strings; units are labels, not evidence of physical interpretation or dimensional equivalence.
-- Observation and notification members carry a typed value; calculation members declare a request, result and named errors. The model has no device, transport or remote execution authority.
+- Observation and notification members carry a typed value; calculation members declare a request, result and named errors. Local actions declare goal, typed feedback and terminal result/error with the cooperative_study_v1 lifecycle. Sample series declare typed samples and a finite capacity, insertion order and refusal-on-full semantics. The model has no device, transport or remote execution authority.
 - The explicit projection admits the precise declaration subset present in the 25 collection documents and refuses unknown legacy keys, profiles, facets, write operations and other unsupported constructs. Projection proves representation only, not equality of application-specific semantic profiles or independently qualified bindings.
 - JSON preserves exact representation. The local CSV table convention uses sorted struct field headers, a JSON value in each present cell, and a blank cell for absence; it is not a claim of compatibility with third-party automotive measurement formats.
 - Python SDK generates TypedDict and type aliases; tagged choices remain dictionary representations pending a richer emitter. JavaScript SDK exports the declaration, interaction lookup and an independent offline exact-value checker using BigInt arithmetic. The Python representation aliases require the semantic checker; JavaScript performs value checking against the emitted declaration. Neither implements network transport.
-- The independent study contract exposes four local arithmetic calculations through the 4.0 public request/result checker, reusing the existing tested computation functions. The prior cooperative action is not silently projected.
+- The independent study contract exposes four local arithmetic calculations through the 4.0 public request/result checker, reusing the existing tested computation functions. The prior cooperative action is not silently projected; its separate 4.0 counterpart is explicitly declared and executed by behavior.py.
 
 ## Commands
 
@@ -28,3 +28,11 @@ The tests require the existing JSON Schema dependency and Node, and exercise the
 ## Materialized collection
 
 `contracts/` contains the exact 25 projected native 4.0.0 declarations, indexed by `collection-index.json`. Regenerate with `python collection-4.0.0/dialect4/generate_collection.py`; verify byte-for-byte agreement with `--check`. They are an explicit structural projection, not a normative release or application behavior proof.
+
+## Cooperative studies, sample series and additional file representations
+
+`behavior.py` executes the independent 4.0 study action using caller-driven steps and typed feedback. Start only from idle; terminal success, failure and cancellation are distinct; result is exposed only on success; terminal reset returns to idle. The finite sample series accepts typed synthetic records in insertion order, returns paged immutable-by-copy views, refuses overflow and append after close, and reports the end condition explicitly. No scheduling or transport guarantee is implied.
+
+`file_formats.py` provides an OAIF-local XML tree and JSON-lines representation alongside JSON and CSV. XML represents exact string values without numeric conversion; JSON-lines preserves one declared value per line. These are local representation adapters, not external standard or OEM binding claims.
+
+Run `python collection-4.0.0/dialect4/test_behavior.py` to verify lifecycle, series, extended types, file codecs and SDK evidence.
