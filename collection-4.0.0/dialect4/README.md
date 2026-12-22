@@ -16,7 +16,7 @@ This development increment is a **separate grammar**, not a version-number subst
 
 ## Commands
 
-The full candidate checks run from the repository root with `python collection-4.0.0/run_checks.py`. The commands below target this dialect directly. The format identifier is `oaif/4.0.0`; contract revisions are separate metadata and must not be used to select the parser.
+The independent collection checks run from the repository root with `python collection-4.0.0/run_checks.py --portable` and require no legacy validator. The full candidate checks also retain legacy source regression checks and require the separately pinned reference checkout (`--oaif-root`). The commands below target this dialect directly. The format identifier is `oaif/4.0.0`; contract revisions are separate metadata and must not be used to select the parser.
 
 ```sh
 python collection-4.0.0/dialect4/cli.py --version

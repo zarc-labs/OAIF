@@ -28,6 +28,8 @@ The contract-only lane is the materialized independent 4.0.0 declarations, schem
 | `oaif/native*.py`, `tests/peers/`, native integration suites and `requirements-verification.txt` | Inherited technology-specific verification implementation; outside the contract-only lane, retained pending separate relocation and dependency review |
 | `governance/`, `research/`, historical review records | Preserve evidence and scope limitations |
 
+The independent 4.0 study behavior suite now shares only pure synthetic arithmetic through `test_fixtures/study_math.py`; it does not load the legacy source validator. `python collection-4.0.0/run_checks.py --portable` runs seven independent collection checks, including generated representation evidence. The two preserved historical source checks still require the pinned reference validator. The standalone contract check remains the smaller Python-only, provider-free lane.
+
 The strict whole-repository boundary is **not yet satisfied**: retained integration code and platform-specific expanded verification still share the branch, and the independent dialect and repository-root format are not yet a unified normative grammar. Do not equate portable contract success with whole-repository purification. Do not remove historical or trace evidence merely to make a qualification claim. A release must have one authoritative contract grammar, a portable mandatory authoring/conformance lane, and a separate external implementation/qualification programme.
 
 ## Portable contract verification

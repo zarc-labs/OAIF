@@ -18,8 +18,8 @@ CHECKS = (
     ("catalogue", "test_authoring.py", (), False),
     ("projection regeneration", "dialect4/generate_collection.py", ("--check",), False),
     ("portable conformance corpus", "dialect4/generate_conformance.py", ("--check",), False),
-    ("independent dialect", "dialect4/test_dialect4.py", (), True),
-    ("independent behavior", "dialect4/test_behavior.py", (), True),
+    ("independent dialect", "dialect4/test_dialect4.py", (), False),
+    ("independent behavior", "dialect4/test_behavior.py", (), False),
 )
 
 
@@ -27,9 +27,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--oaif-root", type=Path, default=HERE.parent,
                         help="pinned OAIF 3.0.0 source-validator checkout; defaults to the repository root for exported development trees")
+    parser.add_argument("--portable", action="store_true",
+                        help="run the seven checks independent of the legacy validator")
     args = parser.parse_args()
     root = args.oaif_root.resolve()
-    for label, script, options, needs_root in CHECKS:
+    selected = tuple(check for check in CHECKS if not (args.portable and check[3]))
+    for label, script, options, needs_root in selected:
         command = [sys.executable, "-B", str(HERE / script), *options]
         if needs_root:
             command.extend(("--oaif-root", str(root)))
@@ -38,7 +41,7 @@ def main() -> int:
         if result.returncode:
             print(f"FAILED: {label} (exit {result.returncode})", file=sys.stderr)
             return result.returncode if result.returncode > 0 else 1
-    print(f"OAIF 4.0.0: all {len(CHECKS)} checks passed; no release qualification implied.")
+    print(f"OAIF 4.0.0: all {len(selected)} checks passed; no release qualification implied.")
     return 0
 
 

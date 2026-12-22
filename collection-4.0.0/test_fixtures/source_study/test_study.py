@@ -10,6 +10,7 @@ if len(sys.argv) > 2 and sys.argv[1] == "--oaif-root":
 else:
     sys.path.insert(0, str(HERE.parent.parent.parent))
 from engine import BatchStudy, StudyError, StudyService
+from study_math import UNITS
 
 
 class StudyTests(unittest.TestCase):
@@ -167,7 +168,7 @@ class StudyTests(unittest.TestCase):
                          {"convert","summarize","compare","coverage"})
         self.assertEqual(set(contract["facets"]["state"]["states"]),
                          {"idle","running","succeeded","cancelled","failed"})
-        self.assertEqual(set(contract["types"]["Unit"]["values"]), set(__import__("engine").UNITS))
+        self.assertEqual(set(contract["types"]["Unit"]["values"]), set(UNITS))
 
 
 if __name__ == "__main__":

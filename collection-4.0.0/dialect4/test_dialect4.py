@@ -18,9 +18,7 @@ from study_provider import Provider
 from conformance import corpus, verify
 
 HERE = Path(__file__).resolve().parent
-OAIF_ROOT = Path(sys.argv.pop(2)) if len(sys.argv)>2 and sys.argv[1]=="--oaif-root" else HERE.parent.parent
-if len(sys.argv)>1 and sys.argv[1]=="--oaif-root":
-    del sys.argv[1]
+
 
 
 def sample(doc, typ):
@@ -181,13 +179,20 @@ class DialectTests(unittest.TestCase):
 
     def test_study_provider(self):
         self.schema.validate(self.study.declaration())
-        p=Provider(OAIF_ROOT)
+        p=Provider()
         self.assertEqual(p.invoke("convert",{"value":"1","source_unit":"km","target_unit":"m"}),{"value":"1000","unit":"m"})
         self.assertEqual(p.invoke("summarize",{"samples":["1","2"],"unit":"m"})["mean"],"3/2")
         self.assertEqual(p.invoke("compare",{"baseline":"2","candidate":"1","unit":"kg"})["difference"],"-1")
         self.assertEqual(p.invoke("coverage",{"planned":["a","b"],"observed":["a"]})["fraction"],"1/2")
         with self.assertRaises(ModelError):p.invoke("convert",{"value":"1","source_unit":"m","target_unit":"g"})
-        with self.assertRaises(ModelError):p.invoke("summarize",{"samples":[],"unit":"m"})
+        with self.assertRaisesRegex(ModelError, "empty_samples"):
+            p.invoke("summarize", {"samples": [], "unit": "m"})
+        with self.assertRaisesRegex(ModelError, "out_of_range"):
+            p.invoke("convert", {"value": "1000000000000", "source_unit": "km", "target_unit": "m"})
+        with self.assertRaisesRegex(ModelError, "duplicate_label"):
+            p.invoke("coverage", {"planned": ["a", "a"], "observed": []})
+        self.assertNotIn("oaif.contract", sys.modules)
+        self.assertNotIn("oaif.value", sys.modules)
 
 
 if __name__=="__main__":

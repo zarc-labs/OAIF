@@ -28,7 +28,7 @@ class LayoutTests(unittest.TestCase):
             "study/README.md", "study/contract.json", "study/example-summary.json",
             "test_fixtures/source_study/cli.py", "test_fixtures/source_study/engine.py",
             "test_fixtures/source_study/test_study.py", "test_fixtures/dialect4/behavior.py",
-            "test_fixtures/dialect4/study_provider.py", "test_fixtures/README.md",
+            "test_fixtures/dialect4/study_provider.py", "test_fixtures/study_math.py", "test_fixtures/README.md",
             "dialect4/README.md", "dialect4/collection-index.json",
             "dialect4/schema.json", "dialect4/study-contract.json",
             "dialect4/model.py", "dialect4/project.py", "dialect4/cli.py",

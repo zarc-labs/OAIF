@@ -16,8 +16,7 @@ from sdk import python_sdk,javascript_sdk,rust_sdk
 from conformance import corpus,verify
 
 HERE=Path(__file__).resolve().parent
-OAIF_ROOT=Path(sys.argv.pop(2)) if len(sys.argv)>2 and sys.argv[1]=="--oaif-root" else HERE.parent.parent
-if len(sys.argv)>1 and sys.argv[1]=="--oaif-root": del sys.argv[1]
+
 
 def point():
     return {"index":"1","offset":"-9223372036854775808","axes":["-2147483648","0","2147483647"],
@@ -26,7 +25,7 @@ def point():
 class BehaviorTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.provider=Provider(OAIF_ROOT)
+        cls.provider=Provider()
         cls.contract=cls.provider.contract
 
     def goal(self):
