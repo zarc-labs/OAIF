@@ -45,3 +45,16 @@ See [standards-crosswalk.json](standards-crosswalk.json): publisher catalogue ev
 ## Executable offline engineering study service
 
 The [study provider](study/README.md) supplies four typed calculations and a cooperative local action with a native OAIF contract, CLI, examples, and executable conformance tests. It is an initial implementation increment, not a production binding or proof that the linked roadmap features are complete.
+
+## Local catalogue authoring API
+
+`authoring.py` provides a complete, read-only view over the 205 tracked draft observation records: ordered search, detailed descriptions, full native contract export, exact summary and deterministic Markdown documentation. This indexes declarations; it does not discover running services or declare binding conformance.
+
+```sh
+python collection-4.0.0/authoring.py summary
+python collection-4.0.0/authoring.py list --query battery
+python collection-4.0.0/authoring.py describe VD-16
+python collection-4.0.0/authoring.py contract ST-N02
+python collection-4.0.0/authoring.py documentation --query battery
+python collection-4.0.0/test_authoring.py
+```
