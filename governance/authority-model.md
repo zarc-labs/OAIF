@@ -272,6 +272,38 @@ here, and a wave-3 re-derivation must place them in the register under the same 
 
 `git ls-files | wc -l` after this commit returns `574`: 560 tracked at baseline plus these fourteen.
 
+### 6.2 Integrator correction at wave-2 merge, 2026-12-22
+
+Measured on the merged integration tree, which now carries six lanes rather than this lane alone:
+
+- `git ls-files | wc -l` returns **627**, not `560` and not the `574` stated at the end of §6.1. That
+  figure was true of this lane's own commit only. The reproduction command in §6 therefore no longer
+  yields `560` on the merged tree; the register's **row count** is still 560 because its key set is
+  deliberately frozen to the baseline revision.
+- §6.1 classifies this lane's fourteen files. Fifty-three of the wave's other additions
+  (`grammar/`, `docs/`, `VERSION`, `governance/attributes/`, `governance/ownership/`,
+  `governance/platforms/`, `governance/relocation/`, `conformance/`) are classified **neither** in the
+  register **nor** in §6.1. They are unclassified, not implicitly informative.
+- Re-deriving the register with today's ruleset was measured and **refused**, because `classify()` has
+  no rule for these areas: all 67 additions collapse to `informative` under
+  `R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root`, which
+  would label `grammar/` — the authoritative grammar under §8 — and `VERSION` — the single version
+  authority under §7 — as root configuration. Reproduce with:
+
+  ```
+  python -c "import importlib.util,pathlib,collections; \
+  s=importlib.util.spec_from_file_location('d','governance/adr/derive-normative-status.py'); \
+  m=importlib.util.module_from_spec(s); s.loader.exec_module(m); \
+  L=m.load_ledger(pathlib.Path('C:/workspace/oaif-recon/migration-ledger-03.csv')); \
+  new=[p for p in m.tracked_paths() if p not in L]; \
+  print(len(new), collections.Counter(m.classify(p,{})[0] for p in new))"
+  ```
+
+  Wave 3 must add rules for those areas before re-deriving, and each new rule needs its own ADR under
+  `governance/adr/`. This is recorded as a defect in the wave-3 check plan, not closed here.
+
+No status in §6.1 is changed by this section, and no review, approval or ratification is recorded.
+
 ## 7. Divergences from the migration ledger, declared
 
 The ledger's `reason` column calls ten of the twelve `specification/*.md` files normative prose
