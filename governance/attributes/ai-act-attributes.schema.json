@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zarc-labs.github.io/OAIF/governance/attributes/ai-act-attributes.schema.json",
+  "title": "OAIF AI-evidence locator proposal (WP-27) — NOT NORMATIVE, AWAITING RELOCATION",
+  "description": "Every group here is a locator or a declared absence. Model metadata is NOT restated: facets.ai already carries model_format, model_ref, model_version, artifact_sha256, intended_use, uncertainty and fallback, and the open problem is populating it truthfully rather than designing it again. Nothing in this proposal computes, verifies, assesses, classifies or certifies, and no cell asserts that any obligation of any instrument was met.",
+  "type": "object",
+  "additionalProperties": false,
+  "minProperties": 1,
+  "properties": {
+    "accuracy_robustness_evidence": {
+      "additionalProperties": false,
+      "description": "Four strings that name somebody else's measurement. Deliberately no verdict token, no threshold and no pass value: this repository records no measured accuracy for anything, and hardware_qualified is 0 in the completion register.",
+      "properties": {
+        "evidence_ref": {
+          "format": "uri-reference",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "held_by": {
+          "enum": [
+            "provider",
+            "deployer",
+            "test_organization",
+            "not_recorded"
+          ]
+        },
+        "metric_family": {
+          "description": "Names what was measured, not how well. The vocabulary is intentionally open-ended rather than invented here, because no measurement methodology document was readable in this environment.",
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "reported_value": {
+          "description": "Exact lexical token, in the same style as the published schema's exact range endpoints, so a value cannot silently round.",
+          "maxLength": 32,
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?![\\s\\S])$",
+          "type": "string"
+        },
+        "test_condition": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_ref",
+        "held_by",
+        "metric_family",
+        "test_condition"
+      ],
+      "type": "object"
+    },
+    "human_oversight": {
+      "additionalProperties": false,
+      "description": "The field that documents its own unreachability. hook = declared_in_contract requires a member of kind action to bind the oversight to, and the 25 normative contracts contain 0 action members and 0 occurrences of oversight or override: a contract may only state that oversight exists somewhere else. This is recorded in the attribute rather than left to a reader, so the field cannot be mistaken for coverage.",
+      "properties": {
+        "capability_to_stop": {
+          "description": "Whether the described hook is claimed able to halt the effect. Because OAIF models read-observable state only, yes is not currently expressible against any contract in the collection.",
+          "enum": [
+            "yes",
+            "no",
+            "not_recorded"
+          ]
+        },
+        "escalation_role": {
+          "description": "A role, never a person. Every individual slot in this repository is VACANT or NOT_RECORDED by policy.",
+          "enum": [
+            "safety_driver",
+            "operator",
+            "fleet_operations",
+            "not_recorded"
+          ]
+        },
+        "hook": {
+          "enum": [
+            "not_applicable",
+            "required_elsewhere",
+            "declared_in_contract",
+            "unknown"
+          ]
+        },
+        "hook_ref": {
+          "format": "uri-reference",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "hook"
+      ],
+      "type": "object"
+    },
+    "record_keeping": {
+      "additionalProperties": false,
+      "description": "A pointer to logs held by another system. specification/architecture.md states Liveness: delegated, not provided, so a contract may not promise a record it neither produces nor retains.",
+      "properties": {
+        "clock_source": {
+          "description": "Names where time came from; mirrors facets.timing.clock without restating it. Not a claim that any clock was read: tck/cases/TCK-TIME_DOMAINS.json records that no clock ticked.",
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "log_ref": {
+          "format": "uri-reference",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "retention_disposition": {
+          "enum": [
+            "defined_elsewhere",
+            "not_recorded",
+            "none"
+          ]
+        }
+      },
+      "required": [
+        "log_ref",
+        "retention_disposition"
+      ],
+      "type": "object"
+    },
+    "training_data_provenance": {
+      "additionalProperties": false,
+      "description": "Provenance of data this repository cannot hold. The nearest in-corpus anchor is a single field, training_case in engineering_twin_04.json, paired with competency_ref; no dataset is stored or referenced anywhere in the tree. rights_basis is mandatory because the gate register keeps rights_clearance NOT_RECORDED, and an unlicensed-data pointer would launder that gap into a schema.",
+      "properties": {
+        "dataclass_note": {
+          "description": "Bounded prose about the composition of the population. Never a legal determination of personal-data status.",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "dataset_ref": {
+          "format": "uri-reference",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "dataset_revision": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "held_by": {
+          "description": "Who actually possesses the data. not_recorded is a finding, and the whole point of the field is that it stays visible.",
+          "enum": [
+            "provider",
+            "deployer",
+            "third_party",
+            "not_recorded"
+          ]
+        },
+        "rights_basis": {
+          "enum": [
+            "licensed",
+            "synthetic",
+            "public",
+            "NOT_RECORDED"
+          ]
+        }
+      },
+      "required": [
+        "dataset_ref",
+        "held_by",
+        "rights_basis"
+      ],
+      "type": "object"
+    }
+  },
+  "x-oaif-status": {
+    "actor": "DELEGATED_AGENT",
+    "approver": "VACANT",
+    "authored": "2026-12-22",
+    "baseline_revision": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
+    "carriers_reused_not_duplicated": [
+      "schemas/interface.schema.json:1176 $defs/facets.properties.ai",
+      "schemas/profiles.json profiles.ai.required_facets",
+      "oaif/contract.py AI-facet refusals cited by OAIF2-016"
+    ],
+    "deliberately_absent": [
+      "risk_class",
+      "high_risk_classification",
+      "conformity_assessment_result",
+      "fundamental_rights_impact",
+      "any date field asserting an applicability deadline as fact",
+      "training_dataset_content",
+      "model_weights_or_artifact",
+      "logging_mechanism",
+      "runtime_oversight_enforcement"
+    ],
+    "dialect4_projection": "NONE_UNPROJECTABLE_TODAY",
+    "external_basis": "NOT_OBTAINED for the EU AI Act text, the November 2025 Omnibus proposal, AUTOSAR CAPI and ISO/PAS 8800; no primary document was readable from this environment on 2026-12-22 (EUR-Lex returned HTTP 202 with an empty body). Article numbers appear nowhere in this schema as verified text.",
+    "lane": "W2-E",
+    "normative": false,
+    "proposal_awaiting_relocation": "This file is a proposal, not live normative surface. It sits under governance/attributes/ because schemas/ is owned by another lane this wave, because oaif/contract.py:36 DATA_DIRS is a three-way lock that no lane may widen, and because the completion register has 267 bytes of headroom. Relocation into schemas/ is a later owner-authorized act with its own digest cascade. Until then the reference checker does not read this file and a contract carrying these attributes is refused as an undeclared key.",
+    "read_by_any_tool": false,
+    "reviewer": "VACANT",
+    "scope_decision": "EXPLICIT_SCOPE_EXCLUSION_WITH_RATIONALE: an interface-contract grammar cannot hold an AI system's risk-management system, datasets, logs or oversight mechanism, and the obligation holder under the Act is the provider or deployer, not the interface specification owner. What survives the exclusion is the locator residue below: an interface may be traceable to AI-system evidence without appearing to constitute any of it. See governance/attributes/ai-act-attributes.md sections 3 and 4.",
+    "state": "PROPOSED_NOT_ADMITTED"
+  }
+}

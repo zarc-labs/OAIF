@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zarc-labs.github.io/OAIF/governance/attributes/digital-twin-attributes.schema.json",
+  "title": "OAIF digital-twin verifiability attribute proposal (WP-25) — NOT NORMATIVE, AWAITING RELOCATION",
+  "x-oaif-status": {
+    "state": "PROPOSED_NOT_ADMITTED",
+    "normative": false,
+    "read_by_any_tool": false,
+    "authored": "2026-12-22",
+    "lane": "W2-E",
+    "baseline_revision": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
+    "actor": "DELEGATED_AGENT",
+    "reviewer": "VACANT",
+    "approver": "VACANT",
+    "proposal_awaiting_relocation": "This file is a proposal, not live normative surface. It sits under governance/attributes/ because schemas/ is owned by another lane this wave, because oaif/contract.py:36 DATA_DIRS is a three-way lock that no lane may widen, and because the completion register has 267 bytes of headroom. Relocation into schemas/ is a later owner-authorized act with its own digest cascade. Until then the reference checker does not read this file and a contract carrying these attributes is refused as an undeclared key.",
+    "dialect4_projection": "NONE_UNPROJECTABLE_TODAY",
+    "carriers_reused_not_duplicated": [
+      "schemas/interface.schema.json:1364 $defs/facets.properties.simulation",
+      "schemas/interface.schema.json timing (clock.kind = simulation)",
+      "schemas/profiles.json profiles.simulation.required_facets",
+      "collection-4.0.0/trace/*.json explanation keys (producer_role, consumer_role, available, unavailable, event, behavior_boundary)"
+    ],
+    "external_basis": "NOT_OBTAINED for ITU-T Y.4225, UNECE R155/R156, ASAM OpenDRIVE, ASAM OpenSCENARIO, ASAM OSI, ASAM OpenODD, ASAM OpenLABEL and ISO 21448; none of those texts was readable from this environment on 2026-12-22. No field name, enum value or clause of any of them is reproduced in this schema.",
+    "deliberately_absent": [
+      "fidelity_score",
+      "physics_or_error_model_parameters",
+      "sensor_physics_parameter_set",
+      "model_exchange_format",
+      "any token asserting that a run executed",
+      "validated",
+      "verified",
+      "certified"
+    ]
+  },
+  "description": "Four attribute groups that make a twin-based observation about an OAIF contract reproducible by a third party. Simulation determinism is NOT restated here: facets.simulation already carries time_mode, seed, replay and scenario_ref, is bound to the simulation profile, and is demonstrated by examples/simulator.yaml and tck/fixtures/TCK-TIME_DOMAINS/. What no dialect can express today is a fidelity assertion with named non-coverage, a coverage metric with a denominator, an ODD locator, and provenance about the run rather than about the interface.",
+  "type": "object",
+  "additionalProperties": false,
+  "minProperties": 1,
+  "properties": {
+    "fidelity": {
+      "additionalProperties": false,
+      "description": "A claim about in what respect a model stands in for the real system, plus the regimes it explicitly does not cover. not_validated_for is mandatory because a fidelity claim with no stated non-coverage is unfalsifiable, and this repository's own precedent (specification/architecture.md, Resource and liveness non-claims) is to name the unmet property rather than approximate it.",
+      "properties": {
+        "basis": {
+          "description": "author_asserted means nobody corroborated it. correlation_run_cited requires reference_ref and still asserts no agreement magnitude.",
+          "enum": [
+            "author_asserted",
+            "correlation_run_cited",
+            "not_estimated"
+          ]
+        },
+        "claim": {
+          "description": "Bounded prose. Never a score: no fidelity metric is defined anywhere in this repository, so a numeric field here would imply a scale that does not exist.",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "not_validated_for": {
+          "description": "The closed non-coverage list. An empty array is refused: an author who cannot name what the claim excludes has not made a claim.",
+          "items": {
+            "enum": [
+              "regulatory_submission",
+              "hardware_in_loop",
+              "operational_deployment",
+              "extreme_environment",
+              "sensor_physics",
+              "human_factors",
+              "actuator_response",
+              "timing_on_target"
+            ]
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "reference_ref": {
+          "description": "Locator for whatever the claim was compared against. A locator is not evidence: retrieval, digest verification and adequacy assessment stay outside the contract.",
+          "format": "uri-reference",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "basis",
+        "claim",
+        "not_validated_for"
+      ],
+      "type": "object"
+    },
+    "odd": {
+      "additionalProperties": false,
+      "description": "Operational design domain as a pointer, never as a model. The corpus already asks for this in prose (vehicle_semantics_02 automated_driving_operational_design_domain_contracts_oa_n16: align applicable OpenODD and scenario taxonomy without claiming safety) and the repository already refuses to own it (specification/assurance.md records item definition and ODD as NOT_APPLICABLE at repository scope). Authoring an ODD model here would collide with OpenODD and constitute an admission act.",
+      "properties": {
+        "aligned_to": {
+          "description": "Names the external vocabulary this locator is expressed against. The OpenODD schema was not readable here, so no OpenODD field name is reproduced anywhere in this proposal.",
+          "enum": [
+            "asam_openodd",
+            "project_vocabulary",
+            "not_recorded"
+          ]
+        },
+        "confidence": {
+          "description": "Author's stated confidence in the boundary declaration itself, not in any system behaviour. not_stated is a legal value and must not be normalized away.",
+          "enum": [
+            "not_stated",
+            "declared_exhaustive",
+            "declared_partial",
+            "declared_under_review"
+          ]
+        },
+        "odd_ref": {
+          "format": "uri-reference",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "authoritative_elsewhere",
+            "superseded",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "odd_ref",
+        "status"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "description": "Provenance of the run that produced an observation, as distinct from the interface declaration. Role tokens deliberately reuse the six-key explanation vocabulary already present on all 205 trace items so twin evidence and collection evidence cannot grow two spellings for one idea.",
+      "properties": {
+        "artifact_digest": {
+          "description": "Same 64-hex shape facets.ai uses for artifact_sha256. A digest binds bytes, not identity: specification/assurance.md says so, and nothing here verifies a digest.",
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
+          "type": "string"
+        },
+        "consumer_role": {
+          "description": "Bounded prose drawn from the trace record's own consumer_role wording.",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "model_ref": {
+          "format": "uri-reference",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "model_revision": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "producer_role": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "run_ref": {
+          "description": "Identifier of the execution being described. Required so that a provenance block cannot describe an imaginary run without saying so.",
+          "format": "uri-reference",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "seed": {
+          "description": "Lexically identical to facets.simulation.seed at schemas/interface.schema.json:1364 so the two can never disagree in shape.",
+          "maxLength": 25,
+          "pattern": "^(0|[1-9][0-9]{0,24})(?![\\s\\S])",
+          "type": "string"
+        },
+        "toolchain_ref": {
+          "format": "uri-reference",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_ref",
+        "producer_role",
+        "run_ref"
+      ],
+      "type": "object"
+    },
+    "scenario_coverage": {
+      "additionalProperties": false,
+      "description": "A coverage statement is only meaningful with its denominator and method; the corpus member that motivates it (engineering_twin_03 automated_scenario_exploration_and_coverage_measurement_st_n24: deterministic seeds, constraints, coverage reporting and trace to declared ODD objectives) carries no structure today. A bare percentage is refused by construction.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "covered": {
+            "description": "Exact decimal numerator; deliberately a string in the same lexical style as the range endpoints and nanosecond fields the published schema already uses for exact tokens.",
+            "maxLength": 25,
+            "pattern": "^(0|[1-9][0-9]{0,20})(\\.[0-9]{1,6})?(?![\\s\\S])",
+            "type": "string"
+          },
+          "denominator": {
+            "description": "What the population is. Mandatory: coverage without a stated population is unfalsifiable.",
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "enumerated",
+              "sampled_seeded",
+              "randomized_search",
+              "author_estimate",
+              "not_recorded"
+            ]
+          },
+          "metric": {
+            "description": "What dimension is being covered. scenario_space keeps the ASAM OpenSCENARIO-flavoured reading available without asserting that the OpenSCENARIO parameter model was reproduced here, because its schema was not readable in this environment.",
+            "enum": [
+              "scenario_space",
+              "odd_attribute",
+              "road_feature",
+              "environment_condition",
+              "interaction_pattern",
+              "sensor_condition",
+              "requirement_row"
+            ]
+          },
+          "scenario_ref": {
+            "description": "Optional extra locator; the primary scenario pointer stays facets.simulation.scenario_ref so one concept is not stored twice.",
+            "format": "uri-reference",
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "seeds": {
+            "description": "How many distinct seeds the statement rests on. Absent means not recorded, never means one.",
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "uncovered": {
+            "description": "Named known gaps. An author may not state coverage without stating what it excludes.",
+            "items": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "covered",
+          "denominator",
+          "method",
+          "metric",
+          "uncovered"
+        ],
+        "type": "object"
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    }
+  }
+}

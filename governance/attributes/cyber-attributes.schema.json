@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zarc-labs.github.io/OAIF/governance/attributes/cyber-attributes.schema.json",
+  "title": "OAIF cybersecurity attribute proposal (WP-14) — NOT NORMATIVE, AWAITING RELOCATION",
+  "x-oaif-status": {
+    "state": "PROPOSED_NOT_ADMITTED",
+    "normative": false,
+    "read_by_any_tool": false,
+    "authored": "2026-12-22",
+    "lane": "W2-E",
+    "baseline_revision": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
+    "actor": "DELEGATED_AGENT",
+    "reviewer": "VACANT",
+    "approver": "VACANT",
+    "proposal_awaiting_relocation": "This file is a proposal, not live normative surface. It sits under governance/attributes/ because schemas/ is owned by another lane this wave, because oaif/contract.py:36 DATA_DIRS is a three-way lock that no lane may widen, and because the completion register has 267 bytes of headroom. Relocation into schemas/ is a later owner-authorized act with its own digest cascade. Until then the reference checker does not read this file and a contract carrying these attributes is refused as an undeclared key.",
+    "dialect4_projection": "NONE_UNPROJECTABLE_TODAY",
+    "relocation_blocker": "DATA_DIRS_LOCK_AND_SCHEMA_OWNERSHIP",
+    "carriers_reused_not_duplicated": [
+      "schemas/interface.schema.json:697 $defs/facets",
+      "schemas/interface.schema.json:976 $defs/facets.properties.trust",
+      "schemas/interface.schema.json:402 $defs/outcome",
+      "schemas/profiles.json profiles.secure.required_facets"
+    ],
+    "clause_claims": "NOT_VERIFIED — no licensed ISO/SAE 21434, UNECE R155/R156, GB 44495-2024 or EU Cyber Resilience Act text was available in this environment on 2026-12-22. No clause number is asserted by this schema.",
+    "excluded_by_decision": [
+      "threat_model",
+      "attack_vector_enumeration",
+      "risk_score",
+      "safety_or_security_classification_level",
+      "cryptographic_parameters",
+      "key_or_certificate_lifecycle",
+      "runtime_enforcement",
+      "detection_or_incident_response"
+    ]
+  },
+  "description": "Three attribute groups that have no carrier in either OAIF dialect, plus an explicit pointer to the carrier that already exists for the rest. Authentication, integrity, confidentiality, audit and revocation are NOT restated here: they belong to facets.trust and this proposal reuses them. Data-sensitivity classification, distributed responsibility allocation and Cybersecurity Interface Agreement state are drafted here because nothing in the published grammar can express them. Every field is a declaration or a locator authored by a human or an agent with authority over the interface; none computes, verifies, grants, revokes or attests anything, and the presence of any field asserts no assessment.",
+  "type": "object",
+  "additionalProperties": false,
+  "minProperties": 1,
+  "properties": {
+    "cybersecurity_interface_agreement": {
+      "description": "One entry per organizational boundary this contract crosses. The intent is a one-to-one agreement-per-boundary declaration; the ISO/SAE 21434 clause usually cited for that recommendation is NOT_VERIFIED here because the standard was not read, so this row states the design intent and cites nothing. Absence of this block is not a statement that no agreement is needed: it is unrecorded.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cardinality",
+        "state"
+      ],
+      "properties": {
+        "agreement_ref": {
+          "description": "Locator for the agreement artifact. A reference is a future or existing artifact locator, not evidence of approval (specification/profiles.md).",
+          "type": "string",
+          "format": "uri-reference",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "boundary_crossed": {
+          "description": "Bounded prose naming the organizational boundary, e.g. an interface specification owner to a component supplier handoff. Names no legal entity and no person.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "cardinality": {
+          "description": "Whether the cited agreement is claimed to cover one boundary or several. not_assessed is the honest default and must not be read as one_to_one.",
+          "enum": [
+            "one_to_one",
+            "one_to_many",
+            "not_assessed"
+          ]
+        },
+        "counterparty_role": {
+          "description": "Role of the party on the far side of the boundary. Roles only; every person slot is NOT_RECORDED by construction because no name may be inferred.",
+          "enum": [
+            "vehicle_manufacturer",
+            "system_supplier",
+            "component_supplier",
+            "interface_specification_owner",
+            "operator",
+            "aftermarket_service_provider",
+            "not_recorded"
+          ]
+        },
+        "rationale": {
+          "description": "Mandatory whenever state is not_applicable, so that a boundary written off as exempt has to say why. Bounded prose; asserts no assessment.",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "state": {
+          "description": "required_not_in_place is a finding, not a failure of this schema. unknown is distinct from not_applicable and never collapses into it.",
+          "enum": [
+            "exists",
+            "required_not_in_place",
+            "not_applicable",
+            "unknown"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "exists"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "agreement_ref",
+              "counterparty_role"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "not_applicable"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rationale"
+            ]
+          }
+        }
+      ]
+    },
+    "provenance": {
+      "description": "Who asserted this block and how far that assertion has travelled. Kept inside the attribute so a reader cannot mistake a draft for an assessed record.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asserted_by",
+        "external_basis"
+      ],
+      "properties": {
+        "asserted_by": {
+          "description": "DELEGATED_AGENT for anything authored during this reconstruction; never a human name and never an inferred handle.",
+          "enum": [
+            "DELEGATED_AGENT",
+            "role:interface_specification_owner",
+            "role:cybersecurity_engineering_lead",
+            "not_recorded"
+          ]
+        },
+        "external_basis": {
+          "description": "One of the wave-2 provenance tokens. NOT_OBTAINED and SECONDARY_ONLY are findings and render the whole block non-normative.",
+          "enum": [
+            "OBTAINED_AT",
+            "SECONDARY_ONLY",
+            "NOT_OBTAINED"
+          ]
+        },
+        "review_state": {
+          "const": "NOT_RECORDED"
+        }
+      }
+    },
+    "responsibility": {
+      "description": "Allocation of cybersecurity duties across the parties who together own an interface. This is a duty-assignment record, not a cybersecurity case: it states who is claimed to own a mechanism, never whether that mechanism exists, works or was assessed.",
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "owns",
+          "party_role",
+          "state"
+        ],
+        "properties": {
+          "basis_ref": {
+            "type": "string",
+            "format": "uri-reference",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "owns": {
+            "description": "The closed duty set mirrors the six facets.trust fields so the two never drift into competing vocabularies. Bounding an individual with an array here would duplicate facets.trust and is refused.",
+            "items": {
+              "enum": [
+                "identity_lifecycle",
+                "integrity_mechanism",
+                "confidentiality_mechanism",
+                "audit_retention",
+                "revocation_distribution",
+                "vulnerability_intake"
+              ]
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "party_role": {
+            "enum": [
+              "vehicle_manufacturer",
+              "system_supplier",
+              "component_supplier",
+              "interface_specification_owner",
+              "operator",
+              "aftermarket_service_provider"
+            ]
+          },
+          "state": {
+            "enum": [
+              "AGREED",
+              "REQUIRED_NOT_RECORDED",
+              "NOT_APPLICABLE",
+              "UNKNOWN"
+            ]
+          }
+        }
+      }
+    },
+    "sensitivity": {
+      "description": "Data-sensitivity classification of what the interface carries. The class is an author's declaration about payload character, not a legal determination: statutory personal-information or important-data characterisation belongs to the controller under the applicable regional instrument, none of whose texts were readable in this environment. not_assessed is the default precisely so that an undecided author cannot accidentally publish an unclassified interface as public.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class"
+      ],
+      "properties": {
+        "basis_ref": {
+          "description": "Locator into wherever the classification was actually decided. Required when class is anything other than not_assessed, because a bare class token is an orphan assertion.",
+          "format": "uri-reference",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "class": {
+          "default": "not_assessed",
+          "enum": [
+            "not_assessed",
+            "personal_data",
+            "location_precise",
+            "vehicle_security_relevant",
+            "operator_identifying",
+            "commercially_confidential",
+            "public"
+          ]
+        },
+        "review_state": {
+          "description": "AUTHOR_ASSERTED means nobody independent has looked. NOT_RECORDED means the field was never filled. Neither is a defect of the attribute; both are findings about the record.",
+          "enum": [
+            "NOT_RECORDED",
+            "AUTHOR_ASSERTED"
+          ]
+        }
+      }
+    }
+  }
+}
