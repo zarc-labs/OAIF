@@ -195,7 +195,7 @@ row, a planned row or an admission. All are measured absent from `bindings/catal
 
 ## Refresh procedure
 
-This tracker is a dated record. A refresh is a new dated record under `research/` following the
+This tracker is a dated record. A refresh is a new dated record under research/ following the
 same convention (Provenance token, Status line, measured census with positive controls), pinned
 to the revision it measures; the survey is re-run as the industry anchor before any refresh
 asserts movement. Dated refreshes do not silently rewrite this file's measured counts, which are

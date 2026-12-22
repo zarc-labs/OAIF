@@ -116,7 +116,7 @@ corpus member that most obviously wants this block, and cannot currently express
 
 | Document | Used for | Status |
 | --- | --- | --- |
-| ITU-T Y.4225 (SDV reference framework, as named by the directive) | virtual-verification / repeatability framing | `NOT_OBTAINED — acquisition owner: standards-body liaison`. No in-tree token exists (measured: 0 hits for `Y.4225` across `collection-4.0.0/`, `specification/`, `bindings/catalog.json`), so **no clause, requirement number or scope sentence is stated** |
+| ITU-T Y.4225 (SDV reference framework, as named by the directive) | virtual-verification / repeatability framing | `NOT_OBTAINED — acquisition owner: standards-body liaison`. No in-tree token exists (measured: 0 hits for `Y.4225` across collection-4.0.0/, specification/, `bindings/catalog.json`), so **no clause, requirement number or scope sentence is stated** |
 | UNECE R155 / R156 (repeatable, evidence-rich virtual verification expectations) | §2.1, §2.3 rationale | `NOT_OBTAINED — acquisition owner: regulatory-affairs liaison`; unece.org returned HTTP 403 on 2026-12-22 |
 | ASAM OpenDRIVE, OpenSCENARIO, OSI, OpenODD, OpenLABEL specifications and schemas | §2.4 alignment targets | `NOT_OBTAINED — acquisition owner: simulation-standards liaison`. `specification/references.md` carries only an `ASAM` portal row at edition `NOT_VERIFIED`, and `research/asam-family-gap-draft-2026-12-21.md` records that ODS, OpenLABEL and OpenCRG have **no catalog row at all** |
 | FMI 3 | co-simulation execution framing | `specification/references.md` row exists at `3.0 (url)`; the licensed text was not read here |

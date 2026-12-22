@@ -58,7 +58,7 @@ concerns fall into that category and which genuinely have no carrier.
 
 ## Dialect 4 blocks every one of these attributes
 
-`collection-4.0.0/dialect4/` is a second complete grammar, not a notation variant. It has no field —
+collection-4.0.0/dialect4/ is a second complete grammar, not a notation variant. It has no field —
 under any name — for `facets`, `$defs/outcome` or `profiles`, and no field for anything proposed in
 this directory. Every attribute in these registers is therefore flagged
 `DIALECT4_PROJECTION: NONE_UNPROJECTABLE_TODAY`. A contract that instantiated one would lose it in the

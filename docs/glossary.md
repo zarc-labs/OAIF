@@ -11,7 +11,7 @@ routes readers there. That section defines *binding*, *binding review record*, *
 *slice*, and for those twelve the specification section governs; this page points at them instead of
 restating them, because a second definition is a second authority. What this page adds is the
 vocabulary the specification section does not cover — the register, qualification and status words that
-only appear in `oaif/` code and `governance/` records.
+only appear in oaif/ code and governance/ records.
 
 **It defines usage, not correctness.** Several terms below name a state the repository is in, and the
 definition says who decides the state and what the state does not mean. A term's presence here is never
@@ -313,7 +313,7 @@ a different evidence expectation.
 - **Peer** — an out-of-tree program under `tests/peers/` used to test cross-language or portability
   behaviour. Seven exist; six are hardware-independent. A peer is a test input, not an implementation of
   OAIF.
-- **Reference checker** — `oaif/`, the package that validates documents. `governance/verification.md:5`
+- **Reference checker** — oaif/, the package that validates documents. `governance/verification.md:5`
   records the resulting limit: "The checker is authored by the same project it exercises."
 
 ## See also

@@ -17,7 +17,7 @@ and every determination below is `AWAITING_OWNER_APPOINTMENT`.
 | Apache-2.0 carries an express patent grant from each Contributor, limited to claims necessarily infringed by their Contribution | `LICENSE:73-81` |
 | That grant terminates if the licensee institutes patent litigation about the Work | `LICENSE:83-87` |
 | Apache-2.0 grants no trademark rights in the licensor's names | `LICENSE:139` |
-| Per-file SPDX coverage is 13 of 559 tracked files at the re-measured revision, none under `oaif/` or `tests/` | `governance/README.md` (re-measured 2026-12-22 at `39b6931298…`) |
+| Per-file SPDX coverage is 13 of 559 tracked files at the re-measured revision, none under oaif/ or `tests/` | `governance/README.md` (re-measured 2026-12-22 at `39b6931298…`) |
 | Third-party inputs are test-time only, none vendored; several carry no licence fact this tree records | `NOTICE` — 53 rows of `requirements-verification.txt` and all 6 rows of `requirements.txt` "carry no license fact recorded in this tree", and 4 of its individually listed rows read `NOT_RECORDED` |
 | A binding record naming a concrete technology version must pin an edition, an SPDX-shaped expression, where the licence was read, and whether the claim is declared or unverified | `specification/references.md` (first paragraph) |
 | "public visibility is not permission to copy"; no clause-level citation of a licensed standard appears anywhere | `specification/references.md` |

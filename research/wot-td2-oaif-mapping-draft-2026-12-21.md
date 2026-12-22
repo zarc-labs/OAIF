@@ -58,5 +58,5 @@ nothing and obligates nothing.
 - No discovery, runtime, wire-protocol or deployment language for OAIF; OAIF stays review-only.
 - No TD 2.0 draft-content assertions; the FPWD is cited for structure-level concepts only, per the
   tracking record's source list and issue #355's non-goals.
-- No catalog or `specification/` edit; the mapping is DRAFT pending owner admission.
+- No catalog or specification/ edit; the mapping is DRAFT pending owner admission.
 - No reviewer, approver or signer identity is named or implied anywhere in this note.

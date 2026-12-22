@@ -76,8 +76,8 @@ recorded.
 
 | Rank | Authority | Why it sits here |
 | --- | --- | --- |
-| **A1** | `specification/` normative prose and `schemas/` — the grammar and its value rules | the only content OAIF declares normative; `governance/completion-register.json` ties every obligation row to it |
-| **A2** | The 25 contracts in `collection-4.0.0/contracts/` (`format: oaif/3.0.0`, `version: 4.0.0`) | the normative declaration set; 410 members, 869 types, 410 interactions |
+| **A1** | specification/ normative prose and `schemas/` — the grammar and its value rules | the only content OAIF declares normative; `governance/completion-register.json` ties every obligation row to it |
+| **A2** | The 25 contracts in collection-4.0.0/contracts/ (`format: oaif/3.0.0`, `version: 4.0.0`) | the normative declaration set; 410 members, 869 types, 410 interactions |
 | **A3** | The binding register `bindings/catalog.json` + `oaif/catalog.py` evidence vocabulary | declarative mappings, each scoped by its own `scope` text; `qualification_state` `NOT_ASSESSED_BY_REFERENCE_TOOL` × 120 |
 | **A4** | `sdk/` generated trees and their manifests | informative; `GENERATED_NOT_COMPILED` × 13 |
 | **A5** | An external executable standard's **published specification**, at a pinned edition with a recorded rights position | binds OAIF only once A5's edition is on file — which for CAPI, S-CORE and SOAFEE it is not |
@@ -132,7 +132,7 @@ appears in any generated tree.
 
 Therefore, stated plainly: **today's `sdk/` trees are a single-contract demonstration, not a projection of the
 normative collection.** `sdk/PYTHON/manifest.json` and its 12 siblings carry `declared_constructs: 13` against
-`examples/structured_data.yaml`, not against anything in `collection-4.0.0/contracts/`. This is fork **F-2** in
+`examples/structured_data.yaml`, not against anything in collection-4.0.0/contracts/. This is fork **F-2** in
 `architecture-02-target.md`, and option B ("honest relabel of `SOURCE_CONTRACT`") is what the evidence supports;
 reaching G2 for the collection is option A — 205 interface identities × 13 targets of new specification work.
 
@@ -161,7 +161,7 @@ The rule, applicable the first time both sides are present:
 4. Behavioural → the contract's refusal wins as a specification statement; the artifact's behavior becomes a
    conformance vector in `conformance/`, authored as data and executed by wave 3's checks, not by this lane.
 5. Every resolution is written into `bindings/catalog.json`'s `scope`/`qualification` text for that row and a
-   dated record under `governance/`. `AWAITING_OWNER_APPOINTMENT` marks any step needing a human act.
+   dated record under governance/. `AWAITING_OWNER_APPOINTMENT` marks any step needing a human act.
 
 **No instance exists.** CAPI and S-CORE artifacts were not obtained (§2) and no collection contract has a
 generated representation (§5), so there is no pair to disagree. Fabricating a worked dispute — a plausible

@@ -82,7 +82,7 @@ Requires: the informative banner, section 3.
 ### 2.3 `rationale`
 
 Permits: argument, alternatives considered, non-goals, design history, measured refusals, open
-questions. `research/` (45 rows) and `specification/architecture.md` hold this status.
+questions. research/ (45 rows) and `specification/architecture.md` hold this status.
 
 Forbids: being cited as the reason a conformance claim is true. Rationale may explain why an
 obligation exists; it cannot establish that one does. A rationale document MAY state "no obligation
@@ -137,8 +137,8 @@ is circular.
 | JSON Schema (`schemas/*.schema.json`, `schemas/profiles.json`, 16 rows) | 1 for structure, 2 for meaning | `specification/core.md:5` names it the authoritative *candidate structure* |
 | Authored governance record | 3 | reports state; `status: null` in the capability matrix is the model behaviour |
 | Generated artifact (`sdk/`, `governance/completion-register.json`, `governance/completion-dashboard.md`, projections) | 4 | restates a declaration; it can be wrong and cannot be right about meaning |
-| Executable/reference checker (`oaif/`) and tests (`tests/`) | 5 | `specification/core.md:5`, `governance/README.md` |
-| Example fixtures (`examples/`, `collection-4.0.0/test_fixtures/`) | 6 | labelled non-normative at `collection-4.0.0/README.md:14` |
+| Executable/reference checker (oaif/) and tests (`tests/`) | 5 | `specification/core.md:5`, `governance/README.md` |
+| Example fixtures (`examples/`, collection-4.0.0/test_fixtures/) | 6 | labelled non-normative at `collection-4.0.0/README.md:14` |
 | Rationale, research, historical | no rank | never resolve anything |
 
 ## 5. The resolution rule for disagreement
@@ -234,7 +234,7 @@ Counts, reproducible with
 | historical | 24 |
 | **total** | **560** |
 
-The 30 normative rows are: 11 in `specification/`, 16 in `schemas/` (15 `*.schema.json` plus
+The 30 normative rows are: 11 in specification/, 16 in `schemas/` (15 `*.schema.json` plus
 `schemas/profiles.json`; `schemas/README.md` is the one `informative` row in that tree), `LICENSE`,
 `NOTICE`, and `collection-4.0.0/dialect4/schema.json` — the last recorded as an unresolved rival
 claimant under section 5.3, not as a winner. Reproduce the per-area split with:

@@ -11,7 +11,7 @@ and the method determines whether the result is auditable:
 
 * 560 rows hand-authored in one sitting would be 560 unreviewed judgement calls, indistinguishable in form
   from 560 guesses, and impossible to re-derive when the file set changes.
-* Deriving from path prefixes alone (everything under `specification/` is normative, everything under `oaif/`
+* Deriving from path prefixes alone (everything under specification/ is normative, everything under oaif/
   is not) is reproducible but blind: it would have made `specification/architecture.md` normative and
   `governance/baseline-4.0.0.json` informative, both wrong.
 * Deriving from the migration ledger's `disposition` and `artifact_class` columns reuses a classification
@@ -49,7 +49,7 @@ all.
    writes exactly one file: its own output. It runs no generator, touches no digest, and — checked against
    the tree's own version gate — introduces no legacy identity token: running the `LEGACY_IDENTITY`,
    `LEGACY_SCHEMA_ID` and `LEGACY_WIT_PACKAGE` patterns from `tests/test_version_authority.py:32-36` over the
-   produced JSON returns zero matches, which matters because `IDENTITY_TREES` at `:45` scans `governance/`.
+   produced JSON returns zero matches, which matters because `IDENTITY_TREES` at `:45` scans governance/.
 
 ## Consequences
 

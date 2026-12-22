@@ -66,7 +66,7 @@ malformed CR does not count against a release gate.
 | `duplicate_of` | canonical CR id, or empty | §5 |
 | `disposition` | §3 | `OPEN`, `IN_REVIEW`, `ACCEPTED`, `REJECTED`, `DEFERRED`, `CLOSED-FIXED`, `SUSPENDED` |
 | `blocks_release` | whether §6 counts it | `true` / `false`, with the reason |
-| `decision_record` | where the outcome lives | a path in `governance/`, or `NOT_RECORDED` |
+| `decision_record` | where the outcome lives | a path in governance/, or `NOT_RECORDED` |
 | `approver` | the human acceptance | `NOT_RECORDED` until a human records it themselves |
 | `approval_date` | the human date | `NOT_RECORDED` until a human records it themselves |
 
@@ -125,7 +125,7 @@ did not record it.
 **No unresolved CR that affects the proposed release may stand at the gate.** Made checkable:
 
 * *Affects* means: `affected_paths` intersects the release surface (the package, the schemas,
-  `specification/`, `conformance/`, `bindings/`, the freeze manifest), **or** `blocks_release` is
+  specification/, `conformance/`, `bindings/`, the freeze manifest), **or** `blocks_release` is
   `true`, **or** the CR's disposition is `SUSPENDED` on an identity token the release declares.
 * *Unresolved* means any state other than `CLOSED-FIXED`, `REJECTED`, or an `ACCEPTED` whose
   `decision_record` names the commit that implemented it.

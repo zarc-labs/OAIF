@@ -28,7 +28,7 @@ describes. Permitted sources:
 
 | Claim type | Must cite | May not cite |
 | --- | --- | --- |
-| What changed | commits reachable from the tagged revision | a plan, an intention, or a draft under `research/` |
+| What changed | commits reachable from the tagged revision | a plan, an intention, or a draft under research/ |
 | Test status | a **settled** hosted run id, its revision, and the `Ran N tests` figure read from that run's own log | a queued or in-flight run; a figure re-derived by hand |
 | Byte identity | a path plus SHA-256 present in `governance/baseline-4.0.0.json` | a digest not carried in the freeze record |
 | Coverage | a count re-derived from `bindings/catalog.json` or `governance/completion-register.json` at this revision | a figure quoted from older prose |

@@ -103,8 +103,8 @@ dependencies.
   form finds `franca` and `dds`).
 - `tests/test_catalog_dispositions.py` `FlexRayDispositionLock` locks the row's recorded state and
   that measured absence. Its scan surface is `oaif/*.py` and `tests/test_*.py` only
-  (`tests/test_catalog_dispositions.py:33–36, 78–93`), so this `research/` record naming
-  FlexRay/FIBEX/ISOBUS does not trip the lock; but any future test file or `oaif/` module carrying
+  (`tests/test_catalog_dispositions.py:33–36, 78–93`), so this research/ record naming
+  FlexRay/FIBEX/ISOBUS does not trip the lock; but any future test file or oaif/ module carrying
   a FlexRay-shaped token **must** move the row, the catalogue census, the README and the inventory
   record together, exactly as the lock's failure messages state. The lock names no ISOBUS row.
   Measured on this branch: a case-insensitive probe for `isobus|11783` over `tests/` returns zero

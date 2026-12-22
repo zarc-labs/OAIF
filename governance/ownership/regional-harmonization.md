@@ -150,8 +150,8 @@ print([(c,f[c],dict(per[c])) for c in sorted(per)])"
 Totals: `REFERENCE_EXTERNALLY` 12, `UNDECIDED_PENDING_SOURCE` (untagged, VSS column) 13, and
 **100 of 100 non-COVESA cells `UNDECIDED_PENDING_SOURCE`**. No cell asserts alignment, supersession or
 divergence. Every contract identity in the table is `org.zarc_labs.oaif.collection.<name>` and each
-exists twice, at `format: oaif/3.0.0` (`collection-4.0.0/contracts/`) and `oaif/4.0.0`
-(`collection-4.0.0/dialect4/contracts/`) — measured set intersection 25, symmetric difference 0 — which
+exists twice, at `format: oaif/3.0.0` (collection-4.0.0/contracts/) and `oaif/4.0.0`
+(collection-4.0.0/dialect4/contracts/) — measured set intersection 25, symmetric difference 0 — which
 is why "align the OAIF contract" is not yet a well-formed instruction to anyone reading this table.
 
 **What would change a row.** Fill `current_authoritative_revision` for the leg in
@@ -197,7 +197,7 @@ These are the useful findings of this pass, and none of them depends on opening 
   and 60 figures.
 - It does not claim a single divergence. §5 records premises only.
 - It does not add a crosswalk family, a catalog row, a contract, a trace item or a test.
-  `bindings/catalog.json` and `collection-4.0.0/` are frozen byte surfaces at this baseline and
+  `bindings/catalog.json` and collection-4.0.0/ are frozen byte surfaces at this baseline and
   `collection-4.0.0/test_layout.py:24-49` is a closed inventory.
 - It does not name a person. Every acquiring role is defined in `governance/ownership/register.json`
   `legend.roles` and every person slot is `VACANT` / `NOT_RECORDED`; appointment is
@@ -205,7 +205,7 @@ These are the useful findings of this pass, and none of them depends on opening 
 
 ## 7. Intended check
 
-`CHECK_NOT_IMPLEMENTED` — *Assertion:* for every contract identity under `collection-4.0.0/contracts/`,
+`CHECK_NOT_IMPLEMENTED` — *Assertion:* for every contract identity under collection-4.0.0/contracts/,
 the union of `standards_families` over its trace items is a subset of the keys of
 `collection-4.0.0/standards-crosswalk.json` `families`, and every family in that union has a
 `bindings/catalog.json` row whose `id` set contains a row naming it; a family present in trace but

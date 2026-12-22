@@ -51,7 +51,7 @@ Crosswalk anchor: `specification/references.md:31` — `[W3C WoT Thing Descripti
 (https://www.w3.org/TR/wot-thing-description11/)` | `NOT_VERIFIED` | "Small interaction vocabulary
 and self-description". One further in-tree mention exists at `specification/future-interoperability.md:29`
 (W3C WoT listed among cloud/distributed/IoT interoperability domains: "interaction forms and event
-context"). No `specification/` file was edited by this record.
+context"). No specification/ file was edited by this record.
 
 TD 1.1 catalog row, exact text (entry `WOT`, `bindings/catalog.json:1030`, layer `iot`):
 
