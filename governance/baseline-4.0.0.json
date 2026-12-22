@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "6ca09230fdd03ca08bbb289a40ae6fafb05aef23",
+  "source_revision": "07bb44c7a80178fd3a8a994af2f7bb3b24ed8921",
   "last_settled_verdict_run": 50914001603,
   "last_settled_verdict_tests": 929,
   "last_settled_verdict_revision": "ecc5732910b31f8d948769e92dbae208250ad9d4",
@@ -44,8 +44,8 @@
     },
     {
       "path": ".github/README.md",
-      "sha256": "c913e6b674770fb6c32f7adffc8ab486b8363a9862810294e24e0974ed8722c9",
-      "size": 1859
+      "sha256": "2400fb24edcb88ebce091f03ebc36437d44c0dfe80dfa1f834ed70d76bfa13b4",
+      "size": 1898
     },
     {
       "path": ".github/dependabot.yml",
@@ -164,8 +164,8 @@
     },
     {
       "path": "collection-4.0.0/README.md",
-      "sha256": "3fe83700acb9cbc6cec38f1174405047142a0f96e50fd70f32f58d7a734e51c9",
-      "size": 9835
+      "sha256": "b41a7ab27f3d108d9e935ce676104c8c210d988c66ff9c1d4fe69b0c2a0bc7ae",
+      "size": 9923
     },
     {
       "path": "collection-4.0.0/REVIEW-2026-12-22.md",
@@ -304,8 +304,8 @@
     },
     {
       "path": "collection-4.0.0/dialect4/README.md",
-      "sha256": "2de49905a47d179a78880c2e70ba277391b15aa0d806094cb9f5d3a7db5ffc9f",
-      "size": 5400
+      "sha256": "9bed5e8e1722d5160c48753c70f92de55e284baa1f39a829745e598638a90010",
+      "size": 5930
     },
     {
       "path": "collection-4.0.0/dialect4/behavior.py",
@@ -319,13 +319,23 @@
     },
     {
       "path": "collection-4.0.0/dialect4/cli.py",
-      "sha256": "9632c9f527a3892b311c39db308b386cbbc6952070c3d2454dd866492c0d7815",
-      "size": 839
+      "sha256": "2c82622bf52953c8cf6f283f942b905d3eb78b42904ae572515008c91d5c2891",
+      "size": 1044
     },
     {
       "path": "collection-4.0.0/dialect4/collection-index.json",
       "sha256": "512bc7909ae095f8287e885c44474c355441027144fef51f56cf2f498c060f93",
       "size": 5501
+    },
+    {
+      "path": "collection-4.0.0/dialect4/conformance-corpus.jsonl",
+      "sha256": "480d623dcd6c41a831f1c49adaf96efee14ac7a74a6e021f0972e05779a75fbe",
+      "size": 6578
+    },
+    {
+      "path": "collection-4.0.0/dialect4/conformance.py",
+      "sha256": "7dd24b233c144f6670fbdb13dcf078f39a2ade60006c2d03c6593717ca177080",
+      "size": 4772
     },
     {
       "path": "collection-4.0.0/dialect4/contracts/ecosystem_01.json",
@@ -463,6 +473,11 @@
       "size": 1882
     },
     {
+      "path": "collection-4.0.0/dialect4/generate_conformance.py",
+      "sha256": "8967bb1a12411d07ffebeb5f812d59c48239e77cd0ece9ea1ff65b5bfae29e49",
+      "size": 921
+    },
+    {
       "path": "collection-4.0.0/dialect4/model.py",
       "sha256": "a3a5c1ab6ea7bb40b2b6dcb7f7d1aad3ade3da1e10620b951ad75bbdb76f7ffa",
       "size": 13201
@@ -484,8 +499,8 @@
     },
     {
       "path": "collection-4.0.0/dialect4/sdk.py",
-      "sha256": "7aa23a3ed0494eb3595bdb3bbb0515449eb7ebe0ea0abf87bada0741f4265d5f",
-      "size": 3109
+      "sha256": "442f4b79b0a390b9df180174a956ee9f478c6f8016c3277bacf0ad9798259920",
+      "size": 7140
     },
     {
       "path": "collection-4.0.0/dialect4/study-contract.json",
@@ -499,8 +514,8 @@
     },
     {
       "path": "collection-4.0.0/dialect4/test_behavior.py",
-      "sha256": "86eda112af8e5f3cc3b7d3e6beda21ced04ecc7375ad716d903b2a54db01ddc7",
-      "size": 6837
+      "sha256": "cdfdaf1a10334fe94ff18b46c981b212fe277e215fce106cd99b5343d2ce9afc",
+      "size": 7458
     },
     {
       "path": "collection-4.0.0/dialect4/test_dialect4.py",
@@ -519,8 +534,8 @@
     },
     {
       "path": "collection-4.0.0/run_checks.py",
-      "sha256": "d721508a4fffe585930fe347e423452f530503d82f289eac0cbdb9f33fc9e51d",
-      "size": 1809
+      "sha256": "03b392b74723c063984b2b8f7308bc1d3c805a191bc088dcaf549eba54c574ef",
+      "size": 1903
     },
     {
       "path": "collection-4.0.0/standards-crosswalk.json",
@@ -564,8 +579,8 @@
     },
     {
       "path": "collection-4.0.0/test_layout.py",
-      "sha256": "138a476ab8715c739de2fc7831bd186c60757b6ea7b76a4e0aa049e01b6e3249",
-      "size": 4408
+      "sha256": "3277b10c2a9c27025b204df35fab6d2664cf607155095a29d4977b0e7899f5b5",
+      "size": 4532
     },
     {
       "path": "collection-4.0.0/trace/ecosystem.json",
