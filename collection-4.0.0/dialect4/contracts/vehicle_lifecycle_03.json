@@ -1,0 +1,503 @@
+{
+  "format": "oaif/4.0.0",
+  "identity": "org.zarc_labs.oaif.collection.vehicle_lifecycle_03",
+  "interactions": {
+    "end_of_service_and_vehicle_decommissioning_management_za_n25": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "End-of-service and vehicle decommissioning management. Model retirement, data disposition, credential/identity retirement records, component reuse eligibility and evidence; authorization and legal obligations separately assessed.",
+      "value": "TZAN25Observation"
+    },
+    "end_of_service_and_vehicle_decommissioning_management_za_n25_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TZAN25Observation"
+    },
+    "manufacturing_to_field_configuration_continuity_za_n24": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Manufacturing-to-field configuration continuity. Bind production unit configuration, end-of-line evidence, service/updates, replacement history and field observations in a scoped lifecycle record.",
+      "value": "TZAN24Observation"
+    },
+    "manufacturing_to_field_configuration_continuity_za_n24_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TZAN24Observation"
+    },
+    "offline_capable_fleet_lifecycle_management_za_n21": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Offline-capable fleet lifecycle management. Virtual fleet identity, configuration, updates, intermittent communications and bounded state reconciliation; independent authority and local availability.",
+      "value": "TZAN21Observation"
+    },
+    "offline_capable_fleet_lifecycle_management_za_n21_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TZAN21Observation"
+    },
+    "privacy_preserving_fleet_quality_analytics_za_n22": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Privacy-preserving fleet quality analytics. Aggregate approved synthetic/recorded quality metrics, minimize identifiable data and retain lineage, uncertainty and coverage; no surveillance or re-identification.",
+      "value": "TZAN22Observation"
+    },
+    "privacy_preserving_fleet_quality_analytics_za_n22_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TZAN22Observation"
+    },
+    "supplier_component_performance_monitoring_za_n23": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Supplier component performance monitoring. Versioned supplier metrics, timing/resource/reliability observations, comparable workload context and provenance without unsupported ranking claims.",
+      "value": "TZAN23Observation"
+    },
+    "supplier_component_performance_monitoring_za_n23_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TZAN23Observation"
+    }
+  },
+  "purpose": "OAIF 4.0.0 provisional vehicle lifecycle observation contracts; read-only declarative data, not runtime authority.",
+  "revision": "4.0.0",
+  "types": {
+    "Digest": {
+      "form": "octets",
+      "limit": 32
+    },
+    "Id": {
+      "form": "text",
+      "limit": 240
+    },
+    "Label": {
+      "form": "text",
+      "limit": 160
+    },
+    "Measure_ns_uint64": {
+      "bounds": [
+        "0",
+        "18446744073709551615"
+      ],
+      "form": "number",
+      "representation": "uint64",
+      "unit": "ns"
+    },
+    "ObservationQuality": {
+      "form": "enum",
+      "symbols": {
+        "estimated": 1,
+        "measured": 0,
+        "reported": 3,
+        "simulated": 2,
+        "unknown": 4
+      }
+    },
+    "State": {
+      "form": "enum",
+      "symbols": {
+        "accepted": 5,
+        "available": 2,
+        "degraded": 4,
+        "not_assessed": 1,
+        "pending": 7,
+        "rejected": 6,
+        "unavailable": 3,
+        "unknown": 0
+      }
+    },
+    "TZAN21Content": {
+      "alternatives": {
+        "available": "TZAN21Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TZAN21Data": {
+      "fields": {
+        "connectivity": {
+          "presence": "required",
+          "type": "State"
+        },
+        "fleet_scope": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "last_sync_ns": {
+          "presence": "required",
+          "type": "Measure_ns_uint64"
+        },
+        "queued_records": {
+          "presence": "required",
+          "type": "uint32"
+        }
+      },
+      "form": "struct"
+    },
+    "TZAN21Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TZAN21Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TZAN22Content": {
+      "alternatives": {
+        "available": "TZAN22Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TZAN22Data": {
+      "fields": {
+        "aggregate_count": {
+          "presence": "required",
+          "type": "uint32"
+        },
+        "cohort_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "metric_name": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "privacy_review_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TZAN22Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TZAN22Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TZAN23Content": {
+      "alternatives": {
+        "available": "TZAN23Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TZAN23Data": {
+      "fields": {
+        "assessment_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "component_family": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "quality_metric": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "supplier_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TZAN23Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TZAN23Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TZAN24Content": {
+      "alternatives": {
+        "available": "TZAN24Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TZAN24Data": {
+      "fields": {
+        "consistency": {
+          "presence": "required",
+          "type": "State"
+        },
+        "field_config": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "production_config": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "trace_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TZAN24Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TZAN24Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TZAN25Content": {
+      "alternatives": {
+        "available": "TZAN25Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TZAN25Data": {
+      "fields": {
+        "asset_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "completion": {
+          "presence": "required",
+          "type": "State"
+        },
+        "disposition_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "retirement_stage": {
+          "presence": "required",
+          "type": "Label"
+        }
+      },
+      "form": "struct"
+    },
+    "TZAN25Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TZAN25Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "Unavailable": {
+      "fields": {
+        "explanation": {
+          "presence": "optional",
+          "type": "Label"
+        },
+        "reason": {
+          "presence": "required",
+          "type": "UnavailableReason"
+        }
+      },
+      "form": "struct"
+    },
+    "UnavailableReason": {
+      "form": "enum",
+      "symbols": {
+        "invalid_source": 4,
+        "not_assessed": 5,
+        "not_authorized": 3,
+        "not_observed": 1,
+        "not_supported": 0,
+        "stale": 2
+      }
+    }
+  }
+}

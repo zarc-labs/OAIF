@@ -58,3 +58,7 @@ python collection-4.0.0/authoring.py contract ST-N02
 python collection-4.0.0/authoring.py documentation --query battery
 python collection-4.0.0/test_authoring.py
 ```
+
+## Independent 4.0 offline dialect
+
+See [dialect4/README.md](dialect4/README.md) for the separate 4.0 grammar, checker, schema, materialized structural projection of all existing observations/events, local JSON/CSV representation adapters, Python/JavaScript SDK emitters and four local calculations with typed request/result checking. The prior 3.0-dialect collection and action are retained for comparison. These files are a development candidate, not full behavioral interoperability or qualification.

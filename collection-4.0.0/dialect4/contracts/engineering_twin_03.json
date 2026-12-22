@@ -1,0 +1,919 @@
+{
+  "format": "oaif/4.0.0",
+  "identity": "org.zarc_labs.oaif.collection.engineering_twin_03",
+  "interactions": {
+    "automated_driving_evidence_workbench_st_n27": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Automated-driving evidence workbench. Link ODD, scenarios, software revision, simulation inputs, metrics, review evidence and explicit acceptance boundaries.",
+      "value": "TSTN27Observation"
+    },
+    "automated_driving_evidence_workbench_st_n27_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TSTN27Observation"
+    },
+    "automated_scenario_exploration_and_coverage_measurement_st_n24": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Automated scenario exploration and coverage measurement. Bounded virtual scenario variation, deterministic seeds, constraints, coverage reporting and trace to declared ODD objectives; no adversarial real-world control.",
+      "value": "TSTN24Observation"
+    },
+    "automated_scenario_exploration_and_coverage_measurement_st_n24_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TSTN24Observation"
+    },
+    "end_of_line_vehicle_test_workbench_st_n29": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "End-of-line vehicle test workbench. Configurable simulated checks, measurement units, fixture and calibration records, verdict rules and report export.",
+      "value": "TSTN29Observation"
+    },
+    "end_of_line_vehicle_test_workbench_st_n29_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TSTN29Observation"
+    },
+    "geographically_diverse_traffic_and_road_scenario_libraries_st_n21": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Geographically diverse traffic and road scenario libraries. Rights-cleared or generated road/traffic scenario templates across regions, road types and environmental conditions; versioned classifications.",
+      "value": "TSTN21Observation"
+    },
+    "geographically_diverse_traffic_and_road_scenario_libraries_st_n21_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TSTN21Observation"
+    },
+    "perception_model_performance_comparison_st_n22": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Perception model performance comparison. Authorized offline model evaluation on synthetic/recorded labelled data; metrics accuracy, latency, memory, uncertainty and comparable workload.",
+      "value": "TSTN22Observation"
+    },
+    "perception_model_performance_comparison_st_n22_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TSTN22Observation"
+    },
+    "simulation_result_correlation_across_independent_providers_st_n26": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Simulation result correlation across independent providers. Standardized observation adapters and time/frame alignment for two simulation providers, numerical comparison and fidelity evidence.",
+      "value": "TSTN26Observation"
+    },
+    "simulation_result_correlation_across_independent_providers_st_n26_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TSTN26Observation"
+    },
+    "synthetic_sensor_uncertainty_modeling_st_n23": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Synthetic sensor uncertainty modeling. Model noise, uncertainty, missing observations and timing variation in a documented synthetic provider; seeded sampling and provenance.",
+      "value": "TSTN23Observation"
+    },
+    "synthetic_sensor_uncertainty_modeling_st_n23_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TSTN23Observation"
+    },
+    "validation_of_driver_interaction_and_handover_behavior_st_n25": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Validation of driver interaction and handover behavior. Synthetic HMI and driver interaction scenarios, timing, accessibility, attention assumptions and clear system-mode transitions; no real driving use.",
+      "value": "TSTN25Observation"
+    },
+    "validation_of_driver_interaction_and_handover_behavior_st_n25_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TSTN25Observation"
+    },
+    "vehicle_configuration_validation_before_delivery_st_n30": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Vehicle configuration validation before delivery. Compare intended, as-built and installed software/parts configuration, variant constraints, measurement references and readiness evidence.",
+      "value": "TSTN30Observation"
+    },
+    "vehicle_configuration_validation_before_delivery_st_n30_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TSTN30Observation"
+    },
+    "virtual_factory_commissioning_st_n28": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Virtual factory commissioning. Model virtual production station, sequencing, fixture identities, component assembly status and data exchange.",
+      "value": "TSTN28Observation"
+    },
+    "virtual_factory_commissioning_st_n28_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TSTN28Observation"
+    }
+  },
+  "purpose": "OAIF 4.0.0 provisional engineering twin observation contracts; read-only declarative data, not runtime authority.",
+  "revision": "4.0.0",
+  "types": {
+    "Digest": {
+      "form": "octets",
+      "limit": 32
+    },
+    "Id": {
+      "form": "text",
+      "limit": 240
+    },
+    "Label": {
+      "form": "text",
+      "limit": 160
+    },
+    "ObservationQuality": {
+      "form": "enum",
+      "symbols": {
+        "estimated": 1,
+        "measured": 0,
+        "reported": 3,
+        "simulated": 2,
+        "unknown": 4
+      }
+    },
+    "State": {
+      "form": "enum",
+      "symbols": {
+        "accepted": 5,
+        "available": 2,
+        "degraded": 4,
+        "not_assessed": 1,
+        "pending": 7,
+        "rejected": 6,
+        "unavailable": 3,
+        "unknown": 0
+      }
+    },
+    "TSTN21Content": {
+      "alternatives": {
+        "available": "TSTN21Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TSTN21Data": {
+      "fields": {
+        "license_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "region_profile": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "scenario_count": {
+          "presence": "required",
+          "type": "uint32"
+        },
+        "scenario_library_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN21Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TSTN21Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN22Content": {
+      "alternatives": {
+        "available": "TSTN22Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TSTN22Data": {
+      "fields": {
+        "evaluation_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "metric_name": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "model_a": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "model_b": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN22Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TSTN22Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN23Content": {
+      "alternatives": {
+        "available": "TSTN23Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TSTN23Data": {
+      "fields": {
+        "random_seed": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "sample_manifest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "sensor_model_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "uncertainty_model_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN23Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TSTN23Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN24Content": {
+      "alternatives": {
+        "available": "TSTN24Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TSTN24Data": {
+      "fields": {
+        "coverage_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "covered_cases": {
+          "presence": "required",
+          "type": "uint32"
+        },
+        "exploration_seed": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "scenario_family": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN24Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TSTN24Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN25Content": {
+      "alternatives": {
+        "available": "TSTN25Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TSTN25Data": {
+      "fields": {
+        "handover_outcome": {
+          "presence": "required",
+          "type": "State"
+        },
+        "human_review_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "interaction_scenario": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "observation_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN25Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TSTN25Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN26Content": {
+      "alternatives": {
+        "available": "TSTN26Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TSTN26Data": {
+      "fields": {
+        "correlation_metric": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "correlation_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "provider_a": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "provider_b": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN26Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TSTN26Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN27Content": {
+      "alternatives": {
+        "available": "TSTN27Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TSTN27Data": {
+      "fields": {
+        "evidence_package": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "odd_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "review_status": {
+          "presence": "required",
+          "type": "State"
+        },
+        "scenario_manifest": {
+          "presence": "required",
+          "type": "Digest"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN27Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TSTN27Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN28Content": {
+      "alternatives": {
+        "available": "TSTN28Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TSTN28Data": {
+      "fields": {
+        "commissioning_case": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "evidence_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "factory_model_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "virtual_result": {
+          "presence": "required",
+          "type": "State"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN28Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TSTN28Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN29Content": {
+      "alternatives": {
+        "available": "TSTN29Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TSTN29Data": {
+      "fields": {
+        "measurement_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "result": {
+          "presence": "required",
+          "type": "State"
+        },
+        "test_case_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "test_station_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN29Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TSTN29Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN30Content": {
+      "alternatives": {
+        "available": "TSTN30Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TSTN30Data": {
+      "fields": {
+        "result": {
+          "presence": "required",
+          "type": "State"
+        },
+        "validation_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "validation_ruleset": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "vehicle_config_digest": {
+          "presence": "required",
+          "type": "Digest"
+        }
+      },
+      "form": "struct"
+    },
+    "TSTN30Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TSTN30Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "Unavailable": {
+      "fields": {
+        "explanation": {
+          "presence": "optional",
+          "type": "Label"
+        },
+        "reason": {
+          "presence": "required",
+          "type": "UnavailableReason"
+        }
+      },
+      "form": "struct"
+    },
+    "UnavailableReason": {
+      "form": "enum",
+      "symbols": {
+        "invalid_source": 4,
+        "not_assessed": 5,
+        "not_authorized": 3,
+        "not_observed": 1,
+        "not_supported": 0,
+        "stale": 2
+      }
+    }
+  }
+}

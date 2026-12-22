@@ -1,0 +1,157 @@
+{
+  "documents": [
+    {
+      "identity": "org.zarc_labs.oaif.collection.foundation_oa_01",
+      "member_count": 20,
+      "projection": "contracts/foundation_oa_01.json",
+      "source": "contracts/foundation_oa_01.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.foundation_oa_02",
+      "member_count": 4,
+      "projection": "contracts/foundation_oa_02.json",
+      "source": "contracts/foundation_oa_02.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.foundation_za_01",
+      "member_count": 20,
+      "projection": "contracts/foundation_za_01.json",
+      "source": "contracts/foundation_za_01.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.foundation_za_02",
+      "member_count": 8,
+      "projection": "contracts/foundation_za_02.json",
+      "source": "contracts/foundation_za_02.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.foundation_st_01",
+      "member_count": 20,
+      "projection": "contracts/foundation_st_01.json",
+      "source": "contracts/foundation_st_01.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.foundation_st_02",
+      "member_count": 8,
+      "projection": "contracts/foundation_st_02.json",
+      "source": "contracts/foundation_st_02.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.foundation_x_01",
+      "member_count": 12,
+      "projection": "contracts/foundation_x_01.json",
+      "source": "contracts/foundation_x_01.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.vehicle_semantics_01",
+      "member_count": 20,
+      "projection": "contracts/vehicle_semantics_01.json",
+      "source": "contracts/vehicle_semantics_01.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.vehicle_semantics_02",
+      "member_count": 20,
+      "projection": "contracts/vehicle_semantics_02.json",
+      "source": "contracts/vehicle_semantics_02.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.vehicle_semantics_03",
+      "member_count": 10,
+      "projection": "contracts/vehicle_semantics_03.json",
+      "source": "contracts/vehicle_semantics_03.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.vehicle_lifecycle_01",
+      "member_count": 20,
+      "projection": "contracts/vehicle_lifecycle_01.json",
+      "source": "contracts/vehicle_lifecycle_01.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.vehicle_lifecycle_02",
+      "member_count": 20,
+      "projection": "contracts/vehicle_lifecycle_02.json",
+      "source": "contracts/vehicle_lifecycle_02.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.vehicle_lifecycle_03",
+      "member_count": 10,
+      "projection": "contracts/vehicle_lifecycle_03.json",
+      "source": "contracts/vehicle_lifecycle_03.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.engineering_twin_01",
+      "member_count": 20,
+      "projection": "contracts/engineering_twin_01.json",
+      "source": "contracts/engineering_twin_01.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.engineering_twin_02",
+      "member_count": 20,
+      "projection": "contracts/engineering_twin_02.json",
+      "source": "contracts/engineering_twin_02.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.engineering_twin_03",
+      "member_count": 20,
+      "projection": "contracts/engineering_twin_03.json",
+      "source": "contracts/engineering_twin_03.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.engineering_twin_04",
+      "member_count": 20,
+      "projection": "contracts/engineering_twin_04.json",
+      "source": "contracts/engineering_twin_04.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.ecosystem_01",
+      "member_count": 20,
+      "projection": "contracts/ecosystem_01.json",
+      "source": "contracts/ecosystem_01.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.ecosystem_02",
+      "member_count": 10,
+      "projection": "contracts/ecosystem_02.json",
+      "source": "contracts/ecosystem_02.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.emerging_01",
+      "member_count": 20,
+      "projection": "contracts/emerging_01.json",
+      "source": "contracts/emerging_01.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.emerging_02",
+      "member_count": 16,
+      "projection": "contracts/emerging_02.json",
+      "source": "contracts/emerging_02.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.vehicle_domain_01",
+      "member_count": 18,
+      "projection": "contracts/vehicle_domain_01.json",
+      "source": "contracts/vehicle_domain_01.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.vehicle_domain_02",
+      "member_count": 18,
+      "projection": "contracts/vehicle_domain_02.json",
+      "source": "contracts/vehicle_domain_02.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.vehicle_domain_03",
+      "member_count": 18,
+      "projection": "contracts/vehicle_domain_03.json",
+      "source": "contracts/vehicle_domain_03.json"
+    },
+    {
+      "identity": "org.zarc_labs.oaif.collection.vehicle_domain_04",
+      "member_count": 18,
+      "projection": "contracts/vehicle_domain_04.json",
+      "source": "contracts/vehicle_domain_04.json"
+    }
+  ],
+  "format": "oaif.collection-index/4.0.0",
+  "source_feature_count": 205,
+  "status": "DRAFT_STRUCTURAL_PROJECTION"
+}

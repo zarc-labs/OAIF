@@ -1,0 +1,239 @@
+{
+  "format": "oaif/4.0.0",
+  "identity": "org.zarc_labs.oaif.collection.foundation_oa_02",
+  "interactions": {
+    "digital_twin_assurance_and_evolution_contracts_fut_wp_oa_12": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Digital twin, assurance and evolution contracts. Deliver digital twin, assurance and evolution contracts as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** FT-007; O-14, O-27, O-29–30\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** specification/assurance.md; specification/future-interoperability.md",
+      "value": "TFUTWPOA12Observation"
+    },
+    "digital_twin_assurance_and_evolution_contracts_fut_wp_oa_12_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TFUTWPOA12Observation"
+    },
+    "embodied_ai_humanoid_and_accelerator_contracts_fut_wp_oa_11": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Embodied AI, humanoid and accelerator contracts. Deliver embodied ai, humanoid and accelerator contracts as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** FT-005–006; O-10, O-13, O-17, O-19, O-23–26\n**Audit baseline:** [OAIF remote main at 2026-12-22](https://github.com/zarc-labs/OAIF/tree/ecc5732910b31f8d948769e92dbae208250ad9d4)\n**Evidence / existing work:** specification/profiles.md; examples/robot_observation.yaml",
+      "value": "TFUTWPOA11Observation"
+    },
+    "embodied_ai_humanoid_and_accelerator_contracts_fut_wp_oa_11_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TFUTWPOA11Observation"
+    }
+  },
+  "purpose": "OAIF 4.0.0 provisional foundation oa observation contracts; read-only declarative data, not runtime authority.",
+  "revision": "4.0.0",
+  "types": {
+    "Digest": {
+      "form": "octets",
+      "limit": 32
+    },
+    "Id": {
+      "form": "text",
+      "limit": 240
+    },
+    "Label": {
+      "form": "text",
+      "limit": 160
+    },
+    "ObservationQuality": {
+      "form": "enum",
+      "symbols": {
+        "estimated": 1,
+        "measured": 0,
+        "reported": 3,
+        "simulated": 2,
+        "unknown": 4
+      }
+    },
+    "State": {
+      "form": "enum",
+      "symbols": {
+        "accepted": 5,
+        "available": 2,
+        "degraded": 4,
+        "not_assessed": 1,
+        "pending": 7,
+        "rejected": 6,
+        "unavailable": 3,
+        "unknown": 0
+      }
+    },
+    "TFUTWPOA11Content": {
+      "alternatives": {
+        "available": "TFUTWPOA11Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TFUTWPOA11Data": {
+      "fields": {
+        "accelerator_profile": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "assurance_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "embodiment_profile": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "model_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPOA11Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TFUTWPOA11Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPOA12Content": {
+      "alternatives": {
+        "available": "TFUTWPOA12Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TFUTWPOA12Data": {
+      "fields": {
+        "assurance_case_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "contract_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "evolution_status": {
+          "presence": "required",
+          "type": "State"
+        },
+        "twin_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPOA12Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TFUTWPOA12Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "Unavailable": {
+      "fields": {
+        "explanation": {
+          "presence": "optional",
+          "type": "Label"
+        },
+        "reason": {
+          "presence": "required",
+          "type": "UnavailableReason"
+        }
+      },
+      "form": "struct"
+    },
+    "UnavailableReason": {
+      "form": "enum",
+      "symbols": {
+        "invalid_source": 4,
+        "not_assessed": 5,
+        "not_authorized": 3,
+        "not_observed": 1,
+        "not_supported": 0,
+        "stale": 2
+      }
+    }
+  }
+}

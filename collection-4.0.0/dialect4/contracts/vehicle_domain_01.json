@@ -1,0 +1,870 @@
+{
+  "format": "oaif/4.0.0",
+  "identity": "org.zarc_labs.oaif.collection.vehicle_domain_01",
+  "interactions": {
+    "acoustic_warnings_and_driver_information_vd_07": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Acoustic warnings and driver information. Describe warning/alert presentation and status without prescribing activation or priority for live vehicle.",
+      "value": "TVD07Observation"
+    },
+    "acoustic_warnings_and_driver_information_vd_07_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change observation for acoustic warnings and driver information; no delivery or timing guarantee.",
+      "value": "TVD07Observation"
+    },
+    "doors_closures_and_access_status_vd_02": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Doors, closures and access status. Represent each door, tailgate, hood and charge flap independently; report unavailable sensing explicitly; no unlock commands.",
+      "value": "TVD02Observation"
+    },
+    "doors_closures_and_access_status_vd_02_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change observation for doors, closures and access status; no delivery or timing guarantee.",
+      "value": "TVD02Observation"
+    },
+    "exterior_lighting_status_vd_01": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Exterior lighting status. Represent low/high beam, position, hazard and turn indicator observations by lamp position without actuation or physical authority.",
+      "value": "TVD01Observation"
+    },
+    "exterior_lighting_status_vd_01_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change observation for exterior lighting status; no delivery or timing guarantee.",
+      "value": "TVD01Observation"
+    },
+    "occupant_restraints_and_passive_safety_status_vd_06": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Occupant restraints and passive safety status. Represent observed belt, airbag readiness and child-seat indication; never command or infer deployment.",
+      "value": "TVD06Observation"
+    },
+    "occupant_restraints_and_passive_safety_status_vd_06_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change observation for occupant restraints and passive safety status; no delivery or timing guarantee.",
+      "value": "TVD06Observation"
+    },
+    "seating_mirrors_and_ergonomic_adjustment_vd_05": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Seating, mirrors and ergonomic adjustment. Represent named seat and mirror adjustment axes, with coordinate/profile and privacy boundaries.",
+      "value": "TVD05Observation"
+    },
+    "seating_mirrors_and_ergonomic_adjustment_vd_05_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change observation for seating, mirrors and ergonomic adjustment; no delivery or timing guarantee.",
+      "value": "TVD05Observation"
+    },
+    "vehicle_motion_and_odometry_observation_vd_08": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Vehicle motion and odometry observation. Distinguish speed, distance and signed longitudinal acceleration, referenced frame and observation provenance.",
+      "value": "TVD08Observation"
+    },
+    "vehicle_motion_and_odometry_observation_vd_08_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change observation for vehicle motion and odometry observation; no delivery or timing guarantee.",
+      "value": "TVD08Observation"
+    },
+    "vehicle_orientation_and_inertial_measurement_vd_09": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Vehicle orientation and inertial measurement. Reference explicitly defined orientation convention, axes, angular rate and uncertainty; avoid implicit reference frame.",
+      "value": "TVD09Observation"
+    },
+    "vehicle_orientation_and_inertial_measurement_vd_09_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change observation for vehicle orientation and inertial measurement; no delivery or timing guarantee.",
+      "value": "TVD09Observation"
+    },
+    "windows_roof_and_visibility_openings_vd_03": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Windows, roof and visibility openings. Distinguish opening position and sensor availability for side windows, roof and shades; no movement authority.",
+      "value": "TVD03Observation"
+    },
+    "windows_roof_and_visibility_openings_vd_03_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change observation for windows, roof and visibility openings; no delivery or timing guarantee.",
+      "value": "TVD03Observation"
+    },
+    "wiper_washer_and_windshield_visibility_vd_04": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Wiper, washer and windshield visibility. Separate front/rear observations, fluid estimates and available visibility data.",
+      "value": "TVD04Observation"
+    },
+    "wiper_washer_and_windshield_visibility_vd_04_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change observation for wiper, washer and windshield visibility; no delivery or timing guarantee.",
+      "value": "TVD04Observation"
+    }
+  },
+  "purpose": "Draft additional vehicle domain observations. No runtime or physical control authority.",
+  "revision": "4.0.0",
+  "types": {
+    "Digest": {
+      "form": "octets",
+      "limit": 32
+    },
+    "Fraction": {
+      "bounds": [
+        "0",
+        "1"
+      ],
+      "form": "number",
+      "representation": "rational",
+      "unit": "1"
+    },
+    "Id": {
+      "form": "text",
+      "limit": 240
+    },
+    "Label": {
+      "form": "text",
+      "limit": 160
+    },
+    "Measure_m_Nonnegative": {
+      "bounds": [
+        "0",
+        "1000000000000000000"
+      ],
+      "form": "number",
+      "representation": "rational",
+      "unit": "m"
+    },
+    "Measure_m_s2_Signed": {
+      "bounds": [
+        "-1000000000000000000",
+        "1000000000000000000"
+      ],
+      "form": "number",
+      "representation": "rational",
+      "unit": "m/s2"
+    },
+    "Measure_m_s_Nonnegative": {
+      "bounds": [
+        "0",
+        "1000000000000000000"
+      ],
+      "form": "number",
+      "representation": "rational",
+      "unit": "m/s"
+    },
+    "ObservationQuality": {
+      "form": "enum",
+      "symbols": {
+        "estimated": 1,
+        "measured": 0,
+        "reported": 3,
+        "simulated": 2,
+        "unknown": 4
+      }
+    },
+    "State": {
+      "form": "enum",
+      "symbols": {
+        "accepted": 5,
+        "available": 2,
+        "degraded": 4,
+        "not_assessed": 1,
+        "pending": 7,
+        "rejected": 6,
+        "unavailable": 3,
+        "unknown": 0
+      }
+    },
+    "TVD01Content": {
+      "alternatives": {
+        "available": "TVD01Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TVD01Data": {
+      "fields": {
+        "lamp_position": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "light_intensity_fraction": {
+          "presence": "required",
+          "type": "Fraction"
+        },
+        "lighting_function": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "observed_state": {
+          "presence": "required",
+          "type": "State"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD01Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TVD01Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD02Content": {
+      "alternatives": {
+        "available": "TVD02Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TVD02Data": {
+      "fields": {
+        "assessment_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "closure_position": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "closure_state": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "lock_status": {
+          "presence": "required",
+          "type": "State"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD02Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TVD02Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD03Content": {
+      "alternatives": {
+        "available": "TVD03Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TVD03Data": {
+      "fields": {
+        "availability": {
+          "presence": "required",
+          "type": "State"
+        },
+        "obstruction_status": {
+          "presence": "required",
+          "type": "State"
+        },
+        "opening_fraction": {
+          "presence": "required",
+          "type": "Fraction"
+        },
+        "opening_position": {
+          "presence": "required",
+          "type": "Label"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD03Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TVD03Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD04Content": {
+      "alternatives": {
+        "available": "TVD04Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TVD04Data": {
+      "fields": {
+        "visibility_assessment": {
+          "presence": "required",
+          "type": "State"
+        },
+        "washer_fluid_fraction": {
+          "presence": "required",
+          "type": "Fraction"
+        },
+        "window_zone": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "wiper_observed_mode": {
+          "presence": "required",
+          "type": "Label"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD04Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TVD04Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD05Content": {
+      "alternatives": {
+        "available": "TVD05Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TVD05Data": {
+      "fields": {
+        "adjustment_axis": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "occupant_zone": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "position_fraction": {
+          "presence": "required",
+          "type": "Fraction"
+        },
+        "profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD05Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TVD05Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD06Content": {
+      "alternatives": {
+        "available": "TVD06Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TVD06Data": {
+      "fields": {
+        "diagnostic_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "observed_status": {
+          "presence": "required",
+          "type": "State"
+        },
+        "occupant_zone": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "restraint_kind": {
+          "presence": "required",
+          "type": "Label"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD06Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TVD06Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD07Content": {
+      "alternatives": {
+        "available": "TVD07Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TVD07Data": {
+      "fields": {
+        "display_channel": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "observed_status": {
+          "presence": "required",
+          "type": "State"
+        },
+        "source_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "warning_category": {
+          "presence": "required",
+          "type": "Label"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD07Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TVD07Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD08Content": {
+      "alternatives": {
+        "available": "TVD08Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TVD08Data": {
+      "fields": {
+        "acceleration_mps2": {
+          "presence": "required",
+          "type": "Measure_m_s2_Signed"
+        },
+        "coordinate_frame": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "speed_mps": {
+          "presence": "required",
+          "type": "Measure_m_s_Nonnegative"
+        },
+        "traveled_distance_m": {
+          "presence": "required",
+          "type": "Measure_m_Nonnegative"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD08Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TVD08Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD09Content": {
+      "alternatives": {
+        "available": "TVD09Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TVD09Data": {
+      "fields": {
+        "angular_rate_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "coordinate_frame": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "measurement_uncertainty_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "orientation_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TVD09Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TVD09Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "Unavailable": {
+      "fields": {
+        "explanation": {
+          "presence": "optional",
+          "type": "Label"
+        },
+        "reason": {
+          "presence": "required",
+          "type": "UnavailableReason"
+        }
+      },
+      "form": "struct"
+    },
+    "UnavailableReason": {
+      "form": "enum",
+      "symbols": {
+        "invalid_source": 4,
+        "not_assessed": 5,
+        "not_authorized": 3,
+        "not_observed": 1,
+        "not_supported": 0,
+        "stale": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,924 @@
+{
+  "format": "oaif/4.0.0",
+  "identity": "org.zarc_labs.oaif.collection.ecosystem_01",
+  "interactions": {
+    "automatic_vehicle_variant_compatibility_assessment_xr_n05": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Automatic vehicle variant compatibility assessment. OAIF option constraints, ZARC compatibility evaluator and Studio configurator for vehicle product line changes.",
+      "value": "TXRN05Observation"
+    },
+    "automatic_vehicle_variant_compatibility_assessment_xr_n05_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TXRN05Observation"
+    },
+    "automotive_digital_knowledge_graph_xr_n09": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Automotive digital knowledge graph. Connect components, interfaces, software, variants, requirements, measurements and lifecycle evidence through versioned semantic identities.",
+      "value": "TXRN09Observation"
+    },
+    "automotive_digital_knowledge_graph_xr_n09_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TXRN09Observation"
+    },
+    "continuous_software_update_impact_analysis_xr_n07": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Continuous software update impact analysis. Trace component dependencies, variants, safety assumptions, feature availability, tests and lifecycle impact before simulated rollout.",
+      "value": "TXRN07Observation"
+    },
+    "continuous_software_update_impact_analysis_xr_n07_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TXRN07Observation"
+    },
+    "digital_vehicle_identity_throughout_lifecycle_xr_n03": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Digital vehicle identity throughout lifecycle. Consistent scoped vehicle/component identity, as-designed/as-built/as-serviced linkage, versioning and privacy-preserving records.",
+      "value": "TXRN03Observation"
+    },
+    "digital_vehicle_identity_throughout_lifecycle_xr_n03_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TXRN03Observation"
+    },
+    "distributed_supplier_engineering_collaboration_xr_n08": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Distributed supplier engineering collaboration. Versioned cross-tier contract and evidence exchange, selective disclosure, provenance, independent recipient review and workflow handoff.",
+      "value": "TXRN08Observation"
+    },
+    "distributed_supplier_engineering_collaboration_xr_n08_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TXRN08Observation"
+    },
+    "engineering_to_factory_to_field_traceability_xr_n04": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Engineering-to-factory-to-field traceability. Connect interface contracts, requirements, build, end-of-line result, field observation and service evidence via exact revision IDs.",
+      "value": "TXRN04Observation"
+    },
+    "engineering_to_factory_to_field_traceability_xr_n04_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TXRN04Observation"
+    },
+    "oem_independent_vehicle_application_portability_xr_n02": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "OEM-independent vehicle application portability. Portable application capability contracts and conformance profiles spanning approved virtual manufacturer/platform representations without proprietary claims.",
+      "value": "TXRN02Observation"
+    },
+    "oem_independent_vehicle_application_portability_xr_n02_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TXRN02Observation"
+    },
+    "regional_vehicle_market_applicability_engine_xr_n10": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Regional vehicle-market applicability engine. Maintain versioned jurisdiction/vehicle-category/standards applicability and evidence obligations, distinguishing legal vs voluntary vs contractual scope. Advisory only.",
+      "value": "TXRN10Observation"
+    },
+    "regional_vehicle_market_applicability_engine_xr_n10_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TXRN10Observation"
+    },
+    "software_defined_vehicle_passport_xr_n01": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Software-defined vehicle passport. Integrate hardware/software/configuration identities, component passport data, evidence and lifecycle state; OAIF schemas, ZARC lifecycle records and Studio views.",
+      "value": "TXRN01Observation"
+    },
+    "software_defined_vehicle_passport_xr_n01_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TXRN01Observation"
+    },
+    "verified_hardware_replacement_interoperability_xr_n06": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Verified hardware replacement interoperability. Component identity, capability and compatibility contracts, controlled replacement planning and virtual validation across manufacturers/variants.",
+      "value": "TXRN06Observation"
+    },
+    "verified_hardware_replacement_interoperability_xr_n06_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TXRN06Observation"
+    }
+  },
+  "purpose": "OAIF 4.0.0 provisional ecosystem observation contracts; read-only declarative data, not runtime authority.",
+  "revision": "4.0.0",
+  "types": {
+    "Digest": {
+      "form": "octets",
+      "limit": 32
+    },
+    "Id": {
+      "form": "text",
+      "limit": 240
+    },
+    "Label": {
+      "form": "text",
+      "limit": 160
+    },
+    "Labels": {
+      "element": "Label",
+      "form": "list",
+      "limit": 128
+    },
+    "ObservationQuality": {
+      "form": "enum",
+      "symbols": {
+        "estimated": 1,
+        "measured": 0,
+        "reported": 3,
+        "simulated": 2,
+        "unknown": 4
+      }
+    },
+    "State": {
+      "form": "enum",
+      "symbols": {
+        "accepted": 5,
+        "available": 2,
+        "degraded": 4,
+        "not_assessed": 1,
+        "pending": 7,
+        "rejected": 6,
+        "unavailable": 3,
+        "unknown": 0
+      }
+    },
+    "TXRN01Content": {
+      "alternatives": {
+        "available": "TXRN01Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TXRN01Data": {
+      "fields": {
+        "hardware_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "passport_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "software_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "vehicle_pseudonym": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN01Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TXRN01Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN02Content": {
+      "alternatives": {
+        "available": "TXRN02Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TXRN02Data": {
+      "fields": {
+        "application_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "compatible_profiles": {
+          "presence": "required",
+          "type": "Labels"
+        },
+        "portability": {
+          "presence": "required",
+          "type": "State"
+        },
+        "required_capabilities": {
+          "presence": "required",
+          "type": "Labels"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN02Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TXRN02Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN03Content": {
+      "alternatives": {
+        "available": "TXRN03Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TXRN03Data": {
+      "fields": {
+        "identity_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "identity_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "lifecycle_stage": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "trust_assessment_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN03Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TXRN03Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN04Content": {
+      "alternatives": {
+        "available": "TXRN04Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TXRN04Data": {
+      "fields": {
+        "field_evidence_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "production_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "requirement_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "trace_status": {
+          "presence": "required",
+          "type": "State"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN04Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TXRN04Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN05Content": {
+      "alternatives": {
+        "available": "TXRN05Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TXRN05Data": {
+      "fields": {
+        "compatibility": {
+          "presence": "required",
+          "type": "State"
+        },
+        "compatibility_ruleset": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "component_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "variant_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN05Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TXRN05Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN06Content": {
+      "alternatives": {
+        "available": "TXRN06Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TXRN06Data": {
+      "fields": {
+        "capability_profile": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "compatibility": {
+          "presence": "required",
+          "type": "State"
+        },
+        "replacement_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "verification_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN06Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TXRN06Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN07Content": {
+      "alternatives": {
+        "available": "TXRN07Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TXRN07Data": {
+      "fields": {
+        "affected_contract_refs": {
+          "presence": "required",
+          "type": "Labels"
+        },
+        "change_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "impact_assessment_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "review_status": {
+          "presence": "required",
+          "type": "State"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN07Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TXRN07Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN08Content": {
+      "alternatives": {
+        "available": "TXRN08Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TXRN08Data": {
+      "fields": {
+        "artifact_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "collaboration_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "participant_roles": {
+          "presence": "required",
+          "type": "Labels"
+        },
+        "review_status": {
+          "presence": "required",
+          "type": "State"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN08Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TXRN08Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN09Content": {
+      "alternatives": {
+        "available": "TXRN09Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TXRN09Data": {
+      "fields": {
+        "graph_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "ontology_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "provenance_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "relation_category": {
+          "presence": "required",
+          "type": "Label"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN09Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TXRN09Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN10Content": {
+      "alternatives": {
+        "available": "TXRN10Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TXRN10Data": {
+      "fields": {
+        "applicability_ruleset": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "assessment": {
+          "presence": "required",
+          "type": "State"
+        },
+        "evidence_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "market_profile": {
+          "presence": "required",
+          "type": "Label"
+        }
+      },
+      "form": "struct"
+    },
+    "TXRN10Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TXRN10Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "Unavailable": {
+      "fields": {
+        "explanation": {
+          "presence": "optional",
+          "type": "Label"
+        },
+        "reason": {
+          "presence": "required",
+          "type": "UnavailableReason"
+        }
+      },
+      "form": "struct"
+    },
+    "UnavailableReason": {
+      "form": "enum",
+      "symbols": {
+        "invalid_source": 4,
+        "not_assessed": 5,
+        "not_authorized": 3,
+        "not_observed": 1,
+        "not_supported": 0,
+        "stale": 2
+      }
+    }
+  }
+}

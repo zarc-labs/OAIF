@@ -1,0 +1,579 @@
+{
+  "format": "oaif/4.0.0",
+  "identity": "org.zarc_labs.oaif.collection.foundation_x_01",
+  "interactions": {
+    "competitive_benchmark_technology_coverage_governance_fut_wp_x_06": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Competitive benchmark and future-technology coverage governance. Deliver competitive benchmark and future-technology coverage governance as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** X-10, X-15, X-18–20; FT-029–030\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** 22 Dec 2026 audit; three pinned repositories",
+      "value": "TFUTWPX06Observation"
+    },
+    "competitive_benchmark_technology_coverage_governance_fut_wp_x_06_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TFUTWPX06Observation"
+    },
+    "continuous_design_to_runtime_verification_and_digital_thread_fut_wp_x_02": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Continuous design-to-runtime verification and digital thread. Deliver continuous design-to-runtime verification and digital thread as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** X-02, X-05, X-07, X-15–16; FT-003, FT-028\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** ZARC master RTM; Studio requirements trace; OAIF completion register",
+      "value": "TFUTWPX02Observation"
+    },
+    "continuous_design_to_runtime_verification_and_digital_thread_fut_wp_x_02_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TFUTWPX02Observation"
+    },
+    "cross_platform_ai_accelerator_and_engineering_intelligence_fut_wp_x_05": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Cross-platform AI, accelerator and engineering intelligence. Deliver cross-platform ai, accelerator and engineering intelligence as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** X-14, X-19–20; FT-011, FT-024, FT-026\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** OAIF AI profiles; ZARC inference and benchmarks; Studio assistant policy",
+      "value": "TFUTWPX05Observation"
+    },
+    "cross_platform_ai_accelerator_and_engineering_intelligence_fut_wp_x_05_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TFUTWPX05Observation"
+    },
+    "oaif_3_x_compatibility_and_consumer_migration_fut_wp_x_01": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "OAIF 3.x compatibility and consumer migration. Deliver oaif 3.x compatibility and consumer migration as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** X-01, X-03, X-10, X-12; FT-030\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** OAIF ecc5732; ZARC 655ee67; Studio fa0444b",
+      "value": "TFUTWPX01Observation"
+    },
+    "oaif_3_x_compatibility_and_consumer_migration_fut_wp_x_01_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TFUTWPX01Observation"
+    },
+    "portable_formal_assurance_and_independent_interoperability_fut_wp_x_03": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Portable formal assurance and independent interoperability. Deliver portable formal assurance and independent interoperability as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P0 (proposed; owner may reprioritize)\n**Feature coverage:** X-06, X-10, X-17; FT-029\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** OAIF qualification plan; ZARC C0/NOT RUN; Studio known limitations",
+      "value": "TFUTWPX03Observation"
+    },
+    "portable_formal_assurance_and_independent_interoperability_fut_wp_x_03_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TFUTWPX03Observation"
+    },
+    "universal_composable_vehicle_robot_and_industrial_architecture_fut_wp_x_04": {
+      "availability": "optional",
+      "interaction": "observation",
+      "purpose": "Universal composable vehicle, robot and industrial architecture. Deliver universal composable vehicle, robot and industrial architecture as a measurable, vendor-neutral capability that strengthens the ZARC Labs SDV, robotics and intelligent systems ecosystem.\n\n**Priority:** P3 (proposed; owner may reprioritize)\n**Feature coverage:** X-03–04, X-08–09, X-11–13, X-18; FT-030\n**Audit baseline:** [ZARC remote main at 2026-12-22](https://github.com/zarc-labs/ZARC/tree/655ee67336199e307db7613a9b9b3ee7f43c2e18)\n**Evidence / existing work:** OAIF architecture; ZARC non-automotive profiles; Studio twin",
+      "value": "TFUTWPX04Observation"
+    },
+    "universal_composable_vehicle_robot_and_industrial_architecture_fut_wp_x_04_event": {
+      "availability": "optional",
+      "interaction": "notification",
+      "purpose": "Optional change notification carrying the same observation; consumers must account for missing, repeated and unordered notifications.",
+      "value": "TFUTWPX04Observation"
+    }
+  },
+  "purpose": "OAIF 4.0.0 provisional foundation x observation contracts; read-only declarative data, not runtime authority.",
+  "revision": "4.0.0",
+  "types": {
+    "Digest": {
+      "form": "octets",
+      "limit": 32
+    },
+    "Id": {
+      "form": "text",
+      "limit": 240
+    },
+    "Label": {
+      "form": "text",
+      "limit": 160
+    },
+    "ObservationQuality": {
+      "form": "enum",
+      "symbols": {
+        "estimated": 1,
+        "measured": 0,
+        "reported": 3,
+        "simulated": 2,
+        "unknown": 4
+      }
+    },
+    "State": {
+      "form": "enum",
+      "symbols": {
+        "accepted": 5,
+        "available": 2,
+        "degraded": 4,
+        "not_assessed": 1,
+        "pending": 7,
+        "rejected": 6,
+        "unavailable": 3,
+        "unknown": 0
+      }
+    },
+    "TFUTWPX01Content": {
+      "alternatives": {
+        "available": "TFUTWPX01Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TFUTWPX01Data": {
+      "fields": {
+        "consumer_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "migration_status": {
+          "presence": "required",
+          "type": "State"
+        },
+        "source_contract_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "target_contract_revision": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPX01Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TFUTWPX01Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPX02Content": {
+      "alternatives": {
+        "available": "TFUTWPX02Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TFUTWPX02Data": {
+      "fields": {
+        "design_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "runtime_evidence_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "trace_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "verification": {
+          "presence": "required",
+          "type": "State"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPX02Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TFUTWPX02Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPX03Content": {
+      "alternatives": {
+        "available": "TFUTWPX03Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TFUTWPX03Data": {
+      "fields": {
+        "assurance_case_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "independent_evidence_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "interop_profile": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "qualification": {
+          "presence": "required",
+          "type": "State"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPX03Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TFUTWPX03Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPX04Content": {
+      "alternatives": {
+        "available": "TFUTWPX04Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TFUTWPX04Data": {
+      "fields": {
+        "architecture_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "compatibility": {
+          "presence": "required",
+          "type": "State"
+        },
+        "composition_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "system_class": {
+          "presence": "required",
+          "type": "Label"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPX04Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TFUTWPX04Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPX05Content": {
+      "alternatives": {
+        "available": "TFUTWPX05Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TFUTWPX05Data": {
+      "fields": {
+        "compute_profile": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "engineering_evaluation_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "model_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "portability": {
+          "presence": "required",
+          "type": "State"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPX05Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TFUTWPX05Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPX06Content": {
+      "alternatives": {
+        "available": "TFUTWPX06Data",
+        "unavailable": "Unavailable"
+      },
+      "form": "choice"
+    },
+    "TFUTWPX06Data": {
+      "fields": {
+        "assessment": {
+          "presence": "required",
+          "type": "State"
+        },
+        "benchmark_family": {
+          "presence": "required",
+          "type": "Label"
+        },
+        "coverage_register_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "evidence_ref": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "TFUTWPX06Observation": {
+      "fields": {
+        "clock_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "content": {
+          "presence": "required",
+          "type": "TFUTWPX06Content"
+        },
+        "evidence_ref": {
+          "presence": "optional",
+          "type": "Id"
+        },
+        "observation_quality": {
+          "presence": "required",
+          "type": "ObservationQuality"
+        },
+        "observed_at_ns": {
+          "presence": "required",
+          "type": "uint64"
+        },
+        "semantic_profile_digest": {
+          "presence": "required",
+          "type": "Digest"
+        },
+        "semantic_profile_ref": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_id": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "source_revision": {
+          "presence": "required",
+          "type": "Id"
+        },
+        "subject_id": {
+          "presence": "required",
+          "type": "Id"
+        }
+      },
+      "form": "struct"
+    },
+    "Unavailable": {
+      "fields": {
+        "explanation": {
+          "presence": "optional",
+          "type": "Label"
+        },
+        "reason": {
+          "presence": "required",
+          "type": "UnavailableReason"
+        }
+      },
+      "form": "struct"
+    },
+    "UnavailableReason": {
+      "form": "enum",
+      "symbols": {
+        "invalid_source": 4,
+        "not_assessed": 5,
+        "not_authorized": 3,
+        "not_observed": 1,
+        "not_supported": 0,
+        "stale": 2
+      }
+    }
+  }
+}

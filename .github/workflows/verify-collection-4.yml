@@ -23,3 +23,5 @@ jobs:
       - run: python collection-4.0.0/validate.py
       - run: python collection-4.0.0/study/test_study.py
       - run: python collection-4.0.0/test_authoring.py
+      - run: python collection-4.0.0/dialect4/generate_collection.py --check
+      - run: python collection-4.0.0/dialect4/test_dialect4.py
