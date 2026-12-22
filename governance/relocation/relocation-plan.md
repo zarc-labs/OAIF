@@ -1,8 +1,15 @@
 # WP-21 boundary relocation plan
 
 Authored 2026-12-22 against baseline `b2e702d79866ad94709fb7c55e52c2c57d22b25c` (tree `cada58fe`).
-Companion register: `governance/relocation/relocation-register.csv` (99 rows, built by
-`C:\workspace\oaif-recon\build_relocation-04.py`).
+Companion register: `governance/relocation/relocation-register.csv` (99 rows, built by a generator that
+was kept outside the repository and is not carried here).
+
+**Correction on 2026-12-23 (owner decision N1, portable provenance).** The line above named that generator by a
+checkout directory on one machine, which no other reader can resolve; the path is removed rather than
+restated, and no archive is claimed for it. Measured at this revision: no script of that name is tracked
+(`git ls-files | grep -c build_relocation` → 0 lines, against a control of 1 for the CSV it emits), so the
+99-row register cannot be regenerated from committed bytes. The gap is recorded here, not filled. The row
+count was re-measured this session: `python -c "import csv;print(len(list(csv.reader(open('governance/relocation/relocation-register.csv',encoding='utf-8'))))-1)"` → 99.
 
 **This document plans a move. It does not perform one.** No file in oaif/, `tests/`, `tools/`,
 collection-4.0.0/ or specification/ was touched by this lane, and none may be moved before WP-21

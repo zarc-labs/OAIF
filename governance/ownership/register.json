@@ -418,7 +418,7 @@
       ],
       "current_authoritative_revision": {
         "re_measured_against_recorded_claim": "The recorded state ('ZARC pins oaif/2.0.0 at 932cdee') RE-VERIFIES. Two corrections to how that claim is usually quoted: (1) ZARC holds TWO pin records for the same upstream candidate at this HEAD — docs/governance/oaif-2-0-0-candidate-pin.json (schema zarc.oaif-candidate-pin/1, contract_format oaif/2.0.0, 26 artifacts, the record Studio names as authority) and docs/oaif-2.0.0-candidate-pin.json (schema oaif.consumer-review-pin/2, no contract_format field, its own format token manifest_format oaif.baseline/2.0.0). The governance record is the authority; the docs-root record is the one labelled as governing live consumption. (2) The pin's staleness block measured 130 commits behind upstream main on 2026-12-19; re-measured in this session against the wave-2 baseline it is 1015 commits behind, measured with git rev-list --count 932cdee..b2e702d. 932cdee is a strict ancestor of the baseline (git merge-base --is-ancestor returns true) and declares __version__ 2.0.0 (git show 932cdee:oaif/__init__.py), versus 4.0.0 at the baseline (oaif/__init__.py:2).",
-        "source_status": "OBTAINED_AT=/c/workspace/ZARC@aaae1b10 — read from the committed object with git show HEAD:docs/governance/oaif-2-0-0-candidate-pin.json, not from the working tree",
+        "source_status": "OBTAINED_AT=zarc-labs/ZARC branch pre-main commit aaae1b10 — read from the committed object with git -C ../ZARC show HEAD:docs/governance/oaif-2-0-0-candidate-pin.json, not from the working tree",
         "value": "OAIF 932cdee7d47ff94adbf844ca27daca90bb932a30, candidate_version 2.0.0, declared contract_format oaif/2.0.0, status CANDIDATE_NOT_AUTHORIZED"
       },
       "id": "OWN-ZARC-PIN",
@@ -434,7 +434,7 @@
       ],
       "proposed_oaif_contract": "No new contract. The ownership statement this row supports is about revision, not identity: OAIF cannot be the sole authoritative owner of the contracts in force at ZARC while ZARC is pinned two major grammars back, because the 25 collection identities at the baseline exist only at 4.0.0 and 3.0.0 tokens, and the 2.0.0 tree's contract population is the 13 examples enumerated in the pin's contract_digests block.",
       "representation_differences": "Measured at the pin: ZARC vendors schemas/, specification/, examples/, bindings/ and governance/ under docs/upstream/oaif-2.0.0 and explicitly refuses to vendor oaif/ and tests/ — vendor_excludes with the reason 'Upstream reference implementation and its private unit tests are not vendored, so ZARC cannot inherit a duplicated validator or depend on the upstream authoring framework at runtime'. That is the private/public split already operating in practice, and classification.md codifies it.",
-      "source_repository": "C:/workspace/ZARC, branch pre-main, HEAD aaae1b10675ec16f3176cd98f393c5fce9062a19 (measured with git rev-parse HEAD)",
+      "source_repository": "zarc-labs/ZARC, branch pre-main, HEAD aaae1b10675ec16f3176cd98f393c5fce9062a19 (measured with git rev-parse HEAD in a local clone; re-checked 2026-12-23 and this commit is not reachable from the remote, whose pre-main sits at 167d1a437e71c6ae6cb0df8635bbd20f928ce5af — the two cited pin blobs are identical at both, so the readings reproduce)",
       "surface": "ZARC's pin of the OAIF contract surface — verifiable locally, and the load-bearing entry in this register"
     },
     {
@@ -452,7 +452,7 @@
       "current_authoritative_revision": {
         "note": "Studio also carries docs/oaif-2.0.0-candidate-pin.json (schema zarc-studio.oaif200-candidate-pin/1) which restates the same 13 release gates verbatim and names its own second copy at docs/oaif-2.0.0-candidate-reference.json, with a test requiring the two agree.",
         "re_measured_against_recorded_claim": "The recorded state ('Studio pins oaif/2.0.0') RE-VERIFIES, and the revision matches ZARC's exactly. Studio is explicit that it holds no authority: its consumer pin declares authority.pin_repository zarc-labs/ZARC with authority.pin_path docs/governance/oaif-2-0-0-candidate-pin.json and 'Editing this file is NOT a route to consumer cutover'. Verified in this session that the cited path EXISTS at ZARC HEAD, which it did not on the date Studio's candidate-pin was authored: ZARC's docs/oaif-2.0.0-candidate-pin.json records the same path as state_at_measurement OPEN_PR_NOT_MERGED arriving on ZARC PR #1535. The dangling citation is now closed.",
-        "source_status": "OBTAINED_AT=/c/workspace/ZARC-Studio@2c2f0e13 — read with git show HEAD:docs/oaif-2-0-0-consumer-pin.json and git show HEAD:docs/oaif-2.0.0-candidate-pin.json",
+        "source_status": "OBTAINED_AT=zarc-labs/ZARC-Studio branch main commit 2c2f0e13 — read with git -C ../ZARC-Studio show 2c2f0e13:docs/oaif-2-0-0-consumer-pin.json and git -C ../ZARC-Studio show 2c2f0e13:docs/oaif-2.0.0-candidate-pin.json",
         "value": "OAIF 932cdee7d47ff94adbf844ca27daca90bb932a30, candidate_version 2.0.0, contract_format oaif/2.0.0"
       },
       "id": "OWN-STUDIO-PIN",
@@ -467,7 +467,7 @@
       ],
       "proposed_oaif_contract": "None. Studio's proper surface is authoring and visualisation; specification/architecture.md:24 lists independent duplicate authority as not its responsibility.",
       "representation_differences": "Measured: Studio's vendored subset is examples/oaif-2.0.0/ carrying bindings/, examples/, schemas/ and index.json only — its own record states 43 files with no governance/ directory — so Studio cannot re-measure OAIF's gate bytes offline and says so. ZARC's vendored subset is 5 prefixes and 26 artifacts. The two consumers therefore hold different subsets of the same pinned revision, which is a representation difference inside the estate, not a theoretical one.",
-      "source_repository": "C:/workspace/ZARC-Studio, branch main, HEAD 2c2f0e1344e95c3869cbfe4859127544c7c69b78, worktree clean (git status --porcelain empty)",
+      "source_repository": "zarc-labs/ZARC-Studio, branch main, HEAD 2c2f0e1344e95c3869cbfe4859127544c7c69b78 (confirmed on the remote as refs/heads/main on 2026-12-23), worktree clean (git status --porcelain empty)",
       "surface": "Studio's derived pin of the OAIF contract surface"
     },
     {
@@ -483,7 +483,7 @@
         "Studio end users consuming the shipped SDK"
       ],
       "current_authoritative_revision": {
-        "source_status": "OBTAINED_AT=/c/workspace/ZARC-Studio@2c2f0e13",
+        "source_status": "OBTAINED_AT=zarc-labs/ZARC-Studio branch main commit 2c2f0e13",
         "value": "Studio revision 9d2ba59bff723613b5c2c098caac795b609a3f26, generated 2026-12-22, generatedFrom 'commit date of revision 9d2ba59bff…; reproducible, not a build timestamp'"
       },
       "id": "OWN-STUDIO-SDK-MIRROR",
@@ -498,7 +498,7 @@
       ],
       "proposed_oaif_contract": "None. sdk/ is a generated-and-shipped artifact directory; it carries a contracts/ leg with VENDOR_ROOT and dialectGap exports, meaning it reproduces OAIF-adjacent bytes rather than authoring them.",
       "representation_differences": "Measured: sdk/sdk-manifest.json schema 1 declares publicModules as an explicit allowlist of paths and export names, so the shipped surface is a declared subset rather than the repository tree. Its contracts/contract-package.mjs exports include VENDOR_ROOT, admitDeliveryRecord, checkSchemaKeywords and dialectGap.",
-      "source_repository": "C:/workspace/ZARC-Studio, path sdk/, read with git show HEAD:sdk/sdk-manifest.json",
+      "source_repository": "zarc-labs/ZARC-Studio, branch main, commit 2c2f0e13, path sdk/, read with git -C ../ZARC-Studio show 2c2f0e13:sdk/sdk-manifest.json",
       "surface": "Studio's shipped sdk/ directory"
     },
     {
@@ -514,7 +514,7 @@
         "OWN-STUDIO-SDK-MIRROR (separate artifact; Studio's sdk/ is not this tree's output)"
       ],
       "current_authoritative_revision": {
-        "source_status": "OBTAINED_AT=/c/workspace/oaif-w2-d@b2e702d",
+        "source_status": "OBTAINED_AT=zarc-labs/OAIF branch main commit b2e702d",
         "value": "b2e702d79866ad94709fb7c55e52c2c57d22b25c"
       },
       "id": "OWN-OAIF-SDK-GENERATION",
@@ -529,7 +529,7 @@
       ],
       "proposed_oaif_contract": "None. This row exists to record a measured refutation, because it constrains what any later ownership claim may say: 0 of 13 sdk/*/manifest.json reference collection-4.0.0/ (grep -l 'collection-4.0.0' sdk/*/manifest.json | wc -l -> 0), and all 13 declare contract.source examples/structured_data.yaml with contract.id org.example.structured_data. oaif/sdk.py:49 sets SOURCE_CONTRACT = \"examples/structured_data.yaml\". The SDK trees are therefore NOT contract-derived from the collection.",
       "representation_differences": "Measured from sdk/PYTHON/manifest.json: generator.entry_point 'python -m oaif.sdk build', declared_constructs 13, losses and not_expressed arrays disclosing int16 bounds and the profiles and facets limbs, toolchain.status GENERATED_NOT_COMPILED with measured_on_this_host false.",
-      "source_repository": "C:/workspace/oaif-w2-d, path sdk/",
+      "source_repository": "zarc-labs/OAIF, branch main, commit b2e702d79866ad94709fb7c55e52c2c57d22b25c, path sdk/",
       "surface": "OAIF's own sdk/ directory, 13 language trees"
     },
     {
@@ -547,7 +547,7 @@
       ],
       "current_authoritative_revision": {
         "measurement": "25 identities, format oaif/3.0.0, 410 members; 25 identities, format oaif/4.0.0, 410 interactions; identity set intersection 25, symmetric difference 0.",
-        "source_status": "OBTAINED_AT=/c/workspace/oaif-w2-d@b2e702d",
+        "source_status": "OBTAINED_AT=zarc-labs/OAIF branch main commit b2e702d",
         "value": "b2e702d79866ad94709fb7c55e52c2c57d22b25c"
       },
       "id": "OWN-COLLECTION-GRAMMAR-SPLIT",
@@ -562,7 +562,7 @@
       ],
       "proposed_oaif_contract": "Not this lane's to decide. Recorded because it determines what 'the OAIF contract' means in every other row of this register: there is no single answer until fork F-4 is settled.",
       "representation_differences": "Measured: both dialects declare the same 25 ids and the same 410-entry population, and the two schemas declare disjoint required key sets and const format tokens. Dialect 4 carries a 5-state action lifecycle and 6 transitions with no outcome, facet or profile field; dialect 3 carries outcome, facets and profiles with no lifecycle.",
-      "source_repository": "C:/workspace/oaif-w2-d, paths collection-4.0.0/contracts/ and collection-4.0.0/dialect4/contracts/",
+      "source_repository": "zarc-labs/OAIF, branch main, commit b2e702d79866ad94709fb7c55e52c2c57d22b25c, paths collection-4.0.0/contracts/ and collection-4.0.0/dialect4/contracts/",
       "surface": "The shared contract collection's own identity, across its two grammars"
     }
   ],
@@ -643,7 +643,7 @@
       "ZARC_Studio_worktree": "clean (git status --porcelain returns nothing)",
       "ZARC_head": "aaae1b10675ec16f3176cd98f393c5fce9062a19",
       "ZARC_head_branch": "pre-main",
-      "ZARC_head_command": "git -C /c/workspace/ZARC rev-parse HEAD",
+      "ZARC_head_command": "git -C ../ZARC rev-parse HEAD, run from a checkout of zarc-labs/OAIF with a sibling clone of zarc-labs/ZARC at ../ZARC",
       "ZARC_worktree": "5 untracked paths, 0 tracked modifications (git status --porcelain); the pins below were read from HEAD objects, not the working tree, so the untracked files cannot have influenced them.",
       "read_only_statement": "Every sibling read in this session used git rev-parse, git ls-tree, git ls-files, git grep or git show. No write command was issued in any sibling repository."
     },

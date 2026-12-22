@@ -71,8 +71,10 @@ framing, not semantic service contracts.
 
 ## ZARC peer evidence (measured at `d72a26ab`)
 
-`git -C C:/workspace/ZARC ls-tree -r --name-only d72a26ab -- <paths>` (read-only) confirms every
-peer path the issue cites exists at that revision:
+`git -C ../ZARC ls-tree -r --name-only d72a26ab0dd58f952e36434b551605e1d34c30ae -- <paths>` (read-only, run
+from a checkout of zarc-labs/OAIF with a sibling clone of zarc-labs/ZARC at ../ZARC) confirms every
+peer path the issue cites exists at that revision, which was checked on 2026-12-23 to be reachable on the
+zarc-labs/ZARC remote (`gh api repos/zarc-labs/ZARC/commits/d72a26ab` resolves):
 
 - `src/engineering/simulation/communication_flexray.py` — module docstring: "Bounded FlexRay
   static-slot observation contract, not a controller or PHY" (SPDX Apache-2.0 header). Its `Slot`

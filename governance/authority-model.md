@@ -288,19 +288,30 @@ Measured on the merged integration tree, which now carries six lanes rather than
   no rule for these areas: all 67 additions collapse to `informative` under
   `R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root`, which
   would label `grammar/` — the authoritative grammar under §8 — and `VERSION` — the single version
-  authority under §7 — as root configuration. Reproduce with:
+  authority under §7 — as root configuration. Reproduce from a checkout, with `MIGRATION_LEDGER` set to your own copy of the migration ledger CSV (an out-of-tree working input, not carried in this repository):
 
   ```
-  python -c "import importlib.util,pathlib,collections; \
+  python -c "import importlib.util,pathlib,collections,sys; \
   s=importlib.util.spec_from_file_location('d','governance/adr/derive-normative-status.py'); \
   m=importlib.util.module_from_spec(s); s.loader.exec_module(m); \
-  L=m.load_ledger(pathlib.Path('C:/workspace/oaif-recon/migration-ledger-03.csv')); \
+  L=m.load_ledger(pathlib.Path(sys.argv[1])); \
   new=[p for p in m.tracked_paths() if p not in L]; \
-  print(len(new), collections.Counter(m.classify(p,{})[0] for p in new))"
+  print(len(new), collections.Counter(m.classify(p,{})[0] for p in new))" "$MIGRATION_LEDGER"
   ```
 
   Wave 3 must add rules for those areas before re-deriving, and each new rule needs its own ADR under
   `governance/adr/`. This is recorded as a defect in the wave-3 check plan, not closed here.
+
+  **Correction on 2026-12-23 (owner decision N1, portable provenance).** The reproduction command above
+  took its ledger argument as a checkout directory on one machine, so it could not run anywhere else; it
+  now takes it from the caller as `MIGRATION_LEDGER`. Two consequences measured in this session, at
+  revision `b06fda3`. The command is not self-contained: the ledger is not carried in this repository
+  (`git ls-files | grep -c "migration-ledger"` → 0 lines), so a reader must supply their own copy. And the
+  figure 67 is tree-dependent rather than revision-pinned, because `tracked_paths()` runs `git ls-files`
+  against the working checkout instead of the baseline the module declares — re-running the command as
+  published here yields **68** additions, all `informative`. The recorded 67 is superseded at this
+  revision by that measurement, not rewritten retroactively; a future pass should pin the figure to a
+  revision as §6 already had to do for 560.
 
 No status in §6.1 is changed by this section, and no review, approval or ratification is recorded.
 
