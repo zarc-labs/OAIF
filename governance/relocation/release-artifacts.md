@@ -47,8 +47,16 @@ Two measured obstacles, stated plainly rather than designed away:
   ancestor* (`verdict_revision_relation`), because a freeze can only cite a verdict that predates it. The
   release artifact therefore cannot be self-certifying at its own revision.
 - **A patch release renames the manifest.** `oaif/baseline.py:21` interpolation puts the literal
-  `baseline-4.0.0.json` in 52 places across 33 files. Reproducibility of the artifact set is currently
-  coupled to the release number, which is why `architecture-02-target.md:102` de-versions it.
+  `baseline-4.0.0.json` in 76 places across 45 tracked files. Measured at commit `f1fbe14` on
+  2026-12-22 with `git grep -o -F <literal> HEAD | wc -l` for occurrences and `git grep -l` for files;
+  the line-counting form `git grep -c` reports 75 lines, because one line carries two occurrences. The
+  count is pinned to that revision and is not self-consistent at the commit that publishes it: this
+  bullet itself writes the literal once more, so a reader who re-measures gets a larger number than the
+  one recorded here and should treat the command, not the figure, as the claim. Reproducibility of the
+  artifact set is currently coupled to the release number, which is why `architecture-02-target.md:102`
+  de-versions it. **Correction on 2026-12-22:** this bullet read "52 places across 33 files", a figure
+  carried forward from a planning note and never re-measured against the tree; the census above replaces
+  it, and the planning note carries the same correction.
 
 ## 3. The provenance rule for generated representations
 

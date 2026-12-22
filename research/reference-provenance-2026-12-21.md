@@ -47,6 +47,13 @@ The scratch scripts, TSV files, fetched bodies and catalogue responses that prod
 `wasi_releases.html`) live outside the repository at `C:/workspace/scratch/oaif-370/`, deliberately,
 so that the frozen candidate tree changes only in the file this finding owns.
 
+**Correction on 2026-12-22:** that directory no longer exists on the host it names, so the sentence above
+is a record of where the fetched bodies were written and not a route to retrieve them; no mirror is
+declared anywhere and none is claimed here. The rows of this register therefore carry their cited entry
+points and verdicts, but the captured HTML that distinguished `VERIFIED-EDITION` from the weaker verdicts
+cannot be re-read by a later reviewer, at this revision or any future one. Re-verification means fetching
+the named publisher pages again and re-applying the vocabulary below.
+
 ## Verdict vocabulary
 
 * `VERIFIED-EDITION` — a concrete edition/version+status for the row's technology was read on

@@ -54,6 +54,14 @@ memory or from a search snippet. The scratch scripts and TSV files that produced
 repository at `C:/workspace/scratch/oaif-3000/census/`, deliberately, so that the frozen candidate tree
 changes only in the files this finding owns.
 
+**Correction on 2026-12-22:** that directory no longer exists on the host it names (`test -e` returns
+false), so the sentence above describes where the intermediate files were written, not where a reader can
+still retrieve them. Nothing mirrors them and this record does not claim an archive. The measured
+consequence: the per-URL probe scripts and TSV tables that produced this document are unrecoverable, the
+classification vocabulary and the counts derived from them stand as recorded but cannot be replayed from
+committed bytes, and re-verification means re-running the prescribed URL measurement against the live
+catalogue rather than re-reading a retained census.
+
 ## Classification vocabulary
 
 * `OK_DOCUMENT` - 200, and the measured `<title>` or page identity is the document or project page the entry names.
