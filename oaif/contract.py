@@ -1086,10 +1086,7 @@ def validate(doc: dict, *, allow_unadmitted: bool = False) -> dict:
                     if lo < a or hi > b:
                         fail(where, "member range widens named type range")
         if m["kind"] == "property":
-            # No writable branch: schemas/interface.schema.json narrowed access to const "read"
-            # on 2026-12-23, so a property declaring a non-read effect is the only writable-shaped
-            # claim left to refuse. oaif/wire.py lost its matching guard in the same change: plan()
-            # validates the contract before it inspects a member, so no non-read access reached it.
+            # No writable branch: F-7 (2026-12-23) narrowed access to const "read"; rationale in grammar/DECISION.md
             if "effect" in m and _declared_effect(m) != "read_only":
                 fail(where, "read-only property cannot declare write effect")
         if _declared_effect(m) != "read_only" and "trust" not in facets:

@@ -86,10 +86,13 @@ rule of `grammar/`. **This lane drafts the opposite, because the measurement con
 The premise was that a field whose only legal value is `read` is "documentation disguised as data". Two
 code paths say otherwise.
 
-1. `access` is not decorative; it is an enforced precondition at two live sites.
-   `oaif/contract.py:1088-1092` *subscripts* `m["access"]` for every `kind: property` member -- a
+1. `access` is not decorative; it is an enforced precondition at live sites. Until 2026-12-23
+   `oaif/contract.py:1088-1091` *subscripts* `m["access"]` for every `kind: property` member -- a
    property that omits it raises inside Python rather than failing as a grammar error -- and the schema
-   makes it one of three required keys on the property branch. `project.py:48` then reads it again and
+   makes it one of three required keys on the property branch at `schemas/interface.schema.json:478`.
+   Owner fork F-7 deleted that subscript together with the unreachable writable branch, so the
+   raise-instead-of-refusing behaviour moved rather than disappeared: `oaif/models.py:119` now
+   subscripts it for the restricted model projection. `project.py:48` then reads it again and
    refuses the projection with `writable properties not projected` for any value other than `read`.
    So the field is the **only machine-readable form of the actuation boundary** in either grammar.
 2. Deleting it converts a checked boundary into an unchecked sentence. The contracts already carry the

@@ -404,14 +404,14 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
     is a root field, not a member field: a member whose declared effect is not read_only requires an
     explicit `trust` facet, a `physical` effect additionally requires `safety` and `timing` facets, and
     an `action` or `execution: async` member requires a `delivery` facet. Facets default to absent.
-    <- TRACE: oaif/contract.py:1095-1100 (the three facet obligations and
+    <- TRACE: oaif/contract.py:1092-1097 (the three facet obligations and
               _check_required_facets(profiles, facets)); oaif/contract.py:1013-1014
               (facets = doc.get("facets", {}); profiles = set(doc.get("profiles", [])))
 
     STRUCTURAL FACT S3. `access` is load-bearing in the reference checker, not decorative: the checker
     SUBSCRIPTS `m["access"]` on every `kind: property` member, so a property that omits it does not
     fail with a grammar error, it fails inside Python.
-    <- TRACE: oaif/contract.py:1088-1092
+    <- TRACE: oaif/contract.py:1088-1091
 
 6.2 Dialect 4 -- five interaction kinds, disjoint from the D3 set.
 
