@@ -19,27 +19,39 @@
       "field_semantics": {
         "semantic_type_ref": {
           "type": "Id",
-          "meaning": "semantic type ref",
+          "meaning": "Opaque identifier or typed reference to semantic type for general semantic type and payload bindings; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "payload_schema_ref": {
           "type": "Id",
-          "meaning": "payload schema ref",
+          "meaning": "Opaque identifier or typed reference to payload schema for general semantic type and payload bindings; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "canonical_digest": {
           "type": "Digest",
-          "meaning": "canonical digest",
+          "meaning": "SHA-256 of exact canonical artifact bytes in identified revision.",
           "unit": null,
-          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "value_domain": {
           "type": "Label",
-          "meaning": "value domain",
+          "meaning": "Controlled value domain label for general semantic type and payload bindings; compare only with same profile or reviewed mapping.",
           "unit": null,
-          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         }
       },
       "disposition": "DRAFT_OBSERVATION_CONTRACT",
@@ -47,7 +59,26 @@
         "Domain vocabulary/units and value semantics review",
         "Independent binding and runtime behavior evidence",
         "Feature-specific acceptance on referenced work package; not closed by this collection"
-      ]
+      ],
+      "standards_families": [
+        "AUTOSAR",
+        "REGIONAL",
+        "SOMEIP",
+        "DDS",
+        "VSS",
+        "SYSML",
+        "ROS",
+        "ISO26262"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of general semantic type and payload bindings observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
     },
     {
       "id": "FUT-WP-OA-02",
@@ -66,27 +97,39 @@
       "field_semantics": {
         "service_ref": {
           "type": "Id",
-          "meaning": "service ref",
+          "meaning": "Opaque identifier or typed reference to service for service, actions, property and outcome contracts; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "interaction_kind": {
           "type": "Label",
-          "meaning": "interaction kind",
+          "meaning": "Controlled interaction kind label for service, actions, property and outcome contracts; compare only with same profile or reviewed mapping.",
           "unit": null,
-          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "outcome_profile": {
           "type": "Label",
-          "meaning": "outcome profile",
+          "meaning": "Controlled outcome profile label for service, actions, property and outcome contracts; compare only with same profile or reviewed mapping.",
           "unit": null,
-          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "contract_revision": {
           "type": "Id",
-          "meaning": "contract revision",
+          "meaning": "Opaque identifier or typed reference to contract revision for service, actions, property and outcome contracts; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         }
       },
       "disposition": "DRAFT_OBSERVATION_CONTRACT",
@@ -94,7 +137,26 @@
         "Domain vocabulary/units and value semantics review",
         "Independent binding and runtime behavior evidence",
         "Feature-specific acceptance on referenced work package; not closed by this collection"
-      ]
+      ],
+      "standards_families": [
+        "AUTOSAR",
+        "REGIONAL",
+        "SOMEIP",
+        "DDS",
+        "VSS",
+        "SYSML",
+        "ROS",
+        "ISO26262"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of service, actions, property and outcome contracts observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
     },
     {
       "id": "FUT-WP-OA-03",
@@ -113,27 +175,45 @@
       "field_semantics": {
         "stream_ref": {
           "type": "Id",
-          "meaning": "stream ref",
+          "meaning": "Opaque identifier or typed reference to stream for streaming, timing and qos interoperability; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "delivery_profile": {
           "type": "Label",
-          "meaning": "delivery profile",
+          "meaning": "Controlled delivery profile label for streaming, timing and qos interoperability; compare only with same profile or reviewed mapping.",
           "unit": null,
-          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "freshness_ns": {
           "type": "Measure_ns_uint64",
-          "meaning": "freshness ns",
+          "meaning": "Observed or estimated freshness ns for streaming, timing and qos interoperability, with exact representation and measurement context in pinned profile.",
           "unit": "ns",
-          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "0",
+            "18446744073709551615"
+          ],
+          "vocabulary": null
         },
         "latency_budget_ns": {
           "type": "Measure_ns_uint64",
-          "meaning": "latency budget ns",
+          "meaning": "Observed or estimated latency budget ns for streaming, timing and qos interoperability, with exact representation and measurement context in pinned profile.",
           "unit": "ns",
-          "interpretation": "Exact quantity in the declared unit; range is a representation bound, not an operating limit."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "0",
+            "18446744073709551615"
+          ],
+          "vocabulary": null
         }
       },
       "disposition": "DRAFT_OBSERVATION_CONTRACT",
@@ -141,7 +221,27 @@
         "Domain vocabulary/units and value semantics review",
         "Independent binding and runtime behavior evidence",
         "Feature-specific acceptance on referenced work package; not closed by this collection"
-      ]
+      ],
+      "standards_families": [
+        "AUTOSAR",
+        "REGIONAL",
+        "SOMEIP",
+        "DDS",
+        "VSS",
+        "SYSML",
+        "PTP",
+        "ROS",
+        "ISO26262"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of streaming, timing and qos interoperability observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
     },
     {
       "id": "FUT-WP-OA-04",
@@ -160,27 +260,48 @@
       "field_semantics": {
         "contract_ref": {
           "type": "Id",
-          "meaning": "contract ref",
+          "meaning": "Opaque identifier or typed reference to contract for state, lifecycle and compatibility negotiation; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "state_model_ref": {
           "type": "Id",
-          "meaning": "state model ref",
+          "meaning": "Opaque identifier or typed reference to state model for state, lifecycle and compatibility negotiation; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "compatibility": {
           "type": "State",
-          "meaning": "compatibility",
+          "meaning": "Source's reported compatibility assessment for state, lifecycle and compatibility negotiation; unknown/not_assessed distinct from unavailable or rejected.",
           "unit": null,
-          "interpretation": "Reported assessment state, not independent evidence of correctness."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": [
+            "unknown",
+            "not_assessed",
+            "available",
+            "unavailable",
+            "degraded",
+            "accepted",
+            "rejected",
+            "pending"
+          ]
         },
         "lifecycle_stage": {
           "type": "Label",
-          "meaning": "lifecycle stage",
+          "meaning": "Controlled lifecycle stage label for state, lifecycle and compatibility negotiation; compare only with same profile or reviewed mapping.",
           "unit": null,
-          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         }
       },
       "disposition": "DRAFT_OBSERVATION_CONTRACT",
@@ -188,7 +309,28 @@
         "Domain vocabulary/units and value semantics review",
         "Independent binding and runtime behavior evidence",
         "Feature-specific acceptance on referenced work package; not closed by this collection"
-      ]
+      ],
+      "standards_families": [
+        "AUTOSAR",
+        "REGIONAL",
+        "SOMEIP",
+        "DDS",
+        "VSS",
+        "SYSML",
+        "ROS",
+        "ISO26262",
+        "ISO24089",
+        "UN156"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of state, lifecycle and compatibility negotiation observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
     },
     {
       "id": "FUT-WP-OA-05",
@@ -207,27 +349,48 @@
       "field_semantics": {
         "provider_ref": {
           "type": "Id",
-          "meaning": "provider ref",
+          "meaning": "Opaque identifier or typed reference to provider for provider discovery and composition contracts; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "capability_refs": {
           "type": "Labels",
-          "meaning": "capability refs",
+          "meaning": "Ordered, bounded list of capability refs labels for provider discovery and composition contracts; pinned profile defines vocabulary and order.",
           "unit": null,
-          "interpretation": "Bounded ordered labels; vocabulary and applicability require agreed profile."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "composition_ref": {
           "type": "Id",
-          "meaning": "composition ref",
+          "meaning": "Opaque identifier or typed reference to composition for provider discovery and composition contracts; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "match_status": {
           "type": "State",
-          "meaning": "match status",
+          "meaning": "Source's reported match status assessment for provider discovery and composition contracts; unknown/not_assessed distinct from unavailable or rejected.",
           "unit": null,
-          "interpretation": "Reported assessment state, not independent evidence of correctness."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": [
+            "unknown",
+            "not_assessed",
+            "available",
+            "unavailable",
+            "degraded",
+            "accepted",
+            "rejected",
+            "pending"
+          ]
         }
       },
       "disposition": "DRAFT_OBSERVATION_CONTRACT",
@@ -235,7 +398,26 @@
         "Domain vocabulary/units and value semantics review",
         "Independent binding and runtime behavior evidence",
         "Feature-specific acceptance on referenced work package; not closed by this collection"
-      ]
+      ],
+      "standards_families": [
+        "AUTOSAR",
+        "REGIONAL",
+        "SOMEIP",
+        "DDS",
+        "VSS",
+        "SYSML",
+        "ROS",
+        "ISO26262"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of provider discovery and composition contracts observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
     },
     {
       "id": "FUT-WP-OA-06",
@@ -254,27 +436,48 @@
       "field_semantics": {
         "source_format": {
           "type": "Label",
-          "meaning": "source format",
+          "meaning": "Controlled source format label for native format import/export and semantic mapping; compare only with same profile or reviewed mapping.",
           "unit": null,
-          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "target_format": {
           "type": "Label",
-          "meaning": "target format",
+          "meaning": "Controlled target format label for native format import/export and semantic mapping; compare only with same profile or reviewed mapping.",
           "unit": null,
-          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "mapping_ref": {
           "type": "Id",
-          "meaning": "mapping ref",
+          "meaning": "Opaque identifier or typed reference to mapping for native format import/export and semantic mapping; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "loss_assessment": {
           "type": "State",
-          "meaning": "loss assessment",
+          "meaning": "Source's reported loss assessment assessment for native format import/export and semantic mapping; unknown/not_assessed distinct from unavailable or rejected.",
           "unit": null,
-          "interpretation": "Reported assessment state, not independent evidence of correctness."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": [
+            "unknown",
+            "not_assessed",
+            "available",
+            "unavailable",
+            "degraded",
+            "accepted",
+            "rejected",
+            "pending"
+          ]
         }
       },
       "disposition": "DRAFT_OBSERVATION_CONTRACT",
@@ -282,7 +485,32 @@
         "Domain vocabulary/units and value semantics review",
         "Independent binding and runtime behavior evidence",
         "Feature-specific acceptance on referenced work package; not closed by this collection"
-      ]
+      ],
+      "standards_families": [
+        "AUTOSAR",
+        "REGIONAL",
+        "SOMEIP",
+        "DDS",
+        "VSS",
+        "SYSML",
+        "OSI",
+        "ISO23150",
+        "OPENDRIVE",
+        "OPENSCENARIO",
+        "ISO21448",
+        "ROS",
+        "ISO26262",
+        "AI"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of native format import/export and semantic mapping observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
     },
     {
       "id": "FUT-WP-OA-07",
@@ -301,27 +529,39 @@
       "field_semantics": {
         "language_profile": {
           "type": "Label",
-          "meaning": "language profile",
+          "meaning": "Controlled language profile label for multilingual sdk and code generation; compare only with same profile or reviewed mapping.",
           "unit": null,
-          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "sdk_revision": {
           "type": "Id",
-          "meaning": "sdk revision",
+          "meaning": "Opaque identifier or typed reference to sdk revision for multilingual sdk and code generation; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "generated_artifact_digest": {
           "type": "Digest",
-          "meaning": "generated artifact digest",
+          "meaning": "SHA-256 of exact generated artifact artifact bytes in identified revision.",
           "unit": null,
-          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "verification_ref": {
           "type": "Id",
-          "meaning": "verification ref",
+          "meaning": "Opaque identifier or typed reference to verification for multilingual sdk and code generation; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         }
       },
       "disposition": "DRAFT_OBSERVATION_CONTRACT",
@@ -329,7 +569,27 @@
         "Domain vocabulary/units and value semantics review",
         "Independent binding and runtime behavior evidence",
         "Feature-specific acceptance on referenced work package; not closed by this collection"
-      ]
+      ],
+      "standards_families": [
+        "AUTOSAR",
+        "REGIONAL",
+        "SOMEIP",
+        "DDS",
+        "VSS",
+        "SYSML",
+        "ROS",
+        "ISO26262",
+        "AI"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of multilingual sdk and code generation observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
     },
     {
       "id": "FUT-WP-OA-08",
@@ -348,27 +608,48 @@
       "field_semantics": {
         "technology_target": {
           "type": "Label",
-          "meaning": "technology target",
+          "meaning": "Controlled technology target label for complete global binding catalogue; compare only with same profile or reviewed mapping.",
           "unit": null,
-          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "binding_profile": {
           "type": "Id",
-          "meaning": "binding profile",
+          "meaning": "Opaque identifier or typed reference to binding profile for complete global binding catalogue; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "reference_slice_ref": {
           "type": "Id",
-          "meaning": "reference slice ref",
+          "meaning": "Opaque identifier or typed reference to reference slice for complete global binding catalogue; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "qualification": {
           "type": "State",
-          "meaning": "qualification",
+          "meaning": "Source's reported qualification assessment for complete global binding catalogue; unknown/not_assessed distinct from unavailable or rejected.",
           "unit": null,
-          "interpretation": "Reported assessment state, not independent evidence of correctness."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": [
+            "unknown",
+            "not_assessed",
+            "available",
+            "unavailable",
+            "degraded",
+            "accepted",
+            "rejected",
+            "pending"
+          ]
         }
       },
       "disposition": "DRAFT_OBSERVATION_CONTRACT",
@@ -376,7 +657,26 @@
         "Domain vocabulary/units and value semantics review",
         "Independent binding and runtime behavior evidence",
         "Feature-specific acceptance on referenced work package; not closed by this collection"
-      ]
+      ],
+      "standards_families": [
+        "AUTOSAR",
+        "REGIONAL",
+        "SOMEIP",
+        "DDS",
+        "VSS",
+        "SYSML",
+        "ROS",
+        "ISO26262"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of complete global binding catalogue observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
     },
     {
       "id": "FUT-WP-OA-09",
@@ -395,27 +695,48 @@
       "field_semantics": {
         "target_profile": {
           "type": "Id",
-          "meaning": "target profile",
+          "meaning": "Opaque identifier or typed reference to target profile for independent native conformance and physical qualification; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "independent_lab_ref": {
           "type": "Id",
-          "meaning": "independent lab ref",
+          "meaning": "Opaque identifier or typed reference to independent lab for independent native conformance and physical qualification; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "evidence_digest": {
           "type": "Digest",
-          "meaning": "evidence digest",
+          "meaning": "SHA-256 of exact evidence artifact bytes in identified revision.",
           "unit": null,
-          "interpretation": "Exact 32-byte SHA-256 digest; does not establish authenticity."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "qualification": {
           "type": "State",
-          "meaning": "qualification",
+          "meaning": "Source's reported qualification assessment for independent native conformance and physical qualification; unknown/not_assessed distinct from unavailable or rejected.",
           "unit": null,
-          "interpretation": "Reported assessment state, not independent evidence of correctness."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": [
+            "unknown",
+            "not_assessed",
+            "available",
+            "unavailable",
+            "degraded",
+            "accepted",
+            "rejected",
+            "pending"
+          ]
         }
       },
       "disposition": "DRAFT_OBSERVATION_CONTRACT",
@@ -423,7 +744,26 @@
         "Domain vocabulary/units and value semantics review",
         "Independent binding and runtime behavior evidence",
         "Feature-specific acceptance on referenced work package; not closed by this collection"
-      ]
+      ],
+      "standards_families": [
+        "AUTOSAR",
+        "REGIONAL",
+        "SOMEIP",
+        "DDS",
+        "VSS",
+        "SYSML",
+        "ROS",
+        "ISO26262"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of independent native conformance and physical qualification observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
     },
     {
       "id": "FUT-WP-OA-10",
@@ -442,27 +782,48 @@
       "field_semantics": {
         "semantic_graph_ref": {
           "type": "Id",
-          "meaning": "semantic graph ref",
+          "meaning": "Opaque identifier or typed reference to semantic graph for formal semantic contract and knowledge graph; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "rule_set_ref": {
           "type": "Id",
-          "meaning": "rule set ref",
+          "meaning": "Opaque identifier or typed reference to rule set for formal semantic contract and knowledge graph; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "proof_evidence_ref": {
           "type": "Id",
-          "meaning": "proof evidence ref",
+          "meaning": "Opaque identifier or typed reference to proof evidence for formal semantic contract and knowledge graph; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "verification": {
           "type": "State",
-          "meaning": "verification",
+          "meaning": "Source's reported verification assessment for formal semantic contract and knowledge graph; unknown/not_assessed distinct from unavailable or rejected.",
           "unit": null,
-          "interpretation": "Reported assessment state, not independent evidence of correctness."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": [
+            "unknown",
+            "not_assessed",
+            "available",
+            "unavailable",
+            "degraded",
+            "accepted",
+            "rejected",
+            "pending"
+          ]
         }
       },
       "disposition": "DRAFT_OBSERVATION_CONTRACT",
@@ -470,7 +831,26 @@
         "Domain vocabulary/units and value semantics review",
         "Independent binding and runtime behavior evidence",
         "Feature-specific acceptance on referenced work package; not closed by this collection"
-      ]
+      ],
+      "standards_families": [
+        "AUTOSAR",
+        "REGIONAL",
+        "SOMEIP",
+        "DDS",
+        "VSS",
+        "SYSML",
+        "ROS",
+        "ISO26262"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of formal semantic contract and knowledge graph observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
     },
     {
       "id": "FUT-WP-OA-11",
@@ -489,27 +869,39 @@
       "field_semantics": {
         "embodiment_profile": {
           "type": "Id",
-          "meaning": "embodiment profile",
+          "meaning": "Opaque identifier or typed reference to embodiment profile for embodied ai, humanoid and accelerator contracts; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "model_ref": {
           "type": "Id",
-          "meaning": "model ref",
+          "meaning": "Opaque identifier or typed reference to model for embodied ai, humanoid and accelerator contracts; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "accelerator_profile": {
           "type": "Label",
-          "meaning": "accelerator profile",
+          "meaning": "Controlled accelerator profile label for embodied ai, humanoid and accelerator contracts; compare only with same profile or reviewed mapping.",
           "unit": null,
-          "interpretation": "Reported value; interpretation requires the identified source revision and domain profile."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "assurance_ref": {
           "type": "Id",
-          "meaning": "assurance ref",
+          "meaning": "Opaque identifier or typed reference to assurance for embodied ai, humanoid and accelerator contracts; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         }
       },
       "disposition": "DRAFT_OBSERVATION_CONTRACT",
@@ -517,7 +909,27 @@
         "Domain vocabulary/units and value semantics review",
         "Independent binding and runtime behavior evidence",
         "Feature-specific acceptance on referenced work package; not closed by this collection"
-      ]
+      ],
+      "standards_families": [
+        "AUTOSAR",
+        "REGIONAL",
+        "SOMEIP",
+        "DDS",
+        "VSS",
+        "SYSML",
+        "ROS",
+        "ISO26262",
+        "AI"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of embodied ai, humanoid and accelerator contracts observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
     },
     {
       "id": "FUT-WP-OA-12",
@@ -536,27 +948,48 @@
       "field_semantics": {
         "twin_ref": {
           "type": "Id",
-          "meaning": "twin ref",
+          "meaning": "Opaque identifier or typed reference to twin for digital twin, assurance and evolution contracts; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "contract_revision": {
           "type": "Id",
-          "meaning": "contract revision",
+          "meaning": "Opaque identifier or typed reference to contract revision for digital twin, assurance and evolution contracts; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "assurance_case_ref": {
           "type": "Id",
-          "meaning": "assurance case ref",
+          "meaning": "Opaque identifier or typed reference to assurance case for digital twin, assurance and evolution contracts; resolve in named source/profile authority.",
           "unit": null,
-          "interpretation": "Opaque reference scoped to the source authority; not proof of identity or authorization."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
         },
         "evolution_status": {
           "type": "State",
-          "meaning": "evolution status",
+          "meaning": "Source's reported evolution status assessment for digital twin, assurance and evolution contracts; unknown/not_assessed distinct from unavailable or rejected.",
           "unit": null,
-          "interpretation": "Reported assessment state, not independent evidence of correctness."
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": [
+            "unknown",
+            "not_assessed",
+            "available",
+            "unavailable",
+            "degraded",
+            "accepted",
+            "rejected",
+            "pending"
+          ]
         }
       },
       "disposition": "DRAFT_OBSERVATION_CONTRACT",
@@ -564,7 +997,26 @@
         "Domain vocabulary/units and value semantics review",
         "Independent binding and runtime behavior evidence",
         "Feature-specific acceptance on referenced work package; not closed by this collection"
-      ]
+      ],
+      "standards_families": [
+        "AUTOSAR",
+        "REGIONAL",
+        "SOMEIP",
+        "DDS",
+        "VSS",
+        "SYSML",
+        "ROS",
+        "ISO26262"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of digital twin, assurance and evolution contracts observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
     }
   ]
 }

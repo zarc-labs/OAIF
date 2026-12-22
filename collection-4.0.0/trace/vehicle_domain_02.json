@@ -1,0 +1,733 @@
+{
+  "format": "oaif.collection.trace/4.0.0",
+  "status": "DRAFT",
+  "items": [
+    {
+      "id": "VD-10",
+      "title": "Wheel speed and traction observation",
+      "repo": "OAIF",
+      "number": 460,
+      "url": "https://github.com/zarc-labs/OAIF/issues/460",
+      "scope": "Describe wheel-level observed speed and signed dimensionless slip with convention pinned by the measurement reference.",
+      "source_acceptance": "Review domain semantics, positive/unavailable/refusal fixtures, independently assess edition-specific mapping and evidence; no live control authority.",
+      "related": "OA-N04; OAIF #448",
+      "path": "contracts/vehicle_domain_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_domain_02",
+      "member": "wheel_speed_and_traction_observation_vd_10",
+      "event": "wheel_speed_and_traction_observation_vd_10_event",
+      "data_type": "TVD10Data",
+      "field_semantics": {
+        "wheel_position": {
+          "type": "Label",
+          "meaning": "Controlled wheel position label for wheel speed and traction observation; compare only with same profile or reviewed mapping.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        },
+        "wheel_speed_mps": {
+          "type": "Measure_m_s_Nonnegative",
+          "meaning": "Observed or estimated wheel speed mps for wheel speed and traction observation, with exact representation and measurement context in pinned profile.",
+          "unit": "m/s",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "0",
+            "1000000000000000000"
+          ],
+          "vocabulary": null
+        },
+        "slip_estimate": {
+          "type": "Measure_1_Signed",
+          "meaning": "Signed dimensionless slip; numerator, denominator and low-speed behavior defined by pinned profile.",
+          "unit": "1",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "-1000000000000000000",
+            "1000000000000000000"
+          ],
+          "vocabulary": null
+        },
+        "measurement_ref": {
+          "type": "Id",
+          "meaning": "Opaque identifier or typed reference to measurement for wheel speed and traction observation; resolve in named source/profile authority.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Pinned profile vocabulary and calibration review",
+        "Independent interoperability and qualification"
+      ],
+      "standards_families": [
+        "VSS",
+        "ISO8855"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of wheel speed and traction observation observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
+    },
+    {
+      "id": "VD-11",
+      "title": "Brake and stability-system state observation",
+      "repo": "OAIF",
+      "number": 459,
+      "url": "https://github.com/zarc-labs/OAIF/issues/459",
+      "scope": "Represent braking/stability/parking-brake status only; no brake or steering authority.",
+      "source_acceptance": "Review domain semantics, positive/unavailable/refusal fixtures, independently assess edition-specific mapping and evidence; no live control authority.",
+      "related": "OA-N04; OAIF #448",
+      "path": "contracts/vehicle_domain_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_domain_02",
+      "member": "brake_and_stability_system_state_observation_vd_11",
+      "event": "brake_and_stability_system_state_observation_vd_11_event",
+      "data_type": "TVD11Data",
+      "field_semantics": {
+        "brake_subsystem": {
+          "type": "Label",
+          "meaning": "Controlled brake subsystem label for brake and stability-system state observation; compare only with same profile or reviewed mapping.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        },
+        "observed_state": {
+          "type": "State",
+          "meaning": "Source's reported observed state assessment for brake and stability-system state observation; unknown/not_assessed distinct from unavailable or rejected.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": [
+            "unknown",
+            "not_assessed",
+            "available",
+            "unavailable",
+            "degraded",
+            "accepted",
+            "rejected",
+            "pending"
+          ]
+        },
+        "driver_indication": {
+          "type": "Label",
+          "meaning": "Controlled driver indication label for brake and stability-system state observation; compare only with same profile or reviewed mapping.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "meaning": "Opaque identifier or typed reference to evidence for brake and stability-system state observation; resolve in named source/profile authority.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Pinned profile vocabulary and calibration review",
+        "Independent interoperability and qualification"
+      ],
+      "standards_families": [
+        "VSS",
+        "ISO26262"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of brake and stability-system state observation observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
+    },
+    {
+      "id": "VD-12",
+      "title": "Steering and suspension observations",
+      "repo": "OAIF",
+      "number": 462,
+      "url": "https://github.com/zarc-labs/OAIF/issues/462",
+      "scope": "Report measured angle and suspension travel with sign/frame convention; no setpoints or control.",
+      "source_acceptance": "Review domain semantics, positive/unavailable/refusal fixtures, independently assess edition-specific mapping and evidence; no live control authority.",
+      "related": "OA-N04; OAIF #448",
+      "path": "contracts/vehicle_domain_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_domain_02",
+      "member": "steering_and_suspension_observations_vd_12",
+      "event": "steering_and_suspension_observations_vd_12_event",
+      "data_type": "TVD12Data",
+      "field_semantics": {
+        "component_position": {
+          "type": "Label",
+          "meaning": "Controlled component position label for steering and suspension observations; compare only with same profile or reviewed mapping.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        },
+        "steering_angle_deg": {
+          "type": "Measure_deg_Signed",
+          "meaning": "Measured steering angle; zero and sign must be defined by the profile.",
+          "unit": "deg",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "-1000000000000000000",
+            "1000000000000000000"
+          ],
+          "vocabulary": null
+        },
+        "suspension_travel_mm": {
+          "type": "Measure_mm_Signed",
+          "meaning": "Signed displacement relative to defined suspension datum.",
+          "unit": "mm",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "-1000000000000000000",
+            "1000000000000000000"
+          ],
+          "vocabulary": null
+        },
+        "reference_frame": {
+          "type": "Id",
+          "meaning": "Opaque identifier or typed reference to reference frame for steering and suspension observations; resolve in named source/profile authority.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Pinned profile vocabulary and calibration review",
+        "Independent interoperability and qualification"
+      ],
+      "standards_families": [
+        "VSS",
+        "ISO8855"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of steering and suspension observations observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
+    },
+    {
+      "id": "VD-13",
+      "title": "Gear, transmission and driveline observations",
+      "repo": "OAIF",
+      "number": 463,
+      "url": "https://github.com/zarc-labs/OAIF/issues/463",
+      "scope": "Map transmission modes and unknown states without assuming a fixed gear vocabulary.",
+      "source_acceptance": "Review domain semantics, positive/unavailable/refusal fixtures, independently assess edition-specific mapping and evidence; no live control authority.",
+      "related": "OA-N04; OAIF #448",
+      "path": "contracts/vehicle_domain_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_domain_02",
+      "member": "gear_transmission_and_driveline_observations_vd_13",
+      "event": "gear_transmission_and_driveline_observations_vd_13_event",
+      "data_type": "TVD13Data",
+      "field_semantics": {
+        "transmission_kind": {
+          "type": "Label",
+          "meaning": "Controlled transmission kind label for gear, transmission and driveline observations; compare only with same profile or reviewed mapping.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        },
+        "observed_gear": {
+          "type": "Label",
+          "meaning": "Controlled observed gear label for gear, transmission and driveline observations; compare only with same profile or reviewed mapping.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        },
+        "driveline_mode": {
+          "type": "Label",
+          "meaning": "Controlled driveline mode label for gear, transmission and driveline observations; compare only with same profile or reviewed mapping.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        },
+        "availability": {
+          "type": "State",
+          "meaning": "Source's reported availability assessment for gear, transmission and driveline observations; unknown/not_assessed distinct from unavailable or rejected.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": [
+            "unknown",
+            "not_assessed",
+            "available",
+            "unavailable",
+            "degraded",
+            "accepted",
+            "rejected",
+            "pending"
+          ]
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Pinned profile vocabulary and calibration review",
+        "Independent interoperability and qualification"
+      ],
+      "standards_families": [
+        "VSS",
+        "J1939"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of gear, transmission and driveline observations observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
+    },
+    {
+      "id": "VD-14",
+      "title": "Fuel and emissions system measurements",
+      "repo": "OAIF",
+      "number": 461,
+      "url": "https://github.com/zarc-labs/OAIF/issues/461",
+      "scope": "Report observed quantities and evidence; distinguish fuels and regulatory measurement procedures.",
+      "source_acceptance": "Review domain semantics, positive/unavailable/refusal fixtures, independently assess edition-specific mapping and evidence; no live control authority.",
+      "related": "OA-N04; OAIF #448",
+      "path": "contracts/vehicle_domain_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_domain_02",
+      "member": "fuel_and_emissions_system_measurements_vd_14",
+      "event": "fuel_and_emissions_system_measurements_vd_14_event",
+      "data_type": "TVD14Data",
+      "field_semantics": {
+        "fuel_kind": {
+          "type": "Label",
+          "meaning": "Controlled fuel kind label for fuel and emissions system measurements; compare only with same profile or reviewed mapping.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        },
+        "fuel_remaining_l": {
+          "type": "Measure_L_Nonnegative",
+          "meaning": "Observed or estimated fuel remaining l for fuel and emissions system measurements, with exact representation and measurement context in pinned profile.",
+          "unit": "L",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "0",
+            "1000000000000000000"
+          ],
+          "vocabulary": null
+        },
+        "emissions_measurement_ref": {
+          "type": "Id",
+          "meaning": "Opaque identifier or typed reference to emissions measurement for fuel and emissions system measurements; resolve in named source/profile authority.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        },
+        "diagnostic_status": {
+          "type": "State",
+          "meaning": "Source's reported diagnostic status assessment for fuel and emissions system measurements; unknown/not_assessed distinct from unavailable or rejected.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": [
+            "unknown",
+            "not_assessed",
+            "available",
+            "unavailable",
+            "degraded",
+            "accepted",
+            "rejected",
+            "pending"
+          ]
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Pinned profile vocabulary and calibration review",
+        "Independent interoperability and qualification"
+      ],
+      "standards_families": [
+        "J1939",
+        "OBD",
+        "UDS"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of fuel and emissions system measurements observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
+    },
+    {
+      "id": "VD-15",
+      "title": "Lubrication, coolant and fluid observations",
+      "repo": "OAIF",
+      "number": 457,
+      "url": "https://github.com/zarc-labs/OAIF/issues/457",
+      "scope": "Identify coolant/lubricant fluid circuit and quantities; no operating limits asserted.",
+      "source_acceptance": "Review domain semantics, positive/unavailable/refusal fixtures, independently assess edition-specific mapping and evidence; no live control authority.",
+      "related": "OA-N04; OAIF #448",
+      "path": "contracts/vehicle_domain_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_domain_02",
+      "member": "lubrication_coolant_and_fluid_observations_vd_15",
+      "event": "lubrication_coolant_and_fluid_observations_vd_15_event",
+      "data_type": "TVD15Data",
+      "field_semantics": {
+        "fluid_circuit": {
+          "type": "Label",
+          "meaning": "Controlled fluid circuit label for lubrication, coolant and fluid observations; compare only with same profile or reviewed mapping.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        },
+        "fluid_temperature_c": {
+          "type": "Measure_Cel_Signed",
+          "meaning": "Observed or estimated fluid temperature c for lubrication, coolant and fluid observations, with exact representation and measurement context in pinned profile.",
+          "unit": "Cel",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "-1000000000000000000",
+            "1000000000000000000"
+          ],
+          "vocabulary": null
+        },
+        "fluid_pressure_kpa": {
+          "type": "Measure_kPa_Nonnegative",
+          "meaning": "Observed or estimated fluid pressure kpa for lubrication, coolant and fluid observations, with exact representation and measurement context in pinned profile.",
+          "unit": "kPa",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "0",
+            "1000000000000000000"
+          ],
+          "vocabulary": null
+        },
+        "fluid_level_fraction": {
+          "type": "Fraction",
+          "meaning": "Observed or estimated fluid level fraction for lubrication, coolant and fluid observations, with exact representation and measurement context in pinned profile.",
+          "unit": "1",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "0",
+            "1"
+          ],
+          "vocabulary": null
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Pinned profile vocabulary and calibration review",
+        "Independent interoperability and qualification"
+      ],
+      "standards_families": [
+        "VSS",
+        "J1939"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of lubrication, coolant and fluid observations observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
+    },
+    {
+      "id": "VD-16",
+      "title": "Traction battery state of charge and electrical observations",
+      "repo": "OAIF",
+      "number": 464,
+      "url": "https://github.com/zarc-labs/OAIF/issues/464",
+      "scope": "Distinguish state of charge from state of health; signed current convention explicit in interface note.",
+      "source_acceptance": "Review domain semantics, positive/unavailable/refusal fixtures, independently assess edition-specific mapping and evidence; no live control authority.",
+      "related": "OA-N04; OAIF #448",
+      "path": "contracts/vehicle_domain_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_domain_02",
+      "member": "traction_battery_state_of_charge_and_electrical_observations_vd_16",
+      "event": "traction_battery_state_of_charge_and_electrical_observations_vd_16_event",
+      "data_type": "TVD16Data",
+      "field_semantics": {
+        "pack_id": {
+          "type": "Id",
+          "meaning": "Opaque identifier or typed reference to pack for traction battery state of charge and electrical observations; resolve in named source/profile authority.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        },
+        "state_of_charge": {
+          "type": "Fraction",
+          "meaning": "Usable charge estimate divided by source-defined reference capacity; not state of health.",
+          "unit": "1",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "0",
+            "1"
+          ],
+          "vocabulary": null
+        },
+        "terminal_voltage_v": {
+          "type": "Measure_V_Nonnegative",
+          "meaning": "Observed or estimated terminal voltage v for traction battery state of charge and electrical observations, with exact representation and measurement context in pinned profile.",
+          "unit": "V",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "0",
+            "1000000000000000000"
+          ],
+          "vocabulary": null
+        },
+        "terminal_current_a": {
+          "type": "Measure_A_Signed",
+          "meaning": "Positive means into the referenced battery pack, negative means out; explicitly map other conventions.",
+          "unit": "A",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "-1000000000000000000",
+            "1000000000000000000"
+          ],
+          "vocabulary": null
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Pinned profile vocabulary and calibration review",
+        "Independent interoperability and qualification"
+      ],
+      "standards_families": [
+        "VSS",
+        "ISO15118"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of traction battery state of charge and electrical observations observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
+    },
+    {
+      "id": "VD-17",
+      "title": "Electrical isolation and connector status",
+      "repo": "OAIF",
+      "number": 465,
+      "url": "https://github.com/zarc-labs/OAIF/issues/465",
+      "scope": "Report assessment of isolation and connector status; never treat as electrical safety authorization.",
+      "source_acceptance": "Review domain semantics, positive/unavailable/refusal fixtures, independently assess edition-specific mapping and evidence; no live control authority.",
+      "related": "OA-N04; OAIF #448",
+      "path": "contracts/vehicle_domain_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_domain_02",
+      "member": "electrical_isolation_and_connector_status_vd_17",
+      "event": "electrical_isolation_and_connector_status_vd_17_event",
+      "data_type": "TVD17Data",
+      "field_semantics": {
+        "electrical_domain": {
+          "type": "Label",
+          "meaning": "Controlled electrical domain label for electrical isolation and connector status; compare only with same profile or reviewed mapping.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        },
+        "isolation_observation": {
+          "type": "State",
+          "meaning": "Source's reported isolation observation assessment for electrical isolation and connector status; unknown/not_assessed distinct from unavailable or rejected.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": [
+            "unknown",
+            "not_assessed",
+            "available",
+            "unavailable",
+            "degraded",
+            "accepted",
+            "rejected",
+            "pending"
+          ]
+        },
+        "connector_status": {
+          "type": "State",
+          "meaning": "Source's reported connector status assessment for electrical isolation and connector status; unknown/not_assessed distinct from unavailable or rejected.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": [
+            "unknown",
+            "not_assessed",
+            "available",
+            "unavailable",
+            "degraded",
+            "accepted",
+            "rejected",
+            "pending"
+          ]
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "meaning": "Opaque identifier or typed reference to evidence for electrical isolation and connector status; resolve in named source/profile authority.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Pinned profile vocabulary and calibration review",
+        "Independent interoperability and qualification"
+      ],
+      "standards_families": [
+        "ISO26262",
+        "ISO15118"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of electrical isolation and connector status observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
+    },
+    {
+      "id": "VD-18",
+      "title": "Battery thermal and cell imbalance evidence",
+      "repo": "OAIF",
+      "number": 468,
+      "url": "https://github.com/zarc-labs/OAIF/issues/468",
+      "scope": "Represent aggregate temperature extrema and spread with measurement scope and unavailable handling.",
+      "source_acceptance": "Review domain semantics, positive/unavailable/refusal fixtures, independently assess edition-specific mapping and evidence; no live control authority.",
+      "related": "OA-N04; OAIF #448",
+      "path": "contracts/vehicle_domain_02.json",
+      "contract_id": "org.zarc_labs.oaif.collection.vehicle_domain_02",
+      "member": "battery_thermal_and_cell_imbalance_evidence_vd_18",
+      "event": "battery_thermal_and_cell_imbalance_evidence_vd_18_event",
+      "data_type": "TVD18Data",
+      "field_semantics": {
+        "pack_id": {
+          "type": "Id",
+          "meaning": "Opaque identifier or typed reference to pack for battery thermal and cell imbalance evidence; resolve in named source/profile authority.",
+          "unit": null,
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": null,
+          "vocabulary": null
+        },
+        "max_cell_temperature_c": {
+          "type": "Measure_Cel_Signed",
+          "meaning": "Maximum observed cell temperature within declared cell population and capture window.",
+          "unit": "Cel",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "-1000000000000000000",
+            "1000000000000000000"
+          ],
+          "vocabulary": null
+        },
+        "min_cell_temperature_c": {
+          "type": "Measure_Cel_Signed",
+          "meaning": "Minimum observed cell temperature within declared cell population and capture window.",
+          "unit": "Cel",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "-1000000000000000000",
+            "1000000000000000000"
+          ],
+          "vocabulary": null
+        },
+        "cell_voltage_spread_v": {
+          "type": "Measure_V_Nonnegative",
+          "meaning": "Observed or estimated cell voltage spread v for battery thermal and cell imbalance evidence, with exact representation and measurement context in pinned profile.",
+          "unit": "V",
+          "interpretation": "Profile defines admissible values, measurement method, applicability and loss/refusal behavior. No physical operating limit or authorization follows; absent knowledge is explicit unavailable, not zero.",
+          "required_when_available": true,
+          "range": [
+            "0",
+            "1000000000000000000"
+          ],
+          "vocabulary": null
+        }
+      },
+      "disposition": "DRAFT_OBSERVATION_CONTRACT",
+      "remaining": [
+        "Pinned profile vocabulary and calibration review",
+        "Independent interoperability and qualification"
+      ],
+      "standards_families": [
+        "VSS",
+        "ISO15118"
+      ],
+      "standard_mapping_status": "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE",
+      "explanation": {
+        "producer_role": "Authorized source or synthetic simulator of battery thermal and cell imbalance evidence observations.",
+        "consumer_role": "Engineering, monitoring or verification consumer with matching pinned semantic profile and authority.",
+        "available": "All domain fields required; source quality explicit; acceptance of representation does not validate physical correctness.",
+        "unavailable": "Explicit reason: never fabricate or infer zero.",
+        "event": "Optional notification of same observation; ordering, duplication and freshness depend on binding profile.",
+        "behavior_boundary": "Read-only declaration. No command, actuator authority, provisioning, configuration change or approval."
+      }
+    }
+  ]
+}

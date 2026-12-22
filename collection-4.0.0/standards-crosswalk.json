@@ -1,0 +1,2287 @@
+{
+  "format": "oaif.collection.standards-crosswalk/4.0.0",
+  "status": "RESEARCH_ONLY",
+  "source_review_date": "2026-12-22",
+  "edition_policy": "Public catalogue/document descriptions only, rolling portals not pinned normative editions. Verify licensed requirements, rights, jurisdiction, exact semantic differences, loss/refusal and independent evidence before admitting any binding.",
+  "families": {
+    "VSS": {
+      "name": "COVESA VSS",
+      "publisher_source": "https://covesa.github.io/vehicle_signal_specification/introduction/overview/",
+      "public_edition_evidence": "unversioned public overview",
+      "mapping_purpose": "Vehicle signal taxonomy, not concrete interface or transport",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "AUTOSAR": {
+      "name": "AUTOSAR Classic/Adaptive",
+      "publisher_source": "https://www.autosar.org/standards/adaptive-platform",
+      "public_edition_evidence": "rolling publisher portal",
+      "mapping_purpose": "Service/component and ARXML mapping, no wire equivalence",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "SOMEIP": {
+      "name": "AUTOSAR SOME/IP",
+      "publisher_source": "https://www.autosar.org/fileadmin/standards/R25-11/FO/AUTOSAR_FO_PRS_SOMEIPProtocol.pdf",
+      "public_edition_evidence": "R25-11 public document",
+      "mapping_purpose": "Service interaction and serialization evaluation",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "ISO15118": {
+      "name": "ISO 15118-20",
+      "publisher_source": "https://www.iso.org/standard/77845.html",
+      "public_edition_evidence": "2022 public catalogue",
+      "mapping_purpose": "EV/EVSE communication, not electrical qualification",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "ISO8855": {
+      "name": "ISO 8855",
+      "publisher_source": "https://www.iso.org/standard/51180.html",
+      "public_edition_evidence": "2011 public catalogue",
+      "mapping_purpose": "Vehicle dynamics vocabulary and reference frames",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "ISO23150": {
+      "name": "ISO 23150",
+      "publisher_source": "https://www.asam.net/fileadmin/Standards/OSI/ASAM_OSI_User-Guide_v3.5.0.html",
+      "public_edition_evidence": "edition not verified; referenced in OSI guide",
+      "mapping_purpose": "Sensor and fusion logical interface",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "ISO26262": {
+      "name": "ISO 26262 series",
+      "publisher_source": "https://www.iso.org/",
+      "public_edition_evidence": "part/edition not verified",
+      "mapping_purpose": "Functional safety process, no ASIL claim",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "ISO21448": {
+      "name": "ISO 21448",
+      "publisher_source": "https://www.iso.org/standard/77490.html",
+      "public_edition_evidence": "2022 public catalogue",
+      "mapping_purpose": "Intended functionality assurance",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "ISO21434": {
+      "name": "ISO/SAE 21434",
+      "publisher_source": "https://www.iso.org/standard/70918.html",
+      "public_edition_evidence": "2021 public catalogue",
+      "mapping_purpose": "Defensive lifecycle cybersecurity evidence",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "ISO24089": {
+      "name": "ISO 24089",
+      "publisher_source": "https://www.iso.org/standard/77796.html",
+      "public_edition_evidence": "2023 catalogue with amendment listed",
+      "mapping_purpose": "Update engineering and applicability evidence",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "UN155": {
+      "name": "UN Regulation 155",
+      "publisher_source": "https://unece.org/",
+      "public_edition_evidence": "edition and jurisdiction not verified",
+      "mapping_purpose": "Cybersecurity management regulatory review",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "UN156": {
+      "name": "UN Regulation 156",
+      "publisher_source": "https://unece.org/",
+      "public_edition_evidence": "edition and jurisdiction not verified",
+      "mapping_purpose": "Software update management regulatory review",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "J1939": {
+      "name": "SAE J1939 family",
+      "publisher_source": "https://saemobilus.sae.org/standards/j193911_201209-physical-layer-250-kbps-twisted-shielded-pair",
+      "public_edition_evidence": "series editions not verified",
+      "mapping_purpose": "Commercial vehicle communications",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "ISOBUS": {
+      "name": "ISO 11783-1",
+      "publisher_source": "https://www.iso.org/standard/57556.html",
+      "public_edition_evidence": "2017 public catalogue",
+      "mapping_purpose": "Agricultural and forestry equipment communication",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "OBD": {
+      "name": "ISO 15031 and regional OBD families",
+      "publisher_source": "https://www.iso.org/",
+      "public_edition_evidence": "parts and editions not verified",
+      "mapping_purpose": "Emissions diagnostic vocabulary",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "UDS": {
+      "name": "ISO 14229 and ISO 13400",
+      "publisher_source": "https://www.iso.org/",
+      "public_edition_evidence": "parts and editions not verified",
+      "mapping_purpose": "Authorized diagnostic data description and transport mapping",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "ASAMMCD": {
+      "name": "ASAM MCD-2 MC / ODX / MDF",
+      "publisher_source": "https://www.asam.net/standards/detail/mcd-2-mc/",
+      "public_edition_evidence": "MCD-2 MC 1.7.1 catalogue; other editions not verified",
+      "mapping_purpose": "Measurement, diagnostic and dataset metadata",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "OSI": {
+      "name": "ASAM OSI",
+      "publisher_source": "https://www.asam.net/fileadmin/Standards/OSI/ASAM_OSI_User-Guide_v3.5.0.html",
+      "public_edition_evidence": "3.5.0 guide; not latest claim",
+      "mapping_purpose": "Simulation component and sensor models",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "OPENDRIVE": {
+      "name": "ASAM OpenDRIVE",
+      "publisher_source": "https://www.asam.net/standards/detail/opendrive/",
+      "public_edition_evidence": "1.9.0 catalogue",
+      "mapping_purpose": "Static road network representation",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "OPENSCENARIO": {
+      "name": "ASAM OpenSCENARIO",
+      "publisher_source": "https://publications.pages.asam.net/standards/ASAM_OpenSCENARIO/ASAM_OpenSCENARIO_XML/v1.3.1/00_preface/01_introduction.html",
+      "public_edition_evidence": "XML 1.3.1 introduction; DSL edition not verified",
+      "mapping_purpose": "Dynamic scenario exchange",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "DDS": {
+      "name": "OMG DDS / XTypes",
+      "publisher_source": "https://www.omg.org/spec/DDS-XTypes/",
+      "public_edition_evidence": "XTypes 1.3 formal; 1.4 beta listed",
+      "mapping_purpose": "Type evolution, QoS and independent mapping",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "FMI": {
+      "name": "FMI / SSP",
+      "publisher_source": "https://fmi-standard.org/about/",
+      "public_edition_evidence": "edition not pinned by overview",
+      "mapping_purpose": "Simulation types and system connection structure",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "ANDROID": {
+      "name": "Android Automotive VHAL",
+      "publisher_source": "https://source.android.com/docs/automotive",
+      "public_edition_evidence": "rolling publisher portal",
+      "mapping_purpose": "Vehicle property and application boundary",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "V2X": {
+      "name": "ETSI ITS / SAE J2735 / 3GPP V2X",
+      "publisher_source": "https://www.etsi.org/deliver/etsi_ts/122100_122199/122185/17.00.00_60/ts_122185v170000p.pdf",
+      "public_edition_evidence": "3GPP TS 22.185 Release 17 example; others not pinned",
+      "mapping_purpose": "Regional V2X semantics and bearer applicability",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "PTP": {
+      "name": "IEEE 802.1AS / 1588",
+      "publisher_source": "https://www.ieee802.org/1/pages/802.1as.html",
+      "public_edition_evidence": "public overview; specific edition not verified",
+      "mapping_purpose": "Time correlation and uncertainty",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "GNSS": {
+      "name": "GNSS and geospatial reference profiles",
+      "publisher_source": "https://www.asam.net/standards/detail/opendrive/",
+      "public_edition_evidence": "GNSS edition not verified",
+      "mapping_purpose": "Coordinate datum, navigation and map mapping",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "ECALL": {
+      "name": "Regional emergency call / eCall",
+      "publisher_source": "https://transport.ec.europa.eu/",
+      "public_edition_evidence": "regional edition not verified",
+      "mapping_purpose": "Assistance status and lawful data handling",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "SYSML": {
+      "name": "OMG SysML / ReqIF",
+      "publisher_source": "https://www.omg.org/",
+      "public_edition_evidence": "edition not verified",
+      "mapping_purpose": "Engineering model/requirements trace",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "ROS": {
+      "name": "ROS 2",
+      "publisher_source": "https://design.ros2.org/articles/actions.html",
+      "public_edition_evidence": "rolling design article",
+      "mapping_purpose": "Robotic interaction patterns, no robot authority",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "AI": {
+      "name": "ONNX and accelerator interchange",
+      "publisher_source": "https://onnx.ai/onnx/repo-docs/IR.html",
+      "public_edition_evidence": "rolling IR documentation",
+      "mapping_purpose": "Model data, shapes and evaluation",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    },
+    "REGIONAL": {
+      "name": "Worldwide OEM and regional targets",
+      "publisher_source": "../bindings/catalog.json",
+      "public_edition_evidence": "inherited parent catalog",
+      "mapping_purpose": "Regional proprietary mappings evidence gated",
+      "conformance": "NOT_ASSESSED",
+      "rights": "NOT_RECORDED"
+    }
+  },
+  "inherited_binding_targets": [
+    {
+      "id": "RFC-8259",
+      "name": "JSON",
+      "layer": "data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.rfc-editor.org/rfc/rfc8259",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-01",
+        "FUT-WP-OA-06"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "XML-1-0",
+      "name": "XML",
+      "layer": "data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.w3.org/TR/xml/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-01",
+        "FUT-WP-OA-06"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "RFC-8949",
+      "name": "CBOR",
+      "layer": "data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.rfc-editor.org/rfc/rfc8949",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-01",
+        "FUT-WP-OA-06"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "PROTOBUF",
+      "name": "Protocol Buffers",
+      "layer": "data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://protobuf.dev/programming-guides/encoding/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-01",
+        "FUT-WP-OA-06"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "MSGPACK",
+      "name": "MessagePack",
+      "layer": "data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://github.com/msgpack/msgpack/blob/master/spec.md",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-01",
+        "FUT-WP-OA-06"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "CAN-CLASSIC",
+      "name": "Classical CAN payload",
+      "layer": "vehicle_network",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.can-cia.org/can-knowledge/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-08",
+        "FUT-WP-ZA-06",
+        "VD-25",
+        "VD-30"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "MODBUS",
+      "name": "Modbus",
+      "layer": "industrial",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://modbus.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-X-04",
+        "ST-N28"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "HTTP-OPENAPI",
+      "name": "HTTP/1.1 + OpenAPI",
+      "layer": "application",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://spec.openapis.org/oas/v3.1.1.html",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-02",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "CLOUDEVENTS",
+      "name": "CloudEvents",
+      "layer": "event",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://github.com/cloudevents/spec/tree/v1.0.2/cloudevents",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-03",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "AUTOSAR-CLASSIC",
+      "name": "AUTOSAR Classic / ARXML",
+      "layer": "automotive_model",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.autosar.org/standards/classic-platform/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "AUTOSAR-ADAPTIVE",
+      "name": "AUTOSAR Adaptive / ARXML",
+      "layer": "automotive_model",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.autosar.org/standards/adaptive-platform/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "AUTOSAR-FO",
+      "name": "AUTOSAR Foundation / SOME/IP",
+      "layer": "vehicle_network",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.autosar.org/standards/foundation/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-08",
+        "FUT-WP-ZA-06",
+        "VD-25",
+        "VD-30"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "IFEX",
+      "name": "COVESA IFEX",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://covesa.github.io/ifex/specification/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "VSS",
+      "name": "COVESA VSS",
+      "layer": "vehicle_data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://covesa.github.io/vehicle_signal_specification/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "VISS",
+      "name": "COVESA VISS",
+      "layer": "vehicle_data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://github.com/COVESA/vehicle-information-service-specification",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "USERVICES",
+      "name": "COVESA uServices",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://github.com/COVESA/uservices",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "UPROTOCOL",
+      "name": "Eclipse uProtocol",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://uprotocol.org/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "SCORE",
+      "name": "Eclipse S-CORE",
+      "layer": "automotive_model",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://eclipse.dev/score/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ECLIPSE-AAF",
+      "name": "Eclipse Automotive API Framework",
+      "layer": "automotive_model",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://projects.eclipse.org/projects/automotive.autoapiframework",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "FRANCA",
+      "name": "Franca IDL and CommonAPI",
+      "layer": "automotive_model",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://github.com/franca/franca",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "YORIITO",
+      "name": "JASPAR Yoriito Vehicle API",
+      "layer": "vehicle_data",
+      "regions": [
+        "Japan",
+        "global"
+      ],
+      "reference": "https://yoriito.dev/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "AGL",
+      "name": "Automotive Grade Linux interfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "global",
+        "Japan"
+      ],
+      "reference": "https://www.automotivelinux.org/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ANDROID-VHAL",
+      "name": "Android Automotive VHAL",
+      "layer": "vehicle_data",
+      "regions": [
+        "global",
+        "North America"
+      ],
+      "reference": "https://source.android.com/docs/automotive/vhal",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "AIDL",
+      "name": "Android AIDL",
+      "layer": "component",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://source.android.com/docs/core/architecture/aidl",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-07",
+        "XR-N02"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "SOAFEE",
+      "name": "SOAFEE automotive deployment interfaces",
+      "layer": "component",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.soafee.io/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-07",
+        "XR-N02"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "CAN-FD",
+      "name": "CAN FD",
+      "layer": "vehicle_network",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.can-cia.org/can-knowledge/can-fd-the-basic-idea",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-08",
+        "FUT-WP-ZA-06",
+        "VD-25",
+        "VD-30"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "CAN-XL",
+      "name": "CAN XL",
+      "layer": "vehicle_network",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.can-cia.org/can-knowledge/can-xl",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-08",
+        "FUT-WP-ZA-06",
+        "VD-25",
+        "VD-30"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "DBC",
+      "name": "DBC signal database",
+      "layer": "vehicle_network",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.vector.com/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-08",
+        "FUT-WP-ZA-06",
+        "VD-25",
+        "VD-30"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "LIN",
+      "name": "LIN / LDF",
+      "layer": "vehicle_network",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.lin-cia.org/standards",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-08",
+        "FUT-WP-ZA-06",
+        "VD-25",
+        "VD-30"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "FLEXRAY",
+      "name": "FlexRay / FIBEX",
+      "layer": "vehicle_network",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.asam.net/standards/detail/mcd-2-net/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-08",
+        "FUT-WP-ZA-06",
+        "VD-25",
+        "VD-30"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "CANOPEN",
+      "name": "CANopen / CiA 301",
+      "layer": "industrial",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.can-cia.org/can-knowledge/canopen",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-X-04",
+        "ST-N28"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "J1939",
+      "name": "SAE J1939",
+      "layer": "vehicle_network",
+      "regions": [
+        "global",
+        "North America"
+      ],
+      "reference": "https://www.sae.org/standards/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-08",
+        "FUT-WP-ZA-06",
+        "VD-25",
+        "VD-30"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "FMS",
+      "name": "Fleet Management System standard",
+      "layer": "vehicle_data",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.fms-standard.com/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ISOBUS",
+      "name": "ISO 11783 / ISOBUS",
+      "layer": "vehicle_network",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.aef-online.org/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-08",
+        "FUT-WP-ZA-06",
+        "VD-25",
+        "VD-30"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "AUTOMOTIVE-ETH",
+      "name": "Automotive Ethernet / OPEN Alliance",
+      "layer": "vehicle_network",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://opensig.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-08",
+        "FUT-WP-ZA-06",
+        "VD-25",
+        "VD-30"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "TSN",
+      "name": "IEEE 802.1 Time-Sensitive Networking",
+      "layer": "vehicle_network",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://1.ieee802.org/tsn/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-08",
+        "FUT-WP-ZA-06",
+        "VD-25",
+        "VD-30"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "PTP",
+      "name": "IEEE 1588 PTP and 802.1AS",
+      "layer": "timing",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://standards.ieee.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "VD-30",
+        "FUT-WP-ZA-02"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "UDS",
+      "name": "ISO 14229 UDS",
+      "layer": "diagnostic",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.iso.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "VD-27",
+        "ZA-N09"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "DOIP",
+      "name": "ISO 13400 DoIP",
+      "layer": "diagnostic",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.iso.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "VD-27",
+        "ZA-N09"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ODX",
+      "name": "ASAM ODX",
+      "layer": "diagnostic",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.asam.net/standards/detail/mcd-2-d/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "VD-27",
+        "ZA-N09"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OTX",
+      "name": "ASAM OTX",
+      "layer": "diagnostic",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.asam.net/standards/detail/otx-extensions/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "VD-27",
+        "ZA-N09"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "SOVD",
+      "name": "ASAM SOVD",
+      "layer": "diagnostic",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.asam.net/standards/detail/sovd/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "VD-27",
+        "ZA-N09"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "XCP",
+      "name": "ASAM XCP",
+      "layer": "measurement",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.asam.net/standards/detail/mcd-1-xcp/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "VD-28",
+        "VD-26"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "A2L",
+      "name": "ASAM MCD-2 MC / A2L",
+      "layer": "measurement",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.asam.net/standards/detail/mcd-2-mc/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "VD-28",
+        "VD-26"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "MDF",
+      "name": "ASAM MDF",
+      "layer": "measurement",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.asam.net/standards/detail/mdf/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "VD-28",
+        "VD-26"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "DDS",
+      "name": "OMG DDS / DDS-XTypes / RTPS",
+      "layer": "distributed",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.omg.org/spec/DDS/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-06",
+        "FUT-WP-OA-03"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OMG-IDL",
+      "name": "OMG IDL",
+      "layer": "data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.omg.org/spec/IDL/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-01",
+        "FUT-WP-OA-06"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ZENOH",
+      "name": "Eclipse Zenoh",
+      "layer": "distributed",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://zenoh.io/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-06",
+        "FUT-WP-OA-03"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ROS2",
+      "name": "ROS 2 interfaces / actions",
+      "layer": "robotics",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://docs.ros.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-10",
+        "EM-N04"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OPCUA",
+      "name": "OPC UA and companion models",
+      "layer": "industrial",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://opcfoundation.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-X-04",
+        "ST-N28"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ETHERCAT",
+      "name": "EtherCAT",
+      "layer": "industrial",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.ethercat.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-X-04",
+        "ST-N28"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "PROFINET",
+      "name": "PROFINET",
+      "layer": "industrial",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.profibus.com/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-X-04",
+        "ST-N28"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ETHERNET-IP",
+      "name": "EtherNet/IP / CIP",
+      "layer": "industrial",
+      "regions": [
+        "global",
+        "North America"
+      ],
+      "reference": "https://www.odva.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-X-04",
+        "ST-N28"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "MQTT",
+      "name": "MQTT 3.1.1 / 5.0",
+      "layer": "event",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://mqtt.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-03",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "AMQP",
+      "name": "AMQP 1.0",
+      "layer": "event",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.amqp.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-03",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "COAP",
+      "name": "CoAP RFC 7252",
+      "layer": "application",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.rfc-editor.org/rfc/rfc7252",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-02",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ASYNCAPI",
+      "name": "AsyncAPI",
+      "layer": "event",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.asyncapi.com/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-03",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "GRPC",
+      "name": "gRPC",
+      "layer": "application",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://grpc.io/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-02",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "GRAPHQL",
+      "name": "GraphQL",
+      "layer": "application",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://spec.graphql.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-02",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "WOT",
+      "name": "W3C WoT Thing Description",
+      "layer": "iot",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.w3.org/TR/wot-thing-description11/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-09",
+        "ZA-N21"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "WEBSOCKET",
+      "name": "WebSocket RFC 6455",
+      "layer": "application",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.rfc-editor.org/rfc/rfc6455",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-02",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "QUIC",
+      "name": "QUIC / HTTP/3",
+      "layer": "distributed",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.rfc-editor.org/rfc/rfc9000",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-06",
+        "FUT-WP-OA-03"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "TCP",
+      "name": "TCP RFC 9293",
+      "layer": "distributed",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.rfc-editor.org/rfc/rfc9293",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-06",
+        "FUT-WP-OA-03"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "UDP",
+      "name": "UDP RFC 768",
+      "layer": "distributed",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.rfc-editor.org/rfc/rfc768",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-06",
+        "FUT-WP-OA-03"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "BLE",
+      "name": "Bluetooth LE / GATT",
+      "layer": "iot",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.bluetooth.com/specifications/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-09",
+        "ZA-N21"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "MATTER",
+      "name": "Matter / Thread",
+      "layer": "iot",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://csa-iot.org/all-solutions/matter/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-09",
+        "ZA-N21"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "LWM2M",
+      "name": "OMA LwM2M",
+      "layer": "iot",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://openmobilealliance.org/specifications/lwm2m",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-09",
+        "ZA-N21"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "LORAWAN",
+      "name": "LoRaWAN",
+      "layer": "iot",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://lora-alliance.org/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-09",
+        "ZA-N21"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "YANG",
+      "name": "IETF YANG / NETCONF / RESTCONF",
+      "layer": "data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.rfc-editor.org/rfc/rfc7950",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-01",
+        "FUT-WP-OA-06"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "AVRO",
+      "name": "Apache Avro",
+      "layer": "data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://avro.apache.org/docs/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-01",
+        "FUT-WP-OA-06"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "FLATBUFFERS",
+      "name": "FlatBuffers",
+      "layer": "data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://flatbuffers.dev/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-01",
+        "FUT-WP-OA-06"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "CAPNP",
+      "name": "Cap'n Proto",
+      "layer": "data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://capnproto.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-01",
+        "FUT-WP-OA-06"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ARROW",
+      "name": "Apache Arrow",
+      "layer": "data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://arrow.apache.org/docs/format/Columnar.html",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-01",
+        "FUT-WP-OA-06"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "PARQUET",
+      "name": "Apache Parquet",
+      "layer": "data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://parquet.apache.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-01",
+        "FUT-WP-OA-06"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "HDF5",
+      "name": "HDF5",
+      "layer": "data",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.hdfgroup.org/solutions/hdf5/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-01",
+        "FUT-WP-OA-06"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ONNX",
+      "name": "ONNX",
+      "layer": "ai_hpc",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://onnx.ai/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-01",
+        "FUT-WP-ZA-04"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "DLPACK",
+      "name": "DLPack",
+      "layer": "ai_hpc",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://dmlc.github.io/dlpack/latest/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-01",
+        "FUT-WP-ZA-04"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "SYCL",
+      "name": "SYCL",
+      "layer": "ai_hpc",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://registry.khronos.org/SYCL/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-01",
+        "FUT-WP-ZA-04"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OPENCL",
+      "name": "OpenCL",
+      "layer": "ai_hpc",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://registry.khronos.org/OpenCL/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-01",
+        "FUT-WP-ZA-04"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "VULKAN",
+      "name": "Vulkan compute",
+      "layer": "ai_hpc",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://registry.khronos.org/vulkan/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-01",
+        "FUT-WP-ZA-04"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "CUDA",
+      "name": "NVIDIA CUDA",
+      "layer": "ai_hpc",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://docs.nvidia.com/cuda/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-01",
+        "FUT-WP-ZA-04"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ROCM",
+      "name": "AMD ROCm/HIP",
+      "layer": "ai_hpc",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://rocm.docs.amd.com/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-01",
+        "FUT-WP-ZA-04"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "MPI",
+      "name": "MPI",
+      "layer": "ai_hpc",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.mpi-forum.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ZA-01",
+        "FUT-WP-ZA-04"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "C-ABI",
+      "name": "C ABI / POSIX / shared memory",
+      "layer": "component",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://pubs.opengroup.org/onlinepubs/9799919799/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-07",
+        "XR-N02"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "RUST-FFI",
+      "name": "Rust FFI",
+      "layer": "component",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://doc.rust-lang.org/nomicon/ffi.html",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-07",
+        "XR-N02"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "WIT-WASI",
+      "name": "WebAssembly component model / WIT / WASI",
+      "layer": "component",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://component-model.bytecodealliance.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-OA-07",
+        "XR-N02"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "FMI",
+      "name": "FMI / SSP",
+      "layer": "simulation",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://fmi-standard.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ST-04",
+        "ST-N26"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OSI",
+      "name": "ASAM OSI",
+      "layer": "simulation",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.asam.net/standards/detail/osi/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ST-04",
+        "ST-N26"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OPENSCENARIO",
+      "name": "ASAM OpenSCENARIO / OpenDRIVE",
+      "layer": "simulation",
+      "regions": [
+        "global",
+        "Europe"
+      ],
+      "reference": "https://www.asam.net/standards/detail/openscenario-xml/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ST-04",
+        "ST-N26"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "REQIF",
+      "name": "OMG ReqIF",
+      "layer": "engineering",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.omg.org/spec/ReqIF/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-ST-07",
+        "XR-N04"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "MCP",
+      "name": "Model Context Protocol",
+      "layer": "agent",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://modelcontextprotocol.io/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-X-05",
+        "FUT-WP-OA-11"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "A2A",
+      "name": "Agent2Agent protocol",
+      "layer": "agent",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://a2a-protocol.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "FUT-WP-X-05",
+        "FUT-WP-OA-11"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OCPP",
+      "name": "Open Charge Point Protocol",
+      "layer": "charging",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://openchargealliance.org/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "OA-N07",
+        "VD-31"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ISO15118",
+      "name": "ISO 15118",
+      "layer": "charging",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.iso.org/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N07",
+        "VD-31"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "CHADEMO",
+      "name": "CHAdeMO",
+      "layer": "charging",
+      "regions": [
+        "Japan",
+        "global"
+      ],
+      "reference": "https://www.chademo.com/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N07",
+        "VD-31"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "GBT-CHARGING",
+      "name": "China GB/T vehicle charging family",
+      "layer": "charging",
+      "regions": [
+        "China"
+      ],
+      "reference": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=6ECF725CD2BCCA2819082279F6B2E243",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N07",
+        "VD-31"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "ETSI-ITS",
+      "name": "ETSI ITS CAM/DENM",
+      "layer": "v2x",
+      "regions": [
+        "Europe",
+        "global"
+      ],
+      "reference": "https://www.etsi.org/technologies/automotive-intelligent-transport",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "OA-N19",
+        "EM-N11"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "SAE-J2735",
+      "name": "SAE J2735 V2X",
+      "layer": "v2x",
+      "regions": [
+        "North America",
+        "global"
+      ],
+      "reference": "https://www.sae.org/standards/",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "OA-N19",
+        "EM-N11"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "3GPP-V2X",
+      "name": "3GPP LTE/NR-V2X",
+      "layer": "v2x",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.3gpp.org/ftp/Specs/archive/23_series/23.285/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N19",
+        "EM-N11"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "CHINA-LTE-V2X",
+      "name": "GB/T 45315-2025 LTE-V2X information interaction",
+      "layer": "v2x",
+      "regions": [
+        "China"
+      ],
+      "reference": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=DA93D8B41BB17EC99CA5BEE63EBAC504",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N19",
+        "EM-N11"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "INDIA-AIS140",
+      "name": "AIS-140 vehicle tracking / backend interface",
+      "layer": "vehicle_data",
+      "regions": [
+        "India"
+      ],
+      "reference": "https://morth.gov.in/sites/default/files/ASI/14201910518PMAIS-140_0.pdf",
+      "parent_state": "EXECUTABLE_SLICE",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "VD-25"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "KOREA-TTA-ITS",
+      "name": "Korean TTA ITS / connected vehicle profiles",
+      "layer": "v2x",
+      "regions": [
+        "South Korea"
+      ],
+      "reference": "https://www.tta.or.kr/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N19",
+        "EM-N11"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-EU-PASSENGER-OEM",
+      "name": "European passenger car OEM interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "Europe",
+        "global"
+      ],
+      "reference": "https://developer.mercedes-benz.com/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-NA-PASSENGER-OEM",
+      "name": "North American passenger and light-truck OEM interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "North America",
+        "global"
+      ],
+      "reference": "https://developer.gm.com/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-JP-PASSENGER-OEM",
+      "name": "Japanese passenger and commercial OEM interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "Japan",
+        "global"
+      ],
+      "reference": "https://global.toyota/en/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-KR-PASSENGER-OEM",
+      "name": "Korean OEM and mobility software interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "South Korea",
+        "global"
+      ],
+      "reference": "https://www.hyundai.com/worldwide/en",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-CN-PASSENGER-OEM",
+      "name": "Chinese OEM interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "China",
+        "global"
+      ],
+      "reference": "https://www.bydglobal.com/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-IN-PASSENGER-OEM",
+      "name": "Indian OEM interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "India",
+        "global"
+      ],
+      "reference": "https://www.mahindra.com/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-COMMERCIAL-VEHICLE",
+      "name": "Commercial and specialty vehicle interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.daimlertruck.com/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-TIER1-SUPPLIER",
+      "name": "Tier 1 supplier interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.bosch-mobility.com/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-SILICON-COMPUTING",
+      "name": "Semiconductor and compute platform interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://developer.nvidia.com/drive",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-ENGINEERING-TOOLCHAIN",
+      "name": "Engineering and toolchain interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.vector.com/int/en/products/products-a-z/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-OS-MIDDLEWARE",
+      "name": "Operating system and middleware interface evaluation surfaces",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://www.autosar.org/standards/classic-platform",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-AFRICA-ECOSYSTEM",
+      "name": "African automotive ecosystem interface evaluation scope",
+      "layer": "automotive_model",
+      "regions": [
+        "Africa"
+      ],
+      "reference": "https://github.com/zarc-labs/OAIF/blob/main/research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-LATIN-AMERICA-ECOSYSTEM",
+      "name": "Latin American automotive ecosystem interface evaluation scope",
+      "layer": "automotive_model",
+      "regions": [
+        "Latin America"
+      ],
+      "reference": "https://github.com/zarc-labs/OAIF/blob/main/research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-MIDDLE-EAST-ECOSYSTEM",
+      "name": "Middle East automotive ecosystem interface evaluation scope",
+      "layer": "automotive_model",
+      "regions": [
+        "Middle East"
+      ],
+      "reference": "https://github.com/zarc-labs/OAIF/blob/main/research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-OCEANIA-ECOSYSTEM",
+      "name": "Oceanian automotive ecosystem interface evaluation scope",
+      "layer": "automotive_model",
+      "regions": [
+        "Oceania"
+      ],
+      "reference": "https://github.com/zarc-labs/OAIF/blob/main/research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-SOUTHEAST-ASIA-ECOSYSTEM",
+      "name": "Southeast Asian automotive ecosystem interface evaluation scope",
+      "layer": "automotive_model",
+      "regions": [
+        "Southeast Asia"
+      ],
+      "reference": "https://github.com/zarc-labs/OAIF/blob/main/research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-GLOBAL-EMERGING-ECOSYSTEM",
+      "name": "Global emerging ecosystem and standards body interface evaluation scope",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://github.com/zarc-labs/OAIF/blob/main/research/oem-interface-evaluation-2026-12-20/oem-interface-evaluation.json",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    },
+    {
+      "id": "OEMIF-PACKAGE-INDEX-EVIDENCE",
+      "name": "Public package index evidence for OEM-adjacent interface packages",
+      "layer": "automotive_model",
+      "regions": [
+        "global"
+      ],
+      "reference": "https://pypi.org/simple/",
+      "parent_state": "PLANNED_NOT_TESTED",
+      "candidate_feature_ids": [
+        "OA-N01",
+        "OA-N02",
+        "OA-N04",
+        "FUT-WP-OA-08"
+      ],
+      "collection_mapping": "NOT_VERIFIED",
+      "qualification": "NOT_ASSESSED"
+    }
+  ]
+}

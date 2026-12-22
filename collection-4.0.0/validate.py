@@ -67,6 +67,12 @@ def check_typed(contract, typ, value):
         if spec["kind"] == "record":
             for key, v in value.items():
                 check_typed(contract, spec["fields"][key]["type"], v)
+            if "max_cell_temperature_c" in value and "min_cell_temperature_c" in value:
+                from fractions import Fraction
+                require(Fraction(value["min_cell_temperature_c"]) <= Fraction(value["max_cell_temperature_c"]), "temperature extrema inverted")
+            if "heading_deg" in value:
+                from fractions import Fraction
+                require(0 <= Fraction(value["heading_deg"]) < 360, "heading outside [0,360)")
             if "covered_scenarios" in value and "target_scenarios" in value:
                 require(int(value["covered_scenarios"]) <= int(value["target_scenarios"]), "covered exceeds target")
         elif spec["kind"] == "sequence":
@@ -89,8 +95,14 @@ def refused(contract, member, payload):
 def main():
     m = read_json(HERE / "manifest.json")
     expected = {f"{prefix}-N{i:02}" for prefix, count in (("OA",25),("ZA",25),("ST",40),("XR",15),("EM",18)) for i in range(1,count+1)}
+    expected |= {f"VD-{i:02}" for i in range(1,37)}
     expected |= {f"FUT-WP-{prefix}-{i:02}" for prefix,count in (("OA",12),("ZA",14),("ST",14),("X",6)) for i in range(1,count+1)}
     require(len(m["feature_ids"]) == len(expected) and set(m["feature_ids"]) == expected, "manifest feature census mismatch")
+    cross = read_json(HERE / m["standards_register"])
+    families = cross["families"]
+    inherited = read_json(args.oaif_root / "bindings/catalog.json")["entries"]
+    require({e["id"] for e in cross["inherited_binding_targets"]} == {e["id"] for e in inherited} and len(cross["inherited_binding_targets"]) == len(inherited), "inherited target census mismatch")
+    require(all(set(e["candidate_feature_ids"]) <= expected and e["candidate_feature_ids"] for e in cross["inherited_binding_targets"]), "unresolved inherited target mapping")
     contracts = {}
     for rel in m["contract_paths"]:
         require(rel not in contracts, f"duplicate contract path: {rel}")
@@ -107,6 +119,8 @@ def main():
             ident = item["id"]
             require(ident not in seen and item["url"] not in urls and item["scope"] and item["source_acceptance"], f"bad trace {ident}")
             require(item["disposition"] == "DRAFT_OBSERVATION_CONTRACT", f"unsupported disposition: {ident}")
+            require(item["standards_families"] and set(item["standards_families"]) <= set(families), f"missing standards mapping {ident}")
+            require(item["explanation"]["behavior_boundary"] and item["standard_mapping_status"] == "CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE", "bad explanation")
             seen.add(ident)
             urls.add(item["url"])
             contract = contracts[item["path"]]
@@ -115,10 +129,11 @@ def main():
             fields = contract["types"][data_type]["fields"]
             require(set(fields) == set(item["field_semantics"]), f"field trace mismatch {ident}")
             require(all(v["required"] and item["field_semantics"][k]["type"] == v["type"] for k,v in fields.items()), f"field declaration mismatch {ident}")
+            require(all(item["field_semantics"][k]["meaning"] and item["field_semantics"][k]["interpretation"] for k in fields), f"missing field explanation {ident}")
             member, event = item["member"], item["event"]
             require(contract["members"][member]["kind"] == "property" and contract["members"][member]["access"] == "read", "observation not read-only")
             require(contract["members"][event]["kind"] == "event" and contract["members"][member]["type"] == contract["members"][event]["type"], "event type mismatch")
-            envelope = {"subject_id":"synthetic:subject", "source_id":"synthetic:source", "source_revision":"1.0.0", "clock_id":"synthetic:monotonic", "observed_at_ns":"1"}
+            envelope = {"subject_id":"synthetic:subject", "source_id":"synthetic:source", "source_revision":"1.0.0", "clock_id":"synthetic:monotonic", "observed_at_ns":"1","semantic_profile_ref":"synthetic:profile","semantic_profile_digest":"00"*32,"observation_quality":"simulated"}
             data = sample(contract, data_type)
             available = {**envelope,"content":{"tag":"available","value":data}}
             unavailable = {**envelope,"content":{"tag":"unavailable","value":{"reason":"not_assessed"}}}
@@ -132,6 +147,8 @@ def main():
                 variants = [
                     {**available,"unexpected":True},
                     {**available,"subject_id":""},
+                    {**available,"semantic_profile_digest":"00"},
+                    {**available,"observation_quality":"invented"},
                     {**envelope,"content":{"tag":"unavailable","value":{"reason":"invented"}}},
                     {**envelope,"content":{"tag":"available","value":{}}},
                     {**envelope,"content":{"tag":"future_unknown","value":{}}},

@@ -129,6 +129,18 @@
         "evidence_ref": {
           "type": "Id",
           "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
         }
       }
     },
@@ -208,6 +220,18 @@
         "evidence_ref": {
           "type": "Id",
           "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
         }
       }
     },
@@ -278,6 +302,18 @@
         "evidence_ref": {
           "type": "Id",
           "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
         }
       }
     },
@@ -339,6 +375,18 @@
         "evidence_ref": {
           "type": "Id",
           "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
         }
       }
     },
@@ -400,6 +448,18 @@
         "evidence_ref": {
           "type": "Id",
           "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
         }
       }
     },
@@ -474,6 +534,18 @@
         "evidence_ref": {
           "type": "Id",
           "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
         }
       }
     },
@@ -539,6 +611,18 @@
         "evidence_ref": {
           "type": "Id",
           "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
         }
       }
     },
@@ -609,6 +693,18 @@
         "evidence_ref": {
           "type": "Id",
           "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
         }
       }
     },
@@ -670,6 +766,18 @@
         "evidence_ref": {
           "type": "Id",
           "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
         }
       }
     },
@@ -735,7 +843,33 @@
         "evidence_ref": {
           "type": "Id",
           "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
         }
+      }
+    },
+    "Digest": {
+      "kind": "bytes",
+      "max_bytes": 32
+    },
+    "ObservationQuality": {
+      "kind": "enum",
+      "values": {
+        "measured": 0,
+        "estimated": 1,
+        "simulated": 2,
+        "reported": 3,
+        "unknown": 4
       }
     }
   },

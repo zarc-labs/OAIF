@@ -1,0 +1,933 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.vehicle_domain_02",
+  "version": "4.0.0",
+  "description": "Draft additional vehicle domain observations. No runtime or physical control authority.",
+  "types": {
+    "Id": {
+      "kind": "text",
+      "max_bytes": 240
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 160
+    },
+    "Digest": {
+      "kind": "bytes",
+      "max_bytes": 32
+    },
+    "Fraction": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1"
+      ],
+      "unit": "1"
+    },
+    "State": {
+      "kind": "enum",
+      "values": {
+        "unknown": 0,
+        "not_assessed": 1,
+        "available": 2,
+        "unavailable": 3,
+        "degraded": 4,
+        "accepted": 5,
+        "rejected": 6,
+        "pending": 7
+      }
+    },
+    "UnavailableReason": {
+      "kind": "enum",
+      "values": {
+        "not_supported": 0,
+        "not_observed": 1,
+        "stale": 2,
+        "not_authorized": 3,
+        "invalid_source": 4,
+        "not_assessed": 5
+      }
+    },
+    "Unavailable": {
+      "kind": "record",
+      "fields": {
+        "reason": {
+          "type": "UnavailableReason",
+          "required": true
+        },
+        "explanation": {
+          "type": "Label",
+          "required": false
+        }
+      }
+    },
+    "Measure_m_s_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "m/s"
+    },
+    "Measure_1_Signed": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "-1000000000000000000",
+        "1000000000000000000"
+      ],
+      "unit": "1"
+    },
+    "TVD10Data": {
+      "kind": "record",
+      "fields": {
+        "wheel_position": {
+          "type": "Label",
+          "required": true
+        },
+        "wheel_speed_mps": {
+          "type": "Measure_m_s_Nonnegative",
+          "required": true
+        },
+        "slip_estimate": {
+          "type": "Measure_1_Signed",
+          "required": true
+        },
+        "measurement_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TVD10Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TVD10Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TVD10Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TVD10Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
+        }
+      }
+    },
+    "TVD11Data": {
+      "kind": "record",
+      "fields": {
+        "brake_subsystem": {
+          "type": "Label",
+          "required": true
+        },
+        "observed_state": {
+          "type": "State",
+          "required": true
+        },
+        "driver_indication": {
+          "type": "Label",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TVD11Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TVD11Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TVD11Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TVD11Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
+        }
+      }
+    },
+    "Measure_deg_Signed": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "-1000000000000000000",
+        "1000000000000000000"
+      ],
+      "unit": "deg"
+    },
+    "Measure_mm_Signed": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "-1000000000000000000",
+        "1000000000000000000"
+      ],
+      "unit": "mm"
+    },
+    "TVD12Data": {
+      "kind": "record",
+      "fields": {
+        "component_position": {
+          "type": "Label",
+          "required": true
+        },
+        "steering_angle_deg": {
+          "type": "Measure_deg_Signed",
+          "required": true
+        },
+        "suspension_travel_mm": {
+          "type": "Measure_mm_Signed",
+          "required": true
+        },
+        "reference_frame": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TVD12Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TVD12Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TVD12Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TVD12Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
+        }
+      }
+    },
+    "TVD13Data": {
+      "kind": "record",
+      "fields": {
+        "transmission_kind": {
+          "type": "Label",
+          "required": true
+        },
+        "observed_gear": {
+          "type": "Label",
+          "required": true
+        },
+        "driveline_mode": {
+          "type": "Label",
+          "required": true
+        },
+        "availability": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TVD13Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TVD13Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TVD13Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TVD13Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
+        }
+      }
+    },
+    "Measure_L_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "L"
+    },
+    "TVD14Data": {
+      "kind": "record",
+      "fields": {
+        "fuel_kind": {
+          "type": "Label",
+          "required": true
+        },
+        "fuel_remaining_l": {
+          "type": "Measure_L_Nonnegative",
+          "required": true
+        },
+        "emissions_measurement_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "diagnostic_status": {
+          "type": "State",
+          "required": true
+        }
+      }
+    },
+    "TVD14Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TVD14Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TVD14Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TVD14Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
+        }
+      }
+    },
+    "Measure_Cel_Signed": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "-1000000000000000000",
+        "1000000000000000000"
+      ],
+      "unit": "Cel"
+    },
+    "Measure_kPa_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "kPa"
+    },
+    "TVD15Data": {
+      "kind": "record",
+      "fields": {
+        "fluid_circuit": {
+          "type": "Label",
+          "required": true
+        },
+        "fluid_temperature_c": {
+          "type": "Measure_Cel_Signed",
+          "required": true
+        },
+        "fluid_pressure_kpa": {
+          "type": "Measure_kPa_Nonnegative",
+          "required": true
+        },
+        "fluid_level_fraction": {
+          "type": "Fraction",
+          "required": true
+        }
+      }
+    },
+    "TVD15Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TVD15Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TVD15Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TVD15Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
+        }
+      }
+    },
+    "Measure_V_Nonnegative": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "0",
+        "1000000000000000000"
+      ],
+      "unit": "V"
+    },
+    "Measure_A_Signed": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "-1000000000000000000",
+        "1000000000000000000"
+      ],
+      "unit": "A"
+    },
+    "TVD16Data": {
+      "kind": "record",
+      "fields": {
+        "pack_id": {
+          "type": "Id",
+          "required": true
+        },
+        "state_of_charge": {
+          "type": "Fraction",
+          "required": true
+        },
+        "terminal_voltage_v": {
+          "type": "Measure_V_Nonnegative",
+          "required": true
+        },
+        "terminal_current_a": {
+          "type": "Measure_A_Signed",
+          "required": true
+        }
+      }
+    },
+    "TVD16Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TVD16Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TVD16Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TVD16Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
+        }
+      }
+    },
+    "TVD17Data": {
+      "kind": "record",
+      "fields": {
+        "electrical_domain": {
+          "type": "Label",
+          "required": true
+        },
+        "isolation_observation": {
+          "type": "State",
+          "required": true
+        },
+        "connector_status": {
+          "type": "State",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": true
+        }
+      }
+    },
+    "TVD17Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TVD17Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TVD17Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TVD17Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
+        }
+      }
+    },
+    "TVD18Data": {
+      "kind": "record",
+      "fields": {
+        "pack_id": {
+          "type": "Id",
+          "required": true
+        },
+        "max_cell_temperature_c": {
+          "type": "Measure_Cel_Signed",
+          "required": true
+        },
+        "min_cell_temperature_c": {
+          "type": "Measure_Cel_Signed",
+          "required": true
+        },
+        "cell_voltage_spread_v": {
+          "type": "Measure_V_Nonnegative",
+          "required": true
+        }
+      }
+    },
+    "TVD18Content": {
+      "kind": "union",
+      "variants": {
+        "available": "TVD18Data",
+        "unavailable": "Unavailable"
+      }
+    },
+    "TVD18Observation": {
+      "kind": "record",
+      "fields": {
+        "subject_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_id": {
+          "type": "Id",
+          "required": true
+        },
+        "source_revision": {
+          "type": "Id",
+          "required": true
+        },
+        "clock_id": {
+          "type": "Id",
+          "required": true
+        },
+        "observed_at_ns": {
+          "type": "uint64",
+          "required": true
+        },
+        "content": {
+          "type": "TVD18Content",
+          "required": true
+        },
+        "evidence_ref": {
+          "type": "Id",
+          "required": false
+        },
+        "semantic_profile_ref": {
+          "type": "Id",
+          "required": true
+        },
+        "semantic_profile_digest": {
+          "type": "Digest",
+          "required": true
+        },
+        "observation_quality": {
+          "type": "ObservationQuality",
+          "required": true
+        }
+      }
+    },
+    "ObservationQuality": {
+      "kind": "enum",
+      "values": {
+        "measured": 0,
+        "estimated": 1,
+        "simulated": 2,
+        "reported": 3,
+        "unknown": 4
+      }
+    }
+  },
+  "members": {
+    "wheel_speed_and_traction_observation_vd_10": {
+      "kind": "property",
+      "description": "Wheel speed and traction observation. Describe wheel-level observed speed and signed dimensionless slip with convention pinned by the measurement reference.",
+      "type": "TVD10Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "wheel_speed_and_traction_observation_vd_10_event": {
+      "kind": "event",
+      "description": "Optional change observation for wheel speed and traction observation; no delivery or timing guarantee.",
+      "type": "TVD10Observation",
+      "availability": "optional"
+    },
+    "brake_and_stability_system_state_observation_vd_11": {
+      "kind": "property",
+      "description": "Brake and stability-system state observation. Represent braking/stability/parking-brake status only; no brake or steering authority.",
+      "type": "TVD11Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "brake_and_stability_system_state_observation_vd_11_event": {
+      "kind": "event",
+      "description": "Optional change observation for brake and stability-system state observation; no delivery or timing guarantee.",
+      "type": "TVD11Observation",
+      "availability": "optional"
+    },
+    "steering_and_suspension_observations_vd_12": {
+      "kind": "property",
+      "description": "Steering and suspension observations. Report measured angle and suspension travel with sign/frame convention; no setpoints or control.",
+      "type": "TVD12Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "steering_and_suspension_observations_vd_12_event": {
+      "kind": "event",
+      "description": "Optional change observation for steering and suspension observations; no delivery or timing guarantee.",
+      "type": "TVD12Observation",
+      "availability": "optional"
+    },
+    "gear_transmission_and_driveline_observations_vd_13": {
+      "kind": "property",
+      "description": "Gear, transmission and driveline observations. Map transmission modes and unknown states without assuming a fixed gear vocabulary.",
+      "type": "TVD13Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "gear_transmission_and_driveline_observations_vd_13_event": {
+      "kind": "event",
+      "description": "Optional change observation for gear, transmission and driveline observations; no delivery or timing guarantee.",
+      "type": "TVD13Observation",
+      "availability": "optional"
+    },
+    "fuel_and_emissions_system_measurements_vd_14": {
+      "kind": "property",
+      "description": "Fuel and emissions system measurements. Report observed quantities and evidence; distinguish fuels and regulatory measurement procedures.",
+      "type": "TVD14Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "fuel_and_emissions_system_measurements_vd_14_event": {
+      "kind": "event",
+      "description": "Optional change observation for fuel and emissions system measurements; no delivery or timing guarantee.",
+      "type": "TVD14Observation",
+      "availability": "optional"
+    },
+    "lubrication_coolant_and_fluid_observations_vd_15": {
+      "kind": "property",
+      "description": "Lubrication, coolant and fluid observations. Identify coolant/lubricant fluid circuit and quantities; no operating limits asserted.",
+      "type": "TVD15Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "lubrication_coolant_and_fluid_observations_vd_15_event": {
+      "kind": "event",
+      "description": "Optional change observation for lubrication, coolant and fluid observations; no delivery or timing guarantee.",
+      "type": "TVD15Observation",
+      "availability": "optional"
+    },
+    "traction_battery_state_of_charge_and_electrical_observations_vd_16": {
+      "kind": "property",
+      "description": "Traction battery state of charge and electrical observations. Distinguish state of charge from state of health; signed current convention explicit in interface note.",
+      "type": "TVD16Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "traction_battery_state_of_charge_and_electrical_observations_vd_16_event": {
+      "kind": "event",
+      "description": "Optional change observation for traction battery state of charge and electrical observations; no delivery or timing guarantee.",
+      "type": "TVD16Observation",
+      "availability": "optional"
+    },
+    "electrical_isolation_and_connector_status_vd_17": {
+      "kind": "property",
+      "description": "Electrical isolation and connector status. Report assessment of isolation and connector status; never treat as electrical safety authorization.",
+      "type": "TVD17Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "electrical_isolation_and_connector_status_vd_17_event": {
+      "kind": "event",
+      "description": "Optional change observation for electrical isolation and connector status; no delivery or timing guarantee.",
+      "type": "TVD17Observation",
+      "availability": "optional"
+    },
+    "battery_thermal_and_cell_imbalance_evidence_vd_18": {
+      "kind": "property",
+      "description": "Battery thermal and cell imbalance evidence. Represent aggregate temperature extrema and spread with measurement scope and unavailable handling.",
+      "type": "TVD18Observation",
+      "access": "read",
+      "availability": "optional"
+    },
+    "battery_thermal_and_cell_imbalance_evidence_vd_18_event": {
+      "kind": "event",
+      "description": "Optional change observation for battery thermal and cell imbalance evidence; no delivery or timing guarantee.",
+      "type": "TVD18Observation",
+      "availability": "optional"
+    }
+  }
+}
