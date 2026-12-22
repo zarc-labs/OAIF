@@ -2,7 +2,7 @@
 
 **Branch: `4.0.0` · Development candidate · Not a normative or qualified release**
 
-The [OAIF 4.0.0 collection](../collection-4.0.0/README.md) is the starting point for this branch. It contains 205 traced draft features, 25 source contracts and 25 independent 4.0.0 projections containing 410 observation/event interactions. It also contains an offline study reference implementation and local representation and authoring SDK examples.
+The [OAIF 4.0.0 collection](../collection-4.0.0/README.md) is the starting point for this branch. It contains 205 traced draft features, 25 source contracts and 25 independent 4.0.0 projections containing 410 observation/event interactions. It also contains an offline study reference implementation, a portable conformance corpus and Python, ECMAScript and Rust representation SDK examples.
 
 | Start here | Purpose |
 | --- | --- |

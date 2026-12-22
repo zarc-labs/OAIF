@@ -16,6 +16,7 @@ CHECKS = (
     ("source study", "study/test_study.py", (), True),
     ("catalogue", "test_authoring.py", (), False),
     ("projection regeneration", "dialect4/generate_collection.py", ("--check",), False),
+    ("portable conformance corpus", "dialect4/generate_conformance.py", ("--check",), False),
     ("independent dialect", "dialect4/test_dialect4.py", (), True),
     ("independent behavior", "dialect4/test_behavior.py", (), True),
 )

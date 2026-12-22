@@ -1,4 +1,4 @@
-"""Generate Python and ECMAScript offline SDK artifacts from a validated declaration."""
+"""Generate offline representation SDK artifacts from a validated declaration."""
 import keyword
 import json
 from pathlib import Path
@@ -65,3 +65,87 @@ def javascript_sdk(contract: Contract):
             "  if (!Object.hasOwn(declaration.interactions, name)) throw new Error('unknown interaction');\n"
             "  return structuredClone(declaration.interactions[name]);\n"
             "}\n" + (Path(__file__).resolve().parent / "sdk-js-runtime.mjs").read_text(encoding="utf-8"))
+
+
+def rust_sdk(contract: Contract):
+    """Generate a dependency-free Rust representation module; validation remains external."""
+    doc = contract.declaration()
+    types = doc["types"]
+    reserved = {
+        "as", "break", "const", "continue", "crate", "else", "enum", "extern",
+        "false", "fn", "for", "if", "impl", "in", "let", "loop", "match",
+        "mod", "move", "mut", "pub", "ref", "return", "self", "Self", "static",
+        "struct", "super", "trait", "true", "type", "unsafe", "use", "where",
+        "while", "async", "await", "dyn", "abstract", "become", "box", "do",
+        "final", "macro", "override", "priv", "typeof", "unsized", "virtual",
+        "yield", "try",
+    }
+    for type_name, spec in types.items():
+        require(type_name not in reserved, "Rust SDK incompatible type identifier")
+        if spec["form"] == "struct":
+            require(not (set(spec["fields"]) & reserved), "Rust SDK incompatible field identifier")
+        if spec["form"] == "enum":
+            require(not (set(spec["symbols"]) & reserved), "Rust SDK incompatible enum identifier")
+
+    def ref(type_name):
+        return {"uint32": "String", "uint64": "String", "int32": "String",
+                "int64": "String", "rational": "String", "bool": "bool"}.get(type_name, type_name)
+
+    lines = [
+        "// Generated from an OAIF 4.0.0 contract; representations only, no runtime or transport.",
+        "#[allow(unused_imports)]",
+        "use std::collections::BTreeMap;",
+        "",
+    ]
+    done = set()
+
+    def emit(type_name):
+        if type_name in done or type_name not in types:
+            return
+        spec = types[type_name]
+        form = spec["form"]
+        if form in ("list", "array", "nullable", "map"):
+            emit(spec["element"])
+        elif form == "struct":
+            for field in spec["fields"].values():
+                emit(field["type"])
+        elif form == "choice":
+            for alternative in spec["alternatives"].values():
+                emit(alternative)
+        derives = "#[derive(Clone, Debug, PartialEq)]"
+        if form == "struct":
+            lines.extend((derives, f"pub struct {type_name} {{"))
+            for field_name, field in spec["fields"].items():
+                rust_type = ref(field["type"])
+                if field["presence"] == "optional":
+                    rust_type = f"Option<{rust_type}>"
+                lines.append(f"    pub {field_name}: {rust_type},")
+            lines.extend(("}", ""))
+        elif form == "enum":
+            lines.extend(("#[allow(non_camel_case_types)]", derives, f"pub enum {type_name} {{"))
+            lines.extend(f"    {symbol}," for symbol in spec["symbols"])
+            lines.extend(("}", ""))
+        elif form == "choice":
+            lines.extend(("#[allow(non_camel_case_types)]", derives, f"pub enum {type_name} {{"))
+            lines.extend(f"    {tag}({ref(target)})," for tag, target in spec["alternatives"].items())
+            lines.extend(("}", ""))
+        elif form in ("list", "array"):
+            lines.extend((f"pub type {type_name} = Vec<{ref(spec['element'])}>;", ""))
+        elif form == "nullable":
+            lines.extend((f"pub type {type_name} = Option<{ref(spec['element'])}>;", ""))
+        elif form == "map":
+            lines.extend((f"pub type {type_name} = BTreeMap<String, {ref(spec['element'])}>;", ""))
+        elif form == "boolean":
+            lines.extend((f"pub type {type_name} = bool;", ""))
+        else:
+            lines.extend((f"pub type {type_name} = String;", ""))
+        done.add(type_name)
+
+    for type_name in sorted(types):
+        emit(type_name)
+    lines.append("pub const INTERACTIONS: &[(&str, &str, &str)] = &[")
+    for name, interaction in doc["interactions"].items():
+        value_type = interaction.get("value", interaction.get("sample", interaction.get("request", "")))
+        lines.append(f"    ({name!r}, {interaction['interaction']!r}, {value_type!r}),".replace("'", "\""))
+    lines.extend(("];", ""))
+    return "\n".join(lines)

@@ -11,7 +11,8 @@ from model import Contract, ModelError, read_json
 from study_provider import Provider
 from behavior import StudyAction, SampleSeries
 from file_formats import encode_xml,decode_xml,encode_json_lines,decode_json_lines
-from sdk import python_sdk,javascript_sdk
+from sdk import python_sdk,javascript_sdk,rust_sdk
+from conformance import corpus,verify
 
 HERE=Path(__file__).resolve().parent
 OAIF_ROOT=Path(sys.argv.pop(2)) if len(sys.argv)>2 and sys.argv[1]=="--oaif-root" else HERE.parent.parent
@@ -133,5 +134,15 @@ for(const change of [{offset:'9223372036854775808'},{axes:['1','2']},{estimate:'
 """,encoding="utf-8")
             node=shutil.which("node");self.assertIsNotNone(node)
             subprocess.run([node,str(path/"test.mjs")],check=True)
+
+    def test_rust_sdk_and_portable_corpus(self):
+        text=corpus(self.contract)
+        self.assertEqual(verify(self.contract,text),24)
+        self.assertEqual(text,corpus(self.contract))
+        rust=shutil.which("rustc");self.assertIsNotNone(rust)
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"sdk.rs";path.write_text(rust_sdk(self.contract),encoding="utf-8")
+            subprocess.run([rust,"--edition=2021","--crate-type=lib","-Dwarnings",str(path),
+                            "-o",str(Path(temp)/"liboaif4.rlib")],check=True)
 
 if __name__=="__main__":unittest.main(verbosity=2)
