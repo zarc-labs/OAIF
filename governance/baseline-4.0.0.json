@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "5224bea77aa4e2e0c90b34cdafeab90980ab083a",
+  "source_revision": "6ca09230fdd03ca08bbb289a40ae6fafb05aef23",
   "last_settled_verdict_run": 50914001603,
   "last_settled_verdict_tests": 929,
   "last_settled_verdict_revision": "ecc5732910b31f8d948769e92dbae208250ad9d4",
@@ -59,7 +59,7 @@
     },
     {
       "path": ".github/workflows/coverage-report.yml",
-      "sha256": "ca110abfbfa63f682c38e264940eb7033352c6d9a90b13f09e833cedfaa8be1d",
+      "sha256": "a3414b16b54a25671eb3637e4f7e7e31df229700dda7aa7b82f541b7894bb3d4",
       "size": 15761
     },
     {
@@ -79,28 +79,28 @@
     },
     {
       "path": ".github/workflows/verify-coverage.yml",
-      "sha256": "bae4dea11df729da2667940224796371f387e60878115484ed1f65e06938baef",
+      "sha256": "a62e13d0d42dac83fd9d25e33251596fd0aba84a8507416e4ad7404af03d5434",
       "size": 66673
     },
     {
       "path": ".github/workflows/verify-portable.yml",
-      "sha256": "3f4b558332dfd41587ea65e1b71ce74986449f6bdcd2a039cb079cd8d7bb4d0e",
+      "sha256": "797018e9705d29b83066164cd000404fa29767f2291bce35fb614c080436d824",
       "size": 17969
     },
     {
       "path": ".github/workflows/verify-sdk-compile.yml",
-      "sha256": "a2a1909305582a3e2a964290f46b8dd54c729f024649ebfaedb55f756b8bd59c",
+      "sha256": "1bc8194fb6b372a84298de745cdd83a25b475611fc520b8bbbbd0c2f85542d07",
       "size": 17200
     },
     {
       "path": ".github/workflows/verify-typing.yml",
-      "sha256": "e2bbd8549b88ac3ac1384c904267177451c9abac785b137ad9ec335b2bd319ba",
+      "sha256": "cfb7df76eb1dcf392aa6a1ba38fd837506106eb453534b50168023ab2b6ac896",
       "size": 23014
     },
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "098b6f709a0ab0c9f3604d78c74e5861da9cd6afe9a311fe0fd866123bf07abf",
-      "size": 51206
+      "sha256": "645587720173c600d1641acc395d01641ba4e72e72821ef77c145be7c37e4032",
+      "size": 51205
     },
     {
       "path": ".gitignore",
@@ -1149,8 +1149,8 @@
     },
     {
       "path": "governance/completion-register.json",
-      "sha256": "fe341239454b53c0da9bf011c69e2071e6a71515e40271ac2f950b7a8585651a",
-      "size": 784429
+      "sha256": "d008100a40cdc056a10c5f38e4a492cf07f01a96b0aa1e6e223ebb54c61a5d45",
+      "size": 785119
     },
     {
       "path": "governance/design-freeze.md",
@@ -1159,8 +1159,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "1e845a79ac225fbc39fd15753e1c7b8be60d58e799688d8edba5d47faaef423c",
-      "size": 9482
+      "sha256": "734f77a47a0703a111035da0f654319d47c5ead3b4de2a77e3250d5ba56c2318",
+      "size": 9894
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1939,8 +1939,8 @@
     },
     {
       "path": "specification/architecture.md",
-      "sha256": "de16d6781202253ea554a6f3c042b6a4dda359384d7f2a50fcf4484ef4dadab3",
-      "size": 28466
+      "sha256": "c919b43b9bf9a925a3a9b632dd4f4fdb699a72f3dc8e66666de7bc5e42af5331",
+      "size": 28607
     },
     {
       "path": "specification/assurance.md",
@@ -2634,8 +2634,8 @@
     },
     {
       "path": "tests/test_oem_interface_evaluation.py",
-      "sha256": "0072cee3efb617fc867c982a90cf8a7f06900b7a23938bb9b251f0f2bf27f56e",
-      "size": 20717
+      "sha256": "3e73909ad7388c001470f435ba759de5368f432942ecb16a5e59bb705d17b02b",
+      "size": 21335
     },
     {
       "path": "tests/test_outcome.py",
