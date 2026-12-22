@@ -24,7 +24,7 @@ CAMPAIGNS = (
     "interaction_behavior", "negative_and_evolution", "timing_and_resources",
     "trust_and_safety", "deployment_and_devices", "independent_review",
 )
-# specification/assurance.md:41 requires planned, measured and not run to stay
+# specification/assurance.md:68 requires planned, measured and not run to stay
 # distinguishable; PASS and FAIL are the only executed-and-observed states.
 CAMPAIGN_STATES = ("PASS", "FAIL", "NOT_RUN", "PLANNED")
 EXECUTED_STATES = ("PASS", "FAIL")

@@ -677,7 +677,7 @@ def manifest(slug: str, doc: dict, source_rel: str, files: dict[str, str],
                       "name": entry["toolchain"],
                       "status": "GENERATED_NOT_COMPILED",
                       "why": "the generator states no build fact: a build claim needs the toolchain "
-                             "to have run, and that is recorded in sdk/BUILD-EVIDENCE.json"},
+                             "to have run, and no build evidence is committed for this tree"},
     }
     return json.loads(canonical(record))
 
