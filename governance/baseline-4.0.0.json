@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "7e124fd6d7a2b161010973db4518047d09e694da",
+  "source_revision": "e3b7d5e81d8a0abc76a4078a51a9502abebe5e0f",
   "last_settled_verdict_run": 51154574127,
   "last_settled_verdict_tests": 949,
   "last_settled_verdict_revision": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
@@ -929,8 +929,8 @@
     },
     {
       "path": "docs/glossary.md",
-      "sha256": "171d033b399794931233aa2c1c6322f7f44269720de136b3168207866a01233a",
-      "size": 22174
+      "sha256": "b105426dd3daba584637088a1253ad5fa910a2439bc0b718da66d4701f01b560",
+      "size": 22252
     },
     {
       "path": "docs/known-limitations.md",
@@ -1433,6 +1433,11 @@
       "size": 152570
     },
     {
+      "path": "governance/owner-decisions-2026-12-22.md",
+      "sha256": "57a3c28f8029a3e00aafca20bea1cd21d3e298ff60e90668359ffa49ff9bb443",
+      "size": 7261
+    },
+    {
       "path": "governance/ownership/acquisition-register.md",
       "sha256": "73dc9034d9c860d3c118f3b3b4aba2320ade967059ab688954d29e0c7faf0121",
       "size": 16402
@@ -1509,13 +1514,13 @@
     },
     {
       "path": "governance/relocation/destination-decision.md",
-      "sha256": "dec42c78b6af38ce2a6ee59604ecef64ed63e26ac660d762e9b442a4784bfba4",
-      "size": 12559
+      "sha256": "0b36b862ed788707f2b14c444de21acf34befbe4d74379fa1757757d1e4c03e7",
+      "size": 12823
     },
     {
       "path": "governance/relocation/release-artifacts.md",
-      "sha256": "e817940b2098defafe9bfee74098da596d448058a09ce15aec46e288b56e8885",
-      "size": 11677
+      "sha256": "d964d1830e3ba2dcb27f8521d1bce3899f2da25eb1f45076b97682bf8388d867",
+      "size": 11865
     },
     {
       "path": "governance/relocation/release-readiness-scaffold.md",
@@ -1524,8 +1529,8 @@
     },
     {
       "path": "governance/relocation/relocation-plan.md",
-      "sha256": "b919c39a6503884e328b7a904c525821ff79f960a78c1ae53b9dd0afe7893388",
-      "size": 20003
+      "sha256": "4a1b7f7123df3c754a483690ca856913fa041406f2c71c06ca5746d0595cbf76",
+      "size": 20337
     },
     {
       "path": "governance/relocation/relocation-register.csv",
@@ -1789,8 +1794,8 @@
     },
     {
       "path": "oaif/register.py",
-      "sha256": "76998b0d69db5d6ec3ff01d063fb16a63fc05d7269562ff56c25a8ba0b494837",
-      "size": 105098
+      "sha256": "79f38903d9af3c5999762b364734e35e161720aa6a8d134933b8e12fb81ade99",
+      "size": 105591
     },
     {
       "path": "oaif/sdk.py",
