@@ -136,11 +136,50 @@ branches); no `outcome`, `facet`, `profile`, `effect`, `access` or `stream` key 
 spelling. Dialect 3 has **no field for `ACTION_STATES`, the syntax-class vocabulary or `PRIMITIVES`
 as an enforced set** -- verified the same way against `$defs/namedType` and `$defs/member`.
 
-Counts, both directions, from the projection rather than from the claim: D3 declares 12 type kinds and
-`project.py:13-41` admits 6 of them, raising `unsupported legacy type` for `array, map, nullable,
-tensor, external, sequence-without-max_items`. D3 declares 5 member kinds and `project.py:43-58`
-admits 3, raising `unsupported legacy interaction` for `stream` and for any `action`. So the
-projection is a **refusing** projection, not a lossy one, and the refusals are the inventory above.
+Counts, both directions. D3 declares 12 type kinds and `project.py:15-38` has a branch for **7**
+(`text, bytes, enum, scalar, sequence, record, union`); the other **5** (`array, map, nullable, tensor,
+external`) fall to the `else` at `project.py:40-41` and raise `unsupported legacy type`. A `sequence`
+with no `max_items` does **not** take that message -- it dies earlier at `project.py:27` inside `keys()`
+with `unknown or missing key`, so the refusal vocabulary is not one token. On the member axis D3 declares
+5 kinds, `project.py:46-56` has a branch for **3** (`property, event, operation`) and raises `unsupported
+legacy interaction` at `project.py:58` for `stream` and `action`; two further gates are value tests, not
+kind tests -- `access` must be `read` (`project.py:48`, message `writable properties not projected`) and
+`execution`/`effect` must be `sync`/`read_only` (`project.py:55`, message `not an offline calculation`).
+So the projection is a **refusing** projection, not a lossy one, and the refusals are the inventory
+above. The declared side is reproducible too --
+`python -c "
+import json
+s=json.load(open('schemas/interface.schema.json',encoding='utf-8'))
+tk=[b['properties']['kind']['const'] for b in s['\$defs']['namedType']['oneOf']]
+mk=[b['properties']['kind']['const'] for b in s['\$defs']['member']['oneOf']]
+print(len(tk),tk); print(len(mk),mk)"`
+-- prints `12 [...]` and `5 ['property', 'operation', 'action', 'event', 'stream']`. The projector-side
+command:
+`python -c "
+import re
+L=open('collection-4.0.0/dialect4/project.py',encoding='utf-8').read().splitlines()
+q=re.compile('\"([a-z_]+)\"')
+sp=next(i for i,l in enumerate(L) if 'for name, src in doc' in l)
+def br(a,b): return [x for l in L[a:b] if l.strip().startswith(('if kind','elif kind')) for x in q.findall(l)]
+print(len(br(0,sp)),br(0,sp)); print(len(br(sp,len(L))),br(sp,len(L)))"`
+-- prints `7 ['text', 'bytes', 'enum', 'scalar', 'sequence', 'record', 'union']` and
+`3 ['property', 'event', 'operation']`. Cross-checked against the corpus, which declares exactly those
+7 type kinds and 0 of the 5 refused ones, and uses only `property`/`event` members (205 + 205), never
+`action`, `operation` or `stream`: the 25 contracts were shaped to the projector, so **every `else`-path
+refusal is unreachable from the normative corpus**. The only refusal any test exercises is the root-key
+one -- `dialect4/test_dialect4.py:179-182` (`test_loss_refusal`) injects `profiles` and expects
+`ModelError` -- and no test asserts on the strings `unsupported legacy type` or `unsupported legacy
+interaction`: `grep -c 'unsupported legacy' collection-4.0.0/dialect4/*.py` reports 2, both in
+`project.py:41,58`, and 0 in the other 12 modules. So the `execution`/`effect` and `access` value gates
+are likewise unexercised by any test or by the corpus. Reproduce the census with:
+`python -c "
+import json,glob,collections
+kc=collections.Counter(); mk=collections.Counter()
+for f in glob.glob('collection-4.0.0/contracts/*.json'):
+    d=json.load(open(f,encoding='utf-8'))
+    kc.update(t['kind'] for t in d['types'].values())
+    mk.update(m['kind'] for m in d['members'].values())
+print(dict(kc)); print(dict(mk))"`
 
 Total: 44 D3 rows + 25 D4 rows + 5 cross-cutting rows, every one with a status, 0 blanks, 0 rows marked
 `preserved` on the strength of a claim rather than a key enumeration.
