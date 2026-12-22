@@ -18,11 +18,11 @@ from typing import Any
 
 from .contract import (MAX_BYTES, canonical, check_tree, digest, fail,
                        structural)
-from . import __version__
+from . import GRAMMAR_IDENTITY
 from .payload import pin
 
-REVIEW_VALUE_FORMAT = f"oaif.value/{__version__}"
-REVIEW_PAYLOAD_FORMAT = f"oaif.review-payload/{__version__}"
+REVIEW_VALUE_FORMAT = f"oaif.value/{GRAMMAR_IDENTITY}"
+REVIEW_PAYLOAD_FORMAT = f"oaif.review-payload/{GRAMMAR_IDENTITY}"
 # Names the structural schemas these entry points apply, and the single authority for them:
 # each structural() call site below reads these bindings instead of restating a path, so the
 # module and its tests agree on one spelling of each schema. The gate

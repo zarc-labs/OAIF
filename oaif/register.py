@@ -41,7 +41,7 @@ import json
 import re
 import subprocess
 
-from . import __version__ as PROFILE_VERSION
+from . import GRAMMAR_IDENTITY as PROFILE_VERSION
 from . import baseline, models
 from .contract import (MAX_BYTES, InvalidContract, canonical, data_path, fail, load, repo_root)
 

@@ -14,11 +14,11 @@ import stat
 import subprocess
 from pathlib import Path, PurePosixPath
 from typing import Any
-from . import __version__
+from . import GRAMMAR_IDENTITY, __version__
 from .catalog import summary
 from .contract import ROOT, InvalidContract, data_path, fail, load, repo_root, structural
 
-MANIFEST = f"governance/baseline-{__version__}.json"
+MANIFEST = f"governance/baseline-{__version__}.json"  # addressed by release, not by grammar
 COUNTS = ("catalog_entries", "executable_slices", "wire_slices", "model_slices",
           "native_slices", "planned_not_tested", "fully_qualified")
 # The root-level shapes a build or an install leaves beside the tree. None is tracked (the census
@@ -308,7 +308,10 @@ def build(verdict_run: int, verdict_tests: int, verdict_revision: str,
         files.append({"path": entry, "sha256": identity["sha256"],
                       "size": identity["size"]})
     counts = summary()
-    return {"format": f"oaif.baseline/{__version__}", "status": "FROZEN_REVIEW_CANDIDATE",
+    # The two version categories meet here. MANIFEST above carries the release the freeze attests, so
+    # a re-pin is addressed to a candidate; this ``format`` token carries the interface grammar the
+    # frozen bytes speak, which a patch release does not move.
+    return {"format": f"oaif.baseline/{GRAMMAR_IDENTITY}", "status": "FROZEN_REVIEW_CANDIDATE",
             "source_revision": revision, "last_settled_verdict_run": verdict_run,
             "last_settled_verdict_tests": verdict_tests,
             "last_settled_verdict_revision": verdict_revision,

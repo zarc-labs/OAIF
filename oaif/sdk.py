@@ -33,15 +33,15 @@ import json
 import re
 from pathlib import PurePosixPath
 
-from . import __version__
+from . import GRAMMAR_IDENTITY, __version__
 from .contract import InvalidContract, PRIMITIVES, canonical, data_path, digest, load, validate
 
 SDK_ROOT = "sdk"
-SDK_FORMAT = f"oaif.sdk/{__version__}"
+SDK_FORMAT = f"oaif.sdk/{GRAMMAR_IDENTITY}"
 RECORD_NAME = "manifest.json"
 # The one carrier sentence every manifest states for its round-trip, built from the version the
 # package declares so no module restates the dialect figure by hand.
-ROUND_TRIP_CARRIER = f"canonical oaif/{__version__} review value bytes"
+ROUND_TRIP_CARRIER = f"canonical oaif/{GRAMMAR_IDENTITY} review value bytes"
 MISSION_DOC = "governance/missions/oaif-3.0.0-global-sdv-mission.md"
 
 # The contract this campaign generates from, and the review value published beside it. Cited in

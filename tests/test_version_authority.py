@@ -1,25 +1,56 @@
 """Single version authority gate for the OAIF candidate.
 
-``oaif/__init__.py`` is the one declared source of the candidate version. Every other
-identity in the repository -- the release-gate record, the schema ``$id`` major segment,
-every ``format`` constant, and every ``profile_version`` the reference implementation
-emits -- MUST agree with it. Values are read from the files at test time; no expected
-version literal is duplicated here, so the gate reports drift instead of restating it.
+Two authorities are declared in ``oaif/__init__.py`` and this module is what keeps them apart.
+``__version__`` is the **release** category: the candidate being packaged, frozen and announced.
+``GRAMMAR_IDENTITY`` is the **interface grammar** category: the dialect carried by every
+``oaif[.<kind>]/<identity>`` format token, by each schema ``$id`` major segment and by each
+``profile_version`` the reference implementation emits. A patch release moves the first and must not
+move the second, so each assertion below names the category its site owes rather than comparing
+everything to one constant. The split is what makes a 4.0.1 release a re-pin of release records
+instead of a rewrite of 199 grammar-bearing files; a deliberate grammar change is still drift, because
+every grammar-category assertion reads the grammar constant and a content token that disagrees with it
+is reported.
 
-This is an internal consistency check only. A pass is not a release approval, an
-independent review or a qualification result.
+The root ``VERSION`` file is the authoring-side source of the release literal; the packaged literal is
+generated from it by ``tools/version_sync.py`` and cannot be read at runtime, because a root file
+rides in neither the sdist nor the wheel this repository's gates permit. The tool's own refusal to
+rewrite a historical identifier is gated here, so "do not indiscriminately replace identifiers in
+historical records" is enforced rather than trusted.
+
+Values are read from the files at test time; no expected version literal is duplicated here, so the
+gate reports drift instead of restating it. This is an internal consistency check only. A pass is not
+a release approval, an independent review or a qualification result.
 """
 import ast
+import contextlib
+import importlib.util
+import io
 import re
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 import oaif
 from oaif import models, native, wire
 from oaif.contract import ROOT, load
 
-# The single declared authority, read from the package rather than restated here.
+# The release category, read from the packaged authority rather than restated here. Only a site that
+# describes the candidate itself owes this value: the gate record's candidate_version, the freeze
+# record's file name, the packaged metadata.
 AUTHORITY = oaif.__version__
-MAJOR = AUTHORITY.split(".")[0]
+# The release major is not read here on purpose: no grammar-category site owes it, and a name for it
+# in this module is one more place a release checklist has to remember.
+# The interface grammar category. Every identity token in the oaif namespace, every schema ``$id``
+# major segment and every profile identity owes this value, and none of them owes AUTHORITY: that
+# is the whole content of the split, and the assertions below are where it is enforced.
+GRAMMAR = oaif.GRAMMAR_IDENTITY
+GRAMMAR_MAJOR = oaif.GRAMMAR_MAJOR
+
+# Authoring-side release authority, and the generator that carries it into the package. Both are read
+# from disk so a gate failure names the file a release has to edit.
+VERSION_FILE = ROOT / "VERSION"
+SYNC_TOOL = ROOT / "tools" / "version_sync.py"
 
 # Identity token: oaif, optionally .<kind>, then /<version>. Anchored on the surrounding
 # quote so prose such as "format: oaif/4.0.0." cannot contribute a trailing delimiter.
@@ -27,9 +58,13 @@ MAJOR = AUTHORITY.split(".")[0]
 # segment is either written out or is an interpolation. The identity cascade turned every
 # emitted form into the second shape, which a quoted-literal regex cannot see at all.
 IDENTITY_SLOT = re.compile(r"(oaif(?:\.[a-z][a-z0-9-]*)?/)([0-9][0-9.]*|\{[^{}]+\})")
-# The only names a derived identity may read. Anything else lets a module bind the candidate
-# identity to a value the package never declared.
-AUTHORITY_NAMES = frozenset({"__version__", "PROFILE_VERSION"})
+# The only names a derived grammar identity may read. Anything else lets a module bind the grammar
+# to a value the package never declared -- and binding it to ``__version__`` is precisely the coupling
+# this split removes: a grammar token that reads the release moves on a patch release.
+AUTHORITY_NAMES = frozenset({"GRAMMAR_IDENTITY", "PROFILE_VERSION"})
+# The release-category bindings, listed so a grammar site that reaches for one is a finding rather
+# than an unclassified name. ``__version__`` may appear in a module, but not inside an identity token.
+RELEASE_NAMES = frozenset({"__version__"})
 # A 1.x OAIF identity. The negative lookahead keeps 10.x and 1.0.0-alpha style tokens out
 # of the decision path; only a leading major version of 1 is treated as legacy.
 LEGACY_IDENTITY = re.compile(r"oaif(?:\.[a-z][a-z0-9-]*)?/1(?![0-9])")
@@ -46,11 +81,13 @@ IDENTITY_TREES = ("oaif", "schemas", "bindings", "examples", "governance")
 
 # Audit item T1. A test that needs an identity reads it from the surface that declares it -- a
 # schema ``format`` const, a module constant such as oaif.artifacts.REVIEW_VALUE_FORMAT, or a value
-# composed from AUTHORITY -- so the suite holds no second place a release must remember. The
-# remainder below is a census of the quoted strings that still spell the full version, and the only
-# permitted entries are deliberate negative probes: literals chosen to be WRONG, which must not be
-# derived from the authority or they would stop refusing anything.
-VERSION_LITERAL = re.compile(re.escape(AUTHORITY))
+# composed from the category it gates -- so the suite holds no second place a release must remember.
+# The remainder below is a census of the quoted strings that still spell a full version figure, and the
+# only permitted entries are deliberate negative probes: literals chosen to be WRONG, which must not be
+# derived from either authority or they would stop refusing anything. The census covers both
+# categories, so a probe is found whether it spells the release or the grammar.
+VERSION_LITERAL = re.compile("|".join(re.escape(value)
+                                      for value in sorted({AUTHORITY, GRAMMAR}, key=len, reverse=True)))
 VERSION_PROBES = {
     # Four malformed identities (a lookalike prefix, a hyphen, a wrong case, an empty kind) the
     # checker must refuse, so none of them may be composed from the identity it is refusing.
@@ -203,9 +240,49 @@ def source_files():
                 yield path
 
 
+def sync_module():
+    """The release-literal generator, loaded from its file so the gate exercises the real writer.
+
+    ``tools/`` is authoring-side and ships in no distribution, so a test cannot import it by module
+    name the way it imports ``oaif``. Loading it by path means the refusal below is measured against
+    the code a release actually runs rather than against a copy of its logic.
+    """
+    spec = importlib.util.spec_from_file_location("oaif_version_sync", SYNC_TOOL)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def module_bindings(source):
+    """``name -> literal value`` for every string assignment at the top level of a module source.
+
+    Used to read what ``oaif/__init__.py`` declares without importing a second copy of it, which is
+    how a simulated release bump is inspected: the rewritten source is parsed, not executed.
+    """
+    found = {}
+    for node in ast.parse(source).body:
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant) \
+                and isinstance(node.value.value, str):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    found[target.id] = node.value.value
+    return found
+
+
+def next_patch(version):
+    """The patch successor of a dotted version, computed so no test spells a release literal."""
+    major, minor, patch = (int(part) for part in version.split("."))
+    return f"{major}.{minor}.{patch + 1}"
+
+
 class VersionAuthority(unittest.TestCase):
     def test_authority_is_declared_exactly_once(self):
-        """Only oaif/__init__.py may bind __version__, so there is one authority."""
+        """Release category: only oaif/__init__.py may bind __version__, so there is one authority.
+
+        The grammar category has its own single-declaration gate below, so this census stays about the
+        release literal the packaging reads and does not silently absorb the second constant.
+        """
         declarers = [
             path.relative_to(ROOT).as_posix()
             for path in sorted((ROOT / "oaif").glob("*.py"))
@@ -215,12 +292,19 @@ class VersionAuthority(unittest.TestCase):
         self.assertRegex(AUTHORITY, r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
 
     def test_release_gate_record_matches_authority(self):
+        """Gate record: ``candidate_version`` owes the release, ``format`` owes the grammar.
+
+        These two lines used to read one constant. A candidate is a release, so ``candidate_version``
+        tracks ``__version__``; ``oaif.release-gates/<major>`` is an identity token in the OAIF
+        namespace, so it tracks the grammar major and survives a patch release unchanged.
+        """
         gates = load(ROOT / "governance" / "release-gates.json")
         self.assertEqual(gates["candidate_version"], AUTHORITY)
         # The gate record uses the bare major identity form, as schemas/profiles.json does.
-        self.assertEqual(gates["format"], "oaif.release-gates/" + MAJOR)
+        self.assertEqual(gates["format"], "oaif.release-gates/" + GRAMMAR_MAJOR)
 
     def test_schema_id_major_segment_matches_authority(self):
+        """Schema ``$id`` major segment: grammar category, read as the grammar's bare major."""
         schemas = sorted(SCHEMA_DIR.glob("*.json"))
         self.assertTrue(schemas)
         for path in schemas:
@@ -234,11 +318,15 @@ class VersionAuthority(unittest.TestCase):
                 segments = schema_id.split("/")
                 self.assertIn("schemas", segments)
                 declared_major = segments[segments.index("schemas") + 1]
-                self.assertEqual(declared_major, MAJOR, schema_id)
+                self.assertEqual(declared_major, GRAMMAR_MAJOR, schema_id)
                 self.assertEqual(segments[-1], path.name)
 
     def test_every_format_constant_matches_authority(self):
-        """Each declared format const carries the candidate version, or its bare major."""
+        """Grammar category: each declared format const carries the grammar identity, or its bare major.
+
+        A ``format`` value is what the checker accepts or refuses an artifact on, so it moves when the
+        grammar moves and not when a release is announced.
+        """
         checked = 0
         for path in sorted(SCHEMA_DIR.glob("*.json")):
             with self.subTest(schema=path.name):
@@ -248,57 +336,67 @@ class VersionAuthority(unittest.TestCase):
                     checked += len(constants)
                 for value in constants:
                     version = value.rsplit("/", 1)[1]
-                    self.assertIn(version, (AUTHORITY, MAJOR), value)
+                    self.assertIn(version, (GRAMMAR, GRAMMAR_MAJOR), value)
                 for value in identity_strings(document):
-                    self.assertIn(value.rsplit("/", 1)[1], (AUTHORITY, MAJOR), value)
+                    self.assertIn(value.rsplit("/", 1)[1], (GRAMMAR, GRAMMAR_MAJOR), value)
         self.assertGreater(checked, 0, "no format constant found to gate")
 
     def test_schema_profile_version_constraints_match_authority(self):
-        """A schema that pins profile_version pins it to the authority, never a legacy value."""
+        """Profile category: a schema that pins profile_version pins it to the grammar, never a legacy value."""
         checked = 0
         for path in sorted(SCHEMA_DIR.glob("*.json")):
             with self.subTest(schema=path.name):
                 for value in profile_version_constraints(load(path)):
-                    self.assertEqual(value, AUTHORITY, path.name)
+                    self.assertEqual(value, GRAMMAR, path.name)
                     checked += 1
         self.assertGreater(checked, 0, "no profile_version constraint found to gate")
 
     def test_emitted_profile_version_is_the_authority(self):
-        """Every reference plan for every profile kind emits the authority identity."""
+        """Profile category: every reference plan for every profile kind emits the grammar identity.
+
+        The profile a slice conforms to is a property of the grammar it speaks, so a patch release that
+        changes no grammar must change no emitted ``profile_version``.
+        """
         contract = load(CONTRACT_EXAMPLE)
         emitted = 0
         for profile in wire.PROFILES:
             member = "observed" if wire.PROFILES[profile][0] == "event" else "count"
             with self.subTest(kind="WIRE", profile=profile):
                 plan = wire.plan(contract, member, profile)
-                self.assertEqual(plan["profile_version"], AUTHORITY)
-                self.assertEqual(plan["format"], "oaif.wire-plan/" + AUTHORITY)
+                self.assertEqual(plan["profile_version"], GRAMMAR)
+                self.assertEqual(plan["format"], "oaif.wire-plan/" + GRAMMAR)
                 emitted += 1
         for profile, (kind, _) in models.PROFILES.items():
             member = "count" if kind == "property" else "observed"
             with self.subTest(kind="MODEL", profile=profile):
                 plan = models.plan(contract, member, profile)
-                self.assertEqual(plan["profile_version"], AUTHORITY)
-                self.assertEqual(plan["format"], "oaif.model-plan/" + AUTHORITY)
+                self.assertEqual(plan["profile_version"], GRAMMAR)
+                self.assertEqual(plan["format"], "oaif.model-plan/" + GRAMMAR)
                 emitted += 1
         for profile in native.PROFILES:
             with self.subTest(kind="NATIVE", profile=profile):
                 plan = native.plan(contract, "count", profile)
-                self.assertEqual(plan["profile_version"], AUTHORITY)
-                self.assertEqual(plan["format"], "oaif.native-plan/" + AUTHORITY)
+                self.assertEqual(plan["profile_version"], GRAMMAR)
+                self.assertEqual(plan["format"], "oaif.native-plan/" + GRAMMAR)
                 emitted += 1
         self.assertEqual(emitted, len(wire.PROFILES) + len(models.PROFILES) + len(native.PROFILES))
         self.assertGreater(emitted, 0)
 
     def test_slice_module_constants_are_derived_not_redeclared(self):
-        """The plan modules bind the profile identity from the authority, never a literal."""
-        self.assertEqual(wire.PROFILE_VERSION, AUTHORITY)
-        self.assertEqual(models.PROFILE_VERSION, AUTHORITY)
-        self.assertEqual(native.PROFILE_VERSION, AUTHORITY)
-        # models and native import the binding; only wire.py may derive it from the package.
+        """Profile category: the plan modules bind the profile identity from the grammar, not a literal.
+
+        The binding in ``oaif/wire.py`` is the seam the whole split hangs on. Deriving
+        ``PROFILE_VERSION`` from ``GRAMMAR_IDENTITY`` is what makes an emitted identity survive a
+        release bump; deriving it from ``__version__`` there would re-couple the categories and put
+        every grammar-bearing file back on the release checklist.
+        """
+        self.assertEqual(wire.PROFILE_VERSION, GRAMMAR)
+        self.assertEqual(models.PROFILE_VERSION, GRAMMAR)
+        self.assertEqual(native.PROFILE_VERSION, GRAMMAR)
+        # models and native import the binding; only wire.py may derive it from the package above.
         self.assertRegex(
             (ROOT / "oaif" / "wire.py").read_text(encoding="utf-8"),
-            r"(?m)^from \. import __version__ as PROFILE_VERSION$",
+            r"(?m)^from \. import GRAMMAR_IDENTITY as PROFILE_VERSION$",
         )
         for name in ("models.py", "native.py"):
             source = (ROOT / "oaif" / name).read_text(encoding="utf-8")
@@ -308,8 +406,8 @@ class VersionAuthority(unittest.TestCase):
             # substring test also fired on oaif/models.py's AsyncAPI document version, which is
             # an external standard number that merely happens to read like the candidate; that
             # value now has its own name, ASYNCAPI_SPEC_VERSION, and is refused here if it is
-            # ever bound to the authority, because an external revision must not move on a
-            # version bump.
+            # ever bound to a version authority, because an external revision must not move on
+            # either a release bump or a grammar change.
             expressions = identity_expressions(source)
             self.assertTrue(expressions, f"{name} writes no oaif identity to gate")
             for value, _slot, form, _names in expressions:
@@ -318,13 +416,17 @@ class VersionAuthority(unittest.TestCase):
         self.assertIn(models.ASYNCAPI_SPEC_VERSION, models.PROFILES["asyncapi_event_u32"][1])
 
     def test_emitted_format_literals_in_code_match_authority(self):
-        """Every identity the checker writes carries the candidate version.
+        """Grammar category: every identity the checker writes carries the grammar identity.
 
         Rewritten 2026-12-20, not relaxed. The previous form scanned the source text for a
         quoted ``oaif.<kind>/<digits>`` token, and the identity cascade replaced every such
         token with an f-string, so the scan returned nothing and the only surviving assertion
         was the positive control below. A probe that cannot see the shape the implementation
         now emits is not a gate.
+
+        Re-categorised with the version split: a derived slot may read only a name the package declares
+        as the grammar identity, so an identity that follows a release is reported as coupling instead
+        of passing because the two figures happen to be equal on the day the split lands.
         """
         found = 0
         for path in sorted((ROOT / "oaif").glob("*.py")):
@@ -332,13 +434,19 @@ class VersionAuthority(unittest.TestCase):
             for value, slot, form, names in expressions:
                 with self.subTest(identity=value, module=path.name, form=form):
                     if form == "literal":
-                        self.assertIn(slot, (AUTHORITY, MAJOR), value)
+                        self.assertIn(slot, (GRAMMAR, GRAMMAR_MAJOR), value)
                     else:
                         self.assertTrue(names, f"{value} interpolates no readable expression")
+                        coupled = names & RELEASE_NAMES
+                        self.assertFalse(
+                            coupled,
+                            f"{value} is composed from {sorted(coupled)}, which is the release "
+                            "category; an identity token reads the grammar identity",
+                        )
                         self.assertFalse(
                             names - AUTHORITY_NAMES,
                             f"{value} is derived from {sorted(names)}, which the package "
-                            "does not declare as the candidate identity",
+                            "does not declare as the grammar identity",
                         )
                     found += 1
         self.assertGreater(found, 0, "no emitted format identity found to gate")
@@ -356,20 +464,20 @@ class VersionAuthority(unittest.TestCase):
             for path in sorted((ROOT / "oaif").glob("*.py"))
         }
         carriers = sorted(name for name, rows in derived.items() if rows)
-        self.assertTrue(carriers, "no oaif module derives an identity from the authority")
+        self.assertTrue(carriers, "no oaif module derives an identity from the grammar authority")
         for name in ("wire.py", "models.py", "native.py", "artifacts.py", "payload.py",
                      "baseline.py", "digest_index.py", "qualification.py", "register.py"):
             self.assertIn(name, carriers, f"{name} no longer derives its emitted identity")
 
     def test_checked_in_artifacts_carry_the_authority(self):
-        """Catalog rows and stored plan artifacts must not lag the implementation."""
+        """Grammar category: catalog rows and stored plan artifacts must not lag the implementation."""
         catalog = load(ROOT / "bindings" / "catalog.json")
-        self.assertEqual(catalog["format"], "oaif.binding-catalog/" + AUTHORITY)
+        self.assertEqual(catalog["format"], "oaif.binding-catalog/" + GRAMMAR)
         executable = [e for e in catalog["entries"] if e["state"] == "EXECUTABLE_SLICE"]
         self.assertEqual(len(executable), len(wire.PROFILES) + len(models.PROFILES) + len(native.PROFILES))
         for entry in executable:
             with self.subTest(entry=entry["id"]):
-                self.assertEqual(entry["profile_version"], AUTHORITY)
+                self.assertEqual(entry["profile_version"], GRAMMAR)
         for entry in catalog["entries"]:
             if entry["state"] != "EXECUTABLE_SLICE":
                 self.assertIsNone(entry["profile_version"])
@@ -378,12 +486,12 @@ class VersionAuthority(unittest.TestCase):
         for path in plans:
             with self.subTest(artifact=path.relative_to(ROOT).as_posix()):
                 plan = load(path)
-                self.assertEqual(plan["profile_version"], AUTHORITY)
-                self.assertEqual(plan["format"].rsplit("/", 1)[1], AUTHORITY)
+                self.assertEqual(plan["profile_version"], GRAMMAR)
+                self.assertEqual(plan["format"].rsplit("/", 1)[1], GRAMMAR)
 
     def test_no_emitted_artifact_carries_legacy_identity(self):
         """No OAIF-namespace identity in the candidate's own surface is a 1.x one."""
-        self.assertNotEqual(MAJOR, "1")
+        self.assertNotEqual(GRAMMAR_MAJOR, "1")
         offenders = []
         for path in source_files():
             text = path.read_text(encoding="utf-8", errors="strict")
@@ -425,6 +533,181 @@ class VersionAuthority(unittest.TestCase):
         """The contract suite must keep refusing a legacy format; do not let it be dropped."""
         text = (ROOT / "tests" / "test_contract.py").read_text(encoding="utf-8")
         self.assertIn('"oaif/1.0.0"', text)
+
+    def test_version_file_is_the_release_authority(self):
+        """Release category: the root VERSION file and the packaged literal agree, or the release stops.
+
+        ``VERSION`` is the authoring-side source the release category is written from and
+        ``oaif/__init__.py`` is the packaged authority the build reads, because a root file cannot ride
+        in a distribution this repository's gates permit. Two written values therefore exist for one
+        category, and this is the gate that keeps them from diverging: the tool's own agreement check
+        is run against the real tree, read-only.
+        """
+        self.assertTrue(VERSION_FILE.is_file(),
+                        f"{VERSION_FILE} is absent; the release category has no authoring-side source")
+        lines = [line for line in VERSION_FILE.read_text(encoding="utf-8").splitlines() if line.strip()]
+        self.assertEqual(len(lines), 1, f"VERSION must carry one version line, found {len(lines)}")
+        declared = lines[0].strip()
+        self.assertRegex(declared, r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
+        self.assertEqual(declared, AUTHORITY,
+                         f"VERSION declares {declared!r} while the packaged authority binds "
+                         f"{AUTHORITY!r}; run python tools/version_sync.py")
+        tool = sync_module()
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(tool.main(["--root", str(ROOT), "--check"]), 0,
+                             "the generator reports drift that the agreement assertion above did not")
+
+    def test_a_release_bump_keeps_grammar_identity(self):
+        """A patch release moves the release literal and nothing else, which is the whole point of the split.
+
+        The bump is simulated, not performed: the generator's rewrite of ``oaif/__init__.py`` is applied
+        in memory and the result is parsed. What has to hold is that the successor figure reaches
+        ``__version__`` alone, that the grammar constant and its derived major survive character for
+        character, and that the two categories are therefore distinguishable in the rewritten module --
+        a release the grammar did not make.
+        """
+        tool = sync_module()
+        source = (ROOT / "oaif" / "__init__.py").read_text(encoding="utf-8")
+        bumped = next_patch(AUTHORITY)
+        self.assertNotEqual(bumped, GRAMMAR,
+                            "the simulated bump equals the grammar identity, so this control cannot "
+                            "tell the two categories apart")
+        rewritten = tool.rewrite_package_literal(source, bumped)
+        before, after = module_bindings(source), module_bindings(rewritten)
+        self.assertEqual(after["__version__"], bumped)
+        self.assertEqual({name: value for name, value in after.items() if name != "__version__"},
+                         {name: value for name, value in before.items() if name != "__version__"},
+                         "a release bump moved a declaration other than the release literal")
+        # One line differs, and it is the release binding: a rewrite that swept the file would have
+        # taken the grammar declaration with it, which is the failure the tool exists to prevent.
+        differing = [(old, new) for old, new in zip(source.splitlines(), rewritten.splitlines())
+                     if old != new]
+        self.assertEqual(len(differing), 1, f"a release bump rewrote {len(differing)} lines")
+        self.assertTrue(differing[0][0].startswith("__version__ ="),
+                        f"a release bump rewrote {differing[0][0]!r}, not the release binding")
+        rest = "\n".join(line for line in rewritten.splitlines()
+                         if not line.startswith("__version__ ="))
+        self.assertNotIn(bumped, rest, "the successor release figure landed outside the binding")
+
+    def test_sync_refuses_historical_identifiers(self):
+        """The generator is proven to write one line, on a tree whose other sites spell the old release.
+
+        Requirement 7 of the owner's directive forbids indiscriminately replacing identifiers in
+        historical records, and the grammar category must not move with a release either. Asserting that
+        would be prose without a run, so a scratch tree is built -- an authority file at the outgoing
+        figure, a grammar token, a ``research/`` derivation note, a dated ``governance/`` record naming
+        the freeze file, and prose in ``docs/`` -- the generator is run over it, and every byte outside
+        the release binding must come back unchanged. The printed report is gated too: a site is only
+        safe if the tool says why it kept it.
+        """
+        tool = sync_module()
+        outgoing = GRAMMAR
+        bumped = next_patch(AUTHORITY)
+        fixtures = {
+            "oaif/__init__.py": ('"""Scratch authority."""\n'
+                                 f'__version__ = "{outgoing}"\n'
+                                 f'GRAMMAR_IDENTITY = "{outgoing}"\n'),
+            "oaif/grammar.py": f'FORMAT = "oaif.value/{outgoing}"\n',
+            "research/derivation.md": f"The {outgoing} campaign also cites v3.0.0 and oaif/{outgoing}.\n",
+            "governance/freeze-note.md": f"Frozen by baseline-{outgoing}.json, first tagged v1.0.0.\n",
+            "docs/versioning.md": f"Release {outgoing} is described in this document.\n",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for rel, text in fixtures.items():
+                target = root / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(text, encoding="utf-8")
+            (root / "VERSION").write_text(bumped + "\n", encoding="utf-8")
+            before = {rel: (root / rel).read_bytes() for rel in fixtures}
+            buffer = io.StringIO()
+            with contextlib.redirect_stdout(buffer):
+                self.assertEqual(tool.main(["--root", str(root)]), 0)
+            report = buffer.getvalue()
+            self.assertEqual((root / "VERSION").read_text(encoding="utf-8"), bumped + "\n",
+                             "the authoring-side release authority was rewritten by its own generator")
+            authority = module_bindings((root / "oaif" / "__init__.py").read_text(encoding="utf-8"))
+            self.assertEqual(authority["__version__"], bumped)
+            self.assertEqual(authority["GRAMMAR_IDENTITY"], outgoing,
+                             "a release bump moved the interface grammar identity")
+            for rel in ("oaif/grammar.py", "research/derivation.md", "governance/freeze-note.md",
+                        "docs/versioning.md"):
+                self.assertEqual((root / rel).read_bytes(), before[rel],
+                                 f"the generator rewrote {rel}, which is not an authority site")
+            self.assertIn("v3.0.0", (root / "research" / "derivation.md").read_text(encoding="utf-8"))
+            self.assertIn("v1.0.0", (root / "governance" / "freeze-note.md").read_text(encoding="utf-8"))
+            self.assertIn(f"baseline-{outgoing}.json",
+                          (root / "governance" / "freeze-note.md").read_text(encoding="utf-8"))
+            self.assertIn(f'FORMAT = "oaif.value/{outgoing}"',
+                          (root / "oaif" / "grammar.py").read_text(encoding="utf-8"))
+            changed = [line for line in report.splitlines() if line.startswith("changed ")]
+            self.assertEqual([line for line in changed if "oaif/__init__.py" in line], changed,
+                             f"the generator reported rewriting {changed}, not the one authority site")
+            kept = [line for line in report.splitlines() if line.startswith("kept ")]
+            for rel in ("research/derivation.md", "governance/freeze-note.md", "docs/versioning.md",
+                        "oaif/grammar.py"):
+                named = [line for line in kept if rel in line]
+                self.assertTrue(named, f"the generator wrote nothing to {rel} but never reported it")
+            self.assertIn("oaif.GRAMMAR_IDENTITY", report)
+            self.assertIn("dated records of a past decision", report)
+            self.assertIn("derivation input", report)
+            self.assertIn("prose names a release", report)
+
+    def test_grammar_identity_declared_once(self):
+        """Grammar category: one module declares the identity, and no profile binding reads the release.
+
+        The release category has the same census in test_authority_is_declared_exactly_once. Two
+        declarations of one category is what makes a bump need widespread editing again, so the count is
+        gated rather than recommended.
+        """
+        declarers = [
+            path.relative_to(ROOT).as_posix()
+            for path in sorted((ROOT / "oaif").glob("*.py"))
+            if re.search(r"(?m)^GRAMMAR_IDENTITY\s*=", path.read_text(encoding="utf-8"))
+        ]
+        self.assertEqual(declarers, ["oaif/__init__.py"])
+        declared = module_bindings((ROOT / "oaif" / "__init__.py").read_text(encoding="utf-8"))
+        self.assertEqual(declared["GRAMMAR_IDENTITY"], GRAMMAR)
+        self.assertRegex(GRAMMAR, r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
+        self.assertEqual(GRAMMAR_MAJOR, GRAMMAR.split(".")[0])
+        # Every module that binds the profile name must bind it from the grammar, so a release bump
+        # cannot move an emitted profile_version by construction rather than by convention.
+        binders = {}
+        for path in sorted((ROOT / "oaif").glob("*.py")):
+            sources = re.findall(r"(?m)^from \. import (\w+) as PROFILE_VERSION$",
+                                 path.read_text(encoding="utf-8"))
+            if sources:
+                binders[path.name] = sorted(set(sources))
+        self.assertEqual(binders, {"profile_registry.py": ["GRAMMAR_IDENTITY"],
+                                   "register.py": ["GRAMMAR_IDENTITY"],
+                                   "wire.py": ["GRAMMAR_IDENTITY"]},
+                         "the profile identity is bound from something other than the grammar identity")
+
+    def test_grammar_drift_control_is_live(self):
+        """Positive control for the split: a deliberate grammar change is still seen as drift.
+
+        Making a release bump cheap creates one risk -- a grammar change nobody notices. The assertions
+        above read the identity from ``oaif.GRAMMAR_IDENTITY`` rather than restating it, so a token that
+        disagrees must be reportable. This proves the reader and the comparison are live by handing the
+        reader a document at the grammar's patch successor and showing it disagrees with the tree, then
+        showing the tree really carries the declared figure.
+        """
+        moved = next_patch(GRAMMAR)
+        self.assertNotEqual(moved, GRAMMAR)
+        document = {"format": "oaif.value/" + moved, "profile_version": moved}
+        found = identity_strings(document)
+        self.assertEqual(found, ["oaif.value/" + moved],
+                         "the identity reader does not see the token the grammar gate compares")
+        self.assertEqual(profile_version_constraints({"properties": {"profile_version":
+                                                                    {"const": moved}}}), [moved])
+        self.assertEqual([value for value in found if value.rsplit("/", 1)[1] == GRAMMAR], [],
+                         "a perturbed identity was accepted as the declared one, so the gate is vacuous")
+        live = {value.rsplit("/", 1)[1]
+                for path in sorted(SCHEMA_DIR.glob("*.json"))
+                for value in format_constants(load(path))}
+        self.assertIn(GRAMMAR, live, "the schemas no longer carry the declared grammar identity, so the "
+                                     "control above is comparing against an empty census")
+        self.assertNotIn(moved, live, "a grammar figure nobody declared is already in the schemas")
 
 
 if __name__ == "__main__":

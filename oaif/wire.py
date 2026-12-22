@@ -11,12 +11,12 @@ from .contract import (PRIMITIVES, InvalidContract, canonical, digest, fail,
                        read_local_schema, structural, unique_dict, validate)
 from .value import validate_value
 
-# Profile identity. Every reference slice in this candidate belongs to the OAIF 4.0.0
-# candidate profile set, so the emitted ``profile_version`` is the declared candidate
-# version from ``oaif/__init__.py``, which is the single version authority. It is neither
-# the pinned contract's own ``version`` nor a version of the external technology, both of
-# which are carried in separate fields. Do not restate the literal here.
-from . import __version__ as PROFILE_VERSION
+# Profile identity. Every reference slice in this candidate belongs to the interface grammar this
+# package speaks, so the emitted ``profile_version`` is the grammar identity declared in
+# ``oaif/__init__.py`` and not the release version: a patch release re-publishes the same profile set
+# unchanged. It is also neither the pinned contract's own ``version`` nor a version of the external
+# technology, both of which are carried in separate fields. Do not restate the literal here.
+from . import GRAMMAR_IDENTITY as PROFILE_VERSION
 
 # The registry table lives in the dependency leaf ``oaif/profile_registry.py`` (OAIF-QA-007), so the
 # module that reports the catalogue can read the profile names without importing this module's

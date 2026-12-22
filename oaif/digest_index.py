@@ -84,13 +84,13 @@ import unicodedata
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
-from . import __version__
+from . import GRAMMAR_IDENTITY
 from .baseline import MANIFEST as BASELINE_MANIFEST, file_identity
 from .contract import (MAX_BYTES, InvalidContract, canonical, check_tree, digest, fail, load,
                        repo_root)
 
-FORMAT = f"oaif.digest-index/{__version__}"
-SPECIFICATION_VERSION = __version__
+FORMAT = f"oaif.digest-index/{GRAMMAR_IDENTITY}"
+SPECIFICATION_VERSION = GRAMMAR_IDENTITY
 NOT_CANONICAL = "NOT_CANONICAL"
 NOT_RECORDED = "NOT_RECORDED"
 NOT_ASSESSED = "NOT_ASSESSED"

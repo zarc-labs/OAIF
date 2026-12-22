@@ -81,7 +81,7 @@ from pathlib import PurePosixPath
 from posixpath import normpath
 from typing import Any
 
-from . import __version__
+from . import GRAMMAR_MAJOR, __version__
 from .baseline import tracked_paths
 from .catalog import ALL_PROFILES, PROFILE_GROUPS, summary as catalog_summary
 from .contract import (InvalidContract, MAX_BYTES, canonical, fail)
@@ -101,7 +101,9 @@ from .status_render import (INDEX_FILE, ROLE_VIEWS, VIEWS_DIR, VIEW_LINK_RX, VIE
 
 
 PAGES_BASE_URL = "https://zarc-labs.github.io/OAIF"
-SITE_FORMAT = "oaif.site-status/" + __version__.split(".")[0]
+# The served status record is addressed by the grammar major it speaks, not by the release that
+# published it: the same surface serves on a patch release without changing its address.
+SITE_FORMAT = "oaif.site-status/" + GRAMMAR_MAJOR
 
 MAX_SITE_BYTES = 8 * MAX_BYTES
 MAX_SITE_FILES = 512

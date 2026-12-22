@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from . import __version__
+from . import GRAMMAR_IDENTITY
 from .catalog import entries
 from .contract import InvalidContract, check_tree, data_path, digest, fail, load, structural
 from .payload import PIN_FIELDS, resolve
@@ -206,7 +206,7 @@ def template(target: str) -> dict[str, Any]:
     if entry is None:
         fail("qualification", "unknown technology target")
     return {
-        "format": f"oaif.qualification-report/{__version__}",
+        "format": f"oaif.qualification-report/{GRAMMAR_IDENTITY}",
         "catalog_sha256": digest(load(data_path("bindings/catalog.json"))),
         "target_id": target,
         "target_version": None,

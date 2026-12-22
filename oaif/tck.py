@@ -65,7 +65,7 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-from . import __version__
+from . import GRAMMAR_IDENTITY
 from .contract import (InvalidContract, canonical, compare, data_path, digest, fail, load,
                        structural, validate, validate_binding)
 from .models import native_object, plan as model_plan
@@ -84,11 +84,11 @@ CASE_DIR = "cases"
 FIXTURE_DIR = "fixtures"
 KIT_ID = "org.oaif.tck"
 MISSION_SECTION = "governance/missions/oaif-3.0.0-global-sdv-mission.md section 18"
-KIT_FORMAT = f"oaif.tck.kit/{__version__}"
-CASE_FORMAT = f"oaif.tck.case/{__version__}"
-REPORT_FORMAT = f"oaif.tck.report/{__version__}"
-CENSUS_FORMAT = f"oaif.tck.census/{__version__}"
-SUMMARY_FORMAT = f"oaif.tck.summary/{__version__}"
+KIT_FORMAT = f"oaif.tck.kit/{GRAMMAR_IDENTITY}"
+CASE_FORMAT = f"oaif.tck.case/{GRAMMAR_IDENTITY}"
+REPORT_FORMAT = f"oaif.tck.report/{GRAMMAR_IDENTITY}"
+CENSUS_FORMAT = f"oaif.tck.census/{GRAMMAR_IDENTITY}"
+SUMMARY_FORMAT = f"oaif.tck.summary/{GRAMMAR_IDENTITY}"
 NOT_ASSESSED = "NOT_ASSESSED"
 # Closed field sets. A record format that tolerates an extra key tolerates a timestamp, then a host
 # name, then a toolchain version, and the determinism claim above stops being true one useful field

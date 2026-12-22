@@ -80,16 +80,16 @@ from referencing import Registry, Resource
 from referencing.exceptions import Unresolvable
 from referencing.jsonschema import DRAFT202012
 
-from . import __version__
+from . import GRAMMAR_IDENTITY
 from .baseline import file_identity
 from .contract import (InvalidContract, canonical, check_tree, data_path, digest, fail, licence_expression,
                        load, pinned, schema_registry)
 
-REGISTER_FORMAT = f"oaif.extension-register/{__version__}"
-RECORD_FORMAT = f"oaif.extension-record/{__version__}"
-VECTORS_FORMAT = f"oaif.extension-vectors/{__version__}"
-DECISION_FORMAT = f"oaif.extension-decision/{__version__}"
-ASSESSMENT_FORMAT = f"oaif.extension-assessment/{__version__}"
+REGISTER_FORMAT = f"oaif.extension-register/{GRAMMAR_IDENTITY}"
+RECORD_FORMAT = f"oaif.extension-record/{GRAMMAR_IDENTITY}"
+VECTORS_FORMAT = f"oaif.extension-vectors/{GRAMMAR_IDENTITY}"
+DECISION_FORMAT = f"oaif.extension-decision/{GRAMMAR_IDENTITY}"
+ASSESSMENT_FORMAT = f"oaif.extension-assessment/{GRAMMAR_IDENTITY}"
 ARTIFACT_URI_PREFIX = "oaif:artifact/"
 EXTENSION_DIR = "extensions"
 RECORD_SCHEMA_FILE = "record.schema.json"
@@ -1499,7 +1499,7 @@ def verify_all(register: Mapping[str, Any] | None = None) -> dict[str, Any]:
         decisions[identity] = {field: decision[field] for field in DECISION_FIELDS}
     criteria = document["criteria"]
     criteria_identity(criteria, "extensions/register.json")
-    if criteria["version"] != __version__:
+    if criteria["version"] != GRAMMAR_IDENTITY:
         refusal("extensions/register.json", "CRITERIA_DISAGREE",
                 "the criteria document is pinned to a candidate version this build does not declare")
     return {"format": DECISION_FORMAT, "register": ARTIFACT_URI_PREFIX + EXTENSION_DIR + "/register.json",

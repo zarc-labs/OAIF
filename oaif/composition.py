@@ -27,7 +27,7 @@ Three layers sit under this one, and this module is the only caller they need:
 """
 from __future__ import annotations
 
-from . import __version__ as AUTHORITY_VERSION
+from . import GRAMMAR_IDENTITY as AUTHORITY_VERSION
 from .composition_dimensions import assess_compatibility
 from .composition_flows import (boundary_rows, check_flow_claims, check_model,
                                 check_state_crossings, flow_rows, path_rows, path_scopes,

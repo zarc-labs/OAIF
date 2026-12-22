@@ -11,7 +11,7 @@ although the catalogue reads none of that behaviour.
 
 The dependency direction this establishes.
 
-    catalog.py  ------>  profile_registry.py  --+--> oaif.__version__ (the single version authority)
+    catalog.py  ------>  profile_registry.py  --+--> oaif.GRAMMAR_IDENTITY (the grammar authority)
     wire.py     -----/                          +--> contract.py      (fail, for the invariants below)
     models.py   -----/                          +--> native_pins.py    (the ONNX fetched-input record)
     native.py   -----/
@@ -33,12 +33,13 @@ it; ``native`` keeps every SDK ceremony. This module owns no behaviour beyond th
 checked at the foot of the file -- the ones ``catalog`` relies on and that no single group table, or
 the schema that enumerates one group, can see on its own.
 
-``PROFILE_VERSION`` is derived from ``oaif.__version__`` here exactly as ``wire.py`` derives it, so the
-package stays the single version authority and no version literal is restated. The FlatBuffers release
+``PROFILE_VERSION`` is derived from ``oaif.GRAMMAR_IDENTITY`` here exactly as ``wire.py`` derives it, so
+the profile set keeps the grammar identity a released candidate speaks rather than the release number
+itself, and no version literal is restated. The FlatBuffers release
 and the ONNX Runtime series are held here for the same reason they were held beside the table: two
 profile descriptions name them, and a description must not be able to outlive the record it reads.
 """
-from . import __version__ as PROFILE_VERSION
+from . import GRAMMAR_IDENTITY as PROFILE_VERSION
 from .contract import fail
 from .native_pins import ONNXRUNTIME_SDK_INPUT
 

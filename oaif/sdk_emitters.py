@@ -29,7 +29,7 @@ and a node outside that class is refused by oaif/sdk.py rather than approximated
 """
 from __future__ import annotations
 
-from . import __version__
+from . import GRAMMAR_IDENTITY
 from .sdk import CARRIERS, _check_literal, _decl_lines, _header, _identity, fail
 
 
@@ -312,7 +312,7 @@ DIALECTS: dict[str, dict] = {
     },
     "WIT/WASI": {
         "file": "oaif_contract.wit", "comment": "//",
-        "prelude": [f"package oaif:structured@{__version__};", "", "interface review {"],
+        "prelude": [f"package oaif:structured@{GRAMMAR_IDENTITY};", "", "interface review {"],
         "constant": lambda name, value: f'    // {name} = "{value}"',
         "bound": lambda name, bound: (f"    // {name} = {bound} (the idl carries no ceiling)"
                                      if bound is not None else "    // no ceiling declared"),
