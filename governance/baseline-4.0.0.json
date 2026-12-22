@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "128e726803433ce8ecb963d70b2a9381c02ab668",
+  "source_revision": "b1dd2804136db9942f66caf2de9787cd059fdd53",
   "last_settled_verdict_run": 51154574127,
   "last_settled_verdict_tests": 949,
   "last_settled_verdict_revision": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
@@ -1439,8 +1439,8 @@
     },
     {
       "path": "governance/ownership/acquisition-register.md",
-      "sha256": "9d4cfb7470f4c0842dd4c7c3f2947940c0abfd61365310d15d05ac25d36462a9",
-      "size": 16392
+      "sha256": "3482cb9a07bd8780c67b68fd5c7ddb7a09e7f36f40bbee47ce75a1d91cc78386",
+      "size": 17218
     },
     {
       "path": "governance/ownership/classification.md",
@@ -1459,8 +1459,8 @@
     },
     {
       "path": "governance/ownership/register.json",
-      "sha256": "1be1504c39ac3bbe5fa109213cb79b9adc28d10e649936215456a30386bf40a5",
-      "size": 61383
+      "sha256": "f8ec590bb03f49820608e9dfffdcad5174f1de15a178d999e9966c36df5cd1d9",
+      "size": 62362
     },
     {
       "path": "governance/ownership/sbom-decision.md",
@@ -1549,8 +1549,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "186689a349025a440ae73d9689b122e44a50fe1fe04edda7c0d920586e211d5d",
-      "size": 155544
+      "sha256": "1d29f4b91657fef3a7db48912993df75a8870f58e5c78e5c947e56caa098a80b",
+      "size": 155655
     },
     {
       "path": "grammar/DECISION.md",
@@ -2339,8 +2339,8 @@
     },
     {
       "path": "specification/architecture.md",
-      "sha256": "413a3c9d018d47bfe63becc15424cf18e0a79d62e4410c6a5acc01f86e47b6ad",
-      "size": 28607
+      "sha256": "c31b1b27af05eb72214f0c091fe4b1c882b5f90e11c619881d0cd5a92e2eea73",
+      "size": 29241
     },
     {
       "path": "specification/assurance.md",
@@ -3104,8 +3104,8 @@
     },
     {
       "path": "tests/test_status.py",
-      "sha256": "ce90ba297e0f64cd0c8db67fd3a7312c988de02a848c4f538f312be60506ba23",
-      "size": 71755
+      "sha256": "1b1d7d57cd279e3e3d9925eed2cc8104c3f9aaa7028f2da9a5080e1ca141b64e",
+      "size": 73190
     },
     {
       "path": "tests/test_tck.py",
