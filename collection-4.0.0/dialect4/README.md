@@ -28,7 +28,7 @@ python collection-4.0.0/dialect4/cli.py conformance collection-4.0.0/dialect4/st
 python collection-4.0.0/dialect4/test_dialect4.py
 ```
 
-The tests require the existing JSON Schema dependency, Node and Rust, and exercise the whole 410-member projected declaration collection. `conformance-corpus.jsonl` is a deterministic, portable set of accept/reject value cases for every role in the independent study contract; regenerate or verify it with `generate_conformance.py`. Still pending: additional datatype/interaction/profile semantics, independent binding proofs, other target-specific SDKs, full application behavioral completeness and externally reviewed standard mappings. Nothing in this increment grants release or qualification.
+The tests require the existing JSON Schema dependency, Node and Rust, and exercise the whole 410-member projected declaration collection. `conformance-corpus.jsonl` is a deterministic, portable set of accept/reject value cases for every role in the independent study contract, including declared errors; regenerate or verify it with `generate_conformance.py`. The `conformance` command also exports the corpus for any of the 25 independent projected contracts; the regression checks 820 value cases across them. Virtual simulation labs consume these declarative cases externally. OAIF defines interfaces and contracts; it does not implement a simulator, vehicle runtime, or device control. The local study code is a reference test fixture only, not a normative implementation. Still pending: additional datatype/interaction/profile semantics, independently reviewed standard mappings and external interoperability evidence. Nothing in this increment grants release or qualification.
 
 ## Materialized collection
 

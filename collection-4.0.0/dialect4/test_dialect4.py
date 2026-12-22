@@ -14,6 +14,7 @@ from project import project
 from bindings import encode_json, decode_json, encode_table, decode_table
 from sdk import python_sdk, javascript_sdk
 from study_provider import Provider
+from conformance import corpus, verify
 
 HERE = Path(__file__).resolve().parent
 OAIF_ROOT = Path(sys.argv.pop(2)) if len(sys.argv)>2 and sys.argv[1]=="--oaif-root" else HERE.parent.parent
@@ -68,6 +69,18 @@ class DialectTests(unittest.TestCase):
                     c.observation(name,bad)
                 count+=1
         self.assertEqual(count,410)
+
+    def test_portable_collection_contract_fixtures(self):
+        count = 0
+        for contract in self.contracts:
+            text = corpus(contract)
+            self.assertEqual(text, corpus(contract))
+            count += verify(contract, text)
+            first = json.loads(text.splitlines()[0])
+            first["role"] = "undeclared"
+            with self.assertRaises(ModelError):
+                verify(contract, json.dumps(first) + "\n")
+        self.assertEqual(count, 820)
 
     def test_bad_declarations(self):
         original=self.contracts[0].declaration()

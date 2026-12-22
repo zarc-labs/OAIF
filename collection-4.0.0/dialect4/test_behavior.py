@@ -137,7 +137,7 @@ for(const change of [{offset:'9223372036854775808'},{axes:['1','2']},{estimate:'
 
     def test_rust_sdk_and_portable_corpus(self):
         text=corpus(self.contract)
-        self.assertEqual(verify(self.contract,text),24)
+        self.assertEqual(verify(self.contract,text),34)
         self.assertEqual(text,corpus(self.contract))
         rust=shutil.which("rustc");self.assertIsNotNone(rust)
         with tempfile.TemporaryDirectory() as temp:

@@ -19,6 +19,8 @@ The repository-level 3.0.0 package, schemas, specifications, examples, binding p
 
 ## Architecture
 
+OAIF is an interface and contract specification. Simulation environments and application runtimes are external consumers. The local implementations in `study/` and `dialect4/` are non-normative reference fixtures for testing the declarations, not vehicle software or a simulation lab. Portable conformance cases can be exported for an external virtual lab without a runtime dependency on OAIF.
+
 Twenty-five modular native OAIF contracts expose typed observations and optional change events for 205 feature records (169 roadmap and 36 supplementary vehicle-domain profiles): vehicle semantics, runtime/lifecycle, engineering twins, ecosystem, emerging concepts and four foundational categories. The properties are **optional capabilities**, read-only; events do not confer delivery, real-time or execution guarantees. A future provider and consumer must agree which contracts/members they support; no negotiation protocol is implemented here. No physical actuator commands, network access, entitlement changes, ECU programming or real-world deployment is implemented or authorized.
 
 Each property and event has an identical bounded record with:
