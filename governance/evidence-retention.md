@@ -64,15 +64,15 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51150357615 |
+| `last_settled_verdict_run` | 51154574127 |
 | `last_settled_verdict_tests` | 949 |
-| `last_settled_verdict_revision` | 81dcfe4cd57a99a23e3a548b4f051dbd324d9d36 |
+| `last_settled_verdict_revision` | b2e702d79866ad94709fb7c55e52c2c57d22b25c |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
 retention terms are themselves digest-pinned by the inventory they describe. The run id
-[51150357615](https://github.com/zarc-labs/OAIF/actions/runs/51150357615) and the revision
-`81dcfe4cd57a99a23e3a548b4f051dbd324d9d36` are cited here only as the settled provenance the freeze
+[51154574127](https://github.com/zarc-labs/OAIF/actions/runs/51154574127) and the revision
+`b2e702d79866ad94709fb7c55e52c2c57d22b25c` are cited here only as the settled provenance the freeze
 record already carries; this file measures nothing new about that run and re-derives nothing from it.
 Moved on 2026-12-21 by the re-pin that landed the typed-boundary tranche: the table and the sentence
 above then read `last_settled_verdict_run` 50634870685, `last_settled_verdict_tests` 578 and the
@@ -108,7 +108,15 @@ that re-pin the three cells above read `last_settled_verdict_run` 51123251324,
 `39b6931298fab1b97776254d23f3fc291a7804f3`, which is the settled `main` verdict of the manifest-citation
 and clause-correction re-pin, and `governance/verification.md` records both rows. The test count moved
 because the capability-matrix gate added twenty test methods to the suite; 949 is what each newly cited
-run's own job log reports, not a figure re-derived here.
+run's own job log reports, not a figure re-derived here. Moved again on 2026-12-22 by the reconstruction
+wave's freeze re-pin: until that re-pin the three cells above read `last_settled_verdict_run` 51150357615,
+`last_settled_verdict_tests` 949 and the revision `81dcfe4cd57a99a23e3a548b4f051dbd324d9d36`, which is the
+settled `main` verdict of the capability-matrix tranche, and `governance/verification.md` records both of
+those rows. The wave re-pinned the manifest over 22 reconstruction commits branched from `b2e702d`, and
+the newest settled run at that revision is 51154574127, so the citation moved to it; that run settled
+*below* the revision the wave record freezes, so `verdict_at_source_revision` stays `false` and
+`verdict_revision_relation` records `STRICT_ANCESTOR_OF_FROZEN_REVISION` — the record attests the lineage
+the wave builds on, not the files the wave added. Nothing about the older cited run is re-measured here.
 
 ## What is NOT retained
 

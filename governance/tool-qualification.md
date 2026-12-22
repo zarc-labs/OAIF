@@ -38,13 +38,23 @@ python -m oaif binding-catalog
 | Field | Value |
 | --- | --- |
 | `catalog_entries` | 120 |
-| `executable_slices` | 73 (`EXECUTABLE_SLICE` in `bindings/catalog.json`, `entries[].state`) |
+| `executable_slices` | 73 (`executable_slices` in `governance/compatibility.json` — the count of rows of `bindings/catalog.json` declaring `state` == `EXECUTABLE_SLICE`) |
 | `planned_not_tested` | 47 (`PLANNED_NOT_TESTED` in the same field) |
 | `device_exercised_slices` | **0** |
 | `absence_refuted_slices` | 3 |
 | `fully_qualified` | **0** |
 | `qualification` | `NOT_ASSESSED_BY_REFERENCE_TOOL` |
 | `completion` | `BLOCKED` |
+
+**Where that `BLOCKED` actually lives, and where it does not.** The `release_eligibility` field is a key
+of the **in-memory report** that `assess()` in `oaif/qualification.py` and `verify()` in
+`oaif/baseline.py` return; the committed freeze manifest `governance/baseline-4.0.0.json` has no such key.
+Read its own top level and the disposition field the artifact does carry is `status`, whose value at
+this revision is `FROZEN_REVIEW_CANDIDATE`. An earlier draft of this section pointed a reader at the
+manifest for `release_eligibility`; this correction records that the manifest does not hold it, in the
+same terms `governance/evidence-retention.md` uses. Nothing here is an approval, and no figure in the
+table above converts into one: `status` names the state of a frozen review candidate, not a verdict on
+qualification.
 
 Three consequences, each tied to a number above:
 
