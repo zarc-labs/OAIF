@@ -41,3 +41,7 @@ See [manifest.json](manifest.json), `contracts/` and `trace/`. Each new proposed
 ## Standards and interface clarity review
 
 See [standards-crosswalk.json](standards-crosswalk.json): publisher catalogue evidence, candidate per-feature families and all 120 inherited technology/region targets; no target silently dropped or marked qualified. The 36 supplemental profiles resolve coarse domain representation gaps; all 169 original roadmap IDs remain. Each trace item distinguishes producer, consumer, unavailable data, event and behavior boundaries.
+
+## Executable offline engineering study service
+
+The [study provider](study/README.md) supplies four typed calculations and a cooperative local action with a native OAIF contract, CLI, examples, and executable conformance tests. It is an initial implementation increment, not a production binding or proof that the linked roadmap features are complete.

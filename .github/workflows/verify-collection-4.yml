@@ -21,3 +21,4 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python collection-4.0.0/validate.py
+      - run: python collection-4.0.0/study/test_study.py

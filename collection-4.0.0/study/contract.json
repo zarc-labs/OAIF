@@ -1,0 +1,386 @@
+{
+  "format": "oaif/3.0.0",
+  "id": "org.zarc_labs.oaif.collection.offline_engineering_study",
+  "version": "4.0.0",
+  "description": "Offline synthetic engineering measurement, comparison, scenario coverage and batch computation. No physical or runtime control.",
+  "types": {
+    "Quantity": {
+      "kind": "scalar",
+      "base": "rational",
+      "range": [
+        "-1000000000000",
+        "1000000000000"
+      ]
+    },
+    "Label": {
+      "kind": "text",
+      "max_bytes": 128
+    },
+    "Unit": {
+      "kind": "enum",
+      "values": {
+        "mm": 0,
+        "m": 1,
+        "km": 2,
+        "g": 3,
+        "kg": 4,
+        "Wh": 5,
+        "kWh": 6,
+        "Cel": 7,
+        "K": 8,
+        "one": 9
+      }
+    },
+    "Samples": {
+      "kind": "sequence",
+      "items": "Quantity",
+      "max_items": 128
+    },
+    "Labels": {
+      "kind": "sequence",
+      "items": "Label",
+      "max_items": 128
+    },
+    "Conversion": {
+      "kind": "record",
+      "fields": {
+        "value": {
+          "type": "Quantity",
+          "required": true
+        },
+        "source_unit": {
+          "type": "Unit",
+          "required": true
+        },
+        "target_unit": {
+          "type": "Unit",
+          "required": true
+        }
+      }
+    },
+    "Converted": {
+      "kind": "record",
+      "fields": {
+        "value": {
+          "type": "Quantity",
+          "required": true
+        },
+        "unit": {
+          "type": "Unit",
+          "required": true
+        }
+      }
+    },
+    "SummaryInput": {
+      "kind": "record",
+      "fields": {
+        "samples": {
+          "type": "Samples",
+          "required": true
+        },
+        "unit": {
+          "type": "Unit",
+          "required": true
+        }
+      }
+    },
+    "Summary": {
+      "kind": "record",
+      "fields": {
+        "count": {
+          "type": "uint32",
+          "required": true
+        },
+        "minimum": {
+          "type": "Quantity",
+          "required": true
+        },
+        "maximum": {
+          "type": "Quantity",
+          "required": true
+        },
+        "mean": {
+          "type": "Quantity",
+          "required": true
+        },
+        "unit": {
+          "type": "Unit",
+          "required": true
+        }
+      }
+    },
+    "Comparison": {
+      "kind": "record",
+      "fields": {
+        "baseline": {
+          "type": "Quantity",
+          "required": true
+        },
+        "candidate": {
+          "type": "Quantity",
+          "required": true
+        },
+        "unit": {
+          "type": "Unit",
+          "required": true
+        }
+      }
+    },
+    "Difference": {
+      "kind": "record",
+      "fields": {
+        "difference": {
+          "type": "Quantity",
+          "required": true
+        },
+        "unit": {
+          "type": "Unit",
+          "required": true
+        }
+      }
+    },
+    "CoverageInput": {
+      "kind": "record",
+      "fields": {
+        "planned": {
+          "type": "Labels",
+          "required": true
+        },
+        "observed": {
+          "type": "Labels",
+          "required": true
+        }
+      }
+    },
+    "Coverage": {
+      "kind": "record",
+      "fields": {
+        "planned_count": {
+          "type": "uint32",
+          "required": true
+        },
+        "observed_count": {
+          "type": "uint32",
+          "required": true
+        },
+        "fraction": {
+          "type": "Quantity",
+          "required": true
+        },
+        "missing": {
+          "type": "Labels",
+          "required": true
+        }
+      }
+    },
+    "StudyError": {
+      "kind": "enum",
+      "values": {
+        "invalid_input": 0,
+        "incompatible_unit": 1,
+        "empty_samples": 2,
+        "duplicate_label": 3,
+        "unknown_case": 4,
+        "out_of_range": 5,
+        "invalid_state": 6
+      }
+    },
+    "StudyCase": {
+      "kind": "record",
+      "fields": {
+        "label": {
+          "type": "Label",
+          "required": true
+        },
+        "data": {
+          "type": "SummaryInput",
+          "required": true
+        }
+      }
+    },
+    "Cases": {
+      "kind": "sequence",
+      "items": "StudyCase",
+      "max_items": 32
+    },
+    "StudyResult": {
+      "kind": "record",
+      "fields": {
+        "label": {
+          "type": "Label",
+          "required": true
+        },
+        "summary": {
+          "type": "Summary",
+          "required": true
+        }
+      }
+    },
+    "Results": {
+      "kind": "sequence",
+      "items": "StudyResult",
+      "max_items": 32
+    },
+    "Progress": {
+      "kind": "record",
+      "fields": {
+        "completed": {
+          "type": "uint32",
+          "required": true
+        },
+        "total": {
+          "type": "uint32",
+          "required": true
+        }
+      }
+    },
+    "BatchState": {
+      "kind": "enum",
+      "values": {
+        "idle": 0,
+        "running": 1,
+        "succeeded": 2,
+        "cancelled": 3,
+        "failed": 4
+      }
+    }
+  },
+  "members": {
+    "convert": {
+      "kind": "operation",
+      "description": "Convert an exact synthetic engineering quantity within a supported dimension; refuse cross-dimension conversion.",
+      "input": "Conversion",
+      "output": "Converted",
+      "execution": "sync",
+      "effect": "read_only",
+      "errors": {
+        "study_error": "StudyError"
+      }
+    },
+    "summarize": {
+      "kind": "operation",
+      "description": "Compute count, minimum, maximum, arithmetic mean over a nonempty synthetic sample sequence.",
+      "input": "SummaryInput",
+      "output": "Summary",
+      "execution": "sync",
+      "effect": "read_only",
+      "errors": {
+        "study_error": "StudyError"
+      }
+    },
+    "compare": {
+      "kind": "operation",
+      "description": "Subtract baseline from candidate in identical declared units; no ranking or suitability claim.",
+      "input": "Comparison",
+      "output": "Difference",
+      "execution": "sync",
+      "effect": "read_only",
+      "errors": {
+        "study_error": "StudyError"
+      }
+    },
+    "coverage": {
+      "kind": "operation",
+      "description": "Compute exact fraction of unique planned cases present in the observed subset.",
+      "input": "CoverageInput",
+      "output": "Coverage",
+      "execution": "sync",
+      "effect": "read_only",
+      "errors": {
+        "study_error": "StudyError"
+      }
+    },
+    "analyze_batch": {
+      "kind": "action",
+      "description": "Cooperative, in-memory batch analysis with progress and explicit terminal/cancellation state.",
+      "input": "Cases",
+      "output": "Results",
+      "feedback": "Progress",
+      "effect": "read_only",
+      "errors": {
+        "study_error": "StudyError"
+      }
+    },
+    "state": {
+      "kind": "property",
+      "description": "Local synthetic study session state only.",
+      "type": "BatchState",
+      "access": "read"
+    },
+    "progress": {
+      "kind": "event",
+      "description": "Local batch progress snapshot, emitted by the caller-driven study session.",
+      "type": "Progress"
+    }
+  },
+  "profiles": [
+    "asynchronous",
+    "stateful"
+  ],
+  "facets": {
+    "delivery": {
+      "reliability": "reliable",
+      "ordering": "per_source",
+      "queue_depth": 32,
+      "history": 1,
+      "overflow": "reject",
+      "deduplication": "none"
+    },
+    "state": {
+      "mode": "stateful",
+      "states": [
+        "idle",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ],
+      "initial": "idle",
+      "system_events": [
+        "finish",
+        "failure",
+        "cancel",
+        "reset"
+      ],
+      "transitions": [
+        {
+          "from": "idle",
+          "trigger": "analyze_batch",
+          "to": "running"
+        },
+        {
+          "from": "running",
+          "trigger": "finish",
+          "to": "succeeded"
+        },
+        {
+          "from": "running",
+          "trigger": "failure",
+          "to": "failed"
+        },
+        {
+          "from": "running",
+          "trigger": "cancel",
+          "to": "cancelled"
+        },
+        {
+          "from": "succeeded",
+          "trigger": "reset",
+          "to": "idle"
+        },
+        {
+          "from": "failed",
+          "trigger": "reset",
+          "to": "idle"
+        },
+        {
+          "from": "cancelled",
+          "trigger": "reset",
+          "to": "idle"
+        }
+      ],
+      "persistence": "volatile",
+      "recovery": "reset"
+    }
+  }
+}
