@@ -13,7 +13,7 @@
 # mcp.shared.memory.create_connected_server_and_client_session, so oaif/native.py now builds the
 # server either major offers and the test drives the same initialize, list, read and list-tools
 # round trip through whichever mechanism the installed major provides. 2.3.0 declares
-# mcp-types==2.3.0 as one release pair with itself, pinned below for the same reason pydantic and
+# mcp-types==2.4.0 as one release pair with itself, pinned below for the same reason pydantic and
 # pydantic-core are pinned together. It declares no httpx, httpx-sse, pydantic-settings or
 # python-dotenv; those rows are not re-derived by this migration and stay pinned as recorded, and
 # the workflow's pins step keeps requiring every named row to be installed.
@@ -41,10 +41,10 @@
 -r requirements.txt
 numpy==2.5.5
 websockets==17.4
-mcp==2.3.0
-# mcp-types is not an independent choice: mcp 2.3.0 declares mcp-types==2.3.0, one release pair, so
+mcp==2.4.0
+# mcp-types is not an independent choice: mcp 2.3.0 declares mcp-types==2.4.0, one release pair, so
 # pinning the row alone would leave an environment pip cannot build.
-mcp-types==2.3.0
+mcp-types==2.4.0
 # anyio: no import site measured in oaif/ or tests/; resolved-set row kept under the verify.yml pin guard -- it is a transitive requirement of the pinned httpx, starlette and mcp rows, and dropping the pin would leave it unpinned and free to drift.
 anyio==4.16.0
 httpx==0.29.0
@@ -61,10 +61,10 @@ pydantic-core==2.50.5
 PyJWT==2.15.1
 cryptography==51.0.1
 # python-multipart: no import site measured in oaif/ or tests/ and no consumer recorded anywhere in this tree; kept as a resolved-set row under the verify.yml pin guard, and whether it can be deleted is unproven here -- an owner decision, not a silent removal. Dependabot group cee4f69 moved this row to 0.0.36 without re-measuring the 2026-12-20 Python Package Index snapshot that research/third-party-inventory-2026-12-20/third-party-inventory.cdx.json fingerprints one row per pin, so the row is restored to 0.0.34 and the inventory states what was measured against it. No advisory reaches 0.0.34: every python-multipart fix in the Open Source Vulnerabilities database is at or below 0.0.31, read 2026-12-20, so restoring the row costs nothing in exposure.
-python-multipart==0.0.34
+python-multipart==0.0.37
 # sse-starlette: no import site measured in oaif/ or tests/ and no consumer recorded anywhere in this tree; the mcp header block above does not claim it either way; kept as a resolved-set row under the verify.yml pin guard, and whether it can be deleted is unproven here -- an owner decision, not a silent removal.
 sse-starlette==4.0.1
-starlette==1.10.0
+starlette==1.11.2
 typing-extensions==4.16.0
 # typing-inspection moves with the pydantic pair above rather than independently: pydantic 2.14.4
 # declares typing-inspection>=0.4.4, so the 0.4.3 row left by the 2.13.4 set makes pip report
@@ -89,7 +89,7 @@ click==8.5.1
 cffi==2.1.1
 # pycparser: no import site measured in oaif/ or tests/; resolved-set row kept under the verify.yml pin guard -- it is a transitive requirement of the cffi row above, and dropping the pin would leave it unpinned and free to drift.
 pycparser==3.12
-flatbuffers==25.2.10
+flatbuffers==26.12.11
 # onnxruntime 1.32.0: the release the consolidated CI job's ONNX Runtime C API slice runs against.
 # Three test-environment facts move with this row as one unit and are written once, in
 # oaif/native_pins.py: the public header URL at the matching tag, its SHA-256, and the native library
@@ -108,10 +108,10 @@ graphql-core==3.3.2
 asammdf==8.8.35
 cyclonedds==11.1.1
 pycapnp==2.3.0
-aioquic==1.9.3
+aioquic==1.10.0
 ocpp==2.2.0
 canopen==2.4.1
-python-can==4.6.1
+python-can==4.7.0
 udsoncan==1.26.1
 can-isotp==2.0.7
 doipclient==1.3.0

@@ -57,7 +57,7 @@
 # recorded. 84.2.1 behaves the same way as the pinned 84.1.0, so that is not a question of choosing a
 # newer release. The boundary is stated by content: the wheel is reproducible under a fixed epoch, the
 # sdist's files are reproducible and its container is not.
-requires = ["setuptools==84.1.0"]
+requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
