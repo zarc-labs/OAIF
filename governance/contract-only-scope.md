@@ -1,0 +1,40 @@
+# OAIF 4.0.0 contract-only architecture boundary
+
+OAIF is an interface and contract specification, not an implementation platform. Its normative content must be hardware-, operating-system-, middleware-, language- and vendor-neutral. A contract may describe a hardware-facing boundary or map an abstract value to a named technology without requiring that device or technology to author, validate, or exchange the declaration.
+
+## Ownership
+
+| Area | OAIF responsibility | External implementation responsibility |
+| --- | --- | --- |
+| Interface identity, types, units, semantics and constraints | Specify and validate | Implement |
+| Interaction, lifecycle and quality-of-service semantics | Specify observable obligations | Execute and measure |
+| Technology representation | Declarative mapping and portable example vectors | Native integration and platform-specific transport |
+| Conformance | Portable fixtures, expected verdicts and evidence vocabulary | Execute against independent implementations and labs |
+| Simulation and physical behavior | Specify input/output contracts | ZARC-Studio or another external laboratory |
+| Hardware, drivers and execution engines | No implementation dependency | ZARC or other providers |
+
+## Repository disposition at the current development stage
+
+The contract-only lane is the materialized independent 4.0.0 declarations, schema, value checker and fixtures in `collection-4.0.0/dialect4/`. Its standalone check requires Python and the existing JSON Schema library only. It deliberately does not import the source-dialect service, invoke a provider, compile a native SDK or require a legacy checkout. It is not a hardware or application qualification.
+
+| Area | Disposition |
+| --- | --- |
+| `schemas/`, `specification/`, `examples/`, `conformance/`, `tck/` | Candidate contract/reference material; reconcile dialect authorities before normative admission |
+| `bindings/` | Declarative mapping inventory; retain without implying implementation qualification |
+| `collection-4.0.0/contracts/` and `trace/` | Preserved source declarations and trace evidence; not the independent 4.0.0 dialect |
+| `collection-4.0.0/study/` and local provider/behavior modules | Non-normative reference fixtures only; not part of portable contract verification |
+| `sdk/` | Representation examples and language-specific evidence, not required for contract authoring |
+| `oaif/native*.py`, `tests/peers/`, native integration suites and `requirements-verification.txt` | Inherited technology-specific verification implementation; outside the contract-only lane, retained pending separate relocation and dependency review |
+| `governance/`, `research/`, historical review records | Preserve evidence and scope limitations |
+
+The strict whole-repository boundary is **not yet satisfied**: retained integration code and platform-specific expanded verification still share the branch, and the independent dialect and repository-root format are not yet a unified normative grammar. Do not equate portable contract success with whole-repository purification. Do not remove historical or trace evidence merely to make a qualification claim. A release must have one authoritative contract grammar, a portable mandatory authoring/conformance lane, and a separate external implementation/qualification programme.
+
+## Portable contract verification
+
+From a repository checkout with Python and the declared authoring dependencies:
+
+```sh
+python collection-4.0.0/dialect4/check_contracts.py
+```
+
+This verifies the materialized collection index, independent 4.0.0 schema, declarations and accept/reject value cases. Physical qualification and external virtual-lab execution remain separate from this check. No real-time, physical behavior or runtime integration claim follows from a pass.

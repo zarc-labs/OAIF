@@ -1,0 +1,44 @@
+"""Portable, contract-only verification. No provider, device, or simulation runtime."""
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+from conformance import corpus, verify
+from model import Contract, read_json, require
+
+HERE = Path(__file__).resolve().parent
+
+
+def check():
+    index = read_json(HERE / "collection-index.json")
+    require(index["format"] == "oaif.collection-index/4.0.0", "wrong collection index format")
+    schema = Draft202012Validator(read_json(HERE / "schema.json"))
+    schema.check_schema(schema.schema)
+    actual = {p.name for p in (HERE / "contracts").glob("*.json")}
+    listed = [entry["projection"] for entry in index["documents"]]
+    require(len(listed) == len(set(listed)) == len(actual), "collection inventory count mismatch")
+    require(set(listed) == {f"contracts/{name}" for name in actual}, "collection inventory paths mismatch")
+    members = cases = 0
+    for entry in index["documents"]:
+        doc = read_json(HERE / entry["projection"])
+        schema.validate(doc)
+        contract = Contract(doc)
+        require(doc["identity"] == entry["identity"], "collection identity mismatch")
+        require(doc["revision"] == "4.0.0", "wrong collection revision")
+        require(len(doc["interactions"]) == entry["member_count"], "interaction count mismatch")
+        members += entry["member_count"]
+        cases += verify(contract, corpus(contract))
+    study = read_json(HERE / "study-contract.json")
+    schema.validate(study)
+    declaration = Contract(study)
+    fixture = (HERE / "conformance-corpus.jsonl").read_bytes()
+    require(fixture == corpus(declaration).encode("utf-8"), "study corpus drift")
+    study_cases = verify(declaration, fixture.decode("utf-8"))
+    require((members, cases, study_cases) == (410, 820, 34), "collection case census mismatch")
+    return len(listed), members, cases, study_cases
+
+
+if __name__ == "__main__":
+    documents, members, cases, study_cases = check()
+    print(f"OAIF 4.0.0 portable contract check: {documents} indexed declarations, "
+          f"{members} members, {cases + study_cases} value cases; no provider execution.")

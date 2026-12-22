@@ -6,6 +6,7 @@ The [OAIF 4.0.0 collection](../collection-4.0.0/README.md) is the starting point
 
 | Start here | Purpose |
 | --- | --- |
+| [Contract-only architecture boundary](../governance/contract-only-scope.md) | OAIF versus provider and external lab responsibilities; remaining repository separation |
 | [Collection and repository map](../collection-4.0.0/README.md) | Scope, folder responsibilities and remaining admission criteria |
 | [Independent 4.0.0 dialect](../collection-4.0.0/dialect4/README.md) | Grammar, types, declared behavior and commands |
 | [Collection manifest](../collection-4.0.0/manifest.json) | Feature and source contract inventory |
@@ -14,6 +15,8 @@ The [OAIF 4.0.0 collection](../collection-4.0.0/README.md) is the starting point
 | [Implementation tracker](https://github.com/zarc-labs/OAIF/issues/448) | Open feature and release criteria |
 
 ## Verify locally
+
+For the independent contract-only lane, install `requirements.txt` and run `python collection-4.0.0/dialect4/check_contracts.py`. This requires neither a native SDK nor the historical source checkout. The broader development checks below remain separate evidence.
 
 With Python 3.12 and Node.js installed, run from the repository root:
 

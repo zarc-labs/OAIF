@@ -15,11 +15,13 @@
 | `run_checks.py`, `test_layout.py` | Unified verification entry point and structural/version checks |
 | `REVIEW-2026-12-22.md`, `review-census-2f2a57f.csv` | Dated source-tree review evidence, retained as historical records |
 
-The repository-level 3.0.0 package, schemas, specifications, examples, binding programme, SDKs and tests remain the preserved baseline/dependency. The 4.0.0 candidate is deliberately isolated from those paths. No existing evidence is rewritten to claim a 4.0.0 release.
+The repository root now declares version 4.0.0, while this collection retains the exact 3.0.0 source declarations and independent 4.0.0 projection. The legacy source validator is the pinned main revision, not the current root parser. The root integration exercises are retained as development evidence outside the portable contract-only lane. See the [contract-only boundary](../governance/contract-only-scope.md). No existing evidence is rewritten to claim a 4.0.0 release.
 
 ## Architecture
 
 OAIF is an interface and contract specification. Simulation environments and application runtimes are external consumers. The local implementations in `study/` and `dialect4/` are non-normative reference fixtures for testing the declarations, not vehicle software or a simulation lab. Portable conformance cases can be exported for an external virtual lab without a runtime dependency on OAIF.
+
+Run `python collection-4.0.0/dialect4/check_contracts.py` for an independent contract-only check using Python and the existing JSON Schema dependency. It checks the materialized declarations and 854 value cases without an implementation provider or native SDK. The full development suite remains separate.
 
 Twenty-five modular native OAIF contracts expose typed observations and optional change events for 205 feature records (169 roadmap and 36 supplementary vehicle-domain profiles): vehicle semantics, runtime/lifecycle, engineering twins, ecosystem, emerging concepts and four foundational categories. The properties are **optional capabilities**, read-only; events do not confer delivery, real-time or execution guarantees. A future provider and consumer must agree which contracts/members they support; no negotiation protocol is implemented here. No physical actuator commands, network access, entitlement changes, ECU programming or real-world deployment is implemented or authorized.
 

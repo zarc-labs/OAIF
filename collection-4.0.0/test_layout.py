@@ -32,6 +32,7 @@ class LayoutTests(unittest.TestCase):
             "dialect4/model.py", "dialect4/project.py", "dialect4/cli.py",
             "dialect4/generate_collection.py", "dialect4/behavior.py",
             "dialect4/generate_conformance.py", "dialect4/conformance.py",
+            "dialect4/check_contracts.py",
             "dialect4/conformance-corpus.jsonl",
             "dialect4/bindings.py", "dialect4/file_formats.py",
             "dialect4/sdk.py", "dialect4/sdk-js-runtime.mjs",
