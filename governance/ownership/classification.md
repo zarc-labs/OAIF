@@ -15,7 +15,7 @@ will later mistake for an authority.
 | --- | --- | --- | --- | --- |
 | **Independently authored normative spec** | A human or a delegated agent wrote the bytes *as the thing itself*; the file's own document declares it is what a checker validates against, and no generator in the tree can reproduce it. | The role that owns the artifact, through change control | It is the authority | `specification/architecture.md`, `specification/core.md`, `schemas/interface.schema.json`, the 25 files under `collection-4.0.0/contracts/` |
 | **Generated projection** | A declared generator entry point in this repository reproduces it byte-for-byte from a named source contract, and a digest pins it. | Nobody; you change the source and regenerate | Derived from its source, never independent | `sdk/*/manifest.json` and its representation files, 13 of 13 declaring `generator.entry_point` = `python -m oaif.sdk build` |
-| **Mirrored copy in a consuming repository** | Bytes reproduced from *another* repository's pinned revision, carried so the consumer can work offline. It has a pin, a digest and a vendor manifest pointing outward. | The consumer, only by re-vendoring from a new pinned revision | Upstream holds authority; the copy holds none | `C:\workspace\ZARC` → `docs/upstream/oaif-2.0.0/`, 5 prefixes, 26 artifacts, pinned to OAIF `932cdee` |
+| **Mirrored copy in a consuming repository** | Bytes reproduced from *another* repository's pinned revision, carried so the consumer can work offline. It has a pin, a digest and a vendor manifest pointing outward. | The consumer, only by re-vendoring from a new pinned revision | Upstream holds authority; the copy holds none | zarc-labs/ZARC at commit `aaae1b10` → `docs/upstream/oaif-2.0.0/`, 5 prefixes, 26 artifacts, pinned to OAIF `932cdee` |
 | **Private implementation detail** | The artifact exists to make one repository's build, tests or runtime work, and its correctness is only meaningful inside that repository. | Its originating repository, freely | Its originating repository, exclusively | oaif/ the reference checker and `tests/`, both named in ZARC's pin as `vendor_excludes` |
 
 ### 1.1 The discriminator, stated as a question you can actually ask
@@ -75,11 +75,11 @@ mention collection-4.0.0/ and all 13 name a single `org.example.*` demo contract
 > repository. It is not a contract, it is not vendored, and its absence from a mirror is a correct
 > state rather than a gap.
 
-This rule is not an invention of this file. It is already operating, measured from the estate at
-`/c/workspace/ZARC@aaae1b10`, read from a committed object:
+This rule is not an invention of this file. It is already operating, measured from the estate in zarc-labs/ZARC, branch `pre-main`, commit `aaae1b10`, read from a
+committed object:
 
 ```
-git -C /c/workspace/ZARC show HEAD:docs/governance/oaif-2-0-0-candidate-pin.json
+git -C ../ZARC show HEAD:docs/oaif-2.0.0-candidate-pin.json
   vendor_excludes: ["oaif/", "tests/"]
   vendor_prefixes: ["schemas/", "specification/", "examples/", "bindings/", "governance/"]
   vendor_root: "docs/upstream/oaif-2.0.0"
@@ -90,6 +90,23 @@ git -C /c/workspace/ZARC show HEAD:docs/governance/oaif-2-0-0-candidate-pin.json
   authority.duplicate_canonical_contract_model_in_ZARC: false
   authority.product_engineering_requirements_traceability_evidence_runtime: "zarc-labs/ZARC"
 ```
+
+**Correction on 2026-12-23 (owner decision N1, portable provenance).** Two things were measured while the
+command above was made runnable away from the machine it was written on. First, the path it named was
+wrong: the governance record `docs/governance/oaif-2-0-0-candidate-pin.json` carries schema
+zarc.oaif-candidate-pin/1 and the 26 artifacts counted in §1, but none of the fields printed above — a
+`git show aaae1b10:docs/governance/oaif-2-0-0-candidate-pin.json | grep -c vendor` returns 0 lines. The
+vendor_excludes, vendor_prefixes, vendor_root, vendor_exclude_reason and authority.* values quoted above
+come verbatim from the sibling record `docs/oaif-2.0.0-candidate-pin.json` (schema
+oaif.consumer-review-pin/2), the second pin that the ownership register already enumerates, and the
+command is corrected to that path. The quoted values themselves are unchanged; nothing in §3's argument
+moves. Second, provenance: the recorded commit `aaae1b10675ec16f3176cd98f393c5fce9062a19` was the tip of a
+local clone of zarc-labs/ZARC on branch `pre-main` and is not reachable from the remote — as measured on
+2026-12-23, `origin/pre-main` sits at `167d1a43` with 9 local commits ahead of it and diverged, so the
+remote answers 422 for that SHA. The carrier file's blob is nevertheless byte-identical at both
+(`bf10b4817fff66dcc81d16b22734d835a5c860b1` from `git rev-parse` and from the contents API), so the fields
+above reproduce from a fresh clone of zarc-labs/ZARC at its `pre-main` tip; the SHA stands as the record of
+what was read, not as a pointer a reader can resolve.
 
 Three consequences OAIF must honour:
 
@@ -118,10 +135,11 @@ against OAIF's layout, is W2-G's relocation question; this lane flags it in §5.
 
 ## 4. ZARC-Studio's `sdk/` is a generated-and-shipped mirror
 
-Read at `/c/workspace/ZARC-Studio@2c2f0e13`, clean worktree:
+Read in a clone of zarc-labs/ZARC-Studio, branch `main`, at commit `2c2f0e1344e95c3869cbfe4859127544c7c69b78`
+(reachable on the remote as of 2026-12-23), clean worktree:
 
 ```
-git -C /c/workspace/ZARC-Studio show HEAD:sdk/sdk-manifest.json
+git -C ../ZARC-Studio show 2c2f0e1344e95c3869cbfe4859127544c7c69b78:sdk/sdk-manifest.json
   schema: 1
   product: "zarc-studio-sdk"
   version: "3.0.1"

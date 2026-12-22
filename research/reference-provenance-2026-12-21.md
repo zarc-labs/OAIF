@@ -44,10 +44,10 @@ publisher's own releases page, which answered 200.
 
 The scratch scripts, TSV files, fetched bodies and catalogue responses that produced this document
 (`urls.tsv`, `census1.tsv`, `body_*.html`, `browser_*.html`, `gh_catalog.txt`, `wb_*.html`,
-`wasi_releases.html`) live outside the repository at `C:/workspace/scratch/oaif-370/`, deliberately,
+`wasi_releases.html`) live outside the repository in a scratch directory named oaif-370/ (host root removed 2026-12-23 under N1), deliberately,
 so that the frozen candidate tree changes only in the file this finding owns.
 
-**Correction on 2026-12-22:** that directory no longer exists on the host it names, so the sentence above
+**Correction on 2026-12-22:** that directory no longer exists on the machine where it was written, so the sentence above
 is a record of where the fetched bodies were written and not a route to retrieve them; no mirror is
 declared anywhere and none is claimed here. The rows of this register therefore carry their cited entry
 points and verdicts, but the captured HTML that distinguished `VERIFIED-EDITION` from the weaker verdicts

@@ -213,8 +213,10 @@ every one with `conformance: NOT_ASSESSED` and `rights: NOT_RECORDED`.
 - **No new `OAIF2-*` row is proposed.** `specification/requirements.md` closes with a prose obligation
   count that `tests/test_traceability.py:226` asserts, so an added row cascades into `specification/core.md`
   §7 and the register's byte ceiling (C-2).
-- **No proposed fixture content is quoted as a vector.** The six additions wanted by
-  `C:\workspace\oaif-recon\conformance-10-portable.md` §6 (NFKC and line-separator handling, identity
+- **No proposed fixture content is quoted as a vector.** The six additions wanted by §6 of the owner's
+  working note conformance-10-portable.md — an out-of-tree document, not carried in this repository
+  (`git ls-files | grep -c conformance-10-portable` → 0 lines) and therefore unreadable to a later reviewer
+  from committed bytes (NFKC and line-separator handling, identity
   normalisation, per-family cardinality, an executable lifecycle trace, evolution legality, and the
   concurrency statement `GAP-004` needs) remain proposals to the owner.
 - **No invented clause, article, paragraph or requirement number** for any external instrument, and no

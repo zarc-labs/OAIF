@@ -51,10 +51,10 @@ Every replacement URL was measured with the same prescribed command before it wa
 register, and its title was read from the body, so no citation in `bindings/catalog.json` came from
 memory or from a search snippet. The scratch scripts and TSV files that produced this document
 (`probe.sh`, `probe2.sh`, `probe3.sh`, `results*.tsv`, `titles_*.tsv`, `adopted.tsv`) live outside the
-repository at `C:/workspace/scratch/oaif-3000/census/`, deliberately, so that the frozen candidate tree
+repository in a scratch directory named oaif-3000/census/ (host root removed 2026-12-23 under N1), deliberately, so that the frozen candidate tree
 changes only in the files this finding owns.
 
-**Correction on 2026-12-22:** that directory no longer exists on the host it names (`test -e` returns
+**Correction on 2026-12-22:** that directory no longer exists on the machine where it was written (`test -e` returns
 false), so the sentence above describes where the intermediate files were written, not where a reader can
 still retrieve them. Nothing mirrors them and this record does not claim an archive. The measured
 consequence: the per-URL probe scripts and TSV tables that produced this document are unrecoverable, the

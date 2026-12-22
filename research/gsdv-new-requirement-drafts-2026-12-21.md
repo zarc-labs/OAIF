@@ -3,8 +3,11 @@
 Provenance: DELEGATED_AGENT_DECISIONS_2026-12-21
 
 Status: **DRAFT — non-normative**. Authored 2026-12-21 in branch
-`gap/issue-361-new-requirement-drafts` under the owner delegation of 2026-12-21, registered in
-`C:/workspace/sdv-oaif-gap-study-2026-12-21/DELEGATED-DECISIONS-2026-12-21.md`. No human
+`gap/issue-361-new-requirement-drafts` of zarc-labs/OAIF under the owner delegation of 2026-12-21, registered
+in the delegation record DELEGATED-DECISIONS-2026-12-21.md — an out-of-tree working file that was never
+pushed or carried into this repository, so neither the branch nor that record is resolvable from committed
+bytes as measured on 2026-12-23 (`git ls-remote --heads https://github.com/zarc-labs/OAIF.git | grep -c
+"refs/heads/gap"` → 0 lines). No human
 reviewer, approver, signer or decision-maker is named or implied anywhere in this record.
 
 This file drafts proposed obligation text for the 21 global-SDV rows whose recorded disposition

@@ -50,8 +50,8 @@ obligation, not a mere reference**, so structural transcription is blocked pendi
   and declines to author from it.
 - **Anything already `OBTAINED` locally.** The ZARC pin, the Studio pin, Studio's `sdk/` manifest, the
   25 contracts, the 13 traces, the crosswalk and the catalog needed no acquisition; they were read from
-  committed objects at `/c/workspace/ZARC@aaae1b10` and `/c/workspace/ZARC-Studio@2c2f0e13` with
-  read-only commands. No sibling repository was written to.
+  committed objects in zarc-labs/ZARC (branch `pre-main`, commit `aaae1b10`) and zarc-labs/ZARC-Studio
+  (branch `main`, commit `2c2f0e13`) with read-only commands. No sibling repository was written to.
 
 ## Summary of what is unknown, in one place
 

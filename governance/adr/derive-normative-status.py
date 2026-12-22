@@ -9,8 +9,8 @@ Inputs (both read-only):
   * ``git ls-files`` at the baseline revision -- the key set of the register.
   * the migration ledger CSV, whose ``disposition`` and ``artifact_class`` columns the rules
     below consume, so that a row cannot disagree with its own disposition silently.
-    The wave-2 copy lives outside the repository at
-    ``C:/workspace/oaif-recon/migration-ledger-03.csv``; pass its path as ``--ledger``.
+    The wave-2 ledger is an out-of-tree working input, not carried in this repository: it was
+    authored under the file name ``migration-ledger-03.csv``; pass your own path as ``--ledger``.
 
 Output: governance/normative-status.json, 2-space indent, LF, sorted keys, byte-stable.
 
