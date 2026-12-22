@@ -1,4 +1,14 @@
-"""Exercise the independent 4.0 model and offline representation artifacts."""
+"""Exercise the independent 4.0 model and offline representation artifacts.
+
+Folded into the discovery root on 2026-12-23 by owner decision F-6, recorded in
+`governance/owner-decisions-2026-12-22.md`, so that the required consolidated verdict executes this
+suite instead of leaving it to the collection-scoped workflow. The suite keeps its fixtures ahead of
+the dialect directory on `sys.path`, exactly as the collection harness ordered them, and restores the
+path once every dialect name is bound: leaving the collection directory on the path would let a bare
+`sdk`, `bindings` or `conformance` import elsewhere in the process reach this dialect instead of the
+repository's own tree of that name.
+"""
+import builtins
 import copy
 import json
 import shutil
@@ -7,7 +17,12 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "test_fixtures" / "dialect4"))
+import types
+
+ROOT = Path(__file__).resolve().parent.parent
+DIALECT = ROOT / "collection-4.0.0" / "dialect4"
+_PATH_BEFORE = list(sys.path)
+sys.path[:0] = [str(ROOT / "collection-4.0.0" / "test_fixtures" / "dialect4"), str(DIALECT)]
 
 from jsonschema import Draft202012Validator
 from model import Contract, ModelError, read_json
@@ -17,7 +32,13 @@ from sdk import python_sdk, javascript_sdk
 from study_provider import Provider
 from conformance import corpus, verify
 
-HERE = Path(__file__).resolve().parent
+sys.path[:] = _PATH_BEFORE
+HERE = DIALECT
+
+#: The dialect modules this suite loads, named so the independence leg of `test_study_provider` can
+#: scan each one rather than trusting that a shared process happens to leave a name unloaded.
+DIALECT_MODULES = ("model", "project", "bindings", "sdk", "conformance", "study_provider",
+                   "study_math")
 
 
 
@@ -37,6 +58,23 @@ def sample(doc, typ):
         tag = next(iter(spec["alternatives"]))
         return {"tag":tag, "value":sample(doc,spec["alternatives"][tag])}
     raise AssertionError(f)
+
+
+def oaif_bindings(module):
+    """The names in this module's namespace that come from the repository's 3.0 ``oaif`` package.
+
+    A module object is read by its own name and any other value by the module that defined it, so a
+    plain ``import oaif.contract`` and a ``from oaif.value import InvalidValue`` are both caught while
+    a re-exported dialect symbol is not.
+    """
+    bound = []
+    for attr, value in vars(module).items():
+        if attr.startswith("__"):
+            continue
+        origin = value.__name__ if isinstance(value, types.ModuleType) else getattr(value, "__module__", None)
+        if isinstance(origin, str) and (origin == "oaif" or origin.startswith("oaif.")):
+            bound.append(f"{module.__name__}.{attr}")
+    return sorted(bound)
 
 
 class DialectTests(unittest.TestCase):
@@ -232,9 +270,58 @@ class DialectTests(unittest.TestCase):
             p.invoke("convert", {"value": "1000000000000", "source_unit": "km", "target_unit": "m"})
         with self.assertRaisesRegex(ModelError, "duplicate_label"):
             p.invoke("coverage", {"planned": ["a", "a"], "observed": []})
-        self.assertNotIn("oaif.contract", sys.modules)
-        self.assertNotIn("oaif.value", sys.modules)
+        # Owner decision F-6 kept this leg's claim -- the reference provider reaches no part of the
+        # repository's 3.0 package -- but not its mechanism. Written here it read `self.assertNotIn
+        # ("oaif.contract", sys.modules)` and the same for `oaif.value`; in one shared discovery process
+        # an unrelated suite loads those names first, so a bare absence check passes vacuously or fails
+        # for a reason that has nothing to do with the provider. Three checks replace it, together
+        # stronger than the pair they replace: no import the provider path performs names `oaif`, which
+        # a cached-module import satisfies and a `sys.modules` read cannot see; running the provider
+        # loads no new `oaif` module, which is the original check and is what still bites when this
+        # module runs alone under `collection-4.0.0/run_checks.py`; and no dialect module binds an
+        # `oaif` symbol, which is what still bites when the reach is a module-level import made before
+        # any test method ran.
+        requested = []
+        real_import = builtins.__import__
+
+        def watch(name, *args, **kwargs):
+            requested.append(name)
+            return real_import(name, *args, **kwargs)
+
+        before = {n for n in sys.modules if n == "oaif" or n.startswith("oaif.")}
+        builtins.__import__ = watch
+        try:
+            provider = Provider()
+            import json as _control  # noqa: F401  a name the watcher below must be able to see
+            provider.invoke("convert", {"value": "1", "source_unit": "km", "target_unit": "m"})
+            provider.invoke("summarize", {"samples": ["1", "2"], "unit": "m"})
+        finally:
+            builtins.__import__ = real_import
+        self.assertIn("json", requested, "the import watcher recorded no import statement at all, so "
+                                         "the empty oaif result below would prove nothing")
+        self.assertEqual(sorted(n for n in requested if n == "oaif" or n.startswith("oaif.")), [],
+                         "the 4.0 reference provider imports the repository's 3.0 package")
+        self.assertEqual(
+            {n for n in sys.modules if n == "oaif" or n.startswith("oaif.")} - before, set(),
+            "running the 4.0 reference provider loaded a module of the repository's 3.0 package")
+        bound = []
+        for name in DIALECT_MODULES:
+            module = sys.modules.get(name)
+            self.assertIsNotNone(module, f"{name} is not loaded, so the binding scan below is vacuous")
+            bound += oaif_bindings(module)
+        self.assertEqual(bound, [], "a dialect module binds a symbol defined by the repository's "
+                                    "3.0 package, so the independent dialect is not independent")
+
+        class Legacy:
+            pass
+
+        Legacy.__module__ = "oaif.contract"
+        holder = types.ModuleType("dialect_independence_control")
+        holder.legacy = Legacy
+        self.assertEqual(oaif_bindings(holder), ["dialect_independence_control.legacy"],
+                         "the binding scan cannot see a 3.0 symbol a module does bind, so the empty "
+                         "result above would prove nothing")
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     unittest.main(verbosity=2)

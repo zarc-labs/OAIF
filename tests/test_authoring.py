@@ -1,9 +1,23 @@
-"""Exercise the actual candidate catalogue and deterministic documentation."""
+"""Exercise the actual candidate catalogue and deterministic documentation.
+
+Folded into the discovery root on 2026-12-23 by owner decision F-6, recorded in
+`governance/owner-decisions-2026-12-22.md`, so that the required consolidated verdict executes this
+suite instead of leaving it to the collection-scoped workflow. `collection-4.0.0/authoring.py` keeps
+its own location-derived `HERE`, so only the import path is prepared here and then restored: leaving
+the collection directory on `sys.path` would let a bare `sdk` or `conformance` import reach the
+dialect modules instead of the repository's own `sdk/` and `conformance/` trees.
+"""
 import tempfile
 import unittest
 from pathlib import Path
 import json
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+_PATH_BEFORE = list(sys.path)
+sys.path.insert(0, str(ROOT / "collection-4.0.0"))
 from authoring import Collection, CollectionError, HERE
+sys.path[:] = _PATH_BEFORE
 
 
 class AuthoringTests(unittest.TestCase):

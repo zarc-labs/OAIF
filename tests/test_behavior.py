@@ -1,4 +1,12 @@
-"""Evidence for 4.0 cooperative actions, series, extended types and offline files."""
+"""Evidence for 4.0 cooperative actions, series, extended types and offline files.
+
+Folded into the discovery root on 2026-12-23 by owner decision F-6, recorded in
+`governance/owner-decisions-2026-12-22.md`, so that the required consolidated verdict executes this
+suite instead of leaving it to the collection-scoped workflow. The dialect names this suite needs are
+bound once here, with the fixture directory ahead of the dialect directory exactly as the collection
+harness ordered them, and `sys.path` is restored afterwards; the `project` name was imported inside a
+test method for the same reason and is hoisted with the rest rather than repeated per call.
+"""
 import json
 import shutil
 import subprocess
@@ -6,16 +14,22 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "test_fixtures" / "dialect4"))
+
+ROOT = Path(__file__).resolve().parent.parent
+DIALECT = ROOT / "collection-4.0.0" / "dialect4"
+_PATH_BEFORE = list(sys.path)
+sys.path[:0] = [str(ROOT / "collection-4.0.0" / "test_fixtures" / "dialect4"), str(DIALECT)]
 from jsonschema import Draft202012Validator
 from model import Contract, ModelError, read_json
+from project import project
 from study_provider import Provider
 from behavior import StudyAction, SampleSeries
 from file_formats import encode_xml,decode_xml,encode_json_lines,decode_json_lines
 from sdk import python_sdk,javascript_sdk,rust_sdk
 from conformance import corpus,verify
+sys.path[:] = _PATH_BEFORE
 
-HERE=Path(__file__).resolve().parent
+HERE=DIALECT
 
 
 def point():
@@ -94,8 +108,13 @@ class BehaviorTests(unittest.TestCase):
         v=point();v["estimate"]="1/2";c.series_sample("sample_history",v)
 
     def test_file_roundtrips_all_observations(self):
-        from project import project
-        from test_dialect4 import sample
+        # Both spellings: as written this resolved because a script run puts its own directory on
+        # `sys.path`, discovery puts `tests/` there, and `python -m unittest tests.test_behavior` puts
+        # the repository root there instead. Same dual spelling as `tests/test_evidence_classes.py`.
+        try:
+            from test_dialect4 import sample
+        except ImportError:
+            from tests.test_dialect4 import sample
         count=0
         for path in sorted((HERE.parent/"contracts").glob("*.json")):
             c=project(read_json(path));d=c.declaration()
@@ -145,4 +164,4 @@ for(const change of [{offset:'9223372036854775808'},{axes:['1','2']},{estimate:'
             subprocess.run([rust,"--edition=2021","--crate-type=lib","-Dwarnings",str(path),
                             "-o",str(Path(temp)/"liboaif4.rlib")],check=True)
 
-if __name__=="__main__":unittest.main(verbosity=2)
+if __name__ == "__main__":unittest.main(verbosity=2)

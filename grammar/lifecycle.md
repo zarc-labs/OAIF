@@ -98,7 +98,7 @@ exist and each has a measured problem:
 | Candidate carrier | Measured state | Problem |
 | --- | --- | --- |
 | `governance/completion-register.json` | 476 rows; `record_classes` = requirement, research_obligation, interface_capability, technology_target, binding, language_sdk, review_finding, verification_activity, qualification_obligation -- **no feature class, no contract class** | 0 bytes of usable headroom (C-2); its `implementation_status` vocabulary is `NOT_IMPLEMENTED, PARTIALLY_IMPLEMENTED, IMPLEMENTED, INTEGRATED, SOFTWARE_VERIFIED, INDEPENDENTLY_VERIFIED` -- **it has no Deprecating or Removed state at all**, so the lifecycle cannot be recorded there without a vocabulary change |
-| `collection-4.0.0/manifest.json` | carries `feature_ids` (205), `contract_paths` (25), `trace_paths` (13), `scope_review`, `qualification: NOT_ASSESSED`, `approval: NOT_APPROVED`, `status: DEVELOPMENT_CANDIDATE`, `contract_dialect: oaif/3.0.0` | inside collection-4.0.0/, which constraint C-4 closes: `collection-4.0.0/test_layout.py:64-65` does two-way set equality over the tree's paths |
+| `collection-4.0.0/manifest.json` | carries `feature_ids` (205), `contract_paths` (25), `trace_paths` (13), `scope_review`, `qualification: NOT_ASSESSED`, `approval: NOT_APPROVED`, `status: DEVELOPMENT_CANDIDATE`, `contract_dialect: oaif/3.0.0` | inside collection-4.0.0/, which constraint C-4 closes: `tests/test_layout.py:78-79` does two-way set equality over the tree's paths |
 | `grammar/` (this lane) | `grammar/` is authored prose, and this wave implements no automated check | a prose register has no gate, so it rots the way the three-generation `format` token rotted |
 
 Recommendation to the owner, drafted not decided: the registry belongs in a new

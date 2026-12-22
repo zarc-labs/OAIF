@@ -198,7 +198,7 @@ These are the useful findings of this pass, and none of them depends on opening 
 - It does not claim a single divergence. §5 records premises only.
 - It does not add a crosswalk family, a catalog row, a contract, a trace item or a test.
   `bindings/catalog.json` and collection-4.0.0/ are frozen byte surfaces at this baseline and
-  `collection-4.0.0/test_layout.py:24-49` is a closed inventory.
+  `tests/test_layout.py:34-56` is a closed inventory.
 - It does not name a person. Every acquiring role is defined in `governance/ownership/register.json`
   `legend.roles` and every person slot is `VACANT` / `NOT_RECORDED`; appointment is
   `AWAITING_OWNER_APPOINTMENT`.

@@ -1,4 +1,10 @@
-"""Check the OAIF 4.0.0 source layout and explicit format/revision boundaries."""
+"""Check the OAIF 4.0.0 source layout and explicit format/revision boundaries.
+
+Folded into the discovery root on 2026-12-23 by owner decision F-6, recorded in
+`governance/owner-decisions-2026-12-22.md`, so that the required consolidated verdict executes this
+suite instead of leaving it to the collection-scoped workflow. The subject of the module is still the
+collection tree, so its path anchor names that tree rather than its own directory.
+"""
 from __future__ import annotations
 
 import json
@@ -7,9 +13,13 @@ import subprocess
 import sys
 import unittest
 
-from dialect4.model import FORMAT
+ROOT = Path(__file__).resolve().parent.parent
+_PATH_BEFORE = list(sys.path)
+sys.path.insert(0, str(ROOT / "collection-4.0.0" / "dialect4"))
+from model import FORMAT
+sys.path[:] = _PATH_BEFORE
 
-HERE = Path(__file__).resolve().parent
+HERE = ROOT / "collection-4.0.0"
 REVISION = "4.0.0"
 
 
@@ -24,7 +34,7 @@ class LayoutTests(unittest.TestCase):
         declared = {
             "README.md", "REVIEW-2026-12-22.md", "review-census-2f2a57f.csv",
             "manifest.json", "standards-crosswalk.json", "authoring.py",
-            "validate.py", "test_authoring.py", "run_checks.py", "test_layout.py",
+            "validate.py", "run_checks.py",
             "generate_engineering.py",
             "study/README.md", "study/contract.json", "study/example-summary.json",
             "test_fixtures/source_study/cli.py", "test_fixtures/source_study/engine.py",
@@ -41,12 +51,16 @@ class LayoutTests(unittest.TestCase):
             "dialect4/engineering-contract.json",
             "dialect4/engineering-conformance-corpus.jsonl",
             "dialect4/engineering-document-mapping.json",
-            "dialect4/test_engineering.py",
             "dialect4/bindings.py", "dialect4/file_formats.py",
             "dialect4/sdk.py", "dialect4/sdk-js-runtime.mjs",
-            "dialect4/test_dialect4.py",
-            "dialect4/test_behavior.py",
         }
+        # Owner decision F-6 (2026-12-23) moved the unittest suites that this collection ran only from
+        # its own harness into the discovery root, so those files are inventoried under `tests` instead;
+        # `test_inventory` still sees every non-test file of the collection here. The source study
+        # reference fixture `test_fixtures/source_study/test_study.py` stays in the tree because
+        # `collection-4.0.0/run_checks.py` and the collection-scoped workflow load it by path with a
+        # `--oaif-root` argument naming the pinned 3.0.0 source validator checkout, which the required
+        # consolidated job does not provision.
         paths = manifest["contract_paths"] + manifest["trace_paths"]
         self.assertEqual(len(paths), len(set(paths)))
         self.assertEqual(len(index["documents"]), len(manifest["contract_paths"]))

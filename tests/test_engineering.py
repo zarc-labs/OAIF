@@ -4,6 +4,13 @@ and prove uniqueness enforcement in the independent dialect.
 The source patterns are recorded in the committed vocabulary and pinned there by source
 schema blob SHA; this module proves the class language against that recorded text. It is
 not a soundness proof of the recording itself - see the vocabulary's own limitations.
+
+Folded into the discovery root on 2026-12-23 by owner decision F-6, recorded in
+`governance/owner-decisions-2026-12-22.md`, so that the required consolidated verdict executes this
+suite instead of leaving it to the collection-scoped workflow. The dialect directory is put on
+`sys.path` only for the imports below and restored afterwards, as in `tests/test_dialect4.py`: a
+bare `sdk` or `conformance` left importable from the collection would shadow the repository's own
+tree of that name for every later module in the same process.
 """
 from __future__ import annotations
 
@@ -13,17 +20,23 @@ import random
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+DIALECT = ROOT / "collection-4.0.0" / "dialect4"
+_PATH_BEFORE = list(sys.path)
+sys.path.insert(0, str(DIALECT))
 import model
 from conformance import _unique_elements
 from model import (ModelError, Contract, read_json, syntax_alphabet, syntax_matches,
                    syntax_outside_alphabet, syntax_sample, syntax_vocabulary)
 from sdk import javascript_sdk
+sys.path[:] = _PATH_BEFORE
 
-HERE = Path(__file__).resolve().parent
+HERE = DIALECT
 SEED = 20261222
 WITNESSES_PER_CLASS = 700
 CONSTRUCTED_PER_CLASS = 700

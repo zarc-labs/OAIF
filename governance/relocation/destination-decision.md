@@ -123,7 +123,7 @@ quietly outside the reference-tool census". That trade is the owner's to make, n
 - Renaming collection-4.0.0/ → `contracts/` is nearly free of *packaging* coupling: 0 register
   occurrences, 0 Python files contain the literal path (all uses are `HERE = Path(__file__).resolve().parent`),
   and no test asserts the directory name. Its cost is a different one entirely —
-  `collection-4.0.0/test_layout.py:24-49` is a closed inventory of 46 named paths plus 25 contracts, 13
+  `tests/test_layout.py:34-56` is a closed inventory of 46 named paths plus 25 contracts, 13
   traces and 25 projections with two-way set equality at `:64-65`, and 3 freeze-record methods
   (`tests/test_baseline.py:75,111`, `tests/test_freeze_integrity.py:174`) need the re-pin.
 

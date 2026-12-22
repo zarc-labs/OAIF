@@ -14,7 +14,7 @@
 | [`test_fixtures/`](test_fixtures/README.md) | Non-normative reference implementations, used only for regression |
 | `authoring.py`, `validate.py` | Catalogue and source collection verification |
 | `generate_engineering.py` | Non-portable authoring of the identifier-syntax vocabulary and document mapping from the pinned source schemas |
-| `run_checks.py`, `test_layout.py` | Unified verification entry point and structural/version checks |
+| `run_checks.py` | Unified verification entry point; the five unittest suites moved into the discovery root on 2026-12-23 under owner decision F-6, so the required consolidated job runs them |
 | `REVIEW-2026-12-22.md`, `review-census-2f2a57f.csv` | Dated source-tree review evidence, retained as historical records |
 
 The repository root now declares version 4.0.0, while this collection retains the exact 3.0.0 source declarations and independent 4.0.0 projection. The legacy source validator is the pinned main revision, not the current root parser. The root integration exercises are retained as development evidence outside the portable contract-only lane. See the [contract-only boundary](../governance/contract-only-scope.md). No existing evidence is rewritten to claim a 4.0.0 release.
@@ -82,13 +82,13 @@ python collection-4.0.0/authoring.py list --query battery
 python collection-4.0.0/authoring.py describe VD-16
 python collection-4.0.0/authoring.py contract ST-N02
 python collection-4.0.0/authoring.py documentation --query battery
-python collection-4.0.0/test_authoring.py
+python tests/test_authoring.py
 ```
 
 ## Independent 4.0 offline dialect
 
 See [dialect4/README.md](dialect4/README.md) for the separate 4.0 grammar, checker, schema, materialized structural projection of all existing observations/events, local JSON, CSV, XML and JSON-lines representation adapters, Python/JavaScript/Rust SDK emitters, a portable conformance corpus and four local calculations with typed request/result checking. The prior 3.0-dialect collection and action are retained for comparison. These files are a development candidate, not full behavioral interoperability or qualification.
 
-The independent 4.0 dialect now includes explicit cooperative study actions, bounded sample series, extended data types and local XML/JSON-lines representation adapters. See the [behavior and file representation tests](dialect4/test_behavior.py). No transport qualification or domain runtime authority is implied.
+The independent 4.0 dialect now includes explicit cooperative study actions, bounded sample series, extended data types and local XML/JSON-lines representation adapters. See the [behavior and file representation tests](../tests/test_behavior.py). No transport qualification or domain runtime authority is implied.
 
 It also includes a measured engineering identifier increment: a closed vocabulary of 26 identifier-syntax classes, a hand-authored `engineering-contract.json` declaration covering every class, a 64-case accept/reject corpus, and a complete field-level mapping of 297 field paths across the 12 ordinary engineering document schemas. Identifier syntax and collection uniqueness are enforced and mirrored in the generated ECMAScript checker; equivalence to the source patterns is proved as soundness plus completeness-within-declared-caps, with the narrowing disclosed rather than claimed as language equality. The agreed upper bounds for the unbounded source formats are **not** invented — they are recorded as `OPEN` owner decisions. See the [engineering identifier syntax](dialect4/README.md#engineering-identifier-syntax) section.

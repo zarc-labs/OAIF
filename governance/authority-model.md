@@ -220,8 +220,20 @@ direct authority in OAIF at all**, and this is not a shortfall but the design:
 ## 6. Register
 
 `governance/normative-status.json` is keyed by the 560 paths tracked at the baseline revision —
-reproduce with `git ls-files | wc -l` → `560`. Each row carries `status`, `basis` and
+reproduce with `git ls-tree -r --name-only \
+b2e702d79866ad94709fb7c55e52c2c57d22b25c | wc -l` → `560`. Each row carries `status`, `basis` and
 `review_status`, and every `review_status` reads `NOT_RECORDED`.
+
+**Dated note, 2026-12-23 (owner fork F-6).** The key set is the baseline's, and it stays that way by
+construction: this register is a snapshot of one revision, not a live inventory. Measured at the tip
+that folded the collection's unittest suites into `tests/`, `git ls-files | wc -l` reads **628**, so 68
+tracked paths — the fifteen reconstruction deliverables among them — have no row, and five rows whose
+keys name `collection-4.0.0/test_*.py` or `collection-4.0.0/dialect4/test_*.py` point at locations the
+same decision moved to `tests/`. `governance/adr/derive-normative-status.py` is therefore not to be run
+from a post-baseline checkout: its `tracked_paths()` reads the working index, so re-deriving there
+rewrites the key set rather than reproducing the committed bytes. No test in `tests/` reads this file,
+so nothing here is gate-enforced in either direction, and re-deriving it is a separate act from the
+fold, not a coupling of it.
 
 Counts, reproducible with
 `python -c "import json;print(json.load(open('governance/normative-status.json'))['counts'])"`:

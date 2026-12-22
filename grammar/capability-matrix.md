@@ -109,7 +109,7 @@ included in the re-measurement because the schema field is plural).
 | D4-16 | Generated Python, ECMAScript and Rust SDK artifacts | `sdk.py`, `bindings.py`; `README.md:15` | 3 emitters | `externally-owned` | Owner: the SDK target layer -- 13 `sdk/*/manifest.json` records plus lane W2-F's platform register. `README.md:15` is explicit that none implements network transport and that Python/Rust need the semantic checker while JS checks values alone |
 | D4-17 | Portable value corpus: 820 cases over the 25 projections | `check_contracts.py:37` | 820 | `preserved` | Census asserted `(members, cases, study_cases) == (410, 820, 34)`; printed total 820+34+64 = **918** |
 | D4-18 | Offline study contract value corpus: 34 cases | `conformance-corpus.jsonl`, `check_contracts.py:34-36` | 34 | `preserved` | Byte-identity to the regenerated corpus is asserted at `:35` |
-| D4-19 | Engineering identifier corpus: 64 cases (26 syntax refusals, 6 duplicate refusals) | `engineering-conformance-corpus.jsonl`, `check_contracts.py:38-44` | 64 | `preserved` | Replayed through the generated ECMAScript module by `test_engineering.py` |
+| D4-19 | Engineering identifier corpus: 64 cases (26 syntax refusals, 6 duplicate refusals) | `engineering-conformance-corpus.jsonl`, `check_contracts.py:38-44` | 64 | `preserved` | Replayed through the generated ECMAScript module by `tests/test_engineering.py` |
 | D4-20 | `engineering-document-mapping.json`: 297 field paths with per-field dispositions | `README.md:28` | 297 | `externally-owned` | Owner: the source repositories it measures -- ZARC and ZARC-Studio schemas, pinned by Git blob SHA. Regeneration needs checkouts that are outside this repository, and `README.md:30` says the lane "is not portable" |
 | D4-21 | `collection-index.json` closed inventory of 25 projections | `check_contracts.py:13-20` | 25 | `preserved` | Two-way set equality on both count and path set |
 | D4-22 | Independent semantic checker (`Contract`) separate from the schema | `model.py:231+` | all 25 + 2 | `preserved` | This is the counterpart to D3's `oaif/contract.py`; both are live and neither is derived from the other |
@@ -167,7 +167,7 @@ print(len(br(0,sp)),br(0,sp)); print(len(br(sp,len(L))),br(sp,len(L)))"`
 7 type kinds and 0 of the 5 refused ones, and uses only `property`/`event` members (205 + 205), never
 `action`, `operation` or `stream`: the 25 contracts were shaped to the projector, so **every `else`-path
 refusal is unreachable from the normative corpus**. The only refusal any test exercises is the root-key
-one -- `dialect4/test_dialect4.py:179-182` (`test_loss_refusal`) injects `profiles` and expects
+one -- `tests/test_dialect4.py:217-220` (`test_loss_refusal`) injects `profiles` and expects
 `ModelError` -- and no test asserts on the strings `unsupported legacy type` or `unsupported legacy
 interaction`: `grep -c 'unsupported legacy' collection-4.0.0/dialect4/*.py` reports 2, both in
 `project.py:41,58`, and 0 in the other 12 modules. So the `execution`/`effect` and `access` value gates

@@ -88,7 +88,7 @@ Positive:
 
 1. No new contract identity, no new crosswalk family, no new catalog row. `bindings/catalog.json` and
    collection-4.0.0/ are frozen byte surfaces at this baseline and
-   `collection-4.0.0/test_layout.py:24-49` enforces a closed inventory with two-way set equality, so
+   `tests/test_layout.py:34-56` enforces a closed inventory with two-way set equality, so
    adding files inside the collection would break it. The exclusion costs nothing in digests.
 2. The GSDV-50 finding at `research/global-sdv-coverage-2026-12-18/dispositions.md:565` stays accurate.
    An SBOM family authored without the texts would have made that recorded statement false.
@@ -118,7 +118,7 @@ Negative, and stated rather than minimized:
 | Option | Why rejected |
 | --- | --- |
 | Author a `component_metadata` contract family now, aligned to CX-0158 | Would require inventing CX-0158's fields. The standard is at 0 occurrences in-tree. This is the fabrication §20 forbids. |
-| Promote `EM-N18` into a family by adding members | Changes a frozen collection surface, breaks `collection-4.0.0/test_layout.py`, and still has no external basis. |
+| Promote `EM-N18` into a family by adding members | Changes a frozen collection surface, breaks `tests/test_layout.py`, and still has no external basis. |
 | Fold SBOM into the binding layer (`bindings/catalog.json`) instead | Attractive but equally blocked: all 120 rows are `NOT_ASSESSED_BY_REFERENCE_TOOL` and a binding row would still assert an external document nobody read. Also `specification/architecture.md:21` makes a binding record a mapping of *a contract* to a representation — SBOM is not an OAIF contract. |
 | Full silence (no record) | Rejected by WP-16 itself, and worse: three contracts already point at Catena-X/AAS with nothing in-tree backing them. An explicit exclusion is what makes those pointers auditable. |
 
