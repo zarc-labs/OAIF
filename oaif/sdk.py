@@ -31,7 +31,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import subprocess
 from pathlib import PurePosixPath
 
 from . import __version__
@@ -69,7 +68,9 @@ def fail(where: str, message: str) -> None:
 
 # --------------------------------------------------------------------------------------------
 # Language targets. ``slug`` is oaif.register.slug() of the mission bullet, which is the spelling
-# the register joins a tree to a row on; it is not a free choice.
+# the register joins a tree to a row on; it is not a free choice. ``compile``/``run`` name a file
+# this generator actually emits for that dialect: ``sdk_emitters.emit_roundtrip`` returns None for
+# every dialect whose table carries no ``roundtrip`` key, so those commands name the contract file.
 # --------------------------------------------------------------------------------------------
 LANGUAGES = (
     {"language": "C", "slug": "C", "ext": "c", "header": "h", "namespace": "oaif_c",
@@ -84,15 +85,15 @@ LANGUAGES = (
     {"language": "Python", "slug": "PYTHON", "ext": "py", "header": None, "namespace": "oaif_py",
      "toolchain": "python", "compile": (), "run": ("python", "oaif_roundtrip.py")},
     {"language": "Java", "slug": "JAVA", "ext": "java", "header": None, "namespace": "oaif_java",
-     "toolchain": "javac", "compile": ("javac", "-Xlint:none", "-d", "$OUT", "OaifRoundTrip.java")},
+     "toolchain": "javac", "compile": ("javac", "-Xlint:none", "-d", "$OUT", "OaifContract.java")},
     {"language": "Kotlin", "slug": "KOTLIN", "ext": "kt", "header": None, "namespace": "oaif_kotlin",
      "toolchain": "kotlinc", "compile": ("kotlinc", "-include-runtime", "-d", "$OUT",
-                                         "OaifRoundTrip.kt")},
+                                         "OaifContract.kt")},
     {"language": "C#", "slug": "C_SHARP", "ext": "cs", "header": None, "namespace": "oaif_csharp",
      "toolchain": "dotnet", "compile": ("dotnet", "build")},
     {"language": "JavaScript", "slug": "JAVASCRIPT", "ext": "js", "header": None,
      "namespace": "oaif_js", "toolchain": "node", "compile": (),
-     "run": ("node", "oaif_roundtrip.js")},
+     "run": ("node", "oaif_roundtrip.mjs")},
     {"language": "TypeScript", "slug": "TYPESCRIPT", "ext": "ts", "header": None,
      "namespace": "oaif_ts", "toolchain": "tsc", "compile": ("tsc", "--strict", "oaif_roundtrip.ts"),
      # The type-erasure limb is a separate fact from the typecheck limb: node 22.6+ runs a .ts
@@ -102,16 +103,15 @@ LANGUAGES = (
                  "kind": "TYPE_ERASURE_NOT_TYPECHECK"},
      "typecheck_toolchain": "tsc"},
     {"language": "Go", "slug": "GO", "ext": "go", "header": None, "namespace": "oaif_go",
-     "toolchain": "go", "compile": ("go", "run", "oaif_roundtrip.go")},
+     "toolchain": "go", "compile": ("go", "run", "oaif_contract.go")},
     {"language": "Swift", "slug": "SWIFT", "ext": "swift", "header": None, "namespace": "oaif_swift",
-     "toolchain": "swift", "compile": ("swiftc", "-o", "$OUT", "OaifContract.swift",
-                                       "OaifRoundTrip.swift")},
+     "toolchain": "swift", "compile": ("swiftc", "-o", "$OUT", "OaifContract.swift")},
     {"language": "WebAssembly", "slug": "WEBASSEMBLY", "ext": "wat", "header": None,
      "namespace": "oaif_wasm", "toolchain": "wat2wasm",
-     "compile": ("wat2wasm", "-o", "$OUT", "oaif.wat")},
+     "compile": ("wat2wasm", "-o", "$OUT", "oaif_contract.wat")},
     {"language": "WIT/WASI", "slug": "WIT_WASI", "ext": "wit", "header": None,
      "namespace": "oaif:wit", "toolchain": "wit-bindgen",
-     "compile": ("wit-bindgen", "c", "oaif.wit")},
+     "compile": ("wit-bindgen", "c", "oaif_contract.wit")},
 )
 
 BY_SLUG = {entry["slug"]: entry for entry in LANGUAGES}
