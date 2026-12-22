@@ -1,0 +1,484 @@
+{
+  "authority": {
+    "decides": "which combination of contract revision, grammar version, technology mapping version and conformance corpus version this repository may state at all, and what evidence each lane may publish",
+    "does_not_decide": "admission, qualification, approval, release authorization or rights; no field of this record is any of those, and no human approver is recorded here because none exists",
+    "read_by": "humans now; a mechanical gate in wave 3. Nothing in oaif/ opens this file, so a wrong row here is currently invisible to CI",
+    "relation_to_other_authorities": "oaif/__init__.py remains the single release-version authority, schemas/interface.schema.json remains the authority on the reference document shape, and collection-4.0.0/dialect4/schema.json remains the authority on the collection dialect-4 shape. This record maps them; it does not override any of them."
+  },
+  "fail_closed_rule": {
+    "statement": "A combination is SUPPORTED only if one row of matrix names it exactly. No field is defaulted, no version is matched by prefix, no major is inferred from a minor, and a lookup that does not resolve to exactly one row MUST be treated as REFUSED_UNKNOWN_COMBINATION. Silence is not acceptance.",
+    "lookup": [
+      "1. Take the four keys of the tuple a consumer is holding: contract_revision, grammar_version, document_shape, conformance_corpus_version. A technology mapping version is looked up separately against identities.technology_mappings, never against a row.",
+      "2. Select the rows whose contract_revision, grammar_version and document_shape all equal the tuple exactly. Matching is string equality on the whole token.",
+      "3. Reject the selection if it is empty: that is an unknown combination, and an unknown combination is refused, not passed through.",
+      "4. Reject the selection if it holds more than one row: an ambiguous key means the register is broken, and a broken register refuses rather than guesses.",
+      "5. Within the single surviving row, check conformance_corpus_version and the mapping version against that row's lists. An entry naming a lane absent from the row's lanes list is refused even if that lane exists elsewhere in this file.",
+      "6. Report the row's lanes with each lane's own source_status, evidence and refused_reason. A lane whose source_status is NOT_OBTAINED MUST be reported as unevidenced whatever the row says."
+    ],
+    "why_the_key_is_a_triple_and_not_a_version": "Measured in this tree: two documents carry the identical grammar token oaif/4.0.0 and neither is admitted by the reference checker for the same reason. The collection's dialect-4 contract is refused as missing a required property, while an example contract is accepted. A table keyed on grammar_version alone would therefore report one compatible grammar where two incompatible document shapes exist. document_shape is part of the key because the token is not sufficient to decide compatibility.",
+    "refusal_vocabulary": [
+      "REFUSED_UNKNOWN_COMBINATION: no row names the tuple.",
+      "REFUSED_AMBIGUOUS_COMBINATION: more than one row names the tuple.",
+      "REFUSED_LANE_NOT_IN_ROW: the row exists but does not list the lane being asked about.",
+      "REFUSED_EVIDENCE_ABSENT: the row and lane exist but the lane's evidence list is empty; this is the ordinary state of the three external lanes and of every compilation claim."
+    ]
+  },
+  "format": "oaif.compatibility/4",
+  "gaps_declared": {
+    "note": "These are the limits a lane's SUPPORTED verdict cannot cross. They are recorded so a reader cannot promote a lane by reading only its verdict.",
+    "items": [
+      {
+        "id": "GAP-TCK-DEFERRING-ACTIVITIES",
+        "measured": "11 of 20 kit cases carry a non-null external deferral and so certify nothing by themselves; the kit's own summary publishes that count as activities_deferring_external_evidence.",
+        "reproduce": "python -m oaif.tck run",
+        "rule": "A lane may not claim a rung above REFERENCE_IMPLEMENTATION_EXECUTED. Rungs four to seven name a second implementation, a native target, hardware or an approver outside this repository.",
+        "see": "oaif/tck.py:115, oaif/register.py:148, oaif/register.py:155"
+      },
+      {
+        "id": "GAP-BINDINGS-UNQUALIFIED",
+        "measured": "120 catalog entries; qualification_state is NOT_ASSESSED_BY_REFERENCE_TOOL for all 120; fully_qualified 0; device_exercised_slices 0.",
+        "reproduce": "python -m oaif binding-catalog",
+        "rule": "No mapping version in this record is a qualification claim. An executable slice proves the recorded octets only.",
+        "see": "oaif/catalog.py:22, oaif/catalog.py:41"
+      },
+      {
+        "id": "GAP-COLLECTION-NOT-EXECUTED-HERE",
+        "measured": "The consolidated workflow on this branch runs unittest discover -s tests and never reaches the collection's own checks; its workflow fires only on push or pull_request to the 4.0.0 branch.",
+        "reproduce": "grep -n 'unittest discover' .github/workflows/verify.yml",
+        "rule": "A row naming the collection lane is a statement about artifacts committed to this tree, not about a run this branch performed."
+      },
+      {
+        "id": "GAP-EXTERNAL-DOCUMENTS-UNREAD",
+        "measured": "No ITU-T, AUTOSAR CAPI, Eclipse S-CORE, AAOS, UNECE, GB, EU, ISO or ASAM licensed text is in this repository; the crosswalk records 31 families with conformance NOT_ASSESSED and rights NOT_RECORDED.",
+        "reproduce": "python -c \"import json;d=json.load(open('collection-4.0.0/standards-crosswalk.json',encoding='utf-8'));print(len(d['families']))\"",
+        "rule": "Every external lane below is NOT_OBTAINED with an empty evidence list. Filling one in requires a fetched artifact, a quoted URL and a named acquisition role."
+      }
+    ]
+  },
+  "identities": {
+    "conformance_corpus": {
+      "counts": {
+        "accept": 22,
+        "refuse": 13,
+        "total": 35
+      },
+      "profile": "oaif-canonical-json/1",
+      "profile_version": "4.0.0",
+      "reproduce": "python -c \"import json;d=json.load(open('conformance/manifest.json',encoding='utf-8'));print(d['profile'],d['profile_version'],d['counts'])\"",
+      "source": "conformance/manifest.json:1",
+      "status": "PROPOSED / REVIEW ONLY / NON-NORMATIVE"
+    },
+    "grammar_versions": [
+      {
+        "document_shape": "reference-dialect-3",
+        "note": "The shape the packaged checker and schemas/interface.schema.json admit. 13 example contracts in examples/ carry this token and this shape.",
+        "required_keys": [
+          "description",
+          "format",
+          "id",
+          "members",
+          "version"
+        ],
+        "role": "AUTHORITATIVE_FOR_RELEASE_4",
+        "token": "oaif/4.0.0",
+        "where_declared": "schemas/interface.schema.json properties.format const; specification/core.md:9 states the same token as the only admitted format"
+      },
+      {
+        "document_shape": "collection-dialect-4",
+        "note": "A second complete grammar, not a version substitution. Its vocabulary is disjoint from the reference dialect: no outcome, no facets, no profiles field. 25 indexed declarations plus an engineering and a study contract carry it.",
+        "required_keys": [
+          "format",
+          "identity",
+          "interactions",
+          "purpose",
+          "revision",
+          "types"
+        ],
+        "role": "COEXISTING_UNRECONCILED",
+        "token": "oaif/4.0.0",
+        "where_declared": "collection-4.0.0/dialect4/model.py line 14 FORMAT and collection-4.0.0/dialect4/schema.json required; its syntax vocabulary format is oaif.syntax-classes/4.0.0"
+      },
+      {
+        "document_shape": "legacy-dialect-3",
+        "note": "The 25 contracts under collection-4.0.0/contracts plus study/contract.json declare this token with version rather than revision. The packaged checker refuses them on the format line; a measured refusal, not an inference.",
+        "required_keys": [
+          "description",
+          "format",
+          "id",
+          "members",
+          "types",
+          "version"
+        ],
+        "role": "REFUSED_BY_THE_REFERENCE_CHECKER",
+        "token": "oaif/3.0.0",
+        "where_declared": "the format value of each file under collection-4.0.0/contracts; the reference checker's const is schemas/interface.schema.json properties.format"
+      }
+    ],
+    "release_version": {
+      "authority": "oaif/__init__.py __version__",
+      "reproduce": "python -c \"import oaif;print(oaif.__version__)\"",
+      "value": "4.0.0"
+    },
+    "technology_mappings": {
+      "catalog_format": "oaif.binding-catalog/4.0.0",
+      "counts": {
+        "catalog_entries": 120,
+        "device_exercised_slices": 0,
+        "executable_slices": 73,
+        "fully_qualified": 0,
+        "model_slices": 8,
+        "native_slices": 50,
+        "planned_not_tested": 47,
+        "wire_slices": 15
+      },
+      "evidence_basis_counts": {
+        "ABSENCE_REFUTED": 3,
+        "DEVICE_EXERCISED": 0,
+        "HOST_BINDING_ONLY": 70,
+        "NO_SLICE_RECORDED": 47
+      },
+      "profile_version_of_every_executable_row": "4.0.0",
+      "qualification_state_of_every_row": "NOT_ASSESSED_BY_REFERENCE_TOOL",
+      "reproduce": "python -m oaif binding-catalog",
+      "vocabulary_note": "state takes EXECUTABLE_SLICE or PLANNED_NOT_TESTED, evidence_basis takes a value from the closed set DEVICE_EXERCISED, HOST_BINDING_ONLY, ABSENCE_REFUTED, NO_SLICE_RECORDED, and qualification_state is NOT_ASSESSED_BY_REFERENCE_TOOL for every row. These three fields are not synonyms and must not be merged: the 3 ABSENCE_REFUTED rows refute a dependency's presence and cannot promote a device claim, see oaif/catalog.py:25."
+    },
+    "tck_kit": {
+      "activities_declared": 20,
+      "cases_found": 20,
+      "checks_declared": 20,
+      "fixture_files": 48,
+      "formats": {
+        "case": "oaif.tck.case/4.0.0",
+        "census": "oaif.tck.census/4.0.0",
+        "kit": "oaif.tck.kit/4.0.0",
+        "report": "oaif.tck.report/4.0.0"
+      },
+      "kit_digest": {
+        "policy": "This record deliberately pins no kit digest. A digest written here goes stale the moment a fixture changes and a stale digest in a compatibility authority is worse than an absent one.",
+        "status": "NOT_PINNED_BY_THIS_RECORD",
+        "where_to_read_it": "the kit field of python -m oaif.tck verify"
+      },
+      "reproduce": "python -m oaif.tck verify",
+      "source": "tck/kit.json"
+    }
+  },
+  "lanes": [
+    {
+      "admission": "ADMITTED",
+      "conformance_corpus_version": [
+        "4.0.0"
+      ],
+      "contract_revision": "4.0.0",
+      "document_shape": "reference-dialect-3",
+      "evidence": [
+        {
+          "command": "python -m oaif.tck verify",
+          "measured_result": "status CONSISTENT, activities_declared 20, cases_found 20, checks_declared 20, problems []",
+          "path": "oaif/tck.py",
+          "proves": "the committed kit register still describes the committed kit tree; nothing runs an implementation"
+        },
+        {
+          "command": "python -m oaif.tck run",
+          "measured_result": "cases 20, outcomes PASSED 20, activities_closed_at_reference 9, activities_deferring_external_evidence 11, approval NOT_ASSESSED",
+          "path": "tck/cases",
+          "proves": "each activity's pass side is admitted and each matched near miss is refused by the rule the case names"
+        },
+        {
+          "command": "grep -c 'def test_' tests/test_tck.py",
+          "measured_result": "gate over the kit's own drift behaviour, including the forged-pass rule at oaif/tck.py:115",
+          "path": "tests/test_tck.py",
+          "proves": "a refusal for any reason other than the named rule is scored FORGED_PASS rather than as a result"
+        }
+      ],
+      "grammar_version": "oaif/4.0.0",
+      "id": "portable-contract-only",
+      "mapping_versions": [
+        "4.0.0"
+      ],
+      "refused_reason": null,
+      "source_status": "PRESENT_AND_EXECUTABLE_HERE",
+      "what_it_cannot_claim": "no provider execution, no second implementation, no native target, no hardware, no approval"
+    },
+    {
+      "admission": "ADMITTED",
+      "conformance_corpus_version": [
+        "4.0.0"
+      ],
+      "contract_revision": "4.0.0",
+      "document_shape": "reference-dialect-3",
+      "evidence": [
+        {
+          "command": "python -c \"from oaif.contract import validate,load;validate(load('examples/ai_perception.yaml'));print('ACCEPTED')\"",
+          "measured_result": "ACCEPTED",
+          "path": "oaif/contract.py",
+          "proves": "the packaged checker admits the reference shape it declares"
+        },
+        {
+          "command": "python -m unittest tests.test_contract",
+          "measured_result": "35 methods; the suite is cited into specification/requirements.md rows by tests/test_traceability.py:184",
+          "path": "tests/test_contract.py",
+          "proves": "accept and refuse behaviour of the checker, including the legacy format refusal"
+        }
+      ],
+      "grammar_version": "oaif/4.0.0",
+      "id": "reference-checker-python",
+      "mapping_versions": [
+        "4.0.0"
+      ],
+      "refused_reason": null,
+      "source_status": "PRESENT_AND_EXECUTABLE_HERE",
+      "what_it_cannot_claim": "the checker is one implementation, so it can never earn INDEPENDENT_IMPLEMENTATION_VERIFIED for itself"
+    },
+    {
+      "admission": "ADMITTED",
+      "conformance_corpus_version": [
+        "4.0.0"
+      ],
+      "contract_revision": "4.0.0",
+      "document_shape": "collection-dialect-4",
+      "evidence": [
+        {
+          "command": "python collection-4.0.0/dialect4/check_contracts.py",
+          "measured_result": "OAIF 4.0.0 portable contract check: 25 indexed declarations, 410 members, 918 value cases; no provider execution.",
+          "path": "collection-4.0.0/dialect4",
+          "proves": "the census asserted at collection-4.0.0/dialect4/check_contracts.py line 37 as (410, 820, 34) plus 64 engineering cases; 918 is that sum and is the printed total"
+        }
+      ],
+      "grammar_version": "oaif/4.0.0",
+      "id": "collection-dialect-4-contracts",
+      "limit": "The packaged reference checker refuses a dialect-4 document: measured refusal is $: 'description' is a required property. The two grammars are not interchangeable and neither is a superset.",
+      "mapping_versions": [
+        "4.0.0"
+      ],
+      "refused_reason": null,
+      "source_status": "PRESENT_NOT_EXECUTED_ON_THIS_BRANCH",
+      "what_it_cannot_claim": "nothing on a recon branch executes this lane; its workflow is scoped to the 4.0.0 branch"
+    },
+    {
+      "admission": "ADMITTED",
+      "conformance_corpus_version": [
+        "4.0.0"
+      ],
+      "contract_revision": "4.0.0",
+      "document_shape": "reference-dialect-3",
+      "evidence": [
+        {
+          "command": "python -m unittest tests.test_conformance_vectors",
+          "measured_result": "35 corpus files read with the oaif package blocked at import",
+          "path": "conformance/vectors",
+          "proves": "the canonical representation vectors are readable and scoreable without this implementation"
+        },
+        {
+          "command": "python -m unittest tests.test_canonicalisation_differential",
+          "measured_result": "10 methods over conformance/vectors against a second canonicaliser",
+          "path": "tests/test_canonicalisation_differential.py",
+          "proves": "two canonicalisers agree; both are authored in this repository, so this is not independent-implementation evidence"
+        }
+      ],
+      "grammar_version": "oaif/4.0.0",
+      "id": "canonicalisation-vectors",
+      "mapping_versions": [],
+      "refused_reason": null,
+      "source_status": "PRESENT_AND_EXECUTABLE_HERE",
+      "what_it_cannot_claim": "conformance to RFC 8785; the corpus disclaims it and the escape set differs"
+    },
+    {
+      "admission": "ADMITTED",
+      "conformance_corpus_version": [
+        "4.0.0"
+      ],
+      "contract_revision": "4.0.0",
+      "document_shape": "reference-dialect-3",
+      "evidence": [
+        {
+          "command": "python -m oaif.sdk",
+          "measured_result": "13 generated trees under sdk/, each manifest format oaif.sdk/4.0.0, each toolchain.status GENERATED_NOT_COMPILED, each toolchain.measured_on_this_host false",
+          "path": "sdk",
+          "proves": "the tree is a pure regeneration from one pinned contract and one review value; no build fact is recorded"
+        },
+        {
+          "command": "python -m unittest tests.test_sdk",
+          "measured_result": "14 methods, including the pure-regeneration and never-opened-kit checks",
+          "path": "tests/test_sdk.py",
+          "proves": "manifest bytes agree with the tree beside them"
+        }
+      ],
+      "grammar_version": "oaif/4.0.0",
+      "id": "sdk-generation-13-languages",
+      "languages": [
+        "C",
+        "C_PLUS",
+        "C_SHARP",
+        "GO",
+        "JAVA",
+        "JAVASCRIPT",
+        "KOTLIN",
+        "PYTHON",
+        "RUST",
+        "SWIFT",
+        "TYPESCRIPT",
+        "WEBASSEMBLY",
+        "WIT_WASI"
+      ],
+      "languages_with_roundtrip_program": [
+        "C",
+        "C_PLUS",
+        "JAVASCRIPT",
+        "PYTHON",
+        "RUST",
+        "TYPESCRIPT"
+      ],
+      "mapping_versions": [
+        "4.0.0"
+      ],
+      "refused_reason": null,
+      "source_status": "GENERATED_NOT_COMPILED",
+      "what_it_cannot_claim": "compilation, execution, publication or reproduction on any target. Six languages ship a round-trip program; 7 do not; none of the 13 records a toolchain run."
+    },
+    {
+      "admission": "ADMITTED_AS_DECLARATIVE_ONLY",
+      "conformance_corpus_version": [
+        "4.0.0"
+      ],
+      "contract_revision": "4.0.0",
+      "document_shape": "reference-dialect-3",
+      "evidence": [
+        {
+          "command": "python -m oaif binding-catalog --require-complete",
+          "measured_result": "exit 2, completion BLOCKED. The exit code is the design of oaif/__main__.py:306, not a failure of this lane.",
+          "path": "bindings/catalog.json",
+          "proves": "the declarative register is complete as a register; it proves nothing about a device"
+        }
+      ],
+      "grammar_version": "oaif/4.0.0",
+      "id": "binding-mappings-declarative",
+      "mapping_versions": [
+        "4.0.0"
+      ],
+      "refused_reason": null,
+      "source_status": "PRESENT_AND_EXECUTABLE_HERE",
+      "what_it_cannot_claim": "73 EXECUTABLE_SLICE rows are host-binding octet measurements. 47 PLANNED_NOT_TESTED rows are declared intent. 3 ABSENCE_REFUTED rows prove the absence of a dependency, not the presence of a capability. 0 rows are DEVICE_EXERCISED."
+    },
+    {
+      "acquisition_owner": "ROLE autosar-capi-artifact-acquirer (VACANT)",
+      "admission": "REFUSED_NOT_ADMITTED",
+      "conformance_corpus_version": [],
+      "contract_revision": null,
+      "document_shape": null,
+      "evidence": [],
+      "existing_trace": "specification/references.md:17 lists AUTOSAR with edition NOT_VERIFIED; bindings/catalog.json has AUTOSAR-CLASSIC and AUTOSAR-ADAPTIVE at PLANNED_NOT_TESTED / NO_SLICE_RECORDED and AUTOSAR-FO at EXECUTABLE_SLICE / HOST_BINDING_ONLY, and none of the three is a CAPI row. The standalone token CAPI occurs on two lines in-tree, both locators rather than readings: research/global-sdv-coverage-2026-12-18/README.md:73 row S37 (\"AUTOSAR CAPI\", https://www.autosar.org/capi, kind \"Standards initiative\") and :95 (named among the semantic and platform targets). No CAPI edition is recorded anywhere in-tree. Reproduce: git grep -cIE \"\bCAPI\b\" b2e702d.",
+      "grammar_version": null,
+      "id": "autosar-capi-1-0",
+      "mapping_versions": [],
+      "nearby_but_distinct": "research/reference-provenance-2026-12-21.md:83 row 17 names an AUTOSAR edition R26-11 for Classic and Adaptive at VERIFIED-EDITION, read from the publisher pages by that survey on 2026-12-21. It is an AUTOSAR platform edition, not a CAPI edition, and this lane did not re-read it.",
+      "refused_reason": "REFUSED_EVIDENCE_ABSENT plus EXTERNAL_SOURCE_NOT_OBTAINED: no AUTOSAR CAPI 1.0 document, schema or test artifact is present in this environment and none was read. The version token \"1.0\" is SECONDARY_ONLY, known from the owner's directive and from no source this lane opened; no CAPI edition is recorded in-tree at all. Authoring a check for it would invent a clause number and a result.",
+      "source_status": "NOT_OBTAINED",
+      "what_would_admit_it": "a fetched CAPI 1.0 artifact read from a quoted publisher URL, a lane row naming its contract revision and document shape, and at least one case whose pass and matched refusal sides both execute"
+    },
+    {
+      "acquisition_owner": "ROLE eclipse-score-artifact-acquirer (VACANT)",
+      "admission": "REFUSED_NOT_ADMITTED",
+      "conformance_corpus_version": [],
+      "contract_revision": null,
+      "document_shape": null,
+      "evidence": [],
+      "existing_trace": "specification/references.md:19 lists Eclipse S-CORE at https://eclipse.dev/score/ with edition NOT_VERIFIED, the same locator carried by research/global-sdv-coverage-2026-12-18/README.md:75 row S39; bindings/catalog.json row SCORE is state PLANNED_NOT_TESTED with evidence_basis NO_SLICE_RECORDED; governance/external-qualification-plan.md:207 carries TARGET-SCORE with three undocumented limbs (rights determination, access determination, feasibility determination).",
+      "grammar_version": null,
+      "id": "eclipse-score-1-x",
+      "mapping_versions": [],
+      "nearby_but_distinct": "The version is not unknown at second hand: research/reference-provenance-2026-12-21.md:85 row 19 records \"1.0, shipped 2026-12-15\" at VERIFIED-EDITION from the project landing page, corroborated by the eclipse-score/reference_integration tag v1.0.0, and counter-noting that the org score repository latest release was v0.8.0 (2026-12-11). That survey read a landing page on 2026-12-21; this lane did not re-read it and read no S-CORE specification body.",
+      "refused_reason": "REFUSED_EVIDENCE_ABSENT plus EXTERNAL_SOURCE_NOT_OBTAINED: no S-CORE specification text, schema or release artifact is in this repository and none was opened here. The edition token 1.0 is SECONDARY_ONLY, taken from an in-tree research record rather than from the publisher document; \"1.x\" as a range comes from the owner's directive. A lane row needs a document body, not a landing page.",
+      "source_status": "NOT_OBTAINED",
+      "what_would_admit_it": "an obtained S-CORE release document with a named version, a mapping row replacing SCORE's PLANNED_NOT_TESTED state on measured grounds, and a case pair in the kit"
+    },
+    {
+      "acquisition_owner": "ROLE aaos-sdv-artifact-acquirer (VACANT)",
+      "admission": "REFUSED_NOT_ADMITTED",
+      "conformance_corpus_version": [],
+      "contract_revision": null,
+      "document_shape": null,
+      "evidence": [],
+      "existing_trace": "specification/references.md:33 lists Android Automotive at https://source.android.com/docs/automotive with edition NOT_VERIFIED; research/global-sdv-coverage-2026-12-18/README.md:83 row S47 names Android Automotive VHAL at the /vhal page; bindings/catalog.json row ANDROID-VHAL is PLANNED_NOT_TESTED with NO_SLICE_RECORDED.",
+      "grammar_version": null,
+      "id": "aaos-sdv",
+      "mapping_versions": [],
+      "nearby_but_distinct": "research/reference-provenance-2026-12-21.md:96 row 33 names \"Android 17\" at VERIFIED-EDITION from the cited pages, including the manifest branch token android17-qpr2-release. An OS release name is not a VHAL interface edition and is not a rights determination; this lane read none of those pages.",
+      "refused_reason": "REFUSED_EVIDENCE_ABSENT plus EXTERNAL_SOURCE_NOT_OBTAINED: no AAOS SDK, VHAL interface description or SDV branch artifact was fetched, compiled against or read in this environment. A lane for it cannot state an executable evidence path honestly, and the rights position is unrecorded, so the catalog row cannot move off NO_SLICE_RECORDED on the strength of a page title.",
+      "source_status": "NOT_OBTAINED",
+      "what_would_admit_it": "an obtained VHAL interface description with a pinned release, a rights determination recorded beside the catalog row, and a host that can compile against it"
+    }
+  ],
+  "matrix": [
+    {
+      "conformance_corpus_versions": [
+        "4.0.0"
+      ],
+      "contract_revision": "4.0.0",
+      "document_shape": "reference-dialect-3",
+      "grammar_version": "oaif/4.0.0",
+      "lanes": [
+        "portable-contract-only",
+        "reference-checker-python",
+        "canonicalisation-vectors",
+        "sdk-generation-13-languages",
+        "binding-mappings-declarative"
+      ],
+      "mapping_versions": [
+        "4.0.0"
+      ],
+      "notes": "This is the only row whose lanes have executable evidence in this repository today.",
+      "verdict": "SUPPORTED_WITH_DECLARED_LIMITS"
+    },
+    {
+      "conformance_corpus_versions": [
+        "4.0.0"
+      ],
+      "contract_revision": "4.0.0",
+      "document_shape": "collection-dialect-4",
+      "grammar_version": "oaif/4.0.0",
+      "lanes": [
+        "collection-dialect-4-contracts"
+      ],
+      "mapping_versions": [
+        "4.0.0"
+      ],
+      "notes": "Verified only by the collection's own 62 methods behind a workflow scoped to the 4.0.0 branch. Not admitted by the packaged checker.",
+      "verdict": "SUPPORTED_NOT_EXECUTED_ON_THIS_BRANCH"
+    },
+    {
+      "conformance_corpus_versions": [
+        "4.0.0"
+      ],
+      "contract_revision": "4.0.0",
+      "document_shape": "legacy-dialect-3",
+      "grammar_version": "oaif/3.0.0",
+      "lanes": [
+        "collection-dialect-4-contracts"
+      ],
+      "mapping_versions": [
+        "4.0.0"
+      ],
+      "notes": "The 25 contracts under collection-4.0.0/contracts carry this token. Their grammar is refused by the reference checker on the format line, measured. They remain readable by the collection's own tools.",
+      "verdict": "REFUSED_BY_REFERENCE_CHECKER_ACCEPTED_BY_COLLECTION_TOOLS"
+    }
+  ],
+  "not_claimed": [
+    "No digest, run id, verdict revision or test count is asserted here as a live measurement of a CI run. The kit_digest entry states that policy instead of carrying a value that would rot.",
+    "No lane is certified, approved, admitted, qualified or released by this record.",
+    "No claim is made about any external standard's clause, article, edition or conformance scheme; those are in conformance/statement-map.md as NOT_OBTAINED with a named role.",
+    "The three external lanes carry empty evidence lists by design. An empty list is the finding, not a gap to be filled with a plausible command."
+  ],
+  "record": "OAIF compatibility authority: contract revision x grammar version x document shape x supported technology mapping versions x conformance corpus version, with per-lane executable evidence and refused lanes named",
+  "related_documents": [
+    "conformance/clause.md states what a conformance claim may say against these lanes",
+    "conformance/profiles.md names the levels these lanes can and cannot reach",
+    "conformance/statement-map.md traces normative statements and external standards to cases",
+    "governance/contract-only-scope.md bounds the runtime question this record does not answer"
+  ],
+  "revision_policy": {
+    "add_a_row": "only with a measured artifact and a printed reproduce command; a row with neither is refused by review",
+    "decoupling_note": "format uses the bare major form as governance/release-gates.json does, so this record does not restate the release authority and survives a patch release unchanged. A grammar-version change is a deliberate edit here, never a side effect of a release.",
+    "remove_a_row": "a row is retired by setting its verdict to a REFUSED_* value and keeping it, so a reader of an older claim can still resolve the combination"
+  },
+  "status": "PROPOSED / REVIEW ONLY / NON-NORMATIVE"
+}
