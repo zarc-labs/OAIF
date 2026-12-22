@@ -9,7 +9,9 @@ recorded anywhere here, and an empty field is honest.
 
 Three states, in one direction. The names follow the capitalisation the repository already uses for
 record states (`DEVELOPMENT_CANDIDATE`, `NOT_APPROVED` in `collection-4.0.0/manifest.json`) and the
-vocabulary of `schemas/contract-manifest.schema.json` `$defs/lifecycle.state`.
+vocabulary of `grammar/contract-manifest.schema.json` `$defs/lifecycle.state`. That schema was authored
+at `schemas/contract-manifest.schema.json` and moved to `grammar/` on 2026-12-22 with its blob unchanged;
+both citations in this document follow it.
 
 | State | Meaning | Consumer obligation | Producer obligation |
 | --- | --- | --- | --- |
@@ -35,7 +37,7 @@ A feature may not be Removed earlier than twelve months after the date it became
 - The window is measured from the registry's `deprecated_on` date, not from a release, because releases
   in this repository are not on a fixed cadence and a consumer cannot plan against one.
 - `earliest_removal_on` is a required field on a Deprecated manifest row
-  (`schemas/contract-manifest.schema.json` `$defs/lifecycle`), so the floor is stated in the record
+  (`grammar/contract-manifest.schema.json` `$defs/lifecycle`), so the floor is stated in the record
   rather than derived by each consumer.
 - **No shortening path exists in this document.** A security refusal, an external-authority withdrawal or
   an owner decision may justify a different route, but it is not this policy's to grant, and the honest
