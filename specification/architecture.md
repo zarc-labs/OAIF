@@ -23,7 +23,7 @@ The owner endorsed this direction on 2026-12-18. It governs candidate design dec
 | ZARC or other implementation | Execute, schedule, communicate, enforce authority, resource management and fallback | Changing the contract |
 | ZARC-Studio or other tools | Author, visualize, simulate, compare, generate and verify | Independent duplicate authority |
 
-ZARC retains present product contract authority until a separately approved cutover and compatibility verification; this repository is independently consumable.
+This repository is the authoritative owner of the contract descriptions in its collection: the identities, members, type graphs, obligations and profiles a consumer implements against are decided here, and a consumer restates them by reference rather than by copy. ZARC and ZARC-Studio own execution, scheduling, transport and their own internal engineering records, and ZARC retains present-in-force authority over the contracts it has already pinned until it declares a cutover and passes compatibility verification against a later revision. Ownership of a description is not authority over a deployment: an implementation may reject a contract this repository publishes, and that rejection is a product decision rather than a conformance failure. This repository is independently consumable.
 
 ## Single source, multiple views
 

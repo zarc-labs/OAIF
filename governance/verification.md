@@ -102,8 +102,9 @@ disposition and SOVD attribution tranches landed, and again on 2026-12-22 when t
 gate landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 954 test methods,
-counted by the same `def test_` rule `tests/test_spec_claims.py` gates this sentence with, so the
+the completion gate stays BLOCKED. The consolidated suite in this tree is 955 test methods
+(954 until the published-surface early-warning bound added one method to `tests/test_status.py` on
+2026-12-22), counted by the same `def test_` rule `tests/test_spec_claims.py` gates this sentence with, so the
 figure moves with the suite instead of drifting from it.
 
 The last settled hosted verdicts on the lineage this tree descends from are the pair measured on

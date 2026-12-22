@@ -10,9 +10,9 @@
     "reviewer": "NOT_RECORDED"
   },
   "authority_basis": {
-    "consequence": "The repository records a responsibility split (OAIF describes, ZARC executes, Studio authors and visualises, neither may hold a duplicate authority) and it records that ZARC still holds present product contract authority. It does not record the directive's sole-owner claim. Until the owner amends specification/architecture.md, OAIF's ownership of the shared contracts is a stated intent, not a committed position. That amendment is an owner act and is listed in acquisition-register.md as AR-01.",
+    "consequence": "The repository records a responsibility split (OAIF describes, ZARC executes, Studio authors and visualises, neither may hold a duplicate authority). As of 2026-12-22 it also records OAIF as the authoritative owner of the contract descriptions in its collection, because the owner decided AR-01 and specification/architecture.md:26 was amended to say so, with ZARC retaining present-in-force authority over contracts it has already pinned until it declares a cutover. Before that amendment this consequence read: the repository does not record the directive's sole-owner claim, and until the owner amends specification/architecture.md OAIF's ownership is a stated intent rather than a committed position. Scope of the claim, unchanged by the amendment: 22 shared record types listed in acquisition-register.md row X-20 have no OAIF carrier, so ownership asserted here covers the descriptions this collection publishes, not every record exchanged across the estate.",
     "directive_claim": "Work-package 10 of the owner's directive states that OAIF is the sole authoritative owner of the shared application and engineering contracts used by ZARC and ZARC Studio.",
-    "directive_claim_source_status": "SECONDARY_ONLY — known from the owner's directive text, not from any artifact readable in this environment. No specification file states it: measured with grep -rn 'sole authorit|authoritative owner|owner of the' specification, returning 0 matches at this revision. Searching governance as well is not a valid form of this probe: re-measured 2026-12-22 it returns 6 lines in 4 files there, all records discussing the claim rather than asserting it.",
+    "directive_claim_source_status": "RECORDED_IN_REPOSITORY as of 2026-12-22 — specification/architecture.md:26 now states the ownership the directive asserts (owner decision AR-01). Until that amendment this row read SECONDARY_ONLY: the claim was known from the owner's directive text and from no tracked artifact, measured with grep -rn 'sole authorit|authoritative owner|owner of the' specification returning 0 matches at bc1ab6b. That figure is now a dated measurement, not a standing one: the same probe returns 1 match at specification/architecture.md:26 at this revision.",
     "in_repo_position_actually_recorded": [
       {
         "path": "specification/architecture.md:24",
@@ -24,7 +24,7 @@
       },
       {
         "path": "specification/architecture.md:26",
-        "says": "'ZARC retains present product contract authority until a separately approved cutover and compatibility verification; this repository is independently consumable.'"
+        "says": "'This repository is the authoritative owner of the contract descriptions in its collection … ZARC retains present-in-force authority over the contracts it has already pinned until it declares a cutover and passes compatibility verification against a later revision … Ownership of a description is not authority over a deployment.' Amended 2026-12-22 under owner decision AR-01; before that amendment this line read 'ZARC retains present product contract authority until a separately approved cutover and compatibility verification; this repository is independently consumable.'"
       },
       {
         "path": "specification/architecture.md:28",

@@ -437,6 +437,26 @@ class StatusRecordChecks(unittest.TestCase):
                     continue
                 self.assertIn(rel, paths, f"{doc_rel}: inline code path {rel} is unpublished")
 
+    def test_published_surface_stays_inside_its_early_warning_margin(self):
+        """Trip while prose can still be compacted, not only when the publisher refuses.
+
+        The caps in ``oaif/status.py`` are a refusal, so a wave learns it overshot the surface only after
+        the prose is committed and the build fails. Owner decision F-10 of 2026-12-22 keeps the closure
+        rule untouched and adds this bound instead: reaching four fifths of either cap is a failure here
+        while there is still room to de-span a token or narrow a citation.
+        """
+        built = self.record["published"]
+        file_ceiling = status.MAX_SITE_FILES * 4 // 5
+        byte_ceiling = status.MAX_SITE_BYTES * 4 // 5
+        self.assertLessEqual(built["file_count"], file_ceiling,
+                             f"the published surface is {built['file_count']} files against the "
+                             f"{status.MAX_SITE_FILES} cap, past the {file_ceiling} early-warning "
+                             "ceiling; a directory citation was added rather than a file one")
+        self.assertLessEqual(built["total_bytes"], byte_ceiling,
+                             f"the published surface is {built['total_bytes']} bytes against the "
+                             f"{status.MAX_SITE_BYTES} cap, past the {byte_ceiling} early-warning "
+                             "ceiling; a cited directory dragged whole trees onto the surface")
+
     def test_record_shape_and_serialisation_are_stable(self):
         self.assertEqual(tuple(sorted(self.record)), RECORD_SHAPE)
         self.assertEqual(sorted(self.record["published"]),
