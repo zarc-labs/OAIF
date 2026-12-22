@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "30c67124f9935c9dcd8648a21591048dfdc9c697",
+  "source_revision": "7e124fd6d7a2b161010973db4518047d09e694da",
   "last_settled_verdict_run": 51154574127,
   "last_settled_verdict_tests": 949,
   "last_settled_verdict_revision": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
@@ -1434,8 +1434,8 @@
     },
     {
       "path": "governance/ownership/acquisition-register.md",
-      "sha256": "affd214f6c7fe51e73ec54ec94841611a1fd5c113d2ff3b13c766106c6c848c9",
-      "size": 16161
+      "sha256": "73dc9034d9c860d3c118f3b3b4aba2320ade967059ab688954d29e0c7faf0121",
+      "size": 16402
     },
     {
       "path": "governance/ownership/classification.md",
@@ -1454,8 +1454,8 @@
     },
     {
       "path": "governance/ownership/register.json",
-      "sha256": "81b6ceef4afab6a63c35bb7cf82424923912faf62fc24b101d6fe8b093fe2875",
-      "size": 61217
+      "sha256": "1be1504c39ac3bbe5fa109213cb79b9adc28d10e649936215456a30386bf40a5",
+      "size": 61383
     },
     {
       "path": "governance/ownership/sbom-decision.md",
