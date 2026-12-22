@@ -116,16 +116,18 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
 
     <exact-endpoint> ::= <canonical-integer> | <canonical-decimal> | <reduced-rational>
     <canonical-integer> ::= "0" | [ "-" ] <nonzero-digit> { <digit> }
-    <canonical-decimal>  ::= [ "-" ] <canonical-integer> "." <digit> { <digit> } <nonzero-digit>
-    <reduced-rational>   ::= "-" <nonzero-digit> { <digit> } "/" ( <digit2> | [1-9] <digit> { <digit> } )
+    <canonical-decimal>  ::= [ "-" ] ( "0" | <nonzero-digit> { <digit> } ) "." <digit> * <nonzero-digit>
+    <reduced-rational>   ::= [ "-" ] <nonzero-digit> { <digit> } "/" ( <digit2> | <nonzero-digit> <digit> { <digit> } )
     <nonzero-digit>      ::= "1" | ... | "9"
     <digit2>             ::= "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
 
-    (* Read directly off the published pattern. Negative zero is excluded structurally: <canonical-integer>
-       has no "-0" production, and <canonical-decimal> must end on a significant fractional digit, so
-       "1.0" is admissible and "1.00" is not, because its final fractional digit is zero. A rational
-       denominator must be greater than one; whether it is REDUCED is arithmetic, not lexical, and is
-       decided in code, not by the pattern. *)
+    (* Read directly off the published pattern; every admission/refusal below is measured against it.
+       Negative zero is excluded structurally: <canonical-integer> has no "-0" production, and
+       <canonical-decimal> must end on a significant fractional digit. Measured refusals: "-0", "01",
+       "1.0", "1.00", "1.10", "1.", ".5", "1e3", "+1", "1/1". Measured admissions: "0", "1", "-0.5",
+       "0.5", "1/2", "-1/2", "2/3", "3/4" -- and note "4/2", which the PATTERN admits because reduction
+       is arithmetic, not lexical, before exact() refuses it in code. So -0.5 is a legal endpoint token
+       while -0 is not. A rational denominator must be greater than one. *)
     <- TRACE: oaif/contract.py:53-55 (RANGE_TOKEN_RX, verbatim); oaif/contract.py:47 (RAT_RX);
               oaif/contract.py:656-673 (exact(): length bound, pattern, then the reduction test
               `if f.denominator <= 1 or str(f) != value: fail "rational must be reduced"`);
