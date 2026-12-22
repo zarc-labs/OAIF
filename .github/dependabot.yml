@@ -19,11 +19,15 @@
 # regeneration to review, and an unregenerated proposal stays red by design rather than being
 # exempted. No update-types restriction is set, because a group that excludes major bumps
 # would raise those as separate pull requests and reintroduce the per-pull-request regeneration
-# this grouping exists to avoid. Measured 2026-12-20 against this tree: 76 exact pins across
-# the two requirement files (6 in requirements.txt + 70 in requirements-verification.txt, whose
+# this grouping exists to avoid. Measured 2026-12-20 at revision 41c7443442b4b2d46f43edd6d37d7fcafea7e112:
+# 76 exact pins across the two requirement files (6 in requirements.txt + 70 in requirements-verification.txt, whose
 # only non-pin line is -r requirements.txt), and 9 SHA-pinned action references across the three
 # workflow files -- 7 distinct action@SHA pairs, because actions/checkout and actions/setup-python
-# each appear in two of them -- with no tag-pinned reference left to bump.
+# each appear in two of them -- with no tag-pinned reference left to bump. Re-measured 2026-12-22
+# at 39b6931298fab1b97776254d23f3fc291a7804f3: the 76 pins and the single -r line still hold
+# exactly, and so does the distinct-pair count of 7, but the nine references have grown to 24 across
+# nine workflow files as the lane split; every one is still SHA-pinned, so no tag-pinned reference
+# has appeared to bump.
 #
 # pip needs a single entry. Dependabot's Python file discovery is name-based, not -r-based: it
 # takes every file in the configured directory whose name matches requirements and ends

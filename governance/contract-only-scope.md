@@ -27,6 +27,12 @@ The contract-only lane is the materialized independent 4.0.0 declarations, schem
 | `sdk/` | Representation examples and language-specific evidence, not required for contract authoring |
 | `oaif/native*.py`, `tests/peers/`, native integration suites and `requirements-verification.txt` | Inherited technology-specific verification implementation; outside the contract-only lane, retained pending separate relocation and dependency review |
 | `governance/`, `research/`, historical review records | Preserve evidence and scope limitations |
+| `oaif/` outside `oaif/native*.py` (32 modules) and `tests/` outside the native and peer suites | The contract-only core: value and semantics rules, schema materialization, CLI, registers and their gates. In the lane; the portable check re-implements its own subset independently in `collection-4.0.0/dialect4/` rather than importing this package |
+| `.github/` (workflows, issue and pull-request templates, `dependabot.yml`) | Repository-hosting material, not contract content. Gated: workflow citations are pinned in `tests/test_architecture_inventory.py`, pin coverage in `tests/test_cli_surface.py` |
+| `extensions/` (record schema, records, register) | Extension framework reference material; declarative records only, no executable extension |
+| `tools/` | Single repository-local helper (`tools/native_headers.py`), outside the contract-only lane and outside the portable check |
+| `build_records.py` | Generator for `extensions/records/*.json` and `extensions/register.json`. Placement is a root-level convenience, not a contract artifact; no drift gate currently re-runs it, unlike `sdk/` |
+| Root documentation and licensing files (`README.md`, `CONTRIBUTING.md`, `NOTICE`, `LICENSE`, `SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md`, `CODEOWNERS`) | Project governance surface; not normative contract content |
 
 The independent 4.0 study behavior suite now shares only pure synthetic arithmetic through `test_fixtures/study_math.py`; it does not load the legacy source validator. `python collection-4.0.0/run_checks.py --portable` runs eight independent collection checks, including generated representation evidence and the engineering identifier-syntax equivalence suite. The two preserved historical source checks still require the pinned reference validator. The portable lane already required Node and Rust for generated-SDK evidence, so the identifier-syntax ECMAScript mirror introduces no new dependency. The standalone contract check remains the smaller Python-only, provider-free lane.
 

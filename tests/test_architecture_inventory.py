@@ -60,6 +60,10 @@ LIVENESS_TOKEN = re.compile(r"watchdog|heartbeat", re.I)
 # Citations whose *content*, not merely their line number, is load-bearing.
 LOAD_BEARING = {
     "oaif/contract.py:1005": "from .outcome import",
+    # architecture.md's nested-import table cites the module-scope reverse import that makes
+    # the nesting at oaif/sdk.py:914 necessary. Bounds-checked alone, a shifted line would
+    # leave the sentence naming a different statement, so the token is pinned here.
+    "oaif/sdk_emitters.py:33": "from .sdk import",
     "oaif/native.py:268": "from .dds_types import",
     "oaif/native_accelerator.py:90": "from .wire import",
     "oaif/__main__.py:158": "from .contract import",

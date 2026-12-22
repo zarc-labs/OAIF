@@ -45,6 +45,16 @@
 | `c6965405a964c31c2531bd214cc4fa578bf07a1a` | run 50567506561 (`pre-main`), 50570168931 (`main`) | 571 |
 | `833f7f10480d9732f0c1c2c2d37532d46a919ddc` | run 50694394714 (`pre-main`), 50694391665 (`main`) | 925 |
 | `1d35c55d7d7e8ced61033ea1fce37e3ffc903cad` | run 50700720878 (`pre-main`), 50700709095 (`main`) | 925 |
+| `39b6931298fab1b97776254d23f3fc291a7804f3` | run 51123251356 (`pre-main`), 51123251324 (`main`, attempt 2) | 929 |
+
+Two bounds on the row above, stated rather than left to be inferred. First, this table is not
+continuous: the landed revisions between `1d35c55d` and this candidate settled on hosted CI
+but were not transcribed here as they landed, so that sequence lives in `git log` and in the
+freeze manifest's `source_revision` and `last_settled_verdict_*` fields rather than in this
+table. Second, run `51123251324` is recorded at attempt 2 because attempt 1 terminated
+`cancelled` when the job reached its `timeout-minutes: 10` ceiling during a stalled
+dependency-install step; the attempt named above completed the same commit, and 929 is the
+test-method count that attempt's own log reports.
 
 ## What is not frozen as qualified
 

@@ -30,6 +30,10 @@ interpreter with the `oaif` package blocked.
   that is a defect to resolve, not a tie-breaker.
 - Not complete: 35 vectors exercise the stated rules. They are not a fuzz corpus and they
   do not enumerate every input the reference checker refuses.
+- Not the Technology Compatibility Kit, and not a rival to it. This corpus pins the
+  canonical representation of a document and needs no implementation to exist; `tck/`
+  pins one executable case per mission section 18 activity and carries a qualification
+  ladder. Neither pass implies the other. The kit and its ladder are described in `oaif/tck.py`.
 
 ## The rules the vectors pin
 

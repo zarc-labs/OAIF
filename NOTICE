@@ -39,6 +39,8 @@ tree; their licenses are not restated here from memory. The six rows of requirem
 (PyYAML, jsonschema, attrs, jsonschema-specifications, referencing, rpds-py), which the core CLI
 installs, likewise carry no license fact recorded in this tree.
 
-Per-file SPDX headers: 5 of 206 tracked files at this revision carry one; no file under oaif/ or
-tests/ does. The recorded choice and the census are in governance/README.md ("License and
+Per-file SPDX headers: 5 of 206 tracked files at revision 41c7443442b4b2d46f43edd6d37d7fcafea7e112
+carry one, the same revision governance/README.md censuses; re-measured 2026-12-22 at
+39b6931298fab1b97776254d23f3fc291a7804f3 as 13 of 559. No file under oaif/ or tests/ does at
+either revision. The recorded choice and the census are in governance/README.md ("License and
 notices").

@@ -191,6 +191,7 @@ jobs:
             test_baseline \
             test_binding_catalog \
             test_canonicalisation_differential \
+            test_capability_matrix \
             test_catalog_dispositions \
             test_cli_surface \
             test_completion_register \

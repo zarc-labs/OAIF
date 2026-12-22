@@ -24,9 +24,16 @@ four over 80 -- `main` 151, `match_offers` 129, `check_seam` 105, `decode` 89.
 
 `MAX_FUNCTION_LINES = 90` is the smallest multiple of ten strictly above the measured
 maximum, so the gate bites at the first function that grows past the worst thing in
-these files today, and it does not require this lane to restructure three functions it
+these files at that census, and it does not require this lane to restructure three functions it
 was not asked to touch. Raising it further is a change to this census and must be
 argued with a new one.
+
+Re-measured 2026-12-22 at 39b6931298fab1b97776254d23f3fc291a7804f3 with the same AST rule:
+101 definitions, max 90, p99 84, p90 38, median 11, four over 80 -- `validate_composition`
+90, `check_accumulated_profiles` 84, `accumulate_obligations` 82, `main` 82. The ceiling now
+equals the measured maximum instead of sitting above it, so one more line in
+`validate_composition` is what turns this gate red. That is a durable ceiling working as
+intended, so it is recorded here rather than relieved by raising the constant.
 """
 
 import ast
