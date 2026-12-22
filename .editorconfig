@@ -1,0 +1,316 @@
+# EditorConfig — https://editorconfig.org
+#
+# These settings describe this repository as it is committed, not as a generic profile would
+# prefer it to be. .gitattributes is the authority for line endings ("* text=auto eol=lf"), and
+# the reason it is an authority is mechanical: governance/baseline-4.0.0.json records
+# (path, size, sha256) for every tracked file and oaif/baseline.py reads each one in binary mode
+# ("rb"), so a host whose core.autocrlf rewrites text at checkout would move every recorded
+# digest without changing any content. This file makes the same position visible to an editor.
+#
+# Every value below was measured on the tracked tree at commit
+# b2e702d79866ad94709fb7c55e52c2c57d22b25c, which has 560 tracked files:
+#
+#   byte-order marks      0
+#   tab-indented lines    0, in any tracked file of any type
+#   trailing whitespace   0 lines, with the carriage return stripped before the test
+#   line endings, from `git ls-files --eol`
+#                         518 files i/lf w/lf
+#                          40 files i/crlf w/crlf  -- see the exception block below
+#                           2 files i/none w/none  -- single line, no final byte at all
+#   final byte            493 files end with exactly one LF; 61 end with no newline;
+#                           6 end with a blank line
+#
+# Nothing here is an aspiration a formatter would enforce. pyproject.toml configures no formatter
+# and no test asserts a whitespace property, so an editor applying a rule this file does not state
+# would be introducing a change no gate asked for.
+#
+# WARNING — generated and digest-pinned content. The paths named in the generated-artifact
+# sections near the bottom MUST NOT be re-wrapped, re-indented or re-keyed by an editor. Ten of
+# them are single-line canonical JSON (sdk/*/manifest.json, conformance/vectors/*.json,
+# tck/cases/*.json, governance/completion-register.json, governance/capability-matrix.json, plus
+# conformance/manifest.json and tck/kit.json); the rest are multi-line and are still generated.
+# Every one is pinned by SHA-256 in governance/baseline-4.0.0.json, and producing it is a build
+# step:
+#   governance/completion-register.json   python -m oaif register-build
+#   governance/completion-dashboard.md    python -m oaif register-build
+#   governance/capability-matrix.json     python -m oaif register-build
+#   governance/architecture-coverage.json python -m oaif register-build
+#   governance/baseline-4.0.0.json        python -m oaif baseline-build
+#   sdk/**                                oaif/sdk.py
+#   collection-4.0.0/dialect4/**          the generator in collection-4.0.0/dialect4
+# If one of those needs to change, change its generator and regenerate.
+#
+# Nothing in this file overrides that rule. A tracked file is pinned by digest whatever its type;
+# the sections below exist so an editor does not "correct" a committed shape it has not measured,
+# and the carve-outs after them exist because the committed shape of specific files disagrees with
+# the global values.
+
+root = true
+
+# ---------------------------------------------------------------------------
+# Everything: UTF-8, spaces, LF, no trailing whitespace.
+#
+# trim_trailing_whitespace is safe here precisely because the tree measures 0 such lines, so an
+# editor with this option on never alters a tracked byte.
+# ---------------------------------------------------------------------------
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+trim_trailing_whitespace = true
+
+# ---------------------------------------------------------------------------
+# Python — indent 4.
+#
+# Measured on oaif/*.py and tests/*.py: no tab-indented line exists, and 4 is the only indent
+# step. oaif/ has 17,602 indented lines at a multiple of four against 1,689 that are not; tests/
+# has 20,676 against 3,112. The remainder are continuation lines aligning arguments inside an
+# open bracket, for example oaif/__main__.py:135-137. Alignment is not an indent level, and an
+# editor should not force it back to a multiple of four.
+#
+# max_line_length is deliberately off. No gate enforces a width and the committed code holds
+# none: for oaif/*.py the median line is 59 characters, the 90th percentile 100, the 99th 177,
+# and the longest is 662 at oaif/models.py:44. A ceiling at any single number would either mark
+# existing lines as violations or imply a rule the repository does not have. Long descriptive
+# docstrings and comment lines are house style; match the file you are editing.
+# ---------------------------------------------------------------------------
+[*.py]
+indent_size = 4
+max_line_length = off
+
+# ---------------------------------------------------------------------------
+# Markdown — indent 2.
+#
+# Measured across the 80 tracked .md files: the common non-zero indent is 2 (2,147 lines), which
+# is the continuation indent for a nested bullet. Indents of 1 and 3 (552 lines between them) are
+# ordered-list markers and table-pipe alignment, not a second step. No competing indent width
+# exists.
+#
+# max_line_length off, for the same reason as Python: markdown lines in this tree run from a
+# median of 82 characters to a maximum of 3,731, because a normative table row and a
+# canonicalisation paragraph are single lines by construction.
+# ---------------------------------------------------------------------------
+[*.md]
+indent_size = 2
+max_line_length = off
+
+# ---------------------------------------------------------------------------
+# YAML — indent 2.
+#
+# Measured on examples/*.yaml: base indent 2, continuation runs at 2, 4, 6 and 8, and no odd
+# leading run anywhere in a .yaml file. The same holds for .yml structurally; the 104 lines in
+# .github/workflows whose leading run is odd (55 in verify.yml, 26 in verify-coverage.yml, 15 in
+# coverage-report.yml, 8 in publish.yml) are continuation alignment inside embedded shell blocks,
+# not YAML indentation. Authoring is a restricted YAML 1.2-style
+# JSON-compatible subset — specification/core.md:24 records that the parser rejects aliases,
+# anchors, explicit tags, directives, duplicate keys and multiple documents — so an editor must
+# not insert an anchor for a repeated block, fold a long scalar, or convert a quoted numeric
+# string to a number. Range endpoints are quoted strings on purpose:
+# examples/temperature.yaml:11-13 writes range: then - '-40' and - '85', and README.md:29 writes
+# range: ["-40", "85"]. specification/core.md:24 states that exact quantities use strings, so an
+# editor that strips the quotes turns a contract value into a number and changes the bytes a
+# canonical digest covers.
+# ---------------------------------------------------------------------------
+[*.yaml]
+indent_size = 2
+max_line_length = off
+
+[*.yml]
+indent_size = 2
+max_line_length = off
+
+# ---------------------------------------------------------------------------
+# JSON — indent 2, key order preserved.
+#
+# Two distinct shapes are committed and both are correct, so this section governs only the files
+# a person edits:
+#   * pretty-printed at indent 2 — bindings/catalog.json, schemas/*.json,
+#     collection-4.0.0/contracts/*.json, research/**/*.json, examples/bindings/**. Measured base
+#     indent is 2 at every nesting level; the single exception among 247 tracked .json files is
+#     schemas/architecture-deployment.schema.json:61, where a long enum is continued at 17 to
+#     align under the first entry rather than at an indent step.
+#   * canonical single-line — 120 of the 247 tracked .json files are exactly one line each. Those
+#     are the paths named in the generated-artifact sections below.
+#
+# Object key order is semantic. specification/core.md:26 normalizes JSON output with keys sorted
+# by Unicode code point and preserves array order; a digest covers those exact bytes. Never let
+# an editor sort, deduplicate or re-flow JSON in this repository.
+# ---------------------------------------------------------------------------
+[*.json]
+indent_size = 2
+max_line_length = off
+
+# ---------------------------------------------------------------------------
+# JSON Lines — one record per line, nothing indented.
+#
+# collection-4.0.0/dialect4/conformance-corpus.jsonl and
+# collection-4.0.0/dialect4/engineering-conformance-corpus.jsonl: 98 lines, every one at column 0,
+# each a complete record. indent_size is unset rather than 2 because there is no nesting for a
+# width to describe, and a tool that re-indented one would split a record across lines and
+# destroy the corpus.
+# ---------------------------------------------------------------------------
+[*.jsonl]
+indent_size = unset
+insert_final_newline = unset
+max_line_length = off
+
+# ---------------------------------------------------------------------------
+# Measured line-ending exception — CRLF under collection-4.0.0.
+#
+# 40 tracked files carry CRLF in the stored blob and on disk: 25 under
+# collection-4.0.0/contracts/, 13 under collection-4.0.0/trace/, plus
+# collection-4.0.0/manifest.json and collection-4.0.0/standards-crosswalk.json. All 40 are
+# recorded in governance/baseline-4.0.0.json by the digest of those CRLF bytes — verified on
+# collection-4.0.0/manifest.json, whose 261 carriage returns are 261 bytes of difference and
+# whose LF-normalised form does not match the recorded sha256. This contradicts .gitattributes:5,
+# which sets "* text=auto eol=lf" for every path; that attribute predates the commit that added
+# these files and no checkout has normalised them.
+#
+# end_of_line is unset here rather than crlf. The committed bytes are the contract, and a rule
+# that writes CRLF on save would be as wrong as one that writes LF. Leave these files alone.
+# ---------------------------------------------------------------------------
+[collection-4.0.0/**.json]
+end_of_line = unset
+
+[collection-4.0.0/trace/**]
+end_of_line = unset
+
+# ---------------------------------------------------------------------------
+# Measured final-newline exception — the two review-payload fixtures.
+#
+# These are deliberate rather than an oversight: specification/core.md:26 states that the
+# portable review payload envelope is written without a trailing newline so that the stored
+# envelope bytes equal the digest input exactly. An editor appending a newline breaks the fixture
+# the TCK case exists to test.
+# ---------------------------------------------------------------------------
+[tck/fixtures/**.json]
+insert_final_newline = false
+
+# ---------------------------------------------------------------------------
+# Other committed text, each matched to what is actually in the file.
+#
+# TOML: pyproject.toml is the only tracked .toml and has no indented line at all (88 lines, each
+#       at column 0), so indent_size is unset rather than a width this tree does not demonstrate.
+# CSV:  the two tracked .csv files carry no indentation;
+#       research/global-sdv-coverage-2026-12-18/coverage-obligations.csv has 103 quoted cells
+#       containing a comma and no cell containing a newline. Trimming and newline insertion are
+#       cancelled because these files are inputs a register build counts rows from.
+# TXT:  requirements.txt and requirements-verification.txt are dependency pin lists; 341 lines,
+#       every one at column 0.
+# C:    tests/peers/*.c is hand-authored and steps by 4 (162 lines at 4, 51 at 8); the 56 lines
+#       with one leading space and 13 with five are continuation alignment inside an open call.
+#       sdk/C/oaif_roundtrip.c is generated by oaif/sdk.py and also steps by 4 (122 lines).
+# Go, Rust, C++, C#, Java, Kotlin, Swift, WIT: 4 at the first level and 8 at the second, measured
+#       one or two files each.
+# JavaScript and TypeScript: sdk/JAVASCRIPT and sdk/TYPESCRIPT indent at 4, while
+#       tests/peers/observation.mjs and collection-4.0.0/dialect4/sdk-js-runtime.mjs indent at 2.
+#       They disagree, so no single value is declared for those extensions here; the SDK trees are
+#       regenerated by oaif/sdk.py, so edit the generator rather than their contents.
+# XML, VSPEC, YANG, AVSC, FBS, PROTO, IDL, WAT: example bindings and SDK fixtures, 2 at the first
+#       level as committed. DBC is a CAN matrix format whose continuation lines align at 1.
+# ---------------------------------------------------------------------------
+[*.toml]
+indent_size = unset
+
+[*.csv]
+indent_style = unset
+insert_final_newline = unset
+trim_trailing_whitespace = false
+max_line_length = off
+
+[*.txt]
+indent_style = unset
+indent_size = unset
+insert_final_newline = unset
+
+[*.c]
+indent_size = 4
+
+[*.{h,hpp,cpp,cs,java,kt,swift,rs,go,wit}]
+indent_size = 4
+
+[*.{xml,vspec,yang,avsc,fbs,proto,idl,wat}]
+indent_size = 2
+
+[*.dbc]
+indent_size = unset
+
+# ---------------------------------------------------------------------------
+# Dotfiles and hosting configuration.
+#
+# .github/workflows/*.yml is read back by tests that cite it by line number —
+# tests/test_architecture_inventory.py pins workflow citations and tests/test_packaging.py reads
+# oaif/contract.py's DATA_DIRS tuple with ast.literal_eval — so re-indenting a workflow moves a
+# citation out of view. Five files under .github end with no newline and are digest-pinned.
+# ---------------------------------------------------------------------------
+[.github/**.yml]
+indent_size = 2
+insert_final_newline = unset
+
+[.gitattributes]
+insert_final_newline = unset
+
+[.gitignore]
+indent_style = unset
+insert_final_newline = unset
+
+[.coveragerc]
+# Measured: every configuration entry sits at column 0 under its section header, so no key is
+# indented and no width is declared here.
+indent_size = unset
+
+# CODEOWNERS is two lines and routes every path to one team; an editor must not re-order it.
+[CODEOWNERS]
+indent_style = unset
+indent_size = unset
+
+# ---------------------------------------------------------------------------
+# Generated and digest-pinned artifacts: never re-flow, never auto-sort, keep the single line.
+# ---------------------------------------------------------------------------
+[sdk/**.json]
+indent_size = unset
+max_line_length = off
+
+[conformance/vectors/**.json]
+indent_size = unset
+max_line_length = off
+
+[tck/cases/**.json]
+indent_size = unset
+max_line_length = off
+
+[governance/completion-register.json]
+indent_size = unset
+max_line_length = off
+
+[governance/capability-matrix.json]
+indent_size = unset
+max_line_length = off
+
+[governance/architecture-coverage.json]
+indent_size = unset
+max_line_length = off
+
+[governance/release-gates.json]
+indent_size = unset
+insert_final_newline = unset
+max_line_length = off
+
+[collection-4.0.0/dialect4/**.json]
+indent_size = unset
+max_line_length = off
+
+# governance/baseline-4.0.0.json is the freeze record itself: 559 (path, size, sha256) entries.
+# Editing it by hand is how a repository ends up attesting to bytes it never measured.
+[governance/baseline-4.0.0.json]
+indent_size = unset
+max_line_length = off
+
+# specification/*.md and governance/*.md are cited by line number across this repository, and
+# five of them end with no newline. A tool that appends one changes a pinned digest and moves a
+# citation out of view.
+[specification/**.md]
+insert_final_newline = unset
+
+[governance/**.md]
+insert_final_newline = unset

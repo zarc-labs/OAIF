@@ -1,0 +1,381 @@
+# Known limitations
+
+A consolidated register of what this repository cannot currently do, cannot currently prove, and has
+not done. Each entry names the artifact that shows it, so the limitation can be re-checked rather than
+trusted. Where a limitation is a decision the owner has not taken, it is listed as open rather than
+described as nearly finished.
+
+This page states a measured position at a revision. It is not a plan, a risk register or an apology,
+and it grants nothing. Nothing here is an approval or a review, and no date is recorded as a decision
+date unless the artifact itself carries one.
+
+The headline, before the detail: OAIF is a **contract-only interface specification**, and the
+whole-repository version of that boundary is **not yet satisfied**.
+`governance/contract-only-scope.md:41` says so in those words, and
+[`docs/non-goals.md`](non-goals.md) states what the framework declines to be.
+
+---
+
+## 1. Nothing in the completion register is qualification-complete
+
+`governance/completion-register.json` carries 476 rows. Their `qualification_status` values are:
+
+| Value | Rows |
+| --- | --- |
+| `NOT_RUN` | 475 |
+| `BLOCKED_EXTERNAL` | 1 |
+| `QUALIFIED` | 0 |
+| `WAIVED_WITH_DISCLOSURE` | 0 |
+
+The vocabulary `oaif/register.py` publishes lists `QUALIFIED` as a state a row may reach, and no row
+has reached it. The one row that is not simply unrun is blocked on a party outside the repository.
+
+**Shows:** `governance/completion-register.json`, `counts.qualification_status`.
+
+## 2. No register row's documentation criterion has been assessed
+
+The register's eleventh acceptance criterion is `documentation_matches_implementation`. It reads
+`NOT_ASSESSED` for **all 476 rows** — not `NOT_SATISFIED`, which would be a finding, and not
+`SATISFIED`, which would be a claim nobody has earned. The gap is unmeasured rather than measured and
+failed, which is the weaker position and the honest one.
+
+**Shows:** `governance/completion-register.json`, `counts.acceptance_criteria.documentation_matches_implementation`.
+
+## 3. The evidence ladder has nothing above its third rung
+
+The seven rungs at `oaif/register.py:148-152` are
+`STRUCTURALLY_VALIDATED`, `SEMANTICALLY_VALIDATED`, `REFERENCE_IMPLEMENTATION_EXECUTED`,
+`INDEPENDENT_IMPLEMENTATION_VERIFIED`, `NATIVE_TARGET_INTEROPERABILITY_VERIFIED`,
+`PHYSICAL_HARDWARE_QUALIFIED`, `INDEPENDENTLY_APPROVED`. Rungs four through seven are declared
+`EXTERNAL_RUNGS` at `oaif/register.py:155` — "the fourth and beyond belong to someone outside it" —
+and the register counts them at zero each.
+
+| Rung | Rows |
+| --- | --- |
+| `INDEPENDENTLY_APPROVED` | 0 |
+| `PHYSICAL_HARDWARE_QUALIFIED` | 0 |
+| `NATIVE_TARGET_INTEROPERABILITY_VERIFIED` | 0 |
+| `INDEPENDENT_IMPLEMENTATION_VERIFIED` | 0 |
+| `REFERENCE_IMPLEMENTATION_EXECUTED` | 105 |
+| `SEMANTICALLY_VALIDATED` | 73 |
+| `STRUCTURALLY_VALIDATED` | 0 |
+| `UNDECLARED` | 298 |
+
+298 of 476 rows declare no rung at all. A row with no rung is reported as `UNDECLARED` rather than
+dropped from the table, by design — `oaif/register.py:156-158` — so an absent claim stays visible
+instead of becoming an invisible denominator.
+
+**Shows:** `governance/completion-register.json`, `counts.evidence_levels`.
+
+## 4. Not one binding target carries device-level evidence
+
+`bindings/catalog.json` records 120 technology targets. Every entry's `qualification_state` is
+`NOT_ASSESSED_BY_REFERENCE_TOOL`, and the string `DEVICE_EXERCISED` appears **0 times** in the file.
+Its evidence basis splits as:
+
+| `evidence_basis` | Entries | Meaning |
+| --- | --- | --- |
+| `HOST_BINDING_ONLY` | 70 | a slice ran against this repository's own host-side code |
+| `NO_SLICE_RECORDED` | 47 | nothing ran |
+| `ABSENCE_REFUTED` | 3 | the record states that an expected thing is absent |
+
+`HOST_BINDING_ONLY` is the whole of the positive evidence available, and it is self-referential by
+name. `oaif/catalog.py:22` defines `DEVICE_EXERCISED` as one of four permitted bases and
+`oaif/catalog.py:26` makes it the only member of `DEVICE_BASES`; no row in the catalog uses it.
+
+73 entries are `EXECUTABLE_SLICE` and 47 are `PLANNED_NOT_TESTED`. A slice proves an exercise ran, not
+that a binding is qualified — `bindings/README.md` states this and the catalog's own `scope` field
+states "No row implies production certification."
+
+**Shows:** `bindings/catalog.json`; `oaif/catalog.py:22,26`.
+
+## 5. All thirteen language representations come from one illustrative example
+
+`oaif/sdk.py:49` sets `SOURCE_CONTRACT = "examples/structured_data.yaml"`. Every one of the 13 trees
+under `sdk/` — C, C++, C#, Go, Java, JavaScript, Kotlin, Python, Rust, Swift, TypeScript, WebAssembly,
+WIT/WASI — names `org.example.structured_data` as its contract in its manifest. **0 of 13 manifests
+reference the contract collection.** The reverse holds too: the string `collection-4.0.0` appears 0
+times anywhere under `sdk/`.
+
+Each manifest carries `declared_constructs: 13`. Across the 13 trees there are 160 mapping rows:
+105 `EXACT` and 55 `LOSSY`, plus 55 separate loss disclosures. Every tree names four limbs of the
+contract it does not express in the target language — `profiles`, `facets`, `extensions`,
+`description` — with a stated reason per limb. `WebAssembly` is the narrowest case: 4 mapping rows and
+9 refusals where the others carry 13 mappings.
+
+No manifest claims its code was built. Every one of the 13 has
+`toolchain.status = "GENERATED_NOT_COMPILED"` and `measured_on_this_host = false`, with the generator's
+own reason: "a build claim needs the toolchain to have run".
+
+The consequence is that `sdk/` demonstrates that the contract's declaration surface is *projectable*
+into thirteen syntaxes. It does not demonstrate that the interface collection is projectable, and the
+breadth figure should never be read as coverage of the 25 contracts in the collection.
+
+**Shows:** `oaif/sdk.py:49`; `sdk/*/manifest.json`.
+
+## 6. CI evidence expires and nothing mirrors it
+
+`governance/evidence-retention.md` records the retention terms: the whole verification bundle is
+uploaded once as the artifact `oaif-verification-evidence` with `retention-days: 90`, and the file
+states that 90 days is the workflow's request rather than a guaranteed horizon, because the host may
+shorten it to the repository or organisation ceiling and this tree "neither carries nor claims" that
+ceiling.
+
+Under "What is NOT retained" it then states: "Nothing mirrors them: there is no bucket, external
+archive, second store or off-host copy declared anywhere in this repository, and this record does not
+invent one." When the window closes, the console record, the run's resolved environment
+(`pip-freeze.txt`), the per-run digests in `evidence-manifest.json` and the bundle's copy of that same
+record all become unretrievable.
+
+Two further consequences the record draws itself: the exact wheel versions a settled run installed
+cannot be recovered from committed bytes after the window; and there is no proof that the upload leg
+of any historical run succeeded, because the freeze record's `last_settled_verdict_*` fields describe a
+run's outcome, not the fate of its artifact.
+
+The record also states its own scope limit: this campaign "never executed
+`.github/workflows/verify.yml` on a hosted runner", and the publish steps are checked by YAML parse
+plus structural assertion only.
+
+**Shows:** `governance/evidence-retention.md`.
+
+## 7. The third-party dependency inventory is not reproducible from a checkout
+
+`research/third-party-inventory-2026-12-20/` answers the inventory half of audit finding OAIF-QA-036.
+Its generator, `build_third_party_inventory.py`, requires `--cache CACHE`, a directory of PyPI JSON API
+records — and its own README states: "The snapshot is **not** committed, and neither is the free text
+inside it." No such cache exists anywhere in the tree. Running the generator from a fresh checkout
+fails on the missing required argument.
+
+The committed artifact is a CycloneDX 1.6 BOM covering 76 components (6 from `requirements.txt`, 70
+from `requirements-verification.txt`); 71 name an upstream license designation and 5 do not. It
+fingerprints the snapshot it read from — `oaif:snapshot:records-sha256` — so the bytes name their
+evidence without reproducing it, but naming an undeposited digest is not the same as being able to
+re-derive it.
+
+The README is also explicit that the CycloneDX schema used for validation is not committed, that the
+automated check enforces structural invariants from committed files alone, and that the result is a
+declared-pin inventory with **no dependency graph**, **no rights determination** and **no vulnerability
+assessment**. Five unresolved license names are recorded as gaps, and copyleft declarations such as
+`GPL-2.0-only`, `LGPLv3` and `LGPL-3.0-only` are deliberately left unresolved because their
+compatibility with distributing OAIF is the owner's `rights_clearance` decision — a gate that
+`governance/release-gates.json` records as `NOT_RECORDED`.
+
+**Shows:** `research/third-party-inventory-2026-12-20/README.md`;
+`research/third-party-inventory-2026-12-20/build_third_party_inventory.py`.
+
+## 8. There is no formal grammar for the OAIF interface language
+
+OAIF's structure is fixed by two JSON Schema documents and by prose in `specification/core.md` and
+`specification/semantics.md`. No EBNF, BNF or equivalent production grammar for the interface language
+is committed anywhere in this repository, so the text-level syntax — how a contract document is tokenised
+and parsed — is specified by the behaviour of `oaif/contract.py` and by prose, not by productions a
+third party can implement against independently.
+
+The search that establishes this needs a caveat worth recording, because a careless run of it misleads.
+Grepping the tree for `BNF`, `EBNF`, `::=` or "production rule" returns 19 hits — none of them a grammar
+of OAIF. All 19 are in `oaif/native_v2x.py:22` onward, where `::=` is ASN.1 assignment syntax in a vendored
+ETSI ITS type snippet. Grepping for `BNF`, `EBNF` or "production rule" alone returns 0 hits across the whole
+tree. The accurate statement is: **no grammar exists for OAIF's own language**; the symbol that looks like
+one belongs to a foreign notation embedded in a native verification slice.
+
+This is also why two schemas currently disagree without any document naming a winner — see §9.
+
+**Shows:** `oaif/contract.py` (parser behaviour); `specification/core.md`; the search itself.
+
+## 9. Two schemas both claim the format token, with disjoint required sets
+
+`schemas/interface.schema.json` and `collection-4.0.0/dialect4/schema.json` each declare
+`format` as `const "oaif/4.0.0"`. Their `required` sets do not overlap beyond that token:
+
+| Schema | `required` |
+| --- | --- |
+| `schemas/interface.schema.json` | `format`, `id`, `version`, `description`, `members` |
+| `collection-4.0.0/dialect4/schema.json` | `format`, `identity`, `revision`, `purpose`, `types`, `interactions` |
+
+No document in this repository satisfies both, and no document declares which one wins. The two
+authorities are therefore in conflict while both are committed and both are cited.
+`governance/contract-only-scope.md:41` records the same condition from the other side: "the
+independent dialect and repository-root format are not yet a unified normative grammar."
+
+Until a winner is named, a conformance claim about "the" schema is ambiguous, and a claim that a
+third-party implementation conforms to OAIF 4.0.0 cannot be scored without first asking which
+authority the scorer used.
+
+**Shows:** the `required` and `format` members of each file.
+
+## 10. There are no decision records, and none will be back-filled
+
+No `adr/` directory exists. `specification/architecture.md:241` states the position and the reason for
+keeping it:
+
+> **What is not modelled.** No decision register exists. The design decisions this file records were
+> taken before the trace and gate machinery, and reconstructing a decision log for them would be
+> invention, so the absence is stated rather than filled.
+
+A reconstructed ADR set would look like completeness and be fabrication, so the gap is carried open.
+Decisions are readable in `specification/architecture.md` and in the dated records under
+`governance/`; they are not individually numbered, dated, titled or statused.
+
+**Shows:** `specification/architecture.md:241`; absence of any ADR directory.
+
+## 11. Eleven of twenty conformance-kit activities cannot be closed inside this repository
+
+`tck/` holds `kit.json`, 20 case files under `cases/` and 20 fixtures. The kit declares 20 activities
+against the same seven-rung ladder the register uses (`tck/kit.json`, `ladder`).
+
+11 of the 20 cases carry a non-null `external` field naming a rung the case cannot reach from inside
+the repository, and what it would take. Nine cases defer nothing. The eleven defer to
+`INDEPENDENT_IMPLEMENTATION_VERIFIED` (5 cases), `NATIVE_TARGET_INTEROPERABILITY_VERIFIED` (3) and
+`PHYSICAL_HARDWARE_QUALIFIED` (3) — rungs four, five and six, all outside `EXTERNAL_RUNGS`'s
+reach. Their `requires` texts ask for things this tree does not contain: a second implementation not
+written here, a real IDL compiler and DDS target, an embedded target on which a heap ceiling can be
+measured, a named target with repeated measured runs, an external policy decision point.
+
+So the kit cannot, by construction, lift any target above the third rung. `bindings/README.md` states
+the matching property from the catalog side: `python -m oaif binding-catalog --require-complete`
+"intentionally exits 2 while any entry lacks independently approved qualification."
+
+**Note on this section's evidence base.** There is **no `tck/README.md`** in this repository. `tck/`
+contains exactly `kit.json`, `cases/` and `fixtures/`. The kit's terms are readable in `kit.json` and
+in the per-case `does_not_demonstrate` and `external` fields; a reader looking for prose that explains
+how to run the kit or what it may not claim will not find it there.
+
+**Shows:** `tck/kit.json`; `tck/cases/*.json` `external` fields.
+
+## 12. The contract-only boundary is declared, drawn, and not yet satisfied
+
+The repository quarantines a runtime verification campaign rather than containing a driver stack. The
+quarantine is recorded, not implied: `governance/contract-only-scope.md:28` lists
+`oaif/native*.py`, `tests/peers/`, the native integration suites and `requirements-verification.txt`
+as "Inherited technology-specific verification implementation; outside the contract-only lane,
+retained pending separate relocation and dependency review."
+
+Measured at this revision:
+
+- `oaif/native*.py` is 21 modules totalling 7,100 lines.
+- `tests/peers/` is 655 lines across seven peers.
+- `oaif/` is 53 `.py` files, so the quarantined modules are a substantial share of the package.
+
+`governance/contract-only-scope.md:41` then refuses to let the table above read as completion: "The
+strict whole-repository boundary is **not yet satisfied**: retained integration code and
+platform-specific expanded verification still share the branch … Do not equate portable contract
+success with whole-repository purification."
+
+Two asymmetries make the gap concrete:
+
+- `oaif/extensions.py:209` denies extension authors `subprocess`, `ctypes` and `socket` by name in a
+  call-shape pattern, and `oaif/extensions.py:192-195` denylists the same words as tokens. Six of the
+  21 native modules import those same three at 11 sites. The rule is enforced against the outside and
+  not against the inside.
+- `tests/peers/automotive_abi.c:16` includes `<linux/can.h>` and `_Static_assert`es layout from it — an
+  OS- and hardware-specific header, in a repository that specifies no OS. The other six peers are
+  portability or cross-language probes and are hardware-independent.
+
+No hardware realization exists anywhere in the tree. Every CAN probe in the native slices connects with
+`interface="virtual"` (`oaif/native_bus.py:33,38,143,174`, `oaif/native_diagnostics.py:79`), the peer C
+asserts structure without opening a socket, and `oaif/wire.py` builds bytes with no socket either. What
+is present is a boundary awaiting an owner decision about relocation, not a hidden driver stack.
+
+**Shows:** `governance/contract-only-scope.md:28,41`; `oaif/extensions.py:192-195,209`;
+`tests/peers/automotive_abi.c:16`; `oaif/native_bus.py`.
+
+## 13. Gate states are self-attested, not externally pinned
+
+`governance/release-gates.json:6-7` records `self_attested: true` and `external_pinned_record: false`,
+and its `limitation` field explains the consequence: every gate state is enforced only by
+expected-value dicts in `tests/test_release_gates.py`, in the same editable tree, "so a single commit
+can move both the claim and the check together." The file adds that this is "the same class of
+limitation the freeze record itself declares" and that producing an externally pinned gate record "is
+an owner act that is still outstanding."
+
+Of the 15 gates, 11 carry `evidence: null` in the file's own `gate_evidence` block. No gate is green;
+twelve are open. See `GOVERNANCE.md`.
+
+**Shows:** `governance/release-gates.json`, `gate_state_provenance` and `gate_evidence`.
+
+## 14. Three known defects in the gates that check the gates
+
+These are recorded because a green check that cannot fail is worse than a missing one.
+
+- `tests/test_layer_contract.py:79-81` reads only module-scope `Import` and `ImportFrom` statements where
+  `statement.level and statement.module` is the guard, so `from . import x, y` — for which
+  `ast.ImportFrom.module` is `None` — is skipped. The sibling reader at
+  `tests/test_architecture_inventory.py:115-119` handles the case. 17 modules disagree between the two,
+  `oaif/vocabulary.py:46` and `oaif/__main__.py:13` import `native` invisibly to the layer gate, and the
+  campaign-reachability assertion at `tests/test_layer_contract.py:181` therefore passes vacuously. Its
+  positive control at `:186-188` probes the function, not the reader, so it does not catch this.
+- `tests/test_cli_surface.py:83-84` builds `module_names()` from `PKG.glob("*.py")`, which is
+  non-recursive, and the consuming test at `:699-711` sets no floor on the resulting census. A
+  subpackage under `oaif/` would be invisible to it, and an empty glob would not fail.
+- `tests/test_version_authority.py` scans only `IDENTITY_TREES = ("oaif", "schemas", "bindings",
+  "examples", "governance")`. Root-level and `docs/` files fall outside the scan, so version-bearing
+  prose added at the repository root — including `CHANGELOG.md` and this file — is ungated by that
+  test. Figures on these pages are therefore maintained by measurement, not enforced by a check.
+
+**Shows:** the cited lines.
+
+## 15. Documentation contradicts its own module in two places
+
+- `oaif/dds_types.py:5` says the pinned middleware is imported only when a DDS exercise runs; the
+  module-scope `from cyclonedds.idl import IdlStruct` at `:17` contradicts it, because a module-scope
+  import runs on any import of the module.
+- `oaif/native_ceremony.py:5-6` says nothing in the module touches a vendor library; `import ctypes` at
+  `:15`, `find_library` at `:57` and a bound socket at `:137-138` contradict it.
+
+Neither is a functional defect. Both are claims that the code refutes, in a repository whose entire
+position is that claims must be traceable to artifacts.
+
+## 16. Two helpers with the same shape and different bodies
+
+`oaif/baseline.py:44-48` and `oaif/qualification.py:449-453` each define a `file_identity()` helper with
+the same return shape and different bodies. Nothing detects the two drifting apart, and a reader who
+assumes one canonical implementation will be wrong about one of them.
+
+## 17. A vendor token inside the contract that declares itself vendor-neutral
+
+`collection-4.0.0/dialect4/engineering-contract.json` carries `ZarcIssueReference` with pattern
+`^ZARC-[A-Z0-9-]+$` at `:146`, and a `$id` pattern `^zarc\.[a-z-]+/…` around `:191-195` and `:376-379`,
+inside the declaration that presents itself as vendor-neutral. The file is generated
+(`collection-4.0.0/dialect4/**` is produced by `generate_collection.py --check`), so the fix belongs in
+its generator, not in the bytes.
+
+## 18. What is not a limitation, stated to prevent the opposite mistake
+
+Three things this list does **not** claim:
+
+- It does not claim the contract surface is untested. 949 test methods are defined, all 949 are cited
+  by name in `specification/requirements.md`, and the freeze record cites a settled run reporting
+  `Ran 949 tests`. The limitation is about *qualification*, not about whether the suite runs.
+- It does not claim the binding catalog overstates coverage. It does the opposite: the catalog's scope
+  field states "Representative worldwide evaluation register; open-ended, not exhaustive", and 73
+  `EXECUTABLE_SLICE` labels are narrow by design — each carries exactly one read-only uint32 property or
+  event.
+- It does not claim conformance, certification or compatibility of any kind. No such claim is made
+  anywhere in this repository, and `specification/architecture.md:100` lists universal lossless
+  translation, ISO certification and production release among the explicit non-goals.
+
+## Re-deriving the counts on this page
+
+```sh
+python -c "import json,collections;d=json.load(open('governance/completion-register.json'));r=d['rows'];
+print(len(r), collections.Counter(x['qualification_status'] for x in r))"
+python -c "import json,collections;d=json.load(open('governance/completion-register.json'));
+print(d['counts']['acceptance_criteria']['documentation_matches_implementation']);
+print(d['counts']['evidence_levels'])"
+python -c "import json;d=json.load(open('bindings/catalog.json'));print(len(d['entries']));
+print(open('bindings/catalog.json',encoding='utf-8').read().count('NOT_ASSESSED_BY_REFERENCE_TOOL'),
+      open('bindings/catalog.json',encoding='utf-8').read().count('DEVICE_EXERCISED'))"
+grep -n "SOURCE_CONTRACT" oaif/sdk.py
+python -c "import json;print(sum(1 for p in __import__('glob').glob('sdk/*/manifest.json')
+        if json.load(open(p,encoding='utf-8'))['toolchain']['status']=='GENERATED_NOT_COMPILED'))"
+ls oaif/native*.py | wc -l && cat oaif/native*.py | wc -l && wc -l tests/peers/* | tail -1
+python -c "import json,glob;c=[json.load(open(p,encoding='utf-8')) for p in glob.glob('tck/cases/*.json')];
+print(len(c), sum(1 for x in c if x['external']))"
+python research/third-party-inventory-2026-12-20/build_third_party_inventory.py --snapshot-date 2026-12-20
+    # fails: --cache is required and no snapshot is committed
+grep -rn "EBNF\|BNF\|production rule" . ; grep -rn "::=" --include="*.py" .
+```
+
+Every figure above was read at commit `b2e702d79866ad94709fb7c55e52c2c57d22b25c` (tree `cada58fe`),
+560 tracked files. A later revision may disagree; re-run the commands before restating a number from
+this page.
