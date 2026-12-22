@@ -5,7 +5,7 @@ The numbers here are a rendering: a row moves only when the register says it mov
 the register derives what it can from `specification/requirements.md`,
 `bindings/catalog.json`, the research coverage register and the saved mission directive.
 
-Register identity `oaif.completion-register/3.0.0`, profile version `3.0.0`.
+Register identity `oaif.completion-register/4.0.0`, profile version `4.0.0`.
 
 Counts never include a row that names an external blocker. Mission section 20:
 "An external blocker is not a successful implementation."
