@@ -117,9 +117,12 @@ each on CPython 3.12.16 and Node `v22.23.5`, and each figure is read from that j
 measure their own revision, not this one, which is why the freeze record keeps pointing at a
 settled run rather than at a dispatched one: a run that has not concluded cannot verify the bytes
 being pinned, and the next settled verdict is what a later snapshot may cite. The record this
-section sits in cites `50634870685` as `last_settled_verdict_run`, the settled `3.0.0` verdict
+section sits in cited `50634870685` as `last_settled_verdict_run` -- the settled `3.0.0` verdict
 at `0efd636efe4adaa2799dbc3036db0096b6576fdc` (the merge of #308), whose row is in the ledger
-below; the wave-3 integration re-pin of 2026-12-20 moved that citation from the earlier settled
+below -- until the 4.0.0 migration re-pin of 2026-12-22 and the engineering-identifier re-pin that
+followed it moved that citation to `51084604495` at
+`18b0aedf71011e3960977990b67c4b274e286060`, the run the record now names and whose row is in the
+ledger below; the wave-3 integration re-pin of 2026-12-20 had moved it from the earlier settled
 `pre-main` verdict `50559998390` at `86a90c4e23d0191a651a1726c0ecb0ff4f37f0a4`, whose rows are
 both in the ledger below; the earlier
 pair at `9fedd057edb2d2a7e799dfa4d34f5c1c2d926434` (runs 50486247927 and 50486234170, each reporting
