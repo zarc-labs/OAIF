@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "56f5cc4ce486c4aba275af339018050b7e0f3768",
+  "source_revision": "30c67124f9935c9dcd8648a21591048dfdc9c697",
   "last_settled_verdict_run": 51154574127,
   "last_settled_verdict_tests": 949,
   "last_settled_verdict_revision": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
@@ -1514,8 +1514,8 @@
     },
     {
       "path": "governance/relocation/release-artifacts.md",
-      "sha256": "8a5744022f8cf4d8c292e4fb377c0b9ccb2ed3fca82e6fea1166bc76f3364717",
-      "size": 10898
+      "sha256": "e817940b2098defafe9bfee74098da596d448058a09ce15aec46e288b56e8885",
+      "size": 11677
     },
     {
       "path": "governance/relocation/release-readiness-scaffold.md",
@@ -2004,13 +2004,13 @@
     },
     {
       "path": "research/reference-audit-2026-12-20.md",
-      "sha256": "df7ad2efaa05ac1f346fc421538734281a54c743abd8cd0cc2f3fca1e9de55da",
-      "size": 56935
+      "sha256": "8659e06429bebefb6ee114751dad3d8d5ae59b5836a608e7e8f97357fad433de",
+      "size": 57606
     },
     {
       "path": "research/reference-provenance-2026-12-21.md",
-      "sha256": "fc4ea49ff1d42e3f6324072d78dfcfe3d4f3d443ff688612c976f12c89123c45",
-      "size": 24646
+      "sha256": "6bb6feffec4b4f8251e3e553d49c1fd572dc8f631e082272a8f99008e64202af",
+      "size": 25239
     },
     {
       "path": "research/regional-standards-tcsae-ais-2026-12-21.md",
