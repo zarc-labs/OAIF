@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "c5301b253c93413a88aa8a94b600915c008e3cc1",
+  "source_revision": "d3bdf410be91b825f7b5278209772bea44cb4274",
   "last_settled_verdict_run": 51154574127,
   "last_settled_verdict_tests": 949,
   "last_settled_verdict_revision": "b2e702d79866ad94709fb7c55e52c2c57d22b25c",
@@ -744,8 +744,8 @@
     },
     {
       "path": "conformance/statement-map.md",
-      "sha256": "504dc6299b822c46a7ccd9c85770daaa6957df64f5daccbddf4ad9fbb776dfc3",
-      "size": 23302
+      "sha256": "73634421fdde8da746639e30e8b993f08edb9a781aec3f7904ff12acbfed9766",
+      "size": 23497
     },
     {
       "path": "conformance/vectors/OAIF-CAN-001.json",
@@ -1294,8 +1294,8 @@
     },
     {
       "path": "governance/adr/derive-normative-status.py",
-      "sha256": "b180d7bb091fbdd235bd1de197102ae38f9491b6c60f252185f22f79fc92a3ba",
-      "size": 12277
+      "sha256": "3a87ee8335079202ce9d6cedb0ad0a0bd8e27f5167108ee7c7c397b89c61968a",
+      "size": 12329
     },
     {
       "path": "governance/architecture-coverage.json",
@@ -1359,8 +1359,8 @@
     },
     {
       "path": "governance/authority-model.md",
-      "sha256": "5f035f4a754b19cebbeb6365f870cd8f3b5d7984ffb1136055738ef77cb5b87f",
-      "size": 21364
+      "sha256": "c98c421aacbe3c9d8ceb64eb391e7f5aa8137ebd82cbe917242d84c827645d98",
+      "size": 22475
     },
     {
       "path": "governance/capability-matrix.json",
@@ -1434,18 +1434,18 @@
     },
     {
       "path": "governance/owner-decisions-2026-12-22.md",
-      "sha256": "d16864dd29cab6d2d579b45ed49a6cc508e6e0c9d3a01e7e81ef056d8de07476",
-      "size": 7632
+      "sha256": "35844a286679ee67a5a5810a590033544a12355c7c5bdae76cf277d5d4567abd",
+      "size": 8413
     },
     {
       "path": "governance/ownership/acquisition-register.md",
-      "sha256": "3482cb9a07bd8780c67b68fd5c7ddb7a09e7f36f40bbee47ce75a1d91cc78386",
-      "size": 17218
+      "sha256": "bfa39d99fdf142920525df4305d2e5470d5d135b62699d56997afcc7789b0860",
+      "size": 17264
     },
     {
       "path": "governance/ownership/classification.md",
-      "sha256": "42c929d36a3e2acaf8322d0236f999e26f7abf5eafe175063eabfc263556cde4",
-      "size": 14019
+      "sha256": "f752307f346f962b75a76307c01ea777533fd96c5087e321b90c369c35146380",
+      "size": 15759
     },
     {
       "path": "governance/ownership/itu-t-alignment.md",
@@ -1459,8 +1459,8 @@
     },
     {
       "path": "governance/ownership/register.json",
-      "sha256": "f8ec590bb03f49820608e9dfffdcad5174f1de15a178d999e9966c36df5cd1d9",
-      "size": 62362
+      "sha256": "0cff68c25976030cafa39ec8fa70a58a823edebfbf8ec02f379b793e949b1a13",
+      "size": 63011
     },
     {
       "path": "governance/ownership/sbom-decision.md",
@@ -1529,8 +1529,8 @@
     },
     {
       "path": "governance/relocation/relocation-plan.md",
-      "sha256": "45900bda5f5ee67906fb9f40fc36b2d0746365ed248120668a64f28a5915c596",
-      "size": 20301
+      "sha256": "e02ec7aad2e8f7cb9420c5be0daef0cdeb99b21b1db68f4f315e093e5d5c5d20",
+      "size": 21032
     },
     {
       "path": "governance/relocation/relocation-register.csv",
@@ -1929,8 +1929,8 @@
     },
     {
       "path": "research/flexray-isobus-slice-plan-2026-12-21.md",
-      "sha256": "7f2e89ca1188e1f9a500b000ec44bed9b2110ab83905d4fab64727068304d572",
-      "size": 17246
+      "sha256": "d4e971a11a02eb0dfebe128726f86eefe4e44635ce0c7f699f1199f57d7c6ef7",
+      "size": 17493
     },
     {
       "path": "research/global-sdv-coverage-2026-12-18/README.md",
@@ -1959,8 +1959,8 @@
     },
     {
       "path": "research/gsdv-new-requirement-drafts-2026-12-21.md",
-      "sha256": "f8bcf528b5a64eff3fbf74a42775ff31886897b04878321a8300959074dbf596",
-      "size": 32281
+      "sha256": "29c8e7d68840bd8749b5a326262a6218032c4eb1be2b2bfed06b1c9f9763819a",
+      "size": 32565
     },
     {
       "path": "research/independent-conformance-program-design-2026-12-21.md",
@@ -2009,13 +2009,13 @@
     },
     {
       "path": "research/reference-audit-2026-12-20.md",
-      "sha256": "8659e06429bebefb6ee114751dad3d8d5ae59b5836a608e7e8f97357fad433de",
-      "size": 57606
+      "sha256": "0a52d5663427a1e4bff3e6480af08ec7c6c1f009c1661e534e2a4d9f1c398b9d",
+      "size": 57664
     },
     {
       "path": "research/reference-provenance-2026-12-21.md",
-      "sha256": "e108de0617b0dd1069a2a410eec0a7dcb28cfa99dc735bb9bf77fbb8744f2b6d",
-      "size": 25235
+      "sha256": "6fb534dd9dd97f94e15ef6797eecf59719fe9bc256fb42619a12dc5dda0be329",
+      "size": 25293
     },
     {
       "path": "research/regional-standards-tcsae-ais-2026-12-21.md",
