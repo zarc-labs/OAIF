@@ -20,9 +20,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
-      - run: python collection-4.0.0/validate.py
-      - run: python collection-4.0.0/study/test_study.py
-      - run: python collection-4.0.0/test_authoring.py
-      - run: python collection-4.0.0/dialect4/generate_collection.py --check
-      - run: python collection-4.0.0/dialect4/test_dialect4.py
-      - run: python collection-4.0.0/dialect4/test_behavior.py
+      - name: Verify the OAIF 4.0.0 collection
+        run: python collection-4.0.0/run_checks.py

@@ -1,10 +1,25 @@
 # OAIF 4.0.0 — universal interface collection development candidate
 
-**Development branch; not a frozen or normative release.** Parent: OAIF main `ecc5732910b31f8d948769e92dbae208250ad9d4`. Existing 3.0.0 source and approval artifacts are preserved unchanged. The collection revision is 4.0.0; its native declaration dialect remains `oaif/3.0.0` until the separate 4.0 grammar review agrees changes. This is not a relabelled 4.0 parser or a consumer migration.
+**Development branch; not a frozen or normative release.** Parent: OAIF main `ecc5732910b31f8d948769e92dbae208250ad9d4`. Existing 3.0.0 source and approval artifacts are preserved unchanged. The collection revision is explicitly 4.0.0. The source collection uses `oaif/3.0.0` declarations, while the independent `dialect4/` implementation uses `oaif/4.0.0` declarations. The two formats are distinct; a checked, limited projection connects their observation/event models. Neither the old parser nor the frozen 3.0.0 release record is relabelled.
+
+## Repository map
+
+| Path | Responsibility |
+| --- | --- |
+| `contracts/` | 25 source contracts (3.0.0 grammar, 4.0.0 contract revision) |
+| `trace/`, `manifest.json` | Feature inventory, trace and source paths |
+| `standards-crosswalk.json` | Research-only technology and standards mapping |
+| `study/` | Source-dialect offline reference study and tests |
+| [`dialect4/`](dialect4/README.md) | Independent 4.0.0 grammar, schema, projections, offline providers, representations and SDK emitters |
+| `authoring.py`, `validate.py` | Catalogue and source collection verification |
+| `run_checks.py`, `test_layout.py` | Unified verification entry point and structural/version checks |
+| `REVIEW-2026-12-22.md`, `review-census-2f2a57f.csv` | Dated source-tree review evidence, retained as historical records |
+
+The repository-level 3.0.0 package, schemas, specifications, examples, binding programme, SDKs and tests remain the preserved baseline/dependency. The 4.0.0 candidate is deliberately isolated from those paths. No existing evidence is rewritten to claim a 4.0.0 release.
 
 ## Architecture
 
-Twenty-five modular native OAIF contracts expose typed observations and optional change events for 205 feature records (169 roadmap and 36 supplementary vehicle-domain profiles): vehicle semantics, runtime/lifecycle, engineering twins, ecosystem, emerging concepts and four foundational categories. The properties are **optional capabilities**, read-only; events do not confer delivery, real-time or execution guarantees. A provider and consumer independently negotiate which contracts/members they support. No physical actuator commands, network access, entitlement changes, ECU programming or real-world deployment is implemented or authorized.
+Twenty-five modular native OAIF contracts expose typed observations and optional change events for 205 feature records (169 roadmap and 36 supplementary vehicle-domain profiles): vehicle semantics, runtime/lifecycle, engineering twins, ecosystem, emerging concepts and four foundational categories. The properties are **optional capabilities**, read-only; events do not confer delivery, real-time or execution guarantees. A future provider and consumer must agree which contracts/members they support; no negotiation protocol is implemented here. No physical actuator commands, network access, entitlement changes, ECU programming or real-world deployment is implemented or authorized.
 
 Each property and event has an identical bounded record with:
 - subject and source identifiers, source revision, clock domain and exact nanosecond timestamp. Opaque identifiers must be nonempty and scoped to the issuing authority; they are not authentication or permission. Clock domains are not interchangeable; cross-clock correlation and freshness require an agreed profile.
@@ -17,13 +32,16 @@ The trace register gives each feature's source GitHub issue, original objective 
 
 ## Develop and validate
 
-From the repository root, install the existing pinned dependencies and run:
+From the repository root, with Python 3.12 and Node.js installed, install the pinned authoring dependencies and run the same entry point as the 4.0.0 workflow:
 
 ```sh
-python collection-4.0.0/validate.py
+python -m pip install -r requirements.txt
+python collection-4.0.0/run_checks.py
 ```
 
-This independently checks the exact 205 feature ID inventory and all inherited binding targets, trace/contract correspondence, declaration grammar and every observation member/event with synthetic available and unavailable values and negative tests (unknown fields, missing fields, wrong enum, invalid identity or digest, bounds). It also checks simple declared cross-field relationships. It does not execute software on a vehicle or qualify native bindings. Synthetic examples are generated deterministically by the verifier, not captured from a vehicle.
+This runs layout/version checks, source collection validation, study and catalogue tests, deterministic projection verification, and both independent dialect test suites. Each check executes separately using the current Python interpreter, and the runner stops on the first failure. Individual commands remain supported for debugging. Generated bytecode caches are not deliverables. The layout check rejects unexpected files inside the collection (except Python bytecode cache directories).
+
+The source collection validator independently checks the exact 205 feature ID inventory and all inherited binding targets, trace/contract correspondence, declaration grammar and every observation member/event with synthetic available and unavailable values and negative tests (unknown fields, missing fields, wrong enum, invalid identity or digest, bounds). It also checks simple declared cross-field relationships. It does not execute software on a vehicle or qualify native bindings. Synthetic examples are generated deterministically by the verifier, not captured from a vehicle.
 
 ## Final interface admission gate
 
@@ -61,6 +79,6 @@ python collection-4.0.0/test_authoring.py
 
 ## Independent 4.0 offline dialect
 
-See [dialect4/README.md](dialect4/README.md) for the separate 4.0 grammar, checker, schema, materialized structural projection of all existing observations/events, local JSON/CSV representation adapters, Python/JavaScript SDK emitters and four local calculations with typed request/result checking. The prior 3.0-dialect collection and action are retained for comparison. These files are a development candidate, not full behavioral interoperability or qualification.
+See [dialect4/README.md](dialect4/README.md) for the separate 4.0 grammar, checker, schema, materialized structural projection of all existing observations/events, local JSON, CSV, XML and JSON-lines representation adapters, Python/JavaScript SDK emitters and four local calculations with typed request/result checking. The prior 3.0-dialect collection and action are retained for comparison. These files are a development candidate, not full behavioral interoperability or qualification.
 
 The independent 4.0 dialect now includes explicit cooperative study actions, bounded sample series, extended data types and local XML/JSON-lines representation adapters. See the [behavior and file representation tests](dialect4/test_behavior.py). No transport qualification or domain runtime authority is implied.

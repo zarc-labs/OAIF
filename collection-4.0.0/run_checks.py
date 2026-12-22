@@ -1,0 +1,44 @@
+"""Run all OAIF 4.0.0 collection checks in the documented order."""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+
+# Each suite runs in its own interpreter; the source checker and study suite
+# can use a separate reference checkout for exported collection development.
+CHECKS = (
+    ("layout and versions", "test_layout.py", (), False),
+    ("source collection", "validate.py", (), True),
+    ("source study", "study/test_study.py", (), True),
+    ("catalogue", "test_authoring.py", (), False),
+    ("projection regeneration", "dialect4/generate_collection.py", ("--check",), False),
+    ("independent dialect", "dialect4/test_dialect4.py", (), True),
+    ("independent behavior", "dialect4/test_behavior.py", (), True),
+)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--oaif-root", type=Path, default=HERE.parent,
+                        help="reference checkout (default: repository containing the collection)")
+    args = parser.parse_args()
+    root = args.oaif_root.resolve()
+    for label, script, options, needs_root in CHECKS:
+        command = [sys.executable, "-B", str(HERE / script), *options]
+        if needs_root:
+            command.extend(("--oaif-root", str(root)))
+        print(f"OAIF 4.0.0: {label}", flush=True)
+        result = subprocess.run(command, cwd=HERE.parent, check=False)
+        if result.returncode:
+            print(f"FAILED: {label} (exit {result.returncode})", file=sys.stderr)
+            return result.returncode if result.returncode > 0 else 1
+    print(f"OAIF 4.0.0: all {len(CHECKS)} checks passed; no release qualification implied.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

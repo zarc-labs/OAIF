@@ -1,12 +1,13 @@
 """Offline authoring CLI for the independent dialect."""
 import argparse
 from pathlib import Path
-from model import Contract, read_json, canonical
+from model import FORMAT, Contract, read_json, canonical
 from project import project
 from sdk import python_sdk, javascript_sdk
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=FORMAT)
     parser.add_argument("command",choices=("project","validate","python-sdk","javascript-sdk"))
     parser.add_argument("file",type=Path)
     args=parser.parse_args()
