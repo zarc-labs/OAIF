@@ -138,7 +138,13 @@ jobs:
           # The modules whose behaviour the checker's verdict rests on. Naming them is the
           # "critical paths" half of the report: a total that rises while one of these falls is a
           # different fact from a total that rises, and a reader cannot see that from a total.
-          critical = ("oaif/contract.py", "oaif/native.py", "oaif/baseline.py", "oaif/catalog.py",
+          # The native lane's facade module was in this tuple until 2026-12-23. G-3 quarantined the
+          # native lane into tools/, and this job instruments ``--source=oaif`` only, so the entry names
+          # a module this report cannot measure: the absent-path check below exits 1 on it, and no other
+          # entry in the tuple is a tool-root path. Dropping it is a stated narrowing, not a silence --
+          # the lane's coverage subject is gone from this job, and its execution is evidenced by the
+          # native campaign in the consolidated verdict job rather than by a percentage here.
+          critical = ("oaif/contract.py", "oaif/baseline.py", "oaif/catalog.py",
                       "oaif/vocabulary.py", "oaif/value.py", "oaif/digest_index.py",
                       "oaif/status.py", "oaif/qualification.py", "oaif/__main__.py",
                       "oaif/composition.py", "oaif/payload.py", "oaif/wire.py",

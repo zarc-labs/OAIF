@@ -22,13 +22,13 @@
 #define OAIF_FRAME_MAX_CAPACITY ((size_t)1048576)
 
 /* The named refusal: no bytes were produced. Zero is the only value the ctypes
- * caller in oaif/native.py can treat as "no frame", so every refusal path --
+ * caller in tools/native.py can treat as "no frame", so every refusal path --
  * unknown profile, null destination, capacity below the frame, capacity above the
  * ceiling -- returns this (NATC-05). */
 #define OAIF_FRAME_REFUSED ((size_t)0)
 
 /* Compile-time pins for every cross-language layout assumption (NATC-01, NATC-03).
- * The values are the kernel uapi layout that oaif/native.py's expected-frame
+ * The values are the kernel uapi layout that tools/native.py's expected-frame
  * constants mirror byte for byte. */
 _Static_assert(sizeof(struct canfd_frame) == 72, "canfd_frame must stay 72 bytes");
 _Static_assert(offsetof(struct canfd_frame, data) == 8, "canfd_frame.data must stay at offset 8");

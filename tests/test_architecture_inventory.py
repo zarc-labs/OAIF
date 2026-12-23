@@ -39,7 +39,10 @@ NESTED_ROW = re.compile(r"^\| `([a-z_][a-z0-9_]*)` \| `([a-z_][a-z0-9_]*)` "
 VIEW_ROW = re.compile(r"^\| (.+?) \| `(views/[a-z0-9_]+\.html)` \| (.+?) "
                       r"\| `oaif/status_render\.py::([a-z_][a-z0-9_]*)` \|$")
 NAME = re.compile(r"`([a-z_][a-z0-9_]*)`")
-CITATION = re.compile(r"`((?:oaif|schemas|tests|specification|governance|research|bindings|"
+# ``tools`` joined the root list on 2026-12-23 with owner decision G-3, which quarantined the native
+# lane there. Without it the citations that moved out of the package stop matching, and the bounds
+# check below would go on reporting a clean census over a set that quietly lost them.
+CITATION = re.compile(r"`((?:oaif|tools|schemas|tests|specification|governance|research|bindings|"
                       r"conformance|\.github)/[A-Za-z0-9_./-]+):([0-9]+)`")
 REFERENCE_ROW = re.compile(r"^\| (.+?) \| (.+?) \| (.+?) \|$", re.M)
 CLAUSE_CLAIM = re.compile(r"clause\s+[0-9]", re.I)
@@ -64,14 +67,19 @@ LOAD_BEARING = {
     # the nesting at oaif/sdk.py:919 necessary. Bounds-checked alone, a shifted line would
     # leave the sentence naming a different statement, so the token is pinned here.
     "oaif/sdk_emitters.py:33": "from .sdk import",
-    "oaif/native.py:268": "from .dds_types import",
-    "oaif/native_accelerator.py:90": "from .wire import",
-    "oaif/__main__.py:158": "from .contract import",
-    "oaif/native.py:326": "importlib.import_module",
+    # G-3b (2026-12-23): owner decision G-3 moved the lane to tools/ and the import surgery made its
+    # intra-repository edges absolute, so the token moved with the path rather than being relaxed.
+    # The two nested sites left the table below, which measures the shipped package only; the
+    # sentences that explain them are kept as dated prose beside it, and these pins are what keep
+    # those citations load-bearing instead of decorative.
+    "tools/native.py:268": "from oaif.dds_types import",
+    "tools/native_accelerator.py:90": "from oaif.wire import",
+    "oaif/__main__.py:176": "from .contract import",
+    "tools/native.py:326": "importlib.import_module",
     # specification/architecture.md's stated-limitation paragraph names this function as the
     # run-time edge the static reader cannot see. The document loop above bounds-checks citations
     # only, so without an entry here a shifted line number would pass silently.
-    "oaif/native.py:323": "def _matter_import",
+    "tools/native.py:323": "def _matter_import",
     "schemas/interface.schema.json:757": "monotonic",
     ".github/workflows/verify.yml:32": "timeout-minutes",
     ".github/workflows/publish.yml:62": "timeout-minutes",
@@ -373,7 +381,13 @@ class ArchitectureInventory(unittest.TestCase):
                          "a module-scope import cycle exists; break it at module scope or record it")
 
     def test_declared_nested_import_sites_are_the_only_nested_edges(self):
-        """The six documented breaks are the only nested imports, and each cited line holds one."""
+        """The documented breaks are the only nested imports, and each cited line holds one.
+
+        Measured 2026-12-23: four sites in the shipped package. The table carried six before owner
+        decision G-3 quarantined the native lane into tools/, which took the ``native`` -> dds_types
+        and ``native_accelerator`` -> wire sites out of a set this gate defines as package-internal.
+        Their sentences are kept as dated prose beside the table, not deleted with the rows.
+        """
         documented = {(source, target, path, lineno)
                       for source, target, path, lineno in read_nested(self.text)}
         measured = {(source, target, f"oaif/{source}.py", lineno)
@@ -399,7 +413,11 @@ class ArchitectureInventory(unittest.TestCase):
         doctored["contract"] = sorted(set(doctored["contract"]) | {"status"})
         self.assertEqual(layer_violations(layers, doctored), [("contract", "status")],
                          "the layer rule accepts an upward edge, so it forbids nothing")
-        self.assertEqual(layer_violations(layers, {"contract": ["native_pins"]}), [],
+        # G-3b (2026-12-23): native_pins left the package with owner decision G-3, so it no longer
+        # carries an inventory layer and .get() would score it as L0 -- a probe that permits
+        # everything and proves nothing. outcome and profile_registry both sit at L2 in the table
+        # today and both survive the quarantine, so the same-layer allowance is still demonstrated.
+        self.assertEqual(layer_violations(layers, {"outcome": ["profile_registry"]}), [],
                          "the layer rule refuses a same-layer edge it is allowed to permit")
 
     def test_an_invented_dependee_is_refused(self):
@@ -414,8 +432,12 @@ class ArchitectureInventory(unittest.TestCase):
     def test_a_dropped_dependee_is_refused(self):
         """A real dependee missing from the table is refused, so drift cannot hide by omission."""
         doctored = {name: list(dependees) for name, dependees in self.measured.items()}
-        doctored["native"].remove("wire")
-        self.assertEqual(dependentee_mismatches(self.measured, doctored), ["native"],
+        # G-3b (2026-12-23): the tamper used to drop a dependee from the ``native`` row, which the
+        # quarantine moved out of the measured package -- the doctored dict would have raised
+        # KeyError and the rule would have been unexercised rather than shown to fire. ``models``
+        # still measures semantics as a dependee, so the same tamper still names a real edge.
+        doctored["models"].remove("semantics")
+        self.assertEqual(dependentee_mismatches(self.measured, doctored), ["models"],
                          "a dropped dependee passed the comparator")
         missing = {name: dependees for name, dependees in self.measured.items() if name != "wire"}
         self.assertEqual(dependentee_mismatches(self.measured, missing), ["wire"],

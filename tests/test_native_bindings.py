@@ -5,8 +5,8 @@ from pathlib import Path
 from importlib.metadata import PackageNotFoundError,version as dist_version
 import unittest
 from oaif.contract import ROOT,load,InvalidContract
-from oaif.native_pins import ONNXRUNTIME_SDK_INPUT
-from oaif import native
+from tools.native_pins import ONNXRUNTIME_SDK_INPUT
+from tools import native
 
 # Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
 # puts only the repository root there. Every child process this module starts is routed
@@ -19,10 +19,23 @@ except ImportError:
 EX=ROOT/"examples/bindings/observation.yaml"
 VALUES=("0","1","305419896","4294967295")
 
-# oaif/native.py is a facade over per-domain modules since the 3.0.0 split, so a whole-file guard
-# that parses only the facade keeps passing over a shrinking slice of the code it was written for.
-# Every structural guard below walks the set instead, and names the module in what it reports.
-NATIVE_MODULES=sorted((ROOT/"oaif").glob("native*.py"))
+# tools/native.py is a facade over per-domain modules since the 3.0.0 split, and owner decision G-3
+# (2026-12-23) quarantined the whole lane out of the shipped package into tools/, so a whole-file
+# guard that parses only the facade keeps passing over a shrinking slice of the code it was written
+# for. Every structural guard below walks the set instead, and names the module in what it reports.
+NATIVE_MODULES=sorted((ROOT/"tools").glob("native*.py"))
+# Anti-vacuity pin (lane G-3b, 2026-12-23). Until the glob above was repointed it read oaif/, where
+# the lane no longer lives, and returned an EMPTY list -- so every guard in this module walked zero
+# modules and reported the campaign green while parsing no source at all. The destination root holds
+# exactly 22 native modules: the 21 quarantined slices, plus tools/native_headers.py, which already
+# lived there and is therefore parsed by these guards from this commit onward. The cardinality is
+# asserted before any guard reads the set, so a field of view that shrinks is a failure rather than
+# a pass, and a set that grows is named here before it is relied on.
+NATIVE_MODULE_COUNT=22
+if len(NATIVE_MODULES)!=NATIVE_MODULE_COUNT:
+    raise RuntimeError(f"the native lane census is {len(NATIVE_MODULES)} modules, not the pinned "
+                       f"{NATIVE_MODULE_COUNT}: {[p.name for p in NATIVE_MODULES]}; every structural "
+                       "guard in this module walks that set, so a mismatch means they measure nothing")
 
 def native_text():
     """The native lane's source, concatenated in module-name order."""
@@ -76,7 +89,7 @@ def installed_version(distribution):
         return None
 
 
-# The fully qualified name of the SDK server class each MCP major builds. oaif.native._mcp_server
+# The fully qualified name of the SDK server class each MCP major builds. tools.native._mcp_server
 # picks between them, and the round trip below asserts the one it picked is the one this
 # interpreter's major offers, so a port that quietly fell back is caught rather than admired.
 MCP_SERVER_CLASSES = {
@@ -584,7 +597,7 @@ class NativeBindings(unittest.TestCase):
                          "from mcp.server.fastmcp import FastMCP"):
             with self.subTest(server_import=spelling):
                 self.assertIn(spelling,shipped,
-                              "oaif.native no longer builds the server one MCP major offers, so the "
+                              "the native lane no longer builds the server one MCP major offers, so "
                               "resource slice is single-major again")
         here=(ROOT/"tests"/"test_native_bindings.py").read_text(encoding="utf-8")
         for mechanism in ("create_connected_server_and_client_session",
@@ -644,14 +657,14 @@ class NativeBindings(unittest.TestCase):
         for name,digest in sorted(digests.items()):
             needle=digest.encode()
             holders=sorted(rel for rel,raw in blobs.items() if needle in raw)
-            self.assertEqual(holders,["oaif/native_pins.py"],
+            self.assertEqual(holders,["tools/native_pins.py"],
                              f"the fetched digest for {name} is written in {len(holders)} places "
                              f"{holders}; one record is the point of this gate")
         workflow=(ROOT/".github"/"workflows"/"verify.yml").read_text(encoding="utf-8")
         marker="- name: Acquire pinned ONNX Runtime SDK test inputs"
         self.assertIn(marker,workflow,"the workflow no longer fetches the ONNX Runtime header")
         step=workflow.split(marker,1)[1].split("- name:",1)[0]
-        self.assertIn("oaif.native_pins",step,
+        self.assertIn("tools.native_pins",step,
                       "the fetch step no longer reads the record, so it restates the pin it verifies")
         self.assertIn("include_siblings",step,
                       "the fetch step no longer walks the record's include closure, so a release that "
@@ -799,7 +812,7 @@ class NativeBindings(unittest.TestCase):
         be checking a probe against a vocabulary nobody measured. Reading the lane's own call sites
         keeps a future native leg from registering a row nothing uses or using a name nothing declares,
         and keeps each row a shape the resolver can actually read. Since the 3.0.0 split the probes sit
-        in the per-domain modules behind the ``oaif/native.py`` facade, so the census walks the module
+        in the per-domain modules behind the ``tools/native.py`` facade, so the census walks the module
         set the header declares and names the module in what it reports.
         """
         named=[]

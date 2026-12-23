@@ -35,11 +35,12 @@ name: OAIF portable authoring matrix
 # Declared exclusions, with the measured reason for each. These are reported, not hidden: the same
 # list is printed into the run summary by the last step so a reader of a run sees the boundary.
 #
-# * ``test_native_*`` except one named below (13 modules): each exercises an ``oaif/native.py`` slice
+# * ``test_native_*`` except one named below (13 modules): each exercises a native-lane slice
+#   (the lane's facade module, at tools/native.py since owner decision G-3 on 2026-12-23)
 #   whose SDK distribution ``requirements-verification.txt`` pins and this job deliberately does not
 #   install. Their outcome on Windows or macOS is unknown, not negative.
 # * ``test_native_slice_ceremony`` IS included, against the rule above, because it reads
-#   ``oaif/native.py`` as source and substitutes a recorder for each pinned exchange instead of
+#   ``tools/native.py`` as source and substitutes a recorder for each pinned exchange instead of
 #   loading a library, and its own docstring states it is the comparison that runs on a host where
 #   no native library is installed. Measured on a Windows host with only ``requirements.txt``
 #   present: 5 tests, OK. Including it is a scope statement, not a native qualification.

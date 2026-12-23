@@ -160,9 +160,14 @@ class NormativeStatusRegister(unittest.TestCase):
         self.assertEqual(sorted(p for p, r in rebuilt.items()
                                  if "PENDING OWNER DECISION F-1" in r["basis"]), pending,
                          "the rebuild loses or gains the F-1 annotation on some path")
-        self.assertIn("oaif/native.py", pending,
-                      "the native family is the subject of fork F-1; a record that no longer tags "
-                      "oaif/native.py has reclassified the fork's scope by accident")
+        # G-3b (2026-12-23): the fork's subject is the native family's facade, and owner decision G-3
+        # moved that file from oaif/ to tools/. The record's path keys follow the ledger seed, which
+        # the orchestrator regenerates, so the tag is matched on the file name rather than on the
+        # root that carried it on 2026-12-22: the guard still refuses a regeneration that loses the
+        # F-1 annotation on the facade, in whichever root the register names it.
+        self.assertTrue([p for p in pending if p.rsplit("/", 1)[-1] == "native.py"],
+                        "the native family is the subject of fork F-1; a record that no longer tags "
+                        "its facade module has reclassified the fork's scope by accident")
 
 
 if __name__ == "__main__":

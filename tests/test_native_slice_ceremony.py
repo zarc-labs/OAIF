@@ -10,7 +10,7 @@ re-run on a host where no native library is installed, which is the only place t
 sequence can be compared with the per-slice sequence it replaced.
 
 The lane is a facade over per-domain modules since the 3.0.0 split, so the census below walks all
-of them. Reading only ``oaif/native.py`` would shrink this gate to the four slices that stay there
+of them. Reading only ``tools/native.py`` would shrink this gate to the four slices that stay there
 while still reporting itself as covering fifty. The observation ledger is held to the same standard:
 ``_result`` refuses a document with no recorded read-back, so every pinned profile must reach a
 ``measured`` or ``blocked`` call, not merely the folded rows.
@@ -20,9 +20,18 @@ import unittest
 
 from oaif.artifacts import REVIEW_VALUE_FORMAT
 from oaif.contract import ROOT, load, InvalidContract
-from oaif import native
+from tools import native
 
-NATIVE_MODULES = sorted((ROOT/"oaif").glob("native*.py"))
+NATIVE_MODULES = sorted((ROOT/"tools").glob("native*.py"))
+# Anti-vacuity pin (lane G-3b, 2026-12-23), the same failure this census existed to prevent: the
+# glob named oaif/ after owner decision G-3 moved the lane, so it returned an empty list and the
+# slice census below would have reported fifty profiles while reading no module at all. The
+# destination root carries exactly 22 native modules -- the 21 quarantined slices plus
+# tools/native_headers.py, which already lived there. Asserted before the census is walked.
+NATIVE_MODULE_COUNT = 22
+if len(NATIVE_MODULES) != NATIVE_MODULE_COUNT:
+    raise RuntimeError(f"the native lane census is {len(NATIVE_MODULES)} modules, not the pinned "
+                       f"{NATIVE_MODULE_COUNT}: {[p.name for p in NATIVE_MODULES]}")
 DOC = load(ROOT/"examples/bindings/observation.yaml")
 VALUES = ("0", "1", "305419896", "4294967295")
 CEREMONY = ("check_plan", "checked_value", "_result", "_exchange_slice")

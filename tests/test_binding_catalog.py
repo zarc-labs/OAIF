@@ -16,7 +16,8 @@ from oaif.wire import PROFILE_VERSION
 # The slice modules and the leaf, for the boundary assertions in CatalogChecks below: the claim is
 # that the catalogue reads the tables from the leaf and that each table keeps one home, which needs
 # both sides of that binding in hand.
-from oaif import models, native, profile_registry, wire
+from oaif import models, profile_registry, wire
+from tools import native
 
 # A qualification entry is a next action, not a technology description. These three patterns are
 # the failure modes the register actually showed: one generic sentence copied across the wire
@@ -51,7 +52,24 @@ MISSING_DEPENDENCY = re.compile(
 # The native lane split into per-technology modules for 3.0.0, so the scan reads every one of them.
 # Listing only the facade would shrink this gate to the slices that stay there while still reporting
 # itself as covering the whole pinned surface.
-SLICE_MODULES = tuple(sorted(p.stem for p in (ROOT / "oaif").glob("native*.py"))) + ("wire", "models")
+#
+# Anti-vacuity pin (lane G-3b, 2026-12-23). Owner decision G-3 quarantined the lane into tools/, and
+# while the glob below named oaif/ it returned an EMPTY tuple: the absence-refutation scan walked two
+# modules and the gate would have reported every native ABSENCE_REFUTED row as an unbacked label -- or
+# as nothing at all -- while still printing a census. The set is therefore read from the destination
+# root and pinned by cardinality before use, and slice_source() names the root each member lives in.
+NATIVE_SLICE_MODULE_COUNT = 22
+SLICE_MODULES = tuple(sorted(q.stem for q in (ROOT / "tools").glob("native*.py"))) + ("wire", "models")
+if len(SLICE_MODULES) != NATIVE_SLICE_MODULE_COUNT + 2:
+    raise RuntimeError(f"the slice census is {len(SLICE_MODULES)} modules, not the pinned "
+                       f"{NATIVE_SLICE_MODULE_COUNT + 2}: {SLICE_MODULES}; the absence-refutation scan "
+                       "below walks that set, so a mismatch means it measures nothing")
+
+
+def slice_source(module):
+    """The source text of one scanned module, from the root that carries it since G-3."""
+    return (ROOT / ("tools" if module.startswith("native") else "oaif") / f"{module}.py").read_text(
+        encoding="utf-8")
 
 
 def _module_functions(tree):
@@ -104,7 +122,7 @@ def absence_pinned_rows(rows):
     found = set()
     for module in SLICE_MODULES:
         funcs, callees, consts, tables = _module_functions(
-            ast.parse((ROOT / "oaif" / f"{module}.py").read_text(encoding="utf-8")))
+            ast.parse(slice_source(module)))
         callers = {name: set() for name in funcs}
         for name, invoked in callees.items():
             for target in invoked & set(funcs):
@@ -146,7 +164,17 @@ def _catalog_import_targets():
     tree = ast.parse((ROOT / "oaif" / "catalog.py").read_text(encoding="utf-8"))
     targets = set()
     for node in ast.walk(tree):
-        if isinstance(node, ast.ImportFrom) and node.level == 1:
+        # After owner decision G-3 the lane the catalogue must not reach lives outside the package, so
+        # a reader that collects only package-relative and ``oaif.*`` bindings is blind to the one
+        # route it would now take. ``tools.*`` bindings are collected under their dotted name.
+        if isinstance(node, ast.ImportFrom) and node.level == 0 and node.module == "tools":
+            targets.update(f"tools.{alias.name}" for alias in node.names)
+        elif isinstance(node, ast.Import) and any(
+                alias.name == "tools" or alias.name.startswith("tools.") for alias in node.names):
+            targets.update(".".join(alias.name.split(".")[1:]) or "tools"
+                           for alias in node.names
+                           if alias.name.split(".")[0] == "tools")
+        elif isinstance(node, ast.ImportFrom) and node.level == 1:
             if node.module:
                 targets.add(node.module.split(".")[0])
             else:
@@ -165,12 +193,23 @@ def _catalog_import_targets():
 # registry leaf needs none of them. ``oaif/profile_registry.py`` is only a boundary if it loads while
 # the execution modules are unreachable, so the probe refuses them through a meta-path finder instead
 # of trusting an import order that a later edit could change.
-_EXECUTION_MODULES = frozenset(("wire", "models", "native"))
+#
+# Owner decision G-3 (2026-12-23) quarantined the ``native`` lane out of the package into tools/, so
+# the bare stem names no module of ``oaif/`` any more. It stays as the historical name of the
+# boundary, and the destination's dotted name joins the set: the catalogue may not reach the lane in
+# either spelling, and a refusal that names only a departed module forbids nothing. The reader below
+# was widened over the same commit so that ``tools`` binding is actually measured rather than hoped.
+_EXECUTION_MODULES = frozenset(("wire", "models", "native", "tools.native"))
+# Owner decision G-3 (2026-12-23) moved the ``native`` lane out of the package into tools/, so the
+# stem above matches no importable module of oaif/ any more. It stays as the historical name of the
+# boundary and is joined by the destination root's own record: the catalog may not reach the lane in
+# either spelling, and a guard that refuses only a departed module forbids nothing.
+_LANE_ROOT_MODULES = frozenset(("tools.native", "tools.native_pins"))
 _LEAF_ISOLATION_PROBE = '''
 import json
 import sys
 
-BLOCKED = ("oaif.wire", "oaif.models", "oaif.native", "oaif.catalog")
+BLOCKED = ("oaif.wire", "oaif.models", "oaif.catalog", "tools.native", "tools.native_pins")
 
 
 class _RefuseExecutionModules:

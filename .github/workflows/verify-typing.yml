@@ -100,6 +100,11 @@ name: OAIF typed-boundary check
 #     --disallow-untyped-defs --warn-unused-ignores --show-error-codes oaif/*.py
 #
 # * ``oaif/native.py`` -- 178 defs; 267 errors (178 signature gaps, 83 imports this tree cannot
+#   NOTE 2026-12-23: that module is tools/native.py since owner decision G-3 quarantined the lane.
+#   The figures above are the dated census of the file at its old path and are kept as measured; this
+#   job's census loop walks the oaif root only, so the lane is now neither in scope nor printed, and
+#   the row is a record of the boundary rather than a live path. Admitting tools/ to the scope list
+#   would need its own signature census, which no decision has authorised.
 #   resolve, 5 stubs absent, 1 ``var-annotated``). Owned by the native-correctness lane, which is
 #   editing that file; annotating it here would collide. It is the bulk of the register row.
 # * ``oaif/wire.py`` -- 28 defs; 21 errors. Twenty are signature gaps. The twenty-first is the honest
@@ -141,6 +146,8 @@ name: OAIF typed-boundary check
 #   zero errors under these flags, so admitting them changes no bytes and widens what the gate refuses.
 #   The count the old row carried (``digest_index.py`` 19 defs) is also stale: this tree has 25.
 # * ``oaif/__init__.py`` and ``oaif/native_pins.py`` -- 0 defs and 0 errors each. Not added, even
+#   (the second of those is ``tools/native_pins.py`` since owner decision G-3 on 2026-12-23; the row
+#   states the census of the path as it stood when taken, and the reason it was not added still holds)
 #   though they would pass untouched: the vacuous-pass guard below compares mypy's checked-file count
 #   against the length of ``TYPING_SCOPE``, so admitting a file that governs no definition would
 #   inflate that arithmetic without widening the typed boundary. The scope list stays a list of

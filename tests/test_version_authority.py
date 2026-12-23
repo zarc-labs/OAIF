@@ -34,7 +34,8 @@ import unittest
 from pathlib import Path
 
 import oaif
-from oaif import models, native, wire
+from oaif import models, wire
+from tools import native
 from oaif.contract import ROOT, load
 
 # The release category, read from the packaged authority rather than restated here. Only a site that

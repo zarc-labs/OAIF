@@ -4,7 +4,7 @@ The exchange asserts against the installed parser itself; a differing pin fails 
 rather than skipping, and no generated binding or transport is involved.
 """
 import unittest
-from oaif import native
+from tools import native
 from oaif.contract import ROOT, load, InvalidContract
 
 DOC = load(ROOT / "examples/bindings/observation.yaml")
