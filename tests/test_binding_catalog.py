@@ -7,7 +7,7 @@ import re
 from collections import Counter
 from jsonschema import Draft202012Validator
 from oaif.catalog import (ABSENCE_REFUTED, ALL_PROFILES, DEVICE_BASES, EVIDENCE_BASES,
-                          NOT_ASSESSED, QUALIFIED_BY_DECISION, QUALIFIED_STATES,
+                          NOT_ASSESSED_BY_REFERENCE_TOOL, QUALIFIED_BY_DECISION, QUALIFIED_STATES,
                           entries, evidence_counts, qualification_counts, summary,
                           unqualified_entries)
 from oaif.contract import read_local_schema
@@ -367,7 +367,7 @@ class CatalogChecks(unittest.TestCase):
         self.assertEqual(r["fully_qualified"],derived["fully_qualified"],
                          "fully_qualified stopped being the count of rows that record a decision-"
                          "backed qualification")
-        self.assertEqual(r["qualification"],NOT_ASSESSED,
+        self.assertEqual(r["qualification"],NOT_ASSESSED_BY_REFERENCE_TOOL,
                          "a row now records a qualification state the published register does not "
                          "name, so the aggregate label needs re-reading")
         self.assertEqual(r["executable_slices"],len(ALL_PROFILES))
@@ -397,7 +397,7 @@ class QualificationIsDerived(unittest.TestCase):
                                 if e["qualification_state"] in QUALIFIED_STATES))
         # The measured value at this revision, stated as a measurement of the register: every row
         # records NOT_ASSESSED_BY_REFERENCE_TOOL, so nothing is qualified and the gate stays blocked.
-        self.assertEqual({e["qualification_state"] for e in rows}, {NOT_ASSESSED})
+        self.assertEqual({e["qualification_state"] for e in rows}, {NOT_ASSESSED_BY_REFERENCE_TOOL})
         self.assertEqual(census["fully_qualified"], 0)
         self.assertEqual(census["completion"], "BLOCKED")
 

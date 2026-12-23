@@ -177,7 +177,7 @@ Every module of the package appears exactly once, with its layer and its permitt
 | `payload` | L6 | `contract`, `value`, `wire` |
 | `profile_registry` | L2 | `contract`, `native_pins` |
 | `qualification` | L7 | `catalog`, `contract`, `payload` |
-| `register` | L7 | `baseline`, `contract`, `models` |
+| `register` | L7 | `baseline`, `contract`, `models`, `semantics` |
 | `sdk` | L2 | `contract` |
 | `sdk_emitters` | L3 | `sdk` |
 | `sdk_static` | L4 | `sdk_emitters` |

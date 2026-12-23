@@ -42,7 +42,7 @@ import re
 import subprocess
 
 from . import GRAMMAR_IDENTITY as PROFILE_VERSION
-from . import baseline, models
+from . import baseline, models, semantics
 from .contract import (MAX_BYTES, InvalidContract, canonical, data_path, fail, load, repo_root)
 
 # `git status` walks the index, so a held index.lock or a credential prompt is a stall rather than an
@@ -125,12 +125,12 @@ UNDISPOSED = "PROPOSED_REVIEW_ONLY"
 # The four ways a semantic category can reach an implementation, which is the axis mission section 6
 # is counted over: the pinned wire plan, the restricted model projection, the native API/ABI slice,
 # and the planned targets that exercise none of them yet.
-FAMILIES = ("wire", "model", "native", "planned")
+FAMILIES = semantics.MATRIX_FAMILIES  # one authority: oaif/semantics.py declares the four
 # Section 6's own words for what a binding may do with a semantic: preserve it faithfully, map it
 # conditionally with the conditions stated and verified, map it lossily with the loss enumerated, or
 # refuse it precisely. UNEXERCISED is the fifth the matrix needs: a path nobody ran proves nothing in
-# either direction, and reporting it as a refusal would claim a decision that was never made.
-FAMILY_DISPOSITIONS = ("FAITHFUL", "CONDITIONAL", "LOSSY", "REFUSED", "UNEXERCISED")
+# either direction, and reporting it as a refusal would claim a decision that was never made. Both tuples are bound to the declaration in oaif/semantics.py rather than restated here, so one
+FAMILY_DISPOSITIONS = semantics.FAMILY_DISPOSITIONS  # vocabulary edited on one side only
 # What each verb leaves outstanding inside this repository, stated beside whatever it names outside.
 DISPOSITION_DEBT = {
     "MAPPED_TO_EXISTING": "The candidate requirement this row maps to has no implementation of this "

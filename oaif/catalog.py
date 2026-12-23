@@ -14,10 +14,10 @@ from .contract import data_path,load,structural,fail
 from .profile_registry import (ALL_PROFILES, MODEL_PROFILES, NATIVE_PROFILES, PROFILE_GROUPS,
                                PROFILE_VERSION, WIRE_PROFILES)
 
-# The two closed vocabularies a register row carries beside its state. They are restated here only
-# as the reading rules for ``bindings/catalog.json``; ``schemas/binding-catalog.schema.json`` is the
-# authority on which values a row may hold, and a value outside it fails ``structural`` in entries().
-NOT_ASSESSED="NOT_ASSESSED_BY_REFERENCE_TOOL"
+# The two reading rules a register row carries beside its state, each named for the value it holds:
+# NOT_ASSESSED means something else in oaif/digest_index.py and oaif/tck.py, so this module never
+# binds that name. ``schemas/binding-catalog.schema.json`` remains the authority on admitted values.
+NOT_ASSESSED_BY_REFERENCE_TOOL="NOT_ASSESSED_BY_REFERENCE_TOOL"
 QUALIFIED_BY_DECISION="QUALIFIED_BY_DECISION_RECORD"
 EVIDENCE_BASES=frozenset(("DEVICE_EXERCISED","HOST_BINDING_ONLY","ABSENCE_REFUTED","NO_SLICE_RECORDED"))
 # A row whose recorded proof is the refusal of a dependency the runner does not have refutes that a
@@ -114,7 +114,7 @@ def summary(include_remaining=False) -> dict:
         "wire_slices":len(WIRE_PROFILES),"model_slices":len(MODEL_PROFILES),"native_slices":len(NATIVE_PROFILES),
         "planned_not_tested":len(planned),
         "fully_qualified":qualification["fully_qualified"],"completion":qualification["completion"],
-        "qualification":NOT_ASSESSED if all(e["qualification_state"]==NOT_ASSESSED for e in catalog)
+        "qualification":NOT_ASSESSED_BY_REFERENCE_TOOL if all(e["qualification_state"]==NOT_ASSESSED_BY_REFERENCE_TOOL for e in catalog)
                         else "MIXED_REGISTER_STATES",
         "unqualified_ids":sorted(e["id"] for e in unqualified)}
     r.update(evidence)

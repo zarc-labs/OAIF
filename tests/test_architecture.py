@@ -21,7 +21,7 @@ from oaif.architecture import (ARCHITECTURE_CLASSES, BOUNDARIES, COVERAGE_BASES,
                                REVIEW_STAGES, SUBSTRATES, add_component, check_class_surface,
                                class_persistence, coverage, digest, empty_deployment, known_class,
                                placeable_classes, review)
-from oaif.catalog import NOT_ASSESSED
+from oaif.catalog import NOT_ASSESSED_BY_REFERENCE_TOOL
 from oaif.contract import InvalidContract, ROOT, data_path, load, read_local_schema
 
 # The 29 bullets of mission section 8, in the order the mission states them, each mapped to the class
@@ -222,8 +222,8 @@ class ArchitectureReview(unittest.TestCase):
         self.assertEqual(set(outcome["components"]), {"zone", "ecu"})
         self.assertEqual(outcome["components"]["ecu"]["inside"], "zone")
         self.assertTrue(outcome["components"]["zone"]["assumption"].strip())
-        self.assertEqual(outcome["deployment_conformance"], NOT_ASSESSED)
-        self.assertEqual(outcome["runtime_behaviour"], NOT_ASSESSED)
+        self.assertEqual(outcome["deployment_conformance"], NOT_ASSESSED_BY_REFERENCE_TOOL)
+        self.assertEqual(outcome["runtime_behaviour"], NOT_ASSESSED_BY_REFERENCE_TOOL)
         self.assertEqual(outcome["approval"], "NOT_GRANTED")
 
     def test_every_class_can_be_placed_as_a_root(self):

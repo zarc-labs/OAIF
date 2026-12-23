@@ -21,7 +21,7 @@ as a *describable* architecture, never as a supported or certified platform.
 from __future__ import annotations
 
 from . import GRAMMAR_IDENTITY
-from .catalog import NOT_ASSESSED
+from .catalog import NOT_ASSESSED_BY_REFERENCE_TOOL
 from .composition import state_modes, timing_class_order
 from .contract import check_tree, data_path, digest, fail, load, structural
 
@@ -397,7 +397,7 @@ def class_persistence(name: str) -> bool:
 # What a coverage row may claim, and what evidence a claim may rest on. Both are deliberately below
 # anything an approval could read: the strongest state here still says OAIF described the class.
 COVERAGE_STATES = ("DECLARED_ONLY", "MODELLED", "EXERCISED")
-COVERAGE_BASES = (NOT_ASSESSED, "reference tool executed", "host build executed")
+COVERAGE_BASES = (NOT_ASSESSED_BY_REFERENCE_TOOL, "reference tool executed", "host build executed")
 
 
 def known_class(name: str, where: str) -> dict:
@@ -652,8 +652,8 @@ def review(deployment: dict, contracts: dict[str, dict] | None = None) -> dict:
         "external_paths": sorted(crossing, key=lambda item: item["component"]),
         # A review that passes has refused contradictions between declarations. It has not run a
         # vehicle, a scheduler or a cloud service, and nothing here admits an implementation.
-        "deployment_conformance": NOT_ASSESSED,
-        "runtime_behaviour": NOT_ASSESSED,
+        "deployment_conformance": NOT_ASSESSED_BY_REFERENCE_TOOL,
+        "runtime_behaviour": NOT_ASSESSED_BY_REFERENCE_TOOL,
         "approval": "NOT_GRANTED",
     }
 
