@@ -129,7 +129,7 @@ jobs:
         run: |
           # The release this slice runs against, every header that release needs at compile time, the
           # SHA-256 and byte count each fetched file must match, and the native library glob the wheel
-          # carries are written once, in oaif/native_pins.py, and read from that record below. Restating
+          # carries are written once, in tools/native_pins.py, and read from that record below. Restating
           # any of them here would leave two sources of truth for one release: a version bump performed
           # in the requirements file alone would make this step fetch the previous release's headers and
           # the review peer glob the previous release's library, and both would pass. The check command
@@ -138,14 +138,14 @@ jobs:
           mkdir -p "$RUNNER_TEMP/oaif-ort"
           while read -r url name; do
             curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' "$url" -o "$RUNNER_TEMP/oaif-ort/$name" || exit 1
-          done < <(python -c 'from oaif.native_pins import ONNXRUNTIME_SDK_INPUT as ort; print(ort["header_url"], ort["header_name"]); [print(row["url"], name) for name, row in sorted(ort["include_siblings"].items())]')
+          done < <(python -c 'from tools.native_pins import ONNXRUNTIME_SDK_INPUT as ort; print(ort["header_url"], ort["header_name"]); [print(row["url"], name) for name, row in sorted(ort["include_siblings"].items())]')
           python - <<'PY'
           import hashlib
           import os
           import pathlib
           import sys
 
-          from oaif.native_pins import ONNXRUNTIME_SDK_INPUT as ort
+          from tools.native_pins import ONNXRUNTIME_SDK_INPUT as ort
 
           root = pathlib.Path(os.environ["RUNNER_TEMP"], "oaif-ort")
           wanted = {ort["header_name"]: (ort["header_url"], ort["header_sha256"], ort["header_bytes"])}
@@ -160,18 +160,18 @@ jobs:
               digest = hashlib.sha256(data).hexdigest()
               if digest != want_digest or len(data) != want_bytes:
                   print(f"OAIF ONNX Runtime input {name} from {url} is {digest} over {len(data)} "
-                        f"bytes, oaif/native_pins.py records {want_digest} over {want_bytes}",
+                        f"bytes, tools/native_pins.py records {want_digest} over {want_bytes}",
                         file=sys.stderr)
                   sys.exit(1)
               print(f"OAIF ONNX Runtime input matches its record: {ort['version']} {name} "
                     f"{len(data)} bytes {digest}")
           PY
           echo "OAIF_ORT_INCLUDE=$RUNNER_TEMP/oaif-ort" >> "$GITHUB_ENV"
-          echo "OAIF_ORT_LIB=$(python -c 'from importlib.util import find_spec; from pathlib import Path; from oaif.native_pins import ONNXRUNTIME_SDK_INPUT as ort; print(next((Path(find_spec("onnxruntime").origin).parent / "capi").glob(ort["library_glob"])))')" >> "$GITHUB_ENV"
+          echo "OAIF_ORT_LIB=$(python -c 'from importlib.util import find_spec; from pathlib import Path; from tools.native_pins import ONNXRUNTIME_SDK_INPUT as ort; print(next((Path(find_spec("onnxruntime").origin).parent / "capi").glob(ort["library_glob"])))')" >> "$GITHUB_ENV"
       - name: Acquire pinned Arrow C and FMI 3 test headers
         run: |
           # Which header to fetch, where the runner puts it, and what its SHA-256 must be are written
-          # once, in oaif/native_pins.py, and read from those records below -- the same shape the ONNX
+          # once, in tools/native_pins.py, and read from those records below -- the same shape the ONNX
           # Runtime step above uses for its own record. A digest restated here would be a second source
           # of truth for one revision: the step could then be seen enforcing a value the record no
           # longer declares, and the record is what a reviewer reads. The rows are written by a plain
@@ -179,7 +179,7 @@ jobs:
           # substitution reads nothing and exits zero when its producer fails: on this step's exit
           # status depend a record that no longer imports and a record that declares no row.
           rows="$RUNNER_TEMP/oaif-native-header-rows.txt"
-          python -c 'from oaif.native_pins import ARROW_C_SDK_INPUT as ac, FMI3_SDK_INPUT as fmi; records=[(r["include_dir"] + "/" + p, h["url"], h["sha256"]) for r in (ac, fmi) for p, h in sorted(r["headers"].items())]; records or exit("oaif/native_pins.py declares no native header row to fetch"); [print(*row) for row in records]' > "$rows"
+          python -c 'from tools.native_pins import ARROW_C_SDK_INPUT as ac, FMI3_SDK_INPUT as fmi; records=[(r["include_dir"] + "/" + p, h["url"], h["sha256"]) for r in (ac, fmi) for p, h in sorted(r["headers"].items())]; records or exit("tools/native_pins.py declares no native header row to fetch"); [print(*row) for row in records]' > "$rows"
           while read -r path url digest; do
             mkdir -p "$RUNNER_TEMP/$(dirname "$path")"
             curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --proto '=https' "$url" -o "$RUNNER_TEMP/$path" || exit 1

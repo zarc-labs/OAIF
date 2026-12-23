@@ -53,7 +53,8 @@ name: OAIF candidate coverage report
 # (`build-essential`, `libhdf5-dev`, `openmpi-*`), the ONNX Runtime / Arrow / FMI test-header intake,
 # and the pinned Node.js test peer. Those steps carry fetched-input digests that belong to the verdict
 # job, and copying them here would put a second copy of one release record in the tree -- the exact
-# duplication `oaif/native_pins.py` exists to prevent. The consequence is printed in every report this
+# duplication tools/native_pins.py exists to prevent (the record moved out of the package as of
+# owner decision G-3 on 2026-12-23. The consequence is printed in every report this
 # job writes: a test that needs one of those inputs fails here, its name is listed, and the lines only
 # it reaches stay uncovered. That is a scope boundary of THIS job, not a finding about the suite, and
 # it is why the consolidated verdict stays the only verdict.
@@ -475,7 +476,11 @@ jobs:
               "oaif/qualification.py": "qualification assess/template and the secure artifact intake",
               "oaif/__main__.py": "the CLI dispatch surface specification/engineering-guide.md documents",
               "oaif/status.py": "the generator behind the published surface in publish.yml",
-              "oaif/native_pins.py": "the single release record the native header intake reads",
+              # Moved out of the measured root with owner decision G-3 (2026-12-23). Kept on this list
+              # rather than dropped, so the row below reads NOT REPORTED for a named reason instead of
+              # the critical-path census quietly losing a member: the module still holds the single
+              # release record the header intake reads, and it is no longer covered by source = oaif.
+              "tools/native_pins.py": "the single release record the native header intake reads; outside the measured source root, so NOT REPORTED here",
               "oaif/catalog.py": "the counts governance/verification.md and test_spec_claims bind",
           }
 
@@ -593,7 +598,10 @@ jobs:
               "",
               "## Declared scope, and every exclusion with its reason",
               "",
-              "1. **Measured source: `oaif/` only** (`source = oaif` in `.coveragerc`). The metric is how "
+              "1. **Measured source: `oaif/` only** (`source = oaif` in `.coveragerc`). Since owner "
+              "decision G-3 (2026-12-23) that subject no longer contains the native lane, which moved "
+              "to tools/, so nothing under tools/ is instrumented by this job and the lane appears in "
+              "this report as a named gap rather than as a percentage. The metric is how "
               "much of the shipped package the suite executes. `tests/*.py` and `tests/peers/*.py` are "
               "excluded because the test code's own coverage cannot inform a release decision, and "
               "`specification`, `schemas`, `governance`, `bindings`, `examples`, `conformance` and "
@@ -618,7 +626,11 @@ jobs:
               f"`verify.yml` provisions, so the tests that need them fail here and the code only they "
               f"reach stays uncovered. That is a scope boundary and it is why the consolidated verdict "
               f"remains the only verdict. Modules with such tests are listed below; "
-              f"`oaif/native.py` in particular is measured BELOW its verdict-day reach.",
+              f"and the native slices are measured NOT AT ALL here rather than merely below their "
+              f"verdict-day reach: owner decision G-3 (2026-12-23) moved the lane out of the measured "
+              f"root into tools/, which this job does not instrument. What this sentence claimed until "
+              f"that date -- that the facade was measured, just under-reached -- was true of that "
+              f"revision, so it is superseded here rather than erased.",
               "",
               "## Critical paths named for review",
               "",

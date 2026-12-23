@@ -70,6 +70,12 @@
 # than asserted here. Campaign trailer `FAILED (failures=9, errors=124)` over 559 collected tests;
 # on this host every one of those 133 blocks is an environment delta, not a suite defect: the
 # vendor-SDK native cases (so `oaif/native.py` reads 6.5% of its 4435 statements here, most of it
+# NOTE 2026-12-23: the sentence above is a dated measurement of that path at the revision it names.
+# Owner decision G-3 quarantined the native lane out of the package into tools/ on that date, so the
+# figure is no longer reproducible from that path, and the lane is not instrumented at all by
+# this configuration, which keeps source = oaif: the metric is the shipped package. The 4435
+# statements are now 22 modules totalling 7,248 lines under tools/; their execution is evidenced by
+# the native campaign in the consolidated verdict job, not by a percentage measured here.
 # the slice bodies the SDKs drive), the assurance/qualification cases whose secure artifact intake
 # requires platform no-follow support this OS refuses, and one loader error for the verification-
 # only `websockets` pin that is not installed here. The checker-integrity modules, reading the
