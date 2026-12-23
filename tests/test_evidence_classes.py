@@ -34,11 +34,12 @@ from pathlib import Path
 # the traceability census reads tests/test_*.py as raw text and reads a `def test_` inside a
 # string literal as a definition the loader can never collect.
 try:
-    from evidence_class_samples import (BEHAVIOURAL_SAMPLE, DELEGATED_SAMPLE, EMPTY_SAMPLE,
-                                        REFUSAL_SAMPLE, STATIC_SAMPLE)
+    from evidence_class_samples import (BEHAVIOURAL_SAMPLE, BOUNDED_PROBE_SAMPLE, DELEGATED_SAMPLE,
+                                        EMPTY_SAMPLE, REFUSAL_SAMPLE, STATIC_SAMPLE)
 except ImportError:
-    from tests.evidence_class_samples import (BEHAVIOURAL_SAMPLE, DELEGATED_SAMPLE, EMPTY_SAMPLE,
-                                              REFUSAL_SAMPLE, STATIC_SAMPLE)
+    from tests.evidence_class_samples import (BEHAVIOURAL_SAMPLE, BOUNDED_PROBE_SAMPLE,
+                                              DELEGATED_SAMPLE, EMPTY_SAMPLE, REFUSAL_SAMPLE,
+                                              STATIC_SAMPLE)
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ROOT / "tests"
@@ -84,6 +85,14 @@ RECORDED_STATIC_MODULES = {
         "the subject is the reference-tool module inventory, the measured import graph and the "
         "published citations, all read as document text and syntax trees; there is no runtime "
         "behaviour to exercise.",
+    "test_authoring.py":
+        "folded in by owner decision F-6 on 2026-12-23. Its subject is the collection's own authoring "
+        "helper at collection-4.0.0/authoring.py, which reads and re-summarises JSON documents using "
+        "nothing outside the standard library; the module imports no name from the shipped package "
+        "and starts no child process, so under this gate's vocabulary -- behavioural means reaches "
+        "``oaif`` or runs a program -- every method is static. Recording it is a classification, not "
+        "an exemption: the module does execute repository code, just the collection's rather than "
+        "the checker's, and this gate does not count that as behaviour.",
     "test_evidence_classes.py":
         "the subject is this classifier: the evidence classes of the suite are read as syntax "
         "trees, so the module that counts the classes is itself counted as static. That is not an "
@@ -231,6 +240,46 @@ def defines_oaf(node):
         alias.name.split(".")[0] == OAF for alias in node.names)
 
 
+def bounded_probe_helpers():
+    """Names in ``tests/probe_bounds.py`` that hand work to a child process.
+
+    The bounded runner exists so no suite calls ``subprocess`` directly, and the classifier keyed on
+    the literal ``subprocess.`` attribute, so routing a probe through the helper hid it: the moved
+    dialect suites read as wholly static after owner decision F-6 folded them in, which understates
+    the behavioural class exactly as an unbounded call would overstate the wall clock. The names are
+    read from the helper module rather than listed here, so a rename follows and a new wrapper is
+    picked up without an edit.
+
+    The rule is a fixed point over that module's own calls: a function that reaches ``subprocess``
+    directly, plus any function that calls one. ``command_text`` is excluded by that test, because it
+    formats an argv and starts nothing.
+    """
+    path = TESTS / "probe_bounds.py"
+    if not path.is_file():
+        raise AssertionError("the bounded runner is no longer where the classifier says it is")
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    bodies = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+    starts = {name for name, node in bodies.items()
+              for call in ast.walk(node)
+              if isinstance(call, ast.Attribute)
+              and isinstance(call.value, ast.Name) and call.value.id == "subprocess"}
+    changed = True
+    while changed:
+        changed = False
+        for name, node in bodies.items():
+            if name in starts:
+                continue
+            if any(isinstance(call, ast.Name) and call.id in starts for call in ast.walk(node)):
+                starts.add(name)
+                changed = True
+    if not starts:
+        raise AssertionError("the bounded runner exposes no child-process entry point to classify")
+    return starts
+
+
+PROBE_HELPERS = bounded_probe_helpers()
+
+
 def starts_a_process(node):
     """True when this node hands work to a program, and False for read-only git plumbing.
 
@@ -239,10 +288,15 @@ def starts_a_process(node):
     which is evidence about text obtained by a helper rather than a behaviour of the package. The
     distinction is drawn on the literal first argument, so a computed command line counts as
     execution -- the conservative direction, since it can only overstate the behavioural class.
+    A call that reaches the same child through ``tests/probe_bounds.py`` counts the same way as the
+    direct call it replaced; the exemption and the conservatism travel with the route.
     """
-    if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
-            and isinstance(node.func.value, ast.Name)
-            and node.func.value.id == "subprocess" and node.args):
+    if not (isinstance(node, ast.Call) and node.args):
+        return None
+    func = node.func
+    spelled = (isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name)
+               and func.value.id == "subprocess")
+    if not (spelled or (isinstance(func, ast.Name) and func.id in PROBE_HELPERS)):
         return None
     first = node.args[0]
     if isinstance(first, (ast.List, ast.Tuple)):
@@ -417,7 +471,8 @@ class EvidenceClasses(unittest.TestCase):
         for klass, count in sorted(counts.items()):
             self.assertGreater(count, 0, f"no {klass} test method exists; the split is meaningless")
         # Positive controls: the classifier is shown to call a method that runs the checker, a
-        # method that only reads text, and a method that reaches the checker through a helper. The
+        # method that only reads text, a method that reaches the checker through a helper, and a
+        # probe that reaches its child through the bounded runner. The
         # last two are what stop the split from being a tautology: a reader that called everything
         # behavioural, or everything static, would still report a nonzero count in both classes.
         self.assertEqual(classify(ast.parse(BEHAVIOURAL_SAMPLE)),
@@ -428,6 +483,12 @@ class EvidenceClasses(unittest.TestCase):
                          [("Sample.test_via_a_helper", "behavioural")],
                          "a method that reaches the checker through a helper is not seen as "
                          "behavioural, so the transitive body is not being followed")
+        self.assertEqual(classify(ast.parse(BOUNDED_PROBE_SAMPLE)),
+                         [("Sample.test_hands_work_to_a_peer_program", "behavioural"),
+                          ("Sample.test_reads_committed_objects", "static")],
+                         "control: a probe that reaches its child through the bounded runner is not "
+                         "classified, so the runner hides execution from the split -- and the "
+                         "read-only git exemption must survive the same route")
         static_modules = sorted(module for module, methods in classes.items()
                                 if all(k == "static" for k in methods.values()))
         self.assertEqual(sorted(set(static_modules) - set(RECORDED_STATIC_MODULES)), [],

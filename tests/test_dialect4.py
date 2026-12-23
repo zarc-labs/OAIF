@@ -12,12 +12,13 @@ import builtins
 import copy
 import json
 import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 import types
+
+from probe_bounds import run_bounded
 
 ROOT = Path(__file__).resolve().parent.parent
 DIALECT = ROOT / "collection-4.0.0" / "dialect4"
@@ -171,7 +172,10 @@ class DialectTests(unittest.TestCase):
             script += "const cases = " + json.dumps(examples) + ";\n"
             script += "for (const [value, expected] of cases) { let accepted=true; try { validateObservation('needs', value); } catch { accepted=false; } if (accepted!==expected) throw new Error('cardinality mismatch'); }"
             (path / "test.mjs").write_text(script, encoding="utf-8")
-            subprocess.run([node, str(path / "test.mjs")], capture_output=True, text=True, check=True)
+            done = run_bounded([node, str(path / "test.mjs")], capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0,
+                             "the node cardinality probe exited " + str(done.returncode)
+                             + ": " + (done.stderr or "")[-400:])
 
     def test_unicode_character_cardinality(self):
         doc = {
@@ -212,7 +216,10 @@ class DialectTests(unittest.TestCase):
             script += "const cases = " + json.dumps(examples) + ";\n"
             script += "for (const [value, expected] of cases) { let accepted=true; try { validateObservation('label', value); } catch { accepted=false; } if (accepted!==expected) throw new Error('character cardinality mismatch'); }"
             (path / "test.mjs").write_text(script, encoding="utf-8")
-            subprocess.run([node, str(path / "test.mjs")], capture_output=True, text=True, check=True)
+            done = run_bounded([node, str(path / "test.mjs")], capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0,
+                             "the node cardinality probe exited " + str(done.returncode)
+                             + ": " + (done.stderr or "")[-400:])
 
     def test_loss_refusal(self):
         d=read_json(self.paths[0])
@@ -253,7 +260,9 @@ class DialectTests(unittest.TestCase):
             script="const modules = "+json.dumps(modules)+";\n"
             script+="import {readFileSync} from 'node:fs'; const fixtures=JSON.parse(readFileSync(new URL('./fixtures.json',import.meta.url))); for (const name of modules) { const m=await import('./'+name); for (const k of Object.keys(m.declaration.interactions)) { if (JSON.stringify(m.interaction(k)) !== JSON.stringify(m.declaration.interactions[k])) throw new Error(k); if (Object.hasOwn(fixtures[name],k)) { const v=fixtures[name][k]; m.validateObservation(k,v); let rejected=false; try { m.validateObservation(k,{...v,unexpected:true}); } catch { rejected=true; } if (!rejected) throw new Error('invalid observation admitted'); } } }\nconsole.log(modules.length);\n"
             (path/"test.mjs").write_text(script,encoding="utf-8")
-            result=subprocess.run([node,str(path/"test.mjs")],capture_output=True,text=True,check=True)
+            result=run_bounded([node,str(path/"test.mjs")],capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,"the node declaration-parity probe exited "
+                             + str(result.returncode) + ": " + (result.stderr or "")[-400:])
             self.assertEqual(result.stdout.strip(),"26")
 
     def test_study_provider(self):

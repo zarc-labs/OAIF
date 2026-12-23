@@ -33,7 +33,7 @@ def card(doc: dict[str, Any]) -> None:
 def build_parser() -> tuple[argparse.ArgumentParser, argparse._SubParsersAction]:
     # The single place a subcommand is registered; tests/test_cli_surface.py derives the
     # expected surface from the modules and requires a branch for every registered command.
-    parser = argparse.ArgumentParser(description=f"OAIF {__version__} candidate authoring checker")
+    parser = argparse.ArgumentParser(description=f"OAIF {__version__} candidate authoring checker", epilog="", formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     for cmd in ("validate","inspect","normalize","card","compare","binding","value"):
         p = sub.add_parser(cmd)
@@ -91,7 +91,7 @@ def build_parser() -> tuple[argparse.ArgumentParser, argparse._SubParsersAction]
     p.add_argument("--all",action="store_true",help="also list rows already reported complete")
     sub.add_parser("register-verify")
     sub.add_parser("register-build")
-    return parser, sub
+    parser.epilog = _scope_epilog(sub.choices); return parser, sub  # the F-5 split, read from this parser's own registration
 
 
 def index_entries(record: dict[str, Any]) -> dict[str, Any]:
@@ -342,6 +342,50 @@ def main(argv: list[str] | None = None) -> int:
         # not defects: a traceback would bury the reason under interpreter frames.
         print(f"OAIF I/O refused: {exc}",file=sys.stderr)
         return 2
+
+# The whole self-record group, named command by command. Every registered command not listed here is
+# specification surface. A command belongs here when its subject is a record this repository keeps
+# about itself rather than a document the caller brings to be checked: the freeze manifest reader and
+# writer, the completion register trio, the binding target catalog summary together with the
+# qualification pair that bind every report to that catalog's digest, the architecture-coverage census
+# of what OAIF has described, and the digest index over OAIF's own normative artifacts.
+#
+# Owner decision F-5 of 2026-12-22 kept all of them in this parser and settled the question by naming
+# the split instead of moving files, because a command that maintains this repository's own gates is
+# still a command an engineer of this repository runs. Nothing here is a specification obligation:
+# no group member is part of the surface a consumer implements against, and none of their verdicts
+# qualifies, approves or certifies an implementation outside this repository.
+# specification/engineering-guide.md states the same split, group by group, with the reason.
+#
+# These two declarations sit after main() rather than above build_parser because five committed
+# records cite this file by line number (:6, :13, :67, :158, :306, the last of them content-pinned in
+# tests/test_architecture_inventory.py), and inserting ahead of them would rot those citations.
+SELF_RECORD_COMMANDS = ("architecture-coverage", "baseline-build", "baseline-verify",
+                        "binding-catalog", "digest-index", "digest-index-pins",
+                        "digest-index-verify", "qualification-assess", "qualification-template",
+                        "register-build", "register-summary", "register-verify")
+
+def _scope_epilog(choices) -> str:
+    """The two-surface statement --help prints, counted from this parser's own registrations."""
+    self_record = sorted(set(choices) & set(SELF_RECORD_COMMANDS))
+    spec = sorted(set(choices) - set(SELF_RECORD_COMMANDS))
+    unknown = sorted(set(SELF_RECORD_COMMANDS) - set(choices))
+    if unknown:
+        raise SystemExit(f"oaif: SELF_RECORD_COMMANDS names {unknown}, which this parser registers not")
+    return (f"\nTwo surfaces share this parser ({len(choices)} commands). Neither is hidden here;\n"
+            "both are named, so a reader can tell which side of the line a result came from.\n"
+            f"\nSpecification surface -- {len(spec)} commands. Each resolves a document the caller\n"
+            "brings (a contract, binding, review value, offer, requirement, composition, deployment,\n"
+            "plan, projection, envelope or report) against the specification. A consumer implementing\n"
+            "OAIF works in this group:\n  " + ", ".join(spec)
+            + f"\n\nSelf-record and gate bookkeeping -- {len(self_record)} commands. Each reads or writes a\n"
+            "record this repository maintains about itself: the freeze manifest, the completion\n"
+            "register trio, the binding target catalog and the qualification pair bound to its digest,\n"
+            "the architecture-coverage table, and the digest index over OAIF's own normative artifacts.\n"
+            "This group is NOT part of the specification surface a consumer implements against, and\n"
+            "nothing it prints qualifies, approves or certifies any implementation outside this\n"
+            "repository:\n  " + ", ".join(self_record)
+            + "\n\nspecification/engineering-guide.md states the same split with the reason per group.")
 
 if __name__ == "__main__":
     raise SystemExit(main())

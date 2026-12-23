@@ -182,13 +182,22 @@ jobs:
         # of them is qualified as portable by this list. The cell results say what a cell did, and a
         # module that fails on a non-Linux cell for a reason the checker itself declares becomes a
         # declared exclusion with that reason, which is the only other answer the gate accepts.
+        # The five modules owner decision F-6 folded out of the collection on 2026-12-23
+        # (``test_authoring``, ``test_behavior``, ``test_dialect4``, ``test_engineering``,
+        # ``test_layout``) joined the same way. They reach their dialect fixtures by bare name through
+        # a ``sys.path`` insertion the module itself restores, so the census behind that measurement
+        # now reads in-tree import roots from the committed tree instead of from a two-word literal;
+        # the controls in the gate pin that a pinned distribution and an absent name are both still
+        # refused, so the fold widened what is explained, not what is allowed.
         run: |
           status=0
           for module in \
             test_architecture \
             test_architecture_inventory \
             test_artifact_classes \
+            test_authoring \
             test_baseline \
+            test_behavior \
             test_binding_catalog \
             test_canonicalisation_differential \
             test_capability_matrix \
@@ -204,7 +213,9 @@ jobs:
             test_contract_facets \
             test_contract_semantics \
             test_dds_semantics \
+            test_dialect4 \
             test_digest_index \
+            test_engineering \
             test_evidence_classes \
             test_evidence_retention \
             test_extensions \
@@ -215,6 +226,7 @@ jobs:
             test_interop_matching_semantics \
             test_interop_records \
             test_layer_contract \
+            test_layout \
             test_model_bindings \
             test_model_projection \
             test_native_slice_ceremony \

@@ -18,6 +18,7 @@ engineering disposition and this suite reports refusals, never permissions.
 import ast
 import inspect
 import json
+import os
 import re
 import subprocess
 import sys
@@ -90,6 +91,40 @@ VERIFICATION_PINS = ROOT / "requirements-verification.txt"
 # ``from tests.probe_bounds import ...`` names the directory, not a distribution, and ``oaif`` is
 # this package. Neither is something a portable cell can be missing.
 FIRST_PARTY = {"oaif", "tests"}
+
+
+def tracked_module_roots():
+    """Import names the repository itself provides outside ``tests/`` and ``oaif/``.
+
+    The portable census asks whether a module reaches a distribution ``requirements.txt`` does not
+    pin. A bare name that resolves to a committed ``.py`` in this tree is not such a distribution:
+    it is content the checkout already places, and ``collection-4.0.0/dialect4`` plus
+    ``collection-4.0.0/test_fixtures`` hold several (``model``, ``project``, ``sdk``, ``bindings``,
+    ``conformance``, ``file_formats``, ``study_provider``, ``behavior``). Owner decision F-6 of
+    2026-12-23 folded the suites that import them by those bare names into ``tests/``, so the
+    question "does this module need an unpinned install?" now has to be answered by looking at the
+    tree rather than by a two-word literal.
+
+    The set is derived from filenames, which is exactly its weakness: it cannot tell a committed
+    ``yaml.py`` from the PyPI distribution spelled ``yaml``. That is why the refusal in
+    ``test_cli_portable_matrix_accounts_for_every_test_module`` keeps a control pinning a real
+    distribution name, and why this scan excludes ``tests`` and ``oaif`` -- the two trees whose
+    names the literal already owns -- so nothing here widens what was already accepted.
+    """
+    roots = set()
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        relative = Path(dirpath).relative_to(ROOT)
+        if relative.parts and relative.parts[0] in {"tests", "oaif", ".git", "build", "dist"}:
+            dirnames[:] = []
+            continue
+        dirnames[:] = [d for d in dirnames if d != "__pycache__"]
+        for filename in filenames:
+            if filename.endswith(".py") and filename != "__init__.py":
+                roots.add(filename[:-3])
+    return roots
+
+
+IN_TREE_ROOTS = tracked_module_roots()
 # The one import name in this suite that differs from the distribution pip installs.
 IMPORT_ALIAS = {"yaml": "pyyaml"}
 NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
@@ -148,7 +183,8 @@ def beyond_runtime_pins(stem, imports, stdlib, runtime):
                 if root not in seen:
                     seen.add(root)
                     stack.append(root)
-            elif root not in stdlib and root not in FIRST_PARTY and dist_name(root) not in runtime:
+            elif (root not in stdlib and root not in FIRST_PARTY and root not in IN_TREE_ROOTS
+                  and dist_name(root) not in runtime):
                 beyond.add(dist_name(root))
     return beyond
 
@@ -773,6 +809,55 @@ class CliSurface(unittest.TestCase):
                                 f"the guide omits the mandatory flags {sorted(mandatory - flags)} "
                                 f"from {command}")
 
+    def test_cli_two_surfaces_are_one_declared_fact(self):
+        """Owner decision F-5: the split is derived once and printed twice, never copied three times.
+
+        ``oaif/__main__.py`` names the self-record group in one tuple, the checker's ``--help`` renders
+        both groups from the parser's own registrations, and this guide states the division in prose.
+        Three places can disagree, and a reader of any of them would then be told a different boundary,
+        so all three are compared here: every declared self-record name must be a command the parser
+        registers, the two groups must exhaust the registered set without overlapping, the epilog must
+        carry both counts and every name, and the guide's two lists must equal the derived sets with
+        the counts it states.
+        """
+        registered = set(self.registered)
+        self_record = set(cli.SELF_RECORD_COMMANDS)
+        self.assertEqual(sorted(self_record - registered), [],
+                         "the self-record declaration names a command this parser never registers")
+        spec = registered - self_record
+        self.assertTrue(spec and self_record, "one surface is empty, so the split states nothing")
+        self.assertEqual(len(registered), len(spec) + len(self_record),
+                         "the two groups do not partition the registered command set")
+        help_text = cli.build_parser()[0].format_help()
+        self.assertIn(f"Two surfaces share this parser ({len(registered)} commands)", help_text,
+                      "--help no longer states the split")
+        self.assertIn(f"Specification surface -- {len(spec)} commands", help_text)
+        self.assertIn(f"Self-record and gate bookkeeping -- {len(self_record)} commands", help_text)
+        for name in sorted(self_record | spec):
+            self.assertIn(name, help_text, f"--help omits {name} from both groups")
+        guide = GUIDE.read_text(encoding="utf-8")
+        self.assertEqual(len(guide.split("### Two surfaces inside one parser")), 2,
+                         "the guide does not state the split exactly once")
+        region = guide.split("### Two surfaces inside one parser", 1)[1]
+        region = region.split("The records they touch", 1)[0]
+        self.assertEqual(len(region.split("**Self-record")), 2,
+                         "the guide's specification-surface list runs on with no self-record group")
+
+        def stated(part):
+            """The count the guide prints for one group, and the command names it lists beside it."""
+            number = re.search(r"-- (\d+) commands", part)
+            return (int(number.group(1)) if number else None,
+                    set(re.findall(r"`([a-z][a-z0-9-]*)`", part)))
+
+        self_part = region.split("**Self-record", 1)[1]
+        spec_part = region.split("**Self-record", 1)[0].split("**Specification surface", 1)[1]
+        self.assertEqual(stated("**Self-record" + self_part), (len(self_record), self_record),
+                         "the guide's self-record list is not the declared set, or states a count "
+                         "the tuple does not carry")
+        self.assertEqual(stated(spec_part), (len(spec), spec),
+                         "the guide's specification-surface list is not the derived set, or states a "
+                         "count the parser does not register")
+
     def test_cli_offer_requirement_and_match_execute(self):
         doc, binding, offer, need = review_records()
         self.assertTrue(doc["members"] and offer["capabilities"], "no optional member to advertise")
@@ -1171,6 +1256,26 @@ class CliSurface(unittest.TestCase):
                                  f"{name} is in the portable loop but reaches a distribution "
                                  "requirements.txt does not pin, so a cell that installs only that "
                                  "file cannot run it")
+
+        # Three controls for the in-tree exemption the census consults, since it is the one part of
+        # this gate that a fold could weaken rather than strengthen.
+        self.assertNotIn("jsonschema", IN_TREE_ROOTS,
+                         "control: a distribution requirements.txt pins is also the stem of a "
+                         "committed .py outside tests/ and oaif/, so the in-tree exemption has "
+                         "started swallowing installs and the loop check above proves nothing")
+        self.assertNotIn("websockets", IN_TREE_ROOTS,
+                         "control: the same for the verification-only pin the wire-interop module is "
+                         "declared out of the portable lane for")
+        absent = {"test_synthetic_absent": {"totally_absent_distribution"}}
+        self.assertEqual(
+            beyond_runtime_pins("test_synthetic_absent", absent, set(sys.stdlib_module_names),
+                                runtime),
+            {"totally-absent-distribution"},
+            "control: a bare name no committed file provides must still read as an unpinned "
+            "distribution, or the exemption hides a real requirement")
+        self.assertTrue({"model", "project", "conformance"} <= IN_TREE_ROOTS,
+                        "control: the fixture roots the folded suites import by bare name are no "
+                        "longer where this census reads them, so their loop membership is unexplained")
 
         removed = text.replace("            test_baseline \\\n", "")
         self.assertIn("test_baseline", portable_scope(removed, modules, imports, stdlib, runtime,

@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-import subprocess
 import sys
 import unittest
+
+from probe_bounds import run_bounded
 
 ROOT = Path(__file__).resolve().parent.parent
 _PATH_BEFORE = list(sys.path)
@@ -114,10 +115,13 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual((engineering["format"], engineering["revision"]), (FORMAT, REVISION))
 
     def test_cli_version(self):
-        result = subprocess.run(
+        result = run_bounded(
             [sys.executable, "-B", str(HERE / "dialect4/cli.py"), "--version"],
-            check=True, capture_output=True, text=True,
+            capture_output=True, text=True,
         )
+        self.assertEqual(result.returncode, 0,
+                         "the dialect CLI refused to report its version: "
+                         + (result.stderr or "")[-400:])
         self.assertEqual(result.stdout.strip(), FORMAT)
 
 

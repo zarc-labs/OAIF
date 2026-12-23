@@ -6,7 +6,7 @@
 ;;
 ;; Contract  : org.example.structured_data 1.0.0
 ;; Digest    : 560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05
-;; Source    : examples/structured_data.yaml
+;; Source    : examples/structured_data.yaml -- scope DECLARED_DEMO_OF_ONE_EXAMPLE_CONTRACT: one example contract is projected, no collection identity is emitted, and no kit claims equivalence or qualification
 ;; Format    : oaif.sdk/4.0.0
 ;; Note      : WebAssembly text format. The core value model carries i32, i64, f32 and v128 only: no string, list, map, nullable or record type exists, so the contract's structured declarations cannot be declared and every such construct is refused by name. No wat assembler exists on this host, so the module is not assembled or run.
 ;;

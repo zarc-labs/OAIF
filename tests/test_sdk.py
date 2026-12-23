@@ -19,13 +19,15 @@ from probe_bounds import run_bounded
 
 from oaif import register
 from oaif.contract import InvalidContract, canonical, data_path, digest
-from oaif.sdk import (BY_SLUG, LANGUAGES, RECORD_NAME, ROUND_TRIP_CARRIER, SDK_FORMAT,
+from oaif.sdk import (BY_SLUG, COLLECTION_NAMESPACE, LANGUAGES, RECORD_NAME, ROUND_TRIP_CARRIER,
+                      SCOPE_CLASS, SDK_FORMAT,
                       SOURCE_CONTRACT, SOURCE_VALUE, _check_literal, build_tree, carrier_of,
                       contract_surface, manifest_bytes, normalise_value, resolve,
-                      roundtrip_shape, sha256_hex, spell, verify_tree)
+                      roundtrip_shape, scope_of, sha256_hex, spell, verify_tree)
 
 ROOT = Path(__file__).resolve().parents[1]
 SDK_DIR = ROOT / "sdk"
+COLLECTION_DIR = ROOT / "collection-4.0.0" / "contracts"
 CANONICAL_OCTETS = len(canonical(json.loads(
     (ROOT / SOURCE_VALUE).read_bytes().decode("utf-8"))))
 
@@ -150,6 +152,56 @@ class SdkTrees(unittest.TestCase):
                 limbs = {row["limb"] for row in record["not_expressed"]}
                 self.assertEqual(limbs, {"profiles", "facets", "extensions", "description"},
                                  f"{slug}: the not-expressed limbs drifted from the mission's")
+
+    def test_every_tree_declares_the_single_contract_scope(self):
+        """Owner decision F-2: the demo scope is an emitted fact of the tree, not prose about it.
+
+        Three limbs. Every committed manifest carries the generator's own scope block, byte for byte
+        the same for all thirteen trees. Every tree also states the scope class in exactly one of the
+        sources it emits, which is the header a reader opens before the manifest. And no identity the
+        interface collection declares reaches a tree: the contract identities under
+        collection-4.0.0/contracts/ are read at run time and required absent from every committed
+        file, with the example contract's own id required present in the same scan so the probe is
+        shown to see a presence before it is trusted with an absence.
+        """
+        expected = scope_of(self.doc, SOURCE_CONTRACT)
+        self.assertEqual(expected["class"], SCOPE_CLASS)
+        contracts = sorted(json.loads((COLLECTION_DIR / name).read_text(encoding="utf-8"))["id"]
+                           for name in sorted(p.name for p in COLLECTION_DIR.glob("*.json")))
+        self.assertTrue(contracts, "no collection contract identity was found for the absence probe")
+        self.assertEqual(len(contracts), len(set(contracts)),
+                         "the collection identities are not distinct, so counting them would count "
+                         "files rather than identities")
+        self.assertTrue(all(c.startswith(COLLECTION_NAMESPACE) for c in contracts),
+                        "an identity outside the collection namespace was read into the census")
+        self.assertNotIn(self.doc["id"], contracts,
+                         "the source contract is itself in the collection, so the scope it declares "
+                         "would no longer be the limit F-2 states")
+        for slug, (files, record) in self.trees.items():
+            with self.subTest(slug=slug):
+                self.assertEqual(record["scope"], expected,
+                                 f"{slug}: the committed scope declaration is not the one the "
+                                 "generator states, so the trees do not declare one scope")
+                self.assertEqual(record["scope"]["contracts_projected"], 1)
+                self.assertEqual(record["scope"]["collection_identities_projected"], 0)
+                self.assertEqual(record["scope"]["projected_from"]["id"], self.doc["id"])
+                self.assertEqual(record["contract"]["id"], self.doc["id"])
+                self.assertEqual(record["contract"]["source"], SOURCE_CONTRACT)
+                carriers = sorted(name for name, body in files.items() if SCOPE_CLASS in body)
+                self.assertEqual(len(carriers), 1,
+                                 f"{slug}: {len(carriers)} emitted sources state the scope class, "
+                                 f"expected the one header in {carriers}")
+                # The presence control and the absence census run over one concatenated scan, so the
+                # block below is shown to see the example contract's identity before it is trusted
+                # with the claim that no collection identity is in it.
+                blob = "".join(files[name] for name in sorted(files)) + json.dumps(record)
+                self.assertIn(self.doc["id"], blob,
+                              f"{slug}: the scan that reports the collection absent does not even "
+                              "find the contract the tree was generated from")
+                for identity in contracts:
+                    self.assertNotIn(identity, blob,
+                                     f"{slug}: a tree carries a collection contract identity, which "
+                                     "the emitted scope declaration says none does")
 
     def test_register_joins_every_committed_tree_to_its_row(self):
         """The register's language_sdk rows cite the committed manifests and claim nothing more."""
@@ -408,6 +460,13 @@ class SdkRefusals(unittest.TestCase):
                 record["toolchain"], measured_on_this_host=True))),
             "a round-trip digest that is not the value's": (files, dict(record, round_trip=dict(
                 record["round_trip"], sha256="0" * 64))),
+            "a dropped scope declaration": (files, {k: v for k, v in record.items()
+                                                    if k != "scope"}),
+            "a scope widened to the collection": (files, dict(record, scope=dict(
+                record["scope"], collection_identities_projected=1))),
+            "a scope claiming equivalence": (files, dict(record, scope=dict(
+                record["scope"], not_claimed=["semantic equivalence between a generated kit and the "
+                                              "reference checker"]))),
         }
         for why, (bad_files, bad_record) in drifts.items():
             with self.subTest(drift=why):

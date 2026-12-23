@@ -1,6 +1,6 @@
 """Classifier fixtures for ``tests/test_evidence_classes.py``, kept out of the test census.
 
-These five strings are source text that the evidence-class classifier parses to prove its own
+These six strings are source text that the evidence-class classifier parses to prove its own
 behavioural/static split, its delegation rule and its assertion-site count. They are fixtures, not
 tests: nothing here is collected, and no obligation cites them.
 
@@ -36,6 +36,16 @@ def check():
 class Sample(unittest.TestCase):
     def test_via_a_helper(self):
         check()
+"""
+
+BOUNDED_PROBE_SAMPLE = """
+import unittest
+from probe_bounds import run_bounded
+class Sample(unittest.TestCase):
+    def test_hands_work_to_a_peer_program(self):
+        run_bounded(["node", "probe.mjs"], capture_output=True)
+    def test_reads_committed_objects(self):
+        run_bounded(["git", "show", "HEAD"], capture_output=True)
 """
 
 REFUSAL_SAMPLE = """

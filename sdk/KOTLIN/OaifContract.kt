@@ -6,7 +6,7 @@
 //
 // Contract  : org.example.structured_data 1.0.0
 // Digest    : 560ecb0d7e856dd17138bc7c8fd6dde5485c3dc09c955454d75b64e1055a5b05
-// Source    : examples/structured_data.yaml
+// Source    : examples/structured_data.yaml -- scope DECLARED_DEMO_OF_ONE_EXAMPLE_CONTRACT: one example contract is projected, no collection identity is emitted, and no kit claims equivalence or qualification
 // Format    : oaif.sdk/4.0.0
 // Note      : Plain Kotlin against the JDK. No round-trip program: this host has no kotlinc.
 //

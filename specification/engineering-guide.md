@@ -19,7 +19,7 @@ kept equal by derivation (`tests/test_cli_surface.py` reads the registered subco
 document), so a command that is undocumented, or documented but unreachable, fails the suite instead
 of surprising an engineer. Status fields that say `NOT_ASSESSED`, `NOT_VERIFIED`, `NOT_IMPLIED`,
 `NOT_PERFORMED` or `NOT_EXPRESSED` state a real limit: the checker resolves no URI, reads no clock,
-registers nothing, connects nowhere and approves nothing.
+registers nothing, connects nowhere and approves nothing. One parser holds two surfaces here, and which commands belong to which is stated under "Two surfaces inside one parser" at the end of this section and printed by the checker's own `--help`.
 
 ### Author a contract
 - `python -m oaif validate CONTRACT`: returns exit 0 only for a valid candidate contract; result contains canonical digest and profiles, plus external semantics status. Exit 2 on invalid source or schema/semantic error.
@@ -118,6 +118,57 @@ carry the same spelling -- `python -m oaif.sdk_emitters` prints the dialect tabl
 build fact.
 
 The CLI reports errors without tracebacks for expected invalid input; exit 0 for a successfully executed comparison includes NOT_PROVEN so check its status, not merely exit code. This is a minimal local authoring tool, not a generated SDK or deployment service.
+
+### Two surfaces inside one parser
+
+`python -m oaif` registers thirty-six subcommands and owner decision F-5 of 2026-12-22 -- recorded in
+governance/owner-decisions-2026-12-22.md, row F-5 -- kept every one of them in this parser rather than
+moving the record-keeping commands into a tools directory. Keeping them is not the same as calling them
+one surface. The checker's own `--help` prints this split, and `oaif/__main__.py` declares the
+self-record group in `SELF_RECORD_COMMANDS`, so the two lists below and their counts are read from the
+parser's registrations rather than copied from a record: `tests/test_cli_surface.py` refuses a guide
+whose lists stop agreeing with the parser.
+
+**Specification surface -- 24 commands.** Each resolves a document the caller brings -- a contract, a
+binding record, a review value, an offer, a requirement, a composition, a deployment description, a wire
+or model plan, a projected artifact, a review envelope, an interoperability record -- against the
+specification. These are the commands a consumer implementing OAIF works in, and they are the ones
+documented under the task headings above:
+`architecture-review`, `binding`, `card`, `compare`, `composition`, `inspect`, `match`, `model-assess`,
+`model-export`, `model-plan`, `native-plan`, `normalize`, `offer`, `payload-pack`, `payload-unpack`,
+`requirement`, `review-payload`, `review-value`, `validate`, `value`, `wire-decode`, `wire-encode`,
+`wire-openapi`, `wire-plan`.
+
+**Self-record and gate bookkeeping -- 12 commands.** Each reads or writes a record this repository
+maintains about itself, and no member of this group is part of the specification surface a consumer
+implements against: `architecture-coverage`, `baseline-build`, `baseline-verify`, `binding-catalog`,
+`digest-index`, `digest-index-pins`, `digest-index-verify`, `qualification-assess`,
+`qualification-template`, `register-build`, `register-summary`, `register-verify`.
+
+The records they touch are the ones named by the sections above: the freeze manifest at
+`governance/baseline-4.0.0.json`, the completion register trio `governance/completion-register.json`,
+`governance/completion-dashboard.md` and `governance/external-qualification-plan.md`, the binding target
+catalog at `bindings/catalog.json`, the architecture-coverage table at
+`governance/architecture-coverage.json`, and the digest index over this repository's own normative
+artifacts. The qualification pair belongs here because a report it accepts is bound to this catalog:
+oaif/qualification.py stamps the catalog's canonical digest and its next action into every template and
+refuses a report that names a different catalog, so a qualification verdict is always about this
+repository's target register and never about a technology catalog of the reader's own.
+
+Two consequences are the reason the split is published rather than assumed. First, an output from the
+second group is a statement about OAIF's own records, not about an implementation: `architecture-coverage`
+reports what this repository has described and never what a vehicle has done, its `approval` is
+`NOT_GRANTED`, and the `register-` and `baseline-` commands exist so a CI lane can refuse a committed
+record that has drifted from the tree it describes. Nothing in this group qualifies, approves or certifies
+an implementation outside this repository, and none of it widens a specification obligation. Second,
+keeping the twelve here is a deliberate act, not an oversight: an engineer who runs the checker for a
+contract should also be able to run the commands that maintain the gates around it, which is what the
+owner decided against the alternative of moving them out.
+
+One placement above does not follow this split. `architecture-coverage` is listed under "Author a
+contract" because its subject is the architecture classes the specification declares, while the division
+here puts it on the self-record side because the table it prints is this repository's own coverage
+record. Where the two groupings disagree, this one is the specification-surface boundary.
 
 ## Packaging and tooling
 

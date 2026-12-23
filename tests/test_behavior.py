@@ -9,11 +9,12 @@ test method for the same reason and is hoisted with the rest rather than repeate
 """
 import json
 import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+from probe_bounds import run_bounded
 
 ROOT = Path(__file__).resolve().parent.parent
 DIALECT = ROOT / "collection-4.0.0" / "dialect4"
@@ -152,7 +153,10 @@ for(const change of [{offset:'9223372036854775808'},{axes:['1','2']},{estimate:'
 }
 """,encoding="utf-8")
             node=shutil.which("node");self.assertIsNotNone(node)
-            subprocess.run([node,str(path/"test.mjs")],check=True)
+            done=run_bounded([node,str(path/"test.mjs")],cwd=str(path),capture_output=True)
+            self.assertEqual(done.returncode,0,
+                             f"the node series-sample probe exited {done.returncode}: "
+                             f"{(done.stderr or b'').decode('utf-8','replace')!r}")
 
     def test_rust_sdk_and_portable_corpus(self):
         text=corpus(self.contract)
@@ -161,7 +165,10 @@ for(const change of [{offset:'9223372036854775808'},{axes:['1','2']},{estimate:'
         rust=shutil.which("rustc");self.assertIsNotNone(rust)
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)/"sdk.rs";path.write_text(rust_sdk(self.contract),encoding="utf-8")
-            subprocess.run([rust,"--edition=2021","--crate-type=lib","-Dwarnings",str(path),
-                            "-o",str(Path(temp)/"liboaif4.rlib")],check=True)
+            done=run_bounded([rust,"--edition=2021","--crate-type=lib","-Dwarnings",str(path),
+                              "-o",str(Path(temp)/"liboaif4.rlib")],capture_output=True)
+            self.assertEqual(done.returncode,0,
+                             "rustc refused the emitted sdk: "
+                             + (done.stderr or b"").decode("utf-8", "replace")[-400:])
 
 if __name__ == "__main__":unittest.main(verbosity=2)

@@ -679,7 +679,7 @@ def manifest(slug: str, doc: dict, source_rel: str, files: dict[str, str],
                       "why": "the generator states no build fact: a build claim needs the toolchain "
                              "to have run, and no build evidence is committed for this tree"},
     }
-    return json.loads(canonical(record))
+    return json.loads(canonical(dict(record, scope=scope_of(doc, source_rel))))
 
 
 # --------------------------------------------------------------------------------------------
@@ -880,7 +880,7 @@ def _header(title: str, doc: dict, mappings: list, refusals: list, note: str,
              f"{comment} drift the checker refuses rather than a change it accepts.", comment,
              f"{comment} Contract  : {doc['id']} {doc['version']}",
              f"{comment} Digest    : {digest(doc)}",
-             f"{comment} Source    : {SOURCE_CONTRACT}",
+             f"{comment} Source    : {SOURCE_CONTRACT} -- scope {SCOPE_CLASS}: one example contract is projected, no collection identity is emitted, and no kit claims equivalence or qualification",
              f"{comment} Format    : {SDK_FORMAT}",
              f"{comment} Note      : {note}", comment,
              f"{comment} Carried exactly   : {len(exact)} declared constructs",
@@ -983,6 +983,12 @@ def verify_tree(slug: str, doc: dict, value_document: dict,
     if record.get("toolchain", {}).get("measured_on_this_host") is not False:
         fail("sdk", f"{slug}: the manifest claims a toolchain measurement this generator does not "
                     "make")
+    # The scope declaration is gated, not decorative. A tree whose manifest dropped it, widened it to
+    # the collection, or narrowed the list of claims it forecloses reads as coverage the campaign does
+    # not have, which is the exact misreading owner decision F-2 exists to foreclose.
+    if record.get("scope") != scope_of(doc, contract_pin.get("source")):
+        fail("sdk", f"{slug}: the manifest's scope declaration is not the one this generator states "
+                    "for the contract it pins, so the declared demo scope has been edited or dropped")
     return {"status": "TREE_VERIFIED", "slug": slug, "files": sorted(files),
             "contract_sha256": digest(doc),
             "round_trip_sha256": round_trip.get("sha256")}
@@ -1029,6 +1035,59 @@ def verify_trees() -> dict:
         record = json.loads((directory / RECORD_NAME).read_bytes().decode("utf-8"))
         results.append(verify_tree(slug, doc, value, files, record)["slug"])
     return {"status": "SDK_TREES_VERIFIED", "languages": len(results), "slugs": results}
+
+
+# --------------------------------------------------------------------------------------------
+# The declared scope of these trees, emitted into every manifest and echoed in every source header.
+#
+# Owner decision F-2 of 2026-12-22 settled the fork between re-emitting these trees from the
+# interface collection and keeping a single-contract demonstration with its scope stated. The
+# demonstration was kept, so this block is that statement. It travels with the artifact: `manifest()`
+# emits it into all thirteen `sdk/<slug>/manifest.json`, `_header` echoes it into every generated
+# source, and `verify_tree` refuses a committed tree whose copy has been dropped or widened.
+#
+# Nothing here restates a figure about the collection. The collection is not an input to this
+# generator -- `build_tree` is a pure function of (slug, contract, review value), and reading a
+# directory during generation would break the determinism limb `tests/test_sdk.py` enforces -- so a
+# count of what the collection holds would be a copied number with no gate behind it. What the
+# generator can say about its own inputs it says from those inputs: one contract is projected, and no
+# identity in the collection namespace is. `tests/test_sdk.py` reads the collection's own ids at run
+# time and requires each of them absent from every committed tree.
+#
+# This block sits at the end of the module rather than beside `SOURCE_CONTRACT` above because four
+# committed records cite `oaif/sdk.py` by line number -- :49, :52, :879 and the nested emitter import
+# at :914 that `specification/architecture.md` names -- and inserting declarations ahead of them would
+# rot those citations. Python resolves these names when the functions run, so the order is a layout
+# choice, not a dependency.
+# --------------------------------------------------------------------------------------------
+COLLECTION_NAMESPACE = "org.zarc_labs.oaif.collection."
+SCOPE_CLASS = "DECLARED_DEMO_OF_ONE_EXAMPLE_CONTRACT"
+
+# The readings a thirteen-tree breadth figure could invite, named so a tree forecloses each of them.
+SCOPE_NOT_CLAIMED = (
+    "semantic equivalence between a generated kit and the reference checker",
+    "reference-tool qualification of any kit, language tree or emitted source",
+    "coverage of, or projection from, the interface collection",
+    "conformance of any implementation to the specification",
+    "that any emitted source was compiled, published or independently reproduced",
+)
+
+
+def scope_of(doc: dict, source_rel: str) -> dict:
+    """The self-declaration one tree states about what it was generated from and what it proves."""
+    return {
+        "class": SCOPE_CLASS,
+        "collection_identities_projected": 0,
+        "collection_identity_namespace": COLLECTION_NAMESPACE,
+        "contracts_projected": 1,
+        "projected_from": {"format": doc["format"], "id": doc["id"], "source": source_rel,
+                           "version": doc["version"]},
+        "reason": "one pinned illustrative example is projected into this syntax, which shows that "
+                  "the declarations of that one contract are projectable; it shows nothing about any "
+                  "other contract, and the interface collection is not an input to this generator",
+        "not_claimed": list(SCOPE_NOT_CLAIMED),
+        "settled_by": "owner decision F-2 of 2026-12-22",
+    }
 
 
 if __name__ == "__main__":
