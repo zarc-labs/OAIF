@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51276185495 |
-| `last_settled_verdict_tests` | 1017 |
-| `last_settled_verdict_revision` | b3ee4be66669e742033a3a48876c42e82519b568 |
+| `last_settled_verdict_run` | 51317565190 |
+| `last_settled_verdict_tests` | 1048 |
+| `last_settled_verdict_revision` | 0f60223ce71c5a3dca3039200e04a4caef23f413 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -287,10 +287,34 @@ manifest and executed by no hosted verdict yet, which is the gap `governance/ver
 51276185495 rather than concealing. Nothing about the older cited runs is re-measured here, and each older value
 above is kept as a dated paragraph rather than rewritten.
 
+Moved a ninth time on 2026-12-23 by the re-pin over the published-surface narrowing: until that re-pin the three
+cells above read `last_settled_verdict_run` 51276185495, `last_settled_verdict_tests` 1017 and the revision
+`b3ee4be66669e742033a3a48876c42e82519b568`. The citation now names run 51317565190 at
+`0f60223ce71c5a3dca3039200e04a4caef23f413`, dispatched by the push that carried the extension-register re-pin the
+narrowing forced, and `pre-main` answered that revision when the citation was taken. Its one job `158532203556`
+reports `Ran 1048 tests in 179.999s` then `OK` on CPython 3.12.16 on `ubuntu-24.04`, attempt 1, the run opening
+2026-12-23T11:10:23Z and the job settling 11:14:58Z; over the 2,723,416-byte log download there is no `FAIL: ` line,
+no `ERROR: ` line, no `FAILED (` line and no `##[error]` line, each pattern counted separately with `Ran 1048 tests
+in` as the same-block positive control, and all 24 steps of that job are recorded `success` rather than skipped. The
+count moved 1017 to 1048 through four modules and nothing else, measured as a per-module `def test_` census over the
+two revisions: `tests/test_contract_crosswalk.py` 12, `tests/test_review_census.py` 11, `tests/test_normative_status.py`
+4 and 4 more in `tests/test_artifact_classes.py`, the first three being modules `b3ee4be` did not carry; 12 + 11 + 4 +
+4 = 31, and the same census gives 1,048 methods across 80 modules at `0f60223` against 1,017 across 77 at `b3ee4be`, so
+the log's figure and the derived figure are again one number rather than two that agree. The wave also settled one red,
+and this assertion was the cause: run 51321299159 at `505e1a5d3d924b64796e0f58f1d8c9e8a638da26` reported `Ran 1048 tests
+in 274.476s` then `FAILED (failures=3)` in job `158544952476`, the three subTests being the three cells of this very
+table -- the manifest had moved its citation and these cells had not followed it. `governance/verification.md` carries
+that run as its own ledger row, because a settlement that was refused is evidence about the coupling, not a gap to
+smooth. `verdict_at_source_revision` stays `false` and `verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION`:
+the commits after `0f60223` re-pin the census, this table and the manifest itself, and no hosted verdict had executed at
+the revision this record pins when the citation was taken. Nothing about the older cited runs is re-measured here, and
+each older value above is kept as a dated paragraph rather than rewritten.
+
 ```sh
 python -c "import re,pathlib;print(sum(len(re.findall(r'^\s*def\s+(test_[A-Za-z0-9_]+)\s*\(',p.read_text(encoding='utf-8'),re.M)) for p in sorted(pathlib.Path('tests').glob('test_*.py'))))"        # 1048 at this tip
 git ls-tree -r --name-only b3ee4be tests/ | grep -E '^tests/test_[^/]*\.py$' | wc -l                                                                                                                  # 77 modules there
-gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/158392509740/logs | grep -c 'Ran 1017 tests in 196.821s'                                      # 1
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/158392509740/logs | grep -c 'Ran 1017 tests in 196.821s'                                      # 1, the prior citation
+gh api --allow-escape-sequences -H "Accept: application/vnd.github.raw" repos/zarc-labs/OAIF/actions/jobs/158532203556/logs | grep -c 'Ran 1048 tests in 179.999s'                                      # 1, the citation above
 ```
 
 ## Prior release freeze manifests, and where their bytes are
