@@ -8,7 +8,7 @@ approval; the decision is `AWAITING_OWNER_ACCEPTANCE`.
 ## 1. Cross-repo relocation is not available in this campaign
 
 The first option is closed by scope, not by design. ZARC and ZARC-Studio are read-only for this
-campaign and cross-repository pushes are prohibited; `collection-4.0.0/generate_engineering.py` already
+campaign and cross-repository pushes are prohibited; `collection/generate_engineering.py` already
 depends on twelve ordinary engineering-document schemas that live in those two repositories and cannot
 be re-measured here (`governance/contract-only-scope.md:39`). The native lane's natural owners are the
 same external parties — 12 pinned third-party stacks across 52 module-level or call-site imports, plus
@@ -120,7 +120,7 @@ quietly outside the reference-tool census". That trade is the owner's to make, n
 - Folding tck/ under conformance/ edits `oaif/contract.py:36`, the `ast.literal_eval` assertion at
   `.github/workflows/verify.yml:302-313,688-691`, `tck/kit.json`'s format strings and every fixture
   digest — and tck/ is cited 60 times in the register on top of that. Expensive, cosmetic, deferred.
-- Renaming collection-4.0.0/ → `contracts/` is nearly free of *packaging* coupling: 0 register
+- Renaming collection/ → `contracts/` is nearly free of *packaging* coupling: 0 register
   occurrences, 0 Python files contain the literal path (all uses are `HERE = Path(__file__).resolve().parent`),
   and no test asserts the directory name. Its cost is a different one entirely —
   `tests/test_layout.py:34-56` is a closed inventory of 46 named paths plus 25 contracts, 13
@@ -136,8 +136,8 @@ and which become declared gaps:
 
 | Survives, portable and provider-free | Count | Where |
 | --- | --- | --- |
-| Contract value cases | **918** (410 members, 820 + 34 study + 64 engineering) | `collection-4.0.0/dialect4/check_contracts.py:37`; printed line reproduced by `python collection-4.0.0/dialect4/check_contracts.py` |
-| Indexed normative declarations | 25 | collection-4.0.0/dialect4/collection-index.json (machine twin of the directory beside it; unspanned 2026-12-23 under the published-surface rule) |
+| Contract value cases | **918** (410 members, 820 + 34 study + 64 engineering) | `collection/dialect4/check_contracts.py:37`; printed line reproduced by `python collection/dialect4/check_contracts.py` |
+| Indexed normative declarations | 25 | collection/dialect4/collection-index.json (machine twin of the directory beside it; unspanned 2026-12-23 under the published-surface rule) |
 | TCK activities / fixture files | 20 / 48 | tck/cases/, `tck/fixtures/` |
 | Conformance vectors | 35 | conformance/vectors/ |
 | Cross-language byte agreement without a vendor stack | 1 Node peer | `tests/peers/observation.mjs` (200 lines, stays in tests/) |

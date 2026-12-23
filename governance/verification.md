@@ -114,7 +114,7 @@ it stood at 1017 before the four `tests/test_normative_status.py` methods landed
 of the figure is kept in the clauses below rather than rewritten)
 (the figure stood at 955 until owner decision F-6 of 2026-12-23 folded the collection's five
 unittest suites into the discovery root, which added 48 defs and left the 14 source-study reference
-fixture methods in collection-4.0.0/test_fixtures/; owner decisions F-2 and F-5 landed on the same
+fixture methods in collection/test_fixtures/; owner decisions F-2 and F-5 landed on the same
 day and added the two more, one per declared-surface gate, then one more on 2026-12-23 when `tests/test_layout.py` gained the by-path import leg that the collection harness's invocation needed), counted by the same rule `tests/test_spec_claims.py` gates this sentence with -- the pattern `\\s*def\\s+(test_[A-Za-z0-9_]+)\\s*()`
 applied per line, so a method-level definition counts and a mention inside a comment or a sample string
 does not. Stated because the two figures differ: summing `grep -c "def test_" tests/test_*.py` over the

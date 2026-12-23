@@ -98,7 +98,7 @@ model_slices 8, native_slices 50, planned_not_tested 47, fully_qualified 0` — 
 them as `bindings/catalog.json` tokens; the catalog's `qualification_state` is `NOT_ASSESSED_BY_REFERENCE_TOOL`
 for all 120 entries. Consolidated CI on this branch executes **every method the suite defines**:
 `.github/workflows/verify.yml:213` is `unittest discover -s tests`, which reaches 1,011 `def test_` over
-75 modules at `446e1dd` (2026-12-23) after owner decision F-6 folded the collection's suites into tests/; only the 14 `source_study` fixtures in collection-4.0.0/test_fixtures/ run outside discovery, from
+75 modules at `446e1dd` (2026-12-23) after owner decision F-6 folded the collection's suites into tests/; only the 14 `source_study` fixtures in collection/test_fixtures/ run outside discovery, from
 from `.github/workflows/verify-collection-4.yml`, which fires only on push/PR to `4.0.0`. Measured on the
 native suites: 954 `def test_` across 71 modules in tests/, of which 90 are native — so **C-01 and the
 verification reach are coupled**: honouring the boundary by deletion would also move 90 methods out of the
