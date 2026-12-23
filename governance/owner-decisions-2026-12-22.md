@@ -47,7 +47,7 @@ this revision and none is claimed. The 22 undeclared shared record types still n
 classification decision, which is routed as `governance/ownership/acquisition-register.md` OQ-3 and is not
 answered above. Whether the register's new bound needs its own compaction policy is unmeasured: the bound is
 now large enough that the register will not reach it through prose alone, so the warning at
-`oaif/register.py:1750` will fire later than it used to, and later warning is a real cost of F-8.
+`oaif/register.py:1754` will fire later than it used to, and later warning is a real cost of F-8.
 
 **Added on 2026-12-23, at the integration that pushed this branch to `main`.** Three items are open here
 that this table did not carry, each with the measurement that puts it in this section rather than §2:

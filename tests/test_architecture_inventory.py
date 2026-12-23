@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ARCHITECTURE = ROOT / "specification" / "architecture.md"
 REFERENCES = ROOT / "specification" / "references.md"
-PACKAGE = ROOT / "oaif"
+PACKAGE, LANE = ROOT / "oaif", ROOT / "tools"
 STATUS_RENDER = PACKAGE / "status_render.py"
 COVERAGE = ROOT / "research" / "global-sdv-coverage-2026-12-18" / "coverage-obligations.csv"
 
@@ -307,9 +307,9 @@ def edition_supported(cell, urls):
 
 
 def concurrency_sites():
-    """``(module, target, depth)`` for every concurrency or resource import in the package."""
+    """``(module, target, depth)`` in either source tree: the lane moved out on G-3, 2026-12-23."""
     out = []
-    for path in sorted(PACKAGE.glob("*.py")):
+    for path in sorted(PACKAGE.glob("*.py")) + sorted(LANE.glob("native*.py")):
         tree = ast.parse(path.read_text(encoding="utf-8"))
 
         def walk(node, depth):
@@ -455,7 +455,7 @@ class ArchitectureInventory(unittest.TestCase):
                          "non-claim's 'inside function bodies only' wording is now false")
         self.assertTrue(concurrency_sites(),
                         "no concurrency site was measured, so the wording is untested")
-        for path in sorted(PACKAGE.glob("*.py")):
+        for path in sorted(PACKAGE.glob("*.py")) + sorted(LANE.glob("native*.py")):
             self.assertIsNone(CEILING_CALL.search(path.read_text(encoding="utf-8")),
                               f"{path.name} declares a resource ceiling the document denies")
 

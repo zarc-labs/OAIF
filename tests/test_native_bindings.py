@@ -396,10 +396,10 @@ class NativeBindings(unittest.TestCase):
         self.assertEqual([guard for _,guard in closed],[True],
                          "the MPI slice's leave is not guarded by a finally, so a refusal path can "
                          "return from the process without closing the session it opened")
-        others=sorted(p.name for p in (ROOT/"oaif").glob("*.py")
-                      if mpi_session_shape(p.read_text(encoding="utf-8")))
-        self.assertEqual(others,["native_accelerator.py"],
-                         f"{others} open an in-process MPI session beside the reviewed slice's module")
+        others=sorted(f"{d}/{p.name}" for d,g in (("oaif","*.py"),("tools","native*.py"))
+                      for p in (ROOT/d).glob(g) if mpi_session_shape(p.read_text(encoding="utf-8")))
+        self.assertEqual(others,["tools/native_accelerator.py"],
+                         f"{others} open an in-process MPI session outside the reviewed slice")
         for name,src,want in (
                 ("two openers",b'def a():\n\tlib.MPI_Init(None,None)\ndef b():\n\tlib.MPI_Init(None,None)\n',
                  lambda s:sorted(s)==["a","b"]),
@@ -439,12 +439,12 @@ class NativeBindings(unittest.TestCase):
                 if kind!="sys.path.insert":
                     self.assertTrue(guard,f"{owner}:{line} undoes {kind} outside a finally body, so a "
                                           "refusal path can leave the change installed for the run")
-        others=sorted(p.name for p in (ROOT/"oaif").glob("*.py")
-                      if import_state_edits(p.read_text(encoding="utf-8")))
-        self.assertEqual(others,["native_osi.py","native_rpc.py"],
-                         f"{others} mutate import state beside the two reviewed slices' modules")
-        wrote=sorted(p.name for p in (ROOT/"oaif").glob("*.py")
-                     if environ_writes(p.read_text(encoding="utf-8")))
+        others=sorted(f"{d}/{p.name}" for d,g in (("oaif","*.py"),("tools","native*.py"))
+                      for p in (ROOT/d).glob(g) if import_state_edits(p.read_text(encoding="utf-8")))
+        self.assertEqual(others,["tools/native_osi.py","tools/native_rpc.py"],
+                         f"{others} mutate import state outside the two reviewed slices' modules")
+        wrote=sorted(f"{d}/{p.name}" for d,g in (("oaif","*.py"),("tools","native*.py"))
+                     for p in (ROOT/d).glob(g) if environ_writes(p.read_text(encoding="utf-8")))
         self.assertEqual(wrote,[],f"{wrote} write the process environment")
         for name,src,want in (
                 ("unguarded undo",

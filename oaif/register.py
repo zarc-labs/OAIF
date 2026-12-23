@@ -426,15 +426,15 @@ def imported_names(text: str, own_module: str | None) -> set:
 
 
 def module_paths() -> dict:
-    """Dotted module name -> tracked path, for both roots of the boundary."""
+    """Dotted module name -> tracked path, for both roots of the boundary; one graph node per file."""
     paths = {}
     for rel in tracked_files():
         if not rel.startswith(("oaif/", "tools/")) or not rel.endswith(".py"):
             continue
         dotted = rel[: -len(".py")].replace("/", ".")
-        paths[dotted] = rel
         if dotted.endswith(".__init__"):
-            paths[dotted[: -len(".__init__")]] = rel
+            dotted = dotted[: -len(".__init__")]
+        paths[dotted] = rel
     return paths
 
 

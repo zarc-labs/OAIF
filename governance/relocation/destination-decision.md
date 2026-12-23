@@ -52,7 +52,7 @@ tools/ is chosen because it is the only destination that satisfies all four bind
    collection-4.0.0 — also outside the tuple — is cited **0** times and named in **0** Python files.
 2. **Register bytes.** `governance/completion-register.json` had 213,627 B of headroom against
    `oaif/register.py:1637 PUBLICATION_LIMIT = 1_000_000`, an independent bound the owner set on
-   2026-12-22, and `:1750` refuses on overflow. This row read "267 B of headroom against
+   2026-12-22, and `:1754` refuses on overflow. This row read "267 B of headroom against
    `oaif/register.py:1633 PUBLICATION_LIMIT = MAX_BYTES * 3 // 4` = 786,432" until then: the figure was a
    planning estimate, and the register measured 59 B free against the old derived cap. Re-measured 2026-12-23 at `446e1dd` the register is 789,049 B, so 210,951 B sits inside the bound; the row is quoted dated and re-measured with `python -c "import os; s=os.path.getsize('governance/completion-register.json'); print(s, 1_000_000 - s)"`. Only `oaif/native.py` (151 citations) and `oaif/native_pins.py` (129) of the 22 modules are
    cited, plus 123 citations across 10 `tests/test_native*.py` files and 4 across tests/peers/.
@@ -92,10 +92,10 @@ unchanged. No file in this tree now states that tools/ is hardware-independent.
 tools/ satisfies the four binding tests and is the cheapest byte-wise home, and it is also **invisible to
 every reference-tool gate in the repository.** Measured:
 
-- `grep` of `tests/*.py` for a scan of tools/ returns **no hits**. The architecture, layer and CLI readers
-  are all non-recursive over the package: `tests/test_architecture_inventory.py:27 PACKAGE = ROOT / "oaif"`
-  with `PACKAGE.glob("*.py")` at `:88-90,134,304,436`, `tests/test_layer_contract.py:22 PKG = ROOT / "oaif"`,
-  `tests/test_cli_surface.py:35 PKG = ROOT / "oaif"`.
+- `grep` of `tests/*.py` for a scan of tools/ returned **no hits** at this measurement; the architecture, layer
+  and CLI readers were then non-recursive over one root. `tests/test_architecture_inventory.py:27` read the
+  package alone, `PACKAGE.glob("*.py")` ran at `:88-90,134,304,436`, and `PKG = ROOT / "oaif"` stood at
+  `tests/test_layer_contract.py:22` and `tests/test_cli_surface.py:36`. G-3's repair-first rider widened them.
 - `specification/architecture.md`'s "### Module inventory" currently carries **53 rows for the 53 `oaif/*.py`
   modules; 21 of them are `native*`** and `dds_types` is the 22nd (`L7`, dependee `models`).
   `test_inventory_covers_every_module_exactly_once:342-354` asserts the row set equals `module_names()`, so the

@@ -29,7 +29,7 @@ edit; leaving a invented sentence in is not.
 
 The repository does have its own acceptance instrument, and it is **eleven**, not fourteen:
 `oaif/register.py:306-311 ACCEPTANCE_CRITERIA`, described at `:304-305` as "Section 21's eleven bullets, in
-the order the mission states them", and refused on change by `oaif/register.py:1035`. `tests/test_release_gates.py`
+the order the mission states them", and refused on change by `oaif/register.py:1039`. `tests/test_release_gates.py`
 adds **15** named gates. Neither list is §19's. The analogue column below is a bridge for wave 3, **not** a
 restatement of any criterion.
 
@@ -88,7 +88,7 @@ values: `owner_design_direction RECORDED`, `normative_admission NOT_APPROVED`, `
 `STRUCTURALLY_VALIDATED 0`, `SEMANTICALLY_VALIDATED 73`, `REFERENCE_IMPLEMENTATION_EXECUTED 105`,
 `INDEPENDENT_IMPLEMENTATION_VERIFIED 0`, `NATIVE_TARGET_INTEROPERABILITY_VERIFIED 0`,
 `PHYSICAL_HARDWARE_QUALIFIED 0`, `INDEPENDENTLY_APPROVED 0`, `UNDECLARED 298`. The top four rungs are
-empty and, per `oaif/register.py:1563`, they "belong to parties outside this repository".
+empty and, per `oaif/register.py:1567`, they "belong to parties outside this repository".
 
 ### 3.4 Verification reach at the candidate
 

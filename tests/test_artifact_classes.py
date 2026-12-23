@@ -40,7 +40,7 @@ COMPATIBILITY_VALIDATOR_PATH = "oaif/contract.py"
 
 SCHEMA_DIR = ROOT / "schemas"
 SPEC_DIR = ROOT / "specification"
-CODE_DIR = ROOT / "oaif"
+CODE_DIR, LANE_DIR = ROOT / "oaif", ROOT / "tools"
 VALUE_DIR = ROOT / "examples" / "values"
 DIALECT_RX = re.compile(r"oaif(?:\.[A-Za-z0-9_-]+)?/[0-9]+\.[0-9]+\.[0-9]+")
 SCHEMA_ARG_RX = re.compile(r'structural\([^()]*?,\s*"([a-z0-9-]+\.schema\.json)"\)')
@@ -86,9 +86,9 @@ def spec_dialects():
 
 
 def wired_schemas():
-    """Schema files the reference checker actually applies."""
+    """Schema files the reference checker applies, counting the lane G-3 quarantined out of it."""
     found = set()
-    for path in sorted(CODE_DIR.glob("*.py")):
+    for path in sorted(CODE_DIR.glob("*.py")) + sorted(LANE_DIR.glob("*.py")):
         found.update(SCHEMA_ARG_RX.findall(path.read_text(encoding="utf-8")))
     return found
 

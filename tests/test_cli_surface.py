@@ -137,13 +137,13 @@ def module_source(name):
 PORTABLE = REPO / "verify-portable.yml"
 RUNTIME_PINS = ROOT / "requirements.txt"
 VERIFICATION_PINS = ROOT / "requirements-verification.txt"
-# ``from tests.probe_bounds import ...`` names the directory, not a distribution, and ``oaif`` is
-# this package. Neither is something a portable cell can be missing.
-FIRST_PARTY = {"oaif", "tests"}
+# ``from tests.probe_bounds import ...`` names the directory, not a distribution, and ``oaif``,
+# ``tests`` and ``tools`` are trees this checkout places -- the last since owner decision G-3.
+FIRST_PARTY = {"oaif", "tests", "tools"}
 
 
 def tracked_module_roots():
-    """Import names the repository itself provides outside ``tests/`` and ``oaif/``.
+    """Import names the repository itself provides outside its own three source trees.
 
     The portable census asks whether a module reaches a distribution ``requirements.txt`` does not
     pin. A bare name that resolves to a committed ``.py`` in this tree is not such a distribution:
@@ -152,13 +152,13 @@ def tracked_module_roots():
     ``conformance``, ``file_formats``, ``study_provider``, ``behavior``). Owner decision F-6 of
     2026-12-23 folded the suites that import them by those bare names into ``tests/``, so the
     question "does this module need an unpinned install?" now has to be answered by looking at the
-    tree rather than by a two-word literal.
+    tree rather than by a short literal.
 
     The set is derived from filenames, which is exactly its weakness: it cannot tell a committed
     ``yaml.py`` from the PyPI distribution spelled ``yaml``. That is why the refusal in
     ``test_cli_portable_matrix_accounts_for_every_test_module`` keeps a control pinning a real
-    distribution name, and why this scan excludes ``tests`` and ``oaif`` -- the two trees whose
-    names the literal already owns -- so nothing here widens what was already accepted.
+    distribution name, and why the first-party exclusions live in one readable literal rather than
+    scattered here -- tests, oaif and, since owner decision G-3 of 2026-12-23, the quarantined lane.
     """
     roots = set()
     for dirpath, dirnames, filenames in os.walk(ROOT):

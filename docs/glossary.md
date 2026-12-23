@@ -78,9 +78,9 @@ does not aggregate into one. The register publishes per-criterion counts, never 
 says it moves".
 
 Two properties of the register's design are worth naming because they shape what a row can claim. It is
-capped at `oaif/register.py:1637` (`PUBLICATION_LIMIT = 1_000_000`), a bound the register owns outright
+capped at `oaif/register.py:1641` (`PUBLICATION_LIMIT = 1_000_000`), a bound the register owns outright
 since 2026-12-22 and no longer derived from the parser's `MAX_BYTES`, which a generation step enforces by
-refusing to write (`oaif/register.py:1750`). And its default dispositions
+refusing to write (`oaif/register.py:1754`). And its default dispositions
 are the *lowest* state, not a favourable one: `oaif/register.py:24-26` states that a row with no overlay
 entry reads `NOT_IMPLEMENTED`/`NOT_RUN`, "so an omission shows up as unfinished work rather than as
 silent credit".

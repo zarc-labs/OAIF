@@ -192,7 +192,12 @@ run the verifier, and the generators are the orchestrator's last commit.
 Dated 2026-12-23, at the revision this wave publishes: every item in this list is now closed, and the
 closure is measured rather than asserted. governance/baseline-4.0.0.json is re-pinned at 652 file rows
 over the folded tree, its source revision the census commit, and python -m oaif baseline-verify returns
-652 files verified with release_eligibility BLOCKED and status FROZEN_REVIEW_CANDIDATE. The completion
+652 files verified. The disposition this programme records is BLOCKED. The freeze manifest holds no such key
+for it: the record-key gates call the absent field release_eligibility, and where a predecessor of this file
+said the manifest carried it under that name, that was a false location -- it stands here as a correction
+rather than being repeated. What the manifest does keep is its `status` field, and its value is
+FROZEN_REVIEW_CANDIDATE, the literal the writer returns rather than one typed in here. Neither statement is
+an approval, a review, an attestation or a release decision. The completion
 register is re-published over the widened graph at 477 rows and 1,966 implementation_location tokens, and
 register-verify returns its full census at rc 0. governance/normative-status.json re-keys to 653 rows
 equal to the tracked path set in both directions, 22 rows on the lane and none on the pre-move paths,
