@@ -58,7 +58,9 @@ platform rows.
 
 - **Body surface (survey).** AUTOSAR Partner e.V.; Classic (statically configured, signal-oriented)
   and Adaptive (ARA: service-oriented, POSIX, SOME/IP, IPC, network management, OTA-capable)
-  platforms; interface contracts as ARXML. Cadence verified twice yearly: R23-11, R24-11,
+  platforms; interface contracts as ARXML. Cadence recorded at capture as "verified twice yearly: R23-11,
+  R24-11," — that figure is wrong on its own evidence and is corrected to **annual** by the 2026-12-23
+  second-read bullet below.
   **R25-11 latest (published 2025-11)** — superseded on 2026-12-23, see the amendment below. SOME/IP is mandatory in Adaptive; open reference
   implementation vsomeip (COVESA). Open-source tooling: openDuT (Eclipse).
 - **OAIF touchpoints.** Five catalog rows (table above): `AUTOSAR-CLASSIC` and `AUTOSAR-ADAPTIVE`
@@ -67,7 +69,9 @@ platform rows.
   that the AUTOSAR entry point is a rolling portal, so an admitted binding must pin a release
   rather than the portal.
 - **Movement to watch.** R25-11 is the latest published release per the survey; the next cadence
-  point is not recorded in the survey and would be UNVERIFIED here.
+  point is not recorded in the survey and would be UNVERIFIED here. (Overtaken 2026-12-23: the next
+  cadence point *is* recorded in this tree — see the provenance row in the amendment below — and the
+  figure was R26-11, not a future unknown.)
 - **Amendment, 2026-12-23 (review finding RC-037).** The "latest published release" figure in the two
   bullets above is the outlier among the captures this wave produced, and it is superseded here
   rather than deleted: `research/reference-provenance-2026-12-21.md:90` records row 17 as
@@ -92,6 +96,21 @@ platform rows.
   `specification/references.md:17` stays `NOT_VERIFIED` and gated, crosswalk :17's rule that an
   admitted binding pins a release rather than the rolling portal stands unchanged, and the edition a
   future binding pins remains an owner-verified input rather than a value this record adopts.
+- **Second publisher read, 2026-12-23 (late), and the cadence correction.** The sub-pages, not the
+  portal, were read: `autosar.org/standards/classic-platform` renders a "Current Release" heading whose
+  adjacent link filters `category:R26-11` with anchor text "AUTOSAR Classic Release R26-11";
+  `autosar.org/standards/adaptive-platform` renders the same heading with "AUTOSAR Adaptive Release
+  R26-11" first and then R25-11, R24-11, R23-11 in descending order; and the release-event page dates the
+  2026 event to 2026-12-03 for a release named `-11`. Two consequences. First, the edition figure is now
+  publisher-read twice, two days apart, so the supersession above no longer rests on one capture. Second,
+  **the "twice yearly" cadence in the body bullet is wrong on the evidence that bullet itself lists**:
+  R23-11, R24-11 and R25-11 are all November releases, and four consecutive `-11` releases across four
+  years is an **annual** cadence — the sentence claimed a verification the tokens do not show. Corrected
+  at the source bullet, which keeps the original wording as dated text. A probe note for whoever gates
+  this figure: a bare token grep on the Adaptive page returns **two** releases, so it cannot tell current
+  from recent; the disambiguation is the "Current Release" heading and list order. Full record with
+  reproduction commands: research/publisher-rereads-2026-12-23.md. Admission status is unchanged — this
+  is observation, and `specification/references.md:17` still reads `NOT_VERIFIED` pending an owner act.
 - **Gap.** The survey ranks ARXML interface/service templates (+ SOME/IP bindings) as OAIF's most
   direct competitive frame — high overlap, weaker portability/tool-independence. An ARXML↔OAIF
   crosswalk draft is the obvious next mapping exercise; it is not filed here and remains an

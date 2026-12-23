@@ -132,5 +132,5 @@ Nothing here says OAIF runs on, is portable to, or is qualified for any operatin
 declarations exist, which have a carrier, and which have none. `governance/capability-matrix.json` carries
 `status: null` on all 35 capabilities — that matrix describes coverage without claiming any, and this one
 preserves that behaviour deliberately. No platform version is asserted beyond the edition tokens the catalog
-itself records as read (`1.4`, `653`, `R26-11`, `v4.4.0`, per `bindings/catalog.json:1943`), and none is
+itself records as read (`1.4`, `653`, `R26-11`, `v4.4.0`, per `bindings/catalog.json:1954`), and none is
 attached to a product.

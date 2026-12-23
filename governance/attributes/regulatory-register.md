@@ -71,8 +71,28 @@ vehicle lifecycle, never a person.
 | **ISO/SAE 21434** | Cybersecurity engineering across the lifecycle: organizational scope, risk assessment, concept, product development, operations, and distributed-interface cybersecurity agreements | Both sides of each organizational interface; the party requesting/supplying the interface shares a **cybersecurity interface agreement** | The agreement's existence, its coverage, the interface's cyber-relevant assumptions | `facets.trust` + proposed `responsibility` and `cybersecurity_interface_agreement`; **TARA-on-interfaces is recorded unmapped** in research/r155-csms-traceability-mapping-2026-12-21.md §4 | `NOT_OBTAINED`; clause attribution **`NOT_VERIFIED`** (WP-14 §5.3) |
 | **ISO 26262** | Functional safety along the lifecycle; ASIL allocation and decomposition propagate requirements to interfaces | Manufacturer and supplier per item; an interface spec owner carries allocated requirements, not the classification | A pointer into the analysis that allocated a requirement here, plus declared assumptions | `facets.safety` (4 prose fields, non-claim embedded at `schemas/interface.schema.json:1018`); `profiles: safety` requires `safety`+`timing`+`trust`; **`ASIL` occurs 0 times** across `oaif/*.py`, `schemas/*.json`, `specification/*.md` | `NOT_OBTAINED`; see `governance/attributes/safety-attributes.md` §4 |
 | **ISO 21448 (SOTIF)** | Safety of the intended functionality: triggering conditions, functional insufficiencies, performance limitations, validation of the residual risk | Manufacturer / system developer; the interface owner supplies availability and uncertainty declarations | **No carrier** — recorded, not guessed | See `governance/attributes/sotif-mapping.md` | `NOT_OBTAINED` |
-| **ITU-T Y.4225** (SDV reference framework, as named by the directive) | Publicly described as a reference framework for software-defined vehicles | Standards body / framework users, not an approval route | Unknown — no in-tree token exists | none | `NOT_OBTAINED — acquisition owner: standards-body liaison`; recommendation text not held, so **no clause, requirement number or verbatim scope is stated** |
+| **ITU-T Y.4225 (07/24), "Requirements and capability framework of digital twin for intelligent transport system"** | Digital-twin requirements and capability framework for intelligent transport systems; status "In force" per the publisher's index. **Not** described by its publisher as an SDV reference framework — the correction and its origin are dated below the table | Standards body / framework users, not an approval route | Unknown — no in-tree token exists | none | Identity **VERIFIED-AT-INDEX 2026-12-23** (number, edition, title, status, from the publisher's public entry, no body text); recommendation text still `NOT_OBTAINED — acquisition owner: standards-body liaison`, so **no clause, requirement number or verbatim scope of work is stated** |
 | **AUTOSAR (incl. CAPI positioning of AI)** | Not a regulation; a specification source whose artifacts a contract may align to | Supplier/integrator | binding rows only | `AUTOSAR` over 24 contracts; `specification/references.md` AUTOSAR row is a rolling portal, edition `NOT_VERIFIED` | `NOT_OBTAINED — acquisition owner: standards-body liaison` |
+
+### Dated correction — the Y.4225 gloss (2026-12-23)
+
+The row above read, until 2026-12-23: "**ITU-T Y.4225** (SDV reference framework, as named by the
+directive) | Publicly described as a reference framework for software-defined vehicles". That description was
+inherited from the owner's directive attachment and was never checked against the publisher; the hedge "as
+named by the directive" recorded the inheritance but did not test it. Reading the publisher's public entry for
+Y.4225 gives the number, the edition (07/24), the status ("In force") and the title — "Requirements and
+capability framework of digital twin for intelligent transport system". The recommendation is about a digital
+twin for intelligent transport systems. It does not describe itself as a software-defined-vehicle reference
+framework, and this register should not have said it was "publicly described" as one.
+
+What the correction does **not** do: it does not obtain the recommendation text, so the text stays
+NOT_OBTAINED with its acquisition owner; it does not admit Y.4225 as a normative input; and it does not
+withdraw the mapping in governance/attributes/digital-twin-attributes.md, which cites Y.4225 for
+virtual-verification and repeatability framing and is now *nearer* the document's actual subject than the SDV
+gloss was. That citation is re-anchored to the correct title there. Whether OAIF's attribute model should
+track that framework's capability model is an owner decision and is not decided by this row. The publisher read
+with its reproduction commands is in research/publisher-rereads-2026-12-23.md; out-of-scope.md's exclusion of
+Y.4225 conformance is unaffected, because an exclusion grounded in "the text is not held" survives a title read.
 
 ## 3. Per-contract mapping, measured
 
