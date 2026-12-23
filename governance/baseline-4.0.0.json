@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "078ee7d5b395d1c3195e3ce9b39f4dfbf832089a",
+  "source_revision": "fad504e923be53f4814aa4e41012688ecc0eb0dc",
   "last_settled_verdict_run": 51235381820,
   "last_settled_verdict_tests": 1006,
   "last_settled_verdict_revision": "5d003f6258cebd6694c7467496e52210965c7e99",
@@ -199,128 +199,128 @@
     },
     {
       "path": "collection-4.0.0/contracts/ecosystem_01.json",
-      "sha256": "4c6d86d2cec965ee83b097724545c06f37d60b5d5eca76121a71a94585383cce",
-      "size": 25810
+      "sha256": "ff20652441700584b5121bea52bd1cd780dfe8433d481997082b5967841b33fd",
+      "size": 24876
     },
     {
       "path": "collection-4.0.0/contracts/ecosystem_02.json",
-      "sha256": "8cf6f27517b6581c3c80678f60cb042cd66cc14fd619b24c2366d61f74c25bd7",
-      "size": 13884
+      "sha256": "2a6a899a003c3f6d194f5323f8792cda03f4176783e59297b28abcbf0b5ff917",
+      "size": 13372
     },
     {
       "path": "collection-4.0.0/contracts/emerging_01.json",
-      "sha256": "57d481d6fbf00045ef83c28cdec92f12450e9f7ee816d046dc66dfbcb433c655",
-      "size": 27057
+      "sha256": "d3f0dd0328ec594cbcdacadf5df5c7b4a221480e41aca5231d8c98f888e2a2d6",
+      "size": 26069
     },
     {
       "path": "collection-4.0.0/contracts/emerging_02.json",
-      "sha256": "8dc14a6471bbd27ac2264db26549fe9114b76402a92c8da9c3a56505a3d75d62",
-      "size": 20944
+      "sha256": "e351e0f048350bba3f416486fe2fa3bb8de3e49ba312c65469be287cbd8121c2",
+      "size": 20173
     },
     {
       "path": "collection-4.0.0/contracts/engineering_twin_01.json",
-      "sha256": "4fe750907c34ff1226cea5d35273e29e1b7d5e6d555387e8603d1154a4da03f5",
-      "size": 26714
+      "sha256": "3a7db24c2bf99b15bc950d6280cb2eac9975f7bc166d8cced5c04802be53dfda",
+      "size": 25727
     },
     {
       "path": "collection-4.0.0/contracts/engineering_twin_02.json",
-      "sha256": "69b372ac29fb37516db9edc041a3e1ba7fba3782a9052b7457a8f7c21d41f7b8",
-      "size": 26208
+      "sha256": "5ec1dbe6e5a4a732090114fdf99b0de66227dcf26201777425cd4da24079f4eb",
+      "size": 25248
     },
     {
       "path": "collection-4.0.0/contracts/engineering_twin_03.json",
-      "sha256": "ffa26b87822d84e9a4dfc8a0d619bc458e1ccb38209c7db9f032a4b28aa5622d",
-      "size": 25644
+      "sha256": "c208abcce11ec3a03a4ef980b8abbc716c20d025eadf889feef2dab787e4d774",
+      "size": 24715
     },
     {
       "path": "collection-4.0.0/contracts/engineering_twin_04.json",
-      "sha256": "f14b7d8d6428ec6ac4b06af47e7480d4ba1406c019062c2f26c617bb6d3281a6",
-      "size": 25927
+      "sha256": "3fbe0f4048a8caa4314e1d2cd45a91883b1c44b1ca537aa8593b4aa765c069a6",
+      "size": 24984
     },
     {
       "path": "collection-4.0.0/contracts/foundation_oa_01.json",
-      "sha256": "d6663b7cb405d3a636110458a20cddfabd17248ca9e58177852735730f023d2e",
-      "size": 29992
+      "sha256": "1dbeb627b326b7c3a1c582441fede0ad9c2cddb2e677b6c3140c39b93ec3278f",
+      "size": 29049
     },
     {
       "path": "collection-4.0.0/contracts/foundation_oa_02.json",
-      "sha256": "d5a4c964ef25360be6e8e328c5b525e5cb0ea746e3c587d5b4b7c27d33f4f4d1",
-      "size": 7205
+      "sha256": "a17a1cb69e5b32f43e20991e298d9df7763ecdbba8bfb5c154bda0264c5e7784",
+      "size": 6964
     },
     {
       "path": "collection-4.0.0/contracts/foundation_st_01.json",
-      "sha256": "16b0bae3cde70b10724b523c783ba7f07df3af5de3f9cc57000762ccbc411cbc",
-      "size": 30099
+      "sha256": "f7a1a17ffe518b33c8630fed6225d3c08277bc383b1d64723be0f7973c6af7db",
+      "size": 29161
     },
     {
       "path": "collection-4.0.0/contracts/foundation_st_02.json",
-      "sha256": "892a25879b1d118c27982fadde084c031753886a98c28731f3c911c9b1c01c36",
-      "size": 12924
+      "sha256": "4aee69dfff0d44b96ba4c0017085c4bac0761280a73146b88d0858f4f5e25a13",
+      "size": 12511
     },
     {
       "path": "collection-4.0.0/contracts/foundation_x_01.json",
-      "sha256": "a1ffc734f97c48933b84d8f30d3aab76e177003596ad2165297144f99a780ca8",
-      "size": 18789
+      "sha256": "72854fd9dbf6a5707c1f7308a55854282bccc0c79b5701020c43cc412256231a",
+      "size": 18204
     },
     {
       "path": "collection-4.0.0/contracts/foundation_za_01.json",
-      "sha256": "1963663f2fbbd8dbeedc0cfbb99c01beca397edc16ac415b8af98db5d282c911",
-      "size": 30399
+      "sha256": "c57e3a97aa83099b95de258426ef5dd9a649b6241b9858c245a91be9414c4c35",
+      "size": 29443
     },
     {
       "path": "collection-4.0.0/contracts/foundation_za_02.json",
-      "sha256": "794ab145e1add0a6b844f406c0c4e1d614f83cbe05924222bb154f9e41ab8b7c",
-      "size": 12790
+      "sha256": "3e01a8378b1b4e35131b32850f61d08e5c36b4cef5273621a8d5f734e7df7d0f",
+      "size": 12377
     },
     {
       "path": "collection-4.0.0/contracts/vehicle_domain_01.json",
-      "sha256": "f45280b421950ef8fddcd963fa138c38321a441c61f7843de2a046c0d80da5c3",
-      "size": 23319
+      "sha256": "d5e9941c0caec28621cc8a964e14e7844e1e37e8b815e64ad178402a71d3064c",
+      "size": 22440
     },
     {
       "path": "collection-4.0.0/contracts/vehicle_domain_02.json",
-      "sha256": "3ce99aa5319cec6781a9d52fb5f11b8156dc0b6e29fc9f75ed97fddf16468ee5",
-      "size": 24691
+      "sha256": "540dbdcce18c80415a27b1e8f765ca9b8d5788060f435ab73c19f6b6e0fc5010",
+      "size": 23758
     },
     {
       "path": "collection-4.0.0/contracts/vehicle_domain_03.json",
-      "sha256": "97a5029c929f4e8c8022f70afdb786ee8625cdd2a0f7dd348bb52d2f3d6ef4bb",
-      "size": 23366
+      "sha256": "48d9104919e2658a962205ba8bd093c237cbdc33f69233fc53d795cad9296063",
+      "size": 22491
     },
     {
       "path": "collection-4.0.0/contracts/vehicle_domain_04.json",
-      "sha256": "24445b772ab6addc324a14bd2c319e26c6fa9fa76b9562d045fb83bd466580c0",
-      "size": 23487
+      "sha256": "6a5b4a553493b9f73b0dc50724dde0db9e5dab3d0eed6acd7113e8b5c7577473",
+      "size": 22608
     },
     {
       "path": "collection-4.0.0/contracts/vehicle_lifecycle_01.json",
-      "sha256": "f50b4dca77dcd6acd93b51528fc876a9cbb92d9231f41b7b6dd9be702a275402",
-      "size": 26594
+      "sha256": "433b9099afd9b3f271a7309e15d577f92027194ebe1a3e159102cf67dce1a334",
+      "size": 25633
     },
     {
       "path": "collection-4.0.0/contracts/vehicle_lifecycle_02.json",
-      "sha256": "e27b734f305a2b33bbb87933061f4333a8473744f35c788eed1d650242391a01",
-      "size": 26829
+      "sha256": "dc720d4b97cf5b1438467c0a5e0a79099ce08d0db82b745336dadb595ad73e2a",
+      "size": 25850
     },
     {
       "path": "collection-4.0.0/contracts/vehicle_lifecycle_03.json",
-      "sha256": "e67ad96f2a2d6129800d7240700549cafe3585f3ea8d729110b4c05c00e3cfe1",
-      "size": 13882
+      "sha256": "7790ddba48c69b019f1147c879042f94f839c63f68484a1150cd8731bdb9752d",
+      "size": 13374
     },
     {
       "path": "collection-4.0.0/contracts/vehicle_semantics_01.json",
-      "sha256": "ff9c0ac769df7edda57e4a35b34384a1dc57d1a0095315aae8e74fbdacc05d69",
-      "size": 27513
+      "sha256": "0f7211ea87d8718ec5ec2d90b507fa6026adf9b27070584cd946a6efc4f2e550",
+      "size": 26526
     },
     {
       "path": "collection-4.0.0/contracts/vehicle_semantics_02.json",
-      "sha256": "70bb38a788ade0004159f912942dae50c09debed6c29cff398aa972343117220",
-      "size": 27901
+      "sha256": "f571995af053169af8b9aeeea4041a73d9ea94e149e9878cdccbe00402082bf8",
+      "size": 26893
     },
     {
       "path": "collection-4.0.0/contracts/vehicle_semantics_03.json",
-      "sha256": "a4043a31997244c3f8f8a79873cffe7848a7fb101b70279ce74631cf0aa92fa9",
-      "size": 14074
+      "sha256": "76c7ba8dd02b93f86cae700bd5958693c8ee61363c9ac3a2ccad6aa2d26b8a69",
+      "size": 13566
     },
     {
       "path": "collection-4.0.0/dialect4/README.md",
@@ -554,8 +554,8 @@
     },
     {
       "path": "collection-4.0.0/manifest.json",
-      "sha256": "f72a84ab892acf10bc83a99fc9bba1ab83bff9c66a84a20e56dd8d3725d0dba8",
-      "size": 5378
+      "sha256": "a4f43843354eda20410948caf475f7a6fd88dde36c6cb20e6351e5e4781ab4ef",
+      "size": 5117
     },
     {
       "path": "collection-4.0.0/review-census-2f2a57f.csv",
@@ -569,8 +569,8 @@
     },
     {
       "path": "collection-4.0.0/standards-crosswalk.json",
-      "sha256": "ab2f7e37229b3e4ef8aed9fb288535fd876b41d46772c783023ed24cea3706f6",
-      "size": 66263
+      "sha256": "c54fbdd568d59898b0c8c5b1a02e7460837f80ff99a34d950767310b6e274e58",
+      "size": 63976
     },
     {
       "path": "collection-4.0.0/study/README.md",
@@ -624,68 +624,68 @@
     },
     {
       "path": "collection-4.0.0/trace/ecosystem.json",
-      "sha256": "c43f437ed30a56d012c4f4f9b0aaa2c61a0b381ac0c32abaa3a1aa343917dc20",
-      "size": 72185
+      "sha256": "21903530488b816398eada6221cb59a64a51f393cbe9c9a7913a66c517df4924",
+      "size": 70941
     },
     {
       "path": "collection-4.0.0/trace/emerging.json",
-      "sha256": "d54e99c628da1b8e380d3c4ae2e09b263a5787c106826b0fbdef73cd1ee61e0a",
-      "size": 86707
+      "sha256": "a438507389ccbb07f23fbaf3fa28cc2a5a0588829f9acbde24c0714e0c5f6927",
+      "size": 85190
     },
     {
       "path": "collection-4.0.0/trace/engineering_twin.json",
-      "sha256": "d816e8b0e704b4cf9db131086dba04dff0f38b049acfb407b9167fbf18dc31d7",
-      "size": 191631
+      "sha256": "a67efda10367bf5555555f4fef3ce917cb9f45487b72f32453f25860a7246471",
+      "size": 188322
     },
     {
       "path": "collection-4.0.0/trace/foundation_oa.json",
-      "sha256": "b98abf9dd831a7973a0f3af31ed182aee057b494ae01f02daf61ea04abd342b7",
-      "size": 73600
+      "sha256": "1789f7ee391ca6e23182012b08f3f6a0bb35495464aa3eafb2fb0309ad76129f",
+      "size": 72578
     },
     {
       "path": "collection-4.0.0/trace/foundation_st.json",
-      "sha256": "0fcb9b94695de6c046bad18fb6fa010ac4a067bdd8b50a1c97d85ab4ff745261",
-      "size": 85986
+      "sha256": "57ed78e8f2737aa6d099582e49199e8ef5b1368a4268f73ce1bb7357f5e7dfe7",
+      "size": 84823
     },
     {
       "path": "collection-4.0.0/trace/foundation_x.json",
-      "sha256": "24ec8e8ca2761f551e68f77a5382d9cbbd4da910c75f9e2933e88acc017c7306",
-      "size": 38216
+      "sha256": "9cf542407f0da00ab525dd0343dc196243635da09318e314613bcb3a9ba33a53",
+      "size": 37693
     },
     {
       "path": "collection-4.0.0/trace/foundation_za.json",
-      "sha256": "a8ae2b83fe22adde4014067f386878e2bfe85d049f92ddd5e22a19db7edbe992",
-      "size": 85744
+      "sha256": "d755d63b73d50323f007f8a97f149d01c249a5fe716aabad6dcc246fd3c7d06a",
+      "size": 84594
     },
     {
       "path": "collection-4.0.0/trace/vehicle_domain_01.json",
-      "sha256": "d5a9d93f070ea620604acf088b670b1688f31eaa660dbb4d6be46444588bafc2",
-      "size": 41494
+      "sha256": "ea74ebe797c14d5a6eb7e4c9e1ee7f5872d542040784bcbc97cae4b137b2b85f",
+      "size": 40763
     },
     {
       "path": "collection-4.0.0/trace/vehicle_domain_02.json",
-      "sha256": "0d4ffa8946a8b97b1d1c30c789c2c4b9c0f124a408bb85985791ab71b26c4e2e",
-      "size": 41659
+      "sha256": "325163c78fc3868d0e9fb12741d1121296f8787d451789df1a8b7d83197b1d9d",
+      "size": 40926
     },
     {
       "path": "collection-4.0.0/trace/vehicle_domain_03.json",
-      "sha256": "3a2a8f9b05be5e9fee98378ba185d3784bde1d5386ad5ed61c0a5f82945566ab",
-      "size": 41734
+      "sha256": "59b41e16dc73210db1142158283de3c743b95fbc8b7e7003ea3e27b0719851fa",
+      "size": 41013
     },
     {
       "path": "collection-4.0.0/trace/vehicle_domain_04.json",
-      "sha256": "2b962829ec49afa58a2e279e403660400a74750a65f0f7bb93d9353979e6e93d",
-      "size": 40590
+      "sha256": "ff9eac4737d339ddfd7ad2dd65d0c4f74864c2791e89b20be14d0a23ca5e8524",
+      "size": 39911
     },
     {
       "path": "collection-4.0.0/trace/vehicle_lifecycle.json",
-      "sha256": "33392dcdd4c4a40fe140b77c133299525a51678fcff984e0dfe6890b1e181de8",
-      "size": 122396
+      "sha256": "b6aaf0dabc34a730db3771a1f5821a5098ecc8c4be42e6a3bf5e209198a2b797",
+      "size": 120257
     },
     {
       "path": "collection-4.0.0/trace/vehicle_semantics.json",
-      "sha256": "df772b8d6326caa14158908b842a742c36699f84b085c26304ee1e5d75d60754",
-      "size": 126214
+      "sha256": "7aa6a9b58da90c8090029de5e31c013e79e443f474b332f67183fdb262a22b8d",
+      "size": 124061
     },
     {
       "path": "collection-4.0.0/validate.py",
