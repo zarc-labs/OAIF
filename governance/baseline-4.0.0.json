@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "5b0d28ffc52ab4d10a48496fee6c948373fe7eae",
-  "last_settled_verdict_run": 51198992159,
-  "last_settled_verdict_tests": 955,
-  "last_settled_verdict_revision": "ddfb7463f51912d7c7a0d927a78bc13331218594",
+  "source_revision": "ccc4ff6e81a863e91c02a7f3644c6834edb3f401",
+  "last_settled_verdict_run": 51217313661,
+  "last_settled_verdict_tests": 1005,
+  "last_settled_verdict_revision": "21cb36cc5651308f007e91871e87e22e7076d6ec",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -1379,8 +1379,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "32c60e2318d8af81319fa697e7aff617cd2c27714d328c0a72e1dfdcdd87c57a",
-      "size": 14150
+      "sha256": "4e3682817f7927d9ae51faeb31af1fc7ce8f04bdc456469564dcbfc513300a4f",
+      "size": 15025
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1524,8 +1524,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "969892d82622de21adfbb3b3f63ab38d4f752217ae62f4c57fc5cd027cce8696",
-      "size": 157741
+      "sha256": "5396209e5f4445617910989b3d191285294c4b623009997c545a5196b5a1f679",
+      "size": 160215
     },
     {
       "path": "grammar/DECISION.md",
@@ -2719,8 +2719,8 @@
     },
     {
       "path": "tests/collection_lane.py",
-      "sha256": "cdb53c4213ac573b8b86a01120b1183834d74c3cad8f661487434f6950c98bea",
-      "size": 3278
+      "sha256": "43b8977b5b6b1455672871171f3374660c23a9e62036e3f999fa033ee5ffa9b3",
+      "size": 3746
     },
     {
       "path": "tests/evidence_class_samples.py",
@@ -2731,6 +2731,11 @@
       "path": "tests/mutation_probe.py",
       "sha256": "1ef3834c6d858af8afec0d66e3a46ed49a775cd4d6b4b0581c4c69f1008206d7",
       "size": 22267
+    },
+    {
+      "path": "tests/path_import_probe.py",
+      "sha256": "be732f7c5c609445bed075177d3bb5a71973baade09b70cf1723d830a9c7c0b8",
+      "size": 1619
     },
     {
       "path": "tests/peers/arrow_observation.c",
@@ -2959,8 +2964,8 @@
     },
     {
       "path": "tests/test_layout.py",
-      "sha256": "579477c975b89f1a37c90456283044f5bea8be4425afe8e095237e085eabf97e",
-      "size": 7063
+      "sha256": "88569ab82c07017bf43906925f8917f975350187a3a009dc4808056623284be4",
+      "size": 9527
     },
     {
       "path": "tests/test_model_bindings.py",
