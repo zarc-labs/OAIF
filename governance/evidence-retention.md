@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51250672324 |
+| `last_settled_verdict_run` | 51252273527 |
 | `last_settled_verdict_tests` | 1011 |
-| `last_settled_verdict_revision` | 76afb036529540efb9333866452a061f21946865 |
+| `last_settled_verdict_revision` | 5a19804c0a21ad330c5efc946483e2e3e772bb08 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -236,6 +236,14 @@ artifact. The citation now names run 51250672324 at `76afb036529540efb9333866452
 the same 1,011 methods, because the wave between them changes records and not tests. `76afb03` is also the
 revision `main` was fast-forwarded to on 2026-12-23 (`git ls-remote origin refs/heads/main` -> the same SHA), so
 this citation names a verdict that the default branch carries rather than a branch-local one.
+
+Moved a sixth time on 2026-12-23, and the fifth paragraph above is the one that needs a correction rather than
+a repetition: it said `76afb03` is the revision `main` was fast-forwarded to, which was true when it was written
+and is superseded within the hour -- `git ls-remote origin refs/heads/main` now answers
+`5a19804c0a21ad330c5efc946483e2e3e772bb08`, and `pre-main` answers the same. Both citations in that paragraph
+remain accurate about the revision they name; only the "now" has aged. The cells above track the default branch,
+which is what a retention reader wants: a citation whose verdict and branch tip are the same commit can be
+re-checked by anyone with clone access, without knowing which branch a measurement was taken on.
 
 ## What is NOT retained
 
