@@ -30,9 +30,9 @@ ledger of the pass.
 | `b3ee4be`, the candidate the release gates describe | 344 | 5,811,015 | 899,871 B |
 | this branch's tip before the pass | no record builds | 11,618,475 B of citation closure over 614 files and 7,478 rows; the record walk hits 70,655 nodes | refused twice |
 | this branch's tip after the pass, this request and the budget record held aside | 369 | 6,516,779 | 194,107 B |
-| this branch's tip as committed, including both records | 371 | 6,534,242 | **176,644 B** |
+| this branch's tip as committed, including both records | 371 | 6,536,582 | **174,304 B** |
 
-The pass shed 5,510,753 B of citation closure in nine classes, of which the last three were the ones
+The pass shed 5,508,414 B of citation closure in nine classes, of which the last three were the ones
 that stopped costing nothing: the research derivation class (21 files, 427,814 B), the crosswalk's
 machine twin (202,347 B) and one prose-shaped span. Everything still cited is something a published
 sentence verifies itself against -- the machine registers published counts are taken from, the 35
@@ -61,7 +61,7 @@ Options are named, not recommended. Each row states what choosing it moves.
 
 ### Q1 -- Is the ceiling a budget or a direction of travel?
 
-At 176,644 B the ceiling absorbs roughly one more register or one more crosswalk-scale record.
+At 174,304 B the ceiling absorbs roughly one more register or one more crosswalk-scale record.
 Visible options: treat it as firm until the next release and require each wave that reaches it to
 file a request like this one; treat it as a soft signal and let a wave pass with the overage
 recorded; or retire the ceiling now that it has done its job of forcing the pass. What it moves:

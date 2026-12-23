@@ -62,7 +62,7 @@
     {
       "kind": "CLAUSE",
       "note": "The obligation census this record is written against.",
-      "pointer": "specification/core.md:95",
+      "pointer": "specification/core.md:105",
       "quote": "A registered extension needs a public semantic specification, machine-readable schema, validation rules, deterministic interpretation, compatibility policy, rights and provenance, negative and boundary tests, and an independent approval path."
     },
     {

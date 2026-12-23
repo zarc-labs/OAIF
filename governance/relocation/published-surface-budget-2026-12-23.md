@@ -29,7 +29,7 @@ directory citation to a file one. This file records the pass that applied it.
 | `b3ee4be66669e742033a3a48876c42e82519b568` (`main` = `pre-main` = 4.0.0) | 344 | 5,811,015 | -- | succeeds; 899,871 B of ceiling headroom |
 | `cc7d556` (this branch's tip, before the pass) | -- | -- | 70,655 | **refused twice**. At the committed caps: `status: published surface exceeds 8388608 bytes`. With both caps lifted for measurement only, the citation closure is 614 files / 11,618,475 B over 7,478 citation rows, and the build still refuses at `source: parsed node or depth limit exceeded`: contract.check_tree, which counts a mapping key as a node, walks 70,655 nodes in the record against `contract.MAX_NODES` = 50,000. No record total exists at this revision because the record never finishes serialising |
 | this tree, with these two records held aside | 369 | 6,516,779 | 12,118 | succeeds; 194,107 B and 40 files of headroom under the early-warning ceiling. Measured this way because the pass is what is being measured, and this file plus the F-11 request are themselves part of the surface it describes. The citation closure alone is 362 files / 6,090,805 B, so the pass shed 5,527,670 B of closure and cut the record's node walk by 58,537 |
-| this tree as committed | 371 | 6,534,242 | 12,507 | succeeds; **176,644 B and 38 files of headroom** under the early-warning ceiling, 1,854,366 B and 141 files under the publisher's caps. Citation closure 364 files / 6,107,722 B over 1,166 rows. The two records added 2 files / 17,463 B and 389 nodes to the surface, and their own directory citations had to be flattened: a draft of this file cited `` `research/` `` and expanded 90 files / 2,878,756 B, which is the failure mode the F-10 ceiling exists to catch and the reason it is asserted against the built record rather than against prose |
+| this tree as committed | 371 | 6,536,582 | 12,507 | succeeds; **174,304 B and 38 files of headroom** under the early-warning ceiling, 1,852,026 B and 141 files under the publisher's caps. Citation closure 364 files / 6,110,061 B over 1,166 rows. The two records added 2 files / 19,803 B and 389 nodes to the surface, and their own directory citations had to be flattened: a draft of this file cited `` `research/` `` and expanded 90 files / 2,878,756 B, which is the failure mode the F-10 ceiling exists to catch and the reason it is asserted against the built record rather than against prose |
 
 Reproduce the record figures from a checkout of the named revision with:
 
@@ -65,7 +65,8 @@ them by exactly that amount, which is why the pass is measured here against the 
 | 6 | The crosswalk machine twin | 2 spans | governance/relocation/dialect4-contract-crosswalk.json, 202,347 B -- its prose rendering is published, so the crosswalk was on the site twice |
 | 7 | One prose-shaped span | 1 | `` `oaif/...` `` in `governance/relocation/relocation-plan.md`: it matches no path, so it published nothing and only opened a `DIRECTORY_NOT_PUBLISHED` gap that the zero-gap assertion refuses |
 | 8 | Restored after over-reach | 8 spans put back | field and member names (`profiles`, `facets`, `extensions`, `examples`, `DATA_DIRS`, governance) that the sweep had flattened although they name no location |
-| 9 | One citation **added** | 1 | `conformance/vectors/` in `conformance/README.md`: `views/engineers.html` links all 35 vectors and `role_views()` refuses a view link the surface does not serve, so the corpus has to be cited for the site to be publishable |
+| 9 | One citation **added** | 1 | `conformance/vectors/` in `conformance/README.md`: the engineer view links all 35 vectors and role_views() refuses a view link the surface does not serve, so the corpus has to be cited for the site to be publishable; the 35 vectors are 31,645 B |
+| 10 | Directory spans in the normative corpus itself | 12 spans over 3 files: 8 in specification/extensions.md, 3 in specification/requirements.md, 1 in specification/architecture.md | the exemption below covers the research derivation class, not directory citations: a code span naming a tree publishes that tree wherever it stands, and normative prose is where the largest trees were named. All 11 affected lines differ by backtick characters and nothing else, measured over the diff, so no normative word changed. Flattening them did move the bytes of specification/extensions.md, which governance/extensions/register.json pins as its criteria document, so build_records.py re-ran: it re-pinned that digest and, in the same pass, re-resolved stale clause pointers in four extension records from specification/core.md:95 to :105. That is the first CI-visible break this wave caused, and it is the coupling a prose-only narrowing silently carries |
 
 ## The rule this pass applied
 
@@ -89,15 +90,19 @@ stays published through `specification/requirements.md:75`.
   and `tests/test_status.py:440-458` read as owner decision F-10 left them.
 - Nothing was deleted from the repository. All 15 research notes and both crosswalk forms remain
   tracked; the pass changed which of them the *site* serves.
+- The pass is not free of couplings. A directory span in normative prose is both a publication decision
+  and a pinned digest: flattening twelve of them broke three hosted gates at the first push of this
+  branch (two errors and one failure over 1,048 methods in run 51314115498) until the register's own
+  generator re-ran. That is the same question F-11 raises about machine twins, arriving through a pin.
 - No reviewer, approval, decision date or qualification is recorded here or implied by it.
 - The figures above are true of the revisions named. The register, census and freeze re-pin that
   follow this commit change several of them, and are recorded as their own dated rows rather than
   by rewriting these.
 - **The ceiling is now the binding constraint, not the cap.** The base revision spent 5,811,015 of the
   6,710,886 B ceiling. This branch's tip could not build a surface at all, and clearing it for the
-  commit that follows needed 5,510,753 B of citation closure shed (5,527,670 B of that is the narrowing
+  commit that follows needed 5,508,414 B of citation closure shed (5,527,670 B of that is the narrowing
   itself, measured with these two records held aside) -- after which the record still sits
-  723,227 B above the base and leaves 176,644 B of the ceiling unspent. The next wave that publishes
+  725,567 B above the base and leaves 174,304 B of the ceiling unspent. The next wave that publishes
   material of this size cannot be absorbed by de-spanning, because what remains to be de-spanned is
   evidence that a published claim rests on: the machine registers published counts are taken from, the
   conformance corpus the engineer view links, the checker and test sources cited by path, and the
