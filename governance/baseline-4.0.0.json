@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "22f359980e8821cbc4b6809aed13b4db9e683388",
+  "source_revision": "30991b828e984898a6ab448db417a60c3baa1dc2",
   "last_settled_verdict_run": 51276185495,
   "last_settled_verdict_tests": 1017,
   "last_settled_verdict_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
@@ -1149,27 +1149,27 @@
     },
     {
       "path": "extensions/records/org.example.oaif.ext.validator_delegate.json",
-      "sha256": "6b2ffb1cacfc4151aeaaef3b2bb0be3f92000fcc98878547ca639b229fefeb3b",
-      "size": 6882
+      "sha256": "5803480e13ab251931fda7dea3101a984612b115a6ce36872534fc5f40d6e218",
+      "size": 6883
     },
     {
       "path": "extensions/records/org.zarc_labs.oaif.ext.derived_unit_composition.json",
-      "sha256": "8c924107770e1e6356529cf6a62fd802f59dc7787dbba7b9e168aba6c86ff83a",
-      "size": 8776
+      "sha256": "a5632f3768fc3828c7bb23343df6f5b3e58941da2a744dfeefc6c3f812e77cba",
+      "size": 8777
     },
     {
       "path": "extensions/records/org.zarc_labs.oaif.ext.diagnostics_coding.json",
-      "sha256": "35dfc23bdb4a2ac38dfaa4995e47ece88a12b26e152c2ee1d8994504341856ac",
-      "size": 10005
+      "sha256": "295689dc949e8fa87b6b6efcf774853818dfd541ecbda6f537169407ae49282d",
+      "size": 10006
     },
     {
       "path": "extensions/records/org.zarc_labs.oaif.ext.unit_registry.json",
-      "sha256": "2f2d4469150ea181121ea7d4f3c0cfcf5bc9a9a8b63abd78a8a9eceac9f87cc5",
-      "size": 11203
+      "sha256": "00e0658bc4ef3cc647c6c9a3e0b68146180fd1d0682b8b508157dcc13621a868",
+      "size": 11204
     },
     {
       "path": "extensions/register.json",
-      "sha256": "42383bebc55d88e3ee4719e02424cba2a975186f01854a4c1affda092c5231d7",
+      "sha256": "b4766fb8921d861c748fb34a8b05fe3942832f7f09bbf1377e71ae03cebaf8a2",
       "size": 9119
     },
     {
@@ -1514,7 +1514,7 @@
     },
     {
       "path": "governance/relocation/owner-decision-request-F-11-surface-budget.md",
-      "sha256": "9a98a65b6360cf8b7fc1dc1d42334cacaa0e6371123bf13b108ab117b4686623",
+      "sha256": "aea31a024afd84c44cba789c45f661459454e0e89c4a49b8caa9a6e7c1e5b6ca",
       "size": 6995
     },
     {
@@ -1524,8 +1524,8 @@
     },
     {
       "path": "governance/relocation/published-surface-budget-2026-12-23.md",
-      "sha256": "44641c7535a57b6ad8175595d835ed668b0cbcdc4c3cb4f9dc0722c472d446b0",
-      "size": 9532
+      "sha256": "2c5aad9ecc2740a26f4683df282d2b648c7a85c488bf7e4bb947275d3611db13",
+      "size": 10913
     },
     {
       "path": "governance/relocation/release-acceptance-matrix-4.0.0.md",
@@ -1554,8 +1554,8 @@
     },
     {
       "path": "governance/relocation/review-census-484b15b.csv",
-      "sha256": "1c5def42279fafc12c8c44eab086039bc9173874f1ff961a0a2b17770d978dcc",
-      "size": 78299
+      "sha256": "b7b7b21a3809e1f7884133dc0637157adb71fc9517b785e0f417e48fd8820759",
+      "size": 78300
     },
     {
       "path": "governance/relocation/wp-accounting-4.0.0.md",
