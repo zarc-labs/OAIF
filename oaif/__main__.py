@@ -365,7 +365,7 @@ SELF_RECORD_COMMANDS = ("architecture-coverage", "baseline-build", "baseline-ver
                         "digest-index-verify", "qualification-assess", "qualification-template",
                         "register-build", "register-summary", "register-verify")
 
-def _scope_epilog(choices) -> str:
+def _scope_epilog(choices: dict[str, Any]) -> str:
     """The two-surface statement --help prints, counted from this parser's own registrations."""
     self_record = sorted(set(choices) & set(SELF_RECORD_COMMANDS))
     spec = sorted(set(choices) - set(SELF_RECORD_COMMANDS))
