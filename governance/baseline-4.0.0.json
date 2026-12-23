@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "5fb9f4df02df1d622c3f22a36a4a063aeac10a32",
+  "source_revision": "5c5a0822de05a15b5a82b579c32aa9e3c28d9e08",
   "last_settled_verdict_run": 51324842402,
   "last_settled_verdict_tests": 1048,
   "last_settled_verdict_revision": "3ad02586d0d127b2b7e91409037bda42ce0dcc2e",
@@ -134,8 +134,8 @@
     },
     {
       "path": "GOVERNANCE.md",
-      "sha256": "6fe8fbb749cef0799b359386e5b1a1eae6cef56458cc6ff75f206082b29c9efc",
-      "size": 14613
+      "sha256": "95b8d2d0f84d61f6d1f424d00bbb76e3b0969ed999e2fd7fcfd39dd8ef1d64d3",
+      "size": 14622
     },
     {
       "path": "LICENSE",
@@ -1409,7 +1409,7 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "a16213e1c51678b09079209176f82f318bc6f6af70b6298149ee00363565a8d0",
+      "sha256": "d2b3446d9331ae21e6363df55e9c7c76f317c218206f2d3b8e7d123022c1b9bd",
       "size": 182283
     },
     {
@@ -1519,8 +1519,8 @@
     },
     {
       "path": "governance/relocation/native-quarantine-2026-12-23.md",
-      "sha256": "7505554e423efd9bca35d0ed8c6506d063a14afb044d0fafab1c516e146e6294",
-      "size": 18412
+      "sha256": "15659f38299c783df798f29879261a2eb09c633366ae270a55c4ab7c5173cb58",
+      "size": 21435
     },
     {
       "path": "governance/relocation/normative-status-ledger-seed.csv",
@@ -1529,8 +1529,8 @@
     },
     {
       "path": "governance/relocation/owner-decision-request-F-11-surface-budget.md",
-      "sha256": "e63bcdb508e830419dd6c3a04f67f3645fa7f845535255ec4ae823bc80bf47ba",
-      "size": 7345
+      "sha256": "810dae74f426afde6e452dd8dc35f16a40def6c258a20fbe519cb362c7ea3eda",
+      "size": 9785
     },
     {
       "path": "governance/relocation/owner-decision-request-F-4-implementation.md",
@@ -1539,8 +1539,8 @@
     },
     {
       "path": "governance/relocation/published-surface-budget-2026-12-23.md",
-      "sha256": "13a593fe4d58df1256addc498a5bced66eccea7fde811d0bc70c42d3ddb3888a",
-      "size": 18712
+      "sha256": "98f35bb04a5a27529949e4fe26cdd217a081677ad9f35ca16b2b9b444e0574e7",
+      "size": 20186
     },
     {
       "path": "governance/relocation/release-acceptance-matrix-4.0.0.md",
@@ -1568,8 +1568,8 @@
       "size": 134265
     },
     {
-      "path": "governance/relocation/review-census-dca7be1.csv",
-      "sha256": "63c99ef2fbff49765b67652b49c34dced8820ad75d3c4c6a7854aca32349a492",
+      "path": "governance/relocation/review-census-c8e512c.csv",
+      "sha256": "865ea179a858671b5104f0f775c75b51e52104d2a83bb6aebde625c05622471d",
       "size": 78448
     },
     {
