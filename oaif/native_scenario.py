@@ -25,6 +25,7 @@ def _openscenario_exchange(n):
     """Carry one observation through the pinned OpenSCENARIO authoring model, its bundled schemas and its OpenDRIVE road model."""
     _scenariogeneration_pinned()
     import os
+    import shutil
     import tempfile
     import warnings
     import xml.etree.ElementTree as ET
@@ -222,180 +223,183 @@ def _openscenario_exchange(n):
 
     # --- file round trip ---
     work=tempfile.mkdtemp()
-    path=os.path.join(work,"oaif.xosc")
-    scene.write_xml(path)
-    raw=open(path,"rb").read()
-    if not raw.startswith(b"<?xml version='1.0' encoding='utf-8'?>\n"):
-        fail("native",f"the written document now starts {raw[:38]!r} rather than the reviewed declaration line the file writer adds")
-    if len(raw)<=len(encoded):
-        fail("native",f"the written file is {len(raw)} octets against {len(encoded)} in memory; the reviewed pretty-printed file is larger than the compact tree")
-    again=ET.parse(path).getroot()
-    if len(list(again.iter()))!=len(list(head.iter())):
-        fail("native",f"the re-parsed document holds {len(list(again.iter()))} elements against the {len(list(head.iter()))} that were written")
-    if again.find("ParameterDeclarations").find("ParameterDeclaration").attrib["value"]!=str(n):
-        fail("native","the observation read back from the written file is not the value that was put in")
-    roundtrip=xosc.Scenario.parse(again)
-    rear=ET.tostring(roundtrip.get_element(),encoding="utf-8")
-    if len(rear)!=len(encoded):
-        fail("native",f"the dissected scenario re-serialises to {len(rear)} octets against the {len(encoded)} it was parsed from")
-    if (roundtrip.version_major,roundtrip.version_minor)!=(1,2):
-        fail("native",f"the dissected scenario reports version {roundtrip.version_major}.{roundtrip.version_minor} rather than the reviewed 1.2")
-    if len(list(roundtrip.entities.get_element().iter("ScenarioObject")))!=2:
-        fail("native","the dissected scenario no longer reports the reviewed pair of scenario objects")
-    if (scene.version_major,scene.version_minor)!=(1,2) or not scene.isVersion(1,2) or not scene.isVersionEqLarger(1,2) or not scene.isVersionEqLess(1,2):
-        fail("native","the reviewed version predicates no longer agree about the 1.2 document")
-    from_file=xosc.ParseOpenScenario(path)
-    if type(from_file).__name__!="Scenario" or hasattr(from_file,"name"):
-        fail("native",f"reading the written file now yields {type(from_file).__name__} carrying {sorted(vars(from_file))}; the reviewed reader returns a Scenario holding no name attribute at all, since the scenario name survives only as the file-header description")
-    if (from_file.version_major,from_file.version_minor)!=(1,2):
-        fail("native",f"the file reader reports version {from_file.version_major}.{from_file.version_minor} rather than the reviewed 1.2")
-    if from_file.parameters.get_element().find("ParameterDeclaration").attrib.get("value")!=str(n):
-        fail("native",f"the observation read back through the file reader is {from_file.parameters.get_element().find('ParameterDeclaration').attrib.get('value')!r} rather than {n}")
-    stamps=[scene.get_element().find("FileHeader").attrib.get("date") for _ in range(2)]
-    if stamps[0]==stamps[1]:
-        fail("native",f"the file header date is now stable at {stamps[0]!r}; the reviewed writer regenerates it on every serialisation, which is why no byte-equality claim is made across two renders of the same scenario")
-    header_after={k:v for k,v in from_file.get_element().find("FileHeader").attrib.items() if k!="date"}
-    if header_after!={"description":"oaif scenario","author":"OAIF","revMajor":"1","revMinor":"2"}:
-        fail("native",f"the re-read header now carries {header_after} rather than the reviewed description, author and 1.2 revision pair")
-    absent=None
     try:
-        absent=f"accepted as {xosc.ParseOpenScenario(os.path.join(work,'nope.xosc'))}"
-    except FileNotFoundError as err:
-        absent=str(err)
-    if not absent.endswith("nope.xosc'") or "No such file" not in absent:
-        fail("native",f"a missing scenario file now reports {absent!r} rather than the reviewed operating-system refusal")
-    warped=None
-    try:
-        warped=f"accepted as {xosc.Scenario.parse(ET.fromstring('<Wrong/>'))}"
-    except Exception as err:
-        warped=f"{type(err).__name__}: {err}"
-    if warped!="XMLStructureError: Mandatory field FileHeader not found in Wrong":
-        fail("native",f"a foreign root element now reports {warped!r} rather than the reviewed structural refusal naming the missing field")
-
-    # --- version gating and refusals ---
-    gate={}
-    for minor in (0,1,2,3):
-        with warnings.catch_warnings(record=True) as caught:
-            warnings.simplefilter("always")
-            try:
-                built=build(minor=minor)
-                ET.tostring(built.get_element(),encoding="utf-8")
-                outcome=f"accepted {built.version_major}.{built.version_minor}"
-            except Exception as err:
-                outcome=f"{type(err).__name__}: {err}"
-            gate[minor]=(outcome,[str(w.message) for w in caught])
-    if gate[0][0]!="OpenSCENARIOVersionError: UsedArea is not supported in OpenSCENARIO V1.0, was introduced in OpenSCENARIO V1.1":
-        fail("native",f"a 1.0 document now reports {gate[0][0]!r} rather than the reviewed refusal naming the revision that introduced the feature")
-    if [gate[m][0] for m in (1,2,3)]!=["accepted 1.1","accepted 1.2","accepted 1.3"]:
-        fail("native",f"the three supported revisions now report {[gate[m][0] for m in (1,2,3)]} rather than the reviewed accepted pair for one, two and three")
-    noisy=lambda m:"truth value" in m and "in future versions" in m and "'len(elem)'" in m
-    if [any(noisy(m) for m in gate[k][1]) for k in (0,1,2,3)]!=[True,True,True,True]:
-        fail("native",f"the truth-value deprecation the model raises about its own element handling is now missing from {[(k, gate[k][1]) for k in (0,1,2,3) if not any(noisy(m) for m in gate[k][1])]}; the reviewed render carries it whatever the revision, and the sentence itself is the interpreter's wording and drifts between patch levels (measured 'will raise an exception' on 3.12.3 and 'will always return True' on 3.14), so only the phrase common to both is pinned")
-    deprecated="Priority.overwrite is not part of OpenSCENARIO V1.2, was deprecated in V1.1 and replaced with: override"
-    if [deprecated in gate[m][1] for m in (0,1,2,3)]!=[False,False,True,False]:
-        fail("native",f"the deprecated priority now warns for revisions {[m for m in (0,1,2,3) if deprecated in gate[m][1]]} rather than for revision two alone")
-    if [w for w in gate[3][1] if "Priority.overwrite" in w]!=["Priority.overwrite is not part of OpenSCENARIO V1.3, was deprecated in V1.1 and replaced with: override"]:
-        fail("native",f"a 1.3 render now reports {[w for w in gate[3][1] if 'Priority.overwrite' in w]} rather than the reviewed deprecation naming the revision it is rendered against")
-    beyond=[]
-    for minor in (4,5):
+        path=os.path.join(work,"oaif.xosc")
+        scene.write_xml(path)
+        raw=open(path,"rb").read()
+        if not raw.startswith(b"<?xml version='1.0' encoding='utf-8'?>\n"):
+            fail("native",f"the written document now starts {raw[:38]!r} rather than the reviewed declaration line the file writer adds")
+        if len(raw)<=len(encoded):
+            fail("native",f"the written file is {len(raw)} octets against {len(encoded)} in memory; the reviewed pretty-printed file is larger than the compact tree")
+        again=ET.parse(path).getroot()
+        if len(list(again.iter()))!=len(list(head.iter())):
+            fail("native",f"the re-parsed document holds {len(list(again.iter()))} elements against the {len(list(head.iter()))} that were written")
+        if again.find("ParameterDeclarations").find("ParameterDeclaration").attrib["value"]!=str(n):
+            fail("native","the observation read back from the written file is not the value that was put in")
+        roundtrip=xosc.Scenario.parse(again)
+        rear=ET.tostring(roundtrip.get_element(),encoding="utf-8")
+        if len(rear)!=len(encoded):
+            fail("native",f"the dissected scenario re-serialises to {len(rear)} octets against the {len(encoded)} it was parsed from")
+        if (roundtrip.version_major,roundtrip.version_minor)!=(1,2):
+            fail("native",f"the dissected scenario reports version {roundtrip.version_major}.{roundtrip.version_minor} rather than the reviewed 1.2")
+        if len(list(roundtrip.entities.get_element().iter("ScenarioObject")))!=2:
+            fail("native","the dissected scenario no longer reports the reviewed pair of scenario objects")
+        if (scene.version_major,scene.version_minor)!=(1,2) or not scene.isVersion(1,2) or not scene.isVersionEqLarger(1,2) or not scene.isVersionEqLess(1,2):
+            fail("native","the reviewed version predicates no longer agree about the 1.2 document")
+        from_file=xosc.ParseOpenScenario(path)
+        if type(from_file).__name__!="Scenario" or hasattr(from_file,"name"):
+            fail("native",f"reading the written file now yields {type(from_file).__name__} carrying {sorted(vars(from_file))}; the reviewed reader returns a Scenario holding no name attribute at all, since the scenario name survives only as the file-header description")
+        if (from_file.version_major,from_file.version_minor)!=(1,2):
+            fail("native",f"the file reader reports version {from_file.version_major}.{from_file.version_minor} rather than the reviewed 1.2")
+        if from_file.parameters.get_element().find("ParameterDeclaration").attrib.get("value")!=str(n):
+            fail("native",f"the observation read back through the file reader is {from_file.parameters.get_element().find('ParameterDeclaration').attrib.get('value')!r} rather than {n}")
+        stamps=[scene.get_element().find("FileHeader").attrib.get("date") for _ in range(2)]
+        if stamps[0]==stamps[1]:
+            fail("native",f"the file header date is now stable at {stamps[0]!r}; the reviewed writer regenerates it on every serialisation, which is why no byte-equality claim is made across two renders of the same scenario")
+        header_after={k:v for k,v in from_file.get_element().find("FileHeader").attrib.items() if k!="date"}
+        if header_after!={"description":"oaif scenario","author":"OAIF","revMajor":"1","revMinor":"2"}:
+            fail("native",f"the re-read header now carries {header_after} rather than the reviewed description, author and 1.2 revision pair")
+        absent=None
         try:
-            build(minor=minor);beyond.append(f"{minor} accepted")
+            absent=f"accepted as {xosc.ParseOpenScenario(os.path.join(work,'nope.xosc'))}"
+        except FileNotFoundError as err:
+            absent=str(err)
+        if not absent.endswith("nope.xosc'") or "No such file" not in absent:
+            fail("native",f"a missing scenario file now reports {absent!r} rather than the reviewed operating-system refusal")
+        warped=None
+        try:
+            warped=f"accepted as {xosc.Scenario.parse(ET.fromstring('<Wrong/>'))}"
         except Exception as err:
-            beyond.append(f"{minor} {err}")
-    if beyond!=["4 OpenSCENARIO V1.4 is not supported. Max supported version is V1.3.","5 OpenSCENARIO V1.5 is not supported. Max supported version is V1.3."]:
-        fail("native",f"the two unlisted revisions now report {beyond} rather than the reviewed ceiling refusal naming each requested revision")
-    if (xosc.VersionBase.version_major,xosc.VersionBase.version_minor)!=(1,3):
-        fail("native",f"the refused builds now leave the model at {xosc.VersionBase.version_major}.{xosc.VersionBase.version_minor}; the reviewed model keeps the revision of the last document it accepted")
-    xosc.VersionBase.setVersion(1,1)
-    if (xosc.VersionBase.version_major,xosc.VersionBase.version_minor)!=(1,3):
-        fail("native",f"the class level revision setter now reports {xosc.VersionBase.version_major}.{xosc.VersionBase.version_minor}; the reviewed call is a plain instance method, so its first argument is consumed as self and the revision does not move")
-    xosc.VersionBase.setVersion(None,1,2)
-    if (xosc.VersionBase.version_major,xosc.VersionBase.version_minor)!=(1,2):
-        fail("native",f"the revision setter called with an explicit self now reports {xosc.VersionBase.version_major}.{xosc.VersionBase.version_minor} rather than the reviewed 1.2")
-    legacy=None
-    try:
-        legacy=ET.tostring(xosc.Weather(cloudstate=xosc.CloudState.free).get_element(),encoding="unicode")
-    except Exception as err:
-        legacy=f"{type(err).__name__}: {err}"
-    if legacy!="OpenSCENARIOVersionError: Cloudstate is replaced with FractionalCloudCover for OSC versions > 1.1":
-        fail("native",f"the retired cloud record now reports {legacy!r} rather than the reviewed replacement named for revisions above 1.1")
-    xosc.VersionBase.setVersion(None,1,1)
-    kept=None
-    newer=None
-    try:
-        kept=ET.tostring(xosc.Weather(cloudstate=xosc.CloudState.free).get_element(),encoding="unicode")
-    except Exception as err:
-        kept=f"{type(err).__name__}: {err}"
-    try:
-        newer=ET.tostring(xosc.Weather(cloudstate=xosc.FractionalCloudCover.zeroOktas).get_element(),encoding="unicode")
-    except Exception as err:
-        newer=f"{type(err).__name__}: {err}"
-    if kept!='<Weather cloudState="free" />':
-        fail("native",f"the retired cloud record at 1.1 now renders {kept!r} rather than the reviewed attribute spelling with a capital second letter")
-    if newer!="OpenSCENARIOVersionError: FractionalCloudCover.zeroOktas is not part of OpenSCENARIO V1.1, was introduced in V1.2":
-        fail("native",f"a later cloud member offered at 1.1 now reports {newer!r} rather than the reviewed refusal naming the revision that introduced it")
-    build(minor=2)
-    if (xosc.VersionBase.version_major,xosc.VersionBase.version_minor)!=(1,2):
-        fail("native",f"the model rests at {xosc.VersionBase.version_major}.{xosc.VersionBase.version_minor} after the reviewed document is rebuilt rather than at the reviewed 1.2")
-    wrapped=None
-    try:
-        xosc.Entities().add_scenario_object("x",xosc.ScenarioObject("y",xosc.Vehicle("v",xosc.VehicleCategory.car,xosc.BoundingBox(1,1,1,0,0,0),xosc.Axle(0,1,1,1,0),xosc.Axle(0,1,1,1,0),10,10,10)))
-        wrapped="accepted"
-    except TypeError as err:
-        wrapped=str(err)
-    if not wrapped.startswith("entityobject is not of type CatalogReference, Vehicle"):
-        fail("native",f"an entity registration handed an already wrapped object now reports {wrapped!r} rather than the reviewed type refusal")
-    single=xosc.RoadNetwork("only.xodr")
-    single.add_used_area_position(xosc.WorldPosition(0,0,0))
-    narrow=None
-    try:
-        single.get_element();narrow="accepted"
-    except Exception as err:
-        narrow=str(err)
-    if narrow!='To use "usedArea" more than 1 used_area_position is needed.':
-        fail("native",f"a road network with one used-area corner now reports {narrow!r} rather than the reviewed pair requirement")
-    if [c.tag for c in xosc.RoadNetwork("only.xodr").get_element()]!=["LogicFile"]:
-        fail("native","a road network without a scene graph no longer omits that record")
-    loose=None
-    try:
-        xosc.Parameter("p","nonsense","1");loose="accepted"
-    except ValueError as err:
-        loose=str(err)
-    if loose!="nonsense is not a valid string input for Enumeration type <class 'scenariogeneration.xosc.enumerations.ParameterType'>":
-        fail("native",f"an unlisted parameter type now reports {loose!r} rather than the reviewed enumeration refusal naming the class")
-    crossed=None
-    try:
-        xosc.Act("a",xosc.ValueTrigger("t",0,xosc.ConditionEdge.rising,xosc.SimulationTimeCondition(0.0,xosc.Rule.greaterThan)),xosc.ValueTrigger("s",0,xosc.ConditionEdge.falling,xosc.SimulationTimeCondition(1.0,xosc.Rule.greaterThan)))
-        crossed="accepted"
-    except ValueError as err:
-        crossed=str(err)
-    if crossed!="the stoptrigger provided is not of type StopTrigger":
-        fail("native",f"a start-point trigger used as the act stop now reports {crossed!r} rather than the reviewed refusal")
-    forced=None
-    try:
-        xosc.Init().add_init_action("e",xosc.UserDefinedAction(xosc.CustomCommandAction("x","y")))
-        forced="accepted"
-    except TypeError as err:
-        forced=str(err)
-    if forced!="the action provided is a global action, please use add_global_action instead":
-        fail("native",f"a global action offered to the init section now reports {forced!r} rather than the reviewed redirection")
-    stray=None
-    try:
-        xosc.Act("a","not a trigger");stray="accepted"
-    except TypeError as err:
-        stray=str(err)
-    if stray!="starttrigger is not a valid TriggerType":
-        fail("native",f"a plain string offered as the act start now reports {stray!r} rather than the reviewed type refusal")
-    # The document the model wrote and re-read is the artifact: how many octets and elements it holds in
-    # memory and on disk, what the reader reports for its version and header, where the observation landed
-    # as a coordinate and how wide the bundled schema it validated against is.
-    measured("openscenario_u32","the OpenSCENARIO document the pinned model wrote and parsed back",n,
-        in_memory_tree_octets=len(encoded),written_file_octets=len(raw),
-        re_parsed_tree_octets=len(rear),document_elements=len(list(head.iter())),
-        re_parsed_elements=len(list(again.iter())),declared_parameter_value=declaration["value"],
-        placed_world_x=position["x"],road_length_attribute=root.find("road").attrib.get("length"),
-        dissected_version=f"{roundtrip.version_major}.{roundtrip.version_minor}",
-        re_read_header=str(header_after),bundled_schema_octets=str(sizes.get("OpenSCENARIO_1_2.xsd")))
+            warped=f"{type(err).__name__}: {err}"
+        if warped!="XMLStructureError: Mandatory field FileHeader not found in Wrong":
+            fail("native",f"a foreign root element now reports {warped!r} rather than the reviewed structural refusal naming the missing field")
+
+        # --- version gating and refusals ---
+        gate={}
+        for minor in (0,1,2,3):
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always")
+                try:
+                    built=build(minor=minor)
+                    ET.tostring(built.get_element(),encoding="utf-8")
+                    outcome=f"accepted {built.version_major}.{built.version_minor}"
+                except Exception as err:
+                    outcome=f"{type(err).__name__}: {err}"
+                gate[minor]=(outcome,[str(w.message) for w in caught])
+        if gate[0][0]!="OpenSCENARIOVersionError: UsedArea is not supported in OpenSCENARIO V1.0, was introduced in OpenSCENARIO V1.1":
+            fail("native",f"a 1.0 document now reports {gate[0][0]!r} rather than the reviewed refusal naming the revision that introduced the feature")
+        if [gate[m][0] for m in (1,2,3)]!=["accepted 1.1","accepted 1.2","accepted 1.3"]:
+            fail("native",f"the three supported revisions now report {[gate[m][0] for m in (1,2,3)]} rather than the reviewed accepted pair for one, two and three")
+        noisy=lambda m:"truth value" in m and "in future versions" in m and "'len(elem)'" in m
+        if [any(noisy(m) for m in gate[k][1]) for k in (0,1,2,3)]!=[True,True,True,True]:
+            fail("native",f"the truth-value deprecation the model raises about its own element handling is now missing from {[(k, gate[k][1]) for k in (0,1,2,3) if not any(noisy(m) for m in gate[k][1])]}; the reviewed render carries it whatever the revision, and the sentence itself is the interpreter's wording and drifts between patch levels (measured 'will raise an exception' on 3.12.3 and 'will always return True' on 3.14), so only the phrase common to both is pinned")
+        deprecated="Priority.overwrite is not part of OpenSCENARIO V1.2, was deprecated in V1.1 and replaced with: override"
+        if [deprecated in gate[m][1] for m in (0,1,2,3)]!=[False,False,True,False]:
+            fail("native",f"the deprecated priority now warns for revisions {[m for m in (0,1,2,3) if deprecated in gate[m][1]]} rather than for revision two alone")
+        if [w for w in gate[3][1] if "Priority.overwrite" in w]!=["Priority.overwrite is not part of OpenSCENARIO V1.3, was deprecated in V1.1 and replaced with: override"]:
+            fail("native",f"a 1.3 render now reports {[w for w in gate[3][1] if 'Priority.overwrite' in w]} rather than the reviewed deprecation naming the revision it is rendered against")
+        beyond=[]
+        for minor in (4,5):
+            try:
+                build(minor=minor);beyond.append(f"{minor} accepted")
+            except Exception as err:
+                beyond.append(f"{minor} {err}")
+        if beyond!=["4 OpenSCENARIO V1.4 is not supported. Max supported version is V1.3.","5 OpenSCENARIO V1.5 is not supported. Max supported version is V1.3."]:
+            fail("native",f"the two unlisted revisions now report {beyond} rather than the reviewed ceiling refusal naming each requested revision")
+        if (xosc.VersionBase.version_major,xosc.VersionBase.version_minor)!=(1,3):
+            fail("native",f"the refused builds now leave the model at {xosc.VersionBase.version_major}.{xosc.VersionBase.version_minor}; the reviewed model keeps the revision of the last document it accepted")
+        xosc.VersionBase.setVersion(1,1)
+        if (xosc.VersionBase.version_major,xosc.VersionBase.version_minor)!=(1,3):
+            fail("native",f"the class level revision setter now reports {xosc.VersionBase.version_major}.{xosc.VersionBase.version_minor}; the reviewed call is a plain instance method, so its first argument is consumed as self and the revision does not move")
+        xosc.VersionBase.setVersion(None,1,2)
+        if (xosc.VersionBase.version_major,xosc.VersionBase.version_minor)!=(1,2):
+            fail("native",f"the revision setter called with an explicit self now reports {xosc.VersionBase.version_major}.{xosc.VersionBase.version_minor} rather than the reviewed 1.2")
+        legacy=None
+        try:
+            legacy=ET.tostring(xosc.Weather(cloudstate=xosc.CloudState.free).get_element(),encoding="unicode")
+        except Exception as err:
+            legacy=f"{type(err).__name__}: {err}"
+        if legacy!="OpenSCENARIOVersionError: Cloudstate is replaced with FractionalCloudCover for OSC versions > 1.1":
+            fail("native",f"the retired cloud record now reports {legacy!r} rather than the reviewed replacement named for revisions above 1.1")
+        xosc.VersionBase.setVersion(None,1,1)
+        kept=None
+        newer=None
+        try:
+            kept=ET.tostring(xosc.Weather(cloudstate=xosc.CloudState.free).get_element(),encoding="unicode")
+        except Exception as err:
+            kept=f"{type(err).__name__}: {err}"
+        try:
+            newer=ET.tostring(xosc.Weather(cloudstate=xosc.FractionalCloudCover.zeroOktas).get_element(),encoding="unicode")
+        except Exception as err:
+            newer=f"{type(err).__name__}: {err}"
+        if kept!='<Weather cloudState="free" />':
+            fail("native",f"the retired cloud record at 1.1 now renders {kept!r} rather than the reviewed attribute spelling with a capital second letter")
+        if newer!="OpenSCENARIOVersionError: FractionalCloudCover.zeroOktas is not part of OpenSCENARIO V1.1, was introduced in V1.2":
+            fail("native",f"a later cloud member offered at 1.1 now reports {newer!r} rather than the reviewed refusal naming the revision that introduced it")
+        build(minor=2)
+        if (xosc.VersionBase.version_major,xosc.VersionBase.version_minor)!=(1,2):
+            fail("native",f"the model rests at {xosc.VersionBase.version_major}.{xosc.VersionBase.version_minor} after the reviewed document is rebuilt rather than at the reviewed 1.2")
+        wrapped=None
+        try:
+            xosc.Entities().add_scenario_object("x",xosc.ScenarioObject("y",xosc.Vehicle("v",xosc.VehicleCategory.car,xosc.BoundingBox(1,1,1,0,0,0),xosc.Axle(0,1,1,1,0),xosc.Axle(0,1,1,1,0),10,10,10)))
+            wrapped="accepted"
+        except TypeError as err:
+            wrapped=str(err)
+        if not wrapped.startswith("entityobject is not of type CatalogReference, Vehicle"):
+            fail("native",f"an entity registration handed an already wrapped object now reports {wrapped!r} rather than the reviewed type refusal")
+        single=xosc.RoadNetwork("only.xodr")
+        single.add_used_area_position(xosc.WorldPosition(0,0,0))
+        narrow=None
+        try:
+            single.get_element();narrow="accepted"
+        except Exception as err:
+            narrow=str(err)
+        if narrow!='To use "usedArea" more than 1 used_area_position is needed.':
+            fail("native",f"a road network with one used-area corner now reports {narrow!r} rather than the reviewed pair requirement")
+        if [c.tag for c in xosc.RoadNetwork("only.xodr").get_element()]!=["LogicFile"]:
+            fail("native","a road network without a scene graph no longer omits that record")
+        loose=None
+        try:
+            xosc.Parameter("p","nonsense","1");loose="accepted"
+        except ValueError as err:
+            loose=str(err)
+        if loose!="nonsense is not a valid string input for Enumeration type <class 'scenariogeneration.xosc.enumerations.ParameterType'>":
+            fail("native",f"an unlisted parameter type now reports {loose!r} rather than the reviewed enumeration refusal naming the class")
+        crossed=None
+        try:
+            xosc.Act("a",xosc.ValueTrigger("t",0,xosc.ConditionEdge.rising,xosc.SimulationTimeCondition(0.0,xosc.Rule.greaterThan)),xosc.ValueTrigger("s",0,xosc.ConditionEdge.falling,xosc.SimulationTimeCondition(1.0,xosc.Rule.greaterThan)))
+            crossed="accepted"
+        except ValueError as err:
+            crossed=str(err)
+        if crossed!="the stoptrigger provided is not of type StopTrigger":
+            fail("native",f"a start-point trigger used as the act stop now reports {crossed!r} rather than the reviewed refusal")
+        forced=None
+        try:
+            xosc.Init().add_init_action("e",xosc.UserDefinedAction(xosc.CustomCommandAction("x","y")))
+            forced="accepted"
+        except TypeError as err:
+            forced=str(err)
+        if forced!="the action provided is a global action, please use add_global_action instead":
+            fail("native",f"a global action offered to the init section now reports {forced!r} rather than the reviewed redirection")
+        stray=None
+        try:
+            xosc.Act("a","not a trigger");stray="accepted"
+        except TypeError as err:
+            stray=str(err)
+        if stray!="starttrigger is not a valid TriggerType":
+            fail("native",f"a plain string offered as the act start now reports {stray!r} rather than the reviewed type refusal")
+        # The document the model wrote and re-read is the artifact: how many octets and elements it holds in
+        # memory and on disk, what the reader reports for its version and header, where the observation landed
+        # as a coordinate and how wide the bundled schema it validated against is.
+        measured("openscenario_u32","the OpenSCENARIO document the pinned model wrote and parsed back",n,
+            in_memory_tree_octets=len(encoded),written_file_octets=len(raw),
+            re_parsed_tree_octets=len(rear),document_elements=len(list(head.iter())),
+            re_parsed_elements=len(list(again.iter())),declared_parameter_value=declaration["value"],
+            placed_world_x=position["x"],road_length_attribute=root.find("road").attrib.get("length"),
+            dissected_version=f"{roundtrip.version_major}.{roundtrip.version_minor}",
+            re_read_header=str(header_after),bundled_schema_octets=str(sizes.get("OpenSCENARIO_1_2.xsd")))
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
 
 def openscenario_u32(contract,p,value):
     """Author, validate and re-parse one OpenSCENARIO document carrying one observation through the pinned model."""

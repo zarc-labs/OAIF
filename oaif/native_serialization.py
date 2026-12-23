@@ -76,6 +76,11 @@ def _capnp_observations():
         schema=directory/"observation.capnp"
         schema.write_text(CAPNP_SCHEMA,encoding="utf-8")
         _CAPNP=(capnp.load(str(schema)),directory)
+        # The compiled schema must outlive this call because Cap'n Proto caches file IDs for the
+        # process, so the removal is paired at interpreter exit rather than at function return.
+        import atexit
+        import shutil
+        atexit.register(shutil.rmtree, directory, ignore_errors=True)
     return _CAPNP[0]
 
 def capnp_canonical_u32(contract,p,value):
