@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "d4fdacab41d26c624384af04491605776596a69f",
+  "source_revision": "14011818006bc36197a163909a6a8c909f6a90d0",
   "last_settled_verdict_run": 51324842402,
   "last_settled_verdict_tests": 1048,
   "last_settled_verdict_revision": "3ad02586d0d127b2b7e91409037bda42ce0dcc2e",
@@ -1554,7 +1554,7 @@
     },
     {
       "path": "governance/relocation/review-census-484b15b.csv",
-      "sha256": "de76baea8f99d28ff8781fcf405ca1bad66f233c8f8b5acae768a3620007a7db",
+      "sha256": "27fe76d8e4e8fd2a7b001dc1462a7b05f1f4318d4777402fb2d43d5b289f70f9",
       "size": 78425
     },
     {
@@ -1824,8 +1824,8 @@
     },
     {
       "path": "oaif/sdk.py",
-      "sha256": "d7c1ee95f32b4d1b998abc15263bf30a14c85b7a06c9f5720199811970a6ed01",
-      "size": 66845
+      "sha256": "cd6504b36c166c15aacb5d9172b77bf3817ead2384d00d49bf5e7b389e47f25a",
+      "size": 68556
     },
     {
       "path": "oaif/sdk_emitters.py",
@@ -2014,7 +2014,7 @@
     },
     {
       "path": "research/open-issue-gap-assessment-2026-12-23.md",
-      "sha256": "d1e5be22d761cf15ab4877e9ddc59ef86718202cfc372f60f793505cccc03929",
+      "sha256": "357ae8ea4c1d7eef08a70b9c271f3b6270619b61296c01ad2d202d97e011ce83",
       "size": 15687
     },
     {
@@ -3179,8 +3179,8 @@
     },
     {
       "path": "tests/test_sdk.py",
-      "sha256": "5dab48a4c491ebfc4ba3976240d549ecde18567af851f7e5ea44c51bc61cd193",
-      "size": 28348
+      "sha256": "7b3c790bf0306391fd0e9fa4effee9183d183ee8b48f2d3311ca2ad373b4cc3b",
+      "size": 30849
     },
     {
       "path": "tests/test_semantics.py",
