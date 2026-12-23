@@ -266,6 +266,52 @@ at, so a reader can re-check the verdict and the branch tip as the same commit. 
 cited settlement, and a manifest cannot digest a verdict at its own tip. Nothing about the older cited runs is
 re-measured here, and each older value above is kept as a dated paragraph rather than rewritten.
 
+## Prior release freeze manifests, and where their bytes are
+
+Two earlier freeze records are no longer in the tree, and nothing outside this section records them as
+anything but gone, so they are recorded here with their reachability measured rather than asserted.
+`governance/baseline-3.0.0.json` was deleted by `f6dee63944085fa2b4e261f27b99fb52399aaa04` ("governance:
+migrate the OAIF version authority from 3.0.0 to 4.0.0", 2026-12-22T11:38:18+01:00), which is an ancestor of
+the frozen revision; `governance/baseline-2.0.0.json` was deleted one release earlier by
+`df640e099be8700cb25a3d631a8d4efc896c455c` ("feat(release): carry the candidate identity from 2.0.0 to
+3.0.0", 2026-12-20T09:58:04+01:00). Both blobs are still reachable from this repository's own tags:
+
+| Record | Blob SHA-1 | Bytes | Last revision carrying it | Tags whose tree carries it |
+| --- | --- | --- | --- | --- |
+| `governance/baseline-2.0.0.json` | `39550d49ac6d0b301f5c6668523440fb1fbcd7c6` | 34,127 | `df640e0^` | 17 of the 41 tags, all under `archive/` |
+| `governance/baseline-3.0.0.json` | `86244a16e4e8a75b05ff13da706c0e4a9f9f38e5` | 77,029 | `f6dee63^` | 4 of the 41 tags, `v3.0.0` among them |
+
+The 3.0.0 record's own cells, read out of that blob rather than from memory: `format`
+`oaif.baseline/3.0.0`, `status` `FROZEN_REVIEW_CANDIDATE`, `source_revision`
+`afe0d9bf511921c935974148ce79b26daebd8e5b`, `last_settled_verdict_run` 50700709095,
+`last_settled_verdict_tests` 925, `last_settled_verdict_revision`
+`1d35c55d7d7e8ced61033ea1fce37e3ffc903cad`, and `counts` `catalog_entries 120 / executable_slices 73 /
+wire_slices 15 / model_slices 8 / native_slices 50 / planned_not_tested 47 / fully_qualified 0`.
+
+Disposition: SUPERSEDED, not removed, and not restored. One freeze manifest is the record of one
+candidate's bytes at one revision; carrying the 3.0.0 and 2.0.0 manifests at the 4.0.0 tip would put three
+live attestations of "the frozen revision" in one tree, which is the ambiguity the version-authority gate
+exists to refuse. The bytes travel with the tags that name them, so the previous candidate's evidence is
+preserved unrelabeled rather than rewritten, which is what acceptance criterion A11 of
+`governance/relocation/release-acceptance-matrix-4.0.0.md` asks for. This section records no reviewer, no
+approval and no date on which anyone reviewed either deletion; the dates quoted are the committer dates
+git reports for the two commits that removed the paths, read by the second command below.
+
+Reproduce every figure in the table above:
+
+```sh
+git log --all --oneline --diff-filter=D -- governance/baseline-3.0.0.json   # f6dee63 ...
+git log --all --oneline --diff-filter=D -- governance/baseline-2.0.0.json   # df640e0 ...
+git rev-parse 'f6dee63^:governance/baseline-3.0.0.json'                     # 86244a16e4e8a75b05ff13da706c0e4a9f9f38e5
+git cat-file -s 86244a16e4e8a75b05ff13da706c0e4a9f9f38e5                    # 77029
+git rev-parse 'df640e0^:governance/baseline-2.0.0.json'                     # 39550d49ac6d0b301f5c6668523440fb1fbcd7c6
+git cat-file -s 39550d49ac6d0b301f5c6668523440fb1fbcd7c6                    # 34127
+n=0; for t in $(git tag --list); do git cat-file -e "$t:governance/baseline-3.0.0.json" 2>/dev/null && n=$((n+1)); done; echo $n   # 4
+n=0; for t in $(git tag --list); do git cat-file -e "$t:governance/baseline-2.0.0.json" 2>/dev/null && n=$((n+1)); done; echo $n   # 17
+git tag --list | wc -l                                                     # 41
+git cat-file -p 86244a16e4e8a75b05ff13da706c0e4a9f9f38e5 | python -c "import json,sys; d=json.load(sys.stdin); print(d['format'], d['status'], d['source_revision'], d['last_settled_verdict_run'], d['last_settled_verdict_tests'], d['counts'])"
+```
+
 ## What is NOT retained
 
 - The artifact bytes past the retention window. Nothing mirrors them: there is no bucket, external

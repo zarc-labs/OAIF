@@ -210,6 +210,7 @@ jobs:
             test_composition_semantics \
             test_conformance_vectors \
             test_contract \
+            test_contract_crosswalk \
             test_contract_facets \
             test_contract_semantics \
             test_dds_semantics \
@@ -239,6 +240,7 @@ jobs:
             test_profile_vocabulary \
             test_record_key_claims \
             test_release_gates \
+            test_review_census \
             test_research_coverage_register \
             test_schema_resolution \
             test_sdk \

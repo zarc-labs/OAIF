@@ -4,10 +4,21 @@ Every check here is offline: no schema $id is retrieved and no peer process runs
 """
 import copy
 import json
+from pathlib import Path
 import re
+import sys
 import unittest
 
 from jsonschema import Draft202012Validator
+
+_LANE_ROOT = Path(__file__).resolve().parent
+if str(_LANE_ROOT) not in sys.path:
+    # `tests` is not a package, so the lane fixture below is reachable only when this directory is
+    # on the path; `python -m unittest tests.<module>` does not put it there and `discover` does.
+    sys.path.insert(0, str(_LANE_ROOT))
+
+from collection_lane import DIALECT_DIR, DIALECT_FORMAT
+
 
 from oaif import __version__, artifacts, models
 from oaif.artifacts import (REVIEW_MEDIA_TYPE, REVIEW_PAYLOAD_FORMAT,
@@ -18,6 +29,8 @@ from oaif.contract import (MAX_BYTES, ROOT, InvalidContract, canonical, digest,
                            load, read_local_schema, schema_registry, structural,
                            validate)
 from oaif.payload import pack, pin
+
+DIALECT_SCHEMA_PATH = (DIALECT_DIR / "schema.json").relative_to(ROOT).as_posix()
 
 SCHEMA_DIR = ROOT / "schemas"
 SPEC_DIR = ROOT / "specification"
@@ -110,6 +123,70 @@ def object_nodes(node, trail):
             yield trail, props, req
         for key, child in node.items():
             yield from object_nodes(child, trail + "/" + str(key))
+
+
+# --- the identity-token census ---------------------------------------------------------------
+# Owner fork F-4 is open on one observable fact: two documents in this tree pin the identity token
+# `oaif/4.0.0` in a `const`, and the record languages they define do not overlap. The dialect gate
+# `test_spec_named_dialects_have_a_schema_and_a_validator` below cannot see the rival claimant,
+# because its population is `schemas/*.schema.json` and the second declaration sits under
+# `collection-4.0.0/`. These helpers therefore walk the whole tree, so a third claim cannot arrive
+# outside the scope of any gate, and they report where a token is declared rather than what the
+# owner should decide about it.
+IDENTITY_TOKEN_RX = re.compile(r"\Aoaif/[0-9]+\.[0-9]+\.[0-9]+\Z")
+# (path, json-pointer of the property carrying the const) -> token. A claimant outside this pair is
+# a new fork, not a spelling to absorb; and a pair member that disappears closes the fork, which this
+# record has to learn about instead of continuing to publish.
+DECLARED_IDENTITY_CLAIMANTS = {
+    ("schemas/interface.schema.json", "/properties/format"): DIALECT_FORMAT,
+    (DIALECT_SCHEMA_PATH, "/properties/format"): DIALECT_FORMAT,
+}
+
+
+def tree_json_documents():
+    """(posix path, parsed document) for every JSON file in the tree, dot-directories left out.
+
+    The tree rather than `git ls-files`: an un-tracked schema would validate just as happily and is
+    just as much a claim on the token, so narrowing the census to tracked paths would make the gate
+    blind at exactly the moment it matters.
+    """
+    for path in sorted(ROOT.rglob("*.json")):
+        rel = path.relative_to(ROOT).as_posix()
+        if any(part.startswith(".") for part in rel.split("/")[:-1]):
+            continue
+        with path.open(encoding="utf-8") as handle:
+            yield rel, json.load(handle)
+
+
+def identity_consts(node, pointer=""):
+    """Yield (pointer, token) for every `const` in a document whose value is an identity token."""
+    if isinstance(node, dict):
+        for key, child in node.items():
+            if key == "const" and isinstance(child, str) and IDENTITY_TOKEN_RX.match(child):
+                yield pointer, child
+            yield from identity_consts(child, f"{pointer}/{key}")
+    elif isinstance(node, list):
+        for index, child in enumerate(node):
+            yield from identity_consts(child, f"{pointer}/{index}")
+
+
+def identity_claimants(documents):
+    """{(path, pointer): token} over the supplied (path, document) pairs."""
+    found = {}
+    for rel, doc in documents:
+        for pointer, token in identity_consts(doc):
+            found[(rel, pointer)] = token
+    return found
+
+
+# The token fork F-4 is open on, spelled as the register spells it in its `basis` prose.
+IDENTITY_TOKEN_TEXT = DIALECT_FORMAT
+
+
+def register_suspensions(rows):
+    """Paths whose `normative-status.json` basis text suspends them over the identity token."""
+    return sorted(path for path, row in rows.items()
+                  if "uspen" in row["basis"].lower() and IDENTITY_TOKEN_TEXT in row["basis"])
 
 
 # --- the published-schema lint -------------------------------------------------------------
@@ -381,6 +458,99 @@ class ArtifactClassChecks(unittest.TestCase):
         for path in sorted(SCHEMA_DIR.glob("*.schema.json")):
             with self.subTest(schema=path.name):
                 self.assertIn(path.name, text)
+
+    def test_identity_token_has_exactly_the_declared_claimants(self):
+        """(A04) The identity-`const` census equals the pair owner fork F-4 is open on.
+
+        This gate measures, it does not decide: it refuses a third claimant, refuses a declared claim
+        moving to another pointer, and refuses one of the pair vanishing without the record changing.
+        """
+        found = identity_claimants(tree_json_documents())
+        self.assertEqual(found, dict(DECLARED_IDENTITY_CLAIMANTS),
+                         "the identity-token declarations are no longer the pair recorded in "
+                         "governance/authority-model.md section 5; correct that record and fork F-4 "
+                         "from the measurement, rather than this expectation from the record")
+        self.assertEqual(len(found), 2,
+                         "the census found nothing, so the equality above would be vacuous")
+
+    def test_identity_census_sees_a_claim_it_has_never_been_given(self):
+        """Non-vacuity: the walker finds nested and list-carried claims and ignores near-misses.
+
+        Two decoys belong in the control. A `pattern` carrying the token is not a declaration, and a
+        `const` whose value only resembles a token (`oaif/4.0.0-rc1`) is a different identity, so
+        neither may read as a claimant -- a walker that matched loosely would pass the gate above
+        against a tree that had no second schema at all.
+        """
+        synthetic = [
+            ("a.schema.json", {"properties": {"format": {"const": "oaif/9.9.9"}}}),
+            ("b.schema.json", {"$defs": {"x": {"properties": {"entries": [
+                {}, {"properties": {"profile": {"const": "oaif/9.9.8"}}}]}}}}),
+            ("c.json", {"properties": {"format": {"pattern": r"^oaif/4\.0\.0$"},
+                                       "note": {"const": f"{DIALECT_FORMAT}-rc1"}}}),
+        ]
+        self.assertEqual(identity_claimants(synthetic),
+                         {("a.schema.json", "/properties/format"): "oaif/9.9.9",
+                          ("b.schema.json",
+                           "/$defs/x/properties/entries/1/properties/profile"): "oaif/9.9.8"})
+
+    def test_identity_claimants_are_the_rows_the_register_suspends(self):
+        """The tree's claimant set and the register's suspended set are the same two paths.
+
+        This is the third assertion `governance/authority-model.md` recorded as
+        `CHECK_NOT_IMPLEMENTED`: fork F-4 suspends both claimants, and the register is the artifact a
+        downstream reader consults, so the two may not drift apart in either direction. A claimant
+        whose row stopped recording the suspension, and a suspended row whose document stopped
+        declaring the token, are both defects this gate reports.
+        """
+        rows = json.loads((ROOT / "governance" / "normative-status.json")
+                          .read_text(encoding="utf-8"))["rows"]
+        claimants = sorted(path for path, _ in identity_claimants(tree_json_documents()))
+        suspended = register_suspensions(rows)
+        self.assertEqual(suspended, claimants,
+                         "the documents the register suspends for the identity token are no longer "
+                         "the documents that declare it")
+        self.assertEqual(suspended, sorted(path for path, _ in DECLARED_IDENTITY_CLAIMANTS),
+                         "the suspended pair moved, so fork F-4's record needs the measurement")
+        for path in suspended:
+            self.assertEqual(rows[path]["status"], "normative",
+                             f"{path} is suspended as a normative authority but is no longer "
+                             "classified normative")
+        self.assertEqual(
+            register_suspensions({"a.json": {"status": "normative",
+                                             "basis": f'declares const "{DIALECT_FORMAT}" and is the winner'},
+                                  "b.json": {"status": "normative",
+                                             "basis": f"SUSPENDED for the '{DIALECT_FORMAT}' token"}}),
+            ["b.json"], "the predicate credits a row that never says it is suspended")
+
+    def test_the_two_identity_claimants_admit_no_common_record(self):
+        """The fork is a real collision: no record conforms to both `oaif/4.0.0` grammars.
+
+        Each root closes itself with `additionalProperties: false` while requiring members the other
+        never declares, so a conformant record of one dialect is refused by the other on the
+        unknown-member rule alone. Both premises are read from the committed documents, then each
+        direction is observed through the validator instead of inferred from this paragraph.
+        """
+        interface = read_local_schema("interface.schema.json")
+        dialect4 = json.loads((DIALECT_DIR / "schema.json").read_text(encoding="utf-8"))
+        for name, doc in (("interface", interface), ("dialect4", dialect4)):
+            self.assertIs(doc["additionalProperties"], False,
+                          f"{name} no longer closes its root, so the collision below may have closed")
+        shared = set(interface["required"]) & set(dialect4["required"])
+        self.assertEqual(shared, {"format"},
+                         "the two required sets now agree on more than the token field itself, which "
+                         "changes the question owner fork F-4 has to answer")
+        self.assertIn("identity", sorted(set(dialect4["required"]) - set(interface["properties"])),
+                      "dialect 4 no longer requires a member the interface schema cannot carry")
+        self.assertIn("id", sorted(set(interface["required"]) - set(dialect4["properties"])),
+                      "the interface schema no longer requires a member dialect 4 cannot carry")
+        for schema, member in ((interface, "identity"), (dialect4, "id")):
+            errors = Draft202012Validator(schema, registry=schema_registry()).iter_errors(
+                {"format": DIALECT_FORMAT, member: {}})
+            self.assertTrue(any(error.validator == "additionalProperties"
+                                and member in str(error.message) for error in errors),
+                            f"{schema.get('title')}: a record carrying the other grammar's "
+                            f"{member!r} is refused for some other reason, so this gate no longer "
+                            "shows the two grammars being mutually exclusive")
 
     def test_ac_structural_call_sites_use_schema_name_literals(self):
         # Which schema each review intake applies is measured by running it, never by searching the

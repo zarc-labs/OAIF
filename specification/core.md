@@ -88,6 +88,16 @@ Where two rules speak to the same declaration, this order decides which obligati
 
 The refusal is the normative result; the diagnostic is not. The reference checker stops at the first rule it reaches, so a document violating two rules yields one reason here, and which reason that is depends on evaluation order. Two implementations may therefore name different rules for one invalid document and both be conformant, because both refused it. An implementation MUST NOT report success on a document that another conformant implementation refuses, and MUST NOT answer a refusal by reporting the rule it reached first as though it were the only violated one. A claim that a tool enumerates every violated rule class requires separate evidence that this specification does not provide.
 
+The surfaces that bind a claim to this separation live outside this file, and are named here so a reader
+does not have to find them by search: `conformance/clause.md` states what a conformance claim may assert
+and against which identifiers, `conformance/ics-proforma.md` is the form an implementer files,
+`conformance/profiles.md` defines the three profiles a claim must name exactly one of, and
+`conformance/errata.md` is where an erratum against this specification would be recorded. Naming them is a
+pointer, not an admission: the first two carry the status `PROPOSED / REVIEW ONLY / NON-NORMATIVE`,
+`governance/release-gates.json` records `normative_admission: NOT_APPROVED` and
+`independent_review: NOT_RUN`, and the errata register holds zero rows, so no claim below or above this
+paragraph is approved, filed, published or consumed anywhere.
+
 ## 6. Future semantic extensions
 
 Every extension key is a stable namespace controlled by its publisher. It MUST NOT override core fields, type/member meanings or profile rules. An informational extension is preserved as canonical data, has no execution or policy effect, and can be ignored without changing the contract's observable guarantees.

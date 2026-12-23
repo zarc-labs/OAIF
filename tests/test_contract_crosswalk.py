@@ -33,10 +33,11 @@ if str(ROOT / "tests") not in sys.path:
     sys.path.insert(0, str(ROOT / "tests"))
 
 from probe_bounds import GIT_BOUND_SECONDS, run_bounded
+from collection_lane import DIALECT_DIR, DIALECT_FORMAT
 
 RECORD_PATH = ROOT / "governance" / "relocation" / "dialect4-contract-crosswalk.json"
 PROSE_PATH = ROOT / "governance" / "relocation" / "dialect4-contract-crosswalk.md"
-CONTRACT_GLOB = "collection-4.0.0/dialect4/contracts/*"
+CONTRACT_GLOB = (DIALECT_DIR / "contracts").relative_to(ROOT).as_posix() + "/*"
 
 # The 3.0.0-dialect and 4.0.0-dialect container names and discriminator keys, used to walk the two
 # document shapes. Mirrors the vocabulary the record publishes; asserted against it below.
@@ -198,7 +199,7 @@ def check_new_fields(record, doc):
             if row["new"] not in visible:
                 problems.append(
                     f"{entry['basename']}: mapping names new field {row['new']!r} at scope "
-                    f"{row['scope']}, which the committed 4.0.0 document does not carry there "
+                    f"{row['scope']}, which the committed {DIALECT_FORMAT} document does not carry there "
                     f"(observed: {sorted(visible)})")
     return problems
 
@@ -222,7 +223,7 @@ def check_dropped_fields(record, doc):
                                 f"field at all")
             if observed and name in after:
                 problems.append(f"{entry['basename']}: {name!r} is recorded as dropped but the "
-                                f"4.0.0 document still carries it")
+                                f"{DIALECT_FORMAT} document still carries it")
             if not drop.get("register_row") and not drop.get("register_gap"):
                 problems.append(f"{entry['basename']}: dropped {name!r} cites neither a "
                                 f"relocation-register row nor an explicit register gap")
@@ -253,9 +254,9 @@ def check_format_migration(record, doc):
         if pred.get("format") != "oaif/3.0.0":
             problems.append(f"{entry['basename']}: predecessor format is {pred.get('format')!r}, "
                             f"not the oaif/3.0.0 the entry states")
-        if cur.get("format") != "oaif/4.0.0":
+        if cur.get("format") != DIALECT_FORMAT:
             problems.append(f"{entry['basename']}: contract format is {cur.get('format')!r}, "
-                            f"not oaif/4.0.0")
+                            f"not {DIALECT_FORMAT}")
         if entry["predecessor"]["format"] != pred.get("format"):
             problems.append(f"{entry['basename']}: predecessor format claim does not match bytes")
     return problems
@@ -276,7 +277,7 @@ def project_type(decl, vocab):
 
 def project(doc, vocab):
     """Rebuild a 4.0.0 contract document from a 3.0.0 one using only published vocabulary."""
-    out = {"format": "oaif/4.0.0", "identity": doc["id"], "interactions": {},
+    out = {"format": DIALECT_FORMAT, "identity": doc["id"], "interactions": {},
            "purpose": doc["description"], "revision": doc["version"], "types": {}}
     for name, member in doc["members"].items():
         rebuilt = {}
@@ -361,7 +362,7 @@ class Dialect4ContractCrosswalkTests(CrosswalkBase):
 
     def test_xwalk_new_field_names_appear_in_the_current_document(self):
         self.refute(check_new_fields(self.record, self),
-                    "new side: a mapped field must exist in the committed 4.0.0 document")
+                    f"new side: a mapped field must exist in the committed {DIALECT_FORMAT} document")
 
     def test_xwalk_dropped_fields_are_present_before_and_absent_after(self):
         self.refute(check_dropped_fields(self.record, self),
@@ -370,11 +371,11 @@ class Dialect4ContractCrosswalkTests(CrosswalkBase):
     def test_xwalk_projection_reproduces_every_current_document(self):
         self.refute(check_projection(self.record, self),
                     "projection: applying the published vocabulary to each predecessor must "
-                    "rebuild the committed 4.0.0 document exactly")
+                    f"rebuild the committed {DIALECT_FORMAT} document exactly")
 
     def test_xwalk_format_identity_migrated_on_every_pair(self):
         self.refute(check_format_migration(self.record, self),
-                    "format: each predecessor declares oaif/3.0.0 and each contract oaif/4.0.0")
+                    f"format: each predecessor declares oaif/3.0.0 and each contract {DIALECT_FORMAT}")
 
     def test_xwalk_identity_and_semantic_statements_are_paired(self):
         self.refute(check_semantic_pair(self.record),

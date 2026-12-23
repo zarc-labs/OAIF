@@ -87,3 +87,30 @@ authority.**
 * `CHECK_NOT_IMPLEMENTED` for wave 3: two schema documents declaring the same identity `const` with
   non-equal `required` sets must both be marked suspended, and no release record may cite either as
   authoritative while suspended.
+
+## Amendment, 2026-12-23 (wave 6)
+
+The last bullet above is superseded in its mechanism, and its first half now has a gate.
+
+* **The detector landed.** `tests/test_artifact_classes.py` carries four methods over the identity token --
+  `test_identity_token_has_exactly_the_declared_claimants`,
+  `test_identity_census_sees_a_claim_it_has_never_been_given`,
+  `test_identity_claimants_are_the_rows_the_register_suspends` and
+  `test_the_two_identity_claimants_admit_no_common_record` -- cited from the existing `OAIF2-076` row. The
+  census walks every tracked `.json` for a `const` whose value matches `oaif/<semver>` at any depth, so a
+  claimant under `collection-4.0.0/` is inside its scope rather than outside it, and the third method ties
+  the census to the register in both directions: a claim that no row suspends fails, and a suspension with no
+  claim behind it fails.
+* **"non-equal `required` sets" was the wrong discriminator.** Measured at the two claimants, the required
+  lists are not disjoint: they share `format`, which is the field the contested token is declared on. What
+  makes the pair mutually unsatisfiable is that each root closes with `additionalProperties: false` while
+  requiring a member the other never declares (`id` on the interface side, `identity` on dialect 4), so no
+  record conforms to both. The gate asserts that, not the earlier phrasing; `governance/authority-model.md`
+  §8 carries the same correction, and `docs/known-limitations.md` §9 states the mechanism.
+* **The second half of the bullet holds by absence, not by a gate.** No release record cites either schema as
+  authoritative: searching `CHANGELOG.md`, `docs/release-notes.md` and `governance/release-gates.json` for
+  `interface.schema.json` or `dialect4/schema.json` returns nothing, and the one path that does appear --
+  `governance/baseline-4.0.0.json` -- carries it as a frozen file row with a digest, which records bytes, not
+  authority. Nothing refuses a future record making that citation, so this remains an assertion a reader
+  checks, not a check that refuses a reader.
+

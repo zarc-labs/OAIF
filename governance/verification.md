@@ -102,11 +102,23 @@ disposition and SOVD attribution tranches landed, and again on 2026-12-22 when t
 gate landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 1021 test methods
+the completion gate stays BLOCKED. The consolidated suite in this tree is 1048 test methods
+(the figure stood at 1044 until 2026-12-23, when `tests/test_artifact_classes.py` gained four methods
+over the identity-token census recorded in `governance/authority-model.md` section 5; it stood at 1021
+until the same day, when `tests/test_contract_crosswalk.py` added twelve methods over the per-contract
+dialect4 mapping and `tests/test_review_census.py` added eleven over the published line-level census;
+it stood at 1017 before the four `tests/test_normative_status.py` methods landed, and the older history
+of the figure is kept in the clauses below rather than rewritten)
 (the figure stood at 955 until owner decision F-6 of 2026-12-23 folded the collection's five
 unittest suites into the discovery root, which added 48 defs and left the 14 source-study reference
 fixture methods in `collection-4.0.0/test_fixtures/`; owner decisions F-2 and F-5 landed on the same
-day and added the two more, one per declared-surface gate, then one more on 2026-12-23 when `tests/test_layout.py` gained the by-path import leg that the collection harness's invocation needed), counted by the same `def test_` rule `tests/test_spec_claims.py` gates this sentence with, so the
+day and added the two more, one per declared-surface gate, then one more on 2026-12-23 when `tests/test_layout.py` gained the by-path import leg that the collection harness's invocation needed), counted by the same rule `tests/test_spec_claims.py` gates this sentence with -- the pattern `\\s*def\\s+(test_[A-Za-z0-9_]+)\\s*()`
+applied per line, so a method-level definition counts and a mention inside a comment or a sample string
+does not. Stated because the two figures differ: summing `grep -c "def test_" tests/test_*.py` over the
+same 80 modules returns 1054 -- six of those lines are the phrase inside a docstring, comment or
+failure message, in `tests/test_capability_matrix.py`, `tests/test_evidence_classes.py`,
+`tests/test_spec_claims.py` and `tests/test_traceability.py` -- and 1048 is what `python -m unittest discover -s tests` collects, which is the
+figure a hosted run prints -- so the
 figure moves with the suite instead of drifting from it. One more landed on 2026-12-23 for review
 finding RC-098: `test_fi_cited_verdict_records_a_green_conclusion_in_its_ledger_row` in
 `tests/test_freeze_integrity.py` refuses a freeze record whose cited verdict settled `failure`,
@@ -791,11 +803,23 @@ settled at `02753d8d63fcf219393ca31e1faf582eb343d764`, and the citation table no
 The freeze record cited that settled run because it was the last verdict that had concluded when this
 paragraph was written; the runs this revision dispatches are described here as dispatched and are not
 cited as verification of these bytes. One part of the inherited work is deliberately absent: the
-native dependency-pin helpers left uncommitted in the test lane's worktree are archived as
-`rescue-F-uncommitted-2026-12-20.patch` and belong to the dependency migration lane, which is a
+native dependency-pin helpers were left uncommitted in the test lane's worktree and belong to the
+dependency migration lane, which is a
 migration and not a bump. `mcp`, `flatbuffers` and `onnxruntime` stay pinned for the reasons written
 in `requirements-verification.txt`. Nothing here is an approval, an admission, a qualification or a
 release decision; the gates in `governance/release-gates.json` are unchanged by this landing.
+
+Correction, recorded 2026-12-23. The paragraph above said the uncommitted helpers "are archived as
+`rescue-F-uncommitted-2026-12-20.patch`". That is false, and not merely mis-pathed: no file of that
+name exists, and no `.patch` file has existed in any revision of this repository. Measured at the
+baseline this file's counts are taken against,
+`git log --all --diff-filter=A --name-only -- '*.patch'` returns nothing, against the same form
+returning one added path for the control `'*review-register*'`; the worktree carries no untracked file
+of that name either. The bytes the sentence claimed were preserved were never committed, so the archive
+it names cannot be reconstructed from this tree, and the dependency lane still has to author that pin
+work rather than recover it. What the recovery actually produced is refs, not files: `git tag -l`
+counts 41 tags -- 36 under `archive/`, plus `oaif-3000-merged-46d523c`, `rescue/native-pre-provenance-fix`,
+`rescue/premerge-422ed0f`, `v1.0.0` and `v3.0.0` -- and `git for-each-ref refs/rescue` counts 30.
 Recorded 2026-12-20, as another dated sibling: the verdict this branch dispatched at
 `4697215d3563bb6f7829532f3f82d4bba1701cc7` was run `50557695989`, and it concluded `failure`. Its one
 job, `156000778151`, reports `Ran 567 tests in 106.806s` then `FAILED (failures=3, errors=1)`, read

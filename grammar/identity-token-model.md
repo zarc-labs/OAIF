@@ -241,3 +241,22 @@ nothing but the unrelated assurance field `not_run_checks`). That missing scope 
 declare `oaif/4.0.0` with disjoint required sets and CI stays green. Assertion text for an existing
 `OAIF2-*` row:
 `assertNoDuplicateFormatConst(SCHEMA_DIRS + [COLLECTION_DIALECT4])`.
+
+Correction, 2026-12-23. This section's premise and its proposed scope are both superseded, and the verified
+negative above is the part that changed. `tests/test_artifact_classes.py` does know the collection tree: the
+identity census walks `Path(".").rglob("*.json")` over the working tree, skipping dot-directories, so
+`collection-4.0.0/dialect4/schema.json` is inside the population and a third claimant anywhere in the tree
+turns `test_identity_token_has_exactly_the_declared_claimants` red -- proven by placing an untracked
+`{"properties": {"format": {"const": "oaif/4.0.0"}}}` at the repository root and watching the gate name that
+path. `test_identity_claimants_are_the_rows_the_register_suspends` then ties the same census to the two
+suspended rows of `governance/normative-status.json` in both directions, which is the enforcement this
+section asked for under a different name.
+
+The phrase "disjoint required sets" was wrong, and no record here repeats it as fact: the two schemas share
+`format`, the field the token is declared on. What makes the pair unsatisfiable is that each root closes
+with `additionalProperties: false` while requiring a member the other never declares -- `id` for the
+interface, `identity` for dialect 4 -- which is what
+`test_the_two_identity_claimants_admit_no_common_record` demonstrates at validator level rather than by
+list comparison. What remains open in this section is unchanged by either correction: the census refuses a
+third claim, it does not pick a winner, and fork F-4's four undetermined questions are filed in
+`governance/relocation/owner-decision-request-F-4-implementation.md`.

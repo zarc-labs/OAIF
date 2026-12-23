@@ -94,6 +94,11 @@ RECORDED_STATIC_MODULES = {
         "``oaif`` or runs a program -- every method is static. Recording it is a classification, not "
         "an exemption: the module does execute repository code, just the collection's rather than "
         "the checker's, and this gate does not count that as behaviour.",
+    "test_contract_crosswalk.py":
+        "the subject is two committed contract trees and the revision-pinned predecessor blobs they"
+        "were derived from: every method compares ``ls-tree`` and ``cat-file`` output against document"
+        "text, and the module neither imports the checker nor starts a program other than git, so under"
+        " this gate's vocabulary -- behavioural means reaches ``oaif`` or runs a program -- it is static.",
     "test_evidence_classes.py":
         "the subject is this classifier: the evidence classes of the suite are read as syntax "
         "trees, so the module that counts the classes is itself counted as static. That is not an "
@@ -123,6 +128,13 @@ RECORDED_STATIC_MODULES = {
         "classification, not an exemption: it does start one child process, the same ``git`` read "
         "``test_identifier_stability.py`` is recorded for, and this gate does not count that as "
         "behaviour.",
+    "test_review_census.py":
+        "the expected values are committed objects only: the census blob read out of HEAD, the"
+        " ``ls-tree`` inventory and the generator's own re-derivation. Stated plainly because this record"
+        " depends on it: two controls write -- they run ``git init``, ``add``, ``commit`` and ``clone``"
+        " inside a ``tempfile.TemporaryDirectory`` so that git really rewrites an LF blob on checkout."
+        " ``starts_a_process`` exempts a git call by program name rather than by subcommand, so those"
+        " controls fall in the static class by rule, not by argument; nothing here executes ``oaif``.",
     "test_temp_hygiene.py":
         "the subject is the shipped package's own syntax trees: each module is parsed to locate a "
         "scratch-creating call and the enclosing scope is re-parsed for the cleanup it references. "

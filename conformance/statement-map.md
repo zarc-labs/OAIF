@@ -51,7 +51,7 @@ Three measured disconnects make this a gap rather than a relabelling exercise:
 | --- | --- | --- |
 | `TCK-*` | a kit case, one per mission §18 activity | name is `TCK-` + slug of the bullet; derived at `oaif/tck.py:213`, so it arrives with the bullet or not at all |
 | `OAIF-CAN-NNN` | a canonicalisation vector | pinned in `conformance/manifest.json` with its own `sha256` |
-| `test_*` | a suite method acting as a case | already bound by `tests/test_traceability.py:184`; 1,011 unique names over 1,042 citation instances, so 21 names serve more than one statement (15 twice, 3 thrice, 2 four times, 1 five times) |
+| `test_*` | a suite method acting as a case | already bound by `tests/test_traceability.py:184`; re-measured 2026-12-23: 1,048 unique names over 1,079 citation instances, so 21 names serve more than one statement (15 twice, 3 thrice, 2 four times, 1 five times). This row said 1,011 over 1,042 when it was written, against the same 21 multi-use names and the same multiplicity distribution -- the counts move with the suite, the shape of the sharing does not. Both halves are read from the obligation rows in `specification/requirements.md`, which `tests/test_traceability.py:136` parses: the tokens are its `TOKEN` matches per row, counted over the match list rather than a set, so a double assignment stays visible |
 | `OAIF-E-N` | an erratum | see `conformance/errata.md` |
 | `GAP-<NNN>` | a declared gap in this file | allocated here only, monotonic, never reused |
 

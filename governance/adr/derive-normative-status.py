@@ -44,6 +44,45 @@ HISTORICAL_GOVERNANCE = (
     "governance/baseline-4.0.0.json",
 )
 
+def _required_members(path: str) -> list[str]:
+    """The root ``required`` list of a committed schema, read when the register is derived."""
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))["required"]
+
+
+def _identity_const_line(path: str, token: str) -> int:
+    """Line holding the ``const`` that declares ``token`` in ``path``.
+
+    Measured rather than remembered: the committed register cited
+    ``schemas/interface.schema.json:1458`` for a const that sits at ``:1456``, because a line number
+    transcribed into prose moves whenever the file above it grows. Deriving it is what stops the row
+    outliving the fact it states.
+    """
+    wanted = f'"const": "{token}"'
+    for index, line in enumerate((ROOT / path).read_text(encoding="utf-8").splitlines(), start=1):
+        if line.strip() == wanted:
+            return index
+    raise SystemExit(f"{path} carries no {wanted} line to cite")
+
+
+def _listed(names: list[str]) -> str:
+    """Render a member list the way the register's prose has always shown it."""
+    return "[" + ", ".join(f"'{name}'" for name in names) + "]"
+
+
+IDENTITY_TOKEN = "oaif/4.0.0"
+INTERFACE_SCHEMA = "schemas/interface.schema.json"
+DIALECT4_SCHEMA = "collection-4.0.0/dialect4/schema.json"
+INTERFACE_CONST = _identity_const_line(INTERFACE_SCHEMA, IDENTITY_TOKEN)
+DIALECT4_CONST = _identity_const_line(DIALECT4_SCHEMA, IDENTITY_TOKEN)
+INTERFACE_REQUIRED = _required_members(INTERFACE_SCHEMA)
+INTERFACE_PROPERTIES = json.loads((ROOT / INTERFACE_SCHEMA).read_text(encoding="utf-8"))["properties"]
+DIALECT4_REQUIRED = _required_members(DIALECT4_SCHEMA)
+# The two record languages are what makes the shared token ambiguous, and the wording below states
+# them as measured: the required sets share the token field alone, and each document requires a
+# member the other does not declare. An earlier draft of both rows said the sets were "disjoint",
+# which the token in both lists contradicts.
+ONLY_SHARED_MEMBER = sorted(set(INTERFACE_REQUIRED) & set(DIALECT4_REQUIRED))
+
 # Per-path overrides. Each carries its own reason because these are the rows whose status is
 # decided by a measured in-tree fact rather than by the class of file they belong to.
 OVERRIDES: dict[str, tuple[str, str]] = {
@@ -71,9 +110,11 @@ OVERRIDES: dict[str, tuple[str, str]] = {
     "schemas/interface.schema.json": (
         "normative",
         "R4; named the authoritative candidate structure by specification/core.md:5, but "
-        "SUSPENDED for the 'oaif/4.0.0' identity token: :1458 declares const \"oaif/4.0.0\" with "
-        "required ['format','id','version','description','members'], disjoint from "
-        "collection-4.0.0/dialect4/schema.json:7; fork F-4 is unresolved and no document names a "
+        f"SUSPENDED for the '{IDENTITY_TOKEN}' identity token: :{INTERFACE_CONST} declares const "
+        f"\"{IDENTITY_TOKEN}\" with required {_listed(INTERFACE_REQUIRED)}, which shares only the "
+        f"token field with collection-4.0.0/dialect4/schema.json:{DIALECT4_CONST} while requiring "
+        f"{_listed(sorted(set(INTERFACE_REQUIRED) - set(DIALECT4_REQUIRED)))}, none of which that "
+        "document declares; fork F-4 is unresolved and no document names a "
         "winner -- see governance/authority-model.md section 5",
     ),
     "collection-4.0.0/dialect4/schema.json": (
@@ -164,6 +205,10 @@ def classify(path: str, ledger: dict[str, str]) -> tuple[str, str]:
     if path.startswith("tck/"):
         return "informative", f"R14; {tag} -- executable conformance material; it demonstrates, it " \
                               "does not define"
+    if path.startswith("conformance/") and path.endswith(".md"):
+        return "informative", f"R18; {tag} -- conformance machinery prose; it states what an " \
+                              "implementer may claim and admits nothing (every one of these files " \
+                              "opens with the same status line: PROPOSED / REVIEW ONLY / NON-NORMATIVE)"
     if path.startswith("conformance/"):
         return "informative", f"R14; {tag} -- portable vector or index; the clause that binds it is " \
                               "not yet authored"
@@ -177,6 +222,10 @@ def classify(path: str, ledger: dict[str, str]) -> tuple[str, str]:
     if path.startswith(".github/"):
         return "informative", f"R15; {tag} -- CI process artifact; it enforces, it does not oblige " \
                               "an implementer"
+    if path.startswith("grammar/"):
+        return "informative", f"R17; {tag} -- grammar-lane records; criterion D1 is not met because two " \
+                              "documents declare the format token, so this lane states a position and " \
+                              "grants no authority (grammar/DECISION.md, governance/owner-decisions-2026-12-22.md F-4)"
     return "informative", f"R16; {tag} -- repository configuration or policy at the tree root"
 
 
@@ -192,11 +241,13 @@ def derive_rows(ledger: dict[str, dict[str, str]], paths: list[str]) -> dict[str
             status, basis = OVERRIDES[path]
             if path == "collection-4.0.0/dialect4/schema.json":
                 basis = ("R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- declares const "
-                         "\"oaif/4.0.0\" at :7 with required ['format','identity','revision',"
-                         "'purpose','types','interactions'], disjoint from "
-                         "schemas/interface.schema.json; an unresolved rival claimant to the same "
-                         "identity token, suspended with it -- governance/authority-model.md "
-                         "section 5")
+                         f"\"{IDENTITY_TOKEN}\" at :{DIALECT4_CONST} with required "
+                         f"{_listed(DIALECT4_REQUIRED)}, which shares only the token field with "
+                         f"{INTERFACE_SCHEMA}:{INTERFACE_CONST} while requiring "
+                         f"{_listed(sorted(set(DIALECT4_REQUIRED) - set(INTERFACE_PROPERTIES)))}, "
+                         "which that document does not declare, so no record conforms to both; an "
+                         "unresolved rival claimant to the same identity token, suspended with it -- "
+                         "governance/authority-model.md section 5")
         else:
             status, basis = classify(path, ledger.get(path, {}))
         rows[path] = {"basis": basis, "review_status": "NOT_RECORDED", "status": status}

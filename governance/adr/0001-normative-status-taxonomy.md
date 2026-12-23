@@ -58,3 +58,28 @@ A classification scheme was needed for the register. The options genuinely avail
 * A `CHECK_NOT_IMPLEMENTED` is recorded for wave 3: that every tracked path appears exactly once, that
   every `review_status` is `NOT_RECORDED`, and that no `normative` row lives outside specification/,
   `schemas/`, the two rights records and the declared-suspension exception.
+
+## Amendment, 2026-12-23 (wave 6)
+
+The text above is left as written. Three of its statements are superseded by measurement, each named.
+
+* **Two of the three `CHECK_NOT_IMPLEMENTED` limbs are now gates.**
+  `tests/test_normative_status.py::test_ns_the_register_covers_every_tracked_path` asserts the first --
+  every tracked path appears exactly once, in both directions, against `git ls-files`, with a control that
+  refuses a vacuous pass -- and `test_ns_no_row_records_a_review` asserts the second, that every
+  `review_status` is `NOT_RECORDED`. The third limb, that no `normative` row lives outside
+  `specification/`, `schemas/`, the two rights records and the declared-suspension exception, **holds but is
+  not gated**: `governance/normative-status.json` has 30 `normative` rows, 16 under `schemas/`, 11 under
+  `specification/`, plus `LICENSE`, `NOTICE` and `collection-4.0.0/dialect4/schema.json`, the last being the
+  declared suspension this record's own Consequences section names. A command for that split is in
+  `governance/authority-model.md` §8's correction.
+* **"all 560 of them" is a revision-bound figure.** 560 rows at `b3ee4be`, 636 at `31e88e3`, and the count at
+  the tip this wave publishes, every one still `NOT_RECORDED`. The invariant is row-set equality with
+  `git ls-files`, not a constant; see ADR-0005's later amendment.
+* **The consequence counts moved with the row set, in one column only.** This record published 30
+  `normative` / 460 `informative` / 46 `rationale` / 24 `historical`. Measured at the tip this wave
+  publishes: 30 / 543 / 46 / 24. The `informative` growth is the wave's own new paths plus the previously
+  unkeyed remainder of the tracked set, and no row changed status to get there -- which is the point of
+  deriving rather than authoring. Reproduce with `python -c "import json,collections;print(collections.Counter(r['status'] for r in json.load(open('governance/normative-status.json',encoding='utf-8'))['rows'].values()))"`.
+  The row-set figures come from `git ls-files` and the same file; ADR-0005's later amendment carries both.
+

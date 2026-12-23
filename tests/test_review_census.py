@@ -18,11 +18,15 @@ could never be caught. Reading HEAD instead means a census that was not regenera
 working copy has just been rebuilt from the current tree -- which is precisely the drift a published
 record has to be policed for.
 
-The one asymmetry follows from the record excluding itself, as ``oaif/baseline.py:304`` excludes the
-freeze manifest from the inventory it pins: a file cannot carry its own blob SHA-1, so the census
-measures the commit before the one that publishes it and that measured tree lacks its row.
-``test_census_covers_every_tracked_path`` therefore subtracts exactly the census path and no other, and
-says which path it subtracted in the failure text.
+The two asymmetries follow from what no record can pin. A file cannot carry its own blob SHA-1, so the
+census measures the commit before the one that publishes it and that measured tree lacks its row -- the
+same reason ``oaif/baseline.py:304`` excludes the freeze manifest from the inventory it pins. That
+manifest is excluded here too, for the same reason turned around: a wave re-pins it last
+(``oaif/baseline.py`` refuses uncommitted bytes), so a census row naming its blob would go stale the
+moment the manifest lands, while re-publishing the census afterwards moves the very blob the manifest
+pins. Neither record can be last, so ``tools/review_census.FREEZE_MANIFEST`` is dropped by the
+generator and subtracted below, and ``test_census_covers_every_tracked_path`` still refuses every
+other tracked path that goes missing, with a control that the two exemptions do not swallow the tree.
 
 Scope of the claim
 ------------------
@@ -53,7 +57,14 @@ except ImportError:
 REPO = Path(__file__).resolve().parent.parent
 CENSUS_DIR = "governance/relocation"
 CENSUS_NAME = re.compile(r"\Areview-census-[0-9a-f]{7,40}\.csv\Z")
-BASELINE_CENSUS = "collection-4.0.0/review-census-2f2a57f.csv"
+try:
+    from collection_lane import COLLECTION_DIR
+except ImportError:  # the discovery root differs from the script-path root
+    from tests.collection_lane import COLLECTION_DIR
+
+# The lane directory is named for the release it demonstrates, so its name is read from the
+# fixture that composes it rather than spelled here; tests/collection_lane.py is that authority.
+BASELINE_CENSUS = COLLECTION_DIR.name + "/review-census-2f2a57f.csv"
 TOOLS_MODULE = "tools/review_census.py"
 # The header of the 2f2a57f instrument. It is copied here rather than read from that file at run time
 # because the point of the first gate below is to notice if either record stops carrying it; the test
@@ -201,10 +212,18 @@ class ReviewCensusTests(unittest.TestCase):
         listed = {row[0] for row in rows[1:]}
         self.assertEqual(len(listed), len(rows) - 1, f"{name}: a path is listed twice")
         self.assertNotIn(name, listed, f"{name} carries a row for itself, which no file can do")
-        missing = sorted(set(committed_tree()) - listed - {name})
+        omitted = {name, census_tool().FREEZE_MANIFEST}
+        missing = sorted(set(committed_tree()) - listed - omitted)
         self.assertEqual(missing, [],
-                         f"tracked paths absent from {name}; the record may omit only itself and it "
-                         f"omits {name}: {missing}")
+                         f"tracked paths absent from {name}; the record may omit only itself and the "
+                         f"freeze manifest, and it omits {sorted(omitted)}: {missing}")
+        control = sorted(set(committed_tree()) - omitted)
+        self.assertGreater(len(control), 600,
+                           "the two exemptions removed almost the whole tree, so the comparison "
+                           "above proves nothing")
+        self.assertEqual(sorted(set(control) - listed), [],
+                         "a path outside the two exemptions is unlisted while the missing-set check "
+                         "above passed, so the two censuses are not reading one tree")
 
     def test_census_lists_no_untracked_path(self):
         """(b) Every row names a path HEAD tracks, so the record cannot invent an artifact."""

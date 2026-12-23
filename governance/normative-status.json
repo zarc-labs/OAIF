@@ -2,11 +2,11 @@
   "actor": "DELEGATED_AGENT",
   "baseline_revision": "b3ee4be66669e742033a3a48876c42e82519b568",
   "counts": {
-    "informative": 536,
+    "informative": 545,
     "normative": 30,
     "historical": 24,
     "rationale": 46,
-    "rows": 636
+    "rows": 645
   },
   "format": "oaif.normative-status/4.0.0",
   "generated_by": "governance/adr/derive-normative-status.py",
@@ -525,7 +525,7 @@
       "status": "informative"
     },
     "collection-4.0.0/dialect4/schema.json": {
-      "basis": "R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- declares const \"oaif/4.0.0\" at :7 with required ['format','identity','revision','purpose','types','interactions'], disjoint from schemas/interface.schema.json; an unresolved rival claimant to the same identity token, suspended with it -- governance/authority-model.md section 5",
+      "basis": "R4-EXCEPTION; ledger MIGRATE/authoring-tool-module -- declares const \"oaif/4.0.0\" at :7 with required ['format', 'identity', 'revision', 'purpose', 'types', 'interactions'], which shares only the token field with schemas/interface.schema.json:1456 while requiring ['identity', 'interactions', 'purpose', 'revision'], which that document does not declare, so no record conforms to both; an unresolved rival claimant to the same identity token, suspended with it -- governance/authority-model.md section 5",
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
@@ -695,17 +695,22 @@
       "status": "informative"
     },
     "conformance/README.md": {
-      "basis": "R14; ledger MIGRATE/markdown-document -- portable vector or index; the clause that binds it is not yet authored",
+      "basis": "R18; ledger MIGRATE/markdown-document -- conformance machinery prose; it states what an implementer may claim and admits nothing (every one of these files opens with the same status line: PROPOSED / REVIEW ONLY / NON-NORMATIVE)",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "conformance/clause.md": {
-      "basis": "R14; ledger UNLISTED/unclassified -- portable vector or index; the clause that binds it is not yet authored",
+      "basis": "R18; ledger UNLISTED/unclassified -- conformance machinery prose; it states what an implementer may claim and admits nothing (every one of these files opens with the same status line: PROPOSED / REVIEW ONLY / NON-NORMATIVE)",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "conformance/errata.md": {
+      "basis": "R18; ledger UNLISTED/unclassified -- conformance machinery prose; it states what an implementer may claim and admits nothing (every one of these files opens with the same status line: PROPOSED / REVIEW ONLY / NON-NORMATIVE)",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "conformance/ics-proforma.md": {
-      "basis": "R14; ledger UNLISTED/unclassified -- portable vector or index; the clause that binds it is not yet authored",
+      "basis": "R18; ledger UNLISTED/unclassified -- conformance machinery prose; it states what an implementer may claim and admits nothing (every one of these files opens with the same status line: PROPOSED / REVIEW ONLY / NON-NORMATIVE)",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -715,12 +720,12 @@
       "status": "informative"
     },
     "conformance/profiles.md": {
-      "basis": "R14; ledger UNLISTED/unclassified -- portable vector or index; the clause that binds it is not yet authored",
+      "basis": "R18; ledger UNLISTED/unclassified -- conformance machinery prose; it states what an implementer may claim and admits nothing (every one of these files opens with the same status line: PROPOSED / REVIEW ONLY / NON-NORMATIVE)",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "conformance/statement-map.md": {
-      "basis": "R14; ledger UNLISTED/unclassified -- portable vector or index; the clause that binds it is not yet authored",
+      "basis": "R18; ledger UNLISTED/unclassified -- conformance machinery prose; it states what an implementer may claim and admits nothing (every one of these files opens with the same status line: PROPOSED / REVIEW ONLY / NON-NORMATIVE)",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -1499,7 +1504,22 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "governance/relocation/dialect4-contract-crosswalk.json": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/relocation/dialect4-contract-crosswalk.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "governance/relocation/normative-status-ledger-seed.csv": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/relocation/owner-decision-request-F-4-implementation.md": {
       "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
       "status": "informative"
@@ -1529,6 +1549,16 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "governance/relocation/review-census-fe9b353.csv": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "governance/relocation/wp-accounting-4.0.0.md": {
+      "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "governance/terminology.md": {
       "basis": "R10; ledger UNLISTED/unclassified -- governance record or authored input; it reports state and grants no approval",
       "review_status": "NOT_RECORDED",
@@ -1545,37 +1575,37 @@
       "status": "historical"
     },
     "grammar/DECISION.md": {
-      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "basis": "R17; ledger UNLISTED/unclassified -- grammar-lane records; criterion D1 is not met because two documents declare the format token, so this lane states a position and grants no authority (grammar/DECISION.md, governance/owner-decisions-2026-12-22.md F-4)",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "grammar/capability-matrix.md": {
-      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "basis": "R17; ledger UNLISTED/unclassified -- grammar-lane records; criterion D1 is not met because two documents declare the format token, so this lane states a position and grants no authority (grammar/DECISION.md, governance/owner-decisions-2026-12-22.md F-4)",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "grammar/contract-manifest.schema.json": {
-      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "basis": "R17; ledger UNLISTED/unclassified -- grammar-lane records; criterion D1 is not met because two documents declare the format token, so this lane states a position and grants no authority (grammar/DECISION.md, governance/owner-decisions-2026-12-22.md F-4)",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "grammar/ebnf.txt": {
-      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "basis": "R17; ledger UNLISTED/unclassified -- grammar-lane records; criterion D1 is not met because two documents declare the format token, so this lane states a position and grants no authority (grammar/DECISION.md, governance/owner-decisions-2026-12-22.md F-4)",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "grammar/identity-token-model.md": {
-      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "basis": "R17; ledger UNLISTED/unclassified -- grammar-lane records; criterion D1 is not met because two documents declare the format token, so this lane states a position and grants no authority (grammar/DECISION.md, governance/owner-decisions-2026-12-22.md F-4)",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "grammar/lifecycle.md": {
-      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "basis": "R17; ledger UNLISTED/unclassified -- grammar-lane records; criterion D1 is not met because two documents declare the format token, so this lane states a position and grants no authority (grammar/DECISION.md, governance/owner-decisions-2026-12-22.md F-4)",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
     "grammar/representation-limits.md": {
-      "basis": "R16; ledger UNLISTED/unclassified -- repository configuration or policy at the tree root",
+      "basis": "R17; ledger UNLISTED/unclassified -- grammar-lane records; criterion D1 is not met because two documents declare the format token, so this lane states a position and grants no authority (grammar/DECISION.md, governance/owner-decisions-2026-12-22.md F-4)",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
@@ -2120,7 +2150,7 @@
       "status": "normative"
     },
     "schemas/interface.schema.json": {
-      "basis": "R4; named the authoritative candidate structure by specification/core.md:5, but SUSPENDED for the 'oaif/4.0.0' identity token: :1458 declares const \"oaif/4.0.0\" with required ['format','id','version','description','members'], disjoint from collection-4.0.0/dialect4/schema.json:7; fork F-4 is unresolved and no document names a winner -- see governance/authority-model.md section 5",
+      "basis": "R4; named the authoritative candidate structure by specification/core.md:5, but SUSPENDED for the 'oaif/4.0.0' identity token: :1456 declares const \"oaif/4.0.0\" with required ['format', 'id', 'version', 'description', 'members'], which shares only the token field with collection-4.0.0/dialect4/schema.json:7 while requiring ['description', 'id', 'members', 'version'], none of which that document declares; fork F-4 is unresolved and no document names a winner -- see governance/authority-model.md section 5",
       "review_status": "NOT_RECORDED",
       "status": "normative"
     },
@@ -2899,6 +2929,11 @@
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },
+    "tests/test_contract_crosswalk.py": {
+      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "tests/test_contract_facets.py": {
       "basis": "R7; ledger SUPERSEDE/specification-test-module -- retired by the reconstruction, retained as a dated record",
       "review_status": "NOT_RECORDED",
@@ -3124,6 +3159,11 @@
       "review_status": "NOT_RECORDED",
       "status": "historical"
     },
+    "tests/test_review_census.py": {
+      "basis": "R13; ledger UNLISTED/unclassified -- test evidence traced from an obligation row; a pass is evidence, never the rule",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
     "tests/test_schema_resolution.py": {
       "basis": "R13; ledger PRESERVE/specification-test-module -- test evidence traced from an obligation row; a pass is evidence, never the rule",
       "review_status": "NOT_RECORDED",
@@ -3191,6 +3231,11 @@
     },
     "tools/native_headers.py": {
       "basis": "R12; ledger MIGRATE/authoring-tool-module -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
+      "review_status": "NOT_RECORDED",
+      "status": "informative"
+    },
+    "tools/review_census.py": {
+      "basis": "R12; ledger UNLISTED/unclassified -- reference checker / authoring code; specification/core.md:5 declares the checker is not a substitute for the specification",
       "review_status": "NOT_RECORDED",
       "status": "informative"
     },

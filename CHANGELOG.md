@@ -130,11 +130,27 @@ the merge history).
 
 `git tag -l` returns 41 references at this revision. 36 of them live under `archive/`, of which 35
 match `archive/2026-12-1*/`; they name superseded working heads, pre-restructure snapshots, rescues
-and dependency-rebase points rather than releases. Four further non-archive references
+and dependency-rebase points rather than releases. Three further non-archive references
 (`oaif-3000-merged-46d523c`, `rescue/native-pre-provenance-fix`, `rescue/premerge-422ed0f`) and one
-non-tag ref (`refs/archive/freeze-wave2-old-head`) are likewise recovery markers. None carries a
-GitHub Release, and none of the two published version numbers appears in its name. They are
-enumerated here so that a reader who finds them does not read one as an unreleased version.
+non-tag ref (`refs/archive/freeze-wave2-old-head`, at `3d5248d2`) are recovery markers; none of the four
+carries a GitHub Release, and no recovery marker's name contains a published version number. The other
+two non-archive tags are `v1.0.0` and `v3.0.0`, which are the published versions themselves and are
+described below rather than here. They are enumerated so that a reader who finds them does not read one
+as an unreleased version.
+
+Correction, dated 2026-12-23, keeping the superseded wording visible: this section said "Four further
+non-archive references" and then named three, and its closing clause about published version numbers
+appeared to cover the whole non-archive set. Measured again, `git tag -l | grep -vc '^archive/'` returns
+**5**, and the five are the three markers above plus `v1.0.0` and `v3.0.0`. A further 30 refs live under
+`refs/rescue/` (`git for-each-ref refs/rescue | wc -l`), none of them a tag, which is why they were
+absent from a census taken with `git tag -l`.
+
+The commit counts on this page are equally revision-bound and have moved: read at
+`b2e702d79866ad94709fb7c55e52c2c57d22b25c` they were 1,632 on the line and 49 since `ecc57329`; at the
+candidate tip `b3ee4be` they are **1,747** and **164** (`git rev-list --count b3ee4be`,
+`git log --oneline ecc57329..b3ee4be | wc -l`); and 1,752 with 169 while this entry was written, five
+commits past `b3ee4be`. The 49 and 1632 figures are kept above as the values their own revision produced
+rather than rewritten, because a count that silently follows the tip is a count nobody can check.
 
 ## Re-deriving every figure above
 
@@ -147,8 +163,11 @@ git rev-parse v1.0.0 v1.0.0^{commit}            # tag object, then the commit it
 git rev-parse v3.0.0 v3.0.0^{commit}
 git for-each-ref --format='%(refname:short) %(taggerdate:iso-strict) %(*objectname)' \
     refs/tags/v1.0.0 refs/tags/v3.0.0
-git rev-list --count HEAD                       # 1632 commits on this line
-git log --oneline ecc57329..HEAD                # the 49 commits on the 4.0.0 candidate
+git rev-list --count HEAD                       # 1752 while this entry was written; 1632 at b2e702d7
+git rev-list --count b3ee4be                    # 1747 at the candidate tip
+git log --oneline ecc57329..HEAD | wc -l        # 169; 49 at b2e702d7, 164 at b3ee4be
+git tag -l | grep -vc '^archive/'               # 5 non-archive tags: 3 markers, v1.0.0, v3.0.0
+git for-each-ref refs/rescue | wc -l            # 30 rescue refs, none of them a tag
 gh release list -R zarc-labs/OAIF               # exactly one row
 ```
 

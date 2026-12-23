@@ -27,17 +27,22 @@ repository does not own. That gap is measurable, not theoretical:
 | Measured at baseline | Where |
 | --- | --- |
 | Two schema documents declare the same identity token `const "oaif/4.0.0"` | `schemas/interface.schema.json:1456`, `collection-4.0.0/dialect4/schema.json:7` |
-| Their `required` sets are disjoint: `['format','id','version','description','members']` versus `['format','identity','revision','purpose','types','interactions']` | same two lines |
-| No document names a winner, and no file in the tree satisfies both `required` sets | fork F-4, reopened 2026-12-22 |
+| Their `required` sets share only `format`, the token field itself: `['format','id','version','description','members']` versus `['format','identity','revision','purpose','types','interactions']`. This row said "disjoint" until 2026-12-23, which the second list contradicts in the same sentence | same two lines; measured by `test_identity_token_has_exactly_the_declared_claimants` |
+| No record conforms to both grammars: each root closes itself with `additionalProperties: false` while requiring a member the other document never declares — `identity` on one side, `id` on the other | same two lines; gated by `test_the_two_identity_claimants_admit_no_common_record` |
+| No document names a winner | fork F-4, reopened 2026-12-22 |
 | `governance/capability-matrix.json` and `governance/architecture-coverage.json` are authored inputs with no writer anywhere in the tree | `oaif/register.py:77` reads the matrix; the repo admits the class of problem at `tests/test_evidence_classes.py:167` |
 | All 35 `CAP-*` entries in the capability matrix carry `status: null` | `python -c "import json;m=json.load(open('governance/capability-matrix.json'));print(len(m['capabilities']),sum(v['status'] is None for v in m['capabilities'].values()))"` → `35 35` |
 
-Reproduce the disjointness yourself:
+Reproduce the two sets and their one shared member yourself:
 
 ```
-python -c "import json;print(json.load(open('schemas/interface.schema.json'))['required']); \
-print(json.load(open('collection-4.0.0/dialect4/schema.json'))['required'])"
+python -c "import json;a=json.load(open('schemas/interface.schema.json'))['required'];b=json.load(open('collection-4.0.0/dialect4/schema.json'))['required'];print(a);print(b);print(sorted(set(a)&set(b)))"
 ```
+
+The exclusion in the row above is not left to this paragraph to argue:
+`tests/test_artifact_classes.py` re-derives both sets from the committed documents, asserts the
+intersection is `format` alone, and observes through the validator that each grammar refuses a record
+carrying the other's member.
 
 ### 1.3 What this document is
 
@@ -369,6 +374,19 @@ revision this review froze (`git ls-files | wc -l`, `git show <rev>:governance/n
   out-of-tree `MIGRATION_LEDGER` input this repository does not carry, and each new classification rule
   needs its own ADR. This section therefore records the measured gap and names the precondition.
 
+  Superseded on 2026-12-23, in both of its load-bearing clauses. The gate exists:
+  `tests/test_normative_status.py::test_ns_the_register_covers_every_tracked_path` compares the register's
+  keys against `git ls-files` in both directions and refuses a vacuous pass, and
+  `governance/adr/derive-normative-status.py` now needs no `MIGRATION_LEDGER` -- the seed that replaces it
+  is `governance/relocation/normative-status-ledger-seed.csv`, tracked, and
+  `test_ns_the_register_rebuilds_from_tracked_inputs` reproduces the committed rows from it and refuses a
+  tampered one. The 75 paths are gone because the register was re-derived: the five ghost rows naming the
+  F-6-moved suites are absent from it (`collection-4.0.0/dialect4/test_behavior.py` and its four siblings
+  return `False` to a key lookup), and the unclassified `tests/` and `grammar/` rows are classified by the
+  rules that landed with the re-derivation, each with an ADR. The limitation string in the artifact reads
+  the same way now; what remains open here is not the check but the review, which the check cannot perform:
+  every row still reads `review_status: NOT_RECORDED`.
+
 No status in §6.1 or §6.2 is changed by this section, and no review, approval or ratification is recorded.
 
 ## 7. Divergences from the migration ledger, declared
@@ -399,6 +417,26 @@ no check: the intended assertion — that every tracked path appears exactly onc
 documents declaring the same `const` identity token with disjoint `required` sets are both marked
 suspended — is recorded as `CHECK_NOT_IMPLEMENTED` for wave 3, joining the existing `OAIF2-*`
 traceability rows rather than creating a new obligation row.
+
+Correction, dated 2026-12-23. The paragraph above was true when wave 2 wrote it and is superseded in two
+ways. First, all three limbs now have gates. `tests/test_normative_status.py` carries
+`test_ns_the_register_covers_every_tracked_path` (the exactly-once assertion, over `git ls-files` rather
+than the schema glob the earlier census walked) and `test_ns_no_row_records_a_review` (every
+`review_status` reads `NOT_RECORDED`); the duplicate-claimant limb is the identity-token census in
+`tests/test_artifact_classes.py` -- `test_identity_token_has_exactly_the_declared_claimants`,
+`test_identity_census_sees_a_claim_it_has_never_been_given`,
+`test_identity_claimants_are_the_rows_the_register_suspends` and
+`test_the_two_identity_claimants_admit_no_common_record` -- cited from the existing `OAIF2-076` row, as
+this paragraph said the join would be, with no new obligation identifier allocated. Second, the third
+limb's own wording was wrong: the two claimants do not have disjoint `required` sets. They share
+`format` -- the very field the token is declared on -- and each closes its root with
+`additionalProperties: false` while requiring a member the other never declares, which is why the gate
+asserts that no record conforms to both rather than that the required lists are disjoint. The mechanism
+is section 5 of this file and `docs/known-limitations.md` §9. `governance/normative-status.json` is
+regenerated from the tracked index by `governance/adr/derive-normative-status.py`, which now derives the
+`const` line number, the required list and the property set from the two schemas instead of transcribing
+them, so the drift this register published (`:1458` for a declaration at `:1456`) cannot recur silently.
+Nothing here admits, approves or qualifies anything; the check existing is not a review happening.
 
 One structural limit is worth naming here because it will hide a future defect:
 `tests/test_architecture_inventory.py:42` recognises a `path:line` citation only when its first

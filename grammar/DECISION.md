@@ -221,3 +221,58 @@ Three consequences for a reader of this file:
   classification of the 22 undeclared shared record types routed as OQ-3 in
   `governance/ownership/acquisition-register.md`, and the acceptance evidence the directive says does
   not exist yet. None of it is an owner act any more, and none of it has been done.
+
+### 8.1 Measured again the same day: one item above landed, and two sentences above are wrong
+
+Two of §8's claims moved within the day, and the third was imprecise when written. This section is the
+dated correction; §8 stands as what was known when it was committed.
+
+**The detector landed.** The bullet above saying "`CHECK_NOT_IMPLEMENTED` item 1 … remains unwritten, so
+nothing in CI refuses a second claimant to `oaif/4.0.0` appearing tomorrow" is superseded.
+`tests/test_artifact_classes.py` now carries four gates: `test_identity_token_has_exactly_the_declared_claimants`
+censuses **every** JSON document in the tree, not just `schemas/*.schema.json`, so the rival under
+`collection-4.0.0/` is inside its population rather than outside it, and refuses a third claimant, a
+claimant that moved pointer, and a pair member that vanished;
+`test_identity_claimants_are_the_rows_the_register_suspends` ties that census to the two `SUSPENDED`
+rows of `governance/normative-status.json` in both directions; and
+`test_the_two_identity_claimants_admit_no_common_record` shows the collision is real rather than
+cosmetic; and `test_identity_census_sees_a_claim_it_has_never_been_given` is the control the census needed,
+because a walker that found nothing would satisfy the first gate as well -- it feeds the census nested and
+list-borne claims it has never been given, and refuses the decoys that are not claims (`pattern`, and a
+`const` of `oaif/4.0.0-rc1`). It was proved able to fail: an untracked `{"properties": {"format": {"const":
+"oaif/4.0.0"}}}` placed at the repository root turned the first gate red naming that path, and the gate
+went green again when the file was removed. A second claimant can no longer arrive silently. Nothing
+here resolves the pair, which is what §8 asked for and what remains unwritten.
+
+**"None of it is an owner act any more" was wrong, and the measurement says where it breaks.** Row F-4
+directs a union grammar in which each of four capability classes "has a declared carrier". Reading the
+four carriers as they exist today shows the sentence does not yet determine an artifact:
+
+| Class | Where it lives now | What "a declared carrier" could mean |
+| --- | --- | --- |
+| the 5-state action lifecycle | `collection-4.0.0/dialect4/model.py`, as `ACTION_TRANSITIONS` — code, not schema | a production of the union grammar, a `const`/`enum` in it, or a pointer from it to the module |
+| the primitive vocabulary | `oaif/contract.py:70`, a Python set literal, in neither schema | keep code as the authority and reference it, or move the list into the union as its declared vocabulary |
+| the lexical regexes | `grammar/ebnf.txt` productions, with enforcement duplicated in `oaif/contract.py` | which of the two the union adopts, since today they can disagree |
+| the syntax classes | dialect 4's root (`types`, `interactions`, `identity`, `revision`, `purpose`) versus interface's `$defs` (`namedType`, `unit`, `member`, `exactEndpoint`) | a merged node, a `oneOf` over both, or two names kept apart |
+
+Four further questions are undetermined by any text in this repository, and each changes what gets
+written rather than how it gets written: whether a carrier is a production, a schema node, or a symbol
+the grammar names; whether the union is one schema accepting either shape, a superset schema with
+optional members, or two schemas behind one discriminated token; whether "demotes neither" survives the
+union becoming authoritative for `oaif/4.0.0` — if it does, the two existing schemas become sub-grammars
+of a third authority, which is a demotion of standing if not of bytes, and if the union instead takes a
+new token then `oaif/4.0.0` stays ambiguous and criterion D1 keeps failing; and where the union lives,
+which decides whose freeze pins and whose citation closures move. These are handed back as
+`governance/relocation/owner-decision-request-F-4-implementation.md`, because choosing among them without
+the owner would be authoring the standard rather than implementing a decision.
+
+**`OQ-3` resolves to nothing.** The line above routes the per-type classification of "the 22 undeclared
+shared record types" to `governance/ownership/acquisition-register.md` OQ-3, and the same file's §4 repeats
+it. Measured: that register carries no identifier of any kind — `grep -c OQ
+governance/ownership/acquisition-register.md` returns `0`, and the file's sections are *How to read a row*,
+*The register*, *Deliberately excluded from this list*, *Summary of what is unknown, in one place* with
+rows addressed by document rather than by number. So the pointer is dangling, and the figure behind it is
+not re-derivable either: no file in the tree defines "shared record type", so neither 22 nor any other
+count can be checked against it. The decision's substance — that a per-type classification is still owed —
+stands; its address does not. `governance/owner-decisions-2026-12-22.md` carries the same routing and is
+corrected there rather than silently, since it is the owner's record.

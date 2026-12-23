@@ -1,0 +1,116 @@
+# Owner decision request — what fork F-4 leaves undetermined
+
+**Filed:** 2026-12-23, actor `DELEGATED_AGENT`, against the candidate carried on `4.0.0` / `pre-main` /
+`main` at `b3ee4be` plus this wave. **Status:** `AWAITING_OWNER_DECISION`. **Review status:**
+`NOT_RECORDED` — this file names no reviewer, no approver and no date on which anyone reviewed anything,
+and an agent-authored request is not a decision (`governance/decision-model.md` §4).
+
+## 1. Why this exists instead of a union grammar
+
+`governance/owner-decisions-2026-12-22.md` row F-4 answers the fork §6 of `grammar/DECISION.md` asked:
+define a union grammar, demote neither existing artifact, and give the 5-state action lifecycle, the
+primitive vocabulary, the lexical regexes and the syntax classes each a declared carrier. That answer is
+direction, and the same file says so: "The union grammar (F-4) is a design and conformance programme, not
+an edit; it has no acceptance evidence at this revision and none is claimed."
+
+The engineering that does not depend on further instruction has been done, on the same day: the
+duplicate-claimant detector `grammar/DECISION.md` §7 listed as `CHECK_NOT_IMPLEMENTED` is now four gates
+in `tests/test_artifact_classes.py` (`test_identity_token_has_exactly_the_declared_claimants`,
+`test_identity_claimants_are_the_rows_the_register_suspends`,
+`test_the_two_identity_claimants_admit_no_common_record`). A second claimant to `oaif/4.0.0` cannot arrive
+silently. The rest of F-4 cannot be written without the four answers below, and inventing them would be
+authoring the standard rather than implementing a decision — which the directive forbids and which a
+reader of a released grammar would have no way to detect.
+
+## 2. The four questions
+
+Each is stated with what the tree shows today, the options a reader can see, and what choosing each moves.
+Nothing here recommends an answer; the options are named so that a decision can be recorded against
+something specific.
+
+### Q1 — What is a carrier?
+
+Row F-4 requires each of four classes to have a "declared carrier" and does not say what kind of thing a
+carrier is. The four classes do not share a home today, which is why one word is not enough:
+
+| Class | Where it lives now | Measured by |
+| --- | --- | --- |
+| 5-state action lifecycle | `collection-4.0.0/dialect4/model.py:18` as `ACTION_TRANSITIONS` — code | `grep -n ACTION_TRANSITIONS collection-4.0.0/dialect4/model.py` |
+| primitive vocabulary | `oaif/contract.py:70` as a Python set literal — in **neither** schema | `grep -n "^PRIMITIVES" oaif/contract.py` |
+| the lexical regexes | 62 EBNF productions in `grammar/ebnf.txt`, and 8 compiled regexes in `oaif/contract.py` — the notation and the enforcement are separate artifacts that can disagree | `grep -c "::=" grammar/ebnf.txt`, `grep -c "re.compile" oaif/contract.py` |
+| syntax classes | dialect 4 root (`types`, `interactions`, `identity`, `revision`, `purpose`) versus interface `$defs` (`namedType`, `unit`, `member`, `exactEndpoint`) | `python -c "import json;print(sorted(json.load(open('collection-4.0.0/dialect4/schema.json'))['properties']))"` |
+
+Visible options: a production of the union grammar; a node (`$defs` entry, `enum`, `const`) inside it; or a
+pointer from it to an implementation symbol. The third keeps the checker authoritative over its own
+vocabulary, which `specification/core.md:5` ("the reference checker is not a substitute for the
+specification") argues against; the first two move facts that today live in code into normative prose,
+which makes them subject to the admission gate in `governance/release-gates.json` that reads
+`NOT_APPROVED`.
+
+### Q2 — What shape is the union?
+
+Three shapes are consistent with "union grammar" and they are not interchangeable:
+
+* **one schema accepting either record language** (`oneOf` over the two current roots) — keeps both
+  artifacts byte-identical, but the union then validates a document by which dialect it happens to look
+  like, and a document that fits neither shape is refused with an error about the union;
+* **one superset schema with optional members** — a single record shape, which means the interface's
+  `members` and dialect 4's `interactions` become concurrently expressible, and every field that is
+  required in one today is optional in the union or the union refuses records that are valid now;
+* **two schemas behind one token with a discriminator** — least change to either artifact, and the option
+  the checker already implements in effect, since `oaif/contract.py:560` takes a schema *file name* from
+  its caller and no file under `oaif/` names `collection-4.0.0/dialect4/schema.json` at all.
+
+Q2 decides whether "no record conforms to both" (proved by
+`test_the_two_identity_claimants_admit_no_common_record`) stops being true, which is the whole content of
+criterion D1.
+
+### Q3 — Does the union own `oaif/4.0.0`, and does that demote anything?
+
+"Demotes neither existing artifact" and "one authoritative normative grammar" collide unless one of three
+things is decided:
+
+* the union is authoritative **under the same token** — then the two current schemas become sub-grammars
+  of a third authority. Their bytes are untouched, their standing is not, and a reader who cites
+  `schemas/interface.schema.json` as authoritative is citing a delegate;
+* the union takes a **new token** (`oaif/4.1.0` or similar) — then `oaif/4.0.0` still names two
+  incompatible grammars, D1 keeps failing, and the fork is answered by addition rather than resolution;
+* the two tokens are **retired** toward the union's — which is a version change to a shipped identity and
+  contradicts "demotes neither" in the plainest reading.
+
+The decision text does not choose among these, and the choice is visible downstream: 30 files under
+`collection-4.0.0/dialect4` carry the quoted identity string and 25 of them are contract documents
+(`git ls-files 'collection-4.0.0/dialect4/contracts/*' | wc -l`), so a re-tokening is a content migration
+of those rows, not an edit to a grammar file.
+
+### Q4 — Where does the union live?
+
+No text in this repository places the union grammar. Placement is not cosmetic here: the freeze manifest
+pins paths, `governance/normative-status.json` classifies paths, `governance/relocation/review-census-*.csv`
+enumerates them, and `tests/test_layout.py` gates where a module may be imported from. A union under
+`grammar/` lands in the lane that authored `ebnf.txt`; under `schemas/` it lands among the published
+structural schemas with a `$id` and a site path; under `collection-4.0.0/` it inherits the collection's
+separate discovery route. Each answer implies a different set of re-pins, and one of them implies the
+interface schema's published `$id` stops being the identity a normative grammar is read from.
+
+## 3. What is owed besides the answers
+
+Answering Q1–Q4 does not by itself discharge F-4. Still outstanding after the union exists:
+
+* a per-type classification for the shared record types the owner's §4 records as "22 undeclared". That
+  figure is routed to `governance/ownership/acquisition-register.md` OQ-3, **which does not exist** —
+  `grep -c OQ governance/ownership/acquisition-register.md` returns `0`, and the file's rows carry no
+  identifiers at all. No file in the tree defines "shared record type" either, so the count cannot be
+  re-derived or checked. The routing needs re-filing before the work can be assigned;
+* the acceptance evidence F-4's own consequence paragraph says does not exist, and which this request
+  does not manufacture;
+* re-admission of any capability that moves from `oaif/contract.py` into normative prose, which is an
+  owner act under `governance/release-gates.json` (`normative_admission: NOT_APPROVED`).
+
+## 4. What this file does not do
+
+It decides nothing. It records no reviewer, approver, review date, admission or authorization. It does not
+weaken `governance/maturity-model.md` criterion D1 or move any gate: D1 remains **not met** at the
+revision this file lands on, and the four new gates in `tests/test_artifact_classes.py` are what keep
+that reading measured rather than asserted. Answering Q1–Q4 is the owner's act; implementing the answer is
+engineering that this lane can then finish.

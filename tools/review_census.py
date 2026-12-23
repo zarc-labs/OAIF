@@ -70,15 +70,27 @@ object differ. Output is always written with ``LF`` -- the file is written in bi
 bytes, never through a text-mode write, because this machine's default would emit CRLF and the
 freeze-integrity gates refuse that.
 
-Self-exclusion
+Exclusions
 --------------
 A record cannot carry its own identity: the SHA-1 of the CSV is a function of the row that would state
 it. So the census excludes its own output path, exactly as ``oaif/baseline.py:304`` excludes the freeze
-manifest from the inventory it pins. The row count is therefore "tracked paths in the measured tree,
-minus the record itself". Publishing sequence, which the paired gate depends on: the commit that lands
-the generator, the gate and any prose is the revision the census measures; the next commit adds exactly
-one path -- the CSV -- so every recorded SHA-1 still matches ``git rev-parse HEAD:<path>`` at the
-published tip while the census covers one path fewer than that tip tracks.
+manifest from the inventory it pins. ``governance/baseline-4.0.0.json`` is excluded for the same reason
+in the other direction, and it is a measured constraint rather than a preference: the freeze manifest
+is built over committed bytes (``refuse_build_artifacts`` then ``status --porcelain``), so it is always
+the last path a wave rewrites; a census row naming its blob would be stale at the commit that publishes
+the manifest, and re-publishing the census after that would move the blob the manifest pins. Neither
+record can be last, so the cycle is stated instead of hidden: the census covers every tracked path in
+the measured tree except itself and except the freeze manifest, and ``tests/test_review_census.py``
+subtracts exactly those two paths and no others.
+
+
+Publishing sequence, which the paired gate depends on: the commit that lands the generator, the gate,
+the classification register and any prose is the revision the census measures; the next commit writes
+exactly one path's bytes -- the CSV -- so every recorded SHA-1 still matches ``git rev-parse HEAD:<path>``
+at the published tip while the census covers two paths fewer than that tip tracks. The freeze manifest
+is re-pinned after the census, which is the ordering the paragraph above records.
+
+
 
 Determinism
 -----------
@@ -255,6 +267,13 @@ def inspect(path: str, payload: bytes) -> tuple[str, str, int, int]:
     return "text", SCAN_ONLY, trailing, markers
 
 
+#: The freeze manifest, excluded from every census for the structural reason in the module docstring:
+# it is the record that pins this one's bytes, so no ordering of commits can let the two name each
+# other's blobs. Named here rather than inlined so the paired gate asserts the same single path.
+FREEZE_MANIFEST = "governance/baseline-4.0.0.json"
+
+
+
 def build(root: Path, revision: str, exclude: str | None) -> list[list[str]]:
     """Every row of the census for one revision, as already-formatted fields, self-exclusion applied."""
     commit = resolve(root, revision)
@@ -267,8 +286,9 @@ def build(root: Path, revision: str, exclude: str | None) -> list[list[str]]:
                       fmt, method, str(trailing), str(markers)])
     if exclude is not None:
         table = [row for row in table if row[0] != exclude]
+    table = [row for row in table if row[0] != FREEZE_MANIFEST]
     if not table:
-        raise Refused("the census is empty after self-exclusion")
+        raise Refused("the census is empty after the self-exclusion and the freeze-manifest exclusion")
     return table
 
 

@@ -153,7 +153,9 @@ Which structural authority a document is written against — a format question, 
 `specification/core.md:15` defines the `format` field as "Exactly `oaif/4.0.0`, identifies schema
 dialect", and the token is a `const` in each schema.
 
-Two dialects currently claim the same token with disjoint shape requirements, and no document names a
+Two dialects currently claim the same token, and no record is conformant to both — each schema closes
+its root with `additionalProperties: false` while requiring a member the other never declares — and no
+document names a
 winner; `oaif/architecture.py:419-422` speaks of "two dialects carry these fields in the shipped
 examples", and the condition is written up in `docs/known-limitations.md` §9 and §8. A reference-dialect
 alias is resolved before facets are read (`oaif/architecture.py:443`), so the distinction is enforced in

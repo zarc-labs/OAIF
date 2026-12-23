@@ -48,7 +48,6 @@ classification decision, which is routed as `governance/ownership/acquisition-re
 answered above. Whether the register's new bound needs its own compaction policy is unmeasured: the bound is
 now large enough that the register will not reach it through prose alone, so the warning at
 `oaif/register.py:1750` will fire later than it used to, and later warning is a real cost of F-8.
-`oaif/register.py:1750` will fire later than it used to, and later warning is a real cost of F-8.
 
 **Added on 2026-12-23, at the integration that pushed this branch to `main`.** Three items are open here
 that this table did not carry, each with the measurement that puts it in this section rather than §2:
@@ -67,6 +66,28 @@ that this table did not carry, each with the measurement that puts it in this se
   non-recursively, so a subpackage would be outside both censuses. Left as written because the plan
   already routes it to wave 3, and because widening it while the first defect above is undecided would
   only move the blind spot.
+
+**Added again 2026-12-23, to the F-4 bullet above.** Three refinements, each measured rather than
+inferred, and none of them changing what the owner decided:
+
+* Part of F-4 has landed. `grammar/DECISION.md` §7's `CHECK_NOT_IMPLEMENTED` item 1 -- the
+  duplicate-`format`-const detector -- is now four gates in `tests/test_artifact_classes.py`, and the
+  census behind them walks the whole tree rather than `schemas/*.schema.json`, which is how the rival
+  claimant under `collection-4.0.0/` came to be visible at all. What remains unimplemented is the union
+  grammar, not the check that refuses a third claim on the token.
+* The remainder is **not** purely engineering, which corrects what `grammar/DECISION.md` §8 asserted the
+  same day. Row F-4 fixes a direction and a constraint ("demote neither") but leaves four things
+  undetermined: what a "carrier" is, whether the union is one `oneOf` schema, a superset schema or two
+  schemas behind a discriminator, whether the union takes the `oaif/4.0.0` token (making both current
+  schemas delegates, which is a demotion of standing if not of bytes) or a new one (leaving D1 failing),
+  and where the union file lives. `governance/relocation/owner-decision-request-F-4-implementation.md`
+  files those four with their consequences. Choosing them silently would be authoring the standard under
+  the cover of implementing it.
+* The per-type classification routed in this section to `governance/ownership/acquisition-register.md`
+  OQ-3 has no destination: `grep -c OQ governance/ownership/acquisition-register.md` returns `0`, and the
+  file's rows carry no identifiers of any kind. Nor can the "22" be re-derived, since no file in the tree
+  defines "shared record type". The obligation stands; its address does not, and the request file re-files
+  it in the open.
 
 D1 is given effect rather than verified whole. The campaign working papers the records cite are tracked
 -- `governance/relocation/relocation-plan.md`, `destination-decision.md`, `relocation-register.csv`,

@@ -191,7 +191,7 @@ why two schemas currently disagree without any document naming a winner — see 
 **Shows:** `oaif/contract.py` (parser behaviour); `specification/core.md`; `grammar/ebnf.txt` and its
 §0.2 status block; the searches themselves.
 
-## 9. Two schemas both claim the format token, with disjoint required sets
+## 9. Two schemas both claim the format token, and no record satisfies both
 
 `schemas/interface.schema.json` and `collection-4.0.0/dialect4/schema.json` each declare
 `format` as `const "oaif/4.0.0"`. Their `required` sets do not overlap beyond that token:
@@ -201,7 +201,26 @@ why two schemas currently disagree without any document naming a winner — see 
 | `schemas/interface.schema.json` | `format`, `id`, `version`, `description`, `members` |
 | `collection-4.0.0/dialect4/schema.json` | `format`, `identity`, `revision`, `purpose`, `types`, `interactions` |
 
-No document in this repository satisfies both, and no document declares which one wins. The two
+No record conforms to both grammars, and the reason is narrower than the two lists suggest: each root
+closes itself with `additionalProperties: false` while requiring a member the other document never
+declares — `identity` on one side, `id` on the other — so a conformant record of either dialect is
+refused by the other on the unknown-member rule alone. The reference checker never reaches that
+contradiction today: `oaif/contract.py:560` takes the schema *file name* from its caller, and no file
+under `oaif/` names `collection-4.0.0/dialect4/schema.json` at all (`grep -rn dialect4 oaif/*.py`
+returns nothing), so the collision is latent in the published grammar rather than observable in a
+validation run. It becomes observable as soon as a document routed by the token exists.
+`tests/test_artifact_classes.py` pins the pair and its one shared member
+(`test_identity_token_has_exactly_the_declared_claimants`), the exclusion
+(`test_the_two_identity_claimants_admit_no_common_record`), the register rows that must carry the suspension
+(`test_identity_claimants_are_the_rows_the_register_suspends`), and the census's own ability to see a claim it
+has never been given (`test_identity_census_sees_a_claim_it_has_never_been_given`). The census walks every
+JSON document under the tree rather than `schemas/*.schema.json`, so a third claimant cannot arrive outside
+the gate's view: planting an untracked document declaring the same `const` at the repository root turned two
+of these four red naming its path, and both went green when it was removed. What none of them does is choose
+a winner -- `governance/relocation/owner-decision-request-F-4-implementation.md` files the four questions that
+stand between this state and one authoritative grammar.
+
+No document declares which authority wins. The two
 authorities are therefore in conflict while both are committed and both are cited.
 `governance/contract-only-scope.md:41` records the same condition from the other side: "the
 independent dialect and repository-root format are not yet a unified normative grammar."
