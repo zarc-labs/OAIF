@@ -297,9 +297,9 @@ governance/relocation/destination-decision.md,9c3af2c20986a0d2ff18026e52339973fb
 governance/relocation/dialect4-contract-crosswalk.json,55d14166e9bb87e9d87d7a5469b15f5767e8b179,202347,6527,text,UTF-8 line scan; JSON parse,0,0
 governance/relocation/dialect4-contract-crosswalk.md,6e2d4ae72e5e69d3b221f8f454ef38618633f9a8,119314,1614,text,UTF-8 line scan,0,0
 governance/relocation/normative-status-ledger-seed.csv,2cb82e9fe3592ed4688a3051bc39d462ee09cdcb,37494,550,text,UTF-8 line scan,0,0
-governance/relocation/owner-decision-request-F-11-surface-budget.md,7a3419fc42bc5a3d656ea9c8c88d8f79f209c985,6995,106,text,UTF-8 line scan,0,0
+governance/relocation/owner-decision-request-F-11-surface-budget.md,209b19c9733ac4a9b80e9aebaada7f9d491dc3c3,7345,108,text,UTF-8 line scan,0,0
 governance/relocation/owner-decision-request-F-4-implementation.md,1b1ae7146b2b9777137876fe9b57527ac3b1665e,8261,116,text,UTF-8 line scan,0,0
-governance/relocation/published-surface-budget-2026-12-23.md,d47862cc18f7a1e49adb4f8fea0a89c36a8e5c09,10913,111,text,UTF-8 line scan,0,0
+governance/relocation/published-surface-budget-2026-12-23.md,9ac79a7a14d9c5139b4f6e65a3f717de30efec7a,11611,112,text,UTF-8 line scan,0,0
 governance/relocation/release-acceptance-matrix-4.0.0.md,6c8284383ba4469fd2180c8215224bd5fd747abe,28936,199,text,UTF-8 line scan,0,0
 governance/relocation/release-artifacts.md,c76aae9a67ea61a3e3e77e8c6d391b0302a923b4,14880,173,text,UTF-8 line scan,0,0
 governance/relocation/release-readiness-scaffold.md,43f394c3af1a549e4968054cdc867634f6145549,9539,114,text,UTF-8 line scan,0,0
@@ -308,7 +308,7 @@ governance/relocation/relocation-register.csv,b21704532feb4fba96df99859d86a9cff7
 governance/relocation/wp-accounting-4.0.0.md,e4c06ca778adc22e1920da4a26f3978f8e335c63,36471,208,text,UTF-8 line scan,0,0
 governance/terminology.md,cbb2bedc407456ac1eef2eba1196d0fde7c84b42,16446,199,text,UTF-8 line scan,0,0
 governance/tool-qualification.md,af8130ce8e35aa8724a1df3c80fc793123854f2e,13007,168,text,UTF-8 line scan,0,0
-governance/verification.md,30a365115e797f40f7c80774da9e22d5f7f79a07,194176,1050,text,UTF-8 line scan,0,0
+governance/verification.md,df755893ac47d9be47ef0da2a618ccbd9dd9dbc7,197925,1052,text,UTF-8 line scan,0,0
 grammar/DECISION.md,f5b0fb945ed1999c8bbb66ec198db6499fc86ef6,28514,278,text,UTF-8 line scan,0,0
 grammar/capability-matrix.md,5a3ed12837a4124d789729cce794d99cd87a32b4,26203,202,text,UTF-8 line scan,0,0
 grammar/contract-manifest.schema.json,434e1ee07af25cf012768cef1f26e443acf963dc,25340,601,text,UTF-8 line scan; JSON parse,0,0
