@@ -183,7 +183,7 @@ here. It said no EBNF, BNF or equivalent was committed anywhere, that the token 
 and that the tree-wide `BNF`/`EBNF`/`::=`/"production rule" search returned 19 hits, all of them ASN.1.
 Measured at this revision with the commands in the reproduce block: the token pattern returns 6 lines in
 two files — this section's own sentences and `grammar/ebnf.txt:1` — `::=` restricted to `*.py` returns 19
-lines, all in `oaif/native_v2x.py:22` onward, where the symbol is ASN.1 assignment syntax in a vendored
+lines, all in `tools/native_v2x.py:22` onward, where the symbol is ASN.1 assignment syntax in a vendored
 ETSI ITS type snippet, and `::=` across every tracked file returns 85 lines because the grammar itself
 uses it. Two of those three figures were always in agreement with the tree; the third was a `--include`
 scope silently applied to a sentence that said "the tree", and the 0-hit claim died with the commit that
@@ -303,15 +303,15 @@ how to run the kit or what it may not claim will not find it there.
 
 The repository quarantines a runtime verification campaign rather than containing a driver stack. The
 quarantine is recorded, not implied: `governance/contract-only-scope.md:28` lists
-`oaif/native*.py`, tests/peers/, the native integration suites and `requirements-verification.txt`
+`oaif/native*.py`, tests/peers/, the native integration suites and `requirements-verification.txt` (the row label is quoted verbatim from that table, which still carries it; the modules it names are at tools/native*.py since owner decision G-3 on 2026-12-23, and the scope table is a record that moves with its own owner)
 as "Inherited technology-specific verification implementation; outside the contract-only lane,
 retained pending separate relocation and dependency review."
 
 Measured at this revision:
 
-- `oaif/native*.py` is 21 modules totalling 7,100 lines.
+- tools/native*.py is 22 modules totalling 7,248 lines, measured 2026-12-23. The 21 modules owner decision G-3 quarantined are 7,109 of those; tools/native_headers.py, which already lived in the destination root, is the 139-line remainder. The 7,100 this row carried was the same census taken at the departed oaif/ path, rounded, and is kept here as the figure it was.
 - tests/peers/ is 655 lines across seven peers.
-- oaif/ is 53 `.py` files, so the quarantined modules are a substantial share of the package.
+- oaif/ is 32 `.py` files as of 2026-12-23, down from the 53 this row measured, because owner decision G-3 moved the lane out of the package rather than leaving it a large share of one. The quarantined modules are still a substantial share of the repository; they are no longer part of what an installed wheel ships.
 
 `governance/contract-only-scope.md:41` then refuses to let the table above read as completion: "The
 strict whole-repository boundary is **not yet satisfied**: retained integration code and
@@ -329,12 +329,12 @@ Two asymmetries make the gap concrete:
   portability or cross-language probes and are hardware-independent.
 
 No hardware realization exists anywhere in the tree. Every CAN probe in the native slices connects with
-`interface="virtual"` (`oaif/native_bus.py:33,38,143,174`, `oaif/native_diagnostics.py:79`), the peer C
+`interface="virtual"` (`tools/native_bus.py:33,38,143,174`, `tools/native_diagnostics.py:79`), the peer C
 asserts structure without opening a socket, and `oaif/wire.py` builds bytes with no socket either. What
 is present is a boundary awaiting an owner decision about relocation, not a hidden driver stack.
 
 **Shows:** `governance/contract-only-scope.md:28,41`; `oaif/extensions.py:192-195,209`;
-`tests/peers/automotive_abi.c:16`; `oaif/native_bus.py`.
+`tests/peers/automotive_abi.c:16`; `tools/native_bus.py`.
 
 ## 13. Gate states are self-attested, not externally pinned
 
@@ -376,7 +376,7 @@ These are recorded because a green check that cannot fail is worse than a missin
 - `oaif/dds_types.py:5` says the pinned middleware is imported only when a DDS exercise runs; the
   module-scope `from cyclonedds.idl import IdlStruct` at `:17` contradicts it, because a module-scope
   import runs on any import of the module.
-- `oaif/native_ceremony.py:5-6` says nothing in the module touches a vendor library; `import ctypes` at
+- `tools/native_ceremony.py:5-6` says nothing in the module touches a vendor library; `import ctypes` at
   `:15`, `find_library` at `:57` and a bound socket at `:137-138` contradict it.
 
 Neither is a functional defect. Both are claims that the code refutes, in a repository whose entire
@@ -429,7 +429,7 @@ print(open('bindings/catalog.json',encoding='utf-8').read().count('NOT_ASSESSED_
 grep -n "SOURCE_CONTRACT" oaif/sdk.py
 python -c "import json;print(sum(1 for p in __import__('glob').glob('sdk/*/manifest.json')
         if json.load(open(p,encoding='utf-8'))['toolchain']['status']=='GENERATED_NOT_COMPILED'))"
-ls oaif/native*.py | wc -l && cat oaif/native*.py | wc -l && wc -l tests/peers/* | tail -1
+ls tools/native*.py | wc -l && cat tools/native*.py | wc -l && wc -l tests/peers/* | tail -1
 python -c "import json,glob;c=[json.load(open(p,encoding='utf-8')) for p in glob.glob('tck/cases/*.json')];
 print(len(c), sum(1 for x in c if x['external']))"
 python research/third-party-inventory-2026-12-20/build_third_party_inventory.py --snapshot-date 2026-12-20

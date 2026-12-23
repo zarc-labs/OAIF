@@ -18,9 +18,9 @@ identifier and its own change trigger.
 | 2 | Freeze-record address | `oaif.baseline.MANIFEST`, which composes `governance/baseline-<release>.json` | the release it attests changes; a re-pin is a new address |
 | 3 | Interface grammar identity | `oaif.GRAMMAR_IDENTITY`, written into every `oaif[.<kind>]/<identity>` format token | the grammar gains, drops or re-forms a construct |
 | 4 | Schema `$id` major segment | `oaif.GRAMMAR_MAJOR`, the leading segment of `GRAMMAR_IDENTITY`, read as `/schemas/<major>/` | the grammar major changes |
-| 5 | Conformance profile identity | `oaif.wire.PROFILE_VERSION`, bound from `GRAMMAR_IDENTITY` and re-exported by `oaif.models`, `oaif.native`, `oaif.profile_registry` and `oaif.register` | the profile set a slice conforms to changes |
+| 5 | Conformance profile identity | `oaif.wire.PROFILE_VERSION`, bound from `GRAMMAR_IDENTITY` and re-exported by `oaif.models`, `oaif.profile_registry` and `oaif.register`, and by tools.native since owner decision G-3 quarantined that lane out of the package on 2026-12-23 | the profile set a slice conforms to changes |
 | 6 | Interface contract version | each contract document's own `version` field | that contract changes, and never because OAIF released |
-| 7 | External technology version | named pins that are other parties' numbers: `oaif.models.ASYNCAPI_SPEC_VERSION`, `oaif.profile_registry.FLATBUFFERS_SDK_VERSION`, `oaif.profile_registry.ONNXRUNTIME_SDK_SERIES`, `oaif.native_pins.ONNXRUNTIME_SDK_INPUT` | the upstream release is re-reviewed, and never on an OAIF bump |
+| 7 | External technology version | named pins that are other parties' numbers: `oaif.models.ASYNCAPI_SPEC_VERSION`, `oaif.profile_registry.FLATBUFFERS_SDK_VERSION`, `oaif.profile_registry.ONNXRUNTIME_SDK_SERIES`, `tools.native_pins.ONNXRUNTIME_SDK_INPUT` | the upstream release is re-reviewed, and never on an OAIF bump |
 | 8 | Historical record version | identifiers frozen inside dated records: `v1.0.0` and `v3.0.0` mentions, the mission file name `governance/missions/oaif-3.0.0-global-sdv-mission.md`, research/ rows | never; rewriting one falsifies the record that holds it |
 
 Categories 1 and 2 share a value because a freeze record is addressed to the candidate it attests. They

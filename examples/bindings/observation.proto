@@ -15,7 +15,7 @@
 // same "Protocol Buffers proto2" technology string.
 //
 // This is NOT the schema of the grpc_unary_u32 slice. That slice is a native
-// exercise, not a wire profile: oaif/native.py holds its own proto3 service
+// exercise, not a wire profile: tools/native.py holds its own proto3 service
 // source as GRPC_PROTO and writes it into a temporary directory at exercise
 // time. Nothing connects the two, and no interoperability between this file
 // and that slice is claimed.

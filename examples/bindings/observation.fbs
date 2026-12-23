@@ -6,7 +6,7 @@
 // text but does not invoke flatc" -- and the flatbuffers Python SDK is a
 // runtime, not a schema compiler.
 //
-// The flatbuffers_table_u32 slice in oaif/native.py builds its buffer at
+// The flatbuffers_table_u32 slice in tools/native.py builds its buffer at
 // exercise time through the pinned Python SDK and parses no schema, so the
 // table below is a description of shape, not an input to anything. Do not read
 // it as a compiled, qualified or interoperable binding.

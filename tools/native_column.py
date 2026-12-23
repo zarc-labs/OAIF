@@ -3,7 +3,7 @@
 This module owns 4 of the 50 native profiles: hdf5_u32, arrow_c_data_u32, parquet_column_u32, mdf_channel_u32.
 
 Every one of these artifacts is a file or a struct the slice itself produced, so each records what it
-read back off it -- a stored type, an extent, an on-disk octet count -- to ``oaif/native_evidence.py``,
+read back off it -- a stored type, an extent, an on-disk octet count -- to ``tools/native_evidence.py``,
 and the HDF5 leg records the loader refusal it raises when no serial library is present.
 
 A pass here is a reference-implementation observation made on the host. It is not an
