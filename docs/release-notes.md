@@ -14,7 +14,7 @@ so rather than sound like a third party wrote it.
 
 A note describes a published artifact. Nothing in this repository's 4.0.0 line has been published: there is
 no `v4.0.0` tag, and exactly one GitHub Release exists — `v1.0.0`, published 2026-12-18. The 4.0.0 identity
-lives in `oaif/__init__.py:2` and in committed records, and `governance/baseline-4.0.0.json` calls the state
+lives in `oaif/__init__.py:22` and in committed records, and `governance/baseline-4.0.0.json` calls the state
 `FROZEN_REVIEW_CANDIDATE`.
 
 The correct output for the current line is therefore `CHANGELOG.md`, which records unreleased content as

@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51252273527 |
-| `last_settled_verdict_tests` | 1011 |
-| `last_settled_verdict_revision` | 5a19804c0a21ad330c5efc946483e2e3e772bb08 |
+| `last_settled_verdict_run` | 51259521928 |
+| `last_settled_verdict_tests` | 1017 |
+| `last_settled_verdict_revision` | 03ff38262cffa96ef96c16754d59ea0b8f62a4d3 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -244,6 +244,27 @@ and is superseded within the hour -- `git ls-remote origin refs/heads/main` now 
 remain accurate about the revision they name; only the "now" has aged. The cells above track the default branch,
 which is what a retention reader wants: a citation whose verdict and branch tip are the same commit can be
 re-checked by anyone with clone access, without knowing which branch a measurement was taken on.
+
+Moved a seventh time on 2026-12-23 by the re-pin over the extension-generator wave: until that re-pin the three
+cells above read `last_settled_verdict_run` 51252273527, `last_settled_verdict_tests` 1011 and the revision
+`5a19804c0a21ad330c5efc946483e2e3e772bb08`, the green `pre-main` verdict the record-truth wave settled. The
+citation now names run 51259521928 at `03ff38262cffa96ef96c16754d59ea0b8f62a4d3`, dispatched by the push that
+carried the RC-086 and RC-087 repairs to `build_records.py` and the four gates in `tests/test_extension_generator.py`
+that keep them repaired. Its one job reports `Ran 1017 tests in 242.504s` then `OK`, and its retained log contains
+no `FAIL: ` line, no `ERROR: ` line, no `FAILED (` line and no `##[error]` line, read on 2026-12-23. The count moved
+1011 to 1017 in two steps, each attributed: `tests/test_temp_hygiene.py` adds two methods and
+`tests/test_extension_generator.py` adds four, and the census this tree publishes -- the derivation in
+`tests/test_spec_claims.py` over the tests package's modules, which is 1,017 methods across 77 modules -- agrees with
+the number the cited run's log prints, so
+the citation covers every method the frozen tree defines. Between the two green settlements, run 51255544957 at
+`fd97303053ee0f0421083d5ba4f987e7fa3143a2` settled *red* -- `Ran 1013 tests in 184.957s` then
+`FAILED (failures=3)`, three derived prose censuses rather than three checker defects -- and `governance/verification.md`
+records that row beside this one; `test_fi_cited_verdict_records_a_green_conclusion_in_its_ledger_row` is the assertion
+that stops this table citing it. `03ff3826` is also the revision `main`, `pre-main` and `4.0.0` were measured to point
+at, so a reader can re-check the verdict and the branch tip as the same commit. `verdict_at_source_revision` stays
+`false` and `verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION`: this re-pin adds commits after the
+cited settlement, and a manifest cannot digest a verdict at its own tip. Nothing about the older cited runs is
+re-measured here, and each older value above is kept as a dated paragraph rather than rewritten.
 
 ## What is NOT retained
 

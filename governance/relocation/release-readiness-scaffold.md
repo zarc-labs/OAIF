@@ -4,6 +4,14 @@ Measured 2026-12-22 at baseline `b2e702d79866ad94709fb7c55e52c2c57d22b25c`. This
 records the measured position against each acceptance criterion and the specific blocker, and it claims
 no readiness, no approval and no reviewer.
 
+A dated pointer, added 2026-12-23: [`release-acceptance-matrix-4.0.0.md`](release-acceptance-matrix-4.0.0.md) is
+the successor register for the slots this file leaves empty. It was written from the owner's re-issued directive
+section 12, which states **fifteen** criteria (A01–A15) rather than the fourteen this lane was given, and it
+carries the criterion text verbatim, so "`C-03 … C-14` NOT_OBTAINED" is no longer the active description of the
+gap -- it was a statement about this environment, and section 1 below stays accurate about what was available when
+it was written. Nothing measured here is rewritten: the C-02 finding is independently confirmed in that register,
+and the baseline `b2e702d79866ad94709fb7c55e52c2c57d22b25c` named above is not the revision that register measures.
+
 ## 1. Provenance of the fourteen criteria — read this first
 
 Only **two** of the owner's fourteen final acceptance criteria were available to this lane as quotable
