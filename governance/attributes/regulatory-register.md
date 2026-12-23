@@ -25,7 +25,7 @@ baseline, all 205 read `CANDIDATE_ONLY_NO_NORMATIVE_EQUIVALENCE` and all 205 car
 
 ```
 python -c "import json,glob,collections;f=collections.Counter();s=collections.Counter()
-for p in sorted(glob.glob('collection-4.0.0/trace/*.json')):
+for p in sorted(glob.glob('collection/trace/*.json')):
   for it in json.load(open(p,encoding='utf-8'))['items']:
     f.update(it['standards_families']); s.update([it['standard_mapping_status']])
 print(len(f)); print(f.most_common()); print(dict(s))"
@@ -47,8 +47,8 @@ carry at least one such item):
 
 **Measured absences — these are the register's loud gaps, not omissions.** The tokens `UN157`,
 `AIACT`, `CRA`, `GB44495`, `GB44496`, `Y4225` and `SOAFEE` appear in **none** of the 31 family names, and
-`grep` for R157 / AI Act / Cyber Resilience / GB 4449 across collection-4.0.0/trace/ and
-collection-4.0.0/contracts/ returns nothing. `specification/references.md` carries rows for
+`grep` for R157 / AI Act / Cyber Resilience / GB 4449 across collection/trace/ and
+collection/contracts/ returns nothing. `specification/references.md` carries rows for
 ISO 26262, ISO 21448, ISO/SAE 21434, ISO 24089 and ISO/PAS 8800 — each at series level, each with
 edition `NOT_VERIFIED` — and **no row at all** for UN R155/R156/R157, the EU AI Act, the EU Cyber
 Resilience Act, GB 44495-2024, GB 44496-2024 or ITU-T Y.4225. Adding those rows is an owner act against
@@ -171,7 +171,7 @@ sources are commercial blog and calendar pages, **not** the Official Journal. `S
 
 ## 5. Intended checks — not implemented this wave
 
-- `CHECK_NOT_IMPLEMENTED:` *Every contract id in* collection-4.0.0/contracts/ *has exactly one row in*
+- `CHECK_NOT_IMPLEMENTED:` *Every contract id in* collection/contracts/ *has exactly one row in*
   `governance/attributes/regulatory-register.md`*, whose posture is either a named instrument list or an*
   `OUT_OF_SCOPE` *reason string that the contract's own bytes support.* Joins **OAIF2-029**.
 - `CHECK_NOT_IMPLEMENTED:` *No row in this register states that OAIF satisfies, discharges or is
