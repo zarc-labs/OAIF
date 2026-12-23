@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "c5d5f8b1217aa2612935bb71302c16546e8adce2",
+  "source_revision": "d4fdacab41d26c624384af04491605776596a69f",
   "last_settled_verdict_run": 51324842402,
   "last_settled_verdict_tests": 1048,
   "last_settled_verdict_revision": "3ad02586d0d127b2b7e91409037bda42ce0dcc2e",
@@ -1409,8 +1409,8 @@
     },
     {
       "path": "governance/normative-status.json",
-      "sha256": "b48a13b35a7f0b1f1d69120adbc316f5f0dc43960c0d08cae44c0635a25158f7",
-      "size": 177202
+      "sha256": "96d66325f3abb23bcfd5dc06fe638154935b91541a2f35ab5ab8fdd8ebc08951",
+      "size": 177458
     },
     {
       "path": "governance/owner-decisions-2026-12-22.md",
@@ -1554,8 +1554,8 @@
     },
     {
       "path": "governance/relocation/review-census-484b15b.csv",
-      "sha256": "cd320f79ab66af28fdbc2b4d86688784b3d5139aab427d1cc7fc2dde28d3043e",
-      "size": 78300
+      "sha256": "de76baea8f99d28ff8781fcf405ca1bad66f233c8f8b5acae768a3620007a7db",
+      "size": 78425
     },
     {
       "path": "governance/relocation/wp-accounting-4.0.0.md",
@@ -2011,6 +2011,11 @@
       "path": "research/opc-ua-fx-tracking-2026-12-21.md",
       "sha256": "ee38682d209ae2151aaf0cb1f72b9756f590a90e130d19c2cfeeb03896e11e6c",
       "size": 8056
+    },
+    {
+      "path": "research/open-issue-gap-assessment-2026-12-23.md",
+      "sha256": "d1e5be22d761cf15ab4877e9ddc59ef86718202cfc372f60f793505cccc03929",
+      "size": 15687
     },
     {
       "path": "research/otx-sovd-slice-plan-2026-12-21.md",
