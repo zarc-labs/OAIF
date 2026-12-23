@@ -31,6 +31,15 @@ tests/test_native*.py                             (STAY, 14 modules, 90 methods)
 oaif/native_pins.py                               (STAYS, 114 lines)
 ```
 
+Dated 2026-12-23, at the tip the move landed on: three lines of that block did not execute as written.
+tools/peers/ does not exist and never received a tracked file -- `git ls-files 'tools/peers/*' | wc -l`
+returns 0 while `git ls-files 'tests/peers/*' | wc -l` returns 7, so all six peers stayed where they were
+rather than only observation.mjs. oaif/native_pins.py did not stay: it moved with its family to
+tools/native_pins.py, for the reason its own bullet below records. And the destination holds 24 tracked
+files, not 22 native ones, because tools/review_census.py and tools/version_sync.py are there too. What
+the block got right is the set that matters: the 21 modules are at tools/native.py through tools/native_v2x.py
+and the 14 test modules stayed in tests/.
+
 tools/ is chosen because it is the only destination that satisfies all four binding tests at once:
 
 1. **Not in `DATA_DIRS`.** `oaif/contract.py:36` enumerates `bindings, conformance, examples, extensions,

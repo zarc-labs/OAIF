@@ -533,8 +533,11 @@ class VersionAuthority(unittest.TestCase):
             (ROOT / "oaif" / "wire.py").read_text(encoding="utf-8"),
             r"(?m)^from \. import GRAMMAR_IDENTITY as PROFILE_VERSION$",
         )
-        for name in ("models.py", "native.py"):
-            source = (ROOT / "oaif" / name).read_text(encoding="utf-8")
+        # Since owner decision G-3 landed the native lane outside the package, the pair is spelled as
+        # paths rather than as names under one root: oaif/native.py is not in this tree and a loop that
+        # composed it would raise FileNotFoundError rather than report a missing identity site.
+        for rel in ("oaif/models.py", "tools/native.py"):
+            source = (ROOT / rel).read_text(encoding="utf-8")
             self.assertIn("PROFILE_VERSION", source)
             # The hazard this guards is a plan module hard-coding the identity it is meant to
             # derive, so the check reads identity sites rather than quoted substrings. A bare
@@ -544,9 +547,9 @@ class VersionAuthority(unittest.TestCase):
             # ever bound to a version authority, because an external revision must not move on
             # either a release bump or a grammar change.
             expressions = identity_expressions(source)
-            self.assertTrue(expressions, f"{name} writes no oaif identity to gate")
+            self.assertTrue(expressions, f"{rel} writes no oaif identity to gate")
             for value, _slot, form, _names in expressions:
-                self.assertEqual(form, "derived", f"{name} hard-codes the identity {value}")
+                self.assertEqual(form, "derived", f"{rel} hard-codes the identity {value}")
         self.assertNotIn('"asyncapi":"', (ROOT / "oaif" / "models.py").read_text(encoding="utf-8"))
         self.assertIn(models.ASYNCAPI_SPEC_VERSION, models.PROFILES["asyncapi_event_u32"][1])
 
@@ -606,17 +609,31 @@ class VersionAuthority(unittest.TestCase):
         Without this, a future edit back to literals would leave
         test_emitted_format_literals_in_code_match_authority counting only literals and the
         derived branch would go unexercised, which is the failure mode that hid this gap.
+
+        Read over both boundary roots since owner decision G-3 moved the native lane out of the
+        package on 2026-12-23: ``native.py`` is in the carrier list below precisely so this census
+        cannot go green by losing the destination, the same reason ``BOUNDARY_ROOTS`` exists in
+        ``tests/test_release_gates.py:111``. The list is keyed on file names, so the guard is that no
+        name is shared between the roots -- asserted before the dict is built.
         """
+        sources = [path for root in (ROOT / "oaif", ROOT / "tools") for path in sorted(root.glob("*.py"))]
+        names = [path.name for path in sources]
+        self.assertEqual(len(names), len(set(names)),
+                         "a module name exists under both boundary roots, so a carrier list keyed on "
+                         "file names can no longer say which one it cleared")
         derived = {
             path.name: [e for e in identity_expressions(path.read_text(encoding="utf-8"))
                         if e[2] == "derived"]
-            for path in sorted((ROOT / "oaif").glob("*.py"))
+            for path in sources
         }
         carriers = sorted(name for name, rows in derived.items() if rows)
-        self.assertTrue(carriers, "no oaif module derives an identity from the grammar authority")
+        self.assertTrue(carriers, "no module in either boundary root derives an identity from the grammar authority")
         for name in ("wire.py", "models.py", "native.py", "artifacts.py", "payload.py",
                      "baseline.py", "digest_index.py", "qualification.py", "register.py"):
             self.assertIn(name, carriers, f"{name} no longer derives its emitted identity")
+        self.assertTrue(any((ROOT / "tools" / n).is_file() for n in carriers),
+                        "the destination root carries no identity site at all, which means the census "
+                        "above walked only the package again")
 
     def test_checked_in_artifacts_carry_the_authority(self):
         """Grammar category: catalog rows and stored plan artifacts must not lag the implementation."""

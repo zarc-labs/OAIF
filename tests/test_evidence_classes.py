@@ -44,6 +44,13 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ROOT / "tests"
 PACKAGE = ROOT / "oaif"
+# The public surface this module polices spans two roots as of owner decision G-3 on 2026-12-23. The
+# shipped package is one of them; the quarantined native lane under tools/ is the other. Widening the
+# census rather than shrinking the table is the point: the lane left ``oaif/`` but none of its
+# untested-public-function records left with it, and a census that followed only the wheel would have
+# converted 2 stale keys into a silent claim that the helpers were named by a test. The same two-root
+# shape is pinned as ``BOUNDARY_ROOTS`` in ``tests/test_release_gates.py:111``.
+SURFACE_ROOTS = (PACKAGE, ROOT / "tools")
 IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
 #: Names bound to an ``oaif`` import, and the methods whose body only reads the repository.
@@ -147,7 +154,10 @@ RECORDED_STATIC_MODULES = {
 #: Public functions of a module that no test names, each with why it is not claimed. The per
 #: function list is derived by ``unreferenced_functions`` and handed to the verification record;
 #: this table records the *modules*, so the record cannot go stale every time one function is
-#: added, while still refusing a module nobody has considered.
+#: added, while still refusing a module nobody has considered. Keys are file names across
+#: ``SURFACE_ROOTS`` -- the shipped package, and every module under tools/, which since owner
+#: decision G-3 landed the native lane there on 2026-12-23 holds that lane and the two repository
+#: tools alike.
 NON_CLAIM_MODULES = {
     "__main__.py": "CLI-internal renderers reached through the command, never by direct call.",
     "baseline.py": "the freeze-target containment rule and the build-artifact refusal it shares "
@@ -179,6 +189,15 @@ NON_CLAIM_MODULES = {
                    "and serialise that the completion-register test drives, never by direct call. What "
                    "they derive is a work list, not an admission: an unrecorded row reads "
                    "NOT_IMPLEMENTED/NOT_RUN and no helper here raises a disposition on its own.",
+    # Two tools/ modules join the table on 2026-12-23 because ``public_functions`` now reads the
+    # destination root as well as the package. Their keys name the file, not the root, which is safe
+    # only while no name is shared between the two -- a condition ``public_functions`` refuses.
+    "review_census.py": "the census generator's own plumbing -- the build-artifact refusal, the "
+                        "ls-tree inventory and the LF line count -- reached through the ``build`` and "
+                        "``render`` calls that ``tests/test_review_census.py`` drives against HEAD and "
+                        "against a synthesized repository, never by direct call. Its anti-vacuity "
+                        "controls run git inside a temporary directory; none of them executes "
+                        "``oaif``.",
     "sdk.py": "the child-type and review-value-spelling helpers reached through ``resolve`` and "
               "``build_tree``, which the SDK test runs over every mission language and compares to the "
               "committed bytes; the all-language build, reached only through this module's own ``build`` "
@@ -225,6 +244,12 @@ NON_CLAIM_MODULES = {
               "native target or an executing system stays ``activity_closed: false`` however both of "
               "its sides behaved.",
     "value.py": "numeric helpers exercised through the value checker.",
+    "version_sync.py": "the release reader, the declared-identity reader and the text-file walk that "
+                       "compose a sync plan -- reached through the ``main`` calls that "
+                       "``tests/test_version_authority.py`` runs against the repository and against a "
+                       "synthesized root, never by direct call. The tool rewrites the package literal; "
+                       "no assertion here credits it with authority over ``VERSION``, which stays the "
+                       "single source that row names.",
     "vocabulary.py": "pointer and token helpers exercised through the vocabulary surface.",
 }
 
@@ -444,17 +469,28 @@ def assertion_sites(tree):
 
 
 def public_functions():
-    """``[(module file name, function name)]`` for every public callable the package ships."""
+    """``[(module file name, function name)]`` for every public callable the tree carries.
+
+    Read over ``SURFACE_ROOTS``, which is the shipped package plus the quarantined lane since owner
+    decision G-3. Module names are file names, not paths, because ``NON_CLAIM_MODULES`` keys on the
+    file name; no name is shared between the two roots, which the duplicate check below refuses.
+    """
     found = []
-    for path in sorted(PACKAGE.glob("*.py")):
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-        for node in tree.body:
-            if isinstance(node, ast.FunctionDef) and not node.name.startswith("_"):
-                found.append((path.name, node.name))
-            if isinstance(node, ast.ClassDef) and not node.name.startswith("_"):
-                for member in node.body:
-                    if isinstance(member, ast.FunctionDef) and not member.name.startswith("_"):
-                        found.append((path.name, member.name))
+    seen = set()
+    for root in SURFACE_ROOTS:
+        for path in sorted(root.glob("*.py")):
+            if path.name in seen:
+                raise AssertionError(f"{path.name} is a public-surface module under two roots, so "
+                                     "a table keyed on the file name cannot say which one it records")
+            seen.add(path.name)
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            for node in tree.body:
+                if isinstance(node, ast.FunctionDef) and not node.name.startswith("_"):
+                    found.append((path.name, node.name))
+                if isinstance(node, ast.ClassDef) and not node.name.startswith("_"):
+                    for member in node.body:
+                        if isinstance(member, ast.FunctionDef) and not member.name.startswith("_"):
+                            found.append((path.name, member.name))
     return found
 
 

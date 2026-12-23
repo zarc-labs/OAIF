@@ -90,6 +90,20 @@ reads the destination root at tests/test_native_bindings.py:26 and refuses a sho
 :35-38. This is the class of failure the mode instruction of 2026-12-23 tells every lane to hunt for
 statically, and it is invisible to a run-only verifier.
 
+Two more of the same class survived this lane and were repaired in the orchestrator's fold on the same
+day, both found by reading for the move rather than running the suite. tests/test_version_authority.py
+looped over ("models.py", "native.py") and composed each under ROOT/"oaif", so after the move the loop
+raised FileNotFoundError rather than reporting an identity site -- and the second census in that module,
+test_derived_identity_sites_are_not_zero, walked only the package while its carrier list still named
+native.py, which fails in the direction that hides a lost guard rather than the direction that shows one.
+tests/test_evidence_classes.py was worse in kind: its public-surface census read PACKAGE.glob("*.py")
+while NON_CLAIM_MODULES still carried native.py and native_accelerator.py, so the gate reported "a module
+recorded as a non-claim now has every function named by a test" -- a stale-record diagnosis for a tree that
+had merely moved the module. All three now read both boundary roots, keyed on file names, with a refusal
+that no name is shared between the roots and a positive control that the destination root contributes.
+Measured statically at the fold: 521 public functions across the two roots, 131 unclaimed over 24 modules,
+and both set-equality directions of that gate empty.
+
 ## 4. Cardinality pins, with their numbers
 
 Every collection the move made smaller or re-pointed is pinned to a measured count, so a shrunken field
@@ -187,3 +201,12 @@ one served document to a headroom the lane brief describes as roughly 19 KB afte
 folds, which is why it carries no path in backticks and no directory span: its cost is its own bytes and
 nothing else. The budget file records what the alternative looks like — a draft of it named a directory
 as a span and expanded 90 files and 2,878,756 B.
+
+Dated 2026-12-23, in the orchestrator's fold: the figure in that sentence is the lane's own snapshot and is
+already two revisions behind. The blob this file carries at ff74a03 is 14,525 B, because §5 grew when the
+test-method count in it was corrected to the merged tip, and the paragraph above about repaired readers adds
+§3's two further findings, taking the file to 15,831 B. That is the self-reference the budget file names as
+a pattern, running here on the file that quotes the pattern: the sentence is true one edit before its own
+final wording. Net of the wave, the fold removes more from the surface than prose like this adds — 22 newly
+resolving citations came to 690,587 B and 28 dead-ended ones released 825,694 B — and the post-fold figure
+stays the orchestrator's to take with a run rather than estimate here.
