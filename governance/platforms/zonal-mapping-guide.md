@@ -26,8 +26,8 @@ author declaration: no row is a measurement of a real ECU, hypervisor, scheduler
 WP-26 asked for zone, zonal, ethernet, backbone. Searched first, as required:
 
 ```sh
-grep -rn -E "zonal_profile|zone_count|zone_id" collection-4.0.0/contracts/
-grep -rin -E "backbone" collection-4.0.0/ contracts/ schemas/ oaif/  # 1 hit: bindings/catalog.json TSN row scope text
+grep -rn -E "zonal_profile|zone_count|zone_id" collection/contracts/
+grep -rin -E "backbone" collection/ contracts/ schemas/ oaif/  # 1 hit: bindings/catalog.json TSN row scope text
 ```
 
 The keys are real, and they are **record fields inside type definitions**, not members and not grammar
