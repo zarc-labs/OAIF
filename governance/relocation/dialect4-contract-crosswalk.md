@@ -43,7 +43,7 @@ All commands ran at `91888e7`. A count without a command is not a measurement.
 | 8 | `410` interaction entries mapped across the 25 pairs | sum of `counts.interactions`, from `len(doc['members'])` before and `len(doc['interactions'])` after |
 | 9 | `2925` struct field entries mapped across the 25 pairs | sum of `counts.struct_fields` over `record.fields[]` of `kind`/`form` record/struct declarations |
 | 10 | `205` retired `access` occurrences | sum of `counts.access_fields_dropped`, from `sum(1 for m in doc['members'].values() if 'access' in m)` |
-| 11 | `21` predecessors introduced by `2f2a57f`, `4` by `485c913` | `git log --all --diff-filter=A --format=%H -- collection/contracts/<name>.json` |
+| 11 | `21` predecessors introduced by `2f2a57f`, `4` by `485c913` | `git log --all --diff-filter=A --format=%H -- collection-4.0.0/contracts/<name>.json` (the pre-relocation container: at the relocated path this answers the rename 5982410 for 0 of 25) |
 | 12 | `201` data rows in `relocation-register.csv`, of which `102` name a `collection` path and `0` name the field `access` | `python -c "import csv;r=list(csv.DictReader(open('governance/relocation/relocation-register.csv',encoding='utf-8')));print(len(r),sum('collection' in x['path'] for x in r),sum('access' in x['path'] for x in r))"` |
 
 Check 12 matters for what follows. The register's `path` column addresses repository files, and the

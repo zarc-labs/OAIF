@@ -34,7 +34,7 @@ ledger of the pass.
 | the same tree after the two verification-ledger rows this settlement required, measured before the rows added to these two records in the same commit | 371 | 6,540,332 | **170,554 B** |
 | the same tree after the two `governance/verification.md` ledger rows this settlement required, these two records held aside | 371 | 6,540,332 | **170,554 B** |
 | the reconstruction fold, dated 2026-12-23, measured at its content commit | 437 | 8,138,229 | **none — over by 1,427,343 B and 28 files**; caps still hold with 75 files and 250,379 B to spare |
-| the crosswalk probe re-point, dated 2026-12-23, measured at `3150fd0` with the census and manifest re-pins pending | 437 | 8,152,749 | **none -- over by 1,441,863 B and 28 files**; caps still hold with 75 files and 235,859 B to spare |
+| the crosswalk probe re-point, dated 2026-12-23, measured on `3150fd0` plus the probe re-point, before this row's own bytes and before the census and manifest re-pins | 437 | 8,152,749 | **none — over by 1,441,863 B and 28 files**; caps still hold with 75 files and 235,859 B to spare |
 | the CI-repair fold, dated 2026-12-23, measured at `58c3cfc` before the census and manifest re-pins that must follow it | 437 | 8,140,017 | **none — over by 1,429,131 B and 28 files**; caps still hold with 75 files and 248,591 B to spare. The file count is unchanged and the byte count moved +1,788 B from the row above: +1,034 B across the 15 paths that fold changed, and +758 B in the seven generated views because the register those views render grew 331 B. Nothing was de-spanned to improve the figure
 
 The pass shed 5,508,414 B of citation closure in nine classes, of which the last three were the ones
