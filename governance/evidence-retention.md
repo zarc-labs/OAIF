@@ -64,16 +64,17 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51226593095 |
+| `last_settled_verdict_run` | 51228195168 |
 | `last_settled_verdict_tests` | 1006 |
-| `last_settled_verdict_revision` | b496f09eb4511fa3e67432fe92934a207b9e8d7d |
+| `last_settled_verdict_revision` | e88f63dd1af287a06e45e809964a95d07c48fe60 |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
 retention terms are themselves digest-pinned by the inventory they describe. The run id
 [51154574127](https://github.com/zarc-labs/OAIF/actions/runs/51154574127) and the revision
-`b2e702d79866ad94709fb7c55e52c2c57d22b25c` are cited here only as the settled provenance the freeze
-record already carries; this file measures nothing new about that run and re-derives nothing from it.
+`b2e702d79866ad94709fb7c55e52c2c57d22b25c` are cited here only as settled provenance an earlier freeze
+record carried in these cells; `governance/verification.md` records that run as a ledger row, this file
+measures nothing new about it and re-derives nothing from it.
 Moved on 2026-12-21 by the re-pin that landed the typed-boundary tranche: the table and the sentence
 above then read `last_settled_verdict_run` 50634870685, `last_settled_verdict_tests` 578 and the
 revision `0efd636efe4adaa2799dbc3036db0096b6576fdc`, which is the settled verdict of the wave-3
@@ -165,6 +166,18 @@ repairs exactly that sentence. `governance/verification.md` carries all three ro
 table from disagreeing, and `verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION` because this
 manifest pins itself and can never cite a verdict at its own tip. Nothing about the older cited runs is
 re-measured here, and the run this paragraph names is described as settled, never as queued.
+Moved again on 2026-12-23 by the re-pin over the verdict that settled green after that citation: until that
+re-pin the three cells above read `last_settled_verdict_run` 51226593095, `last_settled_verdict_tests` 1006
+and the revision `b496f09eb4511fa3e67432fe92934a207b9e8d7d`, which is the red verdict the paragraph above
+names -- truthful about which verdict settled last, but the newest failure on the branch rather than a
+passing suite. The citation now names run 51228195168, dispatched by the push of that repair and the first
+verdict to settle green afterwards: its one job 158234765664 reports `Ran 1006 tests in 180.758s` then `OK`
+with no `FAIL:` line, no `ERROR:` line and no `##[error]` line in its retained log, and all 24 of its steps
+succeeded, so the leg the previous citation could not attest -- the present-tense-citation assertion this
+record depends on -- passes inside the attested lineage. It is the same 1006-method population as the run
+above it, because nothing under the tests tree moved between those two revisions. Nothing about the older
+cited runs is re-measured here, and both rows stay in `governance/verification.md` with the date on which
+each was true.
 
 ## What is NOT retained
 
