@@ -24,9 +24,21 @@ same reason ``oaif/baseline.py:304`` excludes the freeze manifest from the inven
 manifest is excluded here too, for the same reason turned around: a wave re-pins it last
 (``oaif/baseline.py`` refuses uncommitted bytes), so a census row naming its blob would go stale the
 moment the manifest lands, while re-publishing the census afterwards moves the very blob the manifest
-pins. Neither record can be last, so ``tools/review_census.FREEZE_MANIFEST`` is dropped by the
-generator and subtracted below, and ``test_census_covers_every_tracked_path`` still refuses every
-other tracked path that goes missing, with a control that the two exemptions do not swallow the tree.
+pins. Neither record can be last, so ``tools/review_census`` drops it, and
+``test_census_covers_every_tracked_path`` subtracts the generator's own exemption set rather than a list
+typed here -- with a control that the exemptions do not swallow the tree.
+
+A third path joined that set on 2026-12-23, at the first re-publication, and the earlier paragraph was
+wrong about the sequence it assumed. It said "the next commit writes exactly one path's bytes -- the
+CSV". That is impossible while the census is named for the revision it measures: the rename removes one
+tracked path and adds another, and ``governance/normative-status.json`` is keyed on the tracked set --
+this module's sibling gate refuses both a row for a path the tree dropped and a tracked path with no row
+-- so the same commit must rewrite the register, whose blob the census would otherwise pin. The live
+census family under ``governance/relocation/`` and ``governance/normative-status.json`` are therefore
+excluded too, and the recorded cost is that the census holds 642 rows for a tree tracking 645 paths. The
+historical ``collection-4.0.0/review-census-2f2a57f.csv`` keeps its own row: nothing rewrites it, and the
+first draft of this exclusion matched on file name alone and silently dropped it, which a row-count
+comparison against the exemption list caught.
 
 Scope of the claim
 ------------------
@@ -207,23 +219,35 @@ class ReviewCensusTests(unittest.TestCase):
                 self.assertIn(row[5], METHODS, f"{name}:{number} method outside the vocabulary")
 
     def test_census_covers_every_tracked_path(self):
-        """(a) Every tracked path appears except the record itself, which cannot carry its own id."""
+        """(a) Every tracked path appears except the three derived records that cannot pin each other."""
         name, rows = committed_census()
         listed = {row[0] for row in rows[1:]}
         self.assertEqual(len(listed), len(rows) - 1, f"{name}: a path is listed twice")
         self.assertNotIn(name, listed, f"{name} carries a row for itself, which no file can do")
-        omitted = {name, census_tool().FREEZE_MANIFEST}
-        missing = sorted(set(committed_tree()) - listed - omitted)
+        tool = census_tool()
+        tree = set(committed_tree())
+        # Typed here, not read back from the generator: an exemption that quietly widened would otherwise
+        # make the coverage check below pass against a record that stopped describing the tree.
+        omitted = {path for path in tree if tool.is_derived_record(path)}
+        self.assertEqual(omitted, {name, tool.FREEZE_MANIFEST, tool.NORMATIVE_STATUS},
+                         f"{name}: the generator exempts {sorted(omitted)}, not the three derived records "
+                         "this gate is written against")
+        self.assertIn(BASELINE_CENSUS, listed,
+                      f"{BASELINE_CENSUS} lost its row -- the exemption matched a census by name rather "
+                      "than by the live directory that rewrites it, so a historical instrument stopped "
+                      "being described")
+        missing = sorted(tree - listed - omitted)
         self.assertEqual(missing, [],
-                         f"tracked paths absent from {name}; the record may omit only itself and the "
-                         f"freeze manifest, and it omits {sorted(omitted)}: {missing}")
-        control = sorted(set(committed_tree()) - omitted)
+                         f"tracked paths absent from {name}; the record may omit only the live census, "
+                         f"the freeze manifest and the classification register, and it omits "
+                         f"{sorted(omitted)}: {missing}")
+        control = sorted(tree - omitted)
         self.assertGreater(len(control), 600,
-                           "the two exemptions removed almost the whole tree, so the comparison "
-                           "above proves nothing")
+                           "the exemptions removed almost the whole tree, so the comparison above "
+                           "proves nothing")
         self.assertEqual(sorted(set(control) - listed), [],
-                         "a path outside the two exemptions is unlisted while the missing-set check "
-                         "above passed, so the two censuses are not reading one tree")
+                         "a path outside the exemptions is unlisted while the missing-set check above "
+                         "passed, so the two censuses are not reading one tree")
 
     def test_census_lists_no_untracked_path(self):
         """(b) Every row names a path HEAD tracks, so the record cannot invent an artifact."""

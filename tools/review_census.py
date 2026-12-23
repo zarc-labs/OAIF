@@ -79,17 +79,32 @@ in the other direction, and it is a measured constraint rather than a preference
 is built over committed bytes (``refuse_build_artifacts`` then ``status --porcelain``), so it is always
 the last path a wave rewrites; a census row naming its blob would be stale at the commit that publishes
 the manifest, and re-publishing the census after that would move the blob the manifest pins. Neither
-record can be last, so the cycle is stated instead of hidden: the census covers every tracked path in
-the measured tree except itself and except the freeze manifest, and ``tests/test_review_census.py``
-subtracts exactly those two paths and no others.
+record can be last, so the cycle is stated instead of hidden.
+
+Two more paths join that list on 2026-12-23, at the first re-publication, which is the commit that
+measured them. The census record is named for the revision it measures, so a re-publication renames it:
+the tree loses ``review-census-<old>.csv`` and gains ``review-census-<new>.csv`` in one commit. Every
+census-shaped path is therefore excluded, not only the file being written, or the record would describe
+a path no revision after its own carries. And ``governance/normative-status.json`` is excluded because
+its key set is the tracked set -- ``tests/test_normative_status.py`` refuses both a row for a path the
+tree does not track and a tracked path with no row -- so the same commit that renames the census must
+rewrite the register, which changes the very blob the census would pin. This is the identical deadlock
+the freeze manifest documents, arriving through a second record.
+
+The cost of the exemption is stated plainly: the census covers every tracked path except three derived
+records -- the live census family under ``governance/relocation/``,
+``governance/baseline-4.0.0.json`` and ``governance/normative-status.json`` -- so at the tip it holds
+642 rows where the tree tracks 645 paths, and the historical ``collection-4.0.0/`` census of 2f2a57f
+keeps its own row because nothing rewrites it. Each exempt record is pinned instead by a gate that reads
+it directly: ``tests/test_freeze_integrity.py`` for the manifest,
+``tests/test_normative_status.py`` for the register, and the gates below for the census family. Nothing
+is left described by no record.
 
 
-Publishing sequence, which the paired gate depends on: the commit that lands the generator, the gate,
-the classification register and any prose is the revision the census measures; the next commit writes
-exactly one path's bytes -- the CSV -- so every recorded SHA-1 still matches ``git rev-parse HEAD:<path>``
-at the published tip while the census covers two paths fewer than that tip tracks. The freeze manifest
-is re-pinned after the census, which is the ordering the paragraph above records.
-
+Publishing sequence, which the paired gate depends on: the commit that lands content is the revision the
+census measures; the next commit rewrites exactly the census CSV plus the register the rename forces,
+and the register's own blob is outside what the census pins for that reason. The freeze manifest is
+re-pinned after the census, which is the ordering the paragraph above records.
 
 
 Determinism
@@ -272,6 +287,30 @@ def inspect(path: str, payload: bytes) -> tuple[str, str, int, int]:
 # other's blobs. Named here rather than inlined so the paired gate asserts the same single path.
 FREEZE_MANIFEST = "governance/baseline-4.0.0.json"
 
+#: The normative classification register, excluded for the same structural reason in the other
+# direction. Its key set is the tracked set (``tests/test_normative_status.py`` refuses a row for a
+# path the tree does not track and a tracked path with no row), and this record's own path is in that
+# set, so publishing a census under a new name forces the register to be rewritten in the same commit
+# -- which changes the register's blob, which is the blob the census would have pinned. Neither record
+# can be last. Added 2026-12-23 with the first re-publication, which is the commit that measured this.
+NORMATIVE_STATUS = "governance/normative-status.json"
+
+#: Every live census path, not only the record being written. The name carries the revision it
+# measures, so a re-publication renames the file; a census that pinned its predecessor would be
+# describing a path the tree no longer tracks. Scoped to the directory the live record occupies, so
+# ``collection-4.0.0/review-census-2f2a57f.csv`` -- a historical instrument nobody rewrites -- keeps its
+# own row and stays described by the record that extends it.
+CENSUS_DIR = "governance/relocation/"
+CENSUS_NAME = re.compile(r"\Areview-census-[0-9a-f]{7,40}\.csv\Z")
+
+
+def is_derived_record(path: str) -> bool:
+    """Whether a path is one of the records a re-publication must rewrite alongside this one."""
+    if path in (FREEZE_MANIFEST, NORMATIVE_STATUS):
+        return True
+    directory, _, name = path.rpartition("/")
+    return directory + "/" == CENSUS_DIR and bool(CENSUS_NAME.match(name))
+
 
 
 def build(root: Path, revision: str, exclude: str | None) -> list[list[str]]:
@@ -286,9 +325,9 @@ def build(root: Path, revision: str, exclude: str | None) -> list[list[str]]:
                       fmt, method, str(trailing), str(markers)])
     if exclude is not None:
         table = [row for row in table if row[0] != exclude]
-    table = [row for row in table if row[0] != FREEZE_MANIFEST]
+    table = [row for row in table if not is_derived_record(row[0])]
     if not table:
-        raise Refused("the census is empty after the self-exclusion and the freeze-manifest exclusion")
+        raise Refused("the census is empty after the self-exclusion and the derived-record exclusions")
     return table
 
 
