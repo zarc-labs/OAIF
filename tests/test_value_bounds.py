@@ -6,6 +6,7 @@ representation is authoring evidence, not a wire format, so no case below assert
 sequence, an endianness or a binding mapping.
 """
 import copy
+import json
 import re
 import unittest
 from fractions import Fraction
@@ -748,13 +749,28 @@ class ReviewValueContract(unittest.TestCase):
         # reader at ``source`` before the schema is consulted, while an integer reaches the
         # schema's type rule at ``value``. Asserting only "some InvalidContract" let either
         # stand in for the other, so each case now names the location that answered it.
-        lexical = {1: "value:", 1.5: "source:", -0: "value:", 0: "value:"}
-        for value in (1, 1.5, -0, 0):
-            document = {"format": REVIEW_VALUE_FORMAT, "type": "uint8", "value": value}
-            with self.subTest(number=value):
+        #
+        # Each case is a distinct JSON source token rather than a Python literal. As a dict key
+        # the literal ``-0`` collapsed onto ``0`` (Ruff F601), so the negative-zero spelling was
+        # declared but never exercised, and the loop tuple fed the same duplicate pair twice
+        # (main-review #411). ``json.loads`` also parses ``-0`` to the integer zero, which is the
+        # behaviour being pinned: the answering guard is chosen by the parsed kind, so both zero
+        # spellings are carried separately with their own expected location.
+        cases = (("1", "value:"), ("0", "value:"), ("-0", "value:"), ("1.5", "source:"),
+                 ("-0.0", "source:"))
+        for token, where in cases:
+            document = json.loads('{"format": "%s", "type": "uint8", "value": %s}'
+                                  % (REVIEW_VALUE_FORMAT, token))
+            parsed = document["value"]
+            with self.subTest(number_token=token):
                 self.assertFalse(validator.is_valid(document),
                                  "a review value must be a quoted exact string, not a JSON number")
-                refuse(lambda: validate_review_value(document), where=lexical[value])
+                refuse(lambda: validate_review_value(document), where=where)
+        # The two zero spellings are only distinct as source text, so the collapse is asserted
+        # rather than assumed: were that ever to change, the case list above stops being a
+        # description of two paths and would need re-deriving.
+        self.assertEqual(json.loads('{"v": -0}')["v"], 0)
+        self.assertIsInstance(json.loads('{"v": -0.0}')["v"], float)
         for value in ("1", True, None, "3c00", {}, [], "0x1f"):
             document = {"format": REVIEW_VALUE_FORMAT, "type": "uint8", "value": value}
             with self.subTest(allowed=value):
