@@ -82,6 +82,43 @@ Adjudication:
    there needs re-anchoring, not withdrawal. Whether OAIF's attribute model should track that framework's
    capability model remains an owner decision, not an implementation task.
 
+## 3. AUTOSAR CAPI 1.0 is a code baseline, and the directive's token is real
+
+`conformance/statement-map.md` recorded, from the 2026-12-21 survey: "No CAPI edition is recorded anywhere
+in-tree, so 'CAPI 1.0' is SECONDARY_ONLY from the owner's directive." That was true of the tree and wrong about
+the publisher. Read on 2026-12-23:
+
+- `https://www.autosar.org/capi` — page title: **"Common Adaptive Platform Implementation (CAPI)"**; meta
+  description: "AUTOSAR CAPI provides a collaborative code base for software-defined vehicles, supporting more
+  efficient development and research activities."
+- The same page's navigation names a **"CAPI 1.0 Release"** at `/capi/capi-release`, and its "GitHub
+  Repository" link resolves to `https://github.com/AUTOSAR/capi/releases/tag/v1.0.0`, which returns **HTTP 200**.
+- `https://www.autosar.org/capi/capi-release`: "AUTOSAR released the first version of the Common Adaptive
+  Implementation (CAPI). It follows the widely-used AUTOSAR Adaptive Platform release **R20-11** and has
+  already forward-looking compatibility with some **R23-11** interfaces. It implements all **15 core
+  functional clusters** including Communication, Execution Management, Logging, and Diagnostics." The release
+  event page carries "From Specification only to Execution - The Release of CAPI 1.0".
+- Licensing, quoted from the same page: "the commercial exploitation of the contained material requires a
+  license to such intellectual property rights… If you are interested in commercial exploitation of released
+  AUTOSAR Work, please apply for a AUTOSAR partnership."
+
+Three consequences:
+
+1. **"CAPI 1.0" is not an unverified token.** The edition is named by the publisher, with a resolvable release
+   tag. The survey's SECONDARY_ONLY marker is superseded in its own row, with the original sentence kept as
+   dated text — and the row's *artifact* claim survives, because nothing was downloaded here: the CAPI code
+   baseline is not held, so `governance/compatibility.json`'s `autosar-capi-1-0` lane correctly stays
+   `NOT_OBTAINED` with empty evidence.
+2. **CAPI is an implementation, not a specification family.** Its own page anchors it to Adaptive Platform
+   R20-11 with partial R23-11 interface compatibility. So no OAIF clause or requirement can be mapped "to
+   CAPI" — a binding row that wanted a normative anchor would pin AP R20-11, and CAPI would be evidence of
+   one implementation's reading of it. That is the shape directive section 1 asks this repository to keep:
+   provider realization stays outside the normative contract scope.
+3. **A naming drift worth recording before someone "fixes" it.** The /capi page title and menu say "Common
+   Adaptive **Platform** Implementation"; the /capi/capi-release body says "the Common Adaptive Implementation
+   (CAPI)". Both are the publisher's words on 2026-12-23, and the probe above returns only the first form. A
+   crosswalk that keys on the expansion rather than the token will miss one of them.
+
 ## Reproduction (all read-only)
 
 ```text
@@ -89,10 +126,16 @@ curl -s https://www.itu.int/rec/T-REC-Y.4225 | grep -o "Requirements and capabil
 curl -s https://www.autosar.org/standards/classic-platform | tr '\n' ' ' \
   | grep -o -i ".\{0,60\}Current Release.\{0,110\}"
 curl -s https://www.autosar.org/news-events/release-event | grep -o -i "Release R26-11"
+curl -s https://www.autosar.org/capi | grep -o -i "Common Adaptive[^<]*"
+curl -s https://www.autosar.org/capi/capi-release | grep -o -i "follows the widely-used AUTOSAR[^.]*\."
+curl -sIL https://github.com/AUTOSAR/capi/releases/tag/v1.0.0 | grep -E "^HTTP"
 ```
 
 Run 2026-12-23. The first returns the title twice (page title and heading); the second shows the R26-11
-filter link under the "Current Release" heading; the third returns the release-token mention on the event page.
+filter link under the "Current Release" heading; the third returns the release-token mention on the event page;
+the CAPI trio returned the two expansions, the R20-11/R23-11 sentence, and `HTTP/1.1 200 OK` for the release
+tag. Note that the last of those is a redirect-following HEAD against a third-party host and is a reachability
+measurement, not a claim about the artifact's contents.
 
 Sources: [AUTOSAR Classic Platform](https://www.autosar.org/standards/classic-platform),
 [AUTOSAR Adaptive Platform](https://www.autosar.org/standards/adaptive-platform),
