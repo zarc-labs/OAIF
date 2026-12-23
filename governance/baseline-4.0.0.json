@@ -1,7 +1,7 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "84bae5faabb5ea19c4ccd4b38b9ef2582af9c98a",
+  "source_revision": "49c71a84a9c5bcf92232630aca7ac1845934c743",
   "last_settled_verdict_run": 51259521928,
   "last_settled_verdict_tests": 1017,
   "last_settled_verdict_revision": "03ff38262cffa96ef96c16754d59ea0b8f62a4d3",
@@ -1494,8 +1494,8 @@
     },
     {
       "path": "governance/relocation/release-acceptance-matrix-4.0.0.md",
-      "sha256": "7b91e594d61977844a8442fd9c14e7332ffb47f2c02397e64839726e25404042",
-      "size": 14912
+      "sha256": "139bcb564c5838ff7c1652c69c58831cbf3f9aa00998a2acea0b1f753befe93a",
+      "size": 15911
     },
     {
       "path": "governance/relocation/release-artifacts.md",
