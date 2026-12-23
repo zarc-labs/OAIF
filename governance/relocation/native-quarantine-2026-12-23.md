@@ -189,6 +189,23 @@ run the verifier, and the generators are the orchestrator's last commit.
   tests/test_spec_claims.py's new method sits after the last one, so the :836 gate the leaf comment cites
   and the :235 line the release-acceptance matrix cites both still resolve.
 
+Dated 2026-12-23, at the revision this wave publishes: every item in this list is now closed, and the
+closure is measured rather than asserted. governance/baseline-4.0.0.json is re-pinned at 652 file rows
+over the folded tree, its source revision the census commit, and python -m oaif baseline-verify returns
+652 files verified with release_eligibility BLOCKED and status FROZEN_REVIEW_CANDIDATE. The completion
+register is re-published over the widened graph at 477 rows and 1,966 implementation_location tokens, and
+register-verify returns its full census at rc 0. governance/normative-status.json re-keys to 653 rows
+equal to the tracked path set in both directions, 22 rows on the lane and none on the pre-move paths,
+every row still NOT_RECORDED. The review census is re-named to the content commit it measures and holds
+650 rows, and the status record and census both re-derive byte-identically in their write-free check
+mode. The ledger seed carries no pre-move key. governance/verification.md publishes 1056 test methods and
+the grep figure 1062. And the digest-index gate, reported above as already red before any move existed,
+is now green: built to a scratch destination outside the tree and verified, it reports status MATCH over
+29 artifacts, zero changed paths, zero unindexed paths, zero record problems and freeze_agreement AGREE
+with no diverged or unfrozen path, with approval still NOT_ASSESSED. No digest-index record is tracked at
+this tip, so that closure cost the repository nothing and the re-pin remains a run artifact, as this
+section said it would.
+
 Not red, but worth naming: the coverage job no longer instruments the native lane at all, because
 .coveragerc keeps source = oaif and coverage-report.yml dropped the facade path. The campaign's execution
 is evidenced by the consolidated verdict, not by a percentage. A reader who expects a native coverage
@@ -227,3 +244,18 @@ a pattern, running here on the file that quotes the pattern: the sentence is tru
 final wording. Net of the wave, the fold removes more from the surface than prose like this adds — 22 newly
 resolving citations came to 690,587 B and 28 dead-ended ones released 825,694 B — and the post-fold figure
 stays the orchestrator's to take with a run rather than estimate here.
+
+Corrected in place, same day, by the orchestrator's fold: the claim that the fold removes more from the
+published surface than prose adds it is FALSE as a net statement, and it was built from two citation
+deltas -- 690,587 B newly resolving against 825,694 B released -- that were never a measurement of the
+record. Measured on the built record at this revision the surface is 437 files and 8,137,729 B: inside
+the publisher's caps by 75 files and 250,879 B, so the site builds, and over the early-warning ceiling
+of 6,710,886 B by 1,426,843 B and 28 files, so both halves of the F-10 assertion fail. The wave's own
+hand-written figures above stood at 371 files and 6,540,332 B with 170,554 B of headroom, which is the
+number every lane believed it was spending against. One part of that growth is this fold's: re-publishing
+the register takes its served artifact from 789,049 B to 809,658 B, and the fold also added a directory
+citation of its own in a governance paragraph, which cost 332,834 B and 6 files before measuring caught
+it and flattening it returned them. The rest is the corpus, and owner decision F-11 already filed the
+consequence: the de-spanning remedy is exhausted, so this is an owner decision about the budget and not a
+citation to delete. The figures, the per-document attribution and the fact that nothing was de-spanned to
+improve them are recorded in the surface budget file and in that request as dated rows, not here.

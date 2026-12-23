@@ -145,7 +145,7 @@ so that growth is visible before it is silently accommodated.
 
 Dated 2026-12-23, at the revision this wave publishes: those two line numbers moved by four. The
 constant stood at `:1637` and the refusal at `:1750` at `446e1dd`, which is the revision the records
-below and in `governance/relocation/` measured against. The four are net and attributable: the
+below and in the relocation register directory measured against. The four are net and attributable: the
 quarantine commit `017cc5b` grew the `slice_module` branch at `oaif/register.py:559` from one line to
 five, and `bb68ea6` changed three lines in place without moving anything; measured as
 `git diff -U0 446e1dd 92a2f6f -- oaif/register.py`. `0d8b7a5` then restored the file to 1826 lines

@@ -33,6 +33,7 @@ ledger of the pass.
 | this branch's tip as committed, including both records | 371 | 6,536,582 | **174,304 B** |
 | the same tree after the two verification-ledger rows this settlement required, measured before the rows added to these two records in the same commit | 371 | 6,540,332 | **170,554 B** |
 | the same tree after the two `governance/verification.md` ledger rows this settlement required, these two records held aside | 371 | 6,540,332 | **170,554 B** |
+| the reconstruction fold, dated 2026-12-23, measured at its content commit | 437 | 8,137,729 | **none — over by 1,426,843 B and 28 files**; caps still hold with 75 files and 250,879 B to spare |
 
 The pass shed 5,508,414 B of citation closure in nine classes, of which the last three were the ones
 that stopped costing nothing: the research derivation class (21 files, 427,814 B), the crosswalk's
@@ -40,6 +41,34 @@ machine twin (202,347 B) and one prose-shaped span. Everything still cited is so
 sentence verifies itself against -- the machine registers published counts are taken from, the 35
 conformance vectors `views/engineers.html` links, the checker and test modules cited by path, the
 binding catalog, and the normative corpus.
+
+
+**Dated 2026-12-23, on the row above.** The prediction in section 1 came true one wave later, and this
+row is the measurement of it, not a new request. Two consequences are worth separating. The publisher
+still succeeds, so nothing about the site is broken: the record builds at 430 closure files over 1,458
+published citation rows with zero unpublished rows and 441,061 B of generated pages, and the node walk
+is nowhere near 50,000. What fails is the early-warning assertion itself, both halves of it, at
+tests/test_status.py:440 and :455 -- which is that assertion doing the job F-10 gave it, reporting that
+prose can no longer be compacted to pay for what is being published.
+
+Where the bytes actually are, measured the same way: **122 of the 430 closure files (1,680,786 B) are
+published because one single document cites them.** Two documents carry almost all of it -- this wave's
+acceptance matrix holds 50 files / 919,405 B (every entry a test module cited by path because a row
+quotes its assertion) and the 2026-12-23 owner-decision record holds 14 files / 329,756 B. The remaining
+33 sole-cited files are split across 20 documents and none of them is large. So the choice is narrower
+than "de-span everything": it is whether a governance record's evidence pointers should publish the
+source they point at, which is question Q1 of section 4 arriving with a price attached, and whether the
+answer is a markup rule for test sources or a raised ceiling.
+
+One honest negative belongs here too. The fold that produced this row added a directory citation of its
+own, in a paragraph about the surface, and cost 332,834 B and 6 files before it was caught by measuring
+rather than by running: flattening it recovered both. That is the failure mode class 3 of the pass
+ledger reproducing itself in a document whose subject is that class, and it is the strongest argument in
+this file for asserting the bound against the built record instead of trusting an author to avoid it.
+
+No cap, ceiling or assertion was changed to produce any figure above, nothing was de-spanned to buy a
+better number, and no decision recorded here is made: the status stays AWAITING_OWNER_DECISION and this
+file still names no reviewer, approver or decision date.
 
 ## 3. Why this is a decision and not an edit
 
