@@ -17,7 +17,10 @@ decided.
 ## Measured catalog state at `9540a15`
 
 Re-measured on this branch (the issue body was pinned to `6724cbac`, when main == pre-main;
-pre-main has since moved to `9540a15` and main remains at `6724cba`):
+pre-main had since moved to `9540a15` and main was still at `6724cba` at that measurement):
+The two refs were rejoined on 2026-12-23, when `main`, `pre-main` and `4.0.0` each moved to
+`3ad02586d0d127b2b7e91409037bda42ce0dcc2e` -- `git ls-remote --heads origin` from any checkout of that
+date. Nothing in the facts below depends on which of them a reader stands on.
 
 - `git diff 6724cbac..HEAD -- bindings/catalog.json` is empty: the catalogue is unchanged between
   the issue's pinned revision and this branch's base, so every catalog fact the issue body states
