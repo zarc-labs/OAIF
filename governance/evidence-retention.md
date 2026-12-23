@@ -64,9 +64,9 @@ verdict are the ones committed. The freeze record `governance/baseline-4.0.0.jso
 
 | Freeze field | Value |
 | --- | --- |
-| `last_settled_verdict_run` | 51222840846 |
+| `last_settled_verdict_run` | 51226593095 |
 | `last_settled_verdict_tests` | 1006 |
-| `last_settled_verdict_revision` | 4b58b4f3b3e3d15344bf7ed6414892875f75f5fc |
+| `last_settled_verdict_revision` | b496f09eb4511fa3e67432fe92934a207b9e8d7d |
 
 plus its `counts` block, and one row per tracked artifact of the frozen revision giving path, byte
 size and SHA-256 -- rows that include `.github/workflows/verify.yml` itself and this record, so the
@@ -151,6 +151,20 @@ citation could not have seen is now inside the attested lineage. `verdict_at_sou
 `verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION`, because this manifest pins itself and can
 never cite a verdict at its own tip; what moved is that the cited ancestor now executes every leg the frozen tree
 defines. Nothing about the older cited runs is re-measured here.
+Moved again on 2026-12-23 by the re-pin over the citation sentence this ledger needed: until that re-pin the
+three cells above read `last_settled_verdict_run` 51222840846, `last_settled_verdict_tests` 1006 and the
+revision `4b58b4f3b3e3d15344bf7ed6414892875f75f5fc`, which is the settled green `pre-main` verdict of the
+collection-harness import repair, and `governance/verification.md` records that row beside the two runs after it.
+The citation now names run 51226593095, which is the verdict that settled last on the branch and is a *failure*:
+its one job `158229405416` reports `Ran 1006 tests in 190.890s` then `FAILED (failures=1)`, the single refusal
+being the present-tense-citation assertion at tests/test_spec_claims.py:867, which the rewrite of `67fba9e` left
+with no sentence for the gate to hold the record to. It is the same 1006-method population as the green ancestor,
+because nothing under `tests/` moved between them: the defect is a ledger sentence, and the commit re-pinning here
+repairs exactly that sentence. `governance/verification.md` carries all three rows,
+`test_fi_cited_verdict_is_one_ledger_row_in_the_pinned_lineage` is what keeps the citation, that ledger and this
+table from disagreeing, and `verdict_revision_relation` stays `STRICT_ANCESTOR_OF_FROZEN_REVISION` because this
+manifest pins itself and can never cite a verdict at its own tip. Nothing about the older cited runs is
+re-measured here, and the run this paragraph names is described as settled, never as queued.
 
 ## What is NOT retained
 
