@@ -4,11 +4,13 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
 0. STATUS AND READING RULES
 
 0.1 This file is the first grammar notation this repository has ever carried. Verified negative at
-    this baseline: a search for `::=`, `EBNF`, `BNF` or `production rule` over every `*.md`, `*.txt`
-    and `*.grammar` file returns zero files. Nothing here is a transcription of an older notation,
-    because there was none.
+    its own baseline (b2e702d): a search for `::=`, `EBNF`, `BNF` or `production rule` over every
+    `*.md`, `*.txt` and `*.grammar` file then returned zero files, so nothing here is a transcription
+    of an older notation, because there was none. The same search today matches this file and
+    `docs/known-limitations.md` §8, whose figures were re-measured on 2026-12-23; the negative stands
+    as a statement about the baseline, not about the tree.
 
-0.2 NOT NOT NORMATIVE YET. Two live grammars exist and neither is a superset of the other; which one
+0.2 NOT NORMATIVE YET. Two live grammars exist and neither is a superset of the other; which one
     is authoritative is fork F-4 and is the owner's to decide. See `grammar/DECISION.md`. Every
     production below therefore carries the dialect it describes (`D3` or `D4`), and no production is
     presented as the single rule for OAIF. Where the two dialects differ, both are written out and the

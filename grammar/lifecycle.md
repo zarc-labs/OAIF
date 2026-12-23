@@ -151,7 +151,9 @@ measurement above rather than a hedge.
   authority resolution order, 0003 approver names against the no-human-reviewer rule, 0004 the
   maturity-ladder thresholds, 0005 register derivation -- plus `derive-normative-status.py`, and
   none of the five takes or refuses a deprecation, so no twelve-month window has been honoured or
-  broken on any record here. Re-measured 2026-12-23 with `git ls-files governance/adr/`: the
+  broken on any record here. Re-measured 2026-12-23 with `git ls-files governance/adr/ | wc -l` -> 6,
+  the five ADRs above plus `derive-normative-status.py`, and `git ls-files governance/adr/0* | wc -l`
+  -> 5 for the decisions themselves: the
   sentence this bullet carried until then said the directory "holds zero ADRs at this baseline",
   which its own census refutes, and this policy's refusal to reconstruct deprecation history does
   not depend on that refusal being empty. `specification/architecture.md:241` refuses to

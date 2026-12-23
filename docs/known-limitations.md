@@ -163,24 +163,33 @@ compatibility with distributing OAIF is the owner's `rights_clearance` decision 
 **Shows:** `research/third-party-inventory-2026-12-20/README.md`;
 `research/third-party-inventory-2026-12-20/build_third_party_inventory.py`.
 
-## 8. There is no formal grammar for the OAIF interface language
+## 8. A grammar notation is committed; no normative grammar exists
 
 OAIF's structure is fixed by two JSON Schema documents and by prose in `specification/core.md` and
-`specification/semantics.md`. No EBNF, BNF or equivalent production grammar for the interface language
-is committed anywhere in this repository, so the text-level syntax — how a contract document is tokenised
-and parsed — is specified by the behaviour of `oaif/contract.py` and by prose, not by productions a
-third party can implement against independently.
+`specification/semantics.md`. `grammar/ebnf.txt` — added at `5c5bdbc12f4a1b5bbd41cd111f13622e8aa3c5ab`
+on 2026-12-22, 35,499 bytes, 62 `::=` productions — is the first grammar notation this repository has
+carried, and it does not remove the limitation. It states its own status as non-authoritative and defers
+the choice between the two dialects to fork F-4, and 53 of the 113 nonterminals it references are never
+defined in it, so the notation is not self-contained either. The text-level syntax — how a contract
+document is tokenised and parsed — therefore still rests on the behaviour of `oaif/contract.py` and on
+prose, not on productions a third party can implement against as a single authority.
 
-The search that establishes this needs a caveat worth recording, because a careless run of it misleads.
-Grepping the tree for `BNF`, `EBNF`, `::=` or "production rule" returns 19 hits — none of them a grammar
-of OAIF. All 19 are in `oaif/native_v2x.py:22` onward, where `::=` is ASN.1 assignment syntax in a vendored
-ETSI ITS type snippet. Grepping for `BNF`, `EBNF` or "production rule" alone returns 0 hits across the whole
-tree. The accurate statement is: **no grammar exists for OAIF's own language**; the symbol that looks like
-one belongs to a foreign notation embedded in a native verification slice.
+The census this section carried until 2026-12-23 was true of the baseline its footer names and is false
+here. It said no EBNF, BNF or equivalent was committed anywhere, that the token search returned 0 hits,
+and that the tree-wide `BNF`/`EBNF`/`::=`/"production rule" search returned 19 hits, all of them ASN.1.
+Measured at this revision with the commands in the reproduce block: the token pattern returns 6 lines in
+two files — this section's own sentences and `grammar/ebnf.txt:1` — `::=` restricted to `*.py` returns 19
+lines, all in `oaif/native_v2x.py:22` onward, where the symbol is ASN.1 assignment syntax in a vendored
+ETSI ITS type snippet, and `::=` across every tracked file returns 85 lines because the grammar itself
+uses it. Two of those three figures were always in agreement with the tree; the third was a `--include`
+scope silently applied to a sentence that said "the tree", and the 0-hit claim died with the commit that
+added the grammar.
 
-This is also why two schemas currently disagree without any document naming a winner — see §9.
+The accurate statement now is: **a grammar notation exists and no grammar is authoritative**. This is also
+why two schemas currently disagree without any document naming a winner — see §9.
 
-**Shows:** `oaif/contract.py` (parser behaviour); `specification/core.md`; the search itself.
+**Shows:** `oaif/contract.py` (parser behaviour); `specification/core.md`; `grammar/ebnf.txt` and its
+§0.2 status block; the searches themselves.
 
 ## 9. Two schemas both claim the format token, with disjoint required sets
 
@@ -377,7 +386,7 @@ python -c "import json,glob;c=[json.load(open(p,encoding='utf-8')) for p in glob
 print(len(c), sum(1 for x in c if x['external']))"
 python research/third-party-inventory-2026-12-20/build_third_party_inventory.py --snapshot-date 2026-12-20
     # fails: --cache is required and no snapshot is committed
-grep -rn "EBNF\|BNF\|production rule" . ; grep -rn "::=" --include="*.py" .
+grep -rn "EBNF\|BNF\|production rule" . ; grep -rn "::=" --include="*.py" . ; grep -rn "::=" .
 ```
 
 Every figure above was read at commit `b2e702d79866ad94709fb7c55e52c2c57d22b25c` (tree `cada58fe`),

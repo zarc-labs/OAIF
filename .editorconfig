@@ -63,8 +63,11 @@ trim_trailing_whitespace = true
 # Python — indent 4.
 #
 # Measured on oaif/*.py and tests/*.py: no tab-indented line exists, and 4 is the only indent
-# step. oaif/ has 17,602 indented lines at a multiple of four against 1,689 that are not; tests/
-# has 20,676 against 3,112. The remainder are continuation lines aligning arguments inside an
+# step. Re-measured 2026-12-23 at 76afb03 over oaif/*.py and tests/*.py: oaif/ has 17,647 indented
+# lines at a multiple of four against 1,693 that are not; tests/ has 22,044 against 3,272. The
+# figures this comment carried (17,602/1,689 and 20,676/3,112) were read at an earlier revision and
+# are kept here as the difference, not as present values. The remainder are continuation lines
+# aligning arguments inside an
 # open bracket, for example oaif/__main__.py:135-137. Alignment is not an indent level, and an
 # editor should not force it back to a multiple of four.
 #
@@ -126,10 +129,11 @@ max_line_length = off
 # a person edits:
 #   * pretty-printed at indent 2 — bindings/catalog.json, schemas/*.json,
 #     collection-4.0.0/contracts/*.json, research/**/*.json, examples/bindings/**. Measured base
-#     indent is 2 at every nesting level; the single exception among 247 tracked .json files is
-#     schemas/architecture-deployment.schema.json:61, where a long enum is continued at 17 to
+#     indent is 2 at every nesting level; the single exception among the 254 tracked .json files
+#     (measured 2026-12-23 at 76afb03; 247 when this line was written) is
+#     schemas/architecture-deployment.schema.json:61, where a long enum is continued at 19 to
 #     align under the first entry rather than at an indent step.
-#   * canonical single-line — 120 of the 247 tracked .json files are exactly one line each. Those
+#   * canonical single-line — 120 of the 254 tracked .json files are exactly one line each. Those
 #     are the paths named in the generated-artifact sections below.
 #
 # Object key order is semantic. specification/core.md:26 normalizes JSON output with keys sorted
@@ -189,9 +193,10 @@ insert_final_newline = false
 # ---------------------------------------------------------------------------
 # Other committed text, each matched to what is actually in the file.
 #
-# TOML: pyproject.toml is the only tracked .toml and has no indented line at all (88 lines, each
-#       at column 0), so indent_size is unset rather than a width this tree does not demonstrate.
-# CSV:  the two tracked .csv files carry no indentation;
+# TOML: pyproject.toml is the only tracked .toml and has no indented line at all (104 lines at
+#       76afb03, each at column 0; 88 when this line was written), so indent_size is unset rather than a width this tree does not demonstrate.
+# CSV:  the three tracked .csv files carry no indentation (two when this line was written; the
+#       third is collection-4.0.0/review-census-2f2a57f.csv);
 #       research/global-sdv-coverage-2026-12-18/coverage-obligations.csv has 103 quoted cells
 #       containing a comma and no cell containing a newline. Trimming and newline insertion are
 #       cancelled because these files are inputs a register build counts rows from.
@@ -300,7 +305,8 @@ max_line_length = off
 indent_size = unset
 max_line_length = off
 
-# governance/baseline-4.0.0.json is the freeze record itself: 559 (path, size, sha256) entries.
+# governance/baseline-4.0.0.json is the freeze record itself: 629 (path, size, sha256) entries
+# measured 2026-12-23 at 76afb03, 559 when this line was written.
 # Editing it by hand is how a repository ends up attesting to bytes it never measured.
 [governance/baseline-4.0.0.json]
 indent_size = unset

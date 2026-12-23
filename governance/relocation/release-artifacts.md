@@ -32,7 +32,7 @@ Three independent hash layers exist and the rebuild must keep all three rather t
    `{octets, sha256}` — e.g. `sdk/PYTHON/manifest.json` `artifacts.oaif_contract.py.sha256`.
    `tests/test_release_gates.py` / OAIF2-098 require the tree to be a pure function of its inputs:
    "no clock, no host fact, no environment".
-3. **Provenance pins.** Source-trace and crosswalk rows carry `git_blob_sha1`; `research/review-census-2f2a57f.csv`
+3. **Provenance pins.** Source-trace and crosswalk rows carry `git_blob_sha1`; `collection-4.0.0/review-census-2f2a57f.csv`
    is byte-frozen because it carries its own blob column.
 
 The reproducibility rule to state in the release record, verbatim as an acceptance item:

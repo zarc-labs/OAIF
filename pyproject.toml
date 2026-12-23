@@ -11,6 +11,15 @@
 # site-packages directory is not beside the data directories. The supported usage is a full
 # repository checkout.
 #
+# One shipped module is not importable at all, and it is named rather than discovered by a consumer:
+# oaif/dds_types.py imports cyclonedds at module scope (oaif/dds_types.py:17), and cyclonedds is a
+# verification-only pin (requirements-verification.txt:109), not a runtime dependency of this package.
+# `packages = ["oaif"]` therefore ships a module that raises ModuleNotFoundError on import for anyone
+# who installs this project without the review toolchain. That is a declared boundary of the wheel, not
+# a defect to hide by excluding the module: the DDS IDL types are the reference material the binding
+# catalog describes, and excluding them would remove published surface to protect a reader from one
+# import.
+#
 # What it deliberately does not claim: that an installed wheel can run the candidate's own verdicts.
 # The freeze walk, the digest index and the published surface read repository content -- the
 # schemas, the specification, the governance records, the conformance vectors and the binding

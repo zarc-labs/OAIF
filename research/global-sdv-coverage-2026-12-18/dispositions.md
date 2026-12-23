@@ -842,8 +842,11 @@ measured them.
 - **No organisation was consulted.** No OEM, Tier-1, Tier-2, semiconductor vendor, tooling vendor,
   standards body or regulator was contacted, and none of the 55 sources in the research README was
   re-fetched for this file: they were surfaced by the 2026-12-18 review at overview/extract level.
-  See `research/oem-coverage-2026-12-20/matrix.csv`, where the honest value for every family's
-  consultation column is `not consulted`.
+  The 2026-12-20 review kept that matrix as `research/oem-coverage-2026-12-20/matrix.csv`; the file
+  is **not tracked in this repository** (`git ls-files | grep -c oem-coverage` returns 0 at this
+  revision, measured 2026-12-23), so the citation is to an artifact a reader cannot open. The claim
+  itself does not depend on it: every family row in this file records `not consulted` as its honest
+  value, which is what the matrix carried.
 - **No compatibility is inferred from an organisation's name**, which mission section 9 forbids, and
   no company is listed as having an SDV platform, since the research README states "Listing a company
   is not evidence that it has an SDV platform or participates in OAIF".
