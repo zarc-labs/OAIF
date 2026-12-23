@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "071e8dc8b07c19fd55a32bf06bb263e0f264d4bb",
-  "last_settled_verdict_run": 51317565190,
+  "source_revision": "618338d4fdb2cef210d0c8b7d101967c09627b1e",
+  "last_settled_verdict_run": 51324842402,
   "last_settled_verdict_tests": 1048,
-  "last_settled_verdict_revision": "0f60223ce71c5a3dca3039200e04a4caef23f413",
+  "last_settled_verdict_revision": "3ad02586d0d127b2b7e91409037bda42ce0dcc2e",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -1384,8 +1384,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "02e607cece24d01ee4cf16b1561306467dac81b2f912974ae6b56596da4bb8fc",
-      "size": 37705
+      "sha256": "4053f7e00ef7bd0a221ddaa3f5eb0d7027bc7db2daeb6c8a583fdfea908b051e",
+      "size": 39920
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1554,7 +1554,7 @@
     },
     {
       "path": "governance/relocation/review-census-484b15b.csv",
-      "sha256": "41c3ca94b1d56eeab8885b54c7f56c9e765e77133e53b78daff9d1f687318634",
+      "sha256": "0a05b40a73a15178ddd9fdf1ca43ac874f1e1bebd94bf63e2fd4e300a871cb79",
       "size": 78300
     },
     {
@@ -1574,8 +1574,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "cc7cb71ea2dd2c2ab8176e56c7d39ca3ac040996b20110afa887a6d9c0e7b160",
-      "size": 199637
+      "sha256": "4de19ea71c0eec21faca4b862f50be9d17a4a640fe2a0ce8550e8f7a5365b1cd",
+      "size": 203126
     },
     {
       "path": "grammar/DECISION.md",
@@ -1954,8 +1954,8 @@
     },
     {
       "path": "research/flexray-isobus-slice-plan-2026-12-21.md",
-      "sha256": "41c7596f8ae522229bbb9fb4652864701c9200194d1c35afe7675fe2b729e4a0",
-      "size": 17481
+      "sha256": "cc4653dd1cabe7b6104163a167fe3a04a091b51709ed5acb2014818c39837d11",
+      "size": 17776
     },
     {
       "path": "research/global-sdv-coverage-2026-12-18/README.md",
