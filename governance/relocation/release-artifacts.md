@@ -9,7 +9,7 @@ nothing here is built, pinned or published by this lane, and no reviewer or rele
 | --- | --- | --- | --- |
 | A1 | **Specification bundle** | specification/ 12 markdown files (architecture, assurance, core, engineering-guide, extensions, future-interoperability, interoperability, profiles, references, requirements, review-values, semantics) | `governance/design-freeze.md`; obligation rows `specification/requirements.md:1-115` |
 | A2 | **Schemas** | 15 `*.schema.json` + `profiles.json` + `README.md` in schemas/ | byte-locked by 560 digest pins; `schemas/interface.schema.json` is the dialect-3 authority |
-| A3 | **Conformance corpus** | `conformance/manifest.json` + 35 `conformance/vectors/*.json`; tck/ 20 cases + 48 fixtures; `collection-4.0.0/dialect4/conformance-corpus.jsonl` 34 records | `oaif/tck.py`, `collection-4.0.0/dialect4/check_contracts.py:37` |
+| A3 | **Conformance corpus** | `conformance/manifest.json` + 35 `conformance/vectors/*.json`; tck/ 20 cases + 48 fixtures; `collection/dialect4/conformance-corpus.jsonl` 34 records | `oaif/tck.py`, `collection/dialect4/check_contracts.py:37` |
 | A4 | **Generated representations** | `sdk/` 13 language trees, each `manifest.json` + representation file(s) | `oaif/sdk.py`, entry point `python -m oaif.sdk build` |
 | A5 | **Freeze manifest** | `governance/baseline-4.0.0.json`: `format, status, source_revision, last_settled_verdict_run/tests/revision, verdict_at_source_revision, verdict_revision_relation, counts, files[559]` | `oaif/baseline.py`; name derived at `oaif/baseline.py:21` |
 | A6 | **Completion register / dashboard** | `governance/completion-register.json` 477 rows, 793,859 B at this tip (476 rows, 786,373 B at `b3ee4be`; `PUBLICATION_LIMIT` is 1,000,000 B, so the headroom the earlier record called zero is 206,141 B); `governance/completion-dashboard.md` | `oaif/register.py`, `PUBLICATION_LIMIT` at `:1637` |
@@ -32,7 +32,7 @@ Three independent hash layers exist and the rebuild must keep all three rather t
    `{octets, sha256}` — e.g. `sdk/PYTHON/manifest.json` `artifacts.oaif_contract.py.sha256`.
    `tests/test_release_gates.py` / OAIF2-098 require the tree to be a pure function of its inputs:
    "no clock, no host fact, no environment".
-3. **Provenance pins.** Source-trace and crosswalk rows carry `git_blob_sha1`; collection-4.0.0/review-census-2f2a57f.csv
+3. **Provenance pins.** Source-trace and crosswalk rows carry `git_blob_sha1`; collection/review-census-2f2a57f.csv
    is byte-frozen because it carries its own blob column. That instrument is no longer only a hand-assembled
    record: `tools/review_census.py [REV] --out governance/relocation/review-census-<sha7>.csv` regenerates it
    for any named revision, taking every figure from git objects rather than from the checkout — `git ls-tree -r -z REV`
@@ -169,5 +169,5 @@ admitted schema; schemas/ holds no release-bundle schema at this baseline (`NOT_
 schema does not exist in this tree; authoring owner: the wave that owns schemas/`).
 
 Citation note (`SHARED-WAVE2.md` C-6): `tests/test_architecture_inventory.py:42-43` verifies `` `path:line` ``
-citations only for allowlisted first segments, so the `collection-4.0.0/…` and `research/…` citations above
+citations only for allowlisted first segments, so the `collection/…` and `research/…` citations above
 are **silently unchecked** by the suite. That is a defect to fix in wave 3, not a reason to drop evidence.
