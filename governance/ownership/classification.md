@@ -121,10 +121,10 @@ Three consequences OAIF must honour:
    of 1,011 methods on this branch, ZARC's pin records 87 tests in one upstream run and 83 in
    another, and Studio's own suite is a Node pipeline. A cross-repository count that mixes these is
    wrong regardless of direction. Re-measured 2026-12-23: the pair above is the `b2e702d` snapshot,
-   not a present ratio. The tree now defines 1,009 `def test_` methods across 75 `tests/test_*.py`
+   not a present ratio. The tree now defines 1,011 `def test_` methods across 75 `tests/test_*.py`
    modules, and the newest settled consolidated verdict (run 51241348220 at
    `7f3c9ff6eaf08198f46935c2b05c7613f5269b58`) reports `Ran 1008 tests in 271.404s` then `OK` -- 1,008
-   because the layer-table gate added since that revision is not in its checkout. So the ratio the F-6
+   because the three gates added since that revision are not in its checkout. So the ratio the F-6
    decision expected (949 of 1,011) never held: the fold landed and the verdict runs every method the
    tree defines at the revision it settles. The rule this item states is untouched by that -- it
    never depended on the numbers being current, only on the three inventories being unlike.
@@ -137,7 +137,8 @@ The inverse also binds OAIF: `governance/completion-register.json`,
 not the shared contract. A consumer that vendors governance/ — as ZARC's `vendor_prefixes` currently
 does — is vendoring a directory that mixes shared authority (`release-gates.json`) with private
 records (the 786,165-byte register and the 559-digest freeze manifest, measured at
-`ls -l governance/completion-register.json`). Recording that as a defect against the vendor list, not
+`ls -l governance/completion-register.json`; re-measured 2026-12-23 at `446e1dd` the register is 789,049 B
+and the manifest carries 629 `{path, sha256, size}` rows over 630 tracked files, itself excluded). Recording that as a defect against the vendor list, not
 against OAIF's layout, is W2-G's relocation question; this lane flags it in §5.
 
 ## 4. ZARC-Studio's `sdk/` is a generated-and-shipped mirror
@@ -193,9 +194,10 @@ in wave 3, joined to existing `OAIF2-*` obligation rows rather than adding new o
 2. **No hand-edited generated file.** *Assertion:* for every path a generator in this repository
    declares as output, recomputing the generator's own digest set reproduces the committed bytes; a
    mismatch reports the path and the generator entry point. *Joins* the existing digest-pinning
-   obligations. Note `governance/completion-register.json` has 267 bytes of headroom against
-   `oaif/register.py:1633 PUBLICATION_LIMIT`, so this check must not add register rows — wave 3
-   should budget for that before enabling it.
+   obligations. This item's budget warning is superseded: measured 2026-12-23 at `446e1dd`: the register is 789,049 B, **210,951 B inside** `oaif/register.py:1637 PUBLICATION_LIMIT = 1_000_000` and the register is 2,617 B over
+   the 786,432-byte derived cap that owner decision F-8 (`e3b7d5e`, 2026-12-22) decoupled the bound from `MAX_BYTES`, replacing the derived `MAX_BYTES * 3 // 4` = 786,432 replaced, so space is not what a wave-3 check would run out
+   of. The rule it was protecting survives in a narrower form: an enabling check must not add register
+   rows as a side effect, because rows are evidence claims, not implementation notes.
 3. **The estate's pins are recorded, not assumed.** *Assertion:* a wave-3 check reading
    `governance/ownership/register.json` requires every entry to have `source_status` in
    {`OBTAINED_AT=…`, `SECONDARY_ONLY`, `NOT_OBTAINED`}, a named `owning_role`, and a `required_by`

@@ -21,10 +21,11 @@ surface and must not be treated as one. Three committed facts force the location
    through `ast.literal_eval`, and pinned equal to the directories the shipped code actually opens by
    `tests/test_packaging.py`. No wave-2 lane may make package code open a new location.
 2. `schemas/` is owned by lane W2-B this wave. `schemas/interface.schema.json` is additionally
-   byte-locked by the freeze manifest's 560 digest pins, so any edit there requires the register to be
-   regenerated in the same commit.
-3. `governance/completion-register.json` has 267 bytes of headroom against the publication ceiling
-   (`oaif/register.py:1633 PUBLICATION_LIMIT`), so no new artifact may claim a register row this wave.
+   byte-locked by the freeze manifest's digest pins -- 559 rows at the `b2e702d` baseline, **629** rows
+   over 630 tracked files at `446e1dd` (2026-12-23) -- so any edit there requires the register and the
+   manifest to be regenerated in the same wave.
+3. No new artifact may claim a register row this wave — but the reason is the write-set map, not the
+   ceiling. measured 2026-12-23 at `446e1dd`: the register is 789,049 B, **210,951 B inside** `oaif/register.py:1637 PUBLICATION_LIMIT = 1_000_000`; the 267-byte figure this item carried was measured against the cap that owner decision F-8 (`e3b7d5e`, 2026-12-22) decoupled the bound from `MAX_BYTES`, replacing the derived `MAX_BYTES * 3 // 4` = 786,432 replaced, and the register is 2,617 B over that retired cap today.
 
 A proposal in this directory can therefore be read, argued with and rejected without touching a single
 digest. Relocation into `schemas/` is a later, owner-authorized act with its own digest cascade; until

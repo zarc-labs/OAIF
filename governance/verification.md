@@ -102,7 +102,7 @@ disposition and SOVD attribution tranches landed, and again on 2026-12-22 when t
 gate landed: the candidate global catalog contains 120
 representative technology targets: 73 executable reference slices (15 wire, 8 restricted model,
 50 native API/ABI) and 47 planned/not-tested targets. 0 catalog entries are fully qualified and
-the completion gate stays BLOCKED. The consolidated suite in this tree is 1009 test methods
+the completion gate stays BLOCKED. The consolidated suite in this tree is 1011 test methods
 (the figure stood at 955 until owner decision F-6 of 2026-12-23 folded the collection's five
 unittest suites into the discovery root, which added 48 defs and left the 14 source-study reference
 fixture methods in `collection-4.0.0/test_fixtures/`; owner decisions F-2 and F-5 landed on the same
@@ -113,7 +113,7 @@ finding RC-098: `test_fi_cited_verdict_records_a_green_conclusion_in_its_ledger_
 because the field is named for what last *settled* and every other assertion in that module holds
 of a red run. A second landed the same day for RC-097: `tests/test_baseline.py` refuses a tracked
 blob whose index side is CRLF while `.gitattributes` declares `eol=lf` -- forty such blobs were in
-the collection, and no assertion read the attribute file before. A third landed the same day for RC-035: `test_layer_table_defines_every_layer_the_inventory_uses` in `tests/test_architecture_inventory.py` refuses an inventory row at a layer no table row defines, after the layers table was found to define four of the nine layers the inventory uses and to caption its L4 row with the command line, which the inventory assigns to L9.
+the collection, and no assertion read the attribute file before. A third landed the same day for RC-035: `test_layer_table_defines_every_layer_the_inventory_uses` in `tests/test_architecture_inventory.py` refuses an inventory row at a layer no table row defines, after the layers table was found to define four of the nine layers the inventory uses and to caption its L4 row with the command line, which the inventory assigns to L9. A fourth and fifth landed for RC-033: `tests/test_completion_register.py` refuses a shared vocabulary restated in two modules -- `FAMILY_DISPOSITIONS` and the family tuple were both duplicated between `oaif/register.py` and `oaif/semantics.py`, and `oaif/catalog.py` bound the bare name `NOT_ASSESSED` to a token no other module means by it -- because a restatement diverges silently the first time one half is edited.
 
 The last settled hosted verdicts on the lineage this tree descends from are the pair measured on
 2026-12-20 at the landing revision `c6965405a964c31c2531bd214cc4fa578bf07a1a` (the merge of #283, which is where both `main` and

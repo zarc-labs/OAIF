@@ -24,7 +24,7 @@ import unittest
 from unittest import mock
 
 from oaif import __version__ as AUTHORITY
-from oaif import models, register
+from oaif import catalog, digest_index, models, register, semantics, tck
 from oaif.contract import MAX_BYTES, InvalidContract, ROOT, load
 
 REQUIREMENTS = ROOT / "specification" / "requirements.md"
@@ -866,6 +866,40 @@ class PublishedEncoding(unittest.TestCase):
         with self.assertRaises(InvalidContract) as caught:
             register.serialise(inflated)
         self.assertIn("byte limit", str(caught.exception))
+
+
+class SharedVocabularyAuthority(unittest.TestCase):
+    """One declaration per shared token: a vocabulary restated in two modules diverges silently."""
+
+    def test_shared_vocabularies_have_one_authority_per_token(self):
+        """The register binds its vocabulary objects to the semantics declaration, not copies."""
+        self.assertIs(register.FAMILY_DISPOSITIONS, semantics.FAMILY_DISPOSITIONS,
+                      "oaif/register.py restates the disposition vocabulary instead of naming the "
+                      "declaration in oaif/semantics.py, so editing one half diverges unnoticed")
+        self.assertIs(register.FAMILIES, semantics.MATRIX_FAMILIES,
+                      "oaif/register.py restates the family tuple instead of naming the declaration")
+        self.assertEqual(len(set(semantics.FAMILY_DISPOSITIONS)), len(semantics.FAMILY_DISPOSITIONS),
+                         "the shared disposition vocabulary holds a duplicate member")
+        # tuple(t) hands back t itself, so the witness has to build a distinct object the way a
+        # restatement does: fresh literals, same members.
+        restated = ("FAITHFUL", "CONDITIONAL", "LOSSY", "REFUSED", "UNEXERCISED")
+        self.assertEqual(restated, semantics.FAMILY_DISPOSITIONS,
+                         "the witness no longer restates the declared members, so it tests nothing")
+        self.assertIsNot(register.FAMILY_DISPOSITIONS, restated,
+                         "an identity probe that cannot tell a restatement from the declaration "
+                         "would accept the duplication this gate exists to refuse")
+
+    def test_the_unassessed_token_is_not_bound_to_two_names(self):
+        """The catalog's token says which tool did not assess it; the bare name means one value."""
+        self.assertEqual(catalog.NOT_ASSESSED_BY_REFERENCE_TOOL, "NOT_ASSESSED_BY_REFERENCE_TOOL",
+                         "the catalog constant no longer names the token it emits")
+        self.assertFalse(hasattr(catalog, "NOT_ASSESSED"),
+                         "oaif/catalog.py binds NOT_ASSESSED to a value the rest of the tree does not "
+                         "mean by that name; the constant is named for its value")
+        self.assertEqual({digest_index.NOT_ASSESSED, tck.NOT_ASSESSED}, {"NOT_ASSESSED"},
+                         "two modules share the name NOT_ASSESSED for two different tokens")
+        self.assertNotEqual(catalog.NOT_ASSESSED_BY_REFERENCE_TOOL, digest_index.NOT_ASSESSED,
+                         "the two tokens are identical, so the distinct names would be noise")
 
 
 if __name__ == "__main__":

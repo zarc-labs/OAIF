@@ -295,8 +295,16 @@ Measured on the merged integration tree, which then carried six lanes rather tha
 
 - `git ls-files | wc -l` returns **627**, not `560` and not the `574` stated at the end of §6.1. That
   figure was true of this lane's own commit only. The reproduction command in §6 therefore no longer
-  yields `560` on the merged tree; the register's **row count** is still 560 because its key set is
-  deliberately frozen to the baseline revision.
+  yields `560` on the merged tree. The clause this bullet replaced -- "the register's **row count** is
+  still 560 because its key set is deliberately frozen to the baseline revision" -- was **wrong when it
+  was written**, and is corrected here rather than left to decay: `python -c` over the register gives
+  **476** rows at `b2e702d` and 476 at this revision, and the register has no path-keyed set at all
+  (top level: `by_domain, counts, fields, format, profile_version, record_classes, rows, shared, status,
+  vocabularies`). 560 was the tracked-file census at `b2e702d`, a different artifact's number.
+- Re-measured 2026-12-23 at `446e1dd`: `git ls-files | wc -l` returns **630**, and
+  `governance/baseline-4.0.0.json` carries **629** `{path, sha256, size}` rows with itself excluded. Both
+  figures move with every lane, so they are quoted dated; the formula (tracked minus one) is the part
+  that does not decay.
 - §6.1 classifies this lane's fourteen files. Fifty-three of the wave's other additions
   (`grammar/`, `docs/`, `VERSION`, `governance/attributes/`, `governance/ownership/`,
   `governance/platforms/`, `governance/relocation/`, `conformance/`) are classified **neither** in the

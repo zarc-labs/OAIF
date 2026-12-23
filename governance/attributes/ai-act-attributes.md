@@ -99,7 +99,10 @@ needs the contract to say so. That is a locator function, and it is drafted.
 `facets.resource`, and an `ai_act_evidence` block whose every cell is either a locator or
 `NOT_RECORDED`. That would satisfy the "one contract" bar without asserting compliance. It cannot be done
 in wave 2 for two independent reasons: the corpus's 25 contracts are digest-pinned by the freeze manifest,
-and `governance/completion-register.json` has 267 bytes of headroom, so new evidence rows cannot land.
+and this lane holds no write authority over `governance/completion-register.json`. **Correction 2026-12-23:**
+the second reason was written as capacity — "267 bytes of headroom" — against the cap that owner decision F-8 (`e3b7d5e`, 2026-12-22) decoupled the bound from `MAX_BYTES`, replacing the derived `MAX_BYTES * 3 // 4` = 786,432 replaced;
+measured 2026-12-23 at `446e1dd`: the register is 789,049 B, **210,951 B inside** `oaif/register.py:1637 PUBLICATION_LIMIT = 1_000_000`. Capacity therefore no longer refuses anything here, and the paragraph's conclusion rests on
+the digest-pinned corpus and the write-set map alone. It is unchanged; its reason is.
 
 ## 5. External sources, and the contradiction that must be resolved before publication
 

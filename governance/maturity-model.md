@@ -74,8 +74,8 @@ the current state as "candidate awaiting release" would overstate it.
 | --- | --- | --- |
 | D1 one identity, one meaning | **not met** | `schemas/interface.schema.json:1456` and `collection-4.0.0/dialect4/schema.json:7` both declare `const "oaif/4.0.0"` with disjoint `required` sets; both rows are marked suspended in `governance/normative-status.json`; fork F-4 open |
 | D2 structure authority exists | met (with a gap) | 15 `*.schema.json` + `schemas/profiles.json` carry `normative` rows; the gap is that dialect 4 has no field for `$defs/outcome`, `facets` or `profiles`, so one structure has two authorities |
-| D3 obligations traceable | **met** | `python -m unittest tests.test_traceability` → "Ran 10 tests … OK"; census at this record's baseline: `949` methods across `70` `tests/test_*.py` modules, all cited by name. Re-measured 2026-12-23: `1,009` `def test_` across `75` modules, and the traceability gate that forces every one of them into an obligation row is green in the newest settled consolidated verdict (run 51241348220 at `7f3c9ff6eaf08198f46935c2b05c7613f5269b58`, `Ran 1008 tests`, `OK`); the one method missing from that figure post-dates its checkout |
-| D4 bytes frozen | **met at baseline, red after this lane's commit** | `python -m oaif baseline-verify` → `files_verified: 559`, exit 0 before this lane added files; the new un-pinned paths are expected per C-2b and are reported, not repaired |
+| D3 obligations traceable | **met** | `python -m unittest tests.test_traceability` → "Ran 10 tests … OK"; census at this record's baseline: `949` methods across `70` `tests/test_*.py` modules, all cited by name. Re-measured 2026-12-23: `1,011` `def test_` across `75` modules, and the traceability gate that forces every one of them into an obligation row is green in the newest settled consolidated verdict (run 51241348220 at `7f3c9ff6eaf08198f46935c2b05c7613f5269b58`, `Ran 1008 tests`, `OK`); the three methods missing from that figure post-date its checkout |
+| D4 bytes frozen | **met at baseline, red after this lane's commit** | `python -m oaif baseline-verify` → `files_verified: 559`, exit 0 before this lane added files; the new un-pinned paths are expected per C-2b and are reported, not repaired. Re-measured 2026-12-23 at `446e1dd`: `git ls-files | wc -l` returns 630 and the manifest carries 629 rows — tracked minus itself, which `oaif/baseline.py:304` implements as `p for p in tracked_paths() if p != MANIFEST` — so the criterion holds structurally while its counts move with every lane |
 | D5 limits written down | **met** | `specification/assurance.md` non-claims register; `specification/architecture.md:241` refuses an invented decision log |
 | D6 no blocking conflict open | **not met** | CR-2026-12-001 is `SUSPENDED` with `blocks_release: true` (`governance/change-control.md` §9) |
 | C1 two independent implementations | **not met** | `governance/release-gates.json`: `independent_implementations: NOT_RUN`; the only implementation in the tree is the one under review |
@@ -107,9 +107,14 @@ Not in order of ease, but in order of dependency:
 3. **Get one independent implementation** (C1). Everything about "candidate" in the standards sense
    begins there; today the specification and its only checker are the same codebase reviewing itself,
    which is exactly what `governance/release-gates.json`'s `self_attested: true` records.
-4. C8 is the cheapest real win: 396 empty dispositions are bookkeeping, not research — but the
-   completion register has 267 bytes of headroom against `oaif/register.py:1633`, so filling them needs
-   the register rebuilt under a decided disposition policy, not a row added.
+4. C8 is the cheapest real win: 396 empty dispositions are bookkeeping, not research — re-measured in
+   the register this record ships with, 396 of 476 rows read `disposition: ""` and the other 80 split
+   REFINE_EXISTING 31, DEFERRED_NEEDS_EVIDENCE 22, NEW_REQUIREMENT 21, MAPPED_TO_EXISTING 5,
+   REJECTED_JUSTIFIED 1 — but filling them is no longer a byte problem. The 267-byte headroom this row
+   cited against `oaif/register.py:1633` was measured against the cap that owner decision F-8 (`e3b7d5e`, 2026-12-22) decoupled the bound from `MAX_BYTES`, replacing the derived `MAX_BYTES * 3 // 4` = 786,432 replaced; measured 2026-12-23 at `446e1dd`: the register is 789,049 B, **210,951 B inside** `oaif/register.py:1637 PUBLICATION_LIMIT = 1_000_000`.
+   What C8 needs is the owner's disposition policy and a `register-build`, in that order: `disposition`
+   is a row field the generator copies, so a filled disposition is authored in the source record and
+   regenerated, never edited into the published JSON.
 
 ## 5. Intended checks (`CHECK_NOT_IMPLEMENTED`, wave 3)
 

@@ -378,4 +378,6 @@ grep -rn "EBNF\|BNF\|production rule" . ; grep -rn "::=" --include="*.py" .
 
 Every figure above was read at commit `b2e702d79866ad94709fb7c55e52c2c57d22b25c` (tree `cada58fe`),
 560 tracked files. A later revision may disagree; re-run the commands before restating a number from
-this page.
+this page. One is already known to disagree: tracked files are **630** at `446e1dd` (2026-12-23,
+`git ls-files | wc -l`), so any figure here that reads "of 560" or "of N tracked" carries a stale
+denominator while its numerator still holds.

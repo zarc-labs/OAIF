@@ -138,10 +138,18 @@ govern them, all recorded in the artifacts themselves:
 neighbours. None of them is edited by hand; a hand-edited derived record is a defect even when the
 bytes it ends up with look right.
 
-The completion register is capped: `oaif/register.py:1633` sets `PUBLICATION_LIMIT = MAX_BYTES * 3 // 4`
-— 786,432 bytes — and `oaif/register.py:1746` refuses a payload over it. This is a real design
-constraint on evidence, not a formality: adding a row is a decision with a measured cost, and the
-register carries a ceiling precisely so that growth is visible before it is silently accommodated.
+The completion register is capped: `oaif/register.py:1637` sets `PUBLICATION_LIMIT = 1_000_000` and
+`oaif/register.py:1750` refuses a payload over it. This is a real design constraint on evidence, not a
+formality: adding a row is a decision with a measured cost, and the register carries a ceiling precisely
+so that growth is visible before it is silently accommodated.
+
+**Correction 2026-12-23.** This paragraph read "`oaif/register.py:1633` sets `PUBLICATION_LIMIT =
+MAX_BYTES * 3 // 4` — 786,432 bytes — and `oaif/register.py:1746` refuses" until the bound moved: owner decision F-8 (`e3b7d5e`, 2026-12-22) decoupled the bound from `MAX_BYTES`, replacing the derived `MAX_BYTES * 3 // 4` = 786,432,
+because a publication budget that follows a parser input census is one fact written twice. measured 2026-12-23 at `446e1dd`: the register is 789,049 B, **210,951 B inside** `oaif/register.py:1637 PUBLICATION_LIMIT = 1_000_000`, while
+the retired cap it was measured against has already been passed — the same register is 2,617 B *over*
+786,432 and publishes. Every record in this repository that cites a register-headroom figure inherits
+that history; where one is quoted it is quoted dated, and the free space reproduce with `python -c "import os; s=os.path.getsize('governance/completion-register.json'); print(s, 1_000_000 - s)"`, because the figure
+decays with every regen rather than with time.
 
 ## Evidence retention
 

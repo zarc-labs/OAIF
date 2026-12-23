@@ -22,7 +22,8 @@ nothing here is built, pinned or published by this lane, and no reviewer or rele
 Three independent hash layers exist and the rebuild must keep all three rather than adding a fourth:
 
 1. **Tree freeze.** `governance/baseline-4.0.0.json` records `{path, sha256, size}` for **559** tracked
-   files, excluding itself (560 tracked − 1). `oaif/baseline.py:21` derives the filename as
+   files, excluding itself (560 tracked − 1) at the `b2e702d` baseline it describes; re-measured 2026-12-23 at
+   `446e1dd` the manifest carries **629** rows over **630** tracked files, so the formula holds and the counts do not. `oaif/baseline.py:21` derives the filename as
    `f"governance/baseline-{__version__}.json"`, and `oaif/baseline.py:297` refuses to write it into a
    dirty tree (`git status --porcelain --untracked-files=no` → "refusing to pin uncommitted bytes in a
    tracked file"). The requirement is therefore already mechanical: **a release artifact set is only
@@ -38,7 +39,7 @@ The reproducibility rule to state in the release record, verbatim as an acceptan
 
 > Rebuilding the artifact set from the recorded `source_revision` with the recorded generator version and
 > the two requirements files reproduces every file of A1–A7 byte for byte, and the rebuilt digests equal
-> the `files[]` entries of A5 for all 559 rows. A rebuild that differs in any octet is a different
+> the `files[]` entries of A5 for every row -- 559 at `b2e702d`, 629 at `446e1dd`, the manifest covering the tree it was built over. A rebuild that differs in any octet is a different
 > release, not a reproduction of this one.
 
 Two measured obstacles, stated plainly rather than designed away:
@@ -128,7 +129,7 @@ Recommended posture, which is what the tree already supports:
 | --- | --- | --- |
 | `oaif/contract.py:38 MAX_BYTES` | 1,048,576 | the per-artifact bound; imported by `oaif/artifacts.py:19`, `oaif/payload.py:4`, `oaif/digest_index.py:89` |
 | `oaif/register.py:1637 PUBLICATION_LIMIT = 1_000_000` | 1,000,000 | register is 786,373 → **213,627 B free**; `:1750` refuses on overflow. Measured 2026-12-22 after the owner decoupled the bound from `MAX_BYTES`; this row formerly read `= MAX_BYTES * 3 // 4` = 786,432 with "267 B free", a figure the register never had (it had 59 B) |
-| Tracked tree | 10,101,237 B / 560 files | baseline-01-reference.md:37 |
+| Tracked tree | 10,101,237 B / 560 files at `b2e702d` (`baseline-01-reference.md:37`); 630 files at `446e1dd` |
 
 Two consequences for WP-19 specifically: (a) the release manifest cannot grow by adding rows — it can only
 grow by replacing them, which is why `WP-21`'s path lengths matter more than its layout; (b) any new

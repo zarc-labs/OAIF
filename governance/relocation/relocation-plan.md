@@ -44,7 +44,10 @@ criterion, which `governance/contract-only-scope.md:28` does not use).
 
 `governance/completion-register.json` is 786,373 B against `oaif/register.py:1637
 PUBLICATION_LIMIT = 1_000_000` — **213,627 bytes of headroom** — and
-`oaif/register.py:1750` turns the overflow into a refusal, not a warning. Before 2026-12-22 the bound was
+`oaif/register.py:1750` turns the overflow into a refusal, not a warning. Re-measured 2026-12-23 at
+`446e1dd` the register is 789,049 B, so **210,951 bytes** remain; reproduce with
+`python -c "import os; s=os.path.getsize('governance/completion-register.json'); print(s, 1_000_000 - s)"`
+because this figure moves with every regen, not with time. Before 2026-12-22 the bound was
 derived as `MAX_BYTES * 3 // 4` = 786,432 and this paragraph claimed 267 bytes of headroom; the register
 measured 59, and the owner decoupled the two because a publication budget that follows a parser input census
 is one fact written twice.
@@ -60,7 +63,7 @@ Register citations of boundary paths, measured with
 | **total** | **403** |
 
 The other 11 modules, all 7 peers and collection-4.0.0 are cited **zero** times: they move for free.
-Per-citation byte delta = `len(destination) − len(source)`. Against the 267 B ceiling:
+Per-citation byte delta = `len(destination) − len(source)`. Against the 267 B ceiling as it stood before owner decision F-8 lifted it (210,951 B free at `446e1dd`, so every verdict below is unchanged and the tightest one has 200x the room it was judged against):
 
 | Destination root | `oaif/native.py` | 10 test files | Total | Verdict |
 | --- | --- | --- | --- | --- |
