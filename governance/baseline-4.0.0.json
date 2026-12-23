@@ -1,10 +1,10 @@
 {
   "format": "oaif.baseline/4.0.0",
   "status": "FROZEN_REVIEW_CANDIDATE",
-  "source_revision": "f469cf3dd20eee278951eb4f72d62a1024d2d462",
-  "last_settled_verdict_run": 51228195168,
+  "source_revision": "84df608ae8c3e36e8f503c7d2776b4793d9af3fe",
+  "last_settled_verdict_run": 51235381820,
   "last_settled_verdict_tests": 1006,
-  "last_settled_verdict_revision": "e88f63dd1af287a06e45e809964a95d07c48fe60",
+  "last_settled_verdict_revision": "5d003f6258cebd6694c7467496e52210965c7e99",
   "verdict_at_source_revision": false,
   "verdict_revision_relation": "STRICT_ANCESTOR_OF_FROZEN_REVISION",
   "counts": {
@@ -99,8 +99,8 @@
     },
     {
       "path": ".github/workflows/verify-typing.yml",
-      "sha256": "cfb7df76eb1dcf392aa6a1ba38fd837506106eb453534b50168023ab2b6ac896",
-      "size": 23014
+      "sha256": "b6eba1862a54db83864d0cdcc8a4a99ce920124fb3afd04b43bd640b1451a4e7",
+      "size": 23096
     },
     {
       "path": ".github/workflows/verify.yml",
@@ -1314,13 +1314,13 @@
     },
     {
       "path": "governance/attributes/out-of-scope.md",
-      "sha256": "425d9d7cc96a6bd72cd7c688b98d432fd0eb51efeca0f94bedfac73666b04bbd",
-      "size": 11512
+      "sha256": "95ea0797ecf40e30ba5446dff56090cf9f062fa71c4c67d6fb620d1c6d81d433",
+      "size": 11708
     },
     {
       "path": "governance/attributes/regulatory-register.md",
-      "sha256": "9d5ef2d95fbdf5b221d408e30922bb4e3beb94b068b85cd64f34058fd85f917a",
-      "size": 22365
+      "sha256": "7353ccd2d749dd0efe72bc99213bf10584a28aae9e334c7f7e865dd265b9eb60",
+      "size": 22418
     },
     {
       "path": "governance/attributes/safety-attributes.md",
@@ -1334,8 +1334,8 @@
     },
     {
       "path": "governance/authority-model.md",
-      "sha256": "399d453f76262cc0164b71e921aac21b9128b12b2b7d6548771962b4e956c0d9",
-      "size": 23874
+      "sha256": "19ab649dabdc28fa899d979f8165e9ca16ca0bb5bc1cfe204840d1e687fab87b",
+      "size": 26552
     },
     {
       "path": "governance/capability-matrix.json",
@@ -1379,8 +1379,8 @@
     },
     {
       "path": "governance/evidence-retention.md",
-      "sha256": "b9ce0b68b0e528f77cb725df96be4bb58c1e4272cb289adab8b3d7f99b7f15a7",
-      "size": 19213
+      "sha256": "df6c9aa7ea87ab550ee747645976f2a6420aef768db955a9dfab1e942c45668f",
+      "size": 20777
     },
     {
       "path": "governance/external-qualification-plan.md",
@@ -1524,8 +1524,8 @@
     },
     {
       "path": "governance/verification.md",
-      "sha256": "6cef2b8c2a8a7b65614b5aec9a3fe880df272e98583f38f5cc64b33a7f5a91e8",
-      "size": 168010
+      "sha256": "4f30e86ee1446c123818ee18f08f57f4df413730c307a66c518c96c5a2e46aa1",
+      "size": 173937
     },
     {
       "path": "grammar/DECISION.md",
@@ -1554,8 +1554,8 @@
     },
     {
       "path": "grammar/lifecycle.md",
-      "sha256": "3edc3bb61523df8a8c01d025d59ad30b30f02f8282d63903bde02a83effc98e0",
-      "size": 14322
+      "sha256": "0440a85ee3fb29a024dce61aa76ddf7227de4bb06ac921ca6c4f9449f2b09ebe",
+      "size": 14969
     },
     {
       "path": "grammar/representation-limits.md",
@@ -1569,8 +1569,8 @@
     },
     {
       "path": "oaif/__main__.py",
-      "sha256": "10c4aa12a380de2762808efff6a08f079b9ddd3b28121e5e0e86cd261ff670c4",
-      "size": 23522
+      "sha256": "8c8098872d0f7b86314a9a56860eabdc008e2ac8c27c1e226b9521e8ab9fefea",
+      "size": 23538
     },
     {
       "path": "oaif/architecture.py",
@@ -1829,8 +1829,8 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "9f27c67badc200bea2ab7c2d0d9f0ffa97cf517ff0123b23821f379684c604f7",
-      "size": 6871
+      "sha256": "963f09a0e8528659b40d3e681ba470414156f7db3cd8b6a9854f3d26a349592b",
+      "size": 8065
     },
     {
       "path": "requirements-verification.txt",
@@ -2929,8 +2929,8 @@
     },
     {
       "path": "tests/test_freeze_integrity.py",
-      "sha256": "4acb4cde1b865fde2627b57c50bf43aa832b95a9263dc77b2086851d066b8776",
-      "size": 22822
+      "sha256": "163f2ae1a2ed39914e2e70d7d780ae5f1ee6fbd9684d689337c0fdc3ed60ca19",
+      "size": 24657
     },
     {
       "path": "tests/test_function_length.py",
