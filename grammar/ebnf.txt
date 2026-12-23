@@ -18,7 +18,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
 
 0.3 TRACE DISCIPLINE. Every production ends with `<- TRACE:` naming the code or schema location that
     enforces it today. A trace is to a *checker that actually runs*, not to a document that describes
-    the rule. Citations whose first path segment is `collection-4.0.0` are recorded here as
+    the rule. Citations whose first path segment is `collection` are recorded here as
     `UNCHECKED-CITATION`: `tests/test_architecture_inventory.py:42-43` recognises only `oaif, schemas,
     tests, specification, governance, research, bindings, conformance, .github`, so those references
     will never be verified by any gate until wave 3 widens the allowlist. That is a defect in the gate,
@@ -47,14 +47,14 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
        Enforcing pattern: ^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$ ; and again in code, where the
        regex has no length term at all. *)
     <d4-identity> ::= <ident-segment> "." <ident-segment> | <d4-identity> "." <ident-segment>
-    <- TRACE: collection-4.0.0/dialect4/schema.json:9-12 (UNCHECKED-CITATION);
-              collection-4.0.0/dialect4/model.py:26 (IDENT), :238 (Contract.__init__ applies it)
+    <- TRACE: collection/dialect4/schema.json:9-12 (UNCHECKED-CITATION);
+              collection/dialect4/model.py:26 (IDENT), :238 (Contract.__init__ applies it)
 
     NAMED DIFFERENCE N1. D4 accepts every D3 identity, and additionally accepts two-segment
     identities such as `oaif.pump` that D3 refuses, and identities of unbounded length. Measured on the
     corpus: all 25 normative contracts use exactly 5 segments (4 dots) and the longest is 50 characters,
     so the widening is latent, not exercised. Reproduce:
-    python -c "import json,glob;ids=[json.load(open(f))['id'] for f in glob.glob('collection-4.0.0/contracts/*.json')];print(set(i.count('.') for i in ids),max(len(i) for i in ids))"
+    python -c "import json,glob;ids=[json.load(open(f))['id'] for f in glob.glob('collection/contracts/*.json')];print(set(i.count('.') for i in ids),max(len(i) for i in ids))"
 
 1.2 Grammar identity and revision are separate tokens from the document's content version.
 
@@ -64,7 +64,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
 
     <d4-revision> ::= <numeric-component> "." <numeric-component> "." <numeric-component>
     (* each component: 0 | [1-9][0-9]* -- NO digit cap, NO overall length bound. *)
-    <- TRACE: collection-4.0.0/dialect4/schema.json:13-16; collection-4.0.0/dialect4/model.py:27
+    <- TRACE: collection/dialect4/schema.json:13-16; collection/dialect4/model.py:27
               (VERSION), :239 (Contract.__init__ applies it) (UNCHECKED-CITATION)
 
     NAMED DIFFERENCE N2. D3 caps each semver component at 9 digits and the whole token at 32
@@ -89,9 +89,9 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
     (* D4: the bound is inside the regex as an explicit repetition count {0,79} AND re-applied in code
        by name(); there is no separate maxLength anywhere. *)
     <d4-interaction-name> ::= <member-name>      (* total length 1..80 characters *)
-    <- TRACE: collection-4.0.0/dialect4/schema.json:314-317 (propertyNames pattern
+    <- TRACE: collection/dialect4/schema.json:314-317 (propertyNames pattern
               ^[A-Za-z][A-Za-z0-9_]{0,79}$; the same pattern guards type names at :23-26);
-              collection-4.0.0/dialect4/model.py:25 (NAME), :40-41 (name()), :244-245 (applied to
+              collection/dialect4/model.py:25 (NAME), :40-41 (name()), :244-245 (applied to
               every type and interaction name)
 
     NAMED DIFFERENCE N3. Both dialects bound a member name to 80 characters and both regexes agree,
@@ -101,7 +101,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
 
     <type-name> ::= <member-name>        (* same alphabet and same bound as a member name *)
     <- TRACE: schemas/interface.schema.json:13-18 ($defs/typeRef, identical to $defs/name);
-              collection-4.0.0/dialect4/model.py:76 (all name(t) and t not in PRIMITIVES)
+              collection/dialect4/model.py:76 (all name(t) and t not in PRIMITIVES)
 
 3. THE LEXICAL TOKEN GRAMMAR BOUNDED BY MAX_TOKEN = 80
 
@@ -157,9 +157,9 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
     (* D4 does not have a unit grammar; it has a unit LABEL rule: a string of length 1..80 whose first
        and last characters are not whitespace. Prose passes. Measured live: D4 ACCEPTS the unit
        "metres per second!", which D3 REFUSES. Reproduce:
-       cd collection-4.0.0/dialect4 && python -c "from model import Contract; ... unit='metres per second!'"
+       cd collection/dialect4 && python -c "from model import Contract; ... unit='metres per second!'"
        and   python -c "from oaif.contract import check_unit; check_unit('metres per second!','t')" *)
-    <- TRACE: collection-4.0.0/dialect4/model.py:287 (invalid unit label) (UNCHECKED-CITATION)
+    <- TRACE: collection/dialect4/model.py:287 (invalid unit label) (UNCHECKED-CITATION)
 
     NAMED DIFFERENCE N4. The unit rule does not narrow under the projection, it WIDENS. D3's lexical
     UCUM-shaped check has no D4 counterpart, so the same field admits free text in D4. §11's standard
@@ -171,7 +171,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
     <canonical-numeric> ::= <zero-or-signed-integer> [ "/" <positive-integer> ]
     <zero-or-signed-integer> ::= "0" | "-" <nonzero-digit> { <digit> } | <nonzero-digit> { <digit> }
     <positive-integer> ::= <nonzero-digit> { <digit> }
-    <- TRACE: collection-4.0.0/dialect4/model.py:28 (NUMBER), :49-58 (number(): len <= 80, then
+    <- TRACE: collection/dialect4/model.py:28 (NUMBER), :49-58 (number(): len <= 80, then
               Fraction(value), then `require str(result) == value` -- "noncanonical number")
 
     (* The `str(Fraction) == value` test is what makes the form canonical: an unreduced rational, a
@@ -200,7 +200,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
     <- TRACE: schemas/interface.schema.json:1427-1450 ($defs/artifactRef: uri, version and sha256 all
               required, pattern ^[0-9a-f]{64}(?![\s\S]), additionalProperties false);
               conformance/manifest.json normalization_rules entry "sha256-lowercase-hex";
-              collection-4.0.0/dialect4/syntax-classes.json class "sha256_digest"
+              collection/dialect4/syntax-classes.json class "sha256_digest"
 
 3.7 Identifier-syntax classes (D4 only) -- an alphabet vocabulary that D3 has no field for.
 
@@ -211,11 +211,11 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
        count within [count_min,count_max]) -- with a trailing separator refused. *)
     <syntax-class> ::= <syntax-part> { <syntax-part> }
     <syntax-part> ::= <literal-part> | <run-part> | <segmented-part>
-    <- TRACE: collection-4.0.0/dialect4/model.py:75 (SYNTAX_NAME), :76 (SYNTAX_FORMAT =
+    <- TRACE: collection/dialect4/model.py:75 (SYNTAX_NAME), :76 (SYNTAX_FORMAT =
               "oaif.syntax-classes/4.0.0"), :77 (SYNTAX_VOCABULARY path), :101-110 (format const and
               non-empty census), :113-133 (_syntax_parts), :175-212 (the matcher, including the
               trailing-separator refusal), :215-227 (syntax_max_code_points) -- UNCHECKED-CITATION;
-              vocabulary file collection-4.0.0/dialect4/syntax-classes.json (26 classes, 9 alphabets,
+              vocabulary file collection/dialect4/syntax-classes.json (26 classes, 9 alphabets,
               status DRAFT_REPRESENTATIONAL)
 
     NAMED DIFFERENCE N6. The classes declare SHAPE, not length, and every measured source pattern is
@@ -250,7 +250,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
        "-0/3" refused, "007" refused, "+1" refused, "1." refused, "1.00" refused at the endpoint
        grammar, "1e3" refused. *)
     <- TRACE: oaif/contract.py:667-672 (exact(): RAT_RX then the reduction and round-trip test);
-              collection-4.0.0/dialect4/model.py:49-52 (number(): NUMBER, Fraction, str()==value)
+              collection/dialect4/model.py:49-52 (number(): NUMBER, Fraction, str()==value)
 
 4.3 Signed zero.
 
@@ -259,7 +259,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
        INT_RX-disallowed forms. D4 refuses it because str(Fraction("-0")) == "0" != "-0". *)
     <- TRACE: oaif/contract.py:179 (token == "-0"); conformance/vectors/OAIF-REF-007.json
               ("negative zero is not a canonical integer token");
-              collection-4.0.0/dialect4/model.py:51-52
+              collection/dialect4/model.py:51-52
 
 4.4 Non-surrogate strings.
 
@@ -284,7 +284,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
     <- TRACE: oaif/contract.py:38-40 (MAX_BYTES, MAX_DEPTH, MAX_NODES); oaif/contract.py:221-222
               ("document event limit exceeded"); oaif/contract.py:263-292 (check_tree, depth);
               oaif/contract.py:1035-1036 ("type graph depth exceeds 64");
-              collection-4.0.0/dialect4/model.py:332 (D4 type depth 64, same ceiling) -- UNCHECKED-CITATION
+              collection/dialect4/model.py:332 (D4 type depth 64, same ceiling) -- UNCHECKED-CITATION
 
 5. TYPE DECLARATIONS
 
@@ -343,9 +343,9 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
     <named-field>    ::= <name> : <type-ref> , presence: "required" | "optional"
     <representation-6> ::= "uint32" | "uint64" | "int32" | "int64" | "rational"
                            (* "bool" is a PRIMITIVE but is excluded from `number` representations *)
-    <- TRACE: collection-4.0.0/dialect4/schema.json:21+ (properties.types, a oneOf of ten forms,
+    <- TRACE: collection/dialect4/schema.json:21+ (properties.types, a oneOf of ten forms,
               each additionalProperties false) -- UNCHECKED-CITATION;
-              collection-4.0.0/dialect4/model.py:15 (PRIMITIVES, 6 members), :280-287 (the number
+              collection/dialect4/model.py:15 (PRIMITIVES, 6 members), :280-287 (the number
               branch: keys, `rep in PRIMITIVES - {"bool"}`, unit label bound), :244-252 (type name and
               unresolved-type rules)
 
@@ -353,10 +353,10 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
     D4 admits 4 integer widths plus rational and bool. `int8`, `int16`, `uint8`, `uint16`, `float16`,
     `float32`, `float64`, `bfloat16` and `decimal` have NO dialect-4 representation at any key name.
     The projector passes `base` straight through as `representation`
-    (`collection-4.0.0/dialect4/project.py:22-23`) and `Contract` then refuses it at
+    (`collection/dialect4/project.py:22-23`) and `Contract` then refuses it at
     `model.py:282` with "unsupported representation". Measured on the corpus, no contract uses them:
     the 66 `scalar` types have exactly 2 distinct bases, `rational` (56) and `uint64` (10). Reproduce:
-    python -c "import json,glob,collections;print(collections.Counter(t['base'] for f in glob.glob('collection-4.0.0/contracts/*.json') for t in json.load(open(f))['types'].values() if t['kind']=='scalar'))"
+    python -c "import json,glob,collections;print(collections.Counter(t['base'] for f in glob.glob('collection/contracts/*.json') for t in json.load(open(f))['types'].values() if t['kind']=='scalar'))"
     Losslessness today is therefore an accident of the data, not a property of the mapping.
 
     NAMED DIFFERENCE N8. D4 adds three type-level capabilities D3 has no field for: `syntax` (the
@@ -370,7 +370,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
     <type-graph> ::= (* a finite DAG over declared type names; a cycle is refused; a reference to a
                        name that is neither declared nor a PRIMITIVE is refused *)
     <- TRACE: oaif/contract.py:1035-1040 (height/visit over references(), depth 64);
-              collection-4.0.0/dialect4/model.py:252 (unresolved type), :327-332 (cycle/height)
+              collection/dialect4/model.py:252 (unresolved type), :327-332 (cycle/height)
 
 6. THE INTERACTION MODEL
 
@@ -425,10 +425,10 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
                             <feedback> , { <error> } , <lifecycle> )
                        | ( "sample_series", <availability> , <purpose> , <sample> , <capacity> ,
                             <ordering> , <overflow> )
-    <- TRACE: collection-4.0.0/dialect4/schema.json:526-533 (root required set) and the five
+    <- TRACE: collection/dialect4/schema.json:526-533 (root required set) and the five
               interaction branches (each additionalProperties false, const `interaction`) --
-              UNCHECKED-CITATION; collection-4.0.0/dialect4/README.md:12 (the prose statement of the
-              same five roles); collection-4.0.0/dialect4/project.py:43-59 (the only D3->D4 mapping
+              UNCHECKED-CITATION; collection/dialect4/README.md:12 (the prose statement of the
+              same five roles); collection/dialect4/project.py:43-59 (the only D3->D4 mapping
               that exists, including `require(src["access"] == "read")`)
 
     (* The lifecycle token is bound to one named machine, `cooperative_study_v1`, and that machine is
@@ -443,13 +443,13 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
                           | "cancelled" -> "idle"    ("reset")
     (* 5 states, 6 distinct edges, 7 transition instances. `start` is admissible only from `idle`;
        result is exposed only on `succeeded`; every terminal state resets to `idle`. *)
-    <- TRACE: collection-4.0.0/dialect4/model.py:17 (ACTION_STATES), :18-24 (ACTION_TRANSITIONS) --
+    <- TRACE: collection/dialect4/model.py:17 (ACTION_STATES), :18-24 (ACTION_TRANSITIONS) --
               UNCHECKED-CITATION; consumption is test-fixture-only:
-              collection-4.0.0/test_fixtures/dialect4/behavior.py:9,25
+              collection/test_fixtures/dialect4/behavior.py:9,25
 
     STRUCTURAL FACT S4. `<action-transition>` is the only state machine either grammar declares, and
     it appears in 0 of the 25 normative contracts. Measured: the token `ACTION_STATES` and each of its
-    five state names occur in no file under `collection-4.0.0/dialect4/contracts/`.
+    five state names occur in no file under `collection/dialect4/contracts/`.
 
 6.3 The pairing convention -- a rule the corpus obeys and no document states.
 
@@ -461,7 +461,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
        python -c "
        import json,glob
        n=0;b=0
-       for f in glob.glob('collection-4.0.0/contracts/*.json'):
+       for f in glob.glob('collection/contracts/*.json'):
            m=json.load(open(f))['members']
            p={k for k,v in m.items() if v['kind']=='property'}
            for k,v in m.items():
@@ -476,7 +476,7 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
     Note the asymmetry the suffix convention creates and must legislate: the property carries
     `access: read` and the event carries no `access` field at all
     (`schemas/interface.schema.json` gives `event` no access branch, and
-    `collection-4.0.0/dialect4/project.py:51` forbids one). So read-observability is asserted on the
+    `collection/dialect4/project.py:51` forbids one). So read-observability is asserted on the
     half of the pair that can be read and disclaimed on the half that is pushed.
 
 7. CLOSED-KEY RULES THAT BIND BOTH DIALECTS
@@ -487,15 +487,15 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
                      types, interactions; additionalProperties false *)
     <- TRACE: schemas/interface.schema.json:1453-1472 (type object, properties block) and
               :1573-1581 (required list, additionalProperties false);
-              collection-4.0.0/dialect4/schema.json:526-535 -- UNCHECKED-CITATION
+              collection/dialect4/schema.json:526-535 -- UNCHECKED-CITATION
 
     STRUCTURAL FACT S5 (the projection's own gate). The projector calls a CLOSED key set on the input:
     `keys(doc, ("format","id","version","description","types","members"))`, which requires exactly
     those six and no more. A D3 contract that adds `facets`, `profiles`, `extensions` or
     `required_extensions` is REFUSED with "unknown or missing key" -- it is not silently dropped.
-    <- TRACE: collection-4.0.0/dialect4/project.py:9 (keys) and :5 (the module docstring:
+    <- TRACE: collection/dialect4/project.py:9 (keys) and :5 (the module docstring:
               "Unsupported interactions/facets are refused rather than silently removed") --
-              UNCHECKED-CITATION; oaif-side equivalent rule at collection-4.0.0/dialect4/model.py:44-46
+              UNCHECKED-CITATION; oaif-side equivalent rule at collection/dialect4/model.py:44-46
 
     This corrects a claim in the prior assessment. See `grammar/DECISION.md` §5, item R-3.
 
@@ -507,12 +507,12 @@ OAIF CONTRACT GRAMMAR -- ISO/IEC 14977 EBNF PRODUCTIONS
 
 8.2 It does not define the wire encoding, transport, binding or runtime semantics. Neither grammar
     claims them: the D4 model states it has "no device, transport or remote execution authority"
-    (`collection-4.0.0/dialect4/README.md:12`), and OAIF "defines interfaces and contracts; it does not
+    (`collection/dialect4/README.md:12`), and OAIF "defines interfaces and contracts; it does not
     implement a simulator, vehicle runtime, or device control" (`:47`).
 
 8.3 It does not assert that any production here is currently verified in CI on this branch. None of the
     dialect-4 grammar is: the collection's 62 methods run only via
-    `collection-4.0.0/run_checks.py`, reachable only from `.github/workflows/verify-collection-4.yml`,
+    `collection/run_checks.py`, reachable only from `.github/workflows/verify-collection-4.yml`,
     which fires on push or pull_request to the `4.0.0` branch, not on `recon/*`.
 
 8.4 Intended gate, NOT IMPLEMENTED in this wave by design. `CHECK_NOT_IMPLEMENTED:` a wave-3 test

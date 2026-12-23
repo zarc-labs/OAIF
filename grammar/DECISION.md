@@ -16,12 +16,12 @@ reserved to the owner, and they are separable from F-4.
 
 | Fact | Measurement |
 | --- | --- |
-| Two schemas declare the same `format` const | `schemas/interface.schema.json:1458-1462` and `collection-4.0.0/dialect4/schema.json:6-8`, both `const "oaif/4.0.0"` |
+| Two schemas declare the same `format` const | `schemas/interface.schema.json:1458-1462` and `collection/dialect4/schema.json:6-8`, both `const "oaif/4.0.0"` |
 | Their required key sets are disjoint | D3 `:1573-1578` requires `format, id, version, description, members`; D4 `:526-533` requires `format, identity, revision, purpose, types, interactions`. No document can satisfy both |
-| The D3 schema rejects its own corpus | 25 of 25 files in collection-4.0.0/contracts/ fail `interface.schema.json`, on one error only: `'oaif/4.0.0' was expected`. Every other assertion holds. Command and output in `identity-token-model.md` §2.1 |
+| The D3 schema rejects its own corpus | 25 of 25 files in collection/contracts/ fail `interface.schema.json`, on one error only: `'oaif/4.0.0' was expected`. Every other assertion holds. Command and output in `identity-token-model.md` §2.1 |
 | Neither grammar is a superset | D4 has no key for `outcome`, `facets`, `profiles`, `effect`, `access`, `stream`, `tensor`, `external` -- verified by substring over `dialect4/schema.json`: all eight absent. D3 has no field for `ACTION_STATES`, the syntax-class `syntax` reference, `min_chars`/`max_chars`, `min_length`, or `unique` |
-| Neither is verified where the other is | Consolidated CI discovers **every method the suite defines** -- 1,011 `def test_` across 75 `tests/test_*.py` modules at `446e1dd` (2026-12-23) -- because owner decision F-6 folded the collection's five unittest suites into tests/; the 14 methods left under `collection-4.0.0/test_fixtures/source_study/test_study.py` are reference fixtures run by `collection-4.0.0/run_checks.py` from `.github/workflows/verify-collection-4.yml`, which is the designed split, not a gap. What the collection lane alone still owns is the dialect-4 grammar execution against the pinned 3.0.0 source validator; no `recon/*` branch runs it. Re-measured 2026-12-23: the sentence this row replaced read "Consolidated CI runs 949 of 1,011 methods; all 62 collection methods ... run only from ...", which F-6 made false |
-| The duplicate-const gate does not span the two trees | `tests/test_artifact_classes.py:403` asserts "two schemas declare one format dialect" but enumerates only `schemas/*.schema.json`, and tests/ has no knowledge of collection-4.0.0/ (verified negative) |
+| Neither is verified where the other is | Consolidated CI discovers **every method the suite defines** -- 1,011 `def test_` across 75 `tests/test_*.py` modules at `446e1dd` (2026-12-23) -- because owner decision F-6 folded the collection's five unittest suites into tests/; the 14 methods left under `collection/test_fixtures/source_study/test_study.py` are reference fixtures run by `collection/run_checks.py` from `.github/workflows/verify-collection-4.yml`, which is the designed split, not a gap. What the collection lane alone still owns is the dialect-4 grammar execution against the pinned 3.0.0 source validator; no `recon/*` branch runs it. Re-measured 2026-12-23: the sentence this row replaced read "Consolidated CI runs 949 of 1,011 methods; all 62 collection methods ... run only from ...", which F-6 made false |
+| The duplicate-const gate does not span the two trees | `tests/test_artifact_classes.py:403` asserts "two schemas declare one format dialect" but enumerates only `schemas/*.schema.json`, and tests/ has no knowledge of collection/ (verified negative) |
 
 ## 2. The two candidate resolutions
 
@@ -35,8 +35,8 @@ schemas become documented projections of it, each with its own distinct `format`
 | Loss / cost | Measured content |
 | --- | --- |
 | Corpus migration | All **25** normative contracts must change key names (`id`→ also `identity`, `version`→ also `revision`, `description`→ also `purpose`, `members`→ also `interactions`) or the grammar must accept two spellings of one fact permanently, which is a grammar with an unresolved synonym layer |
-| Checker migration | `oaif/contract.py` and `collection-4.0.0/dialect4/model.py` are two independent semantic checkers (869 types, 410 members vs. 5 primitives rules). A union grammar needs one checker to grow the other's rules or a third to be written. Both are on the critical path of wave 1's lane 1, which is editing `oaif/contract.py` **right now** |
-| Collection inventory breakage | `tests/test_layout.py:34-56` is a closed inventory with two-way set equality over 46 named paths + 25 contracts + 13 traces + 25 projections. Any new file the union needs inside collection-4.0.0/ breaks it (constraint C-4). Adding one outside it breaks nothing but splits the grammar's home across two trees |
+| Checker migration | `oaif/contract.py` and `collection/dialect4/model.py` are two independent semantic checkers (869 types, 410 members vs. 5 primitives rules). A union grammar needs one checker to grow the other's rules or a third to be written. Both are on the critical path of wave 1's lane 1, which is editing `oaif/contract.py` **right now** |
+| Collection inventory breakage | `tests/test_layout.py:34-56` is a closed inventory with two-way set equality over 46 named paths + 25 contracts + 13 traces + 25 projections. Any new file the union needs inside collection/ breaks it (constraint C-4). Adding one outside it breaks nothing but splits the grammar's home across two trees |
 | Freeze re-pin | 559 file digests in the freeze manifest move |
 | Capability risk | **Lowest.** No row of `capability-matrix.md` becomes `superseded-with-successor` by deletion; all 44 + 25 + 5 rows survive |
 | Conformance risk | The 918 value cases (820 + 34 + 64, asserted at `check_contracts.py:37`) all re-derive, but `generate_collection.py --check` compares byte-for-byte against the current emitter, so the union requires the emitter to be rewritten before the check can pass. That is a code change, which this wave is forbidden to make |
@@ -176,7 +176,7 @@ There is one low-cost step that is independent of F-4 and unblocks four other wa
 `format` token from the release version and give each grammar its own identifier.** That is the only
 change that makes R-1 false without choosing a dialect, and it is expressible as a `const` edit in two
 schema files plus the 25 contract files. It is not this lane's to perform: it touches schemas/ beyond
-its one owned file, collection-4.0.0/ (blocked by C-4) and oaif/ (owned by wave 1 lane 1).
+its one owned file, collection/ (blocked by C-4) and oaif/ (owned by wave 1 lane 1).
 
 The remaining question, in the owner's terms: **is OAIF's normative grammar the one that is wired into
 the reference checker and the packaging contract (D3), or the one that is executable, self-checking in
@@ -190,7 +190,7 @@ construct. U loses nothing today and inherits three unresolved rulings plus an e
 ## 7. Intended checks, not implemented in this wave
 
 `CHECK_NOT_IMPLEMENTED:`
-1. `assertNoDuplicateFormatConst([schemas, collection-4.0.0/dialect4])` -- the F-4 detector, which
+1. `assertNoDuplicateFormatConst([schemas, collection/dialect4])` -- the F-4 detector, which
    `tests/test_artifact_classes.py:403` almost is, except that its directory list excludes the
    collection. Joins the existing `OAIF2-*` row that already governs schema/declared-dialect agreement.
 2. `assertFalse([d for d in contracts if not interface_schema.is_valid(d)])` -- would currently fail
@@ -213,7 +213,7 @@ Three consequences for a reader of this file:
 * §1 and §2 stay as drafted. They price the branches so the decision could be made on numbers, and
   the numbers were measured at the revision named in them; they are not a live status report.
 * No branch above was chosen, because the answer is not one of the three: the owner directed a
-  fourth shape, the union. `collection-4.0.0/dialect4/schema.json` and
+  fourth shape, the union. `collection/dialect4/schema.json` and
   `schemas/interface.schema.json` therefore remain both live, and `CHECK_NOT_IMPLEMENTED` item 1 of
   §7 -- the duplicate-`format`-const detector -- remains unwritten, so nothing in CI refuses a second
   claimant to `oaif/4.0.0` appearing tomorrow.
@@ -231,7 +231,7 @@ dated correction; §8 stands as what was known when it was committed.
 nothing in CI refuses a second claimant to `oaif/4.0.0` appearing tomorrow" is superseded.
 `tests/test_artifact_classes.py` now carries four gates: `test_identity_token_has_exactly_the_declared_claimants`
 censuses **every** JSON document in the tree, not just `schemas/*.schema.json`, so the rival under
-collection-4.0.0/ is inside its population rather than outside it, and refuses a third claimant, a
+collection/ is inside its population rather than outside it, and refuses a third claimant, a
 claimant that moved pointer, and a pair member that vanished;
 `test_identity_claimants_are_the_rows_the_register_suspends` ties that census to the two `SUSPENDED`
 rows of `governance/normative-status.json` in both directions; and
@@ -250,7 +250,7 @@ four carriers as they exist today shows the sentence does not yet determine an a
 
 | Class | Where it lives now | What "a declared carrier" could mean |
 | --- | --- | --- |
-| the 5-state action lifecycle | `collection-4.0.0/dialect4/model.py`, as `ACTION_TRANSITIONS` — code, not schema | a production of the union grammar, a `const`/`enum` in it, or a pointer from it to the module |
+| the 5-state action lifecycle | `collection/dialect4/model.py`, as `ACTION_TRANSITIONS` — code, not schema | a production of the union grammar, a `const`/`enum` in it, or a pointer from it to the module |
 | the primitive vocabulary | `oaif/contract.py:70`, a Python set literal, in neither schema | keep code as the authority and reference it, or move the list into the union as its declared vocabulary |
 | the lexical regexes | `grammar/ebnf.txt` productions, with enforcement duplicated in `oaif/contract.py` | which of the two the union adopts, since today they can disagree |
 | the syntax classes | dialect 4's root (`types`, `interactions`, `identity`, `revision`, `purpose`) versus interface's `$defs` (`namedType`, `unit`, `member`, `exactEndpoint`) | a merged node, a `oneOf` over both, or two names kept apart |
@@ -293,7 +293,7 @@ token instead of being relabelled inside the winner's.
 must still choose between U and P is spent. Section 8 hands back four questions that only exist inside a
 union, and G-1 dissolves two of them -- "whether a carrier is a production, a schema node, or a symbol the
 grammar names", and "whether 'demote neither' survives the union becoming authoritative" -- because there
-is no union. The third, where the authority lives, is answered: `collection-4.0.0/dialect4/schema.json` is
+is no union. The third, where the authority lives, is answered: `collection/dialect4/schema.json` is
 the sole claimant to `oaif/4.0.0`, and G-2 relocates that file, so its address moves while its identity
 does not. The fourth limb survives as an obligation, not a question: "the 7 capabilities the interface
 grammar carries and dialect 4 does not must each get a declared carrier or a documented successor in
@@ -307,7 +307,7 @@ records, and the only difference from the `06a2948` figures in the decision reco
 | Schema | `properties.format.const` | vs the 3.0 corpus | vs the 4.0 corpus |
 | --- | --- | --- | --- |
 | `schemas/interface.schema.json` | `oaif/3.0.0` | **25/25** | 0/25, 13 refusal messages in common |
-| `collection-4.0.0/dialect4/schema.json` | `oaif/4.0.0` | 0/25, 13 refusal messages in common | **25/25** |
+| `collection/dialect4/schema.json` | `oaif/4.0.0` | 0/25, 13 refusal messages in common | **25/25** |
 
 The off-diagonal cells were first written as a single message each ("every refusal `'id' is a required
 property`" / "`'identity' is a required property`"). Corrected 2026-12-23 after re-measurement: that message
