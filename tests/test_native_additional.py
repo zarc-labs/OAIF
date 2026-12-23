@@ -1,7 +1,7 @@
 """Additional actual native API and offline ABI fixture checks."""
 import ctypes,hashlib,os,re,subprocess,sys,tempfile,unittest
 from pathlib import Path
-from oaif import native
+from tools import native
 from oaif.contract import ROOT,load,InvalidContract
 # The pin helper lives with the other native guards. Both spellings are tried so the module loads
 # whether the runner put tests/ on the path (unittest discovery) or only the repository root.
@@ -12,7 +12,7 @@ except ImportError:
 # The fetched-header records. The fetch step in .github/workflows/verify.yml reads these same two
 # objects, so neither the workflow nor this module holds a copy of a digest: one record names the
 # revision, the runner enforces that value, and the slice compares against it.
-from oaif.native_pins import ARROW_C_SDK_INPUT,FMI3_SDK_INPUT
+from tools.native_pins import ARROW_C_SDK_INPUT,FMI3_SDK_INPUT
 
 # Both spellings are tried: discovery puts tests/ on the path, `python -m unittest tests.<mod>`
 # puts only the repository root there. Every child process this module starts is routed
@@ -28,7 +28,7 @@ DOC=load(ROOT/"examples/bindings/observation.yaml")
 VALUES=("0","1","305419896","4294967295")
 NATIVE_HEADER_RECORDS=(ARROW_C_SDK_INPUT,FMI3_SDK_INPUT)
 ARROW_STEP="Acquire pinned Arrow C and FMI 3 test headers"
-PIN_MODULE="oaif/native_pins.py"
+PIN_MODULE="tools/native_pins.py"
 HEX64=re.compile(r"[0-9a-f]{64}")
 
 def build(td,name,include=None):
@@ -78,13 +78,13 @@ def _derived_rows(step):
 
     Scanning the step for a digest literal proves only the negative half -- that no copy sits in the
     workflow. Executing the snippet the step executes proves the positive half: that the checksum
-    lines the runner enforces are the rows oaif/native_pins.py declares. A derivation edited to read
+    lines the runner enforces are the rows tools/native_pins.py declares. A derivation edited to read
     another key, another record, or a constant answers with different rows here.
     """
     bodies=[body for body in re.findall(r"python -c '([^']*)'",step) if "native_pins" in body]
     if len(bodies)!=1:
         raise AssertionError(f"the fetch step derives its header rows in {len(bodies)} places, "
-                             "expected the one snippet reading oaif/native_pins.py")
+                             "expected the one snippet reading tools/native_pins.py")
     outcome=run_bounded([sys.executable,"-c",bodies[0]],cwd=ROOT,capture_output=True,
                         bound=CLI_BOUND_SECONDS)
     if outcome.returncode!=0:

@@ -4,7 +4,7 @@ The schema is repository-authored, not the published ASAM OSI schema; a differin
 the campaign rather than skipping, and no simulator, peer or socket is involved.
 """
 import unittest
-from oaif import native
+from tools import native
 from oaif.contract import ROOT, load, InvalidContract
 
 DOC = load(ROOT / "examples/bindings/observation.yaml")

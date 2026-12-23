@@ -4,7 +4,7 @@ Every claim lives in the exchange itself; a differing pin fails the campaign
 rather than skipping, and the model's lossy write-back is asserted, not excused.
 """
 import unittest
-from oaif import native
+from tools import native
 from oaif.contract import ROOT, load, InvalidContract
 
 DOC = load(ROOT / "examples/bindings/observation.yaml")

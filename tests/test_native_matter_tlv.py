@@ -3,7 +3,7 @@
 Missing SDKs fail the campaign; nothing here skips.
 """
 import unittest
-from oaif import native
+from tools import native
 from oaif.contract import ROOT, load, InvalidContract
 
 DOC = load(ROOT / "examples/bindings/observation.yaml")

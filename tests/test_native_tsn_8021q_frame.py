@@ -6,7 +6,7 @@ preemption or time-synchronisation behaviour is asserted.
 """
 import unittest
 
-from oaif import native
+from tools import native
 from oaif.contract import ROOT, load, InvalidContract
 
 DOC = load(ROOT / "examples/bindings/observation.yaml")

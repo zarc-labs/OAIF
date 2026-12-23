@@ -36,7 +36,7 @@ import unittest
 from oaif.baseline import MANIFEST
 from oaif.catalog import ALL_PROFILES, PROFILE_GROUPS, entries, summary
 from oaif.contract import ROOT
-from oaif.native_pins import ARROW_C_SDK_INPUT, FMI3_SDK_INPUT, ONNXRUNTIME_SDK_INPUT
+from tools.native_pins import ARROW_C_SDK_INPUT, FMI3_SDK_INPUT, ONNXRUNTIME_SDK_INPUT
 from oaif.qualification import CAMPAIGNS
 
 SPEC = ROOT / "specification" / "future-interoperability.md"
@@ -279,7 +279,7 @@ def flattened(text):
 def header_input_tags():
     """The header releases the consolidated job actually fetches, keyed by product name.
 
-    ``oaif/native_pins.py`` carries one record per product and the workflow builds its fetch list
+    ``tools/native_pins.py`` carries one record per product and the workflow builds its fetch list
     from those records at run time, so the record is the fetch site. The workflow is still read, in
     both directions: it must consult each record, and it must not resurrect an upstream tag of its
     own beside it. Governance prose quotes all three releases, so the prose is compared with that
@@ -298,7 +298,7 @@ def header_input_tags():
             inline[product] = match.group(3)
     invariant(not inline,
               f"verify.yml hardcodes its own header release for {sorted(inline)} while "
-              "oaif/native_pins.py also records it, so two places decide what the job fetches")
+              "tools/native_pins.py also records it, so two places decide what the job fetches")
     tags = {}
     for product, record in (("arrow", ARROW_C_SDK_INPUT), ("fmi", FMI3_SDK_INPUT)):
         for name, header in sorted(record["headers"].items()):
@@ -791,7 +791,7 @@ class DocumentationTrace(ProseGates):
         where they were, a later landing superseded the run the record says it cites, and the
         snapshot census sentence survived only because it happened to be current. Each check below
         therefore reads an expectation from the file that owns the value -- the requirement pins,
-        the workflow's fetch step, ``oaif/native_pins.py``, ``governance/baseline-4.0.0.json``,
+        the workflow's fetch step, ``tools/native_pins.py``, ``governance/baseline-4.0.0.json``,
         the catalog and the test-method census, and the per-run ledger -- and compares it with a
         sentence in a different file. No check here reads a literal back against itself, so editing
         the prose cannot make the gate agree with the prose by construction.
@@ -824,7 +824,7 @@ class DocumentationTrace(ProseGates):
         stated = header_tag_claims(VERIFICATION.read_text(encoding="utf-8"))
         self.assertTrue(any(product == "onnxruntime" for _, product, _ in stated),
                         "the record no longer names the ONNX Runtime header release beside the "
-                        "word header, so there is nothing to compare with oaif/native_pins.py")
+                        "word header, so there is nothing to compare with tools/native_pins.py")
         for line, product, tag in stated:
             with self.subTest(header=f"{product}:{line}"):
                 self.assertIn(product, header_tags, f"verification.md:{line} attributes a header tag "
@@ -834,7 +834,7 @@ class DocumentationTrace(ProseGates):
                                  f"the tree fetches it at {header_tags[product]}; the prose and the "
                                  "fetch site are one migration, not two")
         self.assertEqual(pins["onnxruntime"], ONNXRUNTIME_SDK_INPUT["version"],
-                         "the ONNX record in oaif/native_pins.py and the requirement pin the CI "
+                         "the ONNX record in tools/native_pins.py and the requirement pin the CI "
                          "install reads disagree, so neither of them can attest to the prose")
 
         cited = record["last_settled_verdict_run"]

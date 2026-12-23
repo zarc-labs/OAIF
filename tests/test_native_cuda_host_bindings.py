@@ -5,7 +5,7 @@ rather than skipping, and the absent NVIDIA driver library is recorded as a refu
 interoperability claim.
 """
 import unittest
-from oaif import native
+from tools import native
 from oaif.contract import ROOT, load, InvalidContract
 
 DOC = load(ROOT / "examples/bindings/observation.yaml")
