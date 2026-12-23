@@ -270,9 +270,9 @@ across ordinary engineering documents — requirement, task, finding and issue-s
 reverse-domain identity of a contract. Its measured form is in the independent dialect: a closed
 vocabulary of 26 identifier-syntax classes, a hand-authored declaration covering every class, a 64-case
 accept/reject corpus, and a field-level mapping of 297 field paths across the 12 ordinary engineering
-document schemas (`collection-4.0.0/README.md:94`).
+document schemas (`collection/README.md:94`).
 
-The equivalence result is the part to read carefully. `collection-4.0.0/README.md:94` records it as
+The equivalence result is the part to read carefully. `collection/README.md:94` records it as
 "soundness plus completeness-within-declared-caps, with the narrowing disclosed rather than claimed as
 language equality", and adds that the agreed upper bounds for the unbounded source formats are **not**
 invented but "recorded as `OPEN` owner decisions". Identifier syntax and collection uniqueness are

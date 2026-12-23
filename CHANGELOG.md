@@ -34,8 +34,8 @@ approved normative standard or production release".
 
 ### Added
 
-- An independent offline contract grammar and its own SDK trees under collection-4.0.0/dialect4/,
-  reached by `python collection-4.0.0/dialect4/check_contracts.py` without the historical
+- An independent offline contract grammar and its own SDK trees under collection/dialect4/,
+  reached by `python collection/dialect4/check_contracts.py` without the historical
   reference validator (`a7c6830`).
 - A portable contract-only verification boundary, separating the checks that run from a checkout
   with the authoring dependencies from those that still need a pinned historical source validator

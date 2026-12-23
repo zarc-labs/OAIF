@@ -166,7 +166,7 @@ what they deny:
 2. **Soundness plus completeness-within-declared-caps is not language equality.** The engineering-identifier
    increment states its result that way, "with the narrowing disclosed rather than claimed as language equality",
    and leaves the agreed upper bounds for the unbounded source formats as `OPEN` owner decisions rather than
-   inventing them (`collection-4.0.0/README.md:94`).
+   inventing them (`collection/README.md:94`).
 3. **A declared representation profile is not compatibility with the standard it resembles.**
    `specification/core.md:26` on the canonical JSON rules: "This is a declared OAIF representation profile, not a
    claim of RFC 8785 compatibility." The same discipline applies to every mapping row above.

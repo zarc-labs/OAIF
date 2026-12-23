@@ -13,9 +13,9 @@ or claims of qualified hardware."
 
 | Class | What it is | What it may be read as | Where it lives |
 | --- | --- | --- | --- |
-| **Normative contract** | One of the 25 declarations in the interface collection | The candidate's own statement of what a contract may say | `collection-4.0.0/contracts/*.json` |
+| **Normative contract** | One of the 25 declarations in the interface collection | The candidate's own statement of what a contract may say | `collection/contracts/*.json` |
 | **Technology mapping specification** | A declarative record of how a target represents a contract's meaning | That a mapping was authored, never that it was exercised against a real target | `bindings/catalog.json`, examples/bindings/ |
-| **Generated type definition** | Machine-emitted language output for one contract | That the declaration surface is projectable, never that the code builds | `sdk/<TARGET>/`, `collection-4.0.0/dialect4/**` |
+| **Generated type definition** | Machine-emitted language output for one contract | That the declaration surface is projectable, never that the code builds | `sdk/<TARGET>/`, `collection/dialect4/**` |
 | **Illustrative example** | A hand-authored fixture written to demonstrate a semantic | That the specification permits the shape shown | `examples/*.yaml`, examples/values/, examples/compositions/, examples/architectures/ |
 | **External interoperability evidence** | A record of behaviour observed against something outside this repository | The only class that could support an interoperability claim | none present — see below |
 
@@ -26,7 +26,7 @@ that would name such a thing, defined at `oaif/catalog.py:22` — appears 0 time
 evidence in this tree has not missed it.
 
 Two rules follow from the table. **A generated file is not authored content**: `sdk/**` and
-`collection-4.0.0/dialect4/**` are produced by their generators, and a change belongs in the generator, not in
+`collection/dialect4/**` are produced by their generators, and a change belongs in the generator, not in
 the bytes. **An illustrative example is not a conformance vector**: the vectors live in
 conformance/vectors/, 35 of them, and are written to be scored by a stranger's implementation.
 
