@@ -82,8 +82,12 @@ today would have to record `UNKNOWN_AT_AUTHORITY` until the acquisition register
 One register, append-only, machine-readable. The schema fields above are its row shape; the register
 itself is **not created by this lane** because the write-set map does not give it one (a JSON register
 outside `grammar/` and the single owned schema is not in scope), and constraint C-2 forbids adding a row
-to `governance/completion-register.json`: 267 bytes of headroom against a 786 432-byte publication limit,
-where one row costs ~1 042 B.
+to `governance/completion-register.json`. The capacity reason this clause carried -- 267 bytes of headroom
+against a 786 432-byte publication limit, where one row costs ~1 042 B -- expired the day it was written:
+owner decision F-8 (`e3b7d5e`, 2026-12-22) replaced the derived cap with the independent literal
+`oaif/register.py:1637 PUBLICATION_LIMIT = 1_000_000`, and the register measures 789,049 B at `446e1dd`
+(2026-12-23), 210,951 B inside it. C-2 therefore binds as the write-set map it is, not as a full page:
+this lane has no register write authority, and space was never its only reason.
 
 Registry row, as the manifest schema defines it:
 
